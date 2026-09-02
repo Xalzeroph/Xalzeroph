@@ -1,16 +1,14 @@
-## Hi there 👋
+Questions become models. Models become code. Reality tests both.
 
-<!--
-**Xalzeroph/Xalzeroph** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<details>
+<summary>On the name</summary>
 
-Here are some ideas to get you started:
+**Xalzeroph** *(zal-ZEH-roff)* begins with `X`, the algebraic unknown.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+Within the name, `ZERO` remains intact; `ALEPH` is preserved in sequence—`A–L–E–P–H`—with both sharing the same `E`. Their overlap evokes $\aleph_0$, *aleph-zero*—the first infinite cardinal, the cardinality of the natural numbers.
+
+The name has a literary echo, too. In Borges, the Aleph is a single point containing every other point—the infinite held within the singular.
+
+*From the unknown, through zero, toward infinity.*
+
+</details>
