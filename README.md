@@ -1,5 +1,7 @@
 Questions become models. Models become code. Reality tests both.
 
+Personal site: [xalzeroph.github.io](https://xalzeroph.github.io)
+
 <details>
 <summary>On the name</summary>
 
