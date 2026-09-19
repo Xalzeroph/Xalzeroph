@@ -12,3 +12,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 *From the unknown, through zero, toward infinity.*
 
 </details>
+
+## Current focus
+
+Open-source systems research, mathematical modeling, and reliable engineering.
