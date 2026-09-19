@@ -3,9 +3,9 @@ Questions become models. Models become code. Reality tests both.
 <details>
 <summary>On the name</summary>
 
-**Xalzeroph** *(zal-ZEH-roff)* begins with `X`, the algebraic unknown.
+**Xalzeroph** *(zal-ZEH-roff)* begins with \`X\`, the algebraic unknown.
 
-Within the name, `ZERO` remains intact; `ALEPH` is preserved in sequence—`A–L–E–P–H`—with both sharing the same `E`. Their overlap evokes $\\aleph_0$, *aleph-zero*—the first infinite cardinal, the cardinality of the natural numbers.
+Within the name, \`ZERO\` remains intact; \`ALEPH\` is preserved in sequence—\`A–L–E–P–H\`—with both sharing the same \`E\`. Their overlap evokes $\aleph_0$, *aleph-zero*—the first infinite cardinal, the cardinality of the natural numbers.
 
 The name has a literary echo, too. In Borges, the Aleph is a single point containing every other point—the infinite held within the singular.
 
