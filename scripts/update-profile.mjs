@@ -6,6 +6,7 @@ const README = new URL('../README.md', import.meta.url);
 const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
+const DATA = new URL('../profile-data.json', import.meta.url);
 
 const username = process.env.PROFILE_USERNAME || 'Xalzeroph';
 const token = process.env.GITHUB_TOKEN || '';
@@ -66,6 +67,35 @@ const fetchRepositoryIndex = async () => {
     if (batch.length < 100) break;
   }
   return all;
+};
+
+const [githubProfile, githubSocialAccounts] = await Promise.all([
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`)
+    .catch(() => [])
+]);
+
+const profileAuthority = {
+  login: githubProfile.login || username,
+  name: githubProfile.name || githubProfile.login || username,
+  bio: githubProfile.bio || '',
+  blog: githubProfile.blog || '',
+  location: githubProfile.location || '',
+  company: githubProfile.company || '',
+  hireable: Boolean(githubProfile.hireable),
+  avatarUrl: githubProfile.avatar_url || '',
+  profileUrl: githubProfile.html_url || `https://github.com/${username}`,
+  followers: Number(githubProfile.followers || 0),
+  following: Number(githubProfile.following || 0),
+  publicRepos: Number(githubProfile.public_repos || 0),
+  updatedAt: githubProfile.updated_at || '',
+  social: (Array.isArray(githubSocialAccounts) ? githubSocialAccounts : [])
+    .map(item => ({
+      provider: String(item.provider || 'generic'),
+      url: String(item.url || '')
+    }))
+    .filter(item => item.url)
+    .sort((a, b) => a.provider.localeCompare(b.provider) || a.url.localeCompare(b.url))
 };
 
 const today = new Date();
@@ -323,6 +353,7 @@ const snapshotRows = repos
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const snapshotJson = JSON.stringify({
+  profile: profileAuthority,
   repositories: snapshotRows,
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
