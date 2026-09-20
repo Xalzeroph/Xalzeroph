@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
+const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 
@@ -1048,7 +1049,44 @@ const footerSvg = (themeName) => {
   '</svg>';
 };
 
-const currentSignalMarkdown = () => {
+const zhSvgReplacements = [
+  ['LIVE PROFILE', '实时概览'],
+  ['SOURCE REPOS', '源码仓库'],
+  ['ACTIVE DAYS', '活跃天数'],
+  ['RESEARCH MAP / 01', '研究图谱 / 01'],
+  ['Repository × research signal matrix', '仓库 × 研究信号矩阵'],
+  ['NO MANUAL DOMAIN LIST', '无人工领域清单'],
+  ['OPEN-SOURCE PULSE / 02', '开源脉搏 / 02'],
+  ['LANGUAGE MIX / CODE BYTES', '语言构成 / 代码字节'],
+  ['CONTRIBUTION RHYTHM / 03', '贡献节奏 / 03'],
+  ['CAPABILITY INDEX / 04', '能力索引 / 04'],
+  ['Code languages × research signals', '代码语言 × 研究信号'],
+  ['CODE / BYTES', '代码 / 字节'],
+  ['RESEARCH / SIGNALS', '研究 / 信号'],
+  ['CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'],
+  ['Weekly contribution terrain', '每周贡献地形'],
+  ['53-week activity ridge · logarithmic vertical scale', '53 周活动脊线 · 对数纵轴'],
+  ['STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
+  ['Aggregate public-source star history', '公共源码仓库 Star 聚合历史'],
+  ['OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
+  ['Measured progress, not decorative trophies', '可度量进展，而非装饰性奖杯'],
+  ['RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
+  ['Repositories connected by live research signals', '由实时研究信号连接的仓库'],
+  ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。'],
+  ['REPOSITORIES', '仓库'],
+  ['RELEASES', '发布'],
+  ['FORKS', '分支'],
+  ['STARS', 'STAR'],
+  ['next ', '下一个 ']
+];
+
+const localizeSvgZh = (source) =>
+  zhSvgReplacements.reduce(
+    (output, [from, to]) => output.replaceAll(from, to),
+    source
+  );
+
+const currentSignalMarkdown = (locale = 'en') => {
   const active = sourceRepos
     .filter(repo => {
       const pushed = Date.parse(repo.pushed_at || '');
@@ -1069,13 +1107,14 @@ const currentSignalMarkdown = () => {
 
   if (!items.length) return '';
 
-  return '<p align="center"><sub>CURRENT SIGNAL</sub><br>' +
+  const label = locale === 'zh' ? '当前信号' : 'CURRENT SIGNAL';
+  return '<p align="center"><sub>' + label + '</sub><br>' +
     items.join(' &nbsp;·&nbsp; ') +
     '</p>';
 };
 
-const selectedSystemsMarkdown = () => {
-  if (!selectedRepos.length) return '_No public source repositories available._';
+const selectedSystemsMarkdown = (locale = 'en') => {
+  if (!selectedRepos.length) return locale === 'zh' ? '_暂无公共源码仓库。_' : '_No public source repositories available._';
 
   const rows = [];
   for (let i = 0; i < selectedRepos.length; i += 3) {
@@ -1094,7 +1133,7 @@ const selectedSystemsMarkdown = () => {
       const meta = [
         repo.language,
         stars > 0 ? String(stars) + ' ★' : '',
-        forks > 0 ? String(forks) + ' fork' + (forks === 1 ? '' : 's') : ''
+        forks > 0 ? String(forks) + (locale === 'zh' ? ' 分支' : ' fork' + (forks === 1 ? '' : 's')) : ''
       ].filter(Boolean).join(' · ');
 
       const description = xml(
@@ -1120,7 +1159,7 @@ const selectedSystemsMarkdown = () => {
   return rows.join('\n');
 };
 
-const activityStreamMarkdown = () => {
+const activityStreamMarkdown = (locale = 'en') => {
   const workItems = recent.slice(0, 4).map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
     const meta = [
@@ -1140,7 +1179,7 @@ const activityStreamMarkdown = () => {
     const date = String(release.published_at || '').slice(0, 10);
     const meta = [
       date,
-      release.prerelease ? 'prerelease' : ''
+      release.prerelease ? (locale === 'zh' ? '预发布' : 'prerelease') : ''
     ].filter(Boolean).join(' · ');
 
     return '<b><a href="' + xml(release.url) + '">' +
@@ -1148,18 +1187,24 @@ const activityStreamMarkdown = () => {
       '</a></b><br><sub>' + xml(meta) + '</sub><br><br>';
   }).join('');
 
+  const pushedLabel = locale === 'zh' ? '近期推送' : 'Recently pushed';
+  const releasesLabel = locale === 'zh' ? '近期发布' : 'Recent releases';
+  const emptyActivity = locale === 'zh'
+    ? '<sub>暂无公共仓库活动。</sub>'
+    : '<sub>No public repository activity found.</sub>';
+
   if (!recentReleases.length) {
     return '<table><tr><td width="100%" valign="top">' +
-      '<b>Recently pushed</b><br><br>' +
-      (workItems || '<sub>No public repository activity found.</sub>') +
+      '<b>' + pushedLabel + '</b><br><br>' +
+      (workItems || emptyActivity) +
       '</td></tr></table>';
   }
 
   return '<table><tr>' +
-    '<td width="50%" valign="top"><b>Recently pushed</b><br><br>' +
-    (workItems || '<sub>No public repository activity found.</sub>') +
+    '<td width="50%" valign="top"><b>' + pushedLabel + '</b><br><br>' +
+    (workItems || emptyActivity) +
     '</td>' +
-    '<td width="50%" valign="top"><b>Recent releases</b><br><br>' +
+    '<td width="50%" valign="top"><b>' + releasesLabel + '</b><br><br>' +
     releaseItems +
     '</td>' +
     '</tr></table>';
@@ -1181,29 +1226,46 @@ const replaceMarker = (source, name, content) => {
 };
 
 await fs.mkdir(ASSETS, { recursive: true });
+const svgRenderers = [
+  ['research', researchAtlasSvg],
+  ['metrics', metricsSvg],
+  ['contrib', contributionRhythmSvg],
+  ['ticker', tickerSvg],
+  ['capabilities', capabilityIndexSvg],
+  ['terrain', contributionTerrainSvg],
+  ['stars', starMomentumSvg],
+  ['milestones', milestonesSvg],
+  ['topology', researchTopologySvg],
+  ['footer', footerSvg]
+];
+
 for (const themeName of Object.keys(themes)) {
-  await fs.writeFile(new URL(`profile-research-${themeName}.svg`, ASSETS), researchAtlasSvg(themeName));
-  await fs.writeFile(new URL(`profile-metrics-${themeName}.svg`, ASSETS), metricsSvg(themeName));
-  await fs.writeFile(new URL(`profile-contrib-${themeName}.svg`, ASSETS), contributionRhythmSvg(themeName));
-  await fs.writeFile(new URL(`profile-ticker-${themeName}.svg`, ASSETS), tickerSvg(themeName));
-  await fs.writeFile(new URL(`profile-capabilities-${themeName}.svg`, ASSETS), capabilityIndexSvg(themeName));
-  await fs.writeFile(new URL(`profile-terrain-${themeName}.svg`, ASSETS), contributionTerrainSvg(themeName));
-  await fs.writeFile(new URL(`profile-stars-${themeName}.svg`, ASSETS), starMomentumSvg(themeName));
-  await fs.writeFile(new URL(`profile-milestones-${themeName}.svg`, ASSETS), milestonesSvg(themeName));
-  await fs.writeFile(new URL(`profile-topology-${themeName}.svg`, ASSETS), researchTopologySvg(themeName));
-  await fs.writeFile(new URL(`profile-footer-${themeName}.svg`, ASSETS), footerSvg(themeName));
+  for (const [name, render] of svgRenderers) {
+    const source = render(themeName);
+    await fs.writeFile(new URL(`profile-${name}-${themeName}.svg`, ASSETS), source);
+    await fs.writeFile(
+      new URL(`profile-${name}-zh-${themeName}.svg`, ASSETS),
+      localizeSvgZh(source)
+    );
+  }
 }
 
 let readme = await fs.readFile(README, 'utf8');
-readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown());
-readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown());
-readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown());
+readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
+readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
+readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 await fs.writeFile(README, readme);
+
+let readmeZh = await fs.readFile(README_ZH, 'utf8');
+readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
+await fs.writeFile(README_ZH, readmeZh);
 
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 2,
+    version: 3,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     generatedAt: new Date().toISOString()

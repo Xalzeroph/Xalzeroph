@@ -1,7 +1,5 @@
 import fs from 'node:fs';
-import path from 'node:path';
 
-const root = new URL('../', import.meta.url);
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
 
@@ -9,54 +7,65 @@ const failures = [];
 const fail = (message) => failures.push(message);
 
 const readme = read('README.md');
+const readmeZh = read('README.zh-CN.md');
+const readmes = [
+  ['en', readme],
+  ['zh', readmeZh]
+];
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 
 const markerNames = ['current_signal', 'selected_systems', 'activity_stream'];
-for (const name of markerNames) {
-  const start = '<!-- ' + name + ' starts -->';
-  const end = '<!-- ' + name + ' ends -->';
-  const startCount = readme.split(start).length - 1;
-  const endCount = readme.split(end).length - 1;
-  if (startCount !== 1 || endCount !== 1) {
-    fail('marker pair must occur exactly once: ' + name);
-    continue;
-  }
-  if (readme.indexOf(start) >= readme.indexOf(end)) {
-    fail('marker order invalid: ' + name);
+for (const [locale, source] of readmes) {
+  for (const name of markerNames) {
+    const start = '<!-- ' + name + ' starts -->';
+    const end = '<!-- ' + name + ' ends -->';
+    const startCount = source.split(start).length - 1;
+    const endCount = source.split(end).length - 1;
+    if (startCount !== 1 || endCount !== 1) {
+      fail(locale + ' marker pair must occur exactly once: ' + name);
+      continue;
+    }
+    if (source.indexOf(start) >= source.indexOf(end)) {
+      fail(locale + ' marker order invalid: ' + name);
+    }
   }
 }
 
+const generatedStems = [
+  'ticker',
+  'research',
+  'capabilities',
+  'metrics',
+  'contrib',
+  'terrain',
+  'stars',
+  'milestones',
+  'topology',
+  'footer'
+];
+
 const expectedAssets = [
   'assets/profile-header-light.svg',
-  'assets/profile-header-dark.svg',
-  'assets/profile-ticker-light.svg',
-  'assets/profile-ticker-dark.svg',
-  'assets/profile-research-light.svg',
-  'assets/profile-research-dark.svg',
-  'assets/profile-capabilities-light.svg',
-  'assets/profile-capabilities-dark.svg',
-  'assets/profile-metrics-light.svg',
-  'assets/profile-metrics-dark.svg',
-  'assets/profile-contrib-light.svg',
-  'assets/profile-contrib-dark.svg',
-  'assets/profile-terrain-light.svg',
-  'assets/profile-terrain-dark.svg',
-  'assets/profile-stars-light.svg',
-  'assets/profile-stars-dark.svg',
-  'assets/profile-milestones-light.svg',
-  'assets/profile-milestones-dark.svg',
-  'assets/profile-topology-light.svg',
-  'assets/profile-topology-dark.svg',
-  'assets/profile-footer-light.svg',
-  'assets/profile-footer-dark.svg'
+  'assets/profile-header-dark.svg'
 ];
+
+for (const theme of ['light', 'dark']) {
+  for (const stem of generatedStems) {
+    expectedAssets.push('assets/profile-' + stem + '-' + theme + '.svg');
+    expectedAssets.push('assets/profile-' + stem + '-zh-' + theme + '.svg');
+  }
+}
 
 const compactRailAssets = new Set([
   'assets/profile-ticker-light.svg',
   'assets/profile-ticker-dark.svg',
+  'assets/profile-ticker-zh-light.svg',
+  'assets/profile-ticker-zh-dark.svg',
   'assets/profile-footer-light.svg',
-  'assets/profile-footer-dark.svg'
+  'assets/profile-footer-dark.svg',
+  'assets/profile-footer-zh-light.svg',
+  'assets/profile-footer-zh-dark.svg'
 ]);
 
 for (const asset of expectedAssets) {
@@ -65,12 +74,12 @@ for (const asset of expectedAssets) {
     continue;
   }
 
-  const content = read(asset);
-  if (!content.includes('<svg') || !content.includes('</svg>')) {
+  const source = read(asset);
+  if (!source.includes('<svg') || !source.includes('</svg>')) {
     fail('invalid SVG envelope: ' + asset);
   }
 
-  const viewBox = content.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
   if (!viewBox) {
     fail('missing canonical SVG viewBox: ' + asset);
     continue;
@@ -97,9 +106,19 @@ for (const theme of ['light', 'dark']) {
     fail('research matrix provenance note missing in ' + theme + ' asset');
   }
 
+  const researchZh = read('assets/profile-research-zh-' + theme + '.svg');
+  if (!researchZh.includes('仓库 × 研究信号矩阵')) {
+    fail('Chinese research matrix title missing in ' + theme + ' asset');
+  }
+
   const metrics = read('assets/profile-metrics-' + theme + '.svg');
   if (!metrics.includes('LANGUAGE MIX / CODE BYTES')) {
     fail('code-byte language mix missing in ' + theme + ' metrics asset');
+  }
+
+  const metricsZh = read('assets/profile-metrics-zh-' + theme + '.svg');
+  if (!metricsZh.includes('语言构成 / 代码字节')) {
+    fail('Chinese language mix missing in ' + theme + ' metrics asset');
   }
 
   const contribution = read('assets/profile-contrib-' + theme + '.svg');
@@ -107,44 +126,41 @@ for (const theme of ['light', 'dark']) {
     fail('contribution rhythm title missing in ' + theme + ' asset');
   }
 
-  const capability = read('assets/profile-capabilities-' + theme + '.svg');
-  if (!capability.includes('CAPABILITY INDEX / 04')) {
-    fail('capability index title missing in ' + theme + ' asset');
+  const contributionZh = read('assets/profile-contrib-zh-' + theme + '.svg');
+  if (!contributionZh.includes('贡献节奏 / 03')) {
+    fail('Chinese contribution rhythm title missing in ' + theme + ' asset');
   }
 
-  const terrain = read('assets/profile-terrain-' + theme + '.svg');
-  if (!terrain.includes('CONTRIBUTION TERRAIN / 05')) {
-    fail('contribution terrain title missing in ' + theme + ' asset');
-  }
-
-  const stars = read('assets/profile-stars-' + theme + '.svg');
-  if (!stars.includes('STAR MOMENTUM / 06')) {
-    fail('star momentum title missing in ' + theme + ' asset');
-  }
-
-  const milestones = read('assets/profile-milestones-' + theme + '.svg');
-  if (!milestones.includes('OBJECTIVE MILESTONES / 07')) {
-    fail('milestones title missing in ' + theme + ' asset');
-  }
-
-  const topology = read('assets/profile-topology-' + theme + '.svg');
-  if (!topology.includes('RESEARCH TOPOLOGY / 08')) {
-    fail('research topology title missing in ' + theme + ' asset');
+  for (const [stem, enToken, zhToken] of [
+    ['capabilities', 'CAPABILITY INDEX / 04', '能力索引 / 04'],
+    ['terrain', 'CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'],
+    ['stars', 'STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
+    ['milestones', 'OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
+    ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08']
+  ]) {
+    if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
+      fail(stem + ' title missing in ' + theme + ' asset');
+    }
+    if (!read('assets/profile-' + stem + '-zh-' + theme + '.svg').includes(zhToken)) {
+      fail('Chinese ' + stem + ' title missing in ' + theme + ' asset');
+    }
   }
 }
 
-const localImageSources = [...readme.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
-  .map(match => match[1]);
+for (const [locale, source] of readmes) {
+  const localImageSources = [...source.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
+    .map(match => match[1]);
 
-for (const source of localImageSources) {
-  if (!source.startsWith('./assets/')) {
-    fail('README image source must be repository-local: ' + source);
-    continue;
-  }
+  for (const imageSource of localImageSources) {
+    if (!imageSource.startsWith('./assets/')) {
+      fail(locale + ' README image source must be repository-local: ' + imageSource);
+      continue;
+    }
 
-  const file = source.replace(/^\.\//, '');
-  if (!exists(file)) {
-    fail('README references a missing local asset: ' + file);
+    const file = imageSource.replace(/^\.\//, '');
+    if (!exists(file)) {
+      fail(locale + ' README references a missing local asset: ' + file);
+    }
   }
 }
 
@@ -158,32 +174,39 @@ const forbiddenExternalWidgets = [
   'shields.io'
 ];
 
-for (const token of forbiddenExternalWidgets) {
-  if (readme.toLowerCase().includes(token)) {
-    fail('third-party profile widget returned: ' + token);
+for (const [locale, source] of readmes) {
+  for (const token of forbiddenExternalWidgets) {
+    if (source.toLowerCase().includes(token)) {
+      fail(locale + ' third-party profile widget returned: ' + token);
+    }
+  }
+
+  const currentSignalMatch = source.match(
+    /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
+  );
+  if (currentSignalMatch) {
+    const links = [...currentSignalMatch[1].matchAll(/<a\b/g)].length;
+    if (links > 3) fail(locale + ' Current Signal must contain at most 3 repositories');
+  }
+
+  const selectedMatch = source.match(
+    /<!-- selected_systems starts -->([\s\S]*?)<!-- selected_systems ends -->/
+  );
+  if (selectedMatch) {
+    const cards = [...selectedMatch[1].matchAll(/<td\b/g)].length;
+    if (cards < 1 || cards > 6) {
+      fail(locale + ' Selected Systems must contain between 1 and 6 cards');
+    }
+    if (selectedMatch[1].includes('Public source repository.')) {
+      fail(locale + ' Selected Systems contains placeholder prose');
+    }
   }
 }
 
-const currentSignalMatch = readme.match(
-  /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
-);
-if (currentSignalMatch) {
-  const links = [...currentSignalMatch[1].matchAll(/<a\b/g)].length;
-  if (links > 3) fail('Current Signal must contain at most 3 repositories');
-}
-
-const selectedMatch = readme.match(
-  /<!-- selected_systems starts -->([\s\S]*?)<!-- selected_systems ends -->/
-);
-if (selectedMatch) {
-  const cards = [...selectedMatch[1].matchAll(/<td\b/g)].length;
-  if (cards < 1 || cards > 6) {
-    fail('Selected Systems must contain between 1 and 6 cards');
-  }
-  if (selectedMatch[1].includes('Public source repository.')) {
-    fail('Selected Systems contains placeholder prose');
-  }
-}
+if (!readme.includes('README.zh-CN.md')) fail('English README language switch missing');
+if (!readmeZh.includes('./README.md')) fail('Chinese README language switch missing');
+if (!readme.includes('?lang=en')) fail('English website locale handoff missing');
+if (!readmeZh.includes('?lang=zh')) fail('Chinese website locale handoff missing');
 
 if (!/^[a-f0-9]{64}$/.test(String(state.snapshotHash || ''))) {
   fail('.profile-state.json snapshotHash must be SHA-256');
@@ -202,9 +225,11 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
   fail('external webhook/Vercel artifacts must remain removed');
 }
 
-if (!readme.includes('xalzeroph.github.io')) fail('Website link missing');
-if (!readme.includes('0009-0000-1782-2981')) fail('ORCID link missing');
-if (!readme.includes('X / ZERO / ALEPH')) fail('identity story missing');
+for (const [locale, source] of readmes) {
+  if (!source.includes('xalzeroph.github.io')) fail(locale + ' Website link missing');
+  if (!source.includes('0009-0000-1782-2981')) fail(locale + ' ORCID link missing');
+  if (!source.includes('X / ZERO / ALEPH')) fail(locale + ' identity story missing');
+}
 
 if (failures.length) {
   console.error('\nProfile integrity failed:\n');
@@ -214,8 +239,9 @@ if (failures.length) {
 
 console.log(JSON.stringify({
   ok: true,
+  readmes: readmes.length,
   assets: expectedAssets.length,
-  markers: markerNames.length,
+  markersPerReadme: markerNames.length,
   repositorySnapshot: state.repositoriesChecked,
   thirdPartyWidgets: 0
 }, null, 2));
