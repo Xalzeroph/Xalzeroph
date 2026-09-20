@@ -392,3 +392,27 @@ Selected Systems and Activity Ledger follow this rule now: each gains a visual o
 Motion is generated from the same canonical live model as the numbers it represents. There are no manually maintained project positions, activity events, research labels, or metric values.
 
 CI enforces minimum animation density for major generated SVGs so later refactors cannot silently regress the kinetic design language.
+
+
+### Identity geometry
+
+The name story is now visualized instead of being left as prose only.
+
+- `XALZEROPH` is rendered as a character geometry.
+- The contiguous `ZERO` segment is enclosed by an animated zero-orbit.
+- The ordered `A-L-E-P-H` subsequence is drawn as a traversed signal path.
+- The shared `E` is treated as the semantic hinge and receives the strongest visual accent.
+- `X → 0 → ℵ₀ → ∞` is shown as a moving mathematical route rather than a static slogan.
+- The same local SVG is generated for light/dark and English/Chinese surfaces.
+
+### Publication constellation
+
+Publications remain conditional and authority-driven.
+
+- When ORCID has no public works, the Publications section remains absent.
+- When works appear, the README automatically adds an animated ORCID-centered publication constellation before the textual bibliography.
+- Node title, year/date, ordering, and count are generated from public ORCID works.
+- A transient ORCID failure still reuses the previous canonical publication snapshot, so the visual does not disappear because of a temporary upstream outage.
+- The generated publication asset exists even while dormant, which keeps the rendering pipeline deterministic and testable.
+
+The rule remains unchanged: no manually maintained publication list, project list, contribution event list, or visual node layout.
