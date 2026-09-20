@@ -243,6 +243,11 @@ if (!readme.includes('profile-observatory-light.svg')) fail('English README prof
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
 if (!readme.includes('<summary><b>Deep analytics</b>')) fail('English deep analytics disclosure missing');
 if (!readmeZh.includes('<summary><b>深度分析</b>')) fail('Chinese deep analytics disclosure missing');
+if (/^##\s+Open-source pulse\s*$/m.test(readme)) fail('redundant English open-source pulse must not remain top-level');
+if (/^##\s+开源脉搏\s*$/m.test(readmeZh)) fail('redundant Chinese open-source pulse must not remain top-level');
+if (!/^###\s+Open-source pulse\s*$/m.test(readme)) fail('English detailed open-source pulse missing');
+if (!/^###\s+开源脉搏\s*$/m.test(readmeZh)) fail('Chinese detailed open-source pulse missing');
+
 if (!readme.includes('profile-trajectory-light.svg')) fail('English README activity trajectory missing');
 if (!readmeZh.includes('profile-trajectory-zh-light.svg')) fail('Chinese README activity trajectory missing');
 for (const theme of ['light', 'dark']) {

@@ -81,14 +81,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="根据仓库语言、主题与元数据自动生成的实时能力索引。" src="./assets/profile-capabilities-zh-light.svg" width="100%">
 </picture>
 
-## 开源脉搏
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-zh-light.svg">
-  <img alt="Xalzeroph 公共源码仓库、Star、Fork、近期活动、语言构成与最新推送项目的实时摘要。" src="./assets/profile-metrics-zh-light.svg" width="100%">
-</picture>
-
 ## 档案观测台
 
 <picture>
@@ -101,6 +93,15 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <summary><b>深度分析</b> · <sub>展开查看各组成视图</sub></summary>
 
 <br>
+
+### 开源脉搏
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-zh-light.svg">
+  <img alt="包含源码仓库数量、Star、Fork、语言构成与近期推送的详细仓库脉搏。" src="./assets/profile-metrics-zh-light.svg" width="100%">
+</picture>
+
 
 ### 贡献节奏
 

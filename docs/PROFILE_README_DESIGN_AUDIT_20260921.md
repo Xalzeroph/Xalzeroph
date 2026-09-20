@@ -266,3 +266,10 @@ The profile now uses a repository-local longitudinal authority instead:
 - scheduled unchanged runs still exit through the hash fast path and do not rewrite README.
 
 Historical coverage therefore begins when this authority is introduced. The profile does not fabricate pre-observation star timestamps.
+
+
+## Redundancy pass
+
+After the Observatory became the primary analytics surface, Open-source Pulse no longer answered a unique top-level question. Its repository totals, stars, forks, and activity are summarized by Observatory; language mix is covered by Capability Index; recent pushes are covered by Current Signal and Activity Ledger.
+
+The detailed Pulse asset is retained inside Deep analytics, but its level-two heading is removed. This follows the same rule used throughout the audit: preserve evidence, remove redundant top-level navigation.
