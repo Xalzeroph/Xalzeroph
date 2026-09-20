@@ -86,6 +86,25 @@ const compactRailAssets = new Set([
   'assets/profile-footer-zh-dark.svg'
 ]);
 
+const animationCeilings = new Map([
+  ['header', 72],
+  ['research', 42],
+  ['systems', 56],
+  ['capabilities', 42],
+  ['contrib', 72],
+  ['terrain', 48],
+  ['trajectory', 36],
+  ['observatory', 48],
+  ['stars', 42],
+  ['milestones', 56],
+  ['topology', 110],
+  ['footprint', 48],
+  ['console', 42],
+  ['activity', 56],
+  ['ticker', 24],
+  ['footer', 32]
+]);
+
 const animationFloors = new Map([
   ['header', 14],
   ['research', 4],
@@ -143,6 +162,10 @@ for (const asset of expectedAssets) {
       [...source.matchAll(/<animateMotion\b/g)].length;
     if (animationCount < floor) {
       fail('kinetic motion floor not met for ' + asset + ': ' + animationCount + ' < ' + floor);
+    }
+    const ceiling = animationCeilings.get(stem);
+    if (ceiling && animationCount > ceiling) {
+      fail('kinetic motion ceiling exceeded for ' + asset + ': ' + animationCount + ' > ' + ceiling);
     }
   }
 }
