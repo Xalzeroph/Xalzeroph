@@ -838,6 +838,89 @@ const researchSignals = [...topicSignals.values()]
   )
   .slice(0, 9);
 
+const profileData = {
+  schemaVersion: 1,
+  identity: profileAuthority,
+  repositories: {
+    checked: snapshotRows.length,
+    source: sourceRepos.map(repo => ({
+      name: repo.name,
+      fullName: repo.full_name,
+      url: repo.html_url,
+      description: repo.description || '',
+      topics: Array.isArray(repo.topics) ? [...repo.topics].sort() : [],
+      language: repo.language || '',
+      stars: Number(repo.stargazers_count || 0),
+      forks: Number(repo.forks_count || 0),
+      pushedAt: repo.pushed_at || '',
+      updatedAt: repo.updated_at || '',
+      homepage: repo.homepage || '',
+      license: repo.license?.spdx_id || ''
+    })),
+    selected: selectedRepos.map(repo => repo.name),
+    recent: recent.map(repo => repo.name),
+    totals
+  },
+  contributions: {
+    current: {
+      from: contributionFrom.toISOString(),
+      to: contributionTo.toISOString(),
+      summary: contributionSummary,
+      days: contributionSnapshot.days
+    },
+    previous: {
+      from: previousContributionFrom.toISOString(),
+      to: previousContributionTo.toISOString(),
+      summary: previousContributionSummary,
+      days: previousContributionSnapshot.days
+    },
+    collaboration: {
+      repositories: externalContributions.map(item => ({
+        repository: item.nameWithOwner,
+        url: item.url,
+        language: item.language,
+        languageColor: item.languageColor,
+        stars: item.stars,
+        commits: item.commits,
+        pullRequests: item.pullRequests,
+        reviews: item.reviews,
+        total: item.total
+      })),
+      recentPullRequests: recentCollaborationPullRequests
+    }
+  },
+  languages: languages.map(([name, bytes, percent]) => ({
+    name,
+    bytes,
+    percent: Number(percent.toFixed(6))
+  })),
+  researchSignals: researchSignals.map(signal => ({
+    slug: signal.slug,
+    score: Number(signal.score.toFixed(6)),
+    repositoryCount: signal.repoCount,
+    stars: signal.stars,
+    latest: signal.latest,
+    repositories: [...signal.repos].sort(),
+    repositoryScores: [...signal.repoScores.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([repository, score]) => ({
+        repository,
+        score: Number(score.toFixed(6))
+      }))
+  })),
+  releases: recentReleases,
+  stars: {
+    events: starEvents.length,
+    timeline: aggregateStarTimeline
+  },
+  provenance: {
+    githubUser: `https://api.github.com/users/${encodeURIComponent(username)}`,
+    githubRepositories: `https://api.github.com/users/${encodeURIComponent(username)}/repos`,
+    githubGraphql: 'https://api.github.com/graphql',
+    generatedBy: 'scripts/update-profile.mjs'
+  }
+};
+
 const researchAtlasSvg = (themeName) => {
   const t = themes[themeName];
   const matrixRepos = rankedRepos.slice(0, Math.min(6, rankedRepos.length));
