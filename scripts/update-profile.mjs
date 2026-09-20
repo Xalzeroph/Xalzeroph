@@ -287,14 +287,35 @@ const totals = {
   active30
 };
 
-const languageCounts = new Map();
-for (const repo of sourceRepos) {
-  const language = repo.language || 'Other';
-  languageCounts.set(language, (languageCounts.get(language) || 0) + 1);
+const languageMaps = await Promise.all(
+  sourceRepos.map(repo =>
+    fetchJson(
+      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/languages`
+    ).catch(() => ({}))
+  )
+);
+
+const languageBytes = new Map();
+for (const languageMap of languageMaps) {
+  for (const [language, bytes] of Object.entries(languageMap || {})) {
+    languageBytes.set(
+      language,
+      (languageBytes.get(language) || 0) + Number(bytes || 0)
+    );
+  }
 }
-const languages = [...languageCounts.entries()]
+
+const totalLanguageBytes = [...languageBytes.values()]
+  .reduce((sum, value) => sum + value, 0);
+
+const languages = [...languageBytes.entries()]
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  .slice(0, 5);
+  .slice(0, 6)
+  .map(([language, bytes]) => [
+    language,
+    bytes,
+    totalLanguageBytes > 0 ? (bytes / totalLanguageBytes) * 100 : 0
+  ]);
 
 const themes = {
   light: {
@@ -383,7 +404,7 @@ const contributionRhythmSvg = (themeName) => {
 };
 
 const languageTerms = new Set(
-  [...languageCounts.keys()].map(value => String(value).toLowerCase())
+  [...languageBytes.keys()].map(value => String(value).toLowerCase())
 );
 
 const stopWords = new Set([
@@ -551,15 +572,15 @@ const metricsSvg = (themeName) => {
       </g>`;
   }).join('');
 
-  const max = Math.max(1, ...languages.map(([, count]) => count));
-  const languageRows = languages.map(([language, count], i) => {
+  const maxPercent = Math.max(1, ...languages.map(([, , percent]) => percent));
+  const languageRows = languages.map(([language, , percent], i) => {
     const y = 214 + i * 25;
-    const width = 350 * (count / max);
+    const width = 350 * (percent / maxPercent);
     return `
       <text x="64" y="${y}" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10">${xml(language)}</text>
       <rect x="186" y="${y - 9}" width="350" height="7" rx="3.5" fill="${t.ghost}"/>
       <rect x="186" y="${y - 9}" width="${width.toFixed(1)}" height="7" rx="3.5" fill="${t.ink}"/>
-      <text x="550" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9">${count} repo${count === 1 ? '' : 's'}</text>`;
+      <text x="550" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">${percent.toFixed(percent >= 10 ? 0 : 1)}%</text>`;
   }).join('');
 
   const recentRows = recent.slice(0, 5).map((repo, i) => {
@@ -576,7 +597,7 @@ const metricsSvg = (themeName) => {
     <line x1="64" y1="70" x2="1136" y2="70" stroke="${t.line}"/>
     ${metricBlocks}
     <line x1="64" y1="174" x2="1136" y2="174" stroke="${t.line}"/>
-    <text x="64" y="196" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">PRIMARY LANGUAGE MIX / REPOSITORY COUNT</text>
+    <text x="64" y="196" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">LANGUAGE MIX / CODE BYTES</text>
     <text x="672" y="196" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">RECENTLY PUSHED</text>
     ${languageRows}
     ${recentRows}
