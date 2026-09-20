@@ -612,6 +612,11 @@ const currentSignalMarkdown = () => {
       return Number.isFinite(pushed) &&
         Date.now() - pushed <= 60 * 24 * 60 * 60 * 1000;
     })
+    .sort((a, b) =>
+      repoSelectionScore(b) - repoSelectionScore(a) ||
+      repositoryPresentationScore(b) - repositoryPresentationScore(a) ||
+      new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
+    )
     .slice(0, 3);
 
   const items = (active.length ? active : selectedRepos.slice(0, 3))
