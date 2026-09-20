@@ -1057,40 +1057,66 @@ const zhSvgReplacements = [
   ['INTELLIGENCE', '智能'],
   ['ENGINEERING', '工程'],
   ['LIVE PROFILE', '实时概览'],
-  ['SOURCE REPOS', '源码仓库'],
-  ['ACTIVE DAYS', '活跃天数'],
   ['RESEARCH RELATIONS / 01', '研究关系 / 01'],
   ['Repository × research signal matrix', '仓库 × 研究信号矩阵'],
-  ['NO MANUAL DOMAIN LIST', '无人工领域清单'],
-  ['OPEN-SOURCE PULSE / 02', '开源脉搏 / 02'],
-  ['LANGUAGE MIX / CODE BYTES', '语言构成 / 代码字节'],
-  ['CONTRIBUTION RHYTHM / 03', '贡献节奏 / 03'],
+  ['Derived from public repository topics, names, descriptions, activity, and open-source signals.', '由公开仓库主题、名称、描述、活跃度与开源信号自动推导。'],
+  ['LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST', '圆点越大 / 越深 = 仓库与研究信号关联越强 · 无人工领域清单'],
   ['CAPABILITY INDEX / 04', '能力索引 / 04'],
   ['Code languages × research signals', '代码语言 × 研究信号'],
   ['CODE / BYTES', '代码 / 字节'],
   ['RESEARCH / SIGNALS', '研究 / 信号'],
+  ['OPEN-SOURCE PULSE / 02', '开源脉搏 / 02'],
+  ['PUBLIC SOURCE REPOS', '公开源码仓库'],
+  ['TOTAL STARS', '总 STAR'],
+  ['TOTAL FORKS', '总 FORK'],
+  ['ACTIVE / 30D', '近 30 天活跃'],
+  ['LANGUAGE MIX / CODE BYTES', '语言构成 / 代码字节'],
+  ['RECENTLY PUSHED', '近期推送'],
+  ['CONTRIBUTION RHYTHM / 03', '贡献节奏 / 03'],
+  ['Public GitHub activity over the last year', '过去一年的公开 GitHub 活跃度'],
+  ['CONTRIBUTIONS', '贡献数'],
+  ['ACTIVE DAYS', '活跃天数'],
+  ['LONGEST STREAK', '最长连续活跃'],
+  ['GENERATED FROM GITHUB CONTRIBUTION CALENDAR', '由 GitHub 贡献日历自动生成'],
   ['CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'],
   ['Weekly contribution terrain', '每周贡献地形'],
   ['53-week activity ridge · logarithmic vertical scale', '53 周活动脊线 · 对数纵轴'],
   ['STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
-  ['Aggregate public-source star history', '公共源码仓库 Star 聚合历史'],
+  ['Aggregate public-source star history', '公共源码仓库 STAR 聚合历史'],
+  ['NO HISTORY YET', '暂无 STAR 历史'],
   ['OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
   ['Measured progress, not decorative trophies', '可度量进展，而非装饰性奖杯'],
+  ['CONTRIBUTIONS / 365D', '贡献数 / 365 天'],
+  ['ACTIVE DAYS / 365D', '活跃天数 / 365 天'],
+  ['SOURCE REPOS', '源码仓库'],
+  ['RELEASES', '发布'],
+  ['FORKS', 'FORK'],
+  ['STARS', 'STAR'],
   ['RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
   ['Repositories connected by live research signals', '由实时研究信号连接的仓库'],
-  ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。'],
-  ['REPOSITORIES', '仓库'],
-  ['RELEASES', '发布'],
-  ['FORKS', '分支'],
-  ['STARS', 'STAR'],
-  ['next ', '下一个 ']
+  ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 
+const monthLabelsZh = {
+  Jan: '1月', Feb: '2月', Mar: '3月', Apr: '4月', May: '5月', Jun: '6月',
+  Jul: '7月', Aug: '8月', Sep: '9月', Oct: '10月', Nov: '11月', Dec: '12月'
+};
+
 const localizeSvgZh = (source) => {
-  const localized = zhSvgReplacements.reduce(
+  let localized = zhSvgReplacements.reduce(
     (output, [from, to]) => output.replaceAll(from, to),
     source
   );
+
+  localized = localized
+    .replace(/(\d+) repos?\b/g, '$1 个仓库')
+    .replace(/(\d+) stargazer events? across (\d+) source repositories/g, '$1 次 STAR 事件 · $2 个源码仓库')
+    .replace(/next (\d+)/g, '下一目标 $1')
+    .replace(/>(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)</g, (_, month) => '>' + monthLabelsZh[month] + '<')
+    .replace(/>M</g, '>一<')
+    .replace(/>W</g, '>三<')
+    .replace(/>F</g, '>五<');
+
   return localized.includes('lang="zh-CN"')
     ? localized
     : localized.replace('<svg ', '<svg lang="zh-CN" ');
