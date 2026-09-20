@@ -2,8 +2,10 @@ name: Update profile
 
 on:
   workflow_dispatch:
+  repository_dispatch:
+    types: [source-updated]
   schedule:
-    - cron: "17 1 * * *"
+    - cron: "17 * * * *"
   push:
     branches: [main]
     paths:
@@ -12,6 +14,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-readme-update
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -24,7 +30,7 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Update recent work
+      - name: Refresh generated profile data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: Xalzeroph
