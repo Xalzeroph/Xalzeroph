@@ -125,7 +125,23 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="根据公开 GitHub 元数据生成的动态仓库与研究主题拓扑。" src="./assets/profile-topology-zh-light.svg" width="100%">
 </picture>
 
-## 动态
+## 外部开源足迹
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-zh-light.svg">
+  <img alt="最近 365 天对公开外部仓库的提交、PR 与评审贡献足迹。" src="./assets/profile-footprint-zh-light.svg" width="100%">
+</picture>
+
+## 实时终端
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
+  <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
+</picture>
+
+## 活动账本
 
 <!-- activity_stream starts -->
 <table><tr><td width="50%" valign="top"><b>近期推送</b><br><br><b><a href="https://github.com/Xalzeroph/Noetrium">Noetrium</a></b><br><sub>2026-09-20 · Python · 2 ★</sub><br>Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery,…<br><br><b><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell</a></b><br><sub>2026-09-20 · Rust · 3 ★</sub><br>AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtes…<br><br><b><a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration</a></b><br><sub>2026-09-17 · Python · 1 ★</sub><br><br><b><a href="https://github.com/Xalzeroph/Charterion">Charterion</a></b><br><sub>2026-09-08 · TypeScript · 3 ★</sub><br>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser cont…<br><br></td><td width="50%" valign="top"><b>近期发布</b><br><br><b><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0">Charterion · Charterion v0.5.0</a></b><br><sub>2026-08-31</sub><br><br><b><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1">Charterion · Charterion v0.4.1</a></b><br><sub>2026-08-31</sub><br><br><b><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0">math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</a></b><br><sub>2026-05-11</sub><br><br></td></tr></table>
