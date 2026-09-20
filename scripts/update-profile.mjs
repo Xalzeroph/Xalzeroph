@@ -2364,6 +2364,13 @@ const footerSvg = (themeName) => {
 
 const zhSvgReplacements = [
   ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
+  ['Questions become models. Models become code.', '问题成为模型。模型成为代码。'],
+  ['Reality tests both.', '现实检验二者。'],
+  ['LIVE CONTEXT', '实时语境'],
+  ['QUESTION → MODEL → CODE → REALITY', '问题 → 模型 → 代码 → 现实'],
+  ['UNKNOWN · ZERO · INFINITY', '未知 · 零 · 无限'],
+  ['unknown / x', '未知 / x'],
+  ['aleph', '阿列夫'],
   ['PROFILE / 00 · LIVE', '档案 / 00 · 实时'],
   ['PROFILE / 00', '档案 / 00'],
   ['UNKNOWN → MODEL → SYSTEM → EVIDENCE', '未知 → 模型 → 系统 → 证据'],
