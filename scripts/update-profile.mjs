@@ -8,8 +8,9 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 
-const username = process.env.PROFILE_USERNAME || 'Xalzeroph';
+const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
+if (!username) throw new Error('PROFILE_USERNAME or GITHUB_REPOSITORY_OWNER is required.');
 const token = process.env.GITHUB_TOKEN || '';
 const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
 
@@ -33,7 +34,7 @@ const fetchJson = async (url, init = {}) => {
 const fetchPublicJson = async (url, extraHeaders = {}) => {
   const response = await fetch(url, {
     headers: {
-      'User-Agent': 'xalzeroph-profile-readme',
+      'User-Agent': `${username}-profile-readme`,
       Accept: 'application/json',
       ...extraHeaders
     }
@@ -84,14 +85,20 @@ const fetchRepositoryIndex = async () => {
   return all;
 };
 
+let previousProfileData = {};
+try {
+  previousProfileData = JSON.parse(await fs.readFile(DATA, 'utf8'));
+} catch {
+  previousProfileData = {};
+}
+
 const [githubProfile, githubSocialAccounts, orcidWorksPayload] = await Promise.all([
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
-  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`)
-    .catch(() => []),
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`),
   fetchPublicJson(
     `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
     { Accept: 'application/json' }
-  ).catch(() => ({ group: [] }))
+  ).catch(() => null)
 ]);
 
 const profileAuthority = {
@@ -121,7 +128,7 @@ const profileAuthority = {
   }
 };
 
-const orcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
+const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
   .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
   .filter(Boolean)
   .map(work => {
@@ -158,6 +165,12 @@ const orcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.
     String(b.date || '').localeCompare(String(a.date || '')) ||
     a.title.localeCompare(b.title)
   );
+
+const orcidWorks = orcidWorksPayload === null
+  ? (Array.isArray(previousProfileData.publications)
+      ? previousProfileData.publications
+      : [])
+  : liveOrcidWorks;
 
 const today = new Date();
 const contributionTo = new Date(Date.UTC(
