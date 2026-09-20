@@ -334,12 +334,37 @@ const snapshotHash = crypto
   .update(snapshotJson)
   .digest('hex');
 
-let previousHash = '';
+let previousState = {};
 try {
-  const state = JSON.parse(await fs.readFile(STATE, 'utf8'));
-  previousHash = String(state.snapshotHash || '');
+  previousState = JSON.parse(await fs.readFile(STATE, 'utf8'));
 } catch {
-  previousHash = '';
+  previousState = {};
+}
+
+const previousHash = String(previousState.snapshotHash || '');
+const sourceStarTotal = snapshotRows
+  .filter(repo => !repo.fork && !repo.archived)
+  .reduce((sum, repo) => sum + Number(repo.stars || 0), 0);
+const starSnapshotDate = contributionTo.toISOString().slice(0, 10);
+const starHistory = Array.isArray(previousState.starHistory)
+  ? previousState.starHistory
+      .map(item => ({
+        date: String(item?.date || ''),
+        total: Number(item?.total || 0)
+      }))
+      .filter(item => /^\d{4}-\d{2}-\d{2}$/.test(item.date) && Number.isFinite(item.total) && item.total >= 0)
+      .slice(-729)
+  : [];
+
+const latestStarSnapshot = starHistory.at(-1);
+if (!latestStarSnapshot) {
+  starHistory.push({ date: starSnapshotDate, total: sourceStarTotal });
+} else if (latestStarSnapshot.total !== sourceStarTotal) {
+  if (latestStarSnapshot.date === starSnapshotDate) {
+    latestStarSnapshot.total = sourceStarTotal;
+  } else {
+    starHistory.push({ date: starSnapshotDate, total: sourceStarTotal });
+  }
 }
 
 if (!forceRefresh && previousHash && previousHash === snapshotHash) {
@@ -396,51 +421,10 @@ const recentReleases = releaseLists
   .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0))
   .slice(0, 6);
 
-const fetchStargazerHistory = async (repo) => {
-  const events = [];
-  for (let page = 1; ; page += 1) {
-    const batch = await fetchJson(
-      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/stargazers?per_page=100&page=${page}`,
-      {
-        headers: {
-          Accept: 'application/vnd.github.star+json'
-        }
-      }
-    ).catch(() => []);
-
-    events.push(...batch.map(item => ({
-      repo: repo.name,
-      starred_at: item.starred_at || '',
-      user: item.user?.login || ''
-    })));
-
-    if (batch.length < 100) break;
-  }
-  return events;
-};
-
-const starEvents = (await Promise.all(
-  sourceRepos.map(fetchStargazerHistory)
-))
-  .flat()
-  .filter(event => event.starred_at)
-  .sort((a, b) => new Date(a.starred_at) - new Date(b.starred_at));
-
-const aggregateStarTimeline = (() => {
-  const counts = new Map();
-  for (const event of starEvents) {
-    const day = String(event.starred_at).slice(0, 10);
-    counts.set(day, (counts.get(day) || 0) + 1);
-  }
-
-  let cumulative = 0;
-  return [...counts.entries()]
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([date, count]) => {
-      cumulative += count;
-      return { date, count, cumulative };
-    });
-})();
+const aggregateStarTimeline = starHistory.map(item => ({
+  date: item.date,
+  cumulative: item.total
+}));
 
 const repoSelectionScore = (repo) => {
   const stars = Number(repo.stargazers_count || 0);
@@ -1271,7 +1255,7 @@ const starMomentumSvg = (themeName) => {
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">STAR MOMENTUM / 06</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Aggregate public-source star history</text>' +
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">' +
-      starEvents.length + ' stargazer event' + (starEvents.length===1?'':'s') + ' across ' + sourceRepos.length + ' source repositories</text>' +
+      'TRACKED SNAPSHOTS: ' + events.length + ' · CURRENT STARS: ' + (events.at(-1)?.cumulative ?? totals.stars) + '</text>' +
     '<line x1="64" y1="116" x2="1136" y2="116" stroke="' + t.line + '"/>' +
     '<path d="' + path + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
       '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
@@ -1626,6 +1610,8 @@ const zhSvgReplacements = [
   ['CURRENT · ', '当前 · '],
   ['PREVIOUS · ', '前一周期 · '],
   ['STAR MOMENTUM', 'STAR 趋势'],
+  ['TRACKED SNAPSHOTS', '跟踪快照'],
+  ['CURRENT STARS', '当前 STAR'],
   ['CURRENT', '当前'],
   ['PREVIOUS', '前一周期'],
   ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
@@ -1917,9 +1903,10 @@ await fs.writeFile(README_ZH, readmeZh);
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 6,
+    version: 7,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
+    starHistory,
     generatedAt: new Date().toISOString()
   }, null, 2) + '\n'
 );
@@ -1930,6 +1917,7 @@ console.log(JSON.stringify({
   sourceRepos: totals.repos,
   selectedRepos: selectedRepos.map(repo => repo.name),
   stars: totals.stars,
+  starHistory,
   forks: totals.forks,
   active30: totals.active30,
   contributions365: Number(contributionCalendar.totalContributions || 0),
