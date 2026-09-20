@@ -93,6 +93,39 @@ const contributionData = await graphql(`
             }
           }
         }
+        commitContributionsByRepository(maxRepositories: 100) {
+          repository {
+            nameWithOwner
+            url
+            isPrivate
+            stargazerCount
+            owner { login }
+            primaryLanguage { name color }
+          }
+          contributions { totalCount }
+        }
+        pullRequestContributionsByRepository(maxRepositories: 100) {
+          repository {
+            nameWithOwner
+            url
+            isPrivate
+            stargazerCount
+            owner { login }
+            primaryLanguage { name color }
+          }
+          contributions { totalCount }
+        }
+        pullRequestReviewContributionsByRepository(maxRepositories: 100) {
+          repository {
+            nameWithOwner
+            url
+            isPrivate
+            stargazerCount
+            owner { login }
+            primaryLanguage { name color }
+          }
+          contributions { totalCount }
+        }
       }
     }
   }
@@ -122,6 +155,57 @@ const contributionSnapshot = {
   days: contributionDays.map(day => [day.date, day.count])
 };
 
+const contributionCollection = contributionData.user?.contributionsCollection || {};
+const externalContributionMap = new Map();
+
+const addExternalContribution = (items, field) => {
+  for (const item of items || []) {
+    const repository = item?.repository;
+    if (!repository || repository.isPrivate) continue;
+    if (String(repository.owner?.login || '').toLowerCase() === username.toLowerCase()) continue;
+
+    const key = repository.nameWithOwner;
+    if (!key) continue;
+
+    const current = externalContributionMap.get(key) || {
+      nameWithOwner: key,
+      url: repository.url || '',
+      language: repository.primaryLanguage?.name || '',
+      languageColor: repository.primaryLanguage?.color || '',
+      stars: Number(repository.stargazerCount || 0),
+      commits: 0,
+      pullRequests: 0,
+      reviews: 0
+    };
+
+    current[field] += Number(item.contributions?.totalCount || 0);
+    externalContributionMap.set(key, current);
+  }
+};
+
+addExternalContribution(contributionCollection.commitContributionsByRepository, 'commits');
+addExternalContribution(contributionCollection.pullRequestContributionsByRepository, 'pullRequests');
+addExternalContribution(contributionCollection.pullRequestReviewContributionsByRepository, 'reviews');
+
+const externalContributions = [...externalContributionMap.values()]
+  .map(item => ({ ...item, total: item.commits + item.pullRequests + item.reviews }))
+  .filter(item => item.total > 0)
+  .sort((a, b) =>
+    b.total - a.total ||
+    b.pullRequests - a.pullRequests ||
+    b.reviews - a.reviews ||
+    b.stars - a.stars ||
+    a.nameWithOwner.localeCompare(b.nameWithOwner)
+  );
+
+const externalContributionSnapshot = externalContributions.map(item => [
+  item.nameWithOwner,
+  item.commits,
+  item.pullRequests,
+  item.reviews,
+  item.stars
+]);
+
 const repos = await fetchRepositoryIndex();
 const exclude = new Set([username, `${username}.github.io`]);
 
@@ -145,7 +229,8 @@ const snapshotRows = repos
 
 const snapshotJson = JSON.stringify({
   repositories: snapshotRows,
-  contributions: contributionSnapshot
+  contributions: contributionSnapshot,
+  externalContributions: externalContributionSnapshot
 });
 const snapshotHash = crypto
   .createHash('sha256')
