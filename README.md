@@ -17,7 +17,7 @@
 </p>
 
 <!-- current_signal starts -->
-<p align="center"><sub>CURRENT SIGNAL</sub><br><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></p>
+<p align="center"><sub>CURRENT SIGNAL</sub><br><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
 <!-- current_signal ends -->
 
 ---
