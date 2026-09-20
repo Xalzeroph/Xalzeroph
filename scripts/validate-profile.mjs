@@ -15,7 +15,7 @@ const readmes = [
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 
-const markerNames = ['current_signal', 'selected_systems', 'activity_stream'];
+const markerNames = ['current_signal', 'profile_index', 'selected_systems', 'activity_stream'];
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
     const start = '<!-- ' + name + ' starts -->';
@@ -215,6 +215,17 @@ for (const theme of ['light', 'dark']) {
     if (!read('assets/profile-' + stem + '-zh-' + theme + '.svg').includes(zhToken)) {
       fail('Chinese ' + stem + ' title missing in ' + theme + ' asset');
     }
+  }
+}
+
+for (const [locale, source] of readmes) {
+  const indexMatch = source.match(
+    /<!-- profile_index starts -->([\s\S]*?)<!-- profile_index ends -->/
+  );
+  const headingCount = [...source.matchAll(/^##\s+.+$/gm)].length;
+  const indexLinks = indexMatch ? [...indexMatch[1].matchAll(/<a\s+href="#/g)].length : 0;
+  if (indexLinks !== headingCount) {
+    fail(locale + ' profile index link count does not match level-two headings');
   }
 }
 
