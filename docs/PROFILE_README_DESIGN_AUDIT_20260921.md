@@ -250,3 +250,50 @@ Visible summary:
 The original detailed analytics are not removed. They move into a `Deep analytics` disclosure below the observatory, preserving the detailed heatmap, terrain, trajectory, star history, and milestone views.
 
 This reduces top-level heading count and vertical scroll while retaining all underlying evidence. The generated Profile Index automatically follows the simplified level-two heading structure.
+
+
+## Zero-maintenance data contract
+
+The profile is now governed by one rule: mutable profile content must come from an authority, not from hand-maintained README copy.
+
+Authorities:
+
+- GitHub user profile: login, display name, bio, website, location, hireable state, followers/following, avatar;
+- GitHub social accounts: public social links;
+- GitHub repository APIs: repositories, descriptions, topics, languages, stars, forks, releases, recency;
+- GitHub GraphQL ContributionsCollection: contribution calendar, collaboration repositories, PR/review evidence;
+- ORCID public works: publication stream when works exist.
+
+Canonical model:
+
+- `profile-data.json` is generated from those authorities;
+- it carries the same snapshot hash used by the updater;
+- README and local SVGs are rendered from the same normalized runtime model;
+- github.io can consume this JSON later instead of reimplementing collection logic.
+
+Conditional modules:
+
+- Publications are hidden when ORCID has no public works;
+- when ORCID gains works, the section appears automatically;
+- Profile Index is regenerated after conditional sections, so navigation stays correct without manual edits.
+
+Immutable seeds:
+
+- brand semantics such as X / ZERO / ALEPH;
+- ORCID identifier, because GitHub does not expose ORCID as a native public social-provider field.
+
+These are identity constants, not recurring content-maintenance surfaces.
+
+Updater behavior:
+
+- repository owner comes from `github.repository_owner`, never a hard-coded username in the workflow;
+- scheduled and manual runs are hash-aware and do not create empty refresh commits;
+- code pushes can force regeneration because render logic may have changed while live data has not;
+- the unchanged fast path additionally verifies state-schema version and required generated files;
+- missing canonical data or core assets trigger self-healing regeneration even when live GitHub state is unchanged;
+- GitHub authority failure aborts the run rather than publishing partial state;
+- transient ORCID failure reuses the last canonical publication snapshot instead of deleting publications.
+
+Maintenance target:
+
+Changing repositories, topics, descriptions, languages, releases, stars, contribution activity, GitHub Bio, website, location, social links, or ORCID works must require zero README edits.
