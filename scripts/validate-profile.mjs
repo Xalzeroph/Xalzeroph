@@ -245,6 +245,13 @@ const forbiddenChineseUiFragments = [
   'ORCID works in research orbit',
   'Nodes, dates, and titles are generated from public ORCID works.',
   'ORCID constellation dormant · no public works yet',
+  'Questions become models. Models become code.',
+  'Reality tests both.',
+  'LIVE CONTEXT',
+  'QUESTION → MODEL → CODE → REALITY',
+  'UNKNOWN · ZERO · INFINITY',
+  'unknown / x',
+  '>aleph<',
   'READING ORBIT / 17',
   'Generated from the current README section structure',
   'SECTION COUNT'
