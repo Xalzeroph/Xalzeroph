@@ -29,7 +29,7 @@
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
-<p align="center"><sub>档案索引</sub><br><a href="#研究图谱">研究图谱</a> &nbsp;·&nbsp; <a href="#精选系统">精选系统</a> &nbsp;·&nbsp; <a href="#能力索引">能力索引</a> &nbsp;·&nbsp; <a href="#开源脉搏">开源脉搏</a><br><a href="#贡献节奏">贡献节奏</a> &nbsp;·&nbsp; <a href="#贡献地形">贡献地形</a> &nbsp;·&nbsp; <a href="#活动轨迹">活动轨迹</a> &nbsp;·&nbsp; <a href="#star-趋势">Star 趋势</a><br><a href="#里程碑">里程碑</a> &nbsp;·&nbsp; <a href="#研究拓扑">研究拓扑</a> &nbsp;·&nbsp; <a href="#开源协作足迹">开源协作足迹</a> &nbsp;·&nbsp; <a href="#实时终端">实时终端</a><br><a href="#活动账本">活动账本</a></p>
+<p align="center"><sub>档案索引</sub><br><a href="#研究图谱">研究图谱</a> &nbsp;·&nbsp; <a href="#精选系统">精选系统</a> &nbsp;·&nbsp; <a href="#能力索引">能力索引</a> &nbsp;·&nbsp; <a href="#开源脉搏">开源脉搏</a><br><a href="#档案观测台">档案观测台</a> &nbsp;·&nbsp; <a href="#研究拓扑">研究拓扑</a> &nbsp;·&nbsp; <a href="#开源协作足迹">开源协作足迹</a> &nbsp;·&nbsp; <a href="#实时终端">实时终端</a><br><a href="#活动账本">活动账本</a></p>
 <!-- profile_index ends -->
 
 ---
