@@ -42,10 +42,10 @@ jobs:
           PROFILE_USERNAME: Xalzeroph
           FORCE_PROFILE_REFRESH: "false"
         run: |
-          before="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg | sha256sum)"
+          before="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg | sha256sum)"
           output="$(node scripts/update-profile.mjs)"
           echo "$output"
-          after="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg | sha256sum)"
+          after="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg | sha256sum)"
 
           if [ "$before" != "$after" ]; then
             echo "Fast path mutated generated files despite unchanged repository snapshot."
