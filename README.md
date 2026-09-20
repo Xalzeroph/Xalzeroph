@@ -23,39 +23,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-light.svg">
-  <img alt="Research map: Agent Systems, Quantitative Systems, Embodied Intelligence, Multimodal Intelligence, Memory & Self-Evolution, and Scientific Infrastructure across Systems, Modeling, Intelligence, and Engineering." src="./assets/profile-research-light.svg" width="100%">
+  <img alt="Live research signal map derived automatically from public GitHub repositories, topics, and descriptions." src="./assets/profile-research-light.svg" width="100%">
 </picture>
 
 ## Selected systems
 
-<table>
-<tr>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></h3>
-<sub>RESEARCH OS · OPEN SOURCE</sub>
-<br><br>
-Programmable agent research with durable identity, replay, recovery, and evidence.
-<br><br>
-<sub>AI agents · Research systems · Reproducibility</sub>
-</td>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell ↗</a></h3>
-<sub>QUANTITATIVE SYSTEMS · ENGINEERING</sub>
-<br><br>
-Rust-first quantitative infrastructure for deterministic replay, execution, market microstructure, and adaptive risk.
-<br><br>
-<sub>Rust · Replay · Execution &amp; risk</sub>
-</td>
-<td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/Charterion">Charterion ↗</a></h3>
-<sub>AGENT CONTROL PLANE · OPEN SOURCE</sub>
-<br><br>
-Local-first, role-based multi-agent engineering with isolated work and review.
-<br><br>
-<sub>Multi-agent · Engineering control · Local-first</sub>
-</td>
-</tr>
-</table>
+<!-- selected_systems starts -->
+_Updating from GitHub pinned repositories…_
+<!-- selected_systems ends -->
 
 <p align="right">
   <sub><a href="https://xalzeroph.github.io/archive.html">Explore the growing archive →</a></sub>
