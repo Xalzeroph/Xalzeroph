@@ -345,33 +345,84 @@ const metricsSvg = (themeName) => {
   </svg>`;
 };
 
+const selectedSystemsMarkdown = () => {
+  if (!selectedRepos.length) return '_No public source repositories available._';
+
+  const rows = [];
+  for (let i = 0; i < selectedRepos.length; i += 3) {
+    const batch = selectedRepos.slice(i, i + 3);
+    while (batch.length < 3) batch.push(null);
+
+    const cells = batch.map(repo => {
+      if (!repo) return '<td width="33%"></td>';
+
+      const topics = (repo.topics || [])
+        .slice(0, 3)
+        .map(titleCaseTopic);
+
+      const meta = [
+        repo.language,
+        String(repo.stargazers_count || 0) + ' ★',
+        String(repo.forks_count || 0) + ' forks'
+      ].filter(Boolean).join(' · ');
+
+      const description = xml(
+        String(repo.description || 'Public source repository.')
+          .replace(/\s+/g, ' ')
+          .trim()
+      );
+
+      return '<td width="33%" valign="top">\n' +
+        '<h3><a href="' + xml(repo.html_url) + '">' + xml(repo.name) + ' ↗</a></h3>\n' +
+        '<sub>' + xml(meta) + '</sub>\n<br><br>\n' +
+        description +
+        (topics.length ? '\n<br><br>\n<sub>' + topics.map(xml).join(' · ') + '</sub>' : '') +
+        '\n</td>';
+    }).join('');
+
+    rows.push('<table><tr>' + cells + '</tr></table>');
+  }
+
+  return rows.join('\n');
+};
+
+const replaceMarker = (source, name, content) => {
+  const start = '<!-- ' + name + ' starts -->';
+  const end = '<!-- ' + name + ' ends -->';
+  const startIndex = source.indexOf(start);
+  const endIndex = source.indexOf(end);
+
+  if (startIndex < 0 || endIndex < 0 || endIndex < startIndex) {
+    throw new Error('Missing README marker pair: ' + name);
+  }
+
+  return source.slice(0, startIndex + start.length) +
+    '\n' + content.trim() + '\n' +
+    source.slice(endIndex);
+};
+
 await fs.mkdir(ASSETS, { recursive: true });
 for (const themeName of Object.keys(themes)) {
   await fs.writeFile(new URL(`profile-research-${themeName}.svg`, ASSETS), researchAtlasSvg(themeName));
   await fs.writeFile(new URL(`profile-metrics-${themeName}.svg`, ASSETS), metricsSvg(themeName));
 }
 
-const start = '<!-- recent_work starts -->';
-const end = '<!-- recent_work ends -->';
-const readme = await fs.readFile(README, 'utf8');
-const startIndex = readme.indexOf(start);
-const endIndex = readme.indexOf(end);
+let readme = await fs.readFile(README, 'utf8');
+readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown());
+readme = replaceMarker(readme, 'recent_work', recentLines.join('\n'));
+await fs.writeFile(README, readme);
 
-if (startIndex < 0 || endIndex < 0 || endIndex < startIndex) {
-  throw new Error('Recent-work markers are missing from README.md');
-}
-
-const next =
-  readme.slice(0, startIndex + start.length) +
-  '\n' +
-  recentLines.join('\n') +
-  '\n' +
-  readme.slice(endIndex);
-
-if (next !== readme) {
-  await fs.writeFile(README, next);
-}
-
-console.log(
-  `Profile refreshed: ${totals.repos} source repos, ${totals.stars} stars, ${totals.forks} forks, ${totals.active30} active in 30d.`
-);
+console.log(JSON.stringify({
+  sourceRepos: totals.repos,
+  pinnedRepos: pinned.length,
+  selectedRepos: selectedRepos.map(repo => repo.name),
+  stars: totals.stars,
+  forks: totals.forks,
+  active30: totals.active30,
+  languages,
+  researchSignals: researchSignals.map(signal => ({
+    topic: signal.slug,
+    repos: signal.repoCount,
+    score: Number(signal.score.toFixed(2))
+  }))
+}, null, 2));
