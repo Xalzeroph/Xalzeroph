@@ -1193,17 +1193,12 @@ const profileHeaderSvg = (themeName) => {
   const t = themes[themeName];
   const displayLogin = profileAuthority.login || username;
   const displayName = profileAuthority.name || displayLogin;
-  const subtitleRaw =
+  const liveContext = compactText(
     profileAuthority.bio ||
-    researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
-    'Open-source systems';
-  const subtitleLines = wrapDisplayLines(subtitleRaw, 48, 2);
-  const subtitleFontSize = subtitleLines.length > 1 ? 18 : 23;
-  const subtitleSvg = subtitleLines.map((line, i) =>
-    '<text x="64" y="' + (248 + i * 24) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + subtitleFontSize + '" letter-spacing="-.35">' +
-      xml(line) +
-    '</text>'
-  ).join('');
+      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
+      'Open-source systems',
+    76
+  );
   const axes = researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug));
   while (axes.length < 4) axes.push(['Systems', 'Modeling', 'Intelligence', 'Engineering'][axes.length]);
 
@@ -1258,9 +1253,11 @@ const profileHeaderSvg = (themeName) => {
     '<line x1="64" y1="211" x2="688" y2="211" stroke="url(#headerAccent)" stroke-width="2" opacity=".62">' +
       '<animate attributeName="x2" values="180;688;180" dur="7.6s" repeatCount="indefinite"/>' +
     '</line>' +
-    subtitleSvg +
-    '<text x="64" y="' + (subtitleLines.length > 1 ? 307 : 286) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.2">UNKNOWN → MODEL → SYSTEM → EVIDENCE</text>' +
-    '<text x="64" y="' + (subtitleLines.length > 1 ? 332 : 318) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">LIVE RESEARCH SIGNALS</text>' +
+    '<text x="64" y="244" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="-.3">Questions become models. Models become code.</text>' +
+    '<text x="64" y="270" fill="' + semanticColors.gold + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic" letter-spacing="-.3">Reality tests both.</text>' +
+    '<text x="64" y="302" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">LIVE CONTEXT</text>' +
+    '<text x="150" y="302" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(liveContext) + '</text>' +
+    '<text x="64" y="326" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.1">QUESTION → MODEL → CODE → REALITY</text>' +
     '<text x="1118" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · LIVE</text>' +
     heroGeometrySvg(t) +
     sectionChrome(t, 0, 430) +
