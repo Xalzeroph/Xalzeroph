@@ -404,3 +404,28 @@ The second kinetic pass focuses on static-frame quality and long-term robustness
 - Major top-level visuals share subtle corner marks, coordinate ticks, and micro-pulses so still frames feel like one technical instrument family.
 - Generic GitHub social providers derive their display label from the live domain, eliminating placeholder labels such as “Generic.”
 - CI now enforces both minimum motion density and maximum motion complexity. Visual impact is a bounded design property, not an invitation to unbounded CPU/GPU cost.
+
+
+### Identity geometry
+
+The name story is now a first-class kinetic surface rather than prose only.
+
+- `XALZEROPH` is rendered as a character geometry.
+- The contiguous `ZERO` segment is enclosed by an animated zero-orbit.
+- The ordered `A-L-E-P-H` subsequence is rendered as a traversed signal path.
+- The shared `E` is the semantic hinge and receives the strongest visual accent.
+- `X → 0 → ℵ₀ → ∞` becomes a moving mathematical route.
+- The surface inherits the same technical section chrome, bilingual localization, light/dark generation, and bounded motion budget as the other major modules.
+
+### Publication constellation
+
+Publications remain conditional and authority-driven.
+
+- When ORCID exposes no public works, the Publications section remains absent.
+- When works appear, an ORCID-centered publication constellation appears automatically before the textual bibliography.
+- Node title, year/date, ordering, and count come from public ORCID works.
+- Transient ORCID failure reuses the previous canonical publication snapshot instead of deleting the section.
+- The renderer is always generated so the pipeline remains deterministic and testable even while the README section is dormant.
+- Animation complexity is bounded by the same CI ceiling system used across the rest of the profile.
+
+The governing rule is unchanged: no manually maintained publication list, project list, activity event list, research node layout, or generated-profile copy.
