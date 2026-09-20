@@ -1437,7 +1437,7 @@ const selectedSystemsMarkdown = (locale = 'en') => {
 };
 
 const activityStreamMarkdown = (locale = 'en') => {
-  const workItems = recent.slice(0, 4).map(repo => {
+  const workItems = recent.slice(0, 6).map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
     const meta = [
       date,
@@ -1445,11 +1445,8 @@ const activityStreamMarkdown = (locale = 'en') => {
       String(repo.stargazers_count || 0) + ' ★'
     ].filter(Boolean).join(' · ');
 
-    const description = compactText(repo.description || '');
-    return '<b><a href="' + xml(repo.html_url) + '">' + xml(repo.name) + '</a></b>' +
-      '<br><sub>' + xml(meta) + '</sub>' +
-      (description ? '<br>' + xml(description) : '') +
-      '<br><br>';
+    return '• <a href="' + xml(repo.html_url) + '"><b>' + xml(repo.name) + '</b></a>' +
+      ' <sub>— ' + xml(meta) + '</sub><br>';
   }).join('');
 
   const releaseItems = recentReleases.map(release => {
@@ -1459,13 +1456,13 @@ const activityStreamMarkdown = (locale = 'en') => {
       release.prerelease ? (locale === 'zh' ? '预发布' : 'prerelease') : ''
     ].filter(Boolean).join(' · ');
 
-    return '<b><a href="' + xml(release.url) + '">' +
+    return '• <a href="' + xml(release.url) + '"><b>' +
       xml(release.repo + ' · ' + release.name) +
-      '</a></b><br><sub>' + xml(meta) + '</sub><br><br>';
+      '</b></a> <sub>— ' + xml(meta) + '</sub><br>';
   }).join('');
 
-  const pushedLabel = locale === 'zh' ? '近期推送' : 'Recently pushed';
-  const releasesLabel = locale === 'zh' ? '近期发布' : 'Recent releases';
+  const pushedLabel = locale === 'zh' ? '工作流' : 'Work stream';
+  const releasesLabel = locale === 'zh' ? '发布流' : 'Release stream';
   const emptyActivity = locale === 'zh'
     ? '<sub>暂无公共仓库活动。</sub>'
     : '<sub>No public repository activity found.</sub>';
