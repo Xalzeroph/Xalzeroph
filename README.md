@@ -105,6 +105,14 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Animated contribution terrain derived from the GitHub contribution calendar." src="./assets/profile-terrain-light.svg" width="100%">
 </picture>
 
+## Activity trajectory
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-trajectory-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-trajectory-light.svg">
+  <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="./assets/profile-trajectory-light.svg" width="100%">
+</picture>
+
 ## Star momentum
 
 <picture>

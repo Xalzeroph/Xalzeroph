@@ -105,6 +105,14 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="根据 GitHub 贡献日历生成的动态贡献地形。" src="./assets/profile-terrain-zh-light.svg" width="100%">
 </picture>
 
+## 活动轨迹
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-trajectory-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-trajectory-zh-light.svg">
+  <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="./assets/profile-trajectory-zh-light.svg" width="100%">
+</picture>
+
 ## Star 趋势
 
 <picture>

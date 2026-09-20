@@ -39,6 +39,7 @@ const generatedStems = [
   'metrics',
   'contrib',
   'terrain',
+  'trajectory',
   'stars',
   'milestones',
   'topology',
@@ -129,7 +130,13 @@ const forbiddenChineseUiFragments = [
   '$ RHYTHM',
   '$ ROUTE',
   'PUBLIC 贡献数 ONLY',
-  'External repositories contributed to'
+  'External repositories contributed to',
+  'ACTIVITY TRAJECTORY / 11',
+  'Current 365 days vs previous 365 days',
+  'PEAK DAY',
+  'CURRENT · ',
+  'PREVIOUS · ',
+  'DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -207,7 +214,8 @@ for (const theme of ['light', 'dark']) {
     ['milestones', 'OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
     ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
     ['footprint', 'OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
-    ['console', 'LIVE CONSOLE / 10', '实时终端 / 10']
+    ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
+    ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
@@ -215,6 +223,19 @@ for (const theme of ['light', 'dark']) {
     if (!read('assets/profile-' + stem + '-zh-' + theme + '.svg').includes(zhToken)) {
       fail('Chinese ' + stem + ' title missing in ' + theme + ' asset');
     }
+  }
+}
+
+if (!readme.includes('profile-trajectory-light.svg')) fail('English README activity trajectory missing');
+if (!readmeZh.includes('profile-trajectory-zh-light.svg')) fail('Chinese README activity trajectory missing');
+for (const theme of ['light', 'dark']) {
+  const trajectory = read('assets/profile-trajectory-' + theme + '.svg');
+  const trajectoryZh = read('assets/profile-trajectory-zh-' + theme + '.svg');
+  if (!trajectory.includes('DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE')) {
+    fail('trajectory descriptive-comparison note missing in ' + theme + ' asset');
+  }
+  if (!trajectoryZh.includes('描述性对比 · 不作为生产力评分')) {
+    fail('Chinese trajectory descriptive-comparison note missing in ' + theme + ' asset');
   }
 }
 
