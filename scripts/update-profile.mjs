@@ -733,7 +733,58 @@ const signalColor = (index) =>
   signalPalette[index % signalPalette.length];
 
 const svgBrandMark = (t, x, y) => `
-  <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>`;
+  <g opacity=".9">
+    <line x1="${x - 118}" y1="${y - 4}" x2="${x - 46}" y2="${y - 4}" stroke="${t.line}" stroke-width="1"/>
+    <line x1="${x - 118}" y1="${y - 8}" x2="${x - 118}" y2="${y}" stroke="${t.line}" stroke-width="1"/>
+    <circle cx="${x - 128}" cy="${y - 4}" r="2.2" fill="${t.soft}">
+      <animate attributeName="opacity" values=".18;.9;.18" dur="3.4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="1.5;3;1.5" dur="3.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>
+  </g>`;
+
+const wrapDisplayLines = (value, maxChars = 46, maxLines = 2) => {
+  const text = compactText(value || '', maxChars * maxLines + 8);
+  const words = text.split(/\s+/).filter(Boolean);
+  if (!words.length) return [''];
+
+  const lines = [];
+  let current = '';
+  for (const word of words) {
+    const candidate = current ? current + ' ' + word : word;
+    if (candidate.length <= maxChars || !current) {
+      current = candidate;
+      continue;
+    }
+    lines.push(current);
+    current = word;
+    if (lines.length === maxLines - 1) break;
+  }
+  if (current && lines.length < maxLines) {
+    const consumed = lines.join(' ').length + (lines.length ? 1 : 0);
+    const remainder = text.slice(consumed).trim();
+    lines.push(compactText(remainder || current, maxChars + 4));
+  }
+  return lines.slice(0, maxLines);
+};
+
+const sectionChrome = (t, index, height) => {
+  const color = signalColor(index);
+  const bottom = height - 22;
+  return '<g opacity=".55">' +
+    '<path d="M 26 54 L 26 26 L 54 26" fill="none" stroke="' + t.line + '" stroke-width="1"/>' +
+    '<path d="M 1146 26 L 1174 26 L 1174 54" fill="none" stroke="' + t.line + '" stroke-width="1"/>' +
+    '<path d="M 26 ' + (bottom - 28) + ' L 26 ' + bottom + ' L 54 ' + bottom + '" fill="none" stroke="' + t.line + '" stroke-width="1"/>' +
+    '<path d="M 1146 ' + bottom + ' L 1174 ' + bottom + ' L 1174 ' + (bottom - 28) + '" fill="none" stroke="' + t.line + '" stroke-width="1"/>' +
+    '<circle cx="26" cy="26" r="2.5" fill="' + color + '">' +
+      '<animate attributeName="r" values="1.6;3.4;1.6" dur="' + (3.2 + index * .11).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<line x1="34" y1="' + bottom + '" x2="148" y2="' + bottom + '" stroke="' + color + '" stroke-width="1.2" opacity=".48">' +
+      '<animate attributeName="x2" values="72;148;72" dur="' + (5.8 + index * .17).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<text x="1168" y="' + (bottom - 8) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="end">0' + String(index).padStart(2,'0') + '</text>' +
+  '</g>';
+};
 
 const kineticGlyph = (t, index, x = 1088, y = 58, scale = 1) => {
   const colorA = signalColor(index);
