@@ -13,13 +13,37 @@ const headers = {
 };
 if (token) headers.Authorization = `Bearer ${token}`;
 
-const fetchJson = async (url) => {
-  const response = await fetch(url, { headers });
+const fetchJson = async (url, init = {}) => {
+  const response = await fetch(url, {
+    ...init,
+    headers: { ...headers, ...(init.headers || {}) }
+  });
   if (!response.ok) {
     throw new Error(`GitHub API failed: ${response.status} ${await response.text()}`);
   }
   return response.json();
 };
+
+const graphql = async (query, variables = {}) => {
+  if (!token) throw new Error('GITHUB_TOKEN is required for pinned-repository data.');
+  const payload = await fetchJson('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables })
+  });
+  if (payload.errors?.length) {
+    throw new Error(`GitHub GraphQL failed: ${JSON.stringify(payload.errors)}`);
+  }
+  return payload.data;
+};
+
+const titleCaseTopic = (slug) => String(slug || '')
+  .split(/[-_]+/)
+  .filter(Boolean)
+  .map(word => /^[a-z]{1,3}$/.test(word)
+    ? word.toUpperCase()
+    : word.charAt(0).toUpperCase() + word.slice(1))
+  .join(' ');
 
 const xml = (value) => String(value ?? '')
   .replaceAll('&', '&amp;')
@@ -33,9 +57,79 @@ const repos = await fetchJson(
 );
 
 const exclude = new Set([username, `${username}.github.io`]);
-const sourceRepos = repos
+const sourceBase = repos
+  .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name));
+
+const sourceRepos = (await Promise.all(
+  sourceBase.map(repo =>
+    fetchJson(`https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}`)
+      .catch(() => repo)
+  )
+))
   .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name))
-  .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+  .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
+
+const pinnedData = await graphql(`
+  query ProfilePinned($login: String!) {
+    user(login: $login) {
+      pinnedItems(first: 6, types: REPOSITORY) {
+        nodes {
+          ... on Repository {
+            name
+            url
+            description
+            isFork
+            isArchived
+            stargazerCount
+            forkCount
+            pushedAt
+            primaryLanguage { name }
+            owner { login }
+            repositoryTopics(first: 20) {
+              nodes { topic { name } }
+            }
+          }
+        }
+      }
+    }
+  }
+`, { login: username });
+
+const pinned = (pinnedData.user?.pinnedItems?.nodes || [])
+  .filter(repo =>
+    repo &&
+    repo.owner?.login === username &&
+    !repo.isFork &&
+    !repo.isArchived &&
+    !exclude.has(repo.name)
+  )
+  .map(repo => ({
+    name: repo.name,
+    html_url: repo.url,
+    description: repo.description,
+    language: repo.primaryLanguage?.name || '',
+    stargazers_count: repo.stargazerCount || 0,
+    forks_count: repo.forkCount || 0,
+    pushed_at: repo.pushedAt,
+    topics: repo.repositoryTopics?.nodes?.map(node => node.topic?.name).filter(Boolean) || []
+  }));
+
+const sourceByName = new Map(sourceRepos.map(repo => [repo.name, repo]));
+const pinnedNames = new Set(pinned.map(repo => repo.name));
+const fallbackSelected = sourceRepos
+  .filter(repo => !pinnedNames.has(repo.name))
+  .sort((a, b) =>
+    Number(b.stargazers_count || 0) - Number(a.stargazers_count || 0) ||
+    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
+  );
+
+const selectedRepos = [...pinned, ...fallbackSelected]
+  .slice(0, 6)
+  .map(repo => ({
+    ...sourceByName.get(repo.name),
+    ...repo,
+    topics: repo.topics?.length ? repo.topics : (sourceByName.get(repo.name)?.topics || [])
+  }));
 
 const recent = sourceRepos.slice(0, 6);
 const recentLines = recent.length
