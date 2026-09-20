@@ -133,6 +133,7 @@ const contributionData = await graphql(`
             occurredAt
             url
             pullRequest {
+              url
               title
               number
               state
@@ -280,7 +281,7 @@ const recentCollaborationPullRequests = (contributionCollection.pullRequestContr
   })
   .map(item => ({
     occurredAt: item.occurredAt || '',
-    url: item.url || '',
+    url: item.pullRequest?.url || '',
     title: item.pullRequest?.title || '',
     number: Number(item.pullRequest?.number || 0),
     state: item.pullRequest?.merged ? 'MERGED' : String(item.pullRequest?.state || ''),
