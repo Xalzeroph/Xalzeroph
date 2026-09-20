@@ -1272,6 +1272,8 @@ const researchAtlasSvg = (themeName) => {
     <line x1="64" y1="118" x2="1136" y2="118" stroke="${t.line}"/>
     ${columnGuides}
     ${rows}
+    ${scanningVeil(t, semanticColors.violet, matrixX - 16, top - 18, 790, Math.max(90, matrixRepos.length * rowStep + 28), 9)}
+    ${kineticGlyph(t, 1, 1080, 60, .55)}
     <text x="64" y="${footerY}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST</text>
     ${svgBrandMark(t, 1136, footerY)}
   </svg>`;
@@ -1327,6 +1329,8 @@ const metricsSvg = (themeName) => {
     <text x="672" y="196" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">RECENTLY PUSHED</text>
     ${languageRows}
     ${recentRows}
+    ${scanningVeil(t, semanticColors.blue, 60, 184, 1080, 142, 10)}
+    ${kineticGlyph(t, 2, 1080, 54, .5)}
     <line x1="620" y1="190" x2="620" y2="326" stroke="${t.line}"/>
     ${svgBrandMark(t, 1136, 334)}
   </svg>`;
@@ -1407,7 +1411,11 @@ const capabilityIndexSvg = (themeName) => {
     '<text x="72" y="114" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">CODE / BYTES</text>' +
     '<text x="664" y="114" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">RESEARCH / SIGNALS</text>' +
     '<line x1="620" y1="104" x2="620" y2="' + (height - 34) + '" stroke="' + t.line + '"/>' +
-    languageRows + signalRows + svgBrandMark(t, 1136, height - 18) +
+    languageRows +
+    signalRows +
+    scanningVeil(t, semanticColors.teal, 62, 104, 1076, height - 138, 11) +
+    kineticGlyph(t, 4, 1082, 58, .52) +
+    svgBrandMark(t, 1136, height - 18) +
   '</svg>';
 };
 
@@ -1449,6 +1457,10 @@ const contributionTerrainSvg = (themeName) => {
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">53-week activity ridge · logarithmic vertical scale</text>' +
     '<line x1="64" y1="116" x2="1136" y2="116" stroke="' + t.line + '"/>' +
     ridges +
+    '<circle r="4" fill="' + semanticColors.cyan + '" opacity=".9">' +
+      '<animateMotion path="' + path + '" dur="6.5s" repeatCount="indefinite"/>' +
+      '<animate attributeName="r" values="2.5;5;2.5" dur="1.6s" repeatCount="indefinite"/>' +
+    '</circle>' +
     '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="5" fill="' + semanticColors.violet + '">' +
       '<animate attributeName="r" values="4;9;4" dur="2.2s" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values="1;.35;1" dur="2.2s" repeatCount="indefinite"/>' +
@@ -1664,12 +1676,20 @@ const starMomentumSvg = (themeName) => {
     '<path d="' + path + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
       '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
     '</path>' +
-    '<path d="' + path + ' L' + last[0] + ',' + bottom + ' L' + left + ',' + bottom + ' Z" fill="' + semanticColors.gold + '" opacity=".08"/>' +
+    '<path d="' + path + ' L' + last[0] + ',' + bottom + ' L' + left + ',' + bottom + ' Z" fill="' + semanticColors.gold + '" opacity=".08">' +
+      '<animate attributeName="opacity" values=".035;.11;.035" dur="4.2s" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<circle r="4" fill="' + semanticColors.cyan + '">' +
+      '<animateMotion path="' + path + '" dur="7.8s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".25;1;.25" dur="1.8s" repeatCount="indefinite"/>' +
+    '</circle>' +
     '<circle cx="' + last[0] + '" cy="' + last[1] + '" r="5" fill="' + semanticColors.gold + '">' +
       '<animate attributeName="r" values="4;8;4" dur="2.5s" repeatCount="indefinite"/>' +
     '</circle>' +
     '<text x="72" y="276" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">' + xml(events[0]?.date || 'NO HISTORY YET') + '</text>' +
     '<text x="1128" y="276" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">' + xml(events.at(-1)?.date || '') + '</text>' +
+    kineticGlyph(t, 5, 1084, 58, .5) +
+    kineticGlyph(t, 6, 1084, 58, .5) +
     svgBrandMark(t, 1136, 296) +
   '</svg>';
 };
