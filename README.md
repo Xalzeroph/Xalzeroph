@@ -89,24 +89,11 @@ Public source repository.
   <img alt="Live monochrome contribution rhythm for the last 365 days." src="./assets/profile-contrib-light.svg" width="100%">
 </picture>
 
-## Recent work
+## Activity
 
-<!-- recent_work starts -->
-- **[Noetrium](https://github.com/Xalzeroph/Noetrium)** — Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.<br><sub>2026-09-20 · Python</sub>
-- **[AnchorBell](https://github.com/Xalzeroph/AnchorBell)** — AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.<br><sub>2026-09-20 · Rust</sub>
-- **[vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration)** — Public repository<br><sub>2026-09-17 · Python</sub>
-- **[Charterion](https://github.com/Xalzeroph/Charterion)** — Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.<br><sub>2026-09-08 · TypeScript</sub>
-- **[C-ACT](https://github.com/Xalzeroph/C-ACT)** — Public repository<br><sub>2026-07-18 · Python</sub>
-- **[math_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent)** — a math_modeling-agent<br><sub>2026-05-23 · Python</sub>
-<!-- recent_work ends -->
-
-<!-- releases_section starts -->
-## Recent releases
-
-- **[Charterion · Charterion v0.5.0](https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0)**<br><sub>2026-08-31</sub>
-- **[Charterion · Charterion v0.4.1](https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1)**<br><sub>2026-08-31</sub>
-- **[math_modeling-agent · 论文库 v1.0 — 按模型类型六分类](https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0)**<br><sub>2026-05-11</sub>
-<!-- releases_section ends -->
+<!-- activity_stream starts -->
+_Updating from live GitHub activity…_
+<!-- activity_stream ends -->
 
 <details>
 <summary><b>On the name — X / ZERO / ALEPH</b></summary>
