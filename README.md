@@ -42,6 +42,22 @@
   <img alt="Live repository by research-signal matrix derived automatically from public GitHub metadata." src="./assets/profile-research-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>Topology view</b> · <sub>animated relation view</sub></summary>
+
+<br>
+
+### Research topology
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-topology-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-topology-light.svg">
+  <img alt="Animated repository and research-topic topology generated from public GitHub metadata." src="./assets/profile-topology-light.svg" width="100%">
+</picture>
+
+</details>
+
+
 ## Selected systems
 
 <!-- selected_systems starts -->
@@ -144,14 +160,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </picture>
 
 </details>
-
-## Research topology
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-topology-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-topology-light.svg">
-  <img alt="Animated repository and research-topic topology generated from public GitHub metadata." src="./assets/profile-topology-light.svg" width="100%">
-</picture>
 
 ## Open-source collaboration footprint
 
