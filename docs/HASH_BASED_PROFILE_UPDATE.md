@@ -73,3 +73,18 @@ The profile remains data-driven:
 - Recent Work comes from live `pushed_at` order.
 
 No repository names, research-domain list, statistics, or recent-work entries need manual maintenance.
+
+
+## Locale model
+
+The profile is bilingual without introducing a second source of truth.
+
+- `README.md` is the canonical English fallback rendered by GitHub on the profile page.
+- `README.zh-CN.md` is the Simplified Chinese mirror.
+- Generated visual modules and the profile header have English/Chinese × light/dark variants.
+- Both README files and all locale-specific SVGs are maintained by the same GitHub-native update pipeline and are included in the same integrity/fast-path surface.
+- Repository names, programming-language names, topics, release names, and repository-authored descriptions remain source data. Interface labels, explanatory copy, and generated visual semantics are localized.
+
+GitHub Profile README Markdown cannot execute JavaScript and does not expose the viewer's GitHub UI locale. Therefore the profile itself cannot truthfully auto-select a README from the visitor's GitHub language. English remains the platform-safe default, with an explicit English / 中文 switch.
+
+The companion GitHub Pages site can perform automatic locale resolution. Profile links preserve intent with `?lang=en` or `?lang=zh`; on a direct site visit, Chinese browser locales resolve to Chinese, English locales resolve to English, and every other locale falls back to English.
