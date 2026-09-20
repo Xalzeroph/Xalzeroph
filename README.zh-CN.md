@@ -137,6 +137,17 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="最近 365 天对公开仓库的提交、PR 与评审协作足迹。" src="./assets/profile-footprint-zh-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>近期协作证据</b> · <sub>公开 PR</sub></summary>
+
+<br>
+
+<!-- collaboration_stream starts -->
+<sub>由公开 GitHub PR 贡献记录自动生成。</sub>
+<!-- collaboration_stream ends -->
+
+</details>
+
 ## 实时终端
 
 <picture>
