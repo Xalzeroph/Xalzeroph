@@ -2,8 +2,8 @@ name: Update profile
 
 on:
   workflow_dispatch:
-  repository_dispatch:
-    types: [source-updated]
+  schedule:
+    - cron: "17 * * * *"
   push:
     branches: [main]
     paths:
@@ -28,27 +28,34 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Refresh generated profile data
+      - name: Check snapshot and refresh when needed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: Xalzeroph
+          FORCE_PROFILE_REFRESH: ${{ github.event_name != 'schedule' }}
         run: node scripts/update-profile.mjs
 
-      - name: Commit changes
+      - name: Commit generated profile
         run: |
-          if git diff --quiet -- README.md assets/; then
-            echo "Profile README and generated assets are already current."
+          if git diff --quiet -- README.md assets/ .profile-state.json; then
+            echo "Repository snapshot unchanged; nothing to commit."
             exit 0
           fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/
+
+          git add README.md assets/ .profile-state.json
           git commit -m "Update profile data"
 
           git pull --rebase origin main
 
-          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" PROFILE_USERNAME="Xalzeroph" node scripts/update-profile.mjs
-          git add README.md assets/
+          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" \
+          PROFILE_USERNAME="Xalzeroph" \
+          FORCE_PROFILE_REFRESH=true \
+          node scripts/update-profile.mjs
+
+          git add README.md assets/ .profile-state.json
 
           if ! git diff --cached --quiet; then
             git commit --amend --no-edit
