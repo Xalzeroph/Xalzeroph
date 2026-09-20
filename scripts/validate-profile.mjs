@@ -99,6 +99,43 @@ for (const asset of expectedAssets) {
   }
 }
 
+const forbiddenChineseUiFragments = [
+  'Derived from public repository topics',
+  'LARGER / DARKER DOT',
+  'PUBLIC SOURCE REPOS',
+  'TOTAL STARS',
+  'TOTAL FORKS',
+  'RECENTLY PUSHED',
+  'Public GitHub activity over the last year',
+  '>CONTRIBUTIONS<',
+  '>LONGEST STREAK<',
+  'GENERATED FROM GITHUB CONTRIBUTION CALENDAR',
+  'stargazer event',
+  'NO HISTORY YET',
+  'CONTRIBUTIONS / 365D',
+  'ACTIVE DAYS / 365D'
+];
+
+const assertChineseUiLocalized = (source, label) => {
+  for (const fragment of forbiddenChineseUiFragments) {
+    if (source.includes(fragment)) {
+      fail(label + ' retains English generated UI fragment: ' + fragment);
+    }
+  }
+  if (/\d+ repos?\b/.test(source)) {
+    fail(label + ' retains English repository-count suffix');
+  }
+};
+
+for (const theme of ['light', 'dark']) {
+  for (const stem of generatedStems) {
+    assertChineseUiLocalized(
+      read('assets/profile-' + stem + '-zh-' + theme + '.svg'),
+      'Chinese ' + stem + ' ' + theme + ' asset'
+    );
+  }
+}
+
 for (const theme of ['light', 'dark']) {
   const headerZh = read('assets/profile-header-zh-' + theme + '.svg');
   if (!headerZh.includes('问题成为模型。模型成为代码。现实检验二者。')) {
