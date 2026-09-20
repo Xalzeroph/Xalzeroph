@@ -4,10 +4,12 @@
   <img alt="Xalzeroph — Zihan Xu" src="./assets/profile-header-light.svg" width="100%">
 </picture>
 
+<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="./README.zh-CN.md">简体中文</a></p>
+
 <p align="center">
-  <a href="https://xalzeroph.github.io">Website</a>
+  <a href="https://xalzeroph.github.io/?lang=en">Website</a>
   &nbsp;·&nbsp;
-  <a href="https://xalzeroph.github.io/archive.html">Archive</a>
+  <a href="https://xalzeroph.github.io/archive.html?lang=en">Archive</a>
   &nbsp;·&nbsp;
   <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a>
 </p>
@@ -64,7 +66,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <!-- selected_systems ends -->
 
 <p align="right">
-  <sub><a href="https://xalzeroph.github.io/archive.html">Explore the growing archive →</a></sub>
+  <sub><a href="https://xalzeroph.github.io/archive.html?lang=en">Explore the growing archive →</a></sub>
 </p>
 
 ## Capability index
