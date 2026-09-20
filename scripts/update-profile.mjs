@@ -2852,13 +2852,18 @@ const profileIndexMarkdown = (source, locale = 'en') => {
     '</p>';
 };
 
+const normalizeSvgSurface = (source) => source.replace(
+  '<svg xmlns="http://www.w3.org/2000/svg"',
+  '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+);
+
 const writeNavigationAssets = async (source, locale = 'en') => {
   const headings = profileHeadings(source);
   for (const themeName of Object.keys(themes)) {
     const suffix = locale === 'zh' ? '-zh-' : '-';
     await fs.writeFile(
       new URL('profile-navigation' + suffix + themeName + '.svg', ASSETS),
-      profileNavigationSvg(themeName, headings, locale)
+      normalizeSvgSurface(profileNavigationSvg(themeName, headings, locale))
     );
   }
   return headings;
@@ -2904,7 +2909,7 @@ const svgRenderers = [
 
 for (const themeName of Object.keys(themes)) {
   for (const [name, render] of svgRenderers) {
-    const source = render(themeName);
+    const source = normalizeSvgSurface(render(themeName));
     await fs.writeFile(new URL(`profile-${name}-${themeName}.svg`, ASSETS), source);
     await fs.writeFile(
       new URL(`profile-${name}-zh-${themeName}.svg`, ASSETS),

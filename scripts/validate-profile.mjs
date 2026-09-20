@@ -143,6 +143,9 @@ for (const asset of expectedAssets) {
   if (!source.includes('<svg') || !source.includes('</svg>')) {
     fail('invalid SVG envelope: ' + asset);
   }
+  if (!source.includes('preserveAspectRatio="xMidYMid meet"')) fail('SVG must preserve centered aspect ratio: ' + asset);
+  if (!source.includes('shape-rendering="geometricPrecision"')) fail('SVG must request geometric precision: ' + asset);
+  if (!source.includes('text-rendering="geometricPrecision"')) fail('SVG must request text precision: ' + asset);
 
   const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
   if (!viewBox) {
