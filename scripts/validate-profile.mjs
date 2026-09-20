@@ -78,7 +78,7 @@ for (const theme of ['light', 'dark']) {
   }
 
   const contribution = read('assets/profile-contrib-' + theme + '.svg');
-  if (!contribution.includes('CONTRIBUTION RHYTHM / 365D')) {
+  if (!contribution.includes('CONTRIBUTION RHYTHM / 03')) {
     fail('contribution rhythm title missing in ' + theme + ' asset');
   }
 }
