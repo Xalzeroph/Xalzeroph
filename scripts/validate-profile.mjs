@@ -329,6 +329,13 @@ for (const [locale, source] of readmes) {
     if (links > 8) {
       fail(locale + ' Collaboration evidence must contain at most 8 pull requests');
     }
+    const hrefs = [...collaborationMatch[1].matchAll(/href="([^"]+)"/g)]
+      .map(match => match[1].replaceAll('&amp;', '&'));
+    for (const href of hrefs) {
+      if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+(?:$|[?#])/.test(href)) {
+        fail(locale + ' Collaboration evidence must link to a canonical GitHub pull request: ' + href);
+      }
+    }
   }
 
   const selectedMatch = source.match(
