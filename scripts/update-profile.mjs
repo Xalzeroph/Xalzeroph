@@ -1922,10 +1922,15 @@ await fs.writeFile(README_ZH, readmeZh);
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 7,
+    version: 8,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     starHistory,
+    externalPullRequests365: externalContributions.reduce(
+      (sum, item) => sum + item.pullRequests,
+      0
+    ),
+    collaborationEvidenceCount: recentCollaborationPullRequests.length,
     generatedAt: new Date().toISOString()
   }, null, 2) + '\n'
 );
