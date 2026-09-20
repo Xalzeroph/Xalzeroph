@@ -52,6 +52,13 @@ const expectedAssets = [
   'assets/profile-footer-dark.svg'
 ];
 
+const compactRailAssets = new Set([
+  'assets/profile-ticker-light.svg',
+  'assets/profile-ticker-dark.svg',
+  'assets/profile-footer-light.svg',
+  'assets/profile-footer-dark.svg'
+]);
+
 for (const asset of expectedAssets) {
   if (!exists(asset)) {
     fail('missing profile asset: ' + asset);
@@ -72,7 +79,11 @@ for (const asset of expectedAssets) {
   const width = Number(viewBox[1]);
   const height = Number(viewBox[2]);
   if (width !== 1200) fail('SVG width must remain 1200: ' + asset);
-  if (height < 180 || height > 900) {
+  if (compactRailAssets.has(asset)) {
+    if (height < 60 || height > 140) {
+      fail('compact rail height outside bounds: ' + asset + ' (' + height + ')');
+    }
+  } else if (height < 180 || height > 900) {
     fail('SVG height outside editorial bounds: ' + asset + ' (' + height + ')');
   }
 }
