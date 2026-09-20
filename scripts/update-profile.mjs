@@ -735,6 +735,114 @@ const signalColor = (index) =>
 const svgBrandMark = (t, x, y) => `
   <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>`;
 
+const kineticGlyph = (t, index, x = 1088, y = 58, scale = 1) => {
+  const colorA = signalColor(index);
+  const colorB = signalColor(index + 2);
+  const r1 = 18 * scale;
+  const r2 = 30 * scale;
+  const r3 = 42 * scale;
+
+  return '<g transform="translate(' + x + ' ' + y + ')">' +
+    '<circle cx="0" cy="0" r="' + r3 + '" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="2 7" opacity=".7">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="' + (22 + index) + 's" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="0" cy="0" r="' + r2 + '" fill="none" stroke="' + colorA + '" stroke-width="1.3" stroke-dasharray="9 8" opacity=".68">' +
+      '<animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="' + (12 + index * .7).toFixed(1) + 's" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<polygon points="0,-' + r1 + ' ' + (r1 * .95).toFixed(1) + ',' + (r1 * .56).toFixed(1) + ' -' + (r1 * .95).toFixed(1) + ',' + (r1 * .56).toFixed(1) + '" fill="none" stroke="' + colorB + '" stroke-width="1.3" opacity=".85">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="' + (8.5 + index * .31).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</polygon>' +
+    '<circle cx="' + r2 + '" cy="0" r="' + (3.2 * scale).toFixed(1) + '" fill="' + colorA + '">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="' + (6.8 + index * .27).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="r" values="' + (2.5 * scale).toFixed(1) + ';' + (4.5 * scale).toFixed(1) + ';' + (2.5 * scale).toFixed(1) + '" dur="2.4s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="0" cy="0" r="' + (3 * scale).toFixed(1) + '" fill="' + t.ink + '" opacity=".9">' +
+      '<animate attributeName="opacity" values=".25;1;.25" dur="3.2s" repeatCount="indefinite"/>' +
+    '</circle>' +
+  '</g>';
+};
+
+const scanningVeil = (t, color, x, y, width, height, duration = 8) =>
+  '<g opacity=".55">' +
+    '<defs><linearGradient id="scan-' + x + '-' + y + '" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + color + '" stop-opacity="0"/>' +
+      '<stop offset=".5" stop-color="' + color + '" stop-opacity=".34"/>' +
+      '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/>' +
+    '</linearGradient></defs>' +
+    '<rect x="' + x + '" y="' + y + '" width="' + Math.max(80, width * .18) + '" height="' + height + '" fill="url(#scan-' + x + '-' + y + ')" opacity=".28">' +
+      '<animate attributeName="x" values="' + x + ';' + (x + width - Math.max(80, width * .18)) + ';' + x + '" dur="' + duration + 's" repeatCount="indefinite"/>' +
+    '</rect>' +
+  '</g>';
+
+const heroGeometrySvg = (t) => {
+  const cx = 958;
+  const cy = 188;
+  const signalLabels = researchSignals.slice(0, 6);
+  const vertices = [
+    [0,-86], [72,-42], [86,34], [30,88], [-58,66], [-88,-16],
+    [0,-40], [38,-8], [24,38], [-28,42], [-42,-6]
+  ];
+  const edges = [
+    [0,1],[1,2],[2,3],[3,4],[4,5],[5,0],
+    [0,6],[1,7],[2,8],[3,8],[3,9],[4,9],[5,10],
+    [6,7],[7,8],[8,9],[9,10],[10,6],
+    [6,9],[7,10],[0,8],[2,9],[4,6]
+  ];
+
+  const edgeSvg = edges.map(([a,b], i) => {
+    const [x1,y1] = vertices[a];
+    const [x2,y2] = vertices[b];
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + signalColor(i) + '" stroke-width="' + (i % 5 === 0 ? 1.5 : 1) + '" opacity="' + (i % 3 === 0 ? .72 : .42) + '"/>';
+  }).join('');
+
+  const nodeSvg = vertices.map(([x,y], i) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="' + (i < 6 ? 4.2 : 3) + '" fill="' + signalColor(i) + '">' +
+      '<animate attributeName="r" values="' + (i < 6 ? 3.3 : 2.4) + ';' + (i < 6 ? 5.4 : 4.1) + ';' + (i < 6 ? 3.3 : 2.4) + '" dur="' + (2.1 + i * .17).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".45;1;.45" dur="' + (2.6 + i * .13).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</circle>'
+  ).join('');
+
+  const labelSvg = signalLabels.map((signal, i) => {
+    const angle = (-Math.PI / 2) + i * (2 * Math.PI / Math.max(1, signalLabels.length));
+    const x = cx + Math.cos(angle) * 146;
+    const y = cy + Math.sin(angle) * 126;
+    const anchor = Math.cos(angle) > .25 ? 'start' : Math.cos(angle) < -.25 ? 'end' : 'middle';
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="' + anchor + '" letter-spacing=".7">' +
+      xml(compactText(titleCaseTopic(signal.slug).toUpperCase(), 16)) +
+    '</text>';
+  }).join('');
+
+  return '<g>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="136" ry="56" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="3 8" opacity=".6">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="26s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="112" ry="112" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1" stroke-dasharray="1 10" opacity=".34">' +
+      '<animateTransform attributeName="transform" type="rotate" from="360 ' + cx + ' ' + cy + '" to="0 ' + cx + ' ' + cy + '" dur="19s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="124" fill="none" stroke="' + semanticColors.blue + '" stroke-width=".9" stroke-dasharray="18 12" opacity=".28">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="-360 ' + cx + ' ' + cy + '" dur="31s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<g transform="translate(' + cx + ' ' + cy + ')">' +
+      '<g>' + edgeSvg + nodeSvg +
+        '<animateTransform attributeName="transform" type="rotate" values="-8 0 0;8 0 0;-8 0 0" dur="7.5s" repeatCount="indefinite"/>' +
+      '</g>' +
+      '<g opacity=".28" transform="scale(.74) rotate(30)">' + edgeSvg +
+        '<animateTransform attributeName="transform" additive="sum" type="rotate" from="0 0 0" to="360 0 0" dur="18s" repeatCount="indefinite"/>' +
+      '</g>' +
+      '<text x="0" y="8" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30" font-style="italic" text-anchor="middle">X</text>' +
+      '<text x="0" y="27" fill="' + t.soft + '" font-family="Georgia,Times New Roman,serif" font-size="10" text-anchor="middle">0 · ℵ₀ · ∞</text>' +
+    '</g>' +
+    '<circle r="4" fill="' + semanticColors.gold + '">' +
+      '<animateMotion path="M ' + (cx-136) + ' ' + cy + ' A 136 56 0 1 1 ' + (cx+136) + ' ' + cy + ' A 136 56 0 1 1 ' + (cx-136) + ' ' + cy + '" dur="8s" repeatCount="indefinite"/>' +
+      '<animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle r="3" fill="' + semanticColors.cyan + '">' +
+      '<animateMotion path="M ' + cx + ' ' + (cy-112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy+112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy-112) + '" dur="11s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    labelSvg +
+  '</g>';
+};
+
 const summarizeContributionWindow = (days, total) => {
   const counts = (days || []).map(day => Number(day.count || 0));
   let longestStreak = 0;
