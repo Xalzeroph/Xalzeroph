@@ -184,40 +184,113 @@ const themes = {
   }
 };
 
-const researchDomains = [
-  { code: '01', title: 'Agent Systems', detail: 'agency · tools · multi-agent', axes: 'S · I · E' },
-  { code: '02', title: 'Quantitative Systems', detail: 'markets · stochastic systems · risk', axes: 'M · S · E' },
-  { code: '03', title: 'Embodied Intelligence', detail: 'perception · action · world', axes: 'I · S' },
-  { code: '04', title: 'Multimodal Intelligence', detail: 'vision · language · interaction', axes: 'I · M' },
-  { code: '05', title: 'Memory & Self-Evolution', detail: 'experience · adaptation · learning', axes: 'I · S' },
-  { code: '06', title: 'Scientific Infrastructure', detail: 'experiments · evidence · reproducibility', axes: 'S · M · E' }
-];
+const languageTerms = new Set(
+  [...languageCounts.keys()].map(value => String(value).toLowerCase())
+);
+
+const stopWords = new Set([
+  'about','after','also','and','are','based','build','built','code','data','engine',
+  'engineering','for','from','github','into','its','making','more','open','opensource',
+  'public','repo','repository','research','system','systems','that','the','their','this',
+  'tool','tools','using','with'
+]);
+
+const topicSignals = new Map();
+
+const addSignal = (raw, repo, weight) => {
+  const slug = String(raw || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+
+  if (!slug || slug.length < 3 || languageTerms.has(slug) || stopWords.has(slug)) return;
+
+  if (!topicSignals.has(slug)) {
+    topicSignals.set(slug, {
+      slug,
+      score: 0,
+      repos: new Set(),
+      stars: 0,
+      latest: 0
+    });
+  }
+
+  const signal = topicSignals.get(slug);
+  signal.score += weight;
+  signal.repos.add(repo.name);
+  signal.stars += Number(repo.stargazers_count || 0);
+  signal.latest = Math.max(signal.latest, Date.parse(repo.pushed_at || '') || 0);
+};
+
+for (const repo of sourceRepos) {
+  const topics = Array.isArray(repo.topics) ? repo.topics : [];
+  const stars = Number(repo.stargazers_count || 0);
+
+  for (const topic of topics) {
+    addSignal(topic, repo, 8 + Math.log2(stars + 2));
+  }
+
+  const inferredText = String(repo.name + ' ' + (repo.description || ''))
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ');
+
+  for (const token of new Set(inferredText.split(/\s+/).filter(Boolean))) {
+    if (token.length < 4 || stopWords.has(token) || languageTerms.has(token)) continue;
+    addSignal(token, repo, 1.25);
+  }
+}
+
+const researchSignals = [...topicSignals.values()]
+  .map(signal => ({ ...signal, repoCount: signal.repos.size }))
+  .sort((a, b) =>
+    b.repoCount - a.repoCount ||
+    b.score - a.score ||
+    b.stars - a.stars ||
+    b.latest - a.latest ||
+    a.slug.localeCompare(b.slug)
+  )
+  .slice(0, 9);
 
 const researchAtlasSvg = (themeName) => {
   const t = themes[themeName];
-  const cards = researchDomains.map((domain, i) => {
-    const col = i % 3;
-    const row = Math.floor(i / 3);
-    const x = 64 + col * 357;
-    const y = 144 + row * 128;
+  const cols = 3;
+  const cardWidth = 333;
+  const gap = 24;
+  const rowHeight = 105;
+  const rows = Math.max(1, Math.ceil(researchSignals.length / cols));
+  const height = 146 + rows * rowHeight + 54;
+
+  const cards = researchSignals.map((signal, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const x = 64 + col * (cardWidth + gap);
+    const y = 132 + row * rowHeight;
+    const label = titleCaseTopic(signal.slug);
+    const repoLabel = signal.repoCount + ' repo' + (signal.repoCount === 1 ? '' : 's');
+
     return `
       <g transform="translate(${x} ${y})">
-        <rect width="333" height="104" fill="${t.bg}" stroke="${t.line}"/>
-        <text x="18" y="24" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">${domain.code}</text>
-        <text x="18" y="58" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="19">${xml(domain.title)}</text>
-        <text x="18" y="82" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing=".35">${xml(domain.detail)}</text>
-        <text x="286" y="24" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.2">${xml(domain.axes)}</text>
-        <circle cx="309" cy="18" r="3.5" fill="${t.ink}"/>
+        <rect width="${cardWidth}" height="82" fill="${t.bg}" stroke="${t.line}"/>
+        <text x="16" y="20" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">${String(i + 1).padStart(2, '0')}</text>
+        <text x="16" y="50" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="18">${xml(label)}</text>
+        <text x="${cardWidth - 16}" y="20" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">${xml(repoLabel)}</text>
+        <circle cx="${cardWidth - 20}" cy="52" r="${Math.min(7, 3 + signal.repoCount)}" fill="${t.ink}"/>
       </g>`;
   }).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
-    <rect width="1200" height="430" fill="${t.bg}"/>
-    <text x="64" y="52" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH MAP / 02</text>
-    <text x="64" y="92" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="31">Systems · Modeling · Intelligence · Engineering</text>
-    <line x1="64" y1="116" x2="1136" y2="116" stroke="${t.line}"/>
+  const subtitle = sourceRepos.length
+    ? `Derived from ${sourceRepos.length} public source repositories · topics + descriptions`
+    : 'No public source repositories available';
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" viewBox="0 0 1200 ${height}">
+    <rect width="1200" height="${height}" fill="${t.bg}"/>
+    <text x="64" y="44" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH SIGNALS / LIVE</text>
+    <text x="64" y="80" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="28">Repository-derived topic map</text>
+    <text x="64" y="105" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10">${xml(subtitle)}</text>
     ${cards}
-    <text x="64" y="414" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.4">S = SYSTEMS   ·   M = MODELING   ·   I = INTELLIGENCE   ·   E = ENGINEERING</text>
+    <line x1="64" y1="${height - 34}" x2="1136" y2="${height - 34}" stroke="${t.line}"/>
+    <text x="64" y="${height - 14}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.2">NO MANUAL DOMAIN LIST · REBUILT FROM GITHUB METADATA</text>
   </svg>`;
 };
 
