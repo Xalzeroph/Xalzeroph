@@ -6,14 +6,17 @@ const README = new URL('../README.md', import.meta.url);
 const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
+const DATA = new URL('../profile-data.json', import.meta.url);
 
-const username = process.env.PROFILE_USERNAME || 'Xalzeroph';
+const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
+const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
+if (!username) throw new Error('PROFILE_USERNAME or GITHUB_REPOSITORY_OWNER is required.');
 const token = process.env.GITHUB_TOKEN || '';
 const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
 
 const headers = {
   Accept: 'application/vnd.github+json',
-  'User-Agent': 'xalzeroph-profile-readme'
+  'User-Agent': `${username}-profile-readme`
 };
 if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -24,6 +27,20 @@ const fetchJson = async (url, init = {}) => {
   });
   if (!response.ok) {
     throw new Error(`GitHub API failed: ${response.status} ${await response.text()}`);
+  }
+  return response.json();
+};
+
+const fetchPublicJson = async (url, extraHeaders = {}) => {
+  const response = await fetch(url, {
+    headers: {
+      'User-Agent': `${username}-profile-readme`,
+      Accept: 'application/json',
+      ...extraHeaders
+    }
+  });
+  if (!response.ok) {
+    throw new Error(`Public API failed: ${response.status} ${await response.text()}`);
   }
   return response.json();
 };
@@ -67,6 +84,93 @@ const fetchRepositoryIndex = async () => {
   }
   return all;
 };
+
+let previousProfileData = {};
+try {
+  previousProfileData = JSON.parse(await fs.readFile(DATA, 'utf8'));
+} catch {
+  previousProfileData = {};
+}
+
+const [githubProfile, githubSocialAccounts, orcidWorksPayload] = await Promise.all([
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`),
+  fetchPublicJson(
+    `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
+    { Accept: 'application/json' }
+  ).catch(() => null)
+]);
+
+const profileAuthority = {
+  login: githubProfile.login || username,
+  name: githubProfile.name || githubProfile.login || username,
+  bio: githubProfile.bio || '',
+  blog: githubProfile.blog || '',
+  location: githubProfile.location || '',
+  company: githubProfile.company || '',
+  hireable: Boolean(githubProfile.hireable),
+  avatarUrl: githubProfile.avatar_url || '',
+  profileUrl: githubProfile.html_url || `https://github.com/${username}`,
+  followers: Number(githubProfile.followers || 0),
+  following: Number(githubProfile.following || 0),
+  publicRepos: Number(githubProfile.public_repos || 0),
+  updatedAt: githubProfile.updated_at || '',
+  social: (Array.isArray(githubSocialAccounts) ? githubSocialAccounts : [])
+    .map(item => ({
+      provider: String(item.provider || 'generic'),
+      url: String(item.url || '')
+    }))
+    .filter(item => item.url)
+    .sort((a, b) => a.provider.localeCompare(b.provider) || a.url.localeCompare(b.url)),
+  orcid: {
+    id: orcidId,
+    url: `https://orcid.org/${orcidId}`
+  }
+};
+
+const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
+  .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
+  .filter(Boolean)
+  .map(work => {
+    const publicationDate = work?.['publication-date'] || {};
+    const year = publicationDate?.year?.value || '';
+    const month = publicationDate?.month?.value || '';
+    const day = publicationDate?.day?.value || '';
+    const date = [year, month, day].filter(Boolean).join('-');
+    const externalIds = Array.isArray(work?.['external-ids']?.['external-id'])
+      ? work['external-ids']['external-id']
+      : [];
+    const doi = externalIds.find(item =>
+      String(item?.['external-id-type'] || '').toLowerCase() === 'doi'
+    );
+    const externalUrl = doi?.['external-id-url']?.value ||
+      work?.url?.value ||
+      (doi?.['external-id-value']
+        ? `https://doi.org/${doi['external-id-value']}`
+        : '');
+
+    return {
+      title: work?.title?.title?.value || '',
+      subtitle: work?.title?.subtitle?.value || '',
+      journal: work?.['journal-title']?.value || '',
+      type: work?.type || '',
+      date,
+      year: year ? Number(year) : null,
+      url: externalUrl,
+      doi: doi?.['external-id-value'] || ''
+    };
+  })
+  .filter(work => work.title)
+  .sort((a, b) =>
+    String(b.date || '').localeCompare(String(a.date || '')) ||
+    a.title.localeCompare(b.title)
+  );
+
+const orcidWorks = orcidWorksPayload === null
+  ? (Array.isArray(previousProfileData.publications)
+      ? previousProfileData.publications
+      : [])
+  : liveOrcidWorks;
 
 const today = new Date();
 const contributionTo = new Date(Date.UTC(
@@ -323,6 +427,8 @@ const snapshotRows = repos
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const snapshotJson = JSON.stringify({
+  profile: profileAuthority,
+  publications: orcidWorks,
   repositories: snapshotRows,
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
@@ -367,7 +473,29 @@ if (!latestStarSnapshot) {
   }
 }
 
-if (!forceRefresh && previousHash && previousHash === snapshotHash) {
+const requiredGeneratedFiles = [
+  DATA,
+  README,
+  README_ZH,
+  new URL('../assets/profile-header-light.svg', import.meta.url),
+  new URL('../assets/profile-header-dark.svg', import.meta.url),
+  new URL('../assets/profile-observatory-light.svg', import.meta.url),
+  new URL('../assets/profile-observatory-dark.svg', import.meta.url)
+];
+
+const generatedSurfaceReady = (
+  await Promise.all(requiredGeneratedFiles.map(file =>
+    fs.access(file).then(() => true).catch(() => false)
+  ))
+).every(Boolean);
+
+if (
+  !forceRefresh &&
+  generatedSurfaceReady &&
+  Number(previousState.version || 0) === 8 &&
+  previousHash &&
+  previousHash === snapshotHash
+) {
   console.log(JSON.stringify({
     changed: false,
     snapshotHash,
