@@ -179,3 +179,39 @@ The next design pass should investigate:
 - responsive composition patterns that reduce vertical scroll without making GitHub mobile unreadable.
 
 The governing rule is simple: if a new idea does not answer a new question, improve an existing module instead of adding another card.
+
+
+## Second-pass findings
+
+### Simon Willison
+
+A compact three-column live ledger can carry multiple time-ordered streams without repeating descriptive project prose. The lesson is information density, not the exact feed sources.
+
+Absorbed: temporal content stays ledger-like; descriptive prose remains in Selected Systems.
+
+### Orhun
+
+A long technical profile stays scannable when identity, aggregate statistics, project families, and current work are separated into semantic layers.
+
+Absorbed: the profile index is generated from level-two headings; owned work, collaboration evidence, and current activity remain separate.
+
+### Tim Burgan
+
+Issues plus Actions can make a README a stateful GitHub-native interaction surface. The mechanism is useful evidence that README state can be event-driven, but novelty interaction does not fit this research/developer profile.
+
+### Halfrost and research-oriented profiles
+
+Research identity is strongest when claims are paired with research artifacts and evidence rather than generic skill inventories. Research Map, Research Topology, and evidence-backed collaboration remain first-class.
+
+## Activity Trajectory / 11
+
+The profile previously exposed a rolling 365-day activity window but no longitudinal comparison. Trajectory adds the immediately preceding 365-day window using the same GitHub contribution authority and the same summarization code.
+
+Metrics:
+
+- total contributions;
+- active days;
+- peak contribution day;
+- longest active streak.
+
+Both raw day series are included in the snapshot hash. Each metric is normalized only against its own current/previous pair. Delta values are descriptive, and the visualization explicitly states that it is not a productivity score.
