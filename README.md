@@ -29,7 +29,44 @@
 ## Selected systems
 
 <!-- selected_systems starts -->
-_Updating from GitHub pinned repositories…_
+<table><tr><td width="33%" valign="top">
+<h3><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></h3>
+<sub>Python · 2 ★ · 1 forks</sub>
+<br><br>
+Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.
+<br><br>
+<sub>Agent Evaluation · Agent Research · Agentic AI</sub>
+</td><td width="33%" valign="top">
+<h3><a href="https://github.com/Xalzeroph/Charterion">Charterion ↗</a></h3>
+<sub>TypeScript · 3 ★ · 0 forks</sub>
+<br><br>
+Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.
+<br><br>
+<sub>Agent Orchestration · Chatgpt · Multi Agent</sub>
+</td><td width="33%" valign="top">
+<h3><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell ↗</a></h3>
+<sub>Rust · 3 ★ · 0 forks</sub>
+<br><br>
+AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.
+<br><br>
+<sub>Algorithmic Trading · Backtesting · Binance</sub>
+</td></tr></table>
+<table><tr><td width="33%" valign="top">
+<h3><a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration ↗</a></h3>
+<sub>Python · 1 ★ · 0 forks</sub>
+<br><br>
+Public source repository.
+</td><td width="33%" valign="top">
+<h3><a href="https://github.com/Xalzeroph/C-ACT">C-ACT ↗</a></h3>
+<sub>Python · 1 ★ · 0 forks</sub>
+<br><br>
+Public source repository.
+</td><td width="33%" valign="top">
+<h3><a href="https://github.com/Xalzeroph/math_modeling-agent">math_modeling-agent ↗</a></h3>
+<sub>Python · 1 ★ · 0 forks</sub>
+<br><br>
+a math_modeling-agent
+</td></tr></table>
 <!-- selected_systems ends -->
 
 <p align="right">
