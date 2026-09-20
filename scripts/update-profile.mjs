@@ -1518,10 +1518,12 @@ const monthLabelsZh = {
 };
 
 const localizeSvgZh = (source) => {
-  let localized = zhSvgReplacements.reduce(
-    (output, [from, to]) => output.replaceAll(from, to),
-    source
-  );
+  let localized = [...zhSvgReplacements]
+    .sort((a, b) => b[0].length - a[0].length)
+    .reduce(
+      (output, [from, to]) => output.replaceAll(from, to),
+      source
+    );
 
   localized = localized
     .replace(/(\d+) repos?\b/g, '$1 个仓库')
