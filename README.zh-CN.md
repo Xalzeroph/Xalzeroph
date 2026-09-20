@@ -89,7 +89,20 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Xalzeroph 公共源码仓库、Star、Fork、近期活动、语言构成与最新推送项目的实时摘要。" src="./assets/profile-metrics-zh-light.svg" width="100%">
 </picture>
 
-## 贡献节奏
+## 档案观测台
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-zh-light.svg">
+  <img alt="汇总贡献节奏、长期活动、仓库指标、开源协作、Star 与发布状态的实时观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>深度分析</b> · <sub>展开查看各组成视图</sub></summary>
+
+<br>
+
+### 贡献节奏
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-zh-dark.svg">
@@ -97,7 +110,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="最近 365 天的实时贡献节奏。" src="./assets/profile-contrib-zh-light.svg" width="100%">
 </picture>
 
-## 贡献地形
+### 贡献地形
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-terrain-zh-dark.svg">
@@ -105,7 +118,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="根据 GitHub 贡献日历生成的动态贡献地形。" src="./assets/profile-terrain-zh-light.svg" width="100%">
 </picture>
 
-## 活动轨迹
+### 活动轨迹
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-trajectory-zh-dark.svg">
@@ -113,7 +126,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="./assets/profile-trajectory-zh-light.svg" width="100%">
 </picture>
 
-## Star 趋势
+### Star 趋势
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-stars-zh-dark.svg">
@@ -121,13 +134,15 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="公共源码仓库的聚合 Star 历史。" src="./assets/profile-stars-zh-light.svg" width="100%">
 </picture>
 
-## 里程碑
+### 里程碑
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-milestones-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-milestones-zh-light.svg">
   <img alt="根据仓库与贡献数据生成的客观 GitHub 里程碑。" src="./assets/profile-milestones-zh-light.svg" width="100%">
 </picture>
+
+</details>
 
 ## 研究拓扑
 

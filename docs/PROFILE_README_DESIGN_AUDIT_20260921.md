@@ -215,3 +215,38 @@ Metrics:
 - longest active streak.
 
 Both raw day series are included in the snapshot hash. Each metric is normalized only against its own current/previous pair. Delta values are descriptive, and the visualization explicitly states that it is not a productivity score.
+
+
+## Third-pass findings
+
+### Adam Alston, JH3Y, Xunzhuo, and other single-surface profiles
+
+A strong profile can sometimes be almost entirely one carefully designed full-width visual. The relevant lesson is not to delete useful evidence, but to create a dominant summary surface that makes the page legible before the reader decides whether to inspect detail.
+
+### Filip Troniček
+
+A concise primary profile with deeper material inside `<details>` provides strong progressive disclosure. Secondary evidence remains available without competing with the primary narrative.
+
+### Rednafi and compact writing-led profiles
+
+A small chronological table of recent writing can be highly effective when an authoritative writing source exists. The current public ORCID record has no works, so a research-output stream is intentionally deferred instead of rendering an empty or manually maintained section.
+
+### Jaywcjlove
+
+Large bodies of work become comprehensible when grouped into project families. The current profile already encodes research-signal and capability relationships; any future family layer should be inferred from repository metadata instead of becoming another manually maintained catalog.
+
+## Profile Observatory / 12
+
+The observatory applies the single-surface and progressive-disclosure patterns to the existing analytics stack.
+
+Visible summary:
+
+- 53-week contribution ridge;
+- repository / star / fork / contribution / active-day / collaboration-PR snapshot;
+- current vs previous 365-day trajectory;
+- star momentum;
+- release count.
+
+The original detailed analytics are not removed. They move into a `Deep analytics` disclosure below the observatory, preserving the detailed heatmap, terrain, trajectory, star history, and milestone views.
+
+This reduces top-level heading count and vertical scroll while retaining all underlying evidence. The generated Profile Index automatically follows the simplified level-two heading structure.

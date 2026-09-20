@@ -1122,6 +1122,123 @@ const activityTrajectorySvg = (themeName) => {
   '</svg>';
 };
 
+const profileObservatorySvg = (themeName) => {
+  const t = themes[themeName];
+  const weekly = (contributionCalendar.weeks || []).slice(-53).map(week =>
+    (week.contributionDays || []).reduce((sum, day) => sum + Number(day.contributionCount || 0), 0)
+  );
+
+  const ridgeLeft = 88;
+  const ridgeRight = 724;
+  const ridgeTop = 144;
+  const ridgeBottom = 284;
+  const ridgeMax = Math.max(1, ...weekly);
+  const ridgeStep = weekly.length > 1 ? (ridgeRight - ridgeLeft) / (weekly.length - 1) : 0;
+  const ridgePoints = weekly.map((count, i) => {
+    const x = ridgeLeft + i * ridgeStep;
+    const y = ridgeBottom - (Math.log1p(count) / Math.log1p(ridgeMax)) * (ridgeBottom - ridgeTop);
+    return [x, y];
+  });
+  const ridgePath = ridgePoints.map(([x, y], i) =>
+    (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1)
+  ).join(' ');
+
+  const extPrs = externalContributions.reduce((sum, item) => sum + item.pullRequests, 0);
+  const releaseCount = releaseLists.flat().filter(release => !release.draft).length;
+  const snapshotMetrics = [
+    ['SOURCE REPOS', totals.repos],
+    ['STARS', totals.stars],
+    ['FORKS', totals.forks],
+    ['CONTRIBUTIONS / 365D', contributionSummary.total],
+    ['ACTIVE DAYS / 365D', contributionSummary.activeDays],
+    ['COLLAB PRS / 365D', extPrs]
+  ];
+
+  const snapshotSvg = snapshotMetrics.map(([label, value], i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const x = 806 + col * 158;
+    const y = 158 + row * 58;
+    return '<text x="' + x + '" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="1">' + label + '</text>' +
+      '<text x="' + x + '" y="' + (y + 25) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22">' + value + '</text>';
+  }).join('');
+
+  const trajectoryMetrics = [
+    ['CONTRIBUTIONS', contributionSummary.total, previousContributionSummary.total],
+    ['ACTIVE DAYS', contributionSummary.activeDays, previousContributionSummary.activeDays],
+    ['PEAK DAY', contributionSummary.maxDay, previousContributionSummary.maxDay],
+    ['LONGEST STREAK', contributionSummary.longestStreak, previousContributionSummary.longestStreak]
+  ];
+  const trajectorySvg = trajectoryMetrics.map(([label, current, previous], i) => {
+    const y = 410 + i * 34;
+    const delta = current - previous;
+    const deltaText = (delta > 0 ? '+' : '') + delta;
+    return '<text x="88" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700">' + label + '</text>' +
+      '<text x="310" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">' + current + '</text>' +
+      '<text x="390" y="' + y + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">' + previous + '</text>' +
+      '<text x="520" y="' + y + '" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="end">Δ ' + deltaText + '</text>';
+  }).join('');
+
+  const starEvents = aggregateStarTimeline;
+  const starLeft = 642;
+  const starRight = 1110;
+  const starTop = 404;
+  const starBottom = 526;
+  let starPoints = [[starLeft, starBottom], [starRight, starBottom]];
+  if (starEvents.length) {
+    const start = Date.parse(starEvents[0].date + 'T00:00:00Z');
+    const end = Math.max(start + 86400000, Date.parse(starEvents.at(-1).date + 'T00:00:00Z'));
+    const max = Math.max(1, starEvents.at(-1).cumulative);
+    starPoints = starEvents.map(event => {
+      const time = Date.parse(event.date + 'T00:00:00Z');
+      return [
+        starLeft + ((time - start) / (end - start)) * (starRight - starLeft),
+        starBottom - (event.cumulative / max) * (starBottom - starTop)
+      ];
+    });
+  }
+  const starPath = starPoints.map(([x, y], i) =>
+    (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1)
+  ).join(' ');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">' +
+    '<rect width="1200" height="620" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PROFILE OBSERVATORY / 12</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">One surface, multiple live signals</text>' +
+    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+
+    '<rect x="64" y="116" width="692" height="214" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="88" y="138" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">CONTRIBUTION / 53 WEEKS</text>' +
+    '<path d="' + ridgePath + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
+      '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.4s" fill="freeze"/>' +
+    '</path>' +
+    '<line x1="' + ridgeLeft + '" y1="' + ridgeBottom + '" x2="' + ridgeRight + '" y2="' + ridgeBottom + '" stroke="' + t.line + '"/>' +
+
+    '<rect x="780" y="116" width="356" height="214" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="806" y="138" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">SNAPSHOT</text>' +
+    snapshotSvg +
+
+    '<rect x="64" y="350" width="520" height="210" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="88" y="378" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">TRAJECTORY / CURRENT · PREVIOUS · Δ</text>' +
+    '<text x="310" y="393" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end">CURRENT</text>' +
+    '<text x="390" y="393" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end">PREVIOUS</text>' +
+    trajectorySvg +
+
+    '<rect x="608" y="350" width="528" height="210" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="634" y="378" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">STAR MOMENTUM</text>' +
+    '<text x="1110" y="378" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end">' + releaseCount + ' RELEASES</text>' +
+    '<path d="' + starPath + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
+      '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
+    '</path>' +
+    '<circle cx="' + starPoints.at(-1)[0] + '" cy="' + starPoints.at(-1)[1] + '" r="4" fill="' + semanticColors.gold + '">' +
+      '<animate attributeName="r" values="3;7;3" dur="2.4s" repeatCount="indefinite"/>' +
+    '</circle>' +
+
+    '<text x="64" y="594" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">DETAIL VIEWS REMAIN AVAILABLE BELOW</text>' +
+    svgBrandMark(t, 1136, 594) +
+  '</svg>';
+};
+
 const starMomentumSvg = (themeName) => {
   const t = themes[themeName];
   const events = aggregateStarTimeline;
@@ -1509,6 +1626,13 @@ const zhSvgReplacements = [
   ['CURRENT · ', '当前 · '],
   ['PREVIOUS · ', '前一周期 · '],
   ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
+  ['PROFILE OBSERVATORY / 12', '档案观测台 / 12'],
+  ['One surface, multiple live signals', '单一视图，汇聚多路实时信号'],
+  ['CONTRIBUTION / 53 WEEKS', '贡献 / 53 周'],
+  ['SNAPSHOT', '快照'],
+  ['TRAJECTORY / CURRENT · PREVIOUS · Δ', '轨迹 / 当前 · 前一周期 · Δ'],
+  ['COLLAB PRS / 365D', '协作 PR / 365 天'],
+  ['DETAIL VIEWS REMAIN AVAILABLE BELOW', '下方保留完整细节视图'],
   ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 
@@ -1745,6 +1869,7 @@ const svgRenderers = [
   ['capabilities', capabilityIndexSvg],
   ['terrain', contributionTerrainSvg],
   ['trajectory', activityTrajectorySvg],
+  ['observatory', profileObservatorySvg],
   ['stars', starMomentumSvg],
   ['milestones', milestonesSvg],
   ['topology', researchTopologySvg],
