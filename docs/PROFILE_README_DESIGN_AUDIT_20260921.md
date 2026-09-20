@@ -44,7 +44,7 @@ The strongest information-architecture idea is the explicit separation between â
 Absorbed:
 
 - Selected Systems = owned/source systems;
-- Open-source Footprint = contributions outside owned repositories;
+- Open-source Footprint = public collaboration beyond personally owned repositories;
 - secondary material should remain subordinate to the primary research/developer narrative.
 
 ### lowlighter
@@ -112,7 +112,7 @@ Absorbed:
 | Typing/status | Ticker + Live Console | live GitHub snapshot |
 | Skill badges | Capability Index | language bytes + research signals |
 | Top repositories | Selected Systems | live ranking |
-| Projects contributed to | Open-source Footprint | GitHub ContributionsCollection |
+| Projects collaborated on | Open-source Footprint | GitHub ContributionsCollection |
 | GitHub stats | Open-source Pulse | repository metadata |
 | Contribution heatmap | Contribution Rhythm | contribution calendar |
 | 3D contribution view | Contribution Terrain | contribution calendar |
@@ -124,7 +124,7 @@ Absorbed:
 
 ## Open-source Footprint / 09
 
-This module answers a question Selected Systems cannot answer: where does the user contribute outside repositories they own?
+This module answers a question Selected Systems cannot answer: where does the user collaborate beyond repositories personally owned by the account?
 
 Source data:
 
@@ -136,7 +136,7 @@ Source data:
 Rules:
 
 - private repositories are excluded;
-- repositories owned by Xalzeroph are excluded;
+- repositories owned directly by the Xalzeroph personal account are excluded; organization repositories remain visible because the GitHub contribution record treats them as collaboration surfaces;
 - repositories rank primarily by measured contribution count;
 - contribution counts are included in the canonical snapshot hash;
 - only public GitHub-native evidence is displayed.
