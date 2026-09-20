@@ -250,3 +250,19 @@ Visible summary:
 The original detailed analytics are not removed. They move into a `Deep analytics` disclosure below the observatory, preserving the detailed heatmap, terrain, trajectory, star history, and milestone views.
 
 This reduces top-level heading count and vertical scroll while retaining all underlying evidence. The generated Profile Index automatically follows the simplified level-two heading structure.
+
+
+## Star-history authority correction
+
+The initial Star Momentum implementation attempted to enumerate timestamped stargazer events from every owned source repository using the Profile repository's workflow token. GitHub scopes that token to the Profile repository, so timestamped stargazer requests against sibling repositories are rejected. Treating those failures as an empty event list produced a visually valid but semantically false “0 history” state.
+
+The profile now uses a repository-local longitudinal authority instead:
+
+- the existing repository index remains the source of current aggregate star counts;
+- `.profile-state.json` stores an aggregate star snapshot only when the measured total actually changes;
+- same-day changes update the same daily point instead of producing artificial hourly samples;
+- Star Momentum and Observatory read that persisted history;
+- no PAT, webhook, Vercel service, or third-party stats host is required;
+- scheduled unchanged runs still exit through the hash fast path and do not rewrite README.
+
+Historical coverage therefore begins when this authority is introduced. The profile does not fabricate pre-observation star timestamps.
