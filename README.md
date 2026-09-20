@@ -207,6 +207,14 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <br>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-name-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-name-light.svg">
+  <img alt="Animated identity geometry explaining X, ZERO, ALEPH, aleph-zero, and infinity." src="./assets/profile-name-light.svg" width="100%">
+</picture>
+
+<br>
+
 **Xalzeroph** *(zal-ZEH-roff)* begins with **X**, the algebraic unknown.
 
 Within the name, `ZERO` remains intact; `ALEPH` is preserved in sequence — `A–L–E–P–H` — with both sharing the same `E`. Their overlap evokes $\aleph_0$, *aleph-zero*: the first infinite cardinal, the cardinality of the natural numbers.
