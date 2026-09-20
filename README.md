@@ -125,12 +125,12 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Animated repository and research-topic topology generated from public GitHub metadata." src="./assets/profile-topology-light.svg" width="100%">
 </picture>
 
-## Open-source footprint
+## Open-source collaboration footprint
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-light.svg">
-  <img alt="Public external repositories contributed to over the last 365 days, grouped by commits, pull requests, and reviews." src="./assets/profile-footprint-light.svg" width="100%">
+  <img alt="Public repositories contributed to over the last 365 days, grouped by commits, pull requests, and reviews." src="./assets/profile-footprint-light.svg" width="100%">
 </picture>
 
 ## Live console

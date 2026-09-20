@@ -1165,7 +1165,7 @@ const openSourceFootprintSvg = (themeName) => {
       '</text>' +
     '</g>';
   }).join('') :
-    '<text x="72" y="205" fill="' + t.muted + '" font-family="Georgia,Times New Roman,serif" font-size="18">No public external contribution history in this window.</text>';
+    '<text x="72" y="205" fill="' + t.muted + '" font-family="Georgia,Times New Roman,serif" font-size="18">No public collaboration history in this window.</text>';
 
   const metric = (x, label, value, color) =>
     '<circle cx="' + x + '" cy="128" r="4" fill="' + color + '"/>' +
@@ -1175,9 +1175,9 @@ const openSourceFootprintSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">' +
     '<rect width="1200" height="450" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE FOOTPRINT / 09</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">External repositories contributed to in the last 365 days</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Public repositories contributed to in the last 365 days</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
-    metric(72, 'EXTERNAL REPOS', externalContributions.length, semanticColors.gold) +
+    metric(72, 'CONTRIBUTED REPOS', externalContributions.length, semanticColors.gold) +
     metric(310, 'COMMITS', totalsExternal.commits, semanticColors.blue) +
     metric(510, 'PULL REQUESTS', totalsExternal.pullRequests, semanticColors.violet) +
     metric(760, 'REVIEWS', totalsExternal.reviews, semanticColors.teal) +
@@ -1189,7 +1189,7 @@ const openSourceFootprintSvg = (themeName) => {
     '</g>' +
     rows +
     '<line x1="64" y1="420" x2="1136" y2="420" stroke="' + t.line + '"/>' +
-    '<text x="64" y="438" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PUBLIC CONTRIBUTIONS ONLY · COMMITS + PULL REQUESTS + REVIEWS</text>' +
+    '<text x="64" y="438" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PUBLIC COLLABORATION · COMMITS + PULL REQUESTS + REVIEWS</text>' +
     svgBrandMark(t, 1136, 438) +
   '</svg>';
 };
@@ -1209,9 +1209,9 @@ const liveConsoleSvg = (themeName) => {
     .join(' · ') || 'idle';
 
   const lines = [
-    ['SOURCE', totals.repos + ' repos · ' + totals.stars + ' stars · ' + totals.active30 + ' active / 30d'],
+    ['SOURCE', 'repos=' + totals.repos + ' · stars=' + totals.stars + ' · active30=' + totals.active30],
     ['SIGNAL', signal],
-    ['RHYTHM', Number(contributionCalendar.totalContributions || 0) + ' contributions · ' + contributionActiveDays + ' active days · ' + contributionLongestStreak + 'd streak'],
+    ['RHYTHM', 'contributions=' + Number(contributionCalendar.totalContributions || 0) + ' · activeDays=' + contributionActiveDays + ' · streakDays=' + contributionLongestStreak],
     ['ROUTE', 'X  →  0  →  ∞']
   ];
 
@@ -1316,25 +1316,26 @@ const zhSvgReplacements = [
   ['RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
   ['Repositories connected by live research signals', '由实时研究信号连接的仓库'],
   ['OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
-  ['External repositories contributed to in the last 365 days', '最近 365 天参与贡献的外部仓库'],
-  ['EXTERNAL REPOS', '外部仓库'],
+  ['Public repositories contributed to in the last 365 days', '最近 365 天参与贡献的公开仓库'],
+  ['CONTRIBUTED REPOS', '贡献仓库'],
   ['COMMITS', '提交'],
   ['PULL REQUESTS', 'PR'],
   ['REVIEWS', '评审'],
   ['CONTRIBUTION MIX', '贡献构成'],
-  ['PUBLIC CONTRIBUTIONS ONLY · COMMITS + PULL REQUESTS + REVIEWS', '仅展示公开贡献 · 提交 + PR + 评审'],
-  ['No public external contribution history in this window.', '该时间窗口内暂无公开外部贡献记录。'],
+  ['PUBLIC COLLABORATION · COMMITS + PULL REQUESTS + REVIEWS', '公开协作 · 提交 + PR + 评审'],
+  ['No public collaboration history in this window.', '该时间窗口内暂无公开协作记录。'],
   ['LIVE CONSOLE / 10', '实时终端 / 10'],
   ['Live profile state from GitHub-native data', '基于 GitHub 原生数据的实时状态'],
   ['$ SOURCE', '$ 源码'],
   ['$ SIGNAL', '$ 信号'],
   ['$ RHYTHM', '$ 节奏'],
   ['$ ROUTE', '$ 路径'],
-  [' contributions · ', ' 次贡献 · '],
-  [' active days · ', ' 个活跃日 · '],
-  [' stars · ', ' 个 STAR · '],
-  [' active / 30d', ' 近 30 天活跃'],
-  ['d streak', ' 天连续活跃'],
+  ['repos=', '仓库='],
+  ['stars=', 'STAR='],
+  ['active30=', '近30天活跃='],
+  ['contributions=', '贡献='],
+  ['activeDays=', '活跃日='],
+  ['streakDays=', '连续活跃天数='],
   ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 

@@ -117,17 +117,19 @@ const forbiddenChineseUiFragments = [
   'CONTRIBUTIONS / 365D',
   'ACTIVE DAYS / 365D',
   'OPEN-SOURCE FOOTPRINT / 09',
-  'External repositories contributed to in the last 365 days',
-  'EXTERNAL REPOS',
+  'Public repositories contributed to in the last 365 days',
+  'CONTRIBUTED REPOS',
   'CONTRIBUTION MIX',
-  'PUBLIC CONTRIBUTIONS ONLY',
-  'No public external contribution history in this window.',
+  'PUBLIC COLLABORATION',
+  'No public collaboration history in this window.',
   'LIVE CONSOLE / 10',
   'Live profile state from GitHub-native data',
   '$ SOURCE',
   '$ SIGNAL',
   '$ RHYTHM',
-  '$ ROUTE'
+  '$ ROUTE',
+  'PUBLIC 贡献数 ONLY',
+  'External repositories contributed to'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
