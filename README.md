@@ -80,7 +80,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-light.svg">
-  <img alt="Live monochrome summary of Xalzeroph public source repositories, stars, forks, recent activity, language mix, and recently pushed projects." src="./assets/profile-metrics-light.svg" width="100%">
+  <img alt="Live summary of Xalzeroph public source repositories, stars, forks, recent activity, language mix, and recently pushed projects." src="./assets/profile-metrics-light.svg" width="100%">
 </picture>
 
 ## Contribution rhythm
@@ -88,7 +88,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-light.svg">
-  <img alt="Live monochrome contribution rhythm for the last 365 days." src="./assets/profile-contrib-light.svg" width="100%">
+  <img alt="Live contribution rhythm for the last 365 days." src="./assets/profile-contrib-light.svg" width="100%">
 </picture>
 
 ## Contribution terrain
@@ -96,7 +96,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-terrain-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-terrain-light.svg">
-  <img alt="Animated monochrome contribution terrain derived from the GitHub contribution calendar." src="./assets/profile-terrain-light.svg" width="100%">
+  <img alt="Animated contribution terrain derived from the GitHub contribution calendar." src="./assets/profile-terrain-light.svg" width="100%">
 </picture>
 
 ## Star momentum
