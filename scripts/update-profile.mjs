@@ -1,11 +1,14 @@
 import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
+const STATE = new URL('../.profile-state.json', import.meta.url);
 
 const username = process.env.PROFILE_USERNAME || 'Xalzeroph';
 const token = process.env.GITHUB_TOKEN || '';
+const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
 
 const headers = {
   Accept: 'application/vnd.github+json',
@@ -39,11 +42,69 @@ const xml = (value) => String(value ?? '')
   .replaceAll('"', '&quot;')
   .replaceAll("'", '&apos;');
 
-const repos = await fetchJson(
-  `https://api.github.com/users/${username}/repos?per_page=100&sort=pushed&type=owner`
-);
+const fetchRepositoryIndex = async () => {
+  const all = [];
+  for (let page = 1; ; page += 1) {
+    const batch = await fetchJson(
+      `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&page=${page}&sort=full_name&type=owner`
+    );
+    all.push(...batch);
+    if (batch.length < 100) break;
+  }
+  return all;
+};
 
+const repos = await fetchRepositoryIndex();
 const exclude = new Set([username, `${username}.github.io`]);
+
+const snapshotRows = repos
+  .filter(repo => !repo.private && !exclude.has(repo.name))
+  .map(repo => ({
+    name: repo.name,
+    full_name: repo.full_name,
+    fork: Boolean(repo.fork),
+    archived: Boolean(repo.archived),
+    visibility: repo.visibility || (repo.private ? 'private' : 'public'),
+    description: repo.description || '',
+    topics: [...(repo.topics || [])].sort(),
+    language: repo.language || '',
+    stars: Number(repo.stargazers_count || 0),
+    forks: Number(repo.forks_count || 0),
+    pushed_at: repo.pushed_at || ''
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const snapshotJson = JSON.stringify(snapshotRows);
+const snapshotHash = crypto
+  .createHash('sha256')
+  .update(snapshotJson)
+  .digest('hex');
+
+let previousHash = '';
+try {
+  const state = JSON.parse(await fs.readFile(STATE, 'utf8'));
+  previousHash = String(state.snapshotHash || '');
+} catch {
+  previousHash = '';
+}
+
+if (!forceRefresh && previousHash && previousHash === snapshotHash) {
+  console.log(JSON.stringify({
+    changed: false,
+    snapshotHash,
+    repositoriesChecked: snapshotRows.length
+  }, null, 2));
+  process.exit(0);
+}
+
+console.log(JSON.stringify({
+  changed: true,
+  forced: forceRefresh,
+  previousHash: previousHash || null,
+  snapshotHash,
+  repositoriesChecked: snapshotRows.length
+}, null, 2));
+
 const sourceBase = repos
   .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name));
 
@@ -365,7 +426,19 @@ readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown());
 readme = replaceMarker(readme, 'recent_work', recentLines.join('\n'));
 await fs.writeFile(README, readme);
 
+await fs.writeFile(
+  STATE,
+  JSON.stringify({
+    version: 1,
+    snapshotHash,
+    repositoriesChecked: snapshotRows.length,
+    generatedAt: new Date().toISOString()
+  }, null, 2) + '\n'
+);
+
 console.log(JSON.stringify({
+  changed: true,
+  snapshotHash,
   sourceRepos: totals.repos,
   selectedRepos: selectedRepos.map(repo => repo.name),
   stars: totals.stars,
