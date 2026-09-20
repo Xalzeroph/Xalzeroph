@@ -43,10 +43,10 @@ jobs:
           PROFILE_USERNAME: Xalzeroph
           FORCE_PROFILE_REFRESH: "false"
         run: |
-          before="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg | sha256sum)"
+          before="$(sha256sum README.md .profile-state.json assets/profile-ticker-light.svg assets/profile-ticker-dark.svg assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-capabilities-light.svg assets/profile-capabilities-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg assets/profile-terrain-light.svg assets/profile-terrain-dark.svg assets/profile-stars-light.svg assets/profile-stars-dark.svg assets/profile-milestones-light.svg assets/profile-milestones-dark.svg assets/profile-topology-light.svg assets/profile-topology-dark.svg assets/profile-footer-light.svg assets/profile-footer-dark.svg | sha256sum)"
           output="$(node scripts/update-profile.mjs)"
           echo "$output"
-          after="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg | sha256sum)"
+          after="$(sha256sum README.md .profile-state.json assets/profile-ticker-light.svg assets/profile-ticker-dark.svg assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-capabilities-light.svg assets/profile-capabilities-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg assets/profile-terrain-light.svg assets/profile-terrain-dark.svg assets/profile-stars-light.svg assets/profile-stars-dark.svg assets/profile-milestones-light.svg assets/profile-milestones-dark.svg assets/profile-topology-light.svg assets/profile-topology-dark.svg assets/profile-footer-light.svg assets/profile-footer-dark.svg | sha256sum)"
 
           if [ "$before" != "$after" ]; then
             echo "Fast path mutated generated files despite unchanged repository snapshot."
