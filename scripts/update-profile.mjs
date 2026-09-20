@@ -846,6 +846,19 @@ const heroGeometrySvg = (t) => {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + signalColor(i) + '" stroke-width="' + (i % 5 === 0 ? 1.5 : 1) + '" opacity="' + (i % 3 === 0 ? .72 : .42) + '"/>';
   }).join('');
 
+  const projectionAngle = Math.PI / 6;
+  const projectionScale = .74;
+  const projectedVertices = vertices.map(([x, y]) => [
+    (x * Math.cos(projectionAngle) - y * Math.sin(projectionAngle)) * projectionScale,
+    (x * Math.sin(projectionAngle) + y * Math.cos(projectionAngle)) * projectionScale
+  ]);
+  const projectionSvg = vertices.map(([x1, y1], i) => {
+    const [x2, y2] = projectedVertices[i];
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + signalColor(i) + '" stroke-width=".8" opacity=".26">' +
+      '<animate attributeName="opacity" values=".10;.42;.10" dur="' + (3.8 + i * .19).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</line>';
+  }).join('');
+
   const nodeSvg = vertices.map(([x,y], i) =>
     '<circle cx="' + x + '" cy="' + y + '" r="' + (i < 6 ? 4.2 : 3) + '" fill="' + signalColor(i) + '">' +
       '<animate attributeName="r" values="' + (i < 6 ? 3.3 : 2.4) + ';' + (i < 6 ? 5.4 : 4.1) + ';' + (i < 6 ? 3.3 : 2.4) + '" dur="' + (2.1 + i * .17).toFixed(2) + 's" repeatCount="indefinite"/>' +
@@ -874,7 +887,7 @@ const heroGeometrySvg = (t) => {
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="-360 ' + cx + ' ' + cy + '" dur="31s" repeatCount="indefinite"/>' +
     '</circle>' +
     '<g transform="translate(' + cx + ' ' + cy + ')">' +
-      '<g>' + edgeSvg + nodeSvg +
+      '<g>' + edgeSvg + projectionSvg + nodeSvg +
         '<animateTransform attributeName="transform" type="rotate" values="-8 0 0;8 0 0;-8 0 0" dur="7.5s" repeatCount="indefinite"/>' +
       '</g>' +
       '<g opacity=".28" transform="scale(.74) rotate(30)">' + edgeSvg +
@@ -1612,6 +1625,7 @@ const capabilityIndexSvg = (themeName) => {
     signalRows +
     scanningVeil(t, semanticColors.teal, 62, 104, 1076, height - 138, 11) +
     kineticGlyph(t, 4, 1082, 58, .52) +
+    sectionChrome(t, 4, height) +
     svgBrandMark(t, 1136, height - 18) +
   '</svg>';
 };
@@ -2111,6 +2125,7 @@ const openSourceFootprintSvg = (themeName) => {
     rows +
     scanningVeil(t, semanticColors.violet, 420, 160, 620, 240, 8.8) +
     kineticGlyph(t, 9, 1080, 58, .5) +
+    sectionChrome(t, 9, 450) +
     '<line x1="64" y1="420" x2="1136" y2="420" stroke="' + t.line + '"/>' +
     '<text x="64" y="438" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PUBLIC COLLABORATION · COMMITS + PULL REQUESTS + REVIEWS</text>' +
     svgBrandMark(t, 1136, 438) +
@@ -2176,6 +2191,7 @@ const liveConsoleSvg = (themeName) => {
       '<animate attributeName="stroke-dashoffset" values="0;-.6" dur="2s" repeatCount="indefinite"/>' +
     '</path>' +
     kineticGlyph(t, 10, 1084, 58, .46) +
+    sectionChrome(t, 10, 300) +
     '<rect x="1104" y="231" width="8" height="16" fill="' + semanticColors.teal + '">' +
       '<animate attributeName="opacity" values="1;0;1" dur=".9s" repeatCount="indefinite"/>' +
     '</rect>' +
@@ -2357,10 +2373,15 @@ const identityMarkdown = (locale = 'en') => {
   };
 
   for (const item of profileAuthority.social || []) {
-    let label = providerLabels[item.provider] || titleCaseTopic(item.provider);
+    let label = providerLabels[item.provider] || '';
+    if (!label && item.provider && item.provider !== 'generic') {
+      label = titleCaseTopic(item.provider);
+    }
     if (!label) {
       try {
-        label = new URL(normalizedLink(item.url)).hostname.replace(/^www\./, '');
+        const hostname = new URL(normalizedLink(item.url)).hostname.replace(/^www\./, '');
+        const root = hostname.split('.')[0] || hostname;
+        label = root ? root.charAt(0).toUpperCase() + root.slice(1) : hostname;
       } catch {
         label = locale === 'zh' ? '链接' : 'Link';
       }
