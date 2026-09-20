@@ -125,12 +125,12 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="根据公开 GitHub 元数据生成的动态仓库与研究主题拓扑。" src="./assets/profile-topology-zh-light.svg" width="100%">
 </picture>
 
-## 外部开源足迹
+## 开源协作足迹
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-zh-light.svg">
-  <img alt="最近 365 天对公开外部仓库的提交、PR 与评审贡献足迹。" src="./assets/profile-footprint-zh-light.svg" width="100%">
+  <img alt="最近 365 天对公开仓库的提交、PR 与评审协作足迹。" src="./assets/profile-footprint-zh-light.svg" width="100%">
 </picture>
 
 ## 实时终端
