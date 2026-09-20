@@ -242,16 +242,14 @@ const selectedRepos = [...sourceRepos]
   .slice(0, 6);
 
 const recent = sourceRepos.slice(0, 6);
-const recentLines = recent.length
-  ? recent.map(repo => {
-      const description = String(repo.description || 'Public repository')
-        .replace(/\s+/g, ' ')
-        .trim();
-      const language = repo.language ? ` · ${repo.language}` : '';
-      const date = String(repo.pushed_at || '').slice(0, 10);
-      return `- **[${repo.name}](${repo.html_url})** — ${description}<br><sub>${date}${language}</sub>`;
-    })
-  : ['_No public repository activity found._'];
+
+const compactText = (value, max = 118) => {
+  const text = String(value || '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= max) return text;
+  return text.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
+};
 
 const now = Date.now();
 const active30 = sourceRepos.filter(repo => {
@@ -563,25 +561,48 @@ const selectedSystemsMarkdown = () => {
   return rows.join('\n');
 };
 
-const releasesSectionMarkdown = () => {
-  if (!recentReleases.length) return '';
+const activityStreamMarkdown = () => {
+  const workItems = recent.map(repo => {
+    const date = String(repo.pushed_at || '').slice(0, 10);
+    const meta = [
+      date,
+      repo.language || '',
+      String(repo.stargazers_count || 0) + ' ★'
+    ].filter(Boolean).join(' · ');
 
-  const lines = recentReleases.map(release => {
+    return '<b><a href="' + xml(repo.html_url) + '">' + xml(repo.name) + '</a></b>' +
+      '<br><sub>' + xml(meta) + '</sub>' +
+      '<br>' + xml(compactText(repo.description || 'Public source repository.')) +
+      '<br><br>';
+  }).join('');
+
+  const releaseItems = recentReleases.map(release => {
     const date = String(release.published_at || '').slice(0, 10);
-    const label = release.prerelease ? ' · prerelease' : '';
-    return '- **[' +
-      xml(release.repo) +
-      ' · ' +
-      xml(release.name) +
-      '](' +
-      release.url +
-      ')**<br><sub>' +
-      date +
-      label +
-      '</sub>';
-  });
+    const meta = [
+      date,
+      release.prerelease ? 'prerelease' : ''
+    ].filter(Boolean).join(' · ');
 
-  return '## Recent releases\n\n' + lines.join('\n');
+    return '<b><a href="' + xml(release.url) + '">' +
+      xml(release.repo + ' · ' + release.name) +
+      '</a></b><br><sub>' + xml(meta) + '</sub><br><br>';
+  }).join('');
+
+  if (!recentReleases.length) {
+    return '<table><tr><td width="100%" valign="top">' +
+      '<b>Recently pushed</b><br><br>' +
+      (workItems || '<sub>No public repository activity found.</sub>') +
+      '</td></tr></table>';
+  }
+
+  return '<table><tr>' +
+    '<td width="50%" valign="top"><b>Recently pushed</b><br><br>' +
+    (workItems || '<sub>No public repository activity found.</sub>') +
+    '</td>' +
+    '<td width="50%" valign="top"><b>Recent releases</b><br><br>' +
+    releaseItems +
+    '</td>' +
+    '</tr></table>';
 };
 
 const replaceMarker = (source, name, content) => {
@@ -608,8 +629,7 @@ for (const themeName of Object.keys(themes)) {
 
 let readme = await fs.readFile(README, 'utf8');
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown());
-readme = replaceMarker(readme, 'recent_work', recentLines.join('\n'));
-readme = replaceMarker(readme, 'releases_section', releasesSectionMarkdown());
+readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown());
 await fs.writeFile(README, readme);
 
 await fs.writeFile(
