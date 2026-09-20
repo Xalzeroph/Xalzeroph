@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+  <rect width="1200" height="360" fill="#ffffff"/>
+  <g fill="#0a0a0a">
+    <text x="58" y="142" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-style="italic" letter-spacing="-5">Xalzeroph</text>
+    <text x="64" y="184" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="4">ZIHAN XU</text>
+    <text x="64" y="250" font-family="Georgia, 'Times New Roman', serif" font-size="24" letter-spacing="-0.5">Questions become models. Models become code. Reality tests both.</text>
+    <text x="938" y="58" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">X / ZERO / ALEPH</text>
+    <text x="1120" y="93" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-style="italic">ℵ₀</text>
+  </g>
+  <line x1="64" y1="292" x2="1136" y2="292" stroke="#d6d6d6"/>
+  <g fill="#696969" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2">
+    <text x="64" y="326">SYSTEMS</text>
+    <text x="332" y="326">MODELING</text>
+    <text x="600" y="326">INTELLIGENCE</text>
+    <text x="868" y="326">ENGINEERING</text>
+  </g>
+  <circle cx="1129" cy="321" r="4" fill="#0a0a0a"/>
+</svg>
