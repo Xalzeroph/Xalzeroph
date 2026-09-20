@@ -1127,48 +1127,71 @@ const profileHeaderSvg = (themeName) => {
     profileAuthority.bio ||
       researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
       'Open-source systems',
-    88
+    72
   );
   const axes = researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug));
   while (axes.length < 4) axes.push(['Systems', 'Modeling', 'Intelligence', 'Engineering'][axes.length]);
 
   const axisSvg = axes.map((label, i) => {
-    const x = 64 + i * 268;
-    const dotX = x + 193;
-    return '<text x="' + x + '" y="326" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">' +
-      xml(compactText(label.toUpperCase(), 20)) +
+    const x = 64 + i * 176;
+    const dotX = x + 136;
+    return '<text x="' + x + '" y="382" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">' +
+      xml(compactText(label.toUpperCase(), 15)) +
       '</text>' +
-      '<circle cx="' + dotX + '" cy="322" r="3" fill="' + signalColor(i) + '">' +
-        '<animate attributeName="opacity" values=".35;1;.35" dur="' + (3.6 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '<circle cx="' + dotX + '" cy="378" r="3" fill="' + signalColor(i) + '">' +
+        '<animate attributeName="r" values="2.2;4.6;2.2" dur="' + (2.5 + i * .37).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".35;1;.35" dur="' + (3.2 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">' +
-    '<defs><linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
-      '<stop offset="0" stop-color="' + semanticColors.blue + '"/>' +
-      '<stop offset=".5" stop-color="' + semanticColors.violet + '"/>' +
-      '<stop offset="1" stop-color="' + semanticColors.teal + '"/>' +
-    '</linearGradient></defs>' +
-    '<rect width="1200" height="360" fill="' + t.bg + '"/>' +
-    '<text x="58" y="142" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="112" font-style="italic" letter-spacing="-5">' + xml(displayLogin) + '</text>' +
-    '<text x="64" y="184" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="4">' + xml(displayName.toUpperCase()) + '</text>' +
-    '<text x="64" y="250" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="24" letter-spacing="-.5">' + xml(subtitle) + '</text>' +
-    '<text x="938" y="38" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">PROFILE / 00</text>' +
-    '<text x="938" y="62" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">X / ZERO / ALEPH</text>' +
-    '<text x="1120" y="93" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28" font-style="italic">ℵ₀</text>' +
-    '<circle cx="1121" cy="84" r="30" fill="none" stroke="url(#headerAccent)" stroke-width="1.4" stroke-dasharray="5 7" opacity=".72">' +
-      '<animateTransform attributeName="transform" type="rotate" from="0 1121 84" to="360 1121 84" dur="20s" repeatCount="indefinite"/>' +
+  const microGrid = Array.from({ length: 9 }, (_, i) => {
+    const y = 74 + i * 28;
+    return '<line x1="790" y1="' + y + '" x2="1140" y2="' + y + '" stroke="' + t.line + '" stroke-width=".7" opacity="' + (i % 2 ? .18 : .32) + '"/>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">' +
+    '<defs>' +
+      '<linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="' + semanticColors.blue + '"/>' +
+        '<stop offset=".34" stop-color="' + semanticColors.violet + '"/>' +
+        '<stop offset=".68" stop-color="' + semanticColors.teal + '"/>' +
+        '<stop offset="1" stop-color="' + semanticColors.gold + '"/>' +
+      '</linearGradient>' +
+      '<radialGradient id="heroHalo" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".12"/>' +
+        '<stop offset=".55" stop-color="' + semanticColors.blue + '" stop-opacity=".04"/>' +
+        '<stop offset="1" stop-color="' + semanticColors.blue + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+    '</defs>' +
+    '<rect width="1200" height="430" fill="' + t.bg + '"/>' +
+    '<circle cx="958" cy="188" r="178" fill="url(#heroHalo)">' +
+      '<animate attributeName="r" values="164;184;164" dur="8s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".55;1;.55" dur="8s" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<circle cx="1151" cy="84" r="3.6" fill="' + semanticColors.blue + '">' +
-      '<animate attributeName="r" values="3;5;3" dur="2.8s" repeatCount="indefinite"/>' +
-    '</circle>' +
-    '<line x1="64" y1="292" x2="1136" y2="292" stroke="' + t.line + '"/>' +
-    '<rect x="64" y="290.5" width="90" height="3" rx="1.5" fill="url(#headerAccent)" opacity=".75">' +
-      '<animate attributeName="x" values="64;1046;64" dur="13s" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values=".18;.8;.18" dur="13s" repeatCount="indefinite"/>' +
+    microGrid +
+    '<line x1="768" y1="44" x2="768" y2="326" stroke="' + t.line + '" opacity=".55"/>' +
+    '<rect x="767.5" y="72" width="1.5" height="54" fill="' + semanticColors.blue + '" opacity=".8">' +
+      '<animate attributeName="y" values="58;250;58" dur="6.5s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".15;.9;.15" dur="6.5s" repeatCount="indefinite"/>' +
+    '</rect>' +
+    '<text x="58" y="146" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="102" font-style="italic" letter-spacing="-4.6">' + xml(displayLogin) + '</text>' +
+    '<text x="64" y="186" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="3.6">' + xml(displayName.toUpperCase()) + '</text>' +
+    '<line x1="64" y1="211" x2="688" y2="211" stroke="url(#headerAccent)" stroke-width="2" opacity=".62">' +
+      '<animate attributeName="x2" values="180;688;180" dur="7.6s" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<text x="64" y="254" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="-.4">' + xml(subtitle) + '</text>' +
+    '<text x="64" y="286" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.2">UNKNOWN → MODEL → SYSTEM → EVIDENCE</text>' +
+    '<text x="64" y="318" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">LIVE RESEARCH SIGNALS</text>' +
+    '<text x="1118" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · LIVE</text>' +
+    heroGeometrySvg(t) +
+    '<line x1="64" y1="344" x2="1136" y2="344" stroke="' + t.line + '"/>' +
+    '<rect x="64" y="342.5" width="120" height="3" rx="1.5" fill="url(#headerAccent)" opacity=".8">' +
+      '<animate attributeName="x" values="64;1016;64" dur="12s" repeatCount="indefinite"/>' +
+      '<animate attributeName="width" values="80;170;80" dur="12s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".18;.9;.18" dur="12s" repeatCount="indefinite"/>' +
     '</rect>' +
     axisSvg +
-    '<circle cx="1129" cy="321" r="4" fill="' + t.ink + '"/>' +
+    '<text x="1136" y="410" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end" letter-spacing="1.2">GEOMETRY DERIVED FROM LIVE RESEARCH SIGNALS</text>' +
   '</svg>';
 };
 
