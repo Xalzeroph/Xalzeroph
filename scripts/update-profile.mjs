@@ -458,7 +458,13 @@ const contributionRhythmSvg = (themeName) => {
   const cell = 11;
   const startX = 88;
   const startY = 112;
-  const levels = [t.ghost, t.line, t.soft, t.muted, t.ink];
+  const levels = [
+    t.ghost,
+    semanticColors.green1,
+    semanticColors.green2,
+    semanticColors.green3,
+    semanticColors.green4
+  ];
 
   const squares = weeks.map((week, weekIndex) =>
     (week.contributionDays || []).map(day => {
@@ -476,7 +482,9 @@ const contributionRhythmSvg = (themeName) => {
           );
       const x = startX + weekIndex * step;
       const y = startY + Number(day.weekday || 0) * step;
-      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${levels[intensity]}"/>`;
+      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${levels[intensity]}">
+        ${count > 0 ? `<animate attributeName="opacity" values=".72;1;.72" dur="${(3.2 + ((weekIndex + Number(day.weekday || 0)) % 7) * .21).toFixed(2)}s" repeatCount="indefinite"/>` : ''}
+      </rect>`;
     }).join('')
   ).join('');
 
@@ -625,7 +633,7 @@ const researchAtlasSvg = (themeName) => {
     return `
       <line x1="${x}" y1="${top - 16}" x2="${x}" y2="${top + Math.max(0, matrixRepos.length - 1) * rowStep + 14}" stroke="${t.line}"/>
       <text transform="translate(${x + 4} ${top - 28}) rotate(-38)"
-        fill="${t.muted}"
+        fill="${signalColor(i)}"
         font-family="Arial,Helvetica,sans-serif"
         font-size="10"
         font-weight="700"
@@ -650,9 +658,12 @@ const researchAtlasSvg = (themeName) => {
 
       const normalized = Math.min(1, score / signalMax.get(signal.slug));
       const radius = 4 + normalized * 4;
-      const fill = normalized > .7 ? t.ink : normalized > .3 ? t.muted : t.soft;
+      const fill = signalColor(colIndex);
+      const opacity = .42 + normalized * .58;
 
-      return `<circle cx="${x}" cy="${y}" r="${radius.toFixed(1)}" fill="${fill}"/>`;
+      return `<circle cx="${x}" cy="${y}" r="${radius.toFixed(1)}" fill="${fill}" opacity="${opacity.toFixed(2)}">
+        <animate attributeName="r" values="${radius.toFixed(1)};${(radius + .8).toFixed(1)};${radius.toFixed(1)}" dur="${(3 + colIndex * .18 + rowIndex * .08).toFixed(2)}s" repeatCount="indefinite"/>
+      </circle>`;
     }).join('');
 
     return `
@@ -699,10 +710,13 @@ const metricsSvg = (themeName) => {
   const languageRows = languages.map(([language, , percent], i) => {
     const y = 214 + i * 25;
     const width = 350 * (percent / maxPercent);
+    const color = languageColor(language, t.ink);
     return `
       <text x="64" y="${y}" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10">${xml(language)}</text>
       <rect x="186" y="${y - 9}" width="350" height="7" rx="3.5" fill="${t.ghost}"/>
-      <rect x="186" y="${y - 9}" width="${width.toFixed(1)}" height="7" rx="3.5" fill="${t.ink}"/>
+      <rect x="186" y="${y - 9}" width="${width.toFixed(1)}" height="7" rx="3.5" fill="${color}">
+        <animate attributeName="width" from="0" to="${width.toFixed(1)}" dur="1.1s" fill="freeze"/>
+      </rect>
       <text x="550" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">${percent.toFixed(percent >= 10 ? 0 : 1)}%</text>`;
   }).join('');
 
