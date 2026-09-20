@@ -42,6 +42,8 @@ const generatedStems = [
   'stars',
   'milestones',
   'topology',
+  'footprint',
+  'console',
   'footer'
 ];
 
@@ -152,7 +154,9 @@ for (const theme of ['light', 'dark']) {
     ['terrain', 'CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'],
     ['stars', 'STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
     ['milestones', 'OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
-    ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08']
+    ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
+    ['footprint', 'OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
+    ['console', 'LIVE CONSOLE / 10', '实时终端 / 10']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
@@ -223,6 +227,10 @@ if (!readme.includes('README.zh-CN.md')) fail('English README language switch mi
 if (!readmeZh.includes('./README.md')) fail('Chinese README language switch missing');
 if (!readme.includes('?lang=en')) fail('English website locale handoff missing');
 if (!readmeZh.includes('?lang=zh')) fail('Chinese website locale handoff missing');
+if (!readme.includes('profile-footprint-light.svg')) fail('English README open-source footprint missing');
+if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README open-source footprint missing');
+if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
+if (!readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README live console missing');
 
 if (!/^[a-f0-9]{64}$/.test(String(state.snapshotHash || ''))) {
   fail('.profile-state.json snapshotHash must be SHA-256');
