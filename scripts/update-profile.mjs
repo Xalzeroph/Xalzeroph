@@ -336,6 +336,9 @@ const themes = {
   }
 };
 
+const svgBrandMark = (t, x, y) => `
+  <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>`;
+
 const contributionCounts = contributionDays.map(day => day.count);
 const contributionActiveDays = contributionCounts.filter(count => count > 0).length;
 const contributionMax = Math.max(0, ...contributionCounts);
@@ -357,10 +360,10 @@ for (const day of contributionDays) {
 const contributionRhythmSvg = (themeName) => {
   const t = themes[themeName];
   const weeks = (contributionCalendar.weeks || []).slice(-53);
-  const step = 16;
-  const cell = 12;
-  const startX = 64;
-  const startY = 106;
+  const step = 15;
+  const cell = 11;
+  const startX = 88;
+  const startY = 112;
   const levels = [t.ghost, t.line, t.soft, t.muted, t.ink];
 
   const squares = weeks.map((week, weekIndex) =>
@@ -383,15 +386,39 @@ const contributionRhythmSvg = (themeName) => {
     }).join('')
   ).join('');
 
+  const monthLabels = [];
+  let previousMonth = -1;
+  weeks.forEach((week, weekIndex) => {
+    const firstDay = (week.contributionDays || [])[0];
+    if (!firstDay?.date) return;
+    const date = new Date(firstDay.date + 'T00:00:00Z');
+    const month = date.getUTCMonth();
+    if (month === previousMonth) return;
+    previousMonth = month;
+    monthLabels.push(
+      `<text x="${startX + weekIndex * step}" y="101" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9">${date.toLocaleString('en',{month:'short',timeZone:'UTC'})}</text>`
+    );
+  });
+
+  const weekdayLabels = [
+    ['M', 1],
+    ['W', 3],
+    ['F', 5]
+  ].map(([label, weekday]) =>
+    `<text x="72" y="${startY + Number(weekday) * step + 9}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">${label}</text>`
+  ).join('');
+
   const total = Number(contributionCalendar.totalContributions || 0);
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
-    <rect width="1200" height="260" fill="${t.bg}"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270">
+    <rect width="1200" height="270" fill="${t.bg}"/>
     <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CONTRIBUTION RHYTHM / 365D</text>
     <text x="64" y="76" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="27">Public GitHub activity over the last year</text>
+    ${monthLabels.join('')}
+    ${weekdayLabels}
     ${squares}
-    <line x1="936" y1="98" x2="936" y2="224" stroke="${t.line}"/>
-    <g transform="translate(970 110)">
+    <line x1="916" y1="98" x2="916" y2="226" stroke="${t.line}"/>
+    <g transform="translate(950 110)">
       <text x="0" y="0" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">CONTRIBUTIONS</text>
       <text x="0" y="34" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="30" font-style="italic">${xml(total)}</text>
       <text x="0" y="68" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">ACTIVE DAYS</text>
@@ -399,7 +426,8 @@ const contributionRhythmSvg = (themeName) => {
       <text x="112" y="68" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">LONGEST STREAK</text>
       <text x="112" y="96" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="23">${xml(contributionLongestStreak)}d</text>
     </g>
-    <text x="64" y="238" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">MONOCHROME · GENERATED FROM GITHUB CONTRIBUTION CALENDAR</text>
+    <text x="64" y="248" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">GENERATED FROM GITHUB CONTRIBUTION CALENDAR</text>
+    ${svgBrandMark(t, 1136, 248)}
   </svg>`;
 };
 
@@ -551,6 +579,7 @@ const researchAtlasSvg = (themeName) => {
     ${columnGuides}
     ${rows}
     <text x="64" y="${footerY}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST</text>
+    ${svgBrandMark(t, 1136, footerY)}
   </svg>`;
 };
 
@@ -602,6 +631,7 @@ const metricsSvg = (themeName) => {
     ${languageRows}
     ${recentRows}
     <line x1="620" y1="190" x2="620" y2="326" stroke="${t.line}"/>
+    ${svgBrandMark(t, 1136, 334)}
   </svg>`;
 };
 
