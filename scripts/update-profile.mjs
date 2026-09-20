@@ -294,6 +294,73 @@ const themes = {
   }
 };
 
+const contributionCounts = contributionDays.map(day => day.count);
+const contributionActiveDays = contributionCounts.filter(count => count > 0).length;
+const contributionMax = Math.max(0, ...contributionCounts);
+let contributionLongestStreak = 0;
+let contributionRunningStreak = 0;
+
+for (const day of contributionDays) {
+  if (day.count > 0) {
+    contributionRunningStreak += 1;
+    contributionLongestStreak = Math.max(
+      contributionLongestStreak,
+      contributionRunningStreak
+    );
+  } else {
+    contributionRunningStreak = 0;
+  }
+}
+
+const contributionRhythmSvg = (themeName) => {
+  const t = themes[themeName];
+  const weeks = (contributionCalendar.weeks || []).slice(-53);
+  const step = 16;
+  const cell = 12;
+  const startX = 64;
+  const startY = 106;
+  const levels = [t.ghost, t.line, t.soft, t.muted, t.ink];
+
+  const squares = weeks.map((week, weekIndex) =>
+    (week.contributionDays || []).map(day => {
+      const count = Number(day.contributionCount || 0);
+      const intensity = count === 0 || contributionMax === 0
+        ? 0
+        : Math.max(
+            1,
+            Math.min(
+              4,
+              Math.ceil(
+                (Math.log1p(count) / Math.log1p(contributionMax)) * 4
+              )
+            )
+          );
+      const x = startX + weekIndex * step;
+      const y = startY + Number(day.weekday || 0) * step;
+      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${levels[intensity]}"/>`;
+    }).join('')
+  ).join('');
+
+  const total = Number(contributionCalendar.totalContributions || 0);
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+    <rect width="1200" height="260" fill="${t.bg}"/>
+    <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CONTRIBUTION RHYTHM / 365D</text>
+    <text x="64" y="76" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="27">Public GitHub activity over the last year</text>
+    ${squares}
+    <line x1="936" y1="98" x2="936" y2="224" stroke="${t.line}"/>
+    <g transform="translate(970 110)">
+      <text x="0" y="0" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">CONTRIBUTIONS</text>
+      <text x="0" y="34" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="30" font-style="italic">${xml(total)}</text>
+      <text x="0" y="68" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">ACTIVE DAYS</text>
+      <text x="0" y="96" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="23">${xml(contributionActiveDays)}</text>
+      <text x="112" y="68" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">LONGEST STREAK</text>
+      <text x="112" y="96" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="23">${xml(contributionLongestStreak)}d</text>
+    </g>
+    <text x="64" y="238" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">MONOCHROME · GENERATED FROM GITHUB CONTRIBUTION CALENDAR</text>
+  </svg>`;
+};
+
 const languageTerms = new Set(
   [...languageCounts.keys()].map(value => String(value).toLowerCase())
 );
@@ -496,6 +563,27 @@ const selectedSystemsMarkdown = () => {
   return rows.join('\n');
 };
 
+const releasesSectionMarkdown = () => {
+  if (!recentReleases.length) return '';
+
+  const lines = recentReleases.map(release => {
+    const date = String(release.published_at || '').slice(0, 10);
+    const label = release.prerelease ? ' · prerelease' : '';
+    return '- **[' +
+      xml(release.repo) +
+      ' · ' +
+      xml(release.name) +
+      '](' +
+      release.url +
+      ')**<br><sub>' +
+      date +
+      label +
+      '</sub>';
+  });
+
+  return '## Recent releases\n\n' + lines.join('\n');
+};
+
 const replaceMarker = (source, name, content) => {
   const start = '<!-- ' + name + ' starts -->';
   const end = '<!-- ' + name + ' ends -->';
@@ -515,17 +603,19 @@ await fs.mkdir(ASSETS, { recursive: true });
 for (const themeName of Object.keys(themes)) {
   await fs.writeFile(new URL(`profile-research-${themeName}.svg`, ASSETS), researchAtlasSvg(themeName));
   await fs.writeFile(new URL(`profile-metrics-${themeName}.svg`, ASSETS), metricsSvg(themeName));
+  await fs.writeFile(new URL(`profile-contrib-${themeName}.svg`, ASSETS), contributionRhythmSvg(themeName));
 }
 
 let readme = await fs.readFile(README, 'utf8');
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown());
 readme = replaceMarker(readme, 'recent_work', recentLines.join('\n'));
+readme = replaceMarker(readme, 'releases_section', releasesSectionMarkdown());
 await fs.writeFile(README, readme);
 
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 1,
+    version: 2,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     generatedAt: new Date().toISOString()
@@ -540,6 +630,10 @@ console.log(JSON.stringify({
   stars: totals.stars,
   forks: totals.forks,
   active30: totals.active30,
+  contributions365: Number(contributionCalendar.totalContributions || 0),
+  contributionActiveDays,
+  contributionLongestStreak,
+  releases: recentReleases.map(release => [release.repo, release.tag]),
   languages,
   researchSignals: researchSignals.map(signal => ({
     topic: signal.slug,
