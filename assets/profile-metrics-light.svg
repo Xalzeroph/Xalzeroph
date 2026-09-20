@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350">
+    <rect width="1200" height="350" fill="#ffffff"/>
+    <text x="64" y="48" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE PULSE / LIVE</text>
+    <line x1="64" y1="70" x2="1136" y2="70" stroke="#d8d8d8"/>
+    
+      <g transform="translate(64 92)">
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">PUBLIC SOURCE REPOS</text>
+        <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">6</text>
+      </g>
+      <g transform="translate(332 92)">
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">TOTAL STARS</text>
+        <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">11</text>
+      </g>
+      <g transform="translate(600 92)">
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">TOTAL FORKS</text>
+        <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">1</text>
+      </g>
+      <g transform="translate(868 92)">
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">ACTIVE / 30D</text>
+        <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">4</text>
+      </g>
+    <line x1="64" y1="174" x2="1136" y2="174" stroke="#d8d8d8"/>
+    <text x="64" y="196" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">PRIMARY LANGUAGE MIX / REPOSITORY COUNT</text>
+    <text x="672" y="196" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">RECENTLY PUSHED</text>
+    
+      <text x="64" y="214" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">Python</text>
+      <rect x="186" y="205" width="350" height="7" rx="3.5" fill="#f4f4f4"/>
+      <rect x="186" y="205" width="350.0" height="7" rx="3.5" fill="#0a0a0a"/>
+      <text x="550" y="214" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">4 repos</text>
+      <text x="64" y="239" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">Rust</text>
+      <rect x="186" y="230" width="350" height="7" rx="3.5" fill="#f4f4f4"/>
+      <rect x="186" y="230" width="87.5" height="7" rx="3.5" fill="#0a0a0a"/>
+      <text x="550" y="239" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">1 repo</text>
+      <text x="64" y="264" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">TypeScript</text>
+      <rect x="186" y="255" width="350" height="7" rx="3.5" fill="#f4f4f4"/>
+      <rect x="186" y="255" width="87.5" height="7" rx="3.5" fill="#0a0a0a"/>
+      <text x="550" y="264" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">1 repo</text>
+    
+      <text x="672" y="214" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="13">Noetrium</text>
+      <text x="1110" y="214" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2026-09-20</text>
+      <text x="672" y="239" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="13">AnchorBell</text>
+      <text x="1110" y="239" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2026-09-20</text>
+      <text x="672" y="264" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="13">vehicle-window-restoration</text>
+      <text x="1110" y="264" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2026-09-17</text>
+      <text x="672" y="289" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="13">Charterion</text>
+      <text x="1110" y="289" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2026-09-08</text>
+      <text x="672" y="314" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="13">C-ACT</text>
+      <text x="1110" y="314" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2026-07-18</text>
+    <line x1="620" y1="190" x2="620" y2="326" stroke="#d8d8d8"/>
+  </svg>

@@ -47,8 +47,8 @@ _Updating from GitHub pinned repositories…_
 ## Recent work
 
 <!-- recent_work starts -->
-- **[AnchorBell](https://github.com/Xalzeroph/AnchorBell)** — AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.<br><sub>2026-09-20 · Rust</sub>
 - **[Noetrium](https://github.com/Xalzeroph/Noetrium)** — Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.<br><sub>2026-09-20 · Python</sub>
+- **[AnchorBell](https://github.com/Xalzeroph/AnchorBell)** — AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.<br><sub>2026-09-20 · Rust</sub>
 - **[vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration)** — Public repository<br><sub>2026-09-17 · Python</sub>
 - **[Charterion](https://github.com/Xalzeroph/Charterion)** — Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.<br><sub>2026-09-08 · TypeScript</sub>
 - **[C-ACT](https://github.com/Xalzeroph/C-ACT)** — Public repository<br><sub>2026-07-18 · Python</sub>
