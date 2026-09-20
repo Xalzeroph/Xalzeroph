@@ -392,3 +392,15 @@ Selected Systems and Activity Ledger follow this rule now: each gains a visual o
 Motion is generated from the same canonical live model as the numbers it represents. There are no manually maintained project positions, activity events, research labels, or metric values.
 
 CI enforces minimum animation density for major generated SVGs so later refactors cannot silently regress the kinetic design language.
+
+
+### Kinetic polish pass
+
+The second kinetic pass focuses on static-frame quality and long-term robustness rather than simply increasing animation count.
+
+- Hero Bio typography wraps adaptively into at most two lines, so live GitHub Bio changes cannot break the composition.
+- The Hero wireframe now connects the outer polyhedron to a rotated/scaled inner projection, producing a tesseract-like state-space object rather than a flat decorative polygon.
+- Moving Hero particles receive a restrained local glow; the page does not use broad neon filters.
+- Major top-level visuals share subtle corner marks, coordinate ticks, and micro-pulses so still frames feel like one technical instrument family.
+- Generic GitHub social providers derive their display label from the live domain, eliminating placeholder labels such as “Generic.”
+- CI now enforces both minimum motion density and maximum motion complexity. Visual impact is a bounded design property, not an invitation to unbounded CPU/GPU cost.
