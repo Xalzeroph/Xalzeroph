@@ -79,8 +79,20 @@ const contributionFrom = new Date(contributionTo);
 contributionFrom.setUTCDate(contributionFrom.getUTCDate() - 364);
 contributionFrom.setUTCHours(0, 0, 0, 0);
 
+const previousContributionTo = new Date(contributionFrom);
+previousContributionTo.setUTCMilliseconds(-1);
+const previousContributionFrom = new Date(previousContributionTo);
+previousContributionFrom.setUTCDate(previousContributionFrom.getUTCDate() - 364);
+previousContributionFrom.setUTCHours(0, 0, 0, 0);
+
 const contributionData = await graphql(`
-  query ContributionRhythm($login: String!, $from: DateTime!, $to: DateTime!) {
+  query ContributionRhythm(
+    $login: String!,
+    $from: DateTime!,
+    $to: DateTime!,
+    $previousFrom: DateTime!,
+    $previousTo: DateTime!
+  ) {
     user(login: $login) {
       contributionsCollection(from: $from, to: $to) {
         contributionCalendar {
@@ -127,12 +139,26 @@ const contributionData = await graphql(`
           contributions { totalCount }
         }
       }
+      previousContributions: contributionsCollection(from: $previousFrom, to: $previousTo) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              contributionCount
+              date
+              weekday
+            }
+          }
+        }
+      }
     }
   }
 `, {
   login: username,
   from: contributionFrom.toISOString(),
-  to: contributionTo.toISOString()
+  to: contributionTo.toISOString(),
+  previousFrom: previousContributionFrom.toISOString(),
+  previousTo: previousContributionTo.toISOString()
 });
 
 const contributionCalendar =
@@ -153,6 +179,26 @@ const contributionDays = (contributionCalendar.weeks || [])
 const contributionSnapshot = {
   total: Number(contributionCalendar.totalContributions || 0),
   days: contributionDays.map(day => [day.date, day.count])
+};
+
+const previousContributionCalendar =
+  contributionData.user?.previousContributions?.contributionCalendar || {
+    totalContributions: 0,
+    weeks: []
+  };
+
+const previousContributionDays = (previousContributionCalendar.weeks || [])
+  .flatMap(week => week.contributionDays || [])
+  .map(day => ({
+    date: day.date,
+    count: Number(day.contributionCount || 0),
+    weekday: Number(day.weekday || 0)
+  }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+const previousContributionSnapshot = {
+  total: Number(previousContributionCalendar.totalContributions || 0),
+  days: previousContributionDays.map(day => [day.date, day.count])
 };
 
 const contributionCollection = contributionData.user?.contributionsCollection || {};
@@ -230,6 +276,7 @@ const snapshotRows = repos
 const snapshotJson = JSON.stringify({
   repositories: snapshotRows,
   contributions: contributionSnapshot,
+  previousContributions: previousContributionSnapshot,
   externalContributions: externalContributionSnapshot
 });
 const snapshotHash = crypto
