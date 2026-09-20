@@ -29,7 +29,7 @@
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
-<p align="center"><sub>PROFILE INDEX</sub></p>
+<p align="center"><sub>PROFILE INDEX</sub><br><a href="#research-map">Research map</a> &nbsp;·&nbsp; <a href="#selected-systems">Selected systems</a> &nbsp;·&nbsp; <a href="#capability-index">Capability index</a> &nbsp;·&nbsp; <a href="#open-source-pulse">Open-source pulse</a><br><a href="#contribution-rhythm">Contribution rhythm</a> &nbsp;·&nbsp; <a href="#contribution-terrain">Contribution terrain</a> &nbsp;·&nbsp; <a href="#activity-trajectory">Activity trajectory</a> &nbsp;·&nbsp; <a href="#star-momentum">Star momentum</a><br><a href="#milestones">Milestones</a> &nbsp;·&nbsp; <a href="#research-topology">Research topology</a> &nbsp;·&nbsp; <a href="#open-source-collaboration-footprint">Open-source collaboration footprint</a> &nbsp;·&nbsp; <a href="#live-console">Live console</a><br><a href="#activity-ledger">Activity ledger</a></p>
 <!-- profile_index ends -->
 
 ---
@@ -151,7 +151,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- collaboration_stream starts -->
-<sub>Generated from public GitHub pull-request contributions.</sub>
+• <a href="https://github.com/Xalzeroph?tab=overview&amp;from=2026-08-01&amp;to=2026-08-31"><b>Xalzeroph-Research/agent-research-sem #1</b></a> — ROLE 09: harden SEM method authority and recovery contracts <sub>· 2026-08-29 · MERGED</sub><br>
 <!-- collaboration_stream ends -->
 
 </details>
