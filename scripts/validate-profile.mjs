@@ -60,6 +60,7 @@ const generatedStems = [
   'activity',
   'name',
   'publications',
+  'navigation',
   'footer'
 ];
 
@@ -105,6 +106,7 @@ const animationCeilings = new Map([
   ['activity', 56],
   ['name', 60],
   ['publications', 60],
+  ['navigation', 48],
   ['ticker', 24],
   ['footer', 32]
 ]);
@@ -126,6 +128,7 @@ const animationFloors = new Map([
   ['activity', 10],
   ['name', 16],
   ['publications', 8],
+  ['navigation', 8],
   ['ticker', 3],
   ['footer', 8]
 ]);
@@ -241,7 +244,10 @@ const forbiddenChineseUiFragments = [
   'PUBLICATION CONSTELLATION / 16',
   'ORCID works in research orbit',
   'Nodes, dates, and titles are generated from public ORCID works.',
-  'ORCID constellation dormant · no public works yet'
+  'ORCID constellation dormant · no public works yet',
+  'READING ORBIT / 17',
+  'Generated from the current README section structure',
+  'SECTION COUNT'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -326,7 +332,8 @@ for (const theme of ['light', 'dark']) {
     ['systems', 'SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
-    ['publications', 'PUBLICATION CONSTELLATION / 16', '论文星座 / 16']
+    ['publications', 'PUBLICATION CONSTELLATION / 16', '论文星座 / 16'],
+    ['navigation', 'READING ORBIT / 17', '阅读轨道 / 17']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
@@ -347,6 +354,8 @@ if (!readme.includes('profile-activity-light.svg')) fail('English README activit
 if (!readmeZh.includes('profile-activity-zh-light.svg')) fail('Chinese README activity flow missing');
 if (!readme.includes('profile-name-light.svg')) fail('English README identity geometry missing');
 if (!readmeZh.includes('profile-name-zh-light.svg')) fail('Chinese README identity geometry missing');
+if (!readme.includes('profile-navigation-light.svg')) fail('English README visual navigation missing');
+if (!readmeZh.includes('profile-navigation-zh-light.svg')) fail('Chinese README visual navigation missing');
 if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
 if (!readme.includes('<summary><b>Deep analytics</b>')) fail('English deep analytics disclosure missing');
@@ -384,6 +393,15 @@ for (const [locale, source] of readmes) {
   const indexLinks = indexMatch ? [...indexMatch[1].matchAll(/<a\s+href="#/g)].length : 0;
   if (indexLinks !== headingCount) {
     fail(locale + ' profile index link count does not match level-two headings');
+  }
+
+  const navFile = locale === 'zh'
+    ? 'assets/profile-navigation-zh-light.svg'
+    : 'assets/profile-navigation-light.svg';
+  const navSource = read(navFile);
+  const navCount = Number(navSource.match(/data-section-count="(\d+)"/)?.[1] || -1);
+  if (navCount !== headingCount) {
+    fail(locale + ' visual navigation section count does not match README headings');
   }
 }
 
