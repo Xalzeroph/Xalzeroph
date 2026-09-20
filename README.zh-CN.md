@@ -7,7 +7,7 @@
 <p align="right"><a href="./README.md">English</a> &nbsp;·&nbsp; <b>中文</b></p>
 
 <!-- profile_identity starts -->
-<p align="center"><a href="https://xalzeroph.github.io/">网站</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Generic</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+<p align="center"><a href="https://xalzeroph.github.io/">网站</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
 
 <p align="center"><em>Finding structure. Building systems.</em></p>
 
