@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotHash": "948346753e9a1dfb2bec0292b5bbef55bff35b5221874df7d046f8ad23cd9c36",
+  "snapshotHash": "b2cbe40eda82f84cb0cbae76998a0719918af1bad07817b765d47dba34d98a2f",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -42,6 +42,37 @@
     "checked": 10,
     "source": [
       {
+        "name": "AnchorBell",
+        "fullName": "Xalzeroph/AnchorBell",
+        "url": "https://github.com/Xalzeroph/AnchorBell",
+        "description": "AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.",
+        "topics": [
+          "algorithmic-trading",
+          "backtesting",
+          "binance",
+          "binance-futures",
+          "event-driven",
+          "low-latency",
+          "maker-only",
+          "market-making",
+          "open-source",
+          "order-management",
+          "quantitative-trading",
+          "reproducibility",
+          "risk-management",
+          "rust",
+          "testnet",
+          "trading-engine"
+        ],
+        "language": "Rust",
+        "stars": 3,
+        "forks": 0,
+        "pushedAt": "2026-09-20T21:39:42Z",
+        "updatedAt": "2026-09-20T21:39:46Z",
+        "homepage": "",
+        "license": "Apache-2.0"
+      },
+      {
         "name": "Noetrium",
         "fullName": "Xalzeroph/Noetrium",
         "url": "https://github.com/Xalzeroph/Noetrium",
@@ -69,37 +100,6 @@
         "forks": 1,
         "pushedAt": "2026-09-20T21:10:33Z",
         "updatedAt": "2026-09-20T21:10:37Z",
-        "homepage": "",
-        "license": "Apache-2.0"
-      },
-      {
-        "name": "AnchorBell",
-        "fullName": "Xalzeroph/AnchorBell",
-        "url": "https://github.com/Xalzeroph/AnchorBell",
-        "description": "AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.",
-        "topics": [
-          "algorithmic-trading",
-          "backtesting",
-          "binance",
-          "binance-futures",
-          "event-driven",
-          "low-latency",
-          "maker-only",
-          "market-making",
-          "open-source",
-          "order-management",
-          "quantitative-trading",
-          "reproducibility",
-          "risk-management",
-          "rust",
-          "testnet",
-          "trading-engine"
-        ],
-        "language": "Rust",
-        "stars": 3,
-        "forks": 0,
-        "pushedAt": "2026-09-20T17:58:16Z",
-        "updatedAt": "2026-09-20T17:29:22Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -177,8 +177,8 @@
       "Charterion"
     ],
     "recent": [
-      "Noetrium",
       "AnchorBell",
+      "Noetrium",
       "vehicle-window-restoration",
       "Charterion",
       "C-ACT",
@@ -3165,7 +3165,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88641,
+          "stars": 88643,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3274,32 +3274,32 @@
     {
       "name": "Python",
       "bytes": 17512156,
-      "percent": 73.759891
+      "percent": 73.753228
     },
     {
       "name": "Rust",
-      "bytes": 1812950,
-      "percent": 7.63601
+      "bytes": 1815095,
+      "percent": 7.644354
     },
     {
       "name": "HTML",
       "bytes": 1394987,
-      "percent": 5.875581
+      "percent": 5.87505
     },
     {
       "name": "Java",
       "bytes": 1372616,
-      "percent": 5.781356
+      "percent": 5.780834
     },
     {
       "name": "TypeScript",
       "bytes": 1210396,
-      "percent": 5.098097
+      "percent": 5.097637
     },
     {
       "name": "JavaScript",
       "bytes": 224889,
-      "percent": 0.947216
+      "percent": 0.94713
     }
   ],
   "researchSignals": [
@@ -3308,7 +3308,7 @@
       "score": 3.75,
       "repositoryCount": 3,
       "stars": 8,
-      "latest": 1789938633000,
+      "latest": 1789940382000,
       "repositories": [
         "AnchorBell",
         "Charterion",
@@ -3334,7 +3334,7 @@
       "score": 20.643856,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1789927096000,
+      "latest": 1789940382000,
       "repositories": [
         "AnchorBell",
         "Charterion"
@@ -3347,6 +3347,27 @@
         {
           "repository": "Charterion",
           "score": 10.321928
+        }
+      ]
+    },
+    {
+      "slug": "reproducibility",
+      "score": 20.321928,
+      "repositoryCount": 2,
+      "stars": 5,
+      "latest": 1789940382000,
+      "repositories": [
+        "AnchorBell",
+        "Noetrium"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "AnchorBell",
+          "score": 10.321928
+        },
+        {
+          "repository": "Noetrium",
+          "score": 10
         }
       ]
     },
@@ -3414,32 +3435,11 @@
       ]
     },
     {
-      "slug": "reproducibility",
-      "score": 20.321928,
-      "repositoryCount": 2,
-      "stars": 5,
-      "latest": 1789938633000,
-      "repositories": [
-        "AnchorBell",
-        "Noetrium"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 10.321928
-        },
-        {
-          "repository": "Noetrium",
-          "score": 10
-        }
-      ]
-    },
-    {
       "slug": "observability",
       "score": 11.25,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789938633000,
+      "latest": 1789940382000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -3452,32 +3452,32 @@
         {
           "repository": "Noetrium",
           "score": 10
+        }
+      ]
+    },
+    {
+      "slug": "reproducible",
+      "score": 2.5,
+      "repositoryCount": 2,
+      "stars": 5,
+      "latest": 1789940382000,
+      "repositories": [
+        "AnchorBell",
+        "Noetrium"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "AnchorBell",
+          "score": 1.25
+        },
+        {
+          "repository": "Noetrium",
+          "score": 1.25
         }
       ]
     },
     {
       "slug": "agents",
-      "score": 2.5,
-      "repositoryCount": 2,
-      "stars": 5,
-      "latest": 1789938633000,
-      "repositories": [
-        "Charterion",
-        "Noetrium"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        },
-        {
-          "repository": "Noetrium",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "evidence",
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 5,

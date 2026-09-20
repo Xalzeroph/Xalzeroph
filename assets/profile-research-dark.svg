@@ -25,28 +25,28 @@
         font-family="Arial,Helvetica,sans-serif"
         font-size="10"
         font-weight="700"
-        letter-spacing=".5">AI Agents</text>
+        letter-spacing=".5">Reproducibility</text>
       <line x1="620" y1="132" x2="620" y2="392" stroke="#333333"/>
       <text transform="translate(624 120) rotate(-38)"
         fill="#d97706"
         font-family="Arial,Helvetica,sans-serif"
         font-size="10"
         font-weight="700"
-        letter-spacing=".5">LLM Agents</text>
+        letter-spacing=".5">AI Agents</text>
       <line x1="716" y1="132" x2="716" y2="392" stroke="#333333"/>
       <text transform="translate(720 120) rotate(-38)"
         fill="#d946ef"
         font-family="Arial,Helvetica,sans-serif"
         font-size="10"
         font-weight="700"
-        letter-spacing=".5">Multi Agent</text>
+        letter-spacing=".5">LLM Agents</text>
       <line x1="812" y1="132" x2="812" y2="392" stroke="#333333"/>
       <text transform="translate(816 120) rotate(-38)"
         fill="#00a7c4"
         font-family="Arial,Helvetica,sans-serif"
         font-size="10"
         font-weight="700"
-        letter-spacing=".5">Reproducibility</text>
+        letter-spacing=".5">Multi Agent</text>
       <line x1="908" y1="132" x2="908" y2="392" stroke="#333333"/>
       <text transform="translate(912 120) rotate(-38)"
         fill="#2f81f7"
@@ -60,7 +60,7 @@
         font-family="Arial,Helvetica,sans-serif"
         font-size="10"
         font-weight="700"
-        letter-spacing=".5">Agents</text>
+        letter-spacing=".5">Reproducible</text>
     
       <line x1="72" y1="170" x2="1136" y2="170" stroke="#333333"/>
       <text x="72" y="146" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="16">Noetrium</text>
@@ -87,11 +87,13 @@
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.08s" repeatCount="indefinite"/>
       </circle><circle cx="428" cy="194" r="8.0" fill="#8b5cf6" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.26s" repeatCount="indefinite"/>
-      </circle><circle cx="524" cy="194" r="3" fill="#151515" stroke="#333333"/><circle cx="620" cy="194" r="3" fill="#151515" stroke="#333333"/><circle cx="716" cy="194" r="3" fill="#151515" stroke="#333333"/><circle cx="812" cy="194" r="8.0" fill="#00a7c4" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.98s" repeatCount="indefinite"/>
-      </circle><circle cx="908" cy="194" r="4.5" fill="#2f81f7" opacity="0.49">
+      </circle><circle cx="524" cy="194" r="8.0" fill="#00a98f" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.44s" repeatCount="indefinite"/>
+      </circle><circle cx="620" cy="194" r="3" fill="#151515" stroke="#333333"/><circle cx="716" cy="194" r="3" fill="#151515" stroke="#333333"/><circle cx="812" cy="194" r="3" fill="#151515" stroke="#333333"/><circle cx="908" cy="194" r="4.5" fill="#2f81f7" opacity="0.49">
         <animate attributeName="r" values="4.5;5.3;4.5" dur="4.16s" repeatCount="indefinite"/>
-      </circle><circle cx="1004" cy="194" r="3" fill="#151515" stroke="#333333"/>
+      </circle><circle cx="1004" cy="194" r="8.0" fill="#8b5cf6" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.34s" repeatCount="indefinite"/>
+      </circle>
       <line x1="72" y1="262" x2="1136" y2="262" stroke="#333333"/>
       <text x="72" y="238" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="16">Charterion</text>
       <text x="72" y="253" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">TypeScript · 3 ★</text>
@@ -99,15 +101,13 @@
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.16s" repeatCount="indefinite"/>
       </circle><circle cx="428" cy="240" r="8.0" fill="#8b5cf6" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.34s" repeatCount="indefinite"/>
-      </circle><circle cx="524" cy="240" r="8.0" fill="#00a98f" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.52s" repeatCount="indefinite"/>
-      </circle><circle cx="620" cy="240" r="8.0" fill="#d97706" opacity="1.00">
+      </circle><circle cx="524" cy="240" r="3" fill="#151515" stroke="#333333"/><circle cx="620" cy="240" r="8.0" fill="#d97706" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.70s" repeatCount="indefinite"/>
       </circle><circle cx="716" cy="240" r="8.0" fill="#d946ef" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.88s" repeatCount="indefinite"/>
-      </circle><circle cx="812" cy="240" r="3" fill="#151515" stroke="#333333"/><circle cx="908" cy="240" r="3" fill="#151515" stroke="#333333"/><circle cx="1004" cy="240" r="8.0" fill="#8b5cf6" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.42s" repeatCount="indefinite"/>
-      </circle>
+      </circle><circle cx="812" cy="240" r="8.0" fill="#00a7c4" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.06s" repeatCount="indefinite"/>
+      </circle><circle cx="908" cy="240" r="3" fill="#151515" stroke="#333333"/><circle cx="1004" cy="240" r="3" fill="#151515" stroke="#333333"/>
       <line x1="72" y1="308" x2="1136" y2="308" stroke="#333333"/>
       <text x="72" y="284" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="16">vehicle-window-restoration</text>
       <text x="72" y="299" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">Python · 1 ★</text>
