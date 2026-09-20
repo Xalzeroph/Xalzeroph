@@ -566,23 +566,41 @@ const signalColor = (index) =>
 const svgBrandMark = (t, x, y) => `
   <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>`;
 
-const contributionCounts = contributionDays.map(day => day.count);
-const contributionActiveDays = contributionCounts.filter(count => count > 0).length;
-const contributionMax = Math.max(0, ...contributionCounts);
-let contributionLongestStreak = 0;
-let contributionRunningStreak = 0;
+const summarizeContributionWindow = (days, total) => {
+  const counts = (days || []).map(day => Number(day.count || 0));
+  let longestStreak = 0;
+  let runningStreak = 0;
 
-for (const day of contributionDays) {
-  if (day.count > 0) {
-    contributionRunningStreak += 1;
-    contributionLongestStreak = Math.max(
-      contributionLongestStreak,
-      contributionRunningStreak
-    );
-  } else {
-    contributionRunningStreak = 0;
+  for (const count of counts) {
+    if (count > 0) {
+      runningStreak += 1;
+      longestStreak = Math.max(longestStreak, runningStreak);
+    } else {
+      runningStreak = 0;
+    }
   }
-}
+
+  return {
+    total: Number(total || 0),
+    activeDays: counts.filter(count => count > 0).length,
+    maxDay: Math.max(0, ...counts),
+    longestStreak
+  };
+};
+
+const contributionSummary = summarizeContributionWindow(
+  contributionDays,
+  contributionCalendar.totalContributions
+);
+const previousContributionSummary = summarizeContributionWindow(
+  previousContributionDays,
+  previousContributionCalendar.totalContributions
+);
+
+const contributionCounts = contributionDays.map(day => day.count);
+const contributionActiveDays = contributionSummary.activeDays;
+const contributionMax = contributionSummary.maxDay;
+const contributionLongestStreak = contributionSummary.longestStreak;
 
 const contributionRhythmSvg = (themeName) => {
   const t = themes[themeName];
