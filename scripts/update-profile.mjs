@@ -233,13 +233,36 @@ const repoSelectionScore = (repo) => {
   );
 };
 
-const selectedRepos = [...sourceRepos]
+const repositoryPresentationScore = (repo) => {
+  const descriptionLength = String(repo.description || '').trim().length;
+  const topics = Array.isArray(repo.topics) ? repo.topics.length : 0;
+  const stars = Number(repo.stargazers_count || 0);
+  const forks = Number(repo.forks_count || 0);
+
+  return (
+    (descriptionLength >= 40 ? 2.5 : descriptionLength >= 20 ? 1 : descriptionLength > 0 ? 0.4 : 0) +
+    Math.min(topics, 4) * 0.7 +
+    Math.log2(stars + 1) * 0.35 +
+    Math.log2(forks + 1) * 0.2 +
+    (repo.language ? 0.2 : 0)
+  );
+};
+
+const rankedRepos = [...sourceRepos]
   .sort((a, b) =>
     repoSelectionScore(b) - repoSelectionScore(a) ||
     new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
     a.name.localeCompare(b.name)
-  )
-  .slice(0, 6);
+  );
+
+const presentationReady = rankedRepos
+  .filter(repo => repositoryPresentationScore(repo) >= 2.5);
+
+const selectedRepos = (
+  presentationReady.length >= Math.min(3, rankedRepos.length)
+    ? presentationReady
+    : rankedRepos.slice(0, Math.min(3, rankedRepos.length))
+).slice(0, 6);
 
 const recent = sourceRepos.slice(0, 6);
 
@@ -570,9 +593,10 @@ const activityStreamMarkdown = () => {
       String(repo.stargazers_count || 0) + ' ★'
     ].filter(Boolean).join(' · ');
 
+    const description = compactText(repo.description || '');
     return '<b><a href="' + xml(repo.html_url) + '">' + xml(repo.name) + '</a></b>' +
       '<br><sub>' + xml(meta) + '</sub>' +
-      '<br>' + xml(compactText(repo.description || 'Public source repository.')) +
+      (description ? '<br>' + xml(description) : '') +
       '<br><br>';
   }).join('');
 
