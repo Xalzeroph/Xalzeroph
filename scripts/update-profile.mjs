@@ -15,7 +15,7 @@ const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH ||
 
 const headers = {
   Accept: 'application/vnd.github+json',
-  'User-Agent': 'xalzeroph-profile-readme'
+  'User-Agent': `${username}-profile-readme`
 };
 if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -902,6 +902,7 @@ const researchSignals = [...topicSignals.values()]
 
 const profileData = {
   schemaVersion: 1,
+  snapshotHash,
   identity: profileAuthority,
   repositories: {
     checked: snapshotRows.length,
@@ -2236,7 +2237,7 @@ await fs.writeFile(
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 6,
+    version: 7,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     generatedAt: new Date().toISOString()
