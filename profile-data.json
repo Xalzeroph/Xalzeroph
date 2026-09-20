@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotHash": "b7f17d107d0d75c1e2eaace8522f4c5dc64da5256e0d67d2eaccf8f6e5a15074",
+  "snapshotHash": "db234222b7c7b23a8df1cc20c32a82de8313214dba706903c8954ab152ce36f6",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -3266,18 +3266,6 @@
           "repository": "isaac-sim/IsaacLab",
           "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
           "owner": "isaac-sim"
-        },
-        {
-          "occurredAt": "2026-09-20T08:13:41Z",
-          "createdAt": "2026-09-19T10:56:47Z",
-          "url": "https://github.com/huggingface/lerobot/pull/4686",
-          "title": "fix(dagger): honor episode limit in autonomous recording",
-          "number": 4686,
-          "state": "OPEN",
-          "mergedAt": "",
-          "repository": "huggingface/lerobot",
-          "repositoryUrl": "https://github.com/huggingface/lerobot",
-          "owner": "huggingface"
         }
       ]
     }
