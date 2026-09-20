@@ -115,6 +115,26 @@ const contributionData = await graphql(`
           }
           contributions { totalCount }
         }
+        pullRequestContributions(last: 20) {
+          nodes {
+            isRestricted
+            occurredAt
+            url
+            pullRequest {
+              title
+              number
+              state
+              merged
+              mergedAt
+              repository {
+                nameWithOwner
+                url
+                isPrivate
+                owner { login }
+              }
+            }
+          }
+        }
         pullRequestReviewContributionsByRepository(maxRepositories: 100) {
           repository {
             nameWithOwner
@@ -206,6 +226,35 @@ const externalContributionSnapshot = externalContributions.map(item => [
   item.stars
 ]);
 
+const recentCollaborationPullRequests = (contributionCollection.pullRequestContributions?.nodes || [])
+  .filter(item => {
+    const repository = item?.pullRequest?.repository;
+    if (!item || item.isRestricted || !repository || repository.isPrivate) return false;
+    return String(repository.owner?.login || '').toLowerCase() !== username.toLowerCase();
+  })
+  .map(item => ({
+    occurredAt: item.occurredAt || '',
+    url: item.url || '',
+    title: item.pullRequest?.title || '',
+    number: Number(item.pullRequest?.number || 0),
+    state: item.pullRequest?.merged ? 'MERGED' : String(item.pullRequest?.state || ''),
+    mergedAt: item.pullRequest?.mergedAt || '',
+    repository: item.pullRequest?.repository?.nameWithOwner || '',
+    repositoryUrl: item.pullRequest?.repository?.url || ''
+  }))
+  .filter(item => item.url && item.repository && item.number)
+  .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0))
+  .slice(0, 8);
+
+const collaborationPullRequestSnapshot = recentCollaborationPullRequests.map(item => [
+  item.repository,
+  item.number,
+  item.occurredAt,
+  item.state,
+  item.mergedAt,
+  item.title
+]);
+
 const repos = await fetchRepositoryIndex();
 const exclude = new Set([username, `${username}.github.io`]);
 
@@ -230,7 +279,8 @@ const snapshotRows = repos
 const snapshotJson = JSON.stringify({
   repositories: snapshotRows,
   contributions: contributionSnapshot,
-  externalContributions: externalContributionSnapshot
+  externalContributions: externalContributionSnapshot,
+  collaborationPullRequests: collaborationPullRequestSnapshot
 });
 const snapshotHash = crypto
   .createHash('sha256')
