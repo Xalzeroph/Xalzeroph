@@ -54,6 +54,9 @@ jobs:
 
           echo "$output" | grep '"changed": false'
 
+      - name: Validate generated profile
+        run: node scripts/validate-profile.mjs
+
       - name: Commit generated profile
         run: |
           if [ -z "$(git status --porcelain -- README.md assets/ .profile-state.json)" ]; then
