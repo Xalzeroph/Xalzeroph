@@ -877,6 +877,16 @@ const heroGeometrySvg = (t) => {
   }).join('');
 
   return '<g>' +
+    '<line x1="' + (cx - 162) + '" y1="' + cy + '" x2="' + (cx + 162) + '" y2="' + cy + '" stroke="' + t.line + '" stroke-width=".9" stroke-dasharray="3 9" opacity=".46">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-36" dur="7s" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<line x1="' + cx + '" y1="' + (cy - 142) + '" x2="' + cx + '" y2="' + (cy + 142) + '" stroke="' + t.line + '" stroke-width=".9" stroke-dasharray="3 9" opacity=".46">' +
+      '<animate attributeName="stroke-dashoffset" values="0;36" dur="8s" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<text x="' + (cx - 164) + '" y="' + (cy - 9) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" text-anchor="start">unknown / x</text>' +
+    '<text x="' + (cx + 164) + '" y="' + (cy - 9) + '" fill="' + t.soft + '" font-family="Georgia,Times New Roman,serif" font-size="12" text-anchor="end">∞</text>' +
+    '<text x="' + (cx + 8) + '" y="' + (cy - 132) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">aleph</text>' +
+    '<text x="' + (cx + 8) + '" y="' + (cy + 139) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">0</text>' +
     '<ellipse cx="' + cx + '" cy="' + cy + '" rx="136" ry="56" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="3 8" opacity=".6">' +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="26s" repeatCount="indefinite"/>' +
     '</ellipse>' +
@@ -904,6 +914,8 @@ const heroGeometrySvg = (t) => {
       '<animateMotion path="M ' + cx + ' ' + (cy-112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy+112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy-112) + '" dur="11s" repeatCount="indefinite"/>' +
     '</circle>' +
     labelSvg +
+    '<text x="' + cx + '" y="' + (cy + 158) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="middle" letter-spacing="1.4">UNKNOWN · ZERO · INFINITY</text>' +
+    '<text x="' + cx + '" y="' + (cy + 174) + '" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="middle">X / ZERO / ALEPH · ℵ₀</text>' +
   '</g>';
 };
 
@@ -1193,17 +1205,12 @@ const profileHeaderSvg = (themeName) => {
   const t = themes[themeName];
   const displayLogin = profileAuthority.login || username;
   const displayName = profileAuthority.name || displayLogin;
-  const subtitleRaw =
+  const liveContext = compactText(
     profileAuthority.bio ||
-    researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
-    'Open-source systems';
-  const subtitleLines = wrapDisplayLines(subtitleRaw, 48, 2);
-  const subtitleFontSize = subtitleLines.length > 1 ? 18 : 23;
-  const subtitleSvg = subtitleLines.map((line, i) =>
-    '<text x="64" y="' + (248 + i * 24) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + subtitleFontSize + '" letter-spacing="-.35">' +
-      xml(line) +
-    '</text>'
-  ).join('');
+      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
+      'Open-source systems',
+    76
+  );
   const axes = researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug));
   while (axes.length < 4) axes.push(['Systems', 'Modeling', 'Intelligence', 'Engineering'][axes.length]);
 
@@ -1258,9 +1265,11 @@ const profileHeaderSvg = (themeName) => {
     '<line x1="64" y1="211" x2="688" y2="211" stroke="url(#headerAccent)" stroke-width="2" opacity=".62">' +
       '<animate attributeName="x2" values="180;688;180" dur="7.6s" repeatCount="indefinite"/>' +
     '</line>' +
-    subtitleSvg +
-    '<text x="64" y="' + (subtitleLines.length > 1 ? 307 : 286) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.2">UNKNOWN → MODEL → SYSTEM → EVIDENCE</text>' +
-    '<text x="64" y="' + (subtitleLines.length > 1 ? 332 : 318) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">LIVE RESEARCH SIGNALS</text>' +
+    '<text x="64" y="244" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21" letter-spacing="-.3">Questions become models. Models become code.</text>' +
+    '<text x="64" y="270" fill="' + semanticColors.gold + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic" letter-spacing="-.3">Reality tests both.</text>' +
+    '<text x="64" y="302" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.1">LIVE CONTEXT</text>' +
+    '<text x="150" y="302" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(liveContext) + '</text>' +
+    '<text x="64" y="326" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.1">QUESTION → MODEL → CODE → REALITY</text>' +
     '<text x="1118" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · LIVE</text>' +
     heroGeometrySvg(t) +
     sectionChrome(t, 0, 430) +
@@ -2355,6 +2364,13 @@ const footerSvg = (themeName) => {
 
 const zhSvgReplacements = [
   ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
+  ['Questions become models. Models become code.', '问题成为模型。模型成为代码。'],
+  ['Reality tests both.', '现实检验二者。'],
+  ['LIVE CONTEXT', '实时语境'],
+  ['QUESTION → MODEL → CODE → REALITY', '问题 → 模型 → 代码 → 现实'],
+  ['UNKNOWN · ZERO · INFINITY', '未知 · 零 · 无限'],
+  ['unknown / x', '未知 / x'],
+  ['aleph', '阿列夫'],
   ['PROFILE / 00 · LIVE', '档案 / 00 · 实时'],
   ['PROFILE / 00', '档案 / 00'],
   ['UNKNOWN → MODEL → SYSTEM → EVIDENCE', '未知 → 模型 → 系统 → 证据'],
