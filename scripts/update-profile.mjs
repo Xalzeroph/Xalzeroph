@@ -877,6 +877,16 @@ const heroGeometrySvg = (t) => {
   }).join('');
 
   return '<g>' +
+    '<line x1="' + (cx - 162) + '" y1="' + cy + '" x2="' + (cx + 162) + '" y2="' + cy + '" stroke="' + t.line + '" stroke-width=".9" stroke-dasharray="3 9" opacity=".46">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-36" dur="7s" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<line x1="' + cx + '" y1="' + (cy - 142) + '" x2="' + cx + '" y2="' + (cy + 142) + '" stroke="' + t.line + '" stroke-width=".9" stroke-dasharray="3 9" opacity=".46">' +
+      '<animate attributeName="stroke-dashoffset" values="0;36" dur="8s" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<text x="' + (cx - 164) + '" y="' + (cy - 9) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" text-anchor="start">unknown / x</text>' +
+    '<text x="' + (cx + 164) + '" y="' + (cy - 9) + '" fill="' + t.soft + '" font-family="Georgia,Times New Roman,serif" font-size="12" text-anchor="end">∞</text>' +
+    '<text x="' + (cx + 8) + '" y="' + (cy - 132) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">aleph</text>' +
+    '<text x="' + (cx + 8) + '" y="' + (cy + 139) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">0</text>' +
     '<ellipse cx="' + cx + '" cy="' + cy + '" rx="136" ry="56" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="3 8" opacity=".6">' +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="26s" repeatCount="indefinite"/>' +
     '</ellipse>' +
@@ -904,6 +914,8 @@ const heroGeometrySvg = (t) => {
       '<animateMotion path="M ' + cx + ' ' + (cy-112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy+112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy-112) + '" dur="11s" repeatCount="indefinite"/>' +
     '</circle>' +
     labelSvg +
+    '<text x="' + cx + '" y="' + (cy + 158) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="middle" letter-spacing="1.4">UNKNOWN · ZERO · INFINITY</text>' +
+    '<text x="' + cx + '" y="' + (cy + 174) + '" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="middle">X / ZERO / ALEPH · ℵ₀</text>' +
   '</g>';
 };
 
