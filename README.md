@@ -29,7 +29,7 @@
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
-<p align="center"><sub>PROFILE INDEX</sub><br><a href="#research-map">Research map</a> &nbsp;·&nbsp; <a href="#selected-systems">Selected systems</a> &nbsp;·&nbsp; <a href="#capability-index">Capability index</a> &nbsp;·&nbsp; <a href="#open-source-pulse">Open-source pulse</a><br><a href="#observatory">Observatory</a> &nbsp;·&nbsp; <a href="#research-topology">Research topology</a> &nbsp;·&nbsp; <a href="#open-source-collaboration-footprint">Open-source collaboration footprint</a> &nbsp;·&nbsp; <a href="#live-console">Live console</a><br><a href="#activity-ledger">Activity ledger</a></p>
+<p align="center"><sub>PROFILE INDEX</sub><br><a href="#research-map">Research map</a> &nbsp;·&nbsp; <a href="#selected-systems">Selected systems</a> &nbsp;·&nbsp; <a href="#capability-index">Capability index</a> &nbsp;·&nbsp; <a href="#observatory">Observatory</a><br><a href="#research-topology">Research topology</a> &nbsp;·&nbsp; <a href="#open-source-collaboration-footprint">Open-source collaboration footprint</a> &nbsp;·&nbsp; <a href="#live-console">Live console</a> &nbsp;·&nbsp; <a href="#activity-ledger">Activity ledger</a></p>
 <!-- profile_index ends -->
 
 ---

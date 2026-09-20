@@ -29,7 +29,7 @@
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
-<p align="center"><sub>档案索引</sub><br><a href="#研究图谱">研究图谱</a> &nbsp;·&nbsp; <a href="#精选系统">精选系统</a> &nbsp;·&nbsp; <a href="#能力索引">能力索引</a> &nbsp;·&nbsp; <a href="#开源脉搏">开源脉搏</a><br><a href="#档案观测台">档案观测台</a> &nbsp;·&nbsp; <a href="#研究拓扑">研究拓扑</a> &nbsp;·&nbsp; <a href="#开源协作足迹">开源协作足迹</a> &nbsp;·&nbsp; <a href="#实时终端">实时终端</a><br><a href="#活动账本">活动账本</a></p>
+<p align="center"><sub>档案索引</sub><br><a href="#研究图谱">研究图谱</a> &nbsp;·&nbsp; <a href="#精选系统">精选系统</a> &nbsp;·&nbsp; <a href="#能力索引">能力索引</a> &nbsp;·&nbsp; <a href="#档案观测台">档案观测台</a><br><a href="#研究拓扑">研究拓扑</a> &nbsp;·&nbsp; <a href="#开源协作足迹">开源协作足迹</a> &nbsp;·&nbsp; <a href="#实时终端">实时终端</a> &nbsp;·&nbsp; <a href="#活动账本">活动账本</a></p>
 <!-- profile_index ends -->
 
 ---
