@@ -35,23 +35,23 @@
 <!-- selected_systems starts -->
 <table><tr><td width="33%" valign="top">
 <h3><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></h3>
-<sub>Python · 2 ★ · 1 forks</sub>
+<sub>Python · 2 ★ · 1 fork</sub>
 <br><br>
 Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.
 <br><br>
 <sub>Agent Evaluation · Agent Research · Agentic AI</sub>
 </td><td width="33%" valign="top">
 <h3><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell ↗</a></h3>
-<sub>Rust · 3 ★ · 0 forks</sub>
+<sub>Rust · 3 ★</sub>
 <br><br>
-AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.
+AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet executi…
 <br><br>
 <sub>Algorithmic Trading · Backtesting · Binance</sub>
 </td><td width="33%" valign="top">
 <h3><a href="https://github.com/Xalzeroph/Charterion">Charterion ↗</a></h3>
-<sub>TypeScript · 3 ★ · 0 forks</sub>
+<sub>TypeScript · 3 ★</sub>
 <br><br>
-Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.
+Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, rec…
 <br><br>
 <sub>Agent Orchestration · AI Agents · Browser Automation</sub>
 </td></tr></table>
