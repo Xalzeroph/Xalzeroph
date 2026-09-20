@@ -245,6 +245,13 @@ if (!readme.includes('<summary><b>Deep analytics</b>')) fail('English deep analy
 if (!readmeZh.includes('<summary><b>深度分析</b>')) fail('Chinese deep analytics disclosure missing');
 if (/^##\s+Open-source pulse\s*$/m.test(readme)) fail('redundant English open-source pulse must not remain top-level');
 if (/^##\s+开源脉搏\s*$/m.test(readmeZh)) fail('redundant Chinese open-source pulse must not remain top-level');
+if (/^##\s+Research topology\s*$/m.test(readme)) fail('redundant English research topology must not remain top-level');
+if (/^##\s+研究拓扑\s*$/m.test(readmeZh)) fail('redundant Chinese research topology must not remain top-level');
+if (!/^###\s+Research topology\s*$/m.test(readme)) fail('English topology detail view missing');
+if (!/^###\s+研究拓扑\s*$/m.test(readmeZh)) fail('Chinese topology detail view missing');
+if (!readme.includes('<summary><b>Topology view</b>')) fail('English topology disclosure missing');
+if (!readmeZh.includes('<summary><b>拓扑视图</b>')) fail('Chinese topology disclosure missing');
+
 if (!/^###\s+Open-source pulse\s*$/m.test(readme)) fail('English detailed open-source pulse missing');
 if (!/^###\s+开源脉搏\s*$/m.test(readmeZh)) fail('Chinese detailed open-source pulse missing');
 
