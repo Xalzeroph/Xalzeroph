@@ -970,6 +970,7 @@ const profileData = {
         score: Number(score.toFixed(6))
       }))
   })),
+  publications: orcidWorks,
   releases: recentReleases,
   stars: {
     events: starEvents.length,
@@ -1896,6 +1897,90 @@ const localizeSvgZh = (source) => {
     : localized.replace('<svg ', '<svg lang="zh-CN" ');
 };
 
+const normalizedLink = value => {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  return /^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '');
+};
+
+const identityMarkdown = (locale = 'en') => {
+  const links = [];
+  const seen = new Set();
+  const push = (label, url) => {
+    const href = normalizedLink(url);
+    if (!href || seen.has(href)) return;
+    seen.add(href);
+    links.push('<a href="' + xml(href) + '">' + xml(label) + '</a>');
+  };
+
+  if (profileAuthority.blog) {
+    push(locale === 'zh' ? '网站' : 'Website', profileAuthority.blog);
+  }
+  push('GitHub', profileAuthority.profileUrl);
+
+  const providerLabels = {
+    twitter: 'X',
+    youtube: 'YouTube',
+    instagram: 'Instagram',
+    linkedin: 'LinkedIn',
+    mastodon: 'Mastodon',
+    bluesky: 'Bluesky',
+    generic: ''
+  };
+
+  for (const item of profileAuthority.social || []) {
+    let label = providerLabels[item.provider] || titleCaseTopic(item.provider);
+    if (!label) {
+      try {
+        label = new URL(normalizedLink(item.url)).hostname.replace(/^www\./, '');
+      } catch {
+        label = locale === 'zh' ? '链接' : 'Link';
+      }
+    }
+    push(label, item.url);
+  }
+
+  if (profileAuthority.orcid?.url) push('ORCID', profileAuthority.orcid.url);
+
+  const liveStatement = profileAuthority.bio ||
+    researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
+    (locale === 'zh' ? '公开研究与工程系统' : 'Open research and engineering systems');
+
+  const context = [
+    profileAuthority.location,
+    profileAuthority.hireable ? (locale === 'zh' ? '可合作' : 'Open to work') : ''
+  ].filter(Boolean).join(' · ');
+
+  return '<p align="center">' +
+    links.join(' &nbsp;·&nbsp; ') +
+    '</p>\n\n<p align="center"><em>' + xml(liveStatement) + '</em></p>' +
+    (context ? '\n\n<p align="center"><sub>' + xml(context) + '</sub></p>' : '');
+};
+
+const publicationsMarkdown = (locale = 'en') => {
+  if (!orcidWorks.length) return '';
+
+  const heading = locale === 'zh' ? '## 研究输出' : '## Publications';
+  const intro = locale === 'zh'
+    ? '<sub>由 ORCID 公开 works 自动生成。</sub>'
+    : '<sub>Generated automatically from public ORCID works.</sub>';
+
+  const rows = orcidWorks.slice(0, 6).map(work => {
+    const title = work.url
+      ? '<a href="' + xml(work.url) + '"><b>' + xml(work.title) + '</b></a>'
+      : '<b>' + xml(work.title) + '</b>';
+    const meta = [
+      work.journal,
+      work.type ? titleCaseTopic(work.type) : '',
+      work.date || (work.year ? String(work.year) : ''),
+      work.doi ? 'DOI ' + work.doi : ''
+    ].filter(Boolean).join(' · ');
+    return '• ' + title + (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') + '<br>';
+  }).join('');
+
+  return heading + '\n\n' + intro + '\n\n' + rows;
+};
+
 const currentSignalMarkdown = (locale = 'en') => {
   const active = sourceRepos
     .filter(repo => {
@@ -2124,6 +2209,8 @@ for (const themeName of Object.keys(themes)) {
 }
 
 let readme = await fs.readFile(README, 'utf8');
+readme = replaceMarker(readme, 'profile_identity', identityMarkdown('en'));
+readme = replaceMarker(readme, 'publication_stream', publicationsMarkdown('en'));
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
@@ -2132,12 +2219,19 @@ readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en
 await fs.writeFile(README, readme);
 
 let readmeZh = await fs.readFile(README_ZH, 'utf8');
+readmeZh = replaceMarker(readmeZh, 'profile_identity', identityMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'publication_stream', publicationsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
+
+await fs.writeFile(
+  DATA,
+  JSON.stringify(profileData, null, 2) + '\n'
+);
 
 await fs.writeFile(
   STATE,
