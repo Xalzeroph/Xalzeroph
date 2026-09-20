@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
+const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 
@@ -1048,6 +1049,77 @@ const footerSvg = (themeName) => {
   '</svg>';
 };
 
+
+const localizeSvgZh = (svg) => {
+  let output = String(svg || '');
+  const exact = [
+    ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
+    ['PROFILE / 00', '档案 / 00'],
+    ['SYSTEMS', '系统'], ['MODELING', '建模'], ['INTELLIGENCE', '智能'], ['ENGINEERING', '工程'],
+    ['LIVE PROFILE', '实时档案'],
+    ['RESEARCH RELATIONS / 01', '研究关系 / 01'],
+    ['Repository × research signal matrix', '仓库 × 研究信号矩阵'],
+    ['Derived from public repository topics, names, descriptions, activity, and open-source signals.', '由公开仓库的主题、名称、描述、活跃度与开源信号自动推导。'],
+    ['LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST', '圆点越大 / 越深 = 仓库与信号关系越强 · 无手工领域列表'],
+    ['CAPABILITY INDEX / 04', '能力索引 / 04'],
+    ['Code languages × research signals', '代码语言 × 研究信号'],
+    ['CODE / BYTES', '代码 / 字节'], ['RESEARCH / SIGNALS', '研究 / 信号'],
+    ['OPEN-SOURCE PULSE / 02', '开源脉搏 / 02'],
+    ['PUBLIC SOURCE REPOS', '公开源仓库'], ['TOTAL STARS', '总星标'], ['TOTAL FORKS', '总 FORKS'],
+    ['ACTIVE / 30D', '活跃 / 30天'], ['LANGUAGE MIX / CODE BYTES', '语言构成 / 代码字节'], ['RECENTLY PUSHED', '近期推送'],
+    ['CONTRIBUTION RHYTHM / 03', '贡献节奏 / 03'],
+    ['Public GitHub activity over the last year', '过去一年的公开 GitHub 活跃度'],
+    ['CONTRIBUTIONS', '贡献'], ['ACTIVE DAYS', '活跃天数'], ['LONGEST STREAK', '最长连续活跃'],
+    ['GENERATED FROM GITHUB CONTRIBUTION CALENDAR', '由 GITHUB CONTRIBUTION CALENDAR 自动生成'],
+    ['CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'], ['Weekly contribution terrain', '每周贡献地形'],
+    ['53-week activity ridge · logarithmic vertical scale', '53 周活跃山脊 · 对数纵轴'],
+    ['STAR MOMENTUM / 06', '星标动量 / 06'], ['Aggregate public-source star history', '公开源仓库聚合星标历史'], ['NO HISTORY YET', '暂无历史'],
+    ['OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'], ['Measured progress, not decorative trophies', '展示可测量进展，而非装饰性奖杯'],
+    ['SOURCE REPOS', '源仓库'], ['RELEASES', '发布'], ['CONTRIBUTIONS / 365D', '贡献 / 365天'], ['ACTIVE DAYS / 365D', '活跃天数 / 365天'],
+    ['RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'], ['Repositories connected by live research signals', '由实时研究信号连接的仓库'],
+    ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
+  ];
+  for (const [from, to] of exact) output = output.replaceAll(from, to);
+  output = output
+    .replace(/(\d+) SOURCE REPOS/g, '$1 个源仓库')
+    .replace(/(\d+) STARS/g, '$1 个星标')
+    .replace(/(\d+) ACTIVE DAYS/g, '$1 个活跃日')
+    .replace(/(\d+) repos\b/g, '$1 个仓库')
+    .replace(/next (\d+)/g, '下一目标 $1')
+    .replace(/(\d+) stargazer events? across (\d+) source repositories/g, '$1 次星标事件 · $2 个源仓库')
+    .replace('<svg ', '<svg lang="zh-CN" ');
+  return output;
+};
+
+const localizeReadmeZh = (source) => {
+  let output = String(source || '');
+  const exact = [
+    ['<p align="center"><strong>English</strong> &nbsp;·&nbsp; <a href="./README.zh-CN.md">简体中文</a></p>', '<p align="center"><a href="./README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong></p>'],
+    ['>Website</a>', '>网站</a>'], ['>Archive</a>', '>档案</a>'],
+    ['<em>Open-source systems research · Mathematical modeling · Reliable engineering</em>', '<em>开源系统研究 · 数学建模 · 可靠工程</em>'],
+    ['CURRENT SIGNAL', '当前信号'], ['## Research map', '## 研究版图'], ['## Selected systems', '## 精选系统'],
+    ['Explore the growing archive →', '浏览持续生长的档案 →'], ['## Capability index', '## 能力索引'],
+    ['## Open-source pulse', '## 开源脉搏'], ['## Contribution rhythm', '## 贡献节奏'], ['## Contribution terrain', '## 贡献地形'],
+    ['## Star momentum', '## 星标动量'], ['## Milestones', '## 里程碑'], ['## Research topology', '## 研究拓扑'], ['## Activity', '## 动态'],
+    ['Recently pushed', '近期推送'], ['Recent releases', '近期发布'], ['No public repository activity found.', '暂无公开仓库动态。'],
+    ['No public source repositories available.', '暂无公开源仓库。'], ['prerelease', '预发布'],
+    ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。']
+  ];
+  for (const [from, to] of exact) output = output.replaceAll(from, to);
+
+  const detailsStart = output.indexOf('<details>');
+  const detailsEnd = detailsStart >= 0 ? output.indexOf('</details>', detailsStart) : -1;
+  if (detailsStart >= 0 && detailsEnd >= 0) {
+    const chineseDetails = '<details>\n<summary><b>关于这个名字 — X / ZERO / ALEPH</b></summary>\n\n<br>\n\n**Xalzeroph** *(zal-ZEH-roff)* 从代数中的未知数 **X** 开始。\n\n名字中完整保留了 <code>ZERO</code>；同时按顺序保留 <code>ALEPH</code>——<code>A–L–E–P–H</code>——两者共享同一个 <code>E</code>。这种重叠让人联想到 ℵ₀，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。\n\n这个名字也有一层文学回声。在 Borges 的作品中，Aleph 是一个包含所有其他点的单一点——无限被压缩进一个奇点。\n\n*从未知出发，穿过零，走向无限。*\n\n</details>';
+    output = output.slice(0, detailsStart) + chineseDetails + output.slice(detailsEnd + '</details>'.length);
+  }
+
+  return output
+    .replaceAll('https://xalzeroph.github.io/?lang=en', 'https://xalzeroph.github.io/?lang=zh')
+    .replaceAll('https://xalzeroph.github.io/archive.html?lang=en', 'https://xalzeroph.github.io/archive.html?lang=zh')
+    .replace(/\.\/assets\/profile-([a-z-]+)-(light|dark)\.svg/g, './assets/profile-$1-zh-$2.svg');
+};
+
 const currentSignalMarkdown = () => {
   const active = sourceRepos
     .filter(repo => {
@@ -1183,15 +1255,27 @@ const replaceMarker = (source, name, content) => {
 await fs.mkdir(ASSETS, { recursive: true });
 for (const themeName of Object.keys(themes)) {
   await fs.writeFile(new URL(`profile-research-${themeName}.svg`, ASSETS), researchAtlasSvg(themeName));
+  await fs.writeFile(new URL(`profile-research-zh-${themeName}.svg`, ASSETS), localizeSvgZh(researchAtlasSvg(themeName)));
   await fs.writeFile(new URL(`profile-metrics-${themeName}.svg`, ASSETS), metricsSvg(themeName));
+  await fs.writeFile(new URL(`profile-metrics-zh-${themeName}.svg`, ASSETS), localizeSvgZh(metricsSvg(themeName)));
   await fs.writeFile(new URL(`profile-contrib-${themeName}.svg`, ASSETS), contributionRhythmSvg(themeName));
+  await fs.writeFile(new URL(`profile-contrib-zh-${themeName}.svg`, ASSETS), localizeSvgZh(contributionRhythmSvg(themeName)));
   await fs.writeFile(new URL(`profile-ticker-${themeName}.svg`, ASSETS), tickerSvg(themeName));
+  await fs.writeFile(new URL(`profile-ticker-zh-${themeName}.svg`, ASSETS), localizeSvgZh(tickerSvg(themeName)));
   await fs.writeFile(new URL(`profile-capabilities-${themeName}.svg`, ASSETS), capabilityIndexSvg(themeName));
+  await fs.writeFile(new URL(`profile-capabilities-zh-${themeName}.svg`, ASSETS), localizeSvgZh(capabilityIndexSvg(themeName)));
   await fs.writeFile(new URL(`profile-terrain-${themeName}.svg`, ASSETS), contributionTerrainSvg(themeName));
+  await fs.writeFile(new URL(`profile-terrain-zh-${themeName}.svg`, ASSETS), localizeSvgZh(contributionTerrainSvg(themeName)));
   await fs.writeFile(new URL(`profile-stars-${themeName}.svg`, ASSETS), starMomentumSvg(themeName));
+  await fs.writeFile(new URL(`profile-stars-zh-${themeName}.svg`, ASSETS), localizeSvgZh(starMomentumSvg(themeName)));
   await fs.writeFile(new URL(`profile-milestones-${themeName}.svg`, ASSETS), milestonesSvg(themeName));
+  await fs.writeFile(new URL(`profile-milestones-zh-${themeName}.svg`, ASSETS), localizeSvgZh(milestonesSvg(themeName)));
   await fs.writeFile(new URL(`profile-topology-${themeName}.svg`, ASSETS), researchTopologySvg(themeName));
+  await fs.writeFile(new URL(`profile-topology-zh-${themeName}.svg`, ASSETS), localizeSvgZh(researchTopologySvg(themeName)));
   await fs.writeFile(new URL(`profile-footer-${themeName}.svg`, ASSETS), footerSvg(themeName));
+  await fs.writeFile(new URL(`profile-footer-zh-${themeName}.svg`, ASSETS), localizeSvgZh(footerSvg(themeName)));
+  const headerSvg = await fs.readFile(new URL(`profile-header-${themeName}.svg`, ASSETS), 'utf8');
+  await fs.writeFile(new URL(`profile-header-zh-${themeName}.svg`, ASSETS), localizeSvgZh(headerSvg));
 }
 
 let readme = await fs.readFile(README, 'utf8');
@@ -1199,6 +1283,7 @@ readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown());
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown());
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown());
 await fs.writeFile(README, readme);
+await fs.writeFile(README_ZH, localizeReadmeZh(readme));
 
 await fs.writeFile(
   STATE,
