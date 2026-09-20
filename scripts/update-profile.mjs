@@ -2722,6 +2722,86 @@ const activityStreamMarkdown = (locale = 'en') => {
 };
 
 
+const profileHeadings = (source) =>
+  [...String(source || '').matchAll(/^##\s+(.+?)\s*$/gm)]
+    .map(match => match[1].trim())
+    .filter(Boolean);
+
+const profileNavigationSvg = (themeName, headings, locale = 'en') => {
+  const t = themes[themeName];
+  const count = Math.max(1, headings.length);
+  const cols = Math.min(4, count);
+  const rows = Math.ceil(count / cols);
+  const height = 176 + rows * 108;
+  const left = 112;
+  const right = 1088;
+  const top = 150;
+  const rowGap = 104;
+  const rowWidth = right - left;
+
+  const points = headings.map((heading, i) => {
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+    const itemsInRow = Math.min(cols, count - row * cols);
+    const reversed = row % 2 === 1;
+    const logicalCol = reversed ? itemsInRow - 1 - col : col;
+    const x = itemsInRow === 1
+      ? 600
+      : left + logicalCol * (rowWidth / (itemsInRow - 1));
+    const y = top + row * rowGap;
+    return { heading, i, x, y, color: signalColor(i) };
+  });
+
+  const path = points.map((point, i) =>
+    (i === 0 ? 'M ' : ' L ') + point.x.toFixed(1) + ' ' + point.y.toFixed(1)
+  ).join('');
+
+  const nodes = points.map(({ heading, i, x, y, color }) => {
+    const number = String(i + 1).padStart(2, '0');
+    const label = compactText(heading, 24);
+    const slug = githubHeadingAnchor(heading);
+    return '<g>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="24" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.6">' +
+        '<animate attributeName="r" values="21;27;21" dur="' + (3.2 + i * .24).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="34" fill="none" stroke="' + color + '" stroke-width=".9" stroke-dasharray="3 8" opacity=".38">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (9 + i * .7).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" text-anchor="middle">' + number + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 51).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" text-anchor="middle">' + xml(label) + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 66).toFixed(1) + '" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="middle">#' + xml(slug) + '</text>' +
+    '</g>';
+  }).join('');
+
+  const title = locale === 'zh' ? '阅读轨道 / 17' : 'READING ORBIT / 17';
+  const subtitle = locale === 'zh'
+    ? '由当前 README 章节结构自动生成'
+    : 'Generated from the current README section structure';
+  const countLabel = locale === 'zh' ? '章节数' : 'SECTION COUNT';
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '" data-section-count="' + headings.length + '" data-locale="' + locale + '">' +
+    '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">' + title + '</text>' +
+    '<text x="64" y="77" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">' + subtitle + '</text>' +
+    '<text x="1136" y="42" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="700" text-anchor="end">' + countLabel + ' / ' + headings.length + '</text>' +
+    '<line x1="64" y1="96" x2="1136" y2="96" stroke="' + t.line + '"/>' +
+    (path
+      ? '<path d="' + path + '" fill="none" stroke="' + t.line + '" stroke-width="1.4" stroke-dasharray="5 9" opacity=".72">' +
+          '<animate attributeName="stroke-dashoffset" values="0;-42" dur="5.8s" repeatCount="indefinite"/>' +
+        '</path>' +
+        '<circle r="4.5" fill="' + semanticColors.gold + '">' +
+          '<animateMotion path="' + path + '" dur="' + Math.max(7, headings.length * 1.35).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="r" values="3;6;3" dur="1.7s" repeatCount="indefinite"/>' +
+        '</circle>'
+      : '') +
+    nodes +
+    scanningVeil(t, semanticColors.violet, 70, 108, 1060, height - 146, 13) +
+    kineticGlyph(t, 17, 1080, 58, .5) +
+    sectionChrome(t, 17, height) +
+    svgBrandMark(t, 1136, height - 18) +
+  '</svg>';
+};
+
 const githubHeadingAnchor = (heading) => String(heading || '')
   .trim()
   .toLowerCase()
@@ -2732,9 +2812,7 @@ const githubHeadingAnchor = (heading) => String(heading || '')
   .replace(/^-|-$/g, '');
 
 const profileIndexMarkdown = (source, locale = 'en') => {
-  const headings = [...String(source || '').matchAll(/^##\s+(.+?)\s*$/gm)]
-    .map(match => match[1].trim())
-    .filter(Boolean);
+  const headings = profileHeadings(source);
 
   if (!headings.length) return '';
 
@@ -2747,11 +2825,27 @@ const profileIndexMarkdown = (source, locale = 'en') => {
     rows.push(links.slice(i, i + 4).join(' &nbsp;·&nbsp; '));
   }
 
-  return '<p align="center"><sub>' +
+  const visual = locale === 'zh'
+    ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">\n  <img alt="由当前 README 章节结构自动生成的动态阅读轨道。" src="./assets/profile-navigation-zh-light.svg" width="100%">\n</picture>'
+    : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-light.svg">\n  <img alt="Dynamic reading orbit generated from the current README section structure." src="./assets/profile-navigation-light.svg" width="100%">\n</picture>';
+
+  return visual + '\n\n<p align="center"><sub>' +
     (locale === 'zh' ? '档案索引' : 'PROFILE INDEX') +
     '</sub><br>' +
     rows.join('<br>') +
     '</p>';
+};
+
+const writeNavigationAssets = async (source, locale = 'en') => {
+  const headings = profileHeadings(source);
+  for (const themeName of Object.keys(themes)) {
+    const suffix = locale === 'zh' ? '-zh-' : '-';
+    await fs.writeFile(
+      new URL('profile-navigation' + suffix + themeName + '.svg', ASSETS),
+      profileNavigationSvg(themeName, headings, locale)
+    );
+  }
+  return headings;
 };
 
 const replaceMarker = (source, name, content) => {
@@ -2811,6 +2905,7 @@ readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
+await writeNavigationAssets(readme, 'en');
 readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
 
@@ -2821,6 +2916,7 @@ readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh')
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
+await writeNavigationAssets(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
 

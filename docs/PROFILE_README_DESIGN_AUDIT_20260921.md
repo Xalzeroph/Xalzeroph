@@ -443,3 +443,20 @@ The kinetic system now uses a stricter information hierarchy so motion remains t
 - CI prevents these dense evidence blocks from drifting back into the primary visual flow and prevents the Hero Bio from being duplicated by the identity rail.
 
 The layout principle is now: **visual thesis → compact navigation/status → progressive evidence**.
+
+
+### Dynamic visual navigation
+
+The textual Profile Index is no longer the only navigation surface.
+
+A generated `Reading Orbit / 17` now visualizes the current top-level README structure:
+
+- section nodes are derived directly from the final `##` headings;
+- node ordering follows document order;
+- node count is embedded into the SVG as `data-section-count`;
+- Publications automatically appears/disappears in the orbit with the ORCID-driven section;
+- English and Chinese navigation assets are generated independently from each localized README;
+- the visual route animates along the live section sequence;
+- the accessible text links remain below the SVG because GitHub Markdown anchors are the reliable interaction layer.
+
+There is no manually maintained navigation list. CI compares the SVG section count, textual link count, and actual H2 count on every generation.
