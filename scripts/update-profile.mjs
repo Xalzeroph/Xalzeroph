@@ -1517,8 +1517,11 @@ const monthLabelsZh = {
   Jul: '7月', Aug: '8月', Sep: '9月', Oct: '10月', Nov: '11月', Dec: '12月'
 };
 
+const zhSvgReplacementRules = [...zhSvgReplacements]
+  .sort(([left], [right]) => right.length - left.length);
+
 const localizeSvgZh = (source) => {
-  let localized = zhSvgReplacements.reduce(
+  let localized = zhSvgReplacementRules.reduce(
     (output, [from, to]) => output.replaceAll(from, to),
     source
   );
