@@ -1,7 +1,7 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-light.svg">
-  <img alt="Xalzeroph — Zihan Xu" src="./assets/profile-header-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-zh-light.svg">
+  <img alt="Xalzeroph — Zihan Xu" src="./assets/profile-header-zh-light.svg" width="100%">
 </picture>
 
 <p align="right"><a href="./README.md">English</a> &nbsp;·&nbsp; <b>中文</b></p>

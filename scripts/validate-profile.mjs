@@ -47,7 +47,9 @@ const generatedStems = [
 
 const expectedAssets = [
   'assets/profile-header-light.svg',
-  'assets/profile-header-dark.svg'
+  'assets/profile-header-dark.svg',
+  'assets/profile-header-zh-light.svg',
+  'assets/profile-header-zh-dark.svg'
 ];
 
 for (const theme of ['light', 'dark']) {
@@ -98,6 +100,14 @@ for (const asset of expectedAssets) {
 }
 
 for (const theme of ['light', 'dark']) {
+  const headerZh = read('assets/profile-header-zh-' + theme + '.svg');
+  if (!headerZh.includes('问题成为模型。模型成为代码。现实检验二者。')) {
+    fail('Chinese profile header signature missing in ' + theme + ' asset');
+  }
+  if (!headerZh.includes('lang="zh-CN"')) {
+    fail('Chinese profile header language metadata missing in ' + theme + ' asset');
+  }
+
   const research = read('assets/profile-research-' + theme + '.svg');
   if (!research.includes('Repository × research signal matrix')) {
     fail('research matrix title missing in ' + theme + ' asset');
@@ -109,6 +119,12 @@ for (const theme of ['light', 'dark']) {
   const researchZh = read('assets/profile-research-zh-' + theme + '.svg');
   if (!researchZh.includes('仓库 × 研究信号矩阵')) {
     fail('Chinese research matrix title missing in ' + theme + ' asset');
+  }
+  if (!researchZh.includes('研究关系 / 01')) {
+    fail('Chinese research relation label missing in ' + theme + ' asset');
+  }
+  if (!researchZh.includes('lang="zh-CN"')) {
+    fail('Chinese research asset language metadata missing in ' + theme + ' asset');
   }
 
   const metrics = read('assets/profile-metrics-' + theme + '.svg');
