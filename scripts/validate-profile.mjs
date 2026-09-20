@@ -146,7 +146,9 @@ const forbiddenChineseUiFragments = [
   'DETAIL VIEWS REMAIN AVAILABLE BELOW',
   '>CURRENT<',
   '>PREVIOUS<',
-  '>STAR MOMENTUM<'
+  '>STAR MOMENTUM<',
+  'TRACKED SNAPSHOTS',
+  'CURRENT STARS'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -347,6 +349,33 @@ if (!/^[a-f0-9]{64}$/.test(String(state.snapshotHash || ''))) {
 }
 if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 0) {
   fail('.profile-state.json repositoriesChecked is invalid');
+}
+
+if (!Array.isArray(state.starHistory) || state.starHistory.length < 1) {
+  fail('.profile-state.json starHistory must contain at least one tracked snapshot');
+} else {
+  for (const [index, item] of state.starHistory.entries()) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(item?.date || ''))) {
+      fail('.profile-state.json starHistory[' + index + '].date is invalid');
+    }
+    if (!Number.isFinite(Number(item?.total)) || Number(item.total) < 0) {
+      fail('.profile-state.json starHistory[' + index + '].total is invalid');
+    }
+  }
+}
+
+for (const theme of ['light', 'dark']) {
+  const stars = read('assets/profile-stars-' + theme + '.svg');
+  const starsZh = read('assets/profile-stars-zh-' + theme + '.svg');
+  if (!stars.includes('TRACKED SNAPSHOTS:')) {
+    fail('tracked star snapshot authority missing in ' + theme + ' star asset');
+  }
+  if (stars.includes('stargazer event')) {
+    fail('legacy inaccessible stargazer-event authority returned in ' + theme + ' star asset');
+  }
+  if (!starsZh.includes('跟踪快照：') && !starsZh.includes('跟踪快照:')) {
+    fail('Chinese tracked star snapshot authority missing in ' + theme + ' star asset');
+  }
 }
 
 if (!workflow.includes('schedule:') || !workflow.includes('cron: "17 * * * *"')) {
