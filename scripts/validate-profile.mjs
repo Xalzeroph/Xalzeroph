@@ -30,12 +30,26 @@ for (const name of markerNames) {
 const expectedAssets = [
   'assets/profile-header-light.svg',
   'assets/profile-header-dark.svg',
+  'assets/profile-ticker-light.svg',
+  'assets/profile-ticker-dark.svg',
   'assets/profile-research-light.svg',
   'assets/profile-research-dark.svg',
+  'assets/profile-capabilities-light.svg',
+  'assets/profile-capabilities-dark.svg',
   'assets/profile-metrics-light.svg',
   'assets/profile-metrics-dark.svg',
   'assets/profile-contrib-light.svg',
-  'assets/profile-contrib-dark.svg'
+  'assets/profile-contrib-dark.svg',
+  'assets/profile-terrain-light.svg',
+  'assets/profile-terrain-dark.svg',
+  'assets/profile-stars-light.svg',
+  'assets/profile-stars-dark.svg',
+  'assets/profile-milestones-light.svg',
+  'assets/profile-milestones-dark.svg',
+  'assets/profile-topology-light.svg',
+  'assets/profile-topology-dark.svg',
+  'assets/profile-footer-light.svg',
+  'assets/profile-footer-dark.svg'
 ];
 
 for (const asset of expectedAssets) {
@@ -81,6 +95,31 @@ for (const theme of ['light', 'dark']) {
   if (!contribution.includes('CONTRIBUTION RHYTHM / 03')) {
     fail('contribution rhythm title missing in ' + theme + ' asset');
   }
+
+  const capability = read('assets/profile-capabilities-' + theme + '.svg');
+  if (!capability.includes('CAPABILITY INDEX / 04')) {
+    fail('capability index title missing in ' + theme + ' asset');
+  }
+
+  const terrain = read('assets/profile-terrain-' + theme + '.svg');
+  if (!terrain.includes('CONTRIBUTION TERRAIN / 05')) {
+    fail('contribution terrain title missing in ' + theme + ' asset');
+  }
+
+  const stars = read('assets/profile-stars-' + theme + '.svg');
+  if (!stars.includes('STAR MOMENTUM / 06')) {
+    fail('star momentum title missing in ' + theme + ' asset');
+  }
+
+  const milestones = read('assets/profile-milestones-' + theme + '.svg');
+  if (!milestones.includes('OBJECTIVE MILESTONES / 07')) {
+    fail('milestones title missing in ' + theme + ' asset');
+  }
+
+  const topology = read('assets/profile-topology-' + theme + '.svg');
+  if (!topology.includes('RESEARCH TOPOLOGY / 08')) {
+    fail('research topology title missing in ' + theme + ' asset');
+  }
 }
 
 const localImageSources = [...readme.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
@@ -89,6 +128,12 @@ const localImageSources = [...readme.matchAll(/<(?:img|source)[^>]+(?:src|srcset
 for (const source of localImageSources) {
   if (!source.startsWith('./assets/')) {
     fail('README image source must be repository-local: ' + source);
+    continue;
+  }
+
+  const file = source.replace(/^\.\//, '');
+  if (!exists(file)) {
+    fail('README references a missing local asset: ' + file);
   }
 }
 
