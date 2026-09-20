@@ -543,6 +543,27 @@ const metricsSvg = (themeName) => {
   </svg>`;
 };
 
+const currentSignalMarkdown = () => {
+  const active = sourceRepos
+    .filter(repo => {
+      const pushed = Date.parse(repo.pushed_at || '');
+      return Number.isFinite(pushed) &&
+        Date.now() - pushed <= 60 * 24 * 60 * 60 * 1000;
+    })
+    .slice(0, 3);
+
+  const items = (active.length ? active : selectedRepos.slice(0, 3))
+    .map(repo =>
+      '<a href="' + xml(repo.html_url) + '"><b>' + xml(repo.name) + '</b></a>'
+    );
+
+  if (!items.length) return '';
+
+  return '<p align="center"><sub>CURRENT SIGNAL</sub><br>' +
+    items.join(' &nbsp;·&nbsp; ') +
+    '</p>';
+};
+
 const selectedSystemsMarkdown = () => {
   if (!selectedRepos.length) return '_No public source repositories available._';
 
@@ -585,7 +606,7 @@ const selectedSystemsMarkdown = () => {
 };
 
 const activityStreamMarkdown = () => {
-  const workItems = recent.map(repo => {
+  const workItems = recent.slice(0, 4).map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
     const meta = [
       date,
@@ -652,6 +673,7 @@ for (const themeName of Object.keys(themes)) {
 }
 
 let readme = await fs.readFile(README, 'utf8');
+readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown());
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown());
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown());
 await fs.writeFile(README, readme);
