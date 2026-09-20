@@ -9,21 +9,24 @@ const failures = [];
 const fail = (message) => failures.push(message);
 
 const readme = read('README.md');
+const readmeZh = read('README.zh-CN.md');
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 
 const markerNames = ['current_signal', 'selected_systems', 'activity_stream'];
-for (const name of markerNames) {
-  const start = '<!-- ' + name + ' starts -->';
-  const end = '<!-- ' + name + ' ends -->';
-  const startCount = readme.split(start).length - 1;
-  const endCount = readme.split(end).length - 1;
-  if (startCount !== 1 || endCount !== 1) {
-    fail('marker pair must occur exactly once: ' + name);
-    continue;
-  }
-  if (readme.indexOf(start) >= readme.indexOf(end)) {
-    fail('marker order invalid: ' + name);
+for (const [locale, document] of [['en', readme], ['zh', readmeZh]]) {
+  for (const name of markerNames) {
+    const start = '<!-- ' + name + ' starts -->';
+    const end = '<!-- ' + name + ' ends -->';
+    const startCount = document.split(start).length - 1;
+    const endCount = document.split(end).length - 1;
+    if (startCount !== 1 || endCount !== 1) {
+      fail(locale + ' marker pair must occur exactly once: ' + name);
+      continue;
+    }
+    if (document.indexOf(start) >= document.indexOf(end)) {
+      fail(locale + ' marker order invalid: ' + name);
+    }
   }
 }
 
@@ -51,6 +54,9 @@ const expectedAssets = [
   'assets/profile-footer-light.svg',
   'assets/profile-footer-dark.svg'
 ];
+expectedAssets.push(...expectedAssets.map(asset =>
+  asset.replace(/-(light|dark)\.svg$/, '-zh-$1.svg')
+));
 
 const compactRailAssets = new Set([
   'assets/profile-ticker-light.svg',
@@ -58,6 +64,9 @@ const compactRailAssets = new Set([
   'assets/profile-footer-light.svg',
   'assets/profile-footer-dark.svg'
 ]);
+for (const asset of [...compactRailAssets]) {
+  compactRailAssets.add(asset.replace(/-(light|dark)\.svg$/, '-zh-$1.svg'));
+}
 
 for (const asset of expectedAssets) {
   if (!exists(asset)) {
@@ -133,7 +142,8 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
-const localImageSources = [...readme.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
+const localImageSources = [readme, readmeZh]
+  .flatMap(document => [...document.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)])
   .map(match => match[1]);
 
 for (const source of localImageSources) {
@@ -159,7 +169,7 @@ const forbiddenExternalWidgets = [
 ];
 
 for (const token of forbiddenExternalWidgets) {
-  if (readme.toLowerCase().includes(token)) {
+  if ([readme, readmeZh].some(document => document.toLowerCase().includes(token))) {
     fail('third-party profile widget returned: ' + token);
   }
 }
@@ -202,9 +212,15 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
   fail('external webhook/Vercel artifacts must remain removed');
 }
 
-if (!readme.includes('xalzeroph.github.io')) fail('Website link missing');
-if (!readme.includes('0009-0000-1782-2981')) fail('ORCID link missing');
-if (!readme.includes('X / ZERO / ALEPH')) fail('identity story missing');
+if (!readme.includes('README.zh-CN.md')) fail('English README language switch missing');
+if (!readmeZh.includes('./README.md')) fail('Chinese README language switch missing');
+if (!readmeZh.includes('## 研究版图')) fail('Chinese README localization missing');
+if (!readmeZh.includes('profile-research-zh-light.svg')) fail('Chinese README must use localized SVG assets');
+for (const document of [readme, readmeZh]) {
+  if (!document.includes('xalzeroph.github.io')) fail('Website link missing');
+  if (!document.includes('0009-0000-1782-2981')) fail('ORCID link missing');
+  if (!document.includes('X / ZERO / ALEPH')) fail('identity story missing');
+}
 
 if (failures.length) {
   console.error('\nProfile integrity failed:\n');
