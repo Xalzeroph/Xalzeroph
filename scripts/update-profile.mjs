@@ -2836,6 +2836,18 @@ const profileIndexMarkdown = (source, locale = 'en') => {
     '</p>';
 };
 
+const writeNavigationAssets = async (source, locale = 'en') => {
+  const headings = profileHeadings(source);
+  for (const themeName of Object.keys(themes)) {
+    const suffix = locale === 'zh' ? '-zh-' : '-';
+    await fs.writeFile(
+      new URL('profile-navigation' + suffix + themeName + '.svg', ASSETS),
+      profileNavigationSvg(themeName, headings, locale)
+    );
+  }
+  return headings;
+};
+
 const replaceMarker = (source, name, content) => {
   const start = '<!-- ' + name + ' starts -->';
   const end = '<!-- ' + name + ' ends -->';
@@ -2893,6 +2905,7 @@ readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
+await writeNavigationAssets(readme, 'en');
 readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
 
@@ -2903,6 +2916,7 @@ readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh')
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
+await writeNavigationAssets(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
 
