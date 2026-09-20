@@ -410,13 +410,18 @@ const addSignal = (raw, repo, weight) => {
       score: 0,
       repos: new Set(),
       stars: 0,
-      latest: 0
+      latest: 0,
+      repoScores: new Map()
     });
   }
 
   const signal = topicSignals.get(slug);
   signal.score += weight;
   signal.repos.add(repo.name);
+  signal.repoScores.set(
+    repo.name,
+    (signal.repoScores.get(repo.name) || 0) + weight
+  );
   signal.stars += Number(repo.stargazers_count || 0);
   signal.latest = Math.max(signal.latest, Date.parse(repo.pushed_at || '') || 0);
 };
@@ -452,43 +457,79 @@ const researchSignals = [...topicSignals.values()]
 
 const researchAtlasSvg = (themeName) => {
   const t = themes[themeName];
-  const cols = 3;
-  const cardWidth = 333;
-  const gap = 24;
-  const rowHeight = 105;
-  const rows = Math.max(1, Math.ceil(researchSignals.length / cols));
-  const height = 146 + rows * rowHeight + 54;
+  const matrixRepos = rankedRepos.slice(0, Math.min(6, rankedRepos.length));
+  const matrixSignals = researchSignals.slice(0, 8);
 
-  const cards = researchSignals.map((signal, i) => {
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    const x = 64 + col * (cardWidth + gap);
-    const y = 132 + row * rowHeight;
-    const label = titleCaseTopic(signal.slug);
-    const repoLabel = signal.repoCount + ' repo' + (signal.repoCount === 1 ? '' : 's');
+  const left = 72;
+  const top = 148;
+  const labelWidth = 260;
+  const matrixX = left + labelWidth;
+  const colStep = matrixSignals.length > 1
+    ? Math.min(96, Math.floor(760 / Math.max(1, matrixSignals.length - 1)))
+    : 96;
+  const rowStep = 46;
+  const height = Math.max(360, top + matrixRepos.length * rowStep + 72);
 
+  const signalMax = new Map(
+    matrixSignals.map(signal => [
+      signal.slug,
+      Math.max(1, ...matrixRepos.map(repo => signal.repoScores.get(repo.name) || 0))
+    ])
+  );
+
+  const columnGuides = matrixSignals.map((signal, i) => {
+    const x = matrixX + i * colStep;
     return `
-      <g transform="translate(${x} ${y})">
-        <rect width="${cardWidth}" height="82" fill="${t.bg}" stroke="${t.line}"/>
-        <text x="16" y="20" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">${String(i + 1).padStart(2, '0')}</text>
-        <text x="16" y="50" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="18">${xml(label)}</text>
-        <text x="${cardWidth - 16}" y="20" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">${xml(repoLabel)}</text>
-        <circle cx="${cardWidth - 20}" cy="52" r="${Math.min(7, 3 + signal.repoCount)}" fill="${t.ink}"/>
-      </g>`;
+      <line x1="${x}" y1="${top - 16}" x2="${x}" y2="${top + Math.max(0, matrixRepos.length - 1) * rowStep + 14}" stroke="${t.line}"/>
+      <text transform="translate(${x + 4} ${top - 28}) rotate(-38)"
+        fill="${t.muted}"
+        font-family="Arial,Helvetica,sans-serif"
+        font-size="10"
+        font-weight="700"
+        letter-spacing=".5">${xml(titleCaseTopic(signal.slug))}</text>`;
   }).join('');
 
-  const subtitle = sourceRepos.length
-    ? `Derived from ${sourceRepos.length} public source repositories · topics + descriptions`
-    : 'No public source repositories available';
+  const rows = matrixRepos.map((repo, rowIndex) => {
+    const y = top + rowIndex * rowStep;
+    const meta = [
+      repo.language || '',
+      Number(repo.stargazers_count || 0) > 0
+        ? String(repo.stargazers_count) + ' ★'
+        : ''
+    ].filter(Boolean).join(' · ');
+
+    const dots = matrixSignals.map((signal, colIndex) => {
+      const score = signal.repoScores.get(repo.name) || 0;
+      const x = matrixX + colIndex * colStep;
+      if (!score) {
+        return `<circle cx="${x}" cy="${y}" r="3" fill="${t.ghost}" stroke="${t.line}"/>`;
+      }
+
+      const normalized = Math.min(1, score / signalMax.get(signal.slug));
+      const radius = 4 + normalized * 4;
+      const fill = normalized > .7 ? t.ink : normalized > .3 ? t.muted : t.soft;
+
+      return `<circle cx="${x}" cy="${y}" r="${radius.toFixed(1)}" fill="${fill}"/>`;
+    }).join('');
+
+    return `
+      <line x1="${left}" y1="${y + 22}" x2="1136" y2="${y + 22}" stroke="${t.line}"/>
+      <text x="${left}" y="${y - 2}" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="16">${xml(repo.name)}</text>
+      <text x="${left}" y="${y + 13}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">${xml(meta)}</text>
+      ${dots}`;
+  }).join('');
+
+  const footerY = height - 22;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" viewBox="0 0 1200 ${height}">
     <rect width="1200" height="${height}" fill="${t.bg}"/>
-    <text x="64" y="44" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH SIGNALS / LIVE</text>
-    <text x="64" y="80" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="28">Repository-derived topic map</text>
-    <text x="64" y="105" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10">${xml(subtitle)}</text>
-    ${cards}
-    <line x1="64" y1="${height - 34}" x2="1136" y2="${height - 34}" stroke="${t.line}"/>
-    <text x="64" y="${height - 14}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.2">NO MANUAL DOMAIN LIST · REBUILT FROM GITHUB METADATA</text>
+    <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH RELATIONS / LIVE</text>
+    <text x="64" y="78" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="28">Repository × research signal matrix</text>
+    <text x="64" y="102" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10">Derived from public repository topics, names, descriptions, activity, and open-source signals.</text>
+    <line x1="64" y1="118" x2="1136" y2="118" stroke="${t.line}"/>
+    ${columnGuides}
+    ${rows}
+    <text x="64" y="${footerY}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST</text>
   </svg>`;
 };
 
@@ -579,16 +620,21 @@ const selectedSystemsMarkdown = () => {
         .slice(0, 3)
         .map(titleCaseTopic);
 
+      const stars = Number(repo.stargazers_count || 0);
+      const forks = Number(repo.forks_count || 0);
       const meta = [
         repo.language,
-        String(repo.stargazers_count || 0) + ' ★',
-        String(repo.forks_count || 0) + ' forks'
+        stars > 0 ? String(stars) + ' ★' : '',
+        forks > 0 ? String(forks) + ' fork' + (forks === 1 ? '' : 's') : ''
       ].filter(Boolean).join(' · ');
 
       const description = xml(
-        String(repo.description || 'Public source repository.')
-          .replace(/\s+/g, ' ')
-          .trim()
+        compactText(
+          String(repo.description || 'Public source repository.')
+            .replace(/\s+/g, ' ')
+            .trim(),
+          170
+        )
       );
 
       return '<td width="33%" valign="top">\n' +
