@@ -1020,6 +1020,58 @@ const contributionTerrainSvg = (themeName) => {
   '</svg>';
 };
 
+const activityTrajectorySvg = (themeName) => {
+  const t = themes[themeName];
+  const metrics = [
+    ['CONTRIBUTIONS', contributionSummary.total, previousContributionSummary.total],
+    ['ACTIVE DAYS', contributionSummary.activeDays, previousContributionSummary.activeDays],
+    ['PEAK DAY', contributionSummary.maxDay, previousContributionSummary.maxDay],
+    ['LONGEST STREAK', contributionSummary.longestStreak, previousContributionSummary.longestStreak]
+  ];
+
+  const currentRange = contributionFrom.toISOString().slice(0, 10) + ' → ' + contributionTo.toISOString().slice(0, 10);
+  const previousRange = previousContributionFrom.toISOString().slice(0, 10) + ' → ' + previousContributionTo.toISOString().slice(0, 10);
+
+  const rows = metrics.map(([label, current, previous], i) => {
+    const y = 144 + i * 52;
+    const max = Math.max(1, current, previous);
+    const previousWidth = 430 * previous / max;
+    const currentWidth = 430 * current / max;
+    const delta = current - previous;
+    const deltaText = (delta > 0 ? '+' : '') + delta;
+
+    return '<g>' +
+      '<text x="72" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="14">' + label + '</text>' +
+      '<rect x="250" y="' + (y - 20) + '" width="430" height="8" rx="4" fill="' + t.ghost + '"/>' +
+      '<rect x="250" y="' + (y - 20) + '" width="' + previousWidth.toFixed(1) + '" height="8" rx="4" fill="' + t.line + '">' +
+        '<animate attributeName="width" from="0" to="' + previousWidth.toFixed(1) + '" dur=".9s" fill="freeze"/>' +
+      '</rect>' +
+      '<rect x="250" y="' + (y - 7) + '" width="430" height="8" rx="4" fill="' + t.ghost + '"/>' +
+      '<rect x="250" y="' + (y - 7) + '" width="' + currentWidth.toFixed(1) + '" height="8" rx="4" fill="' + semanticColors.blue + '">' +
+        '<animate attributeName="width" from="0" to="' + currentWidth.toFixed(1) + '" dur="1.15s" fill="freeze"/>' +
+      '</rect>' +
+      '<text x="706" y="' + (y - 13) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">' + previous + '</text>' +
+      '<text x="706" y="' + y + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700">' + current + '</text>' +
+      '<text x="1092" y="' + y + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">Δ ' + deltaText + '</text>' +
+    '</g>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">' +
+    '<rect width="1200" height="380" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY TRAJECTORY / 11</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Current 365 days vs previous 365 days</text>' +
+    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+    '<circle cx="72" cy="116" r="4" fill="' + semanticColors.blue + '"/>' +
+    '<text x="84" y="120" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">CURRENT · ' + currentRange + '</text>' +
+    '<circle cx="468" cy="116" r="4" fill="' + t.line + '"/>' +
+    '<text x="480" y="120" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">PREVIOUS · ' + previousRange + '</text>' +
+    rows +
+    '<line x1="64" y1="348" x2="1136" y2="348" stroke="' + t.line + '"/>' +
+    '<text x="64" y="367" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE</text>' +
+    svgBrandMark(t, 1136, 367) +
+  '</svg>';
+};
+
 const starMomentumSvg = (themeName) => {
   const t = themes[themeName];
   const events = aggregateStarTimeline;
