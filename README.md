@@ -125,7 +125,23 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Animated repository and research-topic topology generated from public GitHub metadata." src="./assets/profile-topology-light.svg" width="100%">
 </picture>
 
-## Activity
+## Open-source footprint
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-light.svg">
+  <img alt="Public external repositories contributed to over the last 365 days, grouped by commits, pull requests, and reviews." src="./assets/profile-footprint-light.svg" width="100%">
+</picture>
+
+## Live console
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-light.svg">
+  <img alt="Animated terminal-style summary generated from live GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
+</picture>
+
+## Activity ledger
 
 <!-- activity_stream starts -->
 <table><tr><td width="50%" valign="top"><b>Recently pushed</b><br><br><b><a href="https://github.com/Xalzeroph/Noetrium">Noetrium</a></b><br><sub>2026-09-20 · Python · 2 ★</sub><br>Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery,…<br><br><b><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell</a></b><br><sub>2026-09-20 · Rust · 3 ★</sub><br>AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtes…<br><br><b><a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration</a></b><br><sub>2026-09-17 · Python · 1 ★</sub><br><br><b><a href="https://github.com/Xalzeroph/Charterion">Charterion</a></b><br><sub>2026-09-08 · TypeScript · 3 ★</sub><br>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser cont…<br><br></td><td width="50%" valign="top"><b>Recent releases</b><br><br><b><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0">Charterion · Charterion v0.5.0</a></b><br><sub>2026-08-31</sub><br><br><b><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1">Charterion · Charterion v0.4.1</a></b><br><sub>2026-08-31</sub><br><br><b><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0">math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</a></b><br><sub>2026-05-11</sub><br><br></td></tr></table>
