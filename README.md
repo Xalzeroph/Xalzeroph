@@ -137,6 +137,17 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Public repositories contributed to over the last 365 days, grouped by commits, pull requests, and reviews." src="./assets/profile-footprint-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>Recent collaboration evidence</b> · <sub>public pull requests</sub></summary>
+
+<br>
+
+<!-- collaboration_stream starts -->
+<sub>Generated from public GitHub pull-request contributions.</sub>
+<!-- collaboration_stream ends -->
+
+</details>
+
 ## Live console
 
 <picture>
