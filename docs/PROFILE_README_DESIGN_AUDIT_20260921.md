@@ -296,3 +296,43 @@ The profile now separates responsibilities:
 - CI fails if aggregate external PRs exist but no canonical evidence can be produced.
 
 This is still GitHub-native and requires no PAT or external service.
+
+
+## Zero-maintenance data contract
+
+Mutable profile content must come from an authority rather than hand-maintained README copy.
+
+Authorities:
+
+- GitHub user profile for login, name, Bio, website, location, availability, avatar and public account state;
+- GitHub social accounts for public social links;
+- GitHub repository APIs for repositories, descriptions, topics, languages, stars, forks, releases and recency;
+- GitHub GraphQL ContributionsCollection for contribution calendars and collaboration evidence;
+- repository-local tracked star snapshots for longitudinal aggregate star history;
+- ORCID public works for publications.
+
+Canonical model:
+
+- `profile-data.json` is generated from these authorities and carries the profile snapshot hash;
+- README and local SVGs are generated from the same normalized runtime data;
+- github.io can consume this JSON later instead of implementing a second collection pipeline.
+
+Dynamic visibility:
+
+- Publications remain absent while ORCID has no public works;
+- they appear automatically when works exist;
+- Profile Index is regenerated after conditional sections, so navigation remains correct.
+
+Immutable seeds are restricted to brand semantics and the ORCID identifier. They are identity constants, not recurring maintenance surfaces.
+
+Updater behavior:
+
+- repository owner comes from `github.repository_owner`;
+- scheduled and manual runs are hash-aware and produce no empty refresh commits;
+- code pushes can force regeneration because rendering code may change independently of data;
+- the fast path checks state schema plus required generated surfaces;
+- missing canonical data or core assets trigger self-healing regeneration;
+- GitHub authority failure aborts instead of publishing partial state;
+- transient ORCID failure reuses the previous canonical publication snapshot.
+
+Maintenance target: repositories, topics, descriptions, languages, releases, star totals/history, contribution activity, GitHub Bio, website, location, social links and ORCID works must all update without README edits.

@@ -1,22 +1,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-light.svg">
-  <img alt="Xalzeroph — Zihan Xu" src="./assets/profile-header-light.svg" width="100%">
+  <img alt="Live GitHub profile header." src="./assets/profile-header-light.svg" width="100%">
 </picture>
 
 <p align="right"><b>English</b> &nbsp;·&nbsp; <a href="./README.zh-CN.md">中文</a></p>
 
-<p align="center">
-  <a href="https://xalzeroph.github.io/?lang=en">Website</a>
-  &nbsp;·&nbsp;
-  <a href="https://xalzeroph.github.io/archive.html?lang=en">Archive</a>
-  &nbsp;·&nbsp;
-  <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a>
-</p>
-
-<p align="center">
-  <em>Open-source systems research · Mathematical modeling · Reliable engineering</em>
-</p>
+<!-- profile_identity starts -->
+<p align="center"><sub>Generated from public GitHub profile metadata.</sub></p>
+<!-- profile_identity ends -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-ticker-dark.svg">
@@ -57,6 +49,8 @@
 
 </details>
 
+<!-- publication_stream starts -->
+<!-- publication_stream ends -->
 
 ## Selected systems
 
@@ -85,9 +79,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </td></tr></table>
 <!-- selected_systems ends -->
 
-<p align="right">
-  <sub><a href="https://xalzeroph.github.io/archive.html?lang=en">Explore the growing archive →</a></sub>
-</p>
 
 ## Capability index
 

@@ -6,14 +6,17 @@ const README = new URL('../README.md', import.meta.url);
 const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
+const DATA = new URL('../profile-data.json', import.meta.url);
 
-const username = process.env.PROFILE_USERNAME || 'Xalzeroph';
+const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
+const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
+if (!username) throw new Error('PROFILE_USERNAME or GITHUB_REPOSITORY_OWNER is required.');
 const token = process.env.GITHUB_TOKEN || '';
 const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
 
 const headers = {
   Accept: 'application/vnd.github+json',
-  'User-Agent': 'xalzeroph-profile-readme'
+  'User-Agent': `${username}-profile-readme`
 };
 if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -28,15 +31,16 @@ const fetchJson = async (url, init = {}) => {
   return response.json();
 };
 
-const fetchPublicJson = async (url) => {
+const fetchPublicJson = async (url, extraHeaders = {}) => {
   const response = await fetch(url, {
     headers: {
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'xalzeroph-profile-readme'
+      'User-Agent': `${username}-profile-readme`,
+      Accept: 'application/json',
+      ...extraHeaders
     }
   });
   if (!response.ok) {
-    throw new Error(`Public GitHub API failed: ${response.status} ${await response.text()}`);
+    throw new Error(`Public API failed: ${response.status} ${await response.text()}`);
   }
   return response.json();
 };
@@ -80,6 +84,93 @@ const fetchRepositoryIndex = async () => {
   }
   return all;
 };
+
+let previousProfileData = {};
+try {
+  previousProfileData = JSON.parse(await fs.readFile(DATA, 'utf8'));
+} catch {
+  previousProfileData = {};
+}
+
+const [githubProfile, githubSocialAccounts, orcidWorksPayload] = await Promise.all([
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`),
+  fetchPublicJson(
+    `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
+    { Accept: 'application/json' }
+  ).catch(() => null)
+]);
+
+const profileAuthority = {
+  login: githubProfile.login || username,
+  name: githubProfile.name || githubProfile.login || username,
+  bio: githubProfile.bio || '',
+  blog: githubProfile.blog || '',
+  location: githubProfile.location || '',
+  company: githubProfile.company || '',
+  hireable: Boolean(githubProfile.hireable),
+  avatarUrl: githubProfile.avatar_url || '',
+  profileUrl: githubProfile.html_url || `https://github.com/${username}`,
+  followers: Number(githubProfile.followers || 0),
+  following: Number(githubProfile.following || 0),
+  publicRepos: Number(githubProfile.public_repos || 0),
+  updatedAt: githubProfile.updated_at || '',
+  social: (Array.isArray(githubSocialAccounts) ? githubSocialAccounts : [])
+    .map(item => ({
+      provider: String(item.provider || 'generic'),
+      url: String(item.url || '')
+    }))
+    .filter(item => item.url)
+    .sort((a, b) => a.provider.localeCompare(b.provider) || a.url.localeCompare(b.url)),
+  orcid: {
+    id: orcidId,
+    url: `https://orcid.org/${orcidId}`
+  }
+};
+
+const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
+  .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
+  .filter(Boolean)
+  .map(work => {
+    const publicationDate = work?.['publication-date'] || {};
+    const year = publicationDate?.year?.value || '';
+    const month = publicationDate?.month?.value || '';
+    const day = publicationDate?.day?.value || '';
+    const date = [year, month, day].filter(Boolean).join('-');
+    const externalIds = Array.isArray(work?.['external-ids']?.['external-id'])
+      ? work['external-ids']['external-id']
+      : [];
+    const doi = externalIds.find(item =>
+      String(item?.['external-id-type'] || '').toLowerCase() === 'doi'
+    );
+    const externalUrl = doi?.['external-id-url']?.value ||
+      work?.url?.value ||
+      (doi?.['external-id-value']
+        ? `https://doi.org/${doi['external-id-value']}`
+        : '');
+
+    return {
+      title: work?.title?.title?.value || '',
+      subtitle: work?.title?.subtitle?.value || '',
+      journal: work?.['journal-title']?.value || '',
+      type: work?.type || '',
+      date,
+      year: year ? Number(year) : null,
+      url: externalUrl,
+      doi: doi?.['external-id-value'] || ''
+    };
+  })
+  .filter(work => work.title)
+  .sort((a, b) =>
+    String(b.date || '').localeCompare(String(a.date || '')) ||
+    a.title.localeCompare(b.title)
+  );
+
+const orcidWorks = orcidWorksPayload === null
+  ? (Array.isArray(previousProfileData.publications)
+      ? previousProfileData.publications
+      : [])
+  : liveOrcidWorks;
 
 const today = new Date();
 const contributionTo = new Date(Date.UTC(
@@ -274,7 +365,8 @@ const collaborationSearchQuery = [
 const publicPullRequestSearch = await fetchPublicJson(
   'https://api.github.com/search/issues?q=' +
     encodeURIComponent(collaborationSearchQuery) +
-    '&sort=updated&order=desc&per_page=100'
+    '&sort=updated&order=desc&per_page=100',
+  { Accept: 'application/vnd.github+json' }
 ).catch(() => ({ items: [] }));
 
 const recentCollaborationPullRequests = (publicPullRequestSearch.items || [])
@@ -342,6 +434,8 @@ const snapshotRows = repos
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const snapshotJson = JSON.stringify({
+  profile: profileAuthority,
+  publications: orcidWorks,
   repositories: snapshotRows,
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
@@ -386,7 +480,29 @@ if (!latestStarSnapshot) {
   }
 }
 
-if (!forceRefresh && previousHash && previousHash === snapshotHash) {
+const requiredGeneratedFiles = [
+  DATA,
+  README,
+  README_ZH,
+  new URL('../assets/profile-header-light.svg', import.meta.url),
+  new URL('../assets/profile-header-dark.svg', import.meta.url),
+  new URL('../assets/profile-observatory-light.svg', import.meta.url),
+  new URL('../assets/profile-observatory-dark.svg', import.meta.url)
+];
+
+const generatedSurfaceReady = (
+  await Promise.all(requiredGeneratedFiles.map(file =>
+    fs.access(file).then(() => true).catch(() => false)
+  ))
+).every(Boolean);
+
+if (
+  !forceRefresh &&
+  generatedSurfaceReady &&
+  Number(previousState.version || 0) === 9 &&
+  previousHash &&
+  previousHash === snapshotHash
+) {
   console.log(JSON.stringify({
     changed: false,
     snapshotHash,
@@ -809,6 +925,144 @@ const researchSignals = [...topicSignals.values()]
     a.slug.localeCompare(b.slug)
   )
   .slice(0, 9);
+
+const profileData = {
+  schemaVersion: 1,
+  snapshotHash,
+  identity: profileAuthority,
+  repositories: {
+    checked: snapshotRows.length,
+    source: sourceRepos.map(repo => ({
+      name: repo.name,
+      fullName: repo.full_name,
+      url: repo.html_url,
+      description: repo.description || '',
+      topics: Array.isArray(repo.topics) ? [...repo.topics].sort() : [],
+      language: repo.language || '',
+      stars: Number(repo.stargazers_count || 0),
+      forks: Number(repo.forks_count || 0),
+      pushedAt: repo.pushed_at || '',
+      updatedAt: repo.updated_at || '',
+      homepage: repo.homepage || '',
+      license: repo.license?.spdx_id || ''
+    })),
+    selected: selectedRepos.map(repo => repo.name),
+    recent: recent.map(repo => repo.name),
+    totals
+  },
+  contributions: {
+    current: {
+      from: contributionFrom.toISOString(),
+      to: contributionTo.toISOString(),
+      summary: contributionSummary,
+      days: contributionSnapshot.days
+    },
+    previous: {
+      from: previousContributionFrom.toISOString(),
+      to: previousContributionTo.toISOString(),
+      summary: previousContributionSummary,
+      days: previousContributionSnapshot.days
+    },
+    collaboration: {
+      repositories: externalContributions.map(item => ({
+        repository: item.nameWithOwner,
+        url: item.url,
+        language: item.language,
+        languageColor: item.languageColor,
+        stars: item.stars,
+        commits: item.commits,
+        pullRequests: item.pullRequests,
+        reviews: item.reviews,
+        total: item.total
+      })),
+      recentPullRequests: recentCollaborationPullRequests
+    }
+  },
+  languages: languages.map(([name, bytes, percent]) => ({
+    name,
+    bytes,
+    percent: Number(percent.toFixed(6))
+  })),
+  researchSignals: researchSignals.map(signal => ({
+    slug: signal.slug,
+    score: Number(signal.score.toFixed(6)),
+    repositoryCount: signal.repoCount,
+    stars: signal.stars,
+    latest: signal.latest,
+    repositories: [...signal.repos].sort(),
+    repositoryScores: [...signal.repoScores.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([repository, score]) => ({
+        repository,
+        score: Number(score.toFixed(6))
+      }))
+  })),
+  publications: orcidWorks,
+  releases: recentReleases,
+  stars: {
+    history: starHistory
+  },
+  provenance: {
+    githubUser: `https://api.github.com/users/${encodeURIComponent(username)}`,
+    githubRepositories: `https://api.github.com/users/${encodeURIComponent(username)}/repos`,
+    githubGraphql: 'https://api.github.com/graphql',
+    orcidWorks: `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
+    generatedBy: 'scripts/update-profile.mjs'
+  }
+};
+
+const profileHeaderSvg = (themeName) => {
+  const t = themes[themeName];
+  const displayLogin = profileAuthority.login || username;
+  const displayName = profileAuthority.name || displayLogin;
+  const subtitle = compactText(
+    profileAuthority.bio ||
+      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
+      'Open-source systems',
+    88
+  );
+  const axes = researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug));
+  while (axes.length < 4) axes.push(['Systems', 'Modeling', 'Intelligence', 'Engineering'][axes.length]);
+
+  const axisSvg = axes.map((label, i) => {
+    const x = 64 + i * 268;
+    const dotX = x + 193;
+    return '<text x="' + x + '" y="326" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">' +
+      xml(compactText(label.toUpperCase(), 20)) +
+      '</text>' +
+      '<circle cx="' + dotX + '" cy="322" r="3" fill="' + signalColor(i) + '">' +
+        '<animate attributeName="opacity" values=".35;1;.35" dur="' + (3.6 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">' +
+    '<defs><linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + semanticColors.blue + '"/>' +
+      '<stop offset=".5" stop-color="' + semanticColors.violet + '"/>' +
+      '<stop offset="1" stop-color="' + semanticColors.teal + '"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="1200" height="360" fill="' + t.bg + '"/>' +
+    '<text x="58" y="142" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="112" font-style="italic" letter-spacing="-5">' + xml(displayLogin) + '</text>' +
+    '<text x="64" y="184" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="4">' + xml(displayName.toUpperCase()) + '</text>' +
+    '<text x="64" y="250" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="24" letter-spacing="-.5">' + xml(subtitle) + '</text>' +
+    '<text x="938" y="38" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">PROFILE / 00</text>' +
+    '<text x="938" y="62" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">X / ZERO / ALEPH</text>' +
+    '<text x="1120" y="93" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28" font-style="italic">ℵ₀</text>' +
+    '<circle cx="1121" cy="84" r="30" fill="none" stroke="url(#headerAccent)" stroke-width="1.4" stroke-dasharray="5 7" opacity=".72">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 1121 84" to="360 1121 84" dur="20s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="1151" cy="84" r="3.6" fill="' + semanticColors.blue + '">' +
+      '<animate attributeName="r" values="3;5;3" dur="2.8s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<line x1="64" y1="292" x2="1136" y2="292" stroke="' + t.line + '"/>' +
+    '<rect x="64" y="290.5" width="90" height="3" rx="1.5" fill="url(#headerAccent)" opacity=".75">' +
+      '<animate attributeName="x" values="64;1046;64" dur="13s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".18;.8;.18" dur="13s" repeatCount="indefinite"/>' +
+    '</rect>' +
+    axisSvg +
+    '<circle cx="1129" cy="321" r="4" fill="' + t.ink + '"/>' +
+  '</svg>';
+};
 
 const researchAtlasSvg = (themeName) => {
   const t = themes[themeName];
@@ -1672,6 +1926,87 @@ const localizeSvgZh = (source) => {
     : localized.replace('<svg ', '<svg lang="zh-CN" ');
 };
 
+const normalizedLink = value => {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  return /^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '');
+};
+
+const identityMarkdown = (locale = 'en') => {
+  const links = [];
+  const seen = new Set();
+  const push = (label, url) => {
+    const href = normalizedLink(url);
+    if (!href || seen.has(href)) return;
+    seen.add(href);
+    links.push('<a href="' + xml(href) + '">' + xml(label) + '</a>');
+  };
+
+  if (profileAuthority.blog) push(locale === 'zh' ? '网站' : 'Website', profileAuthority.blog);
+  push('GitHub', profileAuthority.profileUrl);
+
+  const providerLabels = {
+    twitter: 'X',
+    youtube: 'YouTube',
+    instagram: 'Instagram',
+    linkedin: 'LinkedIn',
+    mastodon: 'Mastodon',
+    bluesky: 'Bluesky',
+    generic: ''
+  };
+
+  for (const item of profileAuthority.social || []) {
+    let label = providerLabels[item.provider] || titleCaseTopic(item.provider);
+    if (!label) {
+      try {
+        label = new URL(normalizedLink(item.url)).hostname.replace(/^www\./, '');
+      } catch {
+        label = locale === 'zh' ? '链接' : 'Link';
+      }
+    }
+    push(label, item.url);
+  }
+
+  if (profileAuthority.orcid?.url) push('ORCID', profileAuthority.orcid.url);
+
+  const liveStatement = profileAuthority.bio ||
+    researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
+    (locale === 'zh' ? '公开研究与工程系统' : 'Open research and engineering systems');
+
+  const context = [
+    profileAuthority.location,
+    profileAuthority.hireable ? (locale === 'zh' ? '可合作' : 'Open to work') : ''
+  ].filter(Boolean).join(' · ');
+
+  return '<p align="center">' + links.join(' &nbsp;·&nbsp; ') + '</p>\n\n' +
+    '<p align="center"><em>' + xml(liveStatement) + '</em></p>' +
+    (context ? '\n\n<p align="center"><sub>' + xml(context) + '</sub></p>' : '');
+};
+
+const publicationsMarkdown = (locale = 'en') => {
+  if (!orcidWorks.length) return '';
+
+  const heading = locale === 'zh' ? '## 研究输出' : '## Publications';
+  const intro = locale === 'zh'
+    ? '<sub>由 ORCID 公开 works 自动生成。</sub>'
+    : '<sub>Generated automatically from public ORCID works.</sub>';
+
+  const rows = orcidWorks.slice(0, 6).map(work => {
+    const title = work.url
+      ? '<a href="' + xml(work.url) + '"><b>' + xml(work.title) + '</b></a>'
+      : '<b>' + xml(work.title) + '</b>';
+    const meta = [
+      work.journal,
+      work.type ? titleCaseTopic(work.type) : '',
+      work.date || (work.year ? String(work.year) : ''),
+      work.doi ? 'DOI ' + work.doi : ''
+    ].filter(Boolean).join(' · ');
+    return '• ' + title + (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') + '<br>';
+  }).join('');
+
+  return heading + '\n\n' + intro + '\n\n' + rows;
+};
+
 const currentSignalMarkdown = (locale = 'en') => {
   const active = sourceRepos
     .filter(repo => {
@@ -1870,6 +2205,7 @@ const replaceMarker = (source, name, content) => {
 
 await fs.mkdir(ASSETS, { recursive: true });
 const svgRenderers = [
+  ['header', profileHeaderSvg],
   ['research', researchAtlasSvg],
   ['metrics', metricsSvg],
   ['contrib', contributionRhythmSvg],
@@ -1896,14 +2232,11 @@ for (const themeName of Object.keys(themes)) {
     );
   }
 
-  const header = await fs.readFile(new URL(`profile-header-${themeName}.svg`, ASSETS), 'utf8');
-  await fs.writeFile(
-    new URL(`profile-header-zh-${themeName}.svg`, ASSETS),
-    localizeSvgZh(header)
-  );
 }
 
 let readme = await fs.readFile(README, 'utf8');
+readme = replaceMarker(readme, 'profile_identity', identityMarkdown('en'));
+readme = replaceMarker(readme, 'publication_stream', publicationsMarkdown('en'));
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
@@ -1912,6 +2245,8 @@ readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en
 await fs.writeFile(README, readme);
 
 let readmeZh = await fs.readFile(README_ZH, 'utf8');
+readmeZh = replaceMarker(readmeZh, 'profile_identity', identityMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'publication_stream', publicationsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
@@ -1920,9 +2255,14 @@ readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZ
 await fs.writeFile(README_ZH, readmeZh);
 
 await fs.writeFile(
+  DATA,
+  JSON.stringify(profileData, null, 2) + '\n'
+);
+
+await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 8,
+    version: 9,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     starHistory,
