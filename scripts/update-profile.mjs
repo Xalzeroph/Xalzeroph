@@ -9,6 +9,7 @@ const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 
 const username = process.env.PROFILE_USERNAME || 'Xalzeroph';
+const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
 const token = process.env.GITHUB_TOKEN || '';
 const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
 
@@ -25,6 +26,20 @@ const fetchJson = async (url, init = {}) => {
   });
   if (!response.ok) {
     throw new Error(`GitHub API failed: ${response.status} ${await response.text()}`);
+  }
+  return response.json();
+};
+
+const fetchPublicJson = async (url, extraHeaders = {}) => {
+  const response = await fetch(url, {
+    headers: {
+      'User-Agent': 'xalzeroph-profile-readme',
+      Accept: 'application/json',
+      ...extraHeaders
+    }
+  });
+  if (!response.ok) {
+    throw new Error(`Public API failed: ${response.status} ${await response.text()}`);
   }
   return response.json();
 };
@@ -69,10 +84,14 @@ const fetchRepositoryIndex = async () => {
   return all;
 };
 
-const [githubProfile, githubSocialAccounts] = await Promise.all([
+const [githubProfile, githubSocialAccounts, orcidWorksPayload] = await Promise.all([
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`)
-    .catch(() => [])
+    .catch(() => []),
+  fetchPublicJson(
+    `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
+    { Accept: 'application/json' }
+  ).catch(() => ({ group: [] }))
 ]);
 
 const profileAuthority = {
@@ -95,8 +114,50 @@ const profileAuthority = {
       url: String(item.url || '')
     }))
     .filter(item => item.url)
-    .sort((a, b) => a.provider.localeCompare(b.provider) || a.url.localeCompare(b.url))
+    .sort((a, b) => a.provider.localeCompare(b.provider) || a.url.localeCompare(b.url)),
+  orcid: {
+    id: orcidId,
+    url: `https://orcid.org/${orcidId}`
+  }
 };
+
+const orcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
+  .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
+  .filter(Boolean)
+  .map(work => {
+    const publicationDate = work?.['publication-date'] || {};
+    const year = publicationDate?.year?.value || '';
+    const month = publicationDate?.month?.value || '';
+    const day = publicationDate?.day?.value || '';
+    const date = [year, month, day].filter(Boolean).join('-');
+    const externalIds = Array.isArray(work?.['external-ids']?.['external-id'])
+      ? work['external-ids']['external-id']
+      : [];
+    const doi = externalIds.find(item =>
+      String(item?.['external-id-type'] || '').toLowerCase() === 'doi'
+    );
+    const externalUrl = doi?.['external-id-url']?.value ||
+      work?.url?.value ||
+      (doi?.['external-id-value']
+        ? `https://doi.org/${doi['external-id-value']}`
+        : '');
+
+    return {
+      title: work?.title?.title?.value || '',
+      subtitle: work?.title?.subtitle?.value || '',
+      journal: work?.['journal-title']?.value || '',
+      type: work?.type || '',
+      date,
+      year: year ? Number(year) : null,
+      url: externalUrl,
+      doi: doi?.['external-id-value'] || ''
+    };
+  })
+  .filter(work => work.title)
+  .sort((a, b) =>
+    String(b.date || '').localeCompare(String(a.date || '')) ||
+    a.title.localeCompare(b.title)
+  );
 
 const today = new Date();
 const contributionTo = new Date(Date.UTC(
@@ -354,6 +415,7 @@ const snapshotRows = repos
 
 const snapshotJson = JSON.stringify({
   profile: profileAuthority,
+  publications: orcidWorks,
   repositories: snapshotRows,
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
