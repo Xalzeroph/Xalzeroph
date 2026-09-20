@@ -337,6 +337,10 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+if (!readme.includes('<summary><b>Repository details</b>')) fail('English selected-system evidence must use progressive disclosure');
+if (!readmeZh.includes('<summary><b>仓库详情</b>')) fail('Chinese selected-system evidence must use progressive disclosure');
+if (!readme.includes('<summary><b>Activity evidence</b>')) fail('English activity evidence must use progressive disclosure');
+if (!readmeZh.includes('<summary><b>活动证据</b>')) fail('Chinese activity evidence must use progressive disclosure');
 if (!readme.includes('profile-systems-light.svg')) fail('English README system constellation missing');
 if (!readmeZh.includes('profile-systems-zh-light.svg')) fail('Chinese README system constellation missing');
 if (!readme.includes('profile-activity-light.svg')) fail('English README activity flow missing');
@@ -420,6 +424,9 @@ for (const [locale, source] of readmes) {
   const currentSignalMatch = source.match(
     /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
   );
+  if (currentSignalMatch && /<br\s*\/?\s*>/i.test(currentSignalMatch[1])) {
+    fail(locale + ' Current Signal must remain a compact single-line rail');
+  }
   if (currentSignalMatch) {
     const links = [...currentSignalMatch[1].matchAll(/<a\b/g)].length;
     if (links > 3) fail(locale + ' Current Signal must contain at most 3 repositories');
@@ -469,6 +476,10 @@ if (!readmeZh.includes('./README.md')) fail('Chinese README language switch miss
 for (const [locale, source] of readmes) {
   const identityMatch = source.match(/<!-- profile_identity starts -->([\s\S]*?)<!-- profile_identity ends -->/);
   const identity = identityMatch ? identityMatch[1] : '';
+  const liveBio = String(data.identity?.bio || '').trim();
+  if (liveBio && identity.includes(liveBio)) {
+    fail(locale + ' identity rail must not repeat the Bio already rendered in the Hero');
+  }
   const blog = String(data.identity?.blog || '');
   const profileUrl = String(data.identity?.profileUrl || '');
   const orcidUrl = String(data.identity?.orcid?.url || '');

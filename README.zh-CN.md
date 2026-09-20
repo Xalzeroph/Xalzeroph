@@ -9,8 +9,6 @@
 <!-- profile_identity starts -->
 <p align="center"><a href="https://xalzeroph.github.io/">网站</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
 
-<p align="center"><em>Finding structure. Building systems.</em></p>
-
 <p align="center"><sub>Chengdu Sichuan · 可合作</sub></p>
 <!-- profile_identity ends -->
 
@@ -21,7 +19,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>当前信号</sub><br><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
+<p align="center"><sub>当前</sub> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -65,6 +63,11 @@
   <img alt="由当前精选仓库自动生成的动态系统星座。" src="./assets/profile-systems-zh-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>仓库详情</b> · <sub>实时元数据与主题</sub></summary>
+
+<br>
+
 <!-- selected_systems starts -->
 <table><tr><td width="33%" valign="top">
 <h3><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></h3>
@@ -89,6 +92,8 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <sub>Agent Orchestration · AI Agents · Browser Automation</sub>
 </td></tr></table>
 <!-- selected_systems ends -->
+
+</details>
 
 
 ## 能力索引
@@ -198,9 +203,16 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
+
+<br>
+
 <!-- activity_stream starts -->
 <table><tr><td width="50%" valign="top"><b>工作流</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>— 2026-09-20 · Python · 2 ★</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> <sub>— 2026-09-20 · Rust · 3 ★</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a> <sub>— 2026-09-17 · Python · 1 ★</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a> <sub>— 2026-09-08 · TypeScript · 3 ★</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a> <sub>— 2026-07-18 · Python · 1 ★</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a> <sub>— 2026-05-23 · Python · 1 ★</sub><br></td><td width="50%" valign="top"><b>发布流</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · Charterion v0.5.0</b></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><b>Charterion · Charterion v0.4.1</b></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><b>math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</b></a> <sub>— 2026-05-11</sub><br></td></tr></table>
 <!-- activity_stream ends -->
+
+</details>
 
 <details>
 <summary><b>关于名字 — X / ZERO / ALEPH</b></summary>

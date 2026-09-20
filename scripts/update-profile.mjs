@@ -2536,17 +2536,12 @@ const identityMarkdown = (locale = 'en') => {
 
   if (profileAuthority.orcid?.url) push('ORCID', profileAuthority.orcid.url);
 
-  const liveStatement = profileAuthority.bio ||
-    researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
-    (locale === 'zh' ? '公开研究与工程系统' : 'Open research and engineering systems');
-
   const context = [
     profileAuthority.location,
     profileAuthority.hireable ? (locale === 'zh' ? '可合作' : 'Open to work') : ''
   ].filter(Boolean).join(' · ');
 
-  return '<p align="center">' + links.join(' &nbsp;·&nbsp; ') + '</p>\n\n' +
-    '<p align="center"><em>' + xml(liveStatement) + '</em></p>' +
+  return '<p align="center">' + links.join(' &nbsp;·&nbsp; ') + '</p>' +
     (context ? '\n\n<p align="center"><sub>' + xml(context) + '</sub></p>' : '');
 };
 
@@ -2599,8 +2594,8 @@ const currentSignalMarkdown = (locale = 'en') => {
 
   if (!items.length) return '';
 
-  const label = locale === 'zh' ? '当前信号' : 'CURRENT SIGNAL';
-  return '<p align="center"><sub>' + label + '</sub><br>' +
+  const label = locale === 'zh' ? '当前' : 'CURRENT';
+  return '<p align="center"><sub>' + label + '</sub> &nbsp;·&nbsp; ' +
     items.join(' &nbsp;·&nbsp; ') +
     '</p>';
 };

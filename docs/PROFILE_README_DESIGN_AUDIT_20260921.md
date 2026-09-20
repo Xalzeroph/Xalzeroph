@@ -429,3 +429,17 @@ Publications remain conditional and authority-driven.
 - Animation complexity is bounded by the same CI ceiling system used across the rest of the profile.
 
 The governing rule is unchanged: no manually maintained publication list, project list, activity event list, research node layout, or generated-profile copy.
+
+
+### Editorial progressive disclosure
+
+The kinetic system now uses a stricter information hierarchy so motion remains the primary reading layer rather than competing with repeated prose.
+
+- The Hero owns the live GitHub Bio. The identity rail below it contains only authority-derived links and compact context, so the Bio is never repeated.
+- Current Signal is a single compact clickable rail rather than a second two-line status block beneath the animated ticker.
+- Selected Systems exposes the animated system constellation immediately; the complete generated repository cards remain available inside a collapsed evidence disclosure.
+- Activity Ledger exposes the animated work/release flow immediately; the complete generated push/release ledger remains available inside a collapsed evidence disclosure.
+- No source evidence is deleted. Progressive disclosure changes hierarchy, not authority or information coverage.
+- CI prevents these dense evidence blocks from drifting back into the primary visual flow and prevents the Hero Bio from being duplicated by the identity rail.
+
+The layout principle is now: **visual thesis → compact navigation/status → progressive evidence**.
