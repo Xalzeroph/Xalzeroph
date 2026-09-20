@@ -441,14 +441,39 @@ const snapshotHash = crypto
   .digest('hex');
 
 let previousHash = '';
+let previousStateVersion = 0;
 try {
   const state = JSON.parse(await fs.readFile(STATE, 'utf8'));
   previousHash = String(state.snapshotHash || '');
+  previousStateVersion = Number(state.version || 0);
 } catch {
   previousHash = '';
+  previousStateVersion = 0;
 }
 
-if (!forceRefresh && previousHash && previousHash === snapshotHash) {
+const requiredGeneratedFiles = [
+  DATA,
+  README,
+  README_ZH,
+  new URL('../assets/profile-header-light.svg', import.meta.url),
+  new URL('../assets/profile-header-dark.svg', import.meta.url),
+  new URL('../assets/profile-observatory-light.svg', import.meta.url),
+  new URL('../assets/profile-observatory-dark.svg', import.meta.url)
+];
+
+const generatedSurfaceReady = (
+  await Promise.all(requiredGeneratedFiles.map(file =>
+    fs.access(file).then(() => true).catch(() => false)
+  ))
+).every(Boolean);
+
+if (
+  !forceRefresh &&
+  generatedSurfaceReady &&
+  previousStateVersion === 7 &&
+  previousHash &&
+  previousHash === snapshotHash
+) {
   console.log(JSON.stringify({
     changed: false,
     snapshotHash,
