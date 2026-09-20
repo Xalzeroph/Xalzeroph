@@ -40,6 +40,7 @@ const generatedStems = [
   'contrib',
   'terrain',
   'trajectory',
+  'observatory',
   'stars',
   'milestones',
   'topology',
@@ -136,7 +137,13 @@ const forbiddenChineseUiFragments = [
   'PEAK DAY',
   'CURRENT · ',
   'PREVIOUS · ',
-  'DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE'
+  'DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE',
+  'PROFILE OBSERVATORY / 12',
+  'One surface, multiple live signals',
+  'CONTRIBUTION / 53 WEEKS',
+  'SNAPSHOT',
+  'COLLAB PRS / 365D',
+  'DETAIL VIEWS REMAIN AVAILABLE BELOW'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -215,7 +222,8 @@ for (const theme of ['light', 'dark']) {
     ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
     ['footprint', 'OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
-    ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11']
+    ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
+    ['observatory', 'PROFILE OBSERVATORY / 12', '档案观测台 / 12']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
@@ -226,6 +234,10 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');
+if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
+if (!readme.includes('<summary><b>Deep analytics</b>')) fail('English deep analytics disclosure missing');
+if (!readmeZh.includes('<summary><b>深度分析</b>')) fail('Chinese deep analytics disclosure missing');
 if (!readme.includes('profile-trajectory-light.svg')) fail('English README activity trajectory missing');
 if (!readmeZh.includes('profile-trajectory-zh-light.svg')) fail('Chinese README activity trajectory missing');
 for (const theme of ['light', 'dark']) {
