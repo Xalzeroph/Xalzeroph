@@ -460,3 +460,26 @@ A generated `Reading Orbit / 17` now visualizes the current top-level README str
 - the accessible text links remain below the SVG because GitHub Markdown anchors are the reliable interaction layer.
 
 There is no manually maintained navigation list. CI compares the SVG section count, textual link count, and actual H2 count on every generation.
+
+
+### GitHub Pages hero convergence
+
+The Profile README and `Xalzeroph.github.io` now deliberately share one identity grammar instead of evolving as independent visual brands.
+
+Shared semantics:
+
+- `X` = unknown / starting state;
+- `0` = zero / origin;
+- `aleph` and `ℵ₀` = ordered infinity;
+- `∞` = open-ended trajectory;
+- `Question → Model → Code → Reality` = the research/engineering flow;
+- `Questions become models. Models become code. Reality tests both.` = the stable identity signature.
+
+The website expresses this with DOM/CSS interaction, crosshairs, orbital geometry, and pointer depth. The README expresses the same semantics using repository-local SMIL SVG:
+
+- the existing data-driven polyhedron remains the stronger README-specific centerpiece;
+- crosshair axes and site-compatible labels are layered around it;
+- live GitHub Bio is preserved as subordinate live context instead of replacing the stable signature;
+- research-signal labels continue to come from the canonical profile model.
+
+This creates visual continuity without copying website implementation details into GitHub Markdown.
