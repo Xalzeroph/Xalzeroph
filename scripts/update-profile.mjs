@@ -1453,6 +1453,12 @@ const zhSvgReplacements = [
   ['contributions=', '贡献='],
   ['activeDays=', '活跃日='],
   ['streakDays=', '连续活跃天数='],
+  ['ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
+  ['Current 365 days vs previous 365 days', '当前 365 天 vs 前一 365 天'],
+  ['PEAK DAY', '单日峰值'],
+  ['CURRENT · ', '当前 · '],
+  ['PREVIOUS · ', '前一周期 · '],
+  ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
   ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 
@@ -1658,6 +1664,7 @@ const svgRenderers = [
   ['ticker', tickerSvg],
   ['capabilities', capabilityIndexSvg],
   ['terrain', contributionTerrainSvg],
+  ['trajectory', activityTrajectorySvg],
   ['stars', starMomentumSvg],
   ['milestones', milestonesSvg],
   ['topology', researchTopologySvg],
@@ -1700,7 +1707,7 @@ await fs.writeFile(README_ZH, readmeZh);
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 4,
+    version: 5,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     generatedAt: new Date().toISOString()
@@ -1718,6 +1725,10 @@ console.log(JSON.stringify({
   contributions365: Number(contributionCalendar.totalContributions || 0),
   contributionActiveDays,
   contributionLongestStreak,
+  trajectory: {
+    current: contributionSummary,
+    previous: previousContributionSummary
+  },
   externalContributions: externalContributions.slice(0, 10).map(item => ({
     repository: item.nameWithOwner,
     commits: item.commits,
