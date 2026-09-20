@@ -207,6 +207,14 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <br>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-name-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-name-zh-light.svg">
+  <img alt="解释 X、ZERO、ALEPH、aleph-zero 与无限关系的动态身份几何图。" src="./assets/profile-name-zh-light.svg" width="100%">
+</picture>
+
+<br>
+
 **Xalzeroph** *(zal-ZEH-roff)* 从代数中的未知数 **X** 开始。
 
 名字中完整保留了 `ZERO`，同时按顺序保留 `ALEPH`——`A–L–E–P–H`——两者共享同一个 `E`。这种重叠让人联想到 $\aleph_0$，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。
