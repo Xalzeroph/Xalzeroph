@@ -179,3 +179,69 @@ The next design pass should investigate:
 - responsive composition patterns that reduce vertical scroll without making GitHub mobile unreadable.
 
 The governing rule is simple: if a new idea does not answer a new question, improve an existing module instead of adding another card.
+
+
+## Second-pass findings
+
+### Simon Willison
+
+The profile is a compact three-column live ledger: releases, blog posts, and TIL entries. The useful pattern is not the exact content source but the density model—three independent time-ordered streams can coexist without repeating descriptive project prose.
+
+Absorbed:
+
+- retain ledger-style temporal content;
+- keep descriptions elsewhere;
+- favor chronological state over decorative statistics.
+
+### Orhun
+
+A long technical profile can remain scannable when identity, aggregate statistics, project families, and current work are separated into distinct semantic layers.
+
+Absorbed:
+
+- long-profile navigation is now generated from level-two headings;
+- owned work, collaboration footprint, and current activity remain distinct;
+- project families should be inferred from data rather than manually maintained lists.
+
+### Tim Burgan
+
+GitHub Issues plus Actions can turn a README into a stateful interaction surface. This proves GitHub-native interactivity is possible, but the game mechanic does not fit this research/developer profile.
+
+Not absorbed literally:
+
+- no game or novelty interaction.
+
+General lesson:
+
+- use GitHub-native state transitions only when they improve research/developer navigation or evidence, not as decoration.
+
+### Halfrost / research-oriented profiles
+
+Research-focused profiles benefit from a direct research statement and evidence surfaces rather than generic skill inventories.
+
+Absorbed:
+
+- Research Map and Research Topology remain first-class;
+- capability representation is derived from repository evidence;
+- future publication streams should be evidence-backed.
+
+## Activity Trajectory / 11
+
+The profile previously showed only one rolling contribution window. The trajectory module adds a distinct historical question: how does the current 365-day activity window compare descriptively with the immediately preceding 365-day window?
+
+Metrics:
+
+- total contributions;
+- active days;
+- peak contribution day;
+- longest active streak.
+
+Rules:
+
+- both windows use the same summarization code;
+- both raw day series are part of the canonical snapshot hash;
+- bars are normalized within each metric, not across unlike metrics;
+- delta is descriptive only;
+- the module explicitly states that it is not a productivity score.
+
+This gives the profile a longitudinal dimension without introducing an external analytics service.
