@@ -27,6 +27,19 @@ const fetchJson = async (url, init = {}) => {
   return response.json();
 };
 
+const graphql = async (query, variables = {}) => {
+  if (!token) throw new Error('GITHUB_TOKEN is required for contribution data.');
+  const payload = await fetchJson('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query, variables })
+  });
+  if (payload.errors?.length) {
+    throw new Error(`GitHub GraphQL failed: ${JSON.stringify(payload.errors)}`);
+  }
+  return payload.data;
+};
+
 const titleCaseTopic = (slug) => String(slug || '')
   .split(/[-_]+/)
   .filter(Boolean)
@@ -54,6 +67,60 @@ const fetchRepositoryIndex = async () => {
   return all;
 };
 
+const today = new Date();
+const contributionTo = new Date(Date.UTC(
+  today.getUTCFullYear(),
+  today.getUTCMonth(),
+  today.getUTCDate(),
+  23, 59, 59
+));
+const contributionFrom = new Date(contributionTo);
+contributionFrom.setUTCDate(contributionFrom.getUTCDate() - 364);
+contributionFrom.setUTCHours(0, 0, 0, 0);
+
+const contributionData = await graphql(`
+  query ContributionRhythm($login: String!, $from: DateTime!, $to: DateTime!) {
+    user(login: $login) {
+      contributionsCollection(from: $from, to: $to) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              contributionCount
+              date
+              weekday
+            }
+          }
+        }
+      }
+    }
+  }
+`, {
+  login: username,
+  from: contributionFrom.toISOString(),
+  to: contributionTo.toISOString()
+});
+
+const contributionCalendar =
+  contributionData.user?.contributionsCollection?.contributionCalendar || {
+    totalContributions: 0,
+    weeks: []
+  };
+
+const contributionDays = (contributionCalendar.weeks || [])
+  .flatMap(week => week.contributionDays || [])
+  .map(day => ({
+    date: day.date,
+    count: Number(day.contributionCount || 0),
+    weekday: Number(day.weekday || 0)
+  }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+const contributionSnapshot = {
+  total: Number(contributionCalendar.totalContributions || 0),
+  days: contributionDays.map(day => [day.date, day.count])
+};
+
 const repos = await fetchRepositoryIndex();
 const exclude = new Set([username, `${username}.github.io`]);
 
@@ -70,11 +137,15 @@ const snapshotRows = repos
     language: repo.language || '',
     stars: Number(repo.stargazers_count || 0),
     forks: Number(repo.forks_count || 0),
-    pushed_at: repo.pushed_at || ''
+    pushed_at: repo.pushed_at || '',
+    updated_at: repo.updated_at || ''
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
-const snapshotJson = JSON.stringify(snapshotRows);
+const snapshotJson = JSON.stringify({
+  repositories: snapshotRows,
+  contributions: contributionSnapshot
+});
 const snapshotHash = crypto
   .createHash('sha256')
   .update(snapshotJson)
@@ -116,6 +187,31 @@ const sourceRepos = (await Promise.all(
 ))
   .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name))
   .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
+
+const releaseLists = await Promise.all(
+  sourceRepos.map(repo =>
+    fetchJson(
+      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/releases?per_page=3`
+    )
+      .then(items => items
+        .filter(release => !release.draft)
+        .map(release => ({
+          repo: repo.name,
+          tag: release.tag_name || '',
+          name: release.name || release.tag_name || 'Release',
+          url: release.html_url,
+          published_at: release.published_at || release.created_at || '',
+          prerelease: Boolean(release.prerelease)
+        }))
+      )
+      .catch(() => [])
+  )
+);
+
+const recentReleases = releaseLists
+  .flat()
+  .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0))
+  .slice(0, 6);
 
 const repoSelectionScore = (repo) => {
   const stars = Number(repo.stargazers_count || 0);
