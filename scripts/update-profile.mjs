@@ -919,6 +919,144 @@ const researchSignals = [...topicSignals.values()]
   )
   .slice(0, 9);
 
+const profileData = {
+  schemaVersion: 1,
+  snapshotHash,
+  identity: profileAuthority,
+  repositories: {
+    checked: snapshotRows.length,
+    source: sourceRepos.map(repo => ({
+      name: repo.name,
+      fullName: repo.full_name,
+      url: repo.html_url,
+      description: repo.description || '',
+      topics: Array.isArray(repo.topics) ? [...repo.topics].sort() : [],
+      language: repo.language || '',
+      stars: Number(repo.stargazers_count || 0),
+      forks: Number(repo.forks_count || 0),
+      pushedAt: repo.pushed_at || '',
+      updatedAt: repo.updated_at || '',
+      homepage: repo.homepage || '',
+      license: repo.license?.spdx_id || ''
+    })),
+    selected: selectedRepos.map(repo => repo.name),
+    recent: recent.map(repo => repo.name),
+    totals
+  },
+  contributions: {
+    current: {
+      from: contributionFrom.toISOString(),
+      to: contributionTo.toISOString(),
+      summary: contributionSummary,
+      days: contributionSnapshot.days
+    },
+    previous: {
+      from: previousContributionFrom.toISOString(),
+      to: previousContributionTo.toISOString(),
+      summary: previousContributionSummary,
+      days: previousContributionSnapshot.days
+    },
+    collaboration: {
+      repositories: externalContributions.map(item => ({
+        repository: item.nameWithOwner,
+        url: item.url,
+        language: item.language,
+        languageColor: item.languageColor,
+        stars: item.stars,
+        commits: item.commits,
+        pullRequests: item.pullRequests,
+        reviews: item.reviews,
+        total: item.total
+      })),
+      recentPullRequests: recentCollaborationPullRequests
+    }
+  },
+  languages: languages.map(([name, bytes, percent]) => ({
+    name,
+    bytes,
+    percent: Number(percent.toFixed(6))
+  })),
+  researchSignals: researchSignals.map(signal => ({
+    slug: signal.slug,
+    score: Number(signal.score.toFixed(6)),
+    repositoryCount: signal.repoCount,
+    stars: signal.stars,
+    latest: signal.latest,
+    repositories: [...signal.repos].sort(),
+    repositoryScores: [...signal.repoScores.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([repository, score]) => ({
+        repository,
+        score: Number(score.toFixed(6))
+      }))
+  })),
+  publications: orcidWorks,
+  releases: recentReleases,
+  stars: {
+    history: starHistory
+  },
+  provenance: {
+    githubUser: `https://api.github.com/users/${encodeURIComponent(username)}`,
+    githubRepositories: `https://api.github.com/users/${encodeURIComponent(username)}/repos`,
+    githubGraphql: 'https://api.github.com/graphql',
+    orcidWorks: `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
+    generatedBy: 'scripts/update-profile.mjs'
+  }
+};
+
+const profileHeaderSvg = (themeName) => {
+  const t = themes[themeName];
+  const displayLogin = profileAuthority.login || username;
+  const displayName = profileAuthority.name || displayLogin;
+  const subtitle = compactText(
+    profileAuthority.bio ||
+      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
+      'Open-source systems',
+    88
+  );
+  const axes = researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug));
+  while (axes.length < 4) axes.push(['Systems', 'Modeling', 'Intelligence', 'Engineering'][axes.length]);
+
+  const axisSvg = axes.map((label, i) => {
+    const x = 64 + i * 268;
+    const dotX = x + 193;
+    return '<text x="' + x + '" y="326" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">' +
+      xml(compactText(label.toUpperCase(), 20)) +
+      '</text>' +
+      '<circle cx="' + dotX + '" cy="322" r="3" fill="' + signalColor(i) + '">' +
+        '<animate attributeName="opacity" values=".35;1;.35" dur="' + (3.6 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">' +
+    '<defs><linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + semanticColors.blue + '"/>' +
+      '<stop offset=".5" stop-color="' + semanticColors.violet + '"/>' +
+      '<stop offset="1" stop-color="' + semanticColors.teal + '"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="1200" height="360" fill="' + t.bg + '"/>' +
+    '<text x="58" y="142" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="112" font-style="italic" letter-spacing="-5">' + xml(displayLogin) + '</text>' +
+    '<text x="64" y="184" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700" letter-spacing="4">' + xml(displayName.toUpperCase()) + '</text>' +
+    '<text x="64" y="250" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="24" letter-spacing="-.5">' + xml(subtitle) + '</text>' +
+    '<text x="938" y="38" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">PROFILE / 00</text>' +
+    '<text x="938" y="62" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="2.4">X / ZERO / ALEPH</text>' +
+    '<text x="1120" y="93" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28" font-style="italic">ℵ₀</text>' +
+    '<circle cx="1121" cy="84" r="30" fill="none" stroke="url(#headerAccent)" stroke-width="1.4" stroke-dasharray="5 7" opacity=".72">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 1121 84" to="360 1121 84" dur="20s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="1151" cy="84" r="3.6" fill="' + semanticColors.blue + '">' +
+      '<animate attributeName="r" values="3;5;3" dur="2.8s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<line x1="64" y1="292" x2="1136" y2="292" stroke="' + t.line + '"/>' +
+    '<rect x="64" y="290.5" width="90" height="3" rx="1.5" fill="url(#headerAccent)" opacity=".75">' +
+      '<animate attributeName="x" values="64;1046;64" dur="13s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".18;.8;.18" dur="13s" repeatCount="indefinite"/>' +
+    '</rect>' +
+    axisSvg +
+    '<circle cx="1129" cy="321" r="4" fill="' + t.ink + '"/>' +
+  '</svg>';
+};
+
 const researchAtlasSvg = (themeName) => {
   const t = themes[themeName];
   const matrixRepos = rankedRepos.slice(0, Math.min(6, rankedRepos.length));
@@ -1979,6 +2117,7 @@ const replaceMarker = (source, name, content) => {
 
 await fs.mkdir(ASSETS, { recursive: true });
 const svgRenderers = [
+  ['header', profileHeaderSvg],
   ['research', researchAtlasSvg],
   ['metrics', metricsSvg],
   ['contrib', contributionRhythmSvg],
@@ -2005,11 +2144,6 @@ for (const themeName of Object.keys(themes)) {
     );
   }
 
-  const header = await fs.readFile(new URL(`profile-header-${themeName}.svg`, ASSETS), 'utf8');
-  await fs.writeFile(
-    new URL(`profile-header-zh-${themeName}.svg`, ASSETS),
-    localizeSvgZh(header)
-  );
 }
 
 let readme = await fs.readFile(README, 'utf8');
