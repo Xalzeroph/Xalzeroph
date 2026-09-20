@@ -1050,10 +1050,16 @@ const footerSvg = (themeName) => {
 };
 
 const zhSvgReplacements = [
+  ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
+  ['PROFILE / 00', '档案 / 00'],
+  ['SYSTEMS', '系统'],
+  ['MODELING', '建模'],
+  ['INTELLIGENCE', '智能'],
+  ['ENGINEERING', '工程'],
   ['LIVE PROFILE', '实时概览'],
   ['SOURCE REPOS', '源码仓库'],
   ['ACTIVE DAYS', '活跃天数'],
-  ['RESEARCH MAP / 01', '研究图谱 / 01'],
+  ['RESEARCH RELATIONS / 01', '研究关系 / 01'],
   ['Repository × research signal matrix', '仓库 × 研究信号矩阵'],
   ['NO MANUAL DOMAIN LIST', '无人工领域清单'],
   ['OPEN-SOURCE PULSE / 02', '开源脉搏 / 02'],
@@ -1080,11 +1086,15 @@ const zhSvgReplacements = [
   ['next ', '下一个 ']
 ];
 
-const localizeSvgZh = (source) =>
-  zhSvgReplacements.reduce(
+const localizeSvgZh = (source) => {
+  const localized = zhSvgReplacements.reduce(
     (output, [from, to]) => output.replaceAll(from, to),
     source
   );
+  return localized.includes('lang="zh-CN"')
+    ? localized
+    : localized.replace('<svg ', '<svg lang="zh-CN" ');
+};
 
 const currentSignalMarkdown = (locale = 'en') => {
   const active = sourceRepos
@@ -1248,6 +1258,12 @@ for (const themeName of Object.keys(themes)) {
       localizeSvgZh(source)
     );
   }
+
+  const header = await fs.readFile(new URL(`profile-header-${themeName}.svg`, ASSETS), 'utf8');
+  await fs.writeFile(
+    new URL(`profile-header-zh-${themeName}.svg`, ASSETS),
+    localizeSvgZh(header)
+  );
 }
 
 let readme = await fs.readFile(README, 'utf8');
