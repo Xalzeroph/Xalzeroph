@@ -28,6 +28,10 @@
 <p align="center"><sub>当前信号</sub><br><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
 <!-- current_signal ends -->
 
+<!-- profile_index starts -->
+<p align="center"><sub>档案索引</sub></p>
+<!-- profile_index ends -->
+
 ---
 
 ## 研究图谱
