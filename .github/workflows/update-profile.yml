@@ -37,7 +37,7 @@ jobs:
 
       - name: Commit generated profile
         run: |
-          if git diff --quiet -- README.md assets/ .profile-state.json; then
+          if [ -z "$(git status --porcelain -- README.md assets/ .profile-state.json)" ]; then
             echo "Repository snapshot unchanged; nothing to commit."
             exit 0
           fi
