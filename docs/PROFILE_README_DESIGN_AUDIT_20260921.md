@@ -273,3 +273,10 @@ Historical coverage therefore begins when this authority is introduced. The prof
 After the Observatory became the primary analytics surface, Open-source Pulse no longer answered a unique top-level question. Its repository totals, stars, forks, and activity are summarized by Observatory; language mix is covered by Capability Index; recent pushes are covered by Current Signal and Activity Ledger.
 
 The detailed Pulse asset is retained inside Deep analytics, but its level-two heading is removed. This follows the same rule used throughout the audit: preserve evidence, remove redundant top-level navigation.
+
+
+## Research-view deduplication
+
+Research Map and Research Topology are two views of the same repository ↔ research-signal relation. The matrix is the stronger top-level evidence surface because its relation strength can be inspected directly. The animated topology is retained as a secondary view inside a disclosure under Research Map.
+
+This removes another redundant level-two navigation entry without deleting the animated visualization.
