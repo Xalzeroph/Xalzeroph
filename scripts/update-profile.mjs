@@ -412,7 +412,7 @@ const contributionRhythmSvg = (themeName) => {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270">
     <rect width="1200" height="270" fill="${t.bg}"/>
-    <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CONTRIBUTION RHYTHM / 365D</text>
+    <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CONTRIBUTION RHYTHM / 03</text>
     <text x="64" y="76" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="27">Public GitHub activity over the last year</text>
     ${monthLabels.join('')}
     ${weekdayLabels}
@@ -572,7 +572,7 @@ const researchAtlasSvg = (themeName) => {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" viewBox="0 0 1200 ${height}">
     <rect width="1200" height="${height}" fill="${t.bg}"/>
-    <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH RELATIONS / LIVE</text>
+    <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH RELATIONS / 01</text>
     <text x="64" y="78" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="28">Repository × research signal matrix</text>
     <text x="64" y="102" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10">Derived from public repository topics, names, descriptions, activity, and open-source signals.</text>
     <line x1="64" y1="118" x2="1136" y2="118" stroke="${t.line}"/>
@@ -622,7 +622,7 @@ const metricsSvg = (themeName) => {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350">
     <rect width="1200" height="350" fill="${t.bg}"/>
-    <text x="64" y="48" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE PULSE / LIVE</text>
+    <text x="64" y="48" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE PULSE / 02</text>
     <line x1="64" y1="70" x2="1136" y2="70" stroke="${t.line}"/>
     ${metricBlocks}
     <line x1="64" y1="174" x2="1136" y2="174" stroke="${t.line}"/>
