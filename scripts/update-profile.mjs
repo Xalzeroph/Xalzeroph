@@ -1374,6 +1374,133 @@ const tickerSvg = (themeName) => {
   '</svg>';
 };
 
+const selectedSystemsOrbitSvg = (themeName) => {
+  const t = themes[themeName];
+  const systems = selectedRepos.slice(0, 6);
+  const cx = 600;
+  const cy = 238;
+  const rx = 390;
+  const ry = 118;
+
+  const positions = systems.map((repo, i) => {
+    const angle = (-Math.PI / 2) + i * (2 * Math.PI / Math.max(1, systems.length));
+    return {
+      repo,
+      i,
+      x: cx + Math.cos(angle) * rx,
+      y: cy + Math.sin(angle) * ry,
+      color: languageColor(repo.language || '', signalColor(i)),
+      radius: 18 + Math.min(12, Math.log2(Number(repo.stargazers_count || 0) + 2) * 4)
+    };
+  });
+
+  const links = positions.map(({ x, y, color, i }) =>
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + color + '" stroke-width="1.2" opacity=".22" stroke-dasharray="4 7">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-22" dur="' + (3.8 + i * .35).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".12;.45;.12" dur="' + (3.1 + i * .33).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + color + '">' +
+      '<animate attributeName="cx" values="' + cx + ';' + x.toFixed(1) + ';' + cx + '" dur="' + (5.2 + i * .43).toFixed(2) + 's" begin="' + (-i * .41).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="cy" values="' + cy + ';' + y.toFixed(1) + ';' + cy + '" dur="' + (5.2 + i * .43).toFixed(2) + 's" begin="' + (-i * .41).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values="0;1;0" dur="' + (5.2 + i * .43).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</circle>'
+  ).join('');
+
+  const nodes = positions.map(({ repo, x, y, color, radius, i }) => {
+    const stars = Number(repo.stargazers_count || 0);
+    const forks = Number(repo.forks_count || 0);
+    const meta = [repo.language || '', stars ? stars + ' ★' : '', forks ? forks + ' F' : ''].filter(Boolean).join(' · ');
+    return '<g>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (radius + 10).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="1" stroke-dasharray="3 7" opacity=".45">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (8 + i * .9).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius.toFixed(1) + '" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
+        '<animate attributeName="r" values="' + (radius - 1).toFixed(1) + ';' + (radius + 3).toFixed(1) + ';' + (radius - 1).toFixed(1) + '" dur="' + (2.8 + i * .31).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + (x + radius + 10).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3" fill="' + color + '">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="360 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (4.8 + i * .38).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="middle">' + xml(compactText(repo.name, 16)) + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + radius + 25).toFixed(1) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="middle">' + xml(meta) + '</text>' +
+    '</g>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">' +
+    '<rect width="1200" height="430" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM CONSTELLATION / 13</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Selected systems in live orbit</text>' +
+    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Node scale and metadata follow the current selected-repository model.</text>' +
+    '<line x1="64" y1="118" x2="1136" y2="118" stroke="' + t.line + '"/>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="4 9" opacity=".55">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="42s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    links +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="48" fill="' + t.ghost + '" stroke="' + t.line + '">' +
+      '<animate attributeName="r" values="44;52;44" dur="5.6s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="33" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1.2" stroke-dasharray="6 7">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="-360 ' + cx + ' ' + cy + '" dur="12s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<text x="' + cx + '" y="' + (cy + 7) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="26" font-style="italic" text-anchor="middle">X</text>' +
+    nodes +
+    kineticGlyph(t, 13, 1082, 58, .52) +
+    svgBrandMark(t, 1136, 408) +
+  '</svg>';
+};
+
+const activityFlowSvg = (themeName) => {
+  const t = themes[themeName];
+  const work = recent.slice(0, 6);
+  const releases = recentReleases.slice(0, 6);
+
+  const renderLane = (items, y, color, kind) => {
+    if (!items.length) {
+      return '<line x1="98" y1="' + y + '" x2="1100" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>';
+    }
+    const step = items.length > 1 ? 930 / (items.length - 1) : 0;
+    const base = '<line x1="98" y1="' + y + '" x2="1100" y2="' + y + '" stroke="' + t.line + '" stroke-width="1.2" stroke-dasharray="4 9">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-26" dur="4s" repeatCount="indefinite"/>' +
+    '</line>';
+    const nodes = items.map((item, i) => {
+      const x = 110 + i * step;
+      const label = kind === 'work' ? item.name : item.repo;
+      const date = kind === 'work'
+        ? String(item.pushed_at || '').slice(0, 10)
+        : String(item.published_at || item.created_at || '').slice(0, 10);
+      return '<g>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="7" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
+          '<animate attributeName="r" values="5;9;5" dur="' + (2.6 + i * .25).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '</circle>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="15" fill="none" stroke="' + color + '" stroke-width=".8" opacity=".18">' +
+          '<animate attributeName="r" values="10;21;10" dur="' + (3.6 + i * .3).toFixed(2) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="opacity" values=".08;.38;.08" dur="' + (3.6 + i * .3).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '</circle>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y - 23) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="middle">' + xml(compactText(label, 14)) + '</text>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y + 30) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="middle">' + xml(date) + '</text>' +
+      '</g>';
+    }).join('');
+    const tracer = '<circle r="4" fill="' + color + '">' +
+      '<animateMotion path="M 98 ' + y + ' L 1100 ' + y + '" dur="' + (kind === 'work' ? 7.4 : 9.2) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/>' +
+    '</circle>';
+    return base + tracer + nodes;
+  };
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">' +
+    '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY FLOW / 14</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Work and release streams in motion</text>' +
+    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+    '<text x="72" y="136" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">WORK STREAM</text>' +
+    renderLane(work, 190, semanticColors.blue, 'work') +
+    '<text x="72" y="252" fill="' + semanticColors.gold + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">RELEASE STREAM</text>' +
+    renderLane(releases, 306, semanticColors.gold, 'release') +
+    scanningVeil(t, semanticColors.violet, 70, 118, 1060, 230, 12) +
+    kineticGlyph(t, 14, 1082, 58, .5) +
+    svgBrandMark(t, 1136, 370) +
+  '</svg>';
+};
+
 const capabilityIndexSvg = (themeName) => {
   const t = themes[themeName];
   const topLanguages = languages.slice(0, 6);
@@ -2081,6 +2208,13 @@ const zhSvgReplacements = [
   ['TRAJECTORY / CURRENT · PREVIOUS · Δ', '轨迹 / 当前 · 前一周期 · Δ'],
   ['COLLAB PRS / 365D', '协作 PR / 365 天'],
   ['DETAIL VIEWS REMAIN AVAILABLE BELOW', '下方保留完整细节视图'],
+  ['SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
+  ['Selected systems in live orbit', '精选系统实时轨道'],
+  ['Node scale and metadata follow the current selected-repository model.', '节点尺度与元数据由当前精选仓库模型实时驱动。'],
+  ['ACTIVITY FLOW / 14', '活动流 / 14'],
+  ['Work and release streams in motion', '工作流与发布流动态时间线'],
+  ['WORK STREAM', '工作流'],
+  ['RELEASE STREAM', '发布流'],
   ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 
@@ -2396,6 +2530,7 @@ const svgRenderers = [
   ['metrics', metricsSvg],
   ['contrib', contributionRhythmSvg],
   ['ticker', tickerSvg],
+  ['systems', selectedSystemsOrbitSvg],
   ['capabilities', capabilityIndexSvg],
   ['terrain', contributionTerrainSvg],
   ['trajectory', activityTrajectorySvg],
@@ -2405,6 +2540,7 @@ const svgRenderers = [
   ['topology', researchTopologySvg],
   ['footprint', openSourceFootprintSvg],
   ['console', liveConsoleSvg],
+  ['activity', activityFlowSvg],
   ['footer', footerSvg]
 ];
 
