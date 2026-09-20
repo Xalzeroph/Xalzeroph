@@ -883,11 +883,11 @@ const heroGeometrySvg = (t) => {
       '<text x="0" y="8" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30" font-style="italic" text-anchor="middle">X</text>' +
       '<text x="0" y="27" fill="' + t.soft + '" font-family="Georgia,Times New Roman,serif" font-size="10" text-anchor="middle">0 · ℵ₀ · ∞</text>' +
     '</g>' +
-    '<circle r="4" fill="' + semanticColors.gold + '">' +
+    '<circle r="4" fill="' + semanticColors.gold + '" filter="url(#heroGlow)">' +
       '<animateMotion path="M ' + (cx-136) + ' ' + cy + ' A 136 56 0 1 1 ' + (cx+136) + ' ' + cy + ' A 136 56 0 1 1 ' + (cx-136) + ' ' + cy + '" dur="8s" repeatCount="indefinite"/>' +
       '<animate attributeName="r" values="3;6;3" dur="1.8s" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<circle r="3" fill="' + semanticColors.cyan + '">' +
+    '<circle r="3" fill="' + semanticColors.cyan + '" filter="url(#heroGlow)">' +
       '<animateMotion path="M ' + cx + ' ' + (cy-112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy+112) + ' A 112 112 0 1 1 ' + cx + ' ' + (cy-112) + '" dur="11s" repeatCount="indefinite"/>' +
     '</circle>' +
     labelSvg +
@@ -1180,12 +1180,17 @@ const profileHeaderSvg = (themeName) => {
   const t = themes[themeName];
   const displayLogin = profileAuthority.login || username;
   const displayName = profileAuthority.name || displayLogin;
-  const subtitle = compactText(
+  const subtitleRaw =
     profileAuthority.bio ||
-      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
-      'Open-source systems',
-    72
-  );
+    researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
+    'Open-source systems';
+  const subtitleLines = wrapDisplayLines(subtitleRaw, 48, 2);
+  const subtitleFontSize = subtitleLines.length > 1 ? 18 : 23;
+  const subtitleSvg = subtitleLines.map((line, i) =>
+    '<text x="64" y="' + (248 + i * 24) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + subtitleFontSize + '" letter-spacing="-.35">' +
+      xml(line) +
+    '</text>'
+  ).join('');
   const axes = researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug));
   while (axes.length < 4) axes.push(['Systems', 'Modeling', 'Intelligence', 'Engineering'][axes.length]);
 
@@ -1219,6 +1224,10 @@ const profileHeaderSvg = (themeName) => {
         '<stop offset=".55" stop-color="' + semanticColors.blue + '" stop-opacity=".04"/>' +
         '<stop offset="1" stop-color="' + semanticColors.blue + '" stop-opacity="0"/>' +
       '</radialGradient>' +
+      '<filter id="heroGlow" x="-100%" y="-100%" width="300%" height="300%">' +
+        '<feGaussianBlur stdDeviation="3.2" result="blur"/>' +
+        '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+      '</filter>' +
     '</defs>' +
     '<rect width="1200" height="430" fill="' + t.bg + '"/>' +
     '<circle cx="958" cy="188" r="178" fill="url(#heroHalo)">' +
@@ -1236,11 +1245,12 @@ const profileHeaderSvg = (themeName) => {
     '<line x1="64" y1="211" x2="688" y2="211" stroke="url(#headerAccent)" stroke-width="2" opacity=".62">' +
       '<animate attributeName="x2" values="180;688;180" dur="7.6s" repeatCount="indefinite"/>' +
     '</line>' +
-    '<text x="64" y="254" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23" letter-spacing="-.4">' + xml(subtitle) + '</text>' +
-    '<text x="64" y="286" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.2">UNKNOWN → MODEL → SYSTEM → EVIDENCE</text>' +
-    '<text x="64" y="318" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">LIVE RESEARCH SIGNALS</text>' +
+    subtitleSvg +
+    '<text x="64" y="' + (subtitleLines.length > 1 ? 307 : 286) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.2">UNKNOWN → MODEL → SYSTEM → EVIDENCE</text>' +
+    '<text x="64" y="' + (subtitleLines.length > 1 ? 332 : 318) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">LIVE RESEARCH SIGNALS</text>' +
     '<text x="1118" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · LIVE</text>' +
     heroGeometrySvg(t) +
+    sectionChrome(t, 0, 430) +
     '<line x1="64" y1="344" x2="1136" y2="344" stroke="' + t.line + '"/>' +
     '<rect x="64" y="342.5" width="120" height="3" rx="1.5" fill="url(#headerAccent)" opacity=".8">' +
       '<animate attributeName="x" values="64;1016;64" dur="12s" repeatCount="indefinite"/>' +
@@ -1331,6 +1341,7 @@ const researchAtlasSvg = (themeName) => {
     ${rows}
     ${scanningVeil(t, semanticColors.violet, matrixX - 16, top - 18, 790, Math.max(90, matrixRepos.length * rowStep + 28), 9)}
     ${kineticGlyph(t, 1, 1080, 60, .55)}
+    ${sectionChrome(t, 1, height)}
     <text x="64" y="${footerY}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST</text>
     ${svgBrandMark(t, 1136, footerY)}
   </svg>`;
@@ -1495,6 +1506,7 @@ const selectedSystemsOrbitSvg = (themeName) => {
     '<text x="' + cx + '" y="' + (cy + 7) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="26" font-style="italic" text-anchor="middle">X</text>' +
     nodes +
     kineticGlyph(t, 13, 1082, 58, .52) +
+    sectionChrome(t, 13, 430) +
     svgBrandMark(t, 1136, 408) +
   '</svg>';
 };
@@ -1548,6 +1560,7 @@ const activityFlowSvg = (themeName) => {
     renderLane(releases, 306, semanticColors.gold, 'release') +
     scanningVeil(t, semanticColors.violet, 70, 118, 1060, 230, 12) +
     kineticGlyph(t, 14, 1082, 58, .5) +
+    sectionChrome(t, 14, 390) +
     svgBrandMark(t, 1136, 370) +
   '</svg>';
 };
@@ -1832,6 +1845,7 @@ const profileObservatorySvg = (themeName) => {
     scanningVeil(t, semanticColors.blue, 66, 352, 516, 206, 13) +
     scanningVeil(t, semanticColors.gold, 610, 352, 524, 206, 15) +
     kineticGlyph(t, 12, 1082, 58, .56) +
+    sectionChrome(t, 12, 620) +
     '<text x="64" y="594" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">DETAIL VIEWS REMAIN AVAILABLE BELOW</text>' +
     svgBrandMark(t, 1136, 594) +
   '</svg>';
