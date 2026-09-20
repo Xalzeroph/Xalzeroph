@@ -1,0 +1,165 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = new URL('../', import.meta.url);
+const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
+
+const failures = [];
+const fail = (message) => failures.push(message);
+
+const readme = read('README.md');
+const workflow = read('.github/workflows/update-profile.yml');
+const state = JSON.parse(read('.profile-state.json'));
+
+const markerNames = ['current_signal', 'selected_systems', 'activity_stream'];
+for (const name of markerNames) {
+  const start = '<!-- ' + name + ' starts -->';
+  const end = '<!-- ' + name + ' ends -->';
+  const startCount = readme.split(start).length - 1;
+  const endCount = readme.split(end).length - 1;
+  if (startCount !== 1 || endCount !== 1) {
+    fail('marker pair must occur exactly once: ' + name);
+    continue;
+  }
+  if (readme.indexOf(start) >= readme.indexOf(end)) {
+    fail('marker order invalid: ' + name);
+  }
+}
+
+const expectedAssets = [
+  'assets/profile-header-light.svg',
+  'assets/profile-header-dark.svg',
+  'assets/profile-research-light.svg',
+  'assets/profile-research-dark.svg',
+  'assets/profile-metrics-light.svg',
+  'assets/profile-metrics-dark.svg',
+  'assets/profile-contrib-light.svg',
+  'assets/profile-contrib-dark.svg'
+];
+
+for (const asset of expectedAssets) {
+  if (!exists(asset)) {
+    fail('missing profile asset: ' + asset);
+    continue;
+  }
+
+  const content = read(asset);
+  if (!content.includes('<svg') || !content.includes('</svg>')) {
+    fail('invalid SVG envelope: ' + asset);
+  }
+
+  const viewBox = content.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  if (!viewBox) {
+    fail('missing canonical SVG viewBox: ' + asset);
+    continue;
+  }
+
+  const width = Number(viewBox[1]);
+  const height = Number(viewBox[2]);
+  if (width !== 1200) fail('SVG width must remain 1200: ' + asset);
+  if (height < 180 || height > 900) {
+    fail('SVG height outside editorial bounds: ' + asset + ' (' + height + ')');
+  }
+}
+
+for (const theme of ['light', 'dark']) {
+  const research = read('assets/profile-research-' + theme + '.svg');
+  if (!research.includes('Repository × research signal matrix')) {
+    fail('research matrix title missing in ' + theme + ' asset');
+  }
+  if (!research.includes('NO MANUAL DOMAIN LIST')) {
+    fail('research matrix provenance note missing in ' + theme + ' asset');
+  }
+
+  const metrics = read('assets/profile-metrics-' + theme + '.svg');
+  if (!metrics.includes('LANGUAGE MIX / CODE BYTES')) {
+    fail('code-byte language mix missing in ' + theme + ' metrics asset');
+  }
+
+  const contribution = read('assets/profile-contrib-' + theme + '.svg');
+  if (!contribution.includes('CONTRIBUTION RHYTHM / 365D')) {
+    fail('contribution rhythm title missing in ' + theme + ' asset');
+  }
+}
+
+const localImageSources = [...readme.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
+  .map(match => match[1]);
+
+for (const source of localImageSources) {
+  if (!source.startsWith('./assets/')) {
+    fail('README image source must be repository-local: ' + source);
+  }
+}
+
+const forbiddenExternalWidgets = [
+  'github-readme-stats',
+  'github-profile-trophy',
+  'readme-typing-svg',
+  'streak-stats',
+  'visitor-badge',
+  'komarev.com',
+  'shields.io'
+];
+
+for (const token of forbiddenExternalWidgets) {
+  if (readme.toLowerCase().includes(token)) {
+    fail('third-party profile widget returned: ' + token);
+  }
+}
+
+const currentSignalMatch = readme.match(
+  /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
+);
+if (currentSignalMatch) {
+  const links = [...currentSignalMatch[1].matchAll(/<a\b/g)].length;
+  if (links > 3) fail('Current Signal must contain at most 3 repositories');
+}
+
+const selectedMatch = readme.match(
+  /<!-- selected_systems starts -->([\s\S]*?)<!-- selected_systems ends -->/
+);
+if (selectedMatch) {
+  const cards = [...selectedMatch[1].matchAll(/<td\b/g)].length;
+  if (cards < 1 || cards > 6) {
+    fail('Selected Systems must contain between 1 and 6 cards');
+  }
+  if (selectedMatch[1].includes('Public source repository.')) {
+    fail('Selected Systems contains placeholder prose');
+  }
+}
+
+if (!/^[a-f0-9]{64}$/.test(String(state.snapshotHash || ''))) {
+  fail('.profile-state.json snapshotHash must be SHA-256');
+}
+if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 0) {
+  fail('.profile-state.json repositoriesChecked is invalid');
+}
+
+if (!workflow.includes('schedule:') || !workflow.includes('cron: "17 * * * *"')) {
+  fail('hourly hash-based schedule is missing');
+}
+if (workflow.includes('repository_dispatch:')) {
+  fail('event-driven repository_dispatch must remain removed');
+}
+if (exists('vercel.json') || exists('api/github-webhook.js')) {
+  fail('external webhook/Vercel artifacts must remain removed');
+}
+
+if (!readme.includes('xalzeroph.github.io')) fail('Website link missing');
+if (!readme.includes('0009-0000-1782-2981')) fail('ORCID link missing');
+if (!readme.includes('X / ZERO / ALEPH')) fail('identity story missing');
+
+if (failures.length) {
+  console.error('\nProfile integrity failed:\n');
+  for (const message of failures) console.error(' - ' + message);
+  process.exit(1);
+}
+
+console.log(JSON.stringify({
+  ok: true,
+  assets: expectedAssets.length,
+  markers: markerNames.length,
+  repositorySnapshot: state.repositoriesChecked,
+  thirdPartyWidgets: 0
+}, null, 2));
