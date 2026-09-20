@@ -81,14 +81,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Live capability index derived automatically from repository languages, topics, and metadata." src="./assets/profile-capabilities-light.svg" width="100%">
 </picture>
 
-## Open-source pulse
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-light.svg">
-  <img alt="Live summary of Xalzeroph public source repositories, stars, forks, recent activity, language mix, and recently pushed projects." src="./assets/profile-metrics-light.svg" width="100%">
-</picture>
-
 ## Observatory
 
 <picture>
@@ -101,6 +93,15 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <summary><b>Deep analytics</b> · <sub>expand the component views</sub></summary>
 
 <br>
+
+### Open-source pulse
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-light.svg">
+  <img alt="Detailed repository pulse with source counts, stars, forks, language mix, and recent pushes." src="./assets/profile-metrics-light.svg" width="100%">
+</picture>
+
 
 ### Contribution rhythm
 
