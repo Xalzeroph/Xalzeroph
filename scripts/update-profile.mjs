@@ -2852,10 +2852,13 @@ const profileIndexMarkdown = (source, locale = 'en') => {
     '</p>';
 };
 
-const normalizeSvgSurface = (source) => source.replace(
-  '<svg xmlns="http://www.w3.org/2000/svg"',
-  '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
-);
+const reducedMotionStyle = '<style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>';
+const normalizeSvgSurface = (source) => source
+  .replace(
+    '<svg xmlns="http://www.w3.org/2000/svg"',
+    '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+  )
+  .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
 const writeNavigationAssets = async (source, locale = 'en') => {
   const headings = profileHeadings(source);
