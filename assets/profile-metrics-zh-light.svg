@@ -4,24 +4,24 @@
     <line x1="64" y1="70" x2="1136" y2="70" stroke="#d8d8d8"/>
     
       <g transform="translate(64 92)">
-        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">PUBLIC 源码仓库</text>
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">公开源码仓库</text>
         <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">6</text>
       </g>
       <g transform="translate(332 92)">
-        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">TOTAL STAR</text>
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">总 STAR</text>
         <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">11</text>
       </g>
       <g transform="translate(600 92)">
-        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">TOTAL 分支</text>
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">总 FORK</text>
         <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">1</text>
       </g>
       <g transform="translate(868 92)">
-        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">ACTIVE / 30D</text>
+        <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">近 30 天活跃</text>
         <text x="0" y="48" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="42" font-style="italic">4</text>
       </g>
     <line x1="64" y1="174" x2="1136" y2="174" stroke="#d8d8d8"/>
     <text x="64" y="196" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">语言构成 / 代码字节</text>
-    <text x="672" y="196" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">RECENTLY PUSHED</text>
+    <text x="672" y="196" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">近期推送</text>
     
       <text x="64" y="214" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">Python</text>
       <rect x="186" y="205" width="350" height="7" rx="3.5" fill="#f4f4f4"/>
