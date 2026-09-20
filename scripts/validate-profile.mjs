@@ -143,7 +143,10 @@ const forbiddenChineseUiFragments = [
   'CONTRIBUTION / 53 WEEKS',
   'SNAPSHOT',
   'COLLAB PRS / 365D',
-  'DETAIL VIEWS REMAIN AVAILABLE BELOW'
+  'DETAIL VIEWS REMAIN AVAILABLE BELOW',
+  '>CURRENT<',
+  '>PREVIOUS<',
+  '>STAR MOMENTUM<'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
