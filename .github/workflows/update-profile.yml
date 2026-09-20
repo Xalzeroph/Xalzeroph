@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [source-updated]
-  schedule:
-    - cron: "17 * * * *"
   push:
     branches: [main]
     paths:
