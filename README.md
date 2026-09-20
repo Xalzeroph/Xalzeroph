@@ -28,6 +28,10 @@
 <p align="center"><sub>CURRENT SIGNAL</sub><br><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
 <!-- current_signal ends -->
 
+<!-- profile_index starts -->
+<p align="center"><sub>PROFILE INDEX</sub></p>
+<!-- profile_index ends -->
+
 ---
 
 ## Research map
