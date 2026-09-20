@@ -231,26 +231,6 @@ const contributionData = await graphql(`
           }
           contributions { totalCount }
         }
-        pullRequestContributions(last: 20) {
-          nodes {
-            isRestricted
-            occurredAt
-            url
-            pullRequest {
-              title
-              number
-              state
-              merged
-              mergedAt
-              repository {
-                nameWithOwner
-                url
-                isPrivate
-                owner { login }
-              }
-            }
-          }
-        }
         pullRequestReviewContributionsByRepository(maxRepositories: 100) {
           repository {
             nameWithOwner
@@ -376,23 +356,50 @@ const externalContributionSnapshot = externalContributions.map(item => [
   item.stars
 ]);
 
-const recentCollaborationPullRequests = (contributionCollection.pullRequestContributions?.nodes || [])
-  .filter(item => {
-    const repository = item?.pullRequest?.repository;
-    if (!item || item.isRestricted || !repository || repository.isPrivate) return false;
-    return String(repository.owner?.login || '').toLowerCase() !== username.toLowerCase();
+const collaborationSearchQuery = [
+  'author:' + username,
+  'is:pr',
+  'created:>=' + contributionFrom.toISOString().slice(0, 10)
+].join(' ');
+
+const publicPullRequestSearch = await fetchPublicJson(
+  'https://api.github.com/search/issues?q=' +
+    encodeURIComponent(collaborationSearchQuery) +
+    '&sort=updated&order=desc&per_page=100',
+  { Accept: 'application/vnd.github+json' }
+).catch(() => ({ items: [] }));
+
+const recentCollaborationPullRequests = (publicPullRequestSearch.items || [])
+  .map(item => {
+    const repositoryMatch = String(item.repository_url || '')
+      .match(/\/repos\/([^/]+)\/([^/]+)$/);
+    if (!repositoryMatch || !item.pull_request) return null;
+
+    const owner = decodeURIComponent(repositoryMatch[1]);
+    const name = decodeURIComponent(repositoryMatch[2]);
+    const repository = owner + '/' + name;
+    const mergedAt = item.pull_request?.merged_at || '';
+
+    return {
+      occurredAt: item.updated_at || item.created_at || '',
+      createdAt: item.created_at || '',
+      url: item.html_url || '',
+      title: item.title || '',
+      number: Number(item.number || 0),
+      state: mergedAt ? 'MERGED' : String(item.state || '').toUpperCase(),
+      mergedAt,
+      repository,
+      repositoryUrl: 'https://github.com/' + repository,
+      owner
+    };
   })
-  .map(item => ({
-    occurredAt: item.occurredAt || '',
-    url: item.url || '',
-    title: item.pullRequest?.title || '',
-    number: Number(item.pullRequest?.number || 0),
-    state: item.pullRequest?.merged ? 'MERGED' : String(item.pullRequest?.state || ''),
-    mergedAt: item.pullRequest?.mergedAt || '',
-    repository: item.pullRequest?.repository?.nameWithOwner || '',
-    repositoryUrl: item.pullRequest?.repository?.url || ''
-  }))
-  .filter(item => item.url && item.repository && item.number)
+  .filter(item =>
+    item &&
+    item.url &&
+    item.repository &&
+    item.number &&
+    item.owner.toLowerCase() !== username.toLowerCase()
+  )
   .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0))
   .slice(0, 8);
 
@@ -492,7 +499,7 @@ const generatedSurfaceReady = (
 if (
   !forceRefresh &&
   generatedSurfaceReady &&
-  Number(previousState.version || 0) === 8 &&
+  Number(previousState.version || 0) === 9 &&
   previousHash &&
   previousHash === snapshotHash
 ) {
@@ -2255,10 +2262,15 @@ await fs.writeFile(
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 8,
+    version: 9,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     starHistory,
+    externalPullRequests365: externalContributions.reduce(
+      (sum, item) => sum + item.pullRequests,
+      0
+    ),
+    collaborationEvidenceCount: recentCollaborationPullRequests.length,
     generatedAt: new Date().toISOString()
   }, null, 2) + '\n'
 );
