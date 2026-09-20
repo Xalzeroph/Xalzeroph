@@ -43,10 +43,19 @@ jobs:
           PROFILE_USERNAME: Xalzeroph
           FORCE_PROFILE_REFRESH: "false"
         run: |
-          before="$(sha256sum README.md .profile-state.json assets/profile-ticker-light.svg assets/profile-ticker-dark.svg assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-capabilities-light.svg assets/profile-capabilities-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg assets/profile-terrain-light.svg assets/profile-terrain-dark.svg assets/profile-stars-light.svg assets/profile-stars-dark.svg assets/profile-milestones-light.svg assets/profile-milestones-dark.svg assets/profile-topology-light.svg assets/profile-topology-dark.svg assets/profile-footer-light.svg assets/profile-footer-dark.svg | sha256sum)"
+          snapshot_generated() {
+            {
+              sha256sum README.md README.zh-CN.md .profile-state.json
+              find assets -maxdepth 1 -type f -name 'profile-*.svg' -print0 \
+                | sort -z \
+                | xargs -0 sha256sum
+            } | sha256sum
+          }
+
+          before="$(snapshot_generated)"
           output="$(node scripts/update-profile.mjs)"
           echo "$output"
-          after="$(sha256sum README.md .profile-state.json assets/profile-ticker-light.svg assets/profile-ticker-dark.svg assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-capabilities-light.svg assets/profile-capabilities-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg assets/profile-contrib-light.svg assets/profile-contrib-dark.svg assets/profile-terrain-light.svg assets/profile-terrain-dark.svg assets/profile-stars-light.svg assets/profile-stars-dark.svg assets/profile-milestones-light.svg assets/profile-milestones-dark.svg assets/profile-topology-light.svg assets/profile-topology-dark.svg assets/profile-footer-light.svg assets/profile-footer-dark.svg | sha256sum)"
+          after="$(snapshot_generated)"
 
           if [ "$before" != "$after" ]; then
             echo "Fast path mutated generated files despite unchanged repository snapshot."
@@ -60,7 +69,7 @@ jobs:
 
       - name: Commit generated profile
         run: |
-          if [ -z "$(git status --porcelain -- README.md assets/ .profile-state.json)" ]; then
+          if [ -z "$(git status --porcelain -- README.md README.zh-CN.md assets/ .profile-state.json)" ]; then
             echo "Repository snapshot unchanged; nothing to commit."
             exit 0
           fi
@@ -68,7 +77,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add README.md assets/ .profile-state.json
+          git add README.md README.zh-CN.md assets/ .profile-state.json
           git commit -m "Update profile data"
 
           git pull --rebase origin main
@@ -78,7 +87,7 @@ jobs:
           FORCE_PROFILE_REFRESH=true \
           node scripts/update-profile.mjs
 
-          git add README.md assets/ .profile-state.json
+          git add README.md README.zh-CN.md assets/ .profile-state.json
 
           if ! git diff --cached --quiet; then
             git commit --amend --no-edit
