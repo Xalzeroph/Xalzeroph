@@ -1,56 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
-    <rect width="1200" height="430" fill="#0a0a0a"/>
-    <text x="64" y="52" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH MAP / 02</text>
-    <text x="64" y="92" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="31">Systems · Modeling · Intelligence · Engineering</text>
-    <line x1="64" y1="116" x2="1136" y2="116" stroke="#333333"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="515" viewBox="0 0 1200 515">
+    <rect width="1200" height="515" fill="#0a0a0a"/>
+    <text x="64" y="44" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH SIGNALS / LIVE</text>
+    <text x="64" y="80" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="28">Repository-derived topic map</text>
+    <text x="64" y="105" fill="#a0a0a0" font-family="Arial,Helvetica,sans-serif" font-size="10">Derived from 6 public source repositories · topics + descriptions</text>
     
-      <g transform="translate(64 144)">
-        <rect width="333" height="104" fill="#0a0a0a" stroke="#333333"/>
-        <text x="18" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">01</text>
-        <text x="18" y="58" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="19">Agent Systems</text>
-        <text x="18" y="82" fill="#a0a0a0" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing=".35">agency · tools · multi-agent</text>
-        <text x="286" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.2">S · I · E</text>
-        <circle cx="309" cy="18" r="3.5" fill="#f5f5f5"/>
+      <g transform="translate(64 132)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">01</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">Recovery</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">3 repos</text>
+        <circle cx="313" cy="52" r="6" fill="#f5f5f5"/>
       </g>
-      <g transform="translate(421 144)">
-        <rect width="333" height="104" fill="#0a0a0a" stroke="#333333"/>
-        <text x="18" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">02</text>
-        <text x="18" y="58" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="19">Quantitative Systems</text>
-        <text x="18" y="82" fill="#a0a0a0" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing=".35">markets · stochastic systems · risk</text>
-        <text x="286" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.2">M · S · E</text>
-        <circle cx="309" cy="18" r="3.5" fill="#f5f5f5"/>
+      <g transform="translate(421 132)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">02</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">Open Source</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
       </g>
-      <g transform="translate(778 144)">
-        <rect width="333" height="104" fill="#0a0a0a" stroke="#333333"/>
-        <text x="18" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">03</text>
-        <text x="18" y="58" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="19">Embodied Intelligence</text>
-        <text x="18" y="82" fill="#a0a0a0" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing=".35">perception · action · world</text>
-        <text x="286" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.2">I · S</text>
-        <circle cx="309" cy="18" r="3.5" fill="#f5f5f5"/>
+      <g transform="translate(778 132)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">03</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">AI Agents</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
       </g>
-      <g transform="translate(64 272)">
-        <rect width="333" height="104" fill="#0a0a0a" stroke="#333333"/>
-        <text x="18" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">04</text>
-        <text x="18" y="58" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="19">Multimodal Intelligence</text>
-        <text x="18" y="82" fill="#a0a0a0" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing=".35">vision · language · interaction</text>
-        <text x="286" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.2">I · M</text>
-        <circle cx="309" cy="18" r="3.5" fill="#f5f5f5"/>
+      <g transform="translate(64 237)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">04</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">LLM Agents</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
       </g>
-      <g transform="translate(421 272)">
-        <rect width="333" height="104" fill="#0a0a0a" stroke="#333333"/>
-        <text x="18" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">05</text>
-        <text x="18" y="58" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="19">Memory &amp; Self-Evolution</text>
-        <text x="18" y="82" fill="#a0a0a0" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing=".35">experience · adaptation · learning</text>
-        <text x="286" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.2">I · S</text>
-        <circle cx="309" cy="18" r="3.5" fill="#f5f5f5"/>
+      <g transform="translate(421 237)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">05</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">Multi Agent</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
       </g>
-      <g transform="translate(778 272)">
-        <rect width="333" height="104" fill="#0a0a0a" stroke="#333333"/>
-        <text x="18" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">06</text>
-        <text x="18" y="58" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="19">Scientific Infrastructure</text>
-        <text x="18" y="82" fill="#a0a0a0" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing=".35">experiments · evidence · reproducibility</text>
-        <text x="286" y="24" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.2">S · M · E</text>
-        <circle cx="309" cy="18" r="3.5" fill="#f5f5f5"/>
+      <g transform="translate(778 237)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">06</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">Reproducibility</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
       </g>
-    <text x="64" y="414" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.4">S = SYSTEMS   ·   M = MODELING   ·   I = INTELLIGENCE   ·   E = ENGINEERING</text>
+      <g transform="translate(64 342)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">07</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">Observability</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
+      </g>
+      <g transform="translate(421 342)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">08</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">Agents</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
+      </g>
+      <g transform="translate(778 342)">
+        <rect width="333" height="82" fill="#0a0a0a" stroke="#333333"/>
+        <text x="16" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">09</text>
+        <text x="16" y="50" fill="#f5f5f5" font-family="Georgia,'Times New Roman',serif" font-size="18">Evidence</text>
+        <text x="317" y="20" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2 repos</text>
+        <circle cx="313" cy="52" r="5" fill="#f5f5f5"/>
+      </g>
+    <line x1="64" y1="481" x2="1136" y2="481" stroke="#333333"/>
+    <text x="64" y="501" fill="#747474" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.2">NO MANUAL DOMAIN LIST · REBUILT FROM GITHUB METADATA</text>
   </svg>
