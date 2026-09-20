@@ -282,6 +282,22 @@ Research Map and Research Topology are two views of the same repository ↔ rese
 This removes another redundant level-two navigation entry without deleting the animated visualization.
 
 
+## Collaboration evidence authority correction
+
+GitHub ContributionsCollection is appropriate for aggregate contribution counts, but individual external pull-request nodes can be restricted under a repository-scoped workflow token. Using those nodes as the detailed evidence source produced incomplete evidence and contribution-overview URLs.
+
+The profile now separates responsibilities:
+
+- GraphQL contribution collections remain the authority for 365-day commit / PR / review aggregates;
+- one unauthenticated public GitHub Search request finds recent pull requests authored by the profile owner;
+- personally owned `Xalzeroph/*` repositories are filtered out;
+- the evidence stream links only to canonical `/pull/<number>` pages;
+- profile state records both the aggregate external PR count and the number of visible evidence links;
+- CI fails if aggregate external PRs exist but no canonical evidence can be produced.
+
+This is still GitHub-native and requires no PAT or external service.
+
+
 ## Zero-maintenance data contract
 
 Mutable profile content must come from an authority rather than hand-maintained README copy.
