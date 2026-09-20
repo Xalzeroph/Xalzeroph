@@ -115,6 +115,26 @@ const contributionData = await graphql(`
           }
           contributions { totalCount }
         }
+        pullRequestContributions(last: 20) {
+          nodes {
+            isRestricted
+            occurredAt
+            url
+            pullRequest {
+              title
+              number
+              state
+              merged
+              mergedAt
+              repository {
+                nameWithOwner
+                url
+                isPrivate
+                owner { login }
+              }
+            }
+          }
+        }
         pullRequestReviewContributionsByRepository(maxRepositories: 100) {
           repository {
             nameWithOwner
@@ -206,6 +226,35 @@ const externalContributionSnapshot = externalContributions.map(item => [
   item.stars
 ]);
 
+const recentCollaborationPullRequests = (contributionCollection.pullRequestContributions?.nodes || [])
+  .filter(item => {
+    const repository = item?.pullRequest?.repository;
+    if (!item || item.isRestricted || !repository || repository.isPrivate) return false;
+    return String(repository.owner?.login || '').toLowerCase() !== username.toLowerCase();
+  })
+  .map(item => ({
+    occurredAt: item.occurredAt || '',
+    url: item.url || '',
+    title: item.pullRequest?.title || '',
+    number: Number(item.pullRequest?.number || 0),
+    state: item.pullRequest?.merged ? 'MERGED' : String(item.pullRequest?.state || ''),
+    mergedAt: item.pullRequest?.mergedAt || '',
+    repository: item.pullRequest?.repository?.nameWithOwner || '',
+    repositoryUrl: item.pullRequest?.repository?.url || ''
+  }))
+  .filter(item => item.url && item.repository && item.number)
+  .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0))
+  .slice(0, 8);
+
+const collaborationPullRequestSnapshot = recentCollaborationPullRequests.map(item => [
+  item.repository,
+  item.number,
+  item.occurredAt,
+  item.state,
+  item.mergedAt,
+  item.title
+]);
+
 const repos = await fetchRepositoryIndex();
 const exclude = new Set([username, `${username}.github.io`]);
 
@@ -230,7 +279,8 @@ const snapshotRows = repos
 const snapshotJson = JSON.stringify({
   repositories: snapshotRows,
   contributions: contributionSnapshot,
-  externalContributions: externalContributionSnapshot
+  externalContributions: externalContributionSnapshot,
+  collaborationPullRequests: collaborationPullRequestSnapshot
 });
 const snapshotHash = crypto
   .createHash('sha256')
@@ -1437,6 +1487,33 @@ const selectedSystemsMarkdown = (locale = 'en') => {
   return rows.join('\n');
 };
 
+
+const collaborationStreamMarkdown = (locale = 'en') => {
+  if (!recentCollaborationPullRequests.length) {
+    return locale === 'zh'
+      ? '<sub>最近 365 天暂无可公开展示的协作 PR。</sub>'
+      : '<sub>No public collaboration pull requests are available in the current window.</sub>';
+  }
+
+  const statusLabel = state => {
+    if (locale !== 'zh') return state || 'UNKNOWN';
+    if (state === 'MERGED') return '已合并';
+    if (state === 'OPEN') return '开放';
+    if (state === 'CLOSED') return '已关闭';
+    return state || '未知';
+  };
+
+  return recentCollaborationPullRequests.map(item => {
+    const date = String(item.occurredAt || '').slice(0, 10);
+    const title = compactText(item.title || '', 96);
+    const label = item.repository + ' #' + item.number;
+
+    return '• <a href="' + xml(item.url) + '"><b>' + xml(label) + '</b></a>' +
+      (title ? ' — ' + xml(title) : '') +
+      ' <sub>· ' + xml(date) + ' · ' + xml(statusLabel(item.state)) + '</sub><br>';
+  }).join('');
+};
+
 const activityStreamMarkdown = (locale = 'en') => {
   const workItems = recent.slice(0, 6).map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
@@ -1570,6 +1647,7 @@ let readme = await fs.readFile(README, 'utf8');
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
+readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
 readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
 
@@ -1577,13 +1655,14 @@ let readmeZh = await fs.readFile(README_ZH, 'utf8');
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
 
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 4,
+    version: 5,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     generatedAt: new Date().toISOString()
@@ -1606,6 +1685,12 @@ console.log(JSON.stringify({
     commits: item.commits,
     pullRequests: item.pullRequests,
     reviews: item.reviews
+  })),
+  collaborationPullRequests: recentCollaborationPullRequests.map(item => ({
+    repository: item.repository,
+    number: item.number,
+    state: item.state,
+    occurredAt: item.occurredAt
   })),
   releases: recentReleases.map(release => [release.repo, release.tag]),
   languages,

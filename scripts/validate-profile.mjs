@@ -15,7 +15,7 @@ const readmes = [
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 
-const markerNames = ['current_signal', 'profile_index', 'selected_systems', 'activity_stream'];
+const markerNames = ['current_signal', 'profile_index', 'selected_systems', 'collaboration_stream', 'activity_stream'];
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
     const start = '<!-- ' + name + ' starts -->';
@@ -269,6 +269,16 @@ for (const [locale, source] of readmes) {
   if (currentSignalMatch) {
     const links = [...currentSignalMatch[1].matchAll(/<a\b/g)].length;
     if (links > 3) fail(locale + ' Current Signal must contain at most 3 repositories');
+  }
+
+  const collaborationMatch = source.match(
+    /<!-- collaboration_stream starts -->([\s\S]*?)<!-- collaboration_stream ends -->/
+  );
+  if (collaborationMatch) {
+    const links = [...collaborationMatch[1].matchAll(/<a\b/g)].length;
+    if (links > 8) {
+      fail(locale + ' Collaboration evidence must contain at most 8 pull requests');
+    }
   }
 
   const selectedMatch = source.match(
