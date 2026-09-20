@@ -79,8 +79,20 @@ const contributionFrom = new Date(contributionTo);
 contributionFrom.setUTCDate(contributionFrom.getUTCDate() - 364);
 contributionFrom.setUTCHours(0, 0, 0, 0);
 
+const previousContributionTo = new Date(contributionFrom);
+previousContributionTo.setUTCMilliseconds(-1);
+const previousContributionFrom = new Date(previousContributionTo);
+previousContributionFrom.setUTCDate(previousContributionFrom.getUTCDate() - 364);
+previousContributionFrom.setUTCHours(0, 0, 0, 0);
+
 const contributionData = await graphql(`
-  query ContributionRhythm($login: String!, $from: DateTime!, $to: DateTime!) {
+  query ContributionRhythm(
+    $login: String!,
+    $from: DateTime!,
+    $to: DateTime!,
+    $previousFrom: DateTime!,
+    $previousTo: DateTime!
+  ) {
     user(login: $login) {
       contributionsCollection(from: $from, to: $to) {
         contributionCalendar {
@@ -147,12 +159,26 @@ const contributionData = await graphql(`
           contributions { totalCount }
         }
       }
+      previousContributions: contributionsCollection(from: $previousFrom, to: $previousTo) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              contributionCount
+              date
+              weekday
+            }
+          }
+        }
+      }
     }
   }
 `, {
   login: username,
   from: contributionFrom.toISOString(),
-  to: contributionTo.toISOString()
+  to: contributionTo.toISOString(),
+  previousFrom: previousContributionFrom.toISOString(),
+  previousTo: previousContributionTo.toISOString()
 });
 
 const contributionCalendar =
@@ -173,6 +199,26 @@ const contributionDays = (contributionCalendar.weeks || [])
 const contributionSnapshot = {
   total: Number(contributionCalendar.totalContributions || 0),
   days: contributionDays.map(day => [day.date, day.count])
+};
+
+const previousContributionCalendar =
+  contributionData.user?.previousContributions?.contributionCalendar || {
+    totalContributions: 0,
+    weeks: []
+  };
+
+const previousContributionDays = (previousContributionCalendar.weeks || [])
+  .flatMap(week => week.contributionDays || [])
+  .map(day => ({
+    date: day.date,
+    count: Number(day.contributionCount || 0),
+    weekday: Number(day.weekday || 0)
+  }))
+  .sort((a, b) => a.date.localeCompare(b.date));
+
+const previousContributionSnapshot = {
+  total: Number(previousContributionCalendar.totalContributions || 0),
+  days: previousContributionDays.map(day => [day.date, day.count])
 };
 
 const contributionCollection = contributionData.user?.contributionsCollection || {};
@@ -279,6 +325,7 @@ const snapshotRows = repos
 const snapshotJson = JSON.stringify({
   repositories: snapshotRows,
   contributions: contributionSnapshot,
+  previousContributions: previousContributionSnapshot,
   externalContributions: externalContributionSnapshot,
   collaborationPullRequests: collaborationPullRequestSnapshot
 });
@@ -569,23 +616,41 @@ const signalColor = (index) =>
 const svgBrandMark = (t, x, y) => `
   <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>`;
 
-const contributionCounts = contributionDays.map(day => day.count);
-const contributionActiveDays = contributionCounts.filter(count => count > 0).length;
-const contributionMax = Math.max(0, ...contributionCounts);
-let contributionLongestStreak = 0;
-let contributionRunningStreak = 0;
+const summarizeContributionWindow = (days, total) => {
+  const counts = (days || []).map(day => Number(day.count || 0));
+  let longestStreak = 0;
+  let runningStreak = 0;
 
-for (const day of contributionDays) {
-  if (day.count > 0) {
-    contributionRunningStreak += 1;
-    contributionLongestStreak = Math.max(
-      contributionLongestStreak,
-      contributionRunningStreak
-    );
-  } else {
-    contributionRunningStreak = 0;
+  for (const count of counts) {
+    if (count > 0) {
+      runningStreak += 1;
+      longestStreak = Math.max(longestStreak, runningStreak);
+    } else {
+      runningStreak = 0;
+    }
   }
-}
+
+  return {
+    total: Number(total || 0),
+    activeDays: counts.filter(count => count > 0).length,
+    maxDay: Math.max(0, ...counts),
+    longestStreak
+  };
+};
+
+const contributionSummary = summarizeContributionWindow(
+  contributionDays,
+  contributionCalendar.totalContributions
+);
+const previousContributionSummary = summarizeContributionWindow(
+  previousContributionDays,
+  previousContributionCalendar.totalContributions
+);
+
+const contributionCounts = contributionDays.map(day => day.count);
+const contributionActiveDays = contributionSummary.activeDays;
+const contributionMax = contributionSummary.maxDay;
+const contributionLongestStreak = contributionSummary.longestStreak;
 
 const contributionRhythmSvg = (themeName) => {
   const t = themes[themeName];
@@ -1005,6 +1070,58 @@ const contributionTerrainSvg = (themeName) => {
   '</svg>';
 };
 
+const activityTrajectorySvg = (themeName) => {
+  const t = themes[themeName];
+  const metrics = [
+    ['CONTRIBUTIONS', contributionSummary.total, previousContributionSummary.total],
+    ['ACTIVE DAYS', contributionSummary.activeDays, previousContributionSummary.activeDays],
+    ['PEAK DAY', contributionSummary.maxDay, previousContributionSummary.maxDay],
+    ['LONGEST STREAK', contributionSummary.longestStreak, previousContributionSummary.longestStreak]
+  ];
+
+  const currentRange = contributionFrom.toISOString().slice(0, 10) + ' → ' + contributionTo.toISOString().slice(0, 10);
+  const previousRange = previousContributionFrom.toISOString().slice(0, 10) + ' → ' + previousContributionTo.toISOString().slice(0, 10);
+
+  const rows = metrics.map(([label, current, previous], i) => {
+    const y = 144 + i * 52;
+    const max = Math.max(1, current, previous);
+    const previousWidth = 430 * previous / max;
+    const currentWidth = 430 * current / max;
+    const delta = current - previous;
+    const deltaText = (delta > 0 ? '+' : '') + delta;
+
+    return '<g>' +
+      '<text x="72" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="14">' + label + '</text>' +
+      '<rect x="250" y="' + (y - 20) + '" width="430" height="8" rx="4" fill="' + t.ghost + '"/>' +
+      '<rect x="250" y="' + (y - 20) + '" width="' + previousWidth.toFixed(1) + '" height="8" rx="4" fill="' + t.line + '">' +
+        '<animate attributeName="width" from="0" to="' + previousWidth.toFixed(1) + '" dur=".9s" fill="freeze"/>' +
+      '</rect>' +
+      '<rect x="250" y="' + (y - 7) + '" width="430" height="8" rx="4" fill="' + t.ghost + '"/>' +
+      '<rect x="250" y="' + (y - 7) + '" width="' + currentWidth.toFixed(1) + '" height="8" rx="4" fill="' + semanticColors.blue + '">' +
+        '<animate attributeName="width" from="0" to="' + currentWidth.toFixed(1) + '" dur="1.15s" fill="freeze"/>' +
+      '</rect>' +
+      '<text x="706" y="' + (y - 13) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">' + previous + '</text>' +
+      '<text x="706" y="' + y + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700">' + current + '</text>' +
+      '<text x="1092" y="' + y + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">Δ ' + deltaText + '</text>' +
+    '</g>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">' +
+    '<rect width="1200" height="380" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY TRAJECTORY / 11</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Current 365 days vs previous 365 days</text>' +
+    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+    '<circle cx="72" cy="116" r="4" fill="' + semanticColors.blue + '"/>' +
+    '<text x="84" y="120" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">CURRENT · ' + currentRange + '</text>' +
+    '<circle cx="468" cy="116" r="4" fill="' + t.line + '"/>' +
+    '<text x="480" y="120" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">PREVIOUS · ' + previousRange + '</text>' +
+    rows +
+    '<line x1="64" y1="348" x2="1136" y2="348" stroke="' + t.line + '"/>' +
+    '<text x="64" y="367" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE</text>' +
+    svgBrandMark(t, 1136, 367) +
+  '</svg>';
+};
+
 const starMomentumSvg = (themeName) => {
   const t = themes[themeName];
   const events = aggregateStarTimeline;
@@ -1386,6 +1503,12 @@ const zhSvgReplacements = [
   ['contributions=', '贡献='],
   ['activeDays=', '活跃日='],
   ['streakDays=', '连续活跃天数='],
+  ['ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
+  ['Current 365 days vs previous 365 days', '当前 365 天 vs 前一 365 天'],
+  ['PEAK DAY', '单日峰值'],
+  ['CURRENT · ', '当前 · '],
+  ['PREVIOUS · ', '前一周期 · '],
+  ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
   ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 
@@ -1618,6 +1741,7 @@ const svgRenderers = [
   ['ticker', tickerSvg],
   ['capabilities', capabilityIndexSvg],
   ['terrain', contributionTerrainSvg],
+  ['trajectory', activityTrajectorySvg],
   ['stars', starMomentumSvg],
   ['milestones', milestonesSvg],
   ['topology', researchTopologySvg],
@@ -1662,7 +1786,7 @@ await fs.writeFile(README_ZH, readmeZh);
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 5,
+    version: 6,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     generatedAt: new Date().toISOString()
@@ -1680,6 +1804,10 @@ console.log(JSON.stringify({
   contributions365: Number(contributionCalendar.totalContributions || 0),
   contributionActiveDays,
   contributionLongestStreak,
+  trajectory: {
+    current: contributionSummary,
+    previous: previousContributionSummary
+  },
   externalContributions: externalContributions.slice(0, 10).map(item => ({
     repository: item.nameWithOwner,
     commits: item.commits,
