@@ -103,7 +103,9 @@ Public source repository.
 <!-- releases_section starts -->
 ## Recent releases
 
-_Updating from published GitHub releases…_
+- **[Charterion · Charterion v0.5.0](https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0)**<br><sub>2026-08-31</sub>
+- **[Charterion · Charterion v0.4.1](https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1)**<br><sub>2026-08-31</sub>
+- **[math_modeling-agent · 论文库 v1.0 — 按模型类型六分类](https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0)**<br><sub>2026-05-11</sub>
 <!-- releases_section ends -->
 
 <details>
