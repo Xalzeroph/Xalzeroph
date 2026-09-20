@@ -24,19 +24,6 @@ const fetchJson = async (url, init = {}) => {
   return response.json();
 };
 
-const graphql = async (query, variables = {}) => {
-  if (!token) throw new Error('GITHUB_TOKEN is required for pinned-repository data.');
-  const payload = await fetchJson('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, variables })
-  });
-  if (payload.errors?.length) {
-    throw new Error(`GitHub GraphQL failed: ${JSON.stringify(payload.errors)}`);
-  }
-  return payload.data;
-};
-
 const titleCaseTopic = (slug) => String(slug || '')
   .split(/[-_]+/)
   .filter(Boolean)
@@ -69,67 +56,33 @@ const sourceRepos = (await Promise.all(
   .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name))
   .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
 
-const pinnedData = await graphql(`
-  query ProfilePinned($login: String!) {
-    user(login: $login) {
-      pinnedItems(first: 6, types: REPOSITORY) {
-        nodes {
-          ... on Repository {
-            name
-            url
-            description
-            isFork
-            isArchived
-            stargazerCount
-            forkCount
-            pushedAt
-            primaryLanguage { name }
-            owner { login }
-            repositoryTopics(first: 20) {
-              nodes { topic { name } }
-            }
-          }
-        }
-      }
-    }
-  }
-`, { login: username });
-
-const pinned = (pinnedData.user?.pinnedItems?.nodes || [])
-  .filter(repo =>
-    repo &&
-    repo.owner?.login === username &&
-    !repo.isFork &&
-    !repo.isArchived &&
-    !exclude.has(repo.name)
-  )
-  .map(repo => ({
-    name: repo.name,
-    html_url: repo.url,
-    description: repo.description,
-    language: repo.primaryLanguage?.name || '',
-    stargazers_count: repo.stargazerCount || 0,
-    forks_count: repo.forkCount || 0,
-    pushed_at: repo.pushedAt,
-    topics: repo.repositoryTopics?.nodes?.map(node => node.topic?.name).filter(Boolean) || []
-  }));
-
-const sourceByName = new Map(sourceRepos.map(repo => [repo.name, repo]));
-const pinnedNames = new Set(pinned.map(repo => repo.name));
-const fallbackSelected = sourceRepos
-  .filter(repo => !pinnedNames.has(repo.name))
-  .sort((a, b) =>
-    Number(b.stargazers_count || 0) - Number(a.stargazers_count || 0) ||
-    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
+const repoSelectionScore = (repo) => {
+  const stars = Number(repo.stargazers_count || 0);
+  const forks = Number(repo.forks_count || 0);
+  const topics = Array.isArray(repo.topics) ? repo.topics.length : 0;
+  const ageDays = Math.max(
+    0,
+    (Date.now() - (Date.parse(repo.pushed_at || '') || 0)) / (24 * 60 * 60 * 1000)
   );
+  const recency = Math.exp(-ageDays / 180);
 
-const selectedRepos = [...pinned, ...fallbackSelected]
-  .slice(0, 6)
-  .map(repo => ({
-    ...sourceByName.get(repo.name),
-    ...repo,
-    topics: repo.topics?.length ? repo.topics : (sourceByName.get(repo.name)?.topics || [])
-  }));
+  return (
+    Math.log2(stars + 1) * 4 +
+    Math.log2(forks + 1) * 2 +
+    recency * 5 +
+    Math.min(topics, 8) * 0.45 +
+    (repo.description ? 1 : 0) +
+    (repo.language ? 0.5 : 0)
+  );
+};
+
+const selectedRepos = [...sourceRepos]
+  .sort((a, b) =>
+    repoSelectionScore(b) - repoSelectionScore(a) ||
+    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
+    a.name.localeCompare(b.name)
+  )
+  .slice(0, 6);
 
 const recent = sourceRepos.slice(0, 6);
 const recentLines = recent.length
@@ -414,7 +367,6 @@ await fs.writeFile(README, readme);
 
 console.log(JSON.stringify({
   sourceRepos: totals.repos,
-  pinnedRepos: pinned.length,
   selectedRepos: selectedRepos.map(repo => repo.name),
   stars: totals.stars,
   forks: totals.forks,
