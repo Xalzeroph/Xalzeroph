@@ -1485,6 +1485,39 @@ const activityStreamMarkdown = (locale = 'en') => {
     '</tr></table>';
 };
 
+
+const githubHeadingAnchor = (heading) => String(heading || '')
+  .trim()
+  .toLowerCase()
+  .replace(/<[^>]*>/g, '')
+  .replace(/[^\p{L}\p{N}\s-]/gu, '')
+  .replace(/\s+/g, '-')
+  .replace(/-+/g, '-')
+  .replace(/^-|-$/g, '');
+
+const profileIndexMarkdown = (source, locale = 'en') => {
+  const headings = [...String(source || '').matchAll(/^##\s+(.+?)\s*$/gm)]
+    .map(match => match[1].trim())
+    .filter(Boolean);
+
+  if (!headings.length) return '';
+
+  const links = headings.map(heading =>
+    '<a href="#' + xml(githubHeadingAnchor(heading)) + '">' + xml(heading) + '</a>'
+  );
+
+  const rows = [];
+  for (let i = 0; i < links.length; i += 4) {
+    rows.push(links.slice(i, i + 4).join(' &nbsp;·&nbsp; '));
+  }
+
+  return '<p align="center"><sub>' +
+    (locale === 'zh' ? '档案索引' : 'PROFILE INDEX') +
+    '</sub><br>' +
+    rows.join('<br>') +
+    '</p>';
+};
+
 const replaceMarker = (source, name, content) => {
   const start = '<!-- ' + name + ' starts -->';
   const end = '<!-- ' + name + ' ends -->';
@@ -1537,12 +1570,14 @@ let readme = await fs.readFile(README, 'utf8');
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
+readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
 
 let readmeZh = await fs.readFile(README_ZH, 'utf8');
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
 
 await fs.writeFile(
