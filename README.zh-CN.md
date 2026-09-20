@@ -1,22 +1,14 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-zh-light.svg">
-  <img alt="Xalzeroph — Zihan Xu" src="./assets/profile-header-zh-light.svg" width="100%">
+  <img alt="实时 GitHub 资料页头。" src="./assets/profile-header-zh-light.svg" width="100%">
 </picture>
 
 <p align="right"><a href="./README.md">English</a> &nbsp;·&nbsp; <b>中文</b></p>
 
-<p align="center">
-  <a href="https://xalzeroph.github.io/?lang=zh">网站</a>
-  &nbsp;·&nbsp;
-  <a href="https://xalzeroph.github.io/archive.html?lang=zh">档案</a>
-  &nbsp;·&nbsp;
-  <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a>
-</p>
-
-<p align="center">
-  <em>开源系统研究 · 数学建模 · 可靠工程</em>
-</p>
+<!-- profile_identity starts -->
+<p align="center"><sub>由公开 GitHub 资料自动生成。</sub></p>
+<!-- profile_identity ends -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-ticker-zh-dark.svg">
@@ -41,6 +33,9 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-zh-light.svg">
   <img alt="根据公开 GitHub 元数据自动生成的实时仓库 × 研究信号矩阵。" src="./assets/profile-research-zh-light.svg" width="100%">
 </picture>
+
+<!-- publication_stream starts -->
+<!-- publication_stream ends -->
 
 ## 精选系统
 
