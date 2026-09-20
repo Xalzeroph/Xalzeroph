@@ -14,8 +14,18 @@ const readmes = [
 ];
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
+if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
+const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
-const markerNames = ['current_signal', 'profile_index', 'selected_systems', 'collaboration_stream', 'activity_stream'];
+const markerNames = [
+  'profile_identity',
+  'publication_stream',
+  'current_signal',
+  'profile_index',
+  'selected_systems',
+  'collaboration_stream',
+  'activity_stream'
+];
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
     const start = '<!-- ' + name + ' starts -->';
@@ -172,13 +182,14 @@ for (const theme of ['light', 'dark']) {
 }
 
 for (const theme of ['light', 'dark']) {
+  const header = read('assets/profile-header-' + theme + '.svg');
   const headerZh = read('assets/profile-header-zh-' + theme + '.svg');
-  if (!headerZh.includes('问题成为模型。模型成为代码。现实检验二者。')) {
-    fail('Chinese profile header signature missing in ' + theme + ' asset');
-  }
-  if (!headerZh.includes('lang="zh-CN"')) {
-    fail('Chinese profile header language metadata missing in ' + theme + ' asset');
-  }
+  const login = String(data.identity?.login || '');
+  const name = String(data.identity?.name || '');
+  if (login && !header.includes(login)) fail('live profile login missing from ' + theme + ' header');
+  if (name && !header.includes(name.toUpperCase())) fail('live profile name missing from ' + theme + ' header');
+  if (login && !headerZh.includes(login)) fail('live profile login missing from Chinese ' + theme + ' header');
+  if (!headerZh.includes('lang="zh-CN"')) fail('Chinese profile header language metadata missing in ' + theme + ' asset');
 
   const research = read('assets/profile-research-' + theme + '.svg');
   if (!research.includes('Repository × research signal matrix')) {
@@ -347,8 +358,23 @@ for (const [locale, source] of readmes) {
 
 if (!readme.includes('README.zh-CN.md')) fail('English README language switch missing');
 if (!readmeZh.includes('./README.md')) fail('Chinese README language switch missing');
-if (!readme.includes('?lang=en')) fail('English website locale handoff missing');
-if (!readmeZh.includes('?lang=zh')) fail('Chinese website locale handoff missing');
+for (const [locale, source] of readmes) {
+  const identityMatch = source.match(/<!-- profile_identity starts -->([\s\S]*?)<!-- profile_identity ends -->/);
+  const identity = identityMatch ? identityMatch[1] : '';
+  const blog = String(data.identity?.blog || '');
+  const profileUrl = String(data.identity?.profileUrl || '');
+  const orcidUrl = String(data.identity?.orcid?.url || '');
+  if (blog && !identity.includes(blog)) fail(locale + ' generated identity block missing live website');
+  if (profileUrl && !identity.includes(profileUrl)) fail(locale + ' generated identity block missing GitHub profile');
+  if (orcidUrl && !identity.includes(orcidUrl)) fail(locale + ' generated identity block missing ORCID');
+
+  const publicationMatch = source.match(/<!-- publication_stream starts -->([\s\S]*?)<!-- publication_stream ends -->/);
+  const publicationBody = publicationMatch ? publicationMatch[1] : '';
+  const publicationCount = Array.isArray(data.publications) ? data.publications.length : 0;
+  if (publicationCount === 0 && /^##\s+/m.test(publicationBody)) fail(locale + ' publication section must stay hidden when ORCID works are empty');
+  if (publicationCount > 0 && !/^##\s+/m.test(publicationBody)) fail(locale + ' publication section missing despite ORCID works');
+}
+
 if (!readme.includes('profile-footprint-light.svg')) fail('English README open-source footprint missing');
 if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README open-source footprint missing');
 if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
@@ -400,9 +426,22 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
   fail('external webhook/Vercel artifacts must remain removed');
 }
 
+if (data.schemaVersion !== 1) fail('profile-data.json schemaVersion must be 1');
+if (!/^[a-f0-9]{64}$/.test(String(data.snapshotHash || ''))) fail('profile-data.json snapshotHash must be SHA-256');
+if (!data.identity?.login) fail('profile-data.json identity.login is missing');
+if (!Array.isArray(data.repositories?.source)) fail('profile-data.json repositories.source must be an array');
+if (!Array.isArray(data.languages)) fail('profile-data.json languages must be an array');
+if (!Array.isArray(data.researchSignals)) fail('profile-data.json researchSignals must be an array');
+if (!Array.isArray(data.publications)) fail('profile-data.json publications must be an array');
+if (!data.contributions?.current?.summary) fail('profile-data.json current contribution summary missing');
+if (!data.contributions?.previous?.summary) fail('profile-data.json previous contribution summary missing');
+if (!Array.isArray(data.stars?.history)) fail('profile-data.json stars.history must be an array');
+
+if (!workflow.includes('PROFILE_USERNAME: ${{ github.repository_owner }}')) fail('workflow must derive PROFILE_USERNAME from github.repository_owner');
+if (workflow.includes('PROFILE_USERNAME: Xalzeroph')) fail('workflow contains a hard-coded profile username');
+if (!workflow.includes('profile-data.json')) fail('workflow does not include canonical profile-data.json in generated-file handling');
+
 for (const [locale, source] of readmes) {
-  if (!source.includes('xalzeroph.github.io')) fail(locale + ' Website link missing');
-  if (!source.includes('0009-0000-1782-2981')) fail(locale + ' ORCID link missing');
   if (!source.includes('X / ZERO / ALEPH')) fail(locale + ' identity story missing');
 }
 
