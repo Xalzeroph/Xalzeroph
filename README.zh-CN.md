@@ -7,7 +7,11 @@
 <p align="right"><a href="./README.md">English</a> &nbsp;·&nbsp; <b>中文</b></p>
 
 <!-- profile_identity starts -->
-<p align="center"><sub>由公开 GitHub 资料自动生成。</sub></p>
+<p align="center"><a href="https://xalzeroph.github.io/">网站</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Generic</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+
+<p align="center"><em>Finding structure. Building systems.</em></p>
+
+<p align="center"><sub>Chengdu Sichuan · 可合作</sub></p>
 <!-- profile_identity ends -->
 
 <picture>
@@ -50,6 +54,7 @@
 </details>
 
 <!-- publication_stream starts -->
+
 <!-- publication_stream ends -->
 
 ## 精选系统
@@ -166,7 +171,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- collaboration_stream starts -->
-• <a href="https://github.com/Xalzeroph?tab=overview&amp;from=2026-08-01&amp;to=2026-08-31"><b>Xalzeroph-Research/agent-research-sem #1</b></a> — ROLE 09: harden SEM method authority and recovery contracts <sub>· 2026-08-29 · 已合并</sub><br>
+• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · 已关闭</sub><br>• <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> — fix(record): persist action returned by robot <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7901"><b>isaac-sim/IsaacLab #7901</b></a> — fix(physx): handle collection deletion events safely <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><b>isaac-sim/IsaacLab #7893</b></a> — Fix DelayBuffer state mutation on invalid lag <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/huggingface/lerobot/pull/4686"><b>huggingface/lerobot #4686</b></a> — fix(dagger): honor episode limit in autonomous recording <sub>· 2026-09-20 · 开放</sub><br>
 <!-- collaboration_stream ends -->
 
 </details>

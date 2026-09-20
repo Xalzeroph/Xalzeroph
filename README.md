@@ -7,7 +7,11 @@
 <p align="right"><b>English</b> &nbsp;·&nbsp; <a href="./README.zh-CN.md">中文</a></p>
 
 <!-- profile_identity starts -->
-<p align="center"><sub>Generated from public GitHub profile metadata.</sub></p>
+<p align="center"><a href="https://xalzeroph.github.io/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Generic</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+
+<p align="center"><em>Finding structure. Building systems.</em></p>
+
+<p align="center"><sub>Chengdu Sichuan · Open to work</sub></p>
 <!-- profile_identity ends -->
 
 <picture>
@@ -50,6 +54,7 @@
 </details>
 
 <!-- publication_stream starts -->
+
 <!-- publication_stream ends -->
 
 ## Selected systems
