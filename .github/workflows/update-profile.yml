@@ -35,6 +35,25 @@ jobs:
           FORCE_PROFILE_REFRESH: ${{ github.event_name != 'schedule' }}
         run: node scripts/update-profile.mjs
 
+      - name: Verify unchanged fast path
+        if: github.event_name != 'schedule'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: Xalzeroph
+          FORCE_PROFILE_REFRESH: "false"
+        run: |
+          before="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg | sha256sum)"
+          output="$(node scripts/update-profile.mjs)"
+          echo "$output"
+          after="$(sha256sum README.md .profile-state.json assets/profile-research-light.svg assets/profile-research-dark.svg assets/profile-metrics-light.svg assets/profile-metrics-dark.svg | sha256sum)"
+
+          if [ "$before" != "$after" ]; then
+            echo "Fast path mutated generated files despite unchanged repository snapshot."
+            exit 1
+          fi
+
+          echo "$output" | grep '"changed": false'
+
       - name: Commit generated profile
         run: |
           if [ -z "$(git status --porcelain -- README.md assets/ .profile-state.json)" ]; then
