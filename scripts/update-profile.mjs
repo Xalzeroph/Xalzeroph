@@ -1255,7 +1255,7 @@ const starMomentumSvg = (themeName) => {
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">STAR MOMENTUM / 06</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Aggregate public-source star history</text>' +
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">' +
-      events.length + ' tracked star snapshot' + (events.length===1?'':'s') + ' · ' + (events.at(-1)?.cumulative ?? totals.stars) + ' current stars</text>' +
+      'TRACKED SNAPSHOTS: ' + events.length + ' · CURRENT STARS: ' + (events.at(-1)?.cumulative ?? totals.stars) + '</text>' +
     '<line x1="64" y1="116" x2="1136" y2="116" stroke="' + t.line + '"/>' +
     '<path d="' + path + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
       '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
@@ -1610,6 +1610,8 @@ const zhSvgReplacements = [
   ['CURRENT · ', '当前 · '],
   ['PREVIOUS · ', '前一周期 · '],
   ['STAR MOMENTUM', 'STAR 趋势'],
+  ['TRACKED SNAPSHOTS', '跟踪快照'],
+  ['CURRENT STARS', '当前 STAR'],
   ['CURRENT', '当前'],
   ['PREVIOUS', '前一周期'],
   ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
