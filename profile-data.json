@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotHash": "0dbbc6301e8d824d1f56d67ca93da884b38efba9b6c52bcad230a307034a5c2a",
+  "snapshotHash": "71c8dcca85741f0075da4841d07da2b3e2aa32f56c2361b6f1e98df365216ea8",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -67,8 +67,8 @@
         "language": "Python",
         "stars": 2,
         "forks": 1,
-        "pushedAt": "2026-09-20T22:15:50Z",
-        "updatedAt": "2026-09-20T22:15:54Z",
+        "pushedAt": "2026-09-20T23:12:21Z",
+        "updatedAt": "2026-09-20T23:12:25Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -3143,7 +3143,7 @@
           "url": "https://github.com/isaac-sim/IsaacLab",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 8176,
+          "stars": 8177,
           "commits": 0,
           "pullRequests": 5,
           "reviews": 0,
@@ -3165,7 +3165,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88645,
+          "stars": 88650,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3195,6 +3195,18 @@
         }
       ],
       "recentPullRequests": [
+        {
+          "occurredAt": "2026-09-20T23:38:48Z",
+          "createdAt": "2026-09-19T10:48:45Z",
+          "url": "https://github.com/huggingface/lerobot/pull/4683",
+          "title": "fix(record): persist action returned by robot",
+          "number": 4683,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "huggingface/lerobot",
+          "repositoryUrl": "https://github.com/huggingface/lerobot",
+          "owner": "huggingface"
+        },
         {
           "occurredAt": "2026-09-20T18:50:33Z",
           "createdAt": "2026-09-19T11:24:24Z",
@@ -3230,18 +3242,6 @@
           "repository": "isaac-sim/IsaacLab",
           "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
           "owner": "isaac-sim"
-        },
-        {
-          "occurredAt": "2026-09-20T14:50:49Z",
-          "createdAt": "2026-09-19T10:48:45Z",
-          "url": "https://github.com/huggingface/lerobot/pull/4683",
-          "title": "fix(record): persist action returned by robot",
-          "number": 4683,
-          "state": "OPEN",
-          "mergedAt": "",
-          "repository": "huggingface/lerobot",
-          "repositoryUrl": "https://github.com/huggingface/lerobot",
-          "owner": "huggingface"
         }
       ]
     }
@@ -3284,7 +3284,7 @@
       "score": 3.75,
       "repositoryCount": 3,
       "stars": 8,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "AnchorBell",
         "Charterion",
@@ -3331,7 +3331,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3352,7 +3352,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3373,7 +3373,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3394,7 +3394,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -3415,7 +3415,7 @@
       "score": 11.25,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -3436,7 +3436,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3457,7 +3457,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789942550000,
+      "latest": 1789945941000,
       "repositories": [
         "Charterion",
         "Noetrium"

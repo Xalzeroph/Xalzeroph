@@ -188,7 +188,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- collaboration_stream starts -->
-• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · CLOSED</sub><br>• <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> — fix(record): persist action returned by robot <sub>· 2026-09-20 · OPEN</sub><br>
+• <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> — fix(record): persist action returned by robot <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · CLOSED</sub><br>
 <!-- collaboration_stream ends -->
 
 </details>
