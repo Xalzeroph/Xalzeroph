@@ -195,19 +195,33 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 ## Live console
 
+<details>
+<summary><b>Animated terminal</b> ? <sub>live GitHub-native status</sub></summary>
+
+<br>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-light.svg">
   <img alt="Animated terminal-style summary generated from live GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
 </picture>
 
+</details>
+
 ## Activity ledger
+
+<details>
+<summary><b>Animated activity</b> ? <sub>work and release streams</sub></summary>
+
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-light.svg">
   <img alt="Animated work and release activity flow generated from live repository data." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
+
+</details>
 
 <details>
 <summary><b>Activity evidence</b> · <sub>recent pushes and releases</sub></summary>

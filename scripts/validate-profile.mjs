@@ -12,6 +12,12 @@ const readmes = [
   ['en', readme],
   ['zh', readmeZh]
 ];
+const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g, '');
+for (const [locale, source] of readmes) {
+  const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
+  if (defaultPictures > 9) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 9');
+}
+
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');

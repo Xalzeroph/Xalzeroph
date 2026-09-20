@@ -195,19 +195,33 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 ## 实时终端
 
+<details>
+<summary><b>????</b> ? <sub>GitHub ??????</sub></summary>
+
+<br>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
   <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
 </picture>
 
+</details>
+
 ## 活动账本
+
+<details>
+<summary><b>????</b> ? <sub>??????</sub></summary>
+
+<br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
   <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
+
+</details>
 
 <details>
 <summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
