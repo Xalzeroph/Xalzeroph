@@ -1221,22 +1221,27 @@ const liveConsoleSvg = (themeName) => {
     ['ROUTE', 'X  →  0  →  ∞']
   ];
 
-  const lineSvg = lines.map(([key, value], i) => {
+  const clips = lines.map((_, i) => {
     const y = 128 + i * 34;
-    const clipId = 'consoleLine' + i;
     const duration = (1.4 + i * .16).toFixed(2);
     const delay = (i * .45).toFixed(2);
-    return '<clipPath id="' + clipId + '"><rect x="84" y="' + (y - 19) + '" width="0" height="28">' +
+    return '<clipPath id="consoleLine' + i + '">' +
+      '<rect x="84" y="' + (y - 19) + '" width="0" height="28">' +
         '<animate attributeName="width" from="0" to="1030" dur="' + duration + 's" begin="' + delay + 's" fill="freeze"/>' +
-      '</rect></clipPath>' +
-      '<g clip-path="url(#' + clipId + ')">' +
-        '<text x="84" y="' + y + '" fill="' + semanticColors.teal + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700">$ ' + key + '</text>' +
-        '<text x="230" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">' + xml(value) + '</text>' +
-      '</g>';
+      '</rect>' +
+    '</clipPath>';
+  }).join('');
+
+  const lineSvg = lines.map(([key, value], i) => {
+    const y = 128 + i * 34;
+    return '<g clip-path="url(#consoleLine' + i + ')">' +
+      '<text x="84" y="' + y + '" fill="' + semanticColors.teal + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700">$ ' + key + '</text>' +
+      '<text x="230" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">' + xml(value) + '</text>' +
+    '</g>';
   }).join('');
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">' +
-    '<defs>' + lineSvg.match(/<clipPath[\s\S]*?<\/clipPath>/g)?.join('')?.replaceAll('</clipPath><clipPath', '</clipPath><clipPath') + '</defs>' +
+    '<defs>' + clips + '</defs>' +
     '<rect width="1200" height="300" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LIVE CONSOLE / 10</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Live profile state from GitHub-native data</text>' +
@@ -1245,7 +1250,7 @@ const liveConsoleSvg = (themeName) => {
     '<circle cx="86" cy="122" r="4" fill="' + semanticColors.gold + '"/>' +
     '<circle cx="102" cy="122" r="4" fill="' + semanticColors.violet + '"/>' +
     '<circle cx="118" cy="122" r="4" fill="' + semanticColors.teal + '"/>' +
-    lineSvg.replace(/<clipPath[\s\S]*?<\/clipPath>/g, '') +
+    lineSvg +
     '<rect x="1104" y="231" width="8" height="16" fill="' + semanticColors.teal + '">' +
       '<animate attributeName="opacity" values="1;0;1" dur=".9s" repeatCount="indefinite"/>' +
     '</rect>' +
