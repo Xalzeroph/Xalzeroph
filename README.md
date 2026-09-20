@@ -23,6 +23,12 @@
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-light.svg">
+  <img alt="Dynamic reading orbit generated from the current README section structure." src="./assets/profile-navigation-light.svg" width="100%">
+</picture>
+
 <p align="center"><sub>PROFILE INDEX</sub><br><a href="#research-map">Research map</a> &nbsp;·&nbsp; <a href="#selected-systems">Selected systems</a> &nbsp;·&nbsp; <a href="#capability-index">Capability index</a> &nbsp;·&nbsp; <a href="#observatory">Observatory</a><br><a href="#open-source-collaboration-footprint">Open-source collaboration footprint</a> &nbsp;·&nbsp; <a href="#live-console">Live console</a> &nbsp;·&nbsp; <a href="#activity-ledger">Activity ledger</a></p>
 <!-- profile_index ends -->
 

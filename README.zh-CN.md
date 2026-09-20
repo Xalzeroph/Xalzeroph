@@ -23,6 +23,12 @@
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">
+  <img alt="由当前 README 章节结构自动生成的动态阅读轨道。" src="./assets/profile-navigation-zh-light.svg" width="100%">
+</picture>
+
 <p align="center"><sub>档案索引</sub><br><a href="#研究图谱">研究图谱</a> &nbsp;·&nbsp; <a href="#精选系统">精选系统</a> &nbsp;·&nbsp; <a href="#能力索引">能力索引</a> &nbsp;·&nbsp; <a href="#档案观测台">档案观测台</a><br><a href="#开源协作足迹">开源协作足迹</a> &nbsp;·&nbsp; <a href="#实时终端">实时终端</a> &nbsp;·&nbsp; <a href="#活动账本">活动账本</a></p>
 <!-- profile_index ends -->
 
