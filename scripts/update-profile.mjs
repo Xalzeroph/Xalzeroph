@@ -1747,6 +1747,10 @@ const profileObservatorySvg = (themeName) => {
     '<path d="' + ridgePath + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
       '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.4s" fill="freeze"/>' +
     '</path>' +
+    '<circle r="4" fill="' + semanticColors.cyan + '">' +
+      '<animateMotion path="' + ridgePath + '" dur="7s" repeatCount="indefinite"/>' +
+      '<animate attributeName="r" values="2.5;5;2.5" dur="1.7s" repeatCount="indefinite"/>' +
+    '</circle>' +
     '<line x1="' + ridgeLeft + '" y1="' + ridgeBottom + '" x2="' + ridgeRight + '" y2="' + ridgeBottom + '" stroke="' + t.line + '"/>' +
 
     '<rect x="780" y="116" width="356" height="214" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
@@ -1765,10 +1769,18 @@ const profileObservatorySvg = (themeName) => {
     '<path d="' + starPath + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
       '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
     '</path>' +
+    '<circle r="4" fill="' + semanticColors.magenta + '">' +
+      '<animateMotion path="' + starPath + '" dur="8.6s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".2;1;.2" dur="1.9s" repeatCount="indefinite"/>' +
+    '</circle>' +
     '<circle cx="' + starPoints.at(-1)[0] + '" cy="' + starPoints.at(-1)[1] + '" r="4" fill="' + semanticColors.gold + '">' +
       '<animate attributeName="r" values="3;7;3" dur="2.4s" repeatCount="indefinite"/>' +
     '</circle>' +
 
+    scanningVeil(t, semanticColors.violet, 66, 118, 688, 210, 11) +
+    scanningVeil(t, semanticColors.blue, 66, 352, 516, 206, 13) +
+    scanningVeil(t, semanticColors.gold, 610, 352, 524, 206, 15) +
+    kineticGlyph(t, 12, 1082, 58, .56) +
     '<text x="64" y="594" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">DETAIL VIEWS REMAIN AVAILABLE BELOW</text>' +
     svgBrandMark(t, 1136, 594) +
   '</svg>';
@@ -2126,7 +2138,11 @@ const footerSvg = (themeName) => {
 
 const zhSvgReplacements = [
   ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
+  ['PROFILE / 00 · LIVE', '档案 / 00 · 实时'],
   ['PROFILE / 00', '档案 / 00'],
+  ['UNKNOWN → MODEL → SYSTEM → EVIDENCE', '未知 → 模型 → 系统 → 证据'],
+  ['LIVE RESEARCH SIGNALS', '实时研究信号'],
+  ['GEOMETRY DERIVED FROM LIVE RESEARCH SIGNALS', '几何体由实时研究信号驱动'],
   ['SYSTEMS', '系统'],
   ['MODELING', '建模'],
   ['INTELLIGENCE', '智能'],
