@@ -947,6 +947,12 @@ const contributionRhythmSvg = (themeName) => {
     ${monthLabels.join('')}
     ${weekdayLabels}
     ${squares}
+    ${scanningVeil(t, semanticColors.green3, startX - 8, startY - 8, 808, 112, 8.5)}
+    <circle r="4" fill="${semanticColors.cyan}" opacity=".9">
+      <animateMotion path="M ${startX} ${startY - 14} L ${startX + 780} ${startY - 14}" dur="6.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".2;1;.2" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    ${kineticGlyph(t, 3, 1080, 55, .5)}
     <line x1="916" y1="98" x2="916" y2="226" stroke="${t.line}"/>
     <g transform="translate(950 110)">
       <text x="0" y="0" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">CONTRIBUTIONS</text>
@@ -1516,6 +1522,8 @@ const activityTrajectorySvg = (themeName) => {
     '<circle cx="468" cy="116" r="4" fill="' + t.line + '"/>' +
     '<text x="480" y="120" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">PREVIOUS · ' + previousRange + '</text>' +
     rows +
+    scanningVeil(t, semanticColors.blue, 66, 126, 1032, 178, 9.5) +
+    kineticGlyph(t, 11, 1080, 58, .5) +
     '<line x1="64" y1="348" x2="1136" y2="348" stroke="' + t.line + '"/>' +
     '<text x="64" y="367" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE</text>' +
     svgBrandMark(t, 1136, 367) +
@@ -1727,6 +1735,13 @@ const milestonesSvg = (themeName) => {
     const circumference = 2 * Math.PI * 30;
     const dash = circumference * item.progress;
     return '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<circle cx="38" cy="38" r="38" fill="none" stroke="' + color + '" stroke-width="1" stroke-dasharray="2 7" opacity=".36">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 38 38" to="360 38 38" dur="' + (8.5 + i * .7).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="76" cy="38" r="3" fill="' + color + '">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 38 38" to="360 38 38" dur="' + (5.5 + i * .45).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="r" values="2;4;2" dur="1.9s" repeatCount="indefinite"/>' +
+      '</circle>' +
       '<circle cx="38" cy="38" r="30" fill="none" stroke="' + t.line + '" stroke-width="7"/>' +
       '<circle cx="38" cy="38" r="30" fill="none" stroke="' + color + '" stroke-width="7" stroke-linecap="round" transform="rotate(-90 38 38)" stroke-dasharray="' + dash.toFixed(1) + ' ' + circumference.toFixed(1) + '">' +
         '<animate attributeName="stroke-dasharray" from="0 ' + circumference.toFixed(1) + '" to="' + dash.toFixed(1) + ' ' + circumference.toFixed(1) + '" dur="1.2s" fill="freeze"/>' +
@@ -1742,7 +1757,9 @@ const milestonesSvg = (themeName) => {
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OBJECTIVE MILESTONES / 07</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Measured progress, not decorative trophies</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
-    cells + svgBrandMark(t, 1136, 366) +
+    cells +
+    kineticGlyph(t, 7, 1082, 58, .52) +
+    svgBrandMark(t, 1136, 366) +
   '</svg>';
 };
 
@@ -1769,8 +1786,13 @@ const researchTopologySvg = (themeName) => {
       const [x1,y1] = repoPos.get(repo.name);
       const [x2,y2] = signalPos.get(signal.slug);
       return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + signalColor(si) + '" stroke-width="1.2" opacity=".22">' +
-        '<animate attributeName="opacity" values=".12;.5;.12" dur="' + (3.2 + ((si+ri)%5)*.31).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '</line>';
+        '<animate attributeName="opacity" values=".10;.52;.10" dur="' + (3.2 + ((si+ri)%5)*.31).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</line>' +
+      '<circle cx="' + x1.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="2.8" fill="' + signalColor(si) + '" opacity=".88">' +
+        '<animate attributeName="cx" values="' + x1.toFixed(1) + ';' + x2.toFixed(1) + ';' + x1.toFixed(1) + '" dur="' + (4.8 + ((si+ri)%4)*.7).toFixed(2) + 's" begin="' + (-((si+ri)%5)*.37).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="cy" values="' + y1.toFixed(1) + ';' + y2.toFixed(1) + ';' + y1.toFixed(1) + '" dur="' + (4.8 + ((si+ri)%4)*.7).toFixed(2) + 's" begin="' + (-((si+ri)%5)*.37).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0;1;0" dur="' + (4.8 + ((si+ri)%4)*.7).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>';
     })
   ).join('');
 
@@ -1804,6 +1826,7 @@ const researchTopologySvg = (themeName) => {
     '<circle cx="' + cx + '" cy="' + cy + '" r="48" fill="none" stroke="' + t.line + '" stroke-dasharray="3 8">' +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="28s" repeatCount="indefinite"/>' +
     '</circle>' +
+    kineticGlyph(t, 8, 1080, 58, .5) +
     '<text x="' + cx + '" y="' + (cy+6) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="24" font-style="italic" text-anchor="middle">X</text>' +
     svgBrandMark(t, 1136, 594) +
   '</svg>';
@@ -1840,7 +1863,9 @@ const openSourceFootprintSvg = (themeName) => {
       '<text x="72" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15">' +
         xml(item.nameWithOwner) +
       '</text>' +
-      '<circle cx="78" cy="' + (y + 17) + '" r="3" fill="' + color + '"/>' +
+      '<circle cx="78" cy="' + (y + 17) + '" r="3" fill="' + color + '">' +
+        '<animate attributeName="r" values="2.2;4.8;2.2" dur="' + (2.3 + i * .21).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
       '<text x="90" y="' + (y + 21) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">' + xml(meta) + '</text>' +
       '<rect x="' + barX + '" y="' + (y - 12) + '" width="' + barWidth + '" height="12" rx="6" fill="' + t.ghost + '"/>' +
       '<rect x="' + barX + '" y="' + (y - 12) + '" width="' + commitWidth.toFixed(1) + '" height="12" rx="6" fill="' + semanticColors.blue + '">' +
@@ -1880,6 +1905,8 @@ const openSourceFootprintSvg = (themeName) => {
       '<rect x="104" y="-8" width="9" height="9" rx="2" fill="' + semanticColors.teal + '"/><text x="119" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">R</text>' +
     '</g>' +
     rows +
+    scanningVeil(t, semanticColors.violet, 420, 160, 620, 240, 8.8) +
+    kineticGlyph(t, 9, 1080, 58, .5) +
     '<line x1="64" y1="420" x2="1136" y2="420" stroke="' + t.line + '"/>' +
     '<text x="64" y="438" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PUBLIC COLLABORATION · COMMITS + PULL REQUESTS + REVIEWS</text>' +
     svgBrandMark(t, 1136, 438) +
@@ -1937,6 +1964,14 @@ const liveConsoleSvg = (themeName) => {
     '<circle cx="102" cy="122" r="4" fill="' + semanticColors.violet + '"/>' +
     '<circle cx="118" cy="122" r="4" fill="' + semanticColors.teal + '"/>' +
     lineSvg +
+    '<rect x="66" y="112" width="1068" height="2" fill="' + semanticColors.teal + '" opacity=".18">' +
+      '<animate attributeName="y" values="112;252;112" dur="4.6s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".04;.28;.04" dur="4.6s" repeatCount="indefinite"/>' +
+    '</rect>' +
+    '<path d="M 1030 140 C 1050 120 1066 160 1084 140 C 1100 122 1114 158 1126 140" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1.3" opacity=".45" pathLength="1" stroke-dasharray=".18 .12">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-.6" dur="2s" repeatCount="indefinite"/>' +
+    '</path>' +
+    kineticGlyph(t, 10, 1084, 58, .46) +
     '<rect x="1104" y="231" width="8" height="16" fill="' + semanticColors.teal + '">' +
       '<animate attributeName="opacity" values="1;0;1" dur=".9s" repeatCount="indefinite"/>' +
     '</rect>' +
