@@ -43,7 +43,7 @@
 <!-- selected_systems starts -->
 <table><tr><td width="33%" valign="top">
 <h3><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></h3>
-<sub>Python · 2 ★ · 1 fork</sub>
+<sub>Python · 2 ★ · 1 分支</sub>
 <br><br>
 Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.
 <br><br>
