@@ -213,6 +213,52 @@ const recentReleases = releaseLists
   .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0))
   .slice(0, 6);
 
+const fetchStargazerHistory = async (repo) => {
+  const events = [];
+  for (let page = 1; ; page += 1) {
+    const batch = await fetchJson(
+      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/stargazers?per_page=100&page=${page}`,
+      {
+        headers: {
+          Accept: 'application/vnd.github.star+json'
+        }
+      }
+    ).catch(() => []);
+
+    events.push(...batch.map(item => ({
+      repo: repo.name,
+      starred_at: item.starred_at || '',
+      user: item.user?.login || ''
+    })));
+
+    if (batch.length < 100) break;
+  }
+  return events;
+};
+
+const starEvents = (await Promise.all(
+  sourceRepos.map(fetchStargazerHistory)
+))
+  .flat()
+  .filter(event => event.starred_at)
+  .sort((a, b) => new Date(a.starred_at) - new Date(b.starred_at));
+
+const aggregateStarTimeline = (() => {
+  const counts = new Map();
+  for (const event of starEvents) {
+    const day = String(event.starred_at).slice(0, 10);
+    counts.set(day, (counts.get(day) || 0) + 1);
+  }
+
+  let cumulative = 0;
+  return [...counts.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([date, count]) => {
+      cumulative += count;
+      return { date, count, cumulative };
+    });
+})();
+
 const repoSelectionScore = (repo) => {
   const stars = Number(repo.stargazers_count || 0);
   const forks = Number(repo.forks_count || 0);
