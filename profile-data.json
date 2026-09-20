@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshotHash": "66c522d115665b9b5c8ed8eccaaa253c23a05878339316c32eabaa8ee29432b3",
+  "snapshotHash": "b7f17d107d0d75c1e2eaace8522f4c5dc64da5256e0d67d2eaccf8f6e5a15074",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -67,8 +67,8 @@
         "language": "Python",
         "stars": 2,
         "forks": 1,
-        "pushedAt": "2026-09-20T19:13:50Z",
-        "updatedAt": "2026-09-20T19:13:54Z",
+        "pushedAt": "2026-09-20T20:13:43Z",
+        "updatedAt": "2026-09-20T20:13:47Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -3165,7 +3165,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88639,
+          "stars": 88641,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3285,33 +3285,33 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 17499607,
-      "percent": 73.752423
+      "bytes": 17512156,
+      "percent": 73.766298
     },
     {
       "name": "Rust",
       "bytes": 1812950,
-      "percent": 7.640712
+      "percent": 7.636673
     },
     {
       "name": "HTML",
       "bytes": 1394987,
-      "percent": 5.879199
+      "percent": 5.876091
     },
     {
       "name": "Java",
       "bytes": 1372616,
-      "percent": 5.784916
+      "percent": 5.781858
     },
     {
       "name": "TypeScript",
       "bytes": 1210396,
-      "percent": 5.101237
+      "percent": 5.09854
     },
     {
       "name": "JavaScript",
       "bytes": 224889,
-      "percent": 0.947799
+      "percent": 0.947298
     }
   ],
   "researchSignals": [
@@ -3320,7 +3320,7 @@
       "score": 3.75,
       "repositoryCount": 3,
       "stars": 8,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "AnchorBell",
         "Charterion",
@@ -3367,7 +3367,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3388,7 +3388,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3409,7 +3409,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3430,7 +3430,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -3451,7 +3451,7 @@
       "score": 11.25,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -3472,7 +3472,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3493,7 +3493,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789931630000,
+      "latest": 1789935223000,
       "repositories": [
         "Charterion",
         "Noetrium"

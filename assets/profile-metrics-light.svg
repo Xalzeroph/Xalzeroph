@@ -31,8 +31,8 @@
       <text x="550" y="214" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">74%</text>
       <text x="64" y="239" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">Rust</text>
       <rect x="186" y="230" width="350" height="7" rx="3.5" fill="#f4f4f4"/>
-      <rect x="186" y="230" width="36.3" height="7" rx="3.5" fill="#DEA584">
-        <animate attributeName="width" from="0" to="36.3" dur="1.1s" fill="freeze"/>
+      <rect x="186" y="230" width="36.2" height="7" rx="3.5" fill="#DEA584">
+        <animate attributeName="width" from="0" to="36.2" dur="1.1s" fill="freeze"/>
       </rect>
       <text x="550" y="239" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">7.6%</text>
       <text x="64" y="264" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">HTML</text>
@@ -43,8 +43,8 @@
       <text x="550" y="264" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">5.9%</text>
       <text x="64" y="289" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">Java</text>
       <rect x="186" y="280" width="350" height="7" rx="3.5" fill="#f4f4f4"/>
-      <rect x="186" y="280" width="27.5" height="7" rx="3.5" fill="#B07219">
-        <animate attributeName="width" from="0" to="27.5" dur="1.1s" fill="freeze"/>
+      <rect x="186" y="280" width="27.4" height="7" rx="3.5" fill="#B07219">
+        <animate attributeName="width" from="0" to="27.4" dur="1.1s" fill="freeze"/>
       </rect>
       <text x="550" y="289" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">5.8%</text>
       <text x="64" y="314" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">TypeScript</text>
@@ -70,6 +70,8 @@
       <text x="1110" y="289" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2026-09-08</text>
       <text x="672" y="314" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="13">C-ACT</text>
       <text x="1110" y="314" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">2026-07-18</text>
+    <g opacity=".55"><defs><linearGradient id="scan-60-184" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f81f7" stop-opacity="0"/><stop offset=".5" stop-color="#2f81f7" stop-opacity=".34"/><stop offset="1" stop-color="#2f81f7" stop-opacity="0"/></linearGradient></defs><rect x="60" y="184" width="194.4" height="142" fill="url(#scan-60-184)" opacity=".28"><animate attributeName="x" values="60;945.6;60" dur="10s" repeatCount="indefinite"/></rect></g>
+    <g transform="translate(1080 54)"><circle cx="0" cy="0" r="21" fill="none" stroke="#d8d8d8" stroke-width="1" stroke-dasharray="2 7" opacity=".7"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="24s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="15" fill="none" stroke="#00a98f" stroke-width="1.3" stroke-dasharray="9 8" opacity=".68"><animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="13.4s" repeatCount="indefinite"/></circle><polygon points="0,-9 8.5,5.0 -8.5,5.0" fill="none" stroke="#d946ef" stroke-width="1.3" opacity=".85"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="9.12s" repeatCount="indefinite"/></polygon><circle cx="15" cy="0" r="1.6" fill="#00a98f"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="7.34s" repeatCount="indefinite"/><animate attributeName="r" values="1.3;2.3;1.3" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="1.5" fill="#0a0a0a" opacity=".9"><animate attributeName="opacity" values=".25;1;.25" dur="3.2s" repeatCount="indefinite"/></circle></g>
     <line x1="620" y1="190" x2="620" y2="326" stroke="#d8d8d8"/>
     
   <text x="1136" y="334" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>
