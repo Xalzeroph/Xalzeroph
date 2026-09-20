@@ -325,15 +325,21 @@ for (const [locale, source] of readmes) {
     /<!-- collaboration_stream starts -->([\s\S]*?)<!-- collaboration_stream ends -->/
   );
   if (collaborationMatch) {
-    const links = [...collaborationMatch[1].matchAll(/<a\b/g)].length;
+    const hrefs = [...collaborationMatch[1].matchAll(/href="([^"]+)"/g)]
+      .map(match => match[1].replaceAll('&amp;', '&'));
+    const links = hrefs.length;
     if (links > 8) {
       fail(locale + ' Collaboration evidence must contain at most 8 pull requests');
     }
-    const hrefs = [...collaborationMatch[1].matchAll(/href="([^"]+)"/g)]
-      .map(match => match[1].replaceAll('&amp;', '&'));
+    if (Number(state.collaborationEvidenceCount || 0) !== links) {
+      fail(locale + ' Collaboration evidence link count must match profile state');
+    }
     for (const href of hrefs) {
       if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+(?:$|[?#])/.test(href)) {
         fail(locale + ' Collaboration evidence must link to a canonical GitHub pull request: ' + href);
+      }
+      if (/^https:\/\/github\.com\/Xalzeroph\//i.test(href)) {
+        fail(locale + ' Collaboration evidence must exclude personally owned repositories: ' + href);
       }
     }
   }
@@ -368,6 +374,16 @@ if (!/^[a-f0-9]{64}$/.test(String(state.snapshotHash || ''))) {
 }
 if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 0) {
   fail('.profile-state.json repositoriesChecked is invalid');
+}
+
+if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
+  fail('.profile-state.json externalPullRequests365 is invalid');
+}
+if (!Number.isInteger(state.collaborationEvidenceCount) || state.collaborationEvidenceCount < 0 || state.collaborationEvidenceCount > 8) {
+  fail('.profile-state.json collaborationEvidenceCount is invalid');
+}
+if (state.externalPullRequests365 > 0 && state.collaborationEvidenceCount < 1) {
+  fail('public collaboration PRs exist but no canonical evidence links were generated');
 }
 
 if (!Array.isArray(state.starHistory) || state.starHistory.length < 1) {
