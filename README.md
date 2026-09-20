@@ -81,6 +81,14 @@ Public source repository.
   <img alt="Live monochrome summary of Xalzeroph public source repositories, stars, forks, recent activity, language mix, and recently pushed projects." src="./assets/profile-metrics-light.svg" width="100%">
 </picture>
 
+## Contribution rhythm
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-light.svg">
+  <img alt="Live monochrome contribution rhythm for the last 365 days." src="./assets/profile-contrib-light.svg" width="100%">
+</picture>
+
 ## Recent work
 
 <!-- recent_work starts -->
@@ -91,6 +99,12 @@ Public source repository.
 - **[C-ACT](https://github.com/Xalzeroph/C-ACT)** — Public repository<br><sub>2026-07-18 · Python</sub>
 - **[math_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent)** — a math_modeling-agent<br><sub>2026-05-23 · Python</sub>
 <!-- recent_work ends -->
+
+<!-- releases_section starts -->
+## Recent releases
+
+_Updating from published GitHub releases…_
+<!-- releases_section ends -->
 
 <details>
 <summary><b>On the name — X / ZERO / ALEPH</b></summary>
