@@ -16,6 +16,12 @@
   <em>Open-source systems research · Mathematical modeling · Reliable engineering</em>
 </p>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-ticker-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-ticker-light.svg">
+  <img alt="Animated Xalzeroph identity and live profile status strip." src="./assets/profile-ticker-light.svg" width="100%">
+</picture>
+
 <!-- current_signal starts -->
 <p align="center"><sub>CURRENT SIGNAL</sub><br><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
 <!-- current_signal ends -->
@@ -61,6 +67,14 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <sub><a href="https://xalzeroph.github.io/archive.html">Explore the growing archive →</a></sub>
 </p>
 
+## Capability index
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-capabilities-light.svg">
+  <img alt="Live capability index derived automatically from repository languages, topics, and metadata." src="./assets/profile-capabilities-light.svg" width="100%">
+</picture>
+
 ## Open-source pulse
 
 <picture>
@@ -75,6 +89,38 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-light.svg">
   <img alt="Live monochrome contribution rhythm for the last 365 days." src="./assets/profile-contrib-light.svg" width="100%">
+</picture>
+
+## Contribution terrain
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-terrain-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-terrain-light.svg">
+  <img alt="Animated monochrome contribution terrain derived from the GitHub contribution calendar." src="./assets/profile-terrain-light.svg" width="100%">
+</picture>
+
+## Star momentum
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-stars-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-stars-light.svg">
+  <img alt="Aggregate star history for public source repositories." src="./assets/profile-stars-light.svg" width="100%">
+</picture>
+
+## Milestones
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-milestones-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-milestones-light.svg">
+  <img alt="Objective GitHub milestones derived from repository and contribution data." src="./assets/profile-milestones-light.svg" width="100%">
+</picture>
+
+## Research topology
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-topology-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-topology-light.svg">
+  <img alt="Animated repository and research-topic topology generated from public GitHub metadata." src="./assets/profile-topology-light.svg" width="100%">
 </picture>
 
 ## Activity
@@ -103,3 +149,9 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 <p align="center">
   <sub>Questions become models. Models become code. Reality tests both.</sub>
 </p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footer-light.svg">
+  <img alt="" src="./assets/profile-footer-light.svg" width="100%">
+</picture>
