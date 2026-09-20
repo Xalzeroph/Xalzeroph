@@ -59,6 +59,12 @@
 
 ## 精选系统
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-systems-zh-light.svg">
+  <img alt="由当前精选仓库自动生成的动态系统星座。" src="./assets/profile-systems-zh-light.svg" width="100%">
+</picture>
+
 <!-- selected_systems starts -->
 <table><tr><td width="33%" valign="top">
 <h3><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></h3>
@@ -185,6 +191,12 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </picture>
 
 ## 活动账本
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
+  <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
+</picture>
 
 <!-- activity_stream starts -->
 <table><tr><td width="50%" valign="top"><b>工作流</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>— 2026-09-20 · Python · 2 ★</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> <sub>— 2026-09-20 · Rust · 3 ★</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a> <sub>— 2026-09-17 · Python · 1 ★</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a> <sub>— 2026-09-08 · TypeScript · 3 ★</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a> <sub>— 2026-07-18 · Python · 1 ★</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a> <sub>— 2026-05-23 · Python · 1 ★</sub><br></td><td width="50%" valign="top"><b>发布流</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · Charterion v0.5.0</b></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><b>Charterion · Charterion v0.4.1</b></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><b>math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</b></a> <sub>— 2026-05-11</sub><br></td></tr></table>
