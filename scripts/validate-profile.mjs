@@ -58,6 +58,8 @@ const generatedStems = [
   'footprint',
   'console',
   'activity',
+  'name',
+  'publications',
   'footer'
 ];
 
@@ -101,6 +103,8 @@ const animationFloors = new Map([
   ['footprint', 8],
   ['console', 7],
   ['activity', 10],
+  ['name', 16],
+  ['publications', 8],
   ['ticker', 3],
   ['footer', 8]
 ]);
@@ -203,7 +207,16 @@ const forbiddenChineseUiFragments = [
   'ACTIVITY FLOW / 14',
   'Work and release streams in motion',
   'WORK STREAM',
-  'RELEASE STREAM'
+  'RELEASE STREAM',
+  'IDENTITY GEOMETRY / 15',
+  'Unknown → zero → aleph → infinity',
+  'ALEPH / ORDERED SUBSEQUENCE',
+  'X · UNKNOWN',
+  '∞ · INFINITY',
+  'PUBLICATION CONSTELLATION / 16',
+  'ORCID works in research orbit',
+  'Nodes, dates, and titles are generated from public ORCID works.',
+  'ORCID constellation dormant · no public works yet'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -286,7 +299,9 @@ for (const theme of ['light', 'dark']) {
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
     ['observatory', 'PROFILE OBSERVATORY / 12', '档案观测台 / 12'],
     ['systems', 'SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
-    ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14']
+    ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
+    ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
+    ['publications', 'PUBLICATION CONSTELLATION / 16', '论文星座 / 16']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
@@ -301,6 +316,8 @@ if (!readme.includes('profile-systems-light.svg')) fail('English README system c
 if (!readmeZh.includes('profile-systems-zh-light.svg')) fail('Chinese README system constellation missing');
 if (!readme.includes('profile-activity-light.svg')) fail('English README activity flow missing');
 if (!readmeZh.includes('profile-activity-zh-light.svg')) fail('Chinese README activity flow missing');
+if (!readme.includes('profile-name-light.svg')) fail('English README identity geometry missing');
+if (!readmeZh.includes('profile-name-zh-light.svg')) fail('Chinese README identity geometry missing');
 if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
 if (!readme.includes('<summary><b>Deep analytics</b>')) fail('English deep analytics disclosure missing');
@@ -439,6 +456,14 @@ for (const [locale, source] of readmes) {
   const publicationCount = Array.isArray(data.publications) ? data.publications.length : 0;
   if (publicationCount === 0 && /^##\s+/m.test(publicationBody)) fail(locale + ' publication section must stay hidden when ORCID works are empty');
   if (publicationCount > 0 && !/^##\s+/m.test(publicationBody)) fail(locale + ' publication section missing despite ORCID works');
+  if (publicationCount > 0) {
+    const expectedVisual = locale === 'zh'
+      ? 'profile-publications-zh-light.svg'
+      : 'profile-publications-light.svg';
+    if (!publicationBody.includes(expectedVisual)) {
+      fail(locale + ' publication constellation missing despite ORCID works');
+    }
+  }
 }
 
 if (!readme.includes('profile-footprint-light.svg')) fail('English README open-source footprint missing');
