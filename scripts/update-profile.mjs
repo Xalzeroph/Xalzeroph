@@ -382,6 +382,54 @@ const themes = {
   }
 };
 
+const semanticColors = {
+  blue: '#2f81f7',
+  cyan: '#00a7c4',
+  teal: '#00a98f',
+  violet: '#8b5cf6',
+  magenta: '#d946ef',
+  orange: '#d97706',
+  gold: '#d4a72c',
+  green1: '#9be9a8',
+  green2: '#40c463',
+  green3: '#30a14e',
+  green4: '#216e39'
+};
+
+const languageColors = {
+  Python: '#3572A5',
+  Rust: '#DEA584',
+  TypeScript: '#3178C6',
+  JavaScript: '#F1E05A',
+  'Jupyter Notebook': '#DA5B0B',
+  Shell: '#89E051',
+  HTML: '#E34C26',
+  CSS: '#563D7C',
+  'C++': '#F34B7D',
+  C: '#555555',
+  Go: '#00ADD8',
+  Java: '#B07219',
+  Kotlin: '#A97BFF',
+  Swift: '#F05138',
+  Ruby: '#701516',
+  PHP: '#4F5D95'
+};
+
+const languageColor = (name, fallback) =>
+  languageColors[name] || fallback;
+
+const signalPalette = [
+  semanticColors.blue,
+  semanticColors.violet,
+  semanticColors.teal,
+  semanticColors.orange,
+  semanticColors.magenta,
+  semanticColors.cyan
+];
+
+const signalColor = (index) =>
+  signalPalette[index % signalPalette.length];
+
 const svgBrandMark = (t, x, y) => `
   <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>`;
 
