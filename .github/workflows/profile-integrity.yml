@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "README.md"
+      - "README.zh-CN.md"
       - "assets/**"
       - "scripts/update-profile.mjs"
       - "scripts/validate-profile.mjs"
@@ -19,13 +20,20 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
+
+      - name: Generate profile artifacts for validation
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_USERNAME: Xalzeroph
+          FORCE_PROFILE_REFRESH: "true"
+        run: node scripts/update-profile.mjs
 
       - name: Validate profile contract
         run: node scripts/validate-profile.mjs
