@@ -27,7 +27,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-light.svg">
-  <img alt="Live research signal map derived automatically from public GitHub repositories, topics, and descriptions." src="./assets/profile-research-light.svg" width="100%">
+  <img alt="Live repository by research-signal matrix derived automatically from public GitHub metadata." src="./assets/profile-research-light.svg" width="100%">
 </picture>
 
 ## Selected systems
