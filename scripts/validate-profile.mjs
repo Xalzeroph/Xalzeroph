@@ -45,6 +45,7 @@ for (const [locale, source] of readmes) {
 const generatedStems = [
   'ticker',
   'research',
+  'systems',
   'capabilities',
   'metrics',
   'contrib',
@@ -56,6 +57,7 @@ const generatedStems = [
   'topology',
   'footprint',
   'console',
+  'activity',
   'footer'
 ];
 
@@ -84,6 +86,25 @@ const compactRailAssets = new Set([
   'assets/profile-footer-zh-dark.svg'
 ]);
 
+const animationFloors = new Map([
+  ['header', 14],
+  ['research', 4],
+  ['systems', 10],
+  ['capabilities', 6],
+  ['contrib', 4],
+  ['terrain', 8],
+  ['trajectory', 5],
+  ['observatory', 10],
+  ['stars', 7],
+  ['milestones', 10],
+  ['topology', 12],
+  ['footprint', 8],
+  ['console', 7],
+  ['activity', 10],
+  ['ticker', 3],
+  ['footer', 8]
+]);
+
 for (const asset of expectedAssets) {
   if (!exists(asset)) {
     fail('missing profile asset: ' + asset);
@@ -110,6 +131,19 @@ for (const asset of expectedAssets) {
     }
   } else if (height < 180 || height > 900) {
     fail('SVG height outside editorial bounds: ' + asset + ' (' + height + ')');
+  }
+
+  const stemMatch = asset.match(/profile-([a-z-]+?)(?:-zh)?-(?:light|dark)\.svg$/);
+  const stem = stemMatch?.[1] || '';
+  const floor = animationFloors.get(stem);
+  if (floor) {
+    const animationCount =
+      [...source.matchAll(/<animate\b/g)].length +
+      [...source.matchAll(/<animateTransform\b/g)].length +
+      [...source.matchAll(/<animateMotion\b/g)].length;
+    if (animationCount < floor) {
+      fail('kinetic motion floor not met for ' + asset + ': ' + animationCount + ' < ' + floor);
+    }
   }
 }
 
@@ -158,7 +192,18 @@ const forbiddenChineseUiFragments = [
   '>PREVIOUS<',
   '>STAR MOMENTUM<',
   'TRACKED SNAPSHOTS',
-  'CURRENT STARS'
+  'CURRENT STARS',
+  'UNKNOWN → MODEL → SYSTEM → EVIDENCE',
+  'LIVE RESEARCH SIGNALS',
+  'GEOMETRY DERIVED FROM LIVE RESEARCH SIGNALS',
+  'PROFILE / 00 · LIVE',
+  'SYSTEM CONSTELLATION / 13',
+  'Selected systems in live orbit',
+  'Node scale and metadata follow the current selected-repository model.',
+  'ACTIVITY FLOW / 14',
+  'Work and release streams in motion',
+  'WORK STREAM',
+  'RELEASE STREAM'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -239,7 +284,9 @@ for (const theme of ['light', 'dark']) {
     ['footprint', 'OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
-    ['observatory', 'PROFILE OBSERVATORY / 12', '档案观测台 / 12']
+    ['observatory', 'PROFILE OBSERVATORY / 12', '档案观测台 / 12'],
+    ['systems', 'SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
+    ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
@@ -250,6 +297,10 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+if (!readme.includes('profile-systems-light.svg')) fail('English README system constellation missing');
+if (!readmeZh.includes('profile-systems-zh-light.svg')) fail('Chinese README system constellation missing');
+if (!readme.includes('profile-activity-light.svg')) fail('English README activity flow missing');
+if (!readmeZh.includes('profile-activity-zh-light.svg')) fail('Chinese README activity flow missing');
 if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
 if (!readme.includes('<summary><b>Deep analytics</b>')) fail('English deep analytics disclosure missing');

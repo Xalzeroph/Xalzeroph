@@ -336,3 +336,59 @@ Updater behavior:
 - transient ORCID failure reuses the previous canonical publication snapshot.
 
 Maintenance target: repositories, topics, descriptions, languages, releases, star totals/history, contribution activity, GitHub Bio, website, location, social links and ORCID works must all update without README edits.
+
+
+## Kinetic visual system
+
+The profile now treats motion as a first-class information layer rather than decoration.
+
+### Motion grammar
+
+Every major visual surface uses a distinct primary motion plus shared secondary motion:
+
+- **Hero / 00** — data-driven wireframe research polyhedron, counter-rotating orbital rings, moving particles, signal labels, scanning divider, and live-signal rail.
+- **Research Relations / 01** — matrix pulse field plus a research-signal scanning veil.
+- **Open-source Pulse / 02** — animated quantitative bars, moving scan field, and compact orbital signature.
+- **Contribution Rhythm / 03** — live calendar breathing cells, horizontal activity beacon, and orbital signature.
+- **Capability Index / 04** — growth bars, research-signal pulses, scanning field, and orbital signature.
+- **Contribution Terrain / 05** — layered ridge drawing, moving ridge tracer, endpoint pulse, and orbital signature.
+- **Star Momentum / 06** — history-path draw, moving star tracer, breathing area, endpoint pulse, and orbital signature.
+- **Objective Milestones / 07** — progress-ring growth, per-metric satellite orbit, ring breathing, and orbital signature.
+- **Research Topology / 08** — pulsating nodes, rotating core, live data packets traveling across repository–signal edges.
+- **Open-source Footprint / 09** — stacked contribution growth, row beacons, contribution sweep, and orbital signature.
+- **Live Console / 10** — sequential line reveal, CRT scan line, waveform flow, blinking cursor, and orbital signature.
+- **Activity Trajectory / 11** — paired bar growth, timeline scanning field, and orbital signature.
+- **Profile Observatory / 12** — contribution tracer, star tracer, multi-panel scanning fields, and command-center orbital signature.
+- **System Constellation / 13** — selected repositories orbit the live system core; node radius and metadata derive from the selected-repository model; packets move between core and systems.
+- **Activity Flow / 14** — work and release lanes become animated timelines with moving tracers and breathing event nodes.
+- **Ticker / Footer** — continuous rail motion provides rhythm between major sections.
+
+### Hero geometry
+
+The top identity surface is intentionally no longer text-dominant.
+
+The right side contains a generated mathematical/research object:
+
+- wireframe vertices and edges use the research-signal palette;
+- outer labels come from the current top research signals;
+- counter-rotating rings evoke orbit, state space, and cardinality;
+- `X / 0 / ℵ₀ / ∞` remains the stable identity kernel;
+- the left half remains readable identity, Bio, and research-route typography;
+- no external image or animation service is required.
+
+### Layout rule
+
+The page uses a repeated editorial rhythm:
+
+1. strong section heading;
+2. one dominant generated visual;
+3. human-readable evidence/details below;
+4. deeper redundant analytics hidden by progressive disclosure.
+
+Selected Systems and Activity Ledger follow this rule now: each gains a visual overview while preserving detailed text/table evidence underneath.
+
+### Automation rule
+
+Motion is generated from the same canonical live model as the numbers it represents. There are no manually maintained project positions, activity events, research labels, or metric values.
+
+CI enforces minimum animation density for major generated SVGs so later refactors cannot silently regress the kinetic design language.
