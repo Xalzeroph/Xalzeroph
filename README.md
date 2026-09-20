@@ -175,7 +175,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- collaboration_stream starts -->
-• <a href="https://github.com/Xalzeroph?tab=overview&amp;from=2026-08-01&amp;to=2026-08-31"><b>Xalzeroph-Research/agent-research-sem #1</b></a> — ROLE 09: harden SEM method authority and recovery contracts <sub>· 2026-08-29 · MERGED</sub><br>
+• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · CLOSED</sub><br>• <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> — fix(record): persist action returned by robot <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7901"><b>isaac-sim/IsaacLab #7901</b></a> — fix(physx): handle collection deletion events safely <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><b>isaac-sim/IsaacLab #7893</b></a> — Fix DelayBuffer state mutation on invalid lag <sub>· 2026-09-20 · OPEN</sub><br>• <a href="https://github.com/huggingface/lerobot/pull/4686"><b>huggingface/lerobot #4686</b></a> — fix(dagger): honor episode limit in autonomous recording <sub>· 2026-09-20 · OPEN</sub><br>
 <!-- collaboration_stream ends -->
 
 </details>

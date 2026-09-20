@@ -1,6 +1,6 @@
 {
-  "version": 7,
-  "snapshotHash": "1a349ddcabb83779dd6977dc750bf668051e28ff220fda7a87e5f260f9d41e0a",
+  "version": 8,
+  "snapshotHash": "25239742c331914679c7e1983837db2306f9e66b4ea6df1ea412e9230c984b8e",
   "repositoriesChecked": 10,
   "starHistory": [
     {
@@ -8,5 +8,7 @@
       "total": 11
     }
   ],
-  "generatedAt": "2026-09-20T19:57:51.618Z"
+  "externalPullRequests365": 13,
+  "collaborationEvidenceCount": 7,
+  "generatedAt": "2026-09-20T20:01:21.239Z"
 }
