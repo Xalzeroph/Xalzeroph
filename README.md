@@ -89,7 +89,20 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Live summary of Xalzeroph public source repositories, stars, forks, recent activity, language mix, and recently pushed projects." src="./assets/profile-metrics-light.svg" width="100%">
 </picture>
 
-## Contribution rhythm
+## Observatory
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-light.svg">
+  <img alt="Composite live observatory for contribution rhythm, longitudinal activity, repository metrics, collaboration, stars, and releases." src="./assets/profile-observatory-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>Deep analytics</b> · <sub>expand the component views</sub></summary>
+
+<br>
+
+### Contribution rhythm
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-dark.svg">
@@ -97,7 +110,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Live contribution rhythm for the last 365 days." src="./assets/profile-contrib-light.svg" width="100%">
 </picture>
 
-## Contribution terrain
+### Contribution terrain
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-terrain-dark.svg">
@@ -105,7 +118,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Animated contribution terrain derived from the GitHub contribution calendar." src="./assets/profile-terrain-light.svg" width="100%">
 </picture>
 
-## Activity trajectory
+### Activity trajectory
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-trajectory-dark.svg">
@@ -113,7 +126,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="./assets/profile-trajectory-light.svg" width="100%">
 </picture>
 
-## Star momentum
+### Star momentum
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-stars-dark.svg">
@@ -121,13 +134,15 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Aggregate star history for public source repositories." src="./assets/profile-stars-light.svg" width="100%">
 </picture>
 
-## Milestones
+### Milestones
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-milestones-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-milestones-light.svg">
   <img alt="Objective GitHub milestones derived from repository and contribution data." src="./assets/profile-milestones-light.svg" width="100%">
 </picture>
+
+</details>
 
 ## Research topology
 
