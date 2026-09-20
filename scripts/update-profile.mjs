@@ -2200,6 +2200,142 @@ const liveConsoleSvg = (themeName) => {
   '</svg>';
 };
 
+const nameGeometrySvg = (themeName) => {
+  const t = themes[themeName];
+  const letters = [...'XALZEROPH'];
+  const startX = 150;
+  const step = 112;
+  const baseline = 188;
+  const zeroIndices = new Set([3,4,5,6]);
+  const alephIndices = new Set([1,2,4,7,8]);
+
+  const letterSvg = letters.map((letter, i) => {
+    const x = startX + i * step;
+    const inZero = zeroIndices.has(i);
+    const inAleph = alephIndices.has(i);
+    const color = i === 4
+      ? semanticColors.gold
+      : inZero && inAleph
+        ? semanticColors.violet
+        : inZero
+          ? semanticColors.blue
+          : inAleph
+            ? semanticColors.teal
+            : t.ink;
+    return '<g>' +
+      '<text x="' + x + '" y="' + baseline + '" fill="' + color + '" font-family="Georgia,Times New Roman,serif" font-size="54" font-style="' + (i === 4 ? 'italic' : 'normal') + '" text-anchor="middle">' + letter + '</text>' +
+      '<circle cx="' + x + '" cy="' + (baseline - 18) + '" r="' + (i === 4 ? 26 : 16) + '" fill="none" stroke="' + color + '" stroke-width="' + (i === 4 ? 1.6 : .9) + '" stroke-dasharray="' + (i === 4 ? '4 6' : '2 8') + '" opacity="' + (i === 4 ? .72 : .34) + '">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + (baseline - 18) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x + ' ' + (baseline - 18) + '" dur="' + (9 + i * .8).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + x + '" cy="' + (baseline - 18) + '" r="3" fill="' + color + '">' +
+        '<animate attributeName="r" values="2;4.5;2" dur="' + (2.2 + i * .17).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+    '</g>';
+  }).join('');
+
+  const zeroStart = startX + 3 * step - 48;
+  const zeroWidth = 3 * step + 96;
+  const alephPath = [
+    [startX + step, 116],
+    [startX + 2 * step, 92],
+    [startX + 4 * step, 112],
+    [startX + 7 * step, 90],
+    [startX + 8 * step, 116]
+  ];
+  const alephD = alephPath.map(([x,y], i) => (i === 0 ? 'M' : 'L') + x + ' ' + y).join(' ');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">' +
+    '<rect width="1200" height="320" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">IDENTITY GEOMETRY / 15</text>' +
+    '<text x="64" y="77" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">Unknown → zero → aleph → infinity</text>' +
+    '<line x1="64" y1="96" x2="1136" y2="96" stroke="' + t.line + '"/>' +
+    '<rect x="' + zeroStart + '" y="132" width="' + zeroWidth + '" height="82" rx="41" fill="none" stroke="' + semanticColors.blue + '" stroke-width="1.3" stroke-dasharray="8 9" opacity=".52">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-34" dur="4.5s" repeatCount="indefinite"/>' +
+    '</rect>' +
+    '<text x="' + (zeroStart + zeroWidth/2) + '" y="239" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="1.8">ZERO</text>' +
+    '<path d="' + alephD + '" fill="none" stroke="' + semanticColors.teal + '" stroke-width="1.4" stroke-dasharray="5 8" opacity=".7">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-39" dur="5.8s" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<circle r="4" fill="' + semanticColors.gold + '">' +
+      '<animateMotion path="' + alephD + '" dur="7s" repeatCount="indefinite"/>' +
+      '<animate attributeName="r" values="2.5;5;2.5" dur="1.5s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<text x="600" y="119" fill="' + semanticColors.teal + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="middle" letter-spacing="1.8">ALEPH / ORDERED SUBSEQUENCE</text>' +
+    letterSvg +
+    '<g transform="translate(600 270)">' +
+      '<text x="-170" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="middle">X · UNKNOWN</text>' +
+      '<text x="0" y="4" fill="' + semanticColors.gold + '" font-family="Georgia,Times New Roman,serif" font-size="24" font-style="italic" text-anchor="middle">ℵ₀</text>' +
+      '<ellipse cx="0" cy="-5" rx="44" ry="14" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1" stroke-dasharray="4 7">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 0 -5" to="360 0 -5" dur="12s" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<text x="170" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="middle">∞ · INFINITY</text>' +
+      '<path d="M 122 -6 C 142 -28 168 -28 188 -6 C 208 16 234 16 254 -6 C 234 -28 208 -28 188 -6 C 168 16 142 16 122 -6" fill="none" stroke="' + semanticColors.magenta + '" stroke-width="1.4" opacity=".62" stroke-dasharray="5 6">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-30" dur="3.8s" repeatCount="indefinite"/>' +
+      '</path>' +
+    '</g>' +
+    scanningVeil(t, semanticColors.violet, 78, 104, 1044, 162, 12) +
+    kineticGlyph(t, 15, 1082, 58, .5) +
+    sectionChrome(t, 15, 320) +
+    svgBrandMark(t, 1136, 302) +
+  '</svg>';
+};
+
+const publicationConstellationSvg = (themeName) => {
+  const t = themes[themeName];
+  const works = orcidWorks.slice(0, 6);
+  const cx = 600;
+  const cy = 230;
+  const rx = 390;
+  const ry = 112;
+
+  const nodes = works.length ? works.map((work, i) => {
+    const angle = (-Math.PI / 2) + i * (2 * Math.PI / works.length);
+    const x = cx + Math.cos(angle) * rx;
+    const y = cy + Math.sin(angle) * ry;
+    const color = signalColor(i);
+    const year = work.year || (work.date ? String(work.date).slice(0,4) : '');
+    const shortTitle = compactText(work.title, 26);
+    return '<g>' +
+      '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + color + '" stroke-width="1" opacity=".22" stroke-dasharray="4 8">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-24" dur="' + (4.4 + i*.45).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</line>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="18" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.8">' +
+        '<animate attributeName="r" values="16;21;16" dur="' + (2.8 + i*.27).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + (x + 27).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3" fill="' + color + '">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="360 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (5.2 + i*.4).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="10" text-anchor="middle">' + xml(year || '—') + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 42).toFixed(1) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="middle">' + xml(shortTitle) + '</text>' +
+    '</g>';
+  }).join('') :
+    '<text x="' + cx + '" y="' + (cy + 6) + '" fill="' + t.muted + '" font-family="Georgia,Times New Roman,serif" font-size="18" text-anchor="middle">ORCID constellation dormant · no public works yet</text>';
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">' +
+    '<rect width="1200" height="420" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PUBLICATION CONSTELLATION / 16</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">ORCID works in research orbit</text>' +
+    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Nodes, dates, and titles are generated from public ORCID works.</text>' +
+    '<line x1="64" y1="118" x2="1136" y2="118" stroke="' + t.line + '"/>' +
+    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="3 9" opacity=".5">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="36s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="48" fill="' + t.ghost + '" stroke="' + t.line + '">' +
+      '<animate attributeName="r" values="44;52;44" dur="5.2s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="31" fill="none" stroke="' + semanticColors.teal + '" stroke-width="1.2" stroke-dasharray="4 7">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="-360 ' + cx + ' ' + cy + '" dur="12s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<text x="' + cx + '" y="' + (cy - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="17" text-anchor="middle">ORCID</text>' +
+    '<text x="' + cx + '" y="' + (cy + 18) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8" text-anchor="middle">' + xml(orcidId) + '</text>' +
+    nodes +
+    scanningVeil(t, semanticColors.teal, 78, 128, 1044, 220, 12.5) +
+    kineticGlyph(t, 16, 1082, 58, .5) +
+    sectionChrome(t, 16, 420) +
+    svgBrandMark(t, 1136, 400) +
+  '</svg>';
+};
+
 const footerSvg = (themeName) => {
   const t = themes[themeName];
   const dots = Array.from({length:18},(_,i) => {
@@ -2312,6 +2448,15 @@ const zhSvgReplacements = [
   ['Work and release streams in motion', '工作流与发布流动态时间线'],
   ['WORK STREAM', '工作流'],
   ['RELEASE STREAM', '发布流'],
+  ['IDENTITY GEOMETRY / 15', '身份几何 / 15'],
+  ['Unknown → zero → aleph → infinity', '未知 → 零 → 阿列夫 → 无限'],
+  ['ALEPH / ORDERED SUBSEQUENCE', 'ALEPH / 有序子序列'],
+  ['X · UNKNOWN', 'X · 未知'],
+  ['∞ · INFINITY', '∞ · 无限'],
+  ['PUBLICATION CONSTELLATION / 16', '论文星座 / 16'],
+  ['ORCID works in research orbit', 'ORCID 研究成果轨道'],
+  ['Nodes, dates, and titles are generated from public ORCID works.', '节点、日期与标题由公开 ORCID works 自动生成。'],
+  ['ORCID constellation dormant · no public works yet', 'ORCID 星座休眠中 · 暂无公开 works'],
   ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 
@@ -2426,7 +2571,11 @@ const publicationsMarkdown = (locale = 'en') => {
     return '• ' + title + (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') + '<br>';
   }).join('');
 
-  return heading + '\n\n' + intro + '\n\n' + rows;
+  const visual = locale === 'zh'
+    ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-zh-light.svg">\n  <img alt="由 ORCID 公开研究成果生成的动态论文星座。" src="./assets/profile-publications-zh-light.svg" width="100%">\n</picture>'
+    : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-light.svg">\n  <img alt="Animated publication constellation generated from public ORCID works." src="./assets/profile-publications-light.svg" width="100%">\n</picture>';
+
+  return heading + '\n\n' + visual + '\n\n' + intro + '\n\n' + rows;
 };
 
 const currentSignalMarkdown = (locale = 'en') => {
@@ -2643,6 +2792,8 @@ const svgRenderers = [
   ['footprint', openSourceFootprintSvg],
   ['console', liveConsoleSvg],
   ['activity', activityFlowSvg],
+  ['name', nameGeometrySvg],
+  ['publications', publicationConstellationSvg],
   ['footer', footerSvg]
 ];
 
