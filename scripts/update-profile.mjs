@@ -1117,6 +1117,142 @@ const researchTopologySvg = (themeName) => {
   '</svg>';
 };
 
+
+const openSourceFootprintSvg = (themeName) => {
+  const t = themes[themeName];
+  const top = externalContributions.slice(0, 5);
+  const totalsExternal = externalContributions.reduce((acc, item) => {
+    acc.commits += item.commits;
+    acc.pullRequests += item.pullRequests;
+    acc.reviews += item.reviews;
+    return acc;
+  }, { commits: 0, pullRequests: 0, reviews: 0 });
+
+  const maxTotal = Math.max(1, ...top.map(item => item.total));
+  const rowStart = 176;
+  const rowGap = 48;
+  const barX = 430;
+  const barWidth = 570;
+
+  const rows = top.length ? top.map((item, i) => {
+    const y = rowStart + i * rowGap;
+    const width = barWidth * item.total / maxTotal;
+    const commitWidth = width * item.commits / Math.max(1, item.total);
+    const prWidth = width * item.pullRequests / Math.max(1, item.total);
+    const reviewWidth = Math.max(0, width - commitWidth - prWidth);
+    const language = item.language || 'Other';
+    const color = languageColor(language, item.languageColor || semanticColors.blue);
+    const meta = [language, item.stars > 0 ? item.stars + ' ★' : ''].filter(Boolean).join(' · ');
+
+    return '<g>' +
+      '<text x="72" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15">' +
+        xml(item.nameWithOwner) +
+      '</text>' +
+      '<circle cx="78" cy="' + (y + 17) + '" r="3" fill="' + color + '"/>' +
+      '<text x="90" y="' + (y + 21) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">' + xml(meta) + '</text>' +
+      '<rect x="' + barX + '" y="' + (y - 12) + '" width="' + barWidth + '" height="12" rx="6" fill="' + t.ghost + '"/>' +
+      '<rect x="' + barX + '" y="' + (y - 12) + '" width="' + commitWidth.toFixed(1) + '" height="12" rx="6" fill="' + semanticColors.blue + '">' +
+        '<animate attributeName="width" from="0" to="' + commitWidth.toFixed(1) + '" dur="1s" fill="freeze"/>' +
+      '</rect>' +
+      '<rect x="' + (barX + commitWidth).toFixed(1) + '" y="' + (y - 12) + '" width="' + prWidth.toFixed(1) + '" height="12" fill="' + semanticColors.violet + '">' +
+        '<animate attributeName="width" from="0" to="' + prWidth.toFixed(1) + '" dur="1.15s" fill="freeze"/>' +
+      '</rect>' +
+      '<rect x="' + (barX + commitWidth + prWidth).toFixed(1) + '" y="' + (y - 12) + '" width="' + reviewWidth.toFixed(1) + '" height="12" rx="6" fill="' + semanticColors.teal + '">' +
+        '<animate attributeName="width" from="0" to="' + reviewWidth.toFixed(1) + '" dur="1.3s" fill="freeze"/>' +
+      '</rect>' +
+      '<text x="1098" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">' +
+        item.commits + 'C · ' + item.pullRequests + 'PR · ' + item.reviews + 'R' +
+      '</text>' +
+    '</g>';
+  }).join('') :
+    '<text x="72" y="205" fill="' + t.muted + '" font-family="Georgia,Times New Roman,serif" font-size="18">No public external contribution history in this window.</text>';
+
+  const metric = (x, label, value, color) =>
+    '<circle cx="' + x + '" cy="128" r="4" fill="' + color + '"/>' +
+    '<text x="' + (x + 14) + '" y="124" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="1.1">' + label + '</text>' +
+    '<text x="' + (x + 14) + '" y="145" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="20">' + value + '</text>';
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">' +
+    '<rect width="1200" height="450" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE FOOTPRINT / 09</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">External repositories contributed to in the last 365 days</text>' +
+    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+    metric(72, 'EXTERNAL REPOS', externalContributions.length, semanticColors.gold) +
+    metric(310, 'COMMITS', totalsExternal.commits, semanticColors.blue) +
+    metric(510, 'PULL REQUESTS', totalsExternal.pullRequests, semanticColors.violet) +
+    metric(760, 'REVIEWS', totalsExternal.reviews, semanticColors.teal) +
+    '<text x="1098" y="129" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="end" letter-spacing="1.1">CONTRIBUTION MIX</text>' +
+    '<g transform="translate(930 143)">' +
+      '<rect x="0" y="-8" width="9" height="9" rx="2" fill="' + semanticColors.blue + '"/><text x="15" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">C</text>' +
+      '<rect x="48" y="-8" width="9" height="9" rx="2" fill="' + semanticColors.violet + '"/><text x="63" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PR</text>' +
+      '<rect x="104" y="-8" width="9" height="9" rx="2" fill="' + semanticColors.teal + '"/><text x="119" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">R</text>' +
+    '</g>' +
+    rows +
+    '<line x1="64" y1="420" x2="1136" y2="420" stroke="' + t.line + '"/>' +
+    '<text x="64" y="438" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PUBLIC CONTRIBUTIONS ONLY · COMMITS + PULL REQUESTS + REVIEWS</text>' +
+    svgBrandMark(t, 1136, 438) +
+  '</svg>';
+};
+
+const liveConsoleSvg = (themeName) => {
+  const t = themes[themeName];
+  const active = sourceRepos
+    .filter(repo => {
+      const pushed = Date.parse(repo.pushed_at || '');
+      return Number.isFinite(pushed) && Date.now() - pushed <= 60 * 24 * 60 * 60 * 1000;
+    })
+    .sort((a, b) => repoSelectionScore(b) - repoSelectionScore(a))
+    .slice(0, 3);
+
+  const signal = (active.length ? active : selectedRepos.slice(0, 3))
+    .map(repo => repo.name)
+    .join(' · ') || 'idle';
+
+  const lines = [
+    ['SOURCE', totals.repos + ' repos · ' + totals.stars + ' stars · ' + totals.active30 + ' active / 30d'],
+    ['SIGNAL', signal],
+    ['RHYTHM', Number(contributionCalendar.totalContributions || 0) + ' contributions · ' + contributionActiveDays + ' active days · ' + contributionLongestStreak + 'd streak'],
+    ['ROUTE', 'X  →  0  →  ∞']
+  ];
+
+  const clips = lines.map((_, i) => {
+    const y = 128 + i * 34;
+    const duration = (1.4 + i * .16).toFixed(2);
+    const delay = (i * .45).toFixed(2);
+    return '<clipPath id="consoleLine' + i + '">' +
+      '<rect x="84" y="' + (y - 19) + '" width="0" height="28">' +
+        '<animate attributeName="width" from="0" to="1030" dur="' + duration + 's" begin="' + delay + 's" fill="freeze"/>' +
+      '</rect>' +
+    '</clipPath>';
+  }).join('');
+
+  const lineSvg = lines.map(([key, value], i) => {
+    const y = 128 + i * 34;
+    return '<g clip-path="url(#consoleLine' + i + ')">' +
+      '<text x="84" y="' + y + '" fill="' + semanticColors.teal + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700">$ ' + key + '</text>' +
+      '<text x="230" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">' + xml(value) + '</text>' +
+    '</g>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">' +
+    '<defs>' + clips + '</defs>' +
+    '<rect width="1200" height="300" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LIVE CONSOLE / 10</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Live profile state from GitHub-native data</text>' +
+    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+    '<rect x="64" y="108" width="1072" height="150" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<circle cx="86" cy="122" r="4" fill="' + semanticColors.gold + '"/>' +
+    '<circle cx="102" cy="122" r="4" fill="' + semanticColors.violet + '"/>' +
+    '<circle cx="118" cy="122" r="4" fill="' + semanticColors.teal + '"/>' +
+    lineSvg +
+    '<rect x="1104" y="231" width="8" height="16" fill="' + semanticColors.teal + '">' +
+      '<animate attributeName="opacity" values="1;0;1" dur=".9s" repeatCount="indefinite"/>' +
+    '</rect>' +
+    '<line x1="64" y1="276" x2="1136" y2="276" stroke="' + t.line + '"/>' +
+    svgBrandMark(t, 1136, 292) +
+  '</svg>';
+};
+
 const footerSvg = (themeName) => {
   const t = themes[themeName];
   const dots = Array.from({length:18},(_,i) => {
@@ -1179,6 +1315,26 @@ const zhSvgReplacements = [
   ['STARS', 'STAR'],
   ['RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
   ['Repositories connected by live research signals', '由实时研究信号连接的仓库'],
+  ['OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
+  ['External repositories contributed to in the last 365 days', '最近 365 天参与贡献的外部仓库'],
+  ['EXTERNAL REPOS', '外部仓库'],
+  ['COMMITS', '提交'],
+  ['PULL REQUESTS', 'PR'],
+  ['REVIEWS', '评审'],
+  ['CONTRIBUTION MIX', '贡献构成'],
+  ['PUBLIC CONTRIBUTIONS ONLY · COMMITS + PULL REQUESTS + REVIEWS', '仅展示公开贡献 · 提交 + PR + 评审'],
+  ['No public external contribution history in this window.', '该时间窗口内暂无公开外部贡献记录。'],
+  ['LIVE CONSOLE / 10', '实时终端 / 10'],
+  ['Live profile state from GitHub-native data', '基于 GitHub 原生数据的实时状态'],
+  ['$ SOURCE', '$ 源码'],
+  ['$ SIGNAL', '$ 信号'],
+  ['$ RHYTHM', '$ 节奏'],
+  ['$ ROUTE', '$ 路径'],
+  [' contributions · ', ' 次贡献 · '],
+  [' active days · ', ' 个活跃日 · '],
+  [' stars · ', ' 个 STAR · '],
+  [' active / 30d', ' 近 30 天活跃'],
+  ['d streak', ' 天连续活跃'],
   ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
 ];
 
@@ -1357,6 +1513,8 @@ const svgRenderers = [
   ['stars', starMomentumSvg],
   ['milestones', milestonesSvg],
   ['topology', researchTopologySvg],
+  ['footprint', openSourceFootprintSvg],
+  ['console', liveConsoleSvg],
   ['footer', footerSvg]
 ];
 
@@ -1392,7 +1550,7 @@ await fs.writeFile(README_ZH, readmeZh);
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 3,
+    version: 4,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     generatedAt: new Date().toISOString()
@@ -1410,6 +1568,12 @@ console.log(JSON.stringify({
   contributions365: Number(contributionCalendar.totalContributions || 0),
   contributionActiveDays,
   contributionLongestStreak,
+  externalContributions: externalContributions.slice(0, 10).map(item => ({
+    repository: item.nameWithOwner,
+    commits: item.commits,
+    pullRequests: item.pullRequests,
+    reviews: item.reviews
+  })),
   releases: recentReleases.map(release => [release.repo, release.tag]),
   languages,
   researchSignals: researchSignals.map(signal => ({
