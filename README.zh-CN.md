@@ -42,6 +42,22 @@
   <img alt="根据公开 GitHub 元数据自动生成的实时仓库 × 研究信号矩阵。" src="./assets/profile-research-zh-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>拓扑视图</b> · <sub>展开动画关系图</sub></summary>
+
+<br>
+
+### 研究拓扑
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-topology-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-topology-zh-light.svg">
+  <img alt="根据公开 GitHub 元数据生成的动态仓库与研究主题拓扑。" src="./assets/profile-topology-zh-light.svg" width="100%">
+</picture>
+
+</details>
+
+
 ## 精选系统
 
 <!-- selected_systems starts -->
@@ -144,14 +160,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </picture>
 
 </details>
-
-## 研究拓扑
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-topology-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-topology-zh-light.svg">
-  <img alt="根据公开 GitHub 元数据生成的动态仓库与研究主题拓扑。" src="./assets/profile-topology-zh-light.svg" width="100%">
-</picture>
 
 ## 开源协作足迹
 
