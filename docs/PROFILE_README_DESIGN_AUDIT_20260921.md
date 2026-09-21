@@ -1049,3 +1049,157 @@ If achievement discovery temporarily yields no entries, the renderer remains str
 ### Motion budget
 
 Cosmic density must not be implemented as one animation per star. Large particle sets remain mostly static while galaxies, nebular fields, paths, and selected highlights carry motion. The validator retains per-surface animation ceilings so a richer visual hierarchy cannot silently become a rendering-performance regression.
+
+
+## Sixth-pass findings — monochrome spatial modernism × abyssal depth
+
+This pass supersedes the colorful “aurora / data-art” direction for all default-visible surfaces.
+
+### The reference is a design discipline, not a subject
+
+The target takes cues from the visual discipline associated with high-end contemporary architecture editorials — proportion, black/white material contrast, thin rules, strong grid systems, negative space, and precise hierarchy.
+
+It is **not** an architecture theme.
+
+The Profile must not depict:
+
+- villas, houses, facades, windows, interiors, furniture, staircases, floor plans, or architectural silhouettes;
+- planets, moons, large celestial spheres, solar-system diagrams, or orbital illustration;
+- colorful cyberpunk / sci-fi objects.
+
+The spatial feeling is abstract: quiet, precise, deep, and effectively unbounded.
+
+### Cosmic depth without celestial objects
+
+The Hero expresses the universe through atmosphere rather than objects:
+
+- near-black field;
+- micro-scale star dust only;
+- low-frequency fog / diffuse matter;
+- vignette depth;
+- broad low-contrast displaced fields;
+- extremely sparse hairline spatial traces;
+- large negative-space regions.
+
+The Hero contract explicitly rejects ellipses, orbital motion primitives, rotating transforms, and circles large enough to read as celestial bodies.
+
+The intended perception is **depth and infinity**, not “space illustration.”
+
+### Monochrome authority
+
+Default-visible surfaces are now governed by a monochrome palette contract.
+
+Primary material:
+
+- near-black / graphite;
+- cold white;
+- silver-gray;
+- neutral mid-gray;
+- off-white for light-mode factual surfaces.
+
+Very low-chroma steel tones may be used to create depth. Saturated blue, violet, cyan, magenta, orange, and green are not part of the default visual language.
+
+CI measures color chroma/saturation across the six default surfaces and fails when a visible surface drifts back toward a saturated technology palette.
+
+One explicit exception remains:
+
+> GitHub Profile Achievement artwork is GitHub-owned visual identity and must remain the original official artwork without redraw, recolor, or filtering.
+
+### Six default surfaces
+
+The default profile remains constrained to exactly six principal visual surfaces:
+
+1. **Hero — monochrome deep field**
+   - identity + live research context;
+   - deep-space atmosphere;
+   - no celestial-body composition.
+
+2. **Research — monochrome signal field**
+   - live research-signal weights;
+   - thin field lines on a disciplined grid;
+   - minimal scan motion.
+
+3. **Systems — monochrome editorial grid**
+   - selected system identity/purpose/source;
+   - strict columns and rules;
+   - no rounded SaaS cards.
+
+4. **Open Source — monochrome thread field**
+   - public commits / PRs / reviews;
+   - event count controls thread weight;
+   - quiet directional drift.
+
+5. **Observatory — monochrome type grid**
+   - repository / star / fork / release facts;
+   - oversized numerals + hairlines;
+   - no KPI-card/dashboard chrome.
+
+6. **Activity — monochrome chronology**
+   - recent pushes and releases;
+   - one continuous factual timeline;
+   - one restrained scan element.
+
+Dense analytics remain behind progressive disclosure.
+
+### Editorial hierarchy around the art
+
+The area immediately below the Hero should not revert to application UI.
+
+The current-state surface is therefore a text-led editorial flow rather than a table/card grid:
+
+- BUILDING;
+- SHIPPING;
+- CONTRIBUTING;
+- PLAY.
+
+Each item remains generated from live data, but the structure is prose/metadata-first.
+
+The five-domain index is also text-first:
+
+`01 / Research Atlas · 02 / Systems · 03 / Open Source · 04 / Observatory · 05 / Activity`
+
+It must not regress into a button wall.
+
+### Links and provider identity
+
+Two link grammars are intentionally distinct:
+
+- **provider identity** uses widely recognized Shields.io `flat-square` badges, but in a shared monochrome palette while retaining provider logos;
+- **repository / release / PR / language / utility links** use local hard-edged editorial labels with a thin border and internal divider.
+
+Rounded capsule geometry is no longer part of the visual system.
+
+GitHub-native workflow status remains native GitHub UI. GitHub Achievement badges remain original GitHub artwork.
+
+### Reference mechanisms absorbed in this pass
+
+The redesign continues to absorb mechanisms rather than copy layouts:
+
+- **jh3y** — one strong identity surface has more memorability than a widget wall;
+- **Simon Willison / tw93 / caneco** — live information can remain dense and useful while being primarily text-led;
+- **orhun** — provider/status affordances can stay recognizable in a restrained grayscale system;
+- **Swiss / International Typographic Style references** — visible grid discipline, typography scale, alignment, hairlines, and asymmetric whitespace;
+- **dark editorial SVG references** — near-black fields, subtle grain, and restrained material depth.
+
+The rejected pattern is equally important: colorful dashboard widgets, circular KPI objects, SaaS cards, decorative orbit systems, and multiple competing animations.
+
+### Motion ceiling
+
+Motion is now treated as a scarce material.
+
+Each default surface receives one primary movement idea:
+
+- Hero: slow field breathing;
+- Research: quiet field drift;
+- Systems: restrained index line;
+- Open Source: thread drift;
+- Observatory: trace draw;
+- Activity: timeline scan.
+
+No default surface should require motion to be understandable. `prefers-reduced-motion` remains mandatory.
+
+### Render-contract rule
+
+A visual-system change increments the profile render-contract state even when GitHub repository data is unchanged. This is required so hash-based fast paths cannot preserve obsolete assets after an art-direction migration.
+
+Current monochrome editorial contract: **v14**.
