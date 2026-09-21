@@ -45,9 +45,27 @@ if (!readmeZh.includes('<sub>社交 &nbsp;·&nbsp;')) fail('Chinese secondary so
 if (!readme.includes('<sub>NOW</sub><br><sub>BUILDING</sub>')) fail('English live NOW signal missing');
 if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
 if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
-if (!readmeZh.includes('<sub>NOW</sub><br><sub>构建</sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<sub>NOW / 当前</sub><br><sub>构建</sub>')) fail('Chinese live NOW signal missing');
 if (!readmeZh.includes('<sub>发布</sub>')) fail('Chinese shipping signal missing');
 if (!readmeZh.includes('<sub>协作</sub>')) fail('Chinese contributing signal missing');
+
+for (const [locale, source] of readmes) {
+  const catalogMatch = source.match(
+    /<!-- repository_catalog starts -->([\s\S]*?)<!-- repository_catalog ends -->/
+  );
+  const links = catalogMatch ? [...catalogMatch[1].matchAll(/<a\s+href=/g)].length : 0;
+  const expected = Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0;
+  if (links !== expected) {
+    fail(locale + ' repository catalog count does not match canonical source repositories');
+  }
+}
+
+if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
+  fail('English automatic repository catalog disclosure missing');
+}
+if (!readmeZh.includes('<summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>')) {
+  fail('Chinese automatic repository catalog disclosure missing');
+}
 
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
@@ -60,6 +78,7 @@ const markerNames = [
   'current_signal',
   'profile_index',
   'selected_systems',
+  'repository_catalog',
   'collaboration_stream',
   'activity_stream'
 ];
@@ -294,7 +313,11 @@ const forbiddenChineseUiFragments = [
   '>aleph<',
   'READING ORBIT / 17',
   'Generated from the current README section structure',
-  'SECTION COUNT'
+  'SECTION COUNT',
+  'BUILDING',
+  'SHIPPING',
+  'CONTRIBUTING',
+  'SOURCE REPOS'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -318,6 +341,15 @@ for (const theme of ['light', 'dark']) {
 }
 
 for (const theme of ['light', 'dark']) {
+  const ticker = read('assets/profile-ticker-' + theme + '.svg');
+  const tickerZh = read('assets/profile-ticker-zh-' + theme + '.svg');
+  for (const token of ['BUILDING', 'SHIPPING', 'CONTRIBUTING']) {
+    if (!ticker.includes(token)) fail('live workbench ticker missing ' + token + ' in ' + theme + ' asset');
+  }
+  for (const token of ['构建', '发布', '协作', '源码仓库']) {
+    if (!tickerZh.includes(token)) fail('Chinese live workbench ticker missing ' + token + ' in ' + theme + ' asset');
+  }
+
   const header = read('assets/profile-header-' + theme + '.svg');
   const headerZh = read('assets/profile-header-zh-' + theme + '.svg');
   const login = String(data.identity?.login || '');
