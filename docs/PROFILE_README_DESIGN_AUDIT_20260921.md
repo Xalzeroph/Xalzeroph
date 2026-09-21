@@ -615,3 +615,34 @@ Link-pill assets also have explicit performance budgets:
 - combined pill payload must stay under 192 KiB.
 
 These budgets protect mobile rendering and prevent progressive UI-link expansion from turning into a heavy badge wall.
+
+
+### GitHub-native surface audit
+
+The Profile should exploit GitHub-native rendering where it improves truth, navigation, accessibility, or operational confidence — not simply because a Markdown feature exists.
+
+Adopted:
+
+- responsive `<picture>` with `prefers-color-scheme` for every major visual surface;
+- repository-relative image/file links for generated local assets;
+- `<details>/<summary>` for progressive disclosure;
+- GitHub-generated heading anchors plus the generated Reading Orbit;
+- GitHub Actions workflow status badges for real pipeline health;
+- GitHub Alert syntax for concise provenance/authority notes;
+- native tables/HTML only where they improve dense evidence layout;
+- repository-local SVG link pills for external/UI links, keeping click targets semantically correct.
+
+Reserved for semantic use only:
+
+- GitHub Labels: use only for actual issue/PR taxonomy. A same-repository label URL can render as a native label, but it must never impersonate Website / ORCID / social links.
+- task lists: useful for actionable issue/PR work, not for a static identity surface;
+- footnotes: only when a real citation/aside needs one;
+- syntax-highlighted code blocks: only for actual code, never as decoration.
+
+Explicitly excluded:
+
+- Mermaid. The visual language is repository-local SVG/DOM; Mermaid is now CI-prohibited in profile Markdown/docs.
+- GeoJSON / TopoJSON / STL unless future profile content has a genuine geographic or 3D semantic requirement.
+- third-party stat cards, visitor counters, typing services, snake services, or decorative badge providers.
+
+Principle: GitHub-native when GitHub owns the underlying state; repository-local SVG when the profile owns the visual language.
