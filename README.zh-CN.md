@@ -167,11 +167,15 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 ### 贡献节奏
 
+<a href="https://xalzeroph.github.io/arcade.html?lang=zh" aria-label="打开互动游乐场中的贡献贪吃蛇">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-zh-light.svg">
   <img alt="最近 365 天的实时贡献节奏。" src="./assets/profile-contrib-zh-light.svg" width="100%">
 </picture>
+</a>
+
+<p align="center"><sub>点击 / 轻触贡献墙进入可玩的贪吃蛇 · 打砖块 · 轨道闪避 · 信号记忆</sub></p>
 
 ### 贡献地形
 
