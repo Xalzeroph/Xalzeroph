@@ -1884,10 +1884,11 @@ for (const theme of ['light','dark']) {
   ]) {
     if (!source.includes('data-visual-grammar="event-horizon-transition"') ||
         !source.includes('data-motion-grammar="contour-morph"') ||
-        !source.includes('data-event-horizon-style="historical-v24-v28"') ||
+        !source.includes('data-event-horizon-style="signal-shaped-v48"') ||
         !source.includes('data-event-horizon-variant="' + variant + '"') ||
-        !source.includes('M0 0H1200V54 C1060 72 940 42 780 62')) {
-      fail(label + ' lost historical v24/v28 geometry in ' + theme);
+        !source.includes('data-composition-dna="live"') ||
+        !source.includes('data-transition-particles="signal-derived"')) {
+      fail(label + ' lost signal-shaped live wave contract in ' + theme);
     }
     if ((source.match(/<animate attributeName="d"/g) || []).length < 3) {
       fail(label + ' lost contour morph layers in ' + theme);
@@ -1896,10 +1897,10 @@ for (const theme of ['light','dark']) {
 }
 
 if (transitionPolicy.standalonePanels !== 'event-horizon-only' ||
-    transitionPolicy.style !== 'event-horizon-contour-morph' ||
+    transitionPolicy.style !== 'event-horizon-signal-contour-morph' ||
     transitionPolicy.heroExit !== 'hero-event-horizon' ||
     transitionPolicy.galaxyExit !== 'galaxy-event-horizon') {
-  fail('profile transition policy drifted from historical Event Horizon authority');
+  fail('profile transition policy drifted from signal-shaped Event Horizon authority');
 }
 
 for (const [locale, source] of readmes) {
