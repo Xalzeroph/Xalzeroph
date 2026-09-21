@@ -6,9 +6,7 @@ export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
 
 export const PROFILE_DESKTOP_SURFACE_STEMS = Object.freeze([
   'header',
-  'horizon',
   'galaxy',
-  'galaxy-horizon',
   'research',
   'research-mosaic',
   'metrics',
@@ -78,10 +76,7 @@ export const PROFILE_EXPECTED_MOBILE_REFS = Object.freeze(
   PROFILE_MOBILE_SURFACE_STEMS.map(stem => 'profile-' + stem + '-mobile')
 );
 
-export const PROFILE_TONAL_SEPARATOR_STEMS = Object.freeze([
-  'horizon',
-  'galaxy-horizon'
-]);
+export const PROFILE_TONAL_SEPARATOR_STEMS = Object.freeze([]);
 
 export const PROFILE_MARKER_ORDER = Object.freeze([
   'profile_identity',

@@ -6,13 +6,6 @@
   <img alt="实时 GitHub 资料页头。" src="./assets/profile-header-zh-light.svg" width="100%">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-horizon-zh-light.svg">
-  <img alt="动态深空事件视界过渡。" src="./assets/profile-horizon-zh-light.svg" width="100%">
-</picture>
-
-
 <p align="right"><a href="./README.md"><img alt="English" src="./assets/links/language-english-df2d7441.svg" height="32"></a> &nbsp;<a href="./README.zh-CN.md"><img alt="中文" src="./assets/links/language-fa8da8e8.svg" height="32"></a></p>
 
 <!-- profile_identity starts -->
@@ -54,12 +47,6 @@
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-zh-light.svg">
   <img alt="把研究信号、系统、代码技术栈与开源影响映射为实时星系作品集。" src="./assets/profile-galaxy-zh-light.svg" width="100%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-horizon-zh-light.svg">
-  <img alt="动态银河到正文事件视界过渡。" src="./assets/profile-galaxy-horizon-zh-light.svg" width="100%">
 </picture>
 
 ## 研究图谱

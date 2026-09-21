@@ -87,8 +87,7 @@ for (const [locale, source] of readmes) {
 }
 for (const [locale, source] of readmes) {
   const defaultPictures = [...source.matchAll(/<picture>/g)].length;
-  const tonalSeparators = [...source.matchAll(/profile-(?:galaxy-)?horizon(?:-zh)?-(?:light|dark)\.svg/g)].length > 0 ? 2 : 0;
-  const contentPictures = defaultPictures - tonalSeparators;
+  const contentPictures = defaultPictures;
   if (contentPictures > contentSurfaceBudget) {
     fail(locale + ' expanded-by-default content surface budget exceeded: ' + contentPictures + ' > ' + contentSurfaceBudget);
   }
@@ -1628,9 +1627,13 @@ for (const theme of ['light','dark']) {
 for (const theme of ['light','dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
   const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
-  if (galaxy.includes('data-wave-transition=') || mobileGalaxy.includes('data-wave-transition=') ||
-      galaxy.includes('data-edge-fade=') || mobileGalaxy.includes('data-edge-fade=')) {
-    fail('Galaxy Portfolio must keep tonal transition outside the data surface in ' + theme);
+  if (!galaxy.includes('data-wave-transition="' + transitionPolicy.galaxyExit + '"') ||
+      !mobileGalaxy.includes('data-wave-transition="' + transitionPolicy.galaxyExit + '"')) {
+    fail('Galaxy Portfolio must use the embedded wave transition in ' + theme);
+  }
+  if (galaxy.includes('data-edge-fade=') || mobileGalaxy.includes('data-edge-fade=') ||
+      galaxy.includes('GalaxyExitFade') || mobileGalaxy.includes('GalaxyExitFade')) {
+    fail('Galaxy Portfolio regressed to gradient fade transition in ' + theme);
   }
 
   const handoffGrammars = new Set();
@@ -1645,6 +1648,9 @@ for (const theme of ['light','dark']) {
         !surface.includes('data-motion-dna-seed=') ||
         !surface.includes('data-motion-energy=')) {
       fail('data-derived motion DNA missing for ' + contract.stem + ' in ' + theme);
+    }
+    if (!surface.includes('data-domain-wave-handoff="' + contract.domain + '"')) {
+      fail(contract.stem + ' desktop lost wave handoff in ' + theme);
     }
     handoffGrammars.add(contract.handoff);
     domainMotionGrammars.add(contract.motion);
@@ -1676,52 +1682,47 @@ for (const theme of ['light','dark']) {
   }
 }
 
-if (transitionPolicy.standalonePanels !== 'event-horizon-only') {
-  fail('profile transition policy must allow only event-horizon tonal separators');
+const obsoleteTransitionAssets = [
+  'assets/profile-horizon-light.svg',
+  'assets/profile-horizon-dark.svg',
+  'assets/profile-horizon-zh-light.svg',
+  'assets/profile-horizon-zh-dark.svg',
+  'assets/profile-galaxy-horizon-light.svg',
+  'assets/profile-galaxy-horizon-dark.svg',
+  'assets/profile-galaxy-horizon-zh-light.svg',
+  'assets/profile-galaxy-horizon-zh-dark.svg'
+];
+if (transitionPolicy.standalonePanels !== false) {
+  fail('profile transition policy must forbid standalone panels');
 }
-if (transitionPolicy.style !== 'event-horizon-contour-morph') {
-  fail('profile transition policy must remain historical event-horizon contour morph');
+if (transitionPolicy.style !== 'embedded-wave') {
+  fail('profile transition policy must remain embedded-wave');
+}
+for (const asset of obsoleteTransitionAssets) {
+  if (exists(asset)) fail('standalone transition asset must stay deleted: ' + asset);
 }
 
 for (const theme of ['light','dark']) {
   const hero = read('assets/profile-header-' + theme + '.svg');
   const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
-  const heroHorizon = read('assets/profile-horizon-' + theme + '.svg');
-  const galaxyHorizon = read('assets/profile-galaxy-horizon-' + theme + '.svg');
-
   for (const [surface, name] of [[hero, 'desktop Hero'], [mobileHero, 'mobile Hero']]) {
-    if (surface.includes('data-wave-transition=') || surface.includes('data-edge-fade=') ||
-        surface.includes('ExitFade')) {
-      fail(name + ' must not embed a synthetic wave/fade inside the Hero in ' + theme);
+    if (!surface.includes('data-tonal-transition="embedded-wave-to-editorial"') ||
+        !surface.includes('data-wave-transition="' + transitionPolicy.heroExit + '"') ||
+        !surface.includes('data-wave-transition-style="embedded-morph"')) {
+      fail(name + ' lost embedded hero wave transition in ' + theme);
     }
-  }
-
-  for (const [surface, name, id] of [
-    [heroHorizon, 'Hero event horizon', transitionPolicy.heroExit],
-    [galaxyHorizon, 'Galaxy event horizon', transitionPolicy.galaxyExit]
-  ]) {
-    if (!surface.includes('data-visual-grammar="event-horizon-transition"') ||
-        !surface.includes('data-motion-grammar="contour-morph"') ||
-        !surface.includes('data-event-horizon-style="historical-v24-v28"') ||
-        !surface.includes('data-tonal-transition="' + id + '"')) {
-      fail(name + ' lost historical v24/v28 contour language in ' + theme);
-    }
-    if ((surface.match(/<animate attributeName="d"/g) || []).length < 3 ||
-        (surface.match(/<path\b/g) || []).length < 3 ||
-        (surface.match(/<circle\b/g) || []).length < 3) {
-      fail(name + ' lost multi-layer contour morph / accent line / floating-star structure in ' + theme);
+    if (surface.includes('data-edge-fade=') || surface.includes('HeroExitFade')) {
+      fail(name + ' regressed to gradient fade transition in ' + theme);
     }
   }
 }
 
 for (const [locale, source] of readmes) {
-  const heroHorizonRef = locale === 'zh' ? 'profile-horizon-zh-' : 'profile-horizon-';
-  const galaxyHorizonRef = locale === 'zh' ? 'profile-galaxy-horizon-zh-' : 'profile-galaxy-horizon-';
-  if (!source.includes(heroHorizonRef) || !source.includes(galaxyHorizonRef)) {
-    fail(locale + ' README must expose both historical event-horizon tonal separators');
+  if (source.includes('profile-horizon-') || source.includes('profile-galaxy-horizon-')) {
+    fail(locale + ' README must not contain standalone horizon transition surfaces');
   }
   if (source.includes('profile-transition-')) {
-    fail(locale + ' README must not contain obsolete generic transition surfaces');
+    fail(locale + ' README must not contain standalone transition surfaces');
   }
   const hardTopLevelBreaks = locale === 'zh'
     ? ['---\n\n## 银河作品集','---\n\n## 研究图谱','---\n\n## 系统','---\n\n## 开源','---\n\n## 观测台','---\n\n## 活动','---\n\n## 长期索引']

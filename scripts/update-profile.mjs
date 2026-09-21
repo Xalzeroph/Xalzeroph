@@ -950,6 +950,65 @@ const handoffSignatureSvg = (t, domainId, x = 950, y = 28) => {
 };
 
 
+const embeddedWaveTransitionSvg = (themeName, width, height, y, signature, index = 0, options = {}) => {
+  const pageT = themes[themeName];
+  const mobile = Boolean(options.mobile);
+  const colorA = signalColor(index);
+  const colorB = signalColor(index + 2);
+  const amp = mobile ? 10 : 14;
+  const span = Math.max(40, height - y);
+  const yA = y;
+  const yB = Math.min(height - 4, y + amp);
+  const yC = Math.min(height - 2, y + amp * .42);
+  const yD = Math.min(height - 2, y + amp * .82);
+  const d0 = 'M0 ' + yA +
+    ' C ' + (width*.15).toFixed(1) + ' ' + (yA+amp*.72).toFixed(1) +
+    ', ' + (width*.29).toFixed(1) + ' ' + (yA-amp*.56).toFixed(1) +
+    ', ' + (width*.43).toFixed(1) + ' ' + yC.toFixed(1) +
+    ' C ' + (width*.58).toFixed(1) + ' ' + (yA+amp*1.10).toFixed(1) +
+    ', ' + (width*.73).toFixed(1) + ' ' + (yA-amp*.38).toFixed(1) +
+    ', ' + (width*.86).toFixed(1) + ' ' + yD.toFixed(1) +
+    ' C ' + (width*.93).toFixed(1) + ' ' + (yA+amp*.44).toFixed(1) +
+    ', ' + (width*.97).toFixed(1) + ' ' + (yA-amp*.18).toFixed(1) +
+    ', ' + width + ' ' + yB.toFixed(1);
+  const d1 = 'M0 ' + (yA+amp*.62).toFixed(1) +
+    ' C ' + (width*.14).toFixed(1) + ' ' + (yA-amp*.46).toFixed(1) +
+    ', ' + (width*.31).toFixed(1) + ' ' + (yA+amp*1.12).toFixed(1) +
+    ', ' + (width*.47).toFixed(1) + ' ' + (yA+amp*.18).toFixed(1) +
+    ' C ' + (width*.61).toFixed(1) + ' ' + (yA-amp*.52).toFixed(1) +
+    ', ' + (width*.76).toFixed(1) + ' ' + (yA+amp*.98).toFixed(1) +
+    ', ' + (width*.89).toFixed(1) + ' ' + (yA+amp*.28).toFixed(1) +
+    ' C ' + (width*.95).toFixed(1) + ' ' + (yA-amp*.12).toFixed(1) +
+    ', ' + (width*.98).toFixed(1) + ' ' + (yA+amp*.72).toFixed(1) +
+    ', ' + width + ' ' + (yA+amp*.50).toFixed(1);
+  const d2 = 'M0 ' + (yA+amp*.18).toFixed(1) +
+    ' C ' + (width*.16).toFixed(1) + ' ' + (yA+amp*1.04).toFixed(1) +
+    ', ' + (width*.28).toFixed(1) + ' ' + (yA-amp*.62).toFixed(1) +
+    ', ' + (width*.44).toFixed(1) + ' ' + (yA+amp*.48).toFixed(1) +
+    ' C ' + (width*.59).toFixed(1) + ' ' + (yA+amp*.92).toFixed(1) +
+    ', ' + (width*.72).toFixed(1) + ' ' + (yA-amp*.56).toFixed(1) +
+    ', ' + (width*.87).toFixed(1) + ' ' + (yA+amp*.62).toFixed(1) +
+    ' C ' + (width*.94).toFixed(1) + ' ' + (yA+amp*.94).toFixed(1) +
+    ', ' + (width*.98).toFixed(1) + ' ' + (yA+amp*.10).toFixed(1) +
+    ', ' + width + ' ' + (yA+amp*.78).toFixed(1);
+
+  const fill0 = d0 + ' L ' + width + ' ' + height + ' L 0 ' + height + ' Z';
+  const fill1 = d1 + ' L ' + width + ' ' + height + ' L 0 ' + height + ' Z';
+  const fill2 = d2 + ' L ' + width + ' ' + height + ' L 0 ' + height + ' Z';
+
+  return '<g data-wave-transition="' + signature + '" data-wave-transition-style="embedded-morph" data-wave-span="' + span + '">' +
+    '<path fill="' + pageT.bg + '" d="' + fill0 + '">' +
+      '<animate attributeName="d" values="' + fill0 + ';' + fill1 + ';' + fill2 + ';' + fill0 + '" dur="' + (mobile ? 24 : 30) + 's" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<path fill="none" stroke="' + colorA + '" stroke-width="' + (mobile ? .52 : .62) + '" opacity=".22" d="' + d0 + '">' +
+      '<animate attributeName="d" values="' + d0 + ';' + d1 + ';' + d2 + ';' + d0 + '" dur="' + (mobile ? 24 : 30) + 's" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<path fill="none" stroke="' + colorB + '" stroke-width="' + (mobile ? .40 : .50) + '" opacity=".12" d="' + d2 + '">' +
+      '<animate attributeName="d" values="' + d2 + ';' + d0 + ';' + d1 + ';' + d2 + '" dur="' + (mobile ? 31 : 37) + 's" repeatCount="indefinite"/>' +
+    '</path>' +
+  '</g>';
+};
+
 const sectionChrome = (t, index, height, domainId = '') => {
   const color = signalColor(index);
   const bottom = height - 22;
@@ -968,10 +1027,14 @@ const sectionChrome = (t, index, height, domainId = '') => {
         '<circle cx="' + starB + '" cy="32" r="1.2" fill="' + color + '" opacity=".28">' +
           '<animate attributeName="cy" values="30;34;30" dur="' + (14.3 + index * .19).toFixed(1) + 's" repeatCount="indefinite"/>' +
         '</circle>') +
-    '<line x1="64" y1="' + bottom + '" x2="212" y2="' + bottom + '" stroke="' + t.line + '" stroke-width=".8"/>' +
-    '<line x1="64" y1="' + bottom + '" x2="112" y2="' + bottom + '" stroke="' + color + '" stroke-width="1.15" opacity=".58">' +
-      '<animate attributeName="x2" values="92;154;92" dur="' + (8.4 + index * .19).toFixed(2) + 's" repeatCount="indefinite"/>' +
-    '</line>' +
+    (domainId
+      ? '<g data-domain-wave-handoff="' + domainId + '" data-domain-wave-style="embedded">' +
+          '<path d="M64 ' + bottom + ' C104 ' + (bottom - 7) + ', 148 ' + (bottom + 7) + ', 194 ' + bottom + ' S 282 ' + (bottom - 5) + ', 336 ' + bottom + '" fill="none" stroke="' + color + '" stroke-width=".75" opacity=".22">' +
+            '<animate attributeName="d" values="M64 ' + bottom + ' C104 ' + (bottom - 7) + ', 148 ' + (bottom + 7) + ', 194 ' + bottom + ' S 282 ' + (bottom - 5) + ', 336 ' + bottom + ';M64 ' + bottom + ' C104 ' + (bottom + 6) + ', 148 ' + (bottom - 6) + ', 194 ' + bottom + ' S 282 ' + (bottom + 5) + ', 336 ' + bottom + ';M64 ' + bottom + ' C104 ' + (bottom - 7) + ', 148 ' + (bottom + 7) + ', 194 ' + bottom + ' S 282 ' + (bottom - 5) + ', 336 ' + bottom + '" dur="' + (24 + index * .31).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '</path>' +
+          '<path d="M64 ' + (bottom + 4) + ' C118 ' + (bottom - 2) + ', 170 ' + (bottom + 8) + ', 228 ' + (bottom + 2) + ' S 314 ' + (bottom - 4) + ', 364 ' + (bottom + 3) + '" fill="none" stroke="' + signalColor(index + 2) + '" stroke-width=".45" opacity=".10"/>' +
+        '</g>'
+      : '<line x1="64" y1="' + bottom + '" x2="212" y2="' + bottom + '" stroke="' + t.line + '" stroke-width=".8"/>') +
     '<text x="1136" y="' + (bottom - 7) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="end" letter-spacing="1.2">FIELD ' + String(index).padStart(2,'0') + '</text>' +
   '</g>';
 };
@@ -2005,6 +2068,7 @@ const profileHeaderSvg = (themeName) => {
     '<text x="1136" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · DEEP FIELD</text>' +
     '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
     signalRail +
+    embeddedWaveTransitionSvg(themeName, 1200, 500, 458, 'hero-wave-to-editorial', 3) +
     '<text x="1136" y="478" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">DEEP UNIVERSE · NEBULAE · METEORS · STELLAR DUST · DEEP FIELD</text>' +
   '</svg>';
 };
@@ -2201,6 +2265,7 @@ const galaxyPortfolioSvg = (themeName) => {
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">GALAXY PORTFOLIO / 00A</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Research, systems, stack, and impact as one living galaxy</text>' +
     '<text x="1136" y="580" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">LIVE DATA → SPIRAL STRUCTURE · NO MANUAL PROJECT MAP</text>' +
+    embeddedWaveTransitionSvg(themeName, 1200, 640, 594, 'galaxy-wave-to-editorial', 1) +
   '</svg>';
 };
 
@@ -2295,6 +2360,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">GALAXY PORTFOLIO</text>' +
     '<text x="34" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="28">One living map of the work</text>' +
     '<text x="34" y="676" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">RESEARCH · SYSTEMS · STACK · IMPACT</text>' +
+    embeddedWaveTransitionSvg(themeName, 720, 730, 690, 'galaxy-wave-to-editorial', 1, { mobile: true }) +
   '</svg>';
 };
 
@@ -3703,49 +3769,6 @@ const longViewSvg = (themeName) => {
 };
 
 
-const eventHorizonSvg = (themeName, variant = 'hero') => {
-  const t = themes[themeName];
-  const accent = variant === 'galaxy' ? semanticColors.violet : semanticColors.blueBright;
-  const floatAccent = variant === 'galaxy' ? semanticColors.blueBright : semanticColors.cyan;
-  const phase = variant === 'galaxy' ? '-17s' : '-13s';
-  const contourPhase = variant === 'galaxy' ? '-9s' : '0s';
-  const transitionId = variant === 'galaxy' ? 'galaxy-event-horizon' : 'hero-event-horizon';
-
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" ' +
-    'data-visual-grammar="event-horizon-transition" data-motion-grammar="contour-morph" ' +
-    'data-tonal-transition="' + transitionId + '" data-event-horizon-style="historical-v24-v28">' +
-    '<rect width="1200" height="118" fill="' + t.bg + '"/>' +
-    '<path fill="' + cosmicTheme.bg + '" d="M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z">' +
-      '<animate attributeName="d" dur="34s" repeatCount="indefinite" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" values="' +
-        'M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z;' +
-        'M0 0H1200V66 C1040 48 926 84 758 58 C580 34 418 76 252 54 C150 42 72 70 0 60 Z;' +
-        'M0 0H1200V48 C1056 86 928 58 770 76 C594 94 426 42 264 72 C152 92 80 54 0 82 Z;' +
-        'M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z"/>' +
-    '</path>' +
-    '<path fill="' + semanticColors.deepBlue + '" opacity=".20" d="M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z">' +
-      '<animate attributeName="d" dur="41s" begin="' + phase + '" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
-        'M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z;' +
-        'M0 0H1200V76 C1048 60 912 94 742 68 C574 48 414 88 246 66 C138 54 68 84 0 72 Z;' +
-        'M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z"/>' +
-    '</path>' +
-    '<line x1="0" y1="72" x2="1200" y2="72" stroke="' + (themeName === 'dark' ? '#f8fafc' : '#050811') + '" stroke-width=".45" opacity=".12"/>' +
-    '<path fill="none" stroke="' + accent + '" stroke-width=".7" opacity=".24" d="M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58">' +
-      '<animate attributeName="d" dur="47s" begin="' + contourPhase + '" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
-        'M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58;' +
-        'M0 66 C152 88 310 52 478 78 C650 100 824 56 988 82 C1078 94 1148 70 1200 76;' +
-        'M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58"/>' +
-    '</path>' +
-    '<g opacity=".38">' +
-      '<circle cx="176" cy="70" r="1.5" fill="' + floatAccent + '"><animate attributeName="cy" values="66;76;66" dur="13s" repeatCount="indefinite"/></circle>' +
-      '<circle cx="638" cy="62" r="1.3" fill="' + semanticColors.starWhite + '"><animate attributeName="opacity" values=".16;.92;.16" dur="9s" repeatCount="indefinite"/></circle>' +
-      '<circle cx="1042" cy="68" r="1.8" fill="' + accent + '"><animate attributeName="cy" values="72;60;72" dur="17s" repeatCount="indefinite"/></circle>' +
-    '</g>' +
-  '</svg>';
-};
-
-const horizonSvg = themeName => eventHorizonSvg(themeName, 'hero');
-const galaxyHorizonSvg = themeName => eventHorizonSvg(themeName, 'galaxy');
-
 const footerSvg = (themeName) => {
   const t = themes[themeName];
   const dots = Array.from({length:18},(_,i) => {
@@ -4775,7 +4798,7 @@ const mobileHeaderSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" ' +
     'data-source-theme="' + themeName + '" data-mobile-surface="hero" data-visual-grammar="cinematic-deep-field-banner" ' +
-    'data-motion-grammar="' + domainVisualManifest.hero.motion + '" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations">' +
+    'data-motion-grammar="' + domainVisualManifest.hero.motion + '" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations" data-tonal-transition="embedded-wave-to-editorial">' +
     '<defs>' +
       '<radialGradient id="mobileNebulaA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".105"/><stop offset=".52" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".052"/><stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="mobileNebulaB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".075"/><stop offset=".58" stop-color="' + semanticColors.cyan + '" stop-opacity=".028"/><stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/></radialGradient>' +
@@ -4815,6 +4838,7 @@ const mobileHeaderSvg = (themeName) => {
     '<text x="42" y="222" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Questions become models.</text>' +
     '<text x="42" y="254" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Models become code.</text>' +
     '<text x="42" y="286" fill="' + semanticColors.blueBright + '" font-family="Georgia,Times New Roman,serif" font-size="23" font-style="italic">Reality tests both.</text>' +
+    embeddedWaveTransitionSvg(themeName, 720, 680, 632, 'hero-wave-to-editorial', 3, { mobile: true }) +
     '<text x="42" y="650" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">UNKNOWN → ZERO → ALEPH → ∞ · DEEP FIELD</text>' +
   '</svg>';
 };
@@ -5180,6 +5204,14 @@ const obsoleteGeneratedAssets = [
   'profile-achievements-dark.svg',
   'profile-achievements-zh-light.svg',
   'profile-achievements-zh-dark.svg',
+  'profile-horizon-light.svg',
+  'profile-horizon-dark.svg',
+  'profile-horizon-zh-light.svg',
+  'profile-horizon-zh-dark.svg',
+  'profile-galaxy-horizon-light.svg',
+  'profile-galaxy-horizon-dark.svg',
+  'profile-galaxy-horizon-zh-light.svg',
+  'profile-galaxy-horizon-zh-dark.svg'
 ];
 for (const name of obsoleteGeneratedAssets) {
   await fs.unlink(new URL(name, ASSETS)).catch(error => {
@@ -5188,9 +5220,7 @@ for (const name of obsoleteGeneratedAssets) {
 }
 const desktopRendererRegistry = Object.freeze({
   header: profileHeaderSvg,
-  horizon: horizonSvg,
   galaxy: galaxyPortfolioSvg,
-  'galaxy-horizon': galaxyHorizonSvg,
   research: researchAtlasSvg,
   'research-mosaic': researchMosaicSvg,
   metrics: metricsSvg,
