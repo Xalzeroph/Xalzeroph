@@ -535,3 +535,20 @@ The Profile README now mirrors the curated/factual separation used on GitHub Pag
 - **All public source repositories** = complete authority-derived evidence catalog.
 
 The catalog is collapsed by default, sorted by latest push, and includes language, stars, forks, and push date. CI requires its link count to exactly match the canonical source-repository count.
+
+
+### Canonical live NOW state
+
+Live status is now part of the canonical profile schema rather than being independently inferred by each renderer.
+
+`profile-data.json` schema v2 exposes:
+
+- `now.building` — latest public source-repository work;
+- `now.shipping` — latest non-draft GitHub Release;
+- `now.contributing` — latest public external pull-request activity.
+
+README Current Signal and the kinetic ticker consume this same object. Downstream surfaces such as GitHub Pages should consume the same canonical semantics rather than re-derive “latest” independently.
+
+Release authority now participates in `snapshotHash`. This closes the previous gap where a release-only change could be invisible to the hourly fast path. GitHub Release API failures are authority failures rather than silently becoming an empty release stream.
+
+Fast-path no-op requires both the pipeline state schema and canonical profile-data schema to match the current versions, so generated surfaces self-heal after schema upgrades even when repository facts are otherwise unchanged.
