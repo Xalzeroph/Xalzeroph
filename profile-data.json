@@ -1,6 +1,6 @@
 {
   "schemaVersion": 4,
-  "snapshotHash": "ffdfdf21e4a5485c8b3d7210c18fab4809bbcb5475917fbc16319239b388ec0f",
+  "snapshotHash": "6a2e29beed5f5c2d49991867aea484d900eb1be7e6b82bf87e826fb89b5dd160",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -221,7 +221,7 @@
       "from": "2025-09-22T00:00:00.000Z",
       "to": "2026-09-21T23:59:59.000Z",
       "summary": {
-        "total": 4775,
+        "total": 4778,
         "activeDays": 48,
         "maxDay": 1225,
         "longestStreak": 16
@@ -1685,7 +1685,7 @@
         ],
         [
           "2026-09-21",
-          622
+          625
         ]
       ]
     },
@@ -3464,7 +3464,32 @@
     }
   ],
   "publications": [],
-  "achievements": [],
+  "achievements": [
+    {
+      "slug": "pull-shark",
+      "name": "Pull Shark",
+      "multiplier": 2,
+      "imageUrl": "https://github.githubassets.com/images/modules/profile/achievements/pull-shark-default.png",
+      "imageAlt": "Achievement: Pull Shark",
+      "url": "https://github.com/Xalzeroph?achievement=pull-shark&tab=achievements"
+    },
+    {
+      "slug": "quickdraw",
+      "name": "Quickdraw",
+      "multiplier": 1,
+      "imageUrl": "https://github.githubassets.com/images/modules/profile/achievements/quickdraw-default.png",
+      "imageAlt": "Achievement: Quickdraw",
+      "url": "https://github.com/Xalzeroph?achievement=quickdraw&tab=achievements"
+    },
+    {
+      "slug": "yolo",
+      "name": "Yolo",
+      "multiplier": 1,
+      "imageUrl": "https://github.githubassets.com/images/modules/profile/achievements/yolo-default.png",
+      "imageAlt": "Achievement: Yolo",
+      "url": "https://github.com/Xalzeroph?achievement=yolo&tab=achievements"
+    }
+  ],
   "releases": [
     {
       "repo": "Charterion",
