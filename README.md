@@ -36,7 +36,7 @@
 
 ---
 
-## Research map
+## Research
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-dark.svg">
@@ -63,7 +63,7 @@
 
 <!-- publication_stream ends -->
 
-## Selected systems
+## Systems
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-dark.svg">
@@ -115,7 +115,27 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 </details>
 
 
-## Capability index
+<details>
+<summary><b>Portfolio pulse</b> · <sub>repository facts and aggregate signals</sub></summary>
+
+<br>
+
+### Portfolio pulse
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-light.svg">
+  <img alt="Detailed repository pulse with source counts, stars, forks, language mix, and recent pushes." src="./assets/profile-metrics-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Capability spectrum</b> · <sub>aggregate language / runtime composition</sub></summary>
+
+<br>
+
+### Capability spectrum
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-dark.svg">
@@ -123,26 +143,20 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="Live capability index derived automatically from repository languages, topics, and metadata." src="./assets/profile-capabilities-light.svg" width="100%">
 </picture>
 
+</details>
+
 ## Observatory
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-light.svg">
-  <img alt="Composite live observatory for contribution rhythm, longitudinal activity, repository metrics, collaboration, stars, and releases." src="./assets/profile-observatory-light.svg" width="100%">
+  <img alt="Longitudinal observatory for contribution rhythm, trajectory, Star momentum, and objective milestones." src="./assets/profile-observatory-light.svg" width="100%">
 </picture>
 
 <details>
 <summary><b>Deep analytics</b> · <sub>expand the component views</sub></summary>
 
 <br>
-
-### Open-source pulse
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-light.svg">
-  <img alt="Detailed repository pulse with source counts, stars, forks, language mix, and recent pushes." src="./assets/profile-metrics-light.svg" width="100%">
-</picture>
 
 
 ### Contribution rhythm
@@ -169,6 +183,32 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="./assets/profile-trajectory-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-light.svg">
+  <img alt="Animated terminal-style summary generated from live GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Profile pipeline</b> · <sub>GitHub-native health & provenance</sub></summary>
+
+<br>
+
+<!-- profile_pipeline starts -->
+
+<!-- profile_pipeline ends -->
+
+</details>
+
+
+
 ### Star momentum
 
 <picture>
@@ -187,7 +227,7 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
-## Open-source collaboration footprint
+## Collaboration
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
@@ -206,27 +246,7 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
-## Live console
-
-<details>
-<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-light.svg">
-  <img alt="Animated terminal-style summary generated from live GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
-</picture>
-
-</details>
-
-## Activity ledger
-
-<details>
-<summary><b>Animated activity</b> · <sub>work and release streams</sub></summary>
-
-<br>
+## Activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-dark.svg">
@@ -234,7 +254,7 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="Animated work and release activity flow generated from live repository data." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
 
-</details>
+
 
 <details>
 <summary><b>Activity evidence</b> · <sub>recent pushes and releases</sub></summary>
