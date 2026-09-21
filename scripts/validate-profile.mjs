@@ -172,11 +172,9 @@ if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social 
 if (!readme.includes('<sub><b>NOW / LIVE WORK POINTERS</b></sub>')) fail('English live NOW signal missing');
 if (!readme.includes('<sub><b>BUILDING</b></sub>')) fail('English building signal missing');
 if (!readme.includes('<sub><b>SHIPPING</b></sub>')) fail('English shipping signal missing');
-if (!readme.includes('<sub><b>CONTRIBUTING</b></sub>')) fail('English contributing signal missing');
 if (!readmeZh.includes('<sub><b>NOW · 当前 / 实时工作指针</b></sub>')) fail('Chinese live NOW signal missing');
 if (!readmeZh.includes('<sub><b>构建中</b></sub>')) fail('Chinese building signal missing');
 if (!readmeZh.includes('<sub><b>已发布</b></sub>')) fail('Chinese shipping signal missing');
-if (!readmeZh.includes('<sub><b>协作中</b></sub>')) fail('Chinese contributing signal missing');
 
 if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
   fail('English automatic repository catalog disclosure missing');
@@ -343,6 +341,19 @@ for (const [locale, source] of readmes) {
 }
 
 const canonicalNow = data.now || {};
+const hasCanonicalContribution = Boolean(
+  canonicalNow.contributing?.repository &&
+  canonicalNow.contributing?.url &&
+  canonicalNow.contributing?.number
+);
+if (hasCanonicalContribution) {
+  if (!readme.includes('<sub><b>CONTRIBUTING</b></sub>')) {
+    fail('English contributing signal missing despite canonical collaboration evidence');
+  }
+  if (!readmeZh.includes('<sub><b>协作中</b></sub>')) {
+    fail('Chinese contributing signal missing despite canonical collaboration evidence');
+  }
+}
 for (const [lane, item] of Object.entries({
   building: canonicalNow.building,
   shipping: canonicalNow.shipping,
@@ -1056,10 +1067,21 @@ for (const theme of ['light', 'dark']) {
       fail('Chinese live workbench ticker missing canonical repository ' + item.repository + ' in ' + theme + ' asset');
     }
   }
-  for (const token of ['BUILDING', 'SHIPPING', 'CONTRIBUTING']) {
+  const expectedEnglishTickerTokens = [
+    canonicalNow.building ? 'BUILDING' : null,
+    canonicalNow.shipping ? 'SHIPPING' : null,
+    canonicalNow.contributing ? 'CONTRIBUTING' : null
+  ].filter(Boolean);
+  const expectedChineseTickerTokens = [
+    '当前',
+    canonicalNow.building ? '构建' : null,
+    canonicalNow.shipping ? '发布' : null,
+    canonicalNow.contributing ? '协作' : null
+  ].filter(Boolean);
+  for (const token of expectedEnglishTickerTokens) {
     if (!ticker.includes(token)) fail('live workbench ticker missing ' + token + ' in ' + theme + ' asset');
   }
-  for (const token of ['当前', '构建', '发布', '协作']) {
+  for (const token of expectedChineseTickerTokens) {
     if (!tickerZh.includes(token)) fail('Chinese live workbench ticker missing ' + token + ' in ' + theme + ' asset');
   }
 
@@ -1226,13 +1248,21 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
-const defaultDomainGrammar = {
-  research: ['research', 'relation-matrix', 'scan-pulse'],
-  systems: ['systems', 'constellation-ledger', 'thread-trace'],
-  openSource: ['footprint', 'alluvial-flow', 'dash-flow'],
-  observatory: ['observatory', 'spectral-type-grid', 'trace-breathe'],
-  activity: ['activity', 'dual-timeline', 'timeline-tracer-halo']
+const defaultDomainVisualGrammar = {
+  research: 'relation-matrix',
+  systems: 'constellation-ledger',
+  open: 'alluvial-flow',
+  observatory: 'spectral-type-grid',
+  activity: 'dual-timeline'
 };
+const defaultDomainGrammar = Object.fromEntries(
+  domainVisualContracts
+    .filter(contract => contract.domain !== 'long')
+    .map(contract => [
+      contract.domain === 'open' ? 'openSource' : contract.domain,
+      [contract.stem, defaultDomainVisualGrammar[contract.domain], contract.motion]
+    ])
+);
 
 for (const theme of ['light', 'dark']) {
   const visualGrammars = new Set();
@@ -1520,8 +1550,9 @@ for (const theme of ['light','dark']) {
       (mobileHeader.match(/data-meteor=/g) || []).length < 3) {
     fail('mobile Hero lost layered cinematic deep-space motion in ' + theme);
   }
+  const longViewContract = domainVisualContracts.find(contract => contract.domain === 'long');
   if (!archive.includes('data-visual-grammar="archive-bridge"') ||
-      !archive.includes('data-motion-grammar="long-view-drift"')) {
+      !archive.includes('data-motion-grammar="' + longViewContract.motion + '"')) {
     fail('Long View archive bridge missing in ' + theme);
   }
 }
@@ -1889,8 +1920,11 @@ if (!Number.isInteger(state.externalPullRequests365) || state.externalPullReques
 if (!Number.isInteger(state.collaborationEvidenceCount) || state.collaborationEvidenceCount < 0 || state.collaborationEvidenceCount > 8) {
   fail('.profile-state.json collaborationEvidenceCount is invalid');
 }
-if (state.externalPullRequests365 > 0 && state.collaborationEvidenceCount < 1) {
-  fail('public collaboration PRs exist but no canonical evidence links were generated');
+if (state.collaborationEvidenceCount > state.externalPullRequests365) {
+  fail('.profile-state.json collaborationEvidenceCount cannot exceed aggregate externalPullRequests365');
+}
+if (hasCanonicalContribution && state.collaborationEvidenceCount < 1) {
+  fail('canonical now.contributing exists without collaboration evidence');
 }
 
 if (!Array.isArray(state.starHistory) || state.starHistory.length < 1) {

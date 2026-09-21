@@ -473,7 +473,7 @@ const collaborationSearchQuery = [
   'created:>=' + contributionFrom.toISOString().slice(0, 10)
 ].join(' ');
 
-const publicPullRequestSearch = await fetchPublicJson(
+const publicPullRequestSearch = await fetchJson(
   'https://api.github.com/search/issues?q=' +
     encodeURIComponent(collaborationSearchQuery) +
     '&sort=updated&order=desc&per_page=100',
