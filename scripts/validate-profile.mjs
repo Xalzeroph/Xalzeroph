@@ -154,8 +154,8 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
   fail('Chinese Activity domain must expose the activity flow by default');
 }
 
-if (!readme.includes('<sub>SOCIAL &nbsp;·&nbsp;')) fail('English secondary social rail missing');
-if (!readmeZh.includes('<sub>社交 &nbsp;·&nbsp;')) fail('Chinese secondary social rail missing');
+if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
+if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
 if (!readme.includes('<sub>NOW</sub> &nbsp;·&nbsp; <sub>BUILDING</sub>')) fail('English live NOW signal missing');
 if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
 if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
@@ -1157,8 +1157,12 @@ const assertGeneratedPillLinks = (source, locale, name) => {
 
   const body = source.slice(a + start.length, b);
   for (const match of body.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
-    if (!match[1].includes('./assets/links/')) {
-      fail(locale + ' generated UI link must use a local SVG pill in marker: ' + name);
+    const localPill = match[1].includes('./assets/links/');
+    const shieldsIdentity =
+      name === 'profile_identity' &&
+      match[1].includes('https://img.shields.io/static/v1?');
+    if (!localPill && !shieldsIdentity) {
+      fail(locale + ' generated UI link must use an approved capsule/badge in marker: ' + name);
       break;
     }
   }
