@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
@@ -478,10 +478,7 @@ const motionGrammarContract = new Map([
   ['galaxy', 'spiral-rotation-and-pulse'],
   ['ticker', 'marquee-lane'],
   ...domainVisualContracts.map(({ stem, motion }) => [stem, motion]),
-  ['research-mosaic', 'tile-reveal'],
-  ['contrib', 'heatmap-pulse'],
-  ['contrib3d', 'isometric-scan'],
-  ['cadence', 'sweep-cursor']
+  ...detailVisualContracts.map(({ stem, motion }) => [stem, motion])
 ]);
 
 for (const theme of ['light', 'dark']) {
@@ -497,6 +494,53 @@ for (const theme of ['light', 'dark']) {
   }
   if (seen.size !== motionGrammarContract.size) {
     fail('motion grammar diversity collapsed in ' + theme + ': ' + seen.size + ' unique grammars for ' + motionGrammarContract.size + ' surfaces');
+  }
+}
+
+
+for (const theme of ['light','dark']) {
+  const signatures = new Set();
+  const motions = new Set();
+  for (const contract of detailVisualContracts) {
+    const path = 'assets/profile-' + contract.stem + '-' + theme + '.svg';
+    const source = read(path);
+    const root = source.match(/^<svg\b[^>]*>/)?.[0] || '';
+    if (!root.includes('data-detail-domain="' + contract.domain + '"') ||
+        !root.includes('data-detail-level="micro"') ||
+        !root.includes('data-detail-signature-contract="' + contract.signature + '"') ||
+        !root.includes('data-visual-grammar="' + contract.visual + '"') ||
+        !root.includes('data-motion-grammar="' + contract.motion + '"')) {
+      fail('detail visual contract drifted for ' + contract.stem + ' in ' + theme);
+    }
+    if (!source.includes('data-detail-signature="' + contract.signature + '"') ||
+        !source.includes('data-detail-signature-level="micro"')) {
+      fail('detail micro-signature missing for ' + contract.stem + ' in ' + theme);
+    }
+    if (source.includes('data-cosmic-atmosphere=') || source.includes('data-animated-starfield=')) {
+      fail('detail surface must not duplicate full cosmic atmosphere: ' + contract.stem + ' in ' + theme);
+    }
+    signatures.add(contract.signature);
+    motions.add(contract.motion);
+
+    const mobilePath = 'assets/profile-' + contract.stem + '-mobile-' + theme + '.svg';
+    if (exists(mobilePath)) {
+      const mobile = read(mobilePath);
+      const mobileRoot = mobile.match(/^<svg\b[^>]*>/)?.[0] || '';
+      if (!mobileRoot.includes('data-detail-domain="' + contract.domain + '"') ||
+          !mobileRoot.includes('data-detail-signature-contract="' + contract.signature + '"') ||
+          !mobile.includes('data-detail-signature="' + contract.signature + '"')) {
+        fail('mobile detail micro-contract drifted for ' + contract.stem + ' in ' + theme);
+      }
+      if (mobile.includes('data-cosmic-atmosphere=') || mobile.includes('data-animated-starfield=')) {
+        fail('mobile detail surface must not duplicate full cosmic atmosphere: ' + contract.stem + ' in ' + theme);
+      }
+    }
+  }
+  if (signatures.size !== detailVisualContracts.length) {
+    fail('detail micro-signatures must remain unique in ' + theme);
+  }
+  if (motions.size !== detailVisualContracts.length) {
+    fail('detail motion grammars must remain unique in ' + theme);
   }
 }
 

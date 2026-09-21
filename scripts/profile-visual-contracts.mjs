@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 34;
+export const PROFILE_RENDER_CONTRACT = 35;
 export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
@@ -107,6 +107,34 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([162,121,93])
   })
 });
+
+
+export const DETAIL_VISUAL_MANIFEST = Object.freeze({
+  capabilities: Object.freeze({ domain: 'research', visual: 'dual-polar-capability', motion: 'polar-breathe', signature: 'polar-echo', accent: 2 }),
+  'research-mosaic': Object.freeze({ domain: 'research', visual: 'weighted-treemap', motion: 'tile-reveal', signature: 'spectral-tiles', accent: 4 }),
+  topology: Object.freeze({ domain: 'research', visual: 'bounded-relation-orbit', motion: 'graph-locator', signature: 'node-whisper', accent: 0 }),
+  contrib: Object.freeze({ domain: 'open', visual: 'contribution-telemetry', motion: 'heatmap-pulse', signature: 'calendar-dust', accent: 2 }),
+  contrib3d: Object.freeze({ domain: 'open', visual: 'isometric-contribution-field', motion: 'isometric-scan', signature: 'depth-ray', accent: 4 }),
+  terrain: Object.freeze({ domain: 'open', visual: 'contribution-terrain', motion: 'ridge-drift', signature: 'contour-ridge', accent: 1 }),
+  trajectory: Object.freeze({ domain: 'open', visual: 'comparative-trajectory', motion: 'phase-trace', signature: 'phase-arc', accent: 3 }),
+  metrics: Object.freeze({ domain: 'observatory', visual: 'repository-metrics', motion: 'metric-breathe', signature: 'scale-ticks', accent: 1 }),
+  stars: Object.freeze({ domain: 'observatory', visual: 'star-momentum', motion: 'stellar-history-pulse', signature: 'stellar-pulse', accent: 4 }),
+  milestones: Object.freeze({ domain: 'observatory', visual: 'milestone-ladder', motion: 'beacon-sequence', signature: 'event-beacons', accent: 0 }),
+  cadence: Object.freeze({ domain: 'activity', visual: 'event-raster', motion: 'sweep-cursor', signature: 'raster-ticks', accent: 2 }),
+  console: Object.freeze({ domain: 'activity', visual: 'live-console', motion: 'cursor-pulse', signature: 'cursor-thread', accent: 5 }),
+  name: Object.freeze({ domain: 'activity', visual: 'name-geometry', motion: 'glyph-breathe', signature: 'glyph-orbit', accent: 3 }),
+  publications: Object.freeze({ domain: 'research', visual: 'publication-constellation', motion: 'citation-drift', signature: 'citation-orbit', accent: 4 })
+});
+
+export const DETAIL_VISUAL_CONTRACTS = Object.freeze(
+  Object.entries(DETAIL_VISUAL_MANIFEST).map(([stem, spec]) => Object.freeze({
+    stem,
+    domain: spec.domain,
+    visual: spec.visual,
+    motion: spec.motion,
+    signature: spec.signature
+  }))
+);
 
 export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
   header: 64,

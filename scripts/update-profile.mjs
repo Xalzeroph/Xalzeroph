@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
-import { DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -4948,6 +4948,89 @@ const normalizeSvgSurface = (source) => source
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
+
+const detailSignatureSvg = (t, stem, width) => {
+  const spec = detailVisualManifest[stem];
+  if (!spec) return '';
+  const a = signalColor(spec.accent || 0);
+  const b = signalColor((spec.accent || 0) + 2);
+  const x = Math.max(18, width - 122);
+  const y = 20;
+  let body = '';
+
+  if (spec.signature === 'polar-echo') {
+    body = '<ellipse cx="'+(x+46)+'" cy="'+y+'" rx="28" ry="7" fill="none" stroke="'+a+'" stroke-width=".55" opacity=".22"/>' +
+      '<ellipse cx="'+(x+46)+'" cy="'+y+'" rx="13" ry="12" fill="none" stroke="'+b+'" stroke-width=".45" opacity=".16"/>' +
+      '<circle cx="'+(x+46)+'" cy="'+y+'" r="1.5" fill="'+a+'" opacity=".34"><animate attributeName="opacity" values=".12;.48;.12" dur="11s" repeatCount="indefinite"/></circle>';
+  } else if (spec.signature === 'spectral-tiles') {
+    body = [0,1,2,3,4].map(i => '<rect x="'+(x+i*16)+'" y="'+(y-3-(i%3)*2)+'" width="8" height="'+(6+(i%3)*4)+'" rx="1" fill="'+(i%2?b:a)+'" opacity="'+(.10+i*.025).toFixed(3)+'">' +
+      (i===2?'<animate attributeName="opacity" values=".08;.32;.08" dur="13s" repeatCount="indefinite"/>':'') + '</rect>').join('');
+  } else if (spec.signature === 'node-whisper') {
+    const p=[[x+8,y+3],[x+42,y-4],[x+78,y+4]];
+    body = '<line x1="'+p[0][0]+'" y1="'+p[0][1]+'" x2="'+p[1][0]+'" y2="'+p[1][1]+'" stroke="'+t.line+'" stroke-width=".5"/>' +
+      '<line x1="'+p[1][0]+'" y1="'+p[1][1]+'" x2="'+p[2][0]+'" y2="'+p[2][1]+'" stroke="'+t.line+'" stroke-width=".5"/>' +
+      p.map((q,i)=>'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+(1.2+i*.3)+'" fill="'+(i===1?b:a)+'" opacity=".30">'+(i===1?'<animate attributeName="r" values="1.2;2.4;1.2" dur="12s" repeatCount="indefinite"/>':'')+'</circle>').join('');
+  } else if (spec.signature === 'calendar-dust') {
+    body = [0,1,2,3,4,5].map(i=>'<rect x="'+(x+(i%3)*14)+'" y="'+(y-7+Math.floor(i/3)*10)+'" width="7" height="5" rx="1" fill="'+(i%2?a:b)+'" opacity="'+(i===4?'.28':'.12')+'">'+(i===4?'<animate attributeName="opacity" values=".10;.36;.10" dur="10s" repeatCount="indefinite"/>':'')+'</rect>').join('');
+  } else if (spec.signature === 'depth-ray') {
+    body = [0,1,2].map(i=>'<line x1="'+(x+i*22)+'" y1="'+(y+7)+'" x2="'+(x+30+i*22)+'" y2="'+(y-7)+'" stroke="'+(i===1?b:a)+'" stroke-width=".55" opacity=".16">'+(i===1?'<animate attributeName="opacity" values=".08;.28;.08" dur="14s" repeatCount="indefinite"/>':'')+'</line>').join('');
+  } else if (spec.signature === 'contour-ridge') {
+    body = '<path d="M '+x+' '+(y+5)+' Q '+(x+22)+' '+(y-8)+' '+(x+44)+' '+(y+2)+' T '+(x+88)+' '+(y-2)+'" fill="none" stroke="'+a+'" stroke-width=".55" opacity=".18"/>' +
+      '<path d="M '+x+' '+(y+9)+' Q '+(x+24)+' '+(y-2)+' '+(x+48)+' '+(y+7)+' T '+(x+92)+' '+(y+3)+'" fill="none" stroke="'+b+'" stroke-width=".45" opacity=".12" stroke-dasharray="2 7"><animate attributeName="stroke-dashoffset" values="0;-36" dur="18s" repeatCount="indefinite"/></path>';
+  } else if (spec.signature === 'phase-arc') {
+    body = '<path d="M '+x+' '+(y+6)+' Q '+(x+44)+' '+(y-12)+' '+(x+90)+' '+(y+3)+'" fill="none" stroke="'+a+'" stroke-width=".55" opacity=".18"/>' +
+      '<circle r="1.6" fill="'+b+'" opacity=".34"><animateMotion path="M '+x+' '+(y+6)+' Q '+(x+44)+' '+(y-12)+' '+(x+90)+' '+(y+3)+'" dur="16s" repeatCount="indefinite"/></circle>';
+  } else if (spec.signature === 'scale-ticks') {
+    body = '<line x1="'+x+'" y1="'+y+'" x2="'+(x+90)+'" y2="'+y+'" stroke="'+t.line+'" stroke-width=".5"/>' +
+      [0,1,2,3,4].map(i=>'<line x1="'+(x+8+i*18)+'" y1="'+(y-4-(i%2)*2)+'" x2="'+(x+8+i*18)+'" y2="'+(y+4)+'" stroke="'+(i===3?b:a)+'" stroke-width=".5" opacity=".18"/>').join('') +
+      '<circle cx="'+(x+62)+'" cy="'+y+'" r="1.5" fill="'+b+'" opacity=".28"><animate attributeName="opacity" values=".10;.42;.10" dur="12s" repeatCount="indefinite"/></circle>';
+  } else if (spec.signature === 'stellar-pulse') {
+    body = '<circle cx="'+(x+20)+'" cy="'+y+'" r="1.0" fill="'+a+'" opacity=".20"/>' +
+      '<circle cx="'+(x+48)+'" cy="'+(y-3)+'" r="1.8" fill="'+b+'" opacity=".34"><animate attributeName="r" values="1.2;2.4;1.2" dur="10s" repeatCount="indefinite"/></circle>' +
+      '<circle cx="'+(x+78)+'" cy="'+(y+3)+'" r="1.2" fill="'+a+'" opacity=".24"/>';
+  } else if (spec.signature === 'event-beacons') {
+    body = '<line x1="'+x+'" y1="'+(y+5)+'" x2="'+(x+90)+'" y2="'+(y+5)+'" stroke="'+t.line+'" stroke-width=".5"/>' +
+      [0,1,2].map(i=>'<line x1="'+(x+16+i*30)+'" y1="'+(y-5+i%2*2)+'" x2="'+(x+16+i*30)+'" y2="'+(y+5)+'" stroke="'+a+'" stroke-width=".55" opacity=".16"/><circle cx="'+(x+16+i*30)+'" cy="'+(y-5+i%2*2)+'" r="1.3" fill="'+(i===1?b:a)+'" opacity=".28">'+(i===1?'<animate attributeName="opacity" values=".10;.46;.10" dur="13s" repeatCount="indefinite"/>':'')+'</circle>').join('');
+  } else if (spec.signature === 'raster-ticks') {
+    body = [0,1,2,3].map(i=>'<line x1="'+x+'" y1="'+(y-6+i*4)+'" x2="'+(x+78-i*8)+'" y2="'+(y-6+i*4)+'" stroke="'+(i%2?a:b)+'" stroke-width=".5" opacity=".14"/>').join('') +
+      '<rect x="'+(x+20)+'" y="'+(y-8)+'" width="10" height="14" fill="'+a+'" opacity=".08"><animate attributeName="x" values="'+x+';'+(x+70)+';'+x+'" dur="17s" repeatCount="indefinite"/></rect>';
+  } else if (spec.signature === 'cursor-thread') {
+    body = '<line x1="'+x+'" y1="'+y+'" x2="'+(x+76)+'" y2="'+y+'" stroke="'+a+'" stroke-width=".55" opacity=".16"/>' +
+      '<rect x="'+(x+80)+'" y="'+(y-5)+'" width="7" height="10" fill="'+b+'" opacity=".24"><animate attributeName="opacity" values=".08;.36;.08" dur="2.8s" repeatCount="indefinite"/></rect>';
+  } else if (spec.signature === 'glyph-orbit') {
+    body = '<ellipse cx="'+(x+46)+'" cy="'+y+'" rx="35" ry="9" fill="none" stroke="'+a+'" stroke-width=".5" opacity=".16"/>' +
+      '<line x1="'+(x+42)+'" y1="'+(y-4)+'" x2="'+(x+50)+'" y2="'+(y+4)+'" stroke="'+b+'" stroke-width=".7" opacity=".30"/>' +
+      '<line x1="'+(x+50)+'" y1="'+(y-4)+'" x2="'+(x+42)+'" y2="'+(y+4)+'" stroke="'+b+'" stroke-width=".7" opacity=".30"/>' +
+      '<circle cx="'+(x+80)+'" cy="'+y+'" r="1.4" fill="'+a+'" opacity=".28"><animate attributeName="opacity" values=".08;.38;.08" dur="14s" repeatCount="indefinite"/></circle>';
+  } else {
+    body = '<circle cx="'+(x+46)+'" cy="'+y+'" r="12" fill="none" stroke="'+a+'" stroke-width=".5" opacity=".15"/>' +
+      '<line x1="'+(x+58)+'" y1="'+y+'" x2="'+(x+88)+'" y2="'+(y-5)+'" stroke="'+b+'" stroke-width=".5" opacity=".15"/>' +
+      '<circle cx="'+(x+46)+'" cy="'+(y-12)+'" r="1.4" fill="'+b+'" opacity=".28"><animate attributeName="opacity" values=".08;.40;.08" dur="15s" repeatCount="indefinite"/></circle>';
+  }
+
+  return '<g data-detail-signature="'+spec.signature+'" data-detail-signature-level="micro" opacity=".58">'+body+'</g>';
+};
+
+const applyDetailVisualContract = (source, stem, themeName) => {
+  const spec = detailVisualManifest[stem];
+  if (!spec) return source;
+  const rootMatch = source.match(/^<svg\b[^>]*>/);
+  if (!rootMatch) return source;
+  const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  const width = Number(viewBox?.[1] || 1200);
+  let root = rootMatch[0];
+  const attrs = [
+    'data-detail-domain="' + spec.domain + '"',
+    'data-detail-level="micro"',
+    'data-detail-signature-contract="' + spec.signature + '"'
+  ];
+  if (!root.includes('data-visual-grammar=')) attrs.push('data-visual-grammar="' + spec.visual + '"');
+  if (!root.includes('data-motion-grammar=')) attrs.push('data-motion-grammar="' + spec.motion + '"');
+  root = root.slice(0, -1) + ' ' + attrs.join(' ') + '>';
+  const signature = detailSignatureSvg(themes[themeName], stem, width);
+  return source.replace(rootMatch[0], root).replace('</svg>', signature + '</svg>');
+};
+
 const writeNavigationAssets = async (source, locale = 'en') => {
   const headings = profileHeadings(source);
   for (const themeName of Object.keys(themes)) {
@@ -5024,7 +5107,7 @@ const svgRenderers = [
 
 for (const themeName of Object.keys(themes)) {
   for (const [name, render] of svgRenderers) {
-    const source = normalizeSvgSurface(render(themeName));
+    const source = normalizeSvgSurface(applyDetailVisualContract(render(themeName), name, themeName));
     await fs.writeFile(new URL(`profile-${name}-${themeName}.svg`, ASSETS), source);
     await fs.writeFile(
       new URL(`profile-${name}-zh-${themeName}.svg`, ASSETS),
@@ -5044,7 +5127,7 @@ for (const themeName of Object.keys(themes)) {
     ['archive', mobileLongViewSvg]
   ];
   for (const [name, render] of mobileSurfaces) {
-    const source = normalizeSvgSurface(render(themeName));
+    const source = normalizeSvgSurface(applyDetailVisualContract(render(themeName), name, themeName));
     await fs.writeFile(new URL(`profile-${name}-mobile-${themeName}.svg`, ASSETS), source);
     await fs.writeFile(
       new URL(`profile-${name}-mobile-zh-${themeName}.svg`, ASSETS),
