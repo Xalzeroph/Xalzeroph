@@ -36,7 +36,7 @@
 
 ---
 
-## 研究图谱
+## 研究
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-zh-dark.svg">
@@ -63,7 +63,7 @@
 
 <!-- publication_stream ends -->
 
-## 精选系统
+## 系统
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-zh-dark.svg">
@@ -115,7 +115,27 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 </details>
 
 
-## 能力索引
+<details>
+<summary><b>仓库脉搏</b> · <sub>仓库事实与聚合信号</sub></summary>
+
+<br>
+
+### 仓库脉搏
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-zh-light.svg">
+  <img alt="包含源码仓库数量、Star、Fork、语言构成与近期推送的详细仓库脉搏。" src="./assets/profile-metrics-zh-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>能力谱系</b> · <sub>聚合语言与运行时构成</sub></summary>
+
+<br>
+
+### 能力谱系
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-zh-dark.svg">
@@ -123,26 +143,20 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="根据仓库语言、主题与元数据自动生成的实时能力索引。" src="./assets/profile-capabilities-zh-light.svg" width="100%">
 </picture>
 
+</details>
+
 ## 档案观测台
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-zh-light.svg">
-  <img alt="汇总贡献节奏、长期活动、仓库指标、开源协作、Star 与发布状态的实时观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
+  <img alt="用于展示贡献节奏、活动轨迹、Star 趋势与客观里程碑的长期观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
 </picture>
 
 <details>
 <summary><b>深度分析</b> · <sub>展开查看各组成视图</sub></summary>
 
 <br>
-
-### 开源脉搏
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-zh-light.svg">
-  <img alt="包含源码仓库数量、Star、Fork、语言构成与近期推送的详细仓库脉搏。" src="./assets/profile-metrics-zh-light.svg" width="100%">
-</picture>
 
 
 ### 贡献节奏
@@ -169,6 +183,32 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="./assets/profile-trajectory-zh-light.svg" width="100%">
 </picture>
 
+<details>
+<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
+  <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>资料流水线</b> · <sub>GitHub 原生健康状态与来源</sub></summary>
+
+<br>
+
+<!-- profile_pipeline starts -->
+
+<!-- profile_pipeline ends -->
+
+</details>
+
+
+
 ### Star 趋势
 
 <picture>
@@ -187,7 +227,7 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
-## 开源协作足迹
+## 协作
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
@@ -206,27 +246,7 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
-## 实时终端
-
-<details>
-<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
-  <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
-</picture>
-
-</details>
-
-## 活动账本
-
-<details>
-<summary><b>动态活动</b> · <sub>工作与发布流</sub></summary>
-
-<br>
+## 活动
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
@@ -234,7 +254,7 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
-</details>
+
 
 <details>
 <summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
