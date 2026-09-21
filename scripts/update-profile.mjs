@@ -3393,18 +3393,17 @@ const linkPillSvg = descriptor => {
   const label = compactText(descriptor.label, 48);
   const mark = theme.mark;
   const labelUnits = pillVisualUnits(label);
-  const markWidth = Math.max(24, 14 + pillVisualUnits(mark) * 7);
-  const width = Math.max(76, Math.min(420, Math.ceil(32 + markWidth + labelUnits * 8.5)));
-  const labelX = 14 + markWidth;
+  const markWidth = Math.max(28, 18 + pillVisualUnits(mark) * 6.5);
+  const width = Math.max(82, Math.min(420, Math.ceil(34 + markWidth + labelUnits * 8.15)));
+  const labelX = 13 + markWidth;
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="32" viewBox="0 0 ' + width + ' 32" role="img" aria-label="' + xml(label) + '">' +
-    '<rect x=".5" y=".5" width="' + (width - 1) + '" height="31" rx="15.5" fill="' + theme.bg + '" stroke="' + theme.bg + '"/>' +
-    '<circle cx="' + (13 + markWidth / 2) + '" cy="16" r="' + Math.min(10.2, markWidth / 2 - 2) + '" fill="#ffffff" fill-opacity=".16"/>' +
-    '<text x="' + (13 + markWidth / 2) + '" y="19.6" fill="' + theme.fg + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (mark.length > 1 ? 10.8 : 11.6) + '" font-weight="800" text-anchor="middle">' + xml(mark) + '</text>' +
-    '<text x="' + labelX + '" y="20.2" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.2" font-weight="700">' + xml(label) + '</text>' +
+    '<rect x=".5" y=".5" width="' + (width - 1) + '" height="31" rx="2" fill="' + theme.bg + '" stroke="#3a3d42" stroke-width="1"/>' +
+    '<line x1="' + (labelX - 8) + '" y1="7" x2="' + (labelX - 8) + '" y2="25" stroke="#4a4e54" stroke-width=".8"/>' +
+    '<text x="' + (13 + markWidth / 2 - 4) + '" y="20" fill="#aeb2b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (mark.length > 1 ? 10.2 : 11.2) + '" font-weight="650" text-anchor="middle">' + xml(mark) + '</text>' +
+    '<text x="' + labelX + '" y="20.3" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="600" letter-spacing=".05">' + xml(label) + '</text>' +
   '</svg>';
 };
-
 const linkChip = (label, href, options = {}) => {
   const url = String(href || '').trim();
   if (!url) return xml(label);
