@@ -196,7 +196,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 ## Live console
 
 <details>
-<summary><b>Animated terminal</b> ? <sub>live GitHub-native status</sub></summary>
+<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>
 
 <br>
 
@@ -211,7 +211,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 ## Activity ledger
 
 <details>
-<summary><b>Animated activity</b> ? <sub>work and release streams</sub></summary>
+<summary><b>Animated activity</b> · <sub>work and release streams</sub></summary>
 
 <br>
 
