@@ -185,8 +185,10 @@ const generatedMarkerBlock = (source, name) =>
     )
   )?.[1] || '';
 
+const pillMarkerNames = markerNames.filter(name => name !== 'workflow_status');
+
 for (const [locale, source] of readmes) {
-  for (const name of markerNames) {
+  for (const name of pillMarkerNames) {
     const block = generatedMarkerBlock(source, name);
     const anchors = [...block.matchAll(/<a\s+href="[^"]+">([\s\S]*?)<\/a>/g)];
     for (const match of anchors) {
