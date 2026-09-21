@@ -1038,6 +1038,16 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
   };
   const motionAmplitude = dna?.amplitudeScale || 1;
   const motionDuration = seconds => Number(seconds * (dna?.durationScale || 1)).toFixed(1);
+  const composition = dna?.composition || {};
+  const compositionShiftX =
+    (Number(composition.centerX || .5) - .5) * (mobile ? 90 : 150);
+  const compositionShiftY =
+    (Number(composition.centerY || .5) - .5) * (mobile ? 46 : 72);
+  const rotationDirection =
+    Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
+  const compositionGlow =
+    Math.max(.38, Math.min(.82, Number(composition.glow || .58)));
+  const compositionAngle = Number(composition.baseRotation || 0);
   const colorA = signalColor(index);
   const colorB = signalColor(index + 3);
   const xMin = mobile ? width * .52 : width * .70;
@@ -1069,40 +1079,46 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
   let phenomenon = '';
 
   if (mode === 'signal-nebula') {
-    const y = Math.min(maxY, mobile ? 204 : 190);
-    const cloudCx = sx(mobile ? 1010 : 1006);
+    const y = Math.max(
+      142,
+      Math.min(maxY, (mobile ? 204 : 190) + compositionShiftY)
+    );
+    const cloudCx = sx((mobile ? 1010 : 1006) + compositionShiftX);
     const cloudCy = sy(y);
-    const nebulaPivotX = sx(980);
+    const nebulaPivotX = sx(980 + compositionShiftX);
     const nebulaPivotY = sy(y + 12);
     phenomenon =
       '<g data-nebula-layer="signal-cloud-a" data-nebula-parallax="visible">' +
-        '<ellipse cx="'+cloudCx+'" cy="'+cloudCy+'" rx="'+sx(mobile?128:176)+'" ry="'+sy(mobile?58:72)+'" fill="'+colorA+'" opacity="'+(mobile?'.035':'.030')+'">' +
+        '<ellipse cx="'+cloudCx+'" cy="'+cloudCy+'" rx="'+sx((mobile?128:176)*(0.86+compositionGlow*.24))+'" ry="'+sy((mobile?58:72)*(0.88+compositionGlow*.20))+'" fill="'+colorA+'" opacity="'+(mobile?'.035':'.030')+'" transform="rotate('+compositionAngle.toFixed(1)+' '+cloudCx+' '+cloudCy+')">' +
           '<animate attributeName="opacity" values="'+(mobile?'.024':'.018')+';'+(mobile?'.075':'.060')+';'+(mobile?'.024':'.018')+'" dur="19s" repeatCount="indefinite"/>' +
           '<animate attributeName="rx" values="'+sx(mobile?118:164)+';'+sx(mobile?142:190)+';'+sx(mobile?118:164)+'" dur="25s" repeatCount="indefinite"/>' +
         '</ellipse>' +
         '<animateTransform attributeName="transform" type="translate" values="'+sx(-18*motionAmplitude)+' '+sy(-5*motionAmplitude)+';'+sx(20*motionAmplitude)+' '+sy(9*motionAmplitude)+';'+sx(-8*motionAmplitude)+' '+sy(14*motionAmplitude)+';'+sx(-18*motionAmplitude)+' '+sy(-5*motionAmplitude)+'" dur="'+motionDuration(24)+'s" repeatCount="indefinite"/>' +
-        '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 '+nebulaPivotX+' '+nebulaPivotY+';360 '+nebulaPivotX+' '+nebulaPivotY+'" dur="'+motionDuration(72)+'s" repeatCount="indefinite" additive="sum"/>' +
+        '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 '+nebulaPivotX+' '+nebulaPivotY+';'+(rotationDirection*360)+' '+nebulaPivotX+' '+nebulaPivotY+'" dur="'+motionDuration(72)+'s" repeatCount="indefinite" additive="sum"/>' +
       '</g>' +
       '<g data-nebula-layer="signal-cloud-b" data-nebula-parallax="visible">' +
-        '<ellipse cx="'+sx(mobile?950:946)+'" cy="'+sy(y+26)+'" rx="'+sx(mobile?96:132)+'" ry="'+sy(mobile?42:54)+'" fill="'+colorB+'" opacity="'+(mobile?'.028':'.024')+'">' +
+        '<ellipse cx="'+sx((mobile?950:946)+compositionShiftX)+'" cy="'+sy(y+26)+'" rx="'+sx((mobile?96:132)*(0.88+compositionGlow*.18))+'" ry="'+sy((mobile?42:54)*(0.90+compositionGlow*.16))+'" fill="'+colorB+'" opacity="'+(mobile?'.028':'.024')+'" transform="rotate('+(compositionAngle+19).toFixed(1)+' '+nebulaPivotX+' '+nebulaPivotY+')">' +
           '<animate attributeName="opacity" values="'+(mobile?'.018':'.014')+';'+(mobile?'.060':'.050')+';'+(mobile?'.018':'.014')+'" dur="23s" repeatCount="indefinite"/>' +
         '</ellipse>' +
         '<animateTransform attributeName="transform" type="translate" values="'+sx(14*motionAmplitude)+' '+sy(7*motionAmplitude)+';'+sx(-22*motionAmplitude)+' '+sy(-10*motionAmplitude)+';'+sx(10*motionAmplitude)+' '+sy(-14*motionAmplitude)+';'+sx(14*motionAmplitude)+' '+sy(7*motionAmplitude)+'" dur="'+motionDuration(29)+'s" repeatCount="indefinite"/>' +
-        '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="360 '+nebulaPivotX+' '+nebulaPivotY+';0 '+nebulaPivotX+' '+nebulaPivotY+'" dur="'+motionDuration(96)+'s" repeatCount="indefinite" additive="sum"/>' +
+        '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 '+nebulaPivotX+' '+nebulaPivotY+';'+(rotationDirection*-360)+' '+nebulaPivotX+' '+nebulaPivotY+'" dur="'+motionDuration(96)+'s" repeatCount="indefinite" additive="sum"/>' +
       '</g>' +
-      '<path d="M ' + sx(850) + ' ' + sy(y) + ' C ' + sx(930) + ' ' + sy(y-46) +
-      ', ' + sx(1030) + ' ' + sy(y+40) + ', ' + sx(1160) + ' ' + sy(y-12) +
+      '<path d="M ' + sx(850+compositionShiftX) + ' ' + sy(y) + ' C ' + sx(930+compositionShiftX) + ' ' + sy(y-46) +
+      ', ' + sx(1030+compositionShiftX) + ' ' + sy(y+40) + ', ' + sx(1160+compositionShiftX) + ' ' + sy(y-12) +
       '" fill="none" stroke="' + colorA + '" stroke-width="' + (mobile ? 2.4 : 3.2) +
       '" opacity=".08" stroke-dasharray="2 14"><animate attributeName="stroke-dashoffset" values="0;-88" dur="18s" repeatCount="indefinite"/></path>' +
       [0,1,2,3].map(i => {
-        const x=sx(920+i*58);
+        const x=sx(920+compositionShiftX+i*58);
         return '<line x1="'+x+'" y1="'+sy(y-42)+'" x2="'+x+'" y2="'+sy(y+48)+
           '" stroke="'+(i%2?colorB:colorA)+'" stroke-width=".6" opacity=".13">' +
           '<animate attributeName="opacity" values=".04;.22;.04" dur="'+(12+i*2.4)+'s" repeatCount="indefinite"/></line>';
       }).join('');
   } else if (mode === 'constellation-dust') {
     const pts=[[900,154],[966,128],[1034,174],[1100,144],[1012,226],[1130,230]]
-      .map(([x,y])=>[sx(x),sy(Math.min(maxY,y))]);
+      .map(([x,y])=>[
+        sx(x+compositionShiftX),
+        sy(Math.max(120,Math.min(maxY,y+compositionShiftY)))
+      ]);
     phenomenon =
       pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(1.0+(i%3)*.35)+
         '" fill="'+(i%2?colorA:colorB)+'" opacity=".22"><animate attributeName="opacity" values=".08;.40;.08" dur="'+
@@ -1116,34 +1132,37 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
         ' L '+pts[3][0]+' '+pts[3][1]+'" dur="24s" repeatCount="indefinite"/></circle>';
   } else if (mode === 'collaboration-stream') {
     phenomenon = [0,1,2].map((i)=>{
-      const y=sy(Math.min(maxY,158+i*54));
-      return '<path d="M '+sx(840)+' '+y+' C '+sx(930)+' '+(y-sy(20))+', '+sx(1030)+' '+(y+sy(18))+
-        ', '+sx(1160)+' '+(y-sy(7))+'" fill="none" stroke="'+(i===1?colorB:colorA)+
+      const y=sy(Math.max(126,Math.min(maxY,158+compositionShiftY+i*54)));
+      return '<path d="M '+sx(840+compositionShiftX)+' '+y+' C '+sx(930+compositionShiftX)+' '+(y-sy(20))+', '+sx(1030+compositionShiftX)+' '+(y+sy(18))+
+        ', '+sx(1160+compositionShiftX)+' '+(y-sy(7))+'" fill="none" stroke="'+(i===1?colorB:colorA)+
         '" stroke-width="'+(.7+i*.28)+'" opacity=".12" stroke-dasharray="'+(2+i)+' '+(14+i*2)+'">' +
         '<animate attributeName="stroke-dashoffset" values="0;-92" dur="'+(18+i*4)+'s" repeatCount="indefinite"/></path>';
     }).join('');
   } else if (mode === 'stellar-observation') {
-    const cx=sx(1032), cy=sy(Math.min(maxY,194));
+    const cx=sx(1032+compositionShiftX), cy=sy(Math.max(132,Math.min(maxY,194+compositionShiftY)));
     phenomenon =
+      '<g data-composition-dna="live" transform="rotate('+compositionAngle.toFixed(1)+' '+cx+' '+cy+')">' +
       '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+sx(92)+'" ry="'+sy(36)+
       '" fill="none" stroke="'+colorA+'" stroke-width=".55" opacity=".11">' +
       '<animate attributeName="rx" values="'+sx(82)+';'+sx(100)+';'+sx(82)+'" dur="25s" repeatCount="indefinite"/></ellipse>' +
       '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+sx(48)+'" ry="'+sy(68)+
       '" fill="none" stroke="'+colorB+'" stroke-width=".45" opacity=".09">' +
-      '<animate attributeName="ry" values="'+sy(58)+';'+sy(76)+';'+sy(58)+'" dur="31s" repeatCount="indefinite"/></ellipse>';
+      '<animate attributeName="ry" values="'+sy(58)+';'+sy(76)+';'+sy(58)+'" dur="31s" repeatCount="indefinite"/></ellipse>' +
+      '<animateTransform attributeName="transform" type="rotate" values="0 '+cx+' '+cy+';'+(rotationDirection*360)+' '+cx+' '+cy+'" dur="'+motionDuration(84)+'s" repeatCount="indefinite" additive="sum"/>' +
+      '</g>';
   } else if (mode === 'chronology-comet') {
-    const y=sy(Math.min(maxY,210));
+    const y=sy(Math.max(138,Math.min(maxY,210+compositionShiftY)));
     phenomenon =
-      '<line x1="'+sx(864)+'" y1="'+(y-sy(28))+'" x2="'+sx(1060)+'" y2="'+(y+sy(18))+
+      '<line x1="'+sx(864+compositionShiftX)+'" y1="'+(y-sy(28))+'" x2="'+sx(1060+compositionShiftX)+'" y2="'+(y+sy(18))+
       '" stroke="'+colorA+'" stroke-width=".75" opacity=".09"/>' +
-      '<circle cx="'+sx(930)+'" cy="'+(y-sy(10))+'" r="2.2" fill="'+colorB+'" opacity=".55">' +
-      '<animate attributeName="cx" values="'+sx(900)+';'+sx(1090)+';'+sx(900)+'" dur="18s" repeatCount="indefinite"/>' +
+      '<circle cx="'+sx(930+compositionShiftX)+'" cy="'+(y-sy(10))+'" r="2.2" fill="'+colorB+'" opacity=".55">' +
+      '<animate attributeName="cx" values="'+sx(900+compositionShiftX)+';'+sx(1090+compositionShiftX)+';'+sx(900+compositionShiftX)+'" dur="18s" repeatCount="indefinite"/>' +
       '<animate attributeName="cy" values="'+(y-sy(16))+';'+(y+sy(24))+';'+(y-sy(16))+'" dur="18s" repeatCount="indefinite"/></circle>';
   } else if (mode === 'archive-horizon') {
-    const y=sy(Math.min(maxY,214));
+    const y=sy(Math.max(140,Math.min(maxY,214+compositionShiftY)));
     phenomenon = [0,1,2].map(i=>
-      '<path d="M '+sx(820-i*12)+' '+y+' C '+sx(920)+' '+(y-sy(46-i*14))+', '+sx(1040)+' '+
-      (y-sy(34-i*12))+', '+sx(1160)+' '+(y-sy(4-i*3))+'" fill="none" stroke="'+
+      '<path d="M '+sx(820+compositionShiftX-i*12)+' '+y+' C '+sx(920+compositionShiftX)+' '+(y-sy(46-i*14))+', '+sx(1040+compositionShiftX)+' '+
+      (y-sy(34-i*12))+', '+sx(1160+compositionShiftX)+' '+(y-sy(4-i*3))+'" fill="none" stroke="'+
       (i===2?semanticColors.redShift:(i%2?colorB:colorA))+'" stroke-width="'+(.75-i*.10)+
       '" opacity="'+(.08+i*.025)+'"><animate attributeName="opacity" values="'+(.04+i*.01)+';'+
       (.17+i*.025)+';'+(.04+i*.01)+'" dur="'+(21+i*4)+'s" repeatCount="indefinite"/></path>'
@@ -1154,7 +1173,8 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     '<g data-cosmic-atmosphere="' + mode + '" data-atmosphere-motion="' + profile.motion +
     '" data-atmosphere-animated="true" data-motion-dna="' + domainId +
     '" data-motion-dna-seed="' + (dna?.seed || '00000000') +
-    '" data-motion-energy="' + Number(dna?.energy ?? .5).toFixed(3) + '" opacity=".82">' +
+    '" data-motion-energy="' + Number(dna?.energy ?? .5).toFixed(3) +
+    '" data-composition-dna="live" opacity=".82">' +
     starfield + phenomenon +
     '</g>' +
     '<!-- cosmic-atmosphere:end -->';
