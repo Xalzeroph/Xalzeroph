@@ -1944,7 +1944,16 @@ const smoothPathFromPoints = points => {
 const profileHeaderSvg = (themeName) => {
   const t = cosmicTheme;
   const dna = domainMotionDna.hero;
+  const composition = dna?.composition || {};
   const motionAmplitude = Number(dna?.amplitudeScale || 1);
+  const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
+  const heroStarCount = Math.round(226 + 92 * Number(composition.starDensity || .68));
+  const heroDustCount = Math.round(30 + 28 * Number(composition.dustDensity || .68));
+  const heroGlow = Math.max(.38, Math.min(.82, Number(composition.glow || .58)));
+  const heroFlatten = Math.max(.46, Math.min(.70, Number(composition.eccentricity || .56)));
+  const heroAngle = Number(composition.baseRotation || 0);
+  const mainGalaxyX = 1014 + (Number(composition.centerX || .5) - .5) * 116;
+  const mainGalaxyY = 174 + (Number(composition.centerY || .5) - .5) * 108;
   const displayName = profileAuthority.name || profileAuthority.login || username;
   const liveContext = compactText(
     profileAuthority.bio ||
@@ -1953,7 +1962,7 @@ const profileHeaderSvg = (themeName) => {
     74
   );
 
-  const stars = animatedStarfieldSvg(1200, 500, 284, 17, {
+  const stars = animatedStarfieldSvg(1200, 500, heroStarCount, 17, {
     id: 'hero-desktop',
     opacityScale: 1,
     twinkleEvery: 8,
@@ -1964,20 +1973,20 @@ const profileHeaderSvg = (themeName) => {
 
   const deepField = deepFieldPopulationSvg(700, 28, 474, 420, 52, 19);
   const meteorField = meteorShowerSvg(1200, 500, 4 + quantizeUnit(dna?.energy || .5, 3), 101);
-  const foregroundDust = cosmicDustLayerSvg(1200, 500, 42, 211);
+  const foregroundDust = cosmicDustLayerSvg(1200, 500, heroDustCount, 211);
   const galaxyField =
-    '<g opacity=".94">' +
-      spiralGalaxySvg(1034, 168, 1.18, semanticColors.blueBright, semanticColors.violet, .21, 30) +
+    '<g opacity="' + (.78 + heroGlow * .22).toFixed(3) + '" data-hero-primary-galaxy="procedural">' +
+      spiralGalaxySvg(mainGalaxyX, mainGalaxyY, 1.10 + heroGlow * .16, semanticColors.blueBright, semanticColors.violet, .18 + heroFlatten * .08, heroAngle) +
     '</g>' +
-    '<g opacity=".76">' +
-      edgeOnGalaxySvg(876, 342, .62, -21, false) +
-      ellipticalGalaxySvg(1114, 350, .64, 17, true) +
-      irregularGalaxySvg(776, 232, .62, semanticColors.cyan, .86) +
+    '<g opacity=".74" data-hero-secondary-population="procedural">' +
+      edgeOnGalaxySvg(mainGalaxyX - 154, mainGalaxyY + 174, .54 + heroFlatten * .14, heroAngle - 24, false) +
+      ellipticalGalaxySvg(mainGalaxyX + 102, mainGalaxyY + 182, .56 + heroGlow * .12, heroAngle + 18, true) +
+      irregularGalaxySvg(mainGalaxyX - 242, mainGalaxyY + 66, .54 + heroGlow * .12, semanticColors.cyan, .68 + heroGlow * .20) +
     '</g>' +
-    '<g opacity=".54">' +
-      spiralGalaxySvg(1136, 82, .24, semanticColors.indigo, semanticColors.blueBright, .38, 13) +
-      edgeOnGalaxySvg(1018, 438, .23, 31, true) +
-      ellipticalGalaxySvg(854, 78, .28, -28, false) +
+    '<g opacity=".50" data-hero-background-population="procedural">' +
+      spiralGalaxySvg(mainGalaxyX + 112, Math.max(64, mainGalaxyY - 92), .20 + heroGlow * .08, semanticColors.indigo, semanticColors.blueBright, .30 + heroFlatten * .12, heroAngle + 13) +
+      edgeOnGalaxySvg(mainGalaxyX - 18, Math.min(450, mainGalaxyY + 270), .20 + heroFlatten * .08, heroAngle + 31, true) +
+      ellipticalGalaxySvg(mainGalaxyX - 180, Math.max(62, mainGalaxyY - 98), .22 + heroGlow * .08, heroAngle - 28, false) +
     '</g>';
 
   const signalRail = researchSignals.slice(0, 5).map((signal, i) => {
@@ -2021,26 +2030,28 @@ const profileHeaderSvg = (themeName) => {
     '<rect width="1200" height="500" fill="' + cosmicTheme.bg + '"/>' +
     stars +
     foregroundDust +
-    '<circle cx="1034" cy="168" r="92" fill="url(#heroCoreGlow)" opacity=".42" data-hero-core-glow="luminous">' +
-      '<animate attributeName="r" values="84;102;84" dur="19s" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values=".26;.48;.26" dur="23s" repeatCount="indefinite"/>' +
+    '<circle cx="' + mainGalaxyX.toFixed(1) + '" cy="' + mainGalaxyY.toFixed(1) + '" r="' + (78 + heroGlow * 30).toFixed(1) + '" fill="url(#heroCoreGlow)" opacity="' + (.28 + heroGlow * .28).toFixed(3) + '" data-hero-core-glow="procedural">' +
+      '<animate attributeName="r" values="' + (72 + heroGlow * 22).toFixed(1) + ';' + (90 + heroGlow * 30).toFixed(1) + ';' + (72 + heroGlow * 22).toFixed(1) + '" dur="' + motionSeconds(dna, 19) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values="' + (.18 + heroGlow * .16).toFixed(3) + ';' + (.34 + heroGlow * .28).toFixed(3) + ';' + (.18 + heroGlow * .16).toFixed(3) + '" dur="' + motionSeconds(dna, 23) + 's" repeatCount="indefinite"/>' +
     '</circle>' +
     meteorField +
-    '<g data-nebula-layer="hero-violet" data-nebula-parallax="visible">' +
-      '<ellipse cx="1000" cy="182" rx="336" ry="174" fill="url(#nebulaA)" transform="rotate(-15 1000 182)" opacity=".36">' +
+    '<g data-nebula-layer="hero-violet" data-nebula-parallax="visible" data-composition-dna="live">' +
+      '<ellipse cx="' + (mainGalaxyX - 28).toFixed(1) + '" cy="' + (mainGalaxyY + 14).toFixed(1) + '" rx="' + (304 + heroGlow * 58).toFixed(1) + '" ry="' + (132 + heroFlatten * 82).toFixed(1) + '" fill="url(#nebulaA)" transform="rotate(' + (heroAngle - 15).toFixed(1) + ' ' + (mainGalaxyX - 28).toFixed(1) + ' ' + (mainGalaxyY + 14).toFixed(1) + ')" opacity="' + (.20 + heroGlow * .28).toFixed(3) + '">' +
         '<animate attributeName="opacity" values=".24;.58;.24" dur="18s" repeatCount="indefinite"/>' +
         '<animate attributeName="rx" values="318;356;330;318" dur="24s" repeatCount="indefinite"/>' +
         '<animate attributeName="ry" values="160;188;170;160" dur="27s" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-28,-10],[30,15],[-12,24],[-28,-10]], motionAmplitude) + '" dur="' + motionSeconds(dna, 23) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' + mainGalaxyX.toFixed(1) + ' ' + mainGalaxyY.toFixed(1) + ';' + (rotationDirection * 360) + ' ' + mainGalaxyX.toFixed(1) + ' ' + mainGalaxyY.toFixed(1) + '" dur="' + motionSeconds(dna, 96) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
-    '<g data-nebula-layer="hero-cyan" data-nebula-parallax="visible">' +
-      '<ellipse cx="934" cy="366" rx="326" ry="112" fill="url(#nebulaB)" transform="rotate(10 934 366)" opacity=".26">' +
+    '<g data-nebula-layer="hero-cyan" data-nebula-parallax="visible" data-composition-dna="live">' +
+      '<ellipse cx="' + (mainGalaxyX - 92).toFixed(1) + '" cy="' + Math.min(408, mainGalaxyY + 198).toFixed(1) + '" rx="' + (284 + heroGlow * 54).toFixed(1) + '" ry="' + (84 + heroFlatten * 58).toFixed(1) + '" fill="url(#nebulaB)" transform="rotate(' + (heroAngle + 12).toFixed(1) + ' ' + (mainGalaxyX - 92).toFixed(1) + ' ' + Math.min(408, mainGalaxyY + 198).toFixed(1) + ')" opacity="' + (.14 + heroGlow * .22).toFixed(3) + '">' +
         '<animate attributeName="opacity" values=".14;.42;.14" dur="21s" repeatCount="indefinite"/>' +
         '<animate attributeName="rx" values="306;344;318;306" dur="28s" repeatCount="indefinite"/>' +
         '<animate attributeName="ry" values="102;124;110;102" dur="25s" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[22,8],[-34,-14],[14,-22],[22,8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 29) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' + mainGalaxyX.toFixed(1) + ' ' + mainGalaxyY.toFixed(1) + ';' + (rotationDirection * -360) + ' ' + mainGalaxyX.toFixed(1) + ' ' + mainGalaxyY.toFixed(1) + '" dur="' + motionSeconds(dna, 118) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
     '<g data-deep-field-motion="parallax-drift">' +
       deepField +
