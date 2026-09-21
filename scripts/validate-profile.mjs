@@ -699,7 +699,7 @@ const animationFloors = new Map([
   ['header', 14],
   ['research', 4],
   ['research-mosaic', 8],
-  ['systems', 10],
+  ['systems', 9],
   ['capabilities', 6],
   ['contrib', 4],
   ['terrain', 8],
