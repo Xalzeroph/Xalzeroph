@@ -644,6 +644,7 @@ const forbiddenChineseUiFragments = [
   'FORKED REPOS',
   'STAR SHARE / REPOSITORY',
   'CUMULATIVE STAR TRACE',
+  'CURRENT STAR CONSTELLATION',
   'Identity and purpose only · metrics live in their owning domains.',
   '>HOMEPAGE<',
   '>PUBLIC SOURCE<'
@@ -789,14 +790,23 @@ for (const theme of ['light', 'dark']) {
 
   const observatory = read('assets/profile-observatory-' + theme + '.svg');
   const observatoryZh = read('assets/profile-observatory-zh-' + theme + '.svg');
-  for (const token of ['STAR DISTRIBUTION / REPOSITORY', 'PORTFOLIO SNAPSHOT', 'STAR SHARE / REPOSITORY', 'CUMULATIVE STAR TRACE']) {
+  for (const token of ['STAR DISTRIBUTION / REPOSITORY', 'PORTFOLIO SNAPSHOT', 'STAR SHARE / REPOSITORY']) {
     if (!observatory.includes(token)) fail('repository observatory lost owned panel: ' + token + ' in ' + theme);
+  }
+  const starHistoryLength = Array.isArray(data.stars?.history) ? data.stars.history.length : 0;
+  const expectedStarPanel = starHistoryLength > 1 ? 'CUMULATIVE STAR TRACE' : 'CURRENT STAR CONSTELLATION';
+  const expectedStarPanelZh = starHistoryLength > 1 ? '累计 STAR 轨迹' : '当前 STAR 星座';
+  if (!observatory.includes(expectedStarPanel)) {
+    fail('repository observatory star panel does not match available history in ' + theme + ': ' + expectedStarPanel);
   }
   for (const forbidden of ['LANGUAGE', 'DAYS SINCE PUSH', 'RELEASE', 'ACTIVE / 30D', 'CONTRIBUTION / 53 WEEKS', 'COLLAB PRS / 365D', 'TRAJECTORY / CURRENT']) {
     if (observatory.includes(forbidden)) fail('repository observatory crosses information-domain ownership: ' + forbidden + ' in ' + theme);
   }
-  for (const token of ['STAR 分布 / 仓库', '仓库组合快照', 'STAR 占比 / 仓库', '累计 STAR 轨迹']) {
+  for (const token of ['STAR 分布 / 仓库', '仓库组合快照', 'STAR 占比 / 仓库']) {
     if (!observatoryZh.includes(token)) fail('Chinese repository observatory lost owned panel: ' + token + ' in ' + theme);
+  }
+  if (!observatoryZh.includes(expectedStarPanelZh)) {
+    fail('Chinese repository observatory star panel does not match available history in ' + theme + ': ' + expectedStarPanelZh);
   }
 }
 
