@@ -552,3 +552,25 @@ README Current Signal and the kinetic ticker consume this same object. Downstrea
 Release authority now participates in `snapshotHash`. This closes the previous gap where a release-only change could be invisible to the hourly fast path. GitHub Release API failures are authority failures rather than silently becoming an empty release stream.
 
 Fast-path no-op requires both the pipeline state schema and canonical profile-data schema to match the current versions, so generated surfaces self-heal after schema upgrades even when repository facts are otherwise unchanged.
+
+
+### GitHub-native link chips
+
+Navigation and action links now use GitHub's own rendered `<kbd>` surface instead of naked anchors or third-party badge services.
+
+Canonical form:
+
+`<kbd><a href="...">...</a></kbd>`
+
+This is applied to locale switching, Website / GitHub / ORCID, secondary social links, canonical NOW state links, Profile Index anchors, selected-system links, the complete source-repository catalog, collaboration PR evidence, Activity work/release evidence, and ORCID publication links.
+
+Narrative citations remain ordinary prose links when they appear in long-form text. The goal is a consistent control vocabulary, not a badge wall.
+
+Implementation rules:
+
+- one `linkChip()` generator helper owns the markup;
+- CI rejects bare generated UI anchors inside canonical marker regions;
+- current-language labels use the same `kbd` visual grammar without pretending to be links;
+- no Shields, Vercel, external badge renderer, or remote image dependency is introduced.
+
+The branch was rendered through real GitHub in headless Edge after publication. GitHub preserved the nested `kbd > a` DOM: 40 rendered links remained inside native `kbd` elements, including Website and ORCID.
