@@ -14,6 +14,9 @@
 <p align="center"><sub>Chengdu Sichuan · 可合作</sub></p>
 <!-- profile_identity ends -->
 
+<!-- workflow_status starts -->
+<!-- workflow_status ends -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-ticker-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-ticker-zh-light.svg">
@@ -244,6 +247,28 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 <!-- activity_stream starts -->
 <table><tr><td width="50%" valign="top"><b>工作流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>— 2026-09-21 · TypeScript · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>— 2026-09-21 · Python · 2 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a></kbd> <sub>— 2026-09-20 · Rust · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></kbd> <sub>— 2026-09-17 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a></kbd> <sub>— 2026-07-18 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a></kbd> <sub>— 2026-05-23 · Python · 1 ★</sub><br></td><td width="50%" valign="top"><b>发布流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · Charterion v0.5.0</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><b>Charterion · Charterion v0.4.1</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><b>math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</b></a></kbd> <sub>— 2026-05-11</sub><br></td></tr></table>
 <!-- activity_stream ends -->
+
+</details>
+
+> [!NOTE]
+> 仓库事实、贡献信号、Release、开源协作证据与论文信息都由 GitHub 与公开 ORCID 的规范状态自动生成；第三方 Profile 统计组件不进入权威数据链。
+
+<details>
+<summary><b>这个 Profile 如何保持实时</b> · <sub>GitHub 原生 Mermaid 数据流</sub></summary>
+
+<br>
+
+<a id="profile-system-mermaid"></a>
+
+```mermaid
+flowchart LR
+  GH[GitHub 资料 + 仓库] --> M[profile-data.json]
+  ORCID[公开 ORCID works] --> M
+  M --> R[README + 本地 SVG]
+  M --> P[GitHub Pages profile-live.js]
+  R --> G[GitHub Profile]
+  P --> W[主页 + Archive]
+```
 
 </details>
 
