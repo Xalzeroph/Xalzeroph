@@ -236,6 +236,16 @@ a math_modeling-agent
 </details>
 
 <!-- contributor_projects starts -->
+<details open>
+<summary><b>外部项目贡献者作品集</b> · <sub>全历史已合并 PR · 项目级证据</sub></summary>
+
+<br>
+
+<table><tr><td width="50%" valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 个已合并 PR · ★ 8187 · ⑂ 3909 · 最近 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td><td width="50%"></td></tr></table>
+
+<p align="center"><sub>完全由 GitHub 数据生成：从全历史 merged PR 聚合到项目；存在公开 adoption 信号时，用 stars / forks 抑制纯 PR 数量对展示排序的支配。</sub></p>
+
+</details>
 <!-- contributor_projects ends -->
 
 <!-- collaboration_stream starts -->

@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 8,
-  "snapshotHash": "5742a9e741297d625f309c6c92e32f52aa95ee376cff324bff44e1e53cb765cd",
+  "schemaVersion": 9,
+  "snapshotHash": "2a61dfb6ecbd1d4592a9b04d86aaa4511918013852ea5f1f7b324c026be7836f",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -72,9 +72,9 @@
       "languageDiversity": 0.3539278246597007,
       "repositoryConcentration": 0.2222222222222222,
       "repositoryActivity": 0.6666666666666666,
-      "contributionBurstiness": 0.816740195686054,
-      "contributionMomentum": 0.9998989783589033,
-      "activityIntensity": 0.9692438918879939,
+      "contributionBurstiness": 0.816730114661,
+      "contributionMomentum": 0.9998989967733757,
+      "activityIntensity": 0.9692609738692886,
       "continuity": 0.13150684931506848,
       "collaborationBreadth": 0.8946007754381357,
       "collaborationIntensity": 0.9999869927023459,
@@ -84,9 +84,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.830329,
-        "amplitudeScale": 1.156812,
-        "durationScale": 0.869908,
+        "energy": 0.830334,
+        "amplitudeScale": 1.156814,
+        "durationScale": 0.869907,
         "composition": {
           "centerX": 0.4967,
           "centerY": 0.4965,
@@ -152,9 +152,9 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.942638,
-        "amplitudeScale": 1.132454,
-        "durationScale": 0.871288,
+        "energy": 0.942642,
+        "amplitudeScale": 1.132455,
+        "durationScale": 0.871287,
         "composition": {
           "centerX": 0.5879,
           "centerY": 0.5761,
@@ -169,9 +169,9 @@
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.668978,
-        "amplitudeScale": 1.069864,
-        "durationScale": 0.934994,
+        "energy": 0.668982,
+        "amplitudeScale": 1.069865,
+        "durationScale": 0.934993,
         "composition": {
           "centerX": 0.4047,
           "centerY": 0.4174,
@@ -203,9 +203,9 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.427723,
-        "amplitudeScale": 1.006461,
-        "durationScale": 0.99568,
+        "energy": 0.427731,
+        "amplitudeScale": 1.006463,
+        "durationScale": 0.995678,
         "composition": {
           "centerX": 0.6053,
           "centerY": 0.5887,
@@ -259,9 +259,9 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9275214433971241,
-          "entropy": 0.9189340539671518,
-          "targetCoverage": 0.9270294486347443
+          "coverage": 0.9275224165152882,
+          "entropy": 0.9189321708095786,
+          "targetCoverage": 0.9270291473295326
         },
         "languages": {
           "count": 3,
@@ -277,9 +277,15 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9470912052058557,
+          "coverage": 0.9470912052058558,
           "entropy": 0.9495700187750129,
           "targetCoverage": 0.9319312030040021
+        },
+        "contributorProjects": {
+          "count": 1,
+          "coverage": 0.9396454754352902,
+          "entropy": 0.17884187825849857,
+          "targetCoverage": 0.8086147005213598
         },
         "collaborationRepositories": {
           "count": 4,
@@ -289,9 +295,9 @@
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.08000770038776467,
-          "entropy": 0.999999999381682,
-          "targetCoverage": 0.9399999999010692
+          "coverage": 0.08081572991121404,
+          "entropy": 0.9999999994018254,
+          "targetCoverage": 0.9399999999042921
         },
         "releases": {
           "count": 3,
@@ -347,6 +353,9 @@
         "vehicle-window-restoration",
         "math_modeling-agent",
         "C-ACT"
+      ],
+      "contributorProjects": [
+        "isaac-sim/IsaacLab"
       ],
       "collaborationRepositories": [
         "00zero-zero/pair-engineering-lab",
@@ -578,9 +587,9 @@
       "from": "2025-09-22T00:00:00.000Z",
       "to": "2026-09-21T23:59:59.000Z",
       "summary": {
-        "total": 6267,
+        "total": 6268,
         "activeDays": 48,
-        "maxDay": 1475,
+        "maxDay": 1476,
         "longestStreak": 16
       },
       "days": [
@@ -2042,7 +2051,7 @@
         ],
         [
           "2026-09-21",
-          1475
+          1476
         ]
       ]
     },
@@ -3519,6 +3528,149 @@
       ]
     },
     "collaboration": {
+      "contributorPortfolio": {
+        "query": "author:Xalzeroph is:pr is:merged",
+        "searchTotal": 529,
+        "indexedMergedPullRequests": 529,
+        "truncated": false,
+        "internalNamespaces": [
+          "xalzeroph"
+        ],
+        "selectionBasis": "merged-prs+public-adoption",
+        "projects": [
+          {
+            "repository": "isaac-sim/IsaacLab",
+            "owner": "isaac-sim",
+            "name": "IsaacLab",
+            "url": "https://github.com/isaac-sim/IsaacLab",
+            "description": "Unified framework for robot learning with multi-physics/renderer support",
+            "language": "Python",
+            "stars": 8187,
+            "forks": 3909,
+            "topics": [
+              "isaac-sim",
+              "omniverse-kit-extension",
+              "robot-learning",
+              "robotics"
+            ],
+            "archived": false,
+            "pushedAt": "2026-09-21T16:52:53Z",
+            "mergedPullRequests": 1,
+            "firstMergedAt": "2026-09-21T07:06:59Z",
+            "lastMergedAt": "2026-09-21T07:06:59Z",
+            "lastPullRequestNumber": 7902,
+            "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7902",
+            "lastPullRequestTitle": "fix(frame-transformer): keep duplicate implicit offsets distinct",
+            "adoptionSignal": 12096,
+            "impactScore": 367.781335
+          },
+          {
+            "repository": "00zero-zero/pair-engineering-lab",
+            "owner": "00zero-zero",
+            "name": "pair-engineering-lab",
+            "url": "https://github.com/00zero-zero/pair-engineering-lab",
+            "description": "Independent, reviewable engineering contributions for real pair-programming and collaboration practice.",
+            "language": "",
+            "stars": 0,
+            "forks": 1,
+            "topics": [],
+            "archived": false,
+            "pushedAt": "2026-09-21T16:34:34Z",
+            "mergedPullRequests": 99,
+            "firstMergedAt": "2026-09-21T15:46:23Z",
+            "lastMergedAt": "2026-09-21T16:34:34Z",
+            "lastPullRequestNumber": 100,
+            "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
+            "lastPullRequestTitle": "docs: add Secret rotation",
+            "adoptionSignal": 1,
+            "impactScore": 7.643619
+          },
+          {
+            "repository": "00zero-zero/github-collaboration-lab",
+            "owner": "00zero-zero",
+            "name": "github-collaboration-lab",
+            "url": "https://github.com/00zero-zero/github-collaboration-lab",
+            "description": "Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.",
+            "language": "PowerShell",
+            "stars": 0,
+            "forks": 1,
+            "topics": [],
+            "archived": false,
+            "pushedAt": "2026-09-21T15:41:00Z",
+            "mergedPullRequests": 16,
+            "firstMergedAt": "2026-09-21T15:17:35Z",
+            "lastMergedAt": "2026-09-21T15:41:00Z",
+            "lastPullRequestNumber": 38,
+            "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
+            "lastPullRequestTitle": "chore: add markdownlint configuration",
+            "adoptionSignal": 1,
+            "impactScore": 5.087197
+          },
+          {
+            "repository": "00zero-zero/agent-runtime-engineering-notes",
+            "owner": "00zero-zero",
+            "name": "agent-runtime-engineering-notes",
+            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
+            "description": "Engineering notes on agent runtimes, orchestration, observability, and experiment systems.",
+            "language": "",
+            "stars": 0,
+            "forks": 1,
+            "topics": [],
+            "archived": false,
+            "pushedAt": "2026-09-21T15:32:30Z",
+            "mergedPullRequests": 10,
+            "firstMergedAt": "2026-09-21T15:19:32Z",
+            "lastMergedAt": "2026-09-21T15:32:30Z",
+            "lastPullRequestNumber": 20,
+            "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/20",
+            "lastPullRequestTitle": "docs: add shutdown ordering guide",
+            "adoptionSignal": 1,
+            "impactScore": 4.459184
+          },
+          {
+            "repository": "00zero-zero/research-reproducibility-notes",
+            "owner": "00zero-zero",
+            "name": "research-reproducibility-notes",
+            "url": "https://github.com/00zero-zero/research-reproducibility-notes",
+            "description": "Practical notes on reproducible experiments, Git workflows, and research infrastructure.",
+            "language": "",
+            "stars": 0,
+            "forks": 1,
+            "topics": [],
+            "archived": false,
+            "pushedAt": "2026-09-21T15:31:32Z",
+            "mergedPullRequests": 10,
+            "firstMergedAt": "2026-09-21T15:18:34Z",
+            "lastMergedAt": "2026-09-21T15:31:32Z",
+            "lastPullRequestNumber": 20,
+            "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
+            "lastPullRequestTitle": "docs: add hardware provenance guide",
+            "adoptionSignal": 1,
+            "impactScore": 4.459182
+          },
+          {
+            "repository": "Xalzeroph-Research/agent-research-sem",
+            "owner": "Xalzeroph-Research",
+            "name": "agent-research-sem",
+            "url": "https://github.com/Xalzeroph-Research/agent-research-sem",
+            "description": "",
+            "language": "Python",
+            "stars": 1,
+            "forks": 0,
+            "topics": [],
+            "archived": false,
+            "pushedAt": "2026-09-14T01:39:16Z",
+            "mergedPullRequests": 1,
+            "firstMergedAt": "2026-08-29T06:32:10Z",
+            "lastMergedAt": "2026-08-29T06:32:10Z",
+            "lastPullRequestNumber": 1,
+            "lastPullRequestUrl": "https://github.com/Xalzeroph-Research/agent-research-sem/pull/1",
+            "lastPullRequestTitle": "ROLE 09: harden SEM method authority and recovery contracts",
+            "adoptionSignal": 1,
+            "impactScore": 1.973842
+          }
+        ]
+      },
       "repositories": [
         {
           "repository": "00zero-zero/pair-engineering-lab",
@@ -3591,7 +3743,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88722,
+          "stars": 88726,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -4805,18 +4957,6 @@
           "number": 27,
           "state": "CLOSED",
           "mergedAt": "",
-          "repository": "00zero-zero/pair-engineering-lab",
-          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
-          "owner": "00zero-zero"
-        },
-        {
-          "occurredAt": "2026-09-21T15:46:23Z",
-          "createdAt": "2026-09-21T15:46:08Z",
-          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/1",
-          "title": "docs: define pair contribution contract",
-          "number": 1,
-          "state": "MERGED",
-          "mergedAt": "2026-09-21T15:46:23Z",
           "repository": "00zero-zero/pair-engineering-lab",
           "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
           "owner": "00zero-zero"
@@ -6373,6 +6513,8 @@
   "provenance": {
     "githubUser": "https://api.github.com/users/Xalzeroph",
     "githubRepositories": "https://api.github.com/users/Xalzeroph/repos",
+    "githubOrganizations": "https://api.github.com/users/Xalzeroph/orgs",
+    "githubMergedPullRequests": "https://api.github.com/search/issues?q=author%3AXalzeroph%20is%3Apr%20is%3Amerged",
     "githubGraphql": "https://api.github.com/graphql",
     "githubProfileHtml": "https://github.com/Xalzeroph",
     "githubLanguageColors": "https://raw.githubusercontent.com/ozh/github-colors/master/colors.json",

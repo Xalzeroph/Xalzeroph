@@ -236,6 +236,16 @@ a math_modeling-agent
 </details>
 
 <!-- contributor_projects starts -->
+<details open>
+<summary><b>External contributor portfolio</b> · <sub>all-time merged PRs · project-level evidence</sub></summary>
+
+<br>
+
+<table><tr><td width="50%" valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 merged PR · ★ 8187 · ⑂ 3909 · last 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td><td width="50%"></td></tr></table>
+
+<p align="center"><sub>Generated entirely from GitHub data: all-time merged PRs are aggregated by project; when public adoption signals exist, stars / forks prevent raw PR volume from dominating the portfolio.</sub></p>
+
+</details>
 <!-- contributor_projects ends -->
 
 <!-- collaboration_stream starts -->
