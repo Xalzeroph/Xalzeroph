@@ -1,11 +1,13 @@
-export const PROFILE_RENDER_CONTRACT = 40;
+export const PROFILE_RENDER_CONTRACT = 41;
 export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   hero: Object.freeze({
     atmosphere: 'deep-cinematic-field',
     motion: 'nebula-meteor-parallax',
-    intensity: 'high'
+    intensity: 'high',
+    drifts: Object.freeze([[-1.8,.8],[2.6,-1.2],[-3.8,1.7]]),
+    durations: Object.freeze([136,98,72])
   }),
   galaxy: Object.freeze({
     atmosphere: 'spiral-galaxy',
@@ -14,7 +16,9 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     structure: 'elliptical-bulge-with-dust-lanes',
     core: 'elliptical-bulge',
     dustLanes: 4,
-    armAccent: 'restrained'
+    armAccent: 'restrained',
+    drifts: Object.freeze([[-1.2,.6],[2.1,-.8],[-2.9,1.3]]),
+    durations: Object.freeze([172,128,94])
   }),
   research: Object.freeze({
     stem: 'research',
@@ -33,9 +37,9 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   }),
   systems: Object.freeze({
     stem: 'systems',
-    visual: 'constellation-ledger',
+    visual: 'system-lifecycle-ledger',
     atmosphere: 'constellation-dust',
-    motion: 'constellation-drift',
+    motion: 'lifecycle-scan',
     atmosphereMotion: 'constellation-orbit',
     handoff: 'constellation-whisper',
     accent: 2,
@@ -93,9 +97,9 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   }),
   long: Object.freeze({
     stem: 'archive',
-    visual: 'archive-bridge',
+    visual: 'portfolio-timefield',
     atmosphere: 'archive-horizon',
-    motion: 'redshift-wave',
+    motion: 'temporal-redshift',
     atmosphereMotion: 'redshift-parallax',
     handoff: 'redshift-trace',
     accent: 3,

@@ -88,6 +88,18 @@ export const deriveProfileSignals = ({
 
 const domainEnergy = (domain, s = {}) => {
   switch (domain) {
+    case 'hero':
+      return .28 * s.activityIntensity +
+        .24 * s.researchBreadth +
+        .20 * s.repositoryActivity +
+        .16 * s.collaborationBreadth +
+        .12 * s.languageDiversity;
+    case 'galaxy':
+      return .24 * s.repositoryActivity +
+        .22 * s.researchBreadth +
+        .20 * s.languageDiversity +
+        .18 * (1 - s.repositoryConcentration) +
+        .16 * s.starMomentum;
     case 'research':
       return .46 * s.researchBreadth + .34 * s.repositoryActivity + .20 * s.languageDiversity;
     case 'systems':
@@ -132,9 +144,9 @@ export const deriveDomainMotionDNA = ({
   });
 };
 
-export const deriveEditorialMotionDNA = ({ identity, signals, manifest }) =>
+const deriveMotionSet = ({ identity, signals, manifest, domains }) =>
   Object.freeze(Object.fromEntries(
-    ['research','systems','open','observatory','activity','long'].map(domain => {
+    domains.map(domain => {
       const spec = manifest?.[domain] || {};
       return [domain, deriveDomainMotionDNA({
         identity,
@@ -145,3 +157,25 @@ export const deriveEditorialMotionDNA = ({ identity, signals, manifest }) =>
       })];
     })
   ));
+
+export const PROFILE_MOTION_DOMAINS = Object.freeze([
+  'hero',
+  'galaxy',
+  'research',
+  'systems',
+  'open',
+  'observatory',
+  'activity',
+  'long'
+]);
+
+export const deriveProfileMotionDNA = ({ identity, signals, manifest }) =>
+  deriveMotionSet({ identity, signals, manifest, domains: PROFILE_MOTION_DOMAINS });
+
+export const deriveEditorialMotionDNA = ({ identity, signals, manifest }) =>
+  deriveMotionSet({
+    identity,
+    signals,
+    manifest,
+    domains: ['research','systems','open','observatory','activity','long']
+  });

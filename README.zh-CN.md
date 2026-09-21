@@ -74,7 +74,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>信号马赛克</b> · <sub>加权 treemap 视图</sub></summary>
 
 <br>
@@ -89,7 +89,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>拓扑视图</b> · <sub>关系图</sub></summary>
 
 <br>
@@ -144,7 +144,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details open>
+<details>
 <summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>
 
 <br>
@@ -183,7 +183,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="包含 365 天热力图、贡献总量、活跃天数、连续贡献、峰值日与上一窗口对比的贡献遥测。" src="./assets/profile-contrib-zh-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>贡献分析</b> · <sub>地形与同比轨迹</sub></summary>
 
 <br>
@@ -254,7 +254,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </details>
 <!-- achievement_wall ends -->
 
-<details open>
+<details>
 <summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
 
 <br>
@@ -295,7 +295,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="由近期推送与发布生成的深空时间序列。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
 
 <br>
@@ -308,7 +308,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details open>
+<details>
 <summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>
 
 <br>
@@ -332,7 +332,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details open>
+<details>
 <summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
 
 <br>
@@ -362,7 +362,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-archive-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-archive-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-archive-zh-light.svg">
-  <img alt="从当前公开信号通往持续生长个人档案的长期索引桥梁。" src="./assets/profile-archive-zh-light.svg" width="100%">
+  <img alt="按仓库创建时间与最近公开推送时间展示的项目演化时间场。" src="./assets/profile-archive-zh-light.svg" width="100%">
 </picture>
 
 <!-- long_view starts -->

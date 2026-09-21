@@ -201,3 +201,50 @@ Initial integration is conservative:
 - editorial starfield drift and duration consume domain motion DNA;
 - Research nebula translation amplitude/duration consume the same DNA while retaining clearly visible movement;
 - the historical v24/v28 Event Horizon geometry is untouched.
+
+
+## Third study pass: profile as edited narrative, not a card catalog
+
+### Nate Moore / Jhey — one signature object can carry identity
+
+The strongest profiles often do not maximize component count. A concise narrative plus one memorable live or animated object creates stronger recall than many equivalent cards.
+
+Adopt:
+- keep Hero and Galaxy as signature surfaces;
+- make their motion respond to live data so the memorable object is also factual;
+- subordinate deep diagnostic views behind progressive disclosure.
+
+### gitglance — animation must degrade into a complete static composition
+
+A strong SVG is still legible when animation is disabled. Motion adds hierarchy and life but cannot be required to decode the data.
+
+Adopt:
+- every animated mark has a meaningful static starting state;
+- no critical label or relationship is only revealed through motion;
+- reduced-motion remains a first-class validation contract.
+
+### github-candles — a new view must introduce a new semantic axis
+
+Its contribution chart is interesting because it reframes activity as change over time rather than drawing another heatmap.
+
+Adopt:
+- reject a new surface when it only restyles facts already visible elsewhere;
+- prioritize new axes: lifecycle, temporal evolution, relation topology, composition, momentum, or provenance.
+
+### snake-and-commits — algorithmic motion beats decorative motion
+
+The visual is memorable because the path is computed from the contribution field. The animation has a data-dependent problem to solve.
+
+Adopt:
+- prefer motion paths or morphology produced from profile facts;
+- continue migrating fixed decorative animation toward bounded Motion DNA or precomputed factual trajectories.
+
+## v41 visual/product consequences
+
+The profile now treats first-pass attention as a budget, not just SVG count.
+
+- Hero and Galaxy join the Motion DNA model so the two signature cosmic surfaces respond to current activity while preserving stable identity-seeded personality.
+- Systems changes from a description-heavy constellation card grid into a **system lifecycle ledger**: creation, latest public push, language, stars/forks, and recency are comparable on one time scale.
+- Long View changes from four abstract counters into a **portfolio timefield**: repository lifetimes are shown directly from creation to latest public push, with language color and recent-edge beacons.
+- Deep detail surfaces remain available but selected secondary disclosures default closed. This keeps the page information-complete without making the first reading pass visually flat or exhausting.
+- Mobile navigation now exposes all seven information domains instead of silently truncating the last one.

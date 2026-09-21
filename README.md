@@ -74,7 +74,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>Signal mosaic</b> · <sub>weighted treemap view</sub></summary>
 
 <br>
@@ -89,7 +89,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>Topology view</b> · <sub>relation graph</sub></summary>
 
 <br>
@@ -144,7 +144,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details open>
+<details>
 <summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>
 
 <br>
@@ -183,7 +183,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="365-day contribution telemetry with heatmap, totals, active days, streak, peak day, and previous-window comparison." src="./assets/profile-contrib-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>Contribution analysis</b> · <sub>terrain and year-over-year trajectory</sub></summary>
 
 <br>
@@ -254,7 +254,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </details>
 <!-- achievement_wall ends -->
 
-<details open>
+<details>
 <summary><b>Repository analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
 
 <br>
@@ -295,7 +295,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Deep-field chronology generated from recent pushes and releases." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>Cadence raster</b> · <sub>180-day push / release density</sub></summary>
 
 <br>
@@ -308,7 +308,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details open>
+<details>
 <summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>
 
 <br>
@@ -332,7 +332,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details open>
+<details>
 <summary><b>On the name — X / ZERO / ALEPH</b></summary>
 
 <br>

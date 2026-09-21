@@ -1520,9 +1520,9 @@ for (const theme of ['light','dark']) {
     fail('mobile Hero lost visible layered cinematic deep-space motion in ' + theme);
   }
   const longViewContract = domainVisualContracts.find(contract => contract.domain === 'long');
-  if (!archive.includes('data-visual-grammar="archive-bridge"') ||
+  if (!archive.includes('data-visual-grammar="' + longViewContract.visual + '"') ||
       !archive.includes('data-motion-grammar="' + longViewContract.motion + '"')) {
-    fail('Long View archive bridge missing in ' + theme);
+    fail('Long View portfolio timefield missing in ' + theme);
   }
 }
 
@@ -1531,6 +1531,32 @@ for (const theme of ['light','dark']) {
   const mobileHeader = read('assets/profile-header-mobile-' + theme + '.svg');
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
   const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+
+  for (const [source, label, domain] of [
+    [header, 'desktop Hero', 'hero'],
+    [mobileHeader, 'mobile Hero', 'hero'],
+    [galaxy, 'desktop Galaxy', 'galaxy'],
+    [mobileGalaxy, 'mobile Galaxy', 'galaxy']
+  ]) {
+    if (!source.includes('data-motion-dna="' + domain + '"') ||
+        !source.includes('data-motion-dna-seed=') ||
+        !source.includes('data-motion-energy=')) {
+      fail(label + ' lost signature-surface Motion DNA in ' + theme);
+    }
+  }
+
+  const systems = read('assets/profile-systems-' + theme + '.svg');
+  const systemsMobile = read('assets/profile-systems-mobile-' + theme + '.svg');
+  const archive = read('assets/profile-archive-' + theme + '.svg');
+  const archiveMobile = read('assets/profile-archive-mobile-' + theme + '.svg');
+  if ((systems.match(/data-system-lifecycle=/g) || []).length < Math.min(3, Number(state.repositoriesChecked || 0)) ||
+      (systemsMobile.match(/data-mobile-system-lifecycle=/g) || []).length < Math.min(3, Number(state.repositoriesChecked || 0))) {
+    fail('Systems lifecycle encoding missing or under-populated in ' + theme);
+  }
+  if ((archive.match(/data-repo-lifecycle=/g) || []).length < Math.min(3, Number(state.repositoriesChecked || 0)) ||
+      (archiveMobile.match(/data-mobile-repo-lifecycle=/g) || []).length < Math.min(3, Number(state.repositoriesChecked || 0))) {
+    fail('Long View portfolio lifecycle encoding missing or under-populated in ' + theme);
+  }
 
   if (!header.includes('data-visual-grammar="cinematic-deep-field-banner"') ||
       !header.includes('data-motion-grammar="nebula-meteor-parallax"')) {
@@ -2052,6 +2078,9 @@ if (data.schemaVersion !== 4) fail('profile-data.json schemaVersion must be 4');
 if (!/^[a-f0-9]{64}$/.test(String(data.snapshotHash || ''))) fail('profile-data.json snapshotHash must be SHA-256');
 if (!data.identity?.login) fail('profile-data.json identity.login is missing');
 if (!Array.isArray(data.repositories?.source)) fail('profile-data.json repositories.source must be an array');
+for (const [index, repo] of (Array.isArray(data.repositories?.source) ? data.repositories.source : []).entries()) {
+  if (!String(repo?.createdAt || '').trim()) fail('profile-data.json repositories.source[' + index + '].createdAt is missing');
+}
 if (!Array.isArray(data.languages)) fail('profile-data.json languages must be an array');
 if (!Array.isArray(data.researchSignals)) fail('profile-data.json researchSignals must be an array');
 if (!Array.isArray(data.publications)) fail('profile-data.json publications must be an array');
@@ -2066,6 +2095,14 @@ for (const [index, item] of (Array.isArray(data.achievements) ? data.achievement
 if (!data.contributions?.current?.summary) fail('profile-data.json current contribution summary missing');
 if (!data.contributions?.previous?.summary) fail('profile-data.json previous contribution summary missing');
 if (!Array.isArray(data.stars?.history)) fail('profile-data.json stars.history must be an array');
+for (const domain of ['hero','galaxy','research','systems','open','observatory','activity','long']) {
+  const dna = data.visualModel?.motionDna?.[domain];
+  if (!dna?.seed || !Number.isFinite(Number(dna?.energy)) ||
+      !Number.isFinite(Number(dna?.amplitudeScale)) ||
+      !Number.isFinite(Number(dna?.durationScale))) {
+    fail('profile-data.json visualModel.motionDna.' + domain + ' is incomplete');
+  }
+}
 
 if (!workflow.includes('PROFILE_USERNAME: ${{ github.repository_owner }}')) fail('workflow must derive PROFILE_USERNAME from github.repository_owner');
 if (workflow.includes('PROFILE_USERNAME: Xalzeroph')) fail('workflow contains a hard-coded profile username');
