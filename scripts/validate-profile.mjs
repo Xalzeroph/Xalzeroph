@@ -1515,6 +1515,11 @@ for (const theme of ['light', 'dark']) {
 const stripCosmicAtmosphere = source =>
   source.replace(/<!-- cosmic-atmosphere:start -->[\s\S]*?<!-- cosmic-atmosphere:end -->/g, '');
 
+const largeStructuralCircles = (source, threshold = 12) =>
+  [...source.matchAll(/<circle\b[^>]*\br="([\d.]+)"/g)]
+    .map(match => Number(match[1]))
+    .filter(radius => Number.isFinite(radius) && radius > threshold);
+
 for (const theme of ['light','dark']) {
   const systems = read('assets/profile-systems-' + theme + '.svg');
   const footprint = read('assets/profile-footprint-' + theme + '.svg');
@@ -1523,7 +1528,7 @@ for (const theme of ['light','dark']) {
   const structuralSystems = stripCosmicAtmosphere(systems);
   const structuralActivity = stripCosmicAtmosphere(activity);
 
-  if ((structuralSystems.match(/<circle\b/g) || []).length > 18) {
+  if (largeStructuralCircles(structuralSystems).length) {
     fail('systems regressed to halo-heavy node rendering in ' + theme);
   }
   if (/<rect\b[^>]*rx="10"/.test(footprint)) {
@@ -1544,7 +1549,7 @@ for (const theme of ['light','dark']) {
   const structuralMobileSystems = stripCosmicAtmosphere(mobileSystems);
   const structuralMobileActivity = stripCosmicAtmosphere(mobileActivity);
 
-  if ((structuralMobileSystems.match(/<circle\b/g) || []).length > 8) {
+  if (largeStructuralCircles(structuralMobileSystems).length) {
     fail('mobile systems regressed to halo-heavy rendering in ' + theme);
   }
   if (/<rect\b[^>]*height="16"/.test(mobileFootprint)) {
@@ -1566,8 +1571,8 @@ for (const theme of ['light','dark']) {
       (systems.match(/data-system-lifecycle=/g) || []).length < 3) {
     fail('desktop Systems lost bounded three-column safe grid in ' + theme);
   }
-  if (!mobileSystems.includes('data-layout="four-safe-rows"')) {
-    fail('mobile Systems lost bounded row layout in ' + theme);
+  if (!mobileSystems.includes('data-layout="adaptive-safe-rows"')) {
+    fail('mobile Systems lost adaptive row layout in ' + theme);
   }
   if ((header.match(/data-nebula-parallax="visible"/g) || []).length < 2 ||
       (header.match(/<animateTransform\b/g) || []).length < 6 ||
