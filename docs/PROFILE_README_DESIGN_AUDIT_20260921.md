@@ -729,3 +729,104 @@ Useful GitHub-native features are preferred when semantically appropriate:
 - math notation in the identity story.
 
 Mermaid is explicitly prohibited in the Profile README. Alerts are not used decoratively. Arbitrary colored link labels remain repository-local SVG pills because GitHub does not expose a generic native label component for arbitrary README links.
+
+
+## Five-domain information ownership contract
+
+The profile is intentionally limited to five top-level information domains. The decision follows repeated patterns observed across strong Profile READMEs rather than a desire to maximize section count:
+
+- **tw93** demonstrates that live releases/content work best as compact streams rather than independent dashboard sections.
+- **orhun** demonstrates the value of a concise current-work surface and a broad repository catalog without turning every fact into a top-level section.
+- **rednafi** demonstrates editorial restraint: a very small number of default surfaces can carry more authority than a dense widget wall.
+- **jh3y** demonstrates the value of a single dominant visual focal point.
+- **Simon Willison** demonstrates generated release/content streams with GitHub-native automation.
+- **BEPb / large catalog profiles** demonstrate module breadth and progressive disclosure, but external stats walls, visitor counters, snake widgets, trophy walls, Mermaid, and unrelated badge collections are deliberately rejected.
+
+The resulting hierarchy is:
+
+| Domain | Default surface | Submodules behind disclosure | Exclusive factual owner |
+| --- | --- | --- | --- |
+| Research Atlas | repository × research-signal relation matrix | dual polar capability field; research topology; conditional ORCID output constellation | research signals and code-language capability |
+| Systems | selected-system orbital constellation | selected-system identity cards; full public-source catalog | system identity, purpose, description, license, homepage |
+| Open Source | contribution-type → public-repository alluvial flow | contribution calendar; contribution terrain; trajectory comparison; canonical PR evidence | external commits, pull requests, reviews, contribution history |
+| Observatory | repository portfolio bento | repository star/fork dumbbell distribution; star momentum; objective milestones; updater health | repository count, stars, forks, star/fork history |
+| Activity | dual push/release timeline | activity runtime console; recent push/release chronology; late identity/name geometry | push chronology, releases, current event pointers |
+
+Hero is not a sixth data domain. It owns identity, stable signature, primary links, and the canonical NOW pointer only. It may point to a current build/release/contribution event, but it must not duplicate aggregate metrics.
+
+### Information non-duplication
+
+A fact can be visualized repeatedly **inside its owning domain**, but it must not be restated as a metric in another domain.
+
+Examples:
+
+- language distribution may appear as a polar field and relation context inside Research, but not in Systems or Observatory;
+- stars may appear as totals, lollipops, share partitions, history lines, and milestones inside Observatory, but not as Systems node size or Activity metadata;
+- push dates may appear in Activity timelines and activity evidence, but not as Observatory freshness;
+- external PR/commit/review counts belong only to Open Source;
+- Systems may describe what a repository is and link to its homepage/license, but must not repeat language/star/fork/push metrics.
+
+These boundaries are now enforced by CI against both generated Markdown marker blocks and SVG payloads.
+
+## Visual grammar allocation
+
+The default five domain visuals must be immediately distinguishable in a still frame. Each one declares machine-readable SVG metadata and CI rejects duplicate primary grammars.
+
+| Domain | Primary chart grammar | Primary motion grammar | Supporting techniques |
+| --- | --- | --- | --- |
+| Research Atlas | relation matrix | scan + node pulse | weighted dots, rotated axes, detail radar/polar field |
+| Systems | orbital constellation | orbit + packet transfer | counter-rotation, halo pulse, equal-size identity nodes |
+| Open Source | alluvial / Sankey flow | directional dash flow | weighted curves, source cards, event pulse |
+| Observatory | bento portfolio | lollipop + segment breathing + trace | numeric snapshot, lollipop distribution, partition band, cumulative line |
+| Activity | dual timeline | tracer + node halo | work/release lanes, date nodes, terminal clip reveal |
+
+Supporting/detail visual grammars already available elsewhere in the profile include:
+
+- 3D wireframe / tesseract-like projection;
+- route/orbit navigation map;
+- radar/polar polygon;
+- graph topology;
+- calendar heatmap;
+- ridgeline terrain;
+- paired comparison bars;
+- dumbbell plot;
+- cumulative line/area trace;
+- radial progress rings;
+- terminal/console reveal;
+- ordered sequence geometry;
+- ORCID constellation;
+- capsule micro-UI.
+
+### Motion vocabulary
+
+The profile deliberately uses multiple motion primitives rather than repeating a generic pulse everywhere:
+
+- path tracer via `animateMotion`;
+- directional dash offset;
+- clockwise/counter-clockwise rotation;
+- radius pulse;
+- expanding halo;
+- opacity breathing;
+- scanline translation;
+- clip-path/typewriter reveal;
+- path drawing;
+- bar growth;
+- radial sweep;
+- staggered node timing;
+- marquee rail;
+- segment breathing;
+- moving crosshair / locator.
+
+Every generated SVG also includes a `prefers-reduced-motion` policy. Motion remains information-bearing and bounded by per-surface animation floors/ceilings.
+
+## Typography scale
+
+The SVG typography system has three roles:
+
+- UI / labels: `-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Helvetica, Arial, sans-serif`;
+- data / code: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace`;
+- editorial display: `Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, Times New Roman, serif`.
+
+Default domain hero titles use a 30 px editorial serif at the 1200 px SVG canvas scale. Section identifiers use approximately 11 px bold UI text with increased tracking; panel headers use 8.5–10 px UI text; data labels use the mono stack where exact values or dates matter.
+
+The purpose is not merely consistency. Serif display text creates editorial hierarchy, Sans handles interface/navigation semantics, and Mono identifies machine-derived facts.
