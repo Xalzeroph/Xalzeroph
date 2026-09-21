@@ -48,7 +48,7 @@ const ownership = {
     research: ['Research Atlas', ['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']],
     systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['Open Source', ['profile-footprint-', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
-    observatory: ['Observatory', ['profile-observatory-', 'profile-achievements-', '<!-- achievement_wall starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
+    observatory: ['Observatory', ['profile-observatory-', '<!-- achievement_wall starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
     activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']]
   },
   zh: {
@@ -129,7 +129,10 @@ for (const [locale, source] of readmes) {
       match[0].includes('href="https://xalzeroph.github.io/arcade.html') &&
       match[1].includes('<picture>') &&
       match[1].includes('profile-contrib-');
-    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !arcadeContributionPicture) {
+    const officialAchievementBadge =
+      /href="https:\/\/github\.com\/[^"]+\?achievement=[^"&]+(?:&amp;|&)tab=achievements"/.test(match[0]) &&
+      match[1].includes('https://github.githubassets.com/images/modules/profile/achievements/');
+    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !arcadeContributionPicture && !officialAchievementBadge) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
     }
@@ -242,8 +245,8 @@ const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
-if (Number(data.schemaVersion || 0) !== 3) {
-  fail('canonical profile-data.json schemaVersion must be 3');
+if (Number(data.schemaVersion || 0) !== 4) {
+  fail('canonical profile-data.json schemaVersion must be 4');
 }
 
 const expectedWorkflowBase =
@@ -388,7 +391,6 @@ const motionGrammarContract = new Map([
   ['contrib', 'snake-chase'],
   ['footprint', 'dash-flow'],
   ['observatory', 'lollipop-segment-trace'],
-  ['achievements', 'medallion-shimmer'],
   ['activity', 'timeline-tracer-halo'],
   ['cadence', 'sweep-cursor']
 ]);
@@ -534,7 +536,10 @@ for (const [locale, source] of readmes) {
       const shieldsIdentityBadge =
         name === 'profile_identity' &&
         match[1].includes('https://img.shields.io/static/v1?');
-      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge) {
+      const officialAchievementBadge =
+        name === 'achievement_wall' &&
+        match[1].includes('https://github.githubassets.com/images/modules/profile/achievements/');
+      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !officialAchievementBadge) {
         fail(locale + ' generated marker link is not an approved pill/badge: ' + name);
       }
     }
@@ -567,7 +572,6 @@ const generatedStems = [
   'terrain',
   'trajectory',
   'observatory',
-  'achievements',
   'stars',
   'milestones',
   'topology',
@@ -655,7 +659,6 @@ const animationCeilings = new Map([
   ['terrain', 48],
   ['trajectory', 36],
   ['observatory', 48],
-  ['achievements', 40],
   ['stars', 42],
   ['milestones', 56],
   ['topology', 110],
@@ -680,7 +683,6 @@ const animationFloors = new Map([
   ['terrain', 8],
   ['trajectory', 5],
   ['observatory', 10],
-  ['achievements', 2],
   ['stars', 7],
   ['milestones', 10],
   ['topology', 12],
@@ -1176,6 +1178,25 @@ for (const [locale, source] of readmes) {
   }
 }
 
+for (const [locale, source] of readmes) {
+  const achievementBlock = generatedMarkerBlock(source, 'achievement_wall');
+  const outsideAchievements = source.replace(
+    /<!-- achievement_wall starts -->[\s\S]*?<!-- achievement_wall ends -->/,
+    ''
+  );
+  if (/github\.githubassets\.com\/images\/modules\/profile\/achievements\//.test(outsideAchievements)) {
+    fail(locale + ' official GitHub achievement assets must be confined to the Achievement wall');
+  }
+  for (const image of achievementBlock.matchAll(/<img\b[^>]+src="([^"]+)"[^>]*>/g)) {
+    if (!/^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[A-Za-z0-9._-]+$/.test(image[1])) {
+      fail(locale + ' Achievement wall contains a non-GitHub-original badge asset: ' + image[1]);
+    }
+    if (!/\bwidth="64"/.test(image[0]) || !/\bheight="64"/.test(image[0])) {
+      fail(locale + ' GitHub achievement badge must preserve the native 64×64 presentation size');
+    }
+  }
+}
+
 const forbiddenExternalWidgets = [
   'github-readme-stats',
   'github-profile-trophy',
@@ -1336,11 +1357,17 @@ for (const [locale, source] of readmes) {
 if (!readme.includes('profile-footprint-light.svg')) fail('English README open-source footprint missing');
 if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README open-source footprint missing');
 if (Array.isArray(data.achievements) && data.achievements.length > 0) {
-  if (!readme.includes('profile-achievements-light.svg')) {
-    fail('English Achievement wall missing despite canonical achievements');
-  }
-  if (!readmeZh.includes('profile-achievements-zh-light.svg')) {
-    fail('Chinese Achievement wall missing despite canonical achievements');
+  for (const [locale, source] of readmes) {
+    const block = generatedMarkerBlock(source, 'achievement_wall');
+    const officialImages = [...block.matchAll(
+      /<img\b[^>]+src="(https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[A-Za-z0-9._-]+)"[^>]*>/g
+    )];
+    if (officialImages.length !== data.achievements.length) {
+      fail(locale + ' Achievement wall must render every canonical achievement with its original GitHub badge asset');
+    }
+    if (/profile-achievements-(?:zh-)?(?:light|dark)\.svg/.test(block)) {
+      fail(locale + ' Achievement wall must not use redrawn local medallion SVGs');
+    }
   }
 }
 
@@ -1404,7 +1431,7 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
   fail('external webhook/Vercel artifacts must remain removed');
 }
 
-if (data.schemaVersion !== 3) fail('profile-data.json schemaVersion must be 3');
+if (data.schemaVersion !== 4) fail('profile-data.json schemaVersion must be 4');
 if (!/^[a-f0-9]{64}$/.test(String(data.snapshotHash || ''))) fail('profile-data.json snapshotHash must be SHA-256');
 if (!data.identity?.login) fail('profile-data.json identity.login is missing');
 if (!Array.isArray(data.repositories?.source)) fail('profile-data.json repositories.source must be an array');
