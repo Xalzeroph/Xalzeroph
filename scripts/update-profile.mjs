@@ -2556,7 +2556,7 @@ const zhSvgReplacements = [
   ['INTELLIGENCE', '智能'],
   ['ENGINEERING', '工程'],
   ['LIVE PROFILE', '实时概览'],
-  ['>NOW<', '>当前<']
+  ['>NOW<', '>当前<'],
   ['BUILDING', '构建'],
   ['SHIPPING', '发布'],
   ['CONTRIBUTING', '协作'],
@@ -2585,7 +2585,7 @@ const zhSvgReplacements = [
   ['REPOSITORY DISTRIBUTION / 02', '仓库分布 / 02'],
   ['Portfolio scale and repository propagation', '仓库组合规模与传播'],
   ['MAX STARS / REPO', '单仓库最高 STAR'],
-  ['STARS ↔ FORKS / REPOSITORY', 'STAR ↔ FORK / 仓库']
+  ['STARS ↔ FORKS / REPOSITORY', 'STAR ↔ FORK / 仓库'],
   ['ACTIVE / 30D', '近 30 天活跃'],
   ['LANGUAGE MIX / CODE BYTES', '语言构成 / 代码字节'],
   ['RECENTLY PUSHED', '近期推送'],
@@ -2633,7 +2633,7 @@ const zhSvgReplacements = [
   ['$ SHIP', '$ 发布'],
   ['$ CONTRIB', '$ 协作'],
   ['$ MODE', '$ 模式'],
-  ['work · release · contribution chronology', '推送 · 发布 · 协作时间序列']
+  ['work · release · contribution chronology', '推送 · 发布 · 协作时间序列'],
   ['Live profile state from GitHub-native data', '基于 GitHub 原生数据的实时状态'],
   ['$ SOURCE', '$ 源码'],
   ['$ SIGNAL', '$ 信号'],
@@ -2664,7 +2664,7 @@ const zhSvgReplacements = [
   ['STARRED REPOS', '有 STAR 仓库'],
   ['FORKED REPOS', '有 FORK 仓库'],
   ['STAR SHARE / REPOSITORY', 'STAR 占比 / 仓库'],
-  ['CUMULATIVE STAR TRACE', '累计 STAR 轨迹']
+  ['CUMULATIVE STAR TRACE', '累计 STAR 轨迹'],
   ['Repository health, one glance', '一屏观察仓库健康状态'],
   ['FACTS · NO CONTRIBUTION DUPLICATION', '事实层 · 不重复贡献信息'],
   ['REPOSITORY FRESHNESS / DAYS SINCE PUSH', '仓库新鲜度 / 距离最近推送天数'],
@@ -2685,7 +2685,7 @@ const zhSvgReplacements = [
   ['Selected systems in live orbit', '精选系统实时轨道'],
   ['Identity and purpose only · metrics live in their owning domains.', '仅展示系统身份与用途 · 指标归属各自信息域。'],
   ['HOMEPAGE', '项目主页'],
-  ['PUBLIC SOURCE', '公开源码']
+  ['PUBLIC SOURCE', '公开源码'],
   ['Node scale and metadata follow the current selected-repository model.', '节点尺度与元数据由当前精选仓库模型实时驱动。'],
   ['ACTIVITY FLOW / 14', '活动流 / 14'],
   ['Work and release streams in motion', '工作流与发布流动态时间线'],
@@ -2707,6 +2707,15 @@ const monthLabelsZh = {
   Jan: '1月', Feb: '2月', Mar: '3月', Apr: '4月', May: '5月', Jun: '6月',
   Jul: '7月', Aug: '8月', Sep: '9月', Oct: '10月', Nov: '11月', Dec: '12月'
 };
+
+if (!zhSvgReplacements.every(rule =>
+  Array.isArray(rule) &&
+  rule.length === 2 &&
+  typeof rule[0] === 'string' &&
+  typeof rule[1] === 'string'
+)) {
+  throw new Error('Invalid Chinese SVG localization rule; expected [source, target] pairs only.');
+}
 
 const zhSvgReplacementRules = [...zhSvgReplacements]
   .sort(([left], [right]) => right.length - left.length);
