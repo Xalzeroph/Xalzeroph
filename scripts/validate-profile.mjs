@@ -12,6 +12,44 @@ const readmes = [
   ['en', readme],
   ['zh', readmeZh]
 ];
+
+const expectedH2 = {
+  en: ['Research', 'Systems', 'Observatory', 'Collaboration', 'Activity'],
+  zh: ['研究', '系统', '档案观测台', '协作', '活动']
+};
+
+for (const [locale, source] of readmes) {
+  const headings = [...source.matchAll(/^##\s+(.+)$/gm)].map(match => match[1].trim());
+  if (JSON.stringify(headings) !== JSON.stringify(expectedH2[locale])) {
+    fail(
+      locale + ' top-level information architecture drifted: ' +
+      JSON.stringify(headings)
+    );
+  }
+}
+
+const walkMarkdown = dir => {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const path = new URL(entry.name + (entry.isDirectory() ? '/' : ''), dir);
+    if (entry.isDirectory()) results.push(...walkMarkdown(path));
+    else if (entry.name.endsWith('.md')) results.push(path);
+  }
+  return results;
+};
+
+for (const [label, source] of [
+  ['README.md', readme],
+  ['README.zh-CN.md', readmeZh],
+  ...walkMarkdown(new URL('../docs/', import.meta.url)).map(url => [
+    url.pathname.split('/docs/').pop(),
+    fs.readFileSync(url, 'utf8')
+  ])
+]) {
+  if (/^```mermaid\s*$/im.test(source)) {
+    fail('Mermaid is prohibited; use repository-local SVG/DOM visuals instead: ' + label);
+  }
+}
 const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g, '');
 for (const [locale, source] of readmes) {
   const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
@@ -217,7 +255,8 @@ const markerNames = [
   'selected_systems',
   'repository_catalog',
   'collaboration_stream',
-  'activity_stream'
+  'activity_stream',
+  'profile_pipeline'
 ];
 
 const generatedMarkerBlock = (source, name) =>
@@ -227,13 +266,30 @@ const generatedMarkerBlock = (source, name) =>
     )
   )?.[1] || '';
 
+const isGitHubActionsBadgeSource = value =>
+  /^https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/workflows\/[^/]+\.ya?ml\/badge\.svg\?branch=main$/.test(
+    String(value || '')
+  );
+
+const isGitHubActionsBadgeAnchorBody = value =>
+  /<img\b[^>]*\bsrc="https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/workflows\/[^"]+\.ya?ml\/badge\.svg\?branch=main"[^>]*>/i.test(
+    String(value || '')
+  );
+
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
     const block = generatedMarkerBlock(source, name);
     const anchors = [...block.matchAll(/<a\s+href="[^"]+">([\s\S]*?)<\/a>/g)];
     for (const match of anchors) {
-      if (!match[1].includes('./assets/links/')) {
-        fail(locale + ' generated marker link is not a local SVG pill: ' + name);
+      if (
+        !match[1].includes('./assets/links/') &&
+        !isGitHubActionsBadgeAnchorBody(match[1])
+      ) {
+        fail(
+          locale +
+          ' generated marker link is neither a local SVG pill nor an official GitHub Actions badge: ' +
+          name
+        );
       }
     }
   }
@@ -657,8 +713,14 @@ for (const [locale, source] of readmes) {
     .map(match => match[1]);
 
   for (const imageSource of localImageSources) {
+    if (isGitHubActionsBadgeSource(imageSource)) continue;
+
     if (!imageSource.startsWith('./assets/')) {
-      fail(locale + ' README image source must be repository-local: ' + imageSource);
+      fail(
+        locale +
+        ' README image source must be repository-local or an official GitHub Actions badge: ' +
+        imageSource
+      );
       continue;
     }
 
