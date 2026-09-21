@@ -1554,6 +1554,18 @@ const currentNow = {
         occurredAt: latestContribution.occurredAt || '',
         state: latestContribution.state || ''
       }
+    : null,
+  site: profileAuthority.blog
+    ? {
+        url: normalizedLink(profileAuthority.blog),
+        host: (() => {
+          try {
+            return new URL(normalizedLink(profileAuthority.blog)).hostname.replace(/^www\./, '');
+          } catch {
+            return profileAuthority.blog;
+          }
+        })()
+      }
     : null
 };
 
@@ -1570,7 +1582,8 @@ const profileData = {
         seed: dna.seed,
         energy: Number(dna.energy.toFixed(6)),
         amplitudeScale: Number(dna.amplitudeScale.toFixed(6)),
-        durationScale: Number(dna.durationScale.toFixed(6))
+        durationScale: Number(dna.durationScale.toFixed(6)),
+        composition: dna.composition
       }
     ])),
     languageColorAuthority: {
