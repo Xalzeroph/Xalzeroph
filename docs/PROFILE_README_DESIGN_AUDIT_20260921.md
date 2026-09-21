@@ -821,3 +821,34 @@ Allowed cross-module repetition is limited to:
 - a navigation label that points to the owning module.
 
 Repeated numeric values, dates, topic lists, descriptions, and status labels across modules are considered architecture regressions and should be removed or gated.
+
+
+### GitHub-native surfaces under v5
+
+GitHub-native features are used only when GitHub owns the underlying state or rendering semantics.
+
+Enabled:
+
+- responsive `<picture>` for light/dark surfaces;
+- `<details>/<summary>` for progressive disclosure;
+- generated GitHub heading anchors and the Reading Orbit;
+- GitHub-hosted Actions workflow status badges inside Activity → Profile Pipeline;
+- GitHub Alert syntax for provenance notes;
+- relative repository assets;
+- native tables where evidence genuinely benefits from dense two-column layout.
+
+Deliberately not used as decoration:
+
+- GitHub Labels are reserved for real issue/PR taxonomy, never Website/ORCID/social navigation;
+- task lists remain task semantics, not profile decoration;
+- footnotes remain citation/aside semantics;
+- GeoJSON/TopoJSON/STL require a real geographic/3D information need.
+
+Explicitly prohibited:
+
+- Mermaid;
+- third-party stat/trophy/streak/typing/visitor/snake services;
+- external badge renderers for profile navigation;
+- `<kbd>` pseudo-badges.
+
+External image policy remains strict: the only non-repository-local image exception is an official GitHub Actions workflow badge under `github.com/.../actions/workflows/.../badge.svg?branch=main`.
