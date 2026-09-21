@@ -23,7 +23,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>NOW</sub> &nbsp;·&nbsp; <sub>BUILDING</sub> <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="28"></a> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>SHIPPING</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="28"></a> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>CONTRIBUTING</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><img alt="huggingface/lerobot #4683" src="./assets/links/pr-huggingface-lerobot-4683-7c076332.svg" height="28"></a> <sub>· 2026-09-20</sub></p>
+<p align="center"><sub>NOW</sub><br><sub>BUILDING</sub> <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="28"></a> <sub>· 2026-09-21</sub><br><sub>SHIPPING</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="28"></a> <sub>· 2026-08-31</sub><br><sub>CONTRIBUTING</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><img alt="huggingface/lerobot #4683" src="./assets/links/pr-huggingface-lerobot-4683-7c076332.svg" height="28"></a> <sub>· 2026-09-20</sub><br><sub>PLAY</sub> <a href="https://xalzeroph.github.io/arcade.html"><img alt="Profile Arcade" src="./assets/links/website-profile-arcade-bc9ad25d.svg" height="28"></a></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
