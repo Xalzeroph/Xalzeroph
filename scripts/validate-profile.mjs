@@ -318,6 +318,46 @@ const generatedMarkerBlock = (source, name) =>
     )
   )?.[1] || '';
 
+const assertNoOwnedFactLeak = (label, block, forbidden) => {
+  for (const token of forbidden) {
+    if (block.includes(token)) fail(label + ' leaks a fact owned by another information domain: ' + token);
+  }
+};
+
+for (const [locale, source] of readmes) {
+  assertNoOwnedFactLeak(
+    locale + ' Systems selected evidence',
+    generatedMarkerBlock(source, 'selected_systems'),
+    ['★', ' forks', ' fork</', 'pushed ', '更新 ']
+  );
+  assertNoOwnedFactLeak(
+    locale + ' Systems repository catalog',
+    generatedMarkerBlock(source, 'repository_catalog'),
+    ['★', ' forks', ' fork</', 'pushed ', '更新 ']
+  );
+  assertNoOwnedFactLeak(
+    locale + ' Activity evidence',
+    generatedMarkerBlock(source, 'activity_stream'),
+    ['★']
+  );
+}
+
+for (const theme of ['light', 'dark']) {
+  const systemsAsset = read('assets/profile-systems-' + theme + '.svg');
+  const researchAsset = read('assets/profile-research-' + theme + '.svg');
+  const footprintAsset = read('assets/profile-footprint-' + theme + '.svg');
+  const tickerAsset = read('assets/profile-ticker-' + theme + '.svg');
+  const consoleAsset = read('assets/profile-console-' + theme + '.svg');
+  const metricsAsset = read('assets/profile-metrics-' + theme + '.svg');
+
+  assertNoOwnedFactLeak('Systems ' + theme, systemsAsset, ['★', 'TOTAL STARS', 'TOTAL FORKS', 'LANGUAGE']);
+  assertNoOwnedFactLeak('Research ' + theme, researchAsset, ['★']);
+  assertNoOwnedFactLeak('Open Source ' + theme, footprintAsset, ['★']);
+  assertNoOwnedFactLeak('Hero ticker ' + theme, tickerAsset, ['SOURCE REPOS', ' STARS', 'ACTIVE DAYS']);
+  assertNoOwnedFactLeak('Activity console ' + theme, consoleAsset, ['repos=', 'stars=', 'contributions=', 'activeDays=', 'streakDays=']);
+  assertNoOwnedFactLeak('Observatory detail ' + theme, metricsAsset, ['LANGUAGE', 'RECENTLY PUSHED', 'ACTIVE / 30D', 'RELEASE']);
+}
+
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
     const block = generatedMarkerBlock(source, name);
@@ -585,7 +625,28 @@ const forbiddenChineseUiFragments = [
   'REPOSITORY SNAPSHOT',
   'LANGUAGE MOSAIC / CODE BYTES',
   'STAR + RELEASE TRACE',
-  'RECENT RELEASE TICKS'
+  'RECENT RELEASE TICKS',
+  'REPOSITORY DISTRIBUTION / 02',
+  'Portfolio scale and repository propagation',
+  'MAX STARS / REPO',
+  'STARS ↔ FORKS / REPOSITORY',
+  'Activity runtime · current public event pointers',
+  '$ BUILD',
+  '$ SHIP',
+  '$ CONTRIB',
+  '$ MODE',
+  'work · release · contribution chronology',
+  'Portfolio scale and propagation, one glance',
+  'OWNED FACTS · REPOS / STARS / FORKS',
+  'STAR DISTRIBUTION / REPOSITORY',
+  'PORTFOLIO SNAPSHOT',
+  'STARRED REPOS',
+  'FORKED REPOS',
+  'STAR SHARE / REPOSITORY',
+  'CUMULATIVE STAR TRACE',
+  'Identity and purpose only · metrics live in their owning domains.',
+  '>HOMEPAGE<',
+  '>PUBLIC SOURCE<'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -626,7 +687,7 @@ for (const theme of ['light', 'dark']) {
   for (const token of ['BUILDING', 'SHIPPING', 'CONTRIBUTING']) {
     if (!ticker.includes(token)) fail('live workbench ticker missing ' + token + ' in ' + theme + ' asset');
   }
-  for (const token of ['构建', '发布', '协作', '源码仓库']) {
+  for (const token of ['当前', '构建', '发布', '协作']) {
     if (!tickerZh.includes(token)) fail('Chinese live workbench ticker missing ' + token + ' in ' + theme + ' asset');
   }
 
@@ -659,13 +720,15 @@ for (const theme of ['light', 'dark']) {
   }
 
   const metrics = read('assets/profile-metrics-' + theme + '.svg');
-  if (!metrics.includes('LANGUAGE MIX / CODE BYTES')) {
-    fail('code-byte language mix missing in ' + theme + ' metrics asset');
+  if (!metrics.includes('REPOSITORY DISTRIBUTION / 02') ||
+      !metrics.includes('STARS ↔ FORKS / REPOSITORY')) {
+    fail('repository distribution/dumbbell grammar missing in ' + theme + ' metrics asset');
   }
 
   const metricsZh = read('assets/profile-metrics-zh-' + theme + '.svg');
-  if (!metricsZh.includes('语言构成 / 代码字节')) {
-    fail('Chinese language mix missing in ' + theme + ' metrics asset');
+  if (!metricsZh.includes('仓库分布 / 02') ||
+      !metricsZh.includes('STAR ↔ FORK / 仓库')) {
+    fail('Chinese repository distribution grammar missing in ' + theme + ' metrics asset');
   }
 
   const contribution = read('assets/profile-contrib-' + theme + '.svg');
@@ -726,14 +789,14 @@ for (const theme of ['light', 'dark']) {
 
   const observatory = read('assets/profile-observatory-' + theme + '.svg');
   const observatoryZh = read('assets/profile-observatory-zh-' + theme + '.svg');
-  for (const token of ['REPOSITORY FRESHNESS / DAYS SINCE PUSH', 'LANGUAGE MOSAIC / CODE BYTES', 'STAR + RELEASE TRACE']) {
-    if (!observatory.includes(token)) fail('repository observatory lost panel: ' + token + ' in ' + theme);
+  for (const token of ['STAR DISTRIBUTION / REPOSITORY', 'PORTFOLIO SNAPSHOT', 'STAR SHARE / REPOSITORY', 'CUMULATIVE STAR TRACE']) {
+    if (!observatory.includes(token)) fail('repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
-  for (const forbidden of ['CONTRIBUTION / 53 WEEKS', 'COLLAB PRS / 365D', 'TRAJECTORY / CURRENT']) {
-    if (observatory.includes(forbidden)) fail('repository observatory repeats Open Source metric: ' + forbidden + ' in ' + theme);
+  for (const forbidden of ['LANGUAGE', 'DAYS SINCE PUSH', 'RELEASE', 'ACTIVE / 30D', 'CONTRIBUTION / 53 WEEKS', 'COLLAB PRS / 365D', 'TRAJECTORY / CURRENT']) {
+    if (observatory.includes(forbidden)) fail('repository observatory crosses information-domain ownership: ' + forbidden + ' in ' + theme);
   }
-  for (const token of ['仓库新鲜度 / 距离最近推送天数', '语言马赛克 / 代码字节', 'STAR + 发布轨迹']) {
-    if (!observatoryZh.includes(token)) fail('Chinese repository observatory lost panel: ' + token + ' in ' + theme);
+  for (const token of ['STAR 分布 / 仓库', '仓库组合快照', 'STAR 占比 / 仓库', '累计 STAR 轨迹']) {
+    if (!observatoryZh.includes(token)) fail('Chinese repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
 }
 
