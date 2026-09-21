@@ -235,41 +235,6 @@ for (const [locale, source] of readmes) {
   }
 }
 
-for (const [locale, source] of readmes) {
-  const nowBlock = currentSignalBlock(source);
-  if (/\d{4}-\d{2}-\d{2}/.test(nowBlock)) {
-    fail(locale + ' NOW must point to current entities without repeating chronology');
-  }
-  if (/★|\bforks?\b|\bPython\b|\bRust\b|\bTypeScript\b/.test(nowBlock)) {
-    fail(locale + ' NOW must not repeat Systems facts');
-  }
-
-  const selected = generatedMarkerBlock(source, 'selected_systems');
-  if (/<sub\b|★|\bforks?\b/i.test(selected)) {
-    fail(locale + ' Selected Systems cards must own identity/description only');
-  }
-
-  const catalog = generatedMarkerBlock(source, 'repository_catalog');
-  if (/<sub\b|★|\bforks?\b|\d{4}-\d{2}-\d{2}/i.test(catalog)) {
-    fail(locale + ' repository catalog must remain a link-only evidence index');
-  }
-
-  const activity = generatedMarkerBlock(source, 'activity_stream');
-  if (canonicalNow.building?.url && activity.includes(canonicalNow.building.url)) {
-    fail(locale + ' Activity evidence repeats canonical NOW building item');
-  }
-  if (canonicalNow.shipping?.url && activity.includes(canonicalNow.shipping.url)) {
-    fail(locale + ' Activity evidence repeats canonical NOW shipping item');
-  }
-  if (/★|\bforks?\b/i.test(activity)) {
-    fail(locale + ' Activity evidence must not repeat Systems metrics');
-  }
-
-  const collaboration = generatedMarkerBlock(source, 'collaboration_stream');
-  if (canonicalNow.contributing?.url && collaboration.includes(canonicalNow.contributing.url)) {
-    fail(locale + ' Collaboration evidence repeats canonical NOW contributing item');
-  }
-}
 
 for (const [locale, source] of readmes) {
   const catalogMatch = source.match(
@@ -311,6 +276,42 @@ const isGitHubActionsBadgeAnchorBody = value =>
   /<img\b[^>]*\bsrc="https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/workflows\/[^"]+\.ya?ml\/badge\.svg\?branch=main"[^>]*>/i.test(
     String(value || '')
   );
+
+for (const [locale, source] of readmes) {
+  const nowBlock = currentSignalBlock(source);
+  if (/\d{4}-\d{2}-\d{2}/.test(nowBlock)) {
+    fail(locale + ' NOW must point to current entities without repeating chronology');
+  }
+  if (/★|\bforks?\b|\bPython\b|\bRust\b|\bTypeScript\b/.test(nowBlock)) {
+    fail(locale + ' NOW must not repeat Systems facts');
+  }
+
+  const selected = generatedMarkerBlock(source, 'selected_systems');
+  if (/<sub\b|★|\bforks?\b/i.test(selected)) {
+    fail(locale + ' Selected Systems cards must own identity/description only');
+  }
+
+  const catalog = generatedMarkerBlock(source, 'repository_catalog');
+  if (/<sub\b|★|\bforks?\b|\d{4}-\d{2}-\d{2}/i.test(catalog)) {
+    fail(locale + ' repository catalog must remain a link-only evidence index');
+  }
+
+  const activity = generatedMarkerBlock(source, 'activity_stream');
+  if (canonicalNow.building?.url && activity.includes(canonicalNow.building.url)) {
+    fail(locale + ' Activity evidence repeats canonical NOW building item');
+  }
+  if (canonicalNow.shipping?.url && activity.includes(canonicalNow.shipping.url)) {
+    fail(locale + ' Activity evidence repeats canonical NOW shipping item');
+  }
+  if (/★|\bforks?\b/i.test(activity)) {
+    fail(locale + ' Activity evidence must not repeat Systems metrics');
+  }
+
+  const collaboration = generatedMarkerBlock(source, 'collaboration_stream');
+  if (canonicalNow.contributing?.url && collaboration.includes(canonicalNow.contributing.url)) {
+    fail(locale + ' Collaboration evidence repeats canonical NOW contributing item');
+  }
+}
 
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
