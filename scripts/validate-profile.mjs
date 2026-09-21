@@ -39,6 +39,47 @@ for (const [locale, source] of readmes) {
   }
 }
 
+const markdownFiles = [
+  'README.md',
+  'README.zh-CN.md',
+  ...fs.readdirSync(new URL('../docs/', import.meta.url), { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile() && entry.name.endsWith('.md'))
+    .map(entry => 'docs/' + entry.parentPath.split('/docs/').pop().replaceAll('\\', '/') + '/' + entry.name)
+];
+
+for (const file of markdownFiles) {
+  if (!exists(file)) continue;
+  const source = read(file);
+  if (/^```mermaid\s*$/im.test(source)) {
+    fail('Mermaid diagrams are prohibited; use repository-local SVG/DOM visuals instead: ' + file);
+  }
+}
+
+for (const [locale, source] of readmes) {
+  const pipeline = source.match(
+    /<!-- profile_pipeline starts -->([\s\S]*?)<!-- profile_pipeline ends -->/
+  )?.[1] || '';
+
+  for (const workflow of [
+    'update-profile.yml',
+    'site-integrity.yml',
+    'visual-audit.yml',
+    'sync-profile-live.yml'
+  ]) {
+    if (!pipeline.includes('/actions/workflows/' + workflow + '/badge.svg?branch=main')) {
+      fail(locale + ' profile pipeline missing GitHub-native status badge: ' + workflow);
+    }
+  }
+
+  if (!pipeline.includes('> [!NOTE]')) {
+    fail(locale + ' profile pipeline must use a GitHub-native NOTE alert');
+  }
+
+  if (!pipeline.includes('/actions')) {
+    fail(locale + ' profile pipeline missing GitHub Actions navigation');
+  }
+}
+
 if (!readme.includes('<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>')) {
   fail('English animated terminal disclosure label drifted');
 }
@@ -198,7 +239,8 @@ const markerNames = [
   'selected_systems',
   'repository_catalog',
   'collaboration_stream',
-  'activity_stream'
+  'activity_stream',
+  'profile_pipeline'
 ];
 
 const generatedMarkerBlock = (source, name) =>
