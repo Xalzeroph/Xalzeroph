@@ -375,6 +375,28 @@ for (const [locale, source] of readmes) {
 for (const theme of ['light', 'dark']) {
   const mosaic = read('assets/profile-research-mosaic-' + theme + '.svg');
   const cadence = read('assets/profile-cadence-' + theme + '.svg');
+
+  const mosaicTiles = [...mosaic.matchAll(
+    /<rect data-signal-tile="1" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g
+  )].map(match => ({
+    x: Number(match[1]),
+    width: Number(match[2])
+  }));
+  if (!mosaicTiles.length) {
+    fail('research mosaic signal-tile geometry missing in ' + theme);
+  }
+  for (const tile of mosaicTiles) {
+    if (!Number.isFinite(tile.x) || !Number.isFinite(tile.width) || tile.width <= 0) {
+      fail('research mosaic signal tile geometry invalid in ' + theme);
+      continue;
+    }
+    if (tile.x < 64 - .5 || tile.x + tile.width > 1136.5) {
+      fail(
+        'research mosaic signal tile exceeds canvas content bounds in ' + theme +
+        ': x=' + tile.x + ', width=' + tile.width
+      );
+    }
+  }
   if (!mosaic.includes('data-visual-grammar="weighted-treemap"')) {
     fail('research mosaic visual grammar missing in ' + theme);
   }
