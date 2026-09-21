@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "snapshotHash": "8b8e9a5b05fe392048330c3020343d5e4d7c714cf83f00a0c71d095d464656ff",
+  "snapshotHash": "62927eb87de0a7873556e5d10e5c3663165d6b3a93a75864df82c0a5d1df17b9",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -40,11 +40,11 @@
   },
   "now": {
     "building": {
-      "repository": "Noetrium",
-      "url": "https://github.com/Xalzeroph/Noetrium",
-      "pushedAt": "2026-09-21T00:08:36Z",
-      "language": "Python",
-      "stars": 2
+      "repository": "Charterion",
+      "url": "https://github.com/Xalzeroph/Charterion",
+      "pushedAt": "2026-09-21T01:12:57Z",
+      "language": "TypeScript",
+      "stars": 3
     },
     "shipping": {
       "repository": "Charterion",
@@ -66,6 +66,31 @@
   "repositories": {
     "checked": 10,
     "source": [
+      {
+        "name": "Charterion",
+        "fullName": "Xalzeroph/Charterion",
+        "url": "https://github.com/Xalzeroph/Charterion",
+        "description": "Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.",
+        "topics": [
+          "agent-orchestration",
+          "ai-agents",
+          "browser-automation",
+          "chatgpt",
+          "chatgpt-web",
+          "control-plane",
+          "engineering",
+          "llm-agents",
+          "multi-agent",
+          "open-source"
+        ],
+        "language": "TypeScript",
+        "stars": 3,
+        "forks": 0,
+        "pushedAt": "2026-09-21T01:12:57Z",
+        "updatedAt": "2026-09-08T04:44:11Z",
+        "homepage": "",
+        "license": "Apache-2.0"
+      },
       {
         "name": "Noetrium",
         "fullName": "Xalzeroph/Noetrium",
@@ -92,8 +117,8 @@
         "language": "Python",
         "stars": 2,
         "forks": 1,
-        "pushedAt": "2026-09-21T00:08:36Z",
-        "updatedAt": "2026-09-21T00:08:40Z",
+        "pushedAt": "2026-09-21T01:10:27Z",
+        "updatedAt": "2026-09-21T01:10:31Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -143,31 +168,6 @@
         "license": ""
       },
       {
-        "name": "Charterion",
-        "fullName": "Xalzeroph/Charterion",
-        "url": "https://github.com/Xalzeroph/Charterion",
-        "description": "Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.",
-        "topics": [
-          "agent-orchestration",
-          "ai-agents",
-          "browser-automation",
-          "chatgpt",
-          "chatgpt-web",
-          "control-plane",
-          "engineering",
-          "llm-agents",
-          "multi-agent",
-          "open-source"
-        ],
-        "language": "TypeScript",
-        "stars": 3,
-        "forks": 0,
-        "pushedAt": "2026-09-08T04:46:38Z",
-        "updatedAt": "2026-09-08T04:44:11Z",
-        "homepage": "",
-        "license": "Apache-2.0"
-      },
-      {
         "name": "C-ACT",
         "fullName": "Xalzeroph/C-ACT",
         "url": "https://github.com/Xalzeroph/C-ACT",
@@ -198,14 +198,14 @@
     ],
     "selected": [
       "Noetrium",
-      "AnchorBell",
-      "Charterion"
+      "Charterion",
+      "AnchorBell"
     ],
     "recent": [
+      "Charterion",
       "Noetrium",
       "AnchorBell",
       "vehicle-window-restoration",
-      "Charterion",
       "C-ACT",
       "math_modeling-agent"
     ],
@@ -221,7 +221,7 @@
       "from": "2025-09-22T00:00:00.000Z",
       "to": "2026-09-21T23:59:59.000Z",
       "summary": {
-        "total": 4485,
+        "total": 4491,
         "activeDays": 48,
         "maxDay": 1225,
         "longestStreak": 16
@@ -1685,7 +1685,7 @@
         ],
         [
           "2026-09-21",
-          337
+          343
         ]
       ]
     },
@@ -3179,7 +3179,7 @@
           "url": "https://github.com/huggingface/lerobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 27660,
+          "stars": 27661,
           "commits": 0,
           "pullRequests": 4,
           "reviews": 0,
@@ -3190,7 +3190,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88654,
+          "stars": 88655,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3274,33 +3274,33 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 17512156,
-      "percent": 73.748274
+      "bytes": 17514073,
+      "percent": 73.750393
     },
     {
       "name": "Rust",
       "bytes": 1815095,
-      "percent": 7.64384
+      "percent": 7.643223
     },
     {
       "name": "HTML",
       "bytes": 1394987,
-      "percent": 5.874655
+      "percent": 5.874181
     },
     {
       "name": "Java",
       "bytes": 1372616,
-      "percent": 5.780445
+      "percent": 5.779979
     },
     {
       "name": "TypeScript",
       "bytes": 1210396,
-      "percent": 5.097294
+      "percent": 5.096883
     },
     {
       "name": "JavaScript",
       "bytes": 224889,
-      "percent": 0.947066
+      "percent": 0.94699
     }
   ],
   "researchSignals": [
@@ -3309,7 +3309,7 @@
       "score": 3.75,
       "repositoryCount": 3,
       "stars": 8,
-      "latest": 1789949316000,
+      "latest": 1789953177000,
       "repositories": [
         "AnchorBell",
         "Charterion",
@@ -3335,7 +3335,7 @@
       "score": 20.643856,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1789941016000,
+      "latest": 1789953177000,
       "repositories": [
         "AnchorBell",
         "Charterion"
@@ -3356,7 +3356,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789949316000,
+      "latest": 1789953177000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3377,7 +3377,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789949316000,
+      "latest": 1789953177000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3398,7 +3398,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789949316000,
+      "latest": 1789953177000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3419,7 +3419,7 @@
       "score": 20.321928,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789949316000,
+      "latest": 1789953027000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -3440,7 +3440,7 @@
       "score": 11.25,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789949316000,
+      "latest": 1789953027000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -3461,7 +3461,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789949316000,
+      "latest": 1789953177000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -3482,7 +3482,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 5,
-      "latest": 1789949316000,
+      "latest": 1789953177000,
       "repositories": [
         "Charterion",
         "Noetrium"

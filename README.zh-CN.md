@@ -21,7 +21,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub> <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>发布</sub> <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a></kbd> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>协作</sub> <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> <sub>· 2026-09-20</sub></p>
+<p align="center"><sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub> <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>发布</sub> <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a></kbd> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>协作</sub> <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> <sub>· 2026-09-20</sub></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -85,19 +85,19 @@ Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, mode
 <br><br>
 <sub>Agent Evaluation · Agent Research · Agentic AI</sub>
 </td><td width="33%" valign="top">
-<h3><kbd><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell ↗</a></kbd></h3>
-<sub>Rust · 3 ★</sub>
-<br><br>
-AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet executi…
-<br><br>
-<sub>Algorithmic Trading · Backtesting · Binance</sub>
-</td><td width="33%" valign="top">
 <h3><kbd><a href="https://github.com/Xalzeroph/Charterion">Charterion ↗</a></kbd></h3>
 <sub>TypeScript · 3 ★</sub>
 <br><br>
 Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, rec…
 <br><br>
 <sub>Agent Orchestration · AI Agents · Browser Automation</sub>
+</td><td width="33%" valign="top">
+<h3><kbd><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell ↗</a></kbd></h3>
+<sub>Rust · 3 ★</sub>
+<br><br>
+AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet executi…
+<br><br>
+<sub>Algorithmic Trading · Backtesting · Binance</sub>
 </td></tr></table>
 <!-- selected_systems ends -->
 
@@ -109,7 +109,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- repository_catalog starts -->
-• <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>— Python · 2 ★ · 1 分支 · 更新 2026-09-21</sub><br>• <kbd><a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a></kbd> <sub>— Rust · 3 ★ · 更新 2026-09-20</sub><br>• <kbd><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-09-17</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>— TypeScript · 3 ★ · 更新 2026-09-08</sub><br>• <kbd><a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-07-18</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-05-23</sub><br>
+• <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>— TypeScript · 3 ★ · 更新 2026-09-21</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>— Python · 2 ★ · 1 分支 · 更新 2026-09-21</sub><br>• <kbd><a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a></kbd> <sub>— Rust · 3 ★ · 更新 2026-09-20</sub><br>• <kbd><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-09-17</sub><br>• <kbd><a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-07-18</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-05-23</sub><br>
 <!-- repository_catalog ends -->
 
 </details>
@@ -242,7 +242,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- activity_stream starts -->
-<table><tr><td width="50%" valign="top"><b>工作流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>— 2026-09-21 · Python · 2 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a></kbd> <sub>— 2026-09-20 · Rust · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></kbd> <sub>— 2026-09-17 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>— 2026-09-08 · TypeScript · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a></kbd> <sub>— 2026-07-18 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a></kbd> <sub>— 2026-05-23 · Python · 1 ★</sub><br></td><td width="50%" valign="top"><b>发布流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · Charterion v0.5.0</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><b>Charterion · Charterion v0.4.1</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><b>math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</b></a></kbd> <sub>— 2026-05-11</sub><br></td></tr></table>
+<table><tr><td width="50%" valign="top"><b>工作流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>— 2026-09-21 · TypeScript · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>— 2026-09-21 · Python · 2 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a></kbd> <sub>— 2026-09-20 · Rust · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></kbd> <sub>— 2026-09-17 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a></kbd> <sub>— 2026-07-18 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a></kbd> <sub>— 2026-05-23 · Python · 1 ★</sub><br></td><td width="50%" valign="top"><b>发布流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · Charterion v0.5.0</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><b>Charterion · Charterion v0.4.1</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><b>math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</b></a></kbd> <sub>— 2026-05-11</sub><br></td></tr></table>
 <!-- activity_stream ends -->
 
 </details>
