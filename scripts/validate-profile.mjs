@@ -168,6 +168,7 @@ for (const [locale, source] of readmes) {
 
 const markerNames = [
   'profile_identity',
+  'workflow_status',
   'publication_stream',
   'current_signal',
   'profile_index',
@@ -610,19 +611,59 @@ for (const [locale, source] of readmes) {
 }
 
 for (const [locale, source] of readmes) {
-  const localImageSources = [...source.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
+  const imageSources = [...source.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
     .map(match => match[1]);
 
-  for (const imageSource of localImageSources) {
-    if (!imageSource.startsWith('./assets/')) {
-      fail(locale + ' README image source must be repository-local: ' + imageSource);
+  for (const imageSource of imageSources) {
+    if (imageSource.startsWith('./assets/')) {
+      const file = imageSource.replace(/^\.\//, '');
+      if (!exists(file)) {
+        fail(locale + ' README references a missing local asset: ' + file);
+      }
       continue;
     }
 
-    const file = imageSource.replace(/^\.\//, '');
-    if (!exists(file)) {
-      fail(locale + ' README references a missing local asset: ' + file);
+    const officialWorkflowBadge =
+      /^https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/workflows\/update-profile\.yml\/badge\.svg\?branch=main$/.test(imageSource);
+
+    if (!officialWorkflowBadge) {
+      fail(locale + ' README external image is not an approved GitHub-native workflow badge: ' + imageSource);
     }
+  }
+}
+
+for (const [locale, source] of readmes) {
+  const isZh = locale === 'zh';
+
+  if (!source.includes('<!-- workflow_status starts -->') ||
+      !source.includes('<!-- workflow_status ends -->')) {
+    fail(locale + ' workflow-status marker pair missing');
+  }
+
+  const badgeMatch = source.match(
+    /https:\/\/github\.com\/([^/]+)\/([^/]+)\/actions\/workflows\/update-profile\.yml\/badge\.svg\?branch=main/
+  );
+  if (!badgeMatch) {
+    fail(locale + ' official GitHub Actions workflow badge missing');
+  } else if (badgeMatch[1] !== badgeMatch[2]) {
+    fail(locale + ' profile workflow badge must target the username-named profile repository');
+  }
+
+  const noteText = isZh
+    ? '> [!NOTE]\\n> 仓库事实'
+    : '> [!NOTE]\\n> Live repository facts';
+  if (!source.includes(noteText)) {
+    fail(locale + ' GitHub-native provenance alert missing');
+  }
+
+  if (!source.includes('```' + 'mermaid') ||
+      !source.includes('profile-data.json') ||
+      !source.includes('profile-live.js')) {
+    fail(locale + ' GitHub-native Mermaid profile data-flow missing');
+  }
+
+  if (!source.includes('profile-system-mermaid')) {
+    fail(locale + ' profile-system Mermaid anchor missing');
   }
 }
 
