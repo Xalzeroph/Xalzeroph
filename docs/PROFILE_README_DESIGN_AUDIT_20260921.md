@@ -1461,3 +1461,12 @@ The surface is rebuilt as an editorial analytical sheet: large type for portfoli
 Pulsing halo rings are removed. Events become ticks on two factual chronologies with a single slow tracer per lane. The section explicitly remains descriptive and does not imply productivity scoring.
 
 CI now prevents these four default surfaces from drifting back toward halo-heavy or rounded-card dashboard rendering.
+
+
+## Twelfth-pass authority — mobile editorial independence v21
+
+The mobile surfaces are no longer allowed to be simplified dashboard variants of desktop.
+
+Systems uses one-dimensional typographic constellation rows without halos. Open Source uses thin contribution-composition traces rather than progress bars. Observatory uses a quiet 2×2 typographic metric sheet. Activity uses factual vertical chronology ticks without large nodes or release cards.
+
+The mobile layouts preserve the same data authority as desktop while optimizing for narrow-screen reading rhythm rather than literal geometric downscaling.

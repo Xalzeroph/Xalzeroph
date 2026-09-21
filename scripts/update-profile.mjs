@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 20;
+const STATE_SCHEMA_VERSION = 21;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -4013,116 +4013,118 @@ const mobileResearchSvg = (themeName) => {
 const mobileSystemsSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos.slice(0, 4);
-  const rows = systems.map((repo, i) => {
-    const y = 156 + i * 88;
-    const color = signalColor(i);
-    return '<circle cx="54" cy="' + y + '" r="13" fill="' + color + '" opacity=".08"><animate attributeName="r" values="9;17;9" dur="' + (4.6 + i * .4).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
-      '<circle cx="54" cy="' + y + '" r="3.5" fill="' + color + '"/>' +
-      '<line x1="68" y1="' + y + '" x2="684" y2="' + y + '" stroke="' + t.line + '"/>' +
-      '<text x="86" y="' + (y - 12) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22" font-style="italic">' + xml(compactText(repo.name, 26)) + '</text>' +
-      '<text x="86" y="' + (y + 20) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="11">' + xml(compactText(repo.description || 'Public source system', 62)) + '</text>';
+  const rows = systems.map((repo,i)=>{
+    const y=164+i*88, color=signalColor(i);
+    return '<g data-mobile-system="'+i+'">' +
+      '<circle cx="48" cy="'+y+'" r="3" fill="'+color+'"><animate attributeName="opacity" values=".34;1;.34" dur="'+(5.8+i*.5).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
+      '<line x1="60" y1="'+y+'" x2="102" y2="'+y+'" stroke="'+color+'" stroke-width=".9" opacity=".48"/>' +
+      '<text x="116" y="'+(y-14)+'" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="22" font-style="italic">'+xml(compactText(repo.name,26))+'</text>' +
+      '<text x="116" y="'+(y+18)+'" fill="'+t.muted+'" font-family="Arial,Helvetica,sans-serif" font-size="12">'+xml(compactText(repo.description||'Public source system',58))+'</text>' +
+      '<line x1="116" y1="'+(y+34)+'" x2="680" y2="'+(y+34)+'" stroke="'+t.line+'" stroke-width=".7"/>' +
+    '</g>';
   }).join('');
-
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" data-mobile-surface="systems" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace">' +
-    '<rect width="720" height="540" fill="' + t.bg + '"/>' +
-    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEMS</text>' +
-    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + semanticColors.violet + '" opacity=".44"/>' +
+    '<rect width="720" height="540" fill="'+t.bg+'"/>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEMS</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
     rows +
-    '<circle cx="54" cy="156" r="3.5" fill="' + semanticColors.gold + '"><animateMotion path="M 0 0 L 0 264" dur="9s" repeatCount="indefinite"/></circle>' +
+    '<line x1="48" y1="146" x2="48" y2="446" stroke="'+t.line+'" stroke-width=".7" stroke-dasharray="1 11"><animate attributeName="stroke-dashoffset" values="0;-54" dur="22s" repeatCount="indefinite"/></line>' +
   '</svg>';
 };
 
 const mobileFootprintSvg = (themeName) => {
-  const t = themes[themeName];
-  const repos = externalContributions.slice(0, 4);
-  const max = Math.max(1, ...repos.map(item => item.commits + item.pullRequests + item.reviews));
-  const bars = repos.map((item, i) => {
-    const total = item.commits + item.pullRequests + item.reviews;
-    const y = 164 + i * 78;
-    const w = 420 * (total / max);
-    return '<text x="34" y="' + (y + 6) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14">' + xml(compactText(item.nameWithOwner, 28)) + '</text>' +
-      '<rect x="264" y="' + (y - 10) + '" width="420" height="16" fill="' + t.ghost + '"/>' +
-      '<rect x="264" y="' + (y - 10) + '" width="' + w.toFixed(1) + '" height="16" fill="' + signalColor(i) + '" opacity=".66">' +
-        '<animate attributeName="width" values="0;' + w.toFixed(1) + ';' + w.toFixed(1) + '" keyTimes="0;.35;1" dur="' + (5.6 + i * .3).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</rect>' +
-      '<text x="676" y="' + (y + 5) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">' + total + ' events</text>';
+  const t=themes[themeName];
+  const repos=externalContributions.slice(0,4);
+  const max=Math.max(1,...repos.map(i=>i.commits+i.pullRequests+i.reviews));
+  const rows=repos.map((item,i)=>{
+    const total=item.commits+item.pullRequests+item.reviews;
+    const y=166+i*78;
+    const usable=370*(total/max);
+    const denom=Math.max(1,total);
+    const c=usable*(item.commits/denom), p=usable*(item.pullRequests/denom), r=usable*(item.reviews/denom);
+    return '<g data-mobile-collaboration="'+i+'">' +
+      '<text x="34" y="'+(y-13)+'" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="16">'+xml(compactText(item.nameWithOwner,30))+'</text>' +
+      '<text x="686" y="'+(y-13)+'" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="end">'+total+' events</text>' +
+      '<line x1="34" y1="'+y+'" x2="686" y2="'+y+'" stroke="'+t.line+'" stroke-width=".8"/>' +
+      '<line x1="286" y1="'+y+'" x2="'+(286+c).toFixed(1)+'" y2="'+y+'" stroke="'+semanticColors.blue+'" stroke-width="5" opacity=".56"/>' +
+      '<line x1="'+(286+c).toFixed(1)+'" y1="'+y+'" x2="'+(286+c+p).toFixed(1)+'" y2="'+y+'" stroke="'+semanticColors.violet+'" stroke-width="5" opacity=".56"/>' +
+      '<line x1="'+(286+c+p).toFixed(1)+'" y1="'+y+'" x2="'+(286+c+p+r).toFixed(1)+'" y2="'+y+'" stroke="'+semanticColors.teal+'" stroke-width="5" opacity=".56"/>' +
+      '<circle cx="'+(286+usable).toFixed(1)+'" cy="'+y+'" r="2.6" fill="'+signalColor(i)+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.2+i*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
+    '</g>';
   }).join('');
-
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 720 510" data-mobile-surface="open-source">' +
-    '<rect width="720" height="510" fill="' + t.bg + '"/>' +
-    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN SOURCE</text>' +
-    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Collaboration flow</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + semanticColors.cyan + '" opacity=".40"/>' +
-    bars +
-    '<line x1="264" y1="132" x2="264" y2="446" stroke="' + semanticColors.violet + '" stroke-width="1.2" opacity=".3"><animate attributeName="y1" values="132;430;132" dur="11s" repeatCount="indefinite"/><animate attributeName="y2" values="148;446;148" dur="11s" repeatCount="indefinite"/></line>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 720 510" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="dash-flow">' +
+    '<rect width="720" height="510" fill="'+t.bg+'"/>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN SOURCE</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Collaboration composition</text>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
+    '<text x="286" y="132" fill="'+semanticColors.blue+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">C</text>' +
+    '<text x="316" y="132" fill="'+semanticColors.violet+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">PR</text>' +
+    '<text x="356" y="132" fill="'+semanticColors.teal+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">R</text>' +
+    rows +
+    '<line x1="34" y1="466" x2="154" y2="466" stroke="'+semanticColors.cyan+'" stroke-width="1.2" opacity=".55"><animate attributeName="x2" values="96;206;96" dur="13s" repeatCount="indefinite"/></line>' +
   '</svg>';
 };
 
 const mobileObservatorySvg = (themeName) => {
-  const t = themes[themeName];
-  const metrics = [
-    ['REPOS', totals.repos, semanticColors.cyan],
-    ['STARS', totals.stars, semanticColors.gold],
-    ['FORKS', totals.forks, semanticColors.violet],
-    ['STARRED', sourceRepos.filter(repo => Number(repo.stargazers_count || 0) > 0).length, semanticColors.blue]
+  const t=themes[themeName];
+  const metrics=[
+    ['REPOS',totals.repos,semanticColors.cyan],
+    ['STARS',totals.stars,semanticColors.gold],
+    ['FORKS',totals.forks,semanticColors.violet],
+    ['STARRED',sourceRepos.filter(repo=>Number(repo.stargazers_count||0)>0).length,semanticColors.blue]
   ];
-  const metricSvg = metrics.map(([label, value, color], i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const x = 36 + col * 328;
-    const y = 144 + row * 148;
-    return '<text x="' + x + '" y="' + y + '" fill="' + color + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">' + label + '</text>' +
-      '<text x="' + x + '" y="' + (y + 66) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="54" font-style="italic">' + value + '</text>' +
-      '<line x1="' + x + '" y1="' + (y + 86) + '" x2="' + (x + 278) + '" y2="' + (y + 86) + '" stroke="' + t.line + '"/>' +
-      '<circle cx="' + (x + 278) + '" cy="' + (y + 86) + '" r="3.5" fill="' + color + '"><animate attributeName="r" values="2.5;5;2.5" dur="' + (3.8 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/></circle>';
+  const metricSvg=metrics.map(([label,value,color],i)=>{
+    const col=i%2,row=Math.floor(i/2),x=36+col*328,y=146+row*148;
+    return '<g data-mobile-metric="'+i+'">' +
+      '<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="1.4">'+label+'</text>' +
+      '<text x="'+x+'" y="'+(y+62)+'" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="52" font-style="italic">'+value+'</text>' +
+      '<line x1="'+x+'" y1="'+(y+84)+'" x2="'+(x+276)+'" y2="'+(y+84)+'" stroke="'+t.line+'" stroke-width=".8"/>' +
+      '<line x1="'+x+'" y1="'+(y+84)+'" x2="'+(x+76)+'" y2="'+(y+84)+'" stroke="'+color+'" stroke-width="1.4" opacity=".58"><animate attributeName="x2" values="'+(x+42)+';'+(x+118)+';'+(x+42)+'" dur="'+(8.5+i*.6).toFixed(1)+'s" repeatCount="indefinite"/></line>' +
+    '</g>';
   }).join('');
-
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory" data-visual-grammar="spectral-type-grid" data-motion-grammar="trace-breathe">' +
-    '<rect width="720" height="500" fill="' + t.bg + '"/>' +
-    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OBSERVATORY</text>' +
-    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Repository portfolio</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + semanticColors.gold + '" opacity=".42"/>' +
+    '<rect width="720" height="500" fill="'+t.bg+'"/>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OBSERVATORY</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Repository portfolio</text>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
     metricSvg +
-    '<line x1="34" y1="454" x2="686" y2="454" stroke="' + t.line + '"/>' +
-    '<line x1="34" y1="454" x2="164" y2="454" stroke="' + semanticColors.gold + '" stroke-width="2"><animate attributeName="x1" values="34;556;34" dur="10s" repeatCount="indefinite"/><animate attributeName="x2" values="164;686;164" dur="10s" repeatCount="indefinite"/></line>' +
+    '<text x="34" y="466" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">PORTFOLIO SNAPSHOT · LIVE PUBLIC DATA</text>' +
   '</svg>';
 };
 
 const mobileActivitySvg = (themeName) => {
-  const t = themes[themeName];
-  const work = recent.slice(0, 4);
-  const releases = recentReleases.slice(0, 3);
-  const workSvg = work.map((repo, i) => {
-    const y = 164 + i * 58;
-    return '<circle cx="60" cy="' + y + '" r="6" fill="' + semanticColors.blue + '">' +
-      '<animate attributeName="r" values="4;7;4" dur="' + (2.8 + i * .3).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<text x="84" y="' + (y + 5) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700">' + xml(compactText(repo.name, 26)) + '</text>' +
-      '<text x="658" y="' + (y + 5) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">' + xml(String(repo.pushed_at || '').slice(0,10)) + '</text>';
+  const t=themes[themeName];
+  const work=recent.slice(0,4), releases=recentReleases.slice(0,3);
+  const workSvg=work.map((repo,i)=>{
+    const y=166+i*58;
+    return '<g data-mobile-work="'+i+'">' +
+      '<line x1="54" y1="'+(y-9)+'" x2="54" y2="'+(y+9)+'" stroke="'+semanticColors.blue+'" stroke-width="1.4"/>' +
+      '<circle cx="54" cy="'+y+'" r="2.7" fill="'+semanticColors.blue+'"><animate attributeName="opacity" values=".35;1;.35" dur="'+(5+i*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
+      '<text x="82" y="'+(y+5)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700">'+xml(compactText(repo.name,26))+'</text>' +
+      '<text x="660" y="'+(y+5)+'" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="end">'+xml(String(repo.pushed_at||'').slice(0,10))+'</text>' +
+    '</g>';
   }).join('');
-  const releaseSvg = releases.map((release, i) => {
-    const y = 410 + i * 46;
-    return '<rect x="54" y="' + (y - 8) + '" width="12" height="12" rx="3" fill="' + semanticColors.green3 + '">' +
-      '<animate attributeName="opacity" values=".4;1;.4" dur="' + (3 + i * .4).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</rect>' +
-      '<text x="84" y="' + (y + 3) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="13">' + xml(compactText(release.repo + ' · ' + (release.tag || release.name), 42)) + '</text>';
+  const releaseSvg=releases.map((release,i)=>{
+    const y=410+i*46;
+    return '<g data-mobile-release="'+i+'">' +
+      '<line x1="54" y1="'+(y-8)+'" x2="54" y2="'+(y+8)+'" stroke="'+semanticColors.violet+'" stroke-width="1.4"/>' +
+      '<circle cx="54" cy="'+y+'" r="2.7" fill="'+semanticColors.violet+'"><animate attributeName="opacity" values=".35;1;.35" dur="'+(5.4+i*.5).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
+      '<text x="82" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="13">'+xml(compactText(release.repo+' · '+(release.tag||release.name),42))+'</text>' +
+    '</g>';
   }).join('');
-
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" data-mobile-surface="activity">' +
-    '<rect width="720" height="580" fill="' + t.bg + '"/>' +
-    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">ACTIVITY</text>' +
-    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Work → release timeline</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
-    '<text x="34" y="132" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800">RECENT PUSHES</text>' +
-    '<line x1="60" y1="150" x2="60" y2="342" stroke="' + t.line + '"/>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" data-mobile-surface="activity" data-visual-grammar="dual-timeline" data-motion-grammar="timeline-tracer-halo">' +
+    '<rect width="720" height="580" fill="'+t.bg+'"/>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">ACTIVITY</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Two factual chronologies</text>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
+    '<text x="34" y="132" fill="'+semanticColors.blue+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">RECENT PUSHES</text>' +
+    '<line x1="54" y1="150" x2="54" y2="344" stroke="'+t.line+'" stroke-width=".8"/>' +
     workSvg +
-    '<text x="34" y="380" fill="' + semanticColors.green3 + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800">RELEASES</text>' +
-    '<line x1="60" y1="396" x2="60" y2="530" stroke="' + t.line + '"/>' +
+    '<text x="34" y="380" fill="'+semanticColors.violet+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">RELEASES</text>' +
+    '<line x1="54" y1="396" x2="54" y2="532" stroke="'+t.line+'" stroke-width=".8"/>' +
     releaseSvg +
-    '<circle cx="60" cy="150" r="5" fill="' + semanticColors.gold + '">' +
-      '<animateMotion path="M 0 0 L 0 380" dur="9s" repeatCount="indefinite"/>' +
-    '</circle>' +
+    '<circle cx="54" cy="150" r="2.6" fill="'+semanticColors.cyan+'" opacity=".72"><animateMotion path="M 0 0 L 0 382" dur="14s" repeatCount="indefinite"/></circle>' +
   '</svg>';
 };
 
@@ -4169,7 +4171,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="deep-field-editorial-v20" data-render-contract="20" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="deep-field-editorial-v21" data-render-contract="21" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 

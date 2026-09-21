@@ -1236,8 +1236,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="deep-field-editorial-v20"')) {
-      fail('v20 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="deep-field-editorial-v21"')) {
+      fail('v21 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1340,6 +1340,22 @@ for (const theme of ['light','dark']) {
   }
   if ((observatory.match(/<rect\b/g) || []).length > 14) {
     fail('observatory regressed to card-heavy dashboard rendering in ' + theme);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const mobileSystems = read('assets/profile-systems-mobile-' + theme + '.svg');
+  const mobileFootprint = read('assets/profile-footprint-mobile-' + theme + '.svg');
+  const mobileActivity = read('assets/profile-activity-mobile-' + theme + '.svg');
+
+  if ((mobileSystems.match(/<circle\b/g) || []).length > 8) {
+    fail('mobile systems regressed to halo-heavy rendering in ' + theme);
+  }
+  if (/<rect\b[^>]*height="16"/.test(mobileFootprint)) {
+    fail('mobile open-source view regressed to block progress bars in ' + theme);
+  }
+  if ((mobileActivity.match(/<circle\b/g) || []).length > 10) {
+    fail('mobile activity regressed to oversized event markers in ' + theme);
   }
 }
 
@@ -1536,7 +1552,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 20) fail('.profile-state.json version must be 17');
+if (state.version !== 21) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }
