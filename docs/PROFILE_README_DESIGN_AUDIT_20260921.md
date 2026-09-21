@@ -574,3 +574,22 @@ Implementation rules:
 - no Shields, Vercel, external badge renderer, or remote image dependency is introduced.
 
 The branch was rendered through real GitHub in headless Edge after publication. GitHub preserved the nested `kbd > a` DOM: 40 rendered links remained inside native `kbd` elements, including Website and ORCID.
+
+
+### Link-chip correction — from kbd boxes to real capsule pills
+
+The first GitHub-native chip pass used `<kbd>`, which visually behaves like a keyboard-key box rather than a GitHub label/topic pill. That treatment is now rejected.
+
+The link system is upgraded to generated repository-local SVG capsules:
+
+- rounded 28px pill geometry rather than rectangular `kbd` boxes;
+- semantic marks and restrained colors for Website, GitHub, ORCID, social providers, releases, pull requests, anchors, and language navigation;
+- every pill remains an independent real hyperlink;
+- assets are generated locally under `assets/links/` and require no Shields/Vercel/widget service;
+- the generator automatically removes stale pill assets;
+- all generated-marker links are required by CI to resolve through the pill renderer;
+- `<kbd>` is forbidden in the generated profile UI;
+- the unchanged fast path treats the pill asset directory as a required generated surface and self-heals it if removed;
+- pull requests touching the generator pre-generate the full profile before validation but never push generated commits from the PR context.
+
+This retains GitHub visual language while avoiding both external badge infrastructure and the “many little boxes” failure mode.
