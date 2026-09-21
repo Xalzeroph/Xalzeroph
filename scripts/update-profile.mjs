@@ -1000,6 +1000,25 @@ const contributionRhythmSvg = (themeName) => {
     .map(([x, y], index) => (index ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1))
     .join(' ');
 
+  const activeRouteIndexes = [];
+  weeks.forEach((week, weekIndex) => {
+    (week.contributionDays || []).forEach(day => {
+      if (Number(day.contributionCount || 0) <= 0) return;
+      const row = Number(day.weekday || 0);
+      const routeIndex = row * weeks.length + (row % 2 ? weeks.length - 1 - weekIndex : weekIndex);
+      activeRouteIndexes.push(routeIndex);
+    });
+  });
+  const maxAnimatedFood = 32;
+  const animatedFoodRoutes = new Set(
+    activeRouteIndexes.length <= maxAnimatedFood
+      ? activeRouteIndexes
+      : Array.from({ length: maxAnimatedFood }, (_, index) => {
+          const position = index * (activeRouteIndexes.length - 1) / Math.max(1, maxAnimatedFood - 1);
+          return activeRouteIndexes[Math.round(position)];
+        })
+  );
+
   const squares = weeks.map((week, weekIndex) =>
     (week.contributionDays || []).map(day => {
       const count = Number(day.contributionCount || 0);
@@ -1014,9 +1033,15 @@ const contributionRhythmSvg = (themeName) => {
               )
             )
           );
+      const row = Number(day.weekday || 0);
       const x = startX + weekIndex * step;
-      const y = startY + Number(day.weekday || 0) * step;
-      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" fill="${levels[intensity]}" opacity="${intensity ? '.92' : '.56'}"/>`;
+      const y = startY + row * step;
+      const routeIndex = row * weeks.length + (row % 2 ? weeks.length - 1 - weekIndex : weekIndex);
+      const progress = snakeRoute.length > 1 ? routeIndex / (snakeRoute.length - 1) : 0;
+      const foodAnimation = intensity > 0 && animatedFoodRoutes.has(routeIndex)
+        ? `<animate attributeName="opacity" values=".92;.92;.12;.12;.92" keyTimes="0;.48;.50;.56;1" dur="18s" begin="${(progress * 18 - 9).toFixed(2)}s" repeatCount="indefinite"/>`
+        : '';
+      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" fill="${levels[intensity]}" opacity="${intensity ? '.92' : '.56'}">${foodAnimation}</rect>`;
     }).join('')
   ).join('');
 
