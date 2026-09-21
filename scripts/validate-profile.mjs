@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
-import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
+import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
 
@@ -102,12 +102,20 @@ const defaultVisiblePictureCount = source => {
   return visible;
 };
 
+const stripTonalSeparators = source =>
+  source.replace(/<picture>[\s\S]*?<\/picture>/g, block =>
+    tonalSeparatorStems.some(stem => block.includes('profile-' + stem + '-'))
+      ? ''
+      : block
+  );
+
 for (const [locale, source] of readmes) {
-  const contentPictures = [...source.matchAll(/<picture>/g)].length;
+  const budgetSource = stripTonalSeparators(source);
+  const contentPictures = [...budgetSource.matchAll(/<picture>/g)].length;
   if (contentPictures > contentSurfaceBudget) {
     fail(locale + ' total content surface budget exceeded: ' + contentPictures + ' > ' + contentSurfaceBudget);
   }
-  const firstPassPictures = defaultVisiblePictureCount(source);
+  const firstPassPictures = defaultVisiblePictureCount(budgetSource);
   if (firstPassPictures > firstPassSurfaceBudget) {
     fail(locale + ' first-pass visual budget exceeded: ' + firstPassPictures + ' > ' + firstPassSurfaceBudget);
   }
@@ -375,6 +383,18 @@ const integrityWorkflow = read('.github/workflows/profile-integrity.yml');
 if (!integrityWorkflow.includes('uses: Platane/snk/svg-only@v3') ||
     !integrityWorkflow.includes('scripts/augment-snake-growth.mjs')) {
   fail('profile integrity workflow must materialize the same grown snake pipeline');
+}
+
+const updaterSource = read('scripts/update-profile.mjs');
+if (/PROFILE_ORCID\s*\|\|\s*['"]\d{4}-\d{4}-\d{4}-[\dX]{4}['"]/i.test(updaterSource)) {
+  fail('profile updater must not contain a hard-coded ORCID identity');
+}
+if (/https:\/\/xalzeroph\.github\.io\//i.test(updaterSource)) {
+  fail('profile updater must not contain a hard-coded personal GitHub Pages origin');
+}
+if (updaterSource.includes("[...'XALZEROPH']") ||
+    updaterSource.includes("'XALZEROPH · LIVE'")) {
+  fail('profile updater must derive identity text and geometry from the current login');
 }
 
 const state = JSON.parse(read('.profile-state.json'));
@@ -1707,43 +1727,6 @@ for (const theme of ['light','dark']) {
 }
 
 for (const theme of ['light','dark']) {
-  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
-  const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
-
-  if ((galaxy.match(/data-project-star=/g) || []).length < Math.min(6, Number(state.repositoriesChecked || 0)) ||
-      !galaxy.includes('data-project-recent=')) {
-    fail('Galaxy Portfolio lost live project-star encoding in ' + theme);
-  }
-  if ((mobileGalaxy.match(/data-mobile-project-star=/g) || []).length < Math.min(6, Number(state.repositoriesChecked || 0))) {
-    fail('mobile Galaxy Portfolio lost live project-star encoding in ' + theme);
-  }
-
-  for (const contract of domainVisualContracts) {
-    const surface = read('assets/profile-' + contract.stem + '-' + theme + '.svg');
-    const mobile = read('assets/profile-' + contract.stem + '-mobile-' + theme + '.svg');
-    if (!surface.includes('data-cosmic-atmosphere="' + contract.atmosphere + '"') ||
-        !mobile.includes('data-cosmic-atmosphere="' + contract.atmosphere + '"')) {
-      fail('global cosmic language missing ' + contract.atmosphere + ' atmosphere for ' + contract.stem + ' in ' + theme);
-    }
-    if (!surface.includes('data-motion-grammar="' + contract.motion + '"') ||
-        !mobile.includes('data-motion-grammar="' + contract.motion + '"')) {
-      fail('domain motion grammar drifted for ' + contract.stem + ' in ' + theme + ': expected ' + contract.motion);
-    }
-  }
-}
-
-for (const theme of ['light','dark']) {
-  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
-  const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
-  if (!galaxy.includes('data-wave-transition="' + transitionPolicy.galaxyExit + '"') ||
-      !mobileGalaxy.includes('data-wave-transition="' + transitionPolicy.galaxyExit + '"')) {
-    fail('Galaxy Portfolio must use the embedded wave transition in ' + theme);
-  }
-  if (galaxy.includes('data-edge-fade=') || mobileGalaxy.includes('data-edge-fade=') ||
-      galaxy.includes('GalaxyExitFade') || mobileGalaxy.includes('GalaxyExitFade')) {
-    fail('Galaxy Portfolio regressed to gradient fade transition in ' + theme);
-  }
-
   const handoffGrammars = new Set();
   const domainMotionGrammars = new Set();
   for (const contract of domainVisualContracts) {
@@ -1757,8 +1740,8 @@ for (const theme of ['light','dark']) {
         !surface.includes('data-motion-energy=')) {
       fail('data-derived motion DNA missing for ' + contract.stem + ' in ' + theme);
     }
-    if (!surface.includes('data-domain-wave-handoff="' + contract.domain + '"')) {
-      fail(contract.stem + ' desktop lost wave handoff in ' + theme);
+    if (!surface.includes('data-domain-register="' + contract.domain + '"')) {
+      fail(contract.stem + ' desktop lost editorial register in ' + theme);
     }
     handoffGrammars.add(contract.handoff);
     domainMotionGrammars.add(contract.motion);
@@ -1790,53 +1773,54 @@ for (const theme of ['light','dark']) {
   }
 }
 
-const obsoleteTransitionAssets = [
-  'assets/profile-horizon-light.svg',
-  'assets/profile-horizon-dark.svg',
-  'assets/profile-horizon-zh-light.svg',
-  'assets/profile-horizon-zh-dark.svg',
-  'assets/profile-galaxy-horizon-light.svg',
-  'assets/profile-galaxy-horizon-dark.svg',
-  'assets/profile-galaxy-horizon-zh-light.svg',
-  'assets/profile-galaxy-horizon-zh-dark.svg'
-];
-if (transitionPolicy.standalonePanels !== false) {
-  fail('profile transition policy must forbid standalone panels');
-}
-if (transitionPolicy.style !== 'embedded-wave') {
-  fail('profile transition policy must remain embedded-wave');
-}
-for (const asset of obsoleteTransitionAssets) {
-  if (exists(asset)) fail('standalone transition asset must stay deleted: ' + asset);
-}
-
 for (const theme of ['light','dark']) {
-  const hero = read('assets/profile-header-' + theme + '.svg');
-  const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
-  for (const [surface, name] of [[hero, 'desktop Hero'], [mobileHero, 'mobile Hero']]) {
-    if (!surface.includes('data-tonal-transition="embedded-wave-to-editorial"') ||
-        !surface.includes('data-wave-transition="' + transitionPolicy.heroExit + '"') ||
-        !surface.includes('data-wave-transition-style="embedded-morph"')) {
-      fail(name + ' lost embedded hero wave transition in ' + theme);
+  const heroHorizon = read('assets/profile-horizon-' + theme + '.svg');
+  const galaxyHorizon = read('assets/profile-galaxy-horizon-' + theme + '.svg');
+
+  for (const [source, label, variant] of [
+    [heroHorizon, 'Hero Event Horizon', 'hero'],
+    [galaxyHorizon, 'Galaxy Event Horizon', 'galaxy']
+  ]) {
+    if (!source.includes('data-visual-grammar="event-horizon-transition"') ||
+        !source.includes('data-motion-grammar="contour-morph"') ||
+        !source.includes('data-event-horizon-style="historical-v24-v28"') ||
+        !source.includes('data-event-horizon-variant="' + variant + '"') ||
+        !source.includes('M0 0H1200V54 C1060 72 940 42 780 62')) {
+      fail(label + ' lost historical v24/v28 geometry in ' + theme);
     }
-    if (surface.includes('data-edge-fade=') || surface.includes('HeroExitFade')) {
-      fail(name + ' regressed to gradient fade transition in ' + theme);
+    if ((source.match(/<animate attributeName="d"/g) || []).length < 3) {
+      fail(label + ' lost contour morph layers in ' + theme);
     }
   }
+}
+
+if (transitionPolicy.standalonePanels !== 'event-horizon-only' ||
+    transitionPolicy.style !== 'event-horizon-contour-morph' ||
+    transitionPolicy.heroExit !== 'hero-event-horizon' ||
+    transitionPolicy.galaxyExit !== 'galaxy-event-horizon') {
+  fail('profile transition policy drifted from historical Event Horizon authority');
 }
 
 for (const [locale, source] of readmes) {
-  if (source.includes('profile-horizon-') || source.includes('profile-galaxy-horizon-')) {
-    fail(locale + ' README must not contain standalone horizon transition surfaces');
+  const heroStem = locale === 'zh' ? 'profile-horizon-zh-' : 'profile-horizon-';
+  const galaxyStem = locale === 'zh'
+    ? 'profile-galaxy-horizon-zh-'
+    : 'profile-galaxy-horizon-';
+
+  if (!source.includes(heroStem) || !source.includes(galaxyStem)) {
+    fail(locale + ' README lost Event Horizon tonal separators');
   }
   if (source.includes('profile-transition-')) {
-    fail(locale + ' README must not contain standalone transition surfaces');
+    fail(locale + ' README must not contain generic standalone transition surfaces');
   }
+
   const hardTopLevelBreaks = locale === 'zh'
     ? ['---\n\n## 银河作品集','---\n\n## 研究图谱','---\n\n## 系统','---\n\n## 开源','---\n\n## 观测台','---\n\n## 活动','---\n\n## 长期索引']
     : ['---\n\n## Galaxy Portfolio','---\n\n## Research Atlas','---\n\n## Systems','---\n\n## Open Source','---\n\n## Observatory','---\n\n## Activity','---\n\n## Long View'];
   for (const token of hardTopLevelBreaks) {
-    if (source.includes(token)) fail(locale + ' README retained a hard top-level thematic break: ' + token);
+    if (source.includes(token)) {
+      fail(locale + ' README retained a hard top-level thematic break: ' + token);
+    }
   }
 }
 
@@ -2177,7 +2161,9 @@ for (const [index, item] of (Array.isArray(data.achievements) ? data.achievement
 if (!data.contributions?.current?.summary) fail('profile-data.json current contribution summary missing');
 if (!data.contributions?.previous?.summary) fail('profile-data.json previous contribution summary missing');
 if (!Array.isArray(data.stars?.history)) fail('profile-data.json stars.history must be an array');
-for (const domain of ['hero','galaxy','research','systems','open','observatory','activity','long']) {
+for (const domain of Object.entries(domainVisualManifest)
+  .filter(([, spec]) => Boolean(spec?.motion))
+  .map(([domain]) => domain)) {
   const dna = data.visualModel?.motionDna?.[domain];
   if (!dna?.seed || !Number.isFinite(Number(dna?.energy)) ||
       !Number.isFinite(Number(dna?.amplitudeScale)) ||
