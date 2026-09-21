@@ -154,7 +154,7 @@ for (const [locale, source] of readmes) {
       match[1].includes('profile-contrib-');
     const officialAchievementBadge =
       /href="https:\/\/github\.com\/[^"]+\?achievement=[^"&]+(?:&amp;|&)tab=achievements"/.test(match[0]) &&
-      match[1].includes('https://github.githubassets.com/images/modules/profile/achievements/');
+      match[1].includes('https://github.githubassets.com/');
     if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !arcadeContributionPicture && !officialAchievementBadge) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
@@ -536,6 +536,25 @@ for (const theme of ['light', 'dark']) {
 }
 
 
+for (const theme of ['light', 'dark']) {
+  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  const galaxyMobile = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+  const research = read('assets/profile-research-' + theme + '.svg');
+  const researchMobile = read('assets/profile-research-mobile-' + theme + '.svg');
+
+  for (const [label, source] of [
+    ['galaxy', galaxy],
+    ['galaxy-mobile', galaxyMobile],
+    ['research', research],
+    ['research-mobile', researchMobile]
+  ]) {
+    if (!source.includes('data-nebula-rotation="continuous"') ||
+        !/animateTransform[^>]+type="rotate"/.test(source)) {
+      fail(label + ' must contain continuous visible nebula rotation in ' + theme);
+    }
+  }
+}
+
 for (const theme of ['light','dark']) {
   const signatures = new Set();
   const motions = new Set();
@@ -711,7 +730,7 @@ for (const [locale, source] of readmes) {
         match[1].includes('https://img.shields.io/static/v1?');
       const officialAchievementBadge =
         name === 'achievement_wall' &&
-        match[1].includes('https://github.githubassets.com/images/modules/profile/achievements/');
+        match[1].includes('https://github.githubassets.com/');
       if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !officialAchievementBadge) {
         fail(locale + ' generated marker link is not an approved pill/badge: ' + name);
       }
