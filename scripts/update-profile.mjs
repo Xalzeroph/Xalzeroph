@@ -3160,6 +3160,57 @@ const writeNavigationAssets = async (source, locale = 'en') => {
   return headings;
 };
 
+const profilePipelineMarkdown = (locale = 'en') => {
+  const owner = String(profileAuthority.login || '').trim();
+  if (!owner) return '';
+
+  const profileRepo = owner + '/' + owner;
+  const siteRepo = owner + '/' + owner + '.github.io';
+
+  const workflowBadge = (repo, workflow, label) => {
+    const base = 'https://github.com/' + repo + '/actions/workflows/' + workflow;
+    return '<a href="' + xml(base) + '">' +
+      '<img alt="' + xml(label) + '" src="' + xml(base + '/badge.svg?branch=main') + '">' +
+      '</a>';
+  };
+
+  const badges = [
+    workflowBadge(
+      profileRepo,
+      'update-profile.yml',
+      locale === 'zh' ? '资料更新状态' : 'Profile updater status'
+    ),
+    workflowBadge(
+      siteRepo,
+      'site-integrity.yml',
+      locale === 'zh' ? '站点完整性状态' : 'Site integrity status'
+    ),
+    workflowBadge(
+      siteRepo,
+      'visual-audit.yml',
+      locale === 'zh' ? '视觉审计状态' : 'Visual audit status'
+    ),
+    workflowBadge(
+      siteRepo,
+      'sync-profile-live.yml',
+      locale === 'zh' ? '实时资料同步状态' : 'Live profile sync status'
+    )
+  ].join(' &nbsp;');
+
+  const note = locale === 'zh'
+    ? '> [!NOTE]\n> Profile 与 GitHub Pages 共用 GitHub / ORCID 权威数据。生成器、双语表面、本地 SVG、link pills、动效预算与去重规则均由 CI 门禁。'
+    : '> [!NOTE]\n> Profile and GitHub Pages share GitHub / ORCID authorities. CI gates generation, bilingual surfaces, local SVGs, link pills, motion budgets, and the single-owner information contract.';
+
+  const nav = '<p align="center">' +
+    linkChip('Profile Actions', 'https://github.com/' + profileRepo + '/actions') +
+    ' &nbsp;' +
+    linkChip('Site Actions', 'https://github.com/' + siteRepo + '/actions') +
+    '</p>';
+
+  return '<p align="center">' + badges + '</p>\n\n' + note + '\n\n' + nav;
+};
+
+
 const replaceMarker = (source, name, content) => {
   const start = '<!-- ' + name + ' starts -->';
   const end = '<!-- ' + name + ' ends -->';
@@ -3219,6 +3270,7 @@ readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en')
 readme = replaceMarker(readme, 'repository_catalog', repositoryCatalogMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
+readme = replaceMarker(readme, 'profile_pipeline', profilePipelineMarkdown('en'));
 await writeNavigationAssets(readme, 'en');
 readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
@@ -3232,6 +3284,7 @@ readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('
 readmeZh = replaceMarker(readmeZh, 'repository_catalog', repositoryCatalogMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'profile_pipeline', profilePipelineMarkdown('zh'));
 await writeNavigationAssets(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
