@@ -3133,6 +3133,19 @@ const collaborationStreamMarkdown = (locale = 'en') => {
   }).join('');
 };
 
+const workflowStatusMarkdown = (locale = 'en') => {
+  const login = String(profileAuthority.login || '').trim();
+  if (!login) return '';
+  const workflow = 'https://github.com/' + login + '/' + login + '/actions/workflows/update-profile.yml';
+  const badge = workflow + '/badge.svg?branch=main';
+  const alt = locale === 'zh' ? 'Profile 自动更新状态' : 'Profile updater status';
+  const caption = locale === 'zh'
+    ? '<sub>GitHub Actions 原生状态 · Profile 数据与视觉生成</sub>'
+    : '<sub>GitHub-native Actions status · profile data and visual generation</sub>';
+  return '<p align="left"><a href="' + xml(workflow) + '"><img alt="' + xml(alt) +
+    '" src="' + xml(badge) + '"></a><br>' + caption + '</p>';
+};
+
 const activityStreamMarkdown = (locale = 'en') => {
   const workItems = recent.slice(0, 6).map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
@@ -3383,6 +3396,7 @@ readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en')
 readme = replaceMarker(readme, 'repository_catalog', repositoryCatalogMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
+readme = replaceMarker(readme, 'workflow_status', workflowStatusMarkdown('en'));
 await writeNavigationAssets(readme, 'en');
 readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
@@ -3396,6 +3410,7 @@ readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('
 readmeZh = replaceMarker(readmeZh, 'repository_catalog', repositoryCatalogMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'workflow_status', workflowStatusMarkdown('zh'));
 await writeNavigationAssets(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
