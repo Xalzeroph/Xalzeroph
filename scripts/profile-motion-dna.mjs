@@ -132,8 +132,20 @@ export const deriveDomainMotionDNA = ({
   const phase = stableUnit(identity, domain, 'phase');
   const seed = fnv1a32(String(identity) + '::' + String(domain)).toString(16).padStart(8, '0');
 
+  const composition = Object.freeze({
+    centerX: Number((.5 + stableSigned(identity, domain, 'composition-x', .12) * (1 - energy * .22)).toFixed(4)),
+    centerY: Number((.5 + stableSigned(identity, domain, 'composition-y', .10) * (1 - energy * .18)).toFixed(4)),
+    rotationDirection: stableUnit(identity, domain, 'rotation-direction') >= .5 ? 1 : -1,
+    baseRotation: Number((stableSigned(identity, domain, 'base-rotation', 22) + energy * 7).toFixed(3)),
+    eccentricity: Number((.48 + energy * .20 + stableSigned(identity, domain, 'eccentricity', .08)).toFixed(4)),
+    dustDensity: Number(clamp(.52 + energy * .34 + stableSigned(identity, domain, 'dust-density', .08), .42, .94).toFixed(4)),
+    starDensity: Number(clamp(.58 + energy * .30 + stableSigned(identity, domain, 'star-density', .07), .48, .96).toFixed(4)),
+    glow: Number(clamp(.46 + energy * .28 + stableSigned(identity, domain, 'glow', .06), .38, .82).toFixed(4)),
+    armTwist: Number(clamp(.48 + energy * .18 + stableSigned(identity, domain, 'arm-twist', .06), .40, .74).toFixed(4))
+  });
+
   return Object.freeze({
-    domain, seed, energy, phase, amplitudeScale, durationScale, twinkleScale,
+    domain, seed, energy, phase, amplitudeScale, durationScale, twinkleScale, composition,
     drifts: Object.freeze((baseDrifts || []).map((pair, index) => Object.freeze([
       Number((Number(pair?.[0] || 0) * amplitudeScale * (1 + stableSigned(identity, domain, 'drift-x-' + index, .035))).toFixed(3)),
       Number((Number(pair?.[1] || 0) * amplitudeScale * (1 + stableSigned(identity, domain, 'drift-y-' + index, .035))).toFixed(3))
