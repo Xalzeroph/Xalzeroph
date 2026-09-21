@@ -1488,26 +1488,21 @@ const tickerSvg = (themeName) => {
         .join(' ')
     : '';
   const contributing = currentNow.contributing
-    ? currentNow.contributing.repository +
-      '#' +
-      String(currentNow.contributing.number || '')
+    ? currentNow.contributing.repository + '#' + String(currentNow.contributing.number || '')
     : '';
 
   const tickerText = [
     'XALZEROPH',
     building ? 'BUILDING ' + building : '',
     shipping ? 'SHIPPING ' + shipping : '',
-    contributing ? 'CONTRIBUTING ' + contributing : '',
-    totals.repos + ' SOURCE REPOS',
-    totals.stars + ' STARS',
-    contributionActiveDays + ' ACTIVE DAYS'
+    contributing ? 'CONTRIBUTING ' + contributing : ''
   ].filter(Boolean).join('   ·   ');
 
   const cycleWidth = Math.max(
     1120,
-    Math.min(2800, Math.round(tickerText.length * 9.2 + 180))
+    Math.min(2500, Math.round(tickerText.length * 9.2 + 180))
   );
-  const cycleDuration = Math.max(24, Math.min(48, cycleWidth / 54));
+  const cycleDuration = Math.max(24, Math.min(46, cycleWidth / 54));
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="86" viewBox="0 0 1200 86">' +
     '<defs><clipPath id="tickerClip"><rect x="64" y="0" width="1072" height="86"/></clipPath></defs>' +
@@ -1518,17 +1513,18 @@ const tickerSvg = (themeName) => {
       '<animate attributeName="r" values="4;7;4" dur="2.3s" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values="1;.45;1" dur="2.3s" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<text x="96" y="47" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.7">LIVE PROFILE</text>' +
+    '<text x="96" y="47" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.7">NOW</text>' +
     '<g clip-path="url(#tickerClip)">' +
       '<g>' +
-        '<text x="250" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
-        '<text x="' + (250 + cycleWidth) + '" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
+        '<text x="184" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
+        '<text x="' + (184 + cycleWidth) + '" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
         '<animateTransform attributeName="transform" type="translate" from="0 0" to="-' + cycleWidth + ' 0" dur="' + cycleDuration.toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</g>' +
     '</g>' +
     svgBrandMark(t, 1136, 49) +
   '</svg>';
 };
+
 
 const selectedSystemsOrbitSvg = (themeName) => {
   const t = themes[themeName];
@@ -1537,6 +1533,7 @@ const selectedSystemsOrbitSvg = (themeName) => {
   const cy = 238;
   const rx = 390;
   const ry = 118;
+  const radius = 24;
 
   const positions = systems.map((repo, i) => {
     const angle = (-Math.PI / 2) + i * (2 * Math.PI / Math.max(1, systems.length));
@@ -1545,8 +1542,7 @@ const selectedSystemsOrbitSvg = (themeName) => {
       i,
       x: cx + Math.cos(angle) * rx,
       y: cy + Math.sin(angle) * ry,
-      color: languageColor(repo.language || '', signalColor(i)),
-      radius: 18 + Math.min(12, Math.log2(Number(repo.stargazers_count || 0) + 2) * 4)
+      color: signalColor(i)
     };
   });
 
@@ -1562,16 +1558,15 @@ const selectedSystemsOrbitSvg = (themeName) => {
     '</circle>'
   ).join('');
 
-  const nodes = positions.map(({ repo, x, y, color, radius, i }) => {
-    const stars = Number(repo.stargazers_count || 0);
-    const forks = Number(repo.forks_count || 0);
-    const meta = [repo.language || '', stars ? stars + ' ★' : '', forks ? forks + ' F' : ''].filter(Boolean).join(' · ');
+  const nodes = positions.map(({ repo, x, y, color, i }) => {
+    const license = repo.license?.spdx_id || repo.license?.name || '';
+    const meta = [license, repo.homepage ? 'HOMEPAGE' : 'PUBLIC SOURCE'].filter(Boolean).join(' · ');
     return '<g>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (radius + 10).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="1" stroke-dasharray="3 7" opacity=".45">' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (radius + 10) + '" fill="none" stroke="' + color + '" stroke-width="1" stroke-dasharray="3 7" opacity=".45">' +
         '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (8 + i * .9).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius.toFixed(1) + '" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
-        '<animate attributeName="r" values="' + (radius - 1).toFixed(1) + ';' + (radius + 3).toFixed(1) + ';' + (radius - 1).toFixed(1) + '" dur="' + (2.8 + i * .31).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius + '" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
+        '<animate attributeName="r" values="' + (radius - 1) + ';' + (radius + 3) + ';' + (radius - 1) + '" dur="' + (2.8 + i * .31).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<circle cx="' + (x + radius + 10).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3" fill="' + color + '">' +
         '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="360 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (4.8 + i * .38).toFixed(2) + 's" repeatCount="indefinite"/>' +
@@ -1584,8 +1579,8 @@ const selectedSystemsOrbitSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">' +
     '<rect width="1200" height="430" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM CONSTELLATION / 13</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Selected systems in live orbit</text>' +
-    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Node scale and metadata follow the current selected-repository model.</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems in live orbit</text>' +
+    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Identity and purpose only · metrics live in their owning domains.</text>' +
     '<line x1="64" y1="118" x2="1136" y2="118" stroke="' + t.line + '"/>' +
     '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="4 9" opacity=".55">' +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="42s" repeatCount="indefinite"/>' +
@@ -1604,6 +1599,7 @@ const selectedSystemsOrbitSvg = (themeName) => {
     svgBrandMark(t, 1136, 408) +
   '</svg>';
 };
+
 
 const activityFlowSvg = (themeName) => {
   const t = themes[themeName];
@@ -2346,23 +2342,24 @@ const openSourceFootprintSvg = (themeName) => {
 
 const liveConsoleSvg = (themeName) => {
   const t = themes[themeName];
-  const active = sourceRepos
-    .filter(repo => {
-      const pushed = Date.parse(repo.pushed_at || '');
-      return Number.isFinite(pushed) && Date.now() - pushed <= 60 * 24 * 60 * 60 * 1000;
-    })
-    .sort((a, b) => repoSelectionScore(b) - repoSelectionScore(a))
-    .slice(0, 3);
-
-  const signal = (active.length ? active : selectedRepos.slice(0, 3))
-    .map(repo => repo.name)
-    .join(' · ') || 'idle';
+  const dateOnly = value => String(value || '').slice(0, 10) || '—';
+  const build = currentNow.building
+    ? currentNow.building.repository + ' · ' + dateOnly(currentNow.building.pushedAt)
+    : 'idle';
+  const ship = currentNow.shipping
+    ? currentNow.shipping.repository + ' ' + (currentNow.shipping.tag || currentNow.shipping.name || '') +
+      ' · ' + dateOnly(currentNow.shipping.publishedAt)
+    : 'idle';
+  const contribute = currentNow.contributing
+    ? currentNow.contributing.repository + '#' + currentNow.contributing.number +
+      ' · ' + dateOnly(currentNow.contributing.occurredAt)
+    : 'idle';
 
   const lines = [
-    ['SOURCE', 'repos=' + totals.repos + ' · stars=' + totals.stars + ' · active30=' + totals.active30],
-    ['SIGNAL', signal],
-    ['RHYTHM', 'contributions=' + Number(contributionCalendar.totalContributions || 0) + ' · activeDays=' + contributionActiveDays + ' · streakDays=' + contributionLongestStreak],
-    ['ROUTE', 'X  →  0  →  ∞']
+    ['BUILD', build],
+    ['SHIP', ship],
+    ['CONTRIB', contribute],
+    ['MODE', 'work · release · contribution chronology']
   ];
 
   const clips = lines.map((_, i) => {
@@ -2388,7 +2385,7 @@ const liveConsoleSvg = (themeName) => {
     '<defs>' + clips + '</defs>' +
     '<rect width="1200" height="300" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LIVE CONSOLE / 10</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Live profile state from GitHub-native data</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Activity runtime · current public event pointers</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
     '<rect x="64" y="108" width="1072" height="150" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
     '<circle cx="86" cy="122" r="4" fill="' + semanticColors.gold + '"/>' +
@@ -2411,6 +2408,7 @@ const liveConsoleSvg = (themeName) => {
     svgBrandMark(t, 1136, 292) +
   '</svg>';
 };
+
 
 const nameGeometrySvg = (themeName) => {
   const t = themes[themeName];
@@ -3028,7 +3026,9 @@ const currentSignalMarkdown = (locale = 'en') => {
 };
 
 const selectedSystemsMarkdown = (locale = 'en') => {
-  if (!selectedRepos.length) return locale === 'zh' ? '_暂无公共源码仓库。_' : '_No public source repositories available._';
+  if (!selectedRepos.length) {
+    return locale === 'zh' ? '_暂无公共源码仓库。_' : '_No public source repositories available._';
+  }
 
   const rows = [];
   for (let i = 0; i < selectedRepos.length; i += 3) {
@@ -3038,32 +3038,24 @@ const selectedSystemsMarkdown = (locale = 'en') => {
     const cells = batch.map(repo => {
       if (!repo) return '<td width="33%"></td>';
 
-      const topics = (repo.topics || [])
-        .slice(0, 3)
-        .map(titleCaseTopic);
-
-      const stars = Number(repo.stargazers_count || 0);
-      const forks = Number(repo.forks_count || 0);
-      const meta = [
-        repo.language,
-        stars > 0 ? String(stars) + ' ★' : '',
-        forks > 0 ? String(forks) + (locale === 'zh' ? ' 分支' : ' fork' + (forks === 1 ? '' : 's')) : ''
-      ].filter(Boolean).join(' · ');
+      const license = repo.license?.spdx_id || repo.license?.name || '';
+      const systemType = [license, repo.homepage ? (locale === 'zh' ? '含项目主页' : 'project homepage') : '']
+        .filter(Boolean)
+        .join(' · ');
 
       const description = xml(
         compactText(
           String(repo.description || 'Public source repository.')
             .replace(/\s+/g, ' ')
             .trim(),
-          170
+          190
         )
       );
 
       return '<td width="33%" valign="top">\n' +
         '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
-        '<sub>' + xml(meta) + '</sub>\n<br><br>\n' +
+        (systemType ? '<sub>' + xml(systemType) + '</sub>\n<br><br>\n' : '') +
         description +
-        (topics.length ? '\n<br><br>\n<sub>' + topics.map(xml).join(' · ') + '</sub>' : '') +
         '\n</td>';
     }).join('');
 
@@ -3082,23 +3074,13 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
   }
 
   const repos = [...sourceRepos].sort((a, b) =>
-    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
-    Number(b.stargazers_count || 0) - Number(a.stargazers_count || 0) ||
     String(a.name || '').localeCompare(String(b.name || ''))
   );
 
   return repos.map(repo => {
-    const pushed = String(repo.pushed_at || '').slice(0, 10);
-    const meta = [
-      repo.language || '',
-      Number(repo.stargazers_count || 0) > 0
-        ? String(repo.stargazers_count) + ' ★'
-        : '',
-      Number(repo.forks_count || 0) > 0
-        ? String(repo.forks_count) + (locale === 'zh' ? ' 分支' : ' forks')
-        : '',
-      pushed ? (locale === 'zh' ? '更新 ' : 'pushed ') + pushed : ''
-    ].filter(Boolean).join(' · ');
+    const license = repo.license?.spdx_id || repo.license?.name || '';
+    const description = compactText(String(repo.description || '').replace(/\s+/g, ' ').trim(), 118);
+    const meta = [license, description].filter(Boolean).join(' · ');
 
     return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
       (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
@@ -3149,14 +3131,8 @@ const workflowStatusMarkdown = (locale = 'en') => {
 const activityStreamMarkdown = (locale = 'en') => {
   const workItems = recent.slice(0, 6).map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
-    const meta = [
-      date,
-      repo.language || '',
-      String(repo.stargazers_count || 0) + ' ★'
-    ].filter(Boolean).join(' · ');
-
     return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
-      ' <sub>— ' + xml(meta) + '</sub><br>';
+      (date ? ' <sub>— ' + xml(date) + '</sub>' : '') + '<br>';
   }).join('');
 
   const releaseItems = recentReleases.map(release => {
@@ -3170,11 +3146,11 @@ const activityStreamMarkdown = (locale = 'en') => {
       release.repo + ' · ' + release.name,
       release.url,
       { strong: true }
-    ) + ' <sub>— ' + xml(meta) + '</sub><br>';
+    ) + (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') + '<br>';
   }).join('');
 
-  const pushedLabel = locale === 'zh' ? '工作流' : 'Work stream';
-  const releasesLabel = locale === 'zh' ? '发布流' : 'Release stream';
+  const pushedLabel = locale === 'zh' ? '推送时间线' : 'Push timeline';
+  const releasesLabel = locale === 'zh' ? '发布时间线' : 'Release timeline';
   const emptyActivity = locale === 'zh'
     ? '<sub>暂无公共仓库活动。</sub>'
     : '<sub>No public repository activity found.</sub>';
@@ -3195,6 +3171,7 @@ const activityStreamMarkdown = (locale = 'en') => {
     '</td>' +
     '</tr></table>';
 };
+
 
 
 const profileHeadings = (source) =>
