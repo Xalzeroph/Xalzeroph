@@ -235,6 +235,9 @@ a math_modeling-agent
 
 </details>
 
+<!-- contributor_projects starts -->
+<!-- contributor_projects ends -->
+
 <!-- collaboration_stream starts -->
 <details open>
 <summary><b>近期协作证据</b> · <sub>公开 Pull Request</sub></summary>

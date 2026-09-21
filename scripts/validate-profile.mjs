@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
-import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
+import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
 
@@ -86,7 +86,7 @@ for (const [locale, source] of readmes) {
 
   const observatoryHeading = locale === 'zh' ? '观测台' : 'Observatory';
   const observatoryBlock = sectionBlock(source, observatoryHeading);
-  for (const forbidden of ['profile-contrib-', 'profile-terrain-', 'profile-trajectory-', 'profile-footprint-', '<!-- collaboration_stream starts -->']) {
+  for (const forbidden of ['profile-contrib-', 'profile-terrain-', 'profile-trajectory-', 'profile-footprint-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->']) {
     if (observatoryBlock.includes(forbidden)) {
       fail(locale + ' Observatory repeats Open Source information: ' + forbidden);
     }
@@ -2010,6 +2010,41 @@ for (const [locale, source] of readmes) {
     }
   }
 
+
+  const contributorMatch = source.match(
+    /<!-- contributor_projects starts -->([\s\S]*?)<!-- contributor_projects ends -->/
+  );
+  if (contributorMatch) {
+    const hrefs = [...contributorMatch[1].matchAll(/href="([^"]+)"/g)]
+      .map(match => match[1].replaceAll('&amp;', '&'));
+    const expectedRepositories = Array.isArray(data.visualModel?.selection?.contributorProjects)
+      ? data.visualModel.selection.contributorProjects
+      : [];
+    if (hrefs.length !== expectedRepositories.length) {
+      fail(locale + ' External contributor portfolio must match adaptive selection view-model');
+    }
+    for (const repository of expectedRepositories) {
+      const expectedHref = 'https://github.com/' + repository;
+      if (!hrefs.includes(expectedHref)) {
+        fail(locale + ' External contributor portfolio missing selected repository: ' + repository);
+      }
+    }
+    const internal = new Set(
+      (data.contributions?.collaboration?.contributorPortfolio?.internalNamespaces || [])
+        .map(value => String(value || '').toLowerCase())
+    );
+    for (const href of hrefs) {
+      const match = href.match(/^https:\/\/github\.com\/([^/]+)\/([^/?#]+)(?:$|[?#])/);
+      if (!match) {
+        fail(locale + ' External contributor portfolio must link to a canonical GitHub repository: ' + href);
+        continue;
+      }
+      if (internal.has(match[1].toLowerCase())) {
+        fail(locale + ' External contributor portfolio leaked an internal namespace: ' + href);
+      }
+    }
+  }
+
   const collaborationMatch = source.match(
     /<!-- collaboration_stream starts -->([\s\S]*?)<!-- collaboration_stream ends -->/
   );
@@ -2068,6 +2103,7 @@ const chipMarkers = [
   'current_signal',
   'selected_systems',
   'repository_catalog',
+  'contributor_projects',
   'collaboration_stream',
   'activity_stream',
   'publication_stream'
@@ -2195,8 +2231,17 @@ if (state.version !== PROFILE_RENDER_CONTRACT) {
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }
-if (!Number.isInteger(state.collaborationEvidenceCount) || state.collaborationEvidenceCount < 0 || state.collaborationEvidenceCount > 8) {
+if (!Number.isInteger(state.collaborationEvidenceCount) || state.collaborationEvidenceCount < 0 || state.collaborationEvidenceCount > viewCapacity.collaborationPullRequests) {
   fail('.profile-state.json collaborationEvidenceCount is invalid');
+}
+if (!Number.isInteger(state.contributorProjectCount) || state.contributorProjectCount < 0) {
+  fail('.profile-state.json contributorProjectCount is invalid');
+}
+if (!Number.isInteger(state.contributorPortfolioCount) || state.contributorPortfolioCount < 0 || state.contributorPortfolioCount > viewCapacity.contributorProjects) {
+  fail('.profile-state.json contributorPortfolioCount is invalid');
+}
+if (!Number.isInteger(state.contributorSearchTotal) || state.contributorSearchTotal < 0) {
+  fail('.profile-state.json contributorSearchTotal is invalid');
 }
 if (state.collaborationEvidenceCount > state.externalPullRequests365) {
   fail('.profile-state.json collaborationEvidenceCount cannot exceed aggregate externalPullRequests365');
@@ -2259,7 +2304,7 @@ if (!Array.isArray(data.researchSignals)) fail('profile-data.json researchSignal
 if (data.visualModel?.selection?.policy !== 'adaptive-coverage-v1') {
   fail('profile-data.json must expose adaptive selection policy');
 }
-for (const key of ['systems','languages','researchSignals','recentRepositories','collaborationRepositories','collaborationPullRequests','releases','longView']) {
+for (const key of ['systems','languages','researchSignals','recentRepositories','contributorProjects','collaborationRepositories','collaborationPullRequests','releases','longView']) {
   if (!data.visualModel?.selection?.diagnostics?.[key]) {
     fail('profile-data.json adaptive selection diagnostics missing: ' + key);
   }
@@ -2275,6 +2320,9 @@ for (const [index, item] of (Array.isArray(data.achievements) ? data.achievement
 }
 if (!data.contributions?.current?.summary) fail('profile-data.json current contribution summary missing');
 if (!data.contributions?.previous?.summary) fail('profile-data.json previous contribution summary missing');
+if (!Array.isArray(data.contributions?.collaboration?.contributorPortfolio?.projects)) {
+  fail('profile-data.json contributor portfolio projects must be an array');
+}
 if (!Array.isArray(data.stars?.history)) fail('profile-data.json stars.history must be an array');
 for (const domain of Object.entries(domainVisualManifest)
   .filter(([, spec]) => Boolean(spec?.motion))

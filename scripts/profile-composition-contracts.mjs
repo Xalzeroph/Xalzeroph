@@ -1,7 +1,7 @@
 // Information architecture authority for the generated profile.
 // Keep facts/ownership/composition here; visual grammar belongs in profile-visual-contracts.mjs.
 
-export const PROFILE_DATA_SCHEMA_VERSION = 8;
+export const PROFILE_DATA_SCHEMA_VERSION = 9;
 export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
 export const PROFILE_FIRST_PASS_SURFACE_BUDGET = PROFILE_CONTENT_SURFACE_BUDGET;
 
@@ -10,6 +10,7 @@ export const PROFILE_VIEW_CAPACITY = Object.freeze({
   languages: 6,
   researchSignals: 10,
   recentRepositories: 8,
+  contributorProjects: 6,
   collaborationRepositories: 8,
   collaborationPullRequests: 8,
   releases: 8,
@@ -25,6 +26,7 @@ export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
   Object.freeze({ id: 'systems-selected', defaultOpen: true, title: Object.freeze({ en: 'Repository details', zh: '仓库详情' }) }),
   Object.freeze({ id: 'systems-catalog', defaultOpen: true, title: Object.freeze({ en: 'All public source repositories', zh: '全部公开源码仓库' }) }),
   Object.freeze({ id: 'open-contribution-analysis', defaultOpen: true, title: Object.freeze({ en: 'Contribution analysis', zh: '贡献分析' }) }),
+  Object.freeze({ id: 'open-contributor-projects', defaultOpen: true, optional: true, title: Object.freeze({ en: 'External contributor portfolio', zh: '外部项目贡献者作品集' }) }),
   Object.freeze({ id: 'open-collaboration-evidence', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Recent collaboration evidence', zh: '近期协作证据' }) }),
   Object.freeze({ id: 'observatory-achievements', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Achievement wall', zh: '徽章墙' }) }),
   Object.freeze({ id: 'observatory-analytics', defaultOpen: true, title: Object.freeze({ en: 'Repository analytics', zh: '仓库分析' }) }),
@@ -108,6 +110,7 @@ export const PROFILE_MARKER_ORDER = Object.freeze([
   'selected_systems',
   'repository_catalog',
   'activity_stream',
+  'contributor_projects',
   'collaboration_stream',
   'workflow_status',
   'achievement_wall',
@@ -145,8 +148,8 @@ export const PROFILE_INFORMATION_DOMAINS = Object.freeze([
     id: 'open',
     heading: Object.freeze({ en: 'Open Source', zh: '开源' }),
     required: Object.freeze({
-      en: Object.freeze(['profile-footprint-', 'github-contribution-grid-snake', 'profile-contrib3d-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']),
-      zh: Object.freeze(['profile-footprint-zh-', 'github-contribution-grid-snake', 'profile-contrib3d-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->'])
+      en: Object.freeze(['profile-footprint-', 'github-contribution-grid-snake', 'profile-contrib3d-', 'profile-terrain-', 'profile-trajectory-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->']),
+      zh: Object.freeze(['profile-footprint-zh-', 'github-contribution-grid-snake', 'profile-contrib3d-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->'])
     })
   }),
   Object.freeze({
