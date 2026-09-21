@@ -23,11 +23,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><strong>NOW</strong><br><sub>LIVE WORK POINTERS</sub></p>
-<p align="center"><strong>BUILDING</strong><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>· 2026-09-21</sub></p>
-<p align="center"><strong>SHIPPING</strong><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a> <sub>· 2026-08-31</sub></p>
-<p align="center"><strong>CONTRIBUTING</strong><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a> <sub>· 2026-09-21</sub></p>
-<p align="center"><strong>PLAY</strong><br><a href="https://xalzeroph.github.io/arcade.html"><img alt="Profile Arcade" src="./assets/links/website-profile-arcade-bc9ad25d.svg" height="32"></a></p>
+<p align="left"><sub><b>NOW / LIVE WORK POINTERS</b></sub></p>\n<table><tr><td width="18%" valign="top"><sub><b>BUILDING</b></sub></td><td width="82%" valign="top"><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>· 2026-09-21 · Python</sub><br><a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-733a79f1.svg" height="32"></a> <sub>· 2026-09-21 · Rust</sub><br><a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-365fa7d0.svg" height="32"></a> <sub>· 2026-09-21 · TypeScript</sub></td></tr><tr><td width="18%" valign="top"><sub><b>SHIPPING</b></sub></td><td width="82%" valign="top"><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a> <sub>· 2026-08-31</sub></td></tr><tr><td width="18%" valign="top"><sub><b>CONTRIBUTING</b></sub></td><td width="82%" valign="top"><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a> <sub>· 2026-09-21</sub><br><sub>fix(frame-transformer): keep duplicate implicit offsets distinct</sub></td></tr><tr><td width="18%" valign="top"><sub><b>PLAY</b></sub></td><td width="82%" valign="top"><a href="https://xalzeroph.github.io/arcade.html"><img alt="Profile Arcade" src="./assets/links/website-profile-arcade-bc9ad25d.svg" height="32"></a></td></tr></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -227,6 +223,18 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <!-- workflow_status ends -->
 
 <!-- achievement_wall starts -->
+<details>
+<summary><b>Achievement wall</b> · <sub>GitHub achievements · auto-discovered</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-light.svg">
+  <img alt="Achievement wall auto-discovered from the public GitHub profile." src="./assets/profile-achievements-light.svg" width="100%">
+</picture>
+
+</details>
 <!-- achievement_wall ends -->
 
 <details>
