@@ -593,3 +593,25 @@ The link system is upgraded to generated repository-local SVG capsules:
 - pull requests touching the generator pre-generate the full profile before validation but never push generated commits from the PR context.
 
 This retains GitHub visual language while avoiding both external badge infrastructure and the “many little boxes” failure mode.
+
+
+### Generated-preview review loop
+
+Generator changes now produce a complete pull-request preview artifact after successful validation. The artifact contains both localized READMEs, canonical data/state, and all generated assets.
+
+This changes the review loop from:
+
+`generator diff → merge → wait for main generation → inspect`
+
+to:
+
+`generator diff → forced PR generation → validation → inspect complete derived preview → merge`.
+
+Link-pill assets also have explicit performance budgets:
+
+- at most 96 generated pill assets;
+- each pill must remain 48–360 px wide;
+- each pill SVG must stay under 4 KiB;
+- combined pill payload must stay under 192 KiB.
+
+These budgets protect mobile rendering and prevent progressive UI-link expansion from turning into a heavy badge wall.
