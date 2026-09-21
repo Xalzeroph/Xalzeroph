@@ -1225,20 +1225,19 @@ const defaultArtDirectionAssets = [
   'activity'
 ];
 const premiumSpectrum = [
-  '#5b7cfa',
-  '#35c9f2',
-  '#43cdbb',
-  '#9677ff',
-  '#d96df2',
-  '#f39a70',
-  '#e8c56f'
+  '#355f9b',
+  '#6ea6ff',
+  '#8ed8ff',
+  '#5faec4',
+  '#635f98',
+  '#4a4c8b'
 ];
 
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="cosmic-spectral-modernism-v17"')) {
-      fail('v17 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="cosmic-realism-v18"')) {
+      fail('v18 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1247,15 +1246,49 @@ for (const theme of ['light', 'dark']) {
   }
 
   const header = read('assets/profile-header-' + theme + '.svg');
+  const headerLower = header.toLowerCase();
   const galaxyCount = (header.match(/data-cosmic-scale="galaxy"/g) || []).length;
   if (galaxyCount < 6) {
     fail('hero must preserve a multi-scale universe with at least 6 galaxy fields in ' + theme);
   }
-  if (!header.includes('Snell Roundhand') || !header.includes('Segoe Script')) {
-    fail('preferred colorful-cosmos artistic wordmark stack regressed in ' + theme);
+  if ((header.match(/data-galaxy-render="asymmetric-stellar-dust"/g) || []).length !== galaxyCount) {
+    fail('every hero galaxy must use the asymmetric stellar-dust renderer in ' + theme);
   }
-  if (!header.includes('DEEP UNIVERSE') || !header.includes('COSMIC WEB')) {
+  if (!header.includes('Snell Roundhand') || !header.includes('Segoe Script')) {
+    fail('preferred artistic script wordmark stack regressed in ' + theme);
+  }
+  if (!header.includes('DEEP UNIVERSE') || !header.includes('COSMIC WEB') || !header.includes('BLUE-BLACK VOID')) {
     fail('hero deep-universe composition metadata missing in ' + theme);
+  }
+  if (!header.includes('data-cosmic-palette="observational-deep-space"') ||
+      !header.includes('data-warm-accent-policy="stellar-core-only"')) {
+    fail('hero observational color authority missing in ' + theme);
+  }
+  for (const required of ['#02040a', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff']) {
+    if (!headerLower.includes(required)) {
+      fail('hero missing required observational deep-space color ' + required + ' in ' + theme);
+    }
+  }
+  for (const forbidden of ['#d96df2', '#f39a70', '#e8c56f']) {
+    if (headerLower.includes(forbidden)) {
+      fail('hero regressed to saturated v17 purple/gold palette via ' + forbidden + ' in ' + theme);
+    }
+  }
+  if (/<animatetransform\b[^>]*\btype="rotate"/i.test(header)) {
+    fail('hero galaxy field must not use diagrammatic rotation animation in ' + theme);
+  }
+  const coolCount = ['#355f9b','#6ea6ff','#8ed8ff','#635f98','#4a4c8b']
+    .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
+  const warmCount = ['#d5b871','#fff1d6','#b78156']
+    .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
+  if (warmCount > Math.max(12, Math.floor(coolCount * .16))) {
+    fail('hero warm accents exceed the stellar-core-only budget in ' + theme);
+  }
+
+  const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
+  if ((mobileHero.match(/data-cosmic-scale="galaxy"/g) || []).length < 5 ||
+      !mobileHero.includes('data-cosmic-palette="observational-deep-space"')) {
+    fail('mobile hero must preserve an independently composed observational deep-space field in ' + theme);
   }
 }
 
@@ -1452,7 +1485,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 17) fail('.profile-state.json version must be 17');
+if (state.version !== 18) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

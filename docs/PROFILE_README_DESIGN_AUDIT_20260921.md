@@ -1331,3 +1331,73 @@ Generated link labels are colorful again. The v16 monochrome editorial rectangle
 - monochrome hairline-only pills are treated as a regression.
 
 The black/white modernist substrate remains, but interactive/link identity is allowed to be vividly colored.
+
+
+## Ninth-pass authority — observational cosmic realism v18
+
+This pass supersedes the color logic of v17. The profile must no longer treat saturated violet and warm gold as co-equal universe primaries.
+
+### Physical visual hierarchy
+
+The Hero now follows an observational deep-space hierarchy:
+
+1. **Void first** — #02040a / blue-black darkness is the dominant field in both GitHub light and dark UI modes.
+2. **Cold structure second** — deep blue, indigo, blue-white, and restrained cyan create nebulae, stellar structure, and signal light.
+3. **Violet is local** — violet belongs to nebular regions and cool stellar structure, never the entire canvas.
+4. **Warm light is exceptional** — warm white / muted gold is restricted to tiny stellar cores and rare highlights.
+5. **Empty space is compositional material** — black field is intentionally preserved rather than filled with decorative effects.
+
+The Hero remains dark in both color-scheme variants. A light GitHub interface must not bleach deep space into a pale illustration.
+
+### Galaxy rendering authority
+
+The previous five-arm dotted rotating galaxy diagram is retired.
+
+Each generated galaxy now uses a deterministic **asymmetric stellar-dust** construction:
+
+- four irregular logarithmic-like arms;
+- deterministic radial and tangential scatter;
+- deliberate dust-lane gaps created by omission rather than dark rings;
+- diffuse stellar halo layers with no visible orbit ellipse;
+- cool-white and blue stellar populations;
+- tiny warm stellar cores only;
+- no animateTransform rotation animation.
+
+Desktop retains at least six galaxy fields; mobile retains at least five and has its own composition rather than being a scaled desktop copy.
+
+### Global color discipline
+
+The data surfaces remain expressive, but their common signal palette is now deliberately cool:
+
+- deep blue;
+- observational blue;
+- blue-white;
+- cyan;
+- teal;
+- indigo / restrained violet.
+
+Orange and magenta are no longer members of the generic signal rotation. Warm gold remains valid only where the data semantics justify it, especially literal star metrics or rare stellar-core light.
+
+### Motion discipline
+
+The old generic rotating circular glyph used across modules is removed. It is replaced by a sparse deep-field locator based on traces, tiny stars, low-frequency opacity breathing, and directional dash drift.
+
+This keeps Research, Systems, Open Source, Observatory, Activity, and Navigation visually alive without turning the profile into a science-fiction HUD.
+
+### Link-label discipline
+
+Link labels remain colorful by design. Brand-owned providers may retain recognizable canonical colors, while generic navigation/link labels use the observational cool-spectrum palette. The result should read as identity color, not candy color.
+
+### CI aesthetic gates
+
+v18 validation now rejects:
+
+- removal of the deep-universe galaxy field;
+- fallback to the saturated v17 magenta/orange/gold Hero palette;
+- diagrammatic rotating galaxies;
+- missing observational deep-space color anchors;
+- excessive warm-color use in the Hero;
+- mobile Hero collapse below five galaxy fields;
+- regression from the preferred script wordmark.
+
+The desired final reading is: **real deep space first, modern editorial system second, data visualization third**.
