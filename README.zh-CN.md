@@ -7,7 +7,9 @@
 <p align="right"><a href="./README.md">English</a> &nbsp;·&nbsp; <b>中文</b></p>
 
 <!-- profile_identity starts -->
-<p align="center"><a href="https://xalzeroph.github.io/">网站</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+<p align="center"><a href="https://xalzeroph.github.io/">网站</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+
+<p align="center"><sub>社交 &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a></sub></p>
 
 <p align="center"><sub>Chengdu Sichuan · 可合作</sub></p>
 <!-- profile_identity ends -->
@@ -19,7 +21,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>当前</sub> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
+<p align="center"><sub>NOW</sub><br><sub>构建</sub> <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <sub>发布</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a> &nbsp;·&nbsp; <sub>协作</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
