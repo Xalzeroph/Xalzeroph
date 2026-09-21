@@ -1429,14 +1429,33 @@ const metricsSvg = (themeName) => {
 
 const tickerSvg = (themeName) => {
   const t = themes[themeName];
-  const active = selectedRepos.slice(0, 3).map(repo => repo.name);
+  const building = recent[0]?.name || selectedRepos[0]?.name || '';
+  const shipping = recentReleases[0]
+    ? [recentReleases[0].repo, recentReleases[0].tag || recentReleases[0].name]
+        .filter(Boolean)
+        .join(' ')
+    : '';
+  const contributing = recentCollaborationPullRequests[0]
+    ? recentCollaborationPullRequests[0].repository +
+      '#' +
+      String(recentCollaborationPullRequests[0].number || '')
+    : '';
+
   const tickerText = [
     'XALZEROPH',
+    building ? 'BUILDING ' + building : '',
+    shipping ? 'SHIPPING ' + shipping : '',
+    contributing ? 'CONTRIBUTING ' + contributing : '',
     totals.repos + ' SOURCE REPOS',
     totals.stars + ' STARS',
-    contributionActiveDays + ' ACTIVE DAYS',
-    ...active
-  ].join('   ·   ');
+    contributionActiveDays + ' ACTIVE DAYS'
+  ].filter(Boolean).join('   ·   ');
+
+  const cycleWidth = Math.max(
+    1120,
+    Math.min(2800, Math.round(tickerText.length * 9.2 + 180))
+  );
+  const cycleDuration = Math.max(24, Math.min(48, cycleWidth / 54));
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="86" viewBox="0 0 1200 86">' +
     '<defs><clipPath id="tickerClip"><rect x="64" y="0" width="1072" height="86"/></clipPath></defs>' +
@@ -1449,10 +1468,11 @@ const tickerSvg = (themeName) => {
     '</circle>' +
     '<text x="96" y="47" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.7">LIVE PROFILE</text>' +
     '<g clip-path="url(#tickerClip)">' +
-      '<text y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' +
-        '<tspan x="250">' + xml(tickerText) + '</tspan>' +
-        '<animateTransform attributeName="transform" type="translate" from="0 0" to="-760 0" dur="22s" repeatCount="indefinite"/>' +
-      '</text>' +
+      '<g>' +
+        '<text x="250" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
+        '<text x="' + (250 + cycleWidth) + '" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
+        '<animateTransform attributeName="transform" type="translate" from="0 0" to="-' + cycleWidth + ' 0" dur="' + cycleDuration.toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</g>' +
     '</g>' +
     svgBrandMark(t, 1136, 49) +
   '</svg>';
@@ -2381,6 +2401,10 @@ const zhSvgReplacements = [
   ['INTELLIGENCE', '智能'],
   ['ENGINEERING', '工程'],
   ['LIVE PROFILE', '实时概览'],
+  ['BUILDING', '构建'],
+  ['SHIPPING', '发布'],
+  ['CONTRIBUTING', '协作'],
+  ['SOURCE REPOS', '源码仓库'],
   ['RESEARCH RELATIONS / 01', '研究关系 / 01'],
   ['Repository × research signal matrix', '仓库 × 研究信号矩阵'],
   ['Derived from public repository topics, names, descriptions, activity, and open-source signals.', '由公开仓库主题、名称、描述、活跃度与开源信号自动推导。'],
