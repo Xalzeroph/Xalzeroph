@@ -18,6 +18,37 @@ for (const [locale, source] of readmes) {
   if (defaultPictures > 9) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 9');
 }
 
+for (const [locale, source] of readmes) {
+  if (source.includes('</b> ? <sub>')) {
+    fail(locale + ' kinetic disclosure contains placeholder punctuation');
+  }
+  if (locale === 'zh' && source.includes('????')) {
+    fail('Chinese README contains corrupted placeholder text');
+  }
+}
+
+if (!readme.includes('<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>')) {
+  fail('English animated terminal disclosure label drifted');
+}
+if (!readme.includes('<summary><b>Animated activity</b> · <sub>work and release streams</sub></summary>')) {
+  fail('English animated activity disclosure label drifted');
+}
+if (!readmeZh.includes('<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>')) {
+  fail('Chinese animated terminal disclosure label drifted');
+}
+if (!readmeZh.includes('<summary><b>动态活动</b> · <sub>工作与发布流</sub></summary>')) {
+  fail('Chinese animated activity disclosure label drifted');
+}
+
+if (!readme.includes('<sub>SOCIAL &nbsp;·&nbsp;')) fail('English secondary social rail missing');
+if (!readmeZh.includes('<sub>社交 &nbsp;·&nbsp;')) fail('Chinese secondary social rail missing');
+if (!readme.includes('<sub>NOW</sub><br><sub>BUILDING</sub>')) fail('English live NOW signal missing');
+if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
+if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
+if (!readmeZh.includes('<sub>NOW</sub><br><sub>构建</sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<sub>发布</sub>')) fail('Chinese shipping signal missing');
+if (!readmeZh.includes('<sub>协作</sub>')) fail('Chinese contributing signal missing');
+
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
