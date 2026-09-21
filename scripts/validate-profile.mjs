@@ -704,7 +704,7 @@ const chipMarkers = [
   'publication_stream'
 ];
 
-const assertNativeLinkChips = (source, locale, name) => {
+const assertGeneratedPillLinks = (source, locale, name) => {
   const start = '<!-- ' + name + ' starts -->';
   const end = '<!-- ' + name + ' ends -->';
   const a = source.indexOf(start);
@@ -712,27 +712,30 @@ const assertNativeLinkChips = (source, locale, name) => {
   if (a < 0 || b < a) return;
 
   const body = source.slice(a + start.length, b);
-  for (const match of body.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)) {
-    const before = body.slice(Math.max(0, match.index - 5), match.index);
-    const after = body.slice(match.index + match[0].length, match.index + match[0].length + 6);
-    if (!before.endsWith('<kbd>') || !after.startsWith('</kbd>')) {
-      fail(locale + ' generated UI link must use GitHub-native <kbd> chip in marker: ' + name);
+  for (const match of body.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
+    if (!match[1].includes('./assets/links/')) {
+      fail(locale + ' generated UI link must use a local SVG pill in marker: ' + name);
       break;
     }
   }
 };
 
 for (const [locale, source] of readmes) {
-  for (const name of chipMarkers) assertNativeLinkChips(source, locale, name);
+  for (const name of chipMarkers) assertGeneratedPillLinks(source, locale, name);
 }
 
-if (!readme.includes('<kbd><b>English</b></kbd>') ||
-    !readme.includes('<kbd><a href="./README.zh-CN.md">中文</a></kbd>')) {
-  fail('English README language switch must use GitHub-native chips');
+const languageRailUsesPills = source => {
+  const rail = source.match(/^<p align="right">([^\n]*)<\/p>$/m)?.[1] || '';
+  const anchors = [...rail.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+  return anchors.length === 2 &&
+    anchors.every(match => match[1].includes('./assets/links/'));
+};
+
+if (!languageRailUsesPills(readme)) {
+  fail('English README language switch must use local SVG pills');
 }
-if (!readmeZh.includes('<kbd><a href="./README.md">English</a></kbd>') ||
-    !readmeZh.includes('<kbd><b>中文</b></kbd>')) {
-  fail('Chinese README language switch must use GitHub-native chips');
+if (!languageRailUsesPills(readmeZh)) {
+  fail('Chinese README language switch must use local SVG pills');
 }
 
 if (!readme.includes('README.zh-CN.md')) fail('English README language switch missing');
