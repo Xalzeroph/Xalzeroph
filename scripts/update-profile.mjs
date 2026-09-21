@@ -1913,11 +1913,11 @@ const cosmicDustLayerSvg = (width, height, count = 34, seedOffset = 0) => {
   '</g>';
 };
 
-const portfolioSpiralPoints = (cx, cy, armIndex, pointCount = 25, maxRadius = 222, flatten = .52) => {
+const portfolioSpiralPoints = (cx, cy, armIndex, pointCount = 25, maxRadius = 222, flatten = .52, turns = 1.82) => {
   const start = armIndex * Math.PI / 2 + .24;
   return Array.from({ length: pointCount }, (_, i) => {
     const t = i / Math.max(1, pointCount - 1);
-    const angle = start + t * Math.PI * 1.82;
+    const angle = start + t * Math.PI * Number(turns || 1.82);
     const radius = 22 + Math.pow(t, .92) * maxRadius;
     return [
       cx + Math.cos(angle) * radius,
@@ -2068,9 +2068,17 @@ const profileHeaderSvg = (themeName) => {
 const galaxyPortfolioSvg = (themeName) => {
   const t = cosmicTheme;
   const dna = domainMotionDna.galaxy;
+  const composition = dna?.composition || {};
   const motionAmplitude = Number(dna?.amplitudeScale || 1);
-  const cx = 600;
-  const cy = 324;
+  const cx = 600 + (Number(composition.centerX || .5) - .5) * 118;
+  const cy = 324 + (Number(composition.centerY || .5) - .5) * 86;
+  const galaxyFlatten = Math.max(.46, Math.min(.66, Number(composition.eccentricity || .54)));
+  const galaxyTurns = 1.56 + Math.max(.40, Math.min(.74, Number(composition.armTwist || .55))) * .56;
+  const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
+  const starCount = Math.round(166 + 58 * Number(composition.starDensity || .68));
+  const dustCount = Math.round(24 + 22 * Number(composition.dustDensity || .68));
+  const glowStrength = Math.max(.38, Math.min(.82, Number(composition.glow || .58)));
+  const haloAngle = Number(composition.baseRotation || 0);
   const armColors = [
     semanticColors.blueBright,
     semanticColors.cyan,
@@ -2115,7 +2123,7 @@ const galaxyPortfolioSvg = (themeName) => {
     }
   ];
 
-  const stars = animatedStarfieldSvg(1200, 640, 210, 311, {
+  const stars = animatedStarfieldSvg(1200, 640, starCount, 311, {
     id: 'galaxy-desktop',
     opacityScale: .86,
     twinkleEvery: 9,
@@ -2125,7 +2133,7 @@ const galaxyPortfolioSvg = (themeName) => {
   });
 
   const armPaths = sectors.map((sector, armIndex) => {
-    const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, .56);
+    const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, galaxyFlatten, galaxyTurns);
     const path = smoothPathFromPoints(pts);
     const particles = [8,14,20,25].map((idx,p)=>{
       const pt=pts[Math.min(idx,pts.length-1)];
@@ -2142,7 +2150,7 @@ const galaxyPortfolioSvg = (themeName) => {
   }).join('');
 
   const dustLanes = sectors.map((sector, armIndex) => {
-    const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, .56);
+    const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, galaxyFlatten, galaxyTurns);
     const path = smoothPathFromPoints(pts);
     return '<g data-galaxy-dust-lane="' + sector.name.toLowerCase() + '">' +
       '<path d="' + path + '" fill="none" stroke="' + cosmicTheme.bg + '" stroke-width="8.6" opacity=".46"/>' +
@@ -2152,7 +2160,7 @@ const galaxyPortfolioSvg = (themeName) => {
 
   const projectStars = portfolioRepos.map((repo, i) => {
     const armIndex = i % 4;
-    const pts = portfolioSpiralPoints(cx, cy, armIndex, 29, 252, .56);
+    const pts = portfolioSpiralPoints(cx, cy, armIndex, 29, 252, galaxyFlatten, galaxyTurns);
     const pointIndex = Math.min(pts.length - 2, 9 + Math.floor(i / 4) * 5 + (i % 4));
     const point = pts[pointIndex];
     const stars = Number(repo.stargazers_count || 0);
@@ -2181,16 +2189,16 @@ const galaxyPortfolioSvg = (themeName) => {
 
   const rotatingDust = '<g data-galaxy-rotation="slow-spiral">' +
     sectors.map((sector,armIndex)=>{
-      const pts=portfolioSpiralPoints(cx,cy,armIndex,19,214,.53);
+      const pts=portfolioSpiralPoints(cx,cy,armIndex,19,214,Math.max(.44,galaxyFlatten-.03),galaxyTurns);
       return pts.slice(4).map((pt,i)=>
         '<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="'+(.45+(i%4)*.22).toFixed(2)+'" fill="'+sector.color+'" opacity="'+(.09+(i%5)*.035).toFixed(2)+'"/>'
       ).join('');
     }).join('') +
-    '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="' + motionSeconds(dna, 168) + 's" repeatCount="indefinite"/>' +
+    '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="' + (rotationDirection * 360) + ' ' + cx + ' ' + cy + '" dur="' + motionSeconds(dna, 168) + 's" repeatCount="indefinite"/>' +
   '</g>';
 
   const sectorLabels = sectors.map((sector,armIndex)=>{
-    const pts = portfolioSpiralPoints(cx,cy,armIndex,27,250,.56);
+    const pts = portfolioSpiralPoints(cx,cy,armIndex,27,250,galaxyFlatten,galaxyTurns);
     const indices = [11,15,19,23];
     const rows = sector.items.slice(0,4).map((item,i)=>{
       const p=pts[indices[i]];
@@ -2238,7 +2246,7 @@ const galaxyPortfolioSvg = (themeName) => {
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-18,-8],[24,12],[-10,18],[-18,-8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 27) + 's" repeatCount="indefinite"/>' +
       '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 600 320;360 600 320" dur="' + motionSeconds(dna, 74) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
-    cosmicDustLayerSvg(1200,640,38,719) +
+    cosmicDustLayerSvg(1200,640,dustCount,719) +
     meteorShowerSvg(1200,640,3,811) +
     rotatingDust +
     dustLanes +
