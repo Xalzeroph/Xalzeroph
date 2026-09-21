@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
@@ -482,15 +483,6 @@ for (const theme of ['light','dark']) {
     fail('event-horizon transition lost kinetic contour layers in ' + theme);
   }
 }
-
-const domainVisualContracts = [
-  { domain: 'research', stem: 'research', atmosphere: 'signal-nebula', motion: 'spectral-fan', atmosphereMotion: 'spectral-parallax', handoff: 'spectral-residue', desktopStars: 18, mobileStars: 10 },
-  { domain: 'systems', stem: 'systems', atmosphere: 'constellation-dust', motion: 'constellation-drift', atmosphereMotion: 'constellation-orbit', handoff: 'constellation-whisper', desktopStars: 18, mobileStars: 10 },
-  { domain: 'open', stem: 'footprint', atmosphere: 'collaboration-stream', motion: 'alluvial-current', atmosphereMotion: 'current-parallax', handoff: 'current-thread', desktopStars: 18, mobileStars: 10 },
-  { domain: 'observatory', stem: 'observatory', atmosphere: 'stellar-observation', motion: 'lens-parallax', atmosphereMotion: 'lens-parallax', handoff: 'lens-echo', desktopStars: 18, mobileStars: 10 },
-  { domain: 'activity', stem: 'activity', atmosphere: 'chronology-comet', motion: 'temporal-comet', atmosphereMotion: 'temporal-parallax', handoff: 'time-tick', desktopStars: 18, mobileStars: 10 },
-  { domain: 'long', stem: 'archive', atmosphere: 'archive-horizon', motion: 'redshift-wave', atmosphereMotion: 'redshift-parallax', handoff: 'redshift-trace', desktopStars: 18, mobileStars: 10 }
-];
 
 const motionGrammarContract = new Map([
   ['header', 'nebula-meteor-parallax'],
@@ -1248,19 +1240,12 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
-const defaultDomainVisualGrammar = {
-  research: 'relation-matrix',
-  systems: 'constellation-ledger',
-  open: 'alluvial-flow',
-  observatory: 'spectral-type-grid',
-  activity: 'dual-timeline'
-};
 const defaultDomainGrammar = Object.fromEntries(
   domainVisualContracts
     .filter(contract => contract.domain !== 'long')
     .map(contract => [
       contract.domain === 'open' ? 'openSource' : contract.domain,
-      [contract.stem, defaultDomainVisualGrammar[contract.domain], contract.motion]
+      [contract.stem, contract.visual, contract.motion]
     ])
 );
 
@@ -1390,8 +1375,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="fully-animated-cosmic-v32"')) {
-      fail('v32 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="' + PROFILE_ART_DIRECTION + '"')) {
+      fail('art-direction metadata missing for ' + stem + ' in ' + theme + ': expected ' + PROFILE_ART_DIRECTION);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1913,7 +1898,9 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 32) fail('.profile-state.json version must be 32');
+if (state.version !== PROFILE_RENDER_CONTRACT) {
+  fail('.profile-state.json version must be ' + PROFILE_RENDER_CONTRACT);
+}
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

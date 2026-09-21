@@ -9,6 +9,7 @@ on:
       - "README.zh-CN.md"
       - "assets/**"
       - "scripts/update-profile.mjs"
+      - "scripts/profile-visual-contracts.mjs"
       - "scripts/validate-profile.mjs"
       - "scripts/augment-snake-growth.mjs"
       - ".profile-state.json"

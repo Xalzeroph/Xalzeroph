@@ -1,0 +1,131 @@
+export const PROFILE_RENDER_CONTRACT = 32;
+export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
+
+export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
+  hero: Object.freeze({
+    atmosphere: 'deep-cinematic-field',
+    motion: 'nebula-meteor-parallax',
+    intensity: 'high'
+  }),
+  galaxy: Object.freeze({
+    atmosphere: 'spiral-galaxy',
+    motion: 'spiral-rotation-and-pulse',
+    intensity: 'medium'
+  }),
+  research: Object.freeze({
+    stem: 'research',
+    visual: 'relation-matrix',
+    atmosphere: 'signal-nebula',
+    motion: 'spectral-fan',
+    atmosphereMotion: 'spectral-parallax',
+    handoff: 'spectral-residue',
+    accent: 4,
+    intensity: 'low',
+    stars: Object.freeze({ desktop: 24, mobile: 12 }),
+    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
+    drifts: Object.freeze([[-1.4,.6],[2.0,-.8],[-2.8,1.0]]),
+    durations: Object.freeze([132,101,76])
+  }),
+  systems: Object.freeze({
+    stem: 'systems',
+    visual: 'constellation-ledger',
+    atmosphere: 'constellation-dust',
+    motion: 'constellation-drift',
+    atmosphereMotion: 'constellation-orbit',
+    handoff: 'constellation-whisper',
+    accent: 2,
+    intensity: 'low',
+    stars: Object.freeze({ desktop: 24, mobile: 12 }),
+    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
+    drifts: Object.freeze([[.7,-1.0],[-1.6,.7],[2.2,-.5]]),
+    durations: Object.freeze([146,109,82])
+  }),
+  open: Object.freeze({
+    stem: 'footprint',
+    visual: 'alluvial-flow',
+    atmosphere: 'collaboration-stream',
+    motion: 'alluvial-current',
+    atmosphereMotion: 'current-parallax',
+    handoff: 'current-thread',
+    accent: 5,
+    intensity: 'low',
+    stars: Object.freeze({ desktop: 24, mobile: 12 }),
+    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
+    drifts: Object.freeze([[-2.0,0],[2.8,.4],[-3.6,-.5]]),
+    durations: Object.freeze([124,92,68])
+  }),
+  observatory: Object.freeze({
+    stem: 'observatory',
+    visual: 'spectral-type-grid',
+    atmosphere: 'stellar-observation',
+    motion: 'lens-parallax',
+    atmosphereMotion: 'lens-parallax',
+    handoff: 'lens-echo',
+    accent: 1,
+    intensity: 'low',
+    stars: Object.freeze({ desktop: 24, mobile: 12 }),
+    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
+    drifts: Object.freeze([[.8,.5],[-1.2,-.9],[1.8,1.1]]),
+    durations: Object.freeze([154,118,89])
+  }),
+  activity: Object.freeze({
+    stem: 'activity',
+    visual: 'dual-timeline',
+    atmosphere: 'chronology-comet',
+    motion: 'temporal-comet',
+    atmosphereMotion: 'temporal-parallax',
+    handoff: 'time-tick',
+    accent: 0,
+    intensity: 'low',
+    stars: Object.freeze({ desktop: 24, mobile: 12 }),
+    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
+    drifts: Object.freeze([[-1.2,-.4],[2.4,.7],[-3.2,1.0]]),
+    durations: Object.freeze([138,97,71])
+  }),
+  long: Object.freeze({
+    stem: 'archive',
+    visual: 'archive-bridge',
+    atmosphere: 'archive-horizon',
+    motion: 'redshift-wave',
+    atmosphereMotion: 'redshift-parallax',
+    handoff: 'redshift-trace',
+    accent: 3,
+    intensity: 'low',
+    stars: Object.freeze({ desktop: 24, mobile: 12 }),
+    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
+    drifts: Object.freeze([[.9,-.6],[-1.8,.4],[2.5,-.7]]),
+    durations: Object.freeze([162,121,93])
+  })
+});
+
+export const EDITORIAL_DOMAIN_IDS = Object.freeze([
+  'research',
+  'systems',
+  'open',
+  'observatory',
+  'activity',
+  'long'
+]);
+
+export const DOMAIN_VISUAL_CONTRACTS = Object.freeze(
+  EDITORIAL_DOMAIN_IDS.map(domain => {
+    const spec = DOMAIN_VISUAL_MANIFEST[domain];
+    return Object.freeze({
+      domain,
+      stem: spec.stem,
+      visual: spec.visual,
+      atmosphere: spec.atmosphere,
+      motion: spec.motion,
+      atmosphereMotion: spec.atmosphereMotion,
+      handoff: spec.handoff,
+      desktopStars: spec.minimumStars.desktop,
+      mobileStars: spec.minimumStars.mobile
+    });
+  })
+);

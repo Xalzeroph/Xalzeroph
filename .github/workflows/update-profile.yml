@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - "scripts/update-profile.mjs"
+      - "scripts/profile-visual-contracts.mjs"
       - "scripts/validate-profile.mjs"
       - "scripts/augment-snake-growth.mjs"
       - ".github/workflows/update-profile.yml"
@@ -17,6 +18,7 @@ on:
       - "README.md"
       - "README.zh-CN.md"
       - "scripts/update-profile.mjs"
+      - "scripts/profile-visual-contracts.mjs"
       - "scripts/validate-profile.mjs"
       - ".github/workflows/update-profile.yml"
 
@@ -73,12 +75,13 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
+          import { PROFILE_RENDER_CONTRACT } from './scripts/profile-visual-contracts.mjs';
           const state = JSON.parse(fs.readFileSync('.profile-state.json', 'utf8'));
           const data = JSON.parse(fs.readFileSync('profile-data.json', 'utf8'));
           if (!state.snapshotHash || state.snapshotHash !== data.snapshotHash) {
             throw new Error('Generated state/data snapshot hashes diverged.');
           }
-          if (state.version !== 32 || data.schemaVersion !== 4) {
+          if (state.version !== PROFILE_RENDER_CONTRACT || data.schemaVersion !== 4) {
             throw new Error('Generated profile schema/render contract is stale.');
           }
           console.log(JSON.stringify({ ok: true, snapshotHash: state.snapshotHash }));

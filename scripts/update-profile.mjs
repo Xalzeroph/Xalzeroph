@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
+import { DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -8,7 +9,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 32;
+const STATE_SCHEMA_VERSION = PROFILE_RENDER_CONTRACT;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -910,91 +911,6 @@ const wrapDisplayLines = (value, maxChars = 46, maxLines = 2) => {
   }
   return lines.slice(0, maxLines);
 };
-
-const domainVisualManifest = Object.freeze({
-  hero: {
-    atmosphere: 'deep-cinematic-field',
-    motion: 'nebula-meteor-parallax',
-    intensity: 'high'
-  },
-  galaxy: {
-    atmosphere: 'spiral-galaxy',
-    motion: 'spiral-rotation-and-pulse',
-    intensity: 'medium'
-  },
-  research: {
-    atmosphere: 'signal-nebula',
-    motion: 'spectral-fan',
-    atmosphereMotion: 'spectral-parallax',
-    handoff: 'spectral-residue',
-    accent: 4,
-    intensity: 'low',
-    stars: { desktop: 24, mobile: 12 },
-    twinkleEvery: { desktop: 6, mobile: 7 },
-    drifts: [[-1.4,.6],[2.0,-.8],[-2.8,1.0]],
-    durations: [132,101,76]
-  },
-  systems: {
-    atmosphere: 'constellation-dust',
-    motion: 'constellation-drift',
-    atmosphereMotion: 'constellation-orbit',
-    handoff: 'constellation-whisper',
-    accent: 2,
-    intensity: 'low',
-    stars: { desktop: 24, mobile: 12 },
-    twinkleEvery: { desktop: 6, mobile: 7 },
-    drifts: [[.7,-1.0],[-1.6,.7],[2.2,-.5]],
-    durations: [146,109,82]
-  },
-  open: {
-    atmosphere: 'collaboration-stream',
-    motion: 'alluvial-current',
-    atmosphereMotion: 'current-parallax',
-    handoff: 'current-thread',
-    accent: 5,
-    intensity: 'low',
-    stars: { desktop: 24, mobile: 12 },
-    twinkleEvery: { desktop: 6, mobile: 7 },
-    drifts: [[-2.0,0],[2.8,.4],[-3.6,-.5]],
-    durations: [124,92,68]
-  },
-  observatory: {
-    atmosphere: 'stellar-observation',
-    motion: 'lens-parallax',
-    atmosphereMotion: 'lens-parallax',
-    handoff: 'lens-echo',
-    accent: 1,
-    intensity: 'low',
-    stars: { desktop: 24, mobile: 12 },
-    twinkleEvery: { desktop: 6, mobile: 7 },
-    drifts: [[.8,.5],[-1.2,-.9],[1.8,1.1]],
-    durations: [154,118,89]
-  },
-  activity: {
-    atmosphere: 'chronology-comet',
-    motion: 'temporal-comet',
-    atmosphereMotion: 'temporal-parallax',
-    handoff: 'time-tick',
-    accent: 0,
-    intensity: 'low',
-    stars: { desktop: 24, mobile: 12 },
-    twinkleEvery: { desktop: 6, mobile: 7 },
-    drifts: [[-1.2,-.4],[2.4,.7],[-3.2,1.0]],
-    durations: [138,97,71]
-  },
-  long: {
-    atmosphere: 'archive-horizon',
-    motion: 'redshift-wave',
-    atmosphereMotion: 'redshift-parallax',
-    handoff: 'redshift-trace',
-    accent: 3,
-    intensity: 'low',
-    stars: { desktop: 24, mobile: 12 },
-    twinkleEvery: { desktop: 6, mobile: 7 },
-    drifts: [[.9,-.6],[-1.8,.4],[2.5,-.7]],
-    durations: [162,121,93]
-  }
-});
 
 const handoffSignatureSvg = (t, domainId, x = 950, y = 28) => {
   const spec = domainVisualManifest[domainId];
@@ -5017,7 +4933,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="fully-animated-cosmic-v32" data-render-contract="32" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="' + PROFILE_ART_DIRECTION + '" data-render-contract="' + PROFILE_RENDER_CONTRACT + '" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
