@@ -1443,19 +1443,24 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+const stripCosmicAtmosphere = source =>
+  source.replace(/<g data-cosmic-atmosphere="[^"]+"[\s\S]*?<\/g>/g, '');
+
 for (const theme of ['light','dark']) {
   const systems = read('assets/profile-systems-' + theme + '.svg');
   const footprint = read('assets/profile-footprint-' + theme + '.svg');
   const observatory = read('assets/profile-observatory-' + theme + '.svg');
   const activity = read('assets/profile-activity-' + theme + '.svg');
+  const structuralSystems = stripCosmicAtmosphere(systems);
+  const structuralActivity = stripCosmicAtmosphere(activity);
 
-  if ((systems.match(/<circle\b/g) || []).length > 18) {
+  if ((structuralSystems.match(/<circle\b/g) || []).length > 18) {
     fail('systems regressed to halo-heavy node rendering in ' + theme);
   }
   if (/<rect\b[^>]*rx="10"/.test(footprint)) {
     fail('open-source flow regressed to dashboard cards in ' + theme);
   }
-  if ((activity.match(/<circle\b/g) || []).length > 24) {
+  if ((structuralActivity.match(/<circle\b/g) || []).length > 24) {
     fail('activity regressed to halo-heavy event rendering in ' + theme);
   }
   if ((observatory.match(/<rect\b/g) || []).length > 14) {
