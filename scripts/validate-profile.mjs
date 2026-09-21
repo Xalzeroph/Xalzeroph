@@ -472,19 +472,24 @@ for (const theme of ['light','dark']) {
   }
 }
 
+const domainVisualContracts = [
+  { domain: 'research', stem: 'research', atmosphere: 'signal-nebula', motion: 'spectral-fan', atmosphereMotion: 'spectral-parallax', handoff: 'spectral-residue', desktopStars: 18, mobileStars: 10 },
+  { domain: 'systems', stem: 'systems', atmosphere: 'constellation-dust', motion: 'constellation-drift', atmosphereMotion: 'constellation-orbit', handoff: 'constellation-whisper', desktopStars: 18, mobileStars: 10 },
+  { domain: 'open', stem: 'footprint', atmosphere: 'collaboration-stream', motion: 'alluvial-current', atmosphereMotion: 'current-parallax', handoff: 'current-thread', desktopStars: 18, mobileStars: 10 },
+  { domain: 'observatory', stem: 'observatory', atmosphere: 'stellar-observation', motion: 'lens-parallax', atmosphereMotion: 'lens-parallax', handoff: 'lens-echo', desktopStars: 18, mobileStars: 10 },
+  { domain: 'activity', stem: 'activity', atmosphere: 'chronology-comet', motion: 'temporal-comet', atmosphereMotion: 'temporal-parallax', handoff: 'time-tick', desktopStars: 18, mobileStars: 10 },
+  { domain: 'long', stem: 'archive', atmosphere: 'archive-horizon', motion: 'redshift-wave', atmosphereMotion: 'redshift-parallax', handoff: 'redshift-trace', desktopStars: 18, mobileStars: 10 }
+];
+
 const motionGrammarContract = new Map([
   ['header', 'nebula-meteor-parallax'],
   ['horizon', 'contour-morph'],
   ['galaxy', 'spiral-rotation-and-pulse'],
   ['ticker', 'marquee-lane'],
-  ['research', 'scan-pulse'],
+  ...domainVisualContracts.map(({ stem, motion }) => [stem, motion]),
   ['research-mosaic', 'tile-reveal'],
-  ['systems', 'thread-trace'],
   ['contrib', 'heatmap-pulse'],
   ['contrib3d', 'isometric-scan'],
-  ['footprint', 'dash-flow'],
-  ['observatory', 'trace-breathe'],
-  ['activity', 'timeline-tracer-halo'],
   ['cadence', 'sweep-cursor']
 ]);
 
@@ -685,6 +690,8 @@ const generatedStems = [
   'footer'
 ];
 
+const reducedMotionContract = '@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}';
+
 const expectedAssets = [
   'assets/profile-header-light.svg',
   'assets/profile-header-dark.svg',
@@ -726,6 +733,7 @@ for (const asset of expectedMobileAssets) {
     continue;
   }
   const source = read(asset);
+  if (!source.includes(reducedMotionContract)) fail('mobile SVG lost prefers-reduced-motion guard: ' + asset);
   const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
   if (!viewBox || Number(viewBox[1]) !== 720) {
     fail('mobile SVG width must remain 720: ' + asset);
@@ -819,6 +827,7 @@ for (const asset of expectedAssets) {
   }
 
   const source = read(asset);
+  if (!source.includes(reducedMotionContract)) fail('profile SVG lost prefers-reduced-motion guard: ' + asset);
   if (!source.includes('<svg') || !source.includes('</svg>')) {
     fail('invalid SVG envelope: ' + asset);
   }
@@ -1351,8 +1360,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="fully-animated-cosmic-v31"')) {
-      fail('v31 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="fully-animated-cosmic-v32"')) {
+      fail('v32 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1589,30 +1598,19 @@ for (const theme of ['light','dark']) {
     fail('mobile Galaxy Portfolio lost live project-star encoding in ' + theme);
   }
 
-  const ambientContracts = [
-    ['research','signal-nebula'],
-    ['systems','constellation-dust'],
-    ['footprint','collaboration-stream'],
-    ['observatory','stellar-observation'],
-    ['activity','chronology-comet'],
-    ['archive','archive-horizon']
-  ];
-  for (const [stem, mode] of ambientContracts) {
-    const surface = read('assets/profile-' + stem + '-' + theme + '.svg');
-    if (!surface.includes('data-cosmic-atmosphere="' + mode + '"')) {
-      fail('global cosmic language missing ' + mode + ' atmosphere for ' + stem + ' in ' + theme);
+  for (const contract of domainVisualContracts) {
+    const surface = read('assets/profile-' + contract.stem + '-' + theme + '.svg');
+    const mobile = read('assets/profile-' + contract.stem + '-mobile-' + theme + '.svg');
+    if (!surface.includes('data-cosmic-atmosphere="' + contract.atmosphere + '"') ||
+        !mobile.includes('data-cosmic-atmosphere="' + contract.atmosphere + '"')) {
+      fail('global cosmic language missing ' + contract.atmosphere + ' atmosphere for ' + contract.stem + ' in ' + theme);
+    }
+    if (!surface.includes('data-motion-grammar="' + contract.motion + '"') ||
+        !mobile.includes('data-motion-grammar="' + contract.motion + '"')) {
+      fail('domain motion grammar drifted for ' + contract.stem + ' in ' + theme + ': expected ' + contract.motion);
     }
   }
 }
-
-const handoffContracts = [
-  ['research','spectral-residue'],
-  ['systems','constellation-whisper'],
-  ['footprint','current-thread'],
-  ['observatory','lens-echo'],
-  ['activity','time-tick'],
-  ['archive','redshift-trace']
-];
 
 for (const theme of ['light','dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
@@ -1622,18 +1620,22 @@ for (const theme of ['light','dark']) {
     fail('Galaxy Portfolio must fade directly into the editorial page tone in ' + theme);
   }
 
-  const grammars = new Set();
-  for (const [stem, grammar] of handoffContracts) {
-    const surface = read('assets/profile-' + stem + '-' + theme + '.svg');
-    const domain = stem === 'footprint' ? 'open' : stem === 'archive' ? 'long' : stem;
-    if (!surface.includes('data-handoff-signature="' + domain + '"') ||
-        !surface.includes('data-handoff-grammar="' + grammar + '"')) {
-      fail('embedded handoff signature drifted for ' + stem + ' in ' + theme);
+  const handoffGrammars = new Set();
+  const domainMotionGrammars = new Set();
+  for (const contract of domainVisualContracts) {
+    const surface = read('assets/profile-' + contract.stem + '-' + theme + '.svg');
+    if (!surface.includes('data-handoff-signature="' + contract.domain + '"') ||
+        !surface.includes('data-handoff-grammar="' + contract.handoff + '"')) {
+      fail('embedded handoff signature drifted for ' + contract.stem + ' in ' + theme);
     }
-    grammars.add(grammar);
+    handoffGrammars.add(contract.handoff);
+    domainMotionGrammars.add(contract.motion);
   }
-  if (grammars.size !== handoffContracts.length) {
+  if (handoffGrammars.size !== domainVisualContracts.length) {
     fail('embedded handoff signatures repeated a visual grammar in ' + theme);
+  }
+  if (domainMotionGrammars.size !== domainVisualContracts.length) {
+    fail('domain cosmic motions repeated a visual grammar in ' + theme);
   }
 }
 
@@ -1671,27 +1673,19 @@ for (const theme of ['light','dark']) {
   assertAnimatedStarfield(read('assets/profile-galaxy-' + theme + '.svg'), 'desktop Galaxy ' + theme, 160);
   assertAnimatedStarfield(read('assets/profile-galaxy-mobile-' + theme + '.svg'), 'mobile Galaxy ' + theme, 90);
 
-  const ambient = [
-    ['research','signal-nebula','spectral-parallax'],
-    ['systems','constellation-dust','constellation-orbit'],
-    ['footprint','collaboration-stream','current-parallax'],
-    ['observatory','stellar-observation','lens-parallax'],
-    ['activity','chronology-comet','temporal-parallax'],
-    ['archive','archive-horizon','redshift-parallax']
-  ];
-  for (const [stem, mode, motion] of ambient) {
-    const desktop = read('assets/profile-' + stem + '-' + theme + '.svg');
-    const mobile = read('assets/profile-' + stem + '-mobile-' + theme + '.svg');
+  for (const contract of domainVisualContracts) {
+    const desktop = read('assets/profile-' + contract.stem + '-' + theme + '.svg');
+    const mobile = read('assets/profile-' + contract.stem + '-mobile-' + theme + '.svg');
     if (!desktop.includes('data-atmosphere-animated="true"') ||
-        !desktop.includes('data-atmosphere-motion="' + motion + '"')) {
-      fail(stem + ' desktop atmosphere lost animated ' + motion + ' profile in ' + theme);
+        !desktop.includes('data-atmosphere-motion="' + contract.atmosphereMotion + '"')) {
+      fail(contract.stem + ' desktop atmosphere lost animated ' + contract.atmosphereMotion + ' profile in ' + theme);
     }
     if (!mobile.includes('data-atmosphere-animated="true"') ||
-        !mobile.includes('data-atmosphere-motion="' + motion + '"')) {
-      fail(stem + ' mobile atmosphere lost animated ' + motion + ' profile in ' + theme);
+        !mobile.includes('data-atmosphere-motion="' + contract.atmosphereMotion + '"')) {
+      fail(contract.stem + ' mobile atmosphere lost animated ' + contract.atmosphereMotion + ' profile in ' + theme);
     }
-    assertAnimatedStarfield(desktop, stem + ' desktop atmosphere ' + theme, 18);
-    assertAnimatedStarfield(mobile, stem + ' mobile atmosphere ' + theme, 10);
+    assertAnimatedStarfield(desktop, contract.stem + ' desktop atmosphere ' + theme, contract.desktopStars);
+    assertAnimatedStarfield(mobile, contract.stem + ' mobile atmosphere ' + theme, contract.mobileStars);
   }
 }
 
@@ -1888,7 +1882,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 31) fail('.profile-state.json version must be 17');
+if (state.version !== 32) fail('.profile-state.json version must be 32');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }
