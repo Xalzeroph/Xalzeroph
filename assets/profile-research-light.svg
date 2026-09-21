@@ -1,70 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" width="1200" height="496" viewBox="0 0 1200 496"><style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" data-visual-grammar="relation-matrix" data-motion-grammar="scan-pulse" width="1200" height="496" viewBox="0 0 1200 496"><style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>
     <rect width="1200" height="496" fill="#ffffff"/>
-    <text x="64" y="42" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH RELATIONS / 01</text>
-    <text x="64" y="78" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="28">Repository × research signal matrix</text>
-    <text x="64" y="102" fill="#666666" font-family="Arial,Helvetica,sans-serif" font-size="10">Derived from public repository topics, names, descriptions, activity, and open-source signals.</text>
+    <text x="64" y="42" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH RELATIONS / 01</text>
+    <text x="64" y="78" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="30">Repository × research signal matrix</text>
+    <text x="64" y="102" fill="#666666" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="10">Derived from public repository topics, names, descriptions, and code-language context.</text>
     <line x1="64" y1="118" x2="1136" y2="118" stroke="#d8d8d8"/>
     
       <line x1="332" y1="132" x2="332" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(336 120) rotate(-38)"
         fill="#2f81f7"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">Recovery</text>
       <line x1="428" y1="132" x2="428" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(432 120) rotate(-38)"
         fill="#8b5cf6"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">Open Source</text>
       <line x1="524" y1="132" x2="524" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(528 120) rotate(-38)"
         fill="#00a98f"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">AI Agents</text>
       <line x1="620" y1="132" x2="620" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(624 120) rotate(-38)"
         fill="#d97706"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">LLM Agents</text>
       <line x1="716" y1="132" x2="716" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(720 120) rotate(-38)"
         fill="#d946ef"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">Multi Agent</text>
       <line x1="812" y1="132" x2="812" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(816 120) rotate(-38)"
         fill="#00a7c4"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">Reproducibility</text>
       <line x1="908" y1="132" x2="908" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(912 120) rotate(-38)"
         fill="#2f81f7"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">Observability</text>
       <line x1="1004" y1="132" x2="1004" y2="392" stroke="#d8d8d8"/>
       <text transform="translate(1008 120) rotate(-38)"
         fill="#8b5cf6"
-        font-family="Arial,Helvetica,sans-serif"
+        font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="10"
         font-weight="700"
         letter-spacing=".5">Agents</text>
     
       <line x1="72" y1="170" x2="1136" y2="170" stroke="#d8d8d8"/>
       <text x="72" y="146" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">Noetrium</text>
-      <text x="72" y="161" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">Python · 2 ★</text>
+      <text x="72" y="161" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" letter-spacing=".5">Python</text>
       <circle cx="332" cy="148" r="8.0" fill="#2f81f7" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.00s" repeatCount="indefinite"/>
       </circle><circle cx="428" cy="148" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="524" cy="148" r="7.9" fill="#00a98f" opacity="0.98">
@@ -81,49 +81,49 @@
         <animate attributeName="r" values="8.0;8.8;8.0" dur="4.26s" repeatCount="indefinite"/>
       </circle>
       <line x1="72" y1="216" x2="1136" y2="216" stroke="#d8d8d8"/>
-      <text x="72" y="192" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">Charterion</text>
-      <text x="72" y="207" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">TypeScript · 3 ★</text>
+      <text x="72" y="192" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">AnchorBell</text>
+      <text x="72" y="207" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" letter-spacing=".5">Rust</text>
       <circle cx="332" cy="194" r="8.0" fill="#2f81f7" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.08s" repeatCount="indefinite"/>
       </circle><circle cx="428" cy="194" r="8.0" fill="#8b5cf6" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.26s" repeatCount="indefinite"/>
-      </circle><circle cx="524" cy="194" r="8.0" fill="#00a98f" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.44s" repeatCount="indefinite"/>
-      </circle><circle cx="620" cy="194" r="8.0" fill="#d97706" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.62s" repeatCount="indefinite"/>
-      </circle><circle cx="716" cy="194" r="8.0" fill="#d946ef" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.80s" repeatCount="indefinite"/>
-      </circle><circle cx="812" cy="194" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="908" cy="194" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="1004" cy="194" r="8.0" fill="#8b5cf6" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.34s" repeatCount="indefinite"/>
-      </circle>
+      </circle><circle cx="524" cy="194" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="620" cy="194" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="716" cy="194" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="812" cy="194" r="8.0" fill="#00a7c4" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.98s" repeatCount="indefinite"/>
+      </circle><circle cx="908" cy="194" r="4.5" fill="#2f81f7" opacity="0.49">
+        <animate attributeName="r" values="4.5;5.3;4.5" dur="4.16s" repeatCount="indefinite"/>
+      </circle><circle cx="1004" cy="194" r="3" fill="#f4f4f4" stroke="#d8d8d8"/>
       <line x1="72" y1="262" x2="1136" y2="262" stroke="#d8d8d8"/>
-      <text x="72" y="238" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">AnchorBell</text>
-      <text x="72" y="253" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">Rust · 3 ★</text>
+      <text x="72" y="238" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">Charterion</text>
+      <text x="72" y="253" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" letter-spacing=".5">TypeScript</text>
       <circle cx="332" cy="240" r="8.0" fill="#2f81f7" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.16s" repeatCount="indefinite"/>
       </circle><circle cx="428" cy="240" r="8.0" fill="#8b5cf6" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.34s" repeatCount="indefinite"/>
-      </circle><circle cx="524" cy="240" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="620" cy="240" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="716" cy="240" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="812" cy="240" r="8.0" fill="#00a7c4" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.06s" repeatCount="indefinite"/>
-      </circle><circle cx="908" cy="240" r="4.5" fill="#2f81f7" opacity="0.49">
-        <animate attributeName="r" values="4.5;5.3;4.5" dur="4.24s" repeatCount="indefinite"/>
-      </circle><circle cx="1004" cy="240" r="3" fill="#f4f4f4" stroke="#d8d8d8"/>
+      </circle><circle cx="524" cy="240" r="8.0" fill="#00a98f" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.52s" repeatCount="indefinite"/>
+      </circle><circle cx="620" cy="240" r="8.0" fill="#d97706" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.70s" repeatCount="indefinite"/>
+      </circle><circle cx="716" cy="240" r="8.0" fill="#d946ef" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.88s" repeatCount="indefinite"/>
+      </circle><circle cx="812" cy="240" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="908" cy="240" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="1004" cy="240" r="8.0" fill="#8b5cf6" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.42s" repeatCount="indefinite"/>
+      </circle>
       <line x1="72" y1="308" x2="1136" y2="308" stroke="#d8d8d8"/>
       <text x="72" y="284" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">vehicle-window-restoration</text>
-      <text x="72" y="299" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">Python · 1 ★</text>
+      <text x="72" y="299" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" letter-spacing=".5">Python</text>
       <circle cx="332" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="428" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="524" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="620" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="716" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="812" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="908" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="1004" cy="286" r="3" fill="#f4f4f4" stroke="#d8d8d8"/>
       <line x1="72" y1="354" x2="1136" y2="354" stroke="#d8d8d8"/>
       <text x="72" y="330" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">math_modeling-agent</text>
-      <text x="72" y="345" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">Python · 1 ★</text>
+      <text x="72" y="345" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" letter-spacing=".5">Python</text>
       <circle cx="332" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="428" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="524" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="620" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="716" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="812" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="908" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="1004" cy="332" r="3" fill="#f4f4f4" stroke="#d8d8d8"/>
       <line x1="72" y1="400" x2="1136" y2="400" stroke="#d8d8d8"/>
       <text x="72" y="376" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="16">C-ACT</text>
-      <text x="72" y="391" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing=".5">Python · 1 ★</text>
+      <text x="72" y="391" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" letter-spacing=".5">Python</text>
       <circle cx="332" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="428" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="524" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="620" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="716" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="812" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="908" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/><circle cx="1004" cy="378" r="3" fill="#f4f4f4" stroke="#d8d8d8"/>
     <g opacity=".55"><defs><linearGradient id="scan-316-130" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/><stop offset=".5" stop-color="#8b5cf6" stop-opacity=".34"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></linearGradient></defs><rect x="316" y="130" width="142.2" height="304" fill="url(#scan-316-130)" opacity=".28"><animate attributeName="x" values="316;963.8;316" dur="9s" repeatCount="indefinite"/></rect></g>
     <g transform="translate(1080 60)"><circle cx="0" cy="0" r="23.1" fill="none" stroke="#d8d8d8" stroke-width="1" stroke-dasharray="2 7" opacity=".7"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="23s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="16.5" fill="none" stroke="#8b5cf6" stroke-width="1.3" stroke-dasharray="9 8" opacity=".68"><animateTransform attributeName="transform" type="rotate" from="360 0 0" to="0 0 0" dur="12.7s" repeatCount="indefinite"/></circle><polygon points="0,-9.9 9.4,5.5 -9.4,5.5" fill="none" stroke="#d97706" stroke-width="1.3" opacity=".85"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="-360 0 0" dur="8.81s" repeatCount="indefinite"/></polygon><circle cx="16.5" cy="0" r="1.8" fill="#8b5cf6"><animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="7.07s" repeatCount="indefinite"/><animate attributeName="r" values="1.4;2.5;1.4" dur="2.4s" repeatCount="indefinite"/></circle><circle cx="0" cy="0" r="1.7" fill="#0a0a0a" opacity=".9"><animate attributeName="opacity" values=".25;1;.25" dur="3.2s" repeatCount="indefinite"/></circle></g>
-    <g opacity=".55"><path d="M 26 54 L 26 26 L 54 26" fill="none" stroke="#d8d8d8" stroke-width="1"/><path d="M 1146 26 L 1174 26 L 1174 54" fill="none" stroke="#d8d8d8" stroke-width="1"/><path d="M 26 446 L 26 474 L 54 474" fill="none" stroke="#d8d8d8" stroke-width="1"/><path d="M 1146 474 L 1174 474 L 1174 446" fill="none" stroke="#d8d8d8" stroke-width="1"/><circle cx="26" cy="26" r="2.5" fill="#8b5cf6"><animate attributeName="r" values="1.6;3.4;1.6" dur="3.31s" repeatCount="indefinite"/></circle><line x1="34" y1="474" x2="148" y2="474" stroke="#8b5cf6" stroke-width="1.2" opacity=".48"><animate attributeName="x2" values="72;148;72" dur="5.97s" repeatCount="indefinite"/></line><text x="1168" y="466" fill="#929292" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="end">001</text></g>
-    <text x="64" y="474" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" letter-spacing="1.1">LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST</text>
+    <g opacity=".55"><path d="M 26 54 L 26 26 L 54 26" fill="none" stroke="#d8d8d8" stroke-width="1"/><path d="M 1146 26 L 1174 26 L 1174 54" fill="none" stroke="#d8d8d8" stroke-width="1"/><path d="M 26 446 L 26 474 L 54 474" fill="none" stroke="#d8d8d8" stroke-width="1"/><path d="M 1146 474 L 1174 474 L 1174 446" fill="none" stroke="#d8d8d8" stroke-width="1"/><circle cx="26" cy="26" r="2.5" fill="#8b5cf6"><animate attributeName="r" values="1.6;3.4;1.6" dur="3.31s" repeatCount="indefinite"/></circle><line x1="34" y1="474" x2="148" y2="474" stroke="#8b5cf6" stroke-width="1.2" opacity=".48"><animate attributeName="x2" values="72;148;72" dur="5.97s" repeatCount="indefinite"/></line><text x="1168" y="466" fill="#929292" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace" font-size="7" text-anchor="end">001</text></g>
+    <text x="64" y="474" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" letter-spacing="1.1">LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST</text>
     
   <g opacity=".9">
     <line x1="1018" y1="470" x2="1090" y2="470" stroke="#d8d8d8" stroke-width="1"/>
@@ -132,6 +132,6 @@
       <animate attributeName="opacity" values=".18;.9;.18" dur="3.4s" repeatCount="indefinite"/>
       <animate attributeName="r" values="1.5;3;1.5" dur="3.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="1136" y="474" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>
+    <text x="1136" y="474" fill="#929292" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>
   </g>
   </svg>
