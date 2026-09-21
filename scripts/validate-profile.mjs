@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
@@ -480,6 +480,18 @@ if (canonicalNow.contributing) {
     fail('canonical now.contributing.occurredAt is required');
   }
 }
+const selectedContributorProjects = new Set(
+  Array.isArray(data.visualModel?.selection?.contributorProjects)
+    ? data.visualModel.selection.contributorProjects
+    : []
+);
+if (
+  canonicalNow.contributing &&
+  selectedContributorProjects.size > 0 &&
+  !selectedContributorProjects.has(canonicalNow.contributing.repository)
+) {
+  fail('canonical now.contributing must prefer the selected high-signal external contributor project');
+}
 if (canonicalNow.site) {
   if (!/^https?:\/\//.test(String(canonicalNow.site.url || ''))) {
     fail('canonical now.site.url must be an absolute public URL');
@@ -916,6 +928,12 @@ for (const asset of expectedMobileAssets) {
   }
   const source = read(asset);
   if (!source.includes(reducedMotionContract)) fail('mobile SVG lost prefers-reduced-motion guard: ' + asset);
+  if (!source.includes('data-motion-phase-policy="' + PROFILE_MOTION_CHOREOGRAPHY.policy + '"')) {
+    fail('mobile SVG lost motion choreography metadata: ' + asset);
+  }
+  if (source.includes('repeatCount="indefinite"') && !/\bbegin="-\d/.test(source)) {
+    fail('mobile SVG looping motion is not phase-shifted: ' + asset);
+  }
   const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
   if (!viewBox || Number(viewBox[1]) !== 720) {
     fail('mobile SVG width must remain 720: ' + asset);
@@ -1015,6 +1033,12 @@ for (const asset of expectedAssets) {
 
   const source = read(asset);
   if (!source.includes(reducedMotionContract)) fail('profile SVG lost prefers-reduced-motion guard: ' + asset);
+  if (!source.includes('data-motion-phase-policy="' + PROFILE_MOTION_CHOREOGRAPHY.policy + '"')) {
+    fail('profile SVG lost motion choreography metadata: ' + asset);
+  }
+  if (source.includes('repeatCount="indefinite"') && !/\bbegin="-\d/.test(source)) {
+    fail('profile SVG looping motion is not phase-shifted: ' + asset);
+  }
   if (!source.includes('<svg') || !source.includes('</svg>')) {
     fail('invalid SVG envelope: ' + asset);
   }
@@ -1913,7 +1937,7 @@ for (const theme of ['light','dark']) {
   ]) {
     if (!source.includes('data-visual-grammar="event-horizon-transition"') ||
         !source.includes('data-motion-grammar="contour-morph"') ||
-        !source.includes('data-event-horizon-style="signal-shaped-v48"') ||
+        !source.includes('data-event-horizon-style="signal-shaped-v' + PROFILE_RENDER_CONTRACT + '"') ||
         !source.includes('data-event-horizon-variant="' + variant + '"') ||
         !source.includes('data-composition-dna="live"') ||
         !source.includes('data-transition-particles="signal-derived"')) {
@@ -2316,6 +2340,7 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
 if (data.schemaVersion !== PROFILE_DATA_SCHEMA_VERSION) fail('profile-data.json schemaVersion must match composition contract');
 if (!/^[a-f0-9]{64}$/.test(String(data.snapshotHash || ''))) fail('profile-data.json snapshotHash must be SHA-256');
 if (!data.identity?.login) fail('profile-data.json identity.login is missing');
+if (!String(data.identity?.createdAt || '').trim()) fail('profile-data.json identity.createdAt is missing');
 if (!Array.isArray(data.repositories?.source)) fail('profile-data.json repositories.source must be an array');
 for (const [index, repo] of (Array.isArray(data.repositories?.source) ? data.repositories.source : []).entries()) {
   if (!String(repo?.createdAt || '').trim()) fail('profile-data.json repositories.source[' + index + '].createdAt is missing');
