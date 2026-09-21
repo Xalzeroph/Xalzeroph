@@ -487,7 +487,8 @@ const requiredGeneratedFiles = [
   new URL('../assets/profile-header-light.svg', import.meta.url),
   new URL('../assets/profile-header-dark.svg', import.meta.url),
   new URL('../assets/profile-observatory-light.svg', import.meta.url),
-  new URL('../assets/profile-observatory-dark.svg', import.meta.url)
+  new URL('../assets/profile-observatory-dark.svg', import.meta.url),
+  new URL('../assets/links/', import.meta.url)
 ];
 
 const generatedSurfaceReady = (
