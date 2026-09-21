@@ -1559,16 +1559,18 @@ for (const theme of ['light','dark']) {
   if (!mobileSystems.includes('data-layout="four-safe-rows"')) {
     fail('mobile Systems lost bounded row layout in ' + theme);
   }
-  if ((header.match(/data-nebula-motion="drift-breathe"/g) || []).length < 2 ||
+  if ((header.match(/data-nebula-parallax="visible"/g) || []).length < 2 ||
+      (header.match(/<animateTransform\b/g) || []).length < 6 ||
       !header.includes('data-deep-field-motion="parallax-drift"') ||
       !header.includes('data-prominent-field-motion="slow-drift"') ||
       (header.match(/data-meteor=/g) || []).length < 5) {
-    fail('desktop Hero lost layered cinematic deep-space motion in ' + theme);
+    fail('desktop Hero lost visible layered cinematic deep-space motion in ' + theme);
   }
-  if ((mobileHeader.match(/data-nebula-motion="drift-breathe"/g) || []).length < 2 ||
+  if ((mobileHeader.match(/data-nebula-parallax="visible"/g) || []).length < 2 ||
+      (mobileHeader.match(/<animateTransform\b/g) || []).length < 5 ||
       !mobileHeader.includes('data-deep-field-motion="parallax-drift"') ||
       (mobileHeader.match(/data-meteor=/g) || []).length < 3) {
-    fail('mobile Hero lost layered cinematic deep-space motion in ' + theme);
+    fail('mobile Hero lost visible layered cinematic deep-space motion in ' + theme);
   }
   const longViewContract = domainVisualContracts.find(contract => contract.domain === 'long');
   if (!archive.includes('data-visual-grammar="archive-bridge"') ||
