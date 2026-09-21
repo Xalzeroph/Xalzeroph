@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 10;
+const STATE_SCHEMA_VERSION = 15;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
