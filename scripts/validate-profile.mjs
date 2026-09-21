@@ -347,6 +347,30 @@ for (const [locale, source] of readmes) {
   }
 }
 
+for (const [locale, source] of readmes) {
+  const pipeline = generatedMarkerBlock(source, 'profile_pipeline');
+
+  for (const workflowName of [
+    'update-profile.yml',
+    'site-integrity.yml',
+    'visual-audit.yml',
+    'sync-profile-live.yml'
+  ]) {
+    if (!pipeline.includes('/actions/workflows/' + workflowName + '/badge.svg?branch=main')) {
+      fail(locale + ' Profile Pipeline missing GitHub Actions badge: ' + workflowName);
+    }
+  }
+
+  if (!pipeline.includes('> [!NOTE]')) {
+    fail(locale + ' Profile Pipeline must retain GitHub-native NOTE provenance');
+  }
+
+  const actionLinks = [...pipeline.matchAll(/href="https:\/\/github\.com\/[^"]+\/actions"/g)].length;
+  if (actionLinks < 2) {
+    fail(locale + ' Profile Pipeline must expose Profile and Site Actions navigation');
+  }
+}
+
 const generatedStems = [
   'ticker',
   'research',
@@ -1145,6 +1169,21 @@ for (const theme of ['light', 'dark']) {
 
 if (!workflow.includes('schedule:') || !workflow.includes('cron: "17 * * * *"')) {
   fail('hourly hash-based schedule is missing');
+}
+if (!workflow.includes('actions/checkout@v7')) {
+  fail('profile workflow must use current actions/checkout@v7 runtime');
+}
+if (!workflow.includes('actions/setup-node@v7')) {
+  fail('profile workflow must use current actions/setup-node@v7 runtime');
+}
+if (!workflow.includes('node-version: "24"')) {
+  fail('profile workflow must use Node 24');
+}
+if (!workflow.includes('package-manager-cache: false')) {
+  fail('profile workflow must explicitly disable unnecessary package-manager cache');
+}
+if (/actions\/(?:checkout|setup-node)@v4/.test(workflow)) {
+  fail('legacy Node-20-based GitHub Actions runtime returned');
 }
 if (workflow.includes('repository_dispatch:')) {
   fail('event-driven repository_dispatch must remain removed');
