@@ -376,6 +376,35 @@ for (const [locale, source] of readmes) {
   }
 }
 
+const motionGrammarContract = new Map([
+  ['header', 'wordmark-sweep'],
+  ['ticker', 'marquee-lane'],
+  ['research', 'scan-pulse'],
+  ['research-mosaic', 'tile-reveal'],
+  ['systems', 'orbit-packet'],
+  ['contrib', 'snake-chase'],
+  ['footprint', 'dash-flow'],
+  ['observatory', 'lollipop-segment-trace'],
+  ['activity', 'timeline-tracer-halo'],
+  ['cadence', 'sweep-cursor']
+]);
+
+for (const theme of ['light', 'dark']) {
+  const seen = new Set();
+  for (const [stem, grammar] of motionGrammarContract) {
+    const source = read('assets/profile-' + stem + '-' + theme + '.svg');
+    const token = 'data-motion-grammar="' + grammar + '"';
+    if (!source.includes(token)) {
+      fail('motion grammar contract drifted for ' + stem + ' in ' + theme + ': expected ' + grammar);
+    } else {
+      seen.add(grammar);
+    }
+  }
+  if (seen.size !== motionGrammarContract.size) {
+    fail('motion grammar diversity collapsed in ' + theme + ': ' + seen.size + ' unique grammars for ' + motionGrammarContract.size + ' surfaces');
+  }
+}
+
 for (const theme of ['light', 'dark']) {
   const mosaic = read('assets/profile-research-mosaic-' + theme + '.svg');
   const cadence = read('assets/profile-cadence-' + theme + '.svg');
