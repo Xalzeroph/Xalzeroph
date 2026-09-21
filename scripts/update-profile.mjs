@@ -2776,6 +2776,48 @@ const normalizedLink = value => {
   return /^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '');
 };
 
+const shieldsBadge = (label, message, href, options = {}) => {
+  const url = normalizedLink(href);
+  if (!url) return xml(label);
+
+  const params = new URLSearchParams({
+    label: String(label || ''),
+    message: String(message || ''),
+    color: String(options.color || '57606a'),
+    style: String(options.style || 'flat-square')
+  });
+  if (options.logo) params.set('logo', options.logo);
+  if (options.logoColor) params.set('logoColor', options.logoColor);
+
+  const src = 'https://img.shields.io/static/v1?' + params.toString();
+  const alt = [label, message].filter(Boolean).join(' · ');
+  return '<a href="' + xml(url) + '"><img alt="' + xml(alt) +
+    '" src="' + xml(src) + '" height="24"></a>';
+};
+
+const socialBadgeSpec = (provider, label, url) => {
+  const key = String(provider || '').toLowerCase();
+  const specs = {
+    twitter: { logo: 'x', color: '000000', logoColor: 'ffffff' },
+    youtube: { logo: 'youtube', color: 'ff0000', logoColor: 'ffffff' },
+    instagram: { logo: 'instagram', color: 'e4405f', logoColor: 'ffffff' },
+    linkedin: { logo: 'linkedin', color: '0a66c2', logoColor: 'ffffff' },
+    mastodon: { logo: 'mastodon', color: '6364ff', logoColor: 'ffffff' },
+    bluesky: { logo: 'bluesky', color: '0285ff', logoColor: 'ffffff' },
+    patreon: { logo: 'patreon', color: 'ff424d', logoColor: 'ffffff' }
+  };
+  const spec = specs[key] || { logo: '', color: '57606a', logoColor: 'ffffff' };
+
+  let message = '';
+  try {
+    const parsed = new URL(normalizedLink(url));
+    message = parsed.pathname.replace(/^\/+|\/+$/g, '') || parsed.hostname.replace(/^www\./, '');
+  } catch {
+    message = String(label || '');
+  }
+  return { ...spec, message: compactText(message, 26) };
+};
+
 const linkPillRegistry = new Map();
 
 const linkPillKind = (label, href, options = {}) => {
@@ -2913,18 +2955,43 @@ const identityMarkdown = (locale = 'en') => {
   const secondary = [];
   const seen = new Set();
 
-  const push = (target, label, url) => {
+  const pushPrimary = (label, message, url, options) => {
     const href = normalizedLink(url);
     if (!href || seen.has(href)) return;
     seen.add(href);
-    target.push(linkChip(label, href));
+    primary.push(shieldsBadge(label, message, href, options));
   };
 
   if (profileAuthority.blog) {
-    push(primary, locale === 'zh' ? '网站' : 'Website', profileAuthority.blog);
+    let host = '';
+    try {
+      host = new URL(normalizedLink(profileAuthority.blog)).hostname.replace(/^www\./, '');
+    } catch {}
+    pushPrimary(
+      locale === 'zh' ? '网站' : 'Website',
+      host || profileAuthority.login,
+      profileAuthority.blog,
+      { logo: 'githubpages', color: '0969da', logoColor: 'ffffff' }
+    );
   }
-  push(primary, 'GitHub', profileAuthority.profileUrl);
-  if (profileAuthority.orcid?.url) push(primary, 'ORCID', profileAuthority.orcid.url);
+
+  pushPrimary(
+    'GitHub',
+    profileAuthority.login || username,
+    profileAuthority.profileUrl,
+    { logo: 'github', color: '181717', logoColor: 'ffffff' }
+  );
+
+  if (profileAuthority.orcid?.url) {
+    const orcidId = String(profileAuthority.orcid.id || '')
+      || String(profileAuthority.orcid.url).split('/').pop();
+    pushPrimary(
+      'ORCID',
+      orcidId,
+      profileAuthority.orcid.url,
+      { logo: 'orcid', color: 'a6ce39', logoColor: '17220a' }
+    );
+  }
 
   const providerLabels = {
     twitter: 'X',
@@ -2937,20 +3004,32 @@ const identityMarkdown = (locale = 'en') => {
   };
 
   for (const item of profileAuthority.social || []) {
+    const href = normalizedLink(item.url);
+    if (!href || seen.has(href)) continue;
+    seen.add(href);
+
     let label = providerLabels[item.provider] || '';
     if (!label && item.provider && item.provider !== 'generic') {
       label = titleCaseTopic(item.provider);
     }
     if (!label) {
       try {
-        const hostname = new URL(normalizedLink(item.url)).hostname.replace(/^www\./, '');
+        const hostname = new URL(href).hostname.replace(/^www\./, '');
         const root = hostname.split('.')[0] || hostname;
         label = root ? root.charAt(0).toUpperCase() + root.slice(1) : hostname;
       } catch {
         label = locale === 'zh' ? '链接' : 'Link';
       }
     }
-    push(secondary, label, item.url);
+
+    const spec = socialBadgeSpec(item.provider, label, href);
+    secondary.push(
+      shieldsBadge(label, spec.message, href, {
+        logo: spec.logo,
+        color: spec.color,
+        logoColor: spec.logoColor
+      })
+    );
   }
 
   const context = [
@@ -2959,21 +3038,15 @@ const identityMarkdown = (locale = 'en') => {
   ].filter(Boolean).join(' · ');
 
   const rows = [];
-  if (primary.length) {
-    rows.push('<p align="center">' + primary.join(' &nbsp;·&nbsp; ') + '</p>');
-  }
+  if (primary.length) rows.push('<p align="center">' + primary.join(' ') + '</p>');
   if (secondary.length) {
     rows.push(
       '<p align="center"><sub>' +
       (locale === 'zh' ? '社交' : 'SOCIAL') +
-      ' &nbsp;·&nbsp; ' +
-      secondary.join(' &nbsp;·&nbsp; ') +
-      '</sub></p>'
+      '</sub><br>' + secondary.join(' ') + '</p>'
     );
   }
-  if (context) {
-    rows.push('<p align="center"><sub>' + xml(context) + '</sub></p>');
-  }
+  if (context) rows.push('<p align="center"><sub>' + xml(context) + '</sub></p>');
   return rows.join('\n\n');
 };
 
