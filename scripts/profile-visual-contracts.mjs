@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 45;
+export const PROFILE_RENDER_CONTRACT = 46;
 export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
