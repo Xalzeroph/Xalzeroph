@@ -1380,8 +1380,13 @@ for (const theme of ['light', 'dark']) {
   if (!header.includes('Snell Roundhand') || !header.includes('Segoe Script')) {
     fail('preferred artistic script wordmark stack regressed in ' + theme);
   }
-  if (!header.includes('DEEP UNIVERSE') || !header.includes('DEEP FIELD') || !header.includes('MIXED MORPHOLOGY')) {
-    fail('hero deep-field composition metadata missing in ' + theme);
+  if (!header.includes('DEEP UNIVERSE') ||
+      !header.includes('DEEP FIELD') ||
+      !header.includes('NEBULAE') ||
+      !header.includes('METEORS') ||
+      !header.includes('STELLAR DUST') ||
+      (header.match(/data-galaxy-morphology=/g) || []).length < 7) {
+    fail('hero cinematic deep-field composition metadata missing in ' + theme);
   }
   if (header.includes('COSMIC WEB') || header.includes('data-cosmic-scale="web"')) {
     fail('hero regressed to diagrammatic cosmic-web lines in ' + theme);
