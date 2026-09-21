@@ -70,30 +70,6 @@ for (const [locale, source] of readmes) {
   }
 }
 
-const contributorPortfolio = data.contributions?.collaboration?.contributorPortfolio || {};
-const contributorNamespaceRoot = String(
-  contributorPortfolio.namespaceRoot || data.identity?.login || ''
-).trim().toLowerCase();
-const contributorNamespaceIsInternal = value => {
-  const candidate = String(value || '').trim().toLowerCase();
-  const explicit = new Set(
-    (Array.isArray(contributorPortfolio.internalNamespaces)
-      ? contributorPortfolio.internalNamespaces
-      : [])
-      .map(item => String(item || '').trim().toLowerCase())
-      .filter(Boolean)
-  );
-  return Boolean(candidate) && (
-    explicit.has(candidate) ||
-    (contributorNamespaceRoot && (
-      candidate === contributorNamespaceRoot ||
-      candidate.startsWith(contributorNamespaceRoot + '-') ||
-      candidate.startsWith(contributorNamespaceRoot + '_') ||
-      candidate.startsWith(contributorNamespaceRoot + '.')
-    ))
-  );
-};
-
 for (const [locale, source] of readmes) {
   for (const [domain, [heading, required]] of Object.entries(ownership[locale])) {
     const block = sectionBlock(source, heading);
@@ -371,6 +347,32 @@ if (!exists('profile-data.json')) fail('canonical profile-data.json is missing')
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
 const canonicalLogin = String(data.identity?.login || '').trim();
+
+const contributorPortfolio = data.contributions?.collaboration?.contributorPortfolio || {};
+const contributorNamespaceRoot = String(
+  contributorPortfolio.namespaceRoot || data.identity?.login || ''
+).trim().toLowerCase();
+const contributorNamespaceIsInternal = value => {
+  const candidate = String(value || '').trim().toLowerCase();
+  const explicit = new Set(
+    (Array.isArray(contributorPortfolio.internalNamespaces)
+      ? contributorPortfolio.internalNamespaces
+      : [])
+      .map(item => String(item || '').trim().toLowerCase())
+      .filter(Boolean)
+  );
+  return Boolean(candidate) && (
+    explicit.has(candidate) ||
+    (contributorNamespaceRoot && (
+      candidate === contributorNamespaceRoot ||
+      candidate.startsWith(contributorNamespaceRoot + '-') ||
+      candidate.startsWith(contributorNamespaceRoot + '_') ||
+      candidate.startsWith(contributorNamespaceRoot + '.')
+    ))
+  );
+};
+
+
 
 const authorityScriptFiles = Object.freeze([
   'scripts/update-profile.mjs',
