@@ -1177,10 +1177,12 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, mode = 'field', options 
     ).join('');
   }
 
-  return '<g data-cosmic-atmosphere="' + mode + '" data-atmosphere-motion="' + profile.motion +
+  return '<!-- cosmic-atmosphere:start -->' +
+    '<g data-cosmic-atmosphere="' + mode + '" data-atmosphere-motion="' + profile.motion +
     '" data-atmosphere-animated="true" opacity=".82">' +
     starfield + phenomenon +
-  '</g>';
+    '</g>' +
+    '<!-- cosmic-atmosphere:end -->';
 };
 
 const kineticGlyph = (t, index, x = 1088, y = 58, scale = 1) => {

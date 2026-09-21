@@ -1444,7 +1444,7 @@ for (const theme of ['light', 'dark']) {
 }
 
 const stripCosmicAtmosphere = source =>
-  source.replace(/<g data-cosmic-atmosphere="[^"]+"[\s\S]*?<\/g>/g, '');
+  source.replace(/<!-- cosmic-atmosphere:start -->[\s\S]*?<!-- cosmic-atmosphere:end -->/g, '');
 
 for (const theme of ['light','dark']) {
   const systems = read('assets/profile-systems-' + theme + '.svg');
@@ -1472,14 +1472,16 @@ for (const theme of ['light','dark']) {
   const mobileSystems = read('assets/profile-systems-mobile-' + theme + '.svg');
   const mobileFootprint = read('assets/profile-footprint-mobile-' + theme + '.svg');
   const mobileActivity = read('assets/profile-activity-mobile-' + theme + '.svg');
+  const structuralMobileSystems = stripCosmicAtmosphere(mobileSystems);
+  const structuralMobileActivity = stripCosmicAtmosphere(mobileActivity);
 
-  if ((mobileSystems.match(/<circle\b/g) || []).length > 8) {
+  if ((structuralMobileSystems.match(/<circle\b/g) || []).length > 8) {
     fail('mobile systems regressed to halo-heavy rendering in ' + theme);
   }
   if (/<rect\b[^>]*height="16"/.test(mobileFootprint)) {
     fail('mobile open-source view regressed to block progress bars in ' + theme);
   }
-  if ((mobileActivity.match(/<circle\b/g) || []).length > 10) {
+  if ((structuralMobileActivity.match(/<circle\b/g) || []).length > 10) {
     fail('mobile activity regressed to oversized event markers in ' + theme);
   }
 }
