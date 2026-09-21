@@ -4940,9 +4940,18 @@ const profileIndexMarkdown = (source, locale = 'en') => {
 const mobileHeaderSvg = (themeName) => {
   const t = cosmicTheme;
   const dna = domainMotionDna.hero;
+  const composition = dna?.composition || {};
   const motionAmplitude = Number(dna?.amplitudeScale || 1);
+  const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
+  const mobileStarCount = Math.round(112 + 54 * Number(composition.starDensity || .68));
+  const mobileDustCount = Math.round(18 + 16 * Number(composition.dustDensity || .68));
+  const mobileGlow = Math.max(.38, Math.min(.82, Number(composition.glow || .58)));
+  const mobileFlatten = Math.max(.50, Math.min(.72, Number(composition.eccentricity || .58) + .03));
+  const mobileAngle = Number(composition.baseRotation || 0);
+  const mobileGalaxyX = 522 + (Number(composition.centerX || .5) - .5) * 78;
+  const mobileGalaxyY = 452 + (Number(composition.centerY || .5) - .5) * 86;
   const name = profileAuthority.name || profileAuthority.login || username;
-  const stars = animatedStarfieldSvg(720, 680, 144, 619, {
+  const stars = animatedStarfieldSvg(720, 680, mobileStarCount, 619, {
     id: 'hero-mobile',
     opacityScale: .90,
     twinkleEvery: 8,
@@ -4953,7 +4962,7 @@ const mobileHeaderSvg = (themeName) => {
 
   const deepField = deepFieldPopulationSvg(292, 324, 390, 294, 26, 43);
   const meteorField = meteorShowerSvg(720, 680, 2 + quantizeUnit(dna?.energy || .5, 2), 331);
-  const foregroundDust = cosmicDustLayerSvg(720, 680, 24, 419);
+  const foregroundDust = cosmicDustLayerSvg(720, 680, mobileDustCount, 419);
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" ' +
     'data-source-theme="' + themeName + '" ' + motionDnaAttributes('hero', dna) + ' data-mobile-surface="hero" data-visual-grammar="cinematic-deep-field-banner" ' +
@@ -4966,31 +4975,37 @@ const mobileHeaderSvg = (themeName) => {
     stars +
     foregroundDust +
     meteorField +
-    '<g data-nebula-layer="hero-violet" data-nebula-parallax="visible">' +
-      '<ellipse cx="512" cy="456" rx="260" ry="150" fill="url(#mobileNebulaA)" transform="rotate(-13 512 456)" opacity=".36">' +
+    '<g data-nebula-layer="hero-violet" data-nebula-parallax="visible" data-composition-dna="live">' +
+      '<ellipse cx="' + (mobileGalaxyX - 10).toFixed(1) + '" cy="' + (mobileGalaxyY + 4).toFixed(1) + '" rx="' + (232 + mobileGlow * 46).toFixed(1) + '" ry="' + (112 + mobileFlatten * 70).toFixed(1) + '" fill="url(#mobileNebulaA)" transform="rotate(' + (mobileAngle - 13).toFixed(1) + ' ' + (mobileGalaxyX - 10).toFixed(1) + ' ' + (mobileGalaxyY + 4).toFixed(1) + ')" opacity="' + (.20 + mobileGlow * .28).toFixed(3) + '">' +
         '<animate attributeName="opacity" values=".22;.54;.22" dur="18s" repeatCount="indefinite"/>' +
         '<animate attributeName="rx" values="246;276;254;246" dur="24s" repeatCount="indefinite"/>' +
         '<animate attributeName="ry" values="140;164;148;140" dur="27s" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-18,-8],[22,13],[-8,18],[-18,-8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 23) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' + mobileGalaxyX.toFixed(1) + ' ' + mobileGalaxyY.toFixed(1) + ';' + (rotationDirection * 360) + ' ' + mobileGalaxyX.toFixed(1) + ' ' + mobileGalaxyY.toFixed(1) + '" dur="' + motionSeconds(dna, 92) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
-    '<g data-nebula-layer="hero-cyan" data-nebula-parallax="visible">' +
-      '<ellipse cx="312" cy="570" rx="226" ry="92" fill="url(#mobileNebulaB)" transform="rotate(11 312 570)" opacity=".24">' +
+    '<g data-nebula-layer="hero-cyan" data-nebula-parallax="visible" data-composition-dna="live">' +
+      '<ellipse cx="' + Math.max(250, mobileGalaxyX - 206).toFixed(1) + '" cy="' + Math.min(584, mobileGalaxyY + 118).toFixed(1) + '" rx="' + (202 + mobileGlow * 38).toFixed(1) + '" ry="' + (66 + mobileFlatten * 44).toFixed(1) + '" fill="url(#mobileNebulaB)" transform="rotate(' + (mobileAngle + 11).toFixed(1) + ' ' + Math.max(250, mobileGalaxyX - 206).toFixed(1) + ' ' + Math.min(584, mobileGalaxyY + 118).toFixed(1) + ')" opacity="' + (.12 + mobileGlow * .20).toFixed(3) + '">' +
         '<animate attributeName="opacity" values=".12;.38;.12" dur="20s" repeatCount="indefinite"/>' +
         '<animate attributeName="rx" values="214;238;220;214" dur="26s" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[14,8],[-22,-10],[10,-16],[14,8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 28) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' + mobileGalaxyX.toFixed(1) + ' ' + mobileGalaxyY.toFixed(1) + ';' + (rotationDirection * -360) + ' ' + mobileGalaxyX.toFixed(1) + ' ' + mobileGalaxyY.toFixed(1) + '" dur="' + motionSeconds(dna, 112) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
     '<g data-deep-field-motion="parallax-drift">' + deepField +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[0,0],[-3,2],[0,0]], motionAmplitude) + '" dur="' + motionSeconds(dna, 66) + 's" repeatCount="indefinite"/>' +
     '</g>' +
-    '<g opacity=".92">' + spiralGalaxySvg(522, 452, .94, semanticColors.blueBright, semanticColors.violet, .25, 24) + '</g>' +
-    '<g opacity=".70">' +
-      edgeOnGalaxySvg(210, 548, .52, -18, false) +
-      ellipticalGalaxySvg(630, 578, .48, 21, true) +
-      irregularGalaxySvg(590, 356, .48, semanticColors.cyan, .58) +
+    '<g opacity="' + (.76 + mobileGlow * .22).toFixed(3) + '" data-hero-primary-galaxy="procedural">' +
+      spiralGalaxySvg(mobileGalaxyX, mobileGalaxyY, .88 + mobileGlow * .12, semanticColors.blueBright, semanticColors.violet, .20 + mobileFlatten * .09, mobileAngle) +
     '</g>' +
-    '<g opacity=".50">' + spiralGalaxySvg(670, 430, .15, semanticColors.blue, semanticColors.starWhite, 1.64, 10) + '</g>' +
+    '<g opacity=".68" data-hero-secondary-population="procedural">' +
+      edgeOnGalaxySvg(Math.max(170, mobileGalaxyX - 310), Math.min(574, mobileGalaxyY + 96), .44 + mobileFlatten * .12, mobileAngle - 18, false) +
+      ellipticalGalaxySvg(Math.min(650, mobileGalaxyX + 108), Math.min(600, mobileGalaxyY + 126), .40 + mobileGlow * .12, mobileAngle + 21, true) +
+      irregularGalaxySvg(Math.min(620, mobileGalaxyX + 68), Math.max(332, mobileGalaxyY - 96), .40 + mobileGlow * .10, semanticColors.cyan, .48 + mobileGlow * .18) +
+    '</g>' +
+    '<g opacity=".48">' +
+      spiralGalaxySvg(Math.min(680, mobileGalaxyX + 148), Math.max(392, mobileGalaxyY - 34), .12 + mobileGlow * .06, semanticColors.blue, semanticColors.starWhite, 1.54 + mobileFlatten * .18, mobileAngle + 10) +
+    '</g>' +
     artisticWordmarkSvg(t, 36, 26, 632, true) +
     '<text x="42" y="156" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing="2.3">' + xml(name.toUpperCase()) + '</text>' +
     '<line x1="42" y1="180" x2="678" y2="180" stroke="' + semanticColors.blueBright + '" stroke-width="1.35"><animate attributeName="x2" values="240;678;240" dur="17s" repeatCount="indefinite"/></line>' +
