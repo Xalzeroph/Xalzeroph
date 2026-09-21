@@ -48,14 +48,14 @@ const ownership = {
     research: ['Research Atlas', ['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']],
     systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['Open Source', ['profile-footprint-', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
-    observatory: ['Observatory', ['profile-observatory-', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
+    observatory: ['Observatory', ['profile-observatory-', 'profile-achievements-', '<!-- achievement_wall starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
     activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']]
   },
   zh: {
     research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
     systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['开源', ['profile-footprint-zh-', 'profile-contrib-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
-    observatory: ['观测台', ['profile-observatory-zh-', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
+    observatory: ['观测台', ['profile-observatory-zh-', 'profile-achievements-zh-', '<!-- achievement_wall starts -->', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
     activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']]
   }
 };
@@ -160,14 +160,14 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
 
 if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
 if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
-if (!readme.includes('<strong>NOW</strong><br><sub>LIVE WORK POINTERS</sub>')) fail('English live NOW signal missing');
-if (!readme.includes('<strong>BUILDING</strong><br>')) fail('English building signal missing');
-if (!readme.includes('<strong>SHIPPING</strong><br>')) fail('English shipping signal missing');
-if (!readme.includes('<strong>CONTRIBUTING</strong><br>')) fail('English contributing signal missing');
-if (!readmeZh.includes('<strong>NOW · 当前</strong><br><sub>实时工作指针</sub>')) fail('Chinese live NOW signal missing');
-if (!readmeZh.includes('<strong>构建中</strong><br>')) fail('Chinese building signal missing');
-if (!readmeZh.includes('<strong>已发布</strong><br>')) fail('Chinese shipping signal missing');
-if (!readmeZh.includes('<strong>协作中</strong><br>')) fail('Chinese contributing signal missing');
+if (!readme.includes('<sub><b>NOW / LIVE WORK POINTERS</b></sub>')) fail('English live NOW signal missing');
+if (!readme.includes('<sub><b>BUILDING</b></sub>')) fail('English building signal missing');
+if (!readme.includes('<sub><b>SHIPPING</b></sub>')) fail('English shipping signal missing');
+if (!readme.includes('<sub><b>CONTRIBUTING</b></sub>')) fail('English contributing signal missing');
+if (!readmeZh.includes('<sub><b>NOW · 当前 / 实时工作指针</b></sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<sub><b>构建中</b></sub>')) fail('Chinese building signal missing');
+if (!readmeZh.includes('<sub><b>已发布</b></sub>')) fail('Chinese shipping signal missing');
+if (!readmeZh.includes('<sub><b>协作中</b></sub>')) fail('Chinese contributing signal missing');
 
 if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
   fail('English automatic repository catalog disclosure missing');
@@ -242,8 +242,8 @@ const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
-if (Number(data.schemaVersion || 0) !== 2) {
-  fail('canonical profile-data.json schemaVersion must be 2');
+if (Number(data.schemaVersion || 0) !== 3) {
+  fail('canonical profile-data.json schemaVersion must be 3');
 }
 
 const expectedWorkflowBase =
@@ -332,7 +332,8 @@ const markerNames = [
   'repository_catalog',
   'collaboration_stream',
   'activity_stream',
-  'workflow_status'
+  'workflow_status',
+  'achievement_wall'
 ];
 
 const generatedMarkerBlock = (source, name) =>
@@ -387,6 +388,7 @@ const motionGrammarContract = new Map([
   ['contrib', 'snake-chase'],
   ['footprint', 'dash-flow'],
   ['observatory', 'lollipop-segment-trace'],
+  ['achievements', 'medallion-shimmer'],
   ['activity', 'timeline-tracer-halo'],
   ['cadence', 'sweep-cursor']
 ]);
@@ -404,6 +406,22 @@ for (const theme of ['light', 'dark']) {
   }
   if (seen.size !== motionGrammarContract.size) {
     fail('motion grammar diversity collapsed in ' + theme + ': ' + seen.size + ' unique grammars for ' + motionGrammarContract.size + ' surfaces');
+  }
+}
+
+for (const theme of ['light', 'dark']) {
+  const topology = read('assets/profile-topology-' + theme + '.svg');
+  const geometry = [...topology.matchAll(/\b(?:x|x1|x2|cx|y|y1|y2|cy)="(-?\d+(?:\.\d+)?)"/g)]
+    .map(match => Number(match[1]))
+    .filter(Number.isFinite);
+  if (geometry.some(value => value < 0 || value > 1200)) {
+    fail('topology geometry escapes canonical viewport in ' + theme);
+  }
+  const yGeometry = [...topology.matchAll(/\b(?:y|y1|y2|cy)="(-?\d+(?:\.\d+)?)"/g)]
+    .map(match => Number(match[1]))
+    .filter(Number.isFinite);
+  if (yGeometry.some(value => value < 0 || value > 620)) {
+    fail('topology vertical geometry escapes 0..620 in ' + theme);
   }
 }
 
@@ -549,6 +567,7 @@ const generatedStems = [
   'terrain',
   'trajectory',
   'observatory',
+  'achievements',
   'stars',
   'milestones',
   'topology',
@@ -636,6 +655,7 @@ const animationCeilings = new Map([
   ['terrain', 48],
   ['trajectory', 36],
   ['observatory', 48],
+  ['achievements', 40],
   ['stars', 42],
   ['milestones', 56],
   ['topology', 110],
@@ -660,6 +680,7 @@ const animationFloors = new Map([
   ['terrain', 8],
   ['trajectory', 5],
   ['observatory', 10],
+  ['achievements', 2],
   ['stars', 7],
   ['milestones', 10],
   ['topology', 12],
@@ -687,6 +708,7 @@ for (const asset of expectedAssets) {
   if (!source.includes('preserveAspectRatio="xMidYMid meet"')) fail('SVG must preserve centered aspect ratio: ' + asset);
   if (!source.includes('shape-rendering="geometricPrecision"')) fail('SVG must request geometric precision: ' + asset);
   if (!source.includes('text-rendering="geometricPrecision"')) fail('SVG must request text precision: ' + asset);
+  if (!source.includes('overflow="hidden"')) fail('SVG must clip visual overflow to its viewport: ' + asset);
 
   const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
   if (!viewBox) {
@@ -1174,15 +1196,15 @@ for (const [locale, source] of readmes) {
     /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
   );
   if (currentSignalMatch) {
-    const lineBreaks = [...currentSignalMatch[1].matchAll(/<br\s*\/?\s*>/gi)].length;
-    if (lineBreaks < 4 || lineBreaks > 6) {
-      fail(locale + ' Current Signal must expose NOW lanes as separated editorial rows');
+    const rows = [...currentSignalMatch[1].matchAll(/<tr>/g)].length;
+    if (rows < 3 || rows > 4) {
+      fail(locale + ' Current Signal must expose 3-4 separated ledger rows');
     }
     const hrefs = [...currentSignalMatch[1].matchAll(/href="([^"]+)"/g)]
       .map(match => match[1].replaceAll('&amp;', '&'));
     const githubLinks = hrefs.filter(href => /^https:\/\/github\.com\//.test(href));
-    if (githubLinks.length > 3) {
-      fail(locale + ' Current Signal must contain at most 3 GitHub work pointers');
+    if (githubLinks.length > 5) {
+      fail(locale + ' Current Signal must contain at most 5 GitHub work pointers');
     }
     const arcadeLinks = hrefs.filter(href => href === 'https://xalzeroph.github.io/arcade.html');
     if (arcadeLinks.length !== 1) {
@@ -1313,6 +1335,15 @@ for (const [locale, source] of readmes) {
 
 if (!readme.includes('profile-footprint-light.svg')) fail('English README open-source footprint missing');
 if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README open-source footprint missing');
+if (Array.isArray(data.achievements) && data.achievements.length > 0) {
+  if (!readme.includes('profile-achievements-light.svg')) {
+    fail('English Achievement wall missing despite canonical achievements');
+  }
+  if (!readmeZh.includes('profile-achievements-zh-light.svg')) {
+    fail('Chinese Achievement wall missing despite canonical achievements');
+  }
+}
+
 if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
 if (!readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README live console missing');
 if (!readme.includes('## Activity')) fail('English Activity domain heading missing');
@@ -1325,7 +1356,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 9) fail('.profile-state.json version must be 9');
+if (state.version !== 10) fail('.profile-state.json version must be 10');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }
@@ -1373,13 +1404,21 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
   fail('external webhook/Vercel artifacts must remain removed');
 }
 
-if (data.schemaVersion !== 2) fail('profile-data.json schemaVersion must be 2');
+if (data.schemaVersion !== 3) fail('profile-data.json schemaVersion must be 3');
 if (!/^[a-f0-9]{64}$/.test(String(data.snapshotHash || ''))) fail('profile-data.json snapshotHash must be SHA-256');
 if (!data.identity?.login) fail('profile-data.json identity.login is missing');
 if (!Array.isArray(data.repositories?.source)) fail('profile-data.json repositories.source must be an array');
 if (!Array.isArray(data.languages)) fail('profile-data.json languages must be an array');
 if (!Array.isArray(data.researchSignals)) fail('profile-data.json researchSignals must be an array');
 if (!Array.isArray(data.publications)) fail('profile-data.json publications must be an array');
+if (!Array.isArray(data.achievements)) fail('profile-data.json achievements must be an array');
+for (const [index, item] of (Array.isArray(data.achievements) ? data.achievements : []).entries()) {
+  if (!String(item?.slug || '').trim()) fail('profile-data.json achievements[' + index + '].slug is missing');
+  if (!String(item?.name || '').trim()) fail('profile-data.json achievements[' + index + '].name is missing');
+  if (!/^https:\/\/github\.com\//.test(String(item?.url || ''))) {
+    fail('profile-data.json achievements[' + index + '].url must be a GitHub URL');
+  }
+}
 if (!data.contributions?.current?.summary) fail('profile-data.json current contribution summary missing');
 if (!data.contributions?.previous?.summary) fail('profile-data.json previous contribution summary missing');
 if (!Array.isArray(data.stars?.history)) fail('profile-data.json stars.history must be an array');
