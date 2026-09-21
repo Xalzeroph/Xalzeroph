@@ -389,7 +389,7 @@ for (const [locale, source] of readmes) {
 }
 
 const motionGrammarContract = new Map([
-  ['header', 'cosmic-drift'],
+  ['header', 'observational-stellar-drift'],
   ['ticker', 'marquee-lane'],
   ['research', 'scan-pulse'],
   ['research-mosaic', 'tile-reveal'],

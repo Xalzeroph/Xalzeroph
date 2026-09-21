@@ -928,24 +928,26 @@ const sectionChrome = (t, index, height) => {
 const kineticGlyph = (t, index, x = 1088, y = 58, scale = 1) => {
   const colorA = signalColor(index);
   const colorB = signalColor(index + 2);
-  const span = 42 * scale;
-  const phase = (index % 5) * 7;
-  return '<g transform="translate(' + x + ' ' + y + ')" data-visual-grammar="deep-field-locator">' +
-    '<line x1="' + (-span) + '" y1="-12" x2="' + span + '" y2="-12" stroke="' + t.line + '" stroke-width=".8" opacity=".72"/>' +
-    '<line x1="' + (-span * .76).toFixed(1) + '" y1="0" x2="' + (span * .88).toFixed(1) + '" y2="0" stroke="' + colorA + '" stroke-width="1" opacity=".48" stroke-dasharray="1 8">' +
+  const width = 84 * scale;
+  const height = 44 * scale;
+  const originX = x - width / 2;
+  const originY = y - height / 2;
+  return '<g transform="translate(' + originX.toFixed(1) + ' ' + originY.toFixed(1) + ')" data-visual-grammar="deep-field-locator">' +
+    '<line x1="0" y1="' + (10 * scale).toFixed(1) + '" x2="' + width.toFixed(1) + '" y2="' + (10 * scale).toFixed(1) + '" stroke="' + t.line + '" stroke-width=".8" opacity=".72"/>' +
+    '<line x1="' + (width * .12).toFixed(1) + '" y1="' + (22 * scale).toFixed(1) + '" x2="' + (width * .94).toFixed(1) + '" y2="' + (22 * scale).toFixed(1) + '" stroke="' + colorA + '" stroke-width="1" opacity=".48" stroke-dasharray="1 8">' +
       '<animate attributeName="stroke-dashoffset" values="0;-54" dur="' + (14 + index * .31).toFixed(1) + 's" repeatCount="indefinite"/>' +
     '</line>' +
-    '<line x1="' + (-span * .52).toFixed(1) + '" y1="12" x2="' + (span * .64).toFixed(1) + '" y2="12" stroke="' + colorB + '" stroke-width=".8" opacity=".34"/>' +
-    '<circle cx="' + (-span * .52).toFixed(1) + '" cy="-12" r="' + (2.2 * scale).toFixed(1) + '" fill="' + colorA + '">' +
+    '<line x1="' + (width * .24).toFixed(1) + '" y1="' + (34 * scale).toFixed(1) + '" x2="' + (width * .82).toFixed(1) + '" y2="' + (34 * scale).toFixed(1) + '" stroke="' + colorB + '" stroke-width=".8" opacity=".34"/>' +
+    '<circle cx="' + (width * .24).toFixed(1) + '" cy="' + (10 * scale).toFixed(1) + '" r="' + (2.2 * scale).toFixed(1) + '" fill="' + colorA + '">' +
       '<animate attributeName="opacity" values=".22;.9;.22" dur="' + (5.6 + index * .17).toFixed(1) + 's" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<circle cx="' + (span * .14).toFixed(1) + '" cy="0" r="' + (1.8 * scale).toFixed(1) + '" fill="' + semanticColors.starWhite + '">' +
-      '<animate attributeName="opacity" values=".18;1;.18" dur="' + (7.2 + phase * .08).toFixed(1) + 's" repeatCount="indefinite"/>' +
+    '<circle cx="' + (width * .54).toFixed(1) + '" cy="' + (22 * scale).toFixed(1) + '" r="' + (1.8 * scale).toFixed(1) + '" fill="' + semanticColors.starWhite + '">' +
+      '<animate attributeName="opacity" values=".18;1;.18" dur="' + (7.2 + (index % 5) * .56).toFixed(1) + 's" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<circle cx="' + (span * .62).toFixed(1) + '" cy="12" r="' + (2.4 * scale).toFixed(1) + '" fill="' + colorB + '">' +
+    '<circle cx="' + (width * .78).toFixed(1) + '" cy="' + (34 * scale).toFixed(1) + '" r="' + (2.4 * scale).toFixed(1) + '" fill="' + colorB + '">' +
       '<animate attributeName="r" values="' + (1.6 * scale).toFixed(1) + ';' + (3.2 * scale).toFixed(1) + ';' + (1.6 * scale).toFixed(1) + '" dur="' + (6.8 + index * .13).toFixed(1) + 's" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<path d="M ' + (-span * .14).toFixed(1) + ' -22 L ' + (-span * .14).toFixed(1) + ' 22" stroke="' + t.line + '" stroke-width=".7" opacity=".44"/>' +
+    '<path d="M ' + (width * .38).toFixed(1) + ' 0 L ' + (width * .38).toFixed(1) + ' ' + height.toFixed(1) + '" stroke="' + t.line + '" stroke-width=".7" opacity=".44"/>' +
   '</g>';
 };
 
@@ -1596,7 +1598,7 @@ const profileHeaderSvg = (themeName) => {
   }).join('');
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-source-theme="' + themeName +
-    '" data-visual-grammar="observational-deep-space" data-motion-grammar="slow-stellar-breathe" ' +
+    '" data-visual-grammar="observational-deep-space" data-motion-grammar="observational-stellar-drift" ' +
     'data-cosmic-palette="observational-deep-space" data-warm-accent-policy="stellar-core-only" ' +
     'width="1200" height="500" viewBox="0 0 1200 500">' +
     '<defs>' +
@@ -3993,7 +3995,7 @@ const mobileHeaderSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" ' +
     'data-source-theme="' + themeName + '" data-mobile-surface="hero" data-visual-grammar="observational-deep-space" ' +
-    'data-motion-grammar="slow-stellar-breathe" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="stellar-core-only">' +
+    'data-motion-grammar="observational-stellar-drift" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="stellar-core-only">' +
     '<defs>' +
       '<radialGradient id="mobileNebulaA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".14"/><stop offset=".52" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".07"/><stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="mobileNebulaB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".10"/><stop offset=".55" stop-color="' + semanticColors.cyan + '" stop-opacity=".04"/><stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/></radialGradient>' +
