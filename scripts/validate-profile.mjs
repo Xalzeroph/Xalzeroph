@@ -49,17 +49,6 @@ if (!readmeZh.includes('<sub>NOW / 当前</sub><br><sub>构建</sub>')) fail('Ch
 if (!readmeZh.includes('<sub>发布</sub>')) fail('Chinese shipping signal missing');
 if (!readmeZh.includes('<sub>协作</sub>')) fail('Chinese contributing signal missing');
 
-for (const [locale, source] of readmes) {
-  const catalogMatch = source.match(
-    /<!-- repository_catalog starts -->([\s\S]*?)<!-- repository_catalog ends -->/
-  );
-  const links = catalogMatch ? [...catalogMatch[1].matchAll(/<a\s+href=/g)].length : 0;
-  const expected = Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0;
-  if (links !== expected) {
-    fail(locale + ' repository catalog count does not match canonical source repositories');
-  }
-}
-
 if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
   fail('English automatic repository catalog disclosure missing');
 }
@@ -71,6 +60,18 @@ const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
+
+for (const [locale, source] of readmes) {
+  const catalogMatch = source.match(
+    /<!-- repository_catalog starts -->([\s\S]*?)<!-- repository_catalog ends -->/
+  );
+  const links = catalogMatch ? [...catalogMatch[1].matchAll(/<a\s+href=/g)].length : 0;
+  const expected = Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0;
+  if (links !== expected) {
+    fail(locale + ' repository catalog count does not match canonical source repositories');
+  }
+}
+
 
 const markerNames = [
   'profile_identity',
