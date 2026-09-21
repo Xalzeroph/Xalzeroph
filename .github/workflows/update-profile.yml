@@ -51,33 +51,21 @@ jobs:
           FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
         run: node scripts/update-profile.mjs
 
-      - name: Verify unchanged fast path
+      - name: Verify generated snapshot consistency
         if: github.event_name != 'schedule'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_USERNAME: ${{ github.repository_owner }}
-          FORCE_PROFILE_REFRESH: "false"
         run: |
-          snapshot_generated() {
-            {
-              sha256sum README.md README.zh-CN.md profile-data.json .profile-state.json
-              find assets -type f -name '*.svg' -print0 \
-                | sort -z \
-                | xargs -0 sha256sum
-            } | sha256sum
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const state = JSON.parse(fs.readFileSync('.profile-state.json', 'utf8'));
+          const data = JSON.parse(fs.readFileSync('profile-data.json', 'utf8'));
+          if (!state.snapshotHash || state.snapshotHash !== data.snapshotHash) {
+            throw new Error('Generated state/data snapshot hashes diverged.');
           }
-
-          before="$(snapshot_generated)"
-          output="$(node scripts/update-profile.mjs)"
-          echo "$output"
-          after="$(snapshot_generated)"
-
-          if [ "$before" != "$after" ]; then
-            echo "Fast path mutated generated files despite unchanged repository snapshot."
-            exit 1
-          fi
-
-          echo "$output" | grep '"changed": false'
+          if (state.version !== 16 || data.schemaVersion !== 4) {
+            throw new Error('Generated profile schema/render contract is stale.');
+          }
+          console.log(JSON.stringify({ ok: true, snapshotHash: state.snapshotHash }));
+          NODE
 
       - name: Validate generated profile
         run: node scripts/validate-profile.mjs

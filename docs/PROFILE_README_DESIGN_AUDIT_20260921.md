@@ -1202,4 +1202,79 @@ No default surface should require motion to be understandable. `prefers-reduced-
 
 A visual-system change increments the profile render-contract state even when GitHub repository data is unchanged. This is required so hash-based fast paths cannot preserve obsolete assets after an art-direction migration.
 
-Current monochrome editorial contract: **v15**.
+Superseded by the spectral spatial modernism render contract described below.
+
+
+## Seventh-pass findings — spectral spatial modernism × deep field
+
+This pass supersedes the v15 monochrome-only default-surface rule. The previous correction was useful for removing dashboard clutter, but it over-corrected the palette and suppressed the part of the visual identity that should behave like light in deep space.
+
+### External art mechanisms absorbed
+
+The profile now combines three visual disciplines without copying any artist's composition:
+
+- **Ryoji Ikeda / data-space installation practice** — extreme information density can remain legible when the substrate is black/white, the geometry is exact, and brightness is treated as signal rather than decoration.
+- **James Turrell / Light and Space** — color is most effective when it behaves as a spatial material: diffuse, immersive, low-frequency, and surrounded by quiet negative space.
+- **International / editorial modernism** — alignment, hierarchy, hairlines, proportion, and whitespace still control the composition.
+
+The resulting direction is **spectral spatial modernism**: black and white remain the structural material; blue, cyan, violet, magenta, teal, and warm gold appear as light, state, signal, or data identity.
+
+### Color rule
+
+The rule is no longer “make everything monochrome.”
+
+Instead:
+
+- structural surfaces: black / off-white / graphite / silver-gray;
+- primary text: near-black or cold white;
+- separators and geometry: neutral gray;
+- live research/data signals: deep spectral accents;
+- star / release emphasis: warm gold;
+- motion: mostly opacity, trace, scan, or low-frequency breathing;
+- official provider and GitHub Achievement artwork: preserve canonical identity where appropriate.
+
+A default surface that contains no meaningful spectral accent is now considered a regression.
+
+### Universe rule
+
+The Hero must read as **space without becoming a solar-system illustration**.
+
+Allowed:
+
+- star dust;
+- diffuse nebular light;
+- sparse cosmic-web relationships;
+- long trajectories;
+- anisotropic fog/light fields;
+- tiny luminous points at multiple scales.
+
+Rejected:
+
+- one dominant star;
+- large planets/moons;
+- orbital UI;
+- rotating galaxy diagrams;
+- circular “tech HUD” decoration.
+
+The Systems surface follows the same rule: systems form a **constellation ledger**, not an orbit around a central object.
+
+### v16 default surface allocation
+
+1. **Hero** — deep-spectrum field; field breathing.
+2. **Research** — relation matrix; colored signals on neutral structure.
+3. **Systems** — constellation ledger; thread tracing.
+4. **Open Source** — alluvial flow; event-type color with restrained directional motion.
+5. **Observatory** — spectral typographic grid; trace + breathing data accents.
+6. **Activity** — dual chronology; work/release colors remain semantically distinct.
+
+### Automation reliability correction
+
+The previous workflow attempted to prove fast-path idempotence by making a second live GitHub/GraphQL fetch immediately after regeneration. That test could fail when legitimate public state changed between the two requests.
+
+v16 replaces that race-prone check with an internal snapshot-consistency assertion:
+
+- .profile-state.json snapshotHash must equal profile-data.json snapshotHash;
+- render-contract state must be v16;
+- canonical profile schema remains v4.
+
+The hourly updater still uses the hash gate for normal scheduled runs, so README/assets are only rewritten when the canonical public snapshot genuinely changes.

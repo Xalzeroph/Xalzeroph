@@ -48,7 +48,7 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-research-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-light.svg">
-  <img alt="Monochrome research signal field derived from live repository evidence." src="./assets/profile-research-light.svg" width="100%">
+  <img alt="Deep-spectrum research signal field derived from live repository evidence." src="./assets/profile-research-light.svg" width="100%">
 </picture>
 
 <details>
@@ -109,7 +109,7 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-systems-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-systems-light.svg">
-  <img alt="Monochrome editorial systems grid generated from the current selected repositories." src="./assets/profile-systems-light.svg" width="100%">
+  <img alt="Spatial constellation ledger generated from the current selected repositories." src="./assets/profile-systems-light.svg" width="100%">
 </picture>
 
 <details>
@@ -158,7 +158,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-footprint-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-light.svg">
-  <img alt="Monochrome public-collaboration thread field derived from commits, pull requests, and reviews." src="./assets/profile-footprint-light.svg" width="100%">
+  <img alt="Deep-spectrum public-collaboration thread field derived from commits, pull requests, and reviews." src="./assets/profile-footprint-light.svg" width="100%">
 </picture>
 
 <details>
@@ -216,7 +216,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-observatory-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-light.svg">
-  <img alt="Monochrome typographic observatory for measured repository-portfolio facts." src="./assets/profile-observatory-light.svg" width="100%">
+  <img alt="Spectral typographic observatory for measured repository-portfolio facts." src="./assets/profile-observatory-light.svg" width="100%">
 </picture>
 
 <!-- workflow_status starts -->
@@ -276,7 +276,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-activity-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-light.svg">
-  <img alt="Monochrome chronology generated from recent pushes and releases." src="./assets/profile-activity-light.svg" width="100%">
+  <img alt="Deep-field chronology generated from recent pushes and releases." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
 
 <details>

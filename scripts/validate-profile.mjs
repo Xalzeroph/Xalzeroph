@@ -389,14 +389,14 @@ for (const [locale, source] of readmes) {
 }
 
 const motionGrammarContract = new Map([
-  ['header', 'wordmark-sweep'],
+  ['header', 'field-breathe'],
   ['ticker', 'marquee-lane'],
   ['research', 'scan-pulse'],
   ['research-mosaic', 'tile-reveal'],
-  ['systems', 'orbit-packet'],
+  ['systems', 'thread-trace'],
   ['contrib', 'snake-chase'],
   ['footprint', 'dash-flow'],
-  ['observatory', 'lollipop-segment-trace'],
+  ['observatory', 'trace-breathe'],
   ['activity', 'timeline-tracer-halo'],
   ['cadence', 'sweep-cursor']
 ]);
@@ -1107,9 +1107,9 @@ for (const theme of ['light', 'dark']) {
 
 const defaultDomainGrammar = {
   research: ['research', 'relation-matrix', 'scan-pulse'],
-  systems: ['systems', 'orbital-constellation', 'orbit-packet'],
+  systems: ['systems', 'constellation-ledger', 'thread-trace'],
   openSource: ['footprint', 'alluvial-flow', 'dash-flow'],
-  observatory: ['observatory', 'bento-portfolio', 'lollipop-segment-trace'],
+  observatory: ['observatory', 'spectral-type-grid', 'trace-breathe'],
   activity: ['activity', 'dual-timeline', 'timeline-tracer-halo']
 };
 
@@ -1202,6 +1202,46 @@ for (const [locale, source] of readmes) {
     if (!/\bwidth="64"/.test(image[0]) || !/\bheight="64"/.test(image[0])) {
       fail(locale + ' GitHub achievement badge must preserve the native 64×64 presentation size');
     }
+  }
+}
+
+const defaultArtDirectionAssets = [
+  'header',
+  'research',
+  'systems',
+  'footprint',
+  'observatory',
+  'activity'
+];
+const premiumSpectrum = [
+  '#5b7cfa',
+  '#35c9f2',
+  '#43cdbb',
+  '#9677ff',
+  '#d96df2',
+  '#f39a70',
+  '#e8c56f'
+];
+
+for (const theme of ['light', 'dark']) {
+  for (const stem of defaultArtDirectionAssets) {
+    const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
+    if (!source.includes('data-art-direction="spectral-spatial-modernism-v16"')) {
+      fail('v16 art-direction metadata missing for ' + stem + ' in ' + theme);
+    }
+    const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
+    if (accentCount < 2) {
+      fail('default surface regressed to monochrome-only rendering: ' + stem + ' in ' + theme);
+    }
+  }
+
+  const header = read('assets/profile-header-' + theme + '.svg');
+  const systems = read('assets/profile-systems-' + theme + '.svg');
+  if (/data-cosmic-scale="galaxy"/.test(header) || /type="rotate"/.test(header)) {
+    fail('hero regressed to literal galaxy/orbital illustration in ' + theme);
+  }
+  if (/orbit-packet|type="rotate"/.test(systems)) {
+    fail('systems regressed to orbital/planetary UI in ' + theme);
   }
 }
 
@@ -1390,7 +1430,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 15) fail('.profile-state.json version must be 15');
+if (state.version !== 16) fail('.profile-state.json version must be 16');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

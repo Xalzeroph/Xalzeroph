@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 15;
+const STATE_SCHEMA_VERSION = 16;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -792,35 +792,35 @@ const languages = [...languageBytes.entries()]
 
 const themes = {
   light: {
-    bg: '#ffffff',
-    ink: '#0a0a0a',
-    muted: '#666666',
-    soft: '#929292',
-    line: '#d8d8d8',
-    ghost: '#f4f4f4'
+    bg: '#fcfcfb',
+    ink: '#0b0c10',
+    muted: '#626873',
+    soft: '#8c929d',
+    line: '#d9dbe0',
+    ghost: '#f1f2f4'
   },
   dark: {
-    bg: '#0a0a0a',
-    ink: '#f5f5f5',
-    muted: '#a0a0a0',
-    soft: '#747474',
-    line: '#333333',
-    ghost: '#151515'
+    bg: '#07080d',
+    ink: '#f5f7fb',
+    muted: '#a8afbb',
+    soft: '#737b89',
+    line: '#2b303b',
+    ghost: '#10131a'
   }
 };
 
 const semanticColors = {
-  blue: '#2f81f7',
-  cyan: '#00a7c4',
-  teal: '#00a98f',
-  violet: '#8b5cf6',
-  magenta: '#d946ef',
-  orange: '#d97706',
-  gold: '#d4a72c',
-  green1: '#9be9a8',
-  green2: '#40c463',
-  green3: '#30a14e',
-  green4: '#216e39'
+  blue: '#5b7cfa',
+  cyan: '#35c9f2',
+  teal: '#43cdbb',
+  violet: '#9677ff',
+  magenta: '#d96df2',
+  orange: '#f39a70',
+  gold: '#e8c56f',
+  green1: '#b6efc7',
+  green2: '#77d99b',
+  green3: '#4eb97a',
+  green4: '#2e8658'
 };
 
 const languageColors = {
@@ -1421,27 +1421,28 @@ const profileData = {
 
 const artisticWordmarkSvg = (t, x, y, width = 620, mobile = false) => {
   const login = profileAuthority.login || username;
-  const fontSize = mobile ? 80 : 116;
-  const height = mobile ? 100 : 132;
-  const scriptStack = 'Snell Roundhand,Segoe Script,URW Chancery L,Apple Chancery,Brush Script MT,cursive';
+  const fontSize = mobile ? 74 : 104;
+  const height = mobile ? 96 : 126;
+  const displayStack = 'Palatino Linotype,Book Antiqua,Georgia,Times New Roman,serif';
   return '<g data-wordmark="artistic">' +
-    '<path d="M ' + x + ' ' + (y + height * .76) +
-      ' C ' + (x + width * .16) + ' ' + (y + height * .94) + ', ' +
-      (x + width * .55) + ' ' + (y + height * .98) + ', ' +
-      (x + width) + ' ' + (y + height * .70) + '" fill="none" stroke="' +
-      semanticColors.violet + '" stroke-width="' + (mobile ? 2.0 : 2.4) +
-      '" stroke-linecap="round" opacity=".42">' +
-      '<animate attributeName="stroke-dasharray" values="0 1400;520 880;0 1400" dur="10s" repeatCount="indefinite"/>' +
+    '<text x="' + x + '" y="' + (y + height * .64) + '" fill="' + t.ink +
+      '" font-family="' + displayStack + '" font-size="' + fontSize +
+      '" font-style="italic" font-weight="500" letter-spacing="-4" textLength="' +
+      width + '" lengthAdjust="spacingAndGlyphs">' + xml(login) + '</text>' +
+    '<path d="M ' + (x + width * .03) + ' ' + (y + height * .77) +
+      ' C ' + (x + width * .26) + ' ' + (y + height * .93) + ', ' +
+      (x + width * .69) + ' ' + (y + height * .91) + ', ' +
+      (x + width * 1.03) + ' ' + (y + height * .68) + '" fill="none" stroke="' +
+      semanticColors.violet + '" stroke-width="' + (mobile ? 1.8 : 2.2) +
+      '" stroke-linecap="round" opacity=".58" stroke-dasharray="0 1500">' +
+      '<animate attributeName="stroke-dasharray" values="0 1500;560 940;0 1500" dur="11s" repeatCount="indefinite"/>' +
     '</path>' +
-    '<text x="' + x + '" y="' + (y + height * .68) + '" fill="' + t.ink +
-      '" font-family="' + scriptStack + '" font-size="' + fontSize +
-      '" font-style="italic" font-weight="500" letter-spacing="-2.8" textLength="' +
-      width + '" lengthAdjust="spacingAndGlyphs">' + xml(login) + '</text>' +
-    '<text x="' + (x + 3) + '" y="' + (y + height * .68 - 3) + '" fill="none" stroke="' +
-      semanticColors.gold + '" stroke-width=".8" opacity=".28" font-family="' +
-      scriptStack + '" font-size="' + fontSize +
-      '" font-style="italic" font-weight="500" letter-spacing="-2.8" textLength="' +
-      width + '" lengthAdjust="spacingAndGlyphs">' + xml(login) + '</text>' +
+    '<path d="M ' + (x + width * .16) + ' ' + (y + height * .84) +
+      ' C ' + (x + width * .44) + ' ' + (y + height * 1.00) + ', ' +
+      (x + width * .76) + ' ' + (y + height * .87) + ', ' +
+      (x + width * .98) + ' ' + (y + height * .73) + '" fill="none" stroke="' +
+      semanticColors.gold + '" stroke-width="' + (mobile ? .8 : 1.0) +
+      '" opacity=".40"/>' +
   '</g>';
 };
 
@@ -1489,118 +1490,118 @@ const profileHeaderSvg = (themeName) => {
     profileAuthority.bio ||
       researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
       'Open-source systems',
-    74
+    72
   );
-  const axes = researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug));
-  while (axes.length < 4) axes.push(['Systems', 'Modeling', 'Intelligence', 'Engineering'][axes.length]);
+  const accents = [
+    semanticColors.blue,
+    semanticColors.violet,
+    semanticColors.cyan,
+    semanticColors.gold,
+    semanticColors.magenta,
+    semanticColors.teal
+  ];
 
-  const stars = Array.from({ length: 118 }, (_, i) => {
-    const x = (37 + i * 83 + (i % 7) * 19) % 1190;
-    const y = (19 + i * i * 29 + i * 17) % 458;
-    const r = .45 + (i % 5) * .24;
-    const opacity = .18 + (i % 7) * .09;
-    return '<circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(2) +
-      '" fill="' + (i % 13 === 0 ? semanticColors.gold : t.ink) +
-      '" opacity="' + opacity.toFixed(2) + '">' +
-      (i % 9 === 0
-        ? '<animate attributeName="opacity" values=".12;.82;.12" dur="' +
-          (4.2 + (i % 6) * .7).toFixed(1) + 's" repeatCount="indefinite"/>'
-        : '') +
-      '</circle>';
+  const stars = Array.from({ length: 214 }, (_, i) => {
+    const x = (31 + i * 71 + (i % 11) * 29 + i * i * 3) % 1192;
+    const y = (17 + i * 43 + (i % 13) * 31 + i * i * 7) % 492;
+    const r = .35 + (i % 7) * .16;
+    const accent = i % 19 === 0;
+    const fill = accent ? accents[(i / 19) % accents.length | 0] : (i % 5 ? t.ink : t.soft);
+    const opacity = accent ? .72 : (.12 + (i % 8) * .065);
+    const animate = i % 17 === 0
+      ? '<animate attributeName="opacity" values="' + (opacity * .24).toFixed(2) + ';' +
+        Math.min(1, opacity + .28).toFixed(2) + ';' + (opacity * .24).toFixed(2) +
+        '" dur="' + (5.4 + (i % 9) * .7).toFixed(1) + 's" repeatCount="indefinite"/>'
+      : '';
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' +
+      r.toFixed(2) + '" fill="' + fill + '" opacity="' + opacity.toFixed(2) + '">' +
+      animate + '</circle>';
   }).join('');
 
-  const webNodes = Array.from({ length: 13 }, (_, i) => ({
-    x: 760 + ((i * 97 + 31) % 380),
-    y: 62 + ((i * 71 + i * i * 13) % 330)
+  const webNodes = Array.from({ length: 18 }, (_, i) => ({
+    x: 720 + ((i * 127 + i * i * 19) % 430),
+    y: 56 + ((i * 83 + i * i * 11) % 360)
   }));
-  const web = webNodes.flatMap((p, i) => [1, 3].map(offset => {
-    const q = webNodes[(i + offset) % webNodes.length];
-    return '<line x1="' + p.x + '" y1="' + p.y + '" x2="' + q.x + '" y2="' + q.y +
-      '" stroke="' + signalColor((i + offset) % Math.max(1, researchSignals.length || 4)) +
-      '" stroke-width=".8" opacity=".13">' +
-      '<animate attributeName="opacity" values=".05;.28;.05" dur="' +
-      (5.5 + ((i + offset) % 6) * .8).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</line>';
-  })).join('');
-
-  const axisSvg = axes.map((label, i) => {
-    const x = 64 + i * 170;
-    return '<circle cx="' + x + '" cy="419" r="3.2" fill="' + signalColor(i) + '">' +
-      '<animate attributeName="r" values="2.4;4.8;2.4" dur="' + (2.8 + i * .41).toFixed(2) +
-      's" repeatCount="indefinite"/></circle>' +
-      '<text x="' + (x + 12) + '" y="423" fill="' + t.muted +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1">' +
-      xml(compactText(label.toUpperCase(), 15)) + '</text>';
+  const web = webNodes.map((p, i) => {
+    const q = webNodes[(i + 5 + (i % 3)) % webNodes.length];
+    const color = i % 5 === 0 ? accents[i % accents.length] : t.line;
+    return '<path d="M ' + p.x + ' ' + p.y + ' L ' + q.x + ' ' + q.y +
+      '" fill="none" stroke="' + color + '" stroke-width="' + (i % 5 === 0 ? 1.05 : .65) +
+      '" opacity="' + (i % 5 === 0 ? .20 : .12) + '"/>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="multiscale-cosmos" data-motion-grammar="wordmark-sweep" width="1200" height="470" viewBox="0 0 1200 470">' +
+  const signalRail = researchSignals.slice(0, 5).map((signal, i) => {
+    const x = 68 + i * 132;
+    return '<circle cx="' + x + '" cy="442" r="2.8" fill="' + signalColor(i) + '">' +
+      '<animate attributeName="r" values="2.2;4.2;2.2" dur="' + (3.7 + i * .43).toFixed(2) +
+      's" repeatCount="indefinite"/></circle>' +
+      '<text x="' + (x + 12) + '" y="446" fill="' + t.muted +
+      '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing=".8">' +
+      xml(compactText(titleCaseTopic(signal.slug).toUpperCase(), 14)) + '</text>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="deep-spectrum-field" data-motion-grammar="field-breathe" width="1200" height="500" viewBox="0 0 1200 500">' +
     '<defs>' +
-      '<linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
+      '<linearGradient id="heroSpectrum" x1="0" y1="0" x2="1" y2="0">' +
         '<stop offset="0" stop-color="' + semanticColors.blue + '"/>' +
-        '<stop offset=".32" stop-color="' + semanticColors.violet + '"/>' +
-        '<stop offset=".65" stop-color="' + semanticColors.teal + '"/>' +
+        '<stop offset=".28" stop-color="' + semanticColors.violet + '"/>' +
+        '<stop offset=".54" stop-color="' + semanticColors.cyan + '"/>' +
+        '<stop offset=".78" stop-color="' + semanticColors.magenta + '"/>' +
         '<stop offset="1" stop-color="' + semanticColors.gold + '"/>' +
       '</linearGradient>' +
-      '<radialGradient id="nebulaA" cx=".52" cy=".48" r=".55">' +
-        '<stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".20"/>' +
-        '<stop offset=".48" stop-color="' + semanticColors.blue + '" stop-opacity=".08"/>' +
+      '<radialGradient id="heroViolet" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".24"/>' +
+        '<stop offset=".52" stop-color="' + semanticColors.blue + '" stop-opacity=".075"/>' +
         '<stop offset="1" stop-color="' + semanticColors.blue + '" stop-opacity="0"/>' +
       '</radialGradient>' +
-      '<radialGradient id="nebulaB" cx=".45" cy=".5" r=".58">' +
-        '<stop offset="0" stop-color="' + semanticColors.teal + '" stop-opacity=".15"/>' +
-        '<stop offset=".55" stop-color="' + semanticColors.gold + '" stop-opacity=".05"/>' +
+      '<radialGradient id="heroCyan" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.cyan + '" stop-opacity=".18"/>' +
+        '<stop offset=".58" stop-color="' + semanticColors.teal + '" stop-opacity=".055"/>' +
         '<stop offset="1" stop-color="' + semanticColors.teal + '" stop-opacity="0"/>' +
       '</radialGradient>' +
+      '<radialGradient id="heroGold" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.gold + '" stop-opacity=".13"/>' +
+        '<stop offset="1" stop-color="' + semanticColors.gold + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
     '</defs>' +
-    '<rect width="1200" height="470" fill="' + t.bg + '"/>' +
+    '<rect width="1200" height="500" fill="' + t.bg + '"/>' +
     stars +
-    '<ellipse cx="965" cy="194" rx="250" ry="160" fill="url(#nebulaA)" transform="rotate(-13 965 194)">' +
-      '<animate attributeName="opacity" values=".48;.9;.48" dur="12s" repeatCount="indefinite"/>' +
+    '<ellipse cx="1000" cy="150" rx="285" ry="142" fill="url(#heroViolet)" transform="rotate(-18 1000 150)">' +
+      '<animate attributeName="opacity" values=".42;.88;.42" dur="17s" repeatCount="indefinite"/>' +
     '</ellipse>' +
-    '<ellipse cx="1050" cy="315" rx="175" ry="95" fill="url(#nebulaB)" transform="rotate(17 1050 315)">' +
-      '<animate attributeName="opacity" values=".32;.72;.32" dur="15s" repeatCount="indefinite"/>' +
+    '<ellipse cx="900" cy="344" rx="310" ry="118" fill="url(#heroCyan)" transform="rotate(12 900 344)">' +
+      '<animate attributeName="opacity" values=".28;.68;.28" dur="21s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<ellipse cx="1120" cy="390" rx="170" ry="78" fill="url(#heroGold)" transform="rotate(-10 1120 390)">' +
+      '<animate attributeName="opacity" values=".22;.48;.22" dur="24s" repeatCount="indefinite"/>' +
     '</ellipse>' +
     '<g data-cosmic-scale="web">' + web + '</g>' +
-    spiralGalaxySvg(958, 184, 1.04, semanticColors.violet, semanticColors.gold, .18, 19) +
-    spiralGalaxySvg(1080, 332, .46, semanticColors.teal, semanticColors.cyan, .6, 14) +
-    spiralGalaxySvg(800, 337, .36, semanticColors.blue, semanticColors.violet, 1.1, 13) +
-    '<g opacity=".58">' +
-      '<path d="M742 86 C850 62 972 75 1144 36" fill="none" stroke="' + semanticColors.cyan +
-      '" stroke-width="1.2" stroke-dasharray="2 8">' +
-        '<animate attributeName="stroke-dashoffset" values="0;-80" dur="14s" repeatCount="indefinite"/>' +
+    '<g opacity=".44">' +
+      '<path d="M 730 70 C 848 128 916 76 1160 118" fill="none" stroke="' + semanticColors.cyan + '" stroke-width=".9" stroke-dasharray="1 12">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-104" dur="19s" repeatCount="indefinite"/>' +
       '</path>' +
-      '<path d="M790 390 C918 338 1028 380 1150 292" fill="none" stroke="' + semanticColors.gold +
-      '" stroke-width="1" stroke-dasharray="1 11">' +
-        '<animate attributeName="stroke-dashoffset" values="0;96" dur="18s" repeatCount="indefinite"/>' +
+      '<path d="M 756 392 C 894 306 1030 366 1168 282" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1" stroke-dasharray="2 14">' +
+        '<animate attributeName="stroke-dashoffset" values="0;112" dur="23s" repeatCount="indefinite"/>' +
+      '</path>' +
+      '<path d="M 842 44 C 1000 180 1040 222 1180 250" fill="none" stroke="' + semanticColors.gold + '" stroke-width=".8" opacity=".56" stroke-dasharray="1 16">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-136" dur="29s" repeatCount="indefinite"/>' +
       '</path>' +
     '</g>' +
-    '<text x="1136" y="32" fill="' + t.soft +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · LIVE COSMOS</text>' +
-    artisticWordmarkSvg(t, 52, 42, 635, false) +
-    '<text x="66" y="205" fill="' + t.ink +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="3.2">' +
-      xml(displayName.toUpperCase()) + '</text>' +
-    '<line x1="66" y1="228" x2="690" y2="228" stroke="url(#headerAccent)" stroke-width="1.8" opacity=".70">' +
-      '<animate attributeName="x2" values="190;690;190" dur="8.4s" repeatCount="indefinite"/>' +
-    '</line>' +
-    '<text x="66" y="264" fill="' + t.ink +
-      '" font-family="Georgia,Times New Roman,serif" font-size="21">Questions become models. Models become code.</text>' +
-    '<text x="66" y="292" fill="' + semanticColors.gold +
-      '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic">Reality tests both.</text>' +
-    '<text x="66" y="326" fill="' + t.soft +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">LIVE CONTEXT</text>' +
-    '<text x="154" y="326" fill="' + t.muted +
-      '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' +
-      xml(liveContext) + '</text>' +
-    '<text x="66" y="352" fill="' + t.soft +
-      '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.05">UNKNOWN → ZERO → ALEPH → ∞</text>' +
-    '<line x1="64" y1="392" x2="1136" y2="392" stroke="' + t.line + '"/>' +
-    axisSvg +
-    '<text x="1136" y="449" fill="' + t.soft +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end" letter-spacing="1.1">MULTISCALE COSMOS · NEBULA · GALAXIES · COSMIC WEB · LIVE SIGNALS</text>' +
-    sectionChrome(t, 0, 470) +
+    '<line x1="68" y1="204" x2="684" y2="204" stroke="url(#heroSpectrum)" stroke-width="1.7" opacity=".86"/>' +
+    artisticWordmarkSvg(t, 60, 34, 620, false) +
+    '<text x="68" y="248" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22">Questions become models. Models become code.</text>' +
+    '<text x="68" y="281" fill="' + semanticColors.gold + '" font-family="Georgia,Times New Roman,serif" font-size="22" font-style="italic">Reality tests both.</text>' +
+    '<text x="68" y="326" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">LIVE CONTEXT</text>' +
+    '<text x="164" y="326" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">' + xml(liveContext) + '</text>' +
+    '<text x="68" y="360" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.2">UNKNOWN → ZERO → ALEPH → ∞</text>' +
+    '<text x="1136" y="38" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="2">PROFILE / 00 · DEEP FIELD</text>' +
+    '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
+    signalRail +
+    '<text x="1136" y="476" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8.5" text-anchor="end" letter-spacing="1">SPATIAL MODERNISM · DEEP SPECTRUM · LIVE SIGNALS</text>' +
+    sectionChrome(t, 0, 500) +
   '</svg>';
 };
+
 const researchAtlasSvg = (themeName) => {
   const t = themes[themeName];
   const matrixRepos = rankedRepos.slice(0, Math.min(6, rankedRepos.length));
@@ -1990,77 +1991,62 @@ const tickerSvg = (themeName) => {
 const selectedSystemsOrbitSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos.slice(0, 6);
-  const cx = 600;
-  const cy = 238;
-  const rx = 390;
-  const ry = 118;
-  const radius = 24;
-
-  const positions = systems.map((repo, i) => {
-    const angle = (-Math.PI / 2) + i * (2 * Math.PI / Math.max(1, systems.length));
-    return {
-      repo,
-      i,
-      x: cx + Math.cos(angle) * rx,
-      y: cy + Math.sin(angle) * ry,
-      color: signalColor(i)
-    };
-  });
-
-  const links = positions.map(({ x, y, color, i }) =>
-    '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + color + '" stroke-width="1.2" opacity=".22" stroke-dasharray="4 7">' +
-      '<animate attributeName="stroke-dashoffset" values="0;-22" dur="' + (3.8 + i * .35).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values=".12;.45;.12" dur="' + (3.1 + i * .33).toFixed(2) + 's" repeatCount="indefinite"/>' +
-    '</line>' +
-    '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + color + '">' +
-      '<animate attributeName="cx" values="' + cx + ';' + x.toFixed(1) + ';' + cx + '" dur="' + (5.2 + i * .43).toFixed(2) + 's" begin="' + (-i * .41).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '<animate attributeName="cy" values="' + cy + ';' + y.toFixed(1) + ';' + cy + '" dur="' + (5.2 + i * .43).toFixed(2) + 's" begin="' + (-i * .41).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values="0;1;0" dur="' + (5.2 + i * .43).toFixed(2) + 's" repeatCount="indefinite"/>' +
-    '</circle>'
-  ).join('');
-
-  const nodes = positions.map(({ repo, x, y, color, i }) => {
+  const anchors = [
+    [120, 178], [470, 150], [830, 178],
+    [260, 318], [640, 302], [1010, 318]
+  ];
+  const nodes = systems.map((repo, i) => {
+    const [x, y] = anchors[i] || [120 + i * 170, 220];
+    const color = signalColor(i);
     const license = repo.license?.spdx_id || repo.license?.name || '';
     const meta = [license, repo.homepage ? 'HOMEPAGE' : 'PUBLIC SOURCE'].filter(Boolean).join(' · ');
+    const desc = compactText(repo.description || 'Public source system', 52);
     return '<g>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (radius + 10) + '" fill="none" stroke="' + color + '" stroke-width="1" stroke-dasharray="3 7" opacity=".45">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (8 + i * .9).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="16" fill="' + color + '" opacity=".07">' +
+        '<animate attributeName="r" values="11;21;11" dur="' + (5.4 + i * .61).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".03;.16;.03" dur="' + (5.4 + i * .61).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius + '" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
-        '<animate attributeName="r" values="' + (radius - 1) + ';' + (radius + 3) + ';' + (radius - 1) + '" dur="' + (2.8 + i * .31).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<circle cx="' + (x + radius + 10).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3" fill="' + color + '">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="360 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (4.8 + i * .38).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="middle">' + xml(compactText(repo.name, 16)) + '</text>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + radius + 25).toFixed(1) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="middle">' + xml(meta) + '</text>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="' + color + '"/>' +
+      '<line x1="' + (x + 12) + '" y1="' + y + '" x2="' + (x + 88) + '" y2="' + y + '" stroke="' + color + '" stroke-width="1" opacity=".52"/>' +
+      '<text x="' + (x + 16) + '" y="' + (y - 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
+      '<text x="' + (x + 16) + '" y="' + (y + 22) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">' + xml(desc) + '</text>' +
+      '<text x="' + (x + 16) + '" y="' + (y + 43) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(meta) + '</text>' +
     '</g>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="orbital-constellation" data-motion-grammar="orbit-packet" width="1200" height="430" viewBox="0 0 1200 430">' +
-    '<rect width="1200" height="430" fill="' + t.bg + '"/>' +
+  const activeAnchors = anchors.slice(0, Math.max(1, systems.length));
+  const threadPath = activeAnchors.map(([x,y], i) => (i ? 'L ' : 'M ') + x + ' ' + y).join(' ');
+  const crossThreads = activeAnchors.slice(0, -2).map(([x,y], i) => {
+    const q = activeAnchors[i + 2];
+    return '<line x1="' + x + '" y1="' + y + '" x2="' + q[0] + '" y2="' + q[1] +
+      '" stroke="' + t.line + '" stroke-width=".7" opacity=".36"/>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace" width="1200" height="450" viewBox="0 0 1200 450">' +
+    '<defs><linearGradient id="systemThread" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + semanticColors.blue + '"/>' +
+      '<stop offset=".45" stop-color="' + semanticColors.violet + '"/>' +
+      '<stop offset=".72" stop-color="' + semanticColors.cyan + '"/>' +
+      '<stop offset="1" stop-color="' + semanticColors.gold + '"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="1200" height="450" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM CONSTELLATION / 13</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems in live orbit</text>' +
-    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Identity and purpose only · metrics live in their owning domains.</text>' +
-    '<line x1="64" y1="118" x2="1136" y2="118" stroke="' + t.line + '"/>' +
-    '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="4 9" opacity=".55">' +
-      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="42s" repeatCount="indefinite"/>' +
-    '</ellipse>' +
-    links +
-    '<circle cx="' + cx + '" cy="' + cy + '" r="48" fill="' + t.ghost + '" stroke="' + t.line + '">' +
-      '<animate attributeName="r" values="44;52;44" dur="5.6s" repeatCount="indefinite"/>' +
-    '</circle>' +
-    '<circle cx="' + cx + '" cy="' + cy + '" r="33" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1.2" stroke-dasharray="6 7">' +
-      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="-360 ' + cx + ' ' + cy + '" dur="12s" repeatCount="indefinite"/>' +
-    '</circle>' +
-    '<text x="' + cx + '" y="' + (cy + 7) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="26" font-style="italic" text-anchor="middle">X</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Identity and purpose only · metrics live in their owning domains.</text>' +
+    '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
+    crossThreads +
+    '<path d="' + threadPath + '" fill="none" stroke="url(#systemThread)" stroke-width="1.1" opacity=".34" stroke-dasharray="2 10">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-96" dur="18s" repeatCount="indefinite"/>' +
+    '</path>' +
+    (systems.length > 1
+      ? '<circle r="4.2" fill="' + semanticColors.gold + '"><animateMotion path="' + threadPath + '" dur="13s" repeatCount="indefinite"/></circle>'
+      : '') +
     nodes +
-    kineticGlyph(t, 13, 1082, 58, .52) +
-    sectionChrome(t, 13, 430) +
-    svgBrandMark(t, 1136, 408) +
+    '<text x="1136" y="422" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">SYSTEMS AS A CONSTELLATION · NO ORBITAL UI</text>' +
+    sectionChrome(t, 13, 450) +
+    svgBrandMark(t, 1136, 428) +
   '</svg>';
 };
-
 
 const activityFlowSvg = (themeName) => {
   const t = themes[themeName];
@@ -2342,7 +2328,7 @@ const activityTrajectorySvg = (themeName) => {
 
 const profileObservatorySvg = (themeName) => {
   const t = themes[themeName];
-  const height = 620;
+  const height = 610;
   const repositoryRows = [...sourceRepos]
     .sort((a, b) =>
       Number(b.stargazers_count || 0) - Number(a.stargazers_count || 0) ||
@@ -2350,153 +2336,118 @@ const profileObservatorySvg = (themeName) => {
       String(a.name || '').localeCompare(String(b.name || ''))
     )
     .slice(0, 6);
-
   const maxStars = Math.max(1, ...repositoryRows.map(repo => Number(repo.stargazers_count || 0)));
+  const maxForks = Math.max(1, ...repositoryRows.map(repo => Number(repo.forks_count || 0)));
   const starredRepos = sourceRepos.filter(repo => Number(repo.stargazers_count || 0) > 0).length;
   const forkedRepos = sourceRepos.filter(repo => Number(repo.forks_count || 0) > 0).length;
-  const maxRepoStars = Math.max(0, ...sourceRepos.map(repo => Number(repo.stargazers_count || 0)));
+
+  const headline = [
+    ['SOURCE REPOS', totals.repos, semanticColors.cyan],
+    ['STARS', totals.stars, semanticColors.gold],
+    ['FORKS', totals.forks, semanticColors.violet],
+    ['STARRED REPOS', starredRepos, semanticColors.blue],
+    ['FORKED REPOS', forkedRepos, semanticColors.teal]
+  ].map(([label,value,color], i) => {
+    const x = 68 + i * 214;
+    return '<text x="' + x + '" y="156" fill="' + color + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="800" letter-spacing="1.3">' + label + '</text>' +
+      '<text x="' + x + '" y="211" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="46" font-style="italic">' + value + '</text>' +
+      '<line x1="' + x + '" y1="225" x2="' + (x + 154) + '" y2="225" stroke="' + t.line + '"/>';
+  }).join('');
 
   const lollipops = repositoryRows.map((repo, i) => {
     const stars = Number(repo.stargazers_count || 0);
-    const x0 = 94;
-    const x1 = 704;
-    const x = x0 + (stars / maxStars) * (x1 - x0);
-    const y = 166 + i * 28;
+    const forks = Number(repo.forks_count || 0);
+    const y = 306 + i * 35;
+    const x0 = 90;
+    const x1 = 590;
+    const starX = x0 + (stars / maxStars) * (x1 - x0);
+    const forkX = x0 + (forks / maxForks) * (x1 - x0);
     const color = signalColor(i);
-    return '<line x1="' + x0 + '" y1="' + y + '" x2="' + x.toFixed(1) + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="2"/>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="6" fill="' + color + '">' +
-        '<animate attributeName="r" values="4.5;7.5;4.5" dur="' + (2.6 + i * .25).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    return '<text x="' + x0 + '" y="' + (y - 9) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="650">' + xml(compactText(repo.name, 24)) + '</text>' +
+      '<line x1="' + x0 + '" y1="' + y + '" x2="' + x1 + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
+      '<circle cx="' + starX.toFixed(1) + '" cy="' + y + '" r="5.3" fill="' + color + '">' +
+        '<animate attributeName="r" values="4;7;4" dur="' + (3.4 + i * .29).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<text x="' + x0 + '" y="' + (y - 8) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="650">' + xml(compactText(repo.name, 26)) + '</text>' +
-      '<text x="' + x1 + '" y="' + (y - 8) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">' + stars + ' ★</text>';
+      '<rect x="' + (forkX - 3).toFixed(1) + '" y="' + (y - 3).toFixed(1) + '" width="6" height="6" fill="' + semanticColors.violet + '" opacity=".72"/>' +
+      '<text x="' + x1 + '" y="' + (y - 9) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="end">' + stars + ' ★ · ' + forks + ' F</text>';
   }).join('');
 
-  const snapshotMetrics = [
-    ['SOURCE REPOS', totals.repos],
-    ['STARS', totals.stars],
-    ['FORKS', totals.forks],
-    ['STARRED REPOS', starredRepos],
-    ['FORKED REPOS', forkedRepos],
-    ['MAX STARS / REPO', maxRepoStars]
-  ];
-  const snapshot = snapshotMetrics.map(([label, value], i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const x = 810 + col * 158;
-    const y = 163 + row * 58;
-    return '<text x="' + x + '" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" letter-spacing=".8">' +
-      label + '</text>' +
-      '<text x="' + x + '" y="' + (y + 25) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">' +
-      value + '</text>';
-  }).join('');
-
-  const starTotal = Math.max(1, repositoryRows.reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0));
-  let shareX = 88;
-  const shareWidth = 640;
-  const starShare = repositoryRows.map((repo, i) => {
+  const totalStars = Math.max(1, repositoryRows.reduce((sum, repo) => sum + Number(repo.stargazers_count || 0), 0));
+  let shareX = 672;
+  const shareWidth = 430;
+  const shares = repositoryRows.map((repo, i) => {
     const stars = Number(repo.stargazers_count || 0);
-    const raw = repositoryRows.length ? (stars > 0 ? stars / starTotal : .02) : 0;
-    const width = Math.max(18, raw * shareWidth);
-    const color = signalColor(i);
+    const ratio = stars > 0 ? stars / totalStars : .012;
+    const width = Math.max(8, ratio * shareWidth);
     const x = shareX;
     shareX += width;
-    return '<g>' +
-      '<rect x="' + x.toFixed(1) + '" y="422" width="' + width.toFixed(1) + '" height="54" rx="8" fill="' + color + '" opacity=".72">' +
-        '<animate attributeName="opacity" values=".48;.9;.48" dur="' + (3.2 + i * .23).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '</rect>' +
-      (width > 72
-        ? '<text x="' + (x + width / 2).toFixed(1) + '" y="444" fill="' + t.bg + '" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="750" text-anchor="middle">' + xml(compactText(repo.name, 12)) + '</text>' +
-          '<text x="' + (x + width / 2).toFixed(1) + '" y="461" fill="' + t.bg + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" text-anchor="middle">' + stars + ' ★</text>'
-        : '') +
-    '</g>';
+    const color = signalColor(i);
+    return '<rect x="' + x.toFixed(1) + '" y="316" width="' + width.toFixed(1) + '" height="34" fill="' + color + '" opacity=".58">' +
+      '<animate attributeName="opacity" values=".32;.78;.32" dur="' + (4.6 + i * .33).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    '</rect>';
   }).join('');
 
   const events = aggregateStarTimeline;
   const hasStarHistory = events.length > 1;
-  const starLeft = 810;
-  const starRight = 1106;
-  const starTop = 410;
-  const starBottom = 530;
-  let starPoints = [[starLeft, starBottom], [starRight, starBottom]];
+  const traceLeft = 676;
+  const traceRight = 1104;
+  const traceTop = 420;
+  const traceBottom = 526;
+  let starPanel = '';
   if (hasStarHistory) {
     const start = Date.parse(events[0].date + 'T00:00:00Z');
     const end = Math.max(start + 86400000, Date.parse(events.at(-1).date + 'T00:00:00Z'));
     const max = Math.max(1, Number(events.at(-1).cumulative || totals.stars || 1));
-    starPoints = events.map(event => {
+    const points = events.map(event => {
       const time = Date.parse(event.date + 'T00:00:00Z');
       return [
-        starLeft + ((time - start) / (end - start)) * (starRight - starLeft),
-        starBottom - (Number(event.cumulative || 0) / max) * (starBottom - starTop)
+        traceLeft + ((time - start) / (end - start)) * (traceRight - traceLeft),
+        traceBottom - (Number(event.cumulative || 0) / max) * (traceBottom - traceTop)
       ];
     });
+    const path = points.map(([x,y],i) => (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
+    starPanel = '<text x="' + traceLeft + '" y="394" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CUMULATIVE STAR TRACE</text>' +
+      '<path d="' + path + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900">' +
+        '<animate attributeName="stroke-dashoffset" values="900;0;0" keyTimes="0;.42;1" dur="9s" repeatCount="indefinite"/>' +
+      '</path>' +
+      points.map(([x,y],i) => i === points.length - 1
+        ? '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="' + semanticColors.gold + '"><animate attributeName="r" values="3;6;3" dur="3.6s" repeatCount="indefinite"/></circle>'
+        : '').join('');
+  } else {
+    const nodes = repositoryRows.map((repo, i) => {
+      const x = 710 + (i % 3) * 150;
+      const y = 440 + Math.floor(i / 3) * 70;
+      const stars = Number(repo.stargazers_count || 0);
+      const color = signalColor(i);
+      return '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + color + '">' +
+        '<animate attributeName="r" values="3.5;6;3.5" dur="' + (3.8 + i * .31).toFixed(2) + 's" repeatCount="indefinite"/></circle>' +
+        '<text x="' + (x + 14) + '" y="' + (y + 4) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10">' + xml(compactText(repo.name, 15)) + '</text>' +
+        '<text x="' + (x + 14) + '" y="' + (y + 20) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + stars + ' ★</text>';
+    }).join('');
+    starPanel = '<text x="' + traceLeft + '" y="394" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CURRENT STAR CONSTELLATION</text>' + nodes;
   }
-  const starPath = starPoints.map(([x,y],i) => (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
-  const starArea = starPath + ' L' + starPoints.at(-1)[0].toFixed(1) + ',' + starBottom +
-    ' L' + starPoints[0][0].toFixed(1) + ',' + starBottom + ' Z';
 
-  const currentStarConstellation = repositoryRows.map((repo, i) => {
-    const stars = Number(repo.stargazers_count || 0);
-    const columns = 3;
-    const col = i % columns;
-    const row = Math.floor(i / columns);
-    const x = 842 + col * 104;
-    const y = 444 + row * 64;
-    const radius = 8 + Math.sqrt(stars) * 4.5;
-    const color = signalColor(i);
-    return '<g>' +
-      '<circle cx="' + x + '" cy="' + y + '" r="' + (radius + 8).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width=".9" stroke-dasharray="3 6" opacity=".36">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="' + (i % 2 ? -360 : 360) + ' ' + x + ' ' + y + '" dur="' + (8.4 + i * .6).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<circle cx="' + x + '" cy="' + y + '" r="' + radius.toFixed(1) + '" fill="' + color + '" opacity=".18">' +
-        '<animate attributeName="opacity" values=".10;.32;.10" dur="' + (3 + i * .24).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<text x="' + x + '" y="' + (y + 4) + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="750" text-anchor="middle">' + stars + '★</text>' +
-      '<text x="' + x + '" y="' + (y + radius + 22).toFixed(1) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="7.5" text-anchor="middle">' + xml(compactText(repo.name, 12)) + '</text>' +
-    '</g>';
-  }).join('');
-
-  const starPanel = hasStarHistory
-    ? '<text x="806" y="391" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CUMULATIVE STAR TRACE</text>' +
-      '<path d="' + starArea + '" fill="' + semanticColors.gold + '" opacity=".08">' +
-        '<animate attributeName="opacity" values=".04;.13;.04" dur="4.8s" repeatCount="indefinite"/>' +
-      '</path>' +
-      '<path d="' + starPath + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
-        '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
-      '</path>' +
-      '<circle r="4" fill="' + semanticColors.gold + '">' +
-        '<animateMotion path="' + starPath + '" dur="7.8s" repeatCount="indefinite"/>' +
-        '<animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/>' +
-      '</circle>'
-    : '<text x="806" y="391" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CURRENT STAR CONSTELLATION</text>' +
-      currentStarConstellation;
-
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="bento-portfolio" data-motion-grammar="lollipop-segment-trace" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="spectral-type-grid" data-motion-grammar="trace-breathe" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '">' +
+    '<defs><linearGradient id="obsSpectrum" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + semanticColors.blue + '"/><stop offset=".45" stop-color="' + semanticColors.violet + '"/><stop offset=".72" stop-color="' + semanticColors.cyan + '"/><stop offset="1" stop-color="' + semanticColors.gold + '"/></linearGradient></defs>' +
     '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">REPOSITORY OBSERVATORY / 12</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Portfolio scale and propagation, one glance</text>' +
-    '<text x="1136" y="78" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">OWNED FACTS · REPOS / STARS / FORKS</text>' +
-    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
-
-    '<rect x="64" y="116" width="692" height="232" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="88" y="142" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">STAR DISTRIBUTION / REPOSITORY</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Portfolio scale and propagation, one glance</text>' +
+    '<line x1="64" y1="102" x2="1136" y2="102" stroke="url(#obsSpectrum)" stroke-width="1.1" opacity=".72"/>' +
+    '<text x="68" y="130" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">PORTFOLIO SNAPSHOT</text>' +
+    headline +
+    '<text x="90" y="270" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">STAR DISTRIBUTION / REPOSITORY</text>' +
     lollipops +
-
-    '<rect x="780" y="116" width="356" height="232" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="806" y="142" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">PORTFOLIO SNAPSHOT</text>' +
-    snapshot +
-
-    '<rect x="64" y="368" width="692" height="198" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="88" y="391" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">STAR SHARE / REPOSITORY</text>' +
-    starShare +
-
-    '<rect x="780" y="368" width="356" height="198" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<line x1="634" y1="266" x2="634" y2="554" stroke="' + t.line + '"/>' +
+    '<text x="672" y="270" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">STAR SHARE / REPOSITORY</text>' +
+    shares +
+    '<line x1="672" y1="370" x2="1104" y2="370" stroke="' + t.line + '"/>' +
     starPanel +
-    kineticGlyph(t, 12, 1082, 58, .56) +
+    '<text x="1136" y="582" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">FACTS · NO CONTRIBUTION DUPLICATION</text>' +
     sectionChrome(t, 12, height) +
-    svgBrandMark(t, 1136, 594) +
+    svgBrandMark(t, 1136, 590) +
   '</svg>';
 };
-
 
 const starMomentumSvg = (themeName) => {
   const t = themes[themeName];
@@ -3985,50 +3936,40 @@ const profileIndexMarkdown = (source, locale = 'en') => {
 const mobileHeaderSvg = (themeName) => {
   const t = themes[themeName];
   const name = profileAuthority.name || profileAuthority.login || username;
-  const stars = Array.from({ length: 72 }, (_, i) => {
-    const x = (29 + i * 67 + (i % 5) * 23) % 712;
-    const y = 22 + ((i * i * 31 + i * 13) % 630);
-    return '<circle cx="' + x + '" cy="' + y + '" r="' + (.55 + (i % 4) * .28).toFixed(2) +
-      '" fill="' + (i % 11 === 0 ? semanticColors.gold : t.ink) + '" opacity="' +
-      (.18 + (i % 6) * .09).toFixed(2) + '"/>';
+  const accents = [semanticColors.blue, semanticColors.violet, semanticColors.cyan, semanticColors.gold];
+  const stars = Array.from({ length: 118 }, (_, i) => {
+    const x = (27 + i * 61 + i * i * 5) % 714;
+    const y = 18 + ((i * 47 + i * i * 9) % 640);
+    const accent = i % 21 === 0;
+    const fill = accent ? accents[(i / 21) % accents.length | 0] : (i % 4 ? t.ink : t.soft);
+    const opacity = accent ? .78 : (.14 + (i % 6) * .08);
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + (.45 + (i % 5) * .19).toFixed(2) +
+      '" fill="' + fill + '" opacity="' + opacity.toFixed(2) + '">' +
+      (i % 23 === 0 ? '<animate attributeName="opacity" values=".14;.9;.14" dur="' + (6 + (i % 5)).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+      '</circle>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" data-mobile-surface="hero" data-visual-grammar="multiscale-cosmos">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" data-mobile-surface="hero" data-visual-grammar="deep-spectrum-field" data-motion-grammar="field-breathe">' +
     '<defs>' +
-      '<radialGradient id="mobileNebula" cx=".5" cy=".5" r=".5">' +
-        '<stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".19"/>' +
-        '<stop offset=".6" stop-color="' + semanticColors.blue + '" stop-opacity=".06"/>' +
-        '<stop offset="1" stop-color="' + semanticColors.blue + '" stop-opacity="0"/>' +
-      '</radialGradient>' +
+      '<radialGradient id="mobileViolet" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".24"/><stop offset="1" stop-color="' + semanticColors.violet + '" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="mobileCyan" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.cyan + '" stop-opacity=".16"/><stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/></radialGradient>' +
     '</defs>' +
     '<rect width="720" height="680" fill="' + t.bg + '"/>' +
     stars +
-    '<ellipse cx="492" cy="438" rx="238" ry="152" fill="url(#mobileNebula)" transform="rotate(-14 492 438)"/>' +
-    spiralGalaxySvg(486, 440, .95, semanticColors.violet, semanticColors.gold, .2, 18) +
-    spiralGalaxySvg(208, 505, .38, semanticColors.teal, semanticColors.cyan, .8, 13) +
-    '<g opacity=".35">' +
-      '<line x1="146" y1="352" x2="334" y2="420" stroke="' + semanticColors.blue + '"/>' +
-      '<line x1="334" y1="420" x2="602" y2="356" stroke="' + semanticColors.violet + '"/>' +
-      '<line x1="208" y1="505" x2="486" y2="440" stroke="' + semanticColors.teal + '"/>' +
-      '<line x1="486" y1="440" x2="638" y2="570" stroke="' + semanticColors.gold + '"/>' +
-    '</g>' +
-    artisticWordmarkSvg(t, 36, 26, 632, true) +
-    '<text x="42" y="156" fill="' + t.ink +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing="2.3">' +
-      xml(name.toUpperCase()) + '</text>' +
-    '<line x1="42" y1="180" x2="678" y2="180" stroke="' + semanticColors.violet + '" stroke-width="2">' +
-      '<animate attributeName="x2" values="190;678;190" dur="7.5s" repeatCount="indefinite"/>' +
-    '</line>' +
-    '<text x="42" y="222" fill="' + t.ink +
-      '" font-family="Georgia,Times New Roman,serif" font-size="23">Questions become models.</text>' +
-    '<text x="42" y="254" fill="' + t.ink +
-      '" font-family="Georgia,Times New Roman,serif" font-size="23">Models become code.</text>' +
-    '<text x="42" y="286" fill="' + semanticColors.gold +
-      '" font-family="Georgia,Times New Roman,serif" font-size="23" font-style="italic">Reality tests both.</text>' +
-    '<text x="42" y="650" fill="' + t.soft +
-      '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">UNKNOWN → ZERO → ALEPH → ∞ · LIVE COSMOS</text>' +
+    '<ellipse cx="520" cy="430" rx="260" ry="150" fill="url(#mobileViolet)" transform="rotate(-16 520 430)"><animate attributeName="opacity" values=".34;.78;.34" dur="18s" repeatCount="indefinite"/></ellipse>' +
+    '<ellipse cx="270" cy="540" rx="220" ry="92" fill="url(#mobileCyan)" transform="rotate(12 270 540)"><animate attributeName="opacity" values=".24;.60;.24" dur="22s" repeatCount="indefinite"/></ellipse>' +
+    artisticWordmarkSvg(t, 38, 24, 628, true) +
+    '<text x="42" y="150" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing="2.3">' + xml(name.toUpperCase()) + '</text>' +
+    '<line x1="42" y1="178" x2="678" y2="178" stroke="' + semanticColors.violet + '" stroke-width="1.6"/>' +
+    '<text x="42" y="222" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Questions become models.</text>' +
+    '<text x="42" y="254" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Models become code.</text>' +
+    '<text x="42" y="286" fill="' + semanticColors.gold + '" font-family="Georgia,Times New Roman,serif" font-size="23" font-style="italic">Reality tests both.</text>' +
+    '<path d="M 86 420 C 246 350 418 474 650 374" fill="none" stroke="' + semanticColors.cyan + '" stroke-width="1" opacity=".26" stroke-dasharray="2 13"><animate attributeName="stroke-dashoffset" values="0;-100" dur="20s" repeatCount="indefinite"/></path>' +
+    '<path d="M 74 560 C 250 470 438 590 666 514" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1" opacity=".24" stroke-dasharray="1 15"><animate attributeName="stroke-dashoffset" values="0;110" dur="24s" repeatCount="indefinite"/></path>' +
+    '<text x="42" y="650" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">UNKNOWN → ZERO → ALEPH → ∞ · DEEP FIELD</text>' +
   '</svg>';
 };
+
 const mobileResearchSvg = (themeName) => {
   const t = themes[themeName];
   const repos = rankedRepos.slice(0, 4);
@@ -4070,26 +4011,22 @@ const mobileSystemsSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos.slice(0, 4);
   const rows = systems.map((repo, i) => {
-    const y = 158 + i * 86;
+    const y = 156 + i * 88;
     const color = signalColor(i);
-    return '<line x1="72" y1="' + y + '" x2="646" y2="' + y + '" stroke="' + t.line + '"/>' +
-      '<circle cx="96" cy="' + y + '" r="18" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
-        '<animate attributeName="r" values="15;20;15" dur="' + (3.5 + i * .4).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<text x="132" y="' + (y - 4) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22">' + xml(compactText(repo.name, 26)) + '</text>' +
-      '<text x="132" y="' + (y + 20) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="11">' +
-        xml(compactText(repo.description || 'Public source system', 62)) + '</text>';
+    return '<circle cx="54" cy="' + y + '" r="13" fill="' + color + '" opacity=".08"><animate attributeName="r" values="9;17;9" dur="' + (4.6 + i * .4).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
+      '<circle cx="54" cy="' + y + '" r="3.5" fill="' + color + '"/>' +
+      '<line x1="68" y1="' + y + '" x2="684" y2="' + y + '" stroke="' + t.line + '"/>' +
+      '<text x="86" y="' + (y - 12) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22" font-style="italic">' + xml(compactText(repo.name, 26)) + '</text>' +
+      '<text x="86" y="' + (y + 20) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="11">' + xml(compactText(repo.description || 'Public source system', 62)) + '</text>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" data-mobile-surface="systems">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" data-mobile-surface="systems" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace">' +
     '<rect width="720" height="540" fill="' + t.bg + '"/>' +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEMS</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + semanticColors.violet + '" opacity=".44"/>' +
     rows +
-    '<circle cx="96" cy="158" r="5" fill="' + semanticColors.gold + '">' +
-      '<animateMotion path="M 0 0 L 0 258" dur="7s" repeatCount="indefinite"/>' +
-    '</circle>' +
+    '<circle cx="54" cy="156" r="3.5" fill="' + semanticColors.gold + '"><animateMotion path="M 0 0 L 0 264" dur="9s" repeatCount="indefinite"/></circle>' +
   '</svg>';
 };
 
@@ -4102,9 +4039,9 @@ const mobileFootprintSvg = (themeName) => {
     const y = 164 + i * 78;
     const w = 420 * (total / max);
     return '<text x="34" y="' + (y + 6) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14">' + xml(compactText(item.nameWithOwner, 28)) + '</text>' +
-      '<rect x="264" y="' + (y - 14) + '" width="420" height="24" rx="12" fill="' + t.ghost + '"/>' +
-      '<rect x="264" y="' + (y - 14) + '" width="' + w.toFixed(1) + '" height="24" rx="12" fill="' + signalColor(i) + '" opacity=".72">' +
-        '<animate attributeName="width" values="0;' + w.toFixed(1) + ';' + w.toFixed(1) + '" keyTimes="0;.35;1" dur="' + (5 + i * .3).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '<rect x="264" y="' + (y - 10) + '" width="420" height="16" fill="' + t.ghost + '"/>' +
+      '<rect x="264" y="' + (y - 10) + '" width="' + w.toFixed(1) + '" height="16" fill="' + signalColor(i) + '" opacity=".66">' +
+        '<animate attributeName="width" values="0;' + w.toFixed(1) + ';' + w.toFixed(1) + '" keyTimes="0;.35;1" dur="' + (5.6 + i * .3).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</rect>' +
       '<text x="676" y="' + (y + 5) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">' + total + ' events</text>';
   }).join('');
@@ -4113,45 +4050,39 @@ const mobileFootprintSvg = (themeName) => {
     '<rect width="720" height="510" fill="' + t.bg + '"/>' +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN SOURCE</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Collaboration flow</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + semanticColors.cyan + '" opacity=".40"/>' +
     bars +
-    '<line x1="264" y1="132" x2="264" y2="446" stroke="' + semanticColors.violet + '" stroke-width="2" opacity=".3">' +
-      '<animate attributeName="y1" values="132;430;132" dur="9s" repeatCount="indefinite"/>' +
-      '<animate attributeName="y2" values="148;446;148" dur="9s" repeatCount="indefinite"/>' +
-    '</line>' +
+    '<line x1="264" y1="132" x2="264" y2="446" stroke="' + semanticColors.violet + '" stroke-width="1.2" opacity=".3"><animate attributeName="y1" values="132;430;132" dur="11s" repeatCount="indefinite"/><animate attributeName="y2" values="148;446;148" dur="11s" repeatCount="indefinite"/></line>' +
   '</svg>';
 };
 
 const mobileObservatorySvg = (themeName) => {
   const t = themes[themeName];
-  const cards = [
-    ['REPOS', totals.repos, semanticColors.blue],
+  const metrics = [
+    ['REPOS', totals.repos, semanticColors.cyan],
     ['STARS', totals.stars, semanticColors.gold],
     ['FORKS', totals.forks, semanticColors.violet],
-    ['RELEASES', recentReleases.length, semanticColors.teal]
+    ['STARRED', sourceRepos.filter(repo => Number(repo.stargazers_count || 0) > 0).length, semanticColors.blue]
   ];
-  const cardSvg = cards.map(([label, value, color], i) => {
+  const metricSvg = metrics.map(([label, value, color], i) => {
     const col = i % 2;
     const row = Math.floor(i / 2);
-    const x = 34 + col * 332;
-    const y = 132 + row * 154;
-    return '<rect x="' + x + '" y="' + y + '" width="310" height="132" rx="20" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-      '<text x="' + (x + 20) + '" y="' + (y + 34) + '" fill="' + color + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">' + label + '</text>' +
-      '<text x="' + (x + 20) + '" y="' + (y + 91) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="48" font-style="italic">' + value + '</text>' +
-      '<circle cx="' + (x + 278) + '" cy="' + (y + 28) + '" r="5" fill="' + color + '">' +
-        '<animate attributeName="opacity" values=".35;1;.35" dur="' + (3 + i * .4).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</circle>';
+    const x = 36 + col * 328;
+    const y = 144 + row * 148;
+    return '<text x="' + x + '" y="' + y + '" fill="' + color + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" letter-spacing="1.4">' + label + '</text>' +
+      '<text x="' + x + '" y="' + (y + 66) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="54" font-style="italic">' + value + '</text>' +
+      '<line x1="' + x + '" y1="' + (y + 86) + '" x2="' + (x + 278) + '" y2="' + (y + 86) + '" stroke="' + t.line + '"/>' +
+      '<circle cx="' + (x + 278) + '" cy="' + (y + 86) + '" r="3.5" fill="' + color + '"><animate attributeName="r" values="2.5;5;2.5" dur="' + (3.8 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/></circle>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory">' +
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory" data-visual-grammar="spectral-type-grid" data-motion-grammar="trace-breathe">' +
     '<rect width="720" height="500" fill="' + t.bg + '"/>' +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OBSERVATORY</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Repository portfolio</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
-    cardSvg +
-    '<rect x="34" y="448" width="652" height="4" rx="2" fill="' + t.ghost + '"/>' +
-    '<rect x="34" y="448" width="120" height="4" rx="2" fill="' + semanticColors.gold + '">' +
-      '<animate attributeName="x" values="34;566;34" dur="8s" repeatCount="indefinite"/>' +
-    '</rect>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + semanticColors.gold + '" opacity=".42"/>' +
+    metricSvg +
+    '<line x1="34" y1="454" x2="686" y2="454" stroke="' + t.line + '"/>' +
+    '<line x1="34" y1="454" x2="164" y2="454" stroke="' + semanticColors.gold + '" stroke-width="2"><animate attributeName="x1" values="34;556;34" dur="10s" repeatCount="indefinite"/><animate attributeName="x2" values="164;686;164" dur="10s" repeatCount="indefinite"/></line>' +
   '</svg>';
 };
 
@@ -4233,7 +4164,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="spectral-spatial-modernism-v16" data-render-contract="16" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
