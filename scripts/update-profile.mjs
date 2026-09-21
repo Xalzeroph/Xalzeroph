@@ -1432,22 +1432,51 @@ const researchMosaicSvg = (themeName) => {
   const rows = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
 
   const rowSvg = rows.map((row, rowIndex) => {
-    const rowTotal = Math.max(
-      .1,
-      row.reduce((sum, item) => sum + Math.max(.1, Number(item.score || item.repoCount || 0)), 0)
+    const weights = row.map(item =>
+      Math.max(.1, Number(item.score || item.repoCount || 0))
     );
+    const available = width - gap * Math.max(0, row.length - 1);
+    const minWidth = Math.min(104, available / Math.max(1, row.length));
+
+    const fixed = new Set();
+    let remainingWidth = available;
+    let remainingWeight = weights.reduce((sum, value) => sum + value, 0);
+
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let i = 0; i < row.length; i++) {
+        if (fixed.has(i)) continue;
+        const proportional = remainingWeight > 0
+          ? remainingWidth * (weights[i] / remainingWeight)
+          : remainingWidth / Math.max(1, row.length - fixed.size);
+        if (proportional < minWidth) {
+          fixed.add(i);
+          remainingWidth -= minWidth;
+          remainingWeight -= weights[i];
+          changed = true;
+        }
+      }
+    }
+
+    const widths = weights.map((weight, i) => {
+      if (fixed.has(i)) return minWidth;
+      if (remainingWeight <= 0) {
+        return remainingWidth / Math.max(1, row.length - fixed.size);
+      }
+      return remainingWidth * (weight / remainingWeight);
+    });
+
     let x = left;
     return row.map((item, i) => {
-      const weight = Math.max(.1, Number(item.score || item.repoCount || 0));
-      const w = Math.max(104, (width - gap * Math.max(0, row.length - 1)) * (weight / rowTotal));
-      const bounded = Math.min(w, right - x);
+      const bounded = Math.max(1, widths[i]);
       const y = top + rowIndex * (rowHeight + gap);
       const color = signalColor(rowIndex * 5 + i);
       const label = compactText(titleCaseTopic(item.slug), 18);
       const repos = Number(item.repoCount || 0);
       const block =
         '<g>' +
-          '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, bounded).toFixed(1) +
+          '<rect data-signal-tile="1" x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, bounded).toFixed(1) +
             '" height="' + rowHeight + '" rx="16" fill="' + color + '" fill-opacity=".12" stroke="' + color + '" stroke-opacity=".55">' +
             '<animate attributeName="fill-opacity" values=".08;.18;.08" dur="' + (4.2 + i * .41 + rowIndex * .6).toFixed(2) + 's" repeatCount="indefinite"/>' +
           '</rect>' +
