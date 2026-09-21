@@ -47,7 +47,7 @@ const ownership = {
   en: {
     research: ['Research Atlas', ['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']],
     systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
-    open: ['Open Source', ['profile-footprint-', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
+    open: ['Open Source', ['profile-footprint-', 'github-contribution-grid-snake', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
     observatory: ['Observatory', ['profile-observatory-', '<!-- achievement_wall starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
     activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']],
     longView: ['Long View', ['profile-archive-', '<!-- long_view starts -->']]
@@ -55,7 +55,7 @@ const ownership = {
   zh: {
     research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
     systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
-    open: ['开源', ['profile-footprint-zh-', 'profile-contrib-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
+    open: ['开源', ['profile-footprint-zh-', 'github-contribution-grid-snake', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
     observatory: ['观测台', ['profile-observatory-zh-', '<!-- achievement_wall starts -->', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
     activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']],
     longView: ['长期索引', ['profile-archive-zh-', '<!-- long_view starts -->']]
@@ -87,7 +87,7 @@ for (const [locale, source] of readmes) {
 const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g, '');
 for (const [locale, source] of readmes) {
   const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
-  if (defaultPictures > 10) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 10');
+  if (defaultPictures > 11) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 11');
 
   const expectedMobileRefs = [
     'profile-header-mobile',
@@ -258,7 +258,38 @@ for (const [locale, source] of readmes) {
   }
 }
 
+for (const snakeAsset of [
+  'assets/github-contribution-grid-snake.svg',
+  'assets/github-contribution-grid-snake-dark.svg'
+]) {
+  if (!exists(snakeAsset)) {
+    fail('Platane/snk contribution asset missing: ' + snakeAsset);
+    continue;
+  }
+  const snakeSource = read(snakeAsset);
+  if (!snakeSource.includes('<svg') || snakeSource.length < 10000) {
+    fail('Platane/snk contribution asset is invalid or unexpectedly small: ' + snakeAsset);
+  }
+}
+
+for (const [locale, source] of readmes) {
+  const heading = locale === 'zh' ? '开源' : 'Open Source';
+  const block = sectionBlock(source, heading);
+  if (!block.includes('srcset="./assets/github-contribution-grid-snake-dark.svg"') ||
+      !block.includes('srcset="./assets/github-contribution-grid-snake.svg"')) {
+    fail(locale + ' Open Source must expose light/dark Platane/snk contribution snake');
+  }
+}
+
 const workflow = read('.github/workflows/update-profile.yml');
+if (!workflow.includes('uses: Platane/snk/svg-only@v3')) {
+  fail('workflow must generate contribution snake with Platane/snk/svg-only@v3');
+}
+if (!workflow.includes('assets/github-contribution-grid-snake.svg') ||
+    !workflow.includes('assets/github-contribution-grid-snake-dark.svg?palette=github-dark')) {
+  fail('workflow contribution snake output contract drifted');
+}
+
 const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
@@ -1093,8 +1124,8 @@ if (!readme.includes('profile-observatory-light.svg')) fail('English README prof
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
 if (!readme.includes('<summary><b>Repository analytics</b>')) fail('English repository analytics disclosure missing');
 if (!readmeZh.includes('<summary><b>仓库分析</b>')) fail('Chinese repository analytics disclosure missing');
-if (!readme.includes('<summary><b>Contribution views</b>')) fail('English Open Source contribution disclosure missing');
-if (!readmeZh.includes('<summary><b>贡献视图</b>')) fail('Chinese Open Source contribution disclosure missing');
+if (!readme.includes('<summary><b>Contribution analysis</b>')) fail('English Open Source contribution disclosure missing');
+if (!readmeZh.includes('<summary><b>贡献分析</b>')) fail('Chinese Open Source contribution disclosure missing');
 if (!readme.includes('<summary><b>Capability field</b>')) fail('English Research capability disclosure missing');
 if (!readmeZh.includes('<summary><b>能力场</b>')) fail('Chinese Research capability disclosure missing');
 if (/^##\s+Open-source pulse\s*$/m.test(readme)) fail('redundant English open-source pulse must not remain top-level');

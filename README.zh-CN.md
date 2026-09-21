@@ -160,22 +160,20 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="由提交、PR 与评审生成的深空光谱公开协作线场。" src="./assets/profile-footprint-zh-light.svg" width="100%">
 </picture>
 
+### 贡献贪吃蛇
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/github-contribution-grid-snake.svg">
+  <img alt="根据实时 GitHub 贡献图自动生成的动态贪吃蛇。" src="./assets/github-contribution-grid-snake.svg" width="100%">
+</picture>
+
+<p align="center"><sub>实时 GITHUB 贡献图 · 自动适配深色 / 浅色主题 · 自动生成</sub></p>
+
 <details>
-<summary><b>贡献视图</b> · <sub>日历、地形与同比轨迹</sub></summary>
+<summary><b>贡献分析</b> · <sub>地形与同比轨迹</sub></summary>
 
 <br>
-
-### 贡献节奏
-
-<a href="https://xalzeroph.github.io/arcade.html?lang=zh" aria-label="打开互动游乐场中的贡献贪吃蛇">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-zh-light.svg">
-  <img alt="最近 365 天的实时贡献节奏。" src="./assets/profile-contrib-zh-light.svg" width="100%">
-</picture>
-</a>
-
-<p align="center"><sub>点击 / 轻触贡献墙进入可玩的贪吃蛇 · 打砖块 · 轨道闪避 · 信号记忆</sub></p>
 
 ### 贡献地形
 

@@ -1489,3 +1489,12 @@ The Hero's dark field now moves at astronomical tempo. Nebulae drift in position
 A sixth top-level domain is added. The pattern is informed by profiles that separate current activity from durable writing/project archives: the GitHub README remains a curated current snapshot, while the existing personal-site archive remains the long-term index. The new module summarizes live public signal counts and provides one clean route into the archive instead of duplicating archive content.
 
 Navigation copy is now generated from the actual top-level domain count rather than hard-coding “five domains”.
+
+
+## Fourteenth-pass implementation — canonical contribution snake
+
+The Open Source contribution-snake surface now follows the established Platane/snk pattern demonstrated by profile repositories such as lxfriday/lxfriday.
+
+The existing GitHub-native update workflow invokes Platane/snk/svg-only@v3 with github.repository_owner, writes both light and github-dark SVG outputs directly under assets/, and commits them through the same main-branch writer. No output branch or external server is required.
+
+README rendering uses a native picture theme switch. The snake is now visible by default in Open Source. The prior custom contribution-rhythm SVG remains an internal generated analytical asset but is no longer presented as the primary snake visualization; terrain and year-over-year trajectory remain under the compact Contribution analysis disclosure. CI checks the workflow action, both output assets, asset validity, and the light/dark README wiring.
