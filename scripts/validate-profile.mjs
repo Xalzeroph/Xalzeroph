@@ -621,6 +621,25 @@ for (const theme of ['light', 'dark']) {
 
 
 for (const theme of ['light', 'dark']) {
+  const proceduralSurfaces = [
+    ['header', read('assets/profile-header-' + theme + '.svg')],
+    ['header-mobile', read('assets/profile-header-mobile-' + theme + '.svg')],
+    ['galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
+    ['galaxy-mobile', read('assets/profile-galaxy-mobile-' + theme + '.svg')]
+  ];
+
+  for (const [label, source] of proceduralSurfaces) {
+    if (!source.includes('data-composition-dna="live"')) {
+      fail(label + ' must consume live composition DNA in ' + theme);
+    }
+    if (!source.includes('data-nebula-rotation="continuous"') ||
+        !/animateTransform[^>]+type="rotate"/.test(source)) {
+      fail(label + ' must preserve continuous procedural nebula rotation in ' + theme);
+    }
+  }
+}
+
+for (const theme of ['light', 'dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
   const galaxyMobile = read('assets/profile-galaxy-mobile-' + theme + '.svg');
   const research = read('assets/profile-research-' + theme + '.svg');
