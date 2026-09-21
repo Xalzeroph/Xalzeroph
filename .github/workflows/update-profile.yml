@@ -75,6 +75,20 @@ jobs:
       - name: Validate generated profile
         run: node scripts/validate-profile.mjs
 
+      - name: Upload generated profile preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: profile-generated-preview
+          path: |
+            README.md
+            README.zh-CN.md
+            profile-data.json
+            .profile-state.json
+            assets/
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Commit generated profile
         if: github.event_name != 'pull_request'
         run: |
