@@ -50,10 +50,38 @@ try {
   previousProfileData = {};
 }
 
-const [githubProfile, githubSocialAccounts] = await Promise.all([
+const LANGUAGE_COLOR_CATALOG_URL =
+  'https://raw.githubusercontent.com/ozh/github-colors/master/colors.json';
+
+const [githubProfile, githubSocialAccounts, liveLanguageColorCatalog] = await Promise.all([
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
-  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`)
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`),
+  fetchPublicJson(LANGUAGE_COLOR_CATALOG_URL).catch(() => null)
 ]);
+
+const previousLanguageColorAuthority =
+  previousProfileData.visualModel?.languageColorAuthority || {};
+const previousLanguageColors =
+  previousLanguageColorAuthority.colors &&
+  typeof previousLanguageColorAuthority.colors === 'object'
+    ? previousLanguageColorAuthority.colors
+    : {};
+const languageColorCatalog =
+  liveLanguageColorCatalog && typeof liveLanguageColorCatalog === 'object'
+    ? liveLanguageColorCatalog
+    : Object.fromEntries(
+        Object.entries(previousLanguageColors).map(([name, color]) => [name, { color }])
+      );
+const languageColorCatalogMode =
+  liveLanguageColorCatalog && typeof liveLanguageColorCatalog === 'object'
+    ? 'live'
+    : Object.keys(previousLanguageColors).length
+      ? 'stale-fallback'
+      : 'deterministic-fallback';
+const languageColorCatalogHash =
+  liveLanguageColorCatalog && typeof liveLanguageColorCatalog === 'object'
+    ? crypto.createHash('sha256').update(JSON.stringify(liveLanguageColorCatalog)).digest('hex')
+    : String(previousLanguageColorAuthority.catalogHash || '');
 
 const extractOrcidId = value =>
   String(value || '')
@@ -548,7 +576,8 @@ const snapshotJson = JSON.stringify({
   externalContributions: externalContributionSnapshot,
   collaborationPullRequests: collaborationPullRequestSnapshot,
   releases: releaseSnapshot,
-  achievements: githubAchievements
+  achievements: githubAchievements,
+  languageColorCatalogHash
 });
 const snapshotHash = crypto
   .createHash('sha256')
@@ -789,28 +818,6 @@ const semanticColors = {
   green4: '#2e8658'
 };
 
-const languageColors = {
-  Python: '#3572A5',
-  Rust: '#DEA584',
-  TypeScript: '#3178C6',
-  JavaScript: '#F1E05A',
-  'Jupyter Notebook': '#DA5B0B',
-  Shell: '#89E051',
-  HTML: '#E34C26',
-  CSS: '#563D7C',
-  'C++': '#F34B7D',
-  C: '#555555',
-  Go: '#00ADD8',
-  Java: '#B07219',
-  Kotlin: '#A97BFF',
-  Swift: '#F05138',
-  Ruby: '#701516',
-  PHP: '#4F5D95'
-};
-
-const languageColor = (name, fallback) =>
-  languageColors[name] || fallback;
-
 const signalPalette = [
   semanticColors.blue,
   semanticColors.violet,
@@ -820,8 +827,31 @@ const signalPalette = [
   semanticColors.indigo
 ];
 
-const signalColor = (index) =>
+const signalColor = index =>
   signalPalette[index % signalPalette.length];
+
+const stablePaletteIndex = value => {
+  let hash = 2166136261;
+  for (const char of String(value || '')) {
+    hash ^= char.codePointAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return (hash >>> 0) % signalPalette.length;
+};
+
+const stableLanguageFallback = name =>
+  signalPalette[stablePaletteIndex(name)];
+
+const validHexColor = value =>
+  /^#[0-9a-f]{6}$/i.test(String(value || ''));
+
+const languageColor = (name, fallback = '') => {
+  const liveColor = languageColorCatalog?.[name]?.color;
+  if (validHexColor(liveColor)) return liveColor;
+  const staleColor = previousLanguageColors?.[name];
+  if (validHexColor(staleColor)) return staleColor;
+  return fallback || stableLanguageFallback(name);
+};
 
 const svgBrandMark = (t, x, y) => `
   <g opacity=".9">
@@ -1548,6 +1578,14 @@ const profileData = {
         durationScale: Number(dna.durationScale.toFixed(6))
       }
     ])),
+    languageColorAuthority: {
+      source: LANGUAGE_COLOR_CATALOG_URL,
+      mode: languageColorCatalogMode,
+      catalogHash: languageColorCatalogHash,
+      colors: Object.fromEntries(
+        allLanguages.map(([name]) => [name, languageColor(name)])
+      )
+    },
     selection: {
       policy: 'adaptive-coverage-v1',
       diagnostics: profileSelections.diagnostics,
@@ -1640,6 +1678,7 @@ const profileData = {
     githubRepositories: `https://api.github.com/users/${encodeURIComponent(username)}/repos`,
     githubGraphql: 'https://api.github.com/graphql',
     githubProfileHtml: 'https://github.com/' + encodeURIComponent(username),
+    githubLanguageColors: LANGUAGE_COLOR_CATALOG_URL,
     orcidWorks: orcidId
       ? `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`
       : null,

@@ -358,6 +358,9 @@ const canonicalPagesOrigin = canonicalLogin
 if (/PROFILE_ORCID\s*\|\|\s*['"]\d{4}-\d{4}-\d{4}-[\dX]{4}['"]/i.test(updaterSource)) {
   fail('profile updater must not contain a hard-coded ORCID identity');
 }
+if (/const\s+languageColors\s*=\s*\{/.test(updaterSource)) {
+  fail('profile updater must not restore a hand-maintained language color table');
+}
 if (canonicalPagesOrigin &&
     updaterSource.toLowerCase().includes(canonicalPagesOrigin.toLowerCase())) {
   fail('profile updater must not contain a hard-coded personal GitHub Pages origin');
@@ -2134,6 +2137,11 @@ for (const [index, repo] of (Array.isArray(data.repositories?.source) ? data.rep
   if (!String(repo?.createdAt || '').trim()) fail('profile-data.json repositories.source[' + index + '].createdAt is missing');
 }
 if (!Array.isArray(data.languages)) fail('profile-data.json languages must be an array');
+if (!data.visualModel?.languageColorAuthority?.source ||
+    !data.visualModel?.languageColorAuthority?.colors ||
+    typeof data.visualModel.languageColorAuthority.colors !== 'object') {
+  fail('profile-data.json language color authority is missing');
+}
 if (!Array.isArray(data.researchSignals)) fail('profile-data.json researchSignals must be an array');
 if (data.visualModel?.selection?.policy !== 'adaptive-coverage-v1') {
   fail('profile-data.json must expose adaptive selection policy');
