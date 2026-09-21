@@ -1472,8 +1472,12 @@ const researchMosaicSvg = (themeName) => {
       const bounded = Math.max(1, widths[i]);
       const y = top + rowIndex * (rowHeight + gap);
       const color = signalColor(rowIndex * 5 + i);
-      const label = compactText(titleCaseTopic(item.slug), 18);
+      const compactTile = bounded < 150;
+      const label = compactText(titleCaseTopic(item.slug), compactTile ? 12 : 18);
       const repos = Number(item.repoCount || 0);
+      const metadata = compactTile
+        ? repos + ' repos'
+        : repos + ' repos · score ' + Number(item.score || 0).toFixed(1);
       const block =
         '<g>' +
           '<rect data-signal-tile="1" x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, bounded).toFixed(1) +
@@ -1488,8 +1492,8 @@ const researchMosaicSvg = (themeName) => {
           '<text x="' + (x + 16).toFixed(1) + '" y="' + (y + 38) + '" fill="' + t.ink +
             '" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="750">' + xml(label) + '</text>' +
           '<text x="' + (x + 16).toFixed(1) + '" y="' + (y + 61) + '" fill="' + t.muted +
-            '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">' +
-            repos + ' repos · score ' + Number(item.score || 0).toFixed(1) + '</text>' +
+            '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (compactTile ? '9' : '10') + '">' +
+            xml(metadata) + '</text>' +
           '<circle cx="' + (x + bounded - 16).toFixed(1) + '" cy="' + (y + 18) + '" r="4" fill="' + color + '">' +
             '<animate attributeName="r" values="3;6;3" dur="' + (2.8 + i * .19).toFixed(2) + 's" repeatCount="indefinite"/>' +
           '</circle>' +
@@ -2775,6 +2779,15 @@ const zhSvgReplacements = [
   ['Repository × signal matrix', '仓库 × 信号矩阵'],
   ['DOT AREA = RELATION STRENGTH', '圆点面积 = 关联强度'],
   ['RESEARCH COMPOSITION / 01B', '研究构成 / 01B'],
+  ['Recovery', '恢复'],
+  ['Open Source', '开源'],
+  ['AI Agents', 'AI 智能体'],
+  ['LLM Agents', 'LLM 智能体'],
+  ['Multi Agent', '多智能体'],
+  ['Observability', '可观测性'],
+  ['Reproducibility', '可复现性'],
+  ['Evidence', '证据'],
+  ['Agents', '智能体'],
   ['Weighted research-signal mosaic', '加权研究信号马赛克'],
   ['Tile area follows the current research-signal score; labels report repository coverage.', '区块面积跟随当前研究信号得分；标签展示仓库覆盖数。'],
   [' repos · score ', ' 个仓库 · 得分 '],
