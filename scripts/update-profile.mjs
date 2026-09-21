@@ -879,31 +879,6 @@ const svgBrandMark = (t, x, y) => `
     <text x="${x}" y="${y}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.3">X / 0 / ∞</text>
   </g>`;
 
-const wrapDisplayLines = (value, maxChars = 46, maxLines = 2) => {
-  const text = compactText(value || '', maxChars * maxLines + 8);
-  const words = text.split(/\s+/).filter(Boolean);
-  if (!words.length) return [''];
-
-  const lines = [];
-  let current = '';
-  for (const word of words) {
-    const candidate = current ? current + ' ' + word : word;
-    if (candidate.length <= maxChars || !current) {
-      current = candidate;
-      continue;
-    }
-    lines.push(current);
-    current = word;
-    if (lines.length === maxLines - 1) break;
-  }
-  if (current && lines.length < maxLines) {
-    const consumed = lines.join(' ').length + (lines.length ? 1 : 0);
-    const remainder = text.slice(consumed).trim();
-    lines.push(compactText(remainder || current, maxChars + 4));
-  }
-  return lines.slice(0, maxLines);
-};
-
 const handoffSignatureSvg = (t, domainId, x = 950, y = 28) => {
   const spec = domainVisualManifest[domainId];
   if (!spec) return '';
