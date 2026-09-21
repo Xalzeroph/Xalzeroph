@@ -149,11 +149,56 @@ const githubProfileHtml = await fetchPublicText(
 ).catch(() => '');
 
 
+
 const githubAchievements = (() => {
+  const normalizePrevious = items => (Array.isArray(items) ? items : [])
+    .map(item => {
+      const slug = String(item?.slug || '').trim();
+      if (!slug) return null;
+      const name = String(item?.name || '').trim() || titleCaseTopic(slug);
+      const imageUrl = /^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\//
+        .test(String(item?.imageUrl || ''))
+        ? String(item.imageUrl)
+        : 'https://github.githubassets.com/images/modules/profile/achievements/' +
+          encodeURIComponent(slug) + '-default.png';
+      return {
+        slug,
+        name,
+        multiplier: Math.max(1, Number(item?.multiplier || 1)),
+        imageUrl,
+        imageAlt: String(item?.imageAlt || '').trim() || ('Achievement: ' + name),
+        url: 'https://github.com/' + encodeURIComponent(username) +
+          '?achievement=' + encodeURIComponent(slug) + '&tab=achievements'
+      };
+    })
+    .filter(Boolean);
+
   if (!githubProfileHtml) {
-    return Array.isArray(previousProfileData.achievements)
-      ? previousProfileData.achievements
-      : [];
+    return normalizePrevious(previousProfileData.achievements);
+  }
+
+  const imageBySlug = new Map();
+  for (const imageMatch of githubProfileHtml.matchAll(/<img\b[^>]*>/gi)) {
+    const imageTag = imageMatch[0];
+    const detailMatch = imageTag.match(
+      /\bdata-hovercard-url="\/users\/[^"]+\/achievements\/([^/"]+)\/detail[^"]*"/i
+    );
+    if (!detailMatch) continue;
+
+    const slug = decodeURIComponent(String(detailMatch[1] || '')).trim();
+    const srcMatch = imageTag.match(/\bsrc="([^"]+)"/i);
+    if (!slug || !srcMatch) continue;
+
+    const imageUrl = String(srcMatch[1] || '').replaceAll('&amp;', '&');
+    if (!/^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\//.test(imageUrl)) {
+      continue;
+    }
+
+    const altMatch = imageTag.match(/\balt="([^"]+)"/i);
+    imageBySlug.set(slug, {
+      imageUrl,
+      imageAlt: String(altMatch?.[1] || '').trim()
+    });
   }
 
   const found = [];
@@ -165,35 +210,34 @@ const githubAchievements = (() => {
     if (!slug || seen.has(slug)) continue;
 
     const anchorEnd = githubProfileHtml.indexOf('</a>', match.index);
-    if (anchorEnd < 0) continue;
-    const anchorHtml = githubProfileHtml.slice(match.index, anchorEnd + 4);
-
-    const imageMatch = anchorHtml.match(
-      /<img\b[^>]*\bsrc="(https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[^"]+)"[^>]*>/i
-    );
-    if (!imageMatch) continue;
-
-    const imageTag = imageMatch[0];
-    const imageUrl = String(imageMatch[1] || '').replaceAll('&amp;', '&');
-    const altMatch = imageTag.match(/\balt="([^"]+)"/i);
-    const rawAlt = String(altMatch?.[1] || '');
-    const name = rawAlt.replace(/^Achievement:\s*/i, '').trim() || titleCaseTopic(slug);
+    const anchorHtml = anchorEnd >= 0
+      ? githubProfileHtml.slice(match.index, anchorEnd + 4)
+      : '';
     const multiplierMatch = anchorHtml.match(/>\s*[x×](\d+)\s*</i);
     const multiplier = multiplierMatch ? Number(multiplierMatch[1]) : 1;
+
+    const image = imageBySlug.get(slug);
+    const fallbackName = titleCaseTopic(slug);
+    const imageAlt = image?.imageAlt || ('Achievement: ' + fallbackName);
+    const name = imageAlt.replace(/^Achievement:\s*/i, '').trim() || fallbackName;
 
     seen.add(slug);
     found.push({
       slug,
       name,
       multiplier,
-      imageUrl,
-      imageAlt: rawAlt || ('Achievement: ' + name),
+      imageUrl: image?.imageUrl ||
+        ('https://github.githubassets.com/images/modules/profile/achievements/' +
+          encodeURIComponent(slug) + '-default.png'),
+      imageAlt,
       url: 'https://github.com/' + encodeURIComponent(username) +
         '?achievement=' + encodeURIComponent(slug) + '&tab=achievements'
     });
   }
 
-  return found.sort((a, b) => a.name.localeCompare(b.name));
+  return found.length
+    ? found.sort((a, b) => a.name.localeCompare(b.name))
+    : normalizePrevious(previousProfileData.achievements);
 })();
 const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
   .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
