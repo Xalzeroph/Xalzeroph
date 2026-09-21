@@ -830,3 +830,164 @@ The SVG typography system has three roles:
 Default domain hero titles use a 30 px editorial serif at the 1200 px SVG canvas scale. Section identifiers use approximately 11 px bold UI text with increased tracking; panel headers use 8.5–10 px UI text; data labels use the mono stack where exact values or dates matter.
 
 The purpose is not merely consistency. Serif display text creates editorial hierarchy, Sans handles interface/navigation semantics, and Mono identifies machine-derived facts.
+
+
+## Visual system V2 — brand surfaces, mobile art direction, and grammar expansion
+
+This pass was executed after re-reading high-signal profile styles rather than inventing another dashboard layer.
+
+### External profiles re-audited
+
+The implementation draws mechanisms from several distinct profile styles:
+
+- **tw93** — current releases/content should be compact generated streams, not many top-level sections.
+- **orhun** — readers should be able to see what is being built/maintained now without decoding a graph.
+- **rednafi** — editorial restraint and a small number of high-signal default surfaces outperform widget density.
+- **jh3y** — a profile benefits from a clear visual focal point and memorable identity object.
+- **halfrost** — research identity should be explicit, but secondary credentials/inventory belong behind disclosure.
+- **anuraghazra** — featured systems need fast visual recognizability; third-party stat-card dependency is not adopted.
+- **gautamkrishnar** — generated recent-content flows are useful; external icon/tool walls are not.
+- **jaywcjlove** — very large inventories remain usable when they are catalogued and progressively disclosed.
+- **BEPb** — badge and module diversity can create energy, but visitor counters, trophy walls, typing services, and duplicated stats are rejected.
+
+### Stable top-level architecture
+
+The Profile remains limited to five factual domains:
+
+1. **Research Atlas**
+   - default relation matrix;
+   - dual polar capability field;
+   - weighted research-signal treemap/mosaic;
+   - research topology;
+   - conditional ORCID publication constellation.
+2. **Systems**
+   - default selected-system orbital constellation;
+   - selected system identity cards;
+   - complete public-source repository catalog.
+3. **Open Source**
+   - default alluvial collaboration flow;
+   - contribution calendar heatmap;
+   - contribution ridgeline terrain;
+   - current-vs-previous trajectory comparison;
+   - canonical PR evidence.
+4. **Observatory**
+   - default repository-portfolio bento;
+   - star/fork distribution detail;
+   - star-history timeline;
+   - radial milestones;
+   - native updater health.
+5. **Activity**
+   - default push/release timeline;
+   - 180-day event-raster/cadence strip;
+   - runtime console;
+   - recent push/release evidence;
+   - late identity/name geometry.
+
+Hero owns identity and NOW pointers only. No aggregate repository or contribution metric should migrate back into Hero.
+
+### Chart grammar inventory
+
+The profile now intentionally spans a broad but non-duplicated grammar set:
+
+- wireframe / rotating coordinate geometry;
+- serpentine reading route;
+- relation matrix;
+- radar / polar polygon;
+- weighted treemap / mosaic;
+- graph topology;
+- orbital constellation;
+- alluvial / Sankey flow;
+- calendar heatmap;
+- ridgeline terrain;
+- paired comparison bars;
+- dumbbell plot;
+- bento KPI composition;
+- cumulative line trace;
+- radial progress rings;
+- dual-lane timeline;
+- event raster / barcode;
+- terminal / console;
+- ordered sequence geometry;
+- publication constellation.
+
+A new chart type must answer a new question inside the owning information domain. “Different-looking duplicate metrics” are not accepted.
+
+### Motion grammar inventory
+
+Motion primitives are similarly allocated deliberately:
+
+- 3D/counter rotation;
+- orbit;
+- animateMotion packet transfer;
+- directional dash offset;
+- scanline;
+- expanding radius pulse;
+- halo pulse;
+- opacity breathing;
+- tile reveal;
+- path drawing;
+- bar growth;
+- radial sweep;
+- timeline tracer;
+- event blink;
+- sweep cursor;
+- terminal reveal;
+- ticker/marquee rail;
+- moving locator/crosshair.
+
+Every animation remains bounded, supports `prefers-reduced-motion`, and is CI-limited by per-surface floors/ceilings.
+
+### Shields identity boundary
+
+Shields.io is now permitted, but only where it materially improves brand recognition.
+
+Approved usage:
+
+- Website;
+- GitHub;
+- ORCID;
+- X;
+- YouTube;
+- Instagram;
+- Patreon / other canonical social providers.
+
+These use `img.shields.io/static/v1`, `flat-square`, official/simple-icons logos, and restrained provider colors.
+
+Not approved:
+
+- visitor counters;
+- third-party GitHub stat cards;
+- trophies;
+- streak cards;
+- duplicated stars/forks/languages;
+- decorative status spam.
+
+Internal anchors, NOW pointers, repositories, releases, PRs, and generated evidence continue to use repository-local capsule SVGs. This prevents a global badge wall while preserving official brand affordances.
+
+### Mobile art direction
+
+Desktop SVGs are not simply scaled down on phones anymore.
+
+For the default visible Hero, Reading Orbit, and all five information-domain hero surfaces, the generator emits dedicated **720 px mobile compositions**. README `<picture>` sources select them below 640 px.
+
+Mobile rules:
+
+- larger type;
+- fewer simultaneous labels;
+- vertical or stacked geometry;
+- same factual ownership as desktop;
+- no new mobile-only facts;
+- minimum generated font size is CI-gated at 9 px;
+- Chinese mobile variants are separately localized and language-tagged.
+
+This is art direction, not responsive CSS inside the SVG. It keeps GitHub Markdown compatibility while improving real phone readability.
+
+### Type hierarchy
+
+Three roles remain authoritative:
+
+- editorial/display: Iowan Old Style → Palatino → Book Antiqua → Georgia → Times;
+- UI/interface: system/Segoe/Noto/Helvetica/Arial sans;
+- machine/data: ui-monospace → SFMono → Menlo → Monaco → Consolas → Liberation Mono → Courier New.
+
+Mobile layouts deliberately increase effective type size rather than preserving desktop density. Default mobile labels must remain readable after GitHub scales the asset into the content column.

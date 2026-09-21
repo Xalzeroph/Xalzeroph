@@ -86,6 +86,21 @@ const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g,
 for (const [locale, source] of readmes) {
   const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
   if (defaultPictures > 9) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 9');
+
+  const expectedMobileRefs = [
+    'profile-header-mobile',
+    'profile-navigation-mobile',
+    'profile-research-mobile',
+    'profile-systems-mobile',
+    'profile-footprint-mobile',
+    'profile-observatory-mobile',
+    'profile-activity-mobile'
+  ];
+  for (const token of expectedMobileRefs) {
+    if (!source.includes('(max-width: 640px)') || !source.includes(token)) {
+      fail(locale + ' README missing mobile art-direction source: ' + token);
+    }
+  }
 }
 
 for (const [locale, source] of readmes) {
@@ -108,7 +123,9 @@ for (const [locale, source] of readmes) {
   for (const match of htmlAnchors) {
     const nativeWorkflowBadge =
       match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
-    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge) {
+    const shieldsIdentityBadge =
+      match[1].includes('https://img.shields.io/static/v1?');
+    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
     }
@@ -137,8 +154,8 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
   fail('Chinese Activity domain must expose the activity flow by default');
 }
 
-if (!readme.includes('<sub>SOCIAL &nbsp;·&nbsp;')) fail('English secondary social rail missing');
-if (!readmeZh.includes('<sub>社交 &nbsp;·&nbsp;')) fail('Chinese secondary social rail missing');
+if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
+if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
 if (!readme.includes('<sub>NOW</sub> &nbsp;·&nbsp; <sub>BUILDING</sub>')) fail('English live NOW signal missing');
 if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
 if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
@@ -299,6 +316,7 @@ for (const [locale, source] of readmes) {
 }
 
 
+
 const markerNames = [
   'profile_identity',
   'publication_stream',
@@ -317,6 +335,60 @@ const generatedMarkerBlock = (source, name) =>
       '<!-- ' + name + ' starts -->([\\s\\S]*?)<!-- ' + name + ' ends -->'
     )
   )?.[1] || '';
+
+for (const [locale, source] of readmes) {
+  const identityBlock = generatedMarkerBlock(source, 'profile_identity');
+  const shieldImages = [...identityBlock.matchAll(/<img\b[^>]+src="([^"]*img\.shields\.io[^"]*)"[^>]*>/g)]
+    .map(match => match[1].replaceAll('&amp;', '&'));
+
+  if (shieldImages.length < 3 || shieldImages.length > 8) {
+    fail(locale + ' identity Shields badge count outside curated bounds: ' + shieldImages.length);
+  }
+  for (const src of shieldImages) {
+    if (!/^https:\/\/img\.shields\.io\/static\/v1\?/.test(src)) {
+      fail(locale + ' identity badge must use Shields static/v1');
+    }
+    if (!/[?&]style=flat-square(?:&|$)/.test(src)) {
+      fail(locale + ' identity badge must use flat-square style');
+    }
+  }
+
+  const outsideIdentity = source.replace(
+    /<!-- profile_identity starts -->[\s\S]*?<!-- profile_identity ends -->/,
+    ''
+  );
+  if (/img\.shields\.io/i.test(outsideIdentity)) {
+    fail(locale + ' Shields badges are reserved for the identity surface');
+  }
+
+  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究图谱' : 'Research Atlas');
+  if (!researchBlock.includes('profile-research-mosaic-')) {
+    fail(locale + ' Research domain lost weighted signal mosaic detail');
+  }
+
+  const activityBlock = sectionBlock(source, locale === 'zh' ? '活动' : 'Activity');
+  if (!activityBlock.includes('profile-cadence-')) {
+    fail(locale + ' Activity domain lost cadence raster detail');
+  }
+}
+
+for (const theme of ['light', 'dark']) {
+  const mosaic = read('assets/profile-research-mosaic-' + theme + '.svg');
+  const cadence = read('assets/profile-cadence-' + theme + '.svg');
+  if (!mosaic.includes('data-visual-grammar="weighted-treemap"')) {
+    fail('research mosaic visual grammar missing in ' + theme);
+  }
+  if (!mosaic.includes('data-motion-grammar="tile-reveal"')) {
+    fail('research mosaic motion grammar missing in ' + theme);
+  }
+  if (!cadence.includes('data-visual-grammar="event-raster"')) {
+    fail('activity cadence visual grammar missing in ' + theme);
+  }
+  if (!cadence.includes('data-motion-grammar="sweep-cursor"')) {
+    fail('activity cadence motion grammar missing in ' + theme);
+  }
+}
+
 
 const assertNoOwnedFactLeak = (label, block, forbidden) => {
   for (const token of forbidden) {
@@ -366,7 +438,10 @@ for (const [locale, source] of readmes) {
       const nativeWorkflowBadge =
         name === 'workflow_status' &&
         match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
-      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge) {
+      const shieldsIdentityBadge =
+        name === 'profile_identity' &&
+        match[1].includes('https://img.shields.io/static/v1?');
+      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge) {
         fail(locale + ' generated marker link is not an approved pill/badge: ' + name);
       }
     }
@@ -391,6 +466,7 @@ for (const [locale, source] of readmes) {
 const generatedStems = [
   'ticker',
   'research',
+  'research-mosaic',
   'systems',
   'capabilities',
   'metrics',
@@ -404,6 +480,7 @@ const generatedStems = [
   'footprint',
   'console',
   'activity',
+  'cadence',
   'name',
   'publications',
   'navigation',
@@ -424,6 +501,45 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+const mobileSurfaceStems = [
+  'header',
+  'navigation',
+  'research',
+  'systems',
+  'footprint',
+  'observatory',
+  'activity'
+];
+
+const expectedMobileAssets = [];
+for (const theme of ['light', 'dark']) {
+  for (const stem of mobileSurfaceStems) {
+    expectedMobileAssets.push('assets/profile-' + stem + '-mobile-' + theme + '.svg');
+    expectedMobileAssets.push('assets/profile-' + stem + '-mobile-zh-' + theme + '.svg');
+  }
+}
+
+for (const asset of expectedMobileAssets) {
+  if (!exists(asset)) {
+    fail('missing mobile profile asset: ' + asset);
+    continue;
+  }
+  const source = read(asset);
+  const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  if (!viewBox || Number(viewBox[1]) !== 720) {
+    fail('mobile SVG width must remain 720: ' + asset);
+  }
+  const fontSizes = [...source.matchAll(/font-size="(\d+(?:\.\d+)?)"/g)]
+    .map(match => Number(match[1]))
+    .filter(Number.isFinite);
+  if (fontSizes.length && Math.min(...fontSizes) < 9) {
+    fail('mobile SVG contains unreadably small text: ' + asset + ' (' + Math.min(...fontSizes) + 'px)');
+  }
+  if (asset.includes('-zh-') && !source.includes('lang="zh-CN"')) {
+    fail('Chinese mobile SVG language metadata missing: ' + asset);
+  }
+}
+
 const compactRailAssets = new Set([
   'assets/profile-ticker-light.svg',
   'assets/profile-ticker-dark.svg',
@@ -438,6 +554,7 @@ const compactRailAssets = new Set([
 const animationCeilings = new Map([
   ['header', 72],
   ['research', 42],
+  ['research-mosaic', 48],
   ['systems', 56],
   ['capabilities', 42],
   ['contrib', 72],
@@ -450,6 +567,7 @@ const animationCeilings = new Map([
   ['footprint', 48],
   ['console', 42],
   ['activity', 56],
+  ['cadence', 36],
   ['name', 60],
   ['publications', 60],
   ['navigation', 48],
@@ -460,6 +578,7 @@ const animationCeilings = new Map([
 const animationFloors = new Map([
   ['header', 14],
   ['research', 4],
+  ['research-mosaic', 8],
   ['systems', 10],
   ['capabilities', 6],
   ['contrib', 4],
@@ -472,6 +591,7 @@ const animationFloors = new Map([
   ['footprint', 8],
   ['console', 7],
   ['activity', 10],
+  ['cadence', 6],
   ['name', 16],
   ['publications', 8],
   ['navigation', 8],
@@ -601,6 +721,23 @@ const forbiddenChineseUiFragments = [
   'UNKNOWN · ZERO · INFINITY',
   'unknown / x',
   '>aleph<',
+  'RESEARCH COMPOSITION / 01B',
+  'Weighted research-signal mosaic',
+  'Tile area follows the current research-signal score',
+  'ACTIVITY CADENCE / 14B',
+  'Push and release event raster',
+  'Recent repository pushes and releases projected onto a common 180-day cadence window.',
+  'RESEARCH ATLAS',
+  'Repository × signal matrix',
+  'DOT AREA = RELATION STRENGTH',
+  'Selected systems',
+  'OPEN SOURCE',
+  'Collaboration flow',
+  'OBSERVATORY',
+  'Repository portfolio',
+  '>ACTIVITY<',
+  'Work → release timeline',
+  'RECENT PUSHES',
   'READING ORBIT / 17',
   'Generated from the current README section structure',
   'SECTION COUNT',
@@ -919,8 +1056,10 @@ for (const [locale, source] of readmes) {
 
   for (const imageSource of localImageSources) {
     if (!imageSource.startsWith('./assets/')) {
-      if (!nativeWorkflowBadgePattern.test(imageSource)) {
-        fail(locale + ' README image source must be repository-local or the native updater badge: ' + imageSource);
+      const shieldsIdentityBadge =
+        /^https:\/\/img\.shields\.io\/static\/v1\?/.test(imageSource);
+      if (!nativeWorkflowBadgePattern.test(imageSource) && !shieldsIdentityBadge) {
+        fail(locale + ' README image source must be repository-local, an approved Shields identity badge, or the native updater badge: ' + imageSource);
       }
       continue;
     }
@@ -938,8 +1077,7 @@ const forbiddenExternalWidgets = [
   'readme-typing-svg',
   'streak-stats',
   'visitor-badge',
-  'komarev.com',
-  'shields.io'
+  'komarev.com'
 ];
 
 for (const [locale, source] of readmes) {
@@ -1019,8 +1157,12 @@ const assertGeneratedPillLinks = (source, locale, name) => {
 
   const body = source.slice(a + start.length, b);
   for (const match of body.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)) {
-    if (!match[1].includes('./assets/links/')) {
-      fail(locale + ' generated UI link must use a local SVG pill in marker: ' + name);
+    const localPill = match[1].includes('./assets/links/');
+    const shieldsIdentity =
+      name === 'profile_identity' &&
+      match[1].includes('https://img.shields.io/static/v1?');
+    if (!localPill && !shieldsIdentity) {
+      fail(locale + ' generated UI link must use an approved capsule/badge in marker: ' + name);
       break;
     }
   }
