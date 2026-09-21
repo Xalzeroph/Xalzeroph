@@ -235,16 +235,16 @@ a math_modeling-agent
 
 </details>
 
+<!-- collaboration_stream starts -->
 <details open>
-<summary><b>近期协作证据</b> · <sub>公开 PR</sub></summary>
+<summary><b>近期协作证据</b> · <sub>公开 Pull Request</sub></summary>
 
 <br>
 
-<!-- collaboration_stream starts -->
 • <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-894dcdf1.svg" height="32"></a> — docs: add Secret rotation <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/99"><img alt="00zero-zero/pair-engineering-lab #99" src="./assets/links/pr-00zero-zero-pair-engineering-lab-99-bb1f6394.svg" height="32"></a> — docs: add Configuration rollout <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/98"><img alt="00zero-zero/pair-engineering-lab #98" src="./assets/links/pr-00zero-zero-pair-engineering-lab-98-5ba446c3.svg" height="32"></a> — docs: add Rollback strategy <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/97"><img alt="00zero-zero/pair-engineering-lab #97" src="./assets/links/pr-00zero-zero-pair-engineering-lab-97-cee0bd3a.svg" height="32"></a> — docs: add Feature flags <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/96"><img alt="00zero-zero/pair-engineering-lab #96" src="./assets/links/pr-00zero-zero-pair-engineering-lab-96-d9f8a8c3.svg" height="32"></a> — docs: add Canary release <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/95"><img alt="00zero-zero/pair-engineering-lab #95" src="./assets/links/pr-00zero-zero-pair-engineering-lab-95-f0b4a152.svg" height="32"></a> — docs: add Admission control <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/94"><img alt="00zero-zero/pair-engineering-lab #94" src="./assets/links/pr-00zero-zero-pair-engineering-lab-94-a26cfdbf.svg" height="32"></a> — docs: add Load shedding <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/93"><img alt="00zero-zero/pair-engineering-lab #93" src="./assets/links/pr-00zero-zero-pair-engineering-lab-93-2f185395.svg" height="32"></a> — docs: add CPU saturation <sub>· 2026-09-21 · 已合并</sub><br>
-<!-- collaboration_stream ends -->
 
 </details>
+<!-- collaboration_stream ends -->
 
 ## 观测台
 
