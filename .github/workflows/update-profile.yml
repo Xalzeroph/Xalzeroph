@@ -24,7 +24,7 @@ permissions:
 
 concurrency:
   group: profile-readme-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update:
@@ -32,6 +32,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+
+      - name: Sync latest main for writer runs
+        if: github.event_name != 'pull_request'
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+          git reset --hard origin/main
 
       - uses: actions/setup-node@v4
         with:
