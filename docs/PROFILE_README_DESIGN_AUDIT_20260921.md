@@ -589,3 +589,35 @@ Patterns deliberately not copied:
 The current design rule is therefore:
 
 `one strong visual identity → compact live state → curated systems → authority-derived evidence → progressively disclosed depth`.
+
+
+### Pattern absorption pass — live status, compact content, and native pills
+
+A broader profile audit covered several distinct README patterns rather than optimizing against one aesthetic:
+
+- **tw93**: compact dual live streams, especially recent releases and recent content;
+- **orhun**: a clear “what I am working on” status surface and high-signal project organization;
+- **jaywcjlove**: very large repository inventories placed behind progressive disclosure;
+- **rednafi**: extremely low-noise top fold and compact recent-content presentation;
+- **jh3y**: a single strong visual identity object rather than many unrelated widgets;
+- **halfrost / gautamkrishnar / anuraghazra**: useful evidence of what becomes noisy when badges, external stats, icons, and long enumerations dominate the profile.
+
+Mechanisms absorbed:
+
+1. The former flat `CURRENT` rail becomes a live `NOW` surface with independently derived **BUILDING / SHIPPING / CONTRIBUTING** signals.
+2. Identity links are hierarchical: Website / GitHub / ORCID are primary authority links; public social accounts are a secondary rail.
+3. The complete public repository fact index stays behind progressive disclosure instead of expanding the default reading path.
+4. UI-type hyperlinks use generated local SVG pills styled after GitHub label/topic capsules. They remain real independent links and require no third-party badge service.
+5. The language switch is part of the same link-pill system.
+6. Pull requests that touch the generator now pre-generate all derived README/SVG surfaces before validation, preventing generator-only changes from reaching main without seeing their real output.
+
+Mechanisms deliberately rejected:
+
+- visitor counters;
+- external stats/trophy/streak services;
+- third-party badge renderers;
+- remote typing/GIF animation dependencies;
+- manually maintained technology-logo walls;
+- using one visual treatment for every narrative hyperlink.
+
+The rule is now: **interactive/UI links may become compact pills; prose references remain prose**. This keeps the page editorial rather than turning it into a badge collection.
