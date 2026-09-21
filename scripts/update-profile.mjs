@@ -2511,17 +2511,22 @@ const normalizedLink = value => {
 };
 
 const identityMarkdown = (locale = 'en') => {
-  const links = [];
+  const primary = [];
+  const secondary = [];
   const seen = new Set();
-  const push = (label, url) => {
+
+  const push = (target, label, url) => {
     const href = normalizedLink(url);
     if (!href || seen.has(href)) return;
     seen.add(href);
-    links.push('<a href="' + xml(href) + '">' + xml(label) + '</a>');
+    target.push('<a href="' + xml(href) + '">' + xml(label) + '</a>');
   };
 
-  if (profileAuthority.blog) push(locale === 'zh' ? '网站' : 'Website', profileAuthority.blog);
-  push('GitHub', profileAuthority.profileUrl);
+  if (profileAuthority.blog) {
+    push(primary, locale === 'zh' ? '网站' : 'Website', profileAuthority.blog);
+  }
+  push(primary, 'GitHub', profileAuthority.profileUrl);
+  if (profileAuthority.orcid?.url) push(primary, 'ORCID', profileAuthority.orcid.url);
 
   const providerLabels = {
     twitter: 'X',
@@ -2547,18 +2552,31 @@ const identityMarkdown = (locale = 'en') => {
         label = locale === 'zh' ? '链接' : 'Link';
       }
     }
-    push(label, item.url);
+    push(secondary, label, item.url);
   }
-
-  if (profileAuthority.orcid?.url) push('ORCID', profileAuthority.orcid.url);
 
   const context = [
     profileAuthority.location,
     profileAuthority.hireable ? (locale === 'zh' ? '可合作' : 'Open to work') : ''
   ].filter(Boolean).join(' · ');
 
-  return '<p align="center">' + links.join(' &nbsp;·&nbsp; ') + '</p>' +
-    (context ? '\n\n<p align="center"><sub>' + xml(context) + '</sub></p>' : '');
+  const rows = [];
+  if (primary.length) {
+    rows.push('<p align="center">' + primary.join(' &nbsp;·&nbsp; ') + '</p>');
+  }
+  if (secondary.length) {
+    rows.push(
+      '<p align="center"><sub>' +
+      (locale === 'zh' ? '社交' : 'SOCIAL') +
+      ' &nbsp;·&nbsp; ' +
+      secondary.join(' &nbsp;·&nbsp; ') +
+      '</sub></p>'
+    );
+  }
+  if (context) {
+    rows.push('<p align="center"><sub>' + xml(context) + '</sub></p>');
+  }
+  return rows.join('\n\n');
 };
 
 const publicationsMarkdown = (locale = 'en') => {
@@ -2590,29 +2608,59 @@ const publicationsMarkdown = (locale = 'en') => {
 };
 
 const currentSignalMarkdown = (locale = 'en') => {
-  const active = sourceRepos
-    .filter(repo => {
-      const pushed = Date.parse(repo.pushed_at || '');
-      return Number.isFinite(pushed) &&
-        Date.now() - pushed <= 60 * 24 * 60 * 60 * 1000;
-    })
-    .sort((a, b) =>
-      repoSelectionScore(b) - repoSelectionScore(a) ||
-      repositoryPresentationScore(b) - repositoryPresentationScore(a) ||
-      new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0)
-    )
-    .slice(0, 3);
+  const now = Date.now();
+  const withinDays = (value, days) => {
+    const time = Date.parse(value || '');
+    return Number.isFinite(time) && now - time <= days * 24 * 60 * 60 * 1000;
+  };
 
-  const items = (active.length ? active : selectedRepos.slice(0, 3))
-    .map(repo =>
-      '<a href="' + xml(repo.html_url) + '"><b>' + xml(repo.name) + '</b></a>'
+  const active = sourceRepos
+    .filter(repo => withinDays(repo.pushed_at, 45))
+    .sort((a, b) =>
+      new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
+      repoSelectionScore(b) - repoSelectionScore(a) ||
+      repositoryPresentationScore(b) - repositoryPresentationScore(a)
     );
 
-  if (!items.length) return '';
+  const building = active[0] || selectedRepos[0] || sourceRepos[0] || null;
+  const shipping = recentReleases.find(release => withinDays(release.published_at, 90)) || null;
+  const contributing = recentCollaborationPullRequests.find(item =>
+    withinDays(item.occurredAt, 60)
+  ) || null;
 
-  const label = locale === 'zh' ? '当前' : 'CURRENT';
-  return '<p align="center"><sub>' + label + '</sub> &nbsp;·&nbsp; ' +
-    items.join(' &nbsp;·&nbsp; ') +
+  const segments = [];
+
+  if (building) {
+    segments.push(
+      '<sub>' + (locale === 'zh' ? '构建' : 'BUILDING') + '</sub> ' +
+      '<a href="' + xml(building.html_url) + '"><b>' + xml(building.name) + '</b></a>'
+    );
+  }
+
+  if (shipping) {
+    const releaseLabel = compactText(
+      [shipping.repo, shipping.tag || shipping.name].filter(Boolean).join(' · '),
+      44
+    );
+    segments.push(
+      '<sub>' + (locale === 'zh' ? '发布' : 'SHIPPING') + '</sub> ' +
+      '<a href="' + xml(shipping.url) + '"><b>' + xml(releaseLabel) + '</b></a>'
+    );
+  }
+
+  if (contributing) {
+    const contributionLabel =
+      contributing.repository + ' #' + String(contributing.number || '');
+    segments.push(
+      '<sub>' + (locale === 'zh' ? '协作' : 'CONTRIBUTING') + '</sub> ' +
+      '<a href="' + xml(contributing.url) + '"><b>' + xml(contributionLabel) + '</b></a>'
+    );
+  }
+
+  if (!segments.length) return '';
+
+  return '<p align="center"><sub>NOW</sub><br>' +
+    segments.join(' &nbsp;·&nbsp; ') +
     '</p>';
 };
 
