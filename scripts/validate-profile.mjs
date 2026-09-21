@@ -1346,7 +1346,6 @@ for (const theme of ['light', 'dark']) {
 
 const defaultArtDirectionAssets = [
   'header',
-  'horizon',
   'galaxy',
   'research',
   'systems',
