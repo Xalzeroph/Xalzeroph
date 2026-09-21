@@ -241,7 +241,7 @@ a math_modeling-agent
 
 <br>
 
-<table><tr><td width="50%" valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 merged PR · ★ 8187 · ⑂ 3909 · last 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td><td width="50%"></td></tr></table>
+<table><tr><td width="50%" valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 merged PR · ★ 8188 · ⑂ 3910 · last 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td><td width="50%"></td></tr></table>
 
 <p align="center"><sub>Generated entirely from GitHub data: all-time merged PRs are aggregated by project; when public adoption signals exist, stars / forks prevent raw PR volume from dominating the portfolio.</sub></p>
 
