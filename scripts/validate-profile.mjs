@@ -84,6 +84,30 @@ for (const name of linkAssets) {
   }
 }
 
+if (linkAssets.length > 96) {
+  fail('generated link-pill asset count exceeds budget: ' + linkAssets.length + ' > 96');
+}
+
+let linkAssetBytes = 0;
+for (const name of linkAssets) {
+  const fileUrl = new URL(name, linkAssetDir);
+  const stat = fs.statSync(fileUrl);
+  linkAssetBytes += stat.size;
+  if (stat.size > 4096) {
+    fail('link pill file exceeds 4 KiB budget: ' + name + ' (' + stat.size + ' bytes)');
+  }
+
+  const source = fs.readFileSync(fileUrl, 'utf8');
+  const width = Number(source.match(/width="(\d+(?:\.\d+)?)" height="28"/)?.[1] || 0);
+  if (!width || width < 48 || width > 360) {
+    fail('link pill width outside budget: ' + name + ' (' + width + ')');
+  }
+}
+
+if (linkAssetBytes > 196608) {
+  fail('combined link-pill payload exceeds 192 KiB budget: ' + linkAssetBytes + ' bytes');
+}
+
 for (const [locale, source] of readmes) {
   const pillRefs = [...source.matchAll(/<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="28"><\/a>/g)];
   if (pillRefs.length < 8) {
