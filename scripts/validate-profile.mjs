@@ -348,6 +348,32 @@ const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json'))
 
 const canonicalLogin = String(data.identity?.login || '').trim();
 
+const contributorPortfolio = data.contributions?.collaboration?.contributorPortfolio || {};
+const contributorNamespaceRoot = String(
+  contributorPortfolio.namespaceRoot || data.identity?.login || ''
+).trim().toLowerCase();
+const contributorNamespaceIsInternal = value => {
+  const candidate = String(value || '').trim().toLowerCase();
+  const explicit = new Set(
+    (Array.isArray(contributorPortfolio.internalNamespaces)
+      ? contributorPortfolio.internalNamespaces
+      : [])
+      .map(item => String(item || '').trim().toLowerCase())
+      .filter(Boolean)
+  );
+  return Boolean(candidate) && (
+    explicit.has(candidate) ||
+    (contributorNamespaceRoot && (
+      candidate === contributorNamespaceRoot ||
+      candidate.startsWith(contributorNamespaceRoot + '-') ||
+      candidate.startsWith(contributorNamespaceRoot + '_') ||
+      candidate.startsWith(contributorNamespaceRoot + '.')
+    ))
+  );
+};
+
+
+
 const authorityScriptFiles = Object.freeze([
   'scripts/update-profile.mjs',
   'scripts/profile-selection-policy.mjs',
@@ -2039,7 +2065,7 @@ for (const [locale, source] of readmes) {
         fail(locale + ' External contributor portfolio must link to a canonical GitHub repository: ' + href);
         continue;
       }
-      if (internal.has(match[1].toLowerCase())) {
+      if (internal.has(match[1].toLowerCase()) || contributorNamespaceIsInternal(match[1])) {
         fail(locale + ' External contributor portfolio leaked an internal namespace: ' + href);
       }
     }
@@ -2322,6 +2348,16 @@ if (!data.contributions?.current?.summary) fail('profile-data.json current contr
 if (!data.contributions?.previous?.summary) fail('profile-data.json previous contribution summary missing');
 if (!Array.isArray(data.contributions?.collaboration?.contributorPortfolio?.projects)) {
   fail('profile-data.json contributor portfolio projects must be an array');
+}
+if (contributorPortfolio.namespacePolicy !== 'profile-root-derived-v1') {
+  fail('profile-data.json contributor namespace policy is stale');
+}
+for (const [index, project] of (Array.isArray(contributorPortfolio.projects)
+  ? contributorPortfolio.projects
+  : []).entries()) {
+  if (contributorNamespaceIsInternal(project?.owner)) {
+    fail('profile-data.json contributor portfolio contains internal namespace at index ' + index);
+  }
 }
 if (!Array.isArray(data.stars?.history)) fail('profile-data.json stars.history must be an array');
 for (const domain of Object.entries(domainVisualManifest)

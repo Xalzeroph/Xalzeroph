@@ -60,12 +60,22 @@ const [githubProfile, githubSocialAccounts, liveLanguageColorCatalog, githubOrga
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/orgs?per_page=100`)
 ]);
 
+const namespaceRoot = username.toLowerCase();
 const internalNamespaces = new Set([
-  username.toLowerCase(),
+  namespaceRoot,
   ...(Array.isArray(githubOrganizations) ? githubOrganizations : [])
     .map(item => String(item?.login || '').trim().toLowerCase())
     .filter(Boolean)
 ]);
+const isInternalNamespace = value => {
+  const candidate = String(value || '').trim().toLowerCase();
+  return Boolean(candidate) && (
+    internalNamespaces.has(candidate) ||
+    candidate.startsWith(namespaceRoot + '-') ||
+    candidate.startsWith(namespaceRoot + '_') ||
+    candidate.startsWith(namespaceRoot + '.')
+  );
+};
 
 const previousLanguageColorAuthority =
   previousProfileData.visualModel?.languageColorAuthority || {};
@@ -410,7 +420,7 @@ const addExternalContribution = (items, field) => {
   for (const item of items || []) {
     const repository = item?.repository;
     if (!repository || repository.isPrivate) continue;
-    if (String(repository.owner?.login || '').toLowerCase() === username.toLowerCase()) continue;
+    if (isInternalNamespace(repository.owner?.login)) continue;
 
     const key = repository.nameWithOwner;
     if (!key) continue;
@@ -496,7 +506,7 @@ const recentCollaborationPullRequests = (publicPullRequestSearch.items || [])
     item.url &&
     item.repository &&
     item.number &&
-    !internalNamespaces.has(item.owner.toLowerCase())
+    !isInternalNamespace(item.owner)
   )
   .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0));
 
@@ -543,7 +553,7 @@ for (const item of contributorSearchItems) {
 
   const owner = decodeURIComponent(repositoryMatch[1]);
   const name = decodeURIComponent(repositoryMatch[2]);
-  if (internalNamespaces.has(owner.toLowerCase())) continue;
+  if (isInternalNamespace(owner)) continue;
 
   const repository = owner + '/' + name;
   const current = contributorProjectMap.get(repository) || {
@@ -1803,6 +1813,8 @@ const profileData = {
         indexedMergedPullRequests: contributorSearchItems.length,
         truncated: contributorSearchTotal > contributorSearchItems.length,
         internalNamespaces: [...internalNamespaces].sort(),
+        namespacePolicy: 'profile-root-derived-v1',
+        namespaceRoot,
         selectionBasis: contributorPortfolioUsesAdoption
           ? 'merged-prs+public-adoption'
           : 'merged-prs-only',
