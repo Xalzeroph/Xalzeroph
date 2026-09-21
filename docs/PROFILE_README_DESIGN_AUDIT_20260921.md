@@ -1563,3 +1563,23 @@ The rest of the page adopts a unified cosmic atmosphere without collapsing into 
 signal nebula, constellation dust, collaboration stream, stellar observation, chronology comet, and archive horizon.
 
 These atmospheres deliberately sit behind each module's existing data grammar. The global language is cosmic; the analytical semantics remain unique.
+
+
+## Twentieth-pass authority — semantic transition system v28
+
+v28 removes hard thematic cuts between the seven top-level domains. The former horizontal-rule boundaries are replaced by a declarative transition system driven by `transitionManifest`.
+
+Each adjacent pair owns a distinct transformation grammar rather than reusing one separator:
+
+- Galaxy → Research: **spectral dissolve** — spiral trajectories resolve into signal columns.
+- Research → Systems: **filament weave** — matrix points weave into bounded constellation nodes.
+- Systems → Open Source: **alluvial release** — system nodes open into contribution currents.
+- Open Source → Observatory: **lens focus** — collaboration streams converge through an observational lens.
+- Observatory → Activity: **chronology shear** — spectral observations resolve into two time lanes.
+- Activity → Long View: **archive redshift** — recent chronology recedes into a redshifted archive horizon.
+
+The initial Hero → Galaxy boundary remains the existing event horizon, now explicitly marked as a tonal bridge.
+
+Every transition has a black/white liminal tonal field whose edges match the active GitHub light/dark surface. Opposite-tone light is only introduced locally around the transition axis, avoiding a hard white-to-black panel cut. Desktop and mobile use the same semantic manifest with independent geometry scaling.
+
+The validator requires six unique motifs and six unique motion grammars, preventing future copy/paste transitions. Adding a new top-level domain requires one new manifest entry and one new motif branch rather than a bespoke standalone file pipeline.

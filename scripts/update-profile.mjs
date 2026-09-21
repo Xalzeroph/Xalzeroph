@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 27;
+const STATE_SCHEMA_VERSION = 28;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -3434,9 +3434,136 @@ const longViewSvg = (themeName) => {
   '</svg>';
 };
 
+const transitionManifest = [
+  { id: 'galaxy-research', motif: 'spectral-dissolve', motion: 'arm-to-spectrum', from: 0, to: 4 },
+  { id: 'research-systems', motif: 'filament-weave', motion: 'matrix-to-thread', from: 4, to: 2 },
+  { id: 'systems-open', motif: 'alluvial-release', motion: 'node-to-current', from: 2, to: 5 },
+  { id: 'open-observatory', motif: 'lens-focus', motion: 'flow-to-lens', from: 5, to: 1 },
+  { id: 'observatory-activity', motif: 'chronology-shear', motion: 'spectrum-to-time', from: 1, to: 0 },
+  { id: 'activity-long', motif: 'archive-redshift', motion: 'time-to-horizon', from: 0, to: 3 }
+];
+
+const transitionBridgeSvg = (themeName, id, mobile = false) => {
+  const spec = transitionManifest.find(item => item.id === id);
+  if (!spec) throw new Error('Unknown transition bridge: ' + id);
+
+  const t = themes[themeName];
+  const width = mobile ? 720 : 1200;
+  const height = mobile ? 190 : 180;
+  const sx = value => mobile ? value * .6 : value;
+  const sy = value => mobile ? value * 1.055 : value;
+  const colorA = signalColor(spec.from);
+  const colorB = signalColor(spec.to);
+  const opposite = themeName === 'dark' ? '#f8fafc' : '#050811';
+  const toneId = 'tone-' + spec.id + '-' + themeName + (mobile ? '-m' : '');
+  const glowId = 'bridge-glow-' + spec.id + '-' + themeName + (mobile ? '-m' : '');
+
+  const dots = Array.from({ length: mobile ? 18 : 28 }, (_, i) => {
+    const x = 18 + galaxyNoise(spec.from * 101 + i * 37 + 11) * (width - 36);
+    const y = 18 + galaxyNoise(spec.to * 131 + i * 43 + 17) * (height - 36);
+    const r = .35 + (i % 4) * .22;
+    const fill = i % 5 === 0 ? colorA : i % 7 === 0 ? colorB : semanticColors.starWhite;
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) +
+      '" fill="' + fill + '" opacity="' + (.04 + (i % 6) * .025).toFixed(2) + '"/>';
+  }).join('');
+
+  let motif = '';
+  if (spec.motif === 'spectral-dissolve') {
+    const paths = [0,1,2].map(i =>
+      '<path d="M ' + sx(70) + ' ' + sy(90 + i*9) +
+      ' C ' + sx(210) + ' ' + sy(28 + i*12) + ', ' + sx(330) + ' ' + sy(150 - i*8) +
+      ', ' + sx(500) + ' ' + sy(88 + i*4) + '" fill="none" stroke="' + (i%2?colorB:colorA) +
+      '" stroke-width="' + (1.35-i*.18).toFixed(2) + '" opacity=".30" stroke-dasharray="2 12">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-92" dur="' + (18+i*4) + 's" repeatCount="indefinite"/></path>'
+    ).join('');
+    const spectrum = [0,1,2,3,4,5].map(i => {
+      const x=sx(650+i*78);
+      return '<line x1="'+x+'" y1="'+sy(48)+'" x2="'+x+'" y2="'+sy(136)+'" stroke="'+(i%2?colorB:colorA)+'" stroke-width=".8" opacity=".22">' +
+        '<animate attributeName="y1" values="'+sy(62)+';'+sy(38)+';'+sy(62)+'" dur="'+(12+i*1.7)+'s" repeatCount="indefinite"/>' +
+        '<animate attributeName="y2" values="'+sy(124)+';'+sy(146)+';'+sy(124)+'" dur="'+(14+i*1.5)+'s" repeatCount="indefinite"/>' +
+      '</line>';
+    }).join('');
+    motif = paths + spectrum +
+      '<circle cx="'+sx(532)+'" cy="'+sy(90)+'" r="4" fill="'+semanticColors.starWhite+'" opacity=".72"><animate attributeName="r" values="2.6;5.4;2.6" dur="7.2s" repeatCount="indefinite"/></circle>';
+  } else if (spec.motif === 'filament-weave') {
+    const leftDots = Array.from({length:12},(_,i)=>{
+      const x=sx(84+(i%4)*72),y=sy(50+Math.floor(i/4)*42);
+      return '<circle cx="'+x+'" cy="'+y+'" r="'+(2.2+(i%3)*.4)+'" fill="'+(i%2?colorA:colorB)+'" opacity=".42"/>';
+    }).join('');
+    const targets=[[760,58],[920,91],[1080,126]];
+    const threads=targets.map((p,i)=>
+      '<path d="M '+sx(330)+' '+sy(48+i*38)+' C '+sx(520)+' '+sy(30+i*18)+', '+sx(650)+' '+sy(144-i*20)+', '+sx(p[0])+' '+sy(p[1])+'" fill="none" stroke="'+(i%2?colorB:colorA)+'" stroke-width=".9" opacity=".28" stroke-dasharray="1 10"><animate attributeName="stroke-dashoffset" values="0;-70" dur="'+(17+i*3.5)+'s" repeatCount="indefinite"/></path>'
+    ).join('');
+    const nodes=targets.map((p,i)=>'<circle cx="'+sx(p[0])+'" cy="'+sy(p[1])+'" r="'+(3+i)+'" fill="'+(i%2?colorB:colorA)+'"><animate attributeName="opacity" values=".28;.92;.28" dur="'+(6+i)+'s" repeatCount="indefinite"/></circle>').join('');
+    motif=leftDots+threads+nodes;
+  } else if (spec.motif === 'alluvial-release') {
+    const sourceYs=[52,90,128];
+    const targetYs=[48,76,104,132];
+    const sources=sourceYs.map((y,i)=>'<circle cx="'+sx(112)+'" cy="'+sy(y)+'" r="'+(3.2+i*.8)+'" fill="'+(i%2?colorB:colorA)+'" opacity=".76"/>').join('');
+    const flows=sourceYs.flatMap((y,si)=>targetYs.filter((_,ti)=>(si+ti)%2===0).map((ty,ti)=>
+      '<path d="M '+sx(124)+' '+sy(y)+' C '+sx(370)+' '+sy(y)+', '+sx(690)+' '+sy(ty)+', '+sx(1010)+' '+sy(ty)+'" fill="none" stroke="'+(si%2?colorB:colorA)+'" stroke-width="'+(1.1+si*.6)+'" opacity=".20" stroke-dasharray="'+(3+si)+' '+(12+ti*2)+'"><animate attributeName="stroke-dashoffset" values="0;-88" dur="'+(13+si*2+ti)+'s" repeatCount="indefinite"/></path>'
+    )).join('');
+    const targets=targetYs.map((y,i)=>'<polygon points="'+sx(1030)+','+sy(y)+' '+sx(1036)+','+sy(y+4)+' '+sx(1030)+','+sy(y+8)+' '+sx(1024)+','+sy(y+4)+'" fill="'+(i%2?colorB:colorA)+'" opacity=".62"/>').join('');
+    motif=sources+flows+targets;
+  } else if (spec.motif === 'lens-focus') {
+    const incoming=[54,76,98,120].map((y,i)=>
+      '<path d="M '+sx(72)+' '+sy(y)+' C '+sx(310)+' '+sy(y)+', '+sx(430)+' '+sy(90)+', '+sx(548)+' '+sy(90)+'" fill="none" stroke="'+(i%2?colorB:colorA)+'" stroke-width="'+(.7+i*.25)+'" opacity=".22" stroke-dasharray="1 '+(9+i)+'"><animate attributeName="stroke-dashoffset" values="0;-72" dur="'+(16+i*2)+'s" repeatCount="indefinite"/></path>'
+    ).join('');
+    const lens='<ellipse cx="'+sx(600)+'" cy="'+sy(90)+'" rx="'+sx(46)+'" ry="'+sy(62)+'" fill="none" stroke="'+semanticColors.starWhite+'" stroke-width=".9" opacity=".30"><animate attributeName="rx" values="'+sx(40)+';'+sx(52)+';'+sx(40)+'" dur="14s" repeatCount="indefinite"/></ellipse>' +
+      '<ellipse cx="'+sx(600)+'" cy="'+sy(90)+'" rx="'+sx(18)+'" ry="'+sy(44)+'" fill="'+opposite+'" opacity=".05"/>';
+    const outgoing=[0,1,2,3,4].map(i=>'<line x1="'+sx(652)+'" y1="'+sy(90)+'" x2="'+sx(1040)+'" y2="'+sy(48+i*21)+'" stroke="'+(i%2?colorB:colorA)+'" stroke-width=".75" opacity=".20"><animate attributeName="opacity" values=".10;.36;.10" dur="'+(9+i*1.6)+'s" repeatCount="indefinite"/></line>').join('');
+    motif=incoming+lens+outgoing;
+  } else if (spec.motif === 'chronology-shear') {
+    const observations=[0,1,2,3,4].map(i=>{
+      const x=sx(92+i*84);
+      return '<line x1="'+x+'" y1="'+sy(48+i%2*12)+'" x2="'+x+'" y2="'+sy(132-i%3*8)+'" stroke="'+(i%2?colorA:colorB)+'" stroke-width=".8" opacity=".24"/>' +
+        '<circle cx="'+x+'" cy="'+sy(90+i%2*9)+'" r="'+(2.4+i*.25)+'" fill="'+(i%2?colorA:colorB)+'"><animate attributeName="cy" values="'+sy(78+i%2*9)+';'+sy(104-i%2*7)+';'+sy(78+i%2*9)+'" dur="'+(11+i*1.7)+'s" repeatCount="indefinite"/></circle>';
+    }).join('');
+    const lanes=[74,112].map((y,i)=>
+      '<line x1="'+sx(610)+'" y1="'+sy(y)+'" x2="'+sx(1110)+'" y2="'+sy(y)+'" stroke="'+(i?colorB:colorA)+'" stroke-width="1" opacity=".28"/>' +
+      '<circle r="2.8" fill="'+(i?colorB:colorA)+'"><animateMotion path="M '+sx(610)+' '+sy(y)+' L '+sx(1110)+' '+sy(y)+'" dur="'+(12+i*4)+'s" repeatCount="indefinite"/></circle>'
+    ).join('');
+    motif=observations+
+      '<path d="M '+sx(472)+' '+sy(90)+' C '+sx(520)+' '+sy(90)+', '+sx(548)+' '+sy(74)+', '+sx(590)+' '+sy(74)+' M '+sx(472)+' '+sy(90)+' C '+sx(520)+' '+sy(90)+', '+sx(548)+' '+sy(112)+', '+sx(590)+' '+sy(112)+'" fill="none" stroke="'+semanticColors.starWhite+'" stroke-width=".65" opacity=".24"/>'+
+      lanes;
+  } else {
+    const lanes=[64,92,120].map((y,i)=>
+      '<path d="M '+sx(70)+' '+sy(y)+' C '+sx(290)+' '+sy(y-8)+', '+sx(450)+' '+sy(y+12)+', '+sx(610)+' '+sy(90)+'" fill="none" stroke="'+(i%2?colorB:colorA)+'" stroke-width=".8" opacity=".22" stroke-dasharray="1 '+(10+i*2)+'"><animate attributeName="stroke-dashoffset" values="0;-78" dur="'+(18+i*3)+'s" repeatCount="indefinite"/></path>'
+    ).join('');
+    const horizons=[0,1,2,3].map(i=>
+      '<path d="M '+sx(620-i*8)+' '+sy(90)+' C '+sx(730)+' '+sy(28+i*18)+', '+sx(930)+' '+sy(34+i*24)+', '+sx(1120)+' '+sy(88+i*5)+'" fill="none" stroke="'+(i===3?semanticColors.redShift:(i%2?colorB:colorA))+'" stroke-width="'+(1.1-i*.14).toFixed(2)+'" opacity="'+(.30-i*.04).toFixed(2)+'"><animate attributeName="opacity" values="'+(.12+i*.03).toFixed(2)+';'+(.34+i*.04).toFixed(2)+';'+(.12+i*.03).toFixed(2)+'" dur="'+(16+i*3.3)+'s" repeatCount="indefinite"/></path>'
+    ).join('');
+    motif=lanes+horizons+'<circle cx="'+sx(616)+'" cy="'+sy(90)+'" r="4.5" fill="'+semanticColors.starWhite+'" opacity=".72"><animate attributeName="r" values="3;6;3" dur="9s" repeatCount="indefinite"/></circle>';
+  }
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'" ' +
+    'data-transition-id="'+spec.id+'" data-transition-motif="'+spec.motif+'" data-motion-grammar="'+spec.motion+'" data-tonal-transition="black-white-liminal">' +
+    '<defs>' +
+      '<linearGradient id="'+toneId+'" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="'+t.bg+'"/>' +
+        '<stop offset=".34" stop-color="'+t.bg+'"/>' +
+        '<stop offset=".50" stop-color="'+opposite+'" stop-opacity=".065"/>' +
+        '<stop offset=".66" stop-color="'+t.bg+'"/>' +
+        '<stop offset="1" stop-color="'+t.bg+'"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="'+glowId+'" x1="0" y1="0" x2="1" y2="0">' +
+        '<stop offset="0" stop-color="'+colorA+'" stop-opacity="0"/>' +
+        '<stop offset=".45" stop-color="'+semanticColors.starWhite+'" stop-opacity=".20"/>' +
+        '<stop offset=".55" stop-color="'+opposite+'" stop-opacity=".10"/>' +
+        '<stop offset="1" stop-color="'+colorB+'" stop-opacity="0"/>' +
+      '</linearGradient>' +
+    '</defs>' +
+    '<rect width="'+width+'" height="'+height+'" fill="'+t.bg+'"/>' +
+    '<rect width="'+width+'" height="'+height+'" fill="url(#'+toneId+')"/>' +
+    '<rect x="'+sx(120)+'" y="'+sy(84)+'" width="'+sx(960)+'" height="'+sy(12)+'" fill="url(#'+glowId+')" opacity=".48"/>' +
+    dots + motif +
+    '<line x1="'+sx(38)+'" y1="'+sy(90)+'" x2="'+sx(1162)+'" y2="'+sy(90)+'" stroke="'+opposite+'" stroke-width=".45" opacity=".10"/>' +
+  '</svg>';
+};
+
 const horizonSvg = (themeName) => {
   const t = themes[themeName];
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" data-visual-grammar="event-horizon-transition" data-motion-grammar="contour-morph">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" data-visual-grammar="event-horizon-transition" data-motion-grammar="contour-morph" data-tonal-transition="hero-to-editorial">' +
     '<rect width="1200" height="118" fill="' + t.bg + '"/>' +
     '<path fill="' + cosmicTheme.bg + '" d="M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z">' +
       '<animate attributeName="d" dur="34s" repeatCount="indefinite" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" values="' +
@@ -3451,6 +3578,7 @@ const horizonSvg = (themeName) => {
         'M0 0H1200V76 C1048 60 912 94 742 68 C574 48 414 88 246 66 C138 54 68 84 0 72 Z;' +
         'M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z"/>' +
     '</path>' +
+    '<line x1="0" y1="72" x2="1200" y2="72" stroke="' + (themeName === 'dark' ? '#f8fafc' : '#050811') + '" stroke-width=".45" opacity=".12"/>' +
     '<path fill="none" stroke="' + semanticColors.blueBright + '" stroke-width=".7" opacity=".24" d="M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58">' +
       '<animate attributeName="d" dur="47s" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
         'M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58;' +
@@ -4747,7 +4875,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="cinematic-cosmic-portfolio-v27" data-render-contract="27" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="liminal-cosmic-editorial-v28" data-render-contract="28" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
@@ -4798,6 +4926,12 @@ const svgRenderers = [
   ['header', profileHeaderSvg],
   ['horizon', horizonSvg],
   ['galaxy', galaxyPortfolioSvg],
+  ['transition-galaxy-research', themeName => transitionBridgeSvg(themeName, 'galaxy-research', false)],
+  ['transition-research-systems', themeName => transitionBridgeSvg(themeName, 'research-systems', false)],
+  ['transition-systems-open', themeName => transitionBridgeSvg(themeName, 'systems-open', false)],
+  ['transition-open-observatory', themeName => transitionBridgeSvg(themeName, 'open-observatory', false)],
+  ['transition-observatory-activity', themeName => transitionBridgeSvg(themeName, 'observatory-activity', false)],
+  ['transition-activity-long', themeName => transitionBridgeSvg(themeName, 'activity-long', false)],
   ['research', researchAtlasSvg],
   ['research-mosaic', researchMosaicSvg],
   ['metrics', metricsSvg],
@@ -4835,6 +4969,12 @@ for (const themeName of Object.keys(themes)) {
   const mobileSurfaces = [
     ['header', mobileHeaderSvg],
     ['galaxy', mobileGalaxyPortfolioSvg],
+    ['transition-galaxy-research', themeName => transitionBridgeSvg(themeName, 'galaxy-research', true)],
+    ['transition-research-systems', themeName => transitionBridgeSvg(themeName, 'research-systems', true)],
+    ['transition-systems-open', themeName => transitionBridgeSvg(themeName, 'systems-open', true)],
+    ['transition-open-observatory', themeName => transitionBridgeSvg(themeName, 'open-observatory', true)],
+    ['transition-observatory-activity', themeName => transitionBridgeSvg(themeName, 'observatory-activity', true)],
+    ['transition-activity-long', themeName => transitionBridgeSvg(themeName, 'activity-long', true)],
     ['research', mobileResearchSvg],
     ['systems', mobileSystemsSvg],
     ['footprint', mobileFootprintSvg],
