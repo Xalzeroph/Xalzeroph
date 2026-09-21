@@ -86,6 +86,21 @@ const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g,
 for (const [locale, source] of readmes) {
   const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
   if (defaultPictures > 9) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 9');
+
+  const expectedMobileRefs = [
+    'profile-header-mobile',
+    'profile-navigation-mobile',
+    'profile-research-mobile',
+    'profile-systems-mobile',
+    'profile-footprint-mobile',
+    'profile-observatory-mobile',
+    'profile-activity-mobile'
+  ];
+  for (const token of expectedMobileRefs) {
+    if (!source.includes('(max-width: 640px)') || !source.includes(token)) {
+      fail(locale + ' README missing mobile art-direction source: ' + token);
+    }
+  }
 }
 
 for (const [locale, source] of readmes) {
@@ -481,6 +496,45 @@ for (const theme of ['light', 'dark']) {
   for (const stem of generatedStems) {
     expectedAssets.push('assets/profile-' + stem + '-' + theme + '.svg');
     expectedAssets.push('assets/profile-' + stem + '-zh-' + theme + '.svg');
+  }
+}
+
+const mobileSurfaceStems = [
+  'header',
+  'navigation',
+  'research',
+  'systems',
+  'footprint',
+  'observatory',
+  'activity'
+];
+
+const expectedMobileAssets = [];
+for (const theme of ['light', 'dark']) {
+  for (const stem of mobileSurfaceStems) {
+    expectedMobileAssets.push('assets/profile-' + stem + '-mobile-' + theme + '.svg');
+    expectedMobileAssets.push('assets/profile-' + stem + '-mobile-zh-' + theme + '.svg');
+  }
+}
+
+for (const asset of expectedMobileAssets) {
+  if (!exists(asset)) {
+    fail('missing mobile profile asset: ' + asset);
+    continue;
+  }
+  const source = read(asset);
+  const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  if (!viewBox || Number(viewBox[1]) !== 720) {
+    fail('mobile SVG width must remain 720: ' + asset);
+  }
+  const fontSizes = [...source.matchAll(/font-size="(\d+(?:\.\d+)?)"/g)]
+    .map(match => Number(match[1]))
+    .filter(Number.isFinite);
+  if (fontSizes.length && Math.min(...fontSizes) < 9) {
+    fail('mobile SVG contains unreadably small text: ' + asset + ' (' + Math.min(...fontSizes) + 'px)');
+  }
+  if (asset.includes('-zh-') && !source.includes('lang="zh-CN"')) {
+    fail('Chinese mobile SVG language metadata missing: ' + asset);
   }
 }
 
