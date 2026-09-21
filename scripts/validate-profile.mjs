@@ -12,6 +12,74 @@ const readmes = [
   ['en', readme],
   ['zh', readmeZh]
 ];
+
+const levelTwoHeadings = source =>
+  [...source.matchAll(/^##\s+(.+)$/gm)].map(match => match[1].trim());
+
+const expectedTopLevelHeadings = {
+  en: ['Research Atlas', 'Systems', 'Open Source', 'Observatory', 'Activity'],
+  zh: ['研究图谱', '系统', '开源', '观测台', '活动']
+};
+
+const sectionBlock = (source, heading) => {
+  const headings = [...source.matchAll(/^##\s+(.+)$/gm)];
+  const index = headings.findIndex(match => match[1].trim() === heading);
+  if (index < 0) return '';
+  const start = headings[index].index;
+  const end = headings[index + 1]?.index ?? source.length;
+  return source.slice(start, end);
+};
+
+for (const [locale, source] of readmes) {
+  const actual = levelTwoHeadings(source);
+  const expected = expectedTopLevelHeadings[locale];
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+    fail(locale + ' top-level information domains drifted: ' + JSON.stringify(actual));
+  }
+  if (/^##\s+(?:Publications|Research outputs|研究输出)\s*$/m.test(source)) {
+    fail(locale + ' publications must remain inside the research domain');
+  }
+}
+
+const ownership = {
+  en: {
+    research: ['Research Atlas', ['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']],
+    systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
+    open: ['Open Source', ['profile-footprint-', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
+    observatory: ['Observatory', ['profile-observatory-', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
+    activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']]
+  },
+  zh: {
+    research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
+    systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
+    open: ['开源', ['profile-footprint-zh-', 'profile-contrib-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
+    observatory: ['观测台', ['profile-observatory-zh-', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
+    activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']]
+  }
+};
+
+for (const [locale, source] of readmes) {
+  for (const [domain, [heading, required]] of Object.entries(ownership[locale])) {
+    const block = sectionBlock(source, heading);
+    if (!block) {
+      fail(locale + ' missing information domain: ' + heading);
+      continue;
+    }
+    for (const token of required) {
+      if (!block.includes(token)) {
+        fail(locale + ' ' + domain + ' domain lost owned surface: ' + token);
+      }
+    }
+  }
+
+  const observatoryHeading = locale === 'zh' ? '观测台' : 'Observatory';
+  const observatoryBlock = sectionBlock(source, observatoryHeading);
+  for (const forbidden of ['profile-contrib-', 'profile-terrain-', 'profile-trajectory-', 'profile-footprint-', '<!-- collaboration_stream starts -->']) {
+    if (observatoryBlock.includes(forbidden)) {
+      fail(locale + ' Observatory repeats Open Source information: ' + forbidden);
+    }
+  }
+}
 const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g, '');
 for (const [locale, source] of readmes) {
   const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
@@ -49,17 +117,17 @@ for (const [locale, source] of readmes) {
   }
 }
 
-if (!readme.includes('<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>')) {
-  fail('English animated terminal disclosure label drifted');
+if (!readme.includes('<summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>')) {
+  fail('English console disclosure label drifted');
 }
-if (!readme.includes('<summary><b>Animated activity</b> · <sub>work and release streams</sub></summary>')) {
-  fail('English animated activity disclosure label drifted');
+if (!readmeZh.includes('<summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>')) {
+  fail('Chinese console disclosure label drifted');
 }
-if (!readmeZh.includes('<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>')) {
-  fail('Chinese animated terminal disclosure label drifted');
+if (!sectionBlock(readme, 'Activity').includes('profile-activity-light.svg')) {
+  fail('English Activity domain must expose the activity flow by default');
 }
-if (!readmeZh.includes('<summary><b>动态活动</b> · <sub>工作与发布流</sub></summary>')) {
-  fail('Chinese animated activity disclosure label drifted');
+if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg')) {
+  fail('Chinese Activity domain must expose the activity flow by default');
 }
 
 if (!readme.includes('<sub>SOCIAL &nbsp;·&nbsp;')) fail('English secondary social rail missing');
@@ -567,15 +635,15 @@ for (const theme of ['light', 'dark']) {
   }
 
   for (const [stem, enToken, zhToken] of [
-    ['capabilities', 'CAPABILITY INDEX / 04', '能力索引 / 04'],
+    ['capabilities', 'CAPABILITY FIELD / 04', '能力场 / 04'],
     ['terrain', 'CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'],
     ['stars', 'STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
     ['milestones', 'OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
     ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
-    ['footprint', 'OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
+    ['footprint', 'OPEN-SOURCE FLOW / 09', '开源流 / 09'],
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
-    ['observatory', 'PROFILE OBSERVATORY / 12', '档案观测台 / 12'],
+    ['observatory', 'REPOSITORY OBSERVATORY / 12', '仓库观测台 / 12'],
     ['systems', 'SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
@@ -605,8 +673,12 @@ if (!readme.includes('profile-navigation-light.svg')) fail('English README visua
 if (!readmeZh.includes('profile-navigation-zh-light.svg')) fail('Chinese README visual navigation missing');
 if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
-if (!readme.includes('<summary><b>Deep analytics</b>')) fail('English deep analytics disclosure missing');
-if (!readmeZh.includes('<summary><b>深度分析</b>')) fail('Chinese deep analytics disclosure missing');
+if (!readme.includes('<summary><b>Repository analytics</b>')) fail('English repository analytics disclosure missing');
+if (!readmeZh.includes('<summary><b>仓库分析</b>')) fail('Chinese repository analytics disclosure missing');
+if (!readme.includes('<summary><b>Contribution views</b>')) fail('English Open Source contribution disclosure missing');
+if (!readmeZh.includes('<summary><b>贡献视图</b>')) fail('Chinese Open Source contribution disclosure missing');
+if (!readme.includes('<summary><b>Capability field</b>')) fail('English Research capability disclosure missing');
+if (!readmeZh.includes('<summary><b>能力场</b>')) fail('Chinese Research capability disclosure missing');
 if (/^##\s+Open-source pulse\s*$/m.test(readme)) fail('redundant English open-source pulse must not remain top-level');
 if (/^##\s+开源脉搏\s*$/m.test(readmeZh)) fail('redundant Chinese open-source pulse must not remain top-level');
 if (/^##\s+Research topology\s*$/m.test(readme)) fail('redundant English research topology must not remain top-level');
