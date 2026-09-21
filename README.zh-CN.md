@@ -35,7 +35,7 @@
   <img alt="由当前 README 章节结构自动生成的深空阅读索引。" src="./assets/profile-navigation-zh-light.svg" width="100%">
 </picture>
 
-<p align="center"><sub>档案索引</sub><br><a href="#研究图谱"><img alt="研究图谱" src="./assets/links/anchor-6aef2cf2.svg" height="32"></a> &nbsp;·&nbsp; <a href="#系统"><img alt="系统" src="./assets/links/anchor-a713d4cb.svg" height="32"></a> &nbsp;·&nbsp; <a href="#开源"><img alt="开源" src="./assets/links/anchor-583ceaf0.svg" height="32"></a> &nbsp;·&nbsp; <a href="#观测台"><img alt="观测台" src="./assets/links/anchor-2ef72cf4.svg" height="32"></a><br><a href="#活动"><img alt="活动" src="./assets/links/anchor-c16c20c0.svg" height="32"></a></p>
+<p align="center"><sub>档案索引</sub><br><a href="#研究图谱"><img alt="研究图谱" src="./assets/links/anchor-6aef2cf2.svg" height="32"></a> &nbsp;·&nbsp; <a href="#系统"><img alt="系统" src="./assets/links/anchor-a713d4cb.svg" height="32"></a> &nbsp;·&nbsp; <a href="#开源"><img alt="开源" src="./assets/links/anchor-583ceaf0.svg" height="32"></a> &nbsp;·&nbsp; <a href="#观测台"><img alt="观测台" src="./assets/links/anchor-2ef72cf4.svg" height="32"></a><br><a href="#活动"><img alt="活动" src="./assets/links/anchor-c16c20c0.svg" height="32"></a> &nbsp;·&nbsp; <a href="#长期索引"><img alt="长期索引" src="./assets/links/anchor-6d1cd76f.svg" height="32"></a></p>
 <!-- profile_index ends -->
 
 ---
@@ -351,6 +351,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </picture>
 
 <!-- long_view starts -->
+<p align="center"><a href="https://xalzeroph.github.io/archive.html"><img alt="打开完整档案 ↗" src="./assets/links/website-e140d753.svg" height="32"></a></p>
 <!-- long_view ends -->
 
 ---

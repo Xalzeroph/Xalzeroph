@@ -35,7 +35,7 @@
   <img alt="Dynamic deep-field index generated from the current README section structure." src="./assets/profile-navigation-light.svg" width="100%">
 </picture>
 
-<p align="center"><sub>PROFILE INDEX</sub><br><a href="#research-atlas"><img alt="Research Atlas" src="./assets/links/anchor-research-atlas-1276a968.svg" height="32"></a> &nbsp;·&nbsp; <a href="#systems"><img alt="Systems" src="./assets/links/anchor-systems-988ba9bb.svg" height="32"></a> &nbsp;·&nbsp; <a href="#open-source"><img alt="Open Source" src="./assets/links/anchor-open-source-1d9d1f08.svg" height="32"></a> &nbsp;·&nbsp; <a href="#observatory"><img alt="Observatory" src="./assets/links/anchor-observatory-3b1514a4.svg" height="32"></a><br><a href="#activity"><img alt="Activity" src="./assets/links/anchor-activity-877002dd.svg" height="32"></a></p>
+<p align="center"><sub>PROFILE INDEX</sub><br><a href="#research-atlas"><img alt="Research Atlas" src="./assets/links/anchor-research-atlas-1276a968.svg" height="32"></a> &nbsp;·&nbsp; <a href="#systems"><img alt="Systems" src="./assets/links/anchor-systems-988ba9bb.svg" height="32"></a> &nbsp;·&nbsp; <a href="#open-source"><img alt="Open Source" src="./assets/links/anchor-open-source-1d9d1f08.svg" height="32"></a> &nbsp;·&nbsp; <a href="#observatory"><img alt="Observatory" src="./assets/links/anchor-observatory-3b1514a4.svg" height="32"></a><br><a href="#activity"><img alt="Activity" src="./assets/links/anchor-activity-877002dd.svg" height="32"></a> &nbsp;·&nbsp; <a href="#long-view"><img alt="Long View" src="./assets/links/anchor-long-view-afdae30c.svg" height="32"></a></p>
 <!-- profile_index ends -->
 
 ---
@@ -351,6 +351,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </picture>
 
 <!-- long_view starts -->
+<p align="center"><a href="https://xalzeroph.github.io/archive.html"><img alt="Open the full archive ↗" src="./assets/links/website-open-the-full-archive-0def1e0c.svg" height="32"></a></p>
 <!-- long_view ends -->
 
 ---
