@@ -1511,3 +1511,12 @@ The contribution system is now explicitly split into three layers.
 Every disclosure in both language READMEs now renders open by default while remaining manually collapsible.
 
 The implementation deliberately avoids replacing Platane/snk's solver. Growth is an augmentation of its real route, not a separate simulated game.
+
+
+## Sixteenth-pass authority — one-off event-horizon transition v24
+
+A single kinetic transition is added directly below the Hero. The mechanism is inspired by the path-morph boundary technique seen in BEPb/BEPb, but the visual language is fully redrawn for this profile.
+
+The transition uses three independent contour layers: a blue-black void mass, a restrained deep-blue secondary layer, and a sub-pixel blue-white horizon line. Their path geometry morphs over 34–47 second cycles. The surface is intentionally short and appears exactly once, so the effect connects the deep-space Hero to the editorial document without becoming a repeated wave motif.
+
+No external image service is involved. The horizon is generated from the same profile renderer, receives the normal reduced-motion style contract, and is validated as its own unique motion grammar.

@@ -457,8 +457,20 @@ for (const [locale, source] of readmes) {
   }
 }
 
+for (const theme of ['light','dark']) {
+  const horizon = read('assets/profile-horizon-' + theme + '.svg');
+  if (!horizon.includes('data-visual-grammar="event-horizon-transition"') ||
+      !horizon.includes('data-motion-grammar="contour-morph"')) {
+    fail('event-horizon transition grammar missing in ' + theme);
+  }
+  if ((horizon.match(/<animate\b/g) || []).length < 5) {
+    fail('event-horizon transition lost kinetic contour layers in ' + theme);
+  }
+}
+
 const motionGrammarContract = new Map([
   ['header', 'observational-stellar-drift'],
+  ['horizon', 'contour-morph'],
   ['ticker', 'marquee-lane'],
   ['research', 'scan-pulse'],
   ['research-mosaic', 'tile-reveal'],
@@ -640,6 +652,8 @@ for (const [locale, source] of readmes) {
 
 const generatedStems = [
   'ticker',
+  'header',
+  'horizon',
   'research',
   'research-mosaic',
   'systems',
@@ -725,11 +739,16 @@ const compactRailAssets = new Set([
   'assets/profile-footer-light.svg',
   'assets/profile-footer-dark.svg',
   'assets/profile-footer-zh-light.svg',
-  'assets/profile-footer-zh-dark.svg'
+  'assets/profile-footer-zh-dark.svg',
+  'assets/profile-horizon-light.svg',
+  'assets/profile-horizon-dark.svg',
+  'assets/profile-horizon-zh-light.svg',
+  'assets/profile-horizon-zh-dark.svg'
 ]);
 
 const animationCeilings = new Map([
   ['header', 72],
+  ['horizon', 16],
   ['research', 42],
   ['research-mosaic', 48],
   ['systems', 56],
@@ -755,6 +774,7 @@ const animationCeilings = new Map([
 
 const animationFloors = new Map([
   ['header', 14],
+  ['horizon', 6],
   ['research', 4],
   ['research-mosaic', 8],
   ['systems', 9],
@@ -1296,6 +1316,7 @@ for (const theme of ['light', 'dark']) {
 
 const defaultArtDirectionAssets = [
   'header',
+  'horizon',
   'research',
   'systems',
   'footprint',
@@ -1315,8 +1336,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="kinetic-deep-field-editorial-v23"')) {
-      fail('v23 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="kinetic-deep-field-editorial-v24"')) {
+      fail('v24 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1660,7 +1681,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 23) fail('.profile-state.json version must be 17');
+if (state.version !== 24) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

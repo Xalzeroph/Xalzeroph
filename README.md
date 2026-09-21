@@ -6,6 +6,12 @@
   <img alt="Live GitHub profile header." src="./assets/profile-header-light.svg" width="100%">
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-horizon-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-horizon-light.svg">
+  <img alt="Animated deep-space event-horizon transition." src="./assets/profile-horizon-light.svg" width="100%">
+</picture>
+
 <p align="right"><a href="./README.md"><img alt="English" src="./assets/links/language-english-df2d7441.svg" height="32"></a> &nbsp;<a href="./README.zh-CN.md"><img alt="中文" src="./assets/links/language-fa8da8e8.svg" height="32"></a></p>
 
 <!-- profile_identity starts -->
