@@ -845,6 +845,44 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+const defaultDomainGrammar = {
+  research: ['research', 'relation-matrix', 'scan-pulse'],
+  systems: ['systems', 'orbital-constellation', 'orbit-packet'],
+  openSource: ['footprint', 'alluvial-flow', 'dash-flow'],
+  observatory: ['observatory', 'bento-portfolio', 'lollipop-segment-trace'],
+  activity: ['activity', 'dual-timeline', 'timeline-tracer-halo']
+};
+
+for (const theme of ['light', 'dark']) {
+  const visualGrammars = new Set();
+  const motionGrammars = new Set();
+
+  for (const [domain, [stem, expectedVisual, expectedMotion]] of Object.entries(defaultDomainGrammar)) {
+    const asset = read('assets/profile-' + stem + '-' + theme + '.svg');
+    const visual = asset.match(/data-visual-grammar="([^"]+)"/)?.[1] || '';
+    const motion = asset.match(/data-motion-grammar="([^"]+)"/)?.[1] || '';
+
+    if (visual !== expectedVisual) {
+      fail(domain + ' visual grammar drifted in ' + theme + ': ' + visual + ' != ' + expectedVisual);
+    }
+    if (motion !== expectedMotion) {
+      fail(domain + ' motion grammar drifted in ' + theme + ': ' + motion + ' != ' + expectedMotion);
+    }
+    if (visualGrammars.has(visual)) {
+      fail('default domain visual grammar duplicated in ' + theme + ': ' + visual);
+    }
+    if (motionGrammars.has(motion)) {
+      fail('default domain motion grammar duplicated in ' + theme + ': ' + motion);
+    }
+
+    visualGrammars.add(visual);
+    motionGrammars.add(motion);
+  }
+
+  if (visualGrammars.size !== 5) fail('five unique default visual grammars are required in ' + theme);
+  if (motionGrammars.size !== 5) fail('five unique default motion grammars are required in ' + theme);
+}
+
 for (const [locale, source] of readmes) {
   const indexMatch = source.match(
     /<!-- profile_index starts -->([\s\S]*?)<!-- profile_index ends -->/
