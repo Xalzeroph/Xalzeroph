@@ -389,7 +389,7 @@ for (const [locale, source] of readmes) {
 }
 
 const motionGrammarContract = new Map([
-  ['header', 'field-breathe'],
+  ['header', 'cosmic-drift'],
   ['ticker', 'marquee-lane'],
   ['research', 'scan-pulse'],
   ['research-mosaic', 'tile-reveal'],
@@ -1237,8 +1237,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="spectral-spatial-modernism-v16"')) {
-      fail('v16 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="cosmic-spectral-modernism-v17"')) {
+      fail('v17 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1247,12 +1247,15 @@ for (const theme of ['light', 'dark']) {
   }
 
   const header = read('assets/profile-header-' + theme + '.svg');
-  const systems = read('assets/profile-systems-' + theme + '.svg');
-  if (/data-cosmic-scale="galaxy"/.test(header) || /type="rotate"/.test(header)) {
-    fail('hero regressed to literal galaxy/orbital illustration in ' + theme);
+  const galaxyCount = (header.match(/data-cosmic-scale="galaxy"/g) || []).length;
+  if (galaxyCount < 6) {
+    fail('hero must preserve a multi-scale universe with at least 6 galaxy fields in ' + theme);
   }
-  if (/orbit-packet|type="rotate"/.test(systems)) {
-    fail('systems regressed to orbital/planetary UI in ' + theme);
+  if (!header.includes('Snell Roundhand') || !header.includes('Segoe Script')) {
+    fail('preferred colorful-cosmos artistic wordmark stack regressed in ' + theme);
+  }
+  if (!header.includes('DEEP UNIVERSE') || !header.includes('COSMIC WEB')) {
+    fail('hero deep-universe composition metadata missing in ' + theme);
   }
 }
 
@@ -1449,7 +1452,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 16) fail('.profile-state.json version must be 16');
+if (state.version !== 17) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

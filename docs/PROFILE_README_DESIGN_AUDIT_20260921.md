@@ -1290,3 +1290,44 @@ The post-generation review found two residual patterns that contradicted the new
 Both are removed.
 
 Navigation is now a **deep-field index**: a single spectral axis, tiny signal points, alternating editorial labels, and one tracer. NOW is now a text-led live ledger with vertical rhythm rather than a dashboard table. The Systems constellation also uses inward-aligned labels on the right side so long live repository descriptions cannot visually spill beyond the canvas.
+
+
+## Eighth-pass correction — restore the universe, restore the script, restore color
+
+This pass supersedes the v16 rule that rejected literal galaxies in the Hero. That rule was too restrictive for the intended identity.
+
+### Hero authority
+
+The Hero is explicitly a **deep universe**, not merely an abstract deep field.
+
+It must retain all of the following simultaneously:
+
+- a dense but quiet star field;
+- diffuse blue / violet / cyan / magenta nebular light;
+- a cosmic-web layer;
+- multiple spiral galaxies at materially different scales;
+- distant micro-galaxies that establish depth;
+- warm-gold stellar highlights;
+- restrained motion so the composition reads as vast rather than busy.
+
+CI now requires at least six generated galaxy fields in each desktop Hero theme. A future pass may redesign those galaxies, but may not silently delete the universe.
+
+### Wordmark authority
+
+The preferred `Xalzeroph` treatment is restored from the earlier colorful-cosmos implementation:
+
+`Snell Roundhand → Segoe Script → URW Chancery L → Apple Chancery → Brush Script MT → cursive`
+
+The primary script remains structural black/white, with the violet calligraphic sweep and warm-gold offset outline supplying the cosmic light. This is intentionally more expressive than the temporary Palatino treatment.
+
+### Link-label authority
+
+Generated link labels are colorful again. The v16 monochrome editorial rectangle is retired.
+
+- website / GitHub / navigation / generic links use saturated cosmic colors;
+- ORCID and media providers retain strong recognizable color identity;
+- labels return to compact rounded pills;
+- the provider mark receives its own translucent luminous disc;
+- monochrome hairline-only pills are treated as a regression.
+
+The black/white modernist substrate remains, but interactive/link identity is allowed to be vividly colored.
