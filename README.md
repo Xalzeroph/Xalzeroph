@@ -60,6 +60,21 @@
 </details>
 
 <details>
+<summary><b>Signal mosaic</b> · <sub>weighted treemap view</sub></summary>
+
+<br>
+
+### Research composition
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-mosaic-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-mosaic-light.svg">
+  <img alt="Weighted research-signal mosaic generated from live research signals." src="./assets/profile-research-mosaic-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
 <summary><b>Topology view</b> · <sub>relation graph</sub></summary>
 
 <br>
@@ -237,6 +252,19 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-light.svg">
   <img alt="Animated work and release activity flow generated from live repository data." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
+
+<details>
+<summary><b>Cadence raster</b> · <sub>180-day push / release density</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-cadence-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-cadence-light.svg">
+  <img alt="Animated 180-day cadence raster for repository pushes and releases." src="./assets/profile-cadence-light.svg" width="100%">
+</picture>
+
+</details>
 
 <details>
 <summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>
