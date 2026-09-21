@@ -1202,4 +1202,4 @@ No default surface should require motion to be understandable. `prefers-reduced-
 
 A visual-system change increments the profile render-contract state even when GitHub repository data is unchanged. This is required so hash-based fast paths cannot preserve obsolete assets after an art-direction migration.
 
-Current monochrome editorial contract: **v14**.
+Current monochrome editorial contract: **v15**.
