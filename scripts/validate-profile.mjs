@@ -248,10 +248,61 @@ for (const [locale, source] of readmes) {
   }
 }
 
+const progressiveDisclosureContract = Object.freeze({
+  en: Object.freeze({
+    closed: Object.freeze([
+      'Signal mosaic',
+      'Topology view',
+      'All public source repositories',
+      'Contribution analysis',
+      'Repository analytics',
+      'Cadence raster',
+      'Live console',
+      'On the name — X / ZERO / ALEPH'
+    ]),
+    open: Object.freeze([
+      'Capability field',
+      'Repository details',
+      'Recent collaboration evidence',
+      'Achievement wall',
+      'Activity evidence'
+    ])
+  }),
+  zh: Object.freeze({
+    closed: Object.freeze([
+      '信号马赛克',
+      '拓扑视图',
+      '全部公开源码仓库',
+      '贡献分析',
+      '仓库分析',
+      '活动节奏栅格',
+      '实时终端',
+      '关于名字 — X / ZERO / ALEPH'
+    ]),
+    open: Object.freeze([
+      '能力场',
+      '仓库详情',
+      '近期协作证据',
+      '徽章墙',
+      '活动证据'
+    ])
+  })
+});
+
 for (const [locale, source] of readmes) {
-  const closedDetails = [...source.matchAll(/<details(?![^>]*\bopen\b)[^>]*>/g)];
-  if (closedDetails.length) {
-    fail(locale + ' README contains disclosures that are not open by default: ' + closedDetails.length);
+  const entries = [...source.matchAll(/<details(\s+open)?[^>]*>\s*<summary><b>([^<]+)<\/b>/g)]
+    .map(match => ({ open: Boolean(match[1]), title: match[2].trim() }));
+  const byTitle = new Map(entries.map(item => [item.title, item.open]));
+  const contract = progressiveDisclosureContract[locale];
+  for (const title of contract.closed) {
+    if (!byTitle.has(title) || byTitle.get(title) !== false) {
+      fail(locale + ' progressive disclosure must default closed: ' + title);
+    }
+  }
+  for (const title of contract.open) {
+    if (!byTitle.has(title) || byTitle.get(title) !== true) {
+      fail(locale + ' primary evidence disclosure must remain open: ' + title);
+    }
   }
 }
 
@@ -640,7 +691,7 @@ for (const theme of ['light', 'dark']) {
   const consoleAsset = read('assets/profile-console-' + theme + '.svg');
   const metricsAsset = read('assets/profile-metrics-' + theme + '.svg');
 
-  assertNoOwnedFactLeak('Systems ' + theme, systemsAsset, ['★', 'TOTAL STARS', 'TOTAL FORKS', 'LANGUAGE']);
+  assertNoOwnedFactLeak('Systems ' + theme, systemsAsset, ['★', 'TOTAL STARS', 'TOTAL FORKS']);
   assertNoOwnedFactLeak('Research ' + theme, researchAsset, ['★']);
   assertNoOwnedFactLeak('Open Source ' + theme, footprintAsset, ['★']);
   assertNoOwnedFactLeak('Hero ticker ' + theme, tickerAsset, ['SOURCE REPOS', ' STARS', 'ACTIVE DAYS']);
@@ -921,6 +972,17 @@ const forbiddenChineseUiFragments = [
   'SYSTEM CONSTELLATION / 13',
   'Selected systems in live orbit',
   'Node scale and metadata follow the current selected-repository model.',
+  'SYSTEM LIFECYCLE / 13',
+  'Creation → latest public push',
+  'Comparable repository lifetimes · color = primary language · beacon scale = public traction.',
+  'CREATED → LATEST PUSH',
+  'SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS',
+  'SAME TIME SCALE · COLOR = PRIMARY LANGUAGE',
+  'PORTFOLIO EVOLUTION / 18',
+  'Repositories across their public lifetimes',
+  'Each lane spans creation → latest public push · color = primary language.',
+  'CREATION → LATEST PUBLIC PUSH',
+  'OPEN = CREATED · FILLED = LATEST PUBLIC PUSH',
   'ACTIVITY FLOW / 14',
   'Work and release streams in motion',
   'WORK STREAM',
@@ -1120,7 +1182,7 @@ for (const theme of ['light', 'dark']) {
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
     ['observatory', 'REPOSITORY OBSERVATORY / 12', '仓库观测台 / 12'],
-    ['systems', 'SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
+    ['systems', 'SYSTEM LIFECYCLE / 13', '系统生命周期 / 13'],
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
     ['publications', 'PUBLICATION CONSTELLATION / 16', '论文星座 / 16'],
@@ -1500,7 +1562,7 @@ for (const theme of ['light','dark']) {
   const archive = read('assets/profile-archive-' + theme + '.svg');
 
   if (!systems.includes('data-layout="three-column-safe-grid"') ||
-      (systems.match(/data-system-cell=/g) || []).length < 3) {
+      (systems.match(/data-system-lifecycle=/g) || []).length < 3) {
     fail('desktop Systems lost bounded three-column safe grid in ' + theme);
   }
   if (!mobileSystems.includes('data-layout="four-safe-rows"')) {

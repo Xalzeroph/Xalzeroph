@@ -2739,15 +2739,15 @@ const selectedSystemsConstellationSvg = (themeName) => {
     const trackW = 300;
     const createdX = trackX + ((created - startMs) / spanMs) * trackW;
     const pushedX = trackX + ((pushed - startMs) / spanMs) * trackW;
-    const stars = Number(repo.stargazers_count || 0);
-    const forks = Number(repo.forks_count || 0);
-    const markerR = Math.min(6.2, 2.8 + Math.log2(stars + forks + 2) * .72);
+    const activeSpan = Math.max(1, pushed - created);
+    const lifetimeRatio = Math.max(0, Math.min(1, activeSpan / spanMs));
+    const markerR = 3.1 + lifetimeRatio * 2.4 + (recent ? .7 : 0);
     const createdDate = String(repo.created_at || '').slice(0, 10) || '—';
     const pushedDate = String(repo.pushed_at || '').slice(0, 10) || '—';
 
     return '<g data-system-lifecycle="' + i + '" data-system-recent="' + (recent ? 'true' : 'false') + '">' +
       '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 22)) + '</text>' +
-      '<text x="' + (x + 310) + '" y="' + (y + 18) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">' + xml(language) + ' · ★' + stars + ' · ⑂' + forks + '</text>' +
+      '<text x="' + (x + 310) + '" y="' + (y + 18) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">' + xml(language) + '</text>' +
       '<line x1="' + trackX + '" y1="' + (y + 54) + '" x2="' + (trackX + trackW) + '" y2="' + (y + 54) + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + pushedX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".62"/>' +
       '<circle cx="' + createdX.toFixed(1) + '" cy="' + (y + 54) + '" r="3.2" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
@@ -4936,7 +4936,7 @@ const mobileSystemsSvg = (themeName) => {
     const x1 = trackLeft + ((pushed - startMs) / spanMs) * trackW;
     return '<g data-mobile-system-lifecycle="' + i + '" data-system-recent="' + (recent ? 'true' : 'false') + '">' +
       '<text x="34" y="' + (y - 12) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="19" font-style="italic">' + xml(compactText(repo.name, 20)) + '</text>' +
-      '<text x="34" y="' + (y + 15) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(language) + ' · ★' + Number(repo.stargazers_count || 0) + ' · ⑂' + Number(repo.forks_count || 0) + '</text>' +
+      '<text x="34" y="' + (y + 15) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(language) + '</text>' +
       '<line x1="' + trackLeft + '" y1="' + y + '" x2="' + trackRight + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + x1.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3" opacity=".62"/>' +
       '<circle cx="' + x0.toFixed(1) + '" cy="' + y + '" r="3.4" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
