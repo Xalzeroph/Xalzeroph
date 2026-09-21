@@ -985,6 +985,21 @@ const contributionRhythmSvg = (themeName) => {
     semanticColors.green4
   ];
 
+  const snakeRoute = [];
+  for (let row = 0; row < 7; row += 1) {
+    const columns = Array.from({ length: weeks.length }, (_, i) => i);
+    if (row % 2) columns.reverse();
+    for (const weekIndex of columns) {
+      snakeRoute.push([
+        startX + weekIndex * step + cell / 2,
+        startY + row * step + cell / 2
+      ]);
+    }
+  }
+  const snakePath = snakeRoute
+    .map(([x, y], index) => (index ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1))
+    .join(' ');
+
   const squares = weeks.map((week, weekIndex) =>
     (week.contributionDays || []).map(day => {
       const count = Number(day.contributionCount || 0);
@@ -1001,9 +1016,7 @@ const contributionRhythmSvg = (themeName) => {
           );
       const x = startX + weekIndex * step;
       const y = startY + Number(day.weekday || 0) * step;
-      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${levels[intensity]}">
-        ${count > 0 ? `<animate attributeName="opacity" values=".72;1;.72" dur="${(3.2 + ((weekIndex + Number(day.weekday || 0)) % 7) * .21).toFixed(2)}s" repeatCount="indefinite"/>` : ''}
-      </rect>`;
+      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.5" fill="${levels[intensity]}" opacity="${intensity ? '.92' : '.56'}"/>`;
     }).join('')
   ).join('');
 
@@ -1030,19 +1043,27 @@ const contributionRhythmSvg = (themeName) => {
   ).join('');
 
   const total = Number(contributionCalendar.totalContributions || 0);
+  const snakeSegments = Array.from({ length: 8 }, (_, index) => {
+    const size = Math.max(4.8, 10.4 - index * .62);
+    const opacity = Math.max(.22, .96 - index * .095);
+    const color = index === 0 ? semanticColors.cyan : semanticColors.green4;
+    return `<rect x="${(-size / 2).toFixed(1)}" y="${(-size / 2).toFixed(1)}" width="${size.toFixed(1)}" height="${size.toFixed(1)}" rx="${(size * .32).toFixed(1)}" fill="${color}" opacity="${opacity.toFixed(2)}">
+      <animateMotion path="${snakePath}" dur="18s" begin="-${(index * .34).toFixed(2)}s" rotate="auto" repeatCount="indefinite"/>
+    </rect>`;
+  }).join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270">
+  return `<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="contribution-snake" data-motion-grammar="snake-chase" width="1200" height="270" viewBox="0 0 1200 270">
     <rect width="1200" height="270" fill="${t.bg}"/>
     <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CONTRIBUTION RHYTHM / 03</text>
     <text x="64" y="76" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="27">Public GitHub activity over the last year</text>
     ${monthLabels.join('')}
     ${weekdayLabels}
     ${squares}
-    ${scanningVeil(t, semanticColors.green3, startX - 8, startY - 8, 808, 112, 8.5)}
-    <circle r="4" fill="${semanticColors.cyan}" opacity=".9">
-      <animateMotion path="M ${startX} ${startY - 14} L ${startX + 780} ${startY - 14}" dur="6.8s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values=".2;1;.2" dur="1.5s" repeatCount="indefinite"/>
-    </circle>
+    <path d="${snakePath}" fill="none" stroke="${semanticColors.green3}" stroke-width="1" stroke-dasharray="2 7" opacity=".18">
+      <animate attributeName="stroke-dashoffset" values="0;-36" dur="4.8s" repeatCount="indefinite"/>
+    </path>
+    ${snakeSegments}
+    <text x="88" y="224" fill="${t.soft}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" letter-spacing=".7">SNAKE MODE · CONTRIBUTIONS = FOOD</text>
     ${kineticGlyph(t, 3, 1080, 55, .5)}
     <line x1="916" y1="98" x2="916" y2="226" stroke="${t.line}"/>
     <g transform="translate(950 110)">
@@ -1300,6 +1321,9 @@ const profileHeaderSvg = (themeName) => {
         '<feGaussianBlur stdDeviation="3.2" result="blur"/>' +
         '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
       '</filter>' +
+      '<clipPath id="wordmarkSweep"><rect x="-150" y="48" width="150" height="118">' +
+        '<animate attributeName="x" values="-150;720;-150" dur="8.8s" repeatCount="indefinite"/>' +
+      '</rect></clipPath>' +
     '</defs>' +
     '<rect width="1200" height="430" fill="' + t.bg + '"/>' +
     '<circle cx="958" cy="188" r="178" fill="url(#heroHalo)">' +
@@ -1312,7 +1336,8 @@ const profileHeaderSvg = (themeName) => {
       '<animate attributeName="y" values="58;250;58" dur="6.5s" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values=".15;.9;.15" dur="6.5s" repeatCount="indefinite"/>' +
     '</rect>' +
-    '<text x="58" y="146" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="102" font-style="italic" letter-spacing="-4.6">' + xml(displayLogin) + '</text>' +
+    '<text x="58" y="146" fill="' + t.ink + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-5.2">' + xml(displayLogin) + '</text>' +
+    '<text x="58" y="146" fill="' + semanticColors.cyan + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-5.2" opacity=".52" clip-path="url(#wordmarkSweep)">' + xml(displayLogin) + '</text>' +
     '<text x="64" y="186" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="3.6">' + xml(displayName.toUpperCase()) + '</text>' +
     '<line x1="64" y1="211" x2="688" y2="211" stroke="url(#headerAccent)" stroke-width="2" opacity=".62">' +
       '<animate attributeName="x2" values="180;688;180" dur="7.6s" repeatCount="indefinite"/>' +
@@ -1679,39 +1704,48 @@ const tickerSvg = (themeName) => {
     : '';
 
   const tickerText = [
-    'XALZEROPH',
     building ? 'BUILDING ' + building : '',
     shipping ? 'SHIPPING ' + shipping : '',
     contributing ? 'CONTRIBUTING ' + contributing : ''
-  ].filter(Boolean).join('   ·   ');
+  ].filter(Boolean).join('   ·   ') || 'XALZEROPH · LIVE';
 
   const cycleWidth = Math.max(
-    1120,
-    Math.min(2500, Math.round(tickerText.length * 9.2 + 180))
+    900,
+    Math.min(2300, Math.round(tickerText.length * 8.4 + 220))
   );
-  const cycleDuration = Math.max(24, Math.min(46, cycleWidth / 54));
+  const cycleDuration = Math.max(22, Math.min(44, cycleWidth / 52));
+  const laneX = 198;
+  const laneWidth = 818;
+  const textX = 216;
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="86" viewBox="0 0 1200 86">' +
-    '<defs><clipPath id="tickerClip"><rect x="64" y="0" width="1072" height="86"/></clipPath></defs>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="status-tape" data-motion-grammar="marquee-lane" width="1200" height="86" viewBox="0 0 1200 86">' +
+    '<defs>' +
+      '<clipPath id="tickerClip"><rect x="' + laneX + '" y="12" width="' + laneWidth + '" height="62"/></clipPath>' +
+      '<linearGradient id="tickerFadeLeft" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + t.bg + '"/><stop offset="1" stop-color="' + t.bg + '" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="tickerFadeRight" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="' + t.bg + '"/><stop offset="1" stop-color="' + t.bg + '" stop-opacity="0"/></linearGradient>' +
+    '</defs>' +
     '<rect width="1200" height="86" fill="' + t.bg + '"/>' +
     '<line x1="64" y1="10" x2="1136" y2="10" stroke="' + t.line + '"/>' +
     '<line x1="64" y1="76" x2="1136" y2="76" stroke="' + t.line + '"/>' +
+    '<line x1="180" y1="22" x2="180" y2="64" stroke="' + t.line + '" opacity=".9"/>' +
+    '<line x1="1034" y1="22" x2="1034" y2="64" stroke="' + t.line + '" opacity=".9"/>' +
     '<circle cx="78" cy="43" r="5" fill="' + semanticColors.teal + '">' +
       '<animate attributeName="r" values="4;7;4" dur="2.3s" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values="1;.45;1" dur="2.3s" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<text x="96" y="47" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.7">NOW</text>' +
+    '<text x="96" y="47" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="1.7">NOW</text>' +
     '<g clip-path="url(#tickerClip)">' +
       '<g>' +
-        '<text x="184" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
-        '<text x="' + (184 + cycleWidth) + '" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
+        '<text x="' + textX + '" y="49" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="650" letter-spacing=".35">' + xml(tickerText) + '</text>' +
+        '<text x="' + (textX + cycleWidth) + '" y="49" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="650" letter-spacing=".35">' + xml(tickerText) + '</text>' +
         '<animateTransform attributeName="transform" type="translate" from="0 0" to="-' + cycleWidth + ' 0" dur="' + cycleDuration.toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</g>' +
     '</g>' +
+    '<rect x="' + laneX + '" y="14" width="32" height="58" fill="url(#tickerFadeLeft)" pointer-events="none"/>' +
+    '<rect x="' + (laneX + laneWidth - 32) + '" y="14" width="32" height="58" fill="url(#tickerFadeRight)" pointer-events="none"/>' +
     svgBrandMark(t, 1136, 49) +
   '</svg>';
 };
-
 
 const selectedSystemsOrbitSvg = (themeName) => {
   const t = themes[themeName];
@@ -2807,6 +2841,7 @@ const zhSvgReplacements = [
   ['RECENTLY PUSHED', '近期推送'],
   ['CONTRIBUTION RHYTHM / 03', '贡献节奏 / 03'],
   ['Public GitHub activity over the last year', '过去一年的公开 GitHub 活跃度'],
+  ['SNAKE MODE · CONTRIBUTIONS = FOOD', '贪吃蛇模式 · 贡献 = 食物'],
   ['CONTRIBUTIONS', '贡献数'],
   ['ACTIVE DAYS', '活跃天数'],
   ['LONGEST STREAK', '最长连续活跃'],
@@ -3336,10 +3371,18 @@ const currentSignalMarkdown = (locale = 'en') => {
 
   if (!segments.length) return '';
 
+  const arcade = linkChip(
+    locale === 'zh' ? '互动游乐场' : 'Profile Arcade',
+    'https://xalzeroph.github.io/arcade.html',
+    { kind: 'website', strong: true }
+  );
+
   return '<p align="center"><sub>' +
     (locale === 'zh' ? 'NOW / 当前' : 'NOW') +
-    '</sub> &nbsp;·&nbsp; ' +
-    segments.join(' &nbsp;·&nbsp; ') +
+    '</sub><br>' +
+    segments.join('<br>') +
+    '<br><sub>' + (locale === 'zh' ? '游玩' : 'PLAY') + '</sub> ' +
+    arcade +
     '</p>';
 };
 
@@ -3625,7 +3668,7 @@ const mobileHeaderSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="620" viewBox="0 0 720 620" data-mobile-surface="hero">' +
     '<rect width="720" height="620" fill="' + t.bg + '"/>' +
-    '<text x="36" y="88" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="70" font-style="italic" letter-spacing="-3">' + xml(login) + '</text>' +
+    '<text x="36" y="88" fill="' + t.ink + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="-3.1">' + xml(login) + '</text>' +
     '<text x="40" y="122" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" letter-spacing="2.4">' + xml(name.toUpperCase()) + '</text>' +
     '<line x1="40" y1="146" x2="680" y2="146" stroke="' + semanticColors.violet + '" stroke-width="2">' +
       '<animate attributeName="x2" values="180;680;180" dur="7s" repeatCount="indefinite"/>' +

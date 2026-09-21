@@ -156,10 +156,10 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
 
 if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
 if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
-if (!readme.includes('<sub>NOW</sub> &nbsp;·&nbsp; <sub>BUILDING</sub>')) fail('English live NOW signal missing');
+if (!readme.includes('<sub>NOW</sub><br><sub>BUILDING</sub>')) fail('English live NOW signal missing');
 if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
 if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
-if (!readmeZh.includes('<sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<sub>NOW / 当前</sub><br><sub>构建</sub>')) fail('Chinese live NOW signal missing');
 if (!readmeZh.includes('<sub>发布</sub>')) fail('Chinese shipping signal missing');
 if (!readmeZh.includes('<sub>协作</sub>')) fail('Chinese contributing signal missing');
 
@@ -375,6 +375,8 @@ for (const [locale, source] of readmes) {
 for (const theme of ['light', 'dark']) {
   const mosaic = read('assets/profile-research-mosaic-' + theme + '.svg');
   const cadence = read('assets/profile-cadence-' + theme + '.svg');
+  const contribSnake = read('assets/profile-contrib-' + theme + '.svg');
+  const tickerRail = read('assets/profile-ticker-' + theme + '.svg');
 
   const mosaicTiles = [...mosaic.matchAll(
     /<rect data-signal-tile="1" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g
@@ -408,6 +410,19 @@ for (const theme of ['light', 'dark']) {
   }
   if (!cadence.includes('data-motion-grammar="sweep-cursor"')) {
     fail('activity cadence motion grammar missing in ' + theme);
+  }
+  if (!contribSnake.includes('data-visual-grammar="contribution-snake"')) {
+    fail('contribution snake visual grammar missing in ' + theme);
+  }
+  if (!contribSnake.includes('data-motion-grammar="snake-chase"')) {
+    fail('contribution snake motion grammar missing in ' + theme);
+  }
+  if (!tickerRail.includes('data-motion-grammar="marquee-lane"')) {
+    fail('ticker marquee lane motion grammar missing in ' + theme);
+  }
+  const tickerClip = tickerRail.match(/id="tickerClip"><rect x="([\d.]+)"[^>]+width="([\d.]+)"/);
+  if (!tickerClip || Number(tickerClip[1]) < 190 || Number(tickerClip[1]) + Number(tickerClip[2]) > 1020) {
+    fail('ticker moving lane overlaps protected static regions in ' + theme);
   }
 }
 
@@ -678,6 +693,7 @@ const forbiddenChineseUiFragments = [
   'TOTAL FORKS',
   'RECENTLY PUSHED',
   'Public GitHub activity over the last year',
+  'SNAKE MODE · CONTRIBUTIONS = FOOD',
   '>CONTRIBUTIONS<',
   '>LONGEST STREAK<',
   'GENERATED FROM GITHUB CONTRIBUTION CALENDAR',
