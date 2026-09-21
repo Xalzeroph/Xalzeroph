@@ -3126,12 +3126,11 @@ const languageSwitchMarkdown = (locale = 'en') => {
 };
 
 const replaceLanguageSwitch = (source, locale = 'en') => {
-  const next = source.replace(
-    /^<p align="right">[^\n]*<\/p>$/m,
-    languageSwitchMarkdown(locale)
-  );
-  if (next === source) throw new Error('Language switch rail not found');
-  return next;
+  const pattern = /^<p align="right">[^\n]*<\/p>$/m;
+  if (!pattern.test(source)) {
+    throw new Error('Language switch rail not found');
+  }
+  return source.replace(pattern, languageSwitchMarkdown(locale));
 };
 
 const identityMarkdown = (locale = 'en') => {
