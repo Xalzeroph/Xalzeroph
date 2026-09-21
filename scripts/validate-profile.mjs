@@ -108,7 +108,9 @@ for (const [locale, source] of readmes) {
   for (const match of htmlAnchors) {
     const nativeWorkflowBadge =
       match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
-    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge) {
+    const shieldsIdentityBadge =
+      match[1].includes('https://img.shields.io/static/v1?');
+    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
     }
@@ -299,6 +301,59 @@ for (const [locale, source] of readmes) {
 }
 
 
+for (const [locale, source] of readmes) {
+  const identityBlock = generatedMarkerBlock(source, 'profile_identity');
+  const shieldImages = [...identityBlock.matchAll(/<img\b[^>]+src="([^"]*img\.shields\.io[^"]*)"[^>]*>/g)]
+    .map(match => match[1].replaceAll('&amp;', '&'));
+
+  if (shieldImages.length < 3 || shieldImages.length > 8) {
+    fail(locale + ' identity Shields badge count outside curated bounds: ' + shieldImages.length);
+  }
+  for (const src of shieldImages) {
+    if (!/^https:\/\/img\.shields\.io\/static\/v1\?/.test(src)) {
+      fail(locale + ' identity badge must use Shields static/v1');
+    }
+    if (!/[?&]style=flat-square(?:&|$)/.test(src)) {
+      fail(locale + ' identity badge must use flat-square style');
+    }
+  }
+
+  const outsideIdentity = source.replace(
+    /<!-- profile_identity starts -->[\s\S]*?<!-- profile_identity ends -->/,
+    ''
+  );
+  if (/img\.shields\.io/i.test(outsideIdentity)) {
+    fail(locale + ' Shields badges are reserved for the identity surface');
+  }
+
+  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究图谱' : 'Research Atlas');
+  if (!researchBlock.includes('profile-research-mosaic-')) {
+    fail(locale + ' Research domain lost weighted signal mosaic detail');
+  }
+
+  const activityBlock = sectionBlock(source, locale === 'zh' ? '活动' : 'Activity');
+  if (!activityBlock.includes('profile-cadence-')) {
+    fail(locale + ' Activity domain lost cadence raster detail');
+  }
+}
+
+for (const theme of ['light', 'dark']) {
+  const mosaic = read('assets/profile-research-mosaic-' + theme + '.svg');
+  const cadence = read('assets/profile-cadence-' + theme + '.svg');
+  if (!mosaic.includes('data-visual-grammar="weighted-treemap"')) {
+    fail('research mosaic visual grammar missing in ' + theme);
+  }
+  if (!mosaic.includes('data-motion-grammar="tile-reveal"')) {
+    fail('research mosaic motion grammar missing in ' + theme);
+  }
+  if (!cadence.includes('data-visual-grammar="event-raster"')) {
+    fail('activity cadence visual grammar missing in ' + theme);
+  }
+  if (!cadence.includes('data-motion-grammar="sweep-cursor"')) {
+    fail('activity cadence motion grammar missing in ' + theme);
+  }
+}
+
 const markerNames = [
   'profile_identity',
   'publication_stream',
@@ -366,7 +421,10 @@ for (const [locale, source] of readmes) {
       const nativeWorkflowBadge =
         name === 'workflow_status' &&
         match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
-      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge) {
+      const shieldsIdentityBadge =
+        name === 'profile_identity' &&
+        match[1].includes('https://img.shields.io/static/v1?');
+      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge) {
         fail(locale + ' generated marker link is not an approved pill/badge: ' + name);
       }
     }
@@ -391,6 +449,7 @@ for (const [locale, source] of readmes) {
 const generatedStems = [
   'ticker',
   'research',
+  'research-mosaic',
   'systems',
   'capabilities',
   'metrics',
@@ -404,6 +463,7 @@ const generatedStems = [
   'footprint',
   'console',
   'activity',
+  'cadence',
   'name',
   'publications',
   'navigation',
@@ -438,6 +498,7 @@ const compactRailAssets = new Set([
 const animationCeilings = new Map([
   ['header', 72],
   ['research', 42],
+  ['research-mosaic', 48],
   ['systems', 56],
   ['capabilities', 42],
   ['contrib', 72],
@@ -450,6 +511,7 @@ const animationCeilings = new Map([
   ['footprint', 48],
   ['console', 42],
   ['activity', 56],
+  ['cadence', 36],
   ['name', 60],
   ['publications', 60],
   ['navigation', 48],
@@ -460,6 +522,7 @@ const animationCeilings = new Map([
 const animationFloors = new Map([
   ['header', 14],
   ['research', 4],
+  ['research-mosaic', 8],
   ['systems', 10],
   ['capabilities', 6],
   ['contrib', 4],
@@ -472,6 +535,7 @@ const animationFloors = new Map([
   ['footprint', 8],
   ['console', 7],
   ['activity', 10],
+  ['cadence', 6],
   ['name', 16],
   ['publications', 8],
   ['navigation', 8],
@@ -919,8 +983,10 @@ for (const [locale, source] of readmes) {
 
   for (const imageSource of localImageSources) {
     if (!imageSource.startsWith('./assets/')) {
-      if (!nativeWorkflowBadgePattern.test(imageSource)) {
-        fail(locale + ' README image source must be repository-local or the native updater badge: ' + imageSource);
+      const shieldsIdentityBadge =
+        /^https:\/\/img\.shields\.io\/static\/v1\?/.test(imageSource);
+      if (!nativeWorkflowBadgePattern.test(imageSource) && !shieldsIdentityBadge) {
+        fail(locale + ' README image source must be repository-local, an approved Shields identity badge, or the native updater badge: ' + imageSource);
       }
       continue;
     }
@@ -938,8 +1004,7 @@ const forbiddenExternalWidgets = [
   'readme-typing-svg',
   'streak-stats',
   'visitor-badge',
-  'komarev.com',
-  'shields.io'
+  'komarev.com'
 ];
 
 for (const [locale, source] of readmes) {
