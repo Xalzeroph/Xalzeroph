@@ -991,3 +991,61 @@ Three roles remain authoritative:
 - machine/data: ui-monospace → SFMono → Menlo → Monaco → Consolas → Liberation Mono → Courier New.
 
 Mobile layouts deliberately increase effective type size rather than preserving desktop density. Default mobile labels must remain readable after GitHub scales the asset into the content column.
+
+
+## Fourth-pass findings — multiscale cosmos, bounded geometry, and achievements
+
+### Hero: universe, not solar system
+
+The hero must read at several astronomical scales simultaneously rather than as one central star with orbiting bodies.
+
+Required composition layers:
+
+- deep-space star field;
+- nebular fields / dust-like diffuse structure;
+- multiple galaxies at different apparent scales;
+- sparse cosmic-web relationships;
+- large-scale trajectories that cross local galaxy structure;
+- restrained motion at the object/group level rather than per-particle animation.
+
+The desktop and mobile hero generators therefore use a multiscale cosmic grammar. The profile login remains live source data, while its wordmark is rendered with an editorial calligraphic treatment and an animated vector flourish.
+
+The older single-object / solar-system visual grammar is no longer an acceptable hero fallback.
+
+### NOW: compact live ledger
+
+NOW is a temporal pointer surface, not another hero card.
+
+Rules:
+
+- BUILDING, SHIPPING, CONTRIBUTING, and PLAY occupy separate ledger rows;
+- BUILDING may expose a small ranked set of the most recently pushed source repositories, each on its own line;
+- repository names, dates, languages, releases, and PR evidence remain live data;
+- visual treatment must stay compact enough that it does not compete with the main hero.
+
+### SVG boundary contract
+
+Every generated profile SVG now explicitly clips to its viewport with `overflow="hidden"`.
+
+The Research Topology renderer additionally uses a bounded layout envelope. Its signal and repository radii must keep every generated node and edge inside the canonical 1200×620 viewport. Validation rejects negative or out-of-range topology geometry.
+
+This corrects the earlier topology layout where the outer signal radius could place a top node at a negative Y coordinate.
+
+### GitHub Achievement Wall
+
+The previous audit treated badge walls as a non-goal because generic hard-coded skill/trophy walls duplicate information and become maintenance burdens. The user has now explicitly requested a dedicated GitHub achievement surface, so the rule is refined rather than discarded:
+
+- generic/manual badge walls remain prohibited;
+- GitHub account achievements are allowed as measured profile state;
+- the wall lives under Observatory because it is account-level observed state;
+- achievements are discovered from the public GitHub profile, not listed manually;
+- slug, display name, multiplier, and canonical achievement URL are stored in canonical profile data;
+- new or changed achievements participate in the profile snapshot hash;
+- local SVG medallions are generated from the canonical achievement data;
+- no third-party trophy service is introduced.
+
+If achievement discovery temporarily yields no entries, the renderer remains structurally valid rather than requiring a manually maintained fallback list.
+
+### Motion budget
+
+Cosmic density must not be implemented as one animation per star. Large particle sets remain mostly static while galaxies, nebular fields, paths, and selected highlights carry motion. The validator retains per-surface animation ceilings so a richer visual hierarchy cannot silently become a rendering-performance regression.
