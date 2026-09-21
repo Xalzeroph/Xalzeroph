@@ -757,28 +757,28 @@ const compactRailAssets = new Set([
 ]);
 
 const animationCeilings = new Map([
-  ['header', 96],
+  ['header', 140],
   ['horizon', 16],
-  ['galaxy', 120],
-  ['research', 58],
+  ['galaxy', 170],
+  ['research', 78],
   ['research-mosaic', 48],
-  ['systems', 72],
+  ['systems', 92],
   ['capabilities', 42],
   ['contrib', 72],
   ['contrib3d', 18],
   ['terrain', 48],
   ['trajectory', 36],
-  ['observatory', 64],
+  ['observatory', 84],
   ['stars', 42],
   ['milestones', 56],
   ['topology', 110],
-  ['footprint', 64],
+  ['footprint', 84],
   ['console', 42],
-  ['activity', 72],
+  ['activity', 94],
   ['cadence', 36],
   ['name', 60],
   ['publications', 60],
-  ['archive', 44],
+  ['archive', 64],
   ['navigation', 48],
   ['ticker', 24],
   ['footer', 32]
@@ -1351,8 +1351,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="embedded-seam-cosmic-v30"')) {
-      fail('v30 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="fully-animated-cosmic-v31"')) {
+      fail('v31 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1647,6 +1647,52 @@ for (const [locale, source] of readmes) {
   }
 }
 
+const assertAnimatedStarfield = (source, name, minStars = 8) => {
+  if (!source.includes('data-animated-starfield="parallax-3-layer"')) {
+    fail(name + ' lost the shared animated starfield primitive');
+    return;
+  }
+  if ((source.match(/data-star-layer=/g) || []).length < 3) {
+    fail(name + ' must keep three parallax star layers');
+  }
+  if ((source.match(/data-animated-star="1"/g) || []).length < minStars) {
+    fail(name + ' animated star population fell below ' + minStars);
+  }
+  if ((source.match(/<animateTransform\b/g) || []).length < 3) {
+    fail(name + ' starfield lost three-layer drift animation');
+  }
+};
+
+for (const theme of ['light','dark']) {
+  assertAnimatedStarfield(read('assets/profile-header-' + theme + '.svg'), 'desktop Hero ' + theme, 200);
+  assertAnimatedStarfield(read('assets/profile-header-mobile-' + theme + '.svg'), 'mobile Hero ' + theme, 100);
+  assertAnimatedStarfield(read('assets/profile-galaxy-' + theme + '.svg'), 'desktop Galaxy ' + theme, 160);
+  assertAnimatedStarfield(read('assets/profile-galaxy-mobile-' + theme + '.svg'), 'mobile Galaxy ' + theme, 90);
+
+  const ambient = [
+    ['research','signal-nebula','spectral-parallax'],
+    ['systems','constellation-dust','constellation-orbit'],
+    ['footprint','collaboration-stream','current-parallax'],
+    ['observatory','stellar-observation','lens-parallax'],
+    ['activity','chronology-comet','temporal-parallax'],
+    ['archive','archive-horizon','redshift-parallax']
+  ];
+  for (const [stem, mode, motion] of ambient) {
+    const desktop = read('assets/profile-' + stem + '-' + theme + '.svg');
+    const mobile = read('assets/profile-' + stem + '-mobile-' + theme + '.svg');
+    if (!desktop.includes('data-atmosphere-animated="true"') ||
+        !desktop.includes('data-atmosphere-motion="' + motion + '"')) {
+      fail(stem + ' desktop atmosphere lost animated ' + motion + ' profile in ' + theme);
+    }
+    if (!mobile.includes('data-atmosphere-animated="true"') ||
+        !mobile.includes('data-atmosphere-motion="' + motion + '"')) {
+      fail(stem + ' mobile atmosphere lost animated ' + motion + ' profile in ' + theme);
+    }
+    assertAnimatedStarfield(desktop, stem + ' desktop atmosphere ' + theme, 18);
+    assertAnimatedStarfield(mobile, stem + ' mobile atmosphere ' + theme, 10);
+  }
+}
+
 const forbiddenExternalWidgets = [
   'github-readme-stats',
   'github-profile-trophy',
@@ -1840,7 +1886,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 30) fail('.profile-state.json version must be 17');
+if (state.version !== 31) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

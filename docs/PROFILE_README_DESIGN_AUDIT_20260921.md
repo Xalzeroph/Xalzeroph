@@ -1602,3 +1602,45 @@ The replacement is deliberately quieter:
 The scalability model changes from “one extra transition asset per edge” to “one manifest entry per destination domain”. A future domain can extend the handoff manifest without adding another full-width README surface.
 
 CI now explicitly rejects standalone `profile-transition-*` references and verifies the embedded handoff grammar set plus the Galaxy tonal edge fade.
+
+
+## Twenty-third-pass authority — fully animated starfields v31
+
+v31 makes every starfield a living surface while preserving the restrained astronomical tempo.
+
+### Shared three-layer starfield primitive
+All major cosmic surfaces now use `animatedStarfieldSvg`. Every star belongs to one of three depth layers. The layers drift at different velocities and directions, so even stars without individual twinkle keyframes are continuously animated through parallax. A minority of stars additionally twinkle on long, phase-offset opacity cycles.
+
+This avoids the two common failure modes of profile animation:
+- a visually static field with only a handful of blinking dots;
+- hundreds of independently animated stars producing noisy, expensive SVGs.
+
+### Coverage
+The shared animated starfield now drives:
+- desktop Sweet Banner;
+- mobile Sweet Banner;
+- desktop Galaxy Portfolio;
+- mobile Galaxy Portfolio;
+- Research;
+- Systems;
+- Open Source;
+- Observatory;
+- Activity;
+- Long View;
+- and the six corresponding mobile analytical surfaces.
+
+### Unique ambient motion
+The six analytical domains keep different starfield motion profiles:
+- Research — spectral parallax;
+- Systems — constellation orbit;
+- Open Source — current parallax;
+- Observatory — lens parallax;
+- Activity — temporal parallax;
+- Long View — redshift parallax.
+
+Each domain also retains its distinct local phenomenon: spectral fan, constellation locator, collaboration current, observation lens, moving comet, or redshift horizon.
+
+### Performance and accessibility
+Desktop focal fields carry more stars; mobile fields use reduced populations and lower opacity while retaining all three parallax layers. Existing `prefers-reduced-motion` handling continues to suppress SVG animation for users who request reduced motion.
+
+CI now verifies star population, three depth layers, transform animation, and the distinct desktop/mobile ambient motion profiles.

@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 30;
+const STATE_SCHEMA_VERSION = 31;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -981,33 +981,205 @@ const sectionChrome = (t, index, height, domainId = '') => {
   '</g>';
 };
 
-const cosmicEditorialAtmosphereSvg = (t, index, height, mode = 'field') => {
+const animatedStarfieldSvg = (width, height, count, seedOffset = 0, options = {}) => {
+  const id = options.id || 'field';
+  const xMin = Number(options.xMin ?? 0);
+  const xMax = Number(options.xMax ?? width);
+  const yMin = Number(options.yMin ?? 0);
+  const yMax = Number(options.yMax ?? height);
+  const opacityScale = Number(options.opacityScale ?? 1);
+  const twinkleEvery = Math.max(3, Number(options.twinkleEvery ?? 8));
+  const drifts = options.drifts || [[-2.2,1.1],[2.8,-1.4],[-3.8,1.8]];
+  const durations = options.durations || [118,88,64];
+  const palette = options.palette || [
+    semanticColors.starWhite,
+    semanticColors.starWhite,
+    semanticColors.blueBright,
+    semanticColors.cyan,
+    semanticColors.warmWhite
+  ];
+  const layers = [[],[],[]];
+
+  for (let i = 0; i < count; i += 1) {
+    const layer = i % 3;
+    const seed = seedOffset + i * 53 + layer * 101;
+    const x = xMin + galaxyNoise(seed + 1) * Math.max(1, xMax - xMin);
+    const y = yMin + galaxyNoise(seed + 7) * Math.max(1, yMax - yMin);
+    const near = layer === 2;
+    const r = (.20 + galaxyNoise(seed + 13) * (near ? 1.08 : layer === 1 ? .78 : .52));
+    const baseOpacity = (.055 + galaxyNoise(seed + 17) * (near ? .34 : layer === 1 ? .24 : .16)) * opacityScale;
+    const bright = i % 29 === 0;
+    const color = bright
+      ? palette[(i + layer) % palette.length]
+      : (i % 17 === 0 ? semanticColors.blueBright : semanticColors.starWhite);
+    const maxOpacity = Math.min(.86, baseOpacity * (bright ? 2.2 : 1.65) + .08);
+    const minOpacity = Math.max(.025, baseOpacity * .38);
+    const twinkle = (i % twinkleEvery === 0 || bright)
+      ? '<animate attributeName="opacity" values="' + minOpacity.toFixed(3) + ';' +
+        maxOpacity.toFixed(3) + ';' + minOpacity.toFixed(3) + '" dur="' +
+        (10.8 + galaxyNoise(seed + 31) * 17 + layer * 3.7).toFixed(1) +
+        's" begin="' + (-galaxyNoise(seed + 37) * 9).toFixed(1) + 's" repeatCount="indefinite"/>'
+      : '';
+    layers[layer].push(
+      '<circle data-animated-star="1" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) +
+      '" r="' + r.toFixed(2) + '" fill="' + color + '" opacity="' +
+      Math.min(.62, baseOpacity).toFixed(3) + '">' + twinkle + '</circle>'
+    );
+  }
+
+  const layerNames = ['far','mid','near'];
+  return '<g data-animated-starfield="parallax-3-layer" data-starfield-id="' + id +
+    '" data-starfield-motion="' + (options.motion || 'deep-parallax') + '">' +
+    layers.map((items, layer) => {
+      const drift = drifts[layer] || drifts.at(-1);
+      const dur = durations[layer] || durations.at(-1);
+      return '<g data-star-layer="' + layerNames[layer] + '">' +
+        items.join('') +
+        '<animateTransform attributeName="transform" type="translate" values="0 0;' +
+          Number(drift[0]).toFixed(1) + ' ' + Number(drift[1]).toFixed(1) +
+          ';0 0" dur="' + Number(dur).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</g>';
+    }).join('') +
+  '</g>';
+};
+
+const atmosphereMotionProfiles = {
+  'signal-nebula': {
+    motion: 'spectral-parallax',
+    drifts: [[-1.4,.6],[2.0,-.8],[-2.8,1.0]],
+    durations: [132,101,76]
+  },
+  'constellation-dust': {
+    motion: 'constellation-orbit',
+    drifts: [[.7,-1.0],[-1.6,.7],[2.2,-.5]],
+    durations: [146,109,82]
+  },
+  'collaboration-stream': {
+    motion: 'current-parallax',
+    drifts: [[-2.0,0],[2.8,.4],[-3.6,-.5]],
+    durations: [124,92,68]
+  },
+  'stellar-observation': {
+    motion: 'lens-parallax',
+    drifts: [[.8,.5],[-1.2,-.9],[1.8,1.1]],
+    durations: [154,118,89]
+  },
+  'chronology-comet': {
+    motion: 'temporal-parallax',
+    drifts: [[-1.2,-.4],[2.4,.7],[-3.2,1.0]],
+    durations: [138,97,71]
+  },
+  'archive-horizon': {
+    motion: 'redshift-parallax',
+    drifts: [[.9,-.6],[-1.8,.4],[2.5,-.7]],
+    durations: [162,121,93]
+  }
+};
+
+const cosmicEditorialAtmosphereSvg = (t, index, height, mode = 'field', options = {}) => {
+  const width = Number(options.width || 1200);
+  const mobile = Boolean(options.mobile);
+  const profile = atmosphereMotionProfiles[mode] || {
+    motion: 'editorial-parallax',
+    drifts: [[-1,.5],[1.5,-.7],[-2,.9]],
+    durations: [150,112,86]
+  };
   const colorA = signalColor(index);
   const colorB = signalColor(index + 3);
-  const stars = Array.from({ length: 11 }, (_, i) => {
-    const x = i < 6
-      ? 928 + ((i * 37 + index * 19) % 184)
-      : 74 + ((i * 53 + index * 17) % 184);
-    const y = 126 + ((i * 79 + index * 31) % Math.max(80, height - 190));
-    const r = .45 + (i % 4) * .27;
-    const fill = i % 5 === 0 ? colorA : i % 7 === 0 ? colorB : semanticColors.starWhite;
-    return '<circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(2) +
-      '" fill="' + fill + '" opacity="' + (.07 + (i % 6) * .035).toFixed(2) + '">' +
-      (i % 4 === 0
-        ? '<animate attributeName="opacity" values=".05;.42;.05" dur="' +
-          (12.5 + i * .71 + index * .09).toFixed(1) + 's" repeatCount="indefinite"/>'
-        : '') +
-    '</circle>';
-  }).join('');
-  const trailY = Math.max(118, Math.min(height - 52, 152 + (index % 5) * 44));
-  return '<g data-cosmic-atmosphere="' + mode + '" opacity=".72">' +
-    stars +
-    '<path d="M 930 ' + trailY + ' C 982 ' + (trailY - 18) + ', 1044 ' + (trailY + 14) +
-      ', 1114 ' + (trailY - 6) + '" fill="none" stroke="' + colorA +
-      '" stroke-width=".65" opacity=".18" stroke-dasharray="1 12">' +
-      '<animate attributeName="stroke-dashoffset" values="0;-72" dur="' +
-      (24 + index * .43).toFixed(1) + 's" repeatCount="indefinite"/>' +
-    '</path>' +
+  const xMin = mobile ? width * .52 : width * .70;
+  const xMax = width - (mobile ? 18 : 40);
+  const yMin = mobile ? 112 : 116;
+  const yMax = Math.max(yMin + 40, height - (mobile ? 28 : 42));
+  const starfield = animatedStarfieldSvg(
+    width,
+    height,
+    mobile ? 15 : 24,
+    index * 79 + (mobile ? 400 : 0),
+    {
+      id: mode + (mobile ? '-mobile' : '-desktop'),
+      xMin,
+      xMax,
+      yMin,
+      yMax,
+      opacityScale: mobile ? .60 : .72,
+      twinkleEvery: mobile ? 5 : 6,
+      drifts: profile.drifts,
+      durations: profile.durations,
+      motion: profile.motion
+    }
+  );
+
+  const sx = value => mobile ? value * .60 : value;
+  const sy = value => mobile ? value * .94 : value;
+  const maxY = Math.max(150, height - 48);
+  let phenomenon = '';
+
+  if (mode === 'signal-nebula') {
+    const y = Math.min(maxY, mobile ? 204 : 190);
+    phenomenon =
+      '<path d="M ' + sx(850) + ' ' + sy(y) + ' C ' + sx(930) + ' ' + sy(y-46) +
+      ', ' + sx(1030) + ' ' + sy(y+40) + ', ' + sx(1160) + ' ' + sy(y-12) +
+      '" fill="none" stroke="' + colorA + '" stroke-width="' + (mobile ? 8 : 14) +
+      '" opacity=".025"><animate attributeName="opacity" values=".012;.050;.012" dur="31s" repeatCount="indefinite"/></path>' +
+      [0,1,2,3].map(i => {
+        const x=sx(920+i*58);
+        return '<line x1="'+x+'" y1="'+sy(y-42)+'" x2="'+x+'" y2="'+sy(y+48)+
+          '" stroke="'+(i%2?colorB:colorA)+'" stroke-width=".6" opacity=".13">' +
+          '<animate attributeName="opacity" values=".04;.22;.04" dur="'+(12+i*2.4)+'s" repeatCount="indefinite"/></line>';
+      }).join('');
+  } else if (mode === 'constellation-dust') {
+    const pts=[[900,154],[966,128],[1034,174],[1100,144],[1012,226],[1130,230]]
+      .map(([x,y])=>[sx(x),sy(Math.min(maxY,y))]);
+    phenomenon =
+      pts.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(1.0+(i%3)*.35)+
+        '" fill="'+(i%2?colorA:colorB)+'" opacity=".22"><animate attributeName="opacity" values=".08;.40;.08" dur="'+
+        (9+i*1.5)+'s" repeatCount="indefinite"/></circle>').join('') +
+      [[0,1],[1,2],[2,3],[1,4],[2,4],[3,5]].map(([a,b])=>
+        '<line x1="'+pts[a][0]+'" y1="'+pts[a][1]+'" x2="'+pts[b][0]+'" y2="'+pts[b][1]+
+        '" stroke="'+colorA+'" stroke-width=".45" opacity=".09"/>'
+      ).join('') +
+      '<circle r="1.8" fill="'+semanticColors.starWhite+'" opacity=".50"><animateMotion path="M '+
+        pts[0][0]+' '+pts[0][1]+' L '+pts[1][0]+' '+pts[1][1]+' L '+pts[2][0]+' '+pts[2][1]+
+        ' L '+pts[3][0]+' '+pts[3][1]+'" dur="24s" repeatCount="indefinite"/></circle>';
+  } else if (mode === 'collaboration-stream') {
+    phenomenon = [0,1,2].map((i)=>{
+      const y=sy(Math.min(maxY,158+i*54));
+      return '<path d="M '+sx(840)+' '+y+' C '+sx(930)+' '+(y-sy(20))+', '+sx(1030)+' '+(y+sy(18))+
+        ', '+sx(1160)+' '+(y-sy(7))+'" fill="none" stroke="'+(i===1?colorB:colorA)+
+        '" stroke-width="'+(.7+i*.28)+'" opacity=".12" stroke-dasharray="'+(2+i)+' '+(14+i*2)+'">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-92" dur="'+(18+i*4)+'s" repeatCount="indefinite"/></path>';
+    }).join('');
+  } else if (mode === 'stellar-observation') {
+    const cx=sx(1032), cy=sy(Math.min(maxY,194));
+    phenomenon =
+      '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+sx(92)+'" ry="'+sy(36)+
+      '" fill="none" stroke="'+colorA+'" stroke-width=".55" opacity=".11">' +
+      '<animate attributeName="rx" values="'+sx(82)+';'+sx(100)+';'+sx(82)+'" dur="25s" repeatCount="indefinite"/></ellipse>' +
+      '<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+sx(48)+'" ry="'+sy(68)+
+      '" fill="none" stroke="'+colorB+'" stroke-width=".45" opacity=".09">' +
+      '<animate attributeName="ry" values="'+sy(58)+';'+sy(76)+';'+sy(58)+'" dur="31s" repeatCount="indefinite"/></ellipse>';
+  } else if (mode === 'chronology-comet') {
+    const y=sy(Math.min(maxY,210));
+    phenomenon =
+      '<line x1="'+sx(864)+'" y1="'+(y-sy(28))+'" x2="'+sx(1060)+'" y2="'+(y+sy(18))+
+      '" stroke="'+colorA+'" stroke-width=".75" opacity=".09"/>' +
+      '<circle cx="'+sx(930)+'" cy="'+(y-sy(10))+'" r="2.2" fill="'+colorB+'" opacity=".55">' +
+      '<animate attributeName="cx" values="'+sx(900)+';'+sx(1090)+';'+sx(900)+'" dur="18s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cy" values="'+(y-sy(16))+';'+(y+sy(24))+';'+(y-sy(16))+'" dur="18s" repeatCount="indefinite"/></circle>';
+  } else if (mode === 'archive-horizon') {
+    const y=sy(Math.min(maxY,214));
+    phenomenon = [0,1,2].map(i=>
+      '<path d="M '+sx(820-i*12)+' '+y+' C '+sx(920)+' '+(y-sy(46-i*14))+', '+sx(1040)+' '+
+      (y-sy(34-i*12))+', '+sx(1160)+' '+(y-sy(4-i*3))+'" fill="none" stroke="'+
+      (i===2?semanticColors.redShift:(i%2?colorB:colorA))+'" stroke-width="'+(.75-i*.10)+
+      '" opacity="'+(.08+i*.025)+'"><animate attributeName="opacity" values="'+(.04+i*.01)+';'+
+      (.17+i*.025)+';'+(.04+i*.01)+'" dur="'+(21+i*4)+'s" repeatCount="indefinite"/></path>'
+    ).join('');
+  }
+
+  return '<g data-cosmic-atmosphere="' + mode + '" data-atmosphere-motion="' + profile.motion +
+    '" data-atmosphere-animated="true" opacity=".82">' +
+    starfield + phenomenon +
   '</g>';
 };
 
@@ -1713,24 +1885,14 @@ const profileHeaderSvg = (themeName) => {
     74
   );
 
-  const stars = Array.from({ length: 284 }, (_, i) => {
-    const x = (17 + i * 83 + (i % 13) * 37 + i * i * 7) % 1196;
-    const y = (9 + i * 53 + (i % 19) * 23 + i * i * 11) % 496;
-    const r = .20 + (i % 9) * .12;
-    const bright = i % 37 === 0;
-    const fill = bright
-      ? [semanticColors.starWhite, semanticColors.blueBright, semanticColors.cyan, semanticColors.warmWhite][Math.floor(i / 37) % 4]
-      : semanticColors.starWhite;
-    const opacity = bright ? .76 : (.07 + (i % 11) * .04);
-    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) +
-      '" fill="' + fill + '" opacity="' + opacity.toFixed(2) + '">' +
-      (bright
-        ? '<animate attributeName="opacity" values="' + (opacity * .28).toFixed(2) + ';' +
-          Math.min(.94, opacity + .16).toFixed(2) + ';' + (opacity * .28).toFixed(2) +
-          '" dur="' + (10.5 + (i % 7) * 1.8).toFixed(1) + 's" repeatCount="indefinite"/>'
-        : '') +
-      '</circle>';
-  }).join('');
+  const stars = animatedStarfieldSvg(1200, 500, 284, 17, {
+    id: 'hero-desktop',
+    opacityScale: 1,
+    twinkleEvery: 8,
+    drifts: [[-1.8,.8],[2.6,-1.2],[-3.8,1.7]],
+    durations: [136,98,72],
+    motion: 'cinematic-depth-drift'
+  });
 
   const deepField = deepFieldPopulationSvg(700, 28, 474, 420, 52, 19);
   const meteorField = meteorShowerSvg(1200, 500, 5, 101);
@@ -1881,16 +2043,14 @@ const galaxyPortfolioSvg = (themeName) => {
     }
   ];
 
-  const stars = Array.from({ length: 210 }, (_, i) => {
-    const x = (31 + i * 67 + (i % 17) * 41 + i * i * 3) % 1180 + 10;
-    const y = (21 + i * 47 + (i % 13) * 29 + i * i * 5) % 596 + 12;
-    const r = .22 + (i % 7) * .13;
-    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="' +
-      (i % 29 === 0 ? semanticColors.cyan : semanticColors.starWhite) + '" opacity="' +
-      (.06 + (i % 9) * .035).toFixed(2) + '">' +
-      (i % 31 === 0 ? '<animate attributeName="opacity" values=".10;.72;.10" dur="' + (9+i%8).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
-    '</circle>';
-  }).join('');
+  const stars = animatedStarfieldSvg(1200, 640, 210, 311, {
+    id: 'galaxy-desktop',
+    opacityScale: .86,
+    twinkleEvery: 9,
+    drifts: [[-1.2,.6],[2.1,-.8],[-2.9,1.3]],
+    durations: [172,128,94],
+    motion: 'spiral-parallax'
+  });
 
   const armPaths = sectors.map((sector, armIndex) => {
     const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, .56);
@@ -2028,11 +2188,14 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     ['STACK',semanticColors.violet,languages.slice(0,2).map(([l])=>l)],
     ['IMPACT',semanticColors.teal,[totals.repos+' repos',contributionSummary.total+' contribs']]
   ];
-  const stars=Array.from({length:116},(_,i)=>{
-    const x=(23+i*59+(i%9)*37+i*i*3)%700+10;
-    const y=(17+i*41+(i%13)*23+i*i*7)%704+12;
-    return '<circle cx="'+x+'" cy="'+y+'" r="'+(.35+(i%5)*.18).toFixed(2)+'" fill="'+(i%23===0?semanticColors.cyan:semanticColors.starWhite)+'" opacity="'+(.08+(i%7)*.05).toFixed(2)+'"/>';
-  }).join('');
+  const stars=animatedStarfieldSvg(720,730,116,517,{
+    id:'galaxy-mobile',
+    opacityScale:.78,
+    twinkleEvery:8,
+    drifts:[[-.9,.5],[1.5,-.7],[-2.2,1.0]],
+    durations:[164,122,92],
+    motion:'spiral-parallax-mobile'
+  });
   const mobileProjectStars=sourceRepos.slice(0,8).map((repo,i)=>{
     const armIndex=i%4;
     const pts=portfolioSpiralPoints(cx,cy,armIndex,21,202,.62);
@@ -4518,16 +4681,14 @@ const profileIndexMarkdown = (source, locale = 'en') => {
 const mobileHeaderSvg = (themeName) => {
   const t = cosmicTheme;
   const name = profileAuthority.name || profileAuthority.login || username;
-  const stars = Array.from({ length: 144 }, (_, i) => {
-    const x = (19 + i * 71 + (i % 11) * 31 + i * i * 5) % 716;
-    const y = 16 + ((i * i * 37 + i * 19) % 646);
-    const bright = i % 31 === 0;
-    return '<circle cx="' + x + '" cy="' + y + '" r="' + (.30 + (i % 6) * .16).toFixed(2) +
-      '" fill="' + (bright ? [semanticColors.starWhite, semanticColors.blueBright, semanticColors.cyan, semanticColors.warmWhite][Math.floor(i / 31) % 4] : semanticColors.starWhite) +
-      '" opacity="' + (.09 + (i % 8) * .06).toFixed(2) + '">' +
-      (bright ? '<animate attributeName="opacity" values=".10;.82;.10" dur="' + (10 + i % 7) + 's" repeatCount="indefinite"/>' : '') +
-    '</circle>';
-  }).join('');
+  const stars = animatedStarfieldSvg(720, 680, 144, 619, {
+    id: 'hero-mobile',
+    opacityScale: .90,
+    twinkleEvery: 8,
+    drifts: [[-1.1,.6],[1.8,-.8],[-2.5,1.1]],
+    durations: [128,96,74],
+    motion: 'cinematic-depth-drift-mobile'
+  });
 
   const deepField = deepFieldPopulationSvg(292, 324, 390, 294, 26, 43);
   const meteorField = meteorShowerSvg(720, 680, 3, 331);
@@ -4600,6 +4761,7 @@ const mobileResearchSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" data-mobile-surface="research">' +
     '<rect width="720" height="520" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 1, 520, 'signal-nebula', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">RESEARCH ATLAS</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Repository × signal matrix</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
@@ -4629,6 +4791,7 @@ const mobileSystemsSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" data-mobile-surface="systems" data-layout="four-safe-rows" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace">' +
     '<rect width="720" height="560" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 13, 560, 'constellation-dust', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEMS</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
@@ -4659,6 +4822,7 @@ const mobileFootprintSvg = (themeName) => {
   }).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 720 510" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="dash-flow">' +
     '<rect width="720" height="510" fill="'+t.bg+'"/>' +
+    cosmicEditorialAtmosphereSvg(t, 9, 510, 'collaboration-stream', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN SOURCE</text>' +
     '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Collaboration composition</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
@@ -4689,6 +4853,7 @@ const mobileObservatorySvg = (themeName) => {
   }).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory" data-visual-grammar="spectral-type-grid" data-motion-grammar="trace-breathe">' +
     '<rect width="720" height="500" fill="'+t.bg+'"/>' +
+    cosmicEditorialAtmosphereSvg(t, 12, 500, 'stellar-observation', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OBSERVATORY</text>' +
     '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Repository portfolio</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
@@ -4719,6 +4884,7 @@ const mobileActivitySvg = (themeName) => {
   }).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" data-mobile-surface="activity" data-visual-grammar="dual-timeline" data-motion-grammar="timeline-tracer-halo">' +
     '<rect width="720" height="580" fill="'+t.bg+'"/>' +
+    cosmicEditorialAtmosphereSvg(t, 14, 580, 'chronology-comet', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">ACTIVITY</text>' +
     '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Two factual chronologies</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
@@ -4752,6 +4918,7 @@ const mobileLongViewSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" data-mobile-surface="long-view" data-visual-grammar="archive-bridge" data-motion-grammar="long-view-drift">' +
     '<rect width="720" height="480" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 18, 480, 'archive-horizon', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">LONG VIEW</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="29">Snapshot → archive</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
@@ -4803,7 +4970,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="embedded-seam-cosmic-v30" data-render-contract="30" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="fully-animated-cosmic-v31" data-render-contract="31" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
