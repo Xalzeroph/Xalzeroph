@@ -3935,42 +3935,93 @@ const longViewSvg = (themeName) => {
 
 const eventHorizonSvg = (themeName, variant = 'hero') => {
   const t = themes[themeName];
-  const accent = variant === 'galaxy'
-    ? semanticColors.violet
-    : semanticColors.blueBright;
-  const starAccent = variant === 'galaxy'
-    ? semanticColors.blueBright
-    : semanticColors.cyan;
-  const tonal = variant === 'galaxy'
-    ? 'galaxy-to-editorial'
-    : 'hero-to-editorial';
+  const domain = variant === 'galaxy' ? 'galaxy' : 'hero';
+  const dna = domainMotionDna?.[domain] || {};
+  const composition = dna?.composition || {};
+  const energy = Math.max(0, Math.min(1, Number(dna?.energy || .5)));
+  const centerX = Math.max(.35, Math.min(.65, Number(composition.centerX || .5)));
+  const centerY = Math.max(.35, Math.min(.65, Number(composition.centerY || .5)));
+  const eccentricity = Math.max(.4, Math.min(.8, Number(composition.eccentricity || .56)));
+  const direction = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
+  const baseY = 54 + (centerY - .5) * 18;
+  const amplitude = 11 + energy * 8 + eccentricity * 5;
+  const phase = (centerX - .5) * 72 * direction;
+  const fmt = value => Number(value).toFixed(1).replace(/\.0$/, '');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" data-visual-grammar="event-horizon-transition" data-motion-grammar="contour-morph" data-event-horizon-style="historical-v24-v28" data-event-horizon-variant="' + variant + '" data-tonal-transition="' + tonal + '">' +
+  const wave = (y, polarity = 1, shift = 0) => {
+    const a = amplitude * polarity;
+    return 'M0 0H1200V' + fmt(y) +
+      ' C' + fmt(1060 + shift) + ' ' + fmt(y + a) +
+      ' ' + fmt(940 + shift * .6) + ' ' + fmt(y - a * .72) +
+      ' ' + fmt(780 + shift * .35) + ' ' + fmt(y + a * .42) +
+      ' C' + fmt(596 - shift * .18) + ' ' + fmt(y + a * 1.18) +
+      ' ' + fmt(444 - shift * .44) + ' ' + fmt(y - a * .56) +
+      ' ' + fmt(270 - shift * .72) + ' ' + fmt(y + a * .62) +
+      ' C160 ' + fmt(y + a * .92) +
+      ' 84 ' + fmt(y + a * .18) +
+      ' 0 ' + fmt(y + a * .74) + ' Z';
+  };
+
+  const contour = (y, polarity = 1, shift = 0) => {
+    const a = amplitude * .82 * polarity;
+    return 'M0 ' + fmt(y) +
+      ' C' + fmt(156 + shift) + ' ' + fmt(y - a * .68) +
+      ' ' + fmt(304 + shift * .6) + ' ' + fmt(y + a * .82) +
+      ' ' + fmt(468 + shift * .35) + ' ' + fmt(y - a * .32) +
+      ' C' + fmt(650 - shift * .1) + ' ' + fmt(y - a * 1.02) +
+      ' ' + fmt(814 - shift * .42) + ' ' + fmt(y + a * .72) +
+      ' ' + fmt(982 - shift * .68) + ' ' + fmt(y - a * .46) +
+      ' C1070 ' + fmt(y - a * .72) +
+      ' 1142 ' + fmt(y - a * .12) +
+      ' 1200 ' + fmt(y - a * .60);
+  };
+
+  const waveA = wave(baseY, 1, phase);
+  const waveB = wave(baseY + 10, -1, -phase * .72);
+  const waveC = wave(baseY - 6, .72, phase * .48);
+  const layerA = wave(baseY + 10, .72, -phase * .46);
+  const layerB = wave(baseY + 18, -.64, phase * .58);
+  const accentA = contour(baseY + 24, 1, phase);
+  const accentB = contour(baseY + 18, -1, -phase * .8);
+
+  const accent = variant === 'galaxy' ? semanticColors.violet : semanticColors.blueBright;
+  const starAccent = variant === 'galaxy' ? semanticColors.blueBright : semanticColors.cyan;
+  const tonal = variant === 'galaxy' ? 'galaxy-to-editorial' : 'hero-to-editorial';
+  const xA = 152 + centerX * 48;
+  const xB = 586 + phase * .6;
+  const xC = 1018 + (1 - centerX) * 48;
+  const lineY = baseY + 18;
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" ' +
+    'data-visual-grammar="event-horizon-transition" data-motion-grammar="contour-morph" ' +
+    'data-event-horizon-style="signal-shaped-v48" data-event-horizon-variant="' + variant + '" ' +
+    'data-tonal-transition="' + tonal + '" data-composition-dna="live" ' +
+    'data-motion-energy="' + energy.toFixed(3) + '">' +
     '<rect width="1200" height="118" fill="' + t.bg + '"/>' +
-    '<path fill="' + cosmicTheme.bg + '" d="M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z">' +
-      '<animate attributeName="d" dur="34s" repeatCount="indefinite" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" values="' +
-        'M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z;' +
-        'M0 0H1200V66 C1040 48 926 84 758 58 C580 34 418 76 252 54 C150 42 72 70 0 60 Z;' +
-        'M0 0H1200V48 C1056 86 928 58 770 76 C594 94 426 42 264 72 C152 92 80 54 0 82 Z;' +
-        'M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z"/>' +
+    '<path fill="' + cosmicTheme.bg + '" d="' + waveA + '">' +
+      '<animate attributeName="d" dur="' + motionSeconds(dna, 34) + 's" repeatCount="indefinite" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" values="' +
+        waveA + ';' + waveB + ';' + waveC + ';' + waveA + '"/>' +
     '</path>' +
-    '<path fill="' + semanticColors.deepBlue + '" opacity=".20" d="M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z">' +
-      '<animate attributeName="d" dur="41s" begin="-13s" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
-        'M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z;' +
-        'M0 0H1200V76 C1048 60 912 94 742 68 C574 48 414 88 246 66 C138 54 68 84 0 72 Z;' +
-        'M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z"/>' +
+    '<path fill="' + semanticColors.deepBlue + '" opacity="' + (.12 + energy * .16).toFixed(3) + '" d="' + layerA + '">' +
+      '<animate attributeName="d" dur="' + motionSeconds(dna, 41) + 's" begin="-13s" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
+        layerA + ';' + layerB + ';' + layerA + '"/>' +
     '</path>' +
-    '<line x1="0" y1="72" x2="1200" y2="72" stroke="' + (themeName === 'dark' ? '#f8fafc' : '#050811') + '" stroke-width=".45" opacity=".12"/>' +
-    '<path fill="none" stroke="' + accent + '" stroke-width=".7" opacity=".24" d="M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58">' +
-      '<animate attributeName="d" dur="47s" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
-        'M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58;' +
-        'M0 66 C152 88 310 52 478 78 C650 100 824 56 988 82 C1078 94 1148 70 1200 76;' +
-        'M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58"/>' +
+    '<line x1="0" y1="' + fmt(lineY) + '" x2="1200" y2="' + fmt(lineY) + '" stroke="' +
+      (themeName === 'dark' ? '#f8fafc' : '#050811') + '" stroke-width=".45" opacity=".10"/>' +
+    '<path fill="none" stroke="' + accent + '" stroke-width=".7" opacity="' + (.16 + energy * .14).toFixed(3) + '" d="' + accentA + '">' +
+      '<animate attributeName="d" dur="' + motionSeconds(dna, 47) + 's" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
+        accentA + ';' + accentB + ';' + accentA + '"/>' +
     '</path>' +
-    '<g opacity=".38">' +
-      '<circle cx="176" cy="70" r="1.5" fill="' + starAccent + '"><animate attributeName="cy" values="66;76;66" dur="13s" repeatCount="indefinite"/></circle>' +
-      '<circle cx="638" cy="62" r="1.3" fill="' + semanticColors.starWhite + '"><animate attributeName="opacity" values=".16;.92;.16" dur="9s" repeatCount="indefinite"/></circle>' +
-      '<circle cx="1042" cy="68" r="1.8" fill="' + accent + '"><animate attributeName="cy" values="72;60;72" dur="17s" repeatCount="indefinite"/></circle>' +
+    '<g opacity="' + (.26 + energy * .22).toFixed(3) + '" data-transition-particles="signal-derived">' +
+      '<circle cx="' + fmt(xA) + '" cy="' + fmt(lineY - 2) + '" r="1.5" fill="' + starAccent + '">' +
+        '<animate attributeName="cy" values="' + fmt(lineY - 6) + ';' + fmt(lineY + 4) + ';' + fmt(lineY - 6) + '" dur="' + motionSeconds(dna, 13) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + fmt(xB) + '" cy="' + fmt(lineY - 10) + '" r="1.3" fill="' + semanticColors.starWhite + '">' +
+        '<animate attributeName="opacity" values=".16;.92;.16" dur="' + motionSeconds(dna, 9) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + fmt(xC) + '" cy="' + fmt(lineY - 4) + '" r="1.8" fill="' + accent + '">' +
+        '<animate attributeName="cy" values="' + fmt(lineY) + ';' + fmt(lineY - 12) + ';' + fmt(lineY) + '" dur="' + motionSeconds(dna, 17) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
     '</g>' +
   '</svg>';
 };
