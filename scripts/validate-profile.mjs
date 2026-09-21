@@ -30,6 +30,13 @@ if (JSON.stringify(motionProbeA) !== JSON.stringify(motionProbeB) ||
     stableUnit('contract-probe','activity','phase') !== stableUnit('contract-probe','activity','phase')) {
   fail('profile motion DNA must remain stable for identical identity/domain/facts');
 }
+if (!motionProbeA.composition ||
+    !Number.isFinite(motionProbeA.composition.centerX) ||
+    !Number.isFinite(motionProbeA.composition.centerY) ||
+    ![-1, 1].includes(motionProbeA.composition.rotationDirection)) {
+  fail('profile composition DNA must remain bounded, deterministic, and directionally explicit');
+}
+
 
 const readme = read('README.md');
 const readmeZh = read('README.zh-CN.md');
@@ -148,14 +155,10 @@ for (const [locale, source] of readmes) {
       match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
     const shieldsIdentityBadge =
       match[1].includes('https://img.shields.io/static/v1?');
-    const arcadeContributionPicture =
-      match[0].includes('href="https://xalzeroph.github.io/arcade.html') &&
-      match[1].includes('<picture>') &&
-      match[1].includes('profile-contrib-');
     const officialAchievementBadge =
       /href="https:\/\/github\.com\/[^"]+\?achievement=[^"&]+(?:&amp;|&)tab=achievements"/.test(match[0]) &&
       match[1].includes('https://github.githubassets.com/');
-    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !arcadeContributionPicture && !officialAchievementBadge) {
+    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !officialAchievementBadge) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
     }
@@ -187,11 +190,7 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
 if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
 if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
 if (!readme.includes('<sub><b>LIVE WORK POINTERS</b></sub>')) fail('English live work-pointer heading missing');
-if (!readme.includes('<sub><b>BUILDING</b></sub>')) fail('English building signal missing');
-if (!readme.includes('<sub><b>SHIPPING</b></sub>')) fail('English shipping signal missing');
 if (!readmeZh.includes('<sub><b>实时工作指针</b></sub>')) fail('Chinese live work-pointer heading missing');
-if (!readmeZh.includes('<sub><b>构建中</b></sub>')) fail('Chinese building signal missing');
-if (!readmeZh.includes('<sub><b>已发布</b></sub>')) fail('Chinese shipping signal missing');
 
 if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
   fail('English automatic repository catalog disclosure missing');
@@ -350,26 +349,39 @@ if (!exists('profile-data.json')) fail('canonical profile-data.json is missing')
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
 const canonicalLogin = String(data.identity?.login || '').trim();
-const canonicalLoginUpper = canonicalLogin.toUpperCase();
-const canonicalPagesOrigin = canonicalLogin
-  ? 'https://' + canonicalLogin.toLowerCase() + '.github.io/'
-  : '';
 
-if (/PROFILE_ORCID\s*\|\|\s*['"]\d{4}-\d{4}-\d{4}-[\dX]{4}['"]/i.test(updaterSource)) {
-  fail('profile updater must not contain a hard-coded ORCID identity');
+const authorityScriptFiles = Object.freeze([
+  'scripts/update-profile.mjs',
+  'scripts/profile-selection-policy.mjs',
+  'scripts/profile-motion-dna.mjs',
+  'scripts/profile-visual-contracts.mjs',
+  'scripts/profile-composition-contracts.mjs',
+  'scripts/profile-source-client.mjs',
+  'scripts/profile-scale-contracts.mjs'
+]);
+const authoritySource = authorityScriptFiles.map(read).join('\n');
+
+if (/PROFILE_ORCID\s*\|\|\s*['"]\d{4}-\d{4}-\d{4}-[\dX]{4}['"]/i.test(authoritySource)) {
+  fail('profile source authority must not contain a hard-coded ORCID identity');
 }
-if (/const\s+languageColors\s*=\s*\{/.test(updaterSource)) {
-  fail('profile updater must not restore a hand-maintained language color table');
+if (/const\s+languageColors\s*=\s*\{/.test(authoritySource)) {
+  fail('profile source authority must not restore a hand-maintained language color table');
 }
-if (canonicalPagesOrigin &&
-    updaterSource.toLowerCase().includes(canonicalPagesOrigin.toLowerCase())) {
-  fail('profile updater must not contain a hard-coded personal GitHub Pages origin');
-}
-if (canonicalLoginUpper && (
-    updaterSource.includes("[...'" + canonicalLoginUpper + "']") ||
-    updaterSource.includes("'" + canonicalLoginUpper + " · LIVE'")
-  )) {
-  fail('profile updater must derive identity text and geometry from the current login');
+
+const canonicalPersonalFacts = [
+  canonicalLogin,
+  String(data.identity?.orcid?.id || '').trim(),
+  ...(Array.isArray(data.identity?.social) ? data.identity.social.map(item => String(item?.url || '').trim()) : []),
+  ...(Array.isArray(data.repositories?.source) ? data.repositories.source.map(item => String(item?.name || '').trim()) : []),
+  ...(Array.isArray(data.achievements) ? data.achievements.map(item => String(item?.slug || '').trim()) : [])
+]
+  .filter(value => value.length >= 4)
+  .filter((value, index, values) => values.indexOf(value) === index);
+
+for (const fact of canonicalPersonalFacts) {
+  if (authoritySource.toLowerCase().includes(fact.toLowerCase())) {
+    fail('profile source authority contains canonical personal fact instead of deriving it: ' + fact);
+  }
 }
 
 if (Number(data.schemaVersion || 0) !== PROFILE_DATA_SCHEMA_VERSION) {
@@ -392,19 +404,21 @@ for (const [locale, source] of readmes) {
 }
 
 const canonicalNow = data.now || {};
+
+const nowLaneDefinitions = Object.freeze([
+  Object.freeze({ id: 'building', item: canonicalNow.building, labels: Object.freeze({ en: 'BUILDING', zh: '构建中' }), github: true }),
+  Object.freeze({ id: 'shipping', item: canonicalNow.shipping, labels: Object.freeze({ en: 'SHIPPING', zh: '已发布' }), github: true }),
+  Object.freeze({ id: 'contributing', item: canonicalNow.contributing, labels: Object.freeze({ en: 'CONTRIBUTING', zh: '协作中' }), github: true }),
+  Object.freeze({ id: 'site', item: canonicalNow.site, labels: Object.freeze({ en: 'SITE', zh: '主页' }), github: false })
+]);
+const expectedNowLanes = nowLaneDefinitions.filter(lane => lane.item != null);
+
 const hasCanonicalContribution = Boolean(
   canonicalNow.contributing?.repository &&
   canonicalNow.contributing?.url &&
   canonicalNow.contributing?.number
 );
-if (hasCanonicalContribution) {
-  if (!readme.includes('<sub><b>CONTRIBUTING</b></sub>')) {
-    fail('English contributing signal missing despite canonical collaboration evidence');
-  }
-  if (!readmeZh.includes('<sub><b>协作中</b></sub>')) {
-    fail('Chinese contributing signal missing despite canonical collaboration evidence');
-  }
-}
+
 for (const [lane, item] of Object.entries({
   building: canonicalNow.building,
   shipping: canonicalNow.shipping,
@@ -436,20 +450,86 @@ if (canonicalNow.contributing) {
     fail('canonical now.contributing.occurredAt is required');
   }
 }
+if (canonicalNow.site) {
+  if (!/^https?:\/\//.test(String(canonicalNow.site.url || ''))) {
+    fail('canonical now.site.url must be an absolute public URL');
+  }
+  if (!String(canonicalNow.site.host || '').trim()) {
+    fail('canonical now.site.host is required');
+  }
+}
 
-const currentSignalBlock = (source) =>
+const currentSignalBlock = source =>
   source.match(/<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/)?.[1] || '';
 
 for (const [locale, source] of readmes) {
   const block = currentSignalBlock(source);
-  for (const [lane, item] of Object.entries({
-    building: canonicalNow.building,
-    shipping: canonicalNow.shipping,
-    contributing: canonicalNow.contributing
-  })) {
-    if (item?.url && !block.includes('href="' + item.url + '"')) {
-      fail(locale + ' Current Signal does not reference canonical now.' + lane + '.url');
+  const expectedCount = expectedNowLanes.length;
+
+  for (const lane of nowLaneDefinitions) {
+    const label = lane.labels[locale];
+    const present = block.includes('<sub><b>' + label + '</b></sub>');
+    if (Boolean(lane.item) !== present) {
+      fail(locale + ' Current Signal lane presence does not match canonical now.' + lane.id);
     }
+    if (lane.item?.url && !block.includes('href="' + String(lane.item.url).replaceAll('&', '&amp;') + '"') &&
+        !block.includes('href="' + String(lane.item.url) + '"')) {
+      fail(locale + ' Current Signal does not reference canonical now.' + lane.id + '.url');
+    }
+  }
+
+  if (expectedCount === 0) {
+    if (block.includes('data-profile-now-layout=')) {
+      fail(locale + ' Current Signal must not render an empty live grid');
+    }
+    continue;
+  }
+
+  if (!block.includes('data-profile-now-layout="live-data-grid"')) {
+    fail(locale + ' Current Signal must use the canonical live-data-grid composition');
+  }
+  if (!block.includes('data-live-lane-count="' + expectedCount + '"')) {
+    fail(locale + ' Current Signal lane count metadata does not match canonical now facts');
+  }
+
+  const cellCount = (block.match(/<td\b/g) || []).length;
+  if (cellCount !== expectedCount) {
+    fail(locale + ' Current Signal cell count does not match canonical now facts: ' + cellCount + ' != ' + expectedCount);
+  }
+
+  if (expectedCount === 1) {
+    if (!block.includes('width="100%"')) {
+      fail(locale + ' single-lane Current Signal must occupy the full width');
+    }
+  } else {
+    const primary = canonicalNow.building ? 'building' : expectedNowLanes[0].id;
+    const secondaryCount = expectedCount - 1;
+    if (!block.includes('width="56%"') ||
+        !block.includes('width="44%"') ||
+        !block.includes('rowspan="' + secondaryCount + '"')) {
+      fail(locale + ' multi-lane Current Signal geometry must derive from live lane cardinality');
+    }
+    const primaryLabel = nowLaneDefinitions.find(lane => lane.id === primary)?.labels?.[locale];
+    if (primaryLabel && block.indexOf(primaryLabel) < 0) {
+      fail(locale + ' Current Signal primary lane is missing: ' + primary);
+    }
+  }
+
+  const hrefs = [...block.matchAll(/href="([^"]+)"/g)]
+    .map(match => match[1].replaceAll('&amp;', '&'));
+  const expectedUrls = expectedNowLanes.map(lane => String(lane.item?.url || '')).filter(Boolean);
+  if (hrefs.length !== expectedUrls.length ||
+      expectedUrls.some(url => !hrefs.includes(url))) {
+    fail(locale + ' Current Signal hyperlinks do not exactly match canonical now URLs');
+  }
+}
+
+if (hasCanonicalContribution) {
+  if (!readme.includes('<sub><b>CONTRIBUTING</b></sub>')) {
+    fail('English contributing signal missing despite canonical collaboration evidence');
+  }
+  if (!readmeZh.includes('<sub><b>协作中</b></sub>')) {
+    fail('Chinese contributing signal missing despite canonical collaboration evidence');
   }
 }
 
@@ -1884,40 +1964,6 @@ for (const [locale, source] of readmes) {
     }
   }
 
-  const currentSignalMatch = source.match(
-    /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
-  );
-  if (currentSignalMatch) {
-    const laneLabels = locale === 'zh'
-      ? ['构建中', '已发布', '协作中', '游玩']
-      : ['BUILDING', 'SHIPPING', 'CONTRIBUTING', 'PLAY'];
-    const rows = laneLabels.filter(label =>
-      currentSignalMatch[1].includes('<sub><b>' + label + '</b></sub>')
-    ).length;
-    if (rows !== 4) {
-      fail(locale + ' Current Signal must expose exactly four live-work lanes');
-    }
-    if (!currentSignalMatch[1].includes('data-profile-now-layout="asymmetric-live-grid"')) {
-      fail(locale + ' Current Signal must use the asymmetric live-grid composition');
-    }
-    const hrefs = [...currentSignalMatch[1].matchAll(/href="([^"]+)"/g)]
-      .map(match => match[1].replaceAll('&amp;', '&'));
-    const githubLinks = hrefs.filter(href => /^https:\/\/github\.com\//.test(href));
-    const expectedCurrentGithubPointers = [
-      canonicalNow.building?.url,
-      canonicalNow.shipping?.url,
-      canonicalNow.contributing?.url
-    ].filter(Boolean);
-    if (githubLinks.length !== expectedCurrentGithubPointers.length) {
-      fail(locale + ' Current Signal GitHub pointers must match canonical now lanes');
-    }
-    const expectedArcadeUrl = canonicalPagesOrigin ? canonicalPagesOrigin + 'arcade.html' : '';
-    const arcadeLinks = hrefs.filter(href => expectedArcadeUrl && href === expectedArcadeUrl);
-    if (expectedArcadeUrl && arcadeLinks.length !== 1) {
-      fail(locale + ' Current Signal must expose exactly one Profile Arcade entry');
-    }
-  }
-
   const collaborationMatch = source.match(
     /<!-- collaboration_stream starts -->([\s\S]*?)<!-- collaboration_stream ends -->/
   );
@@ -2084,28 +2130,6 @@ if (Array.isArray(data.achievements) && data.achievements.length > 0) {
 }
 
 
-for (const [locale, source] of readmes) {
-  const match = source.match(/<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/);
-  const block = match?.[1] || '';
-  if (!block.includes('data-profile-now-layout="asymmetric-live-grid"')) {
-    fail(locale + ' NOW surface lost asymmetric live-grid layout');
-  }
-  if ((block.match(/<td\b/g) || []).length !== 4 ||
-      !block.includes('rowspan="3"') ||
-      !block.includes('width="56%"') ||
-      !block.includes('width="44%"')) {
-    fail(locale + ' NOW surface must preserve one dominant BUILDING rail and three compact status cards');
-  }
-  const requiredLabels = locale === 'zh'
-    ? ['构建中','已发布','协作中','游玩']
-    : ['BUILDING','SHIPPING','CONTRIBUTING','PLAY'];
-  for (const label of requiredLabels) {
-    if (!block.includes(label)) fail(locale + ' NOW surface lost status lane ' + label);
-  }
-  if (block.includes('<p align="left"><sub><b>NOW / LIVE WORK POINTERS')) {
-    fail(locale + ' NOW surface regressed to stacked legacy layout');
-  }
-}
 
 if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
 if (!readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README live console missing');
