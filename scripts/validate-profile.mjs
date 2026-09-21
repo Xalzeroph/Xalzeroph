@@ -1678,9 +1678,13 @@ for (const theme of ['light','dark']) {
 for (const theme of ['light','dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
   const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
-  if (!galaxy.includes('data-edge-fade="galaxy-to-editorial"') ||
-      !mobileGalaxy.includes('data-edge-fade="galaxy-to-editorial"')) {
-    fail('Galaxy Portfolio must fade directly into the editorial page tone in ' + theme);
+  if (!galaxy.includes('data-wave-transition="' + transitionPolicy.galaxyExit + '"') ||
+      !mobileGalaxy.includes('data-wave-transition="' + transitionPolicy.galaxyExit + '"')) {
+    fail('Galaxy Portfolio must use the embedded wave transition in ' + theme);
+  }
+  if (galaxy.includes('data-edge-fade=') || mobileGalaxy.includes('data-edge-fade=') ||
+      galaxy.includes('GalaxyExitFade') || mobileGalaxy.includes('GalaxyExitFade')) {
+    fail('Galaxy Portfolio regressed to gradient fade transition in ' + theme);
   }
 
   const handoffGrammars = new Set();
@@ -1702,6 +1706,25 @@ for (const theme of ['light','dark']) {
   }
 }
 
+
+for (const theme of ['light','dark']) {
+  const hero = read('assets/profile-header-' + theme + '.svg');
+  const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
+  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+  for (const [source, name, minLayers] of [
+    [hero, 'desktop Hero', 2],
+    [mobileHero, 'mobile Hero', 2],
+    [galaxy, 'desktop Galaxy', 1],
+    [mobileGalaxy, 'mobile Galaxy', 1]
+  ]) {
+    if ((source.match(/data-nebula-parallax="visible"/g) || []).length < minLayers ||
+        !source.includes('<animateTransform')) {
+      fail(name + ' nebula must visibly drift with transform parallax in ' + theme);
+    }
+  }
+}
+
 const obsoleteTransitionAssets = [
   'assets/profile-horizon-light.svg',
   'assets/profile-horizon-dark.svg',
@@ -1709,6 +1732,7 @@ const obsoleteTransitionAssets = [
   'assets/profile-horizon-zh-dark.svg'
 ];
 if (transitionPolicy.standalonePanels !== false) fail('profile transition policy must forbid standalone panels');
+if (transitionPolicy.style !== 'embedded-wave') fail('profile transition policy must remain embedded-wave');
 for (const asset of obsoleteTransitionAssets) {
   if (exists(asset)) fail('standalone transition asset must stay deleted: ' + asset);
 }
@@ -1717,10 +1741,13 @@ for (const theme of ['light','dark']) {
   const hero = read('assets/profile-header-' + theme + '.svg');
   const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
   for (const [surface, name] of [[hero, 'desktop Hero'], [mobileHero, 'mobile Hero']]) {
-    if (!surface.includes('data-tonal-transition="embedded-hero-to-editorial"') ||
-        !surface.includes('data-edge-fade="' + transitionPolicy.heroExit + '"') ||
-        !surface.includes('data-embedded-seam="' + transitionPolicy.heroExit + '"')) {
-      fail(name + ' lost embedded hero-to-editorial seam in ' + theme);
+    if (!surface.includes('data-tonal-transition="embedded-wave-to-editorial"') ||
+        !surface.includes('data-wave-transition="' + transitionPolicy.heroExit + '"') ||
+        !surface.includes('data-wave-transition-style="embedded-morph"')) {
+      fail(name + ' lost embedded hero wave transition in ' + theme);
+    }
+    if (surface.includes('data-edge-fade=') || surface.includes('HeroExitFade')) {
+      fail(name + ' regressed to gradient fade transition in ' + theme);
     }
   }
 }
@@ -1772,6 +1799,17 @@ for (const theme of ['light','dark']) {
     if (!mobile.includes('data-atmosphere-animated="true"') ||
         !mobile.includes('data-atmosphere-motion="' + contract.atmosphereMotion + '"')) {
       fail(contract.stem + ' mobile atmosphere lost animated ' + contract.atmosphereMotion + ' profile in ' + theme);
+    }
+    if (!desktop.includes('data-domain-wave-handoff="' + contract.domain + '"')) {
+      fail(contract.stem + ' desktop lost wave handoff in ' + theme);
+    }
+    if (contract.atmosphere === 'signal-nebula') {
+      for (const [surface, label] of [[desktop, 'desktop'], [mobile, 'mobile']]) {
+        if ((surface.match(/data-nebula-parallax="visible"/g) || []).length < 2 ||
+            !surface.includes('<animateTransform')) {
+          fail(contract.stem + ' ' + label + ' signal nebula lost visible parallax drift in ' + theme);
+        }
+      }
     }
     assertAnimatedStarfield(desktop, contract.stem + ' desktop atmosphere ' + theme, contract.desktopStars);
     assertAnimatedStarfield(mobile, contract.stem + ' mobile atmosphere ' + theme, contract.mobileStars);

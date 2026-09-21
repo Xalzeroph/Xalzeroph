@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 36;
+export const PROFILE_RENDER_CONTRACT = 37;
 export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
@@ -150,8 +150,10 @@ export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
 
 export const PROFILE_TRANSITION_POLICY = Object.freeze({
   standalonePanels: false,
-  heroExit: 'hero-to-editorial',
-  galaxyExit: 'galaxy-to-editorial'
+  style: 'embedded-wave',
+  heroExit: 'hero-wave-to-editorial',
+  galaxyExit: 'galaxy-wave-to-editorial',
+  domainBoundary: 'wave-handoff'
 });
 
 export const EDITORIAL_DOMAIN_IDS = Object.freeze([
