@@ -1,10 +1,11 @@
-export const PROFILE_RENDER_CONTRACT = 46;
+export const PROFILE_RENDER_CONTRACT = 47;
 export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   hero: Object.freeze({
     atmosphere: 'deep-cinematic-field',
     motion: 'nebula-meteor-parallax',
+    composition: 'signal-derived-layout',
     intensity: 'high',
     drifts: Object.freeze([[-1.8,.8],[2.6,-1.2],[-3.8,1.7]]),
     durations: Object.freeze([136,98,72])
@@ -12,6 +13,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   galaxy: Object.freeze({
     atmosphere: 'spiral-galaxy',
     motion: 'spiral-rotation-and-pulse',
+    composition: 'signal-derived-layout',
     intensity: 'medium',
     structure: 'elliptical-bulge-with-dust-lanes',
     core: 'elliptical-bulge',
