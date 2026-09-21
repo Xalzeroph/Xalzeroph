@@ -2046,14 +2046,28 @@ if (!readme.includes('profile-footprint-light.svg')) fail('English README open-s
 if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README open-source footprint missing');
 if (Array.isArray(data.achievements) && data.achievements.length > 0) {
   for (const [locale, source] of readmes) {
-    const block = generatedMarkerBlock(source, 'achievement_wall');
-    const officialImages = [...block.matchAll(
-      /<img\b[^>]+src="(https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[A-Za-z0-9._-]+)"[^>]*>/g
-    )];
-    if (officialImages.length !== data.achievements.length) {
-      fail(locale + ' Achievement wall must render every canonical achievement with its original GitHub badge asset');
+    const wall = generatedMarkerBlock(source, 'achievement_wall');
+    const canonicalAssets = data.achievements
+      .map(item => String(item?.imageUrl || '').trim())
+      .filter(Boolean);
+
+    if (canonicalAssets.some(url => !/^https:\/\/github\.githubassets\.com\//.test(url))) {
+      fail(locale + ' canonical achievement data contains a non-GitHub asset');
     }
-    if (/profile-achievements-(?:zh-)?(?:light|dark)\.svg/.test(block)) {
+    for (const url of canonicalAssets) {
+      const renderedUrl = url.replaceAll('&', '&amp;');
+      if (!wall.includes('src="' + renderedUrl + '"') && !wall.includes('src="' + url + '"')) {
+        fail(locale + ' Achievement wall must render canonical live badge asset: ' + url);
+      }
+    }
+
+    const renderedAchievementImages = [...wall.matchAll(
+      /<img\b[^>]+src="(https:\/\/github\.githubassets\.com\/[^"]+)"[^>]*>/g
+    )];
+    if (renderedAchievementImages.length !== canonicalAssets.length) {
+      fail(locale + ' Achievement wall rendered badge count does not match canonical live data');
+    }
+    if (/profile-achievements-(?:zh-)?(?:light|dark)\.svg/.test(wall)) {
       fail(locale + ' Achievement wall must not use redrawn local medallion SVGs');
     }
   }
