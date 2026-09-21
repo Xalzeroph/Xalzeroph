@@ -158,24 +158,22 @@ const deriveMotionSet = ({ identity, signals, manifest, domains }) =>
     })
   ));
 
-export const PROFILE_MOTION_DOMAINS = Object.freeze([
-  'hero',
-  'galaxy',
-  'research',
-  'systems',
-  'open',
-  'observatory',
-  'activity',
-  'long'
-]);
-
 export const deriveProfileMotionDNA = ({ identity, signals, manifest }) =>
-  deriveMotionSet({ identity, signals, manifest, domains: PROFILE_MOTION_DOMAINS });
+  deriveMotionSet({
+    identity,
+    signals,
+    manifest,
+    domains: Object.entries(manifest || {})
+      .filter(([, spec]) => Boolean(spec?.motion))
+      .map(([domain]) => domain)
+  });
 
 export const deriveEditorialMotionDNA = ({ identity, signals, manifest }) =>
   deriveMotionSet({
     identity,
     signals,
     manifest,
-    domains: ['research','systems','open','observatory','activity','long']
+    domains: Object.entries(manifest || {})
+      .filter(([, spec]) => Boolean(spec?.stem && spec?.motion))
+      .map(([domain]) => domain)
   });
