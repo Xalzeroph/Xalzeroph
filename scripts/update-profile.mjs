@@ -3150,8 +3150,9 @@ const normalizeSvgSurface = (source) => source
     '<svg xmlns="http://www.w3.org/2000/svg"',
     '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
-  .replace(/font-size="7"/g, 'font-size="8.5"')
-  .replace(/font-size="8"/g, 'font-size="9.5"')
+  .replace(/font-size="([0-9.]+)"/g, (match, value) =>
+    Number(value) < 8.5 ? 'font-size="8.5"' : match
+  )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
 const writeNavigationAssets = async (source, locale = 'en') => {
