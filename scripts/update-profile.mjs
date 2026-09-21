@@ -1329,7 +1329,7 @@ const profileHeaderSvg = (themeName) => {
     return '<line x1="790" y1="' + y + '" x2="1140" y2="' + y + '" stroke="' + t.line + '" stroke-width=".7" opacity="' + (i % 2 ? .18 : .32) + '"/>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="identity-wordmark" data-motion-grammar="wordmark-sweep" width="1200" height="430" viewBox="0 0 1200 430">' +
     '<defs>' +
       '<linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
         '<stop offset="0" stop-color="' + semanticColors.blue + '"/>' +
