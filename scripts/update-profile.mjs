@@ -2585,6 +2585,17 @@ const normalizedLink = value => {
   return /^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '');
 };
 
+const linkChip = (label, href, options = {}) => {
+  const url = String(href || '').trim();
+  if (!url) return xml(label);
+  const body =
+    (options.strong ? '<b>' : '') +
+    xml(label) +
+    (options.arrow ? ' ↗' : '') +
+    (options.strong ? '</b>' : '');
+  return '<kbd><a href="' + xml(url) + '">' + body + '</a></kbd>';
+};
+
 const identityMarkdown = (locale = 'en') => {
   const primary = [];
   const secondary = [];
@@ -2594,7 +2605,7 @@ const identityMarkdown = (locale = 'en') => {
     const href = normalizedLink(url);
     if (!href || seen.has(href)) return;
     seen.add(href);
-    target.push('<a href="' + xml(href) + '">' + xml(label) + '</a>');
+    target.push(linkChip(label, href));
   };
 
   if (profileAuthority.blog) {
@@ -2664,7 +2675,7 @@ const publicationsMarkdown = (locale = 'en') => {
 
   const rows = orcidWorks.slice(0, 6).map(work => {
     const title = work.url
-      ? '<a href="' + xml(work.url) + '"><b>' + xml(work.title) + '</b></a>'
+      ? linkChip(work.title, work.url, { strong: true })
       : '<b>' + xml(work.title) + '</b>';
     const meta = [
       work.journal,
@@ -2692,7 +2703,7 @@ const currentSignalMarkdown = (locale = 'en') => {
     const date = String(building.pushedAt || '').slice(0, 10);
     segments.push(
       '<sub>' + (locale === 'zh' ? '构建' : 'BUILDING') + '</sub> ' +
-      '<a href="' + xml(building.url) + '"><b>' + xml(building.repository) + '</b></a>' +
+      linkChip(building.repository, building.url, { strong: true }) +
       (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
     );
   }
@@ -2705,7 +2716,7 @@ const currentSignalMarkdown = (locale = 'en') => {
     );
     segments.push(
       '<sub>' + (locale === 'zh' ? '发布' : 'SHIPPING') + '</sub> ' +
-      '<a href="' + xml(shipping.url) + '"><b>' + xml(releaseLabel) + '</b></a>' +
+      linkChip(releaseLabel, shipping.url, { strong: true }) +
       (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
     );
   }
@@ -2716,7 +2727,7 @@ const currentSignalMarkdown = (locale = 'en') => {
       contributing.repository + ' #' + String(contributing.number || '');
     segments.push(
       '<sub>' + (locale === 'zh' ? '协作' : 'CONTRIBUTING') + '</sub> ' +
-      '<a href="' + xml(contributing.url) + '"><b>' + xml(contributionLabel) + '</b></a>' +
+      linkChip(contributionLabel, contributing.url, { strong: true }) +
       (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
     );
   }
@@ -2763,7 +2774,7 @@ const selectedSystemsMarkdown = (locale = 'en') => {
       );
 
       return '<td width="33%" valign="top">\n' +
-        '<h3><a href="' + xml(repo.html_url) + '">' + xml(repo.name) + ' ↗</a></h3>\n' +
+        '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
         '<sub>' + xml(meta) + '</sub>\n<br><br>\n' +
         description +
         (topics.length ? '\n<br><br>\n<sub>' + topics.map(xml).join(' · ') + '</sub>' : '') +
@@ -2803,7 +2814,7 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
       pushed ? (locale === 'zh' ? '更新 ' : 'pushed ') + pushed : ''
     ].filter(Boolean).join(' · ');
 
-    return '• <a href="' + xml(repo.html_url) + '"><b>' + xml(repo.name) + '</b></a>' +
+    return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
       (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
       '<br>';
   }).join('');
@@ -2830,7 +2841,7 @@ const collaborationStreamMarkdown = (locale = 'en') => {
     const title = compactText(item.title || '', 96);
     const label = item.repository + ' #' + item.number;
 
-    return '• <a href="' + xml(item.url) + '"><b>' + xml(label) + '</b></a>' +
+    return '• ' + linkChip(label, item.url, { strong: true }) +
       (title ? ' — ' + xml(title) : '') +
       ' <sub>· ' + xml(date) + ' · ' + xml(statusLabel(item.state)) + '</sub><br>';
   }).join('');
@@ -2845,7 +2856,7 @@ const activityStreamMarkdown = (locale = 'en') => {
       String(repo.stargazers_count || 0) + ' ★'
     ].filter(Boolean).join(' · ');
 
-    return '• <a href="' + xml(repo.html_url) + '"><b>' + xml(repo.name) + '</b></a>' +
+    return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
       ' <sub>— ' + xml(meta) + '</sub><br>';
   }).join('');
 
@@ -2856,9 +2867,11 @@ const activityStreamMarkdown = (locale = 'en') => {
       release.prerelease ? (locale === 'zh' ? '预发布' : 'prerelease') : ''
     ].filter(Boolean).join(' · ');
 
-    return '• <a href="' + xml(release.url) + '"><b>' +
-      xml(release.repo + ' · ' + release.name) +
-      '</b></a> <sub>— ' + xml(meta) + '</sub><br>';
+    return '• ' + linkChip(
+      release.repo + ' · ' + release.name,
+      release.url,
+      { strong: true }
+    ) + ' <sub>— ' + xml(meta) + '</sub><br>';
   }).join('');
 
   const pushedLabel = locale === 'zh' ? '工作流' : 'Work stream';
@@ -2980,7 +2993,7 @@ const profileIndexMarkdown = (source, locale = 'en') => {
   if (!headings.length) return '';
 
   const links = headings.map(heading =>
-    '<a href="#' + xml(githubHeadingAnchor(heading)) + '">' + xml(heading) + '</a>'
+    linkChip(heading, '#' + githubHeadingAnchor(heading))
   );
 
   const rows = [];
