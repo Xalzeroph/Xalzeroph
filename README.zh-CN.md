@@ -193,6 +193,10 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="展示新鲜度、仓库数量、语言、Star、Fork 与发布状态的仓库健康观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
 </picture>
 
+<!-- workflow_status starts -->
+
+<!-- workflow_status ends -->
+
 <details>
 <summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
 
