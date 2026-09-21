@@ -55,7 +55,7 @@ const ownership = {
     research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
     systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['开源', ['profile-footprint-zh-', 'profile-contrib-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
-    observatory: ['观测台', ['profile-observatory-zh-', 'profile-achievements-zh-', '<!-- achievement_wall starts -->', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
+    observatory: ['观测台', ['profile-observatory-zh-', '<!-- achievement_wall starts -->', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
     activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']]
   }
 };
