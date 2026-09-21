@@ -1165,8 +1165,10 @@ for (const [locale, source] of readmes) {
     if (!imageSource.startsWith('./assets/')) {
       const shieldsIdentityBadge =
         /^https:\/\/img\.shields\.io\/static\/v1\?/.test(imageSource);
-      if (!nativeWorkflowBadgePattern.test(imageSource) && !shieldsIdentityBadge) {
-        fail(locale + ' README image source must be repository-local, an approved Shields identity badge, or the native updater badge: ' + imageSource);
+      const officialAchievementBadge =
+        /^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[A-Za-z0-9._-]+$/.test(imageSource);
+      if (!nativeWorkflowBadgePattern.test(imageSource) && !shieldsIdentityBadge && !officialAchievementBadge) {
+        fail(locale + ' README image source must be repository-local, an approved Shields identity badge, an official GitHub achievement asset, or the native updater badge: ' + imageSource);
       }
       continue;
     }
