@@ -1522,21 +1522,21 @@ const selectedSystemsOrbitSvg = (themeName) => {
   const ry = 118;
 
   const positions = systems.map((repo, i) => {
-    const angle = (-Math.PI / 2) + i * (2 * Math.PI / Math.max(1, systems.length));
+    const angle = (-Math.PI / 2) +
+      i * (2 * Math.PI / Math.max(1, systems.length));
     return {
       repo,
       i,
       x: cx + Math.cos(angle) * rx,
       y: cy + Math.sin(angle) * ry,
-      color: languageColor(repo.language || '', signalColor(i)),
-      radius: 18 + Math.min(12, Math.log2(Number(repo.stargazers_count || 0) + 2) * 4)
+      color: signalColor(i),
+      radius: 25
     };
   });
 
   const links = positions.map(({ x, y, color, i }) =>
-    '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + color + '" stroke-width="1.2" opacity=".22" stroke-dasharray="4 7">' +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="' + color + '" stroke-width="1.2" opacity=".24" stroke-dasharray="4 7">' +
       '<animate attributeName="stroke-dashoffset" values="0;-22" dur="' + (3.8 + i * .35).toFixed(2) + 's" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values=".12;.45;.12" dur="' + (3.1 + i * .33).toFixed(2) + 's" repeatCount="indefinite"/>' +
     '</line>' +
     '<circle cx="' + cx + '" cy="' + cy + '" r="3" fill="' + color + '">' +
       '<animate attributeName="cx" values="' + cx + ';' + x.toFixed(1) + ';' + cx + '" dur="' + (5.2 + i * .43).toFixed(2) + 's" begin="' + (-i * .41).toFixed(2) + 's" repeatCount="indefinite"/>' +
@@ -1545,31 +1545,27 @@ const selectedSystemsOrbitSvg = (themeName) => {
     '</circle>'
   ).join('');
 
-  const nodes = positions.map(({ repo, x, y, color, radius, i }) => {
-    const stars = Number(repo.stargazers_count || 0);
-    const forks = Number(repo.forks_count || 0);
-    const meta = [repo.language || '', stars ? stars + ' ★' : '', forks ? forks + ' F' : ''].filter(Boolean).join(' · ');
-    return '<g>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (radius + 10).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="1" stroke-dasharray="3 7" opacity=".45">' +
+  const nodes = positions.map(({ repo, x, y, color, radius, i }) =>
+    '<g>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (radius + 10) + '" fill="none" stroke="' + color + '" stroke-width="1" stroke-dasharray="3 7" opacity=".45">' +
         '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (8 + i * .9).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius.toFixed(1) + '" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
-        '<animate attributeName="r" values="' + (radius - 1).toFixed(1) + ';' + (radius + 3).toFixed(1) + ';' + (radius - 1).toFixed(1) + '" dur="' + (2.8 + i * .31).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius + '" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
+        '<animate attributeName="r" values="' + (radius - 1) + ';' + (radius + 3) + ';' + (radius - 1) + '" dur="' + (2.8 + i * .31).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<circle cx="' + (x + radius + 10).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3" fill="' + color + '">' +
         '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="360 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (4.8 + i * .38).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="middle">' + xml(compactText(repo.name, 16)) + '</text>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + radius + 25).toFixed(1) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="middle">' + xml(meta) + '</text>' +
-    '</g>';
-  }).join('');
+      '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="' + t.ink + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="750" text-anchor="middle">' + xml(compactText(repo.name, 16)) + '</text>' +
+    '</g>'
+  ).join('');
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">' +
     '<rect width="1200" height="430" fill="' + t.bg + '"/>' +
-    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM CONSTELLATION / 13</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Selected systems in live orbit</text>' +
-    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Node scale and metadata follow the current selected-repository model.</text>' +
-    '<line x1="64" y1="118" x2="1136" y2="118" stroke="' + t.line + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM CONSTELLATION / 13</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="29">Selected systems as identities</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Geometry encodes selection and relation only; repository metrics live in Portfolio Pulse.</text>' +
+    '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
     '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="' + t.line + '" stroke-width="1" stroke-dasharray="4 9" opacity=".55">' +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="42s" repeatCount="indefinite"/>' +
     '</ellipse>' +
@@ -1580,7 +1576,7 @@ const selectedSystemsOrbitSvg = (themeName) => {
     '<circle cx="' + cx + '" cy="' + cy + '" r="33" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1.2" stroke-dasharray="6 7">' +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="-360 ' + cx + ' ' + cy + '" dur="12s" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<text x="' + cx + '" y="' + (cy + 7) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="26" font-style="italic" text-anchor="middle">X</text>' +
+    '<text x="' + cx + '" y="' + (cy + 7) + '" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="26" font-style="italic" text-anchor="middle">X</text>' +
     nodes +
     kineticGlyph(t, 13, 1082, 58, .52) +
     sectionChrome(t, 13, 430) +
@@ -1590,8 +1586,15 @@ const selectedSystemsOrbitSvg = (themeName) => {
 
 const activityFlowSvg = (themeName) => {
   const t = themes[themeName];
-  const work = recent.slice(0, 6);
-  const releases = recentReleases.slice(0, 6);
+  const currentBuilding = String(currentNow.building?.repository || '');
+  const currentShippingUrl = String(currentNow.shipping?.url || '');
+
+  const work = recent
+    .filter(repo => !currentBuilding || repo.name !== currentBuilding)
+    .slice(0, 6);
+  const releases = recentReleases
+    .filter(item => !currentShippingUrl || item.url !== currentShippingUrl)
+    .slice(0, 6);
 
   const renderLane = (items, y, color, kind) => {
     if (!items.length) {
@@ -1601,41 +1604,44 @@ const activityFlowSvg = (themeName) => {
     const base = '<line x1="98" y1="' + y + '" x2="1100" y2="' + y + '" stroke="' + t.line + '" stroke-width="1.2" stroke-dasharray="4 9">' +
       '<animate attributeName="stroke-dashoffset" values="0;-26" dur="4s" repeatCount="indefinite"/>' +
     '</line>';
+
     const nodes = items.map((item, i) => {
       const x = 110 + i * step;
-      const label = kind === 'work' ? item.name : item.repo;
+      const label = kind === 'work'
+        ? item.name
+        : [item.repo, item.tag || item.name].filter(Boolean).join(' · ');
       const date = kind === 'work'
         ? String(item.pushed_at || '').slice(0, 10)
         : String(item.published_at || item.created_at || '').slice(0, 10);
+
       return '<g>' +
         '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="7" fill="' + t.bg + '" stroke="' + color + '" stroke-width="2">' +
           '<animate attributeName="r" values="5;9;5" dur="' + (2.6 + i * .25).toFixed(2) + 's" repeatCount="indefinite"/>' +
         '</circle>' +
-        '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="15" fill="none" stroke="' + color + '" stroke-width=".8" opacity=".18">' +
-          '<animate attributeName="r" values="10;21;10" dur="' + (3.6 + i * .3).toFixed(2) + 's" repeatCount="indefinite"/>' +
-          '<animate attributeName="opacity" values=".08;.38;.08" dur="' + (3.6 + i * .3).toFixed(2) + 's" repeatCount="indefinite"/>' +
-        '</circle>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (y - 23) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="middle">' + xml(compactText(label, 14)) + '</text>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (y + 30) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="middle">' + xml(date) + '</text>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y - 24) + '" fill="' + t.ink + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" text-anchor="middle">' + xml(compactText(label, 17)) + '</text>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (y + 31) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="9.5" text-anchor="middle">' + xml(date) + '</text>' +
       '</g>';
     }).join('');
+
     const tracer = '<circle r="4" fill="' + color + '">' +
       '<animateMotion path="M 98 ' + y + ' L 1100 ' + y + '" dur="' + (kind === 'work' ? 7.4 : 9.2) + 's" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/>' +
     '</circle>';
+
     return base + tracer + nodes;
   };
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">' +
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
-    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY FLOW / 14</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Work and release streams in motion</text>' +
-    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
-    '<text x="72" y="136" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">WORK STREAM</text>' +
-    renderLane(work, 190, semanticColors.blue, 'work') +
-    '<text x="72" y="252" fill="' + semanticColors.gold + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">RELEASE STREAM</text>' +
-    renderLane(releases, 306, semanticColors.gold, 'release') +
-    scanningVeil(t, semanticColors.violet, 70, 118, 1060, 230, 12) +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY / 14</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="29">Historical work and release chronology</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Current NOW items are intentionally excluded from this timeline.</text>' +
+    '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
+    '<text x="72" y="148" fill="' + semanticColors.blue + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">HISTORICAL WORK</text>' +
+    renderLane(work, 198, semanticColors.blue, 'work') +
+    '<text x="72" y="264" fill="' + semanticColors.gold + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">HISTORICAL RELEASES</text>' +
+    renderLane(releases, 316, semanticColors.gold, 'release') +
+    scanningVeil(t, semanticColors.violet, 70, 132, 1060, 222, 12) +
     kineticGlyph(t, 14, 1082, 58, .5) +
     sectionChrome(t, 14, 390) +
     svgBrandMark(t, 1136, 370) +
@@ -2214,69 +2220,57 @@ const openSourceFootprintSvg = (themeName) => {
 
 const liveConsoleSvg = (themeName) => {
   const t = themes[themeName];
-  const active = sourceRepos
-    .filter(repo => {
-      const pushed = Date.parse(repo.pushed_at || '');
-      return Number.isFinite(pushed) && Date.now() - pushed <= 60 * 24 * 60 * 60 * 1000;
-    })
-    .sort((a, b) => repoSelectionScore(b) - repoSelectionScore(a))
-    .slice(0, 3);
-
-  const signal = (active.length ? active : selectedRepos.slice(0, 3))
-    .map(repo => repo.name)
-    .join(' · ') || 'idle';
-
+  const snapshot = String(snapshotHash || '').slice(0, 12);
   const lines = [
-    ['SOURCE', 'repos=' + totals.repos + ' · stars=' + totals.stars + ' · active30=' + totals.active30],
-    ['SIGNAL', signal],
-    ['RHYTHM', 'contributions=' + Number(contributionCalendar.totalContributions || 0) + ' · activeDays=' + contributionActiveDays + ' · streakDays=' + contributionLongestStreak],
-    ['ROUTE', 'X  →  0  →  ∞']
+    ['AUTHORITY', 'GitHub REST / GraphQL · ORCID public works'],
+    ['CANONICAL', 'profile-data schema v2 · snapshot ' + snapshot],
+    ['SURFACES', 'English / 中文 · light / dark · local SVG'],
+    ['ROUTE', 'X  →  0  →  ℵ₀  →  ∞']
   ];
 
   const clips = lines.map((_, i) => {
-    const y = 128 + i * 34;
-    const duration = (1.4 + i * .16).toFixed(2);
-    const delay = (i * .45).toFixed(2);
+    const y = 132 + i * 36;
+    const duration = (1.35 + i * .18).toFixed(2);
+    const delay = (i * .42).toFixed(2);
     return '<clipPath id="consoleLine' + i + '">' +
-      '<rect x="84" y="' + (y - 19) + '" width="0" height="28">' +
+      '<rect x="84" y="' + (y - 20) + '" width="0" height="30">' +
         '<animate attributeName="width" from="0" to="1030" dur="' + duration + 's" begin="' + delay + 's" fill="freeze"/>' +
       '</rect>' +
     '</clipPath>';
   }).join('');
 
   const lineSvg = lines.map(([key, value], i) => {
-    const y = 128 + i * 34;
+    const y = 132 + i * 36;
     return '<g clip-path="url(#consoleLine' + i + ')">' +
-      '<text x="84" y="' + y + '" fill="' + semanticColors.teal + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="700">$ ' + key + '</text>' +
-      '<text x="230" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">' + xml(value) + '</text>' +
+      '<text x="84" y="' + y + '" fill="' + semanticColors.teal + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="12" font-weight="700">$ ' + key + '</text>' +
+      '<text x="238" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="12.5">' + xml(value) + '</text>' +
     '</g>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310">' +
     '<defs>' + clips + '</defs>' +
-    '<rect width="1200" height="300" fill="' + t.bg + '"/>' +
-    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LIVE CONSOLE / 10</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Live profile state from GitHub-native data</text>' +
-    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
-    '<rect x="64" y="108" width="1072" height="150" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<circle cx="86" cy="122" r="4" fill="' + semanticColors.gold + '"/>' +
-    '<circle cx="102" cy="122" r="4" fill="' + semanticColors.violet + '"/>' +
-    '<circle cx="118" cy="122" r="4" fill="' + semanticColors.teal + '"/>' +
+    '<rect width="1200" height="310" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">AUTHORITY CONSOLE / 10</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="29">How the profile knows what it knows</text>' +
+    '<line x1="64" y1="102" x2="1136" y2="102" stroke="' + t.line + '"/>' +
+    '<rect x="64" y="112" width="1072" height="158" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<circle cx="86" cy="126" r="4" fill="' + semanticColors.gold + '"/>' +
+    '<circle cx="102" cy="126" r="4" fill="' + semanticColors.violet + '"/>' +
+    '<circle cx="118" cy="126" r="4" fill="' + semanticColors.teal + '"/>' +
     lineSvg +
-    '<rect x="66" y="112" width="1068" height="2" fill="' + semanticColors.teal + '" opacity=".18">' +
-      '<animate attributeName="y" values="112;252;112" dur="4.6s" repeatCount="indefinite"/>' +
+    '<rect x="66" y="116" width="1068" height="2" fill="' + semanticColors.teal + '" opacity=".18">' +
+      '<animate attributeName="y" values="116;264;116" dur="4.6s" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values=".04;.28;.04" dur="4.6s" repeatCount="indefinite"/>' +
     '</rect>' +
-    '<path d="M 1030 140 C 1050 120 1066 160 1084 140 C 1100 122 1114 158 1126 140" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1.3" opacity=".45" pathLength="1" stroke-dasharray=".18 .12">' +
+    '<path d="M 1016 148 C 1040 124 1060 170 1084 148 C 1106 128 1120 168 1130 148" fill="none" stroke="' + semanticColors.violet + '" stroke-width="1.4" opacity=".45" pathLength="1" stroke-dasharray=".18 .12">' +
       '<animate attributeName="stroke-dashoffset" values="0;-.6" dur="2s" repeatCount="indefinite"/>' +
     '</path>' +
     kineticGlyph(t, 10, 1084, 58, .46) +
-    sectionChrome(t, 10, 300) +
-    '<rect x="1104" y="231" width="8" height="16" fill="' + semanticColors.teal + '">' +
+    sectionChrome(t, 10, 310) +
+    '<rect x="1104" y="241" width="8" height="16" fill="' + semanticColors.teal + '">' +
       '<animate attributeName="opacity" values="1;0;1" dur=".9s" repeatCount="indefinite"/>' +
     '</rect>' +
-    '<line x1="64" y1="276" x2="1136" y2="276" stroke="' + t.line + '"/>' +
-    svgBrandMark(t, 1136, 292) +
+    svgBrandMark(t, 1136, 294) +
   '</svg>';
 };
 
