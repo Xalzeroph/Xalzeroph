@@ -1146,7 +1146,7 @@ const forbiddenChineseUiFragments = [
   '>ACTIVITY<',
   'Work → release timeline',
   'RECENT PUSHES',
-  'DEEP FIELD INDEX / 17',
+  'DEEP FIELD INDEX',
   'Generated from the current README section structure',
   'SECTION COUNT',
   'BUILDING',
@@ -1312,7 +1312,7 @@ for (const theme of ['light', 'dark']) {
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
     ['publications', 'PUBLICATION CONSTELLATION / 16', '论文星座 / 16'],
-    ['navigation', 'DEEP FIELD INDEX / 17', '深空索引 / 17']
+    ['navigation', 'DEEP FIELD INDEX', '深空索引']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
