@@ -4259,58 +4259,6 @@ const profileSiteUrl = path => {
   return '';
 };
 
-const shieldsBadge = (label, message, href, options = {}) => {
-  const url = normalizedLink(href);
-  if (!url) return xml(label);
-
-  const params = new URLSearchParams({
-    label: String(label || ''),
-    message: String(message || ''),
-    color: String(options.color || '57606a'),
-    style: String(options.style || 'flat-square')
-  });
-  if (options.logo) params.set('logo', options.logo);
-  if (options.logoColor) params.set('logoColor', options.logoColor);
-
-  const src = 'https://img.shields.io/static/v1?' + params.toString();
-  const alt = [label, message].filter(Boolean).join(' · ');
-  return '<a href="' + xml(url) + '"><img alt="' + xml(alt) +
-    '" src="' + xml(src) + '" height="26"></a>';
-};
-
-const socialBadgeSpec = (provider, label, url) => {
-  let key = String(provider || '').toLowerCase();
-  const value = String(url || '').toLowerCase();
-  if (!key || key === 'generic') {
-    if (/patreon\.com/.test(value)) key = 'patreon';
-    else if (/instagram\.com/.test(value)) key = 'instagram';
-    else if (/(?:^|\W)x\.com|twitter\.com/.test(value)) key = 'twitter';
-    else if (/youtube\.com|youtu\.be/.test(value)) key = 'youtube';
-    else if (/linkedin\.com/.test(value)) key = 'linkedin';
-    else if (/mastodon|fosstodon/.test(value)) key = 'mastodon';
-    else if (/bsky\.app|bluesky/.test(value)) key = 'bluesky';
-  }
-  const specs = {
-    twitter: { logo: 'x', color: '000000', logoColor: 'ffffff' },
-    youtube: { logo: 'youtube', color: 'ff0000', logoColor: 'ffffff' },
-    instagram: { logo: 'instagram', color: 'e4405f', logoColor: 'ffffff' },
-    linkedin: { logo: 'linkedin', color: '0a66c2', logoColor: 'ffffff' },
-    mastodon: { logo: 'mastodon', color: '6364ff', logoColor: 'ffffff' },
-    bluesky: { logo: 'bluesky', color: '0285ff', logoColor: 'ffffff' },
-    patreon: { logo: 'patreon', color: 'ff424d', logoColor: 'ffffff' }
-  };
-  const spec = specs[key] || { logo: '', color: '57606a', logoColor: 'ffffff' };
-
-  let message = '';
-  try {
-    const parsed = new URL(normalizedLink(url));
-    message = parsed.pathname.replace(/^\/+|\/+$/g, '') || parsed.hostname.replace(/^www\./, '');
-  } catch {
-    message = String(label || '');
-  }
-  return { ...spec, message: compactText(message, 26) };
-};
-
 const linkPillRegistry = new Map();
 
 const linkPillKind = (label, href, options = {}) => {
@@ -4451,11 +4399,11 @@ const identityMarkdown = (locale = 'en') => {
   const secondary = [];
   const seen = new Set();
 
-  const pushPrimary = (label, message, url, options) => {
+  const push = (target, label, url, options = {}) => {
     const href = normalizedLink(url);
     if (!href || seen.has(href)) return;
     seen.add(href);
-    primary.push(shieldsBadge(label, message, href, options));
+    target.push(linkChip(label, href, options));
   };
 
   if (profileAuthority.blog) {
@@ -4463,68 +4411,53 @@ const identityMarkdown = (locale = 'en') => {
     try {
       host = new URL(normalizedLink(profileAuthority.blog)).hostname.replace(/^www\./, '');
     } catch {}
-    pushPrimary(
-      locale === 'zh' ? '网站' : 'Website',
-      host || profileAuthority.login,
+    push(
+      primary,
+      (locale === 'zh' ? '网站' : 'Website') + (host ? ' · ' + host : ''),
       profileAuthority.blog,
-      { logo: 'githubpages', color: '0969da', logoColor: 'ffffff' }
+      { kind: 'website' }
     );
   }
 
-  pushPrimary(
-    'GitHub',
-    profileAuthority.login || username,
+  push(
+    primary,
+    'GitHub · ' + (profileAuthority.login || username),
     profileAuthority.profileUrl,
-    { logo: 'github', color: '181717', logoColor: 'ffffff' }
+    { kind: 'github' }
   );
 
   if (profileAuthority.orcid?.url) {
     const orcidId = String(profileAuthority.orcid.id || '')
       || String(profileAuthority.orcid.url).split('/').pop();
-    pushPrimary(
-      'ORCID',
-      orcidId,
-      profileAuthority.orcid.url,
-      { logo: 'orcid', color: 'a6ce39', logoColor: '17220a' }
-    );
+    push(primary, 'ORCID · ' + orcidId, profileAuthority.orcid.url, { kind: 'orcid' });
   }
-
-  const providerLabels = {
-    twitter: 'X',
-    youtube: 'YouTube',
-    instagram: 'Instagram',
-    linkedin: 'LinkedIn',
-    mastodon: 'Mastodon',
-    bluesky: 'Bluesky',
-    generic: ''
-  };
 
   for (const item of profileAuthority.social || []) {
     const href = normalizedLink(item.url);
     if (!href || seen.has(href)) continue;
-    seen.add(href);
 
-    let label = providerLabels[item.provider] || '';
-    if (!label && item.provider && item.provider !== 'generic') {
+    let label = '';
+    if (item.provider && item.provider !== 'generic') {
       label = titleCaseTopic(item.provider);
     }
-    if (!label) {
-      try {
-        const hostname = new URL(href).hostname.replace(/^www\./, '');
-        const root = hostname.split('.')[0] || hostname;
-        label = root ? root.charAt(0).toUpperCase() + root.slice(1) : hostname;
-      } catch {
-        label = locale === 'zh' ? '链接' : 'Link';
+    let message = '';
+    try {
+      const parsed = new URL(href);
+      message = parsed.pathname.replace(/^\/+|\/+$/g, '') ||
+        parsed.hostname.replace(/^www\./, '');
+      if (!label) {
+        const host = parsed.hostname.replace(/^www\./, '');
+        const root = host.split('.')[0] || host;
+        label = titleCaseTopic(root);
       }
+    } catch {
+      label = label || (locale === 'zh' ? '链接' : 'Link');
     }
 
-    const spec = socialBadgeSpec(item.provider, label, href);
-    secondary.push(
-      shieldsBadge(label, spec.message, href, {
-        logo: spec.logo,
-        color: spec.color,
-        logoColor: spec.logoColor
-      })
+    push(
+      secondary,
+      [label, compactText(message, 26)].filter(Boolean).join(' · '),
+      href
     );
   }
 
