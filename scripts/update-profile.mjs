@@ -535,9 +535,36 @@ const generatedSurfaceReady = (
   ))
 ).every(Boolean);
 
+const generatedSurfaceHealthy = generatedSurfaceReady
+  ? await (async () => {
+      try {
+        const [english, chinese, linkFiles] = await Promise.all([
+          fs.readFile(README, 'utf8'),
+          fs.readFile(README_ZH, 'utf8'),
+          fs.readdir(new URL('../assets/links/', import.meta.url))
+        ]);
+
+        const healthyReadme = source =>
+          !/<kbd\b/i.test(source) &&
+          !source.includes('????') &&
+          !source.includes('</b> ? <sub>') &&
+          source.includes('./assets/links/') &&
+          source.includes('actions/workflows/update-profile.yml/badge.svg');
+
+        return (
+          healthyReadme(english) &&
+          healthyReadme(chinese) &&
+          linkFiles.filter(name => name.endsWith('.svg')).length >= 8
+        );
+      } catch {
+        return false;
+      }
+    })()
+  : false;
+
 if (
   !forceRefresh &&
-  generatedSurfaceReady &&
+  generatedSurfaceHealthy &&
   Number(previousState.version || 0) === STATE_SCHEMA_VERSION &&
   Number(previousProfileData.schemaVersion || 0) === PROFILE_DATA_SCHEMA_VERSION &&
   previousHash &&
@@ -2699,6 +2726,27 @@ const writeLinkPillAssets = async () => {
   }
 };
 
+const workflowStatusMarkdown = (locale = 'en') => {
+  const login = String(profileAuthority.login || username || '').trim();
+  if (!login) return '';
+
+  const repo = login + '/' + login;
+  const workflowUrl =
+    'https://github.com/' + repo + '/actions/workflows/update-profile.yml';
+  const badgeUrl =
+    workflowUrl + '/badge.svg?branch=main';
+  const alt = locale === 'zh'
+    ? 'GitHub Actions：Profile 自动更新状态'
+    : 'GitHub Actions: profile updater status';
+
+  return '<p align="center"><sub>' +
+    (locale === 'zh' ? 'PROFILE 系统' : 'PROFILE SYSTEM') +
+    '</sub> &nbsp;' +
+    '<a href="' + xml(workflowUrl) + '">' +
+    '<img alt="' + xml(alt) + '" src="' + xml(badgeUrl) + '">' +
+    '</a></p>';
+};
+
 const languageSwitchMarkdown = (locale = 'en') => {
   const english = linkChip('English', './README.md', { kind: 'language' });
   const chinese = linkChip('中文', './README.zh-CN.md', { kind: 'language' });
@@ -3205,6 +3253,7 @@ for (const themeName of Object.keys(themes)) {
 let readme = await fs.readFile(README, 'utf8');
 readme = replaceLanguageSwitch(readme, 'en');
 readme = replaceMarker(readme, 'profile_identity', identityMarkdown('en'));
+readme = replaceMarker(readme, 'workflow_status', workflowStatusMarkdown('en'));
 readme = replaceMarker(readme, 'publication_stream', publicationsMarkdown('en'));
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
@@ -3218,6 +3267,7 @@ await fs.writeFile(README, readme);
 let readmeZh = await fs.readFile(README_ZH, 'utf8');
 readmeZh = replaceLanguageSwitch(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_identity', identityMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'workflow_status', workflowStatusMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'publication_stream', publicationsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
