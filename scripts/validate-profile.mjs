@@ -1942,6 +1942,21 @@ const assertAnimatedStarfield = (source, name, minStars = 8) => {
   }
 };
 
+const canonicalFocus = data.visualModel?.focus || {};
+if (canonicalFocus.policy !== 'relative-domain-energy-v1') {
+  fail('canonical visual focus policy missing or stale');
+}
+const canonicalFocusWeights =
+  canonicalFocus.weights && typeof canonicalFocus.weights === 'object'
+    ? canonicalFocus.weights
+    : {};
+for (const contract of domainVisualContracts) {
+  const weight = Number(canonicalFocusWeights[contract.domain]);
+  if (!Number.isFinite(weight) || weight < .52 || weight > 1) {
+    fail('canonical focus weight invalid for ' + contract.domain);
+  }
+}
+
 for (const theme of ['light','dark']) {
   assertAnimatedStarfield(read('assets/profile-header-' + theme + '.svg'), 'desktop Hero ' + theme, 200);
   assertAnimatedStarfield(read('assets/profile-header-mobile-' + theme + '.svg'), 'mobile Hero ' + theme, 100);
@@ -1951,13 +1966,16 @@ for (const theme of ['light','dark']) {
   for (const contract of domainVisualContracts) {
     const desktop = read('assets/profile-' + contract.stem + '-' + theme + '.svg');
     const mobile = read('assets/profile-' + contract.stem + '-mobile-' + theme + '.svg');
+    const expectedFocus = Number(canonicalFocusWeights[contract.domain]).toFixed(3);
     if (!desktop.includes('data-atmosphere-animated="true"') ||
-        !desktop.includes('data-atmosphere-motion="' + contract.atmosphereMotion + '"')) {
-      fail(contract.stem + ' desktop atmosphere lost animated ' + contract.atmosphereMotion + ' profile in ' + theme);
+        !desktop.includes('data-atmosphere-motion="' + contract.atmosphereMotion + '"') ||
+        !desktop.includes('data-visual-focus-weight="' + expectedFocus + '"')) {
+      fail(contract.stem + ' desktop atmosphere lost canonical focus-aware ' + contract.atmosphereMotion + ' profile in ' + theme);
     }
     if (!mobile.includes('data-atmosphere-animated="true"') ||
-        !mobile.includes('data-atmosphere-motion="' + contract.atmosphereMotion + '"')) {
-      fail(contract.stem + ' mobile atmosphere lost animated ' + contract.atmosphereMotion + ' profile in ' + theme);
+        !mobile.includes('data-atmosphere-motion="' + contract.atmosphereMotion + '"') ||
+        !mobile.includes('data-visual-focus-weight="' + expectedFocus + '"')) {
+      fail(contract.stem + ' mobile atmosphere lost canonical focus-aware ' + contract.atmosphereMotion + ' profile in ' + theme);
     }
     if (contract.atmosphere === 'signal-nebula') {
       for (const [surface, label] of [[desktop, 'desktop'], [mobile, 'mobile']]) {
