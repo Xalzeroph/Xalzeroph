@@ -1236,8 +1236,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="cosmic-observationalism-v19"')) {
-      fail('v19 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="deep-field-editorial-v20"')) {
+      fail('v20 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1320,6 +1320,26 @@ for (const theme of ['light', 'dark']) {
     if (surface.includes('M 26 54 L 26 26 L 54 26') || surface.includes('M 1146 26 L 1174 26 L 1174 54')) {
       fail('legacy HUD corner framing returned for ' + stem + ' in ' + theme);
     }
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const systems = read('assets/profile-systems-' + theme + '.svg');
+  const footprint = read('assets/profile-footprint-' + theme + '.svg');
+  const observatory = read('assets/profile-observatory-' + theme + '.svg');
+  const activity = read('assets/profile-activity-' + theme + '.svg');
+
+  if ((systems.match(/<circle\b/g) || []).length > 18) {
+    fail('systems regressed to halo-heavy node rendering in ' + theme);
+  }
+  if (/<rect\b[^>]*rx="10"/.test(footprint)) {
+    fail('open-source flow regressed to dashboard cards in ' + theme);
+  }
+  if ((activity.match(/<circle\b/g) || []).length > 24) {
+    fail('activity regressed to halo-heavy event rendering in ' + theme);
+  }
+  if ((observatory.match(/<rect\b/g) || []).length > 14) {
+    fail('observatory regressed to card-heavy dashboard rendering in ' + theme);
   }
 }
 
@@ -1516,7 +1536,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 19) fail('.profile-state.json version must be 17');
+if (state.version !== 20) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

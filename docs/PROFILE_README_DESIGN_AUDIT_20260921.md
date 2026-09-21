@@ -1442,3 +1442,22 @@ Research, Systems, Open Source, Observatory, and Activity now inherit an editori
 Shared scanning veils are also reduced in opacity, width, and speed so motion supports the information instead of advertising itself.
 
 The desired impression is no longer "space-themed interface." It is "an editorial research artifact placed inside a believable deep universe."
+
+
+## Eleventh-pass authority — information-first deep-field editorial v20
+
+v20 applies the same restraint used by the Hero to the four largest information surfaces.
+
+### Systems
+Large animated halos are removed. A system is now a typographic identity anchored by a tiny luminous point, a short local rule, and a restrained relationship thread.
+
+### Open Source
+Rounded source and repository cards are removed. Contribution types and public repositories become two typographic banks connected by alluvial threads. Flow width remains data-driven; the interface chrome does not compete with the flow itself.
+
+### Observatory
+The surface is rebuilt as an editorial analytical sheet: large type for portfolio facts, hairline lollipop distributions, a thin star-share strip, and a restrained historical trace. The semantic panels remain, but the dashboard-card visual language is gone.
+
+### Activity
+Pulsing halo rings are removed. Events become ticks on two factual chronologies with a single slow tracer per lane. The section explicitly remains descriptive and does not imply productivity scoring.
+
+CI now prevents these four default surfaces from drifting back toward halo-heavy or rounded-card dashboard rendering.
