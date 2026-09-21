@@ -1361,8 +1361,9 @@ const profileHeaderSvg = (themeName) => {
       '<animate attributeName="y" values="58;250;58" dur="6.5s" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values=".15;.9;.15" dur="6.5s" repeatCount="indefinite"/>' +
     '</rect>' +
-    '<text x="58" y="146" fill="' + t.ink + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-5.2">' + xml(displayLogin) + '</text>' +
-    '<text x="58" y="146" fill="' + semanticColors.cyan + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="96" font-weight="800" letter-spacing="-5.2" opacity=".52" clip-path="url(#wordmarkSweep)">' + xml(displayLogin) + '</text>' +
+    '<text x="60" y="144" fill="none" stroke="' + t.ink + '" stroke-width="1" opacity=".13" transform="translate(2 -2)" font-family="Helvetica Neue,Arial Nova,Helvetica,Arial,sans-serif" font-size="92" font-weight="700" letter-spacing="-4.3">' + xml(displayLogin) + '</text>' +
+    '<text x="58" y="146" fill="' + t.ink + '" font-family="Helvetica Neue,Arial Nova,Helvetica,Arial,sans-serif" font-size="92" font-weight="700" letter-spacing="-4.3">' + xml(displayLogin) + '</text>' +
+    '<text x="58" y="146" fill="' + semanticColors.cyan + '" font-family="Helvetica Neue,Arial Nova,Helvetica,Arial,sans-serif" font-size="92" font-weight="700" letter-spacing="-4.3" opacity=".46" clip-path="url(#wordmarkSweep)">' + xml(displayLogin) + '</text>' +
     '<text x="64" y="186" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="3.6">' + xml(displayName.toUpperCase()) + '</text>' +
     '<line x1="64" y1="211" x2="688" y2="211" stroke="url(#headerAccent)" stroke-width="2" opacity=".62">' +
       '<animate attributeName="x2" values="180;688;180" dur="7.6s" repeatCount="indefinite"/>' +
@@ -3693,7 +3694,7 @@ const mobileHeaderSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="620" viewBox="0 0 720 620" data-mobile-surface="hero">' +
     '<rect width="720" height="620" fill="' + t.bg + '"/>' +
-    '<text x="36" y="88" fill="' + t.ink + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="66" font-weight="800" letter-spacing="-3.1">' + xml(login) + '</text>' +
+    '<text x="36" y="88" fill="' + t.ink + '" font-family="Helvetica Neue,Arial Nova,Helvetica,Arial,sans-serif" font-size="64" font-weight="700" letter-spacing="-2.8">' + xml(login) + '</text>' +
     '<text x="40" y="122" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="800" letter-spacing="2.4">' + xml(name.toUpperCase()) + '</text>' +
     '<line x1="40" y1="146" x2="680" y2="146" stroke="' + semanticColors.violet + '" stroke-width="2">' +
       '<animate attributeName="x2" values="180;680;180" dur="7s" repeatCount="indefinite"/>' +
