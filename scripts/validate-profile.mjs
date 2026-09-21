@@ -448,6 +448,21 @@ for (const asset of expectedAssets) {
   if (!source.includes('<svg') || !source.includes('</svg>')) {
     fail('invalid SVG envelope: ' + asset);
   }
+
+  const fontSizes = [...source.matchAll(/font-size="([0-9.]+)"/g)]
+    .map(match => Number(match[1]))
+    .filter(Number.isFinite);
+  const tooSmall = fontSizes.filter(size => size < 8.5);
+  if (tooSmall.length) {
+    fail(
+      'primary SVG typography floor violated in ' +
+      asset +
+      ': ' +
+      Math.min(...tooSmall) +
+      'px < 8.5px'
+    );
+  }
+
   if (!source.includes('preserveAspectRatio="xMidYMid meet"')) fail('SVG must preserve centered aspect ratio: ' + asset);
   if (!source.includes('shape-rendering="geometricPrecision"')) fail('SVG must request geometric precision: ' + asset);
   if (!source.includes('text-rendering="geometricPrecision"')) fail('SVG must request text precision: ' + asset);
@@ -487,7 +502,125 @@ for (const asset of expectedAssets) {
   }
 }
 
+const primaryVisualGrammar = {
+  capability: read('assets/profile-capabilities-light.svg'),
+  collaboration: read('assets/profile-footprint-light.svg'),
+  activity: read('assets/profile-activity-light.svg'),
+  console: read('assets/profile-console-light.svg'),
+  observatory: read('assets/profile-observatory-light.svg'),
+  ticker: read('assets/profile-ticker-light.svg'),
+  systems: read('assets/profile-systems-light.svg')
+};
+
+if (
+  !primaryVisualGrammar.capability.includes('CAPABILITY SPECTRUM / 04') ||
+  !primaryVisualGrammar.capability.includes('Radial length encodes') ||
+  !primaryVisualGrammar.capability.includes('type="rotate"') ||
+  !primaryVisualGrammar.capability.includes('<circle') ||
+  !primaryVisualGrammar.capability.includes('<line')
+) {
+  fail('Capability Spectrum must retain its polar/radial visual grammar');
+}
+if (primaryVisualGrammar.capability.includes('RESEARCH / SIGNALS')) {
+  fail('Capability Spectrum must not re-own Research topics');
+}
+
+if (
+  !primaryVisualGrammar.collaboration.includes('COLLABORATION FLOW / 09') ||
+  !/d="M [^"]+ C [^"]+"/.test(primaryVisualGrammar.collaboration) ||
+  !primaryVisualGrammar.collaboration.includes('stroke-dashoffset')
+) {
+  fail('Collaboration must retain animated Bezier/ribbon-flow grammar');
+}
+
+if (
+  !primaryVisualGrammar.activity.includes('HISTORICAL WORK') ||
+  !primaryVisualGrammar.activity.includes('HISTORICAL RELEASES') ||
+  !primaryVisualGrammar.activity.includes('<animateMotion')
+) {
+  fail('Activity must retain dual-lane historical timeline grammar');
+}
+
+if (
+  !primaryVisualGrammar.console.includes('AUTHORITY CONSOLE / 10') ||
+  !primaryVisualGrammar.console.includes('<clipPath') ||
+  !primaryVisualGrammar.console.includes('GitHub REST / GraphQL')
+) {
+  fail('Authority Console must retain terminal/clip-reveal provenance grammar');
+}
+if (/repos=|stars=|contributions=|activeDays=/.test(primaryVisualGrammar.console)) {
+  fail('Authority Console must not become a duplicate metrics surface');
+}
+
+if (!primaryVisualGrammar.observatory.includes('Longitudinal signals only')) {
+  fail('Observatory must explicitly remain longitudinal-only');
+}
+for (const forbidden of [
+  'SOURCE REPOS',
+  'COLLAB PRS',
+  'RELEASES',
+  'TOTAL FORKS',
+  'LANGUAGE MIX'
+]) {
+  if (primaryVisualGrammar.observatory.includes(forbidden)) {
+    fail('Observatory re-acquired cross-module fact: ' + forbidden);
+  }
+}
+
+for (const forbidden of [
+  'BUILDING',
+  'SHIPPING',
+  'CONTRIBUTING',
+  'SOURCE REPOS',
+  'STARS',
+  'ACTIVE DAYS'
+]) {
+  if (primaryVisualGrammar.ticker.includes(forbidden)) {
+    fail('Identity ticker must remain brand-only and not repeat live facts: ' + forbidden);
+  }
+}
+
+if (/★|\bFORKS?\b/.test(primaryVisualGrammar.systems)) {
+  fail('System Constellation must not encode repository metrics');
+}
+
+const dominantMotionSignatures = [
+  ['capability radar sweep', primaryVisualGrammar.capability.includes('type="rotate"')],
+  ['collaboration ribbon flow', primaryVisualGrammar.collaboration.includes('stroke-dashoffset')],
+  ['activity path tracer', primaryVisualGrammar.activity.includes('<animateMotion')],
+  ['console clip reveal', primaryVisualGrammar.console.includes('<clipPath')],
+  ['observatory longitudinal tracer', primaryVisualGrammar.observatory.includes('<animateMotion')]
+];
+for (const [label, present] of dominantMotionSignatures) {
+  if (!present) fail('missing dominant motion vocabulary: ' + label);
+}
+
 const forbiddenChineseUiFragments = [
+  'CAPABILITY SPECTRUM / 04',
+  'Aggregate language composition',
+  'Radial length encodes relative repository-language bytes.',
+  'OBSERVATORY / 12',
+  'Longitudinal signals only',
+  'Contribution history, period comparison, and tracked Star momentum.',
+  'CONTRIBUTION RIDGE / 53 WEEKS',
+  'CURRENT / 365 DAYS',
+  'CURRENT ↔ PREVIOUS',
+  'COLLABORATION FLOW / 09',
+  'External open-source contribution flow',
+  'Ribbon width encodes total public contribution evidence.',
+  'Selected systems as identities',
+  'Geometry encodes selection and relation only',
+  'Historical work and release chronology',
+  'Current NOW items are intentionally excluded',
+  'HISTORICAL WORK',
+  'HISTORICAL RELEASES',
+  'AUTHORITY CONSOLE / 10',
+  'How the profile knows what it knows',
+  '$ AUTHORITY',
+  '$ CANONICAL',
+  '$ SURFACES',
+  'GitHub REST / GraphQL',
+  'IDENTITY SIGNAL',
   'Derived from public repository topics',
   'LARGER / DARKER DOT',
   'PUBLIC SOURCE REPOS',
