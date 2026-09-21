@@ -41,11 +41,26 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-zh-light.svg">
-  <img alt="根据公开 GitHub 元数据自动生成的实时仓库 × 研究信号矩阵。" src="./assets/profile-research-zh-light.svg" width="100%">
+  <img alt="由公开 GitHub 元数据推导的仓库 × 研究信号矩阵。" src="./assets/profile-research-zh-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>拓扑视图</b> · <sub>展开动画关系图</sub></summary>
+<summary><b>能力场</b> · <sub>代码语言与研究信号的极坐标视图</sub></summary>
+
+<br>
+
+### 能力场
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-capabilities-zh-light.svg">
+  <img alt="代码语言与研究信号的双极坐标能力场。" src="./assets/profile-capabilities-zh-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>拓扑视图</b> · <sub>关系图</sub></summary>
 
 <br>
 
@@ -63,7 +78,9 @@
 
 <!-- publication_stream ends -->
 
-## 精选系统
+---
+
+## 系统
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-zh-dark.svg">
@@ -114,36 +131,20 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
+---
 
-## 能力索引
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-capabilities-zh-light.svg">
-  <img alt="根据仓库语言、主题与元数据自动生成的实时能力索引。" src="./assets/profile-capabilities-zh-light.svg" width="100%">
-</picture>
-
-## 档案观测台
+## 开源
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-zh-light.svg">
-  <img alt="汇总贡献节奏、长期活动、仓库指标、开源协作、Star 与发布状态的实时观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-zh-light.svg">
+  <img alt="提交、PR 与评审流向公开仓库的动态 alluvial 流图。" src="./assets/profile-footprint-zh-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>深度分析</b> · <sub>展开查看各组成视图</sub></summary>
+<summary><b>贡献视图</b> · <sub>日历、地形与同比轨迹</sub></summary>
 
 <br>
-
-### 开源脉搏
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-zh-light.svg">
-  <img alt="包含源码仓库数量、Star、Fork、语言构成与近期推送的详细仓库脉搏。" src="./assets/profile-metrics-zh-light.svg" width="100%">
-</picture>
-
 
 ### 贡献节奏
 
@@ -169,6 +170,42 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="./assets/profile-trajectory-zh-light.svg" width="100%">
 </picture>
 
+</details>
+
+<details>
+<summary><b>近期协作证据</b> · <sub>公开 PR</sub></summary>
+
+<br>
+
+<!-- collaboration_stream starts -->
+• <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> — fix(record): persist action returned by robot <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a></kbd> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a></kbd> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a></kbd> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · 已关闭</sub><br>
+<!-- collaboration_stream ends -->
+
+</details>
+
+---
+
+## 观测台
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-zh-light.svg">
+  <img alt="展示新鲜度、仓库数量、语言、Star、Fork 与发布状态的仓库健康观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
+
+<br>
+
+### 开源脉搏
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-zh-light.svg">
+  <img alt="包含源码仓库数量、Star、Fork、语言构成与近期推送的详细仓库脉搏。" src="./assets/profile-metrics-zh-light.svg" width="100%">
+</picture>
+
 ### Star 趋势
 
 <picture>
@@ -187,29 +224,18 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
-## 开源协作足迹
+---
+
+## 活动
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-zh-light.svg">
-  <img alt="最近 365 天对公开仓库的提交、PR 与评审协作足迹。" src="./assets/profile-footprint-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
+  <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>近期协作证据</b> · <sub>公开 PR</sub></summary>
-
-<br>
-
-<!-- collaboration_stream starts -->
-• <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> — fix(record): persist action returned by robot <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a></kbd> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a></kbd> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a></kbd> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · 已关闭</sub><br>
-<!-- collaboration_stream ends -->
-
-</details>
-
-## 实时终端
-
-<details>
-<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>
+<summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>
 
 <br>
 
@@ -217,21 +243,6 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
   <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
-</picture>
-
-</details>
-
-## 活动账本
-
-<details>
-<summary><b>动态活动</b> · <sub>工作与发布流</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
-  <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
 </details>
