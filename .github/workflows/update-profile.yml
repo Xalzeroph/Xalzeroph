@@ -10,6 +10,14 @@ on:
       - "scripts/update-profile.mjs"
       - "scripts/validate-profile.mjs"
       - ".github/workflows/update-profile.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "README.zh-CN.md"
+      - "scripts/update-profile.mjs"
+      - "scripts/validate-profile.mjs"
+      - ".github/workflows/update-profile.yml"
 
 permissions:
   contents: write
@@ -33,7 +41,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
-          FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' }}
+          FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
         run: node scripts/update-profile.mjs
 
       - name: Verify unchanged fast path
@@ -68,6 +76,7 @@ jobs:
         run: node scripts/validate-profile.mjs
 
       - name: Commit generated profile
+        if: github.event_name != 'pull_request'
         run: |
           if [ -z "$(git status --porcelain -- README.md README.zh-CN.md profile-data.json assets/ .profile-state.json)" ]; then
             echo "Repository snapshot unchanged; nothing to commit."
