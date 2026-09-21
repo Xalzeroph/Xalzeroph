@@ -1128,12 +1128,21 @@ for (const [locale, source] of readmes) {
   const currentSignalMatch = source.match(
     /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
   );
-  if (currentSignalMatch && /<br\s*\/?\s*>/i.test(currentSignalMatch[1])) {
-    fail(locale + ' Current Signal must remain a compact single-line rail');
-  }
   if (currentSignalMatch) {
-    const links = [...currentSignalMatch[1].matchAll(/<a\b/g)].length;
-    if (links > 3) fail(locale + ' Current Signal must contain at most 3 repositories');
+    const lineBreaks = [...currentSignalMatch[1].matchAll(/<br\s*\/?\s*>/gi)].length;
+    if (lineBreaks < 3 || lineBreaks > 4) {
+      fail(locale + ' Current Signal must expose NOW lanes as compact stacked rows');
+    }
+    const hrefs = [...currentSignalMatch[1].matchAll(/href="([^"]+)"/g)]
+      .map(match => match[1].replaceAll('&amp;', '&'));
+    const githubLinks = hrefs.filter(href => /^https:\/\/github\.com\//.test(href));
+    if (githubLinks.length > 3) {
+      fail(locale + ' Current Signal must contain at most 3 GitHub work pointers');
+    }
+    const arcadeLinks = hrefs.filter(href => href === 'https://xalzeroph.github.io/arcade.html');
+    if (arcadeLinks.length !== 1) {
+      fail(locale + ' Current Signal must expose exactly one Profile Arcade entry');
+    }
   }
 
   const collaborationMatch = source.match(
