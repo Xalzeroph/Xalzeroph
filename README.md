@@ -193,6 +193,10 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="Repository-health observatory for freshness, repository counts, languages, stars, forks, and releases." src="./assets/profile-observatory-light.svg" width="100%">
 </picture>
 
+<!-- workflow_status starts -->
+
+<!-- workflow_status ends -->
+
 <details>
 <summary><b>Repository analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
 
