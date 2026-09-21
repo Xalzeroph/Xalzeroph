@@ -248,6 +248,17 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 </details>
 
 <details>
+<summary><b>资料流水线</b> · <sub>GitHub 原生健康状态与来源</sub></summary>
+
+<br>
+
+<!-- profile_pipeline starts -->
+
+<!-- profile_pipeline ends -->
+
+</details>
+
+<details>
 <summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
 
 <br>
