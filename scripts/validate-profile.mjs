@@ -317,6 +317,25 @@ for (const [locale, source] of readmes) {
 
 
 
+for (const theme of ['light', 'dark']) {
+  const zhMosaic = read('assets/profile-research-mosaic-zh-' + theme + '.svg');
+  for (const englishLabel of [
+    '>Recovery<',
+    '>Open Source<',
+    '>AI Agents<',
+    '>LLM Agents<',
+    '>Multi Agent<',
+    '>Observability<',
+    '>Reproducibility<',
+    '>Evidence<',
+    '>Agents<'
+  ]) {
+    if (zhMosaic.includes(englishLabel)) {
+      fail('Chinese research mosaic retains English signal label in ' + theme + ': ' + englishLabel);
+    }
+  }
+}
+
 const markerNames = [
   'profile_identity',
   'publication_stream',
@@ -377,10 +396,11 @@ for (const theme of ['light', 'dark']) {
   const cadence = read('assets/profile-cadence-' + theme + '.svg');
 
   const mosaicTiles = [...mosaic.matchAll(
-    /<rect data-signal-tile="1" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g
+    /<rect data-signal-tile="1" data-compact="([01])" x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g
   )].map(match => ({
-    x: Number(match[1]),
-    width: Number(match[2])
+    compact: match[1] === '1',
+    x: Number(match[2]),
+    width: Number(match[3])
   }));
   if (!mosaicTiles.length) {
     fail('research mosaic signal-tile geometry missing in ' + theme);
@@ -396,6 +416,20 @@ for (const theme of ['light', 'dark']) {
         ': x=' + tile.x + ', width=' + tile.width
       );
     }
+  }
+  const compactTileCount = mosaicTiles.filter(tile => tile.width < 150).length;
+  const compactMetaCount = [...mosaic.matchAll(/data-signal-meta="compact"/g)].length;
+  if (compactMetaCount !== compactTileCount) {
+    fail(
+      'research mosaic compact metadata count drifted in ' + theme +
+      ': ' + compactMetaCount + ' != ' + compactTileCount
+    );
+  }
+  const compactMeta = [...mosaic.matchAll(
+    /<text data-signal-meta="compact"[^>]*>([^<]*)<\/text>/g
+  )].map(match => match[1]);
+  if (compactMeta.some(value => /score/i.test(value))) {
+    fail('research mosaic compact metadata must not render score text in ' + theme);
   }
   if (!mosaic.includes('data-visual-grammar="weighted-treemap"')) {
     fail('research mosaic visual grammar missing in ' + theme);
