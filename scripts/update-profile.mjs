@@ -4310,35 +4310,56 @@ const linkPillKind = (label, href, options = {}) => {
   if (/github\.com/.test(value) && /\/pull\//.test(value)) return 'pr';
   if (/github\.com/.test(value) && /\/releases?\//.test(value)) return 'release';
   if (/github\.com/.test(value)) return 'github';
-  if (/youtube\.com|youtu\.be/.test(value)) return 'youtube';
-  if (/instagram\.com/.test(value)) return 'instagram';
-  if (/(?:^|\W)x\.com|twitter\.com/.test(value)) return 'x';
-  if (/patreon\.com/.test(value)) return 'patreon';
-  if (/linkedin\.com/.test(value)) return 'linkedin';
-  if (/mastodon|fosstodon/.test(value)) return 'mastodon';
-  if (/bsky\.app|bluesky/.test(value)) return 'bluesky';
   if (/^#/.test(String(href || ''))) return 'anchor';
   if (/^https?:\/\//.test(String(href || ''))) return 'website';
   return 'link';
 };
 
-const linkPillTheme = kind => ({
-  website: { bg: '#245fa8', fg: '#ffffff', mark: '↗' },
-  github: { bg: '#455a9f', fg: '#ffffff', mark: 'GH' },
-  orcid: { bg: '#a6ce39', fg: '#17220a', mark: 'iD' },
-  youtube: { bg: '#cf222e', fg: '#ffffff', mark: '▶' },
-  instagram: { bg: '#b53f86', fg: '#ffffff', mark: '◎' },
-  x: { bg: '#4967bf', fg: '#ffffff', mark: 'X' },
-  patreon: { bg: '#bc4c00', fg: '#ffffff', mark: 'P' },
-  linkedin: { bg: '#0969da', fg: '#ffffff', mark: 'in' },
-  mastodon: { bg: '#665bb8', fg: '#ffffff', mark: 'M' },
-  bluesky: { bg: '#218bff', fg: '#ffffff', mark: 'B' },
-  pr: { bg: '#635f98', fg: '#ffffff', mark: 'PR' },
-  release: { bg: '#2e8658', fg: '#ffffff', mark: 'R' },
-  anchor: { bg: '#4a4c8b', fg: '#ffffff', mark: '§' },
-  language: { bg: '#337fa5', fg: '#ffffff', mark: '' },
-  link: { bg: '#355f9b', fg: '#ffffff', mark: '↗' }
-}[kind] || { bg: '#355f9b', fg: '#ffffff', mark: '↗' });
+const socialPillPalette = Object.freeze([
+  semanticColors.blue,
+  semanticColors.violet,
+  semanticColors.teal,
+  semanticColors.indigo,
+  semanticColors.magenta,
+  semanticColors.orange
+]);
+
+const stablePillHash = value => {
+  let hash = 2166136261;
+  for (const char of String(value || '')) {
+    hash ^= char.codePointAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+};
+
+const automaticPillMark = value => {
+  const clean = String(value || '')
+    .replace(/^https?:\/\//i, '')
+    .replace(/^www\./i, '')
+    .split(/[./:_\-\s]+/)
+    .filter(Boolean)[0] || 'link';
+  const letters = [...clean].filter(char => /[\p{L}\p{N}]/u.test(char));
+  return letters.slice(0, 2).join('').toUpperCase() || '↗';
+};
+
+const linkPillTheme = (kind, styleSeed = '') => {
+  if (kind === 'social') {
+    const bg = socialPillPalette[stablePillHash(styleSeed) % socialPillPalette.length];
+    return { bg, fg: '#ffffff', mark: automaticPillMark(styleSeed) };
+  }
+
+  return ({
+    website: { bg: '#245fa8', fg: '#ffffff', mark: '↗' },
+    github: { bg: '#455a9f', fg: '#ffffff', mark: 'GH' },
+    orcid: { bg: '#a6ce39', fg: '#17220a', mark: 'iD' },
+    pr: { bg: '#635f98', fg: '#ffffff', mark: 'PR' },
+    release: { bg: '#2e8658', fg: '#ffffff', mark: 'R' },
+    anchor: { bg: '#4a4c8b', fg: '#ffffff', mark: '§' },
+    language: { bg: '#337fa5', fg: '#ffffff', mark: '' },
+    link: { bg: '#355f9b', fg: '#ffffff', mark: '↗' }
+  }[kind] || { bg: '#355f9b', fg: '#ffffff', mark: '↗' });
+};
 
 const pillVisualUnits = value =>
   [...String(value || '')].reduce((sum, char) =>
@@ -4352,7 +4373,7 @@ const pillSlug = value => String(value || '')
   .slice(0, 44) || 'link';
 
 const linkPillSvg = descriptor => {
-  const theme = linkPillTheme(descriptor.kind);
+  const theme = linkPillTheme(descriptor.kind, descriptor.styleSeed || descriptor.label || descriptor.href);
   const label = compactText(descriptor.label, 48);
   const isLanguage = descriptor.kind === 'language';
   const mark = isLanguage ? '' : theme.mark;
@@ -4393,7 +4414,14 @@ const linkChip = (label, href, options = {}) => {
       .slice(0, 8);
     const filename = stem + '-' + identity + '.svg';
 
-    descriptor = { kind, label: display, href: url, filename, identity };
+    descriptor = {
+      kind,
+      label: display,
+      href: url,
+      filename,
+      identity,
+      styleSeed: String(options.styleSeed || url || display)
+    };
     linkPillRegistry.set(key, descriptor);
   }
 
@@ -4499,7 +4527,11 @@ const identityMarkdown = (locale = 'en') => {
     push(
       secondary,
       [label, compactText(message, 26)].filter(Boolean).join(' · '),
-      href
+      href,
+      {
+        kind: 'social',
+        styleSeed: String(item.provider || href)
+      }
     );
   }
 
