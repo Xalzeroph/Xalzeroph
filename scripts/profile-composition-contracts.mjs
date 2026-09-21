@@ -32,34 +32,6 @@ export const PROFILE_DESKTOP_SURFACE_STEMS = Object.freeze([
   'footer'
 ]);
 
-export const PROFILE_STANDARD_GENERATED_STEMS = Object.freeze([
-  'ticker',
-  'header',
-  'galaxy',
-  'research',
-  'research-mosaic',
-  'systems',
-  'capabilities',
-  'metrics',
-  'contrib',
-  'contrib3d',
-  'terrain',
-  'trajectory',
-  'observatory',
-  'stars',
-  'milestones',
-  'topology',
-  'footprint',
-  'console',
-  'activity',
-  'cadence',
-  'name',
-  'publications',
-  'archive',
-  'navigation',
-  'footer'
-]);
-
 export const PROFILE_MOBILE_SURFACE_STEMS = Object.freeze([
   'header',
   'galaxy',
@@ -77,7 +49,18 @@ export const PROFILE_EXPECTED_MOBILE_REFS = Object.freeze(
   PROFILE_MOBILE_SURFACE_STEMS.map(stem => 'profile-' + stem + '-mobile')
 );
 
-export const PROFILE_TONAL_SEPARATOR_STEMS = Object.freeze([]);
+export const PROFILE_TONAL_SEPARATOR_STEMS = Object.freeze([
+  'horizon',
+  'galaxy-horizon'
+]);
+
+export const PROFILE_STANDARD_GENERATED_STEMS = Object.freeze([
+  ...new Set([
+    ...PROFILE_DESKTOP_SURFACE_STEMS,
+    ...PROFILE_TONAL_SEPARATOR_STEMS,
+    'navigation'
+  ])
+]);
 
 export const PROFILE_MARKER_ORDER = Object.freeze([
   'profile_identity',
