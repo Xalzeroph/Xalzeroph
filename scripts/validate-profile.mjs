@@ -1959,6 +1959,30 @@ if (Array.isArray(data.achievements) && data.achievements.length > 0) {
   }
 }
 
+
+for (const [locale, source] of readmes) {
+  const match = source.match(/<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/);
+  const block = match?.[1] || '';
+  if (!block.includes('data-profile-now-layout="asymmetric-live-grid"')) {
+    fail(locale + ' NOW surface lost asymmetric live-grid layout');
+  }
+  if ((block.match(/<td\b/g) || []).length !== 4 ||
+      !block.includes('rowspan="3"') ||
+      !block.includes('width="56%"') ||
+      !block.includes('width="44%"')) {
+    fail(locale + ' NOW surface must preserve one dominant BUILDING rail and three compact status cards');
+  }
+  const requiredLabels = locale === 'zh'
+    ? ['构建中','已发布','协作中','游玩']
+    : ['BUILDING','SHIPPING','CONTRIBUTING','PLAY'];
+  for (const label of requiredLabels) {
+    if (!block.includes(label)) fail(locale + ' NOW surface lost status lane ' + label);
+  }
+  if (block.includes('<p align="left"><sub><b>NOW / LIVE WORK POINTERS')) {
+    fail(locale + ' NOW surface regressed to stacked legacy layout');
+  }
+}
+
 if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
 if (!readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README live console missing');
 if (!readme.includes('## Activity')) fail('English Activity domain heading missing');

@@ -4341,62 +4341,79 @@ const currentSignalMarkdown = (locale = 'en') => {
   const shipping = currentNow.shipping;
   const contributing = currentNow.contributing;
 
-  const sections = [];
-  if (buildingItems.length) {
-    const items = buildingItems.map(repo => {
-      const date = String(repo.pushed_at || '').slice(0, 10);
-      const meta = [date, repo.language || ''].filter(Boolean).join(' · ');
-      return linkChip(repo.name, repo.html_url, { strong: true }) +
-        (meta ? ' <sub>· ' + xml(meta) + '</sub>' : '');
-    }).join('<br>');
-    sections.push(
-      '<sub><b>' + (locale === 'zh' ? '构建中' : 'BUILDING') + '</b></sub><br>' + items
-    );
-  }
+  const labels = locale === 'zh'
+    ? {
+        title: '实时工作指针',
+        building: '构建中',
+        shipping: '已发布',
+        contributing: '协作中',
+        play: '游玩',
+        emptyRelease: '暂无近期公开发布',
+        emptyContribution: '暂无近期公开协作'
+      }
+    : {
+        title: 'LIVE WORK POINTERS',
+        building: 'BUILDING',
+        shipping: 'SHIPPING',
+        contributing: 'CONTRIBUTING',
+        play: 'PLAY',
+        emptyRelease: 'No recent public release',
+        emptyContribution: 'No recent public collaboration'
+      };
 
-  if (shipping) {
-    const date = String(shipping.publishedAt || '').slice(0, 10);
-    const releaseLabel = compactText(
-      [shipping.repository, shipping.tag || shipping.name].filter(Boolean).join(' · '),
-      44
-    );
-    sections.push(
-      '<sub><b>' + (locale === 'zh' ? '已发布' : 'SHIPPING') + '</b></sub><br>' +
-      linkChip(releaseLabel, shipping.url, { strong: true }) +
-      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
-    );
-  }
+  const buildingBody = buildingItems.length
+    ? buildingItems.map(repo => {
+        const date = String(repo.pushed_at || '').slice(0, 10);
+        const meta = [date, repo.language || ''].filter(Boolean).join(' · ');
+        return linkChip(repo.name, repo.html_url, { strong: true }) +
+          (meta ? '<br><sub>' + xml(meta) + '</sub>' : '');
+      }).join('<br><br>')
+    : '<sub>—</sub>';
 
-  if (contributing) {
-    const date = String(contributing.occurredAt || '').slice(0, 10);
-    const label = contributing.repository + ' #' + String(contributing.number || '');
-    const title = compactText(contributing.title || '', 66);
-    sections.push(
-      '<sub><b>' + (locale === 'zh' ? '协作中' : 'CONTRIBUTING') + '</b></sub><br>' +
-      linkChip(label, contributing.url, { strong: true }) +
-      (date ? ' <sub>· ' + xml(date) + '</sub>' : '') +
-      (title ? '<br><sub>' + xml(title) + '</sub>' : '')
-    );
-  }
+  const shippingBody = shipping
+    ? (() => {
+        const date = String(shipping.publishedAt || '').slice(0, 10);
+        const releaseLabel = compactText(
+          [shipping.repository, shipping.tag || shipping.name].filter(Boolean).join(' · '),
+          44
+        );
+        return linkChip(releaseLabel, shipping.url, { strong: true }) +
+          (date ? '<br><sub>' + xml(date) + '</sub>' : '');
+      })()
+    : '<sub>' + labels.emptyRelease + '</sub>';
+
+  const contributionBody = contributing
+    ? (() => {
+        const date = String(contributing.occurredAt || '').slice(0, 10);
+        const label = contributing.repository + ' #' + String(contributing.number || '');
+        const title = compactText(contributing.title || '', 72);
+        return linkChip(label, contributing.url, { strong: true }) +
+          (date ? '<br><sub>' + xml(date) + '</sub>' : '') +
+          (title ? '<br><sub>' + xml(title) + '</sub>' : '');
+      })()
+    : '<sub>' + labels.emptyContribution + '</sub>';
 
   const arcade = linkChip(
     locale === 'zh' ? '互动游乐场' : 'Profile Arcade',
     'https://xalzeroph.github.io/arcade.html',
     { kind: 'website', strong: true }
   );
-  sections.push(
-    '<sub><b>' + (locale === 'zh' ? '游玩' : 'PLAY') + '</b></sub><br>' + arcade
-  );
 
-  if (!sections.length) return '';
+  const heading = value => '<sub><b>' + value + '</b></sub><br><br>';
 
-  const title = locale === 'zh'
-    ? 'NOW · 当前 / 实时工作指针'
-    : 'NOW / LIVE WORK POINTERS';
-
-  return '<p align="left"><sub><b>' + title + '</b></sub><br><br>' +
-    sections.join('<br><br>') +
-    '</p>';
+  return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
+    '<table data-profile-now-layout="asymmetric-live-grid"><tbody>' +
+      '<tr>' +
+        '<td width="56%" rowspan="3" valign="top">' + heading(labels.building) + buildingBody + '</td>' +
+        '<td width="44%" valign="top">' + heading(labels.shipping) + shippingBody + '</td>' +
+      '</tr>' +
+      '<tr>' +
+        '<td width="44%" valign="top">' + heading(labels.contributing) + contributionBody + '</td>' +
+      '</tr>' +
+      '<tr>' +
+        '<td width="44%" valign="top">' + heading(labels.play) + arcade + '</td>' +
+      '</tr>' +
+    '</tbody></table>';
 };
 
 const selectedSystemsMarkdown = (locale = 'en') => {
@@ -5002,10 +5019,13 @@ const detailSignatureSvg = (t, stem, width) => {
       '<line x1="'+(x+42)+'" y1="'+(y-4)+'" x2="'+(x+50)+'" y2="'+(y+4)+'" stroke="'+b+'" stroke-width=".7" opacity=".30"/>' +
       '<line x1="'+(x+50)+'" y1="'+(y-4)+'" x2="'+(x+42)+'" y2="'+(y+4)+'" stroke="'+b+'" stroke-width=".7" opacity=".30"/>' +
       '<circle cx="'+(x+80)+'" cy="'+y+'" r="1.4" fill="'+a+'" opacity=".28"><animate attributeName="opacity" values=".08;.38;.08" dur="14s" repeatCount="indefinite"/></circle>';
+  } else if (spec.signature === 'citation-orbit') {
+    body = '<circle cx="'+(x+40)+'" cy="'+y+'" r="11" fill="none" stroke="'+a+'" stroke-width=".5" opacity=".16"/>' +
+      '<line x1="'+(x+51)+'" y1="'+y+'" x2="'+(x+84)+'" y2="'+(y-5)+'" stroke="'+b+'" stroke-width=".5" opacity=".16"/>' +
+      '<line x1="'+(x+68)+'" y1="'+(y-8)+'" x2="'+(x+68)+'" y2="'+(y+4)+'" stroke="'+a+'" stroke-width=".5" opacity=".12"/>' +
+      '<circle cx="'+(x+40)+'" cy="'+(y-11)+'" r="1.4" fill="'+b+'" opacity=".28"><animate attributeName="opacity" values=".08;.40;.08" dur="15s" repeatCount="indefinite"/></circle>';
   } else {
-    body = '<circle cx="'+(x+46)+'" cy="'+y+'" r="12" fill="none" stroke="'+a+'" stroke-width=".5" opacity=".15"/>' +
-      '<line x1="'+(x+58)+'" y1="'+y+'" x2="'+(x+88)+'" y2="'+(y-5)+'" stroke="'+b+'" stroke-width=".5" opacity=".15"/>' +
-      '<circle cx="'+(x+46)+'" cy="'+(y-12)+'" r="1.4" fill="'+b+'" opacity=".28"><animate attributeName="opacity" values=".08;.40;.08" dur="15s" repeatCount="indefinite"/></circle>';
+    throw new Error('Unknown detail signature grammar: ' + spec.signature + ' for ' + stem);
   }
 
   return '<g data-detail-signature="'+spec.signature+'" data-detail-signature-level="micro" opacity=".58">'+body+'</g>';
