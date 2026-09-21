@@ -323,8 +323,11 @@ for (const [locale, source] of readmes) {
     const block = generatedMarkerBlock(source, name);
     const anchors = [...block.matchAll(/<a\s+href="[^"]+">([\s\S]*?)<\/a>/g)];
     for (const match of anchors) {
-      if (!match[1].includes('./assets/links/')) {
-        fail(locale + ' generated marker link is not a local SVG pill: ' + name);
+      const nativeWorkflowBadge =
+        name === 'workflow_status' &&
+        match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
+      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge) {
+        fail(locale + ' generated marker link is not an approved pill/badge: ' + name);
       }
     }
   }
