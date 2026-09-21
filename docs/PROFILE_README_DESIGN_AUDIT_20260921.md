@@ -535,3 +535,57 @@ The Profile README now mirrors the curated/factual separation used on GitHub Pag
 - **All public source repositories** = complete authority-derived evidence catalog.
 
 The catalog is collapsed by default, sorted by latest push, and includes language, stars, forks, and push date. CI requires its link count to exactly match the canonical source-repository count.
+
+
+### GitHub-native link chips
+
+All navigation/action links in the Profile README now use GitHub's own rendered `<kbd>` surface instead of naked text links or third-party badges.
+
+Canonical renderer:
+
+`<kbd><a href="...">...</a></kbd>`
+
+Applied to:
+
+- locale switching;
+- Website / GitHub / ORCID authority links;
+- secondary social links;
+- NOW / Building / Shipping / Contributing;
+- Profile Index anchors;
+- selected-system repository links;
+- the automatic public-source repository catalog;
+- collaboration PR evidence;
+- work/release activity evidence;
+- ORCID publication links.
+
+Narrative citations are intentionally exempt: prose links should remain prose rather than turning the entire document into a badge wall.
+
+The generator owns the markup through one `linkChip()` helper. CI rejects bare action links inside generated markers. Real GitHub Chromium rendering was checked to confirm GitHub preserves the `kbd > a` structure.
+
+### External profile pattern absorption — fourth pass
+
+A broader profile audit was run against several distinct styles rather than optimizing only toward technical-dashboard READMEs.
+
+Patterns absorbed:
+
+- **tw93** — compact dual live streams (recent releases + recent content). We retain the useful release/work-stream mechanism inside Activity Ledger instead of adding another top-level section.
+- **orhun** — a concrete "what am I working on?" surface. This maps to the authority-derived NOW rail and the Building / Shipping / Contributing ticker signals.
+- **jaywcjlove** — large repository inventories belong behind progressive disclosure. The Profile now keeps selected systems visible while placing the complete public-source repository index inside a details surface.
+- **jh3y** — one memorable visual identity can outperform many disconnected widgets. The Hero remains the single strongest identity surface.
+- **rednafi** — first-screen restraint and concise content streams. Primary identity links are separated from secondary social links; top-fold copy remains short.
+- **halfrost / gautamkrishnar / anuraghazra** — rich self-description, technology matrices, badges, and third-party stats can add breadth, but much of that duplicates stronger authority-derived surfaces already present here.
+
+Patterns deliberately not copied:
+
+- visitor counters;
+- third-party stat cards;
+- externally hosted typing widgets;
+- trophy walls;
+- remote GIF decoration;
+- manually maintained technology icon matrices;
+- hand-maintained giant project tables;
+- fabricated Recent Writing sections when no current writing authority exists.
+
+The current design rule is therefore:
+
+`one strong visual identity → compact live state → curated systems → authority-derived evidence → progressively disclosed depth`.
