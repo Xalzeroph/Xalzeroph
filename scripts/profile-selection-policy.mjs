@@ -91,6 +91,7 @@ export const deriveProfileSelections = ({
   languages = [],
   researchSignals = [],
   externalContributions = [],
+  contributorProjects = [],
   collaborationPullRequests = [],
   releases = [],
   publications = [],
@@ -131,6 +132,18 @@ export const deriveProfileSelections = ({
     recentSource,
     repo => recencyWeight(repo?.pushed_at ?? repo?.pushedAt, Date.now(), 60),
     { maxItems: capacities.recentRepositories }
+  );
+
+  const contributorSource = [...contributorProjects].sort((a, b) =>
+    Number(b?.selectionScore || 0) - Number(a?.selectionScore || 0) ||
+    Number(b?.stars || 0) - Number(a?.stars || 0) ||
+    Number(b?.mergedPullRequests || 0) - Number(a?.mergedPullRequests || 0) ||
+    String(a?.repository || '').localeCompare(String(b?.repository || ''))
+  );
+  const contributors = selectAdaptiveCoverage(
+    contributorSource,
+    item => Number(item?.selectionScore || 0),
+    { maxItems: capacities.contributorProjects }
   );
 
   const collaboration = selectAdaptiveCoverage(
@@ -175,6 +188,7 @@ export const deriveProfileSelections = ({
     languages: Object.freeze({ count: language.items.length, coverage: language.coverage, entropy: language.entropy, targetCoverage: language.targetCoverage }),
     researchSignals: Object.freeze({ count: research.items.length, coverage: research.coverage, entropy: research.entropy, targetCoverage: research.targetCoverage }),
     recentRepositories: Object.freeze({ count: recentRepositories.items.length, coverage: recentRepositories.coverage, entropy: recentRepositories.entropy, targetCoverage: recentRepositories.targetCoverage }),
+    contributorProjects: Object.freeze({ count: contributors.items.length, coverage: contributors.coverage, entropy: contributors.entropy, targetCoverage: contributors.targetCoverage }),
     collaborationRepositories: Object.freeze({ count: collaboration.items.length, coverage: collaboration.coverage, entropy: collaboration.entropy, targetCoverage: collaboration.targetCoverage }),
     collaborationPullRequests: Object.freeze({ count: prs.items.length, coverage: prs.coverage, entropy: prs.entropy, targetCoverage: prs.targetCoverage }),
     releases: Object.freeze({ count: release.items.length, coverage: release.coverage, entropy: release.entropy, targetCoverage: release.targetCoverage }),
@@ -187,6 +201,7 @@ export const deriveProfileSelections = ({
     languages: language.items,
     researchSignals: research.items,
     recentRepositories: recentRepositories.items,
+    contributorProjects: contributors.items,
     collaborationRepositories: collaboration.items,
     collaborationPullRequests: prs.items,
     releases: release.items,

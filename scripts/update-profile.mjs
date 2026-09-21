@@ -53,10 +53,18 @@ try {
 const LANGUAGE_COLOR_CATALOG_URL =
   'https://raw.githubusercontent.com/ozh/github-colors/master/colors.json';
 
-const [githubProfile, githubSocialAccounts, liveLanguageColorCatalog] = await Promise.all([
+const [githubProfile, githubSocialAccounts, liveLanguageColorCatalog, githubOrganizations] = await Promise.all([
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`),
-  fetchPublicJson(LANGUAGE_COLOR_CATALOG_URL).catch(() => null)
+  fetchPublicJson(LANGUAGE_COLOR_CATALOG_URL).catch(() => null),
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/orgs?per_page=100`)
+]);
+
+const internalNamespaces = new Set([
+  username.toLowerCase(),
+  ...(Array.isArray(githubOrganizations) ? githubOrganizations : [])
+    .map(item => String(item?.login || '').trim().toLowerCase())
+    .filter(Boolean)
 ]);
 
 const previousLanguageColorAuthority =
@@ -488,7 +496,7 @@ const recentCollaborationPullRequests = (publicPullRequestSearch.items || [])
     item.url &&
     item.repository &&
     item.number &&
-    item.owner.toLowerCase() !== username.toLowerCase()
+    !internalNamespaces.has(item.owner.toLowerCase())
   )
   .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0));
 
@@ -499,6 +507,139 @@ const collaborationPullRequestSnapshot = recentCollaborationPullRequests.map(ite
   item.state,
   item.mergedAt,
   item.title
+]);
+
+
+const contributorSearchQuery = [
+  'author:' + username,
+  'is:pr',
+  'is:merged'
+].join(' ');
+
+const contributorSearchItems = [];
+let contributorSearchTotal = 0;
+for (let page = 1; page <= 10; page += 1) {
+  const payload = await fetchJson(
+    'https://api.github.com/search/issues?q=' +
+      encodeURIComponent(contributorSearchQuery) +
+      '&sort=updated&order=desc&per_page=100&page=' + page,
+    { Accept: 'application/vnd.github+json' }
+  );
+  if (page === 1) contributorSearchTotal = Number(payload?.total_count || 0);
+  const batch = Array.isArray(payload?.items) ? payload.items : [];
+  contributorSearchItems.push(...batch);
+  if (
+    batch.length < 100 ||
+    contributorSearchItems.length >= Math.min(contributorSearchTotal, 1000)
+  ) break;
+}
+
+const contributorProjectMap = new Map();
+for (const item of contributorSearchItems) {
+  const repositoryMatch = String(item?.repository_url || '')
+    .match(/\/repos\/([^/]+)\/([^/]+)$/);
+  const mergedAt = String(item?.pull_request?.merged_at || '');
+  if (!repositoryMatch || !mergedAt) continue;
+
+  const owner = decodeURIComponent(repositoryMatch[1]);
+  const name = decodeURIComponent(repositoryMatch[2]);
+  if (internalNamespaces.has(owner.toLowerCase())) continue;
+
+  const repository = owner + '/' + name;
+  const current = contributorProjectMap.get(repository) || {
+    repository,
+    owner,
+    name,
+    url: 'https://github.com/' + repository,
+    apiUrl: 'https://api.github.com/repos/' + repository,
+    mergedPullRequests: 0,
+    firstMergedAt: mergedAt,
+    lastMergedAt: mergedAt,
+    lastPullRequestNumber: 0,
+    lastPullRequestUrl: '',
+    lastPullRequestTitle: ''
+  };
+
+  current.mergedPullRequests += 1;
+  if (mergedAt < current.firstMergedAt) current.firstMergedAt = mergedAt;
+  if (mergedAt >= current.lastMergedAt) {
+    current.lastMergedAt = mergedAt;
+    current.lastPullRequestNumber = Number(item?.number || 0);
+    current.lastPullRequestUrl = String(item?.html_url || '');
+    current.lastPullRequestTitle = String(item?.title || '');
+  }
+  contributorProjectMap.set(repository, current);
+}
+
+const externalContributorProjects = (await Promise.all(
+  [...contributorProjectMap.values()]
+    .sort((a, b) => a.repository.localeCompare(b.repository))
+    .map(async item => {
+      const repository = await fetchJson(item.apiUrl);
+      if (repository?.private) return null;
+
+      const stars = Number(repository?.stargazers_count || 0);
+      const forks = Number(repository?.forks_count || 0);
+      const adoptionSignal = stars + forks;
+      const lastMergedMs = Date.parse(item.lastMergedAt || '') || 0;
+      const ageDays = Math.max(0, (Date.now() - lastMergedMs) / 86400000);
+      const contributorRecency = Math.exp(-Math.log(2) * ageDays / 365);
+      const impactScore =
+        Math.log2(adoptionSignal + 1) *
+        (1 + Math.log2(item.mergedPullRequests + 1)) *
+        (.7 + .3 * contributorRecency);
+
+      return {
+        repository: item.repository,
+        owner: item.owner,
+        name: item.name,
+        url: repository?.html_url || item.url,
+        description: String(repository?.description || ''),
+        language: String(repository?.language || ''),
+        stars,
+        forks,
+        topics: Array.isArray(repository?.topics) ? [...repository.topics].sort() : [],
+        archived: Boolean(repository?.archived),
+        pushedAt: String(repository?.pushed_at || ''),
+        mergedPullRequests: item.mergedPullRequests,
+        firstMergedAt: item.firstMergedAt,
+        lastMergedAt: item.lastMergedAt,
+        lastPullRequestNumber: item.lastPullRequestNumber,
+        lastPullRequestUrl: item.lastPullRequestUrl,
+        lastPullRequestTitle: item.lastPullRequestTitle,
+        adoptionSignal,
+        impactScore: Number(impactScore.toFixed(6))
+      };
+    })
+))
+  .filter(Boolean)
+  .sort((a, b) =>
+    b.impactScore - a.impactScore ||
+    b.stars - a.stars ||
+    b.mergedPullRequests - a.mergedPullRequests ||
+    a.repository.localeCompare(b.repository)
+  );
+
+const contributorPortfolioUsesAdoption =
+  externalContributorProjects.some(item => item.adoptionSignal > 0);
+
+const contributorPortfolioCandidates = externalContributorProjects
+  .filter(item => !contributorPortfolioUsesAdoption || item.adoptionSignal > 0)
+  .map(item => ({
+    ...item,
+    selectionScore: contributorPortfolioUsesAdoption
+      ? item.impactScore
+      : Math.log2(item.mergedPullRequests + 1)
+  }));
+
+const contributorProjectSnapshot = externalContributorProjects.map(item => [
+  item.repository,
+  item.mergedPullRequests,
+  item.firstMergedAt,
+  item.lastMergedAt,
+  item.stars,
+  item.forks,
+  item.impactScore
 ]);
 
 const repos = await fetchRepositoryIndex();
@@ -565,6 +706,9 @@ const snapshotJson = JSON.stringify({
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
   externalContributions: externalContributionSnapshot,
+  contributorProjects: contributorProjectSnapshot,
+  contributorInternalNamespaces: [...internalNamespaces].sort(),
+  contributorSearchTotal,
   collaborationPullRequests: collaborationPullRequestSnapshot,
   releases: releaseSnapshot,
   achievements: githubAchievements,
@@ -1441,6 +1585,7 @@ const profileSelections = deriveProfileSelections({
   languages: allLanguages,
   researchSignals: allResearchSignals,
   externalContributions,
+  contributorProjects: contributorPortfolioCandidates,
   collaborationPullRequests: recentCollaborationPullRequests,
   releases: allReleases,
   publications: orcidWorks,
@@ -1451,6 +1596,7 @@ const selectedRepos = [...profileSelections.systems];
 const recent = [...profileSelections.recentRepositories];
 const languages = [...profileSelections.languages];
 const researchSignals = [...profileSelections.researchSignals];
+const displayContributorProjects = [...profileSelections.contributorProjects];
 const displayExternalContributions = [...profileSelections.collaborationRepositories];
 const displayCollaborationPullRequests = [...profileSelections.collaborationPullRequests];
 const recentReleases = [...profileSelections.releases];
@@ -1607,6 +1753,7 @@ const profileData = {
       researchSignals: researchSignals.map(signal => signal.slug),
       recentRepositories: recent.map(repo => repo.name),
       portfolioRepositories: portfolioRepos.map(repo => repo.name),
+      contributorProjects: displayContributorProjects.map(item => item.repository),
       collaborationRepositories: displayExternalContributions.map(item => item.nameWithOwner),
       collaborationPullRequests: displayCollaborationPullRequests.map(item => [item.repository, item.number]),
       releases: recentReleases.map(item => [item.repo, item.tag]),
@@ -1649,6 +1796,37 @@ const profileData = {
       days: previousContributionSnapshot.days
     },
     collaboration: {
+      contributorPortfolio: {
+        query: contributorSearchQuery,
+        searchTotal: contributorSearchTotal,
+        indexedMergedPullRequests: contributorSearchItems.length,
+        truncated: contributorSearchTotal > contributorSearchItems.length,
+        internalNamespaces: [...internalNamespaces].sort(),
+        selectionBasis: contributorPortfolioUsesAdoption
+          ? 'merged-prs+public-adoption'
+          : 'merged-prs-only',
+        projects: externalContributorProjects.map(item => ({
+          repository: item.repository,
+          owner: item.owner,
+          name: item.name,
+          url: item.url,
+          description: item.description,
+          language: item.language,
+          stars: item.stars,
+          forks: item.forks,
+          topics: item.topics,
+          archived: item.archived,
+          pushedAt: item.pushedAt,
+          mergedPullRequests: item.mergedPullRequests,
+          firstMergedAt: item.firstMergedAt,
+          lastMergedAt: item.lastMergedAt,
+          lastPullRequestNumber: item.lastPullRequestNumber,
+          lastPullRequestUrl: item.lastPullRequestUrl,
+          lastPullRequestTitle: item.lastPullRequestTitle,
+          adoptionSignal: item.adoptionSignal,
+          impactScore: item.impactScore
+        }))
+      },
       repositories: externalContributions.map(item => ({
         repository: item.nameWithOwner,
         url: item.url,
@@ -1691,6 +1869,8 @@ const profileData = {
   provenance: {
     githubUser: `https://api.github.com/users/${encodeURIComponent(username)}`,
     githubRepositories: `https://api.github.com/users/${encodeURIComponent(username)}/repos`,
+    githubOrganizations: `https://api.github.com/users/${encodeURIComponent(username)}/orgs`,
+    githubMergedPullRequests: 'https://api.github.com/search/issues?q=' + encodeURIComponent(contributorSearchQuery),
     githubGraphql: 'https://api.github.com/graphql',
     githubProfileHtml: 'https://github.com/' + encodeURIComponent(username),
     githubLanguageColors: LANGUAGE_COLOR_CATALOG_URL,
@@ -4834,6 +5014,49 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
 };
 
 
+
+const contributorProjectsMarkdown = (locale = 'en') => {
+  if (!displayContributorProjects.length) return '';
+
+  const summary = locale === 'zh'
+    ? '<summary><b>外部项目贡献者作品集</b> · <sub>全历史已合并 PR · 项目级证据</sub></summary>'
+    : '<summary><b>External contributor portfolio</b> · <sub>all-time merged PRs · project-level evidence</sub></summary>';
+
+  const cards = displayContributorProjects.map(item => {
+    const lastMerged = String(item.lastMergedAt || '').slice(0, 10);
+    const prLabel = locale === 'zh'
+      ? String(item.mergedPullRequests) + ' 个已合并 PR'
+      : String(item.mergedPullRequests) + ' merged PR' + (item.mergedPullRequests === 1 ? '' : 's');
+    const metadata = [
+      item.language || '',
+      prLabel,
+      '★ ' + Number(item.stars || 0),
+      '⑂ ' + Number(item.forks || 0),
+      lastMerged ? (locale === 'zh' ? '最近 ' : 'last ') + lastMerged : ''
+    ].filter(Boolean).join(' · ');
+    const description = compactText(item.description || '', 180);
+
+    return '<td width="50%" valign="top">' +
+      '<h3>' + linkChip(item.repository, item.url, { strong: true }) + '</h3>' +
+      '<sub>' + xml(metadata) + '</sub>' +
+      (description ? '<br><br>' + xml(description) : '') +
+      '</td>';
+  });
+
+  const rows = [];
+  for (let i = 0; i < cards.length; i += 2) {
+    rows.push('<tr>' + cards.slice(i, i + 2).join('') +
+      (cards.slice(i, i + 2).length === 1 ? '<td width="50%"></td>' : '') + '</tr>');
+  }
+
+  const note = locale === 'zh'
+    ? '<p align="center"><sub>完全由 GitHub 数据生成：从全历史 merged PR 聚合到项目；存在公开 adoption 信号时，用 stars / forks 抑制纯 PR 数量对展示排序的支配。</sub></p>'
+    : '<p align="center"><sub>Generated entirely from GitHub data: all-time merged PRs are aggregated by project; when public adoption signals exist, stars / forks prevent raw PR volume from dominating the portfolio.</sub></p>';
+
+  return '<details open>\n' + summary + '\n\n<br>\n\n<table>' +
+    rows.join('') + '</table>\n\n' + note + '\n\n</details>';
+};
+
 const collaborationStreamMarkdown = (locale = 'en') => {
   if (!recentCollaborationPullRequests.length) return '';
 
@@ -5624,6 +5847,7 @@ const markerRendererRegistry = Object.freeze({
   selected_systems: selectedSystemsMarkdown,
   repository_catalog: repositoryCatalogMarkdown,
   activity_stream: activityStreamMarkdown,
+  contributor_projects: contributorProjectsMarkdown,
   collaboration_stream: collaborationStreamMarkdown,
   workflow_status: workflowStatusMarkdown,
   achievement_wall: achievementWallMarkdown,
@@ -5683,6 +5907,9 @@ await fs.writeFile(
       (sum, item) => sum + item.pullRequests,
       0
     ),
+    contributorProjectCount: externalContributorProjects.length,
+    contributorPortfolioCount: displayContributorProjects.length,
+    contributorSearchTotal,
     collaborationEvidenceCount: displayCollaborationPullRequests.length,
     generatedAt: new Date().toISOString()
   }, null, 2) + '\n'
@@ -5704,6 +5931,13 @@ console.log(JSON.stringify({
     current: contributionSummary,
     previous: previousContributionSummary
   },
+  contributorProjects: displayContributorProjects.map(item => ({
+    repository: item.repository,
+    mergedPullRequests: item.mergedPullRequests,
+    stars: item.stars,
+    forks: item.forks,
+    lastMergedAt: item.lastMergedAt
+  })),
   externalContributions: externalContributions.slice(0, 10).map(item => ({
     repository: item.nameWithOwner,
     commits: item.commits,
