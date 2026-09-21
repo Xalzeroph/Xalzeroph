@@ -19,6 +19,18 @@ for (const [locale, source] of readmes) {
 }
 
 for (const [locale, source] of readmes) {
+  if (/<kbd\b/i.test(source)) {
+    fail(locale + ' README must not use kbd boxes for UI links');
+  }
+  if (/<summary>[\s\S]*?\?{2,}[\s\S]*?<\/summary>/i.test(source)) {
+    fail(locale + ' README contains corrupted summary placeholder text');
+  }
+  if (/<summary>[\s\S]*?<\/b>\s*\?\s*<sub>/i.test(source)) {
+    fail(locale + ' README contains corrupted disclosure separator');
+  }
+}
+
+for (const [locale, source] of readmes) {
   if (source.includes('</b> ? <sub>')) {
     fail(locale + ' kinetic disclosure contains placeholder punctuation');
   }
@@ -54,6 +66,34 @@ if (!readme.includes('<summary><b>All public source repositories</b> · <sub>aut
 }
 if (!readmeZh.includes('<summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>')) {
   fail('Chinese automatic repository catalog disclosure missing');
+}
+
+const linkAssetDir = new URL('../assets/links/', import.meta.url);
+if (!fs.existsSync(linkAssetDir)) fail('generated link-pill asset directory is missing');
+const linkAssets = fs.existsSync(linkAssetDir)
+  ? fs.readdirSync(linkAssetDir).filter(name => name.endsWith('.svg'))
+  : [];
+if (linkAssets.length < 8) fail('generated link-pill asset set is unexpectedly small');
+for (const name of linkAssets) {
+  const source = fs.readFileSync(new URL(name, linkAssetDir), 'utf8');
+  if (!source.includes('rx="13.5"')) {
+    fail('link pill lacks capsule geometry: ' + name);
+  }
+  if (!source.includes('height="28"')) {
+    fail('link pill height contract drifted: ' + name);
+  }
+}
+
+for (const [locale, source] of readmes) {
+  const pillRefs = [...source.matchAll(/<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="28"><\/a>/g)];
+  if (pillRefs.length < 8) {
+    fail(locale + ' README does not expose enough generated link pills');
+  }
+  for (const match of pillRefs) {
+    if (!linkAssets.includes(match[1])) {
+      fail(locale + ' README references missing link pill asset: ' + match[1]);
+    }
+  }
 }
 
 const workflow = read('.github/workflows/update-profile.yml');
@@ -136,6 +176,25 @@ const markerNames = [
   'collaboration_stream',
   'activity_stream'
 ];
+
+const generatedMarkerBlock = (source, name) =>
+  source.match(
+    new RegExp(
+      '<!-- ' + name + ' starts -->([\\s\\S]*?)<!-- ' + name + ' ends -->'
+    )
+  )?.[1] || '';
+
+for (const [locale, source] of readmes) {
+  for (const name of markerNames) {
+    const block = generatedMarkerBlock(source, name);
+    const anchors = [...block.matchAll(/<a\s+href="[^"]+">([\s\S]*?)<\/a>/g)];
+    for (const match of anchors) {
+      if (!match[1].includes('./assets/links/')) {
+        fail(locale + ' generated marker link is not a local SVG pill: ' + name);
+      }
+    }
+  }
+}
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
     const start = '<!-- ' + name + ' starts -->';
