@@ -46,6 +46,18 @@
 
 ---
 
+## Galaxy Portfolio
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-galaxy-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-light.svg">
+  <img alt="Live galaxy portfolio mapping research signals, systems, code stack, and open-source impact." src="./assets/profile-galaxy-light.svg" width="100%">
+</picture>
+
+---
+
 ## Research Atlas
 
 <picture>

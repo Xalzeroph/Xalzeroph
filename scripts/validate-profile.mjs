@@ -19,8 +19,8 @@ const levelTwoHeadings = source =>
   [...source.matchAll(/^##\s+(.+)$/gm)].map(match => match[1].trim());
 
 const expectedTopLevelHeadings = {
-  en: ['Research Atlas', 'Systems', 'Open Source', 'Observatory', 'Activity', 'Long View'],
-  zh: ['研究图谱', '系统', '开源', '观测台', '活动', '长期索引']
+  en: ['Galaxy Portfolio', 'Research Atlas', 'Systems', 'Open Source', 'Observatory', 'Activity', 'Long View'],
+  zh: ['银河作品集', '研究图谱', '系统', '开源', '观测台', '活动', '长期索引']
 };
 
 const sectionBlock = (source, heading) => {
@@ -45,6 +45,7 @@ for (const [locale, source] of readmes) {
 
 const ownership = {
   en: {
+    galaxy: ['Galaxy Portfolio', ['profile-galaxy-', 'profile-galaxy-mobile-']],
     research: ['Research Atlas', ['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']],
     systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['Open Source', ['profile-footprint-', 'github-contribution-grid-snake', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
@@ -53,6 +54,7 @@ const ownership = {
     longView: ['Long View', ['profile-archive-', '<!-- long_view starts -->']]
   },
   zh: {
+    galaxy: ['银河作品集', ['profile-galaxy-zh-', 'profile-galaxy-mobile-zh-']],
     research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
     systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['开源', ['profile-footprint-zh-', 'github-contribution-grid-snake', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
@@ -86,11 +88,12 @@ for (const [locale, source] of readmes) {
 }
 for (const [locale, source] of readmes) {
   const defaultPictures = [...source.matchAll(/<picture>/g)].length;
-  if (defaultPictures > 24) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 24');
+  if (defaultPictures > 25) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 25');
 
   const expectedMobileRefs = [
     'profile-header-mobile',
     'profile-navigation-mobile',
+    'profile-galaxy-mobile',
     'profile-research-mobile',
     'profile-systems-mobile',
     'profile-footprint-mobile',
@@ -469,8 +472,9 @@ for (const theme of ['light','dark']) {
 }
 
 const motionGrammarContract = new Map([
-  ['header', 'observational-stellar-drift'],
+  ['header', 'nebula-meteor-parallax'],
   ['horizon', 'contour-morph'],
+  ['galaxy', 'spiral-rotation-and-pulse'],
   ['ticker', 'marquee-lane'],
   ['research', 'scan-pulse'],
   ['research-mosaic', 'tile-reveal'],
@@ -654,6 +658,7 @@ const generatedStems = [
   'ticker',
   'header',
   'horizon',
+  'galaxy',
   'research',
   'research-mosaic',
   'systems',
@@ -693,6 +698,7 @@ for (const theme of ['light', 'dark']) {
 
 const mobileSurfaceStems = [
   'header',
+  'galaxy',
   'navigation',
   'research',
   'systems',
@@ -747,8 +753,9 @@ const compactRailAssets = new Set([
 ]);
 
 const animationCeilings = new Map([
-  ['header', 72],
+  ['header', 96],
   ['horizon', 16],
+  ['galaxy', 96],
   ['research', 42],
   ['research-mosaic', 48],
   ['systems', 56],
@@ -773,8 +780,9 @@ const animationCeilings = new Map([
 ]);
 
 const animationFloors = new Map([
-  ['header', 14],
+  ['header', 20],
   ['horizon', 6],
+  ['galaxy', 14],
   ['research', 4],
   ['research-mosaic', 8],
   ['systems', 9],
@@ -1317,6 +1325,7 @@ for (const theme of ['light', 'dark']) {
 const defaultArtDirectionAssets = [
   'header',
   'horizon',
+  'galaxy',
   'research',
   'systems',
   'footprint',
@@ -1336,8 +1345,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="kinetic-deep-field-editorial-v24"')) {
-      fail('v24 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="cinematic-cosmic-portfolio-v25"')) {
+      fail('v25 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1475,16 +1484,59 @@ for (const theme of ['light','dark']) {
   }
   if ((header.match(/data-nebula-motion="drift-breathe"/g) || []).length < 2 ||
       !header.includes('data-deep-field-motion="parallax-drift"') ||
-      !header.includes('data-prominent-field-motion="slow-drift"')) {
-    fail('desktop Hero lost layered deep-space motion in ' + theme);
+      !header.includes('data-prominent-field-motion="slow-drift"') ||
+      (header.match(/data-meteor=/g) || []).length < 5) {
+    fail('desktop Hero lost layered cinematic deep-space motion in ' + theme);
   }
   if ((mobileHeader.match(/data-nebula-motion="drift-breathe"/g) || []).length < 2 ||
-      !mobileHeader.includes('data-deep-field-motion="parallax-drift"')) {
-    fail('mobile Hero lost layered deep-space motion in ' + theme);
+      !mobileHeader.includes('data-deep-field-motion="parallax-drift"') ||
+      (mobileHeader.match(/data-meteor=/g) || []).length < 3) {
+    fail('mobile Hero lost layered cinematic deep-space motion in ' + theme);
   }
   if (!archive.includes('data-visual-grammar="archive-bridge"') ||
       !archive.includes('data-motion-grammar="long-view-drift"')) {
     fail('Long View archive bridge missing in ' + theme);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const header = read('assets/profile-header-' + theme + '.svg');
+  const mobileHeader = read('assets/profile-header-mobile-' + theme + '.svg');
+  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+
+  if (!header.includes('data-visual-grammar="cinematic-deep-field-banner"') ||
+      !header.includes('data-motion-grammar="nebula-meteor-parallax"')) {
+    fail('Sweet Banner cinematic grammar missing in ' + theme);
+  }
+  if ((header.match(/data-meteor=/g) || []).length < 5 ||
+      !header.includes('data-cosmic-dust="foreground"') ||
+      !header.includes('data-hero-core-glow="luminous"')) {
+    fail('Sweet Banner lost meteor / dust / luminous-core layers in ' + theme);
+  }
+  if ((mobileHeader.match(/data-meteor=/g) || []).length < 3 ||
+      !mobileHeader.includes('data-cosmic-dust="foreground"')) {
+    fail('mobile Sweet Banner lost cinematic layers in ' + theme);
+  }
+
+  if (!galaxy.includes('data-visual-grammar="live-galaxy-portfolio"') ||
+      !galaxy.includes('data-motion-grammar="spiral-rotation-and-pulse"') ||
+      !galaxy.includes('data-data-authority="github-live"')) {
+    fail('Galaxy Portfolio authority metadata missing in ' + theme);
+  }
+  if ((galaxy.match(/data-galaxy-arm=/g) || []).length !== 4 ||
+      (galaxy.match(/data-galaxy-data-node=/g) || []).length < 8 ||
+      !galaxy.includes('data-galaxy-rotation="slow-spiral"')) {
+    fail('Galaxy Portfolio must preserve four live spiral sectors with rotating dust in ' + theme);
+  }
+  for (const sector of ['RESEARCH','SYSTEMS','STACK','IMPACT']) {
+    if (!galaxy.includes('>' + sector + '<')) {
+      fail('Galaxy Portfolio lost sector ' + sector + ' in ' + theme);
+    }
+  }
+  if (!mobileGalaxy.includes('data-mobile-surface="galaxy"') ||
+      (mobileGalaxy.match(/data-mobile-galaxy-arm=/g) || []).length !== 4) {
+    fail('mobile Galaxy Portfolio lost four-sector composition in ' + theme);
   }
 }
 
@@ -1681,7 +1733,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 24) fail('.profile-state.json version must be 17');
+if (state.version !== 25) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

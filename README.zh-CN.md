@@ -46,6 +46,18 @@
 
 ---
 
+## 银河作品集
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-galaxy-mobile-zh-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-zh-light.svg">
+  <img alt="把研究信号、系统、代码技术栈与开源影响映射为实时星系作品集。" src="./assets/profile-galaxy-zh-light.svg" width="100%">
+</picture>
+
+---
+
 ## 研究图谱
 
 <picture>

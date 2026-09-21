@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 24;
+const STATE_SCHEMA_VERSION = 25;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -634,6 +634,8 @@ const requiredGeneratedFiles = [
   README_ZH,
   new URL('../assets/profile-header-light.svg', import.meta.url),
   new URL('../assets/profile-header-dark.svg', import.meta.url),
+  new URL('../assets/profile-galaxy-light.svg', import.meta.url),
+  new URL('../assets/profile-galaxy-dark.svg', import.meta.url),
   new URL('../assets/profile-observatory-light.svg', import.meta.url),
   new URL('../assets/profile-observatory-dark.svg', import.meta.url),
   new URL('../assets/links/', import.meta.url)
@@ -912,11 +914,19 @@ const wrapDisplayLines = (value, maxChars = 46, maxLines = 2) => {
 const sectionChrome = (t, index, height) => {
   const color = signalColor(index);
   const bottom = height - 22;
-  return '<g opacity=".58" data-chrome="editorial-register">' +
+  const starA = 1012 + (index % 4) * 18;
+  const starB = 1094 - (index % 5) * 11;
+  return '<g opacity=".58" data-chrome="editorial-register" data-cosmic-signature="micro-starlight">' +
     '<circle cx="64" cy="28" r="2.1" fill="' + color + '">' +
       '<animate attributeName="opacity" values=".28;.92;.28" dur="' + (5.6 + index * .13).toFixed(2) + 's" repeatCount="indefinite"/>' +
     '</circle>' +
     '<line x1="74" y1="28" x2="146" y2="28" stroke="' + t.line + '" stroke-width=".8"/>' +
+    '<circle cx="' + starA + '" cy="28" r=".9" fill="' + semanticColors.starWhite + '" opacity=".34">' +
+      '<animate attributeName="opacity" values=".08;.66;.08" dur="' + (9.5 + index * .27).toFixed(1) + 's" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="' + starB + '" cy="32" r="1.2" fill="' + color + '" opacity=".28">' +
+      '<animate attributeName="cy" values="30;34;30" dur="' + (14.3 + index * .19).toFixed(1) + 's" repeatCount="indefinite"/>' +
+    '</circle>' +
     '<line x1="64" y1="' + bottom + '" x2="212" y2="' + bottom + '" stroke="' + t.line + '" stroke-width=".8"/>' +
     '<line x1="64" y1="' + bottom + '" x2="112" y2="' + bottom + '" stroke="' + color + '" stroke-width="1.15" opacity=".58">' +
       '<animate attributeName="x2" values="92;154;92" dur="' + (8.4 + index * .19).toFixed(2) + 's" repeatCount="indefinite"/>' +
@@ -1551,6 +1561,72 @@ const deepFieldPopulationSvg = (x0, y0, width, height, count, seedOffset = 0) =>
   }).join('');
 };
 
+const meteorShowerSvg = (width, height, count = 4, seedOffset = 0) =>
+  Array.from({ length: count }, (_, i) => {
+    const seed = seedOffset + i * 71;
+    const x = Math.round(width * (.18 + galaxyNoise(seed + 1) * .70));
+    const y = Math.round(height * (.04 + galaxyNoise(seed + 7) * .34));
+    const dx = Math.round(110 + galaxyNoise(seed + 13) * 170);
+    const dy = Math.round(38 + galaxyNoise(seed + 19) * 92);
+    const trail = Math.round(30 + galaxyNoise(seed + 23) * 42);
+    const dur = (9.5 + galaxyNoise(seed + 29) * 10.5).toFixed(1);
+    const delay = (-galaxyNoise(seed + 31) * Number(dur)).toFixed(1);
+    const color = i % 4 === 0 ? semanticColors.cyan : semanticColors.starWhite;
+    return '<g transform="translate(' + x + ' ' + y + ')" data-meteor="' + i + '">' +
+      '<g opacity="0">' +
+        '<line x1="0" y1="0" x2="' + (-trail) + '" y2="' + (-trail * .34).toFixed(1) + '" stroke="' + color + '" stroke-width="' + (i % 3 === 0 ? '1.35' : '.85') + '" stroke-linecap="round" opacity=".82"/>' +
+        '<circle cx="0" cy="0" r="' + (i % 3 === 0 ? '1.7' : '1.1') + '" fill="' + semanticColors.starWhite + '"/>' +
+        '<animate attributeName="opacity" values="0;0;.94;.64;0;0" keyTimes="0;.06;.10;.20;.30;1" dur="' + dur + 's" begin="' + delay + 's" repeatCount="indefinite"/>' +
+        '<animateTransform attributeName="transform" type="translate" values="0 0;0 0;' + dx + ' ' + dy + ';' + dx + ' ' + dy + '" keyTimes="0;.08;.28;1" dur="' + dur + 's" begin="' + delay + 's" repeatCount="indefinite"/>' +
+      '</g>' +
+    '</g>';
+  }).join('');
+
+const cosmicDustLayerSvg = (width, height, count = 34, seedOffset = 0) => {
+  const points = Array.from({ length: count }, (_, i) => {
+    const seed = seedOffset + i * 43;
+    const x = 18 + galaxyNoise(seed + 1) * (width - 36);
+    const y = 12 + galaxyNoise(seed + 7) * (height - 24);
+    const r = .28 + galaxyNoise(seed + 13) * .92;
+    const opacity = .06 + galaxyNoise(seed + 17) * .26;
+    const fill = i % 11 === 0 ? semanticColors.cyan : i % 17 === 0 ? semanticColors.blueBright : semanticColors.starWhite;
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="' + fill + '" opacity="' + opacity.toFixed(2) + '">' +
+      (i % 7 === 0 ? '<animate attributeName="opacity" values="' + (opacity*.35).toFixed(2) + ';' + Math.min(.72,opacity+.26).toFixed(2) + ';' + (opacity*.35).toFixed(2) + '" dur="' + (12+i%9).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+    '</circle>';
+  }).join('');
+  return '<g data-cosmic-dust="foreground" opacity=".88">' + points +
+    '<animateTransform attributeName="transform" type="translate" values="0 0;3 -2;0 0" dur="74s" repeatCount="indefinite"/>' +
+  '</g>';
+};
+
+const portfolioSpiralPoints = (cx, cy, armIndex, pointCount = 25, maxRadius = 222, flatten = .52) => {
+  const start = armIndex * Math.PI / 2 + .24;
+  return Array.from({ length: pointCount }, (_, i) => {
+    const t = i / Math.max(1, pointCount - 1);
+    const angle = start + t * Math.PI * 1.82;
+    const radius = 22 + Math.pow(t, .92) * maxRadius;
+    return [
+      cx + Math.cos(angle) * radius,
+      cy + Math.sin(angle) * radius * flatten
+    ];
+  });
+};
+
+const smoothPathFromPoints = points => {
+  if (!points.length) return '';
+  let d = 'M ' + points[0][0].toFixed(1) + ' ' + points[0][1].toFixed(1);
+  for (let i = 1; i < points.length; i += 1) {
+    const prev = points[i - 1];
+    const cur = points[i];
+    const mx = (prev[0] + cur[0]) / 2;
+    const my = (prev[1] + cur[1]) / 2;
+    d += ' Q ' + prev[0].toFixed(1) + ' ' + prev[1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+  }
+  const last = points.at(-1);
+  d += ' L ' + last[0].toFixed(1) + ' ' + last[1].toFixed(1);
+  return d;
+};
+
 const profileHeaderSvg = (themeName) => {
   const t = cosmicTheme;
   const displayName = profileAuthority.name || profileAuthority.login || username;
@@ -1581,6 +1657,8 @@ const profileHeaderSvg = (themeName) => {
   }).join('');
 
   const deepField = deepFieldPopulationSvg(700, 28, 474, 420, 52, 19);
+  const meteorField = meteorShowerSvg(1200, 500, 5, 101);
+  const foregroundDust = cosmicDustLayerSvg(1200, 500, 42, 211);
   const galaxyField =
     '<g opacity=".94">' +
       spiralGalaxySvg(1034, 168, 1.18, semanticColors.blueBright, semanticColors.violet, .21, 30) +
@@ -1607,7 +1685,7 @@ const profileHeaderSvg = (themeName) => {
   }).join('');
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-source-theme="' + themeName +
-    '" data-visual-grammar="deep-field-observatory" data-motion-grammar="observational-stellar-drift" ' +
+    '" data-visual-grammar="cinematic-deep-field-banner" data-motion-grammar="nebula-meteor-parallax" ' +
     'data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations" ' +
     'width="1200" height="500" viewBox="0 0 1200 500">' +
     '<defs>' +
@@ -1627,9 +1705,21 @@ const profileHeaderSvg = (themeName) => {
         '<stop offset=".56" stop-color="' + semanticColors.cyan + '" stop-opacity=".032"/>' +
         '<stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/>' +
       '</radialGradient>' +
+      '<radialGradient id="heroCoreGlow" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.starWhite + '" stop-opacity=".72"/>' +
+        '<stop offset=".20" stop-color="' + semanticColors.blueBright + '" stop-opacity=".28"/>' +
+        '<stop offset=".56" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".08"/>' +
+        '<stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
     '</defs>' +
     '<rect width="1200" height="500" fill="' + cosmicTheme.bg + '"/>' +
     stars +
+    foregroundDust +
+    '<circle cx="1034" cy="168" r="92" fill="url(#heroCoreGlow)" opacity=".42" data-hero-core-glow="luminous">' +
+      '<animate attributeName="r" values="84;102;84" dur="19s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".26;.48;.26" dur="23s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    meteorField +
     '<ellipse cx="1000" cy="182" rx="336" ry="174" fill="url(#nebulaA)" transform="rotate(-15 1000 182)" data-nebula-motion="drift-breathe">' +
       '<animate attributeName="opacity" values=".22;.54;.22" dur="31s" repeatCount="indefinite"/>' +
       '<animate attributeName="cx" values="982;1018;982" dur="43s" repeatCount="indefinite"/>' +
@@ -1662,7 +1752,204 @@ const profileHeaderSvg = (themeName) => {
     '<text x="1136" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · DEEP FIELD</text>' +
     '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
     signalRail +
-    '<text x="1136" y="478" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">DEEP UNIVERSE · MIXED MORPHOLOGY · STELLAR DUST · NEBULAE · DEEP FIELD</text>' +
+    '<text x="1136" y="478" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">DEEP UNIVERSE · NEBULAE · METEORS · STELLAR DUST · DEEP FIELD</text>' +
+  '</svg>';
+};
+
+const galaxyPortfolioSvg = (themeName) => {
+  const t = cosmicTheme;
+  const cx = 600;
+  const cy = 324;
+  const armColors = [
+    semanticColors.blueBright,
+    semanticColors.cyan,
+    semanticColors.violet,
+    semanticColors.teal
+  ];
+
+  const sectors = [
+    {
+      name: 'RESEARCH',
+      color: armColors[0],
+      items: researchSignals.slice(0, 4).map(signal => ({
+        label: titleCaseTopic(signal.slug),
+        meta: signal.repoCount + ' repos · ' + Number(signal.score || 0).toFixed(1)
+      }))
+    },
+    {
+      name: 'SYSTEMS',
+      color: armColors[1],
+      items: selectedRepos.slice(0, 4).map(repo => ({
+        label: repo.name,
+        meta: (repo.language || 'Source') + ' · ★' + Number(repo.stargazers_count || 0)
+      }))
+    },
+    {
+      name: 'STACK',
+      color: armColors[2],
+      items: languages.slice(0, 4).map(([language, bytes, share]) => ({
+        label: language,
+        meta: Number(share || 0).toFixed(1) + '% code'
+      }))
+    },
+    {
+      name: 'IMPACT',
+      color: armColors[3],
+      items: [
+        { label: totals.repos + ' source repos', meta: totals.active30 + ' active / 30d' },
+        { label: totals.stars + ' stars', meta: totals.forks + ' forks' },
+        { label: contributionSummary.total + ' contributions', meta: contributionSummary.activeDays + ' active days' },
+        { label: externalContributions.length + ' collab repos', meta: recentCollaborationPullRequests.length + ' recent PRs' }
+      ]
+    }
+  ];
+
+  const stars = Array.from({ length: 210 }, (_, i) => {
+    const x = (31 + i * 67 + (i % 17) * 41 + i * i * 3) % 1180 + 10;
+    const y = (21 + i * 47 + (i % 13) * 29 + i * i * 5) % 596 + 12;
+    const r = .22 + (i % 7) * .13;
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="' +
+      (i % 29 === 0 ? semanticColors.cyan : semanticColors.starWhite) + '" opacity="' +
+      (.06 + (i % 9) * .035).toFixed(2) + '">' +
+      (i % 31 === 0 ? '<animate attributeName="opacity" values=".10;.72;.10" dur="' + (9+i%8).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+    '</circle>';
+  }).join('');
+
+  const armPaths = sectors.map((sector, armIndex) => {
+    const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, .56);
+    const path = smoothPathFromPoints(pts);
+    const particles = [8,14,20,25].map((idx,p)=>{
+      const pt=pts[Math.min(idx,pts.length-1)];
+      return '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (1.2+p*.25).toFixed(2) +
+        '" fill="' + sector.color + '" opacity="' + (.34+p*.08).toFixed(2) + '"/>';
+    }).join('');
+    return '<g data-galaxy-arm="' + sector.name.toLowerCase() + '">' +
+      '<path d="' + path + '" fill="none" stroke="' + sector.color + '" stroke-width="' + (2.1-armIndex*.18).toFixed(2) + '" opacity=".22"/>' +
+      '<path d="' + path + '" fill="none" stroke="' + sector.color + '" stroke-width=".75" opacity=".42" stroke-dasharray="1 10">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-88" dur="' + (18+armIndex*3.2).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</path>' +
+      particles +
+    '</g>';
+  }).join('');
+
+  const rotatingDust = '<g data-galaxy-rotation="slow-spiral">' +
+    sectors.map((sector,armIndex)=>{
+      const pts=portfolioSpiralPoints(cx,cy,armIndex,19,214,.53);
+      return pts.slice(4).map((pt,i)=>
+        '<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="'+(.45+(i%4)*.22).toFixed(2)+'" fill="'+sector.color+'" opacity="'+(.09+(i%5)*.035).toFixed(2)+'"/>'
+      ).join('');
+    }).join('') +
+    '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="168s" repeatCount="indefinite"/>' +
+  '</g>';
+
+  const sectorLabels = sectors.map((sector,armIndex)=>{
+    const pts = portfolioSpiralPoints(cx,cy,armIndex,27,250,.56);
+    const indices = [11,15,19,23];
+    const rows = sector.items.slice(0,4).map((item,i)=>{
+      const p=pts[indices[i]];
+      const onRight=p[0]>=cx;
+      const lx=p[0]+(onRight?18:-18);
+      const anchor=onRight?'start':'end';
+      return '<g data-galaxy-data-node="' + sector.name.toLowerCase() + '-' + i + '">' +
+        '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (3.6+i*.35).toFixed(1) + '" fill="' + sector.color + '" opacity=".88">' +
+          '<animate attributeName="r" values="' + (2.8+i*.25).toFixed(1) + ';' + (4.5+i*.35).toFixed(1) + ';' + (2.8+i*.25).toFixed(1) + '" dur="' + (5.8+i*.7+armIndex*.4).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '</circle>' +
+        '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="' + sector.color + '" stroke-width=".65" opacity=".42"/>' +
+        '<text x="' + (lx+(onRight?8:-8)).toFixed(1) + '" y="' + (p[1]-4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" text-anchor="' + anchor + '">' + xml(compactText(item.label,18)) + '</text>' +
+        '<text x="' + (lx+(onRight?8:-8)).toFixed(1) + '" y="' + (p[1]+11).toFixed(1) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" text-anchor="' + anchor + '">' + xml(compactText(item.meta,24)) + '</text>' +
+      '</g>';
+    }).join('');
+    const titlePos = [
+      [92,116,'start'],[1108,116,'end'],[92,548,'start'],[1108,548,'end']
+    ][armIndex];
+    return rows +
+      '<text x="' + titlePos[0] + '" y="' + titlePos[1] + '" fill="' + sector.color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="1.8" text-anchor="' + titlePos[2] + '">' + sector.name + '</text>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" data-visual-grammar="live-galaxy-portfolio" data-motion-grammar="spiral-rotation-and-pulse" data-data-authority="github-live">' +
+    '<defs>' +
+      '<radialGradient id="portfolioCore" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.starWhite + '" stop-opacity=".92"/>' +
+        '<stop offset=".12" stop-color="' + semanticColors.blueBright + '" stop-opacity=".56"/>' +
+        '<stop offset=".40" stop-color="' + semanticColors.violet + '" stop-opacity=".17"/>' +
+        '<stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="portfolioNebula" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".16"/>' +
+        '<stop offset=".58" stop-color="' + semanticColors.violet + '" stop-opacity=".055"/>' +
+        '<stop offset="1" stop-color="' + semanticColors.violet + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+    '</defs>' +
+    '<rect width="1200" height="640" fill="' + t.bg + '"/>' +
+    stars +
+    '<ellipse cx="600" cy="320" rx="450" ry="218" fill="url(#portfolioNebula)" opacity=".74">' +
+      '<animate attributeName="rx" values="430;468;430" dur="51s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".48;.78;.48" dur="39s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    cosmicDustLayerSvg(1200,640,38,719) +
+    meteorShowerSvg(1200,640,3,811) +
+    rotatingDust +
+    armPaths +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="86" fill="url(#portfolioCore)" opacity=".70">' +
+      '<animate attributeName="r" values="78;94;78" dur="17s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="17" fill="' + semanticColors.starWhite + '" opacity=".90">' +
+      '<animate attributeName="opacity" values=".62;1;.62" dur="6.4s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<text x="' + cx + '" y="' + (cy-3) + '" fill="' + cosmicTheme.bg + '" font-family="Georgia,Times New Roman,serif" font-size="16" font-weight="700" text-anchor="middle">X</text>' +
+    '<text x="' + cx + '" y="' + (cy+42) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="17" font-style="italic" text-anchor="middle">' + xml(profileAuthority.login || username) + '</text>' +
+    '<text x="' + cx + '" y="' + (cy+62) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">LIVE PUBLIC SIGNAL CORE</text>' +
+    sectorLabels +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">GALAXY PORTFOLIO / 00A</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Research, systems, stack, and impact as one living galaxy</text>' +
+    '<text x="1136" y="610" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">LIVE DATA → SPIRAL STRUCTURE · NO MANUAL PROJECT MAP</text>' +
+  '</svg>';
+};
+
+const mobileGalaxyPortfolioSvg = (themeName) => {
+  const t=cosmicTheme;
+  const cx=360,cy=320;
+  const sectors=[
+    ['RESEARCH',semanticColors.blueBright,researchSignals.slice(0,2).map(s=>titleCaseTopic(s.slug))],
+    ['SYSTEMS',semanticColors.cyan,selectedRepos.slice(0,2).map(r=>r.name)],
+    ['STACK',semanticColors.violet,languages.slice(0,2).map(([l])=>l)],
+    ['IMPACT',semanticColors.teal,[totals.repos+' repos',contributionSummary.total+' contribs']]
+  ];
+  const stars=Array.from({length:116},(_,i)=>{
+    const x=(23+i*59+(i%9)*37+i*i*3)%700+10;
+    const y=(17+i*41+(i%13)*23+i*i*7)%704+12;
+    return '<circle cx="'+x+'" cy="'+y+'" r="'+(.35+(i%5)*.18).toFixed(2)+'" fill="'+(i%23===0?semanticColors.cyan:semanticColors.starWhite)+'" opacity="'+(.08+(i%7)*.05).toFixed(2)+'"/>';
+  }).join('');
+  const arms=sectors.map((sector,armIndex)=>{
+    const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,.62);
+    const path=smoothPathFromPoints(pts);
+    const anchors=[pts[11],pts[15]];
+    const items=sector[2];
+    const labels=anchors.map((p,i)=>{
+      const right=p[0]>=cx, lx=p[0]+(right?15:-15), anchor=right?'start':'end';
+      return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="'+sector[1]+'"><animate attributeName="opacity" values=".38;1;.38" dur="'+(5.4+i+armIndex*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
+        '<text x="'+(lx+(right?6:-6)).toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" text-anchor="'+anchor+'">'+xml(compactText(items[i]||'',15))+'</text>';
+    }).join('');
+    return '<g data-mobile-galaxy-arm="'+sector[0].toLowerCase()+'">' +
+      '<path d="'+path+'" fill="none" stroke="'+sector[1]+'" stroke-width="1.2" opacity=".28" stroke-dasharray="1 9"><animate attributeName="stroke-dashoffset" values="0;-64" dur="'+(17+armIndex*3)+'s" repeatCount="indefinite"/></path>' +
+      labels +
+    '</g>';
+  }).join('');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="730" viewBox="0 0 720 730" data-mobile-surface="galaxy" data-visual-grammar="live-galaxy-portfolio" data-motion-grammar="spiral-rotation-and-pulse">' +
+    '<defs><radialGradient id="mobilePortfolioCore" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+semanticColors.starWhite+'" stop-opacity=".92"/><stop offset=".18" stop-color="'+semanticColors.blueBright+'" stop-opacity=".46"/><stop offset=".62" stop-color="'+semanticColors.deepBlue+'" stop-opacity=".10"/><stop offset="1" stop-color="'+semanticColors.deepBlue+'" stop-opacity="0"/></radialGradient></defs>' +
+    '<rect width="720" height="730" fill="'+t.bg+'"/>' +
+    stars + cosmicDustLayerSvg(720,730,20,931) + meteorShowerSvg(720,730,2,997) +
+    '<g data-galaxy-rotation="slow-spiral">' +
+      sectors.map((sector,armIndex)=>portfolioSpiralPoints(cx,cy,armIndex,15,174,.60).slice(3).map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(.5+(i%3)*.25).toFixed(2)+'" fill="'+sector[1]+'" opacity=".20"/>').join('')).join('') +
+      '<animateTransform attributeName="transform" type="rotate" from="0 '+cx+' '+cy+'" to="360 '+cx+' '+cy+'" dur="154s" repeatCount="indefinite"/>' +
+    '</g>' +
+    arms +
+    '<circle cx="'+cx+'" cy="'+cy+'" r="70" fill="url(#mobilePortfolioCore)" opacity=".74"><animate attributeName="r" values="64;78;64" dur="18s" repeatCount="indefinite"/></circle>' +
+    '<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="'+semanticColors.starWhite+'"/>' +
+    '<text x="'+cx+'" y="'+(cy+5)+'" fill="'+cosmicTheme.bg+'" font-family="Georgia,Times New Roman,serif" font-size="15" font-weight="700" text-anchor="middle">X</text>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">GALAXY PORTFOLIO</text>' +
+    '<text x="34" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="28">One living map of the work</text>' +
+    '<text x="34" y="700" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">RESEARCH · SYSTEMS · STACK · IMPACT</text>' +
   '</svg>';
 };
 
@@ -3238,7 +3525,22 @@ const zhSvgReplacements = [
   ['RESEARCH', '研究'],
   ['SYSTEMS', '系统'],
   ['COLLAB', '协作'],
-  ['OUTPUTS', '成果']
+  ['OUTPUTS', '成果'],
+  ['GALAXY PORTFOLIO / 00A', '银河作品集 / 00A'],
+  ['GALAXY PORTFOLIO', '银河作品集'],
+  ['Research, systems, stack, and impact as one living galaxy', '研究、系统、技术栈与影响汇聚成一座活的星系'],
+  ['One living map of the work', '一张持续生长的工作星图'],
+  ['LIVE PUBLIC SIGNAL CORE', '实时公开信号核心'],
+  ['LIVE DATA → SPIRAL STRUCTURE · NO MANUAL PROJECT MAP', '实时数据 → 螺旋结构 · 无需手工项目映射'],
+  ['STACK', '技术栈'],
+  ['IMPACT', '影响'],
+  [' source repos', ' 个源码仓库'],
+  [' active / 30d', ' 个近30天活跃'],
+  [' stars', ' STAR'],
+  [' contributions', ' 次贡献'],
+  [' active days', ' 个活跃日'],
+  [' collab repos', ' 个协作仓库'],
+  [' recent PRs', ' 个近期 PR']
 ];
 
 const monthLabelsZh = {
@@ -3999,16 +4301,20 @@ const mobileHeaderSvg = (themeName) => {
   }).join('');
 
   const deepField = deepFieldPopulationSvg(292, 324, 390, 294, 26, 43);
+  const meteorField = meteorShowerSvg(720, 680, 3, 331);
+  const foregroundDust = cosmicDustLayerSvg(720, 680, 24, 419);
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" ' +
-    'data-source-theme="' + themeName + '" data-mobile-surface="hero" data-visual-grammar="deep-field-observatory" ' +
-    'data-motion-grammar="observational-stellar-drift" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations">' +
+    'data-source-theme="' + themeName + '" data-mobile-surface="hero" data-visual-grammar="cinematic-deep-field-banner" ' +
+    'data-motion-grammar="nebula-meteor-parallax" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations">' +
     '<defs>' +
       '<radialGradient id="mobileNebulaA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".105"/><stop offset=".52" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".052"/><stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="mobileNebulaB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".075"/><stop offset=".58" stop-color="' + semanticColors.cyan + '" stop-opacity=".028"/><stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/></radialGradient>' +
     '</defs>' +
     '<rect width="720" height="680" fill="' + cosmicTheme.bg + '"/>' +
     stars +
+    foregroundDust +
+    meteorField +
     '<ellipse cx="512" cy="456" rx="260" ry="150" fill="url(#mobileNebulaA)" transform="rotate(-13 512 456)" data-nebula-motion="drift-breathe">' +
       '<animate attributeName="opacity" values=".20;.50;.20" dur="33s" repeatCount="indefinite"/>' +
       '<animate attributeName="cx" values="500;526;500" dur="47s" repeatCount="indefinite"/>' +
@@ -4268,7 +4574,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="kinetic-deep-field-editorial-v24" data-render-contract="24" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="cinematic-cosmic-portfolio-v25" data-render-contract="25" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
@@ -4318,6 +4624,7 @@ for (const name of obsoleteAchievementAssets) {
 const svgRenderers = [
   ['header', profileHeaderSvg],
   ['horizon', horizonSvg],
+  ['galaxy', galaxyPortfolioSvg],
   ['research', researchAtlasSvg],
   ['research-mosaic', researchMosaicSvg],
   ['metrics', metricsSvg],
@@ -4353,6 +4660,7 @@ for (const themeName of Object.keys(themes)) {
 
   const mobileSurfaces = [
     ['header', mobileHeaderSvg],
+    ['galaxy', mobileGalaxyPortfolioSvg],
     ['research', mobileResearchSvg],
     ['systems', mobileSystemsSvg],
     ['footprint', mobileFootprintSvg],

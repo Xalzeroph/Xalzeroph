@@ -1520,3 +1520,27 @@ A single kinetic transition is added directly below the Hero. The mechanism is i
 The transition uses three independent contour layers: a blue-black void mass, a restrained deep-blue secondary layer, and a sub-pixel blue-white horizon line. Their path geometry morphs over 34–47 second cycles. The surface is intentionally short and appears exactly once, so the effect connects the deep-space Hero to the editorial document without becoming a repeated wave motif.
 
 No external image service is involved. The horizon is generated from the same profile renderer, receives the normal reduced-motion style contract, and is validated as its own unique motion grammar.
+
+
+## Seventeenth-pass authority — cinematic Sweet Banner + live Galaxy Portfolio v25
+
+v25 establishes the profile's three-layer visual system.
+
+### Cinematic Cosmos
+The Hero becomes a true Sweet Banner rather than a static deep field with small opacity changes. It now has deterministic foreground dust, five desktop / three mobile meteors, a luminous core layer around the dominant galaxy, independent nebula drift, deep-field parallax, and prominent-galaxy drift. Motion remains slow and sparse; there is no neon HUD treatment.
+
+### Galaxy Portfolio
+A new top-level information domain sits before Research Atlas. It is generated entirely from the existing live GitHub authority rather than a manually maintained galaxy config.
+
+Its four spiral sectors are:
+- Research — current inferred research signals;
+- Systems — current selected repositories;
+- Stack — repository language-byte distribution;
+- Impact — source repositories, stars/forks, contribution activity, and public collaboration.
+
+A decorative dust layer rotates on a 168-second cycle while labels remain readable. This creates an actual rotating spiral-galaxy impression without rotating text. The mobile composition is independently rebuilt around the same four data sectors.
+
+### Global cosmic language
+Editorial modules remain information-first, but the shared registration chrome now includes micro-starlight so every surface belongs to the same visual universe. The strong galaxy treatment is reserved for Hero and Galaxy Portfolio only.
+
+This design incorporates the useful mechanisms found in contemporary galaxy-profile generators — layered star depth, shooting stars, core glow, spiral-arm sectors, and data-driven project/stack mapping — while retaining this repository's own GitHub-native data model, bilingual pipeline, CI authority, and no-manual-maintenance rule.
