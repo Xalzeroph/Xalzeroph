@@ -3,6 +3,7 @@
 
 export const PROFILE_DATA_SCHEMA_VERSION = 4;
 export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
+export const PROFILE_FIRST_PASS_SURFACE_BUDGET = 13;
 
 export const PROFILE_DESKTOP_SURFACE_STEMS = Object.freeze([
   'header',

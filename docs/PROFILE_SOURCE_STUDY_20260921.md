@@ -261,3 +261,12 @@ Two product-level issues were found from the actual output structure:
 v42 therefore makes the Systems canvas height depend on the selected-system row count on both desktop and mobile, and defines the beacon correctly: size follows active lifetime while pulse indicates recent activity.
 
 Long View also drops per-repository star labels. Its job is now strictly temporal/language evolution; impact remains owned by Observatory. This is the same anti-duplication rule applied at the visual layer, not only in README prose.
+
+
+## First-pass attention budget
+
+The README now distinguishes total information capacity from default visible attention.
+
+A surface may remain generated, linkable, and fully validated without competing for the first reading pass. Contribution telemetry therefore moves under the existing Contribution analysis disclosure. The Open Source default path keeps two complementary signals visible: public-collaboration structure and one memorable algorithmic contribution object.
+
+The composition contract now caps visible-by-default `<picture>` surfaces separately from the total surface budget. This is intended to prevent future feature work from slowly turning progressive disclosure back into a fully expanded wall.

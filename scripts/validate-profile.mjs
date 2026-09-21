@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
-import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
+import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
 
@@ -85,11 +85,31 @@ for (const [locale, source] of readmes) {
     }
   }
 }
+const defaultVisiblePictureCount = source => {
+  const hiddenStack = [];
+  let visible = 0;
+  for (const match of source.matchAll(/<details(?:\s+open)?[^>]*>|<\/details>|<picture>/g)) {
+    const token = match[0];
+    if (token.startsWith('<details')) {
+      const inheritedHidden = hiddenStack.at(-1) || false;
+      hiddenStack.push(inheritedHidden || !/\bopen\b/.test(token));
+    } else if (token === '</details>') {
+      hiddenStack.pop();
+    } else if (!(hiddenStack.at(-1) || false)) {
+      visible += 1;
+    }
+  }
+  return visible;
+};
+
 for (const [locale, source] of readmes) {
-  const defaultPictures = [...source.matchAll(/<picture>/g)].length;
-  const contentPictures = defaultPictures;
+  const contentPictures = [...source.matchAll(/<picture>/g)].length;
   if (contentPictures > contentSurfaceBudget) {
-    fail(locale + ' expanded-by-default content surface budget exceeded: ' + contentPictures + ' > ' + contentSurfaceBudget);
+    fail(locale + ' total content surface budget exceeded: ' + contentPictures + ' > ' + contentSurfaceBudget);
+  }
+  const firstPassPictures = defaultVisiblePictureCount(source);
+  if (firstPassPictures > firstPassSurfaceBudget) {
+    fail(locale + ' first-pass visual budget exceeded: ' + firstPassPictures + ' > ' + firstPassSurfaceBudget);
   }
   for (const token of expectedMobileRefs) {
     if (!source.includes('(max-width: 640px)') || !source.includes(token)) {

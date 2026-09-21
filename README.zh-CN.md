@@ -175,6 +175,11 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <p align="center"><sub>实时 GITHUB 贡献图 · 自动适配深色 / 浅色主题 · 自动生成</sub></p>
 
+<details>
+<summary><b>贡献分析</b> · <sub>遥测、深度、地形与同比轨迹</sub></summary>
+
+<br>
+
 ### 贡献遥测
 
 <picture>
@@ -182,11 +187,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-zh-light.svg">
   <img alt="包含 365 天热力图、贡献总量、活跃天数、连续贡献、峰值日与上一窗口对比的贡献遥测。" src="./assets/profile-contrib-zh-light.svg" width="100%">
 </picture>
-
-<details>
-<summary><b>贡献分析</b> · <sub>地形与同比轨迹</sub></summary>
-
-<br>
 
 ### 贡献深度场
 

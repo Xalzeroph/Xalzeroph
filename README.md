@@ -175,6 +175,11 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <p align="center"><sub>LIVE GITHUB CONTRIBUTION GRAPH · LIGHT / DARK THEME · GENERATED AUTOMATICALLY</sub></p>
 
+<details>
+<summary><b>Contribution analysis</b> · <sub>telemetry, depth, terrain, and year-over-year trajectory</sub></summary>
+
+<br>
+
 ### Contribution telemetry
 
 <picture>
@@ -182,11 +187,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-light.svg">
   <img alt="365-day contribution telemetry with heatmap, totals, active days, streak, peak day, and previous-window comparison." src="./assets/profile-contrib-light.svg" width="100%">
 </picture>
-
-<details>
-<summary><b>Contribution analysis</b> · <sub>terrain and year-over-year trajectory</sub></summary>
-
-<br>
 
 ### Contribution depth field
 
