@@ -584,8 +584,9 @@ const externalContributorProjects = (await Promise.all(
       const lastMergedMs = Date.parse(item.lastMergedAt || '') || 0;
       const ageDays = Math.max(0, (Date.now() - lastMergedMs) / 86400000);
       const contributorRecency = Math.exp(-Math.log(2) * ageDays / 365);
+      const adoptionMagnitude = Math.log2(adoptionSignal + 1);
       const impactScore =
-        Math.log2(adoptionSignal + 1) *
+        adoptionMagnitude * adoptionMagnitude *
         (1 + Math.log2(item.mergedPullRequests + 1)) *
         (.7 + .3 * contributorRecency);
 

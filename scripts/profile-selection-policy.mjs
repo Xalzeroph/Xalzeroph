@@ -143,7 +143,7 @@ export const deriveProfileSelections = ({
   const contributors = selectAdaptiveCoverage(
     contributorSource,
     item => Number(item?.selectionScore || 0),
-    { maxItems: capacities.contributorProjects }
+    { maxItems: capacities.contributorProjects, minItems: 1 }
   );
 
   const collaboration = selectAdaptiveCoverage(
