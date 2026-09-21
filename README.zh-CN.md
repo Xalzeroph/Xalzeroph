@@ -60,6 +60,21 @@
 </details>
 
 <details>
+<summary><b>信号马赛克</b> · <sub>加权 treemap 视图</sub></summary>
+
+<br>
+
+### 研究构成
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-mosaic-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-mosaic-zh-light.svg">
+  <img alt="按实时研究信号权重生成的加权研究马赛克。" src="./assets/profile-research-mosaic-zh-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
 <summary><b>拓扑视图</b> · <sub>关系图</sub></summary>
 
 <br>
@@ -237,6 +252,19 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
   <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
+
+<details>
+<summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-cadence-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-cadence-zh-light.svg">
+  <img alt="最近 180 天推送与发布事件的动态节奏栅格。" src="./assets/profile-cadence-zh-light.svg" width="100%">
+</picture>
+
+</details>
 
 <details>
 <summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>
