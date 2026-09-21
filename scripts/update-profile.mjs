@@ -2949,11 +2949,15 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
   return rows.join('\n');
 };
 
+const collaborationEvidence = recentCollaborationPullRequests
+  .filter(item =>
+    !currentNow.contributing?.url ||
+    item.url !== currentNow.contributing.url
+  )
+  .slice(0, 8);
+
 const collaborationStreamMarkdown = (locale = 'en') => {
-  const currentUrl = String(currentNow.contributing?.url || '');
-  const evidence = recentCollaborationPullRequests
-    .filter(item => !currentUrl || item.url !== currentUrl)
-    .slice(0, 8);
+  const evidence = collaborationEvidence;
 
   if (!evidence.length) {
     return locale === 'zh'
@@ -3309,7 +3313,7 @@ await fs.writeFile(
       (sum, item) => sum + item.pullRequests,
       0
     ),
-    collaborationEvidenceCount: recentCollaborationPullRequests.length,
+    collaborationEvidenceCount: collaborationEvidence.length,
     generatedAt: new Date().toISOString()
   }, null, 2) + '\n'
 );
