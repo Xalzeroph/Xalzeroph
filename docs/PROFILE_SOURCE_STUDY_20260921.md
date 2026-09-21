@@ -1,0 +1,144 @@
+# Profile source study — 2026-09-21
+
+This note records source-level patterns worth absorbing into this profile. It is not a visual inspiration board: the purpose is to identify durable mechanisms, ownership rules, and data-to-visual architectures.
+
+## Design principle
+
+The profile should not become a collage of third-party cards. Public GitHub/ORCID facts are normalized once, owned by one information domain, then rendered through first-party SVG/Markdown presenters. Motion should increasingly encode data rather than act as independent decoration. A refresh must preserve visual identity unless the underlying facts materially change.
+
+## Source families reviewed
+
+### Simon Willison — incremental factual publishing
+
+The strongest mechanism is not the three-column README itself. The builder uses a persistent release cache, an hourly incremental scan with a multi-hour overlap, a full-scan escape hatch, batched GraphQL repository/release retrieval, retry/backoff, and marker-scoped README replacement. The useful abstraction is **incremental authority refresh**, not the specific HTML table.
+
+Adopt:
+- persistent source cache and overlap-window incremental refresh where GitHub APIs permit it;
+- full rebuild/seed mode as an explicit recovery path;
+- retry/backoff around transient GraphQL failures;
+- marker-local mutation rather than treating the README as an opaque generated file.
+
+Do not copy:
+- the visual layout verbatim;
+- repository mirroring that has no profile use case.
+
+### Tw93 — compact live facts
+
+The builder keeps the top fold short, patches independent marker blocks, merges multiple feeds, sanitizes/truncates titles, and preserves current values as a fallback if an upstream request fails.
+
+Adopt:
+- stale-but-authoritative fallback for non-critical public sources;
+- compact live facts rather than another statistics card;
+- source-specific normalization before composition.
+
+### Orhun — narrative metrics
+
+Large volumes of GitHub activity are summarized as readable facts rather than duplicated across several charts. Current work is categorized by semantic role.
+
+Adopt:
+- prefer factual sentences/tables when a chart adds no new relationship;
+- reserve visualization for topology, distribution, chronology, comparison, or motion.
+
+### lowlighter/metrics — plugin/template architecture
+
+The project separates the metrics engine, source plugins, GraphQL queries, templates, styles, and execution surfaces. Web and Action modes share one engine. Rendering and data gathering are independent. Dynamic SVG sizing is verified in a browser instead of being guessed by formulas.
+
+Adopt:
+- explicit source/model/presenter/composition boundaries;
+- visual templates consume normalized facts, never fetch directly;
+- one composition authority shared by generator and validator;
+- eventually add rendered-SVG geometry checks for surfaces whose height can vary.
+
+Do not copy:
+- plugin breadth for its own sake;
+- external-service scraping when GitHub-native facts suffice.
+
+### GitCard Studio — domain/use-case/presenter split
+
+Its clean separation of domain entities, use cases, GitHub repositories, caches, and SVG presenters is directly relevant to the current monolithic profile generator.
+
+Adopt:
+- normalize profile facts before rendering;
+- presenter-per-surface rather than API calls inside presenters;
+- cache/fallback policy belongs beside source acquisition, not inside visual code.
+
+### GitHub Readme Stats / Summary Cards — fetcher/card separation
+
+The durable lesson is parameterized card renderers and separation between fetchers and visual components. The cards themselves would duplicate information already represented more richly here.
+
+Adopt:
+- reusable render primitives and explicit input contracts.
+
+Reject:
+- embedding generic remote cards;
+- rank/tier scores that compress heterogeneous evidence into an opaque number.
+
+### Platane/snk — deterministic data animation
+
+Contribution cells are transformed into an animation with deterministic semantics; dark/light assets are first-class outputs.
+
+Adopt:
+- animation should be derived from source data and reproducible;
+- generated assets are artifacts, not live remote dependencies.
+
+### GitHub Gravity — simulate first, serialize motion second
+
+The implementation fetches contribution facts, runs a Rapier2D simulation, records sampled trajectories, then serializes those trajectories into SVG `animateTransform` values. Physics is computed at generation time, so the README asset remains a static, portable SVG.
+
+Adopt:
+- expensive/complex motion can be precomputed at build time;
+- trajectory sampling is an explicit size/performance control;
+- animation runtime should not contain unnecessary computation.
+
+Do not copy:
+- its third-party contribution-calendar dependency; first-party GraphQL remains preferable here.
+
+### git-bonsai — normalized metrics → DNA → structure → render → animation
+
+This is the strongest data-art architecture reviewed. It:
+1. walks contribution history year-by-year;
+2. normalizes raw data into stable metrics such as streaks, gaps, weekly variance, burstiness, language epochs, repository concentration, and flagship count;
+3. derives a deterministic visual DNA from those metrics;
+4. uses username-seeded PRNG streams;
+5. draws every random value in a fixed order so style branches cannot reshuffle the whole visual;
+6. separates skeleton generation, foliage, shading, rasterization, and animation;
+7. keeps per-frame randomness coherent by recreating stable seeded streams;
+8. maps concrete facts to visible morphology: account age to trunk size, activity to density, gaps to deadwood, repo concentration to tree style, 52-week contributions to soil.
+
+Adopt:
+- introduce a profile **motion/visual DNA** layer between facts and renderers;
+- seed personality with stable identity + surface ID, not the global snapshot hash;
+- use metrics to modulate bounded parameters while stable seeds preserve continuity;
+- keep random draws/order deterministic;
+- prefer semantic mappings (e.g. collaboration intensity → stream velocity) over arbitrary motion;
+- compute derived temporal signals once in the normalized model.
+
+Do not copy:
+- bonsai aesthetics. The target language remains cosmic/editorial.
+
+## Findings for this repository
+
+The visual authority is already separated in `profile-visual-contracts.mjs`, but composition authority was duplicated:
+- top-level headings and information ownership lived only in the validator;
+- desktop/mobile generated surface lists lived separately in updater and validator;
+- mobile README requirements were another hard-coded list;
+- README marker order was manually repeated for English and Chinese;
+- the 26-surface budget was a magic number in validation.
+
+This creates contract drift risk as the profile expands.
+
+The first refactor therefore introduces `profile-composition-contracts.mjs` as the shared information-architecture authority. Both generation and validation consume the same domain order, ownership, surface inventory, marker order, mobile inventory, and budget.
+
+## Next architectural extraction
+
+The next safe extractions should proceed in this order:
+
+1. **Source adapters** — GitHub REST, GitHub GraphQL, ORCID, and HTML-only achievement discovery with retry/freshness/fallback policy.
+2. **Normalized fact model** — identity, repositories, research outputs, collaborations, contributions, releases, achievements, longitudinal histories.
+3. **Derived signal model** — concentration, entropy/diversity, temporal burstiness, momentum, continuity, collaboration breadth, research-system coupling.
+4. **Visual DNA / motion DNA** — stable seed + bounded data-derived parameters per domain.
+5. **Presenters** — one renderer module per top-level surface/detail family.
+6. **Composition** — README ordering/ownership and marker patching.
+7. **Validation** — contracts and rendered output checks, with no duplicated inventories.
+
+The governing constraint is continuity: data changes should evolve the same visual world rather than regenerate an unrelated one.

@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER } from './profile-composition-contracts.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -8,7 +9,6 @@ const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
-const PROFILE_DATA_SCHEMA_VERSION = 4;
 const STATE_SCHEMA_VERSION = PROFILE_RENDER_CONTRACT;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
@@ -5153,34 +5153,39 @@ for (const name of obsoleteGeneratedAssets) {
     if (error?.code !== 'ENOENT') throw error;
   });
 }
-const svgRenderers = [
-  ['header', profileHeaderSvg],
-  ['horizon', horizonSvg],
-  ['galaxy', galaxyPortfolioSvg],
-  ['galaxy-horizon', galaxyHorizonSvg],
-  ['research', researchAtlasSvg],
-  ['research-mosaic', researchMosaicSvg],
-  ['metrics', metricsSvg],
-  ['contrib', contributionRhythmSvg],
-  ['contrib3d', contributionDepthFieldSvg],
-  ['ticker', tickerSvg],
-  ['systems', selectedSystemsConstellationSvg],
-  ['capabilities', capabilityIndexSvg],
-  ['terrain', contributionTerrainSvg],
-  ['trajectory', activityTrajectorySvg],
-  ['observatory', profileObservatorySvg],
-  ['stars', starMomentumSvg],
-  ['milestones', milestonesSvg],
-  ['topology', researchTopologySvg],
-  ['footprint', openSourceFootprintSvg],
-  ['console', liveConsoleSvg],
-  ['activity', activityFlowSvg],
-  ['cadence', activityCadenceSvg],
-  ['name', nameGeometrySvg],
-  ['publications', publicationConstellationSvg],
-  ['archive', longViewSvg],
-  ['footer', footerSvg]
-];
+const desktopRendererRegistry = Object.freeze({
+  header: profileHeaderSvg,
+  horizon: horizonSvg,
+  galaxy: galaxyPortfolioSvg,
+  'galaxy-horizon': galaxyHorizonSvg,
+  research: researchAtlasSvg,
+  'research-mosaic': researchMosaicSvg,
+  metrics: metricsSvg,
+  contrib: contributionRhythmSvg,
+  contrib3d: contributionDepthFieldSvg,
+  ticker: tickerSvg,
+  systems: selectedSystemsConstellationSvg,
+  capabilities: capabilityIndexSvg,
+  terrain: contributionTerrainSvg,
+  trajectory: activityTrajectorySvg,
+  observatory: profileObservatorySvg,
+  stars: starMomentumSvg,
+  milestones: milestonesSvg,
+  topology: researchTopologySvg,
+  footprint: openSourceFootprintSvg,
+  console: liveConsoleSvg,
+  activity: activityFlowSvg,
+  cadence: activityCadenceSvg,
+  name: nameGeometrySvg,
+  publications: publicationConstellationSvg,
+  archive: longViewSvg,
+  footer: footerSvg
+});
+const svgRenderers = desktopSurfaceStems.map(name => {
+  const render = desktopRendererRegistry[name];
+  if (!render) throw new Error('Missing desktop renderer for composition surface: ' + name);
+  return [name, render];
+});
 
 for (const themeName of Object.keys(themes)) {
   for (const [name, render] of svgRenderers) {
@@ -5192,17 +5197,24 @@ for (const themeName of Object.keys(themes)) {
     );
   }
 
-  const mobileSurfaces = [
-    ['header', mobileHeaderSvg],
-    ['galaxy', mobileGalaxyPortfolioSvg],
-    ['research', mobileResearchSvg],
-    ['systems', mobileSystemsSvg],
-    ['footprint', mobileFootprintSvg],
-    ['contrib3d', mobileContributionDepthFieldSvg],
-    ['observatory', mobileObservatorySvg],
-    ['activity', mobileActivitySvg],
-    ['archive', mobileLongViewSvg]
-  ];
+  const mobileRendererRegistry = Object.freeze({
+    header: mobileHeaderSvg,
+    galaxy: mobileGalaxyPortfolioSvg,
+    research: mobileResearchSvg,
+    systems: mobileSystemsSvg,
+    footprint: mobileFootprintSvg,
+    contrib3d: mobileContributionDepthFieldSvg,
+    observatory: mobileObservatorySvg,
+    activity: mobileActivitySvg,
+    archive: mobileLongViewSvg
+  });
+  const mobileSurfaces = mobileSurfaceStems
+    .filter(name => name !== 'navigation')
+    .map(name => {
+      const render = mobileRendererRegistry[name];
+      if (!render) throw new Error('Missing mobile renderer for composition surface: ' + name);
+      return [name, render];
+    });
   for (const [name, render] of mobileSurfaces) {
     const source = normalizeSvgSurface(applyDetailVisualContract(render(themeName), name, themeName));
     await fs.writeFile(new URL(`profile-${name}-mobile-${themeName}.svg`, ASSETS), source);
@@ -5213,37 +5225,34 @@ for (const themeName of Object.keys(themes)) {
   }
 }
 
-let readme = await fs.readFile(README, 'utf8');
-readme = replaceLanguageSwitch(readme, 'en');
-readme = replaceMarker(readme, 'profile_identity', identityMarkdown('en'));
-readme = replaceMarker(readme, 'publication_stream', publicationsMarkdown('en'));
-readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
-readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
-readme = replaceMarker(readme, 'repository_catalog', repositoryCatalogMarkdown('en'));
-readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
-readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
-readme = replaceMarker(readme, 'workflow_status', workflowStatusMarkdown('en'));
-readme = replaceMarker(readme, 'achievement_wall', achievementWallMarkdown('en'));
-readme = replaceMarker(readme, 'long_view', longViewMarkdown('en'));
-await writeNavigationAssets(readme, 'en');
-readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
-await fs.writeFile(README, readme);
+const markerRendererRegistry = Object.freeze({
+  profile_identity: identityMarkdown,
+  publication_stream: publicationsMarkdown,
+  current_signal: currentSignalMarkdown,
+  selected_systems: selectedSystemsMarkdown,
+  repository_catalog: repositoryCatalogMarkdown,
+  activity_stream: activityStreamMarkdown,
+  collaboration_stream: collaborationStreamMarkdown,
+  workflow_status: workflowStatusMarkdown,
+  achievement_wall: achievementWallMarkdown,
+  long_view: longViewMarkdown
+});
 
-let readmeZh = await fs.readFile(README_ZH, 'utf8');
-readmeZh = replaceLanguageSwitch(readmeZh, 'zh');
-readmeZh = replaceMarker(readmeZh, 'profile_identity', identityMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'publication_stream', publicationsMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'repository_catalog', repositoryCatalogMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'workflow_status', workflowStatusMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'achievement_wall', achievementWallMarkdown('zh'));
-readmeZh = replaceMarker(readmeZh, 'long_view', longViewMarkdown('zh'));
-await writeNavigationAssets(readmeZh, 'zh');
-readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
-await fs.writeFile(README_ZH, readmeZh);
+const patchReadme = async (target, locale) => {
+  let source = await fs.readFile(target, 'utf8');
+  source = replaceLanguageSwitch(source, locale);
+  for (const marker of markerOrder) {
+    const render = markerRendererRegistry[marker];
+    if (!render) throw new Error('Missing README marker renderer: ' + marker);
+    source = replaceMarker(source, marker, render(locale));
+  }
+  await writeNavigationAssets(source, locale);
+  source = replaceMarker(source, PROFILE_NAVIGATION_MARKER, profileIndexMarkdown(source, locale));
+  await fs.writeFile(target, source);
+};
+
+await patchReadme(README, 'en');
+await patchReadme(README_ZH, 'zh');
 
 await writeLinkPillAssets();
 

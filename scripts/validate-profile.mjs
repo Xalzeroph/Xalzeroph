@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
@@ -18,11 +19,6 @@ const nativeWorkflowBadgePattern =
 
 const levelTwoHeadings = source =>
   [...source.matchAll(/^##\s+(.+)$/gm)].map(match => match[1].trim());
-
-const expectedTopLevelHeadings = {
-  en: ['Galaxy Portfolio', 'Research Atlas', 'Systems', 'Open Source', 'Observatory', 'Activity', 'Long View'],
-  zh: ['银河作品集', '研究图谱', '系统', '开源', '观测台', '活动', '长期索引']
-};
 
 const sectionBlock = (source, heading) => {
   const headings = [...source.matchAll(/^##\s+(.+)$/gm)];
@@ -43,27 +39,6 @@ for (const [locale, source] of readmes) {
     fail(locale + ' publications must remain inside the research domain');
   }
 }
-
-const ownership = {
-  en: {
-    galaxy: ['Galaxy Portfolio', ['profile-galaxy-', 'profile-galaxy-mobile-']],
-    research: ['Research Atlas', ['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']],
-    systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
-    open: ['Open Source', ['profile-footprint-', 'github-contribution-grid-snake', 'profile-contrib3d-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
-    observatory: ['Observatory', ['profile-observatory-', '<!-- achievement_wall starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
-    activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']],
-    longView: ['Long View', ['profile-archive-', '<!-- long_view starts -->']]
-  },
-  zh: {
-    galaxy: ['银河作品集', ['profile-galaxy-zh-', 'profile-galaxy-mobile-zh-']],
-    research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
-    systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
-    open: ['开源', ['profile-footprint-zh-', 'github-contribution-grid-snake', 'profile-contrib3d-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
-    observatory: ['观测台', ['profile-observatory-zh-', '<!-- achievement_wall starts -->', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
-    activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']],
-    longView: ['长期索引', ['profile-archive-zh-', '<!-- long_view starts -->']]
-  }
-};
 
 for (const [locale, source] of readmes) {
   for (const [domain, [heading, required]] of Object.entries(ownership[locale])) {
@@ -91,20 +66,9 @@ for (const [locale, source] of readmes) {
   const defaultPictures = [...source.matchAll(/<picture>/g)].length;
   const tonalSeparators = [...source.matchAll(/profile-(?:galaxy-)?horizon(?:-zh)?-(?:light|dark)\.svg/g)].length > 0 ? 2 : 0;
   const contentPictures = defaultPictures - tonalSeparators;
-  if (contentPictures > 26) fail(locale + ' expanded-by-default content surface budget exceeded: ' + contentPictures + ' > 26');
-
-  const expectedMobileRefs = [
-    'profile-header-mobile',
-    'profile-navigation-mobile',
-    'profile-galaxy-mobile',
-    'profile-research-mobile',
-    'profile-systems-mobile',
-    'profile-footprint-mobile',
-    'profile-contrib3d-mobile',
-    'profile-observatory-mobile',
-    'profile-activity-mobile',
-    'profile-archive-mobile'
-  ];
+  if (contentPictures > contentSurfaceBudget) {
+    fail(locale + ' expanded-by-default content surface budget exceeded: ' + contentPictures + ' > ' + contentSurfaceBudget);
+  }
   for (const token of expectedMobileRefs) {
     if (!source.includes('(max-width: 640px)') || !source.includes(token)) {
       fail(locale + ' README missing mobile art-direction source: ' + token);
@@ -698,34 +662,6 @@ for (const [locale, source] of readmes) {
   }
 }
 
-const generatedStems = [
-  'ticker',
-  'header',
-  'galaxy',
-  'research',
-  'research-mosaic',
-  'systems',
-  'capabilities',
-  'metrics',
-  'contrib',
-  'contrib3d',
-  'terrain',
-  'trajectory',
-  'observatory',
-  'stars',
-  'milestones',
-  'topology',
-  'footprint',
-  'console',
-  'activity',
-  'cadence',
-  'name',
-  'publications',
-  'archive',
-  'navigation',
-  'footer'
-];
-
 const reducedMotionContract = '@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}';
 
 const expectedAssets = [
@@ -741,19 +677,6 @@ for (const theme of ['light', 'dark']) {
     expectedAssets.push('assets/profile-' + stem + '-zh-' + theme + '.svg');
   }
 }
-
-const mobileSurfaceStems = [
-  'header',
-  'galaxy',
-  'navigation',
-  'research',
-  'systems',
-  'footprint',
-  'contrib3d',
-  'observatory',
-  'activity',
-  'archive'
-];
 
 const expectedMobileAssets = [];
 for (const theme of ['light', 'dark']) {
