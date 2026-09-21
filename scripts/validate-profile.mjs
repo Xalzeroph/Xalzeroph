@@ -365,6 +365,9 @@ if (/PROFILE_ORCID\s*\|\|\s*['"]\d{4}-\d{4}-\d{4}-[\dX]{4}['"]/i.test(authorityS
 if (/const\s+languageColors\s*=\s*\{/.test(authoritySource)) {
   fail('profile source authority must not restore a hand-maintained language color table');
 }
+if (/\b(?:youtube|instagram|twitter|patreon|linkedin|mastodon|bluesky)\b/i.test(authoritySource)) {
+  fail('profile source authority must not contain a hand-maintained social-provider inventory');
+}
 
 const canonicalPersonalFacts = [
   canonicalLogin,
