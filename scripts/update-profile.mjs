@@ -1480,7 +1480,7 @@ const researchMosaicSvg = (themeName) => {
         : repos + ' repos · score ' + Number(item.score || 0).toFixed(1);
       const block =
         '<g>' +
-          '<rect data-signal-tile="1" x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, bounded).toFixed(1) +
+          '<rect data-signal-tile="1" data-compact="' + (compactTile ? '1' : '0') + '" x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, bounded).toFixed(1) +
             '" height="' + rowHeight + '" rx="16" fill="' + color + '" fill-opacity=".12" stroke="' + color + '" stroke-opacity=".55">' +
             '<animate attributeName="fill-opacity" values=".08;.18;.08" dur="' + (4.2 + i * .41 + rowIndex * .6).toFixed(2) + 's" repeatCount="indefinite"/>' +
           '</rect>' +
@@ -1491,7 +1491,7 @@ const researchMosaicSvg = (themeName) => {
           '</rect>' +
           '<text x="' + (x + 16).toFixed(1) + '" y="' + (y + 38) + '" fill="' + t.ink +
             '" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="750">' + xml(label) + '</text>' +
-          '<text x="' + (x + 16).toFixed(1) + '" y="' + (y + 61) + '" fill="' + t.muted +
+          '<text data-signal-meta="' + (compactTile ? 'compact' : 'full') + '" x="' + (x + 16).toFixed(1) + '" y="' + (y + 61) + '" fill="' + t.muted +
             '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (compactTile ? '9' : '10') + '">' +
             xml(metadata) + '</text>' +
           '<circle cx="' + (x + bounded - 16).toFixed(1) + '" cy="' + (y + 18) + '" r="4" fill="' + color + '">' +
