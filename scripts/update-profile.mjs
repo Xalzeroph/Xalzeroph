@@ -3794,7 +3794,10 @@ const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
       '<text x="64" y="' + (y + 4) + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="800" text-anchor="middle">' + String(i + 1).padStart(2,'0') + '</text>' +
       '<text x="98" y="' + (y + 6) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22">' + xml(compactText(heading, 26)) + '</text>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="' + height + '" viewBox="0 0 720 ' + height + '" data-section-count="' + headings.length + '" data-mobile-surface="navigation">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg"' +
+    (locale === 'zh' ? ' lang="zh-CN"' : '') +
+    ' width="720" height="' + height + '" viewBox="0 0 720 ' + height +
+    '" data-section-count="' + headings.length + '" data-mobile-surface="navigation">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">' + (locale === 'zh' ? '阅读轨道' : 'READING ORBIT') + '</text>' +
     '<text x="34" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">' + (locale === 'zh' ? '五个信息域，一条阅读路径' : 'Five domains, one reading path') + '</text>' +
