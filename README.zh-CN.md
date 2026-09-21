@@ -54,14 +54,6 @@
   <img alt="把研究信号、系统、代码技术栈与开源影响映射为实时星系作品集。" src="./assets/profile-galaxy-zh-light.svg" width="100%">
 </picture>
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-galaxy-research-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-galaxy-research-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-galaxy-research-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-galaxy-research-zh-light.svg">
-  <img alt="模块间动态宇宙过渡。" src="./assets/profile-transition-galaxy-research-zh-light.svg" width="100%">
-</picture>
-
 ## 研究图谱
 
 <picture>
@@ -121,14 +113,6 @@
 
 <!-- publication_stream ends -->
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-research-systems-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-research-systems-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-research-systems-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-research-systems-zh-light.svg">
-  <img alt="模块间动态宇宙过渡。" src="./assets/profile-transition-research-systems-zh-light.svg" width="100%">
-</picture>
-
 ## 系统
 
 <picture>
@@ -175,14 +159,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <!-- repository_catalog ends -->
 
 </details>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-systems-open-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-systems-open-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-systems-open-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-systems-open-zh-light.svg">
-  <img alt="模块间动态宇宙过渡。" src="./assets/profile-transition-systems-open-zh-light.svg" width="100%">
-</picture>
 
 ## 开源
 
@@ -256,14 +232,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-open-observatory-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-open-observatory-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-open-observatory-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-open-observatory-zh-light.svg">
-  <img alt="模块间动态宇宙过渡。" src="./assets/profile-transition-open-observatory-zh-light.svg" width="100%">
-</picture>
-
 ## 观测台
 
 <picture>
@@ -321,14 +289,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </picture>
 
 </details>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-observatory-activity-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-observatory-activity-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-observatory-activity-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-observatory-activity-zh-light.svg">
-  <img alt="模块间动态宇宙过渡。" src="./assets/profile-transition-observatory-activity-zh-light.svg" width="100%">
-</picture>
 
 ## 活动
 
@@ -399,14 +359,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 *从未知出发，穿过零，走向无限。*
 
 </details>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-activity-long-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-activity-long-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-activity-long-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-activity-long-zh-light.svg">
-  <img alt="模块间动态宇宙过渡。" src="./assets/profile-transition-activity-long-zh-light.svg" width="100%">
-</picture>
 
 ## 长期索引
 

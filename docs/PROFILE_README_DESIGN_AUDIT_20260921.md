@@ -1583,3 +1583,22 @@ The initial Hero → Galaxy boundary remains the existing event horizon, now exp
 Every transition has a black/white liminal tonal field whose edges match the active GitHub light/dark surface. Opposite-tone light is only introduced locally around the transition axis, avoiding a hard white-to-black panel cut. Desktop and mobile use the same semantic manifest with independent geometry scaling.
 
 The validator requires six unique motifs and six unique motion grammars, preventing future copy/paste transitions. Adding a new top-level domain requires one new manifest entry and one new motif branch rather than a bespoke standalone file pipeline.
+
+
+## Twenty-second-pass correction — embedded seams, not transition panels v30
+
+Visual inspection of the full rendered profile showed that the v28 standalone transition surfaces were too conspicuous. Each transition behaved like a separate horizontal illustration, which fragmented the page and made the Galaxy → editorial tonal change feel more abrupt rather than less abrupt.
+
+v30 removes all six standalone transition pictures from both READMEs and from the renderer registry.
+
+The replacement is deliberately quieter:
+
+- Galaxy Portfolio now fades inside its own bottom edge into the actual GitHub light/dark page tone. No intermediary panel is inserted.
+- Research, Systems, Open Source, Observatory, Activity, and Long View carry tiny embedded handoff signatures inside their existing editorial registration area. These do not consume any additional vertical space.
+- The six handoff grammars remain unique — spectral residue, constellation whisper, current thread, lens echo, time tick, and redshift trace — but their opacity and footprint are intentionally subordinate to the owning module.
+- Hard `---` top-level separators remain removed.
+- Default visible picture count returns from 32 to 26.
+
+The scalability model changes from “one extra transition asset per edge” to “one manifest entry per destination domain”. A future domain can extend the handoff manifest without adding another full-width README surface.
+
+CI now explicitly rejects standalone `profile-transition-*` references and verifies the embedded handoff grammar set plus the Galaxy tonal edge fade.

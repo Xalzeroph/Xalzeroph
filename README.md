@@ -54,14 +54,6 @@
   <img alt="Live galaxy portfolio mapping research signals, systems, code stack, and open-source impact." src="./assets/profile-galaxy-light.svg" width="100%">
 </picture>
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-galaxy-research-mobile-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-galaxy-research-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-galaxy-research-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-galaxy-research-light.svg">
-  <img alt="Animated semantic transition between profile domains." src="./assets/profile-transition-galaxy-research-light.svg" width="100%">
-</picture>
-
 ## Research Atlas
 
 <picture>
@@ -121,14 +113,6 @@
 
 <!-- publication_stream ends -->
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-research-systems-mobile-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-research-systems-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-research-systems-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-research-systems-light.svg">
-  <img alt="Animated semantic transition between profile domains." src="./assets/profile-transition-research-systems-light.svg" width="100%">
-</picture>
-
 ## Systems
 
 <picture>
@@ -175,14 +159,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <!-- repository_catalog ends -->
 
 </details>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-systems-open-mobile-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-systems-open-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-systems-open-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-systems-open-light.svg">
-  <img alt="Animated semantic transition between profile domains." src="./assets/profile-transition-systems-open-light.svg" width="100%">
-</picture>
 
 ## Open Source
 
@@ -256,14 +232,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-open-observatory-mobile-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-open-observatory-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-open-observatory-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-open-observatory-light.svg">
-  <img alt="Animated semantic transition between profile domains." src="./assets/profile-transition-open-observatory-light.svg" width="100%">
-</picture>
-
 ## Observatory
 
 <picture>
@@ -321,14 +289,6 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </picture>
 
 </details>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-observatory-activity-mobile-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-observatory-activity-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-observatory-activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-observatory-activity-light.svg">
-  <img alt="Animated semantic transition between profile domains." src="./assets/profile-transition-observatory-activity-light.svg" width="100%">
-</picture>
 
 ## Activity
 
@@ -399,14 +359,6 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 *From the unknown, through zero, toward infinity.*
 
 </details>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-transition-activity-long-mobile-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-transition-activity-long-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-transition-activity-long-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-transition-activity-long-light.svg">
-  <img alt="Animated semantic transition between profile domains." src="./assets/profile-transition-activity-long-light.svg" width="100%">
-</picture>
 
 ## Long View
 

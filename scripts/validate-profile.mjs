@@ -88,18 +88,12 @@ for (const [locale, source] of readmes) {
 }
 for (const [locale, source] of readmes) {
   const defaultPictures = [...source.matchAll(/<picture>/g)].length;
-  if (defaultPictures > 32) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 32');
+  if (defaultPictures > 26) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 26');
 
   const expectedMobileRefs = [
     'profile-header-mobile',
     'profile-navigation-mobile',
     'profile-galaxy-mobile',
-    'profile-transition-galaxy-research-mobile',
-    'profile-transition-research-systems-mobile',
-    'profile-transition-systems-open-mobile',
-    'profile-transition-open-observatory-mobile',
-    'profile-transition-observatory-activity-mobile',
-    'profile-transition-activity-long-mobile',
     'profile-research-mobile',
     'profile-systems-mobile',
     'profile-footprint-mobile',
@@ -667,12 +661,6 @@ const generatedStems = [
   'header',
   'horizon',
   'galaxy',
-  'transition-galaxy-research',
-  'transition-research-systems',
-  'transition-systems-open',
-  'transition-open-observatory',
-  'transition-observatory-activity',
-  'transition-activity-long',
   'research',
   'research-mosaic',
   'systems',
@@ -714,12 +702,6 @@ for (const theme of ['light', 'dark']) {
 const mobileSurfaceStems = [
   'header',
   'galaxy',
-  'transition-galaxy-research',
-  'transition-research-systems',
-  'transition-systems-open',
-  'transition-open-observatory',
-  'transition-observatory-activity',
-  'transition-activity-long',
   'navigation',
   'research',
   'systems',
@@ -1369,8 +1351,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="liminal-cosmic-editorial-v28"')) {
-      fail('v28 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="embedded-seam-cosmic-v30"')) {
+      fail('v30 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1621,55 +1603,45 @@ for (const theme of ['light','dark']) {
   }
 }
 
-const transitionContracts = [
-  ['galaxy-research','spectral-dissolve','arm-to-spectrum'],
-  ['research-systems','filament-weave','matrix-to-thread'],
-  ['systems-open','alluvial-release','node-to-current'],
-  ['open-observatory','lens-focus','flow-to-lens'],
-  ['observatory-activity','chronology-shear','spectrum-to-time'],
-  ['activity-long','archive-redshift','time-to-horizon']
+const handoffContracts = [
+  ['research','spectral-residue'],
+  ['systems','constellation-whisper'],
+  ['footprint','current-thread'],
+  ['observatory','lens-echo'],
+  ['activity','time-tick'],
+  ['archive','redshift-trace']
 ];
 
 for (const theme of ['light','dark']) {
-  const motifs = new Set();
-  const motions = new Set();
-  for (const [id,motif,motion] of transitionContracts) {
-    const desktop = read('assets/profile-transition-' + id + '-' + theme + '.svg');
-    const mobile = read('assets/profile-transition-' + id + '-mobile-' + theme + '.svg');
-    if (!desktop.includes('data-transition-id="' + id + '"') ||
-        !desktop.includes('data-transition-motif="' + motif + '"') ||
-        !desktop.includes('data-motion-grammar="' + motion + '"') ||
-        !desktop.includes('data-tonal-transition="black-white-liminal"')) {
-      fail('semantic transition contract drifted for ' + id + ' in ' + theme);
-    }
-    if (!mobile.includes('data-transition-id="' + id + '"') ||
-        !mobile.includes('data-transition-motif="' + motif + '"')) {
-      fail('mobile semantic transition contract drifted for ' + id + ' in ' + theme);
-    }
-    motifs.add(motif);
-    motions.add(motion);
+  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+  if (!galaxy.includes('data-edge-fade="galaxy-to-editorial"') ||
+      !mobileGalaxy.includes('data-edge-fade="galaxy-to-editorial"')) {
+    fail('Galaxy Portfolio must fade directly into the editorial page tone in ' + theme);
   }
-  if (motifs.size !== transitionContracts.length || motions.size !== transitionContracts.length) {
-    fail('transition system repeated a visual or motion grammar in ' + theme);
+
+  const grammars = new Set();
+  for (const [stem, grammar] of handoffContracts) {
+    const surface = read('assets/profile-' + stem + '-' + theme + '.svg');
+    const domain = stem === 'footprint' ? 'open' : stem === 'archive' ? 'long' : stem;
+    if (!surface.includes('data-handoff-signature="' + domain + '"') ||
+        !surface.includes('data-handoff-grammar="' + grammar + '"')) {
+      fail('embedded handoff signature drifted for ' + stem + ' in ' + theme);
+    }
+    grammars.add(grammar);
   }
-  const horizon = read('assets/profile-horizon-' + theme + '.svg');
-  if (!horizon.includes('data-tonal-transition="hero-to-editorial"')) {
-    fail('hero-to-galaxy tonal bridge missing in ' + theme);
+  if (grammars.size !== handoffContracts.length) {
+    fail('embedded handoff signatures repeated a visual grammar in ' + theme);
   }
 }
 
 for (const [locale, source] of readmes) {
-  for (const [id] of transitionContracts) {
-    const token = locale === 'zh'
-      ? 'profile-transition-' + id + '-zh-light.svg'
-      : 'profile-transition-' + id + '-light.svg';
-    if (!source.includes(token)) {
-      fail(locale + ' README missing semantic transition surface: ' + id);
-    }
+  if (source.includes('profile-transition-')) {
+    fail(locale + ' README must not contain standalone transition surfaces');
   }
   const hardTopLevelBreaks = locale === 'zh'
-    ? ['---\\n\\n## 银河作品集','---\\n\\n## 研究图谱','---\\n\\n## 系统','---\\n\\n## 开源','---\\n\\n## 观测台','---\\n\\n## 活动','---\\n\\n## 长期索引']
-    : ['---\\n\\n## Galaxy Portfolio','---\\n\\n## Research Atlas','---\\n\\n## Systems','---\\n\\n## Open Source','---\\n\\n## Observatory','---\\n\\n## Activity','---\\n\\n## Long View'];
+    ? ['---\n\n## 银河作品集','---\n\n## 研究图谱','---\n\n## 系统','---\n\n## 开源','---\n\n## 观测台','---\n\n## 活动','---\n\n## 长期索引']
+    : ['---\n\n## Galaxy Portfolio','---\n\n## Research Atlas','---\n\n## Systems','---\n\n## Open Source','---\n\n## Observatory','---\n\n## Activity','---\n\n## Long View'];
   for (const token of hardTopLevelBreaks) {
     if (source.includes(token)) fail(locale + ' README retained a hard top-level thematic break: ' + token);
   }
@@ -1868,7 +1840,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 28) fail('.profile-state.json version must be 17');
+if (state.version !== 30) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }
