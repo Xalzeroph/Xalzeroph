@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "snapshotHash": "bf2bb6c31d520499421062681c2872408147613be94c9173c791b7997eea5090",
+  "snapshotHash": "364544e0d0b3246490a90bbd7c31147b1ad2321b7df9e938e029370e7822ab03",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -68,9 +68,9 @@
       "languageDiversity": 0.3539278246597007,
       "repositoryConcentration": 0.2222222222222222,
       "repositoryActivity": 0.6666666666666666,
-      "contributionBurstiness": 0.8192409546157898,
-      "contributionMomentum": 0.9998947484248422,
-      "activityIntensity": 0.9652261248736392,
+      "contributionBurstiness": 0.8192158224021201,
+      "contributionMomentum": 0.9998947881907598,
+      "activityIntensity": 0.9652647410552614,
       "continuity": 0.13150684931506848,
       "collaborationBreadth": 0.7134952031398099,
       "collaborationIntensity": 0.5831379803214916,
@@ -80,9 +80,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.800227,
-        "amplitudeScale": 1.148986,
-        "durationScale": 0.877433
+        "energy": 0.800238,
+        "amplitudeScale": 1.148989,
+        "durationScale": 0.877431
       },
       "galaxy": {
         "seed": "6dd0bfb4",
@@ -104,27 +104,51 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.729769,
-        "amplitudeScale": 1.077108,
-        "durationScale": 0.924506
+        "energy": 0.729777,
+        "amplitudeScale": 1.07711,
+        "durationScale": 0.924503
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.667973,
-        "amplitudeScale": 1.069603,
-        "durationScale": 0.935245
+        "energy": 0.667983,
+        "amplitudeScale": 1.069606,
+        "durationScale": 0.935243
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.9157,
-        "amplitudeScale": 1.139726,
+        "energy": 0.915698,
+        "amplitudeScale": 1.139725,
         "durationScale": 0.870171
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.425807,
-        "amplitudeScale": 1.005962,
-        "durationScale": 0.996159
+        "energy": 0.425826,
+        "amplitudeScale": 1.005967,
+        "durationScale": 0.996155
+      }
+    },
+    "languageColorAuthority": {
+      "source": "https://raw.githubusercontent.com/ozh/github-colors/master/colors.json",
+      "mode": "live",
+      "catalogHash": "277e18034f13d32523fbcde77ad1272cd7acb06b124959b96f54c7ffda51f781",
+      "colors": {
+        "Python": "#3572A5",
+        "Rust": "#dea584",
+        "HTML": "#e34c26",
+        "Java": "#b07219",
+        "TypeScript": "#3178c6",
+        "JavaScript": "#f1e05a",
+        "TeX": "#3D6117",
+        "Shell": "#89e051",
+        "PowerShell": "#012456",
+        "C#": "#7355dd",
+        "CSS": "#663399",
+        "CMake": "#DA3434",
+        "Dockerfile": "#384d54",
+        "Batchfile": "#C1F12E",
+        "Jinja": "#a52a22",
+        "GLSL": "#5686a5",
+        "Makefile": "#427819"
       }
     },
     "selection": {
@@ -132,9 +156,9 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9275120925182053,
-          "entropy": 0.9189521476732286,
-          "targetCoverage": 0.9270323436277166
+          "coverage": 0.9275122796424939,
+          "entropy": 0.9189517856266551,
+          "targetCoverage": 0.9270322857002649
         },
         "languages": {
           "count": 3,
@@ -151,7 +175,7 @@
         "recentRepositories": {
           "count": 5,
           "coverage": 0.9470912052058558,
-          "entropy": 0.9495700187750129,
+          "entropy": 0.9495700187750127,
           "targetCoverage": 0.9319312030040021
         },
         "collaborationRepositories": {
@@ -408,7 +432,7 @@
       "from": "2025-09-22T00:00:00.000Z",
       "to": "2026-09-21T23:59:59.000Z",
       "summary": {
-        "total": 6046,
+        "total": 6048,
         "activeDays": 48,
         "maxDay": 1423,
         "longestStreak": 16
@@ -1872,7 +1896,7 @@
         ],
         [
           "2026-09-21",
-          1254
+          1256
         ]
       ]
     },
@@ -3377,7 +3401,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88704,
+          "stars": 88705,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -4965,6 +4989,7 @@
     "githubRepositories": "https://api.github.com/users/Xalzeroph/repos",
     "githubGraphql": "https://api.github.com/graphql",
     "githubProfileHtml": "https://github.com/Xalzeroph",
+    "githubLanguageColors": "https://raw.githubusercontent.com/ozh/github-colors/master/colors.json",
     "orcidWorks": "https://pub.orcid.org/v3.0/0009-0000-1782-2981/works",
     "generatedBy": "scripts/update-profile.mjs"
   }
