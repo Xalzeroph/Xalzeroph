@@ -569,6 +569,51 @@ for (const [locale, source] of readmes) {
   }
 }
 
+const chipMarkers = [
+  'profile_identity',
+  'current_signal',
+  'profile_index',
+  'selected_systems',
+  'repository_catalog',
+  'collaboration_stream',
+  'activity_stream',
+  'publication_stream'
+];
+
+const assertMarkerLinksUseNativeChips = (source, locale, name) => {
+  const start = '<!-- ' + name + ' starts -->';
+  const end = '<!-- ' + name + ' ends -->';
+  const a = source.indexOf(start);
+  const b = source.indexOf(end);
+  if (a < 0 || b < a) return;
+
+  const body = source.slice(a + start.length, b);
+  const anchors = [...body.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)];
+  for (const match of anchors) {
+    const before = body.slice(Math.max(0, match.index - 5), match.index);
+    const after = body.slice(match.index + match[0].length, match.index + match[0].length + 6);
+    if (!before.endsWith('<kbd>') || !after.startsWith('</kbd>')) {
+      fail(locale + ' generated UI link must use GitHub-native <kbd> chip in marker: ' + name);
+      break;
+    }
+  }
+};
+
+for (const [locale, source] of readmes) {
+  for (const name of chipMarkers) {
+    assertMarkerLinksUseNativeChips(source, locale, name);
+  }
+}
+
+if (!readme.includes('<kbd><b>English</b></kbd>') ||
+    !readme.includes('<kbd><a href="./README.zh-CN.md">中文</a></kbd>')) {
+  fail('English README language switch must use GitHub-native chips');
+}
+if (!readmeZh.includes('<kbd><a href="./README.md">English</a></kbd>') ||
+    !readmeZh.includes('<kbd><b>中文</b></kbd>')) {
+  fail('Chinese README language switch must use GitHub-native chips');
+}
+
 if (!readme.includes('README.zh-CN.md')) fail('English README language switch missing');
 if (!readmeZh.includes('./README.md')) fail('Chinese README language switch missing');
 for (const [locale, source] of readmes) {
@@ -677,6 +722,14 @@ if (!workflow.includes('profile-data.json')) fail('workflow does not include can
 
 for (const [locale, source] of readmes) {
   if (!source.includes('X / ZERO / ALEPH')) fail(locale + ' identity story missing');
+}
+
+for (const [locale, source] of readmes) {
+  for (const summary of source.matchAll(/<summary>([\s\S]*?)<\/summary>/g)) {
+    if (/\?{2,}/.test(summary[1])) {
+      fail(locale + ' summary contains placeholder/mojibake question marks');
+    }
+  }
 }
 
 if (failures.length) {
