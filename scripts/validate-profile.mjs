@@ -84,10 +84,9 @@ for (const [locale, source] of readmes) {
     }
   }
 }
-const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g, '');
 for (const [locale, source] of readmes) {
-  const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
-  if (defaultPictures > 11) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 11');
+  const defaultPictures = [...source.matchAll(/<picture>/g)].length;
+  if (defaultPictures > 24) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 24');
 
   const expectedMobileRefs = [
     'profile-header-mobile',
@@ -309,6 +308,11 @@ if (!workflow.includes('assets/github-contribution-grid-snake.svg') ||
 if (!workflow.includes('scripts/augment-snake-growth.mjs') ||
     !workflow.includes('Grow snake one segment per eaten contribution cell')) {
   fail('workflow must augment Platane/snk with one-cell-one-segment growth');
+}
+const integrityWorkflow = read('.github/workflows/profile-integrity.yml');
+if (!integrityWorkflow.includes('uses: Platane/snk/svg-only@v3') ||
+    !integrityWorkflow.includes('scripts/augment-snake-growth.mjs')) {
+  fail('profile integrity workflow must materialize the same grown snake pipeline');
 }
 
 const state = JSON.parse(read('.profile-state.json'));

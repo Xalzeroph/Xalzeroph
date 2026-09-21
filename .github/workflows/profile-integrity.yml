@@ -10,6 +10,7 @@ on:
       - "assets/**"
       - "scripts/update-profile.mjs"
       - "scripts/validate-profile.mjs"
+      - "scripts/augment-snake-growth.mjs"
       - ".profile-state.json"
       - ".github/workflows/update-profile.yml"
       - ".github/workflows/profile-integrity.yml"
@@ -27,6 +28,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Generate contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/github-contribution-grid-snake.svg
+            assets/github-contribution-grid-snake-dark.svg?palette=github-dark
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Grow snake one segment per eaten contribution cell
+        run: |
+          node scripts/augment-snake-growth.mjs \
+            assets/github-contribution-grid-snake.svg \
+            assets/github-contribution-grid-snake-dark.svg
 
       - name: Materialize generated profile
         env:

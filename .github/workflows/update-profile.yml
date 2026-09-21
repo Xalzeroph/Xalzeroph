@@ -9,6 +9,7 @@ on:
     paths:
       - "scripts/update-profile.mjs"
       - "scripts/validate-profile.mjs"
+      - "scripts/augment-snake-growth.mjs"
       - ".github/workflows/update-profile.yml"
   pull_request:
     branches: [main]
