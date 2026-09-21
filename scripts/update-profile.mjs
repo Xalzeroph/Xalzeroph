@@ -2949,14 +2949,17 @@ const identityMarkdown = (locale = 'en') => {
 const publicationsMarkdown = (locale = 'en') => {
   if (!orcidWorks.length) return '';
 
-  const heading = locale === 'zh' ? '## 研究输出' : '## Publications';
+  const heading = locale === 'zh' ? '### 研究输出' : '### Research outputs';
+  const summary = locale === 'zh'
+    ? '<summary><b>研究输出</b> · <sub>ORCID 公开 works</sub></summary>'
+    : '<summary><b>Research outputs</b> · <sub>public ORCID works</sub></summary>';
   const intro = locale === 'zh'
     ? '<sub>由 ORCID 公开 works 自动生成。</sub>'
     : '<sub>Generated automatically from public ORCID works.</sub>';
 
   const rows = orcidWorks.slice(0, 6).map(work => {
     const title = work.url
-      ? linkChip(work.title, work.url, { strong: true })
+      ? linkChip(compactText(work.title, 34), work.url, { arrow: true })
       : '<b>' + xml(work.title) + '</b>';
     const meta = [
       work.journal,
@@ -2971,7 +2974,9 @@ const publicationsMarkdown = (locale = 'en') => {
     ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-zh-light.svg">\n  <img alt="由 ORCID 公开研究成果生成的动态论文星座。" src="./assets/profile-publications-zh-light.svg" width="100%">\n</picture>'
     : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-light.svg">\n  <img alt="Animated publication constellation generated from public ORCID works." src="./assets/profile-publications-light.svg" width="100%">\n</picture>';
 
-  return heading + '\n\n' + visual + '\n\n' + intro + '\n\n' + rows;
+  return '<details>\n' + summary + '\n\n<br>\n\n' +
+    heading + '\n\n' + visual + '\n\n' + intro + '\n\n' + rows +
+    '\n\n</details>';
 };
 
 const currentSignalMarkdown = (locale = 'en') => {
