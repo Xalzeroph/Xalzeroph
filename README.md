@@ -1,4 +1,6 @@
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-header-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-header-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-light.svg">
   <img alt="Live GitHub profile header." src="./assets/profile-header-light.svg" width="100%">
@@ -39,6 +41,8 @@
 ## Research Atlas
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-research-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-research-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-light.svg">
   <img alt="Repository × research-signal matrix derived from public GitHub metadata." src="./assets/profile-research-light.svg" width="100%">
@@ -98,6 +102,8 @@
 ## Systems
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-systems-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-systems-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-systems-light.svg">
   <img alt="Animated system constellation generated from the current selected repositories." src="./assets/profile-systems-light.svg" width="100%">
@@ -151,6 +157,8 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 ## Open Source
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footprint-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-footprint-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-light.svg">
   <img alt="Animated alluvial flow from commits, pull requests, and reviews into public repositories." src="./assets/profile-footprint-light.svg" width="100%">
@@ -203,6 +211,8 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 ## Observatory
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-observatory-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-light.svg">
   <img alt="Repository-health observatory for freshness, repository counts, languages, stars, forks, and releases." src="./assets/profile-observatory-light.svg" width="100%">
@@ -248,6 +258,8 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 ## Activity
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-activity-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-activity-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-light.svg">
   <img alt="Animated work and release activity flow generated from live repository data." src="./assets/profile-activity-light.svg" width="100%">
