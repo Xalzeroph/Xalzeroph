@@ -386,14 +386,23 @@ if (!integrityWorkflow.includes('uses: Platane/snk/svg-only@v3') ||
 }
 
 const updaterSource = read('scripts/update-profile.mjs');
+const canonicalLogin = String(data.identity?.login || '').trim();
+const canonicalLoginUpper = canonicalLogin.toUpperCase();
+const canonicalPagesOrigin = canonicalLogin
+  ? 'https://' + canonicalLogin.toLowerCase() + '.github.io/'
+  : '';
+
 if (/PROFILE_ORCID\s*\|\|\s*['"]\d{4}-\d{4}-\d{4}-[\dX]{4}['"]/i.test(updaterSource)) {
   fail('profile updater must not contain a hard-coded ORCID identity');
 }
-if (/https:\/\/xalzeroph\.github\.io\//i.test(updaterSource)) {
+if (canonicalPagesOrigin &&
+    updaterSource.toLowerCase().includes(canonicalPagesOrigin.toLowerCase())) {
   fail('profile updater must not contain a hard-coded personal GitHub Pages origin');
 }
-if (updaterSource.includes("[...'XALZEROPH']") ||
-    updaterSource.includes("'XALZEROPH · LIVE'")) {
+if (canonicalLoginUpper && (
+    updaterSource.includes("[...'" + canonicalLoginUpper + "']") ||
+    updaterSource.includes("'" + canonicalLoginUpper + " · LIVE'")
+  )) {
   fail('profile updater must derive identity text and geometry from the current login');
 }
 
