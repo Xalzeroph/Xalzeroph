@@ -160,12 +160,14 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
 
 if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
 if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
-if (!readme.includes('<sub>NOW</sub><br><sub>BUILDING</sub>')) fail('English live NOW signal missing');
-if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
-if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
-if (!readmeZh.includes('<sub>NOW / 当前</sub><br><sub>构建</sub>')) fail('Chinese live NOW signal missing');
-if (!readmeZh.includes('<sub>发布</sub>')) fail('Chinese shipping signal missing');
-if (!readmeZh.includes('<sub>协作</sub>')) fail('Chinese contributing signal missing');
+if (!readme.includes('<strong>NOW</strong><br><sub>LIVE WORK POINTERS</sub>')) fail('English live NOW signal missing');
+if (!readme.includes('<strong>BUILDING</strong><br>')) fail('English building signal missing');
+if (!readme.includes('<strong>SHIPPING</strong><br>')) fail('English shipping signal missing');
+if (!readme.includes('<strong>CONTRIBUTING</strong><br>')) fail('English contributing signal missing');
+if (!readmeZh.includes('<strong>NOW · 当前</strong><br><sub>实时工作指针</sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<strong>构建中</strong><br>')) fail('Chinese building signal missing');
+if (!readmeZh.includes('<strong>已发布</strong><br>')) fail('Chinese shipping signal missing');
+if (!readmeZh.includes('<strong>协作中</strong><br>')) fail('Chinese contributing signal missing');
 
 if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
   fail('English automatic repository catalog disclosure missing');
@@ -696,7 +698,7 @@ for (const asset of expectedAssets) {
   const height = Number(viewBox[2]);
   if (width !== 1200) fail('SVG width must remain 1200: ' + asset);
 
-  const readableFontSizes = [...source.matchAll(/font-size="(\\d+(?:\\.\\d+)?)"/g)]
+  const readableFontSizes = [...source.matchAll(/font-size="(\d+(?:\.\d+)?)"/g)]
     .map(match => Number(match[1]))
     .filter(Number.isFinite);
   if (readableFontSizes.length && Math.min(...readableFontSizes) < 12) {
@@ -1173,8 +1175,8 @@ for (const [locale, source] of readmes) {
   );
   if (currentSignalMatch) {
     const lineBreaks = [...currentSignalMatch[1].matchAll(/<br\s*\/?\s*>/gi)].length;
-    if (lineBreaks < 3 || lineBreaks > 4) {
-      fail(locale + ' Current Signal must expose NOW lanes as compact stacked rows');
+    if (lineBreaks < 4 || lineBreaks > 6) {
+      fail(locale + ' Current Signal must expose NOW lanes as separated editorial rows');
     }
     const hrefs = [...currentSignalMatch[1].matchAll(/href="([^"]+)"/g)]
       .map(match => match[1].replaceAll('&amp;', '&'));

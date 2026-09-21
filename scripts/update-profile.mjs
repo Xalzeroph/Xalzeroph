@@ -3938,7 +3938,7 @@ const normalizeSvgSurface = (source) => source
   .replaceAll('font-family="Arial,Helvetica,sans-serif"', 'font-family="' + svgSansStack + '"')
   .replaceAll('font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"', 'font-family="' + svgMonoStack + '"')
   .replaceAll('font-family="Georgia,Times New Roman,serif"', 'font-family="' + svgSerifStack + '"')
-  .replace(/font-size="(\\d+(?:\\.\\d+)?)"/g, (_, raw) => {
+  .replace(/font-size="(\d+(?:\.\d+)?)"/g, (_, raw) => {
     const size = Number(raw);
     if (!Number.isFinite(size) || size >= 12) return 'font-size="' + raw + '"';
     return 'font-size="12"';
