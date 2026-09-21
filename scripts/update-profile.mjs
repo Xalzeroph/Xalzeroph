@@ -3625,20 +3625,17 @@ const achievementWallSvg = (themeName) => {
   '</svg>';
 };
 
+
 const achievementWallMarkdown = (locale = 'en') => {
   if (!githubAchievements.length) return '';
   const picture = locale === 'zh'
-    ? '<picture>\\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-zh-dark.svg">\\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-zh-light.svg">\\n  <img alt="从公开 GitHub 资料页自动发现的成就徽章墙。" src="./assets/profile-achievements-zh-light.svg" width="100%">\\n</picture>'
-    : '<picture>\\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-dark.svg">\\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-light.svg">\\n  <img alt="Achievement wall auto-discovered from the public GitHub profile." src="./assets/profile-achievements-light.svg" width="100%">\\n</picture>';
+    ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-zh-light.svg">\n  <img alt="从公开 GitHub 资料页自动发现的成就徽章墙。" src="./assets/profile-achievements-zh-light.svg" width="100%">\n</picture>'
+    : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-light.svg">\n  <img alt="Achievement wall auto-discovered from the public GitHub profile." src="./assets/profile-achievements-light.svg" width="100%">\n</picture>';
   const summary = locale === 'zh'
     ? '<summary><b>徽章墙</b> · <sub>GitHub 成就 · 自动发现</sub></summary>'
     : '<summary><b>Achievement wall</b> · <sub>GitHub achievements · auto-discovered</sub></summary>';
-  const href = 'https://github.com/' + encodeURIComponent(profileAuthority.login || username) + '?tab=achievements';
-  return '<details>\\n' + summary + '\\n\\n<br>\\n\\n<a href="' + href + '">\\n' +
-    picture + '\\n</a>\\n\\n</details>';
+  return '<details>\n' + summary + '\n\n<br>\n\n' + picture + '\n\n</details>';
 };
-
-
 const currentSignalMarkdown = (locale = 'en') => {
   const buildingItems = sourceRepos
     .filter(repo => String(repo.pushed_at || ''))
