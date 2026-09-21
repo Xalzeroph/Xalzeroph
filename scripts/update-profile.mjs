@@ -3626,7 +3626,6 @@ const achievementWallSvg = (themeName) => {
 
 
 const achievementWallMarkdown = (locale = 'en') => {
-  if (!githubAchievements.length) return '';
   const picture = locale === 'zh'
     ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-zh-light.svg">\n  <img alt="从公开 GitHub 资料页自动发现的成就徽章墙。" src="./assets/profile-achievements-zh-light.svg" width="100%">\n</picture>'
     : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-light.svg">\n  <img alt="Achievement wall auto-discovered from the public GitHub profile." src="./assets/profile-achievements-light.svg" width="100%">\n</picture>';
@@ -3699,7 +3698,7 @@ const currentSignalMarkdown = (locale = 'en') => {
 
   return '<p align="left"><sub><b>' +
     (locale === 'zh' ? 'NOW · 当前 / 实时工作指针' : 'NOW / LIVE WORK POINTERS') +
-    '</b></sub></p>\\n<table>' + rows + '</table>';
+    '</b></sub></p>\n<table>' + rows + '</table>';
 };
 const selectedSystemsMarkdown = (locale = 'en') => {
   if (!selectedRepos.length) {
