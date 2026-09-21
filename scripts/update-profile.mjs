@@ -1956,12 +1956,13 @@ const profileObservatorySvg = (themeName) => {
   }).join('');
 
   const events = aggregateStarTimeline;
+  const hasStarHistory = events.length > 1;
   const starLeft = 810;
   const starRight = 1106;
   const starTop = 410;
   const starBottom = 530;
   let starPoints = [[starLeft, starBottom], [starRight, starBottom]];
-  if (events.length) {
+  if (hasStarHistory) {
     const start = Date.parse(events[0].date + 'T00:00:00Z');
     const end = Math.max(start + 86400000, Date.parse(events.at(-1).date + 'T00:00:00Z'));
     const max = Math.max(1, Number(events.at(-1).cumulative || totals.stars || 1));
@@ -1976,6 +1977,42 @@ const profileObservatorySvg = (themeName) => {
   const starPath = starPoints.map(([x,y],i) => (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
   const starArea = starPath + ' L' + starPoints.at(-1)[0].toFixed(1) + ',' + starBottom +
     ' L' + starPoints[0][0].toFixed(1) + ',' + starBottom + ' Z';
+
+  const currentStarConstellation = repositoryRows.map((repo, i) => {
+    const stars = Number(repo.stargazers_count || 0);
+    const columns = 3;
+    const col = i % columns;
+    const row = Math.floor(i / columns);
+    const x = 842 + col * 104;
+    const y = 444 + row * 64;
+    const radius = 8 + Math.sqrt(stars) * 4.5;
+    const color = signalColor(i);
+    return '<g>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (radius + 8).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width=".9" stroke-dasharray="3 6" opacity=".36">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + y + '" to="' + (i % 2 ? -360 : 360) + ' ' + x + ' ' + y + '" dur="' + (8.4 + i * .6).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + radius.toFixed(1) + '" fill="' + color + '" opacity=".18">' +
+        '<animate attributeName="opacity" values=".10;.32;.10" dur="' + (3 + i * .24).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<text x="' + x + '" y="' + (y + 4) + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="750" text-anchor="middle">' + stars + '★</text>' +
+      '<text x="' + x + '" y="' + (y + radius + 22).toFixed(1) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="7.5" text-anchor="middle">' + xml(compactText(repo.name, 12)) + '</text>' +
+    '</g>';
+  }).join('');
+
+  const starPanel = hasStarHistory
+    ? '<text x="806" y="391" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CUMULATIVE STAR TRACE</text>' +
+      '<path d="' + starArea + '" fill="' + semanticColors.gold + '" opacity=".08">' +
+        '<animate attributeName="opacity" values=".04;.13;.04" dur="4.8s" repeatCount="indefinite"/>' +
+      '</path>' +
+      '<path d="' + starPath + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
+        '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
+      '</path>' +
+      '<circle r="4" fill="' + semanticColors.gold + '">' +
+        '<animateMotion path="' + starPath + '" dur="7.8s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/>' +
+      '</circle>'
+    : '<text x="806" y="391" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CURRENT STAR CONSTELLATION</text>' +
+      currentStarConstellation;
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="bento-portfolio" data-motion-grammar="lollipop-segment-trace" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '">' +
     '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
@@ -1997,17 +2034,7 @@ const profileObservatorySvg = (themeName) => {
     starShare +
 
     '<rect x="780" y="368" width="356" height="198" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="806" y="391" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CUMULATIVE STAR TRACE</text>' +
-    '<path d="' + starArea + '" fill="' + semanticColors.gold + '" opacity=".08">' +
-      '<animate attributeName="opacity" values=".04;.13;.04" dur="4.8s" repeatCount="indefinite"/>' +
-    '</path>' +
-    '<path d="' + starPath + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
-      '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
-    '</path>' +
-    '<circle r="4" fill="' + semanticColors.gold + '">' +
-      '<animateMotion path="' + starPath + '" dur="7.8s" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/>' +
-    '</circle>' +
+    starPanel +
     kineticGlyph(t, 12, 1082, 58, .56) +
     sectionChrome(t, 12, height) +
     svgBrandMark(t, 1136, 594) +
@@ -2665,6 +2692,7 @@ const zhSvgReplacements = [
   ['FORKED REPOS', '有 FORK 仓库'],
   ['STAR SHARE / REPOSITORY', 'STAR 占比 / 仓库'],
   ['CUMULATIVE STAR TRACE', '累计 STAR 轨迹'],
+  ['CURRENT STAR CONSTELLATION', '当前 STAR 星座'],
   ['Repository health, one glance', '一屏观察仓库健康状态'],
   ['FACTS · NO CONTRIBUTION DUPLICATION', '事实层 · 不重复贡献信息'],
   ['REPOSITORY FRESHNESS / DAYS SINCE PUSH', '仓库新鲜度 / 距离最近推送天数'],
