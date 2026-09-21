@@ -718,6 +718,30 @@ const compactText = (value, max = 118) => {
   return text.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
 };
 
+const wrapDisplayLines = (value, maxChars = 42, maxLines = 2) => {
+  const words = String(value || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
+  const lines = [];
+  let line = '';
+  for (const word of words) {
+    const candidate = line ? line + ' ' + word : word;
+    if (candidate.length <= maxChars || !line) {
+      line = candidate;
+      continue;
+    }
+    lines.push(line);
+    line = word;
+    if (lines.length >= maxLines - 1) break;
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  if (!lines.length) lines.push('');
+  const consumed = lines.join(' ').length;
+  const original = words.join(' ');
+  if (original.length > consumed && lines.length) {
+    lines[lines.length - 1] = compactText(lines[lines.length - 1], Math.max(8, maxChars - 1));
+  }
+  return lines.slice(0, maxLines);
+};
+
 const now = Date.now();
 const active30 = sourceRepos.filter(repo => {
   const pushed = Date.parse(repo.pushed_at || '');
@@ -1961,6 +1985,18 @@ const profileHeaderSvg = (themeName) => {
       'Open-source systems',
     74
   );
+  const heroBioLines = wrapDisplayLines(
+    profileAuthority.bio ||
+      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · '),
+    46,
+    2
+  );
+  const heroStatus = [
+    totals.repos + ' repos',
+    allLanguages.length + ' languages',
+    totals.active30 + ' active / 30d',
+    contributionSummary.total + ' contributions'
+  ].join(' · ');
 
   const stars = animatedStarfieldSvg(1200, 500, heroStarCount, 17, {
     id: 'hero-desktop',
@@ -2064,10 +2100,13 @@ const profileHeaderSvg = (themeName) => {
     artisticWordmarkSvg(t, 50, 34, 638, false) +
     '<text x="66" y="194" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="3.2">' + xml(displayName.toUpperCase()) + '</text>' +
     '<line x1="66" y1="218" x2="690" y2="218" stroke="url(#headerAccent)" stroke-width="1.35" opacity=".66"><animate attributeName="x2" values="280;690;280" dur="17s" repeatCount="indefinite"/></line>' +
-    '<text x="66" y="256" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21">Questions become models. Models become code.</text>' +
-    '<text x="66" y="286" fill="' + semanticColors.blueBright + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic">Reality tests both.</text>' +
+    heroBioLines.map((line, index) =>
+      '<text x="66" y="' + (256 + index * 30) + '" fill="' + (index === 0 ? t.ink : semanticColors.blueBright) +
+      '" font-family="Georgia,Times New Roman,serif" font-size="21"' +
+      (index === 1 ? ' font-style="italic"' : '') + '>' + xml(line) + '</text>'
+    ).join('') +
     '<text x="66" y="328" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">LIVE CONTEXT</text>' +
-    '<text x="154" y="328" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(liveContext) + '</text>' +
+    '<text x="154" y="328" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(compactText(heroStatus, 74)) + '</text>' +
     '<text x="66" y="356" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.05">UNKNOWN → ZERO → ALEPH → ∞</text>' +
     '<text x="1136" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · DEEP FIELD</text>' +
     '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
@@ -4951,6 +4990,18 @@ const mobileHeaderSvg = (themeName) => {
   const mobileGalaxyX = 522 + (Number(composition.centerX || .5) - .5) * 78;
   const mobileGalaxyY = 452 + (Number(composition.centerY || .5) - .5) * 86;
   const name = profileAuthority.name || profileAuthority.login || username;
+  const mobileBioLines = wrapDisplayLines(
+    profileAuthority.bio ||
+      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · '),
+    34,
+    2
+  );
+  const mobileStatus = [
+    totals.repos + ' repos',
+    allLanguages.length + ' languages',
+    totals.active30 + ' active',
+    contributionSummary.total + ' contributions'
+  ].join(' · ');
   const stars = animatedStarfieldSvg(720, 680, mobileStarCount, 619, {
     id: 'hero-mobile',
     opacityScale: .90,
@@ -5009,9 +5060,12 @@ const mobileHeaderSvg = (themeName) => {
     artisticWordmarkSvg(t, 36, 26, 632, true) +
     '<text x="42" y="156" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing="2.3">' + xml(name.toUpperCase()) + '</text>' +
     '<line x1="42" y1="180" x2="678" y2="180" stroke="' + semanticColors.blueBright + '" stroke-width="1.35"><animate attributeName="x2" values="240;678;240" dur="17s" repeatCount="indefinite"/></line>' +
-    '<text x="42" y="222" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Questions become models.</text>' +
-    '<text x="42" y="254" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Models become code.</text>' +
-    '<text x="42" y="286" fill="' + semanticColors.blueBright + '" font-family="Georgia,Times New Roman,serif" font-size="23" font-style="italic">Reality tests both.</text>' +
+    mobileBioLines.map((line, index) =>
+      '<text x="42" y="' + (224 + index * 34) + '" fill="' + (index === 0 ? t.ink : semanticColors.blueBright) +
+      '" font-family="Georgia,Times New Roman,serif" font-size="23"' +
+      (index === 1 ? ' font-style="italic"' : '') + '>' + xml(line) + '</text>'
+    ).join('') +
+    '<text x="42" y="306" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">' + xml(compactText(mobileStatus, 70)) + '</text>' +
     '<text x="42" y="650" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">UNKNOWN → ZERO → ALEPH → ∞ · DEEP FIELD</text>' +
   '</svg>';
 };
