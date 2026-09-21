@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
@@ -1563,6 +1563,12 @@ for (const theme of ['light','dark']) {
       !galaxy.includes('data-galaxy-rotation="slow-spiral"')) {
     fail('Galaxy Portfolio must preserve four live spiral sectors with rotating dust in ' + theme);
   }
+  if (!galaxy.includes('data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '"') ||
+      !galaxy.includes('data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '"') ||
+      !galaxy.includes('data-galaxy-core="' + domainVisualManifest.galaxy.core + '"') ||
+      (galaxy.match(/data-galaxy-dust-lane=/g) || []).length !== Number(domainVisualManifest.galaxy.dustLanes || 0)) {
+    fail('Galaxy Portfolio lost restrained physical spiral structure in ' + theme);
+  }
   for (const sector of ['RESEARCH','SYSTEMS','STACK','IMPACT']) {
     if (!galaxy.includes('>' + sector + '<')) {
       fail('Galaxy Portfolio lost sector ' + sector + ' in ' + theme);
@@ -1571,6 +1577,12 @@ for (const theme of ['light','dark']) {
   if (!mobileGalaxy.includes('data-mobile-surface="galaxy"') ||
       (mobileGalaxy.match(/data-mobile-galaxy-arm=/g) || []).length !== 4) {
     fail('mobile Galaxy Portfolio lost four-sector composition in ' + theme);
+  }
+  if (!mobileGalaxy.includes('data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '"') ||
+      !mobileGalaxy.includes('data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '"') ||
+      !mobileGalaxy.includes('data-galaxy-core="' + domainVisualManifest.galaxy.core + '"') ||
+      (mobileGalaxy.match(/data-galaxy-dust-lane=/g) || []).length !== Number(domainVisualManifest.galaxy.dustLanes || 0)) {
+    fail('mobile Galaxy Portfolio lost restrained physical spiral structure in ' + theme);
   }
 }
 
