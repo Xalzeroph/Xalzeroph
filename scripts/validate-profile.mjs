@@ -31,6 +31,16 @@ for (const [locale, source] of readmes) {
 }
 
 for (const [locale, source] of readmes) {
+  const htmlAnchors = [...source.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+  for (const match of htmlAnchors) {
+    if (!match[1].includes('./assets/links/')) {
+      fail(locale + ' README contains an unwrapped HTML hyperlink');
+      break;
+    }
+  }
+}
+
+for (const [locale, source] of readmes) {
   if (source.includes('</b> ? <sub>')) {
     fail(locale + ' kinetic disclosure contains placeholder punctuation');
   }
