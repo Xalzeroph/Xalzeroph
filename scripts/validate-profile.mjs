@@ -1367,18 +1367,23 @@ for (const [locale, source] of readmes) {
   }
 }
 
+const canonicalAchievementAssets = new Set(
+  (Array.isArray(data.achievements) ? data.achievements : [])
+    .map(item => String(item?.imageUrl || '').trim())
+    .filter(Boolean)
+);
+
 for (const [locale, source] of readmes) {
   const localImageSources = [...source.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
-    .map(match => match[1]);
+    .map(match => match[1].replaceAll('&amp;', '&'));
 
   for (const imageSource of localImageSources) {
     if (!imageSource.startsWith('./assets/')) {
       const shieldsIdentityBadge =
         /^https:\/\/img\.shields\.io\/static\/v1\?/.test(imageSource);
-      const officialAchievementBadge =
-        /^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[A-Za-z0-9._-]+$/.test(imageSource);
+      const officialAchievementBadge = canonicalAchievementAssets.has(imageSource);
       if (!nativeWorkflowBadgePattern.test(imageSource) && !shieldsIdentityBadge && !officialAchievementBadge) {
-        fail(locale + ' README image source must be repository-local, an approved Shields identity badge, an official GitHub achievement asset, or the native updater badge: ' + imageSource);
+        fail(locale + ' README image source must be repository-local, an approved Shields identity badge, a canonical live GitHub achievement asset, or the native updater badge: ' + imageSource);
       }
       continue;
     }
@@ -1396,12 +1401,17 @@ for (const [locale, source] of readmes) {
     /<!-- achievement_wall starts -->[\s\S]*?<!-- achievement_wall ends -->/,
     ''
   );
-  if (/github\.githubassets\.com\/images\/modules\/profile\/achievements\//.test(outsideAchievements)) {
-    fail(locale + ' official GitHub achievement assets must be confined to the Achievement wall');
+
+  for (const asset of canonicalAchievementAssets) {
+    if (outsideAchievements.includes(asset) || outsideAchievements.includes(asset.replaceAll('&', '&amp;'))) {
+      fail(locale + ' canonical GitHub achievement assets must be confined to the Achievement wall');
+    }
   }
+
   for (const image of achievementBlock.matchAll(/<img\b[^>]+src="([^"]+)"[^>]*>/g)) {
-    if (!/^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[A-Za-z0-9._-]+$/.test(image[1])) {
-      fail(locale + ' Achievement wall contains a non-GitHub-original badge asset: ' + image[1]);
+    const imageUrl = String(image[1] || '').replaceAll('&amp;', '&');
+    if (!canonicalAchievementAssets.has(imageUrl)) {
+      fail(locale + ' Achievement wall contains a non-canonical badge asset: ' + imageUrl);
     }
     if (!/\bwidth="64"/.test(image[0]) || !/\bheight="64"/.test(image[0])) {
       fail(locale + ' GitHub achievement badge must preserve the native 64×64 presentation size');
