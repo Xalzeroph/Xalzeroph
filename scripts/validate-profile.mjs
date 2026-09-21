@@ -187,8 +187,14 @@ const linkAssets = fs.existsSync(linkAssetDir)
 if (linkAssets.length < 8) fail('generated link-pill asset set is unexpectedly small');
 for (const name of linkAssets) {
   const source = fs.readFileSync(new URL(name, linkAssetDir), 'utf8');
-  if (!source.includes('rx="15.5"')) {
-    fail('link pill lacks capsule geometry: ' + name);
+  if (!source.includes('rx="2"')) {
+    fail('link label lost restrained editorial corner geometry: ' + name);
+  }
+  if (/<circle\b/.test(source)) {
+    fail('link label must not regress to circular capsule decoration: ' + name);
+  }
+  if (!source.includes('stroke="#3a3d42"')) {
+    fail('link label lost monochrome hairline border: ' + name);
   }
   if (!source.includes('height="32"')) {
     fail('link pill height contract drifted: ' + name);
