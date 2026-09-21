@@ -2569,6 +2569,7 @@ const linkPillTheme = kind => ({
   pr: { bg: '#8250df', fg: '#ffffff', mark: 'PR' },
   release: { bg: '#1a7f37', fg: '#ffffff', mark: 'R' },
   anchor: { bg: '#57606a', fg: '#ffffff', mark: '§' },
+  language: { bg: '#30363d', fg: '#ffffff', mark: '文' },
   link: { bg: '#57606a', fg: '#ffffff', mark: '↗' }
 }[kind] || { bg: '#57606a', fg: '#ffffff', mark: '↗' });
 
@@ -2644,6 +2645,23 @@ const writeLinkPillAssets = async () => {
       await fs.unlink(new URL(name, dir));
     }
   }
+};
+
+const languageSwitchMarkdown = (locale = 'en') => {
+  const english = linkChip('English', './README.md', { kind: 'language' });
+  const chinese = linkChip('中文', './README.zh-CN.md', { kind: 'language' });
+  return '<p align="right">' +
+    (locale === 'zh' ? english + ' &nbsp;' + chinese : english + ' &nbsp;' + chinese) +
+    '</p>';
+};
+
+const replaceLanguageSwitch = (source, locale = 'en') => {
+  const next = source.replace(
+    /^<p align="right">[^\n]*<\/p>$/m,
+    languageSwitchMarkdown(locale)
+  );
+  if (next === source) throw new Error('Language switch rail not found');
+  return next;
 };
 
 const identityMarkdown = (locale = 'en') => {
@@ -3139,6 +3157,7 @@ for (const themeName of Object.keys(themes)) {
 }
 
 let readme = await fs.readFile(README, 'utf8');
+readme = replaceLanguageSwitch(readme, 'en');
 readme = replaceMarker(readme, 'profile_identity', identityMarkdown('en'));
 readme = replaceMarker(readme, 'publication_stream', publicationsMarkdown('en'));
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
@@ -3151,6 +3170,7 @@ readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en
 await fs.writeFile(README, readme);
 
 let readmeZh = await fs.readFile(README_ZH, 'utf8');
+readmeZh = replaceLanguageSwitch(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_identity', identityMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'publication_stream', publicationsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
