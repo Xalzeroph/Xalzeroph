@@ -4,6 +4,7 @@ import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST 
 import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER } from './profile-composition-contracts.mjs';
 import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveEditorialMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
+import { createProfileSourceClient } from './profile-source-client.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -19,63 +20,13 @@ if (!username) throw new Error('PROFILE_USERNAME or GITHUB_REPOSITORY_OWNER is r
 const token = process.env.GITHUB_TOKEN || '';
 const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
 
-const headers = {
-  Accept: 'application/vnd.github+json',
-  'User-Agent': `${username}-profile-readme`
-};
-if (token) headers.Authorization = `Bearer ${token}`;
-
-const fetchJson = async (url, init = {}) => {
-  const response = await fetch(url, {
-    ...init,
-    headers: { ...headers, ...(init.headers || {}) }
-  });
-  if (!response.ok) {
-    throw new Error(`GitHub API failed: ${response.status} ${await response.text()}`);
-  }
-  return response.json();
-};
-
-const fetchPublicJson = async (url, extraHeaders = {}) => {
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': `${username}-profile-readme`,
-      Accept: 'application/json',
-      ...extraHeaders
-    }
-  });
-  if (!response.ok) {
-    throw new Error(`Public API failed: ${response.status} ${await response.text()}`);
-  }
-  return response.json();
-};
-
-const fetchPublicText = async (url, extraHeaders = {}) => {
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': username + '-profile-readme',
-      Accept: 'text/html,application/xhtml+xml',
-      ...extraHeaders
-    }
-  });
-  if (!response.ok) {
-    throw new Error('Public page failed: ' + response.status + ' ' + await response.text());
-  }
-  return response.text();
-};
-
-const graphql = async (query, variables = {}) => {
-  if (!token) throw new Error('GITHUB_TOKEN is required for contribution data.');
-  const payload = await fetchJson('https://api.github.com/graphql', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ query, variables })
-  });
-  if (payload.errors?.length) {
-    throw new Error(`GitHub GraphQL failed: ${JSON.stringify(payload.errors)}`);
-  }
-  return payload.data;
-};
+const {
+  fetchJson,
+  fetchPublicJson,
+  fetchPublicText,
+  graphql,
+  fetchRepositoryIndex
+} = createProfileSourceClient({ username, token });
 
 const titleCaseTopic = (slug) => String(slug || '')
   .split(/[-_]+/)
@@ -91,18 +42,6 @@ const xml = (value) => String(value ?? '')
   .replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;')
   .replaceAll("'", '&apos;');
-
-const fetchRepositoryIndex = async () => {
-  const all = [];
-  for (let page = 1; ; page += 1) {
-    const batch = await fetchJson(
-      `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&page=${page}&sort=full_name&type=owner`
-    );
-    all.push(...batch);
-    if (batch.length < 100) break;
-  }
-  return all;
-};
 
 let previousProfileData = {};
 try {
