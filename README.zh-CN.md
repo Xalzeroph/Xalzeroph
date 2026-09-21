@@ -4,12 +4,12 @@
   <img alt="实时 GitHub 资料页头。" src="./assets/profile-header-zh-light.svg" width="100%">
 </picture>
 
-<p align="right"><a href="./README.md">English</a> &nbsp;·&nbsp; <b>中文</b></p>
+<p align="right"><kbd><a href="./README.md">English</a></kbd> &nbsp;·&nbsp; <kbd><b>中文</b></kbd></p>
 
 <!-- profile_identity starts -->
-<p align="center"><a href="https://xalzeroph.github.io/">网站</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+<p align="center"><kbd><a href="https://xalzeroph.github.io/">网站</a></kbd> &nbsp;·&nbsp; <kbd><a href="https://github.com/Xalzeroph">GitHub</a></kbd> &nbsp;·&nbsp; <kbd><a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></kbd></p>
 
-<p align="center"><sub>社交 &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a></sub></p>
+<p align="center"><sub>社交 &nbsp;·&nbsp; <kbd><a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a></kbd> &nbsp;·&nbsp; <kbd><a href="https://instagram.com/Xalzeroph">Instagram</a></kbd> &nbsp;·&nbsp; <kbd><a href="https://x.com/Xalzeroph">X</a></kbd> &nbsp;·&nbsp; <kbd><a href="https://youtube.com/@Xalzeroph">YouTube</a></kbd></sub></p>
 
 <p align="center"><sub>Chengdu Sichuan · 可合作</sub></p>
 <!-- profile_identity ends -->
@@ -21,7 +21,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub> <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>发布</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>协作</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> <sub>· 2026-09-20</sub></p>
+<p align="center"><sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub> <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>发布</sub> <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a></kbd> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>协作</sub> <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> <sub>· 2026-09-20</sub></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -31,7 +31,7 @@
   <img alt="由当前 README 章节结构自动生成的动态阅读轨道。" src="./assets/profile-navigation-zh-light.svg" width="100%">
 </picture>
 
-<p align="center"><sub>档案索引</sub><br><a href="#研究图谱">研究图谱</a> &nbsp;·&nbsp; <a href="#精选系统">精选系统</a> &nbsp;·&nbsp; <a href="#能力索引">能力索引</a> &nbsp;·&nbsp; <a href="#档案观测台">档案观测台</a><br><a href="#开源协作足迹">开源协作足迹</a> &nbsp;·&nbsp; <a href="#实时终端">实时终端</a> &nbsp;·&nbsp; <a href="#活动账本">活动账本</a></p>
+<p align="center"><sub>档案索引</sub><br><kbd><a href="#研究图谱">研究图谱</a></kbd> &nbsp;·&nbsp; <kbd><a href="#精选系统">精选系统</a></kbd> &nbsp;·&nbsp; <kbd><a href="#能力索引">能力索引</a></kbd> &nbsp;·&nbsp; <kbd><a href="#档案观测台">档案观测台</a></kbd><br><kbd><a href="#开源协作足迹">开源协作足迹</a></kbd> &nbsp;·&nbsp; <kbd><a href="#实时终端">实时终端</a></kbd> &nbsp;·&nbsp; <kbd><a href="#活动账本">活动账本</a></kbd></p>
 <!-- profile_index ends -->
 
 ---
@@ -78,21 +78,21 @@
 
 <!-- selected_systems starts -->
 <table><tr><td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></h3>
+<h3><kbd><a href="https://github.com/Xalzeroph/Noetrium">Noetrium ↗</a></kbd></h3>
 <sub>Python · 2 ★ · 1 分支</sub>
 <br><br>
 Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.
 <br><br>
 <sub>Agent Evaluation · Agent Research · Agentic AI</sub>
 </td><td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell ↗</a></h3>
+<h3><kbd><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell ↗</a></kbd></h3>
 <sub>Rust · 3 ★</sub>
 <br><br>
 AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet executi…
 <br><br>
 <sub>Algorithmic Trading · Backtesting · Binance</sub>
 </td><td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/Charterion">Charterion ↗</a></h3>
+<h3><kbd><a href="https://github.com/Xalzeroph/Charterion">Charterion ↗</a></kbd></h3>
 <sub>TypeScript · 3 ★</sub>
 <br><br>
 Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, rec…
@@ -109,7 +109,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- repository_catalog starts -->
-• <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>— Python · 2 ★ · 1 分支 · 更新 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> <sub>— Rust · 3 ★ · 更新 2026-09-20</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a> <sub>— Python · 1 ★ · 更新 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a> <sub>— TypeScript · 3 ★ · 更新 2026-09-08</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a> <sub>— Python · 1 ★ · 更新 2026-07-18</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a> <sub>— Python · 1 ★ · 更新 2026-05-23</sub><br>
+• <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>— Python · 2 ★ · 1 分支 · 更新 2026-09-21</sub><br>• <kbd><a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a></kbd> <sub>— Rust · 3 ★ · 更新 2026-09-20</sub><br>• <kbd><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-09-17</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>— TypeScript · 3 ★ · 更新 2026-09-08</sub><br>• <kbd><a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-07-18</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a></kbd> <sub>— Python · 1 ★ · 更新 2026-05-23</sub><br>
 <!-- repository_catalog ends -->
 
 </details>
@@ -201,7 +201,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- collaboration_stream starts -->
-• <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> — fix(record): persist action returned by robot <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · 已关闭</sub><br>
+• <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> — fix(record): persist action returned by robot <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a></kbd> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a></kbd> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · 开放</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a></kbd> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · 已关闭</sub><br>
 <!-- collaboration_stream ends -->
 
 </details>
@@ -242,7 +242,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- activity_stream starts -->
-<table><tr><td width="50%" valign="top"><b>工作流</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>— 2026-09-21 · Python · 2 ★</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> <sub>— 2026-09-20 · Rust · 3 ★</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a> <sub>— 2026-09-17 · Python · 1 ★</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a> <sub>— 2026-09-08 · TypeScript · 3 ★</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a> <sub>— 2026-07-18 · Python · 1 ★</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a> <sub>— 2026-05-23 · Python · 1 ★</sub><br></td><td width="50%" valign="top"><b>发布流</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · Charterion v0.5.0</b></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><b>Charterion · Charterion v0.4.1</b></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><b>math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</b></a> <sub>— 2026-05-11</sub><br></td></tr></table>
+<table><tr><td width="50%" valign="top"><b>工作流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a></kbd> <sub>— 2026-09-21 · Python · 2 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a></kbd> <sub>— 2026-09-20 · Rust · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a></kbd> <sub>— 2026-09-17 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></kbd> <sub>— 2026-09-08 · TypeScript · 3 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a></kbd> <sub>— 2026-07-18 · Python · 1 ★</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a></kbd> <sub>— 2026-05-23 · Python · 1 ★</sub><br></td><td width="50%" valign="top"><b>发布流</b><br><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · Charterion v0.5.0</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><b>Charterion · Charterion v0.4.1</b></a></kbd> <sub>— 2026-08-31</sub><br>• <kbd><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><b>math_modeling-agent · 论文库 v1.0 — 按模型类型六分类</b></a></kbd> <sub>— 2026-05-11</sub><br></td></tr></table>
 <!-- activity_stream ends -->
 
 </details>
