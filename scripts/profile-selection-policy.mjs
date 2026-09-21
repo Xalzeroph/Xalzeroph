@@ -93,6 +93,7 @@ export const deriveProfileSelections = ({
   externalContributions = [],
   collaborationPullRequests = [],
   releases = [],
+  publications = [],
   capacities = {}
 } = {}) => {
   const systems = selectAdaptiveCoverage(
@@ -153,6 +154,16 @@ export const deriveProfileSelections = ({
     { maxItems: capacities.releases }
   );
 
+  const publicationSource = [...publications].sort((a, b) =>
+    (Date.parse(b?.date || (b?.year ? String(b.year) + '-01-01' : '')) || 0) -
+    (Date.parse(a?.date || (a?.year ? String(a.year) + '-01-01' : '')) || 0)
+  );
+  const publication = selectAdaptiveCoverage(
+    publicationSource,
+    item => recencyWeight(item?.date || (item?.year ? String(item.year) + '-01-01' : ''), Date.now(), 3650),
+    { maxItems: capacities.publications }
+  );
+
   const longView = selectTemporalRepresentatives(
     repositories,
     repo => repo?.created_at ?? repo?.createdAt,
@@ -167,6 +178,7 @@ export const deriveProfileSelections = ({
     collaborationRepositories: Object.freeze({ count: collaboration.items.length, coverage: collaboration.coverage, entropy: collaboration.entropy, targetCoverage: collaboration.targetCoverage }),
     collaborationPullRequests: Object.freeze({ count: prs.items.length, coverage: prs.coverage, entropy: prs.entropy, targetCoverage: prs.targetCoverage }),
     releases: Object.freeze({ count: release.items.length, coverage: release.coverage, entropy: release.entropy, targetCoverage: release.targetCoverage }),
+    publications: Object.freeze({ count: publication.items.length, coverage: publication.coverage, entropy: publication.entropy, targetCoverage: publication.targetCoverage }),
     longView: Object.freeze({ count: longView.length })
   });
 
@@ -178,6 +190,7 @@ export const deriveProfileSelections = ({
     collaborationRepositories: collaboration.items,
     collaborationPullRequests: prs.items,
     releases: release.items,
+    publications: publication.items,
     longView,
     diagnostics
   });
