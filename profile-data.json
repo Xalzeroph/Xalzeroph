@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 9,
-  "snapshotHash": "34a228b61236c0a63d9f8cc12989a23b97d8421a3907ba1a31993aad579bc7ad",
+  "schemaVersion": 10,
+  "snapshotHash": "29c7261e0084d5fa3962665709295b5c44c451625214e6b9334b41ff3b116118",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -14,6 +14,7 @@
     "followers": 7,
     "following": 5,
     "publicRepos": 17,
+    "createdAt": "2025-03-13T09:21:31Z",
     "updatedAt": "2026-09-21T03:33:11Z",
     "social": [
       {
@@ -55,11 +56,11 @@
       "prerelease": false
     },
     "contributing": {
-      "repository": "00zero-zero/pair-engineering-lab",
-      "number": 100,
-      "title": "docs: add Secret rotation",
-      "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
-      "occurredAt": "2026-09-21T16:34:34Z",
+      "repository": "isaac-sim/IsaacLab",
+      "number": 7902,
+      "title": "fix(frame-transformer): keep duplicate implicit offsets distinct",
+      "url": "https://github.com/isaac-sim/IsaacLab/pull/7902",
+      "occurredAt": "2026-09-21T07:06:59Z",
       "state": "MERGED"
     },
     "site": {
@@ -72,9 +73,9 @@
       "languageDiversity": 0.3539278246597007,
       "repositoryConcentration": 0.2222222222222222,
       "repositoryActivity": 0.6666666666666666,
-      "contributionBurstiness": 0.816720044445487,
-      "contributionMomentum": 0.9998990151815554,
-      "activityIntensity": 0.9692780463632293,
+      "contributionBurstiness": 0.8167099850351506,
+      "contributionMomentum": 0.9998990335834457,
+      "activityIntensity": 0.9692951093750855,
       "continuity": 0.13150684931506848,
       "collaborationBreadth": 0.8646647167633873,
       "collaborationIntensity": 0.9999861538037218,
@@ -84,9 +85,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.825549,
-        "amplitudeScale": 1.155569,
-        "durationScale": 0.871103,
+        "energy": 0.825554,
+        "amplitudeScale": 1.155571,
+        "durationScale": 0.871102,
         "composition": {
           "centerX": 0.4967,
           "centerY": 0.4965,
@@ -152,9 +153,9 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.928276,
+        "energy": 0.92828,
         "amplitudeScale": 1.12872,
-        "durationScale": 0.874879,
+        "durationScale": 0.874878,
         "composition": {
           "centerX": 0.5882,
           "centerY": 0.5763,
@@ -169,9 +170,9 @@
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.668986,
-        "amplitudeScale": 1.069866,
-        "durationScale": 0.934992,
+        "energy": 0.66899,
+        "amplitudeScale": 1.069867,
+        "durationScale": 0.934991,
         "composition": {
           "centerX": 0.4047,
           "centerY": 0.4174,
@@ -203,9 +204,9 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.427739,
-        "amplitudeScale": 1.006465,
-        "durationScale": 0.995676,
+        "energy": 0.427747,
+        "amplitudeScale": 1.006467,
+        "durationScale": 0.995674,
         "composition": {
           "centerX": 0.6053,
           "centerY": 0.5887,
@@ -259,9 +260,9 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9275228869565114,
-          "entropy": 0.918931260408251,
-          "targetCoverage": 0.9270290016653202
+          "coverage": 0.9275232581268684,
+          "entropy": 0.9189305421104367,
+          "targetCoverage": 0.9270288867376699
         },
         "languages": {
           "count": 3,
@@ -277,27 +278,27 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9470912052058558,
-          "entropy": 0.9495700187750129,
-          "targetCoverage": 0.9319312030040021
+          "coverage": 0.9470912052058557,
+          "entropy": 0.9495700187750126,
+          "targetCoverage": 0.931931203004002
         },
         "contributorProjects": {
           "count": 1,
-          "coverage": 0.9444081000140565,
-          "entropy": 0.18031061624630615,
-          "targetCoverage": 0.808849698599409
+          "coverage": 0.9444080995773588,
+          "entropy": 0.1803106175448827,
+          "targetCoverage": 0.8088496988071813
         },
         "collaborationRepositories": {
-          "count": 4,
-          "coverage": 0.9273743016759777,
-          "entropy": 0.7209065309437049,
-          "targetCoverage": 0.8953450449509928
+          "count": 1,
+          "coverage": 0.9356525029655953,
+          "entropy": 0.20223721820748708,
+          "targetCoverage": 0.812357954913198
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.08164031139860031,
-          "entropy": 0.9999999994020553,
-          "targetCoverage": 0.9399999999043289
+          "coverage": 0.0824818933600814,
+          "entropy": 0.9999999994024147,
+          "targetCoverage": 0.9399999999043864
         },
         "releases": {
           "count": 3,
@@ -358,10 +359,7 @@
         "isaac-sim/IsaacLab"
       ],
       "collaborationRepositories": [
-        "00zero-zero/pair-engineering-lab",
-        "00zero-zero/github-collaboration-lab",
-        "00zero-zero/research-reproducibility-notes",
-        "00zero-zero/agent-runtime-engineering-notes"
+        "isaac-sim/IsaacLab"
       ],
       "collaborationPullRequests": [
         [
@@ -587,9 +585,9 @@
       "from": "2025-09-22T00:00:00.000Z",
       "to": "2026-09-21T23:59:59.000Z",
       "summary": {
-        "total": 6269,
+        "total": 6270,
         "activeDays": 48,
-        "maxDay": 1477,
+        "maxDay": 1478,
         "longestStreak": 16
       },
       "days": [
@@ -2051,7 +2049,7 @@
         ],
         [
           "2026-09-21",
-          1477
+          1478
         ]
       ]
     },
@@ -3530,8 +3528,8 @@
     "collaboration": {
       "contributorPortfolio": {
         "query": "author:Xalzeroph is:pr is:merged",
-        "searchTotal": 530,
-        "indexedMergedPullRequests": 530,
+        "searchTotal": 531,
+        "indexedMergedPullRequests": 531,
         "truncated": false,
         "internalNamespaces": [
           "xalzeroph"
@@ -3564,7 +3562,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7902",
             "lastPullRequestTitle": "fix(frame-transformer): keep duplicate implicit offsets distinct",
             "adoptionSignal": 12096,
-            "impactScore": 367.779392
+            "impactScore": 367.77786
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3585,7 +3583,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
             "lastPullRequestTitle": "docs: add Secret rotation",
             "adoptionSignal": 1,
-            "impactScore": 7.643579
+            "impactScore": 7.643547
           },
           {
             "repository": "00zero-zero/github-collaboration-lab",
@@ -3606,7 +3604,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
             "lastPullRequestTitle": "chore: add markdownlint configuration",
             "adoptionSignal": 1,
-            "impactScore": 5.08717
+            "impactScore": 5.087149
           },
           {
             "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -3627,7 +3625,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/20",
             "lastPullRequestTitle": "docs: add shutdown ordering guide",
             "adoptionSignal": 1,
-            "impactScore": 4.45916
+            "impactScore": 4.459142
           },
           {
             "repository": "00zero-zero/research-reproducibility-notes",
@@ -3648,7 +3646,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
             "lastPullRequestTitle": "docs: add hardware provenance guide",
             "adoptionSignal": 1,
-            "impactScore": 4.459159
+            "impactScore": 4.45914
           }
         ]
       },
@@ -4903,18 +4901,6 @@
           "number": 3,
           "state": "MERGED",
           "mergedAt": "2026-09-21T16:00:55Z",
-          "repository": "00zero-zero/pair-engineering-lab",
-          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
-          "owner": "00zero-zero"
-        },
-        {
-          "occurredAt": "2026-09-21T16:00:51Z",
-          "createdAt": "2026-09-21T15:57:33Z",
-          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/2",
-          "title": "docs: add fork and upstream trust boundary",
-          "number": 2,
-          "state": "MERGED",
-          "mergedAt": "2026-09-21T16:00:51Z",
           "repository": "00zero-zero/pair-engineering-lab",
           "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
           "owner": "00zero-zero"

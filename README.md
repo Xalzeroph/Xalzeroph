@@ -30,7 +30,7 @@
 
 <!-- current_signal starts -->
 <p align="left"><sub><b>LIVE WORK POINTERS</b></sub></p>
-<table data-profile-now-layout="live-data-grid" data-live-lane-count="4"><tbody><tr><td width="56%" rowspan="3" valign="top"><sub><b>BUILDING</b></sub><br><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td><td width="44%" valign="top"><sub><b>SHIPPING</b></sub><br><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="44%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><br><a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-894dcdf1.svg" height="32"></a><br><sub>2026-09-21</sub><br><sub>docs: add Secret rotation</sub></td></tr><tr><td width="44%" valign="top"><sub><b>SITE</b></sub><br><br><a href="https://xalzeroph.github.io/"><img alt="xalzeroph.github.io" src="./assets/links/website-xalzeroph-github-io-39f035d2.svg" height="32"></a></td></tr></tbody></table>
+<table data-profile-now-layout="live-data-grid" data-live-lane-count="4"><tbody><tr><td width="56%" rowspan="3" valign="top"><sub><b>BUILDING</b></sub><br><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td><td width="44%" valign="top"><sub><b>SHIPPING</b></sub><br><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="44%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a><br><sub>2026-09-21</sub><br><sub>fix(frame-transformer): keep duplicate implicit offsets distinct</sub></td></tr><tr><td width="44%" valign="top"><sub><b>SITE</b></sub><br><br><a href="https://xalzeroph.github.io/"><img alt="xalzeroph.github.io" src="./assets/links/website-xalzeroph-github-io-39f035d2.svg" height="32"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -86,7 +86,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>Signal mosaic</b> · <sub>weighted treemap view</sub></summary>
 
 <br>
@@ -101,7 +101,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>Topology view</b> · <sub>relation graph</sub></summary>
 
 <br>
@@ -163,7 +163,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>
 
 <br>
@@ -194,7 +194,7 @@ a math_modeling-agent
 
 <p align="center"><sub>LIVE GITHUB CONTRIBUTION GRAPH · LIGHT / DARK THEME · GENERATED AUTOMATICALLY</sub></p>
 
-<details open>
+<details>
 <summary><b>Contribution analysis</b> · <sub>telemetry, depth, terrain, and year-over-year trajectory</sub></summary>
 
 <br>
@@ -249,7 +249,7 @@ a math_modeling-agent
 <!-- contributor_projects ends -->
 
 <!-- collaboration_stream starts -->
-<details open>
+<details>
 <summary><b>Recent collaboration evidence</b> · <sub>public pull requests</sub></summary>
 
 <br>
@@ -286,7 +286,7 @@ a math_modeling-agent
 </details>
 <!-- achievement_wall ends -->
 
-<details open>
+<details>
 <summary><b>Repository analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
 
 <br>
@@ -327,7 +327,7 @@ a math_modeling-agent
   <img alt="Deep-field chronology generated from recent pushes and releases." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>Cadence raster</b> · <sub>180-day push / release density</sub></summary>
 
 <br>
@@ -340,7 +340,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>
 
 <br>
@@ -353,7 +353,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>Activity evidence</b> · <sub>recent pushes and releases</sub></summary>
 
 <br>
@@ -364,7 +364,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>On the name — X / ZERO / ALEPH</b></summary>
 
 <br>

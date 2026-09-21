@@ -30,7 +30,7 @@
 
 <!-- current_signal starts -->
 <p align="left"><sub><b>实时工作指针</b></sub></p>
-<table data-profile-now-layout="live-data-grid" data-live-lane-count="4"><tbody><tr><td width="56%" rowspan="3" valign="top"><sub><b>构建中</b></sub><br><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td><td width="44%" valign="top"><sub><b>已发布</b></sub><br><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="44%" valign="top"><sub><b>协作中</b></sub><br><br><a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-894dcdf1.svg" height="32"></a><br><sub>2026-09-21</sub><br><sub>docs: add Secret rotation</sub></td></tr><tr><td width="44%" valign="top"><sub><b>主页</b></sub><br><br><a href="https://xalzeroph.github.io/"><img alt="xalzeroph.github.io" src="./assets/links/website-xalzeroph-github-io-39f035d2.svg" height="32"></a></td></tr></tbody></table>
+<table data-profile-now-layout="live-data-grid" data-live-lane-count="4"><tbody><tr><td width="56%" rowspan="3" valign="top"><sub><b>构建中</b></sub><br><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td><td width="44%" valign="top"><sub><b>已发布</b></sub><br><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="44%" valign="top"><sub><b>协作中</b></sub><br><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a><br><sub>2026-09-21</sub><br><sub>fix(frame-transformer): keep duplicate implicit offsets distinct</sub></td></tr><tr><td width="44%" valign="top"><sub><b>主页</b></sub><br><br><a href="https://xalzeroph.github.io/"><img alt="xalzeroph.github.io" src="./assets/links/website-xalzeroph-github-io-39f035d2.svg" height="32"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -86,7 +86,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>信号马赛克</b> · <sub>加权 treemap 视图</sub></summary>
 
 <br>
@@ -101,7 +101,7 @@
 
 </details>
 
-<details open>
+<details>
 <summary><b>拓扑视图</b> · <sub>关系图</sub></summary>
 
 <br>
@@ -163,7 +163,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>
 
 <br>
@@ -194,7 +194,7 @@ a math_modeling-agent
 
 <p align="center"><sub>实时 GITHUB 贡献图 · 自动适配深色 / 浅色主题 · 自动生成</sub></p>
 
-<details open>
+<details>
 <summary><b>贡献分析</b> · <sub>遥测、深度、地形与同比轨迹</sub></summary>
 
 <br>
@@ -249,7 +249,7 @@ a math_modeling-agent
 <!-- contributor_projects ends -->
 
 <!-- collaboration_stream starts -->
-<details open>
+<details>
 <summary><b>近期协作证据</b> · <sub>公开 Pull Request</sub></summary>
 
 <br>
@@ -286,7 +286,7 @@ a math_modeling-agent
 </details>
 <!-- achievement_wall ends -->
 
-<details open>
+<details>
 <summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
 
 <br>
@@ -327,7 +327,7 @@ a math_modeling-agent
   <img alt="由近期推送与发布生成的深空时间序列。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
 
 <br>
@@ -340,7 +340,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>
 
 <br>
@@ -353,7 +353,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
 
 <br>
@@ -364,7 +364,7 @@ a math_modeling-agent
 
 </details>
 
-<details open>
+<details>
 <summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
 
 <br>
