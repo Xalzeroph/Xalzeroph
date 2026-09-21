@@ -7,6 +7,8 @@ const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
+const PROFILE_DATA_SCHEMA_VERSION = 2;
+const STATE_SCHEMA_VERSION = 9;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -433,6 +435,41 @@ const snapshotRows = repos
   }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
+const sourceSnapshotRows = snapshotRows
+  .filter(repo => !repo.fork && !repo.archived)
+  .sort((a, b) =>
+    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
+    a.name.localeCompare(b.name)
+  );
+
+const releaseLists = await Promise.all(
+  sourceSnapshotRows.map(repo =>
+    fetchJson(
+      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/releases?per_page=3`
+    ).then(items => items
+      .filter(release => !release.draft)
+      .map(release => ({
+        repo: repo.name,
+        tag: release.tag_name || '',
+        name: release.name || release.tag_name || 'Release',
+        url: release.html_url || '',
+        published_at: release.published_at || release.created_at || '',
+        prerelease: Boolean(release.prerelease)
+      }))
+    )
+  )
+);
+
+const releaseSnapshot = releaseLists
+  .flat()
+  .sort((a, b) =>
+    new Date(b.published_at || 0) - new Date(a.published_at || 0) ||
+    a.repo.localeCompare(b.repo) ||
+    a.tag.localeCompare(b.tag)
+  );
+
+const recentReleases = releaseSnapshot.slice(0, 6);
+
 const snapshotJson = JSON.stringify({
   profile: profileAuthority,
   publications: orcidWorks,
@@ -440,7 +477,8 @@ const snapshotJson = JSON.stringify({
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
   externalContributions: externalContributionSnapshot,
-  collaborationPullRequests: collaborationPullRequestSnapshot
+  collaborationPullRequests: collaborationPullRequestSnapshot,
+  releases: releaseSnapshot
 });
 const snapshotHash = crypto
   .createHash('sha256')
@@ -499,7 +537,8 @@ const generatedSurfaceReady = (
 if (
   !forceRefresh &&
   generatedSurfaceReady &&
-  Number(previousState.version || 0) === 9 &&
+  Number(previousState.version || 0) === STATE_SCHEMA_VERSION &&
+  Number(previousProfileData.schemaVersion || 0) === PROFILE_DATA_SCHEMA_VERSION &&
   previousHash &&
   previousHash === snapshotHash
 ) {
@@ -530,31 +569,6 @@ const sourceRepos = (await Promise.all(
 ))
   .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name))
   .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
-
-const releaseLists = await Promise.all(
-  sourceRepos.map(repo =>
-    fetchJson(
-      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/releases?per_page=3`
-    )
-      .then(items => items
-        .filter(release => !release.draft)
-        .map(release => ({
-          repo: repo.name,
-          tag: release.tag_name || '',
-          name: release.name || release.tag_name || 'Release',
-          url: release.html_url,
-          published_at: release.published_at || release.created_at || '',
-          prerelease: Boolean(release.prerelease)
-        }))
-      )
-      .catch(() => [])
-  )
-);
-
-const recentReleases = releaseLists
-  .flat()
-  .sort((a, b) => new Date(b.published_at || 0) - new Date(a.published_at || 0))
-  .slice(0, 6);
 
 const aggregateStarTimeline = starHistory.map(item => ({
   date: item.date,
@@ -1116,10 +1130,47 @@ const researchSignals = [...topicSignals.values()]
   )
   .slice(0, 9);
 
+const latestBuildingRepo = sourceRepos[0] || null;
+const latestShippingRelease = recentReleases[0] || null;
+const latestContribution = recentCollaborationPullRequests[0] || null;
+
+const currentNow = {
+  building: latestBuildingRepo
+    ? {
+        repository: latestBuildingRepo.name,
+        url: latestBuildingRepo.html_url || '',
+        pushedAt: latestBuildingRepo.pushed_at || '',
+        language: latestBuildingRepo.language || '',
+        stars: Number(latestBuildingRepo.stargazers_count || 0)
+      }
+    : null,
+  shipping: latestShippingRelease
+    ? {
+        repository: latestShippingRelease.repo,
+        tag: latestShippingRelease.tag || '',
+        name: latestShippingRelease.name || latestShippingRelease.tag || '',
+        url: latestShippingRelease.url || '',
+        publishedAt: latestShippingRelease.published_at || '',
+        prerelease: Boolean(latestShippingRelease.prerelease)
+      }
+    : null,
+  contributing: latestContribution
+    ? {
+        repository: latestContribution.repository,
+        number: Number(latestContribution.number || 0),
+        title: latestContribution.title || '',
+        url: latestContribution.url || '',
+        occurredAt: latestContribution.occurredAt || '',
+        state: latestContribution.state || ''
+      }
+    : null
+};
+
 const profileData = {
-  schemaVersion: 1,
+  schemaVersion: PROFILE_DATA_SCHEMA_VERSION,
   snapshotHash,
   identity: profileAuthority,
+  now: currentNow,
   repositories: {
     checked: snapshotRows.length,
     source: sourceRepos.map(repo => ({
@@ -1429,16 +1480,16 @@ const metricsSvg = (themeName) => {
 
 const tickerSvg = (themeName) => {
   const t = themes[themeName];
-  const building = recent[0]?.name || selectedRepos[0]?.name || '';
-  const shipping = recentReleases[0]
-    ? [recentReleases[0].repo, recentReleases[0].tag || recentReleases[0].name]
+  const building = currentNow.building?.repository || '';
+  const shipping = currentNow.shipping
+    ? [currentNow.shipping.repository, currentNow.shipping.tag || currentNow.shipping.name]
         .filter(Boolean)
         .join(' ')
     : '';
-  const contributing = recentCollaborationPullRequests[0]
-    ? recentCollaborationPullRequests[0].repository +
+  const contributing = currentNow.contributing
+    ? currentNow.contributing.repository +
       '#' +
-      String(recentCollaborationPullRequests[0].number || '')
+      String(currentNow.contributing.number || '')
     : '';
 
   const tickerText = [
@@ -2632,30 +2683,24 @@ const publicationsMarkdown = (locale = 'en') => {
 };
 
 const currentSignalMarkdown = (locale = 'en') => {
-  const active = [...sourceRepos].sort((a, b) =>
-    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
-    repoSelectionScore(b) - repoSelectionScore(a) ||
-    repositoryPresentationScore(b) - repositoryPresentationScore(a)
-  );
-
-  const building = active[0] || selectedRepos[0] || null;
-  const shipping = recentReleases[0] || null;
-  const contributing = recentCollaborationPullRequests[0] || null;
   const segments = [];
+  const building = currentNow.building;
+  const shipping = currentNow.shipping;
+  const contributing = currentNow.contributing;
 
   if (building) {
-    const date = String(building.pushed_at || '').slice(0, 10);
+    const date = String(building.pushedAt || '').slice(0, 10);
     segments.push(
       '<sub>' + (locale === 'zh' ? '构建' : 'BUILDING') + '</sub> ' +
-      '<a href="' + xml(building.html_url) + '"><b>' + xml(building.name) + '</b></a>' +
+      '<a href="' + xml(building.url) + '"><b>' + xml(building.repository) + '</b></a>' +
       (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
     );
   }
 
   if (shipping) {
-    const date = String(shipping.published_at || '').slice(0, 10);
+    const date = String(shipping.publishedAt || '').slice(0, 10);
     const releaseLabel = compactText(
-      [shipping.repo, shipping.tag || shipping.name].filter(Boolean).join(' · '),
+      [shipping.repository, shipping.tag || shipping.name].filter(Boolean).join(' · '),
       44
     );
     segments.push(
@@ -3056,7 +3101,7 @@ await fs.writeFile(
 await fs.writeFile(
   STATE,
   JSON.stringify({
-    version: 9,
+    version: STATE_SCHEMA_VERSION,
     snapshotHash,
     repositoriesChecked: snapshotRows.length,
     starHistory,
