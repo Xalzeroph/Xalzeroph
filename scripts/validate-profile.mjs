@@ -1,12 +1,35 @@
 import fs from 'node:fs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
+import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
+import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
 
 const failures = [];
 const fail = (message) => failures.push(message);
+
+if (logRatio(10, 100) <= 0 || logRatio(10, 100) >= 1 ||
+    quantizeUnit(0, 4) !== 0 || quantizeUnit(1, 4) !== 4) {
+  fail('profile scale contracts are not bounded/deterministic');
+}
+if (Math.abs(normalizedEntropy([1,1,1,1]) - 1) > 1e-9 || normalizedEntropy([4]) !== 0) {
+  fail('profile entropy scale contract drifted');
+}
+const motionProbeInput = {
+  identity: 'contract-probe',
+  domain: 'activity',
+  signals: { contributionBurstiness: .7, contributionMomentum: .6, activityIntensity: .8 },
+  baseDrifts: [[-1,.5],[1,-.5],[-2,1]],
+  baseDurations: [100,80,60]
+};
+const motionProbeA = deriveDomainMotionDNA(motionProbeInput);
+const motionProbeB = deriveDomainMotionDNA(motionProbeInput);
+if (JSON.stringify(motionProbeA) !== JSON.stringify(motionProbeB) ||
+    stableUnit('contract-probe','activity','phase') !== stableUnit('contract-probe','activity','phase')) {
+  fail('profile motion DNA must remain stable for identical identity/domain/facts');
+}
 
 const readme = read('README.md');
 const readmeZh = read('README.zh-CN.md');
@@ -1617,6 +1640,11 @@ for (const theme of ['light','dark']) {
     if (!surface.includes('data-handoff-signature="' + contract.domain + '"') ||
         !surface.includes('data-handoff-grammar="' + contract.handoff + '"')) {
       fail('embedded handoff signature drifted for ' + contract.stem + ' in ' + theme);
+    }
+    if (!surface.includes('data-motion-dna="' + contract.domain + '"') ||
+        !surface.includes('data-motion-dna-seed=') ||
+        !surface.includes('data-motion-energy=')) {
+      fail('data-derived motion DNA missing for ' + contract.stem + ' in ' + theme);
     }
     handoffGrammars.add(contract.handoff);
     domainMotionGrammars.add(contract.motion);

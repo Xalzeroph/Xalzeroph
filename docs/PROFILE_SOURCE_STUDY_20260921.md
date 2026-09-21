@@ -142,3 +142,62 @@ The next safe extractions should proceed in this order:
 7. **Validation** — contracts and rendered output checks, with no duplicated inventories.
 
 The governing constraint is continuity: data changes should evolve the same visual world rather than regenerate an unrelated one.
+
+
+## Additional source findings
+
+### GitHub Profile 3D Contrib — explicit projection and heavy-tail scaling
+
+The contribution renderer first normalizes GraphQL data into a compact `UserInfo`, then applies a fixed 30-degree isometric projection. Contribution bar height is compressed with `log10(count / 20 + 1)` before geometry is generated, so a single extreme day cannot dominate the whole field.
+
+Adopt:
+- scale transforms are part of the visual contract, not incidental arithmetic inside individual renderers;
+- heavy-tailed GitHub values should use logarithmic/saturating transforms before geometry;
+- data aggregation and projection/rendering remain separate stages.
+
+### Waka Readme Stats — asynchronous source manager and query cache
+
+Its download manager starts independent static requests concurrently, hashes dynamic GraphQL query arguments into cache keys, paginates centrally, and retries transient 403/429/502/503/504 responses. Formatting/localization lives outside acquisition.
+
+Adopt:
+- source acquisition should have a per-authority cache and retry policy;
+- dynamic cache keys must include structured parameters;
+- pagination belongs in the source adapter, not the presenter;
+- localization belongs after facts are normalized.
+
+### Blog Post Workflow — partial-source tolerance
+
+Multiple feeds are executed concurrently with `Promise.allSettled`; successful feeds can still contribute when another source fails. Posts are normalized, deduplicated, sanitized, sorted, truncated, then marker-patched. Commits occur only when README content changes.
+
+Adopt:
+- non-critical external authorities may degrade independently;
+- partial source success should be explicit rather than replacing the entire model with empties;
+- mutation remains marker-scoped and change-detected.
+
+### GitHub Readme Streak Stats — structured cache keys
+
+The cache key is SHA-256 over a structured JSON object containing the user and sorted options, avoiding collisions from naive string concatenation. Cache freshness is separately enforced.
+
+Adopt:
+- persistent cache identity is a structured request signature;
+- cache freshness and cache identity are separate concepts.
+
+### GitHub Readme Activity Graph — bounded render parameters
+
+Date windows and visual parameters are validated/clamped before rendering; successful SVGs are cacheable while failure SVGs use no-store semantics.
+
+Adopt:
+- parameter bounds are part of the rendering contract;
+- cache policy should distinguish authoritative output from error/fallback output.
+
+## Second refactor: scale semantics and motion DNA
+
+The profile now centralizes heavy-tail scale helpers in `profile-scale-contracts.mjs` and stable data-derived motion in `profile-motion-dna.mjs`.
+
+The motion model deliberately does not seed from `snapshotHash`. Stable personality comes from `identity + domain + channel`, while live facts only modulate bounded amplitude/speed. This preserves continuity while allowing the same cosmic world to respond to research breadth, language diversity, repository concentration/activity, collaboration breadth/intensity, contribution burstiness/momentum, continuity, and star momentum.
+
+Initial integration is conservative:
+- contribution heatmap and sparkline share the central logarithmic scale;
+- editorial starfield drift and duration consume domain motion DNA;
+- Research nebula translation amplitude/duration consume the same DNA while retaining clearly visible movement;
+- the historical v24/v28 Event Horizon geometry is untouched.

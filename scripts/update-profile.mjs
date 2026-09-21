@@ -2,6 +2,8 @@ import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER } from './profile-composition-contracts.mjs';
+import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
+import { deriveEditorialMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -1041,11 +1043,14 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
   const mobile = Boolean(options.mobile);
   const spec = domainVisualManifest[domainId] || domainVisualManifest.research;
   const mode = spec.atmosphere || 'field';
+  const dna = domainMotionDna?.[domainId] || null;
   const profile = {
     motion: spec.atmosphereMotion || 'editorial-parallax',
-    drifts: spec.drifts || [[-1,.5],[1.5,-.7],[-2,.9]],
-    durations: spec.durations || [150,112,86]
+    drifts: dna?.drifts || spec.drifts || [[-1,.5],[1.5,-.7],[-2,.9]],
+    durations: dna?.durations || spec.durations || [150,112,86]
   };
+  const motionAmplitude = dna?.amplitudeScale || 1;
+  const motionDuration = seconds => Number(seconds * (dna?.durationScale || 1)).toFixed(1);
   const colorA = signalColor(index);
   const colorB = signalColor(index + 3);
   const xMin = mobile ? width * .52 : width * .70;
@@ -1086,13 +1091,13 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
           '<animate attributeName="opacity" values="'+(mobile?'.024':'.018')+';'+(mobile?'.075':'.060')+';'+(mobile?'.024':'.018')+'" dur="19s" repeatCount="indefinite"/>' +
           '<animate attributeName="rx" values="'+sx(mobile?118:164)+';'+sx(mobile?142:190)+';'+sx(mobile?118:164)+'" dur="25s" repeatCount="indefinite"/>' +
         '</ellipse>' +
-        '<animateTransform attributeName="transform" type="translate" values="'+sx(-18)+' '+sy(-5)+';'+sx(20)+' '+sy(9)+';'+sx(-8)+' '+sy(14)+';'+sx(-18)+' '+sy(-5)+'" dur="24s" repeatCount="indefinite"/>' +
+        '<animateTransform attributeName="transform" type="translate" values="'+sx(-18*motionAmplitude)+' '+sy(-5*motionAmplitude)+';'+sx(20*motionAmplitude)+' '+sy(9*motionAmplitude)+';'+sx(-8*motionAmplitude)+' '+sy(14*motionAmplitude)+';'+sx(-18*motionAmplitude)+' '+sy(-5*motionAmplitude)+'" dur="'+motionDuration(24)+'s" repeatCount="indefinite"/>' +
       '</g>' +
       '<g data-nebula-layer="signal-cloud-b" data-nebula-parallax="visible">' +
         '<ellipse cx="'+sx(mobile?950:946)+'" cy="'+sy(y+26)+'" rx="'+sx(mobile?96:132)+'" ry="'+sy(mobile?42:54)+'" fill="'+colorB+'" opacity="'+(mobile?'.028':'.024')+'">' +
           '<animate attributeName="opacity" values="'+(mobile?'.018':'.014')+';'+(mobile?'.060':'.050')+';'+(mobile?'.018':'.014')+'" dur="23s" repeatCount="indefinite"/>' +
         '</ellipse>' +
-        '<animateTransform attributeName="transform" type="translate" values="'+sx(14)+' '+sy(7)+';'+sx(-22)+' '+sy(-10)+';'+sx(10)+' '+sy(-14)+';'+sx(14)+' '+sy(7)+'" dur="29s" repeatCount="indefinite"/>' +
+        '<animateTransform attributeName="transform" type="translate" values="'+sx(14*motionAmplitude)+' '+sy(7*motionAmplitude)+';'+sx(-22*motionAmplitude)+' '+sy(-10*motionAmplitude)+';'+sx(10*motionAmplitude)+' '+sy(-14*motionAmplitude)+';'+sx(14*motionAmplitude)+' '+sy(7*motionAmplitude)+'" dur="'+motionDuration(29)+'s" repeatCount="indefinite"/>' +
       '</g>' +
       '<path d="M ' + sx(850) + ' ' + sy(y) + ' C ' + sx(930) + ' ' + sy(y-46) +
       ', ' + sx(1030) + ' ' + sy(y+40) + ', ' + sx(1160) + ' ' + sy(y-12) +
@@ -1156,7 +1161,9 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
 
   return '<!-- cosmic-atmosphere:start -->' +
     '<g data-cosmic-atmosphere="' + mode + '" data-atmosphere-motion="' + profile.motion +
-    '" data-atmosphere-animated="true" opacity=".82">' +
+    '" data-atmosphere-animated="true" data-motion-dna="' + domainId +
+    '" data-motion-dna-seed="' + (dna?.seed || '00000000') +
+    '" data-motion-energy="' + Number(dna?.energy ?? .5).toFixed(3) + '" opacity=".82">' +
     starfield + phenomenon +
     '</g>' +
     '<!-- cosmic-atmosphere:end -->';
@@ -1342,9 +1349,7 @@ const contributionRhythmSvg = (themeName) => {
   const squares = weeks.map((week, weekIndex) =>
     (week.contributionDays || []).map(day => {
       const count = Number(day.contributionCount || 0);
-      const intensity = count === 0 || contributionMax === 0
-        ? 0
-        : Math.max(1, Math.min(4, Math.ceil((Math.log1p(count) / Math.log1p(contributionMax)) * 4)));
+      const intensity = quantizeUnit(logRatio(count, contributionMax), 4);
       const row = Number(day.weekday || 0);
       const x = startX + weekIndex * step;
       const y = startY + row * step;
@@ -1402,7 +1407,7 @@ const contributionRhythmSvg = (themeName) => {
   const recent = activeCells.slice(-18);
   const spark = recent.map((p,i)=>{
     const x=888+i*13.5;
-    const h=Math.max(3,Math.min(34,Math.log1p(p.count)/Math.log1p(Math.max(1,contributionMax))*34));
+    const h=3 + logRatio(p.count, Math.max(1, contributionMax)) * 31;
     return '<line x1="' + x.toFixed(1) + '" y1="274" x2="' + x.toFixed(1) + '" y2="' + (274-h).toFixed(1) +
       '" stroke="' + levels[p.intensity] + '" stroke-width="5" stroke-linecap="round" opacity=".72"/>';
   }).join('');
@@ -1498,6 +1503,22 @@ const researchSignals = [...topicSignals.values()]
   )
   .slice(0, 9);
 
+const profileSignals = deriveProfileSignals({
+  languageWeights: [...languageBytes.values()],
+  repositories: sourceRepos,
+  externalContributions,
+  contributionDays,
+  previousContributionDays,
+  researchSignals,
+  starHistory
+});
+
+const domainMotionDna = deriveEditorialMotionDNA({
+  identity: username,
+  signals: profileSignals,
+  manifest: domainVisualManifest
+});
+
 const latestBuildingRepo = sourceRepos[0] || null;
 const latestShippingRelease = recentReleases[0] || null;
 const latestContribution = recentCollaborationPullRequests[0] || null;
@@ -1539,6 +1560,18 @@ const profileData = {
   snapshotHash,
   identity: profileAuthority,
   now: currentNow,
+  visualModel: {
+    signals: profileSignals,
+    motionDna: Object.fromEntries(Object.entries(domainMotionDna).map(([domain, dna]) => [
+      domain,
+      {
+        seed: dna.seed,
+        energy: Number(dna.energy.toFixed(6)),
+        amplitudeScale: Number(dna.amplitudeScale.toFixed(6)),
+        durationScale: Number(dna.durationScale.toFixed(6))
+      }
+    ]))
+  },
   repositories: {
     checked: snapshotRows.length,
     source: sourceRepos.map(repo => ({
