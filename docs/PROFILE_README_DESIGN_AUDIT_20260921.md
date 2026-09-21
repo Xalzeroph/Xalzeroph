@@ -1544,3 +1544,12 @@ A decorative dust layer rotates on a 168-second cycle while labels remain readab
 Editorial modules remain information-first, but the shared registration chrome now includes micro-starlight so every surface belongs to the same visual universe. The strong galaxy treatment is reserved for Hero and Galaxy Portfolio only.
 
 This design incorporates the useful mechanisms found in contemporary galaxy-profile generators — layered star depth, shooting stars, core glow, spiral-arm sectors, and data-driven project/stack mapping — while retaining this repository's own GitHub-native data model, bilingual pipeline, CI authority, and no-manual-maintenance rule.
+
+
+## Eighteenth-pass authority — native isometric contribution depth v26
+
+The Open Source domain gains a native 3D contribution view inspired by the useful spatial-history mechanism seen in elaborate profile READMEs, but rendered directly from this repository's existing GitHub contribution authority.
+
+The full 53-week × 7-day calendar is projected into an isometric field. Active cells receive logarithmically scaled extrusions with separate top / left / right faces; zero cells stay on the ground plane. Motion is limited to one slow scan and one tracer rather than hundreds of independently animated towers.
+
+The information roles are deliberately orthogonal: snake = traversal and consumption; telemetry = exact statistics; depth field = spatial density; terrain = weekly ridge; trajectory = current-versus-previous comparison. Desktop and mobile are independently projected from the same live calendar.

@@ -201,6 +201,16 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <br>
 
+### 贡献深度场
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-contrib3d-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-contrib3d-mobile-zh-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib3d-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib3d-zh-light.svg">
+  <img alt="由同一份实时 365 天 GitHub 贡献日历生成的等距三维贡献深度场。" src="./assets/profile-contrib3d-zh-light.svg" width="100%">
+</picture>
+
 ### 贡献地形
 
 <picture>

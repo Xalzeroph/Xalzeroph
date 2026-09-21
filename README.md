@@ -201,6 +201,16 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <br>
 
+### Contribution depth field
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-contrib3d-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-contrib3d-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib3d-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib3d-light.svg">
+  <img alt="Isometric 3D contribution field derived from the same live 365-day GitHub contribution calendar." src="./assets/profile-contrib3d-light.svg" width="100%">
+</picture>
+
 ### Contribution terrain
 
 <picture>

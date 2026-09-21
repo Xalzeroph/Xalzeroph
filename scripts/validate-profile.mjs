@@ -48,7 +48,7 @@ const ownership = {
     galaxy: ['Galaxy Portfolio', ['profile-galaxy-', 'profile-galaxy-mobile-']],
     research: ['Research Atlas', ['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']],
     systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
-    open: ['Open Source', ['profile-footprint-', 'github-contribution-grid-snake', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
+    open: ['Open Source', ['profile-footprint-', 'github-contribution-grid-snake', 'profile-contrib3d-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
     observatory: ['Observatory', ['profile-observatory-', '<!-- achievement_wall starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
     activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']],
     longView: ['Long View', ['profile-archive-', '<!-- long_view starts -->']]
@@ -57,7 +57,7 @@ const ownership = {
     galaxy: ['银河作品集', ['profile-galaxy-zh-', 'profile-galaxy-mobile-zh-']],
     research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
     systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
-    open: ['开源', ['profile-footprint-zh-', 'github-contribution-grid-snake', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
+    open: ['开源', ['profile-footprint-zh-', 'github-contribution-grid-snake', 'profile-contrib3d-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
     observatory: ['观测台', ['profile-observatory-zh-', '<!-- achievement_wall starts -->', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
     activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']],
     longView: ['长期索引', ['profile-archive-zh-', '<!-- long_view starts -->']]
@@ -88,7 +88,7 @@ for (const [locale, source] of readmes) {
 }
 for (const [locale, source] of readmes) {
   const defaultPictures = [...source.matchAll(/<picture>/g)].length;
-  if (defaultPictures > 25) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 25');
+  if (defaultPictures > 26) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 26');
 
   const expectedMobileRefs = [
     'profile-header-mobile',
@@ -97,6 +97,7 @@ for (const [locale, source] of readmes) {
     'profile-research-mobile',
     'profile-systems-mobile',
     'profile-footprint-mobile',
+    'profile-contrib3d-mobile',
     'profile-observatory-mobile',
     'profile-activity-mobile',
     'profile-archive-mobile'
@@ -480,6 +481,7 @@ const motionGrammarContract = new Map([
   ['research-mosaic', 'tile-reveal'],
   ['systems', 'thread-trace'],
   ['contrib', 'heatmap-pulse'],
+  ['contrib3d', 'isometric-scan'],
   ['footprint', 'dash-flow'],
   ['observatory', 'trace-breathe'],
   ['activity', 'timeline-tracer-halo'],
@@ -665,6 +667,7 @@ const generatedStems = [
   'capabilities',
   'metrics',
   'contrib',
+  'contrib3d',
   'terrain',
   'trajectory',
   'observatory',
@@ -703,6 +706,7 @@ const mobileSurfaceStems = [
   'research',
   'systems',
   'footprint',
+  'contrib3d',
   'observatory',
   'activity',
   'archive'
@@ -761,6 +765,7 @@ const animationCeilings = new Map([
   ['systems', 56],
   ['capabilities', 42],
   ['contrib', 72],
+  ['contrib3d', 18],
   ['terrain', 48],
   ['trajectory', 36],
   ['observatory', 48],
@@ -788,6 +793,7 @@ const animationFloors = new Map([
   ['systems', 9],
   ['capabilities', 6],
   ['contrib', 4],
+  ['contrib3d', 2],
   ['terrain', 8],
   ['trajectory', 5],
   ['observatory', 10],
@@ -1345,8 +1351,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="cinematic-cosmic-portfolio-v25"')) {
-      fail('v25 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="cinematic-cosmic-portfolio-v26"')) {
+      fail('v26 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1545,6 +1551,25 @@ for (const theme of ['light','dark']) {
   }
 }
 
+for (const theme of ['light','dark']) {
+  const depth = read('assets/profile-contrib3d-' + theme + '.svg');
+  const mobileDepth = read('assets/profile-contrib3d-mobile-' + theme + '.svg');
+  if (!depth.includes('data-visual-grammar="isometric-contribution-field"') ||
+      !depth.includes('data-motion-grammar="isometric-scan"') ||
+      !depth.includes('data-depth-authority="github-calendar"')) {
+    fail('3D contribution field authority missing in ' + theme);
+  }
+  if ((depth.match(/data-depth-bar="1"/g) || []).length < 10 ||
+      !depth.includes('data-isometric-grid="53x7"') ||
+      !depth.includes('data-depth-scan="1"')) {
+    fail('3D contribution field lost real 53x7 depth geometry in ' + theme);
+  }
+  if (!mobileDepth.includes('data-mobile-surface="contrib3d"') ||
+      !mobileDepth.includes('data-isometric-grid="53x7"')) {
+    fail('mobile 3D contribution field lost 53x7 authority in ' + theme);
+  }
+}
+
 const forbiddenExternalWidgets = [
   'github-readme-stats',
   'github-profile-trophy',
@@ -1738,7 +1763,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 25) fail('.profile-state.json version must be 17');
+if (state.version !== 26) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

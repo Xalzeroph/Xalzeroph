@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 25;
+const STATE_SCHEMA_VERSION = 26;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -2547,6 +2547,88 @@ const capabilityIndexSvg = (themeName) => {
   '</svg>';
 };
 
+const contributionDepthFieldSvg = (themeName) => {
+  const t = themes[themeName];
+  const weeks = (contributionCalendar.weeks || []).slice(-53);
+  const maxCount = Math.max(1, ...weeks.flatMap(week =>
+    (week.contributionDays || []).map(day => Number(day.contributionCount || 0))
+  ));
+  const topColors = [t.ghost, semanticColors.green1, semanticColors.green2, semanticColors.green3, semanticColors.green4];
+  const rightColors = [t.line, '#88cfa0', '#59b87b', '#388f5f', '#236b47'];
+  const leftColors = [t.ghost, '#a6ddba', '#68c18a', '#459f6b', '#287552'];
+  const baseX=86, baseY=126, weekX=17.4, weekY=2.2, dayX=6.2, dayY=12.6, tileW=12, tileH=5.2;
+  const bars=[];
+  let active=0, peak=0;
+
+  weeks.forEach((week,wi)=>{
+    (week.contributionDays||[]).forEach(day=>{
+      const di=Number(day.weekday||0);
+      const count=Number(day.contributionCount||0);
+      const intensity=count===0?0:Math.max(1,Math.min(4,Math.ceil((Math.log1p(count)/Math.log1p(maxCount))*4)));
+      const x=baseX+wi*weekX+di*dayX;
+      const y=baseY+wi*weekY+di*dayY;
+      const h=count===0?0:5+(Math.log1p(count)/Math.log1p(maxCount))*46;
+      const topY=y-h;
+      if(count>0){active+=1;peak=Math.max(peak,count);}
+      const ground='<polygon points="'+x.toFixed(1)+','+y.toFixed(1)+' '+(x+tileW/2).toFixed(1)+','+(y+tileH/2).toFixed(1)+' '+x.toFixed(1)+','+(y+tileH).toFixed(1)+' '+(x-tileW/2).toFixed(1)+','+(y+tileH/2).toFixed(1)+'" fill="'+(intensity?topColors[intensity]:t.ghost)+'" opacity="'+(intensity?'.20':'.34')+'"/>';
+      if(!count){bars.push(ground);return;}
+      const left='<polygon points="'+(x-tileW/2).toFixed(1)+','+(topY+tileH/2).toFixed(1)+' '+x.toFixed(1)+','+(topY+tileH).toFixed(1)+' '+x.toFixed(1)+','+(y+tileH).toFixed(1)+' '+(x-tileW/2).toFixed(1)+','+(y+tileH/2).toFixed(1)+'" fill="'+leftColors[intensity]+'" opacity=".66"/>';
+      const right='<polygon points="'+x.toFixed(1)+','+(topY+tileH).toFixed(1)+' '+(x+tileW/2).toFixed(1)+','+(topY+tileH/2).toFixed(1)+' '+(x+tileW/2).toFixed(1)+','+(y+tileH/2).toFixed(1)+' '+x.toFixed(1)+','+(y+tileH).toFixed(1)+'" fill="'+rightColors[intensity]+'" opacity=".76"/>';
+      const top='<polygon data-depth-bar="1" data-count="'+count+'" points="'+x.toFixed(1)+','+topY.toFixed(1)+' '+(x+tileW/2).toFixed(1)+','+(topY+tileH/2).toFixed(1)+' '+x.toFixed(1)+','+(topY+tileH).toFixed(1)+' '+(x-tileW/2).toFixed(1)+','+(topY+tileH/2).toFixed(1)+'" fill="'+topColors[intensity]+'" opacity=".96"/>';
+      bars.push(ground+left+right+top);
+    });
+  });
+
+  const legend=[0,1,2,3,4].map((level,i)=>{
+    const x=844+i*44;
+    return '<polygon points="'+x+',76 '+(x+8)+',80 '+x+',84 '+(x-8)+',80" fill="'+topColors[level]+'" opacity="'+(level?'.92':'.56')+'"/>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" data-visual-grammar="isometric-contribution-field" data-motion-grammar="isometric-scan" data-depth-authority="github-calendar">' +
+    '<defs><linearGradient id="depthScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+semanticColors.cyan+'" stop-opacity="0"/><stop offset=".5" stop-color="'+semanticColors.cyan+'" stop-opacity=".22"/><stop offset="1" stop-color="'+semanticColors.cyan+'" stop-opacity="0"/></linearGradient></defs>' +
+    '<rect width="1200" height="430" fill="'+t.bg+'"/>' +
+    '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">CONTRIBUTION DEPTH FIELD / 03B</text>' +
+    '<text x="64" y="78" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="28">365 days, projected into contribution depth</text>' +
+    '<text x="1136" y="42" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="end">'+active+' ACTIVE CELLS · PEAK '+peak+'</text>' +
+    legend +
+    '<text x="1070" y="82" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12">LOW → HIGH</text>' +
+    '<g data-isometric-grid="53x7">'+bars.join('')+'</g>' +
+    '<rect x="72" y="94" width="72" height="250" fill="url(#depthScan)" opacity=".20" data-depth-scan="1"><animate attributeName="x" values="72;1060;72" dur="19s" repeatCount="indefinite"/></rect>' +
+    '<circle cx="84" cy="346" r="2.5" fill="'+semanticColors.cyan+'" opacity=".72"><animate attributeName="cx" values="84;1110;84" dur="23s" repeatCount="indefinite"/></circle>' +
+    '<path d="M 76 354 L 1112 354" stroke="'+t.line+'" stroke-width=".8"/>' +
+    '<text x="76" y="382" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">HEIGHT = LOG CONTRIBUTION COUNT · 53 WEEKS × 7 DAYS · REAL GITHUB CALENDAR</text>' +
+    sectionChrome(t,19,430) +
+    svgBrandMark(t,1136,404) +
+  '</svg>';
+};
+
+const mobileContributionDepthFieldSvg = (themeName) => {
+  const t=themes[themeName];
+  const weeks=(contributionCalendar.weeks||[]).slice(-53);
+  const maxCount=Math.max(1,...weeks.flatMap(week=>(week.contributionDays||[]).map(day=>Number(day.contributionCount||0))));
+  const colors=[t.ghost,semanticColors.green1,semanticColors.green2,semanticColors.green3,semanticColors.green4];
+  const baseX=42,baseY=132,weekX=10.7,weekY=1.55,dayX=3.8,dayY=12.2,tileW=7.6,tileH=3.8;
+  const bars=[];
+  weeks.forEach((week,wi)=>(week.contributionDays||[]).forEach(day=>{
+    const di=Number(day.weekday||0), count=Number(day.contributionCount||0);
+    const intensity=count===0?0:Math.max(1,Math.min(4,Math.ceil((Math.log1p(count)/Math.log1p(maxCount))*4)));
+    const x=baseX+wi*weekX+di*dayX, y=baseY+wi*weekY+di*dayY;
+    const h=count===0?0:4+(Math.log1p(count)/Math.log1p(maxCount))*34;
+    const topY=y-h;
+    bars.push('<polygon data-mobile-depth-cell="1" points="'+x.toFixed(1)+','+topY.toFixed(1)+' '+(x+tileW/2).toFixed(1)+','+(topY+tileH/2).toFixed(1)+' '+x.toFixed(1)+','+(topY+tileH).toFixed(1)+' '+(x-tileW/2).toFixed(1)+','+(topY+tileH/2).toFixed(1)+'" fill="'+colors[intensity]+'" opacity="'+(count?'.88':'.30')+'"/>');
+    if(count>0) bars.push('<line x1="'+x.toFixed(1)+'" y1="'+(topY+tileH).toFixed(1)+'" x2="'+x.toFixed(1)+'" y2="'+(y+tileH).toFixed(1)+'" stroke="'+colors[intensity]+'" stroke-width="'+Math.max(1,tileW*.48).toFixed(1)+'" opacity=".42"/>');
+  }));
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" data-mobile-surface="contrib3d" data-visual-grammar="isometric-contribution-field" data-motion-grammar="isometric-scan">' +
+    '<rect width="720" height="420" fill="'+t.bg+'"/>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">CONTRIBUTION DEPTH</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="27">53 weeks × 7 days</text>' +
+    '<g data-isometric-grid="53x7">'+bars.join('')+'</g>' +
+    '<rect x="30" y="104" width="48" height="230" fill="'+semanticColors.cyan+'" opacity=".045"><animate attributeName="x" values="30;642;30" dur="18s" repeatCount="indefinite"/></rect>' +
+    '<circle cx="42" cy="346" r="3" fill="'+semanticColors.cyan+'" opacity=".65"><animate attributeName="cx" values="42;656;42" dur="22s" repeatCount="indefinite"/></circle>' +
+    '<text x="34" y="390" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">HEIGHT = LOG CONTRIBUTION COUNT</text>' +
+  '</svg>';
+};
+
 const contributionTerrainSvg = (themeName) => {
   const t = themes[themeName];
   const weeks = (contributionCalendar.weeks || []).slice(-53);
@@ -3391,6 +3473,14 @@ const zhSvgReplacements = [
   ['ACTIVE DAYS', '活跃天数'],
   ['LONGEST STREAK', '最长连续活跃'],
   ['GENERATED FROM GITHUB CONTRIBUTION CALENDAR', '由 GitHub 贡献日历自动生成'],
+  ['CONTRIBUTION DEPTH FIELD / 03B', '贡献深度场 / 03B'],
+  ['CONTRIBUTION DEPTH', '贡献深度'],
+  ['365 days, projected into contribution depth', '365 天贡献投影为三维深度场'],
+  [' ACTIVE CELLS · PEAK ', ' 个活跃单元 · 峰值 '],
+  ['LOW → HIGH', '低 → 高'],
+  ['HEIGHT = LOG CONTRIBUTION COUNT · 53 WEEKS × 7 DAYS · REAL GITHUB CALENDAR', '高度 = 贡献数量对数 · 53 周 × 7 天 · 真实 GITHUB 日历'],
+  ['53 weeks × 7 days', '53 周 × 7 天'],
+  ['HEIGHT = LOG CONTRIBUTION COUNT', '高度 = 贡献数量对数'],
   ['CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'],
   ['Weekly contribution terrain', '每周贡献地形'],
   ['53-week activity ridge · logarithmic vertical scale', '53 周活动脊线 · 对数纵轴'],
@@ -4574,7 +4664,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="cinematic-cosmic-portfolio-v25" data-render-contract="25" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="cinematic-cosmic-portfolio-v26" data-render-contract="26" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
@@ -4629,6 +4719,7 @@ const svgRenderers = [
   ['research-mosaic', researchMosaicSvg],
   ['metrics', metricsSvg],
   ['contrib', contributionRhythmSvg],
+  ['contrib3d', contributionDepthFieldSvg],
   ['ticker', tickerSvg],
   ['systems', selectedSystemsConstellationSvg],
   ['capabilities', capabilityIndexSvg],
@@ -4664,6 +4755,7 @@ for (const themeName of Object.keys(themes)) {
     ['research', mobileResearchSvg],
     ['systems', mobileSystemsSvg],
     ['footprint', mobileFootprintSvg],
+    ['contrib3d', mobileContributionDepthFieldSvg],
     ['observatory', mobileObservatorySvg],
     ['activity', mobileActivitySvg],
     ['archive', mobileLongViewSvg]
