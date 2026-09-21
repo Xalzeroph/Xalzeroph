@@ -142,13 +142,9 @@ const githubAchievements = (() => {
   const normalizePrevious = items => (Array.isArray(items) ? items : [])
     .map(item => {
       const slug = String(item?.slug || '').trim();
-      if (!slug) return null;
+      const imageUrl = String(item?.imageUrl || '').trim();
+      if (!slug || !/^https:\/\/github\.githubassets\.com\//.test(imageUrl)) return null;
       const name = String(item?.name || '').trim() || titleCaseTopic(slug);
-      const imageUrl = /^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\//
-        .test(String(item?.imageUrl || ''))
-        ? String(item.imageUrl)
-        : 'https://github.githubassets.com/images/modules/profile/achievements/' +
-          encodeURIComponent(slug) + '-default.png';
       return {
         slug,
         name,
@@ -178,9 +174,7 @@ const githubAchievements = (() => {
     if (!slug || !srcMatch) continue;
 
     const imageUrl = String(srcMatch[1] || '').replaceAll('&amp;', '&');
-    if (!/^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\//.test(imageUrl)) {
-      continue;
-    }
+    if (!/^https:\/\/github\.githubassets\.com\//.test(imageUrl)) continue;
 
     const altMatch = imageTag.match(/\balt="([^"]+)"/i);
     imageBySlug.set(slug, {
@@ -203,10 +197,11 @@ const githubAchievements = (() => {
       : '';
     const multiplierMatch = anchorHtml.match(/>\s*[x×](\d+)\s*</i);
     const multiplier = multiplierMatch ? Number(multiplierMatch[1]) : 1;
-
     const image = imageBySlug.get(slug);
+    if (!image?.imageUrl) continue;
+
     const fallbackName = titleCaseTopic(slug);
-    const imageAlt = image?.imageAlt || ('Achievement: ' + fallbackName);
+    const imageAlt = image.imageAlt || ('Achievement: ' + fallbackName);
     const name = imageAlt.replace(/^Achievement:\s*/i, '').trim() || fallbackName;
 
     seen.add(slug);
@@ -214,18 +209,14 @@ const githubAchievements = (() => {
       slug,
       name,
       multiplier,
-      imageUrl: image?.imageUrl ||
-        ('https://github.githubassets.com/images/modules/profile/achievements/' +
-          encodeURIComponent(slug) + '-default.png'),
+      imageUrl: image.imageUrl,
       imageAlt,
       url: 'https://github.com/' + encodeURIComponent(username) +
         '?achievement=' + encodeURIComponent(slug) + '&tab=achievements'
     });
   }
 
-  return found.length
-    ? found.sort((a, b) => a.name.localeCompare(b.name))
-    : normalizePrevious(previousProfileData.achievements);
+  return found.sort((a, b) => a.name.localeCompare(b.name));
 })();
 const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
   .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
@@ -1057,6 +1048,8 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     const y = Math.min(maxY, mobile ? 204 : 190);
     const cloudCx = sx(mobile ? 1010 : 1006);
     const cloudCy = sy(y);
+    const nebulaPivotX = sx(980);
+    const nebulaPivotY = sy(y + 12);
     phenomenon =
       '<g data-nebula-layer="signal-cloud-a" data-nebula-parallax="visible">' +
         '<ellipse cx="'+cloudCx+'" cy="'+cloudCy+'" rx="'+sx(mobile?128:176)+'" ry="'+sy(mobile?58:72)+'" fill="'+colorA+'" opacity="'+(mobile?'.035':'.030')+'">' +
@@ -1064,12 +1057,14 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
           '<animate attributeName="rx" values="'+sx(mobile?118:164)+';'+sx(mobile?142:190)+';'+sx(mobile?118:164)+'" dur="25s" repeatCount="indefinite"/>' +
         '</ellipse>' +
         '<animateTransform attributeName="transform" type="translate" values="'+sx(-18*motionAmplitude)+' '+sy(-5*motionAmplitude)+';'+sx(20*motionAmplitude)+' '+sy(9*motionAmplitude)+';'+sx(-8*motionAmplitude)+' '+sy(14*motionAmplitude)+';'+sx(-18*motionAmplitude)+' '+sy(-5*motionAmplitude)+'" dur="'+motionDuration(24)+'s" repeatCount="indefinite"/>' +
+        '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 '+nebulaPivotX+' '+nebulaPivotY+';360 '+nebulaPivotX+' '+nebulaPivotY+'" dur="'+motionDuration(72)+'s" repeatCount="indefinite" additive="sum"/>' +
       '</g>' +
       '<g data-nebula-layer="signal-cloud-b" data-nebula-parallax="visible">' +
         '<ellipse cx="'+sx(mobile?950:946)+'" cy="'+sy(y+26)+'" rx="'+sx(mobile?96:132)+'" ry="'+sy(mobile?42:54)+'" fill="'+colorB+'" opacity="'+(mobile?'.028':'.024')+'">' +
           '<animate attributeName="opacity" values="'+(mobile?'.018':'.014')+';'+(mobile?'.060':'.050')+';'+(mobile?'.018':'.014')+'" dur="23s" repeatCount="indefinite"/>' +
         '</ellipse>' +
         '<animateTransform attributeName="transform" type="translate" values="'+sx(14*motionAmplitude)+' '+sy(7*motionAmplitude)+';'+sx(-22*motionAmplitude)+' '+sy(-10*motionAmplitude)+';'+sx(10*motionAmplitude)+' '+sy(-14*motionAmplitude)+';'+sx(14*motionAmplitude)+' '+sy(7*motionAmplitude)+'" dur="'+motionDuration(29)+'s" repeatCount="indefinite"/>' +
+        '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="360 '+nebulaPivotX+' '+nebulaPivotY+';0 '+nebulaPivotX+' '+nebulaPivotY+'" dur="'+motionDuration(96)+'s" repeatCount="indefinite" additive="sum"/>' +
       '</g>' +
       '<path d="M ' + sx(850) + ' ' + sy(y) + ' C ' + sx(930) + ' ' + sy(y-46) +
       ', ' + sx(1030) + ' ' + sy(y+40) + ', ' + sx(1160) + ' ' + sy(y-12) +
@@ -2213,6 +2208,7 @@ const galaxyPortfolioSvg = (themeName) => {
         '<animate attributeName="opacity" values=".42;.76;.48;.42" dur="22s" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-18,-8],[24,12],[-10,18],[-18,-8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 27) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 600 320;360 600 320" dur="' + motionSeconds(dna, 74) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
     cosmicDustLayerSvg(1200,640,38,719) +
     meteorShowerSvg(1200,640,3,811) +
@@ -2310,6 +2306,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
         '<animate attributeName="opacity" values=".40;.70;.46;.40" dur="21s" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-12,-6],[16,10],[-8,14],[-12,-6]], motionAmplitude) + '" dur="' + motionSeconds(dna,26) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="360 360 320;0 360 320" dur="' + motionSeconds(dna,82) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
     cosmicDustLayerSvg(720,730,20,931) + meteorShowerSvg(720,730,2,997) +
     '<g data-galaxy-rotation="slow-spiral">' +
@@ -5480,18 +5477,11 @@ const markerRendererRegistry = Object.freeze({
   long_view: longViewMarkdown
 });
 
-const applyDisclosurePolicy = (source, locale) => {
-  const policy = PROFILE_DISCLOSURE_BY_LOCALE[locale] || {};
-  return source.replace(
-    /<details(?:\s+open)?([^>]*)>\s*<summary><b>([^<]+)<\/b>/g,
-    (match, attrs, rawTitle) => {
-      const title = String(rawTitle || '').trim();
-      if (!(title in policy)) return match;
-      return '<details' + (policy[title] ? ' open' : '') + String(attrs || '') +
-        '>\n<summary><b>' + rawTitle + '</b>';
-    }
+const applyDisclosurePolicy = source =>
+  source.replace(
+    /<details(?:\s+open)?([^>]*)>/g,
+    (match, attrs) => '<details open' + String(attrs || '') + '>'
   );
-};
 
 const patchReadme = async (target, locale) => {
   let source = await fs.readFile(target, 'utf8');
