@@ -12,87 +12,85 @@
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">Recovery</text>
+        letter-spacing=".5">Open Source</text>
       <line x1="428" y1="132" x2="428" y2="392" stroke="#1c2940"/>
       <text transform="translate(432 120) rotate(-38)"
         fill="#635f98"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">Open Source</text>
+        letter-spacing=".5">AI Agents</text>
       <line x1="524" y1="132" x2="524" y2="392" stroke="#1c2940"/>
       <text transform="translate(528 120) rotate(-38)"
         fill="#5faec4"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">AI Agents</text>
+        letter-spacing=".5">LLM Agents</text>
       <line x1="620" y1="132" x2="620" y2="392" stroke="#1c2940"/>
       <text transform="translate(624 120) rotate(-38)"
         fill="#6ea6ff"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">LLM Agents</text>
+        letter-spacing=".5">Multi Agent</text>
       <line x1="716" y1="132" x2="716" y2="392" stroke="#1c2940"/>
       <text transform="translate(720 120) rotate(-38)"
         fill="#8ed8ff"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">Multi Agent</text>
+        letter-spacing=".5">Reproducibility</text>
       <line x1="812" y1="132" x2="812" y2="392" stroke="#1c2940"/>
       <text transform="translate(816 120) rotate(-38)"
         fill="#4a4c8b"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">Reproducibility</text>
+        letter-spacing=".5">Observability</text>
       <line x1="908" y1="132" x2="908" y2="392" stroke="#1c2940"/>
       <text transform="translate(912 120) rotate(-38)"
         fill="#355f9b"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">Observability</text>
+        letter-spacing=".5">Backtesting</text>
       <line x1="1004" y1="132" x2="1004" y2="392" stroke="#1c2940"/>
       <text transform="translate(1008 120) rotate(-38)"
         fill="#635f98"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif"
         font-size="12"
         font-weight="700"
-        letter-spacing=".5">Agents</text>
+        letter-spacing=".5">Binance</text>
     
       <line x1="72" y1="170" x2="1136" y2="170" stroke="#1c2940"/>
       <text x="72" y="146" fill="#f1f5fb" font-family="Georgia,'Times New Roman',serif" font-size="16">Noetrium</text>
       <text x="72" y="161" fill="#66758d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12" letter-spacing=".5">Python</text>
-      <circle cx="332" cy="148" r="8.0" fill="#355f9b" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.00s" repeatCount="indefinite"/>
-      </circle><circle cx="428" cy="148" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="524" cy="148" r="7.9" fill="#5faec4" opacity="0.98">
+      <circle cx="332" cy="148" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="428" cy="148" r="7.9" fill="#635f98" opacity="0.98">
+        <animate attributeName="r" values="7.9;8.7;7.9" dur="3.18s" repeatCount="indefinite"/>
+      </circle><circle cx="524" cy="148" r="7.9" fill="#5faec4" opacity="0.98">
         <animate attributeName="r" values="7.9;8.7;7.9" dur="3.36s" repeatCount="indefinite"/>
       </circle><circle cx="620" cy="148" r="7.9" fill="#6ea6ff" opacity="0.98">
         <animate attributeName="r" values="7.9;8.7;7.9" dur="3.54s" repeatCount="indefinite"/>
       </circle><circle cx="716" cy="148" r="7.9" fill="#8ed8ff" opacity="0.98">
         <animate attributeName="r" values="7.9;8.7;7.9" dur="3.72s" repeatCount="indefinite"/>
-      </circle><circle cx="812" cy="148" r="7.9" fill="#4a4c8b" opacity="0.98">
-        <animate attributeName="r" values="7.9;8.7;7.9" dur="3.90s" repeatCount="indefinite"/>
-      </circle><circle cx="908" cy="148" r="8.0" fill="#355f9b" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.08s" repeatCount="indefinite"/>
-      </circle><circle cx="1004" cy="148" r="8.0" fill="#635f98" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.26s" repeatCount="indefinite"/>
-      </circle>
+      </circle><circle cx="812" cy="148" r="8.0" fill="#4a4c8b" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.90s" repeatCount="indefinite"/>
+      </circle><circle cx="908" cy="148" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="1004" cy="148" r="3" fill="#0a111f" stroke="#1c2940"/>
       <line x1="72" y1="216" x2="1136" y2="216" stroke="#1c2940"/>
       <text x="72" y="192" fill="#f1f5fb" font-family="Georgia,'Times New Roman',serif" font-size="16">AnchorBell</text>
       <text x="72" y="207" fill="#66758d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12" letter-spacing=".5">Rust</text>
       <circle cx="332" cy="194" r="8.0" fill="#355f9b" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.08s" repeatCount="indefinite"/>
-      </circle><circle cx="428" cy="194" r="8.0" fill="#635f98" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.26s" repeatCount="indefinite"/>
-      </circle><circle cx="524" cy="194" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="620" cy="194" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="716" cy="194" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="812" cy="194" r="8.0" fill="#4a4c8b" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.98s" repeatCount="indefinite"/>
-      </circle><circle cx="908" cy="194" r="4.5" fill="#355f9b" opacity="0.49">
-        <animate attributeName="r" values="4.5;5.3;4.5" dur="4.16s" repeatCount="indefinite"/>
-      </circle><circle cx="1004" cy="194" r="3" fill="#0a111f" stroke="#1c2940"/>
+      </circle><circle cx="428" cy="194" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="524" cy="194" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="620" cy="194" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="716" cy="194" r="8.0" fill="#8ed8ff" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.80s" repeatCount="indefinite"/>
+      </circle><circle cx="812" cy="194" r="4.5" fill="#4a4c8b" opacity="0.49">
+        <animate attributeName="r" values="4.5;5.3;4.5" dur="3.98s" repeatCount="indefinite"/>
+      </circle><circle cx="908" cy="194" r="8.0" fill="#355f9b" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.16s" repeatCount="indefinite"/>
+      </circle><circle cx="1004" cy="194" r="8.0" fill="#635f98" opacity="1.00">
+        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.34s" repeatCount="indefinite"/>
+      </circle>
       <line x1="72" y1="262" x2="1136" y2="262" stroke="#1c2940"/>
       <text x="72" y="238" fill="#f1f5fb" font-family="Georgia,'Times New Roman',serif" font-size="16">Charterion</text>
       <text x="72" y="253" fill="#66758d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12" letter-spacing=".5">TypeScript</text>
@@ -104,11 +102,7 @@
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.52s" repeatCount="indefinite"/>
       </circle><circle cx="620" cy="240" r="8.0" fill="#6ea6ff" opacity="1.00">
         <animate attributeName="r" values="8.0;8.8;8.0" dur="3.70s" repeatCount="indefinite"/>
-      </circle><circle cx="716" cy="240" r="8.0" fill="#8ed8ff" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="3.88s" repeatCount="indefinite"/>
-      </circle><circle cx="812" cy="240" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="908" cy="240" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="1004" cy="240" r="8.0" fill="#635f98" opacity="1.00">
-        <animate attributeName="r" values="8.0;8.8;8.0" dur="4.42s" repeatCount="indefinite"/>
-      </circle>
+      </circle><circle cx="716" cy="240" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="812" cy="240" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="908" cy="240" r="3" fill="#0a111f" stroke="#1c2940"/><circle cx="1004" cy="240" r="3" fill="#0a111f" stroke="#1c2940"/>
       <line x1="72" y1="308" x2="1136" y2="308" stroke="#1c2940"/>
       <text x="72" y="284" fill="#f1f5fb" font-family="Georgia,'Times New Roman',serif" font-size="16">vehicle-window-restoration</text>
       <text x="72" y="299" fill="#66758d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="12" letter-spacing=".5">Python</text>
