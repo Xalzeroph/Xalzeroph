@@ -3558,8 +3558,8 @@ const profileIndexMarkdown = (source, locale = 'en') => {
   }
 
   const visual = locale === 'zh'
-    ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">\n  <img alt="由当前 README 章节结构自动生成的动态阅读轨道。" src="./assets/profile-navigation-zh-light.svg" width="100%">\n</picture>'
-    : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-light.svg">\n  <img alt="Dynamic reading orbit generated from the current README section structure." src="./assets/profile-navigation-light.svg" width="100%">\n</picture>';
+    ? '<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-zh-dark.svg">\n  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-zh-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">\n  <img alt="由当前 README 章节结构自动生成的动态阅读轨道。" src="./assets/profile-navigation-zh-light.svg" width="100%">\n</picture>'
+    : '<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-dark.svg">\n  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-light.svg">\n  <img alt="Dynamic reading orbit generated from the current README section structure." src="./assets/profile-navigation-light.svg" width="100%">\n</picture>';
 
   return visual + '\n\n<p align="center"><sub>' +
     (locale === 'zh' ? '档案索引' : 'PROFILE INDEX') +
