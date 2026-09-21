@@ -1276,9 +1276,17 @@ for (const [locale, source] of readmes) {
     /<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/
   );
   if (currentSignalMatch) {
-    const rows = [...currentSignalMatch[1].matchAll(/<tr>/g)].length;
+    const laneLabels = locale === 'zh'
+      ? ['构建中', '已发布', '协作中', '游玩']
+      : ['BUILDING', 'SHIPPING', 'CONTRIBUTING', 'PLAY'];
+    const rows = laneLabels.filter(label =>
+      currentSignalMatch[1].includes('<sub><b>' + label + '</b></sub>')
+    ).length;
     if (rows < 3 || rows > 4) {
-      fail(locale + ' Current Signal must expose 3-4 separated ledger rows');
+      fail(locale + ' Current Signal must expose 3-4 separated editorial ledger lanes');
+    }
+    if (/<table\b|<tr\b|<td\b/i.test(currentSignalMatch[1])) {
+      fail(locale + ' Current Signal must remain text-led rather than table/dashboard UI');
     }
     const hrefs = [...currentSignalMatch[1].matchAll(/href="([^"]+)"/g)]
       .map(match => match[1].replaceAll('&amp;', '&'));
