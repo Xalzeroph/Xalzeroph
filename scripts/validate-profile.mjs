@@ -182,10 +182,10 @@ const linkAssets = fs.existsSync(linkAssetDir)
 if (linkAssets.length < 8) fail('generated link-pill asset set is unexpectedly small');
 for (const name of linkAssets) {
   const source = fs.readFileSync(new URL(name, linkAssetDir), 'utf8');
-  if (!source.includes('rx="13.5"')) {
+  if (!source.includes('rx="15.5"')) {
     fail('link pill lacks capsule geometry: ' + name);
   }
-  if (!source.includes('height="28"')) {
+  if (!source.includes('height="32"')) {
     fail('link pill height contract drifted: ' + name);
   }
 }
@@ -213,8 +213,8 @@ for (const name of linkAssets) {
   }
 
   const source = fs.readFileSync(fileUrl, 'utf8');
-  const width = Number(source.match(/width="(\d+(?:\.\d+)?)" height="28"/)?.[1] || 0);
-  if (!width || width < 48 || width > 360) {
+  const width = Number(source.match(/width="(\d+(?:\.\d+)?)" height="32"/)?.[1] || 0);
+  if (!width || width < 56 || width > 420) {
     fail('link pill width outside budget: ' + name + ' (' + width + ')');
   }
 }
@@ -224,7 +224,7 @@ if (linkAssetBytes > 196608) {
 }
 
 for (const [locale, source] of readmes) {
-  const pillRefs = [...source.matchAll(/<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="28"><\/a>/g)];
+  const pillRefs = [...source.matchAll(/<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="32"><\/a>/g)];
   if (pillRefs.length < 8) {
     fail(locale + ' README does not expose enough generated link pills');
   }
@@ -450,6 +450,9 @@ for (const theme of ['light', 'dark']) {
   if (!contribSnake.includes('data-motion-grammar="snake-chase"')) {
     fail('contribution snake motion grammar missing in ' + theme);
   }
+  if (!contribSnake.includes('REAL CONTRIBUTION CELLS = FOOD') || !contribSnake.includes('cx="3.1" cy="-2.7"')) {
+    fail('contribution snake lost recognizable head/food semantics in ' + theme);
+  }
   if (!tickerRail.includes('data-motion-grammar="marquee-lane"')) {
     fail('ticker marquee lane motion grammar missing in ' + theme);
   }
@@ -602,7 +605,7 @@ for (const asset of expectedMobileAssets) {
   const fontSizes = [...source.matchAll(/font-size="(\d+(?:\.\d+)?)"/g)]
     .map(match => Number(match[1]))
     .filter(Number.isFinite);
-  if (fontSizes.length && Math.min(...fontSizes) < 9) {
+  if (fontSizes.length && Math.min(...fontSizes) < 12) {
     fail('mobile SVG contains unreadably small text: ' + asset + ' (' + Math.min(...fontSizes) + 'px)');
   }
   if (asset.includes('-zh-') && !source.includes('lang="zh-CN"')) {
@@ -692,6 +695,13 @@ for (const asset of expectedAssets) {
   const width = Number(viewBox[1]);
   const height = Number(viewBox[2]);
   if (width !== 1200) fail('SVG width must remain 1200: ' + asset);
+
+  const readableFontSizes = [...source.matchAll(/font-size="(\\d+(?:\\.\\d+)?)"/g)]
+    .map(match => Number(match[1]))
+    .filter(Number.isFinite);
+  if (readableFontSizes.length && Math.min(...readableFontSizes) < 12) {
+    fail('profile SVG contains text below the 12px readability floor: ' + asset + ' (' + Math.min(...readableFontSizes) + 'px)');
+  }
   if (compactRailAssets.has(asset)) {
     if (height < 60 || height > 140) {
       fail('compact rail height outside bounds: ' + asset + ' (' + height + ')');
@@ -767,7 +777,7 @@ const forbiddenChineseUiFragments = [
   'CURRENT STARS',
   'UNKNOWN → MODEL → SYSTEM → EVIDENCE',
   'LIVE RESEARCH SIGNALS',
-  'GEOMETRY DERIVED FROM LIVE RESEARCH SIGNALS',
+  'COSMIC ORBIT DERIVED FROM LIVE RESEARCH SIGNALS',
   'PROFILE / 00 · LIVE',
   'SYSTEM CONSTELLATION / 13',
   'Selected systems in live orbit',
