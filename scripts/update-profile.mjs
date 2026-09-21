@@ -1029,8 +1029,11 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     drifts: dna?.drifts || spec.drifts || [[-1,.5],[1.5,-.7],[-2,.9]],
     durations: dna?.durations || spec.durations || [150,112,86]
   };
-  const motionAmplitude = dna?.amplitudeScale || 1;
-  const motionDuration = seconds => Number(seconds * (dna?.durationScale || 1)).toFixed(1);
+  const focusWeight = domainFocusWeight(domainId);
+  const motionAmplitude = (dna?.amplitudeScale || 1) * (.72 + focusWeight * .28);
+  const motionDuration = seconds => Number(
+    seconds * (dna?.durationScale || 1) * (1.08 - focusWeight * .08)
+  ).toFixed(1);
   const composition = dna?.composition || {};
   const compositionShiftX =
     (Number(composition.centerX || .5) - .5) * (mobile ? 90 : 150);
@@ -1047,10 +1050,20 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
   const xMax = width - (mobile ? 18 : 40);
   const yMin = mobile ? 112 : 116;
   const yMax = Math.max(yMin + 40, height - (mobile ? 28 : 42));
+  const starMaximum = mobile
+    ? Number(spec.stars?.mobile || 12)
+    : Number(spec.stars?.desktop || 24);
+  const starMinimum = mobile
+    ? Number(spec.minimumStars?.mobile || Math.max(1, Math.floor(starMaximum * .72)))
+    : Number(spec.minimumStars?.desktop || Math.max(1, Math.floor(starMaximum * .72)));
+  const focusStarCount = Math.max(
+    starMinimum,
+    Math.min(starMaximum, Math.round(starMinimum + (starMaximum - starMinimum) * focusWeight))
+  );
   const starfield = animatedStarfieldSvg(
     width,
     height,
-    mobile ? Number(spec.stars?.mobile || 12) : Number(spec.stars?.desktop || 24),
+    focusStarCount,
     index * 79 + (mobile ? 400 : 0),
     {
       id: mode + (mobile ? '-mobile' : '-desktop'),
@@ -1058,7 +1071,7 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
       xMax,
       yMin,
       yMax,
-      opacityScale: mobile ? .60 : .72,
+      opacityScale: (mobile ? .52 : .62) + focusWeight * (mobile ? .10 : .14),
       twinkleEvery: mobile ? Number(spec.twinkleEvery?.mobile || 7) : Number(spec.twinkleEvery?.desktop || 6),
       drifts: profile.drifts,
       durations: profile.durations,
@@ -1167,7 +1180,8 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     '" data-atmosphere-animated="true" data-motion-dna="' + domainId +
     '" data-motion-dna-seed="' + (dna?.seed || '00000000') +
     '" data-motion-energy="' + Number(dna?.energy ?? .5).toFixed(3) +
-    '" data-composition-dna="live" opacity=".82">' +
+    '" data-visual-focus-weight="' + focusWeight.toFixed(3) +
+    '" data-composition-dna="live" opacity="' + (.44 + focusWeight * .38).toFixed(3) + '">' +
     starfield + phenomenon +
     '</g>' +
     '<!-- cosmic-atmosphere:end -->';
@@ -1554,6 +1568,27 @@ const domainMotionDna = deriveProfileMotionDNA({
   manifest: domainVisualManifest
 });
 
+const focusDomains = Object.entries(domainVisualManifest)
+  .filter(([, spec]) => Boolean(spec?.stem))
+  .map(([domain]) => domain);
+const focusEnergies = focusDomains.map(domain =>
+  Math.max(0, Math.min(1, Number(domainMotionDna?.[domain]?.energy || 0)))
+);
+const focusMin = focusEnergies.length ? Math.min(...focusEnergies) : 0;
+const focusMax = focusEnergies.length ? Math.max(...focusEnergies) : 1;
+const focusSpan = Math.max(.08, focusMax - focusMin);
+const domainFocusWeights = Object.freeze(Object.fromEntries(
+  focusDomains.map((domain, index) => {
+    const normalized = Math.max(
+      0,
+      Math.min(1, (focusEnergies[index] - focusMin) / focusSpan)
+    );
+    return [domain, Number((.52 + normalized * .48).toFixed(4))];
+  })
+));
+const domainFocusWeight = domain =>
+  Number(domainFocusWeights?.[domain] ?? .72);
+
 const motionSeconds = (dna, baseSeconds) =>
   Number(Number(baseSeconds || 1) * Number(dna?.durationScale || 1)).toFixed(1);
 
@@ -1639,6 +1674,10 @@ const profileData = {
         composition: dna.composition
       }
     ])),
+    focus: {
+      policy: 'relative-domain-energy-v1',
+      weights: domainFocusWeights
+    },
     languageColorAuthority: {
       source: LANGUAGE_COLOR_CATALOG_URL,
       mode: languageColorCatalogMode,
