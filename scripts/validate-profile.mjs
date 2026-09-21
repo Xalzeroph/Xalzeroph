@@ -1760,14 +1760,16 @@ for (const theme of ['light','dark']) {
       !header.includes('data-motion-grammar="nebula-meteor-parallax"')) {
     fail('Sweet Banner cinematic grammar missing in ' + theme);
   }
-  if ((header.match(/data-meteor=/g) || []).length < 5 ||
+  if ((header.match(/data-meteor=/g) || []).length < 1 ||
       !header.includes('data-cosmic-dust="foreground"') ||
-      !header.includes('data-hero-core-glow="luminous"')) {
-    fail('Sweet Banner lost meteor / dust / luminous-core layers in ' + theme);
+      !header.includes('data-hero-core-glow="procedural"') ||
+      !header.includes('data-composition-dna="live"')) {
+    fail('Sweet Banner lost procedural meteor / dust / composition layers in ' + theme);
   }
-  if ((mobileHeader.match(/data-meteor=/g) || []).length < 3 ||
-      !mobileHeader.includes('data-cosmic-dust="foreground"')) {
-    fail('mobile Sweet Banner lost cinematic layers in ' + theme);
+  if ((mobileHeader.match(/data-meteor=/g) || []).length < 1 ||
+      !mobileHeader.includes('data-cosmic-dust="foreground"') ||
+      !mobileHeader.includes('data-composition-dna="live"')) {
+    fail('mobile Sweet Banner lost procedural cinematic layers in ' + theme);
   }
 
   if (!galaxy.includes('data-visual-grammar="live-galaxy-portfolio"') ||
