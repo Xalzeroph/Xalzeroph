@@ -3152,6 +3152,41 @@ const writeNavigationAssets = async (source, locale = 'en') => {
   return headings;
 };
 
+const profilePipelineMarkdown = (locale = 'en') => {
+  const owner = String(profileAuthority.login || '').trim();
+  if (!owner) return '';
+
+  const profileRepo = owner + '/' + owner;
+  const siteRepo = owner + '/' + owner + '.github.io';
+
+  const workflowBadge = (repo, workflow, label) => {
+    const base = 'https://github.com/' + repo + '/actions/workflows/' + workflow;
+    return '<a href="' + xml(base) + '">' +
+      '<img alt="' + xml(label) + '" src="' + xml(base + '/badge.svg?branch=main') + '">' +
+      '</a>';
+  };
+
+  const badges = [
+    workflowBadge(profileRepo, 'update-profile.yml', locale === 'zh' ? '资料更新工作流状态' : 'Profile updater status'),
+    workflowBadge(siteRepo, 'site-integrity.yml', locale === 'zh' ? '站点完整性工作流状态' : 'Site integrity status'),
+    workflowBadge(siteRepo, 'visual-audit.yml', locale === 'zh' ? '视觉审计工作流状态' : 'Visual audit status'),
+    workflowBadge(siteRepo, 'sync-profile-live.yml', locale === 'zh' ? '实时资料同步工作流状态' : 'Live profile sync status')
+  ].join(' &nbsp;');
+
+  const note = locale === 'zh'
+    ? '> [!NOTE]\n> 上方实时资料由 GitHub 与 ORCID 权威数据生成。CI 会拒绝手工陈旧计数、第三方统计组件、Mermaid、kbd 伪标签，以及超出预算的 SVG / link-pill 负载。'
+    : '> [!NOTE]\n> Live profile surfaces are generated from GitHub and ORCID authorities. CI rejects stale manual counters, third-party stat widgets, Mermaid, kbd pseudo-badges, and oversized SVG / link-pill payloads.';
+
+  const links = '<p align="center">' +
+    linkChip(locale === 'zh' ? 'Profile Actions' : 'Profile Actions', 'https://github.com/' + profileRepo + '/actions') +
+    ' &nbsp;' +
+    linkChip(locale === 'zh' ? 'Site Actions' : 'Site Actions', 'https://github.com/' + siteRepo + '/actions') +
+    '</p>';
+
+  return '<p align="center">' + badges + '</p>\n\n' + note + '\n\n' + links;
+};
+
+
 const replaceMarker = (source, name, content) => {
   const start = '<!-- ' + name + ' starts -->';
   const end = '<!-- ' + name + ' ends -->';
@@ -3211,6 +3246,7 @@ readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en')
 readme = replaceMarker(readme, 'repository_catalog', repositoryCatalogMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
+readme = replaceMarker(readme, 'profile_pipeline', profilePipelineMarkdown('en'));
 await writeNavigationAssets(readme, 'en');
 readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
@@ -3224,6 +3260,7 @@ readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('
 readmeZh = replaceMarker(readmeZh, 'repository_catalog', repositoryCatalogMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'profile_pipeline', profilePipelineMarkdown('zh'));
 await writeNavigationAssets(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
