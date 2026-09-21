@@ -84,6 +84,15 @@ for (const name of linkAssets) {
   }
 }
 
+for (const name of linkAssets) {
+  if (!/-[a-f0-9]{8}\.svg$/.test(name)) {
+    fail('link pill filename must end in a stable 8-char identity hash: ' + name);
+  }
+  if (/-\d+\.svg$/.test(name)) {
+    fail('link pill must not use order-dependent numeric collision suffixes: ' + name);
+  }
+}
+
 if (linkAssets.length > 96) {
   fail('generated link-pill asset count exceeds budget: ' + linkAssets.length + ' > 96');
 }
