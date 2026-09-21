@@ -1416,6 +1416,159 @@ const researchAtlasSvg = (themeName) => {
   </svg>`;
 };
 
+const researchMosaicSvg = (themeName) => {
+  const t = themes[themeName];
+  const items = researchSignals.slice(0, 10);
+  const total = Math.max(
+    1,
+    items.reduce((sum, item) => sum + Math.max(.1, Number(item.score || item.repoCount || 0)), 0)
+  );
+  const left = 64;
+  const right = 1136;
+  const width = right - left;
+  const top = 138;
+  const rowHeight = 104;
+  const gap = 8;
+  const rows = [items.filter((_, i) => i % 2 === 0), items.filter((_, i) => i % 2 === 1)];
+
+  const rowSvg = rows.map((row, rowIndex) => {
+    const rowTotal = Math.max(
+      .1,
+      row.reduce((sum, item) => sum + Math.max(.1, Number(item.score || item.repoCount || 0)), 0)
+    );
+    let x = left;
+    return row.map((item, i) => {
+      const weight = Math.max(.1, Number(item.score || item.repoCount || 0));
+      const w = Math.max(104, (width - gap * Math.max(0, row.length - 1)) * (weight / rowTotal));
+      const bounded = Math.min(w, right - x);
+      const y = top + rowIndex * (rowHeight + gap);
+      const color = signalColor(rowIndex * 5 + i);
+      const label = compactText(titleCaseTopic(item.slug), 18);
+      const repos = Number(item.repoCount || 0);
+      const block =
+        '<g>' +
+          '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(1, bounded).toFixed(1) +
+            '" height="' + rowHeight + '" rx="16" fill="' + color + '" fill-opacity=".12" stroke="' + color + '" stroke-opacity=".55">' +
+            '<animate attributeName="fill-opacity" values=".08;.18;.08" dur="' + (4.2 + i * .41 + rowIndex * .6).toFixed(2) + 's" repeatCount="indefinite"/>' +
+          '</rect>' +
+          '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="0" height="' + rowHeight +
+            '" rx="16" fill="' + color + '" fill-opacity=".09">' +
+            '<animate attributeName="width" values="0;' + Math.max(1, bounded).toFixed(1) + ';' + Math.max(1, bounded).toFixed(1) +
+              '" keyTimes="0;.26;1" dur="' + (5 + i * .22).toFixed(2) + 's" repeatCount="indefinite"/>' +
+          '</rect>' +
+          '<text x="' + (x + 16).toFixed(1) + '" y="' + (y + 38) + '" fill="' + t.ink +
+            '" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="750">' + xml(label) + '</text>' +
+          '<text x="' + (x + 16).toFixed(1) + '" y="' + (y + 61) + '" fill="' + t.muted +
+            '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">' +
+            repos + ' repos · score ' + Number(item.score || 0).toFixed(1) + '</text>' +
+          '<circle cx="' + (x + bounded - 16).toFixed(1) + '" cy="' + (y + 18) + '" r="4" fill="' + color + '">' +
+            '<animate attributeName="r" values="3;6;3" dur="' + (2.8 + i * .19).toFixed(2) + 's" repeatCount="indefinite"/>' +
+          '</circle>' +
+        '</g>';
+      x += bounded + gap;
+      return block;
+    }).join('');
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="weighted-treemap" data-motion-grammar="tile-reveal" width="1200" height="390" viewBox="0 0 1200 390">' +
+    '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH COMPOSITION / 01B</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Weighted research-signal mosaic</text>' +
+    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Tile area follows the current research-signal score; labels report repository coverage.</text>' +
+    '<line x1="64" y1="118" x2="1136" y2="118" stroke="' + t.line + '"/>' +
+    rowSvg +
+    scanningVeil(t, semanticColors.cyan, 64, 132, 1072, 226, 11) +
+    sectionChrome(t, 1, 390) +
+    svgBrandMark(t, 1136, 374) +
+  '</svg>';
+};
+
+const activityCadenceSvg = (themeName) => {
+  const t = themes[themeName];
+  const nowMs = Date.now();
+  const windowDays = 180;
+  const startMs = nowMs - windowDays * 24 * 60 * 60 * 1000;
+  const left = 86;
+  const right = 1124;
+  const width = right - left;
+  const lanes = [
+    {
+      label: 'PUSH',
+      y: 190,
+      color: semanticColors.blue,
+      events: recent.map(repo => ({
+        date: String(repo.pushed_at || ''),
+        label: repo.name
+      }))
+    },
+    {
+      label: 'RELEASE',
+      y: 286,
+      color: semanticColors.green3,
+      events: recentReleases.map(release => ({
+        date: String(release.published_at || ''),
+        label: release.repo + ' ' + (release.tag || release.name || '')
+      }))
+    }
+  ];
+
+  const xFor = value => {
+    const time = Date.parse(value || '');
+    const ratio = Number.isFinite(time)
+      ? Math.max(0, Math.min(1, (time - startMs) / Math.max(1, nowMs - startMs)))
+      : 0;
+    return left + ratio * width;
+  };
+
+  const ticks = [180, 120, 90, 60, 30, 0].map(days => {
+    const x = left + (1 - days / windowDays) * width;
+    return '<line x1="' + x.toFixed(1) + '" y1="138" x2="' + x.toFixed(1) + '" y2="326" stroke="' + t.line + '" stroke-dasharray="2 7"/>' +
+      '<text x="' + x.toFixed(1) + '" y="348" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="' + (days === 180 ? 'start' : days === 0 ? 'end' : 'middle') + '">' +
+      (days === 0 ? 'NOW' : '-' + days + 'D') + '</text>';
+  }).join('');
+
+  const laneSvg = lanes.map((lane, laneIndex) => {
+    const events = lane.events
+      .filter(event => {
+        const time = Date.parse(event.date || '');
+        return Number.isFinite(time) && time >= startMs;
+      })
+      .slice(0, 12);
+    const nodes = events.map((event, i) => {
+      const x = xFor(event.date);
+      const height = 18 + (i % 3) * 7;
+      return '<g>' +
+        '<line x1="' + x.toFixed(1) + '" y1="' + lane.y + '" x2="' + x.toFixed(1) + '" y2="' + (lane.y - height) + '" stroke="' + lane.color + '" stroke-width="2.2" opacity=".72"/>' +
+        '<circle cx="' + x.toFixed(1) + '" cy="' + (lane.y - height) + '" r="4.2" fill="' + lane.color + '">' +
+          '<animate attributeName="opacity" values=".35;1;.35" dur="' + (2.4 + i * .19 + laneIndex * .4).toFixed(2) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="r" values="3.4;5.5;3.4" dur="' + (3.2 + i * .17).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '</circle>' +
+      '</g>';
+    }).join('');
+    return '<text x="64" y="' + (lane.y + 4) + '" fill="' + lane.color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" text-anchor="end" letter-spacing="1.3">' + lane.label + '</text>' +
+      '<line x1="' + left + '" y1="' + lane.y + '" x2="' + right + '" y2="' + lane.y + '" stroke="' + t.line + '" stroke-width="1.2"/>' +
+      nodes;
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="event-raster" data-motion-grammar="sweep-cursor" width="1200" height="390" viewBox="0 0 1200 390">' +
+    '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY CADENCE / 14B</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Push and release event raster</text>' +
+    '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Recent repository pushes and releases projected onto a common 180-day cadence window.</text>' +
+    '<line x1="64" y1="118" x2="1136" y2="118" stroke="' + t.line + '"/>' +
+    ticks +
+    laneSvg +
+    '<line x1="' + left + '" y1="142" x2="' + left + '" y2="320" stroke="' + semanticColors.gold + '" stroke-width="2" opacity=".78">' +
+      '<animate attributeName="x1" values="' + left + ';' + right + ';' + left + '" dur="10.5s" repeatCount="indefinite"/>' +
+      '<animate attributeName="x2" values="' + left + ';' + right + ';' + left + '" dur="10.5s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".15;.9;.15" dur="10.5s" repeatCount="indefinite"/>' +
+    '</line>' +
+    kineticGlyph(t, 14, 1080, 60, .5) +
+    sectionChrome(t, 14, 390) +
+    svgBrandMark(t, 1136, 374) +
+  '</svg>';
+};
+
 const metricsSvg = (themeName) => {
   const t = themes[themeName];
   const rows = [...sourceRepos]
@@ -3439,6 +3592,7 @@ await fs.mkdir(ASSETS, { recursive: true });
 const svgRenderers = [
   ['header', profileHeaderSvg],
   ['research', researchAtlasSvg],
+  ['research-mosaic', researchMosaicSvg],
   ['metrics', metricsSvg],
   ['contrib', contributionRhythmSvg],
   ['ticker', tickerSvg],
@@ -3453,6 +3607,7 @@ const svgRenderers = [
   ['footprint', openSourceFootprintSvg],
   ['console', liveConsoleSvg],
   ['activity', activityFlowSvg],
+  ['cadence', activityCadenceSvg],
   ['name', nameGeometrySvg],
   ['publications', publicationConstellationSvg],
   ['footer', footerSvg]
