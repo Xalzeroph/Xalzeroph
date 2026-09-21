@@ -316,6 +316,26 @@ for (const [locale, source] of readmes) {
 }
 
 
+
+const markerNames = [
+  'profile_identity',
+  'publication_stream',
+  'current_signal',
+  'profile_index',
+  'selected_systems',
+  'repository_catalog',
+  'collaboration_stream',
+  'activity_stream',
+  'workflow_status'
+];
+
+const generatedMarkerBlock = (source, name) =>
+  source.match(
+    new RegExp(
+      '<!-- ' + name + ' starts -->([\\s\\S]*?)<!-- ' + name + ' ends -->'
+    )
+  )?.[1] || '';
+
 for (const [locale, source] of readmes) {
   const identityBlock = generatedMarkerBlock(source, 'profile_identity');
   const shieldImages = [...identityBlock.matchAll(/<img\b[^>]+src="([^"]*img\.shields\.io[^"]*)"[^>]*>/g)]
@@ -369,24 +389,6 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
-const markerNames = [
-  'profile_identity',
-  'publication_stream',
-  'current_signal',
-  'profile_index',
-  'selected_systems',
-  'repository_catalog',
-  'collaboration_stream',
-  'activity_stream',
-  'workflow_status'
-];
-
-const generatedMarkerBlock = (source, name) =>
-  source.match(
-    new RegExp(
-      '<!-- ' + name + ' starts -->([\\s\\S]*?)<!-- ' + name + ' ends -->'
-    )
-  )?.[1] || '';
 
 const assertNoOwnedFactLeak = (label, block, forbidden) => {
   for (const token of forbidden) {
