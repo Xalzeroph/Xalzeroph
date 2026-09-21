@@ -1589,6 +1589,7 @@ const profileHeaderSvg = (themeName) => {
     '</g>' +
     '<line x1="68" y1="204" x2="684" y2="204" stroke="url(#heroSpectrum)" stroke-width="1.7" opacity=".86"/>' +
     artisticWordmarkSvg(t, 60, 34, 620, false) +
+    '<text x="68" y="184" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="800" letter-spacing="2.4">' + xml(displayName.toUpperCase()) + '</text>' +
     '<text x="68" y="248" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22">Questions become models. Models become code.</text>' +
     '<text x="68" y="281" fill="' + semanticColors.gold + '" font-family="Georgia,Times New Roman,serif" font-size="22" font-style="italic">Reality tests both.</text>' +
     '<text x="68" y="326" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.4">LIVE CONTEXT</text>' +
