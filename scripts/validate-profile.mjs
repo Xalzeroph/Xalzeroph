@@ -250,13 +250,26 @@ const generatedMarkerBlock = (source, name) =>
     )
   )?.[1] || '';
 
+const isGitHubActionsBadgeSource = value =>
+  /^https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/workflows\/[^/]+\.ya?ml\/badge\.svg\?branch=main$/.test(
+    String(value || '')
+  );
+
+const isGitHubActionsBadgeAnchorBody = value =>
+  /<img\b[^>]*\bsrc="https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/workflows\/[^"]+\.ya?ml\/badge\.svg\?branch=main"[^>]*>/i.test(
+    String(value || '')
+  );
+
 for (const [locale, source] of readmes) {
   for (const name of markerNames) {
     const block = generatedMarkerBlock(source, name);
     const anchors = [...block.matchAll(/<a\s+href="[^"]+">([\s\S]*?)<\/a>/g)];
     for (const match of anchors) {
-      if (!match[1].includes('./assets/links/')) {
-        fail(locale + ' generated marker link is not a local SVG pill: ' + name);
+      if (
+        !match[1].includes('./assets/links/') &&
+        !isGitHubActionsBadgeAnchorBody(match[1])
+      ) {
+        fail(locale + ' generated marker link is neither a local SVG pill nor a GitHub Actions badge: ' + name);
       }
     }
   }
@@ -680,8 +693,12 @@ for (const [locale, source] of readmes) {
     .map(match => match[1]);
 
   for (const imageSource of localImageSources) {
+    if (isGitHubActionsBadgeSource(imageSource)) {
+      continue;
+    }
+
     if (!imageSource.startsWith('./assets/')) {
-      fail(locale + ' README image source must be repository-local: ' + imageSource);
+      fail(locale + ' README image source must be repository-local or an official GitHub Actions badge: ' + imageSource);
       continue;
     }
 
