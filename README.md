@@ -36,16 +36,31 @@
 
 ---
 
-## Research map
+## Research Atlas
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-light.svg">
-  <img alt="Live repository by research-signal matrix derived automatically from public GitHub metadata." src="./assets/profile-research-light.svg" width="100%">
+  <img alt="Repository × research-signal matrix derived from public GitHub metadata." src="./assets/profile-research-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>Topology view</b> · <sub>animated relation view</sub></summary>
+<summary><b>Capability field</b> · <sub>polar view of code and research signals</sub></summary>
+
+<br>
+
+### Capability field
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-capabilities-light.svg">
+  <img alt="Dual polar capability field for code languages and research signals." src="./assets/profile-capabilities-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Topology view</b> · <sub>relation graph</sub></summary>
 
 <br>
 
@@ -63,7 +78,9 @@
 
 <!-- publication_stream ends -->
 
-## Selected systems
+---
+
+## Systems
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-dark.svg">
@@ -114,36 +131,20 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
+---
 
-## Capability index
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-capabilities-light.svg">
-  <img alt="Live capability index derived automatically from repository languages, topics, and metadata." src="./assets/profile-capabilities-light.svg" width="100%">
-</picture>
-
-## Observatory
+## Open Source
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-light.svg">
-  <img alt="Composite live observatory for contribution rhythm, longitudinal activity, repository metrics, collaboration, stars, and releases." src="./assets/profile-observatory-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-light.svg">
+  <img alt="Animated alluvial flow from commits, pull requests, and reviews into public repositories." src="./assets/profile-footprint-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>Deep analytics</b> · <sub>expand the component views</sub></summary>
+<summary><b>Contribution views</b> · <sub>calendar, terrain, and year-over-year trajectory</sub></summary>
 
 <br>
-
-### Open-source pulse
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-light.svg">
-  <img alt="Detailed repository pulse with source counts, stars, forks, language mix, and recent pushes." src="./assets/profile-metrics-light.svg" width="100%">
-</picture>
-
 
 ### Contribution rhythm
 
@@ -169,6 +170,42 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="./assets/profile-trajectory-light.svg" width="100%">
 </picture>
 
+</details>
+
+<details>
+<summary><b>Recent collaboration evidence</b> · <sub>public pull requests</sub></summary>
+
+<br>
+
+<!-- collaboration_stream starts -->
+• <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> — fix(record): persist action returned by robot <sub>· 2026-09-20 · OPEN</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a></kbd> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · OPEN</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a></kbd> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · OPEN</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a></kbd> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · CLOSED</sub><br>
+<!-- collaboration_stream ends -->
+
+</details>
+
+---
+
+## Observatory
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-light.svg">
+  <img alt="Repository-health observatory for freshness, repository counts, languages, stars, forks, and releases." src="./assets/profile-observatory-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>Repository analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
+
+<br>
+
+### Open-source pulse
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-light.svg">
+  <img alt="Detailed repository pulse with source counts, stars, forks, language mix, and recent pushes." src="./assets/profile-metrics-light.svg" width="100%">
+</picture>
+
 ### Star momentum
 
 <picture>
@@ -187,51 +224,25 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 
 </details>
 
-## Open-source collaboration footprint
+---
+
+## Activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-light.svg">
-  <img alt="Public repositories contributed to over the last 365 days, grouped by commits, pull requests, and reviews." src="./assets/profile-footprint-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-light.svg">
+  <img alt="Animated work and release activity flow generated from live repository data." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
 
 <details>
-<summary><b>Recent collaboration evidence</b> · <sub>public pull requests</sub></summary>
-
-<br>
-
-<!-- collaboration_stream starts -->
-• <kbd><a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></kbd> — fix(record): persist action returned by robot <sub>· 2026-09-20 · OPEN</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><b>isaac-sim/IsaacLab #7902</b></a></kbd> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-20 · OPEN</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><b>isaac-sim/IsaacLab #7898</b></a></kbd> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-20 · OPEN</sub><br>• <kbd><a href="https://github.com/isaac-sim/IsaacLab/pull/7900"><b>isaac-sim/IsaacLab #7900</b></a></kbd> — fix(newton): rebind gravity after hard reset <sub>· 2026-09-20 · CLOSED</sub><br>
-<!-- collaboration_stream ends -->
-
-</details>
-
-## Live console
-
-<details>
-<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>
+<summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>
 
 <br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-light.svg">
-  <img alt="Animated terminal-style summary generated from live GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
-</picture>
-
-</details>
-
-## Activity ledger
-
-<details>
-<summary><b>Animated activity</b> · <sub>work and release streams</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-light.svg">
-  <img alt="Animated work and release activity flow generated from live repository data." src="./assets/profile-activity-light.svg" width="100%">
+  <img alt="Animated terminal-style summary generated from GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
 </picture>
 
 </details>
