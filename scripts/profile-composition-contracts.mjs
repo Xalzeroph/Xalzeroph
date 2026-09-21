@@ -13,6 +13,7 @@ export const PROFILE_VIEW_CAPACITY = Object.freeze({
   collaborationRepositories: 8,
   collaborationPullRequests: 8,
   releases: 8,
+  publications: 8,
   longView: 8
 });
 
