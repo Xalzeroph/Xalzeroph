@@ -2970,7 +2970,17 @@ const shieldsBadge = (label, message, href, options = {}) => {
 };
 
 const socialBadgeSpec = (provider, label, url) => {
-  const key = String(provider || '').toLowerCase();
+  let key = String(provider || '').toLowerCase();
+  const value = String(url || '').toLowerCase();
+  if (!key || key === 'generic') {
+    if (/patreon\.com/.test(value)) key = 'patreon';
+    else if (/instagram\.com/.test(value)) key = 'instagram';
+    else if (/(?:^|\W)x\.com|twitter\.com/.test(value)) key = 'twitter';
+    else if (/youtube\.com|youtu\.be/.test(value)) key = 'youtube';
+    else if (/linkedin\.com/.test(value)) key = 'linkedin';
+    else if (/mastodon|fosstodon/.test(value)) key = 'mastodon';
+    else if (/bsky\.app|bluesky/.test(value)) key = 'bluesky';
+  }
   const specs = {
     twitter: { logo: 'x', color: '000000', logoColor: 'ffffff' },
     youtube: { logo: 'youtube', color: 'ff0000', logoColor: 'ffffff' },
