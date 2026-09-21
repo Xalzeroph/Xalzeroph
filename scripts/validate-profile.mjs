@@ -345,6 +345,10 @@ if (!integrityWorkflow.includes('uses: Platane/snk/svg-only@v3') ||
 }
 
 const updaterSource = read('scripts/update-profile.mjs');
+const state = JSON.parse(read('.profile-state.json'));
+if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
+const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
+
 const canonicalLogin = String(data.identity?.login || '').trim();
 const canonicalLoginUpper = canonicalLogin.toUpperCase();
 const canonicalPagesOrigin = canonicalLogin
@@ -364,10 +368,6 @@ if (canonicalLoginUpper && (
   )) {
   fail('profile updater must derive identity text and geometry from the current login');
 }
-
-const state = JSON.parse(read('.profile-state.json'));
-if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
-const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
 if (Number(data.schemaVersion || 0) !== PROFILE_DATA_SCHEMA_VERSION) {
   fail('canonical profile-data.json schemaVersion must match composition contract');

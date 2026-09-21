@@ -9,6 +9,11 @@ on:
     paths:
       - "scripts/update-profile.mjs"
       - "scripts/profile-visual-contracts.mjs"
+      - "scripts/profile-composition-contracts.mjs"
+      - "scripts/profile-selection-policy.mjs"
+      - "scripts/profile-motion-dna.mjs"
+      - "scripts/profile-scale-contracts.mjs"
+      - "scripts/profile-source-client.mjs"
       - "scripts/validate-profile.mjs"
       - "scripts/augment-snake-growth.mjs"
       - ".github/workflows/update-profile.yml"
@@ -19,6 +24,11 @@ on:
       - "README.zh-CN.md"
       - "scripts/update-profile.mjs"
       - "scripts/profile-visual-contracts.mjs"
+      - "scripts/profile-composition-contracts.mjs"
+      - "scripts/profile-selection-policy.mjs"
+      - "scripts/profile-motion-dna.mjs"
+      - "scripts/profile-scale-contracts.mjs"
+      - "scripts/profile-source-client.mjs"
       - "scripts/validate-profile.mjs"
       - ".github/workflows/update-profile.yml"
 
@@ -76,12 +86,13 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from 'node:fs';
           import { PROFILE_RENDER_CONTRACT } from './scripts/profile-visual-contracts.mjs';
+          import { PROFILE_DATA_SCHEMA_VERSION } from './scripts/profile-composition-contracts.mjs';
           const state = JSON.parse(fs.readFileSync('.profile-state.json', 'utf8'));
           const data = JSON.parse(fs.readFileSync('profile-data.json', 'utf8'));
           if (!state.snapshotHash || state.snapshotHash !== data.snapshotHash) {
             throw new Error('Generated state/data snapshot hashes diverged.');
           }
-          if (state.version !== PROFILE_RENDER_CONTRACT || data.schemaVersion !== 4) {
+          if (state.version !== PROFILE_RENDER_CONTRACT || data.schemaVersion !== PROFILE_DATA_SCHEMA_VERSION) {
             throw new Error('Generated profile schema/render contract is stale.');
           }
           console.log(JSON.stringify({ ok: true, snapshotHash: state.snapshotHash }));
