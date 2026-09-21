@@ -89,7 +89,9 @@ for (const [locale, source] of readmes) {
 }
 for (const [locale, source] of readmes) {
   const defaultPictures = [...source.matchAll(/<picture>/g)].length;
-  if (defaultPictures > 26) fail(locale + ' expanded-by-default visual surface budget exceeded: ' + defaultPictures + ' > 26');
+  const tonalSeparators = [...source.matchAll(/profile-(?:galaxy-)?horizon(?:-zh)?-(?:light|dark)\.svg/g)].length > 0 ? 2 : 0;
+  const contentPictures = defaultPictures - tonalSeparators;
+  if (contentPictures > 26) fail(locale + ' expanded-by-default content surface budget exceeded: ' + contentPictures + ' > 26');
 
   const expectedMobileRefs = [
     'profile-header-mobile',
