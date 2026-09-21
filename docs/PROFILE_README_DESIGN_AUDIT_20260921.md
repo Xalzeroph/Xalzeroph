@@ -1278,3 +1278,15 @@ v16 replaces that race-prone check with an internal snapshot-consistency asserti
 - canonical profile schema remains v4.
 
 The hourly updater still uses the hash gate for normal scheduled runs, so README/assets are only rewritten when the canonical public snapshot genuinely changes.
+
+
+### v16.1 — remove residual dashboard/orbit language
+
+The post-generation review found two residual patterns that contradicted the new art direction:
+
+- the README navigation still used circular rotating “READING ORBIT” nodes;
+- NOW still rendered as a conventional two-column HTML table.
+
+Both are removed.
+
+Navigation is now a **deep-field index**: a single spectral axis, tiny signal points, alternating editorial labels, and one tracer. NOW is now a text-led live ledger with vertical rhythm rather than a dashboard table. The Systems constellation also uses inward-aligned labels on the right side so long live repository descriptions cannot visually spill beyond the canvas.

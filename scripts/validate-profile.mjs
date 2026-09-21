@@ -851,7 +851,7 @@ const forbiddenChineseUiFragments = [
   '>ACTIVITY<',
   'Work → release timeline',
   'RECENT PUSHES',
-  'READING ORBIT / 17',
+  'DEEP FIELD INDEX / 17',
   'Generated from the current README section structure',
   'SECTION COUNT',
   'BUILDING',
@@ -1006,7 +1006,7 @@ for (const theme of ['light', 'dark']) {
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
     ['publications', 'PUBLICATION CONSTELLATION / 16', '论文星座 / 16'],
-    ['navigation', 'READING ORBIT / 17', '阅读轨道 / 17']
+    ['navigation', 'DEEP FIELD INDEX / 17', '深空索引 / 17']
   ]) {
     if (!read('assets/profile-' + stem + '-' + theme + '.svg').includes(enToken)) {
       fail(stem + ' title missing in ' + theme + ' asset');
@@ -1202,6 +1202,17 @@ for (const [locale, source] of readmes) {
     if (!/\bwidth="64"/.test(image[0]) || !/\bheight="64"/.test(image[0])) {
       fail(locale + ' GitHub achievement badge must preserve the native 64×64 presentation size');
     }
+  }
+}
+
+for (const theme of ['light', 'dark']) {
+  const nav = read('assets/profile-navigation-' + theme + '.svg');
+  if (!nav.includes('data-visual-grammar="field-index"') ||
+      !nav.includes('data-motion-grammar="index-trace"')) {
+    fail('navigation must remain a deep-field index in ' + theme);
+  }
+  if (/type="rotate"|READING ORBIT/.test(nav)) {
+    fail('navigation regressed to orbital UI in ' + theme);
   }
 }
 

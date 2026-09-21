@@ -33,7 +33,7 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">
-  <img alt="由当前 README 章节结构自动生成的动态阅读轨道。" src="./assets/profile-navigation-zh-light.svg" width="100%">
+  <img alt="由当前 README 章节结构自动生成的动态深空索引。" src="./assets/profile-navigation-zh-light.svg" width="100%">
 </picture>
 
 <p align="center"><sub>档案索引</sub><br><a href="#研究图谱"><img alt="研究图谱" src="./assets/links/anchor-6aef2cf2.svg" height="32"></a> &nbsp;·&nbsp; <a href="#系统"><img alt="系统" src="./assets/links/anchor-a713d4cb.svg" height="32"></a> &nbsp;·&nbsp; <a href="#开源"><img alt="开源" src="./assets/links/anchor-583ceaf0.svg" height="32"></a> &nbsp;·&nbsp; <a href="#观测台"><img alt="观测台" src="./assets/links/anchor-2ef72cf4.svg" height="32"></a><br><a href="#活动"><img alt="活动" src="./assets/links/anchor-c16c20c0.svg" height="32"></a></p>

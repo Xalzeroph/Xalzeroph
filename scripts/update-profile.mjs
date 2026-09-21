@@ -2001,17 +2001,22 @@ const selectedSystemsOrbitSvg = (themeName) => {
     const color = signalColor(i);
     const license = repo.license?.spdx_id || repo.license?.name || '';
     const meta = [license, repo.homepage ? 'HOMEPAGE' : 'PUBLIC SOURCE'].filter(Boolean).join(' · ');
-    const desc = compactText(repo.description || 'Public source system', 52);
+    const desc = compactText(repo.description || 'Public source system', x >= 800 ? 39 : 46);
+    const rightSide = x >= 800;
+    const textX = rightSide ? x - 16 : x + 16;
+    const anchor = rightSide ? 'end' : 'start';
+    const lineX1 = rightSide ? x - 88 : x + 12;
+    const lineX2 = rightSide ? x - 12 : x + 88;
     return '<g>' +
       '<circle cx="' + x + '" cy="' + y + '" r="16" fill="' + color + '" opacity=".07">' +
         '<animate attributeName="r" values="11;21;11" dur="' + (5.4 + i * .61).toFixed(2) + 's" repeatCount="indefinite"/>' +
         '<animate attributeName="opacity" values=".03;.16;.03" dur="' + (5.4 + i * .61).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<circle cx="' + x + '" cy="' + y + '" r="3.6" fill="' + color + '"/>' +
-      '<line x1="' + (x + 12) + '" y1="' + y + '" x2="' + (x + 88) + '" y2="' + y + '" stroke="' + color + '" stroke-width="1" opacity=".52"/>' +
-      '<text x="' + (x + 16) + '" y="' + (y - 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
-      '<text x="' + (x + 16) + '" y="' + (y + 22) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">' + xml(desc) + '</text>' +
-      '<text x="' + (x + 16) + '" y="' + (y + 43) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(meta) + '</text>' +
+      '<line x1="' + lineX1 + '" y1="' + y + '" x2="' + lineX2 + '" y2="' + y + '" stroke="' + color + '" stroke-width="1" opacity=".52"/>' +
+      '<text x="' + textX + '" y="' + (y - 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic" text-anchor="' + anchor + '">' + xml(compactText(repo.name, 24)) + '</text>' +
+      '<text x="' + textX + '" y="' + (y + 22) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10" text-anchor="' + anchor + '">' + xml(desc) + '</text>' +
+      '<text x="' + textX + '" y="' + (y + 43) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="' + anchor + '">' + xml(meta) + '</text>' +
     '</g>';
   }).join('');
 
@@ -3611,7 +3616,7 @@ const currentSignalMarkdown = (locale = 'en') => {
   const shipping = currentNow.shipping;
   const contributing = currentNow.contributing;
 
-  const lines = [];
+  const sections = [];
   if (buildingItems.length) {
     const items = buildingItems.map(repo => {
       const date = String(repo.pushed_at || '').slice(0, 10);
@@ -3619,10 +3624,9 @@ const currentSignalMarkdown = (locale = 'en') => {
       return linkChip(repo.name, repo.html_url, { strong: true }) +
         (meta ? ' <sub>· ' + xml(meta) + '</sub>' : '');
     }).join('<br>');
-    lines.push([
-      locale === 'zh' ? '构建中' : 'BUILDING',
-      items
-    ]);
+    sections.push(
+      '<sub><b>' + (locale === 'zh' ? '构建中' : 'BUILDING') + '</b></sub><br>' + items
+    );
   }
 
   if (shipping) {
@@ -3631,23 +3635,23 @@ const currentSignalMarkdown = (locale = 'en') => {
       [shipping.repository, shipping.tag || shipping.name].filter(Boolean).join(' · '),
       44
     );
-    lines.push([
-      locale === 'zh' ? '已发布' : 'SHIPPING',
+    sections.push(
+      '<sub><b>' + (locale === 'zh' ? '已发布' : 'SHIPPING') + '</b></sub><br>' +
       linkChip(releaseLabel, shipping.url, { strong: true }) +
-        (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
-    ]);
+      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
+    );
   }
 
   if (contributing) {
     const date = String(contributing.occurredAt || '').slice(0, 10);
     const label = contributing.repository + ' #' + String(contributing.number || '');
     const title = compactText(contributing.title || '', 66);
-    lines.push([
-      locale === 'zh' ? '协作中' : 'CONTRIBUTING',
+    sections.push(
+      '<sub><b>' + (locale === 'zh' ? '协作中' : 'CONTRIBUTING') + '</b></sub><br>' +
       linkChip(label, contributing.url, { strong: true }) +
-        (date ? ' <sub>· ' + xml(date) + '</sub>' : '') +
-        (title ? '<br><sub>' + xml(title) + '</sub>' : '')
-    ]);
+      (date ? ' <sub>· ' + xml(date) + '</sub>' : '') +
+      (title ? '<br><sub>' + xml(title) + '</sub>' : '')
+    );
   }
 
   const arcade = linkChip(
@@ -3655,21 +3659,21 @@ const currentSignalMarkdown = (locale = 'en') => {
     'https://xalzeroph.github.io/arcade.html',
     { kind: 'website', strong: true }
   );
-  lines.push([locale === 'zh' ? '游玩' : 'PLAY', arcade]);
+  sections.push(
+    '<sub><b>' + (locale === 'zh' ? '游玩' : 'PLAY') + '</b></sub><br>' + arcade
+  );
 
-  if (!lines.length) return '';
+  if (!sections.length) return '';
 
-  const rows = lines.map(([label, content], i) =>
-    '<tr>' +
-      '<td width="18%" valign="top"><sub><b>' + xml(label) + '</b></sub></td>' +
-      '<td width="82%" valign="top">' + content + '</td>' +
-    '</tr>'
-  ).join('');
+  const title = locale === 'zh'
+    ? 'NOW · 当前 / 实时工作指针'
+    : 'NOW / LIVE WORK POINTERS';
 
-  return '<p align="left"><sub><b>' +
-    (locale === 'zh' ? 'NOW · 当前 / 实时工作指针' : 'NOW / LIVE WORK POINTERS') +
-    '</b></sub></p>\n<table>' + rows + '</table>';
+  return '<p align="left"><sub><b>' + title + '</b></sub><br><br>' +
+    sections.join('<br><br>') +
+    '</p>';
 };
+
 const selectedSystemsMarkdown = (locale = 'en') => {
   if (!selectedRepos.length) {
     return locale === 'zh' ? '_暂无公共源码仓库。_' : '_No public source repositories available._';
@@ -3827,75 +3831,60 @@ const profileHeadings = (source) =>
 const profileNavigationSvg = (themeName, headings, locale = 'en') => {
   const t = themes[themeName];
   const count = Math.max(1, headings.length);
-  const cols = Math.min(4, count);
-  const rows = Math.ceil(count / cols);
-  const height = 176 + rows * 108;
-  const left = 112;
-  const right = 1088;
-  const top = 150;
-  const rowGap = 104;
-  const rowWidth = right - left;
+  const left = 86;
+  const right = 1114;
+  const y = 176;
+  const step = count > 1 ? (right - left) / (count - 1) : 0;
 
-  const points = headings.map((heading, i) => {
-    const row = Math.floor(i / cols);
-    const col = i % cols;
-    const itemsInRow = Math.min(cols, count - row * cols);
-    const reversed = row % 2 === 1;
-    const logicalCol = reversed ? itemsInRow - 1 - col : col;
-    const x = itemsInRow === 1
-      ? 600
-      : left + logicalCol * (rowWidth / (itemsInRow - 1));
-    const y = top + row * rowGap;
-    return { heading, i, x, y, color: signalColor(i) };
-  });
-
-  const path = points.map((point, i) =>
-    (i === 0 ? 'M ' : ' L ') + point.x.toFixed(1) + ' ' + point.y.toFixed(1)
-  ).join('');
+  const points = headings.map((heading, i) => ({
+    heading,
+    i,
+    x: count === 1 ? 600 : left + i * step,
+    y,
+    color: signalColor(i)
+  }));
 
   const nodes = points.map(({ heading, i, x, y, color }) => {
     const number = String(i + 1).padStart(2, '0');
-    const label = compactText(heading, 24);
+    const label = compactText(heading, 22);
     const slug = githubHeadingAnchor(heading);
+    const above = i % 2 === 0;
+    const labelY = above ? y - 38 : y + 48;
+    const slugY = above ? y - 19 : y + 68;
     return '<g>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="24" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.6">' +
-        '<animate attributeName="r" values="21;27;21" dur="' + (3.2 + i * .24).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<line x1="' + x.toFixed(1) + '" y1="' + (y - 18) + '" x2="' + x.toFixed(1) + '" y2="' + (y + 18) + '" stroke="' + t.line + '" stroke-width=".8"/>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="3.8" fill="' + color + '">' +
+        '<animate attributeName="r" values="2.7;5.4;2.7" dur="' + (4.2 + i * .37).toFixed(2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".45;1;.45" dur="' + (4.2 + i * .37).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="34" fill="none" stroke="' + color + '" stroke-width=".9" stroke-dasharray="3 8" opacity=".38">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" dur="' + (9 + i * .7).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" text-anchor="middle">' + number + '</text>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + 51).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" text-anchor="middle">' + xml(label) + '</text>' +
-      '<text x="' + x.toFixed(1) + '" y="' + (y + 66).toFixed(1) + '" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7" text-anchor="middle">#' + xml(slug) + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (labelY - 19) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="800" text-anchor="middle">' + number + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + labelY + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="17" font-style="italic" text-anchor="middle">' + xml(label) + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + slugY + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">#' + xml(slug) + '</text>' +
     '</g>';
   }).join('');
 
-  const title = locale === 'zh' ? '阅读轨道 / 17' : 'READING ORBIT / 17';
+  const title = locale === 'zh' ? '深空索引 / 17' : 'DEEP FIELD INDEX / 17';
   const subtitle = locale === 'zh'
-    ? '由当前 README 章节结构自动生成'
-    : 'Generated from the current README section structure';
+    ? '五个信息域，一条连续的阅读场'
+    : 'Five domains, one continuous reading field';
   const countLabel = locale === 'zh' ? '章节数' : 'SECTION COUNT';
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '" data-section-count="' + headings.length + '" data-locale="' + locale + '">' +
-    '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" data-section-count="' + headings.length + '" data-locale="' + locale + '" data-visual-grammar="field-index" data-motion-grammar="index-trace">' +
+    '<defs><linearGradient id="indexSpectrum" x1="0" y1="0" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="' + semanticColors.blue + '"/><stop offset=".28" stop-color="' + semanticColors.violet + '"/><stop offset=".55" stop-color="' + semanticColors.cyan + '"/><stop offset=".78" stop-color="' + semanticColors.magenta + '"/><stop offset="1" stop-color="' + semanticColors.gold + '"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">' + title + '</text>' +
-    '<text x="64" y="77" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">' + subtitle + '</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">' + subtitle + '</text>' +
     '<text x="1136" y="42" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="700" text-anchor="end">' + countLabel + ' / ' + headings.length + '</text>' +
-    '<line x1="64" y1="96" x2="1136" y2="96" stroke="' + t.line + '"/>' +
-    (path
-      ? '<path d="' + path + '" fill="none" stroke="' + t.line + '" stroke-width="1.4" stroke-dasharray="5 9" opacity=".72">' +
-          '<animate attributeName="stroke-dashoffset" values="0;-42" dur="5.8s" repeatCount="indefinite"/>' +
-        '</path>' +
-        '<circle r="4.5" fill="' + semanticColors.gold + '">' +
-          '<animateMotion path="' + path + '" dur="' + Math.max(7, headings.length * 1.35).toFixed(1) + 's" repeatCount="indefinite"/>' +
-          '<animate attributeName="r" values="3;6;3" dur="1.7s" repeatCount="indefinite"/>' +
-        '</circle>'
-      : '') +
+    '<line x1="64" y1="100" x2="1136" y2="100" stroke="' + t.line + '"/>' +
+    '<line x1="' + left + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="url(#indexSpectrum)" stroke-width="1.2" opacity=".46"/>' +
+    '<line x1="' + left + '" y1="' + (y + 1) + '" x2="' + right + '" y2="' + (y + 1) + '" stroke="' + t.line + '" stroke-width=".6" stroke-dasharray="2 12"/>' +
+    '<circle r="4" fill="' + semanticColors.gold + '"><animateMotion path="M ' + left + ' ' + y + ' L ' + right + ' ' + y + '" dur="' + Math.max(9, headings.length * 1.8).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
     nodes +
-    scanningVeil(t, semanticColors.violet, 70, 108, 1060, height - 146, 13) +
-    kineticGlyph(t, 17, 1080, 58, .5) +
-    sectionChrome(t, 17, height) +
-    svgBrandMark(t, 1136, height - 18) +
+    '<text x="1136" y="304" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">STRUCTURE AS FIELD · NOT ORBIT</text>' +
+    sectionChrome(t, 17, 330) +
+    svgBrandMark(t, 1136, 310) +
   '</svg>';
 };
 
@@ -4127,24 +4116,26 @@ const mobileActivitySvg = (themeName) => {
 const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
   const t = themes[themeName];
   const items = headings.slice(0, 6);
-  const height = 124 + items.length * 68;
+  const height = 132 + items.length * 68;
   const nodes = items.map((heading, i) => {
-    const y = 128 + i * 68;
-    return '<circle cx="64" cy="' + y + '" r="15" fill="' + t.bg + '" stroke="' + signalColor(i) + '" stroke-width="2">' +
-      '<animate attributeName="r" values="13;17;13" dur="' + (3.2 + i * .3).toFixed(1) + 's" repeatCount="indefinite"/>' +
+    const y = 138 + i * 68;
+    const color = signalColor(i);
+    return '<circle cx="54" cy="' + y + '" r="3.8" fill="' + color + '">' +
+      '<animate attributeName="r" values="2.8;5.2;2.8" dur="' + (4 + i * .35).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".45;1;.45" dur="' + (4 + i * .35).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<text x="64" y="' + (y + 4) + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="800" text-anchor="middle">' + String(i + 1).padStart(2,'0') + '</text>' +
-      '<text x="98" y="' + (y + 6) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22">' + xml(compactText(heading, 26)) + '</text>';
+      '<text x="78" y="' + (y - 11) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="800">' + String(i + 1).padStart(2,'0') + '</text>' +
+      '<text x="78" y="' + (y + 14) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22" font-style="italic">' + xml(compactText(heading, 26)) + '</text>';
   }).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg"' +
     (locale === 'zh' ? ' lang="zh-CN"' : '') +
     ' width="720" height="' + height + '" viewBox="0 0 720 ' + height +
-    '" data-section-count="' + headings.length + '" data-mobile-surface="navigation">' +
+    '" data-section-count="' + headings.length + '" data-mobile-surface="navigation" data-visual-grammar="field-index" data-motion-grammar="index-trace">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
-    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">' + (locale === 'zh' ? '阅读轨道' : 'READING ORBIT') + '</text>' +
-    '<text x="34" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">' + (locale === 'zh' ? '五个信息域，一条阅读路径' : 'Five domains, one reading path') + '</text>' +
-    '<line x1="64" y1="118" x2="64" y2="' + (height - 30) + '" stroke="' + t.line + '" stroke-width="2" stroke-dasharray="5 9">' +
-      '<animate attributeName="stroke-dashoffset" values="0;-42" dur="6s" repeatCount="indefinite"/>' +
+    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">' + (locale === 'zh' ? '深空索引' : 'DEEP FIELD INDEX') + '</text>' +
+    '<text x="34" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">' + (locale === 'zh' ? '五个信息域，一条连续阅读场' : 'Five domains, one continuous field') + '</text>' +
+    '<line x1="54" y1="116" x2="54" y2="' + (height - 28) + '" stroke="' + t.line + '" stroke-width="1.2" stroke-dasharray="2 11">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-52" dur="11s" repeatCount="indefinite"/>' +
     '</line>' +
     nodes +
   '</svg>';
