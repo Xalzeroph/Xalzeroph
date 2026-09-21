@@ -61,6 +61,59 @@ const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
+if (Number(data.schemaVersion || 0) !== 2) {
+  fail('canonical profile-data.json schemaVersion must be 2');
+}
+
+const canonicalNow = data.now || {};
+for (const [lane, item] of Object.entries({
+  building: canonicalNow.building,
+  shipping: canonicalNow.shipping,
+  contributing: canonicalNow.contributing
+})) {
+  if (item == null) continue;
+  if (!item || typeof item !== 'object') {
+    fail('canonical now.' + lane + ' must be an object or null');
+    continue;
+  }
+  if (!String(item.repository || '').trim()) {
+    fail('canonical now.' + lane + '.repository is required');
+  }
+  if (!/^https:\/\/github\.com\//.test(String(item.url || ''))) {
+    fail('canonical now.' + lane + '.url must be a GitHub URL');
+  }
+}
+if (canonicalNow.building && !String(canonicalNow.building.pushedAt || '')) {
+  fail('canonical now.building.pushedAt is required');
+}
+if (canonicalNow.shipping && !String(canonicalNow.shipping.publishedAt || '')) {
+  fail('canonical now.shipping.publishedAt is required');
+}
+if (canonicalNow.contributing) {
+  if (!Number(canonicalNow.contributing.number || 0)) {
+    fail('canonical now.contributing.number is required');
+  }
+  if (!String(canonicalNow.contributing.occurredAt || '')) {
+    fail('canonical now.contributing.occurredAt is required');
+  }
+}
+
+const currentSignalBlock = (source) =>
+  source.match(/<!-- current_signal starts -->([\s\S]*?)<!-- current_signal ends -->/)?.[1] || '';
+
+for (const [locale, source] of readmes) {
+  const block = currentSignalBlock(source);
+  for (const [lane, item] of Object.entries({
+    building: canonicalNow.building,
+    shipping: canonicalNow.shipping,
+    contributing: canonicalNow.contributing
+  })) {
+    if (item?.url && !block.includes('href="' + item.url + '"')) {
+      fail(locale + ' Current Signal does not reference canonical now.' + lane + '.url');
+    }
+  }
+}
+
 for (const [locale, source] of readmes) {
   const catalogMatch = source.match(
     /<!-- repository_catalog starts -->([\s\S]*?)<!-- repository_catalog ends -->/
@@ -344,6 +397,18 @@ for (const theme of ['light', 'dark']) {
 for (const theme of ['light', 'dark']) {
   const ticker = read('assets/profile-ticker-' + theme + '.svg');
   const tickerZh = read('assets/profile-ticker-zh-' + theme + '.svg');
+  for (const item of [
+    canonicalNow.building,
+    canonicalNow.shipping,
+    canonicalNow.contributing
+  ]) {
+    if (item?.repository && !ticker.includes(item.repository)) {
+      fail('English live workbench ticker missing canonical repository ' + item.repository + ' in ' + theme + ' asset');
+    }
+    if (item?.repository && !tickerZh.includes(item.repository)) {
+      fail('Chinese live workbench ticker missing canonical repository ' + item.repository + ' in ' + theme + ' asset');
+    }
+  }
   for (const token of ['BUILDING', 'SHIPPING', 'CONTRIBUTING']) {
     if (!ticker.includes(token)) fail('live workbench ticker missing ' + token + ' in ' + theme + ' asset');
   }
