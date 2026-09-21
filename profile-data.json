@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "snapshotHash": "885bfef0597ad1d3c336fa3541db0496a11f92d6ccd9b5a33f33386086276b42",
   "identity": {
     "login": "Xalzeroph",
@@ -3515,5 +3515,30 @@
     "githubGraphql": "https://api.github.com/graphql",
     "orcidWorks": "https://pub.orcid.org/v3.0/0009-0000-1782-2981/works",
     "generatedBy": "scripts/update-profile.mjs"
+  },
+  "now": {
+    "building": {
+      "repository": "Noetrium",
+      "url": "https://github.com/Xalzeroph/Noetrium",
+      "pushedAt": "2026-09-21T00:08:36Z",
+      "language": "Python",
+      "stars": 2
+    },
+    "shipping": {
+      "repository": "Charterion",
+      "tag": "v0.5.0",
+      "name": "Charterion v0.5.0",
+      "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0",
+      "publishedAt": "2026-08-31T12:07:20Z",
+      "prerelease": false
+    },
+    "contributing": {
+      "repository": "huggingface/lerobot",
+      "number": 4683,
+      "title": "fix(record): persist action returned by robot",
+      "url": "https://github.com/huggingface/lerobot/pull/4683",
+      "occurredAt": "2026-09-20T23:38:48Z",
+      "state": "OPEN"
+    }
   }
 }
