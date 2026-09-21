@@ -70,6 +70,30 @@ for (const [locale, source] of readmes) {
   }
 }
 
+const contributorPortfolio = data.contributions?.collaboration?.contributorPortfolio || {};
+const contributorNamespaceRoot = String(
+  contributorPortfolio.namespaceRoot || data.identity?.login || ''
+).trim().toLowerCase();
+const contributorNamespaceIsInternal = value => {
+  const candidate = String(value || '').trim().toLowerCase();
+  const explicit = new Set(
+    (Array.isArray(contributorPortfolio.internalNamespaces)
+      ? contributorPortfolio.internalNamespaces
+      : [])
+      .map(item => String(item || '').trim().toLowerCase())
+      .filter(Boolean)
+  );
+  return Boolean(candidate) && (
+    explicit.has(candidate) ||
+    (contributorNamespaceRoot && (
+      candidate === contributorNamespaceRoot ||
+      candidate.startsWith(contributorNamespaceRoot + '-') ||
+      candidate.startsWith(contributorNamespaceRoot + '_') ||
+      candidate.startsWith(contributorNamespaceRoot + '.')
+    ))
+  );
+};
+
 for (const [locale, source] of readmes) {
   for (const [domain, [heading, required]] of Object.entries(ownership[locale])) {
     const block = sectionBlock(source, heading);
@@ -2323,29 +2347,6 @@ if (!data.contributions?.previous?.summary) fail('profile-data.json previous con
 if (!Array.isArray(data.contributions?.collaboration?.contributorPortfolio?.projects)) {
   fail('profile-data.json contributor portfolio projects must be an array');
 }
-const contributorPortfolio = data.contributions?.collaboration?.contributorPortfolio || {};
-const contributorNamespaceRoot = String(
-  contributorPortfolio.namespaceRoot || data.identity?.login || ''
-).trim().toLowerCase();
-const contributorNamespaceIsInternal = value => {
-  const candidate = String(value || '').trim().toLowerCase();
-  const explicit = new Set(
-    (Array.isArray(contributorPortfolio.internalNamespaces)
-      ? contributorPortfolio.internalNamespaces
-      : [])
-      .map(item => String(item || '').trim().toLowerCase())
-      .filter(Boolean)
-  );
-  return Boolean(candidate) && (
-    explicit.has(candidate) ||
-    (contributorNamespaceRoot && (
-      candidate === contributorNamespaceRoot ||
-      candidate.startsWith(contributorNamespaceRoot + '-') ||
-      candidate.startsWith(contributorNamespaceRoot + '_') ||
-      candidate.startsWith(contributorNamespaceRoot + '.')
-    ))
-  );
-};
 if (contributorPortfolio.namespacePolicy !== 'profile-root-derived-v1') {
   fail('profile-data.json contributor namespace policy is stale');
 }
