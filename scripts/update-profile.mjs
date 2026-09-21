@@ -4528,9 +4528,7 @@ const longViewMarkdown = (locale = 'en') => {
 const achievementWallMarkdown = (locale = 'en') => {
   const items = githubAchievements
     .filter(item =>
-      /^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\//.test(
-        String(item.imageUrl || '')
-      )
+      /^https:\/\/github\.githubassets\.com\//.test(String(item.imageUrl || ''))
     )
     .slice(0, 12);
 
