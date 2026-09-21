@@ -18,10 +18,60 @@ for (const [locale, source] of readmes) {
   if (defaultPictures > 9) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 9');
 }
 
+for (const [locale, source] of readmes) {
+  if (source.includes('</b> ? <sub>')) {
+    fail(locale + ' kinetic disclosure contains placeholder punctuation');
+  }
+  if (locale === 'zh' && source.includes('????')) {
+    fail('Chinese README contains corrupted placeholder text');
+  }
+}
+
+if (!readme.includes('<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>')) {
+  fail('English animated terminal disclosure label drifted');
+}
+if (!readme.includes('<summary><b>Animated activity</b> · <sub>work and release streams</sub></summary>')) {
+  fail('English animated activity disclosure label drifted');
+}
+if (!readmeZh.includes('<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>')) {
+  fail('Chinese animated terminal disclosure label drifted');
+}
+if (!readmeZh.includes('<summary><b>动态活动</b> · <sub>工作与发布流</sub></summary>')) {
+  fail('Chinese animated activity disclosure label drifted');
+}
+
+if (!readme.includes('<sub>SOCIAL &nbsp;·&nbsp;')) fail('English secondary social rail missing');
+if (!readmeZh.includes('<sub>社交 &nbsp;·&nbsp;')) fail('Chinese secondary social rail missing');
+if (!readme.includes('<sub>NOW</sub> &nbsp;·&nbsp; <sub>BUILDING</sub>')) fail('English live NOW signal missing');
+if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
+if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
+if (!readmeZh.includes('<sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<sub>发布</sub>')) fail('Chinese shipping signal missing');
+if (!readmeZh.includes('<sub>协作</sub>')) fail('Chinese contributing signal missing');
+
+if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
+  fail('English automatic repository catalog disclosure missing');
+}
+if (!readmeZh.includes('<summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>')) {
+  fail('Chinese automatic repository catalog disclosure missing');
+}
+
 const workflow = read('.github/workflows/update-profile.yml');
 const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
+
+for (const [locale, source] of readmes) {
+  const catalogMatch = source.match(
+    /<!-- repository_catalog starts -->([\s\S]*?)<!-- repository_catalog ends -->/
+  );
+  const links = catalogMatch ? [...catalogMatch[1].matchAll(/<a\s+href=/g)].length : 0;
+  const expected = Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0;
+  if (links !== expected) {
+    fail(locale + ' repository catalog count does not match canonical source repositories');
+  }
+}
+
 
 const markerNames = [
   'profile_identity',
@@ -29,6 +79,7 @@ const markerNames = [
   'current_signal',
   'profile_index',
   'selected_systems',
+  'repository_catalog',
   'collaboration_stream',
   'activity_stream'
 ];
@@ -263,7 +314,11 @@ const forbiddenChineseUiFragments = [
   '>aleph<',
   'READING ORBIT / 17',
   'Generated from the current README section structure',
-  'SECTION COUNT'
+  'SECTION COUNT',
+  'BUILDING',
+  'SHIPPING',
+  'CONTRIBUTING',
+  'SOURCE REPOS'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -287,6 +342,15 @@ for (const theme of ['light', 'dark']) {
 }
 
 for (const theme of ['light', 'dark']) {
+  const ticker = read('assets/profile-ticker-' + theme + '.svg');
+  const tickerZh = read('assets/profile-ticker-zh-' + theme + '.svg');
+  for (const token of ['BUILDING', 'SHIPPING', 'CONTRIBUTING']) {
+    if (!ticker.includes(token)) fail('live workbench ticker missing ' + token + ' in ' + theme + ' asset');
+  }
+  for (const token of ['构建', '发布', '协作', '源码仓库']) {
+    if (!tickerZh.includes(token)) fail('Chinese live workbench ticker missing ' + token + ' in ' + theme + ' asset');
+  }
+
   const header = read('assets/profile-header-' + theme + '.svg');
   const headerZh = read('assets/profile-header-zh-' + theme + '.svg');
   const login = String(data.identity?.login || '');

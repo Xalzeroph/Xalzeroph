@@ -7,7 +7,9 @@
 <p align="right"><b>English</b> &nbsp;·&nbsp; <a href="./README.zh-CN.md">中文</a></p>
 
 <!-- profile_identity starts -->
-<p align="center"><a href="https://xalzeroph.github.io/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+<p align="center"><a href="https://xalzeroph.github.io/">Website</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph">GitHub</a> &nbsp;·&nbsp; <a href="https://orcid.org/0009-0000-1782-2981">ORCID</a></p>
+
+<p align="center"><sub>SOCIAL &nbsp;·&nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0">Patreon</a> &nbsp;·&nbsp; <a href="https://instagram.com/Xalzeroph">Instagram</a> &nbsp;·&nbsp; <a href="https://x.com/Xalzeroph">X</a> &nbsp;·&nbsp; <a href="https://youtube.com/@Xalzeroph">YouTube</a></sub></p>
 
 <p align="center"><sub>Chengdu Sichuan · Open to work</sub></p>
 <!-- profile_identity ends -->
@@ -19,7 +21,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>CURRENT</sub> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a></p>
+<p align="center"><sub>NOW</sub> &nbsp;·&nbsp; <sub>BUILDING</sub> <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>SHIPPING</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>CONTRIBUTING</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> <sub>· 2026-09-20</sub></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -98,6 +100,17 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <sub>Agent Orchestration · AI Agents · Browser Automation</sub>
 </td></tr></table>
 <!-- selected_systems ends -->
+
+</details>
+
+<details>
+<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>
+
+<br>
+
+<!-- repository_catalog starts -->
+• <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>— Python · 2 ★ · 1 forks · pushed 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> <sub>— Rust · 3 ★ · pushed 2026-09-20</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a> <sub>— Python · 1 ★ · pushed 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a> <sub>— TypeScript · 3 ★ · pushed 2026-09-08</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a> <sub>— Python · 1 ★ · pushed 2026-07-18</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a> <sub>— Python · 1 ★ · pushed 2026-05-23</sub><br>
+<!-- repository_catalog ends -->
 
 </details>
 
@@ -196,7 +209,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 ## Live console
 
 <details>
-<summary><b>Animated terminal</b> ? <sub>live GitHub-native status</sub></summary>
+<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>
 
 <br>
 
@@ -211,7 +224,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 ## Activity ledger
 
 <details>
-<summary><b>Animated activity</b> ? <sub>work and release streams</sub></summary>
+<summary><b>Animated activity</b> · <sub>work and release streams</sub></summary>
 
 <br>
 
