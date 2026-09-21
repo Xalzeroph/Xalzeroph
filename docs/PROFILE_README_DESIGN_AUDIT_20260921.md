@@ -636,3 +636,96 @@ Consequences:
 The pull-request preview artifact explicitly enables hidden files so `.profile-state.json` is included alongside README, canonical data, and assets. The preview is therefore a complete internally consistent generated snapshot, not a partial rendering package.
 
 Finally, hyperlink treatment is a profile-wide contract: every HTML hyperlink in either localized README must render through the local capsule system. Bare `<a>` UI links and `<kbd>` pseudo-chips are rejected by validation.
+
+
+## Top-profile synthesis: five information domains
+
+This pass was derived from a direct audit of high-signal GitHub Profile READMEs rather than from an unconstrained visual redesign.
+
+### Patterns absorbed
+
+- **tw93 / Simon Willison** — keep the default page short while generated release/work/content streams keep it current.
+- **Orhun** — make “what is happening now” explicit instead of forcing readers to infer it from a contribution graph.
+- **jh3y** — give the profile one unmistakable focal visual rather than treating every surface as equal.
+- **rednafi** — concise editorial text can carry more identity than a wall of widgets.
+- **BEPb / DenverCoder1 / Gautam Krishna / Jaywcjlove** — broad information coverage and catalogs are useful, but large inventories belong behind progressive disclosure.
+- Large badge walls, visitor counters, externally hosted stats cards, trophy grids, snake widgets, and Mermaid diagrams are intentionally rejected.
+
+### Information ownership
+
+The README has exactly five top-level information domains. A factual signal has one owner; other domains must not repeat it.
+
+1. **Research Atlas**
+   - repository × research-signal matrix — default surface;
+   - capability field — polar detail;
+   - research topology — relation detail;
+   - ORCID research outputs — conditional detail.
+2. **Systems**
+   - selected-system constellation — default surface;
+   - selected repository evidence — detail;
+   - every public source repository — automatic factual catalog.
+3. **Open Source**
+   - contribution-type → public-repository alluvial flow — default surface;
+   - contribution calendar/rhythm, terrain, and current-vs-previous trajectory — details;
+   - canonical public PR evidence — detail.
+4. **Observatory**
+   - repository-health bento — default surface;
+   - repository pulse, star history, and milestones — details;
+   - GitHub-native Profile updater workflow status — health detail.
+   - It must not repeat contribution-calendar, collaboration-PR, or contribution-trajectory data.
+5. **Activity**
+   - work/release activity flow — default surface;
+   - live console — detail;
+   - recent work/release evidence — detail;
+   - identity-name geometry remains a late disclosure rather than a sixth information domain.
+
+Hero is not a data domain. It owns identity, the stable signature, primary links, and the canonical **NOW** state.
+
+### Visual grammar allocation
+
+Different information domains intentionally use different geometries:
+
+- Hero — wireframe/tesseract + crosshair coordinate system.
+- Reading orbit — serpentine route / traveling locator.
+- Research matrix — matrix / relational dot field.
+- Capability — paired polar-radar fields; no horizontal bar chart.
+- Research topology — graph / packet routing.
+- Systems — orbital constellation.
+- Open Source — alluvial/Sankey-style curved flows from activity types to repositories.
+- Contribution rhythm — calendar heatmap.
+- Contribution terrain — ridgeline.
+- Contribution trajectory — paired comparative bars.
+- Observatory — repository-health bento: freshness lollipops, language waffle mosaic, snapshot numerics, star/release trace.
+- Star detail — cumulative timeline.
+- Milestones — radial progress.
+- Activity — dual work/release timeline.
+- Console — terminal reveal / cursor / scan.
+- Identity name — ordered sequence geometry.
+- Publications — ORCID constellation.
+
+Repetition is allowed **inside the same information domain** when a second view answers a different question. Cross-domain repetition is a regression.
+
+### Typography and motion hierarchy
+
+Generated SVGs use three deliberate type roles:
+
+- UI / labels: `-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Helvetica, Arial, sans-serif`;
+- data / terminal: `ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace`;
+- editorial titles: `Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia, Times New Roman, serif`.
+
+Default visible surfaces are capped at **nine pictures**: Hero, ticker, reading orbit, five information-domain hero visuals, and footer. Secondary visuals remain in `<details>`.
+
+Strong motion is retained, but each surface has animation floors and ceilings, `prefers-reduced-motion` support, adaptive SVG rendering, and payload budgets. Motion should encode direction, change, emphasis, or state—not exist as unrelated decoration.
+
+### GitHub-native surface policy
+
+Useful GitHub-native features are preferred when semantically appropriate:
+
+- GitHub Actions native workflow status badge — Observatory only;
+- `<picture>` light/dark switching;
+- `<details>` progressive disclosure;
+- GFM tables where tabular evidence is genuinely clearer;
+- heading anchors and relative repository assets;
+- math notation in the identity story.
+
+Mermaid is explicitly prohibited in the Profile README. Alerts are not used decoratively. Arbitrary colored link labels remain repository-local SVG pills because GitHub does not expose a generic native label component for arbitrary README links.
