@@ -2428,6 +2428,37 @@ const footerSvg = (themeName) => {
 };
 
 const zhSvgReplacements = [
+  ['IDENTITY SIGNAL', '身份信号'],
+  ['CAPABILITY SPECTRUM / 04', '能力谱系 / 04'],
+  ['Aggregate language composition', '聚合语言构成'],
+  ['Radial length encodes relative repository-language bytes.', '径向长度编码仓库语言的相对字节占比。'],
+  ['OBSERVATORY / 12', '档案观测台 / 12'],
+  ['Longitudinal signals only', '仅展示长期量化信号'],
+  ['Contribution history, period comparison, and tracked Star momentum.', '贡献历史、周期对比与已跟踪的 STAR 趋势。'],
+  ['CONTRIBUTION RIDGE / 53 WEEKS', '贡献脊线 / 53 周'],
+  ['CURRENT / 365 DAYS', '当前 / 365 天'],
+  ['CURRENT ↔ PREVIOUS', '当前 ↔ 前一周期'],
+  ['COLLABORATION FLOW / 09', '协作流 / 09'],
+  ['External open-source contribution flow', '外部开源协作流'],
+  ['Ribbon width encodes total public contribution evidence.', '流带宽度编码公开协作证据总量。'],
+  ['REPOSITORIES', '仓库'],
+  ['SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
+  ['Selected systems as identities', '精选系统身份星座'],
+  ['Geometry encodes selection and relation only; repository metrics live in Portfolio Pulse.', '几何仅编码选择与关系；仓库指标统一归属仓库脉搏。'],
+  ['ACTIVITY / 14', '活动 / 14'],
+  ['Historical work and release chronology', '历史工作与发布时间轴'],
+  ['Current NOW items are intentionally excluded from this timeline.', '当前 NOW 事件刻意不在此时间轴重复展示。'],
+  ['HISTORICAL WORK', '历史工作'],
+  ['HISTORICAL RELEASES', '历史发布'],
+  ['AUTHORITY CONSOLE / 10', '权威来源终端 / 10'],
+  ['How the profile knows what it knows', '这个资料页如何知道它所展示的信息'],
+  ['$ AUTHORITY', '$ 权威来源'],
+  ['$ CANONICAL', '$ 规范数据'],
+  ['$ SURFACES', '$ 展示层'],
+  ['$ ROUTE', '$ 路径'],
+  ['GitHub REST / GraphQL · ORCID public works', 'GitHub REST / GraphQL · ORCID 公开成果'],
+  ['profile-data schema v2 · snapshot ', 'profile-data 模式 v2 · 快照 '],
+  ['English / 中文 · light / dark · local SVG', '英文 / 中文 · 浅色 / 深色 · 本地 SVG'],
   ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
   ['Questions become models. Models become code.', '问题成为模型。模型成为代码。'],
   ['Reality tests both.', '现实检验二者。'],
@@ -2561,6 +2592,9 @@ const localizeSvgZh = (source) => {
 
   localized = localized
     .replace(/(\d+) repos?\b/g, '$1 个仓库')
+    .replace(/(\d+) commit · (\d+) PR · (\d+) review/g, '$1 提交 · $2 PR · $3 评审')
+    .replace(/\bprev\s+/g, '前期 ')
+    .replace(/\bnow\s+/g, '当前 ')
     .replace(/(\d+) stargazer events? across (\d+) source repositories/g, '$1 次 STAR 事件 · $2 个源码仓库')
     .replace(/next (\d+)/g, '下一目标 $1')
     .replace(/>(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)</g, (_, month) => '>' + monthLabelsZh[month] + '<')
