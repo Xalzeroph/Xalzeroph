@@ -368,6 +368,9 @@ if (/const\s+languageColors\s*=\s*\{/.test(authoritySource)) {
 if (/\b(?:youtube|instagram|twitter|patreon|linkedin|mastodon|bluesky)\b/i.test(authoritySource)) {
   fail('profile source authority must not contain a hand-maintained social-provider inventory');
 }
+if (/heroGeometrySvg|data-hero-visual=["']cosmos["']/.test(authoritySource)) {
+  fail('profile source authority must not restore obsolete fixed Hero geometry');
+}
 
 const canonicalPersonalFacts = [
   canonicalLogin,
