@@ -15,7 +15,6 @@ const DATA = new URL('../profile-data.json', import.meta.url);
 const STATE_SCHEMA_VERSION = PROFILE_RENDER_CONTRACT;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
-const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
 if (!username) throw new Error('PROFILE_USERNAME or GITHUB_REPOSITORY_OWNER is required.');
 const token = process.env.GITHUB_TOKEN || '';
 const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
@@ -50,14 +49,32 @@ try {
   previousProfileData = {};
 }
 
-const [githubProfile, githubSocialAccounts, orcidWorksPayload] = await Promise.all([
+const [githubProfile, githubSocialAccounts] = await Promise.all([
   fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}`),
-  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`),
-  fetchPublicJson(
-    `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
-    { Accept: 'application/json' }
-  ).catch(() => null)
+  fetchJson(`https://api.github.com/users/${encodeURIComponent(username)}/social_accounts`)
 ]);
+
+const extractOrcidId = value =>
+  String(value || '')
+    .match(/(?:orcid\.org\/)?(\d{4}-\d{4}-\d{4}-[\dX]{4})/i)?.[1]
+    ?.toUpperCase() || '';
+
+const orcidId = [
+  process.env.PROFILE_ORCID,
+  ...(Array.isArray(githubSocialAccounts)
+    ? githubSocialAccounts.map(item => item?.url)
+    : []),
+  githubProfile.blog,
+  previousProfileData.identity?.orcid?.id,
+  previousProfileData.identity?.orcid?.url
+].map(extractOrcidId).find(Boolean) || '';
+
+const orcidWorksPayload = orcidId
+  ? await fetchPublicJson(
+      `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
+      { Accept: 'application/json' }
+    ).catch(() => null)
+  : { group: [] };
 
 const profileAuthority = {
   login: githubProfile.login || username,
@@ -80,10 +97,10 @@ const profileAuthority = {
     }))
     .filter(item => item.url)
     .sort((a, b) => a.provider.localeCompare(b.provider) || a.url.localeCompare(b.url)),
-  orcid: {
+  orcid: orcidId ? {
     id: orcidId,
     url: `https://orcid.org/${orcidId}`
-  }
+  } : null
 };
 
 const githubProfileHtml = await fetchPublicText(
@@ -1668,7 +1685,9 @@ const profileData = {
     githubRepositories: `https://api.github.com/users/${encodeURIComponent(username)}/repos`,
     githubGraphql: 'https://api.github.com/graphql',
     githubProfileHtml: 'https://github.com/' + encodeURIComponent(username),
-    orcidWorks: `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
+    orcidWorks: orcidId
+      ? `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`
+      : null,
     generatedBy: 'scripts/update-profile.mjs'
   }
 };
@@ -2672,7 +2691,8 @@ const tickerSvg = (themeName) => {
     building ? 'BUILDING ' + building : '',
     shipping ? 'SHIPPING ' + shipping : '',
     contributing ? 'CONTRIBUTING ' + contributing : ''
-  ].filter(Boolean).join('   ·   ') || 'XALZEROPH · LIVE';
+  ].filter(Boolean).join('   ·   ') ||
+    String(profileAuthority.login || username).toUpperCase() + ' · LIVE';
 
   const cycleWidth = Math.max(
     900,
@@ -3580,18 +3600,39 @@ const liveConsoleSvg = (themeName) => {
 
 const nameGeometrySvg = (themeName) => {
   const t = themes[themeName];
-  const letters = [...'XALZEROPH'];
-  const startX = 150;
-  const step = 112;
+  const letters = [...String(profileAuthority.login || username).toUpperCase()];
+  const available = 900;
+  const step = letters.length > 1
+    ? Math.min(112, available / (letters.length - 1))
+    : 0;
+  const startX = 600 - step * Math.max(0, letters.length - 1) / 2;
   const baseline = 188;
-  const zeroIndices = new Set([3,4,5,6]);
-  const alephIndices = new Set([1,2,4,7,8]);
+
+  const orderedSubsequence = target => {
+    const indices = [];
+    let cursor = 0;
+    letters.forEach((letter, index) => {
+      if (cursor < target.length && letter === target[cursor]) {
+        indices.push(index);
+        cursor += 1;
+      }
+    });
+    return cursor === target.length ? indices : [];
+  };
+
+  const zeroSequence = orderedSubsequence('ZERO');
+  const alephSequence = orderedSubsequence('ALEPH');
+  const zeroIndices = new Set(zeroSequence);
+  const alephIndices = new Set(alephSequence);
+  const sharedIndices = zeroSequence.filter(index => alephIndices.has(index));
+  const focusIndex = sharedIndices[0] ??
+    Math.floor(Math.max(0, letters.length - 1) / 2);
 
   const letterSvg = letters.map((letter, i) => {
     const x = startX + i * step;
     const inZero = zeroIndices.has(i);
     const inAleph = alephIndices.has(i);
-    const color = i === 4
+    const color = i === focusIndex
       ? semanticColors.gold
       : inZero && inAleph
         ? semanticColors.violet
@@ -3601,8 +3642,8 @@ const nameGeometrySvg = (themeName) => {
             ? semanticColors.teal
             : t.ink;
     return '<g>' +
-      '<text x="' + x + '" y="' + baseline + '" fill="' + color + '" font-family="Georgia,Times New Roman,serif" font-size="54" font-style="' + (i === 4 ? 'italic' : 'normal') + '" text-anchor="middle">' + letter + '</text>' +
-      '<circle cx="' + x + '" cy="' + (baseline - 18) + '" r="' + (i === 4 ? 26 : 16) + '" fill="none" stroke="' + color + '" stroke-width="' + (i === 4 ? 1.6 : .9) + '" stroke-dasharray="' + (i === 4 ? '4 6' : '2 8') + '" opacity="' + (i === 4 ? .72 : .34) + '">' +
+      '<text x="' + x + '" y="' + baseline + '" fill="' + color + '" font-family="Georgia,Times New Roman,serif" font-size="54" font-style="' + (i === focusIndex ? 'italic' : 'normal') + '" text-anchor="middle">' + letter + '</text>' +
+      '<circle cx="' + x + '" cy="' + (baseline - 18) + '" r="' + (i === focusIndex ? 26 : 16) + '" fill="none" stroke="' + color + '" stroke-width="' + (i === focusIndex ? 1.6 : .9) + '" stroke-dasharray="' + (i === focusIndex ? '4 6' : '2 8') + '" opacity="' + (i === focusIndex ? .72 : .34) + '">' +
         '<animateTransform attributeName="transform" type="rotate" from="0 ' + x + ' ' + (baseline - 18) + '" to="' + (i % 2 ? -360 : 360) + ' ' + x + ' ' + (baseline - 18) + '" dur="' + (9 + i * .8).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<circle cx="' + x + '" cy="' + (baseline - 18) + '" r="3" fill="' + color + '">' +
@@ -3611,16 +3652,18 @@ const nameGeometrySvg = (themeName) => {
     '</g>';
   }).join('');
 
-  const zeroStart = startX + 3 * step - 48;
-  const zeroWidth = 3 * step + 96;
-  const alephPath = [
-    [startX + step, 116],
-    [startX + 2 * step, 92],
-    [startX + 4 * step, 112],
-    [startX + 7 * step, 90],
-    [startX + 8 * step, 116]
-  ];
-  const alephD = alephPath.map(([x,y], i) => (i === 0 ? 'M' : 'L') + x + ' ' + y).join(' ');
+  const zeroXs = zeroSequence.map(index => startX + index * step);
+  const zeroStart = zeroXs.length ? Math.min(...zeroXs) - 48 : 0;
+  const zeroWidth = zeroXs.length
+    ? Math.max(...zeroXs) - Math.min(...zeroXs) + 96
+    : 0;
+  const alephPath = alephSequence.map((index, i) => [
+    startX + index * step,
+    92 + (i % 2 === 0 ? 24 : 0)
+  ]);
+  const alephD = alephPath
+    .map(([x,y], i) => (i === 0 ? 'M' : 'L') + x + ' ' + y)
+    .join(' ');
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">' +
     '<rect width="1200" height="320" fill="' + t.bg + '"/>' +
@@ -4097,6 +4140,22 @@ const normalizedLink = value => {
   return /^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '');
 };
 
+const profileSiteUrl = path => {
+  const candidates = [
+    profileAuthority.blog,
+    'https://' + username + '.github.io/'
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    try {
+      const base = new URL(normalizedLink(candidate));
+      const baseHref = base.href.endsWith('/') ? base.href : base.href + '/';
+      return new URL(path, baseHref).toString();
+    } catch {}
+  }
+  return '';
+};
+
 const shieldsBadge = (label, message, href, options = {}) => {
   const url = normalizedLink(href);
   if (!url) return xml(label);
@@ -4420,16 +4479,16 @@ const publicationsMarkdown = (locale = 'en') => {
 
 
 const longViewMarkdown = (locale = 'en') => {
-  let archiveUrl = '';
-  try {
-    const base = new URL(normalizedLink(profileAuthority.blog || 'https://' + username + '.github.io/'));
-    archiveUrl = new URL('archive.html', base).toString();
-  } catch {
-    archiveUrl = 'https://' + username + '.github.io/archive.html';
-  }
-  return '<p align="center">' +
-    linkChip(locale === 'zh' ? '打开完整档案' : 'Open the full archive', archiveUrl, { kind: 'website', arrow: true }) +
-    '</p>';
+  const archiveUrl = profileSiteUrl('archive.html');
+  return archiveUrl
+    ? '<p align="center">' +
+        linkChip(
+          locale === 'zh' ? '打开完整档案' : 'Open the full archive',
+          archiveUrl,
+          { kind: 'website', arrow: true }
+        ) +
+      '</p>'
+    : '';
 };
 
 const achievementWallMarkdown = (locale = 'en') => {
@@ -4542,7 +4601,7 @@ const currentSignalMarkdown = (locale = 'en') => {
 
   const arcade = linkChip(
     locale === 'zh' ? '互动游乐场' : 'Profile Arcade',
-    'https://xalzeroph.github.io/arcade.html',
+    profileSiteUrl('arcade.html'),
     { kind: 'website', strong: true }
   );
 
@@ -5105,7 +5164,7 @@ const mobileLongViewSvg = (themeName) => {
 
 const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
   const t = themes[themeName];
-  const items = headings.slice(0, 7);
+  const items = headings;
   const height = 132 + items.length * 68;
   const nodes = items.map((heading, i) => {
     const y = 138 + i * 68;
@@ -5123,7 +5182,9 @@ const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
     '" data-section-count="' + headings.length + '" data-mobile-surface="navigation" data-visual-grammar="field-index" data-motion-grammar="index-trace">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">' + (locale === 'zh' ? '深空索引' : 'DEEP FIELD INDEX') + '</text>' +
-    '<text x="34" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">' + (locale === 'zh' ? '七个信息域，一条连续阅读场' : 'Seven domains, one continuous field') + '</text>' +
+    '<text x="34" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">' + (locale === 'zh'
+      ? items.length + ' 个信息域，一条连续阅读场'
+      : items.length + ' domains, one continuous field') + '</text>' +
     '<line x1="54" y1="116" x2="54" y2="' + (height - 28) + '" stroke="' + t.line + '" stroke-width="1.2" stroke-dasharray="2 11">' +
       '<animate attributeName="stroke-dashoffset" values="0;-52" dur="11s" repeatCount="indefinite"/>' +
     '</line>' +
