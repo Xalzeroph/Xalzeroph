@@ -1498,3 +1498,16 @@ The Open Source contribution-snake surface now follows the established Platane/s
 The existing GitHub-native update workflow invokes Platane/snk/svg-only@v3 with github.repository_owner, writes both light and github-dark SVG outputs directly under assets/, and commits them through the same main-branch writer. No output branch or external server is required.
 
 README rendering uses a native picture theme switch. The snake is now visible by default in Open Source. The prior custom contribution-rhythm SVG remains an internal generated analytical asset but is no longer presented as the primary snake visualization; terrain and year-over-year trajectory remain under the compact Contribution analysis disclosure. CI checks the workflow action, both output assets, asset validity, and the light/dark README wiring.
+
+
+## Fifteenth-pass implementation — contribution snake growth + telemetry preservation
+
+The contribution system is now explicitly split into three layers.
+
+1. Platane/snk remains the canonical contribution-grid path solver and cell-eating animation.
+2. A deterministic post-generation step reads the actual cell-disappearance keyframes produced by Platane/snk. For every eaten contribution cell it releases exactly one additional tail segment. The growth count is therefore derived from the same generated SVG rather than from a parallel or fake contribution dataset.
+3. The previous rich contribution surface is preserved as Contribution Telemetry rather than as a second snake. It retains the complete 53-week heatmap, current contribution total, active days, longest streak, peak day, and adds current-vs-previous-365-day deltas.
+
+Every disclosure in both language READMEs now renders open by default while remaining manually collapsible.
+
+The implementation deliberately avoids replacing Platane/snk's solver. Growth is an augmentation of its real route, not a separate simulated game.

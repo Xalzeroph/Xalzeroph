@@ -50,7 +50,7 @@
   <img alt="由实时仓库证据生成的深空光谱研究信号场。" src="./assets/profile-research-zh-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>能力场</b> · <sub>代码语言与研究信号的极坐标视图</sub></summary>
 
 <br>
@@ -65,7 +65,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>信号马赛克</b> · <sub>加权 treemap 视图</sub></summary>
 
 <br>
@@ -80,7 +80,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>拓扑视图</b> · <sub>关系图</sub></summary>
 
 <br>
@@ -111,7 +111,7 @@
   <img alt="由当前精选仓库生成的空间星座式系统索引。" src="./assets/profile-systems-zh-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>仓库详情</b> · <sub>实时元数据与主题</sub></summary>
 
 <br>
@@ -137,7 +137,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>
 
 <br>
@@ -170,7 +170,15 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <p align="center"><sub>实时 GITHUB 贡献图 · 自动适配深色 / 浅色主题 · 自动生成</sub></p>
 
-<details>
+### 贡献遥测
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-zh-light.svg">
+  <img alt="包含 365 天热力图、贡献总量、活跃天数、连续贡献、峰值日与上一窗口对比的贡献遥测。" src="./assets/profile-contrib-zh-light.svg" width="100%">
+</picture>
+
+<details open>
 <summary><b>贡献分析</b> · <sub>地形与同比轨迹</sub></summary>
 
 <br>
@@ -193,7 +201,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>近期协作证据</b> · <sub>公开 PR</sub></summary>
 
 <br>
@@ -221,7 +229,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <!-- workflow_status ends -->
 
 <!-- achievement_wall starts -->
-<details>
+<details open>
 <summary><b>徽章墙</b> · <sub>GitHub 官方成就徽章 · 自动发现</sub></summary>
 
 <br>
@@ -233,7 +241,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </details>
 <!-- achievement_wall ends -->
 
-<details>
+<details open>
 <summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
 
 <br>
@@ -276,7 +284,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="由近期推送与发布生成的深空时间序列。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
 
 <br>
@@ -289,7 +297,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>
 
 <br>
@@ -302,7 +310,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
 
 <br>
@@ -313,7 +321,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
 
 <br>

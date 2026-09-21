@@ -258,6 +258,13 @@ for (const [locale, source] of readmes) {
   }
 }
 
+for (const [locale, source] of readmes) {
+  const closedDetails = [...source.matchAll(/<details(?![^>]*\bopen\b)[^>]*>/g)];
+  if (closedDetails.length) {
+    fail(locale + ' README contains disclosures that are not open by default: ' + closedDetails.length);
+  }
+}
+
 for (const snakeAsset of [
   'assets/github-contribution-grid-snake.svg',
   'assets/github-contribution-grid-snake-dark.svg'
@@ -269,6 +276,16 @@ for (const snakeAsset of [
   const snakeSource = read(snakeAsset);
   if (!snakeSource.includes('<svg') || snakeSource.length < 10000) {
     fail('Platane/snk contribution asset is invalid or unexpectedly small: ' + snakeAsset);
+  }
+  const eatenCellAnimations = (snakeSource.match(/@keyframes c[0-9a-z]+{/g) || []).length;
+  const growthSegments = (snakeSource.match(/data-growth-segment="/g) || []).length;
+  if (!snakeSource.includes('data-growth-mode="one-eaten-cell-one-segment"') ||
+      !snakeSource.includes('data-growth-source="Platane-snk-route"')) {
+    fail('contribution snake lost one-cell-one-segment growth metadata: ' + snakeAsset);
+  }
+  if (!eatenCellAnimations || growthSegments !== eatenCellAnimations) {
+    fail('contribution snake growth count must equal eaten contribution-cell count: ' +
+      snakeAsset + ' (' + growthSegments + ' growth vs ' + eatenCellAnimations + ' eaten)');
   }
 }
 
@@ -288,6 +305,10 @@ if (!workflow.includes('uses: Platane/snk/svg-only@v3')) {
 if (!workflow.includes('assets/github-contribution-grid-snake.svg') ||
     !workflow.includes('assets/github-contribution-grid-snake-dark.svg?palette=github-dark')) {
   fail('workflow contribution snake output contract drifted');
+}
+if (!workflow.includes('scripts/augment-snake-growth.mjs') ||
+    !workflow.includes('Grow snake one segment per eaten contribution cell')) {
+  fail('workflow must augment Platane/snk with one-cell-one-segment growth');
 }
 
 const state = JSON.parse(read('.profile-state.json'));
@@ -438,7 +459,7 @@ const motionGrammarContract = new Map([
   ['research', 'scan-pulse'],
   ['research-mosaic', 'tile-reveal'],
   ['systems', 'thread-trace'],
-  ['contrib', 'snake-chase'],
+  ['contrib', 'heatmap-pulse'],
   ['footprint', 'dash-flow'],
   ['observatory', 'trace-breathe'],
   ['activity', 'timeline-tracer-halo'],
@@ -516,14 +537,16 @@ for (const theme of ['light', 'dark']) {
   if (!cadence.includes('data-motion-grammar="sweep-cursor"')) {
     fail('activity cadence motion grammar missing in ' + theme);
   }
-  if (!contribSnake.includes('data-visual-grammar="contribution-snake"')) {
-    fail('contribution snake visual grammar missing in ' + theme);
+  if (!contribSnake.includes('data-visual-grammar="contribution-telemetry"')) {
+    fail('contribution telemetry visual grammar missing in ' + theme);
   }
-  if (!contribSnake.includes('data-motion-grammar="snake-chase"')) {
-    fail('contribution snake motion grammar missing in ' + theme);
+  if (!contribSnake.includes('data-motion-grammar="heatmap-pulse"')) {
+    fail('contribution telemetry motion grammar missing in ' + theme);
   }
-  if (!contribSnake.includes('REAL CONTRIBUTION CELLS = FOOD') || !contribSnake.includes('cx="3.1" cy="-2.7"')) {
-    fail('contribution snake lost recognizable head/food semantics in ' + theme);
+  if (!contribSnake.includes('REAL GITHUB CALENDAR') ||
+      !contribSnake.includes('VS PREVIOUS 365D') ||
+      (contribSnake.match(/data-contribution-cell="1"/g) || []).length < 300) {
+    fail('contribution telemetry lost calendar/statistical evidence in ' + theme);
   }
   if (!tickerRail.includes('data-motion-grammar="marquee-lane"')) {
     fail('ticker marquee lane motion grammar missing in ' + theme);
@@ -817,6 +840,9 @@ const forbiddenChineseUiFragments = [
   'RECENTLY PUSHED',
   'Public GitHub activity over the last year',
   'SNAKE MODE · CONTRIBUTIONS = FOOD',
+  '365 days of public GitHub contribution evidence',
+  'VS PREVIOUS 365D',
+  'REAL GITHUB CALENDAR · LOG-SCALED INTENSITY · CURRENT VS PREVIOUS WINDOW',
   '>CONTRIBUTIONS<',
   '>LONGEST STREAK<',
   'GENERATED FROM GITHUB CONTRIBUTION CALENDAR',
@@ -1031,13 +1057,13 @@ for (const theme of ['light', 'dark']) {
   }
 
   const contribution = read('assets/profile-contrib-' + theme + '.svg');
-  if (!contribution.includes('CONTRIBUTION RHYTHM / 03')) {
-    fail('contribution rhythm title missing in ' + theme + ' asset');
+  if (!contribution.includes('CONTRIBUTION TELEMETRY / 03')) {
+    fail('contribution telemetry title missing in ' + theme + ' asset');
   }
 
   const contributionZh = read('assets/profile-contrib-zh-' + theme + '.svg');
-  if (!contributionZh.includes('贡献节奏 / 03')) {
-    fail('Chinese contribution rhythm title missing in ' + theme + ' asset');
+  if (!contributionZh.includes('贡献遥测 / 03')) {
+    fail('Chinese contribution telemetry title missing in ' + theme + ' asset');
   }
 
   for (const [stem, enToken, zhToken] of [
@@ -1285,8 +1311,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="kinetic-deep-field-editorial-v22"')) {
-      fail('v22 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="kinetic-deep-field-editorial-v23"')) {
+      fail('v23 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1630,7 +1656,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 22) fail('.profile-state.json version must be 17');
+if (state.version !== 23) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

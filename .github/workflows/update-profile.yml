@@ -54,6 +54,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Grow snake one segment per eaten contribution cell
+        run: |
+          node scripts/augment-snake-growth.mjs \
+            assets/github-contribution-grid-snake.svg \
+            assets/github-contribution-grid-snake-dark.svg
+
       - name: Check snapshot and refresh when needed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -71,7 +77,7 @@ jobs:
           if (!state.snapshotHash || state.snapshotHash !== data.snapshotHash) {
             throw new Error('Generated state/data snapshot hashes diverged.');
           }
-          if (state.version !== 22 || data.schemaVersion !== 4) {
+          if (state.version !== 23 || data.schemaVersion !== 4) {
             throw new Error('Generated profile schema/render contract is stale.');
           }
           console.log(JSON.stringify({ ok: true, snapshotHash: state.snapshotHash }));

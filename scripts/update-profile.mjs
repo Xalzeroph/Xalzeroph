@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 22;
+const STATE_SCHEMA_VERSION = 23;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -1091,8 +1091,8 @@ const contributionRhythmSvg = (themeName) => {
   const weeks = (contributionCalendar.weeks || []).slice(-53);
   const step = 15;
   const cell = 11;
-  const startX = 88;
-  const startY = 112;
+  const startX = 76;
+  const startY = 118;
   const levels = [
     t.ghost,
     semanticColors.green1,
@@ -1101,65 +1101,22 @@ const contributionRhythmSvg = (themeName) => {
     semanticColors.green4
   ];
 
-  const snakeRoute = [];
-  for (let row = 0; row < 7; row += 1) {
-    const columns = Array.from({ length: weeks.length }, (_, i) => i);
-    if (row % 2) columns.reverse();
-    for (const weekIndex of columns) {
-      snakeRoute.push([
-        startX + weekIndex * step + cell / 2,
-        startY + row * step + cell / 2
-      ]);
-    }
-  }
-  const snakePath = snakeRoute
-    .map(([x, y], index) => (index ? 'L ' : 'M ') + x.toFixed(1) + ' ' + y.toFixed(1))
-    .join(' ');
-  const snakeDuration = 18;
-  const cellTravel = snakeDuration / Math.max(1, snakeRoute.length - 1);
-
-  const activeRouteIndexes = [];
-  weeks.forEach((week, weekIndex) => {
-    (week.contributionDays || []).forEach(day => {
-      if (Number(day.contributionCount || 0) <= 0) return;
-      const row = Number(day.weekday || 0);
-      const routeIndex = row * weeks.length + (row % 2 ? weeks.length - 1 - weekIndex : weekIndex);
-      activeRouteIndexes.push(routeIndex);
-    });
-  });
-  const maxAnimatedFood = 32;
-  const animatedFoodRoutes = new Set(
-    activeRouteIndexes.length <= maxAnimatedFood
-      ? activeRouteIndexes
-      : Array.from({ length: maxAnimatedFood }, (_, index) => {
-          const position = index * (activeRouteIndexes.length - 1) / Math.max(1, maxAnimatedFood - 1);
-          return activeRouteIndexes[Math.round(position)];
-        })
-  );
-
+  const activeCells = [];
   const squares = weeks.map((week, weekIndex) =>
     (week.contributionDays || []).map(day => {
       const count = Number(day.contributionCount || 0);
       const intensity = count === 0 || contributionMax === 0
         ? 0
-        : Math.max(
-            1,
-            Math.min(
-              4,
-              Math.ceil(
-                (Math.log1p(count) / Math.log1p(contributionMax)) * 4
-              )
-            )
-          );
+        : Math.max(1, Math.min(4, Math.ceil((Math.log1p(count) / Math.log1p(contributionMax)) * 4)));
       const row = Number(day.weekday || 0);
       const x = startX + weekIndex * step;
       const y = startY + row * step;
-      const routeIndex = row * weeks.length + (row % 2 ? weeks.length - 1 - weekIndex : weekIndex);
-      const progress = snakeRoute.length > 1 ? routeIndex / (snakeRoute.length - 1) : 0;
-      const foodAnimation = intensity > 0 && animatedFoodRoutes.has(routeIndex)
-        ? `<animate attributeName="opacity" values=".94;.94;.12;.12;.94" keyTimes="0;.46;.49;.58;1" dur="${snakeDuration}s" begin="${(progress * snakeDuration - snakeDuration / 2).toFixed(2)}s" repeatCount="indefinite"/>`
+      if (intensity > 0) activeCells.push({ x, y, count, intensity });
+      const pulse = intensity > 0 && (weekIndex + row) % 17 === 0
+        ? '<animate attributeName="opacity" values=".64;1;.64" dur="' + (6.4 + (weekIndex % 9) * .37).toFixed(1) + 's" repeatCount="indefinite"/>'
         : '';
-      return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2.4" fill="${levels[intensity]}" opacity="${intensity ? '.94' : '.50'}">${foodAnimation}</rect>`;
+      return '<rect data-contribution-cell="1" x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell +
+        '" rx="2.2" fill="' + levels[intensity] + '" opacity="' + (intensity ? '.92' : '.46') + '">' + pulse + '</rect>';
     }).join('')
   ).join('');
 
@@ -1173,65 +1130,62 @@ const contributionRhythmSvg = (themeName) => {
     if (month === previousMonth) return;
     previousMonth = month;
     monthLabels.push(
-      `<text x="${startX + weekIndex * step}" y="101" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="12">${date.toLocaleString('en',{month:'short',timeZone:'UTC'})}</text>`
+      '<text x="' + (startX + weekIndex * step) + '" y="106" fill="' + t.soft +
+      '" font-family="Arial,Helvetica,sans-serif" font-size="12">' +
+      date.toLocaleString('en',{month:'short',timeZone:'UTC'}) + '</text>'
     );
   });
 
-  const weekdayLabels = [
-    ['M', 1],
-    ['W', 3],
-    ['F', 5]
-  ].map(([label, weekday]) =>
-    `<text x="72" y="${startY + Number(weekday) * step + 9}" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="end">${label}</text>`
+  const weekdayLabels = [['M',1],['W',3],['F',5]].map(([label,weekday]) =>
+    '<text x="61" y="' + (startY + Number(weekday) * step + 9) + '" fill="' + t.soft +
+    '" font-family="Arial,Helvetica,sans-serif" font-size="12" text-anchor="end">' + label + '</text>'
   ).join('');
 
-  const bodyLength = 18;
-  const snakeBody = Array.from({ length: bodyLength }, (_, index) => {
-    const size = 10.6;
-    const opacity = .48 + (index / Math.max(1, bodyLength - 1)) * .46;
-    const color = index > bodyLength - 5 ? semanticColors.cyan : semanticColors.green4;
-    return `<rect x="${(-size / 2).toFixed(1)}" y="${(-size / 2).toFixed(1)}" width="${size}" height="${size}" rx="3.4" fill="${color}" opacity="${opacity.toFixed(2)}">
-      <animateMotion path="${snakePath}" dur="${snakeDuration}s" begin="-${(index * cellTravel).toFixed(3)}s" rotate="auto" repeatCount="indefinite"/>
-    </rect>`;
+  const currentTotal = contributionSummary.total;
+  const previousTotal = previousContributionSummary.total;
+  const delta = currentTotal - previousTotal;
+  const deltaPct = previousTotal > 0 ? (delta / previousTotal) * 100 : null;
+  const deltaText = (delta >= 0 ? '+' : '') + delta;
+  const pctText = deltaPct == null ? 'NEW BASELINE' : ((deltaPct >= 0 ? '+' : '') + deltaPct.toFixed(1) + '%');
+  const activeDelta = contributionSummary.activeDays - previousContributionSummary.activeDays;
+
+  const metrics = [
+    ['CONTRIBUTIONS / 365D', currentTotal, semanticColors.cyan],
+    ['ACTIVE DAYS / 365D', contributionSummary.activeDays, semanticColors.blueBright],
+    ['LONGEST STREAK', contributionSummary.longestStreak + 'd', semanticColors.violet],
+    ['PEAK DAY', contributionSummary.maxDay, semanticColors.teal]
+  ].map(([label,value,color],i)=>{
+    const x=888+(i%2)*148, y=118+Math.floor(i/2)*76;
+    return '<g data-telemetry-metric="' + i + '">' +
+      '<text x="' + x + '" y="' + y + '" fill="' + color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing=".9">' + label + '</text>' +
+      '<text x="' + x + '" y="' + (y+32) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="25" font-style="italic">' + xml(value) + '</text>' +
+    '</g>';
   }).join('');
 
-  const headLead = bodyLength * cellTravel;
-  const snakeHead =
-    `<g>
-      <rect x="-6.4" y="-6.4" width="12.8" height="12.8" rx="4.4" fill="${semanticColors.cyan}" stroke="${t.bg}" stroke-width="1.2"/>
-      <circle cx="3.1" cy="-2.7" r="1.45" fill="${t.bg}"/>
-      <circle cx="3.1" cy="2.7" r="1.45" fill="${t.bg}"/>
-      <circle cx="3.4" cy="-2.7" r=".55" fill="${t.ink}"/>
-      <circle cx="3.4" cy="2.7" r=".55" fill="${t.ink}"/>
-      <animateMotion path="${snakePath}" dur="${snakeDuration}s" begin="-${headLead.toFixed(3)}s" rotate="auto" repeatCount="indefinite"/>
-    </g>`;
+  const recent = activeCells.slice(-18);
+  const spark = recent.map((p,i)=>{
+    const x=888+i*13.5;
+    const h=Math.max(3,Math.min(34,Math.log1p(p.count)/Math.log1p(Math.max(1,contributionMax))*34));
+    return '<line x1="' + x.toFixed(1) + '" y1="274" x2="' + x.toFixed(1) + '" y2="' + (274-h).toFixed(1) +
+      '" stroke="' + levels[p.intensity] + '" stroke-width="5" stroke-linecap="round" opacity=".72"/>';
+  }).join('');
 
-  const total = Number(contributionCalendar.totalContributions || 0);
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="contribution-snake" data-motion-grammar="snake-chase" width="1200" height="270" viewBox="0 0 1200 270">
-    <rect width="1200" height="270" fill="${t.bg}"/>
-    <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">CONTRIBUTION RHYTHM / 03</text>
-    <text x="64" y="76" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="27">Public GitHub activity over the last year</text>
-    ${monthLabels.join('')}
-    ${weekdayLabels}
-    ${squares}
-    <path d="${snakePath}" fill="none" stroke="${t.line}" stroke-width=".8" opacity=".08"/>
-    ${snakeBody}
-    ${snakeHead}
-    <text x="88" y="224" fill="${t.soft}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" letter-spacing=".5">SNAKE MODE · REAL CONTRIBUTION CELLS = FOOD</text>
-    ${kineticGlyph(t, 3, 1080, 55, .5)}
-    <line x1="916" y1="98" x2="916" y2="226" stroke="${t.line}"/>
-    <g transform="translate(950 110)">
-      <text x="0" y="0" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">CONTRIBUTIONS</text>
-      <text x="0" y="34" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="30" font-style="italic">${xml(total)}</text>
-      <text x="0" y="68" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ACTIVE DAYS</text>
-      <text x="0" y="96" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="23">${xml(contributionActiveDays)}</text>
-      <text x="112" y="68" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">LONGEST STREAK</text>
-      <text x="112" y="96" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="23">${xml(contributionLongestStreak)}d</text>
-    </g>
-    <text x="64" y="248" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="12" letter-spacing=".8">GENERATED FROM GITHUB CONTRIBUTION CALENDAR</text>
-    ${svgBrandMark(t, 1136, 248)}
-  </svg>`;
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="contribution-telemetry" data-motion-grammar="heatmap-pulse" width="1200" height="330" viewBox="0 0 1200 330">' +
+    '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">CONTRIBUTION TELEMETRY / 03</text>' +
+    '<text x="64" y="76" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">365 days of public GitHub contribution evidence</text>' +
+    monthLabels.join('') + weekdayLabels + squares +
+    '<line x1="842" y1="100" x2="842" y2="292" stroke="' + t.line + '"/>' +
+    metrics +
+    '<text x="888" y="236" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing=".9">VS PREVIOUS 365D</text>' +
+    '<text x="888" y="263" fill="' + (delta >= 0 ? semanticColors.teal : semanticColors.orange) + '" font-family="Georgia,Times New Roman,serif" font-size="20" font-style="italic">' + xml(deltaText) + '</text>' +
+    '<text x="958" y="263" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11">' + xml(pctText) + ' · ACTIVE ' + (activeDelta >= 0 ? '+' : '') + activeDelta + '</text>' +
+    spark +
+    '<line x1="64" y1="302" x2="1136" y2="302" stroke="' + t.line + '"/>' +
+    '<text x="64" y="322" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" letter-spacing=".7">REAL GITHUB CALENDAR · LOG-SCALED INTENSITY · CURRENT VS PREVIOUS WINDOW</text>' +
+    kineticGlyph(t, 3, 1080, 55, .5) +
+    svgBrandMark(t, 1136, 318) +
+  '</svg>';
 };
 
 const languageTerms = new Set(
@@ -3104,6 +3058,14 @@ const zhSvgReplacements = [
   ['ACTIVE / 30D', '近 30 天活跃'],
   ['LANGUAGE MIX / CODE BYTES', '语言构成 / 代码字节'],
   ['RECENTLY PUSHED', '近期推送'],
+  ['CONTRIBUTION TELEMETRY / 03', '贡献遥测 / 03'],
+  ['365 days of public GitHub contribution evidence', '365 天公开 GitHub 贡献证据'],
+  ['CONTRIBUTIONS / 365D', '贡献数 / 365天'],
+  ['ACTIVE DAYS / 365D', '活跃天数 / 365天'],
+  ['LONGEST STREAK', '最长连续'],
+  ['PEAK DAY', '峰值日'],
+  ['VS PREVIOUS 365D', '对比上一 365 天'],
+  ['REAL GITHUB CALENDAR · LOG-SCALED INTENSITY · CURRENT VS PREVIOUS WINDOW', '真实 GITHUB 日历 · 对数强度 · 当前与上一窗口对比'],
   ['CONTRIBUTION RHYTHM / 03', '贡献节奏 / 03'],
   ['Public GitHub activity over the last year', '过去一年的公开 GitHub 活跃度'],
   ['SNAKE MODE · CONTRIBUTIONS = FOOD', '贪吃蛇模式 · 贡献 = 食物'],
@@ -3608,7 +3570,7 @@ const publicationsMarkdown = (locale = 'en') => {
     ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-zh-light.svg">\n  <img alt="由 ORCID 公开研究成果生成的动态论文星座。" src="./assets/profile-publications-zh-light.svg" width="100%">\n</picture>'
     : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-light.svg">\n  <img alt="Animated publication constellation generated from public ORCID works." src="./assets/profile-publications-light.svg" width="100%">\n</picture>';
 
-  return '<details>\n' + summary + '\n\n<br>\n\n' +
+  return '<details open>\n' + summary + '\n\n<br>\n\n' +
     heading + '\n\n' + visual + '\n\n' + intro + '\n\n' + rows +
     '\n\n</details>';
 };
@@ -3645,7 +3607,7 @@ const achievementWallMarkdown = (locale = 'en') => {
     const empty = locale === 'zh'
       ? '<sub>当前公开 Profile 未解析到可展示的 GitHub Achievement。</sub>'
       : '<sub>No public GitHub Achievement badge is currently discoverable.</sub>';
-    return '<details>\n' + summary + '\n\n<br>\n\n' + empty + '\n\n</details>';
+    return '<details open>\n' + summary + '\n\n<br>\n\n' + empty + '\n\n</details>';
   }
 
   const cols = Math.min(4, items.length);
@@ -3674,7 +3636,7 @@ const achievementWallMarkdown = (locale = 'en') => {
     ? '<p align="center"><sub>徽章图像直接使用 GitHub 官方 Profile Achievement 资产；不重绘、不改色、不硬编码徽章列表。</sub></p>'
     : '<p align="center"><sub>Badge artwork is used directly from GitHub Profile Achievement assets; no redraw, recolor, or hard-coded badge inventory.</sub></p>';
 
-  return '<details>\n' + summary + '\n\n<br>\n\n<table>' +
+  return '<details open>\n' + summary + '\n\n<br>\n\n<table>' +
     rows.join('') + '</table>\n\n' + sourceNote + '\n\n</details>';
 };
 const currentSignalMarkdown = (locale = 'en') => {
@@ -4275,7 +4237,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="kinetic-deep-field-editorial-v22" data-render-contract="22" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="kinetic-deep-field-editorial-v23" data-render-contract="23" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 

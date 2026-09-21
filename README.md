@@ -50,7 +50,7 @@
   <img alt="Deep-spectrum research signal field derived from live repository evidence." src="./assets/profile-research-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>Capability field</b> · <sub>polar view of code and research signals</sub></summary>
 
 <br>
@@ -65,7 +65,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Signal mosaic</b> · <sub>weighted treemap view</sub></summary>
 
 <br>
@@ -80,7 +80,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Topology view</b> · <sub>relation graph</sub></summary>
 
 <br>
@@ -111,7 +111,7 @@
   <img alt="Spatial constellation ledger generated from the current selected repositories." src="./assets/profile-systems-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>Repository details</b> · <sub>live metadata and topics</sub></summary>
 
 <br>
@@ -137,7 +137,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>
 
 <br>
@@ -170,7 +170,15 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <p align="center"><sub>LIVE GITHUB CONTRIBUTION GRAPH · LIGHT / DARK THEME · GENERATED AUTOMATICALLY</sub></p>
 
-<details>
+### Contribution telemetry
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-light.svg">
+  <img alt="365-day contribution telemetry with heatmap, totals, active days, streak, peak day, and previous-window comparison." src="./assets/profile-contrib-light.svg" width="100%">
+</picture>
+
+<details open>
 <summary><b>Contribution analysis</b> · <sub>terrain and year-over-year trajectory</sub></summary>
 
 <br>
@@ -193,7 +201,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>Recent collaboration evidence</b> · <sub>public pull requests</sub></summary>
 
 <br>
@@ -221,7 +229,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <!-- workflow_status ends -->
 
 <!-- achievement_wall starts -->
-<details>
+<details open>
 <summary><b>Achievement wall</b> · <sub>official GitHub achievement badges · auto-discovered</sub></summary>
 
 <br>
@@ -233,7 +241,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 </details>
 <!-- achievement_wall ends -->
 
-<details>
+<details open>
 <summary><b>Repository analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
 
 <br>
@@ -276,7 +284,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
   <img alt="Deep-field chronology generated from recent pushes and releases." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>Cadence raster</b> · <sub>180-day push / release density</sub></summary>
 
 <br>
@@ -289,7 +297,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>
 
 <br>
@@ -302,7 +310,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>Activity evidence</b> · <sub>recent pushes and releases</sub></summary>
 
 <br>
@@ -313,7 +321,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 </details>
 
-<details>
+<details open>
 <summary><b>On the name — X / ZERO / ALEPH</b></summary>
 
 <br>
