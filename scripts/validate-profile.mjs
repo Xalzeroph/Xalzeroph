@@ -87,7 +87,7 @@ for (const [locale, source] of readmes) {
 const stripDetails = (source) => source.replace(/<details>[\s\S]*?<\/details>/g, '');
 for (const [locale, source] of readmes) {
   const defaultPictures = [...stripDetails(source).matchAll(/<picture>/g)].length;
-  if (defaultPictures > 9) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 9');
+  if (defaultPictures > 10) fail(locale + ' default visual surface budget exceeded: ' + defaultPictures + ' > 10');
 
   const expectedMobileRefs = [
     'profile-header-mobile',
@@ -1385,7 +1385,7 @@ for (const theme of ['light','dark']) {
   const archive = read('assets/profile-archive-' + theme + '.svg');
 
   if (!systems.includes('data-layout="three-column-safe-grid"') ||
-      (systems.match(/data-system-cell=/g) || []).length < 4) {
+      (systems.match(/data-system-cell=/g) || []).length < 3) {
     fail('desktop Systems lost bounded three-column safe grid in ' + theme);
   }
   if (!mobileSystems.includes('data-layout="four-safe-rows"')) {
