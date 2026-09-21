@@ -87,6 +87,9 @@ for (const [locale, source] of readmes) {
 }
 
 for (const [locale, source] of readmes) {
+  if (/\`\`\`mermaid\b/i.test(source)) {
+    fail(locale + ' README must not contain Mermaid diagrams');
+  }
   if (/<kbd\b/i.test(source)) {
     fail(locale + ' README must not use kbd boxes for UI links');
   }
@@ -541,7 +544,25 @@ const forbiddenChineseUiFragments = [
   'BUILDING',
   'SHIPPING',
   'CONTRIBUTING',
-  'SOURCE REPOS'
+  'SOURCE REPOS',
+  'CAPABILITY FIELD / 04',
+  'Implementation × research, in polar form',
+  'NORMALIZED PER FIELD',
+  'CODE LANGUAGE FIELD',
+  'RESEARCH SIGNAL FIELD',
+  'OPEN-SOURCE FLOW / 09',
+  'Contribution types flow into public repositories',
+  'ACTIVITY TYPE',
+  'PUBLIC REPOSITORY',
+  'FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION',
+  'REPOSITORY OBSERVATORY / 12',
+  'Repository health, one glance',
+  'FACTS · NO CONTRIBUTION DUPLICATION',
+  'REPOSITORY FRESHNESS / DAYS SINCE PUSH',
+  'REPOSITORY SNAPSHOT',
+  'LANGUAGE MOSAIC / CODE BYTES',
+  'STAR + RELEASE TRACE',
+  'RECENT RELEASE TICKS'
 ];
 
 const assertChineseUiLocalized = (source, label) => {
@@ -656,6 +677,40 @@ for (const theme of ['light', 'dark']) {
     if (!read('assets/profile-' + stem + '-zh-' + theme + '.svg').includes(zhToken)) {
       fail('Chinese ' + stem + ' title missing in ' + theme + ' asset');
     }
+  }
+
+  const capability = read('assets/profile-capabilities-' + theme + '.svg');
+  const capabilityZh = read('assets/profile-capabilities-zh-' + theme + '.svg');
+  if ((capability.match(/<polygon\b/g) || []).length < 8 ||
+      !capability.includes('CODE LANGUAGE FIELD') ||
+      !capability.includes('RESEARCH SIGNAL FIELD')) {
+    fail('capability polar/radar grammar regressed in ' + theme + ' asset');
+  }
+  if (!capabilityZh.includes('代码语言场') || !capabilityZh.includes('研究信号场')) {
+    fail('Chinese capability polar grammar missing in ' + theme + ' asset');
+  }
+
+  const footprint = read('assets/profile-footprint-' + theme + '.svg');
+  const footprintZh = read('assets/profile-footprint-zh-' + theme + '.svg');
+  if (!footprint.includes('OPEN-SOURCE FLOW / 09') ||
+      !footprint.includes('FLOW WIDTH ∝ EVENT COUNT') ||
+      !/C\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?/.test(footprint)) {
+    fail('open-source alluvial grammar regressed in ' + theme + ' asset');
+  }
+  if (!footprintZh.includes('开源流 / 09') || !footprintZh.includes('流宽 ∝ 事件数量')) {
+    fail('Chinese open-source alluvial grammar missing in ' + theme + ' asset');
+  }
+
+  const observatory = read('assets/profile-observatory-' + theme + '.svg');
+  const observatoryZh = read('assets/profile-observatory-zh-' + theme + '.svg');
+  for (const token of ['REPOSITORY FRESHNESS / DAYS SINCE PUSH', 'LANGUAGE MOSAIC / CODE BYTES', 'STAR + RELEASE TRACE']) {
+    if (!observatory.includes(token)) fail('repository observatory lost panel: ' + token + ' in ' + theme);
+  }
+  for (const forbidden of ['CONTRIBUTION / 53 WEEKS', 'COLLAB PRS / 365D', 'TRAJECTORY / CURRENT']) {
+    if (observatory.includes(forbidden)) fail('repository observatory repeats Open Source metric: ' + forbidden + ' in ' + theme);
+  }
+  for (const token of ['仓库新鲜度 / 距离最近推送天数', '语言马赛克 / 代码字节', 'STAR + 发布轨迹']) {
+    if (!observatoryZh.includes(token)) fail('Chinese repository observatory lost panel: ' + token + ' in ' + theme);
   }
 }
 
@@ -872,8 +927,12 @@ for (const [locale, source] of readmes) {
   const publicationMatch = source.match(/<!-- publication_stream starts -->([\s\S]*?)<!-- publication_stream ends -->/);
   const publicationBody = publicationMatch ? publicationMatch[1] : '';
   const publicationCount = Array.isArray(data.publications) ? data.publications.length : 0;
-  if (publicationCount === 0 && /^##\s+/m.test(publicationBody)) fail(locale + ' publication section must stay hidden when ORCID works are empty');
-  if (publicationCount > 0 && !/^##\s+/m.test(publicationBody)) fail(locale + ' publication section missing despite ORCID works');
+  if (publicationCount === 0 && /profile-publications/.test(publicationBody)) {
+    fail(locale + ' publication view must stay hidden when ORCID works are empty');
+  }
+  if (publicationCount > 0 && !/^###\s+/m.test(publicationBody)) {
+    fail(locale + ' publication view missing inside Research despite ORCID works');
+  }
   if (publicationCount > 0) {
     const expectedVisual = locale === 'zh'
       ? 'profile-publications-zh-light.svg'
@@ -886,8 +945,8 @@ if (!readme.includes('profile-footprint-light.svg')) fail('English README open-s
 if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README open-source footprint missing');
 if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
 if (!readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README live console missing');
-if (!readme.includes('## Activity ledger')) fail('English activity ledger heading missing');
-if (!readmeZh.includes('## 活动账本')) fail('Chinese activity ledger heading missing');
+if (!readme.includes('## Activity')) fail('English Activity domain heading missing');
+if (!readmeZh.includes('## 活动')) fail('Chinese Activity domain heading missing');
 
 if (!/^[a-f0-9]{64}$/.test(String(state.snapshotHash || ''))) {
   fail('.profile-state.json snapshotHash must be SHA-256');
