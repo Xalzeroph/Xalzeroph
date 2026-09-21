@@ -2667,12 +2667,14 @@ const linkChip = (label, href, options = {}) => {
 
   if (!descriptor) {
     const stem = pillSlug(kind + '-' + display);
-    let filename = stem + '.svg';
-    let collision = 1;
-    const used = new Set([...linkPillRegistry.values()].map(item => item.filename));
-    while (used.has(filename)) filename = stem + '-' + (++collision) + '.svg';
+    const identity = crypto
+      .createHash('sha256')
+      .update(key)
+      .digest('hex')
+      .slice(0, 8);
+    const filename = stem + '-' + identity + '.svg';
 
-    descriptor = { kind, label: display, href: url, filename };
+    descriptor = { kind, label: display, href: url, filename, identity };
     linkPillRegistry.set(key, descriptor);
   }
 

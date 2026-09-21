@@ -31,6 +31,16 @@ for (const [locale, source] of readmes) {
 }
 
 for (const [locale, source] of readmes) {
+  const htmlAnchors = [...source.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
+  for (const match of htmlAnchors) {
+    if (!match[1].includes('./assets/links/')) {
+      fail(locale + ' README contains an unwrapped HTML hyperlink');
+      break;
+    }
+  }
+}
+
+for (const [locale, source] of readmes) {
   if (source.includes('</b> ? <sub>')) {
     fail(locale + ' kinetic disclosure contains placeholder punctuation');
   }
@@ -81,6 +91,15 @@ for (const name of linkAssets) {
   }
   if (!source.includes('height="28"')) {
     fail('link pill height contract drifted: ' + name);
+  }
+}
+
+for (const name of linkAssets) {
+  if (!/-[a-f0-9]{8}\.svg$/.test(name)) {
+    fail('link pill filename must end in a stable 8-char identity hash: ' + name);
+  }
+  if (/-\d+\.svg$/.test(name)) {
+    fail('link pill must not use order-dependent numeric collision suffixes: ' + name);
   }
 }
 

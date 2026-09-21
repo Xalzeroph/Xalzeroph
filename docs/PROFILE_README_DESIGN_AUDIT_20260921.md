@@ -615,3 +615,24 @@ Link-pill assets also have explicit performance budgets:
 - combined pill payload must stay under 192 KiB.
 
 These budgets protect mobile rendering and prevent progressive UI-link expansion from turning into a heavy badge wall.
+
+
+### Stable pill identity and complete preview state
+
+The capsule system now treats asset identity as content identity rather than generation order.
+
+Each pill filename is:
+
+`semantic-slug + first-8(SHA-256(kind | display | href))`.
+
+Consequences:
+
+- reordering generated links no longer renames unrelated pill files;
+- Chinese labels and other non-ASCII labels no longer collapse into order-dependent `anchor.svg / anchor-2.svg / ...` names;
+- duplicate semantic labels with different targets remain distinct;
+- stale assets remain safe to garbage-collect;
+- diffs stay small when the UI order changes.
+
+The pull-request preview artifact explicitly enables hidden files so `.profile-state.json` is included alongside README, canonical data, and assets. The preview is therefore a complete internally consistent generated snapshot, not a partial rendering package.
+
+Finally, hyperlink treatment is a profile-wide contract: every HTML hyperlink in either localized README must render through the local capsule system. Bare `<a>` UI links and `<kbd>` pseudo-chips are rejected by validation.
