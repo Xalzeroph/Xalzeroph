@@ -2221,6 +2221,25 @@ const galaxyPortfolioSvg = (themeName) => {
       '<text x="' + titlePos[0] + '" y="' + titlePos[1] + '" fill="' + sector.color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="1.8" text-anchor="' + titlePos[2] + '">' + sector.name + '</text>';
   }).join('');
 
+  const nebulaFilaments = [0, 1, 2].map((index) => {
+    const angle = haloAngle + [0, 41, -33][index];
+    const rx = 286 + index * 56 + glowStrength * 42;
+    const ry = 82 + index * 27 + galaxyFlatten * 24;
+    const color = [semanticColors.blueBright, semanticColors.violet, semanticColors.cyan][index];
+    const opacity = (.055 + glowStrength * .035 - index * .006).toFixed(3);
+    const dash = (index + 1) + ' ' + (18 + index * 7);
+    return '<ellipse data-nebula-filament="' + index + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) +
+      '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="none" stroke="' + color +
+      '" stroke-width="' + (.7 - index * .08).toFixed(2) + '" opacity="' + opacity +
+      '" stroke-dasharray="' + dash + '" transform="rotate(' + angle.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')">' +
+        '<animate attributeName="stroke-dashoffset" values="0;' + (rotationDirection * -144) + '" dur="' +
+          motionSeconds(dna, 46 + index * 17) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="' + (Number(opacity) * .55).toFixed(3) + ';' +
+          (Number(opacity) * 1.55).toFixed(3) + ';' + (Number(opacity) * .55).toFixed(3) +
+          '" dur="' + motionSeconds(dna, 29 + index * 8) + 's" repeatCount="indefinite"/>' +
+      '</ellipse>';
+  }).join('');
+
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" ' + motionDnaAttributes('galaxy', dna) + ' data-visual-grammar="live-galaxy-portfolio" data-motion-grammar="' + domainVisualManifest.galaxy.motion + '" data-data-authority="github-live" data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '" data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '">' +
     '<defs>' +
       '<radialGradient id="portfolioCore" cx=".5" cy=".5" r=".5">' +
@@ -2237,15 +2256,21 @@ const galaxyPortfolioSvg = (themeName) => {
     '</defs>' +
     '<rect width="1200" height="640" fill="' + t.bg + '"/>' +
     stars +
-    '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible">' +
-      '<ellipse cx="600" cy="320" rx="450" ry="218" fill="url(#portfolioNebula)" opacity=".68">' +
-        '<animate attributeName="rx" values="426;472;442;426" dur="26s" repeatCount="indefinite"/>' +
-        '<animate attributeName="ry" values="204;228;214;204" dur="31s" repeatCount="indefinite"/>' +
-        '<animate attributeName="opacity" values=".42;.76;.48;.42" dur="22s" repeatCount="indefinite"/>' +
+    '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible" data-composition-dna="live">' +
+      '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (410 + glowStrength * 62).toFixed(1) +
+        '" ry="' + (178 + galaxyFlatten * 78).toFixed(1) + '" fill="url(#portfolioNebula)" opacity="' +
+        (.42 + glowStrength * .34).toFixed(3) + '" transform="rotate(' + haloAngle.toFixed(1) + ' ' +
+        cx.toFixed(1) + ' ' + cy.toFixed(1) + ')">' +
+        '<animate attributeName="opacity" values="' + (.28 + glowStrength * .18).toFixed(3) + ';' +
+          (.50 + glowStrength * .34).toFixed(3) + ';' + (.31 + glowStrength * .18).toFixed(3) +
+          '" dur="' + motionSeconds(dna, 24) + 's" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-18,-8],[24,12],[-10,18],[-18,-8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 27) + 's" repeatCount="indefinite"/>' +
-      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 600 320;360 600 320" dur="' + motionSeconds(dna, 74) + 's" repeatCount="indefinite" additive="sum"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' +
+        cx.toFixed(1) + ' ' + cy.toFixed(1) + ';' + (rotationDirection * 360) + ' ' + cx.toFixed(1) + ' ' +
+        cy.toFixed(1) + '" dur="' + motionSeconds(dna, 74) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
+    nebulaFilaments +
     cosmicDustLayerSvg(1200,640,dustCount,719) +
     meteorShowerSvg(1200,640,3,811) +
     rotatingDust +
@@ -2274,15 +2299,23 @@ const galaxyPortfolioSvg = (themeName) => {
 const mobileGalaxyPortfolioSvg = (themeName) => {
   const t=cosmicTheme;
   const dna=domainMotionDna.galaxy;
+  const composition=dna?.composition || {};
   const motionAmplitude=Number(dna?.amplitudeScale || 1);
-  const cx=360,cy=320;
+  const cx=360+(Number(composition.centerX || .5)-.5)*72;
+  const cy=320+(Number(composition.centerY || .5)-.5)*60;
+  const mobileFlatten=Math.max(.52,Math.min(.70,Number(composition.eccentricity || .58)+.05));
+  const mobileTurns=1.52+Math.max(.40,Math.min(.74,Number(composition.armTwist || .55)))*.54;
+  const rotationDirection=Number(composition.rotationDirection || 1)>=0?1:-1;
+  const mobileStarCount=Math.round(88+42*Number(composition.starDensity || .68));
+  const mobileDustCount=Math.round(14+14*Number(composition.dustDensity || .68));
+  const mobileGlow=Math.max(.38,Math.min(.82,Number(composition.glow || .58)));
   const sectors=[
     ['RESEARCH',semanticColors.blueBright,researchSignals.slice(0,2).map(s=>titleCaseTopic(s.slug))],
     ['SYSTEMS',semanticColors.cyan,selectedRepos.slice(0,2).map(r=>r.name)],
     ['STACK',semanticColors.violet,languages.slice(0,2).map(([l])=>l)],
     ['IMPACT',semanticColors.teal,[totals.repos+' repos',contributionSummary.total+' contribs']]
   ];
-  const stars=animatedStarfieldSvg(720,730,116,517,{
+  const stars=animatedStarfieldSvg(720,730,mobileStarCount,517,{
     id:'galaxy-mobile',
     opacityScale:.78,
     twinkleEvery:8,
@@ -2292,7 +2325,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
   });
   const mobileProjectStars=portfolioRepos.map((repo,i)=>{
     const armIndex=i%4;
-    const pts=portfolioSpiralPoints(cx,cy,armIndex,21,202,.62);
+    const pts=portfolioSpiralPoints(cx,cy,armIndex,21,202,mobileFlatten,mobileTurns);
     const p=pts[Math.min(pts.length-2,9+Math.floor(i/4)*5+(i%4))];
     const stars=Number(repo.stargazers_count||0);
     const ageDays=Math.max(0,(Date.now()-(Date.parse(repo.pushed_at||'')||0))/86400000);
@@ -2307,7 +2340,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
   }).join('');
 
   const mobileDustLanes=sectors.map((sector,armIndex)=>{
-    const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,.62);
+    const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,mobileFlatten,mobileTurns);
     const path=smoothPathFromPoints(pts);
     return '<g data-galaxy-dust-lane="'+sector[0].toLowerCase()+'">' +
       '<path d="'+path+'" fill="none" stroke="'+cosmicTheme.bg+'" stroke-width="6.4" opacity=".44"/>' +
@@ -2316,7 +2349,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
   }).join('');
 
   const arms=sectors.map((sector,armIndex)=>{
-    const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,.62);
+    const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,mobileFlatten,mobileTurns);
     const path=smoothPathFromPoints(pts);
     const anchors=[pts[11],pts[15]];
     const items=sector[2];
@@ -2335,19 +2368,19 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
       '<radialGradient id="mobilePortfolioNebula" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+semanticColors.deepBlue+'" stop-opacity=".18"/><stop offset=".58" stop-color="'+semanticColors.violet+'" stop-opacity=".06"/><stop offset="1" stop-color="'+semanticColors.violet+'" stop-opacity="0"/></radialGradient></defs>' +
     '<rect width="720" height="730" fill="'+t.bg+'"/>' +
     stars +
-    '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible">' +
-      '<ellipse cx="360" cy="320" rx="278" ry="152" fill="url(#mobilePortfolioNebula)" opacity=".62">' +
-        '<animate attributeName="rx" values="264;292;274;264" dur="25s" repeatCount="indefinite"/>' +
-        '<animate attributeName="ry" values="144;162;150;144" dur="29s" repeatCount="indefinite"/>' +
-        '<animate attributeName="opacity" values=".40;.70;.46;.40" dur="21s" repeatCount="indefinite"/>' +
+    '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible" data-composition-dna="live">' +
+      '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(250+mobileGlow*48).toFixed(1)+
+        '" ry="'+(118+mobileFlatten*62).toFixed(1)+'" fill="url(#mobilePortfolioNebula)" opacity="'+
+        (.38+mobileGlow*.32).toFixed(3)+'" transform="rotate('+Number(composition.baseRotation || 0).toFixed(1)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')">' +
+        '<animate attributeName="opacity" values="'+(.26+mobileGlow*.16).toFixed(3)+';'+(.46+mobileGlow*.30).toFixed(3)+';'+(.28+mobileGlow*.16).toFixed(3)+'" dur="'+motionSeconds(dna,23)+'s" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-12,-6],[16,10],[-8,14],[-12,-6]], motionAmplitude) + '" dur="' + motionSeconds(dna,26) + 's" repeatCount="indefinite"/>' +
-      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="360 360 320;0 360 320" dur="' + motionSeconds(dna,82) + 's" repeatCount="indefinite" additive="sum"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 '+cx.toFixed(1)+' '+cy.toFixed(1)+';'+(rotationDirection*360)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+'" dur="' + motionSeconds(dna,82) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
-    cosmicDustLayerSvg(720,730,20,931) + meteorShowerSvg(720,730,2,997) +
+    cosmicDustLayerSvg(720,730,mobileDustCount,931) + meteorShowerSvg(720,730,2,997) +
     '<g data-galaxy-rotation="slow-spiral">' +
-      sectors.map((sector,armIndex)=>portfolioSpiralPoints(cx,cy,armIndex,15,174,.60).slice(3).map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(.5+(i%3)*.25).toFixed(2)+'" fill="'+sector[1]+'" opacity=".20"/>').join('')).join('') +
-      '<animateTransform attributeName="transform" type="rotate" from="0 '+cx+' '+cy+'" to="360 '+cx+' '+cy+'" dur="'+motionSeconds(dna,154)+'s" repeatCount="indefinite"/>' +
+      sectors.map((sector,armIndex)=>portfolioSpiralPoints(cx,cy,armIndex,15,174,Math.max(.50,mobileFlatten-.03),mobileTurns).slice(3).map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(.5+(i%3)*.25).toFixed(2)+'" fill="'+sector[1]+'" opacity=".20"/>').join('')).join('') +
+      '<animateTransform attributeName="transform" type="rotate" from="0 '+cx+' '+cy+'" to="'+(rotationDirection*360)+' '+cx+' '+cy+'" dur="'+motionSeconds(dna,154)+'s" repeatCount="indefinite"/>' +
     '</g>' +
     mobileDustLanes +
     arms +
