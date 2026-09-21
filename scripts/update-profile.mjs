@@ -2680,7 +2680,7 @@ const currentSignalMarkdown = (locale = 'en') => {
 
   return '<p align="center"><sub>' +
     (locale === 'zh' ? 'NOW / 当前' : 'NOW') +
-    '</sub><br>' +
+    '</sub> &nbsp;·&nbsp; ' +
     segments.join(' &nbsp;·&nbsp; ') +
     '</p>';
 };
