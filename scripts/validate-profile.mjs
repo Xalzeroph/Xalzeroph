@@ -725,7 +725,7 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
   fail('external webhook/Vercel artifacts must remain removed');
 }
 
-if (data.schemaVersion !== 1) fail('profile-data.json schemaVersion must be 1');
+if (data.schemaVersion !== 2) fail('profile-data.json schemaVersion must be 2');
 if (!/^[a-f0-9]{64}$/.test(String(data.snapshotHash || ''))) fail('profile-data.json snapshotHash must be SHA-256');
 if (!data.identity?.login) fail('profile-data.json identity.login is missing');
 if (!Array.isArray(data.repositories?.source)) fail('profile-data.json repositories.source must be an array');
