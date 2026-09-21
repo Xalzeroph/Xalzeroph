@@ -236,6 +236,42 @@ for (const [locale, source] of readmes) {
 }
 
 for (const [locale, source] of readmes) {
+  const nowBlock = currentSignalBlock(source);
+  if (/\d{4}-\d{2}-\d{2}/.test(nowBlock)) {
+    fail(locale + ' NOW must point to current entities without repeating chronology');
+  }
+  if (/★|\bforks?\b|\bPython\b|\bRust\b|\bTypeScript\b/.test(nowBlock)) {
+    fail(locale + ' NOW must not repeat Systems facts');
+  }
+
+  const selected = generatedMarkerBlock(source, 'selected_systems');
+  if (/<sub\b|★|\bforks?\b/i.test(selected)) {
+    fail(locale + ' Selected Systems cards must own identity/description only');
+  }
+
+  const catalog = generatedMarkerBlock(source, 'repository_catalog');
+  if (/<sub\b|★|\bforks?\b|\d{4}-\d{2}-\d{2}/i.test(catalog)) {
+    fail(locale + ' repository catalog must remain a link-only evidence index');
+  }
+
+  const activity = generatedMarkerBlock(source, 'activity_stream');
+  if (canonicalNow.building?.url && activity.includes(canonicalNow.building.url)) {
+    fail(locale + ' Activity evidence repeats canonical NOW building item');
+  }
+  if (canonicalNow.shipping?.url && activity.includes(canonicalNow.shipping.url)) {
+    fail(locale + ' Activity evidence repeats canonical NOW shipping item');
+  }
+  if (/★|\bforks?\b/i.test(activity)) {
+    fail(locale + ' Activity evidence must not repeat Systems metrics');
+  }
+
+  const collaboration = generatedMarkerBlock(source, 'collaboration_stream');
+  if (canonicalNow.contributing?.url && collaboration.includes(canonicalNow.contributing.url)) {
+    fail(locale + ' Collaboration evidence repeats canonical NOW contributing item');
+  }
+}
+
+for (const [locale, source] of readmes) {
   const catalogMatch = source.match(
     /<!-- repository_catalog starts -->([\s\S]*?)<!-- repository_catalog ends -->/
   );
@@ -862,22 +898,68 @@ for (const [locale, source] of readmes) {
   const publicationMatch = source.match(/<!-- publication_stream starts -->([\s\S]*?)<!-- publication_stream ends -->/);
   const publicationBody = publicationMatch ? publicationMatch[1] : '';
   const publicationCount = Array.isArray(data.publications) ? data.publications.length : 0;
-  if (publicationCount === 0 && /^##\s+/m.test(publicationBody)) fail(locale + ' publication section must stay hidden when ORCID works are empty');
-  if (publicationCount > 0 && !/^##\s+/m.test(publicationBody)) fail(locale + ' publication section missing despite ORCID works');
+
+  if (/^##\s+/m.test(publicationBody)) {
+    fail(locale + ' research outputs must never become a top-level H2 module');
+  }
+  if (publicationCount === 0 && publicationBody.trim()) {
+    fail(locale + ' research outputs must stay dormant when ORCID works are empty');
+  }
   if (publicationCount > 0) {
+    const expectedHeading = locale === 'zh' ? '### 研究输出' : '### Research outputs';
     const expectedVisual = locale === 'zh'
       ? 'profile-publications-zh-light.svg'
       : 'profile-publications-light.svg';
-    if (!publicationBody.includes(expectedVisual)) fail(locale + ' publication constellation missing despite ORCID works');
+    if (!publicationBody.includes(expectedHeading)) {
+      fail(locale + ' research-output H3 subview missing despite ORCID works');
+    }
+    if (!publicationBody.includes('<details>')) {
+      fail(locale + ' research outputs must stay inside Research progressive disclosure');
+    }
+    if (!publicationBody.includes(expectedVisual)) {
+      fail(locale + ' publication constellation missing despite ORCID works');
+    }
   }
 }
 
-if (!readme.includes('profile-footprint-light.svg')) fail('English README open-source footprint missing');
-if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README open-source footprint missing');
-if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
-if (!readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README live console missing');
-if (!readme.includes('## Activity ledger')) fail('English activity ledger heading missing');
-if (!readmeZh.includes('## 活动账本')) fail('Chinese activity ledger heading missing');
+if (!readme.includes('profile-footprint-light.svg')) fail('English README collaboration flow missing');
+if (!readmeZh.includes('profile-footprint-zh-light.svg')) fail('Chinese README collaboration flow missing');
+if (!readme.includes('## Activity')) fail('English Activity owner module missing');
+if (!readmeZh.includes('## 活动')) fail('Chinese Activity owner module missing');
+
+const ownerSection = (source, heading, nextHeading) => {
+  const start = source.indexOf('## ' + heading);
+  if (start < 0) return '';
+  const end = nextHeading ? source.indexOf('## ' + nextHeading, start + 4) : source.length;
+  return source.slice(start, end < 0 ? source.length : end);
+};
+
+const systemsEn = ownerSection(readme, 'Systems', 'Observatory');
+const systemsZh = ownerSection(readmeZh, '系统', '档案观测台');
+const observatoryEn = ownerSection(readme, 'Observatory', 'Collaboration');
+const observatoryZh = ownerSection(readmeZh, '档案观测台', '协作');
+const activityEn = ownerSection(readme, 'Activity', null);
+const activityZh = ownerSection(readmeZh, '活动', null);
+
+for (const [locale, section] of [['en', systemsEn], ['zh', systemsZh]]) {
+  if (!section.includes('profile-systems-')) fail(locale + ' Systems primary constellation missing');
+  if (!section.includes('profile-metrics-')) fail(locale + ' Systems Portfolio Pulse missing');
+  if (!section.includes('profile-capabilities-')) fail(locale + ' Systems Capability Spectrum missing');
+  if (!section.includes('repository_catalog')) fail(locale + ' Systems repository evidence catalog missing');
+}
+
+for (const [locale, section] of [['en', observatoryEn], ['zh', observatoryZh]]) {
+  if (!section.includes('profile-observatory-')) fail(locale + ' Observatory primary visual missing');
+  if (section.includes('profile-metrics-')) fail(locale + ' Observatory must not own Portfolio Pulse');
+  if (section.includes('profile-footprint-')) fail(locale + ' Observatory must not own collaboration');
+  if (section.includes('profile-activity-')) fail(locale + ' Observatory must not own activity chronology');
+}
+
+for (const [locale, section] of [['en', activityEn], ['zh', activityZh]]) {
+  if (!section.includes('profile-activity-')) fail(locale + ' Activity timeline missing');
+  if (!section.includes('profile-console-')) fail(locale + ' Authority Console missing from Activity');
+  if (!section.includes('profile_pipeline starts')) fail(locale + ' Profile Pipeline missing from Activity');
+}
 
 if (!/^[a-f0-9]{64}$/.test(String(state.snapshotHash || ''))) {
   fail('.profile-state.json snapshotHash must be SHA-256');
@@ -893,8 +975,11 @@ if (!Number.isInteger(state.externalPullRequests365) || state.externalPullReques
 if (!Number.isInteger(state.collaborationEvidenceCount) || state.collaborationEvidenceCount < 0 || state.collaborationEvidenceCount > 8) {
   fail('.profile-state.json collaborationEvidenceCount is invalid');
 }
-if (state.externalPullRequests365 > 0 && state.collaborationEvidenceCount < 1) {
-  fail('public collaboration PRs exist but no canonical evidence links were generated');
+if (
+  state.externalPullRequests365 > 0 &&
+  state.collaborationEvidenceCount + (canonicalNow.contributing ? 1 : 0) < 1
+) {
+  fail('public collaboration PRs exist but neither NOW nor collaboration evidence was generated');
 }
 
 if (!Array.isArray(state.starHistory) || state.starHistory.length < 1) {
