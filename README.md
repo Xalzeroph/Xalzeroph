@@ -202,7 +202,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <br>
 
 <!-- collaboration_stream starts -->
-• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-21 · OPEN</sub><br>
+• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-21 · MERGED</sub><br>
 <!-- collaboration_stream ends -->
 
 </details>
