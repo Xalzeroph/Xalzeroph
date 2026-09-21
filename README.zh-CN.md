@@ -196,7 +196,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 ## 实时终端
 
 <details>
-<summary><b>????</b> ? <sub>GitHub ??????</sub></summary>
+<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>
 
 <br>
 
@@ -211,7 +211,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 ## 活动账本
 
 <details>
-<summary><b>????</b> ? <sub>??????</sub></summary>
+<summary><b>动态活动</b> · <sub>工作与发布流</sub></summary>
 
 <br>
 
