@@ -183,30 +183,6 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="./assets/profile-trajectory-zh-light.svg" width="100%">
 </picture>
 
-<details>
-<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
-  <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>资料流水线</b> · <sub>GitHub 原生健康状态与来源</sub></summary>
-
-<br>
-
-<!-- profile_pipeline starts -->
-
-<!-- profile_pipeline ends -->
-
-</details>
-
 
 
 ### Star 趋势
@@ -253,6 +229,32 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
   <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
+
+<details>
+<summary><b>动态终端</b> · <sub>GitHub 原生实时状态</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
+  <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>资料流水线</b> · <sub>GitHub 原生健康状态与来源</sub></summary>
+
+<br>
+
+<!-- profile_pipeline starts -->
+
+<!-- profile_pipeline ends -->
+
+</details>
+
+
 
 
 
