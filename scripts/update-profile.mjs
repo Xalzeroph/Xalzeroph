@@ -1481,33 +1481,16 @@ const metricsSvg = (themeName) => {
 
 const tickerSvg = (themeName) => {
   const t = themes[themeName];
-  const building = currentNow.building?.repository || '';
-  const shipping = currentNow.shipping
-    ? [currentNow.shipping.repository, currentNow.shipping.tag || currentNow.shipping.name]
-        .filter(Boolean)
-        .join(' ')
-    : '';
-  const contributing = currentNow.contributing
-    ? currentNow.contributing.repository +
-      '#' +
-      String(currentNow.contributing.number || '')
-    : '';
-
   const tickerText = [
     'XALZEROPH',
-    building ? 'BUILDING ' + building : '',
-    shipping ? 'SHIPPING ' + shipping : '',
-    contributing ? 'CONTRIBUTING ' + contributing : '',
-    totals.repos + ' SOURCE REPOS',
-    totals.stars + ' STARS',
-    contributionActiveDays + ' ACTIVE DAYS'
-  ].filter(Boolean).join('   ·   ');
+    'UNKNOWN / X',
+    'ZERO',
+    'ALEPH / ℵ₀',
+    'QUESTION → MODEL → CODE → REALITY'
+  ].join('   ·   ');
 
-  const cycleWidth = Math.max(
-    1120,
-    Math.min(2800, Math.round(tickerText.length * 9.2 + 180))
-  );
-  const cycleDuration = Math.max(24, Math.min(48, cycleWidth / 54));
+  const cycleWidth = 1720;
+  const cycleDuration = 34;
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="86" viewBox="0 0 1200 86">' +
     '<defs><clipPath id="tickerClip"><rect x="64" y="0" width="1072" height="86"/></clipPath></defs>' +
@@ -1518,12 +1501,12 @@ const tickerSvg = (themeName) => {
       '<animate attributeName="r" values="4;7;4" dur="2.3s" repeatCount="indefinite"/>' +
       '<animate attributeName="opacity" values="1;.45;1" dur="2.3s" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<text x="96" y="47" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing="1.7">LIVE PROFILE</text>' +
+    '<text x="96" y="47" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.7">IDENTITY SIGNAL</text>' +
     '<g clip-path="url(#tickerClip)">' +
       '<g>' +
-        '<text x="250" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
-        '<text x="' + (250 + cycleWidth) + '" y="49" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(tickerText) + '</text>' +
-        '<animateTransform attributeName="transform" type="translate" from="0 0" to="-' + cycleWidth + ' 0" dur="' + cycleDuration.toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '<text x="250" y="50" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="19">' + xml(tickerText) + '</text>' +
+        '<text x="' + (250 + cycleWidth) + '" y="50" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="19">' + xml(tickerText) + '</text>' +
+        '<animateTransform attributeName="transform" type="translate" from="0 0" to="-' + cycleWidth + ' 0" dur="' + cycleDuration + 's" repeatCount="indefinite"/>' +
       '</g>' +
     '</g>' +
     svgBrandMark(t, 1136, 49) +
@@ -1661,53 +1644,74 @@ const activityFlowSvg = (themeName) => {
 
 const capabilityIndexSvg = (themeName) => {
   const t = themes[themeName];
-  const topLanguages = languages.slice(0, 6);
-  const topSignals = researchSignals.slice(0, 8);
-  const height = Math.max(360, 160 + Math.max(topLanguages.length * 34, topSignals.length * 27));
+  const topLanguages = languages.slice(0, 7);
+  const cx = 600;
+  const cy = 238;
+  const inner = 62;
+  const maxExtra = 128;
+  const maxPercent = Math.max(1, ...topLanguages.map(item => Number(item[2] || 0)));
 
-  const languageRows = topLanguages.map(([language, , percent], i) => {
-    const y = 132 + i * 34;
-    const maxPercent = Math.max(1, topLanguages[0]?.[2] || 1);
-    const width = 340 * Math.min(1, percent / maxPercent);
-    const color = languageColor(language, semanticColors.blue);
-    return '<text x="72" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="14">' + xml(language) + '</text>' +
-      '<rect x="190" y="' + (y - 10) + '" width="340" height="8" rx="4" fill="' + t.ghost + '"/>' +
-      '<rect x="190" y="' + (y - 10) + '" width="' + width.toFixed(1) + '" height="8" rx="4" fill="' + color + '">' +
-        '<animate attributeName="width" from="0" to="' + width.toFixed(1) + '" dur="1.2s" fill="freeze"/>' +
-      '</rect>' +
-      '<text x="548" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">' +
-        percent.toFixed(percent >= 10 ? 0 : 1) + '%' +
-      '</text>';
-  }).join('');
+  const polar = (radius, angleDeg) => {
+    const angle = angleDeg * Math.PI / 180;
+    return [
+      cx + Math.cos(angle) * radius,
+      cy + Math.sin(angle) * radius
+    ];
+  };
 
-  const signalRows = topSignals.map((signal, i) => {
-    const y = 132 + i * 27;
-    const strength = Math.min(1, signal.score / Math.max(1, topSignals[0]?.score || 1));
-    const radius = 3.5 + strength * 3.8;
-    const color = signalColor(i);
-    return '<circle cx="684" cy="' + (y - 4) + '" r="' + radius.toFixed(1) + '" fill="' + color + '">' +
-        '<animate attributeName="r" values="' + radius.toFixed(1) + ';' + (radius + 1.2).toFixed(1) + ';' + radius.toFixed(1) + '" dur="' + (2.7 + i * .17).toFixed(2) + 's" repeatCount="indefinite"/>' +
+  const spokes = topLanguages.map(([language, , percent], i) => {
+    const angle = topLanguages.length === 1
+      ? -90
+      : -155 + i * (310 / (topLanguages.length - 1));
+    const ratio = Math.max(.08, Number(percent || 0) / maxPercent);
+    const outer = inner + ratio * maxExtra;
+    const [x1, y1] = polar(inner, angle);
+    const [x2, y2] = polar(outer, angle);
+    const [lx, ly] = polar(218, angle);
+    const color = languageColor(language, signalColor(i));
+    const anchor = Math.cos(angle * Math.PI / 180) > .18
+      ? 'start'
+      : Math.cos(angle * Math.PI / 180) < -.18
+        ? 'end'
+        : 'middle';
+    const dx = anchor === 'start' ? 8 : anchor === 'end' ? -8 : 0;
+
+    return '<g>' +
+      '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="' + color + '" stroke-width="12" stroke-linecap="round">' +
+        '<animate attributeName="x2" from="' + x1.toFixed(1) + '" to="' + x2.toFixed(1) + '" dur="' + (1.0 + i * .08).toFixed(2) + 's" fill="freeze"/>' +
+        '<animate attributeName="y2" from="' + y1.toFixed(1) + '" to="' + y2.toFixed(1) + '" dur="' + (1.0 + i * .08).toFixed(2) + 's" fill="freeze"/>' +
+      '</line>' +
+      '<circle cx="' + x2.toFixed(1) + '" cy="' + y2.toFixed(1) + '" r="5" fill="' + color + '">' +
+        '<animate attributeName="r" values="4;7;4" dur="' + (2.2 + i * .21).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<text x="704" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="13">' + xml(titleCaseTopic(signal.slug)) + '</text>' +
-      '<text x="1100" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">' +
-        signal.repoCount + ' repo' + (signal.repoCount === 1 ? '' : 's') +
-      '</text>';
+      '<text x="' + (lx + dx).toFixed(1) + '" y="' + (ly - 3).toFixed(1) + '" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="13" font-weight="700" text-anchor="' + anchor + '">' + xml(language) + '</text>' +
+      '<text x="' + (lx + dx).toFixed(1) + '" y="' + (ly + 14).toFixed(1) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="10" text-anchor="' + anchor + '">' + Number(percent || 0).toFixed(percent >= 10 ? 0 : 1) + '%</text>' +
+    '</g>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '">' +
-    '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
-    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CAPABILITY INDEX / 04</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Code languages × research signals</text>' +
-    '<line x1="64" y1="96" x2="1136" y2="96" stroke="' + t.line + '"/>' +
-    '<text x="72" y="114" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">CODE / BYTES</text>' +
-    '<text x="664" y="114" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">RESEARCH / SIGNALS</text>' +
-    '<line x1="620" y1="104" x2="620" y2="' + (height - 34) + '" stroke="' + t.line + '"/>' +
-    languageRows +
-    signalRows +
-    scanningVeil(t, semanticColors.teal, 62, 104, 1076, height - 138, 11) +
+  const radarX = polar(188, -90)[0];
+  const radarY = polar(188, -90)[1];
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">' +
+    '<rect width="1200" height="500" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CAPABILITY SPECTRUM / 04</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="29">Aggregate language composition</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Radial length encodes relative repository-language bytes.</text>' +
+    '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
+    [62,104,146,188].map(r =>
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + t.line + '" stroke-width=".8" stroke-dasharray="3 8"/>'
+    ).join('') +
+    '<line x1="' + cx + '" y1="' + cy + '" x2="' + radarX.toFixed(1) + '" y2="' + radarY.toFixed(1) + '" stroke="' + semanticColors.teal + '" stroke-width="1.4" opacity=".55">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="360 ' + cx + ' ' + cy + '" dur="9s" repeatCount="indefinite"/>' +
+    '</line>' +
+    '<circle cx="' + cx + '" cy="' + cy + '" r="18" fill="' + t.ghost + '" stroke="' + t.line + '">' +
+      '<animate attributeName="r" values="16;21;16" dur="3.2s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<text x="' + cx + '" y="' + (cy + 4) + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="10" font-weight="800" text-anchor="middle">CODE</text>' +
+    spokes +
     kineticGlyph(t, 4, 1082, 58, .52) +
-    sectionChrome(t, 4, height) +
-    svgBrandMark(t, 1136, height - 18) +
+    sectionChrome(t, 4, 500) +
+    svgBrandMark(t, 1136, 476) +
   '</svg>';
 };
 
@@ -1819,69 +1823,83 @@ const activityTrajectorySvg = (themeName) => {
 const profileObservatorySvg = (themeName) => {
   const t = themes[themeName];
   const weekly = (contributionCalendar.weeks || []).slice(-53).map(week =>
-    (week.contributionDays || []).reduce((sum, day) => sum + Number(day.contributionCount || 0), 0)
+    (week.contributionDays || []).reduce(
+      (sum, day) => sum + Number(day.contributionCount || 0),
+      0
+    )
   );
 
   const ridgeLeft = 88;
   const ridgeRight = 724;
-  const ridgeTop = 144;
-  const ridgeBottom = 284;
+  const ridgeTop = 150;
+  const ridgeBottom = 286;
   const ridgeMax = Math.max(1, ...weekly);
-  const ridgeStep = weekly.length > 1 ? (ridgeRight - ridgeLeft) / (weekly.length - 1) : 0;
+  const ridgeStep = weekly.length > 1
+    ? (ridgeRight - ridgeLeft) / (weekly.length - 1)
+    : 0;
   const ridgePoints = weekly.map((count, i) => {
     const x = ridgeLeft + i * ridgeStep;
-    const y = ridgeBottom - (Math.log1p(count) / Math.log1p(ridgeMax)) * (ridgeBottom - ridgeTop);
+    const y = ridgeBottom -
+      (Math.log1p(count) / Math.log1p(ridgeMax)) *
+      (ridgeBottom - ridgeTop);
     return [x, y];
   });
   const ridgePath = ridgePoints.map(([x, y], i) =>
     (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1)
   ).join(' ');
 
-  const extPrs = externalContributions.reduce((sum, item) => sum + item.pullRequests, 0);
-  const releaseCount = releaseLists.flat().filter(release => !release.draft).length;
-  const snapshotMetrics = [
-    ['SOURCE REPOS', totals.repos],
-    ['STARS', totals.stars],
-    ['FORKS', totals.forks],
-    ['CONTRIBUTIONS / 365D', contributionSummary.total],
-    ['ACTIVE DAYS / 365D', contributionSummary.activeDays],
-    ['COLLAB PRS / 365D', extPrs]
+  const currentMetrics = [
+    ['CONTRIBUTIONS', contributionSummary.total],
+    ['ACTIVE DAYS', contributionSummary.activeDays],
+    ['PEAK DAY', contributionSummary.maxDay],
+    ['LONGEST STREAK', contributionSummary.longestStreak]
   ];
 
-  const snapshotSvg = snapshotMetrics.map(([label, value], i) => {
+  const currentSvg = currentMetrics.map(([label, value], i) => {
     const col = i % 2;
     const row = Math.floor(i / 2);
-    const x = 806 + col * 158;
-    const y = 158 + row * 58;
-    return '<text x="' + x + '" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="1">' + label + '</text>' +
-      '<text x="' + x + '" y="' + (y + 25) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="22">' + value + '</text>';
+    const x = 806 + col * 156;
+    const y = 170 + row * 70;
+    return '<text x="' + x + '" y="' + y + '" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing=".8">' + label + '</text>' +
+      '<text x="' + x + '" y="' + (y + 31) + '" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="28">' + value + '</text>';
   }).join('');
 
-  const trajectoryMetrics = [
-    ['CONTRIBUTIONS', contributionSummary.total, previousContributionSummary.total],
-    ['ACTIVE DAYS', contributionSummary.activeDays, previousContributionSummary.activeDays],
-    ['PEAK DAY', contributionSummary.maxDay, previousContributionSummary.maxDay],
-    ['LONGEST STREAK', contributionSummary.longestStreak, previousContributionSummary.longestStreak]
+  const comparison = [
+    ['TOTAL', contributionSummary.total, previousContributionSummary.total],
+    ['ACTIVE', contributionSummary.activeDays, previousContributionSummary.activeDays],
+    ['PEAK', contributionSummary.maxDay, previousContributionSummary.maxDay],
+    ['STREAK', contributionSummary.longestStreak, previousContributionSummary.longestStreak]
   ];
-  const trajectorySvg = trajectoryMetrics.map(([label, current, previous], i) => {
-    const y = 410 + i * 34;
-    const delta = current - previous;
-    const deltaText = (delta > 0 ? '+' : '') + delta;
-    return '<text x="88" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700">' + label + '</text>' +
-      '<text x="310" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">' + current + '</text>' +
-      '<text x="390" y="' + y + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" text-anchor="end">' + previous + '</text>' +
-      '<text x="520" y="' + y + '" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="end">Δ ' + deltaText + '</text>';
+
+  const compareSvg = comparison.map(([label, current, previous], i) => {
+    const y = 408 + i * 36;
+    const xPrev = 176;
+    const xCurrent = 470;
+    const max = Math.max(1, current, previous);
+    const prevX = xPrev + (previous / max) * 104;
+    const currX = xPrev + (current / max) * 104;
+    return '<text x="88" y="' + y + '" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700">' + label + '</text>' +
+      '<line x1="' + prevX.toFixed(1) + '" y1="' + (y - 4) + '" x2="' + currX.toFixed(1) + '" y2="' + (y - 4) + '" stroke="' + t.line + '" stroke-width="2"/>' +
+      '<circle cx="' + prevX.toFixed(1) + '" cy="' + (y - 4) + '" r="4" fill="' + t.soft + '"/>' +
+      '<circle cx="' + currX.toFixed(1) + '" cy="' + (y - 4) + '" r="5" fill="' + semanticColors.blue + '">' +
+        '<animate attributeName="r" values="4;6.5;4" dur="' + (2.4 + i * .2).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<text x="332" y="' + y + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="10">prev ' + previous + '</text>' +
+      '<text x="' + xCurrent + '" y="' + y + '" fill="' + t.ink + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="10" text-anchor="end">now ' + current + '</text>';
   }).join('');
 
   const starEvents = aggregateStarTimeline;
-  const starLeft = 642;
-  const starRight = 1110;
-  const starTop = 404;
-  const starBottom = 526;
+  const starLeft = 650;
+  const starRight = 1102;
+  const starTop = 396;
+  const starBottom = 522;
   let starPoints = [[starLeft, starBottom], [starRight, starBottom]];
   if (starEvents.length) {
     const start = Date.parse(starEvents[0].date + 'T00:00:00Z');
-    const end = Math.max(start + 86400000, Date.parse(starEvents.at(-1).date + 'T00:00:00Z'));
+    const end = Math.max(
+      start + 86400000,
+      Date.parse(starEvents.at(-1).date + 'T00:00:00Z')
+    );
     const max = Math.max(1, starEvents.at(-1).cumulative);
     starPoints = starEvents.map(event => {
       const time = Date.parse(event.date + 'T00:00:00Z');
@@ -1895,54 +1913,47 @@ const profileObservatorySvg = (themeName) => {
     (i === 0 ? 'M' : 'L') + x.toFixed(1) + ',' + y.toFixed(1)
   ).join(' ');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">' +
-    '<rect width="1200" height="620" fill="' + t.bg + '"/>' +
-    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PROFILE OBSERVATORY / 12</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">One surface, multiple live signals</text>' +
-    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610">' +
+    '<rect width="1200" height="610" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OBSERVATORY / 12</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="29">Longitudinal signals only</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Contribution history, period comparison, and tracked Star momentum.</text>' +
+    '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
 
-    '<rect x="64" y="116" width="692" height="214" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="88" y="138" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">CONTRIBUTION / 53 WEEKS</text>' +
-    '<path d="' + ridgePath + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
+    '<rect x="64" y="140" width="692" height="210" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="88" y="166" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">CONTRIBUTION RIDGE / 53 WEEKS</text>' +
+    '<path d="' + ridgePath + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width="2.6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
       '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.4s" fill="freeze"/>' +
     '</path>' +
     '<circle r="4" fill="' + semanticColors.cyan + '">' +
-      '<animateMotion path="' + ridgePath + '" dur="7s" repeatCount="indefinite"/>' +
-      '<animate attributeName="r" values="2.5;5;2.5" dur="1.7s" repeatCount="indefinite"/>' +
+      '<animateMotion path="' + ridgePath + '" dur="7.2s" repeatCount="indefinite"/>' +
     '</circle>' +
-    '<line x1="' + ridgeLeft + '" y1="' + ridgeBottom + '" x2="' + ridgeRight + '" y2="' + ridgeBottom + '" stroke="' + t.line + '"/>' +
 
-    '<rect x="780" y="116" width="356" height="214" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="806" y="138" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">SNAPSHOT</text>' +
-    snapshotSvg +
+    '<rect x="780" y="140" width="356" height="210" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="806" y="166" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">CURRENT / 365 DAYS</text>' +
+    currentSvg +
 
-    '<rect x="64" y="350" width="520" height="210" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="88" y="378" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">TRAJECTORY / CURRENT · PREVIOUS · Δ</text>' +
-    '<text x="310" y="393" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end">CURRENT</text>' +
-    '<text x="390" y="393" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end">PREVIOUS</text>' +
-    trajectorySvg +
+    '<rect x="64" y="372" width="520" height="178" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="88" y="398" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">CURRENT ↔ PREVIOUS</text>' +
+    compareSvg +
 
-    '<rect x="608" y="350" width="528" height="210" rx="8" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
-    '<text x="634" y="378" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">STAR MOMENTUM</text>' +
-    '<text x="1110" y="378" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" text-anchor="end">' + releaseCount + ' RELEASES</text>' +
-    '<path d="' + starPath + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.4" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
+    '<rect x="608" y="372" width="528" height="178" rx="10" fill="' + t.ghost + '" stroke="' + t.line + '"/>' +
+    '<text x="634" y="398" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.2">STAR MOMENTUM</text>' +
+    '<path d="' + starPath + '" fill="none" stroke="' + semanticColors.gold + '" stroke-width="2.6" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">' +
       '<animate attributeName="stroke-dashoffset" from="1" to="0" dur="1.5s" fill="freeze"/>' +
     '</path>' +
     '<circle r="4" fill="' + semanticColors.magenta + '">' +
       '<animateMotion path="' + starPath + '" dur="8.6s" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values=".2;1;.2" dur="1.9s" repeatCount="indefinite"/>' +
     '</circle>' +
     '<circle cx="' + starPoints.at(-1)[0] + '" cy="' + starPoints.at(-1)[1] + '" r="4" fill="' + semanticColors.gold + '">' +
       '<animate attributeName="r" values="3;7;3" dur="2.4s" repeatCount="indefinite"/>' +
     '</circle>' +
 
-    scanningVeil(t, semanticColors.violet, 66, 118, 688, 210, 11) +
-    scanningVeil(t, semanticColors.blue, 66, 352, 516, 206, 13) +
-    scanningVeil(t, semanticColors.gold, 610, 352, 524, 206, 15) +
+    scanningVeil(t, semanticColors.violet, 66, 142, 688, 206, 11) +
+    scanningVeil(t, semanticColors.gold, 610, 374, 524, 174, 15) +
     kineticGlyph(t, 12, 1082, 58, .56) +
-    sectionChrome(t, 12, 620) +
-    '<text x="64" y="594" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">DETAIL VIEWS REMAIN AVAILABLE BELOW</text>' +
-    svgBrandMark(t, 1136, 594) +
+    sectionChrome(t, 12, 610) +
+    svgBrandMark(t, 1136, 586) +
   '</svg>';
 };
 
@@ -2134,7 +2145,7 @@ const researchTopologySvg = (themeName) => {
 
 const openSourceFootprintSvg = (themeName) => {
   const t = themes[themeName];
-  const top = externalContributions.slice(0, 5);
+  const top = externalContributions.slice(0, 6);
   const totalsExternal = externalContributions.reduce((acc, item) => {
     acc.commits += item.commits;
     acc.pullRequests += item.pullRequests;
@@ -2142,74 +2153,62 @@ const openSourceFootprintSvg = (themeName) => {
     return acc;
   }, { commits: 0, pullRequests: 0, reviews: 0 });
 
+  const hubX = 220;
+  const hubY = 270;
+  const targetX = 890;
   const maxTotal = Math.max(1, ...top.map(item => item.total));
-  const rowStart = 176;
-  const rowGap = 48;
-  const barX = 430;
-  const barWidth = 570;
 
-  const rows = top.length ? top.map((item, i) => {
-    const y = rowStart + i * rowGap;
-    const width = barWidth * item.total / maxTotal;
-    const commitWidth = width * item.commits / Math.max(1, item.total);
-    const prWidth = width * item.pullRequests / Math.max(1, item.total);
-    const reviewWidth = Math.max(0, width - commitWidth - prWidth);
-    const language = item.language || 'Other';
-    const color = languageColor(language, item.languageColor || semanticColors.blue);
-    const meta = [language, item.stars > 0 ? item.stars + ' ★' : ''].filter(Boolean).join(' · ');
+  const flows = top.length ? top.map((item, i) => {
+    const y = 162 + i * 48;
+    const width = 2.2 + (item.total / maxTotal) * 9.8;
+    const color = signalColor(i);
+    const path =
+      'M ' + hubX + ' ' + hubY +
+      ' C 420 ' + hubY +
+      ', 640 ' + y +
+      ', ' + targetX + ' ' + y;
 
     return '<g>' +
-      '<text x="72" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15">' +
-        xml(item.nameWithOwner) +
-      '</text>' +
-      '<circle cx="78" cy="' + (y + 17) + '" r="3" fill="' + color + '">' +
-        '<animate attributeName="r" values="2.2;4.8;2.2" dur="' + (2.3 + i * .21).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '<path d="' + path + '" fill="none" stroke="' + color + '" stroke-width="' + width.toFixed(1) + '" stroke-linecap="round" opacity=".55" stroke-dasharray="8 16">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-48" dur="' + (4.8 + i * .55).toFixed(2) + 's" repeatCount="indefinite"/>' +
+      '</path>' +
+      '<circle cx="' + targetX + '" cy="' + y + '" r="7" fill="' + color + '">' +
+        '<animate attributeName="r" values="5.5;8.5;5.5" dur="' + (2.1 + i * .18).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<text x="90" y="' + (y + 21) + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9">' + xml(meta) + '</text>' +
-      '<rect x="' + barX + '" y="' + (y - 12) + '" width="' + barWidth + '" height="12" rx="6" fill="' + t.ghost + '"/>' +
-      '<rect x="' + barX + '" y="' + (y - 12) + '" width="' + commitWidth.toFixed(1) + '" height="12" rx="6" fill="' + semanticColors.blue + '">' +
-        '<animate attributeName="width" from="0" to="' + commitWidth.toFixed(1) + '" dur="1s" fill="freeze"/>' +
-      '</rect>' +
-      '<rect x="' + (barX + commitWidth).toFixed(1) + '" y="' + (y - 12) + '" width="' + prWidth.toFixed(1) + '" height="12" fill="' + semanticColors.violet + '">' +
-        '<animate attributeName="width" from="0" to="' + prWidth.toFixed(1) + '" dur="1.15s" fill="freeze"/>' +
-      '</rect>' +
-      '<rect x="' + (barX + commitWidth + prWidth).toFixed(1) + '" y="' + (y - 12) + '" width="' + reviewWidth.toFixed(1) + '" height="12" rx="6" fill="' + semanticColors.teal + '">' +
-        '<animate attributeName="width" from="0" to="' + reviewWidth.toFixed(1) + '" dur="1.3s" fill="freeze"/>' +
-      '</rect>' +
-      '<text x="1098" y="' + y + '" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">' +
-        item.commits + 'C · ' + item.pullRequests + 'PR · ' + item.reviews + 'R' +
+      '<text x="' + (targetX + 20) + '" y="' + (y - 4) + '" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="13" font-weight="700">' + xml(item.nameWithOwner) + '</text>' +
+      '<text x="' + (targetX + 20) + '" y="' + (y + 13) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="10">' +
+        item.commits + ' commit · ' + item.pullRequests + ' PR · ' + item.reviews + ' review' +
       '</text>' +
     '</g>';
   }).join('') :
-    '<text x="72" y="205" fill="' + t.muted + '" font-family="Georgia,Times New Roman,serif" font-size="18">No public collaboration history in this window.</text>';
+    '<text x="600" y="270" fill="' + t.muted + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="18" text-anchor="middle">No public collaboration history in this window.</text>';
 
   const metric = (x, label, value, color) =>
     '<circle cx="' + x + '" cy="128" r="4" fill="' + color + '"/>' +
-    '<text x="' + (x + 14) + '" y="124" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" letter-spacing="1.1">' + label + '</text>' +
-    '<text x="' + (x + 14) + '" y="145" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="20">' + value + '</text>';
+    '<text x="' + (x + 14) + '" y="124" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.1">' + label + '</text>' +
+    '<text x="' + (x + 14) + '" y="148" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="22">' + value + '</text>';
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">' +
-    '<rect width="1200" height="450" fill="' + t.bg + '"/>' +
-    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE FOOTPRINT / 09</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Public repositories contributed to in the last 365 days</text>' +
-    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
-    metric(72, 'CONTRIBUTED REPOS', externalContributions.length, semanticColors.gold) +
-    metric(310, 'COMMITS', totalsExternal.commits, semanticColors.blue) +
-    metric(510, 'PULL REQUESTS', totalsExternal.pullRequests, semanticColors.violet) +
-    metric(760, 'REVIEWS', totalsExternal.reviews, semanticColors.teal) +
-    '<text x="1098" y="129" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="end" letter-spacing="1.1">CONTRIBUTION MIX</text>' +
-    '<g transform="translate(930 143)">' +
-      '<rect x="0" y="-8" width="9" height="9" rx="2" fill="' + semanticColors.blue + '"/><text x="15" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">C</text>' +
-      '<rect x="48" y="-8" width="9" height="9" rx="2" fill="' + semanticColors.violet + '"/><text x="63" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PR</text>' +
-      '<rect x="104" y="-8" width="9" height="9" rx="2" fill="' + semanticColors.teal + '"/><text x="119" y="0" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">R</text>' +
-    '</g>' +
-    rows +
-    scanningVeil(t, semanticColors.violet, 420, 160, 620, 240, 8.8) +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500">' +
+    '<rect width="1200" height="500" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">COLLABORATION FLOW / 09</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Cambria,Times New Roman,serif" font-size="29">External open-source contribution flow</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="11">Ribbon width encodes total public contribution evidence.</text>' +
+    '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
+    metric(72, 'REPOSITORIES', externalContributions.length, semanticColors.gold) +
+    metric(286, 'COMMITS', totalsExternal.commits, semanticColors.blue) +
+    metric(470, 'PULL REQUESTS', totalsExternal.pullRequests, semanticColors.violet) +
+    metric(704, 'REVIEWS', totalsExternal.reviews, semanticColors.teal) +
+    '<circle cx="' + hubX + '" cy="' + hubY + '" r="48" fill="' + t.ghost + '" stroke="' + t.line + '" stroke-width="1.2">' +
+      '<animate attributeName="r" values="44;52;44" dur="4s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<circle cx="' + hubX + '" cy="' + hubY + '" r="9" fill="' + semanticColors.violet + '">' +
+      '<animate attributeName="opacity" values=".45;1;.45" dur="2.2s" repeatCount="indefinite"/>' +
+    '</circle>' +
+    '<text x="' + hubX + '" y="' + (hubY + 76) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,Liberation Mono,monospace" font-size="10" font-weight="800" text-anchor="middle">XALZEROPH</text>' +
+    flows +
     kineticGlyph(t, 9, 1080, 58, .5) +
-    sectionChrome(t, 9, 450) +
-    '<line x1="64" y1="420" x2="1136" y2="420" stroke="' + t.line + '"/>' +
-    '<text x="64" y="438" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="8">PUBLIC COLLABORATION · COMMITS + PULL REQUESTS + REVIEWS</text>' +
-    svgBrandMark(t, 1136, 438) +
+    sectionChrome(t, 9, 500) +
+    svgBrandMark(t, 1136, 476) +
   '</svg>';
 };
 
