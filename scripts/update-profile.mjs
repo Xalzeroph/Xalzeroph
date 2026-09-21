@@ -7,7 +7,7 @@ const README_ZH = new URL('../README.zh-CN.md', import.meta.url);
 const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
-const PROFILE_DATA_SCHEMA_VERSION = 3;
+const PROFILE_DATA_SCHEMA_VERSION = 4;
 const STATE_SCHEMA_VERSION = 10;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
@@ -148,6 +148,7 @@ const githubProfileHtml = await fetchPublicText(
   'https://github.com/' + encodeURIComponent(username)
 ).catch(() => '');
 
+
 const githubAchievements = (() => {
   if (!githubProfileHtml) {
     return Array.isArray(previousProfileData.achievements)
@@ -157,19 +158,36 @@ const githubAchievements = (() => {
 
   const found = [];
   const seen = new Set();
-  const pattern = /href="[^"]*\?achievement=([^"&]+)(?:&amp;|&)tab=achievements"/g;
+  const pattern = /href="[^"]*\?achievement=([^"&]+)(?:&amp;|&)tab=achievements"[^>]*>/g;
   let match;
   while ((match = pattern.exec(githubProfileHtml))) {
     const slug = decodeURIComponent(String(match[1] || '')).trim();
     if (!slug || seen.has(slug)) continue;
-    seen.add(slug);
 
-    const nearby = githubProfileHtml.slice(match.index, Math.min(githubProfileHtml.length, match.index + 1800));
-    const multiplierMatch = nearby.match(/>\s*x(\d+)\s*</i);
+    const anchorEnd = githubProfileHtml.indexOf('</a>', match.index);
+    if (anchorEnd < 0) continue;
+    const anchorHtml = githubProfileHtml.slice(match.index, anchorEnd + 4);
+
+    const imageMatch = anchorHtml.match(
+      /<img\b[^>]*\bsrc="(https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\/[^"]+)"[^>]*>/i
+    );
+    if (!imageMatch) continue;
+
+    const imageTag = imageMatch[0];
+    const imageUrl = String(imageMatch[1] || '').replaceAll('&amp;', '&');
+    const altMatch = imageTag.match(/\balt="([^"]+)"/i);
+    const rawAlt = String(altMatch?.[1] || '');
+    const name = rawAlt.replace(/^Achievement:\s*/i, '').trim() || titleCaseTopic(slug);
+    const multiplierMatch = anchorHtml.match(/>\s*[x×](\d+)\s*</i);
+    const multiplier = multiplierMatch ? Number(multiplierMatch[1]) : 1;
+
+    seen.add(slug);
     found.push({
       slug,
-      name: titleCaseTopic(slug),
-      multiplier: multiplierMatch ? Number(multiplierMatch[1]) : 1,
+      name,
+      multiplier,
+      imageUrl,
+      imageAlt: rawAlt || ('Achievement: ' + name),
       url: 'https://github.com/' + encodeURIComponent(username) +
         '?achievement=' + encodeURIComponent(slug) + '&tab=achievements'
     });
@@ -177,7 +195,6 @@ const githubAchievements = (() => {
 
   return found.sort((a, b) => a.name.localeCompare(b.name));
 })();
-
 const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
   .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
   .filter(Boolean)
@@ -575,8 +592,6 @@ const requiredGeneratedFiles = [
   new URL('../assets/profile-header-dark.svg', import.meta.url),
   new URL('../assets/profile-observatory-light.svg', import.meta.url),
   new URL('../assets/profile-observatory-dark.svg', import.meta.url),
-  new URL('../assets/profile-achievements-light.svg', import.meta.url),
-  new URL('../assets/profile-achievements-dark.svg', import.meta.url),
   new URL('../assets/links/', import.meta.url)
 ];
 
@@ -3544,95 +3559,55 @@ const publicationsMarkdown = (locale = 'en') => {
 };
 
 
-const achievementWallSvg = (themeName) => {
-  const t = themes[themeName];
-  const items = githubAchievements.slice(0, 12);
-  const count = Math.max(1, items.length);
-  const cols = Math.min(4, count);
-  const rows = Math.ceil(count / cols);
-  const tileW = 246;
-  const tileH = 108;
-  const gapX = 18;
-  const gapY = 18;
-  const gridW = cols * tileW + (cols - 1) * gapX;
-  const startX = (1200 - gridW) / 2;
-  const startY = 126;
-  const height = Math.max(290, startY + rows * tileH + (rows - 1) * gapY + 58);
-
-  const cards = (items.length ? items : [{
-    slug: 'none',
-    name: 'No public achievements detected',
-    multiplier: 1,
-    url: profileAuthority.profileUrl
-  }]).map((item, i) => {
-    const col = i % cols;
-    const row = Math.floor(i / cols);
-    const x = startX + col * (tileW + gapX);
-    const y = startY + row * (tileH + gapY);
-    const color = signalColor(i);
-    const initials = String(item.name || item.slug || '?')
-      .split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join('').toUpperCase();
-    const multiplier = Number(item.multiplier || 1);
-    return '<g data-achievement="' + xml(item.slug) + '">' +
-      '<rect x="' + x + '" y="' + y + '" width="' + tileW + '" height="' + tileH +
-        '" rx="18" fill="' + t.bg + '" stroke="' + t.line + '" stroke-width="1.1"/>' +
-      '<circle cx="' + (x + 48) + '" cy="' + (y + 54) + '" r="27" fill="none" stroke="' +
-        color + '" stroke-width="2" opacity=".82">' +
-        '<animate attributeName="r" values="25;29;25" dur="' + (4.4 + i * .37).toFixed(2) +
-        's" repeatCount="indefinite"/>' +
-      '</circle>' +
-      '<circle cx="' + (x + 48) + '" cy="' + (y + 54) + '" r="20" fill="' + color +
-        '" opacity=".10"/>' +
-      '<path d="M ' + (x + 32) + ' ' + (y + 61) + ' Q ' + (x + 48) + ' ' + (y + 28) +
-        ' ' + (x + 64) + ' ' + (y + 61) + ' Q ' + (x + 48) + ' ' + (y + 76) + ' ' +
-        (x + 32) + ' ' + (y + 61) + '" fill="none" stroke="' + color +
-        '" stroke-width="1.4" opacity=".7">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 ' + (x + 48) + ' ' +
-        (y + 54) + '" to="360 ' + (x + 48) + ' ' + (y + 54) +
-        '" dur="' + (18 + i * 1.3).toFixed(1) + 's" repeatCount="indefinite"/>' +
-      '</path>' +
-      '<text x="' + (x + 48) + '" y="' + (y + 59) + '" fill="' + t.ink +
-        '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" text-anchor="middle">' +
-        xml(initials || 'GH') + '</text>' +
-      '<text x="' + (x + 88) + '" y="' + (y + 42) + '" fill="' + t.ink +
-        '" font-family="Georgia,Times New Roman,serif" font-size="18">' +
-        xml(compactText(item.name, 22)) + '</text>' +
-      '<text x="' + (x + 88) + '" y="' + (y + 67) + '" fill="' + t.soft +
-        '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">GITHUB ACHIEVEMENT</text>' +
-      (multiplier > 1
-        ? '<text x="' + (x + tileW - 18) + '" y="' + (y + 92) + '" fill="' + color +
-          '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="800" text-anchor="end">×' +
-          multiplier + '</text>'
-        : '') +
-    '</g>';
-  }).join('');
-
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' + height +
-    '" viewBox="0 0 1200 ' + height +
-    '" data-visual-grammar="achievement-medallion-wall" data-motion-grammar="medallion-shimmer">' +
-    '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
-    '<text x="64" y="42" fill="' + t.soft +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">GITHUB ACHIEVEMENTS / LIVE</text>' +
-    '<text x="64" y="80" fill="' + t.ink +
-      '" font-family="Georgia,Times New Roman,serif" font-size="28">Achievement wall, derived from the public GitHub profile</text>' +
-    '<line x1="64" y1="100" x2="1136" y2="100" stroke="' + t.line + '"/>' +
-    cards +
-    '<text x="64" y="' + (height - 20) + '" fill="' + t.soft +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="8">SOURCE · github.com/' +
-      xml(profileAuthority.login || username) + ' · AUTO-DISCOVERED · NO MANUAL BADGE LIST</text>' +
-    svgBrandMark(t, 1136, height - 22) +
-  '</svg>';
-};
-
 
 const achievementWallMarkdown = (locale = 'en') => {
-  const picture = locale === 'zh'
-    ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-zh-light.svg">\n  <img alt="从公开 GitHub 资料页自动发现的成就徽章墙。" src="./assets/profile-achievements-zh-light.svg" width="100%">\n</picture>'
-    : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-light.svg">\n  <img alt="Achievement wall auto-discovered from the public GitHub profile." src="./assets/profile-achievements-light.svg" width="100%">\n</picture>';
+  const items = githubAchievements
+    .filter(item =>
+      /^https:\/\/github\.githubassets\.com\/images\/modules\/profile\/achievements\//.test(
+        String(item.imageUrl || '')
+      )
+    )
+    .slice(0, 12);
+
   const summary = locale === 'zh'
-    ? '<summary><b>徽章墙</b> · <sub>GitHub 成就 · 自动发现</sub></summary>'
-    : '<summary><b>Achievement wall</b> · <sub>GitHub achievements · auto-discovered</sub></summary>';
-  return '<details>\n' + summary + '\n\n<br>\n\n' + picture + '\n\n</details>';
+    ? '<summary><b>徽章墙</b> · <sub>GitHub 官方成就徽章 · 自动发现</sub></summary>'
+    : '<summary><b>Achievement wall</b> · <sub>official GitHub achievement badges · auto-discovered</sub></summary>';
+
+  if (!items.length) {
+    const empty = locale === 'zh'
+      ? '<sub>当前公开 Profile 未解析到可展示的 GitHub Achievement。</sub>'
+      : '<sub>No public GitHub Achievement badge is currently discoverable.</sub>';
+    return '<details>\n' + summary + '\n\n<br>\n\n' + empty + '\n\n</details>';
+  }
+
+  const cols = Math.min(4, items.length);
+  const rows = [];
+  for (let i = 0; i < items.length; i += cols) {
+    const batch = items.slice(i, i + cols);
+    while (batch.length < cols) batch.push(null);
+
+    rows.push(
+      '<tr>' + batch.map(item => {
+        if (!item) return '<td width="' + Math.floor(100 / cols) + '%"></td>';
+        const multiplier = Number(item.multiplier || 1);
+        const meta = multiplier > 1 ? ' ×' + multiplier : '';
+        return '<td width="' + Math.floor(100 / cols) + '%" align="center" valign="top">' +
+          '<a href="' + xml(item.url) + '">' +
+            '<img src="' + xml(item.imageUrl) + '" width="64" height="64" alt="' +
+            xml(item.imageAlt || ('Achievement: ' + item.name)) + '">' +
+          '</a><br>' +
+          '<sub><b>' + xml(item.name) + '</b>' + xml(meta) + '</sub>' +
+        '</td>';
+      }).join('') + '</tr>'
+    );
+  }
+
+  const sourceNote = locale === 'zh'
+    ? '<p align="center"><sub>徽章图像直接使用 GitHub 官方 Profile Achievement 资产；不重绘、不改色、不硬编码徽章列表。</sub></p>'
+    : '<p align="center"><sub>Badge artwork is used directly from GitHub Profile Achievement assets; no redraw, recolor, or hard-coded badge inventory.</sub></p>';
+
+  return '<details>\n' + summary + '\n\n<br>\n\n<table>' +
+    rows.join('') + '</table>\n\n' + sourceNote + '\n\n</details>';
 };
 const currentSignalMarkdown = (locale = 'en') => {
   const buildingItems = sourceRepos
@@ -4251,6 +4226,17 @@ const replaceMarker = (source, name, content) => {
 };
 
 await fs.mkdir(ASSETS, { recursive: true });
+const obsoleteAchievementAssets = [
+  'profile-achievements-light.svg',
+  'profile-achievements-dark.svg',
+  'profile-achievements-zh-light.svg',
+  'profile-achievements-zh-dark.svg'
+];
+for (const name of obsoleteAchievementAssets) {
+  await fs.unlink(new URL(name, ASSETS)).catch(error => {
+    if (error?.code !== 'ENOENT') throw error;
+  });
+}
 const svgRenderers = [
   ['header', profileHeaderSvg],
   ['research', researchAtlasSvg],
@@ -4263,7 +4249,6 @@ const svgRenderers = [
   ['terrain', contributionTerrainSvg],
   ['trajectory', activityTrajectorySvg],
   ['observatory', profileObservatorySvg],
-  ['achievements', achievementWallSvg],
   ['stars', starMomentumSvg],
   ['milestones', milestonesSvg],
   ['topology', researchTopologySvg],
