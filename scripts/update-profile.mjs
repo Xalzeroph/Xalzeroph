@@ -2569,8 +2569,9 @@ const linkPillTheme = kind => ({
   bluesky: { bg: '#218bff', fg: '#ffffff', mark: 'B' },
   pr: { bg: '#8250df', fg: '#ffffff', mark: 'PR' },
   release: { bg: '#1a7f37', fg: '#ffffff', mark: 'R' },
+  paper: { bg: '#bf8700', fg: '#ffffff', mark: 'P' },
   anchor: { bg: '#57606a', fg: '#ffffff', mark: '§' },
-  language: { bg: '#30363d', fg: '#ffffff', mark: '文' },
+  language: { bg: '#30363d', fg: '#ffffff', mark: '' },
   link: { bg: '#57606a', fg: '#ffffff', mark: '↗' }
 }[kind] || { bg: '#57606a', fg: '#ffffff', mark: '↗' });
 
@@ -2588,17 +2589,21 @@ const pillSlug = value => String(value || '')
 const linkPillSvg = descriptor => {
   const theme = linkPillTheme(descriptor.kind);
   const label = compactText(descriptor.label, 48);
-  const mark = theme.mark;
+  const mark = descriptor.kind === 'language'
+    ? (/中文/.test(label) ? '中' : 'EN')
+    : theme.mark;
   const labelUnits = pillVisualUnits(label);
-  const markWidth = Math.max(24, 14 + pillVisualUnits(mark) * 7);
-  const width = Math.max(68, Math.min(360, Math.ceil(28 + markWidth + labelUnits * 7.4)));
-  const labelX = 14 + markWidth;
+  const markUnits = mark ? pillVisualUnits(mark) : 0;
+  const markWidth = mark ? Math.max(20, 10 + markUnits * 6.2) : 0;
+  const width = Math.max(54, Math.min(340, Math.ceil(20 + markWidth + labelUnits * 6.65)));
+  const labelX = 10 + markWidth;
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="28" viewBox="0 0 ' + width + ' 28" role="img" aria-label="' + xml(label) + '">' +
-    '<rect x=".5" y=".5" width="' + (width - 1) + '" height="27" rx="13.5" fill="' + theme.bg + '" stroke="' + theme.bg + '"/>' +
-    '<circle cx="' + (13 + markWidth / 2) + '" cy="14" r="' + Math.min(9.2, markWidth / 2 - 2) + '" fill="#ffffff" fill-opacity=".16"/>' +
-    '<text x="' + (13 + markWidth / 2) + '" y="17.2" fill="' + theme.fg + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (mark.length > 1 ? 7.2 : 9.2) + '" font-weight="800" text-anchor="middle">' + xml(mark) + '</text>' +
-    '<text x="' + labelX + '" y="17.4" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" font-weight="700">' + xml(label) + '</text>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="24" viewBox="0 0 ' + width + ' 24" role="img" aria-label="' + xml(label) + '">' +
+    '<rect x=".5" y=".5" width="' + (width - 1) + '" height="23" rx="11.5" fill="' + theme.bg + '" stroke="' + theme.bg + '"/>' +
+    (mark
+      ? '<text x="' + (9 + markWidth / 2) + '" y="15.2" fill="' + theme.fg + '" fill-opacity=".82" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace" font-size="' + (mark.length > 1 ? 6.8 : 8.6) + '" font-weight="700" text-anchor="middle">' + xml(mark) + '</text>'
+      : '') +
+    '<text x="' + labelX + '" y="15.2" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="9.8" font-weight="600">' + xml(label) + '</text>' +
   '</svg>';
 };
 
@@ -2625,7 +2630,7 @@ const linkChip = (label, href, options = {}) => {
     linkPillRegistry.set(key, descriptor);
   }
 
-  return '<a href="' + xml(url) + '"><img alt="' + xml(display) + '" src="./assets/links/' + xml(descriptor.filename) + '" height="28"></a>';
+  return '<a href="' + xml(url) + '"><img alt="' + xml(display) + '" src="./assets/links/' + xml(descriptor.filename) + '" height="24"></a>';
 };
 
 const writeLinkPillAssets = async () => {
@@ -2737,14 +2742,18 @@ const identityMarkdown = (locale = 'en') => {
 const publicationsMarkdown = (locale = 'en') => {
   if (!orcidWorks.length) return '';
 
-  const heading = locale === 'zh' ? '## 研究输出' : '## Publications';
+  const heading = locale === 'zh' ? '### 研究输出' : '### Research outputs';
+  const summary = locale === 'zh'
+    ? '<summary><b>研究输出</b> · <sub>ORCID 公开 works</sub></summary>'
+    : '<summary><b>Research outputs</b> · <sub>public ORCID works</sub></summary>';
   const intro = locale === 'zh'
     ? '<sub>由 ORCID 公开 works 自动生成。</sub>'
     : '<sub>Generated automatically from public ORCID works.</sub>';
 
   const rows = orcidWorks.slice(0, 6).map(work => {
+    const label = compactText(work.title, 34);
     const title = work.url
-      ? linkChip(work.title, work.url, { strong: true })
+      ? linkChip(label, work.url, { kind: 'paper', arrow: true })
       : '<b>' + xml(work.title) + '</b>';
     const meta = [
       work.journal,
@@ -2759,7 +2768,9 @@ const publicationsMarkdown = (locale = 'en') => {
     ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-zh-light.svg">\n  <img alt="由 ORCID 公开研究成果生成的动态论文星座。" src="./assets/profile-publications-zh-light.svg" width="100%">\n</picture>'
     : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-light.svg">\n  <img alt="Animated publication constellation generated from public ORCID works." src="./assets/profile-publications-light.svg" width="100%">\n</picture>';
 
-  return heading + '\n\n' + visual + '\n\n' + intro + '\n\n' + rows;
+  return '<details>\n' + summary + '\n\n<br>\n\n' +
+    heading + '\n\n' + visual + '\n\n' + intro + '\n\n' + rows +
+    '\n\n</details>';
 };
 
 const currentSignalMarkdown = (locale = 'en') => {
@@ -3088,7 +3099,13 @@ const profileIndexMarkdown = (source, locale = 'en') => {
 };
 
 const reducedMotionStyle = '<style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>';
+const svgSansStack = '-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif';
+const svgMonoStack = 'ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace';
+const svgSerifStack = 'Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,Times New Roman,serif';
 const normalizeSvgSurface = (source) => source
+  .replaceAll('font-family="Arial,Helvetica,sans-serif"', 'font-family="' + svgSansStack + '"')
+  .replaceAll('font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"', 'font-family="' + svgMonoStack + '"')
+  .replaceAll('font-family="Georgia,Times New Roman,serif"', 'font-family="' + svgSerifStack + '"')
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
     '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
