@@ -1277,7 +1277,6 @@ for (const [locale, source] of readmes) {
 const chipMarkers = [
   'profile_identity',
   'current_signal',
-  'profile_index',
   'selected_systems',
   'repository_catalog',
   'collaboration_stream',
