@@ -27,5 +27,12 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Materialize generated profile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          FORCE_PROFILE_REFRESH: "true"
+        run: node scripts/update-profile.mjs
+
       - name: Validate profile contract
         run: node scripts/validate-profile.mjs
