@@ -30,7 +30,7 @@
 
 <!-- current_signal starts -->
 <p align="left"><sub><b>LIVE WORK POINTERS</b></sub></p>
-<table data-profile-now-layout="asymmetric-live-grid"><tbody><tr><td width="56%" rowspan="3" valign="top"><sub><b>BUILDING</b></sub><br><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td><td width="44%" valign="top"><sub><b>SHIPPING</b></sub><br><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="44%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a><br><sub>2026-09-21</sub><br><sub>fix(frame-transformer): keep duplicate implicit offsets distinct</sub></td></tr><tr><td width="44%" valign="top"><sub><b>PLAY</b></sub><br><br><a href="https://xalzeroph.github.io/arcade.html"><img alt="Profile Arcade" src="./assets/links/website-profile-arcade-bc9ad25d.svg" height="32"></a></td></tr></tbody></table>
+<table data-profile-now-layout="asymmetric-live-grid"><tbody><tr><td width="56%" rowspan="3" valign="top"><sub><b>BUILDING</b></sub><br><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td><td width="44%" valign="top"><sub><b>SHIPPING</b></sub><br><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="44%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><br><a href="https://github.com/00zero-zero/pair-engineering-lab/pull/69"><img alt="00zero-zero/pair-engineering-lab #69" src="./assets/links/pr-00zero-zero-pair-engineering-lab-69-39fcbd6b.svg" height="32"></a><br><sub>2026-09-21</sub><br><sub>docs: add Consensus boundary</sub></td></tr><tr><td width="44%" valign="top"><sub><b>PLAY</b></sub><br><br><a href="https://xalzeroph.github.io/arcade.html"><img alt="Profile Arcade" src="./assets/links/website-profile-arcade-bc9ad25d.svg" height="32"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -86,7 +86,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Signal mosaic</b> · <sub>weighted treemap view</sub></summary>
 
 <br>
@@ -101,7 +101,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary><b>Topology view</b> · <sub>relation graph</sub></summary>
 
 <br>
@@ -163,7 +163,7 @@ a math_modeling-agent
 
 </details>
 
-<details>
+<details open>
 <summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>
 
 <br>
@@ -194,7 +194,7 @@ a math_modeling-agent
 
 <p align="center"><sub>LIVE GITHUB CONTRIBUTION GRAPH · LIGHT / DARK THEME · GENERATED AUTOMATICALLY</sub></p>
 
-<details>
+<details open>
 <summary><b>Contribution analysis</b> · <sub>telemetry, depth, terrain, and year-over-year trajectory</sub></summary>
 
 <br>
@@ -241,7 +241,7 @@ a math_modeling-agent
 <br>
 
 <!-- collaboration_stream starts -->
-• <a href="https://github.com/isaac-sim/IsaacLab/pull/7902"><img alt="isaac-sim/IsaacLab #7902" src="./assets/links/pr-isaac-sim-isaaclab-7902-7500b72d.svg" height="32"></a> — fix(frame-transformer): keep duplicate implicit offsets distinct <sub>· 2026-09-21 · MERGED</sub><br>
+• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/69"><img alt="00zero-zero/pair-engineering-lab #69" src="./assets/links/pr-00zero-zero-pair-engineering-lab-69-39fcbd6b.svg" height="32"></a> — docs: add Consensus boundary <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/68"><img alt="00zero-zero/pair-engineering-lab #68" src="./assets/links/pr-00zero-zero-pair-engineering-lab-68-ef2603a5.svg" height="32"></a> — docs: add Distributed locks <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/67"><img alt="00zero-zero/pair-engineering-lab #67" src="./assets/links/pr-00zero-zero-pair-engineering-lab-67-a1419a18.svg" height="32"></a> — docs: add Fencing tokens <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/66"><img alt="00zero-zero/pair-engineering-lab #66" src="./assets/links/pr-00zero-zero-pair-engineering-lab-66-acff1a22.svg" height="32"></a> — docs: add Leader election <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/65"><img alt="00zero-zero/pair-engineering-lab #65" src="./assets/links/pr-00zero-zero-pair-engineering-lab-65-78b57659.svg" height="32"></a> — docs: add Graceful shutdown <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/64"><img alt="00zero-zero/pair-engineering-lab #64" src="./assets/links/pr-00zero-zero-pair-engineering-lab-64-a68635f2.svg" height="32"></a> — docs: add Health probes <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/63"><img alt="00zero-zero/pair-engineering-lab #63" src="./assets/links/pr-00zero-zero-pair-engineering-lab-63-30f6df3b.svg" height="32"></a> — docs: add Metrics cardinality <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/62"><img alt="00zero-zero/pair-engineering-lab #62" src="./assets/links/pr-00zero-zero-pair-engineering-lab-62-c9ee6707.svg" height="32"></a> — docs: add Structured logging <sub>· 2026-09-21 · MERGED</sub><br>
 <!-- collaboration_stream ends -->
 
 </details>
@@ -266,14 +266,14 @@ a math_modeling-agent
 
 <br>
 
-<table><tr><td width="33%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/images/modules/profile/achievements/pull-shark-default.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×2</sub></td><td width="33%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/images/modules/profile/achievements/quickdraw-default.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="33%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/images/modules/profile/achievements/yolo-default.png" width="64" height="64" alt="Achievement: Yolo"></a><br><sub><b>Yolo</b></sub></td></tr></table>
+<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/images/modules/profile/achievements/galaxy-brain-default.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/images/modules/profile/achievements/pull-shark-default.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×2</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/images/modules/profile/achievements/quickdraw-default.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/images/modules/profile/achievements/yolo-default.png" width="64" height="64" alt="Achievement: Yolo"></a><br><sub><b>Yolo</b></sub></td></tr></table>
 
 <p align="center"><sub>Badge artwork is used directly from GitHub Profile Achievement assets; no redraw, recolor, or hard-coded badge inventory.</sub></p>
 
 </details>
 <!-- achievement_wall ends -->
 
-<details>
+<details open>
 <summary><b>Repository analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
 
 <br>
@@ -314,7 +314,7 @@ a math_modeling-agent
   <img alt="Deep-field chronology generated from recent pushes and releases." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
 
-<details>
+<details open>
 <summary><b>Cadence raster</b> · <sub>180-day push / release density</sub></summary>
 
 <br>
@@ -327,7 +327,7 @@ a math_modeling-agent
 
 </details>
 
-<details>
+<details open>
 <summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>
 
 <br>
@@ -351,7 +351,7 @@ a math_modeling-agent
 
 </details>
 
-<details>
+<details open>
 <summary><b>On the name — X / ZERO / ALEPH</b></summary>
 
 <br>

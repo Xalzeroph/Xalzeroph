@@ -1,6 +1,6 @@
 {
   "schemaVersion": 5,
-  "snapshotHash": "364544e0d0b3246490a90bbd7c31147b1ad2321b7df9e938e029370e7822ab03",
+  "snapshotHash": "71e43cdafca033928be6676ddeb39dc5339daf0994eb0c13d64462c881077150",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -13,7 +13,7 @@
     "profileUrl": "https://github.com/Xalzeroph",
     "followers": 7,
     "following": 5,
-    "publicRepos": 12,
+    "publicRepos": 17,
     "updatedAt": "2026-09-21T03:33:11Z",
     "social": [
       {
@@ -55,11 +55,11 @@
       "prerelease": false
     },
     "contributing": {
-      "repository": "isaac-sim/IsaacLab",
-      "number": 7902,
-      "title": "fix(frame-transformer): keep duplicate implicit offsets distinct",
-      "url": "https://github.com/isaac-sim/IsaacLab/pull/7902",
-      "occurredAt": "2026-09-21T07:06:59Z",
+      "repository": "00zero-zero/pair-engineering-lab",
+      "number": 69,
+      "title": "docs: add Consensus boundary",
+      "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/69",
+      "occurredAt": "2026-09-21T16:28:25Z",
       "state": "MERGED"
     }
   },
@@ -68,21 +68,21 @@
       "languageDiversity": 0.3539278246597007,
       "repositoryConcentration": 0.2222222222222222,
       "repositoryActivity": 0.6666666666666666,
-      "contributionBurstiness": 0.8192158224021201,
-      "contributionMomentum": 0.9998947881907598,
-      "activityIntensity": 0.9652647410552614,
+      "contributionBurstiness": 0.8168927111672619,
+      "contributionMomentum": 0.9998987013845491,
+      "activityIntensity": 0.9689865200940039,
       "continuity": 0.13150684931506848,
-      "collaborationBreadth": 0.7134952031398099,
-      "collaborationIntensity": 0.5831379803214916,
+      "collaborationBreadth": 0.8946007754381357,
+      "collaborationIntensity": 0.9999869927023459,
       "researchBreadth": 1,
       "starMomentum": 0.5
     },
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.800238,
-        "amplitudeScale": 1.148989,
-        "durationScale": 0.877431
+        "energy": 0.830257,
+        "amplitudeScale": 1.156794,
+        "durationScale": 0.869926
       },
       "galaxy": {
         "seed": "6dd0bfb4",
@@ -104,27 +104,27 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.729777,
-        "amplitudeScale": 1.07711,
-        "durationScale": 0.924503
+        "energy": 0.942582,
+        "amplitudeScale": 1.132439,
+        "durationScale": 0.871302
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.667983,
-        "amplitudeScale": 1.069606,
-        "durationScale": 0.935243
+        "energy": 0.668913,
+        "amplitudeScale": 1.069847,
+        "durationScale": 0.93501
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.915698,
-        "amplitudeScale": 1.139725,
-        "durationScale": 0.870171
+        "energy": 0.915617,
+        "amplitudeScale": 1.139704,
+        "durationScale": 0.870192
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.425826,
-        "amplitudeScale": 1.005967,
-        "durationScale": 0.996155
+        "energy": 0.427602,
+        "amplitudeScale": 1.006429,
+        "durationScale": 0.995711
       }
     },
     "languageColorAuthority": {
@@ -156,9 +156,9 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9275122796424939,
-          "entropy": 0.9189517856266551,
-          "targetCoverage": 0.9270322857002649
+          "coverage": 0.9275194408567294,
+          "entropy": 0.9189379291224647,
+          "targetCoverage": 0.9270300686595944
         },
         "languages": {
           "count": 3,
@@ -174,21 +174,21 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9470912052058558,
-          "entropy": 0.9495700187750127,
+          "coverage": 0.9470912052058557,
+          "entropy": 0.9495700187750129,
           "targetCoverage": 0.9319312030040021
         },
         "collaborationRepositories": {
           "count": 4,
-          "coverage": 0.9285714285714286,
-          "entropy": 0.8549912206176893,
-          "targetCoverage": 0.9167985952988303
+          "coverage": 0.9222222222222223,
+          "entropy": 0.6941232225886927,
+          "targetCoverage": 0.8910597156141908
         },
         "collaborationPullRequests": {
-          "count": 1,
-          "coverage": 1,
-          "entropy": 0,
-          "targetCoverage": 0.78
+          "count": 8,
+          "coverage": 0.08000637147283336,
+          "entropy": 0.999999999627478,
+          "targetCoverage": 0.9399999999403965
         },
         "releases": {
           "count": 3,
@@ -232,15 +232,43 @@
         "C-ACT"
       ],
       "collaborationRepositories": [
-        "isaac-sim/IsaacLab",
-        "huggingface/lerobot",
-        "OpenHands/OpenHands",
-        "PrismarineJS/mineflayer"
+        "00zero-zero/pair-engineering-lab",
+        "00zero-zero/github-collaboration-lab",
+        "00zero-zero/research-reproducibility-notes",
+        "00zero-zero/agent-runtime-engineering-notes"
       ],
       "collaborationPullRequests": [
         [
-          "isaac-sim/IsaacLab",
-          7902
+          "00zero-zero/pair-engineering-lab",
+          69
+        ],
+        [
+          "00zero-zero/pair-engineering-lab",
+          68
+        ],
+        [
+          "00zero-zero/pair-engineering-lab",
+          67
+        ],
+        [
+          "00zero-zero/pair-engineering-lab",
+          66
+        ],
+        [
+          "00zero-zero/pair-engineering-lab",
+          65
+        ],
+        [
+          "00zero-zero/pair-engineering-lab",
+          64
+        ],
+        [
+          "00zero-zero/pair-engineering-lab",
+          63
+        ],
+        [
+          "00zero-zero/pair-engineering-lab",
+          62
         ]
       ],
       "releases": [
@@ -268,7 +296,7 @@
     }
   },
   "repositories": {
-    "checked": 10,
+    "checked": 15,
     "source": [
       {
         "name": "Noetrium",
@@ -432,9 +460,9 @@
       "from": "2025-09-22T00:00:00.000Z",
       "to": "2026-09-21T23:59:59.000Z",
       "summary": {
-        "total": 6048,
+        "total": 6252,
         "activeDays": 48,
-        "maxDay": 1423,
+        "maxDay": 1460,
         "longestStreak": 16
       },
       "days": [
@@ -1896,7 +1924,7 @@
         ],
         [
           "2026-09-21",
-          1256
+          1460
         ]
       ]
     },
@@ -3375,11 +3403,55 @@
     "collaboration": {
       "repositories": [
         {
+          "repository": "00zero-zero/pair-engineering-lab",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab",
+          "language": "",
+          "languageColor": "",
+          "stars": 0,
+          "commits": 31,
+          "pullRequests": 49,
+          "reviews": 0,
+          "total": 80
+        },
+        {
+          "repository": "00zero-zero/github-collaboration-lab",
+          "url": "https://github.com/00zero-zero/github-collaboration-lab",
+          "language": "PowerShell",
+          "languageColor": "#012456",
+          "stars": 0,
+          "commits": 18,
+          "pullRequests": 22,
+          "reviews": 0,
+          "total": 40
+        },
+        {
+          "repository": "00zero-zero/research-reproducibility-notes",
+          "url": "https://github.com/00zero-zero/research-reproducibility-notes",
+          "language": "",
+          "languageColor": "",
+          "stars": 0,
+          "commits": 10,
+          "pullRequests": 15,
+          "reviews": 0,
+          "total": 25
+        },
+        {
+          "repository": "00zero-zero/agent-runtime-engineering-notes",
+          "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
+          "language": "",
+          "languageColor": "",
+          "stars": 0,
+          "commits": 10,
+          "pullRequests": 11,
+          "reviews": 0,
+          "total": 21
+        },
+        {
           "repository": "isaac-sim/IsaacLab",
           "url": "https://github.com/isaac-sim/IsaacLab",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 8185,
+          "stars": 8187,
           "commits": 1,
           "pullRequests": 5,
           "reviews": 0,
@@ -3390,7 +3462,7 @@
           "url": "https://github.com/huggingface/lerobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 27676,
+          "stars": 27682,
           "commits": 0,
           "pullRequests": 4,
           "reviews": 0,
@@ -3401,7 +3473,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88705,
+          "stars": 88720,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3412,7 +3484,7 @@
           "url": "https://github.com/PrismarineJS/mineflayer",
           "language": "JavaScript",
           "languageColor": "#f1e05a",
-          "stars": 7477,
+          "stars": 7479,
           "commits": 0,
           "pullRequests": 1,
           "reviews": 0,
@@ -3432,16 +3504,1204 @@
       ],
       "recentPullRequests": [
         {
-          "occurredAt": "2026-09-21T07:06:59Z",
-          "createdAt": "2026-09-19T11:24:24Z",
-          "url": "https://github.com/isaac-sim/IsaacLab/pull/7902",
-          "title": "fix(frame-transformer): keep duplicate implicit offsets distinct",
-          "number": 7902,
+          "occurredAt": "2026-09-21T16:28:25Z",
+          "createdAt": "2026-09-21T16:18:04Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/69",
+          "title": "docs: add Consensus boundary",
+          "number": 69,
           "state": "MERGED",
-          "mergedAt": "2026-09-21T07:06:59Z",
-          "repository": "isaac-sim/IsaacLab",
-          "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
-          "owner": "isaac-sim"
+          "mergedAt": "2026-09-21T16:28:25Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:28:03Z",
+          "createdAt": "2026-09-21T16:17:52Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/68",
+          "title": "docs: add Distributed locks",
+          "number": 68,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:28:02Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:27:53Z",
+          "createdAt": "2026-09-21T16:17:41Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/67",
+          "title": "docs: add Fencing tokens",
+          "number": 67,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:27:53Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:27:41Z",
+          "createdAt": "2026-09-21T16:17:31Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/66",
+          "title": "docs: add Leader election",
+          "number": 66,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:27:41Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:27:28Z",
+          "createdAt": "2026-09-21T16:17:20Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/65",
+          "title": "docs: add Graceful shutdown",
+          "number": 65,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:27:27Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:27:17Z",
+          "createdAt": "2026-09-21T16:17:10Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/64",
+          "title": "docs: add Health probes",
+          "number": 64,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:27:17Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:27:06Z",
+          "createdAt": "2026-09-21T16:16:59Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/63",
+          "title": "docs: add Metrics cardinality",
+          "number": 63,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:27:06Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:26:56Z",
+          "createdAt": "2026-09-21T16:16:47Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/62",
+          "title": "docs: add Structured logging",
+          "number": 62,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:26:55Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:26:46Z",
+          "createdAt": "2026-09-21T16:16:36Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/61",
+          "title": "docs: add Correlation identifiers",
+          "number": 61,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:26:46Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:26:28Z",
+          "createdAt": "2026-09-21T16:16:11Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/60",
+          "title": "docs: add Distributed tracing",
+          "number": 60,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:26:28Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:26:17Z",
+          "createdAt": "2026-09-21T16:15:58Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/59",
+          "title": "docs: add Priority inversion",
+          "number": 59,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:26:17Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:26:07Z",
+          "createdAt": "2026-09-21T16:15:46Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/58",
+          "title": "docs: add Queue fairness",
+          "number": 58,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:26:07Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:25:57Z",
+          "createdAt": "2026-09-21T16:15:35Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/57",
+          "title": "docs: add Bulkhead isolation",
+          "number": 57,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:25:57Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:25:48Z",
+          "createdAt": "2026-09-21T16:15:23Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/56",
+          "title": "docs: add Rate limiting",
+          "number": 56,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:25:47Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:25:37Z",
+          "createdAt": "2026-09-21T16:15:13Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/55",
+          "title": "docs: add Circuit breaker",
+          "number": 55,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:25:37Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:25:27Z",
+          "createdAt": "2026-09-21T16:15:03Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/54",
+          "title": "docs: add Retry backoff",
+          "number": 54,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:25:26Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:25:15Z",
+          "createdAt": "2026-09-21T16:14:53Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/53",
+          "title": "docs: add Operation idempotency",
+          "number": 53,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:25:15Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:25:05Z",
+          "createdAt": "2026-09-21T16:14:41Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/52",
+          "title": "docs: add Deadlock detection",
+          "number": 52,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:25:05Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:24:54Z",
+          "createdAt": "2026-09-21T16:14:31Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/51",
+          "title": "docs: add Lock ordering",
+          "number": 51,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:24:54Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:24:12Z",
+          "createdAt": "2026-09-21T16:24:12Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
+          "title": "docs: add Secret rotation",
+          "number": 100,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:24:03Z",
+          "createdAt": "2026-09-21T16:24:03Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/99",
+          "title": "docs: add Configuration rollout",
+          "number": 99,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:23:52Z",
+          "createdAt": "2026-09-21T16:23:52Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/98",
+          "title": "docs: add Rollback strategy",
+          "number": 98,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:23:40Z",
+          "createdAt": "2026-09-21T16:23:40Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/97",
+          "title": "docs: add Feature flags",
+          "number": 97,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:23:30Z",
+          "createdAt": "2026-09-21T16:23:30Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/96",
+          "title": "docs: add Canary release",
+          "number": 96,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:23:11Z",
+          "createdAt": "2026-09-21T16:23:11Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/95",
+          "title": "docs: add Admission control",
+          "number": 95,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:23:00Z",
+          "createdAt": "2026-09-21T16:23:00Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/94",
+          "title": "docs: add Load shedding",
+          "number": 94,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:22:48Z",
+          "createdAt": "2026-09-21T16:22:48Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/93",
+          "title": "docs: add CPU saturation",
+          "number": 93,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:22:38Z",
+          "createdAt": "2026-09-21T16:22:38Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/92",
+          "title": "docs: add Memory pressure",
+          "number": 92,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:22:27Z",
+          "createdAt": "2026-09-21T16:22:27Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/91",
+          "title": "docs: add Resource limits",
+          "number": 91,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:22:17Z",
+          "createdAt": "2026-09-21T16:22:17Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/90",
+          "title": "docs: add Timeout budgets",
+          "number": 90,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:22:05Z",
+          "createdAt": "2026-09-21T16:22:05Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/89",
+          "title": "docs: add Retry storm containment",
+          "number": 89,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:21:55Z",
+          "createdAt": "2026-09-21T16:21:55Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/88",
+          "title": "docs: add Dead-letter queues",
+          "number": 88,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:21:45Z",
+          "createdAt": "2026-09-21T16:21:45Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/87",
+          "title": "docs: add Poison messages",
+          "number": 87,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:21:36Z",
+          "createdAt": "2026-09-21T16:21:36Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/86",
+          "title": "docs: add Message ordering",
+          "number": 86,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:21:21Z",
+          "createdAt": "2026-09-21T16:21:21Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/85",
+          "title": "docs: add Deduplication",
+          "number": 85,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:21:11Z",
+          "createdAt": "2026-09-21T16:21:11Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/84",
+          "title": "docs: add Exactly-once semantics",
+          "number": 84,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:21:00Z",
+          "createdAt": "2026-09-21T16:21:00Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/83",
+          "title": "docs: add Eventual consistency",
+          "number": 83,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:20:50Z",
+          "createdAt": "2026-09-21T16:20:50Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/82",
+          "title": "docs: add Quorum semantics",
+          "number": 82,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:20:40Z",
+          "createdAt": "2026-09-21T16:20:40Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/81",
+          "title": "docs: add Replication lag",
+          "number": 81,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:20:29Z",
+          "createdAt": "2026-09-21T16:20:29Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/80",
+          "title": "docs: add Cache write policy",
+          "number": 80,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:20:16Z",
+          "createdAt": "2026-09-21T16:20:16Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/79",
+          "title": "docs: add Cache stampede prevention",
+          "number": 79,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:20:07Z",
+          "createdAt": "2026-09-21T16:20:07Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/78",
+          "title": "docs: add Cache invalidation",
+          "number": 78,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:19:56Z",
+          "createdAt": "2026-09-21T16:19:56Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/77",
+          "title": "docs: add Online migration",
+          "number": 77,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:19:44Z",
+          "createdAt": "2026-09-21T16:19:44Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/76",
+          "title": "docs: add Schema compatibility",
+          "number": 76,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:19:19Z",
+          "createdAt": "2026-09-21T16:19:19Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/75",
+          "title": "docs: add Backup and restore",
+          "number": 75,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:19:07Z",
+          "createdAt": "2026-09-21T16:19:07Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/74",
+          "title": "docs: add Log compaction",
+          "number": 74,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:18:57Z",
+          "createdAt": "2026-09-21T16:18:57Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/73",
+          "title": "docs: add Snapshot integrity",
+          "number": 73,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:18:47Z",
+          "createdAt": "2026-09-21T16:18:47Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/72",
+          "title": "docs: add Write-ahead log durability",
+          "number": 72,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:18:36Z",
+          "createdAt": "2026-09-21T16:18:36Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/71",
+          "title": "docs: add Monotonic time",
+          "number": 71,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:18:16Z",
+          "createdAt": "2026-09-21T16:18:16Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/70",
+          "title": "docs: add Clock skew",
+          "number": 70,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:05:23Z",
+          "createdAt": "2026-09-21T16:04:59Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/50",
+          "title": "docs: add review evidence chain",
+          "number": 50,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:05:23Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:59Z",
+          "createdAt": "2026-09-21T15:59:31Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/49",
+          "title": "docs: add dependency update workflow",
+          "number": 49,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:58Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:55Z",
+          "createdAt": "2026-09-21T15:59:31Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/48",
+          "title": "docs: add data migration safety",
+          "number": 48,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:54Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:51Z",
+          "createdAt": "2026-09-21T15:59:31Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/47",
+          "title": "docs: add schema migration contract",
+          "number": 47,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:50Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:46Z",
+          "createdAt": "2026-09-21T15:59:29Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/46",
+          "title": "docs: add generated artifact authority",
+          "number": 46,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:46Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:42Z",
+          "createdAt": "2026-09-21T15:59:29Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/45",
+          "title": "docs: add docs-as-code discipline",
+          "number": 45,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:42Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:37Z",
+          "createdAt": "2026-09-21T15:59:28Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/44",
+          "title": "docs: add ownership handoff",
+          "number": 44,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:37Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:34Z",
+          "createdAt": "2026-09-21T15:59:28Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/43",
+          "title": "docs: add operational runbook",
+          "number": 43,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:34Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:31Z",
+          "createdAt": "2026-09-21T15:59:27Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/41",
+          "title": "docs: add incident postmortem",
+          "number": 41,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:30Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:27Z",
+          "createdAt": "2026-09-21T15:59:27Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/42",
+          "title": "docs: add observability contract",
+          "number": 42,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:27Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:23Z",
+          "createdAt": "2026-09-21T15:59:25Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/40",
+          "title": "docs: add performance budgets",
+          "number": 40,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:22Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:19Z",
+          "createdAt": "2026-09-21T15:59:24Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/37",
+          "title": "docs: add benchmark regression checks",
+          "number": 37,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:19Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:13Z",
+          "createdAt": "2026-09-21T15:59:25Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/39",
+          "title": "docs: add fuzzing gates",
+          "number": 39,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:12Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:08Z",
+          "createdAt": "2026-09-21T15:59:24Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/38",
+          "title": "docs: add property-based testing",
+          "number": 38,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:07Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:03:04Z",
+          "createdAt": "2026-09-21T15:59:22Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/36",
+          "title": "docs: add test pyramid boundaries",
+          "number": 36,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:03:03Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:58Z",
+          "createdAt": "2026-09-21T15:59:21Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/35",
+          "title": "docs: add environment reproducibility",
+          "number": 35,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:58Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:55Z",
+          "createdAt": "2026-09-21T15:59:20Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/33",
+          "title": "docs: add configuration precedence",
+          "number": 33,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:54Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:50Z",
+          "createdAt": "2026-09-21T15:59:21Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/34",
+          "title": "docs: add deprecation policy",
+          "number": 34,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:50Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:47Z",
+          "createdAt": "2026-09-21T15:59:20Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/32",
+          "title": "docs: add release branch discipline",
+          "number": 32,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:47Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:43Z",
+          "createdAt": "2026-09-21T15:59:19Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/31",
+          "title": "docs: add hotfix flow",
+          "number": 31,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:42Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:39Z",
+          "createdAt": "2026-09-21T15:59:17Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/28",
+          "title": "docs: add revert playbook",
+          "number": 28,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:38Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:35Z",
+          "createdAt": "2026-09-21T15:59:18Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/29",
+          "title": "docs: add pull-request scope control",
+          "number": 29,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:35Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:31Z",
+          "createdAt": "2026-09-21T15:59:18Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/30",
+          "title": "docs: add issue-to-pr traceability",
+          "number": 30,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:31Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:27Z",
+          "createdAt": "2026-09-21T15:59:17Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/26",
+          "title": "docs: add changelog discipline",
+          "number": 26,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:27Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:23Z",
+          "createdAt": "2026-09-21T15:59:11Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/25",
+          "title": "docs: add semantic versioning policy",
+          "number": 25,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:23Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:18Z",
+          "createdAt": "2026-09-21T15:59:06Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/24",
+          "title": "docs: add sbom baseline",
+          "number": 24,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:18Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:13Z",
+          "createdAt": "2026-09-21T15:59:01Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/23",
+          "title": "docs: add artifact signing",
+          "number": 23,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:13Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:08Z",
+          "createdAt": "2026-09-21T15:58:56Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/22",
+          "title": "docs: add secret scanning workflow",
+          "number": 22,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:08Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:05Z",
+          "createdAt": "2026-09-21T15:58:52Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/21",
+          "title": "docs: add dependency locking",
+          "number": 21,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:05Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:02:02Z",
+          "createdAt": "2026-09-21T15:58:47Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/20",
+          "title": "docs: add flaky test quarantine",
+          "number": 20,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:02:01Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:58Z",
+          "createdAt": "2026-09-21T15:58:43Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/19",
+          "title": "docs: add required ci checks",
+          "number": 19,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:57Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:54Z",
+          "createdAt": "2026-09-21T15:58:40Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/18",
+          "title": "docs: add branch protection baseline",
+          "number": 18,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:54Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:49Z",
+          "createdAt": "2026-09-21T15:58:36Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/17",
+          "title": "docs: add review invalidation",
+          "number": 17,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:49Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:46Z",
+          "createdAt": "2026-09-21T15:58:32Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/16",
+          "title": "docs: add merge queue discipline",
+          "number": 16,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:45Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:42Z",
+          "createdAt": "2026-09-21T15:58:29Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/15",
+          "title": "docs: add codeowners review scope",
+          "number": 15,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:42Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:39Z",
+          "createdAt": "2026-09-21T15:58:26Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/14",
+          "title": "docs: add release tag policy",
+          "number": 14,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:38Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:35Z",
+          "createdAt": "2026-09-21T15:58:22Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/13",
+          "title": "docs: add signed commit policy",
+          "number": 13,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:35Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:32Z",
+          "createdAt": "2026-09-21T15:58:18Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/12",
+          "title": "docs: add worktree isolation",
+          "number": 12,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:31Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:26Z",
+          "createdAt": "2026-09-21T15:58:15Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/11",
+          "title": "docs: add git bisect workflow",
+          "number": 11,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:26Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:23Z",
+          "createdAt": "2026-09-21T15:58:10Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/10",
+          "title": "docs: add cherry-pick provenance",
+          "number": 10,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:23Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:19Z",
+          "createdAt": "2026-09-21T15:58:05Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/9",
+          "title": "docs: add reflog recovery",
+          "number": 9,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:18Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:15Z",
+          "createdAt": "2026-09-21T15:58:01Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/8",
+          "title": "docs: add force-with-lease safety",
+          "number": 8,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:15Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:11Z",
+          "createdAt": "2026-09-21T15:57:56Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/7",
+          "title": "docs: add rebase versus merge",
+          "number": 7,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:11Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:07Z",
+          "createdAt": "2026-09-21T15:57:51Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/6",
+          "title": "docs: add remote push safety",
+          "number": 6,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:07Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:01:03Z",
+          "createdAt": "2026-09-21T15:57:48Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/5",
+          "title": "docs: add co-author trailer validation",
+          "number": 5,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:01:03Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:00:59Z",
+          "createdAt": "2026-09-21T15:57:44Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/4",
+          "title": "docs: add commit message contract",
+          "number": 4,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:00:59Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:00:56Z",
+          "createdAt": "2026-09-21T15:57:40Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/3",
+          "title": "docs: add branch naming contract",
+          "number": 3,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:00:55Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:00:51Z",
+          "createdAt": "2026-09-21T15:57:33Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/2",
+          "title": "docs: add fork and upstream trust boundary",
+          "number": 2,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T16:00:51Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T16:00:48Z",
+          "createdAt": "2026-09-21T15:59:17Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/27",
+          "title": "docs: add changelog discipline",
+          "number": 27,
+          "state": "CLOSED",
+          "mergedAt": "",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
+        },
+        {
+          "occurredAt": "2026-09-21T15:46:23Z",
+          "createdAt": "2026-09-21T15:46:08Z",
+          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/1",
+          "title": "docs: define pair contribution contract",
+          "number": 1,
+          "state": "MERGED",
+          "mergedAt": "2026-09-21T15:46:23Z",
+          "repository": "00zero-zero/pair-engineering-lab",
+          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
+          "owner": "00zero-zero"
         }
       ]
     }
@@ -4925,6 +6185,14 @@
   ],
   "publications": [],
   "achievements": [
+    {
+      "slug": "galaxy-brain",
+      "name": "Galaxy Brain",
+      "multiplier": 4,
+      "imageUrl": "https://github.githubassets.com/images/modules/profile/achievements/galaxy-brain-default.png",
+      "imageAlt": "Achievement: Galaxy Brain",
+      "url": "https://github.com/Xalzeroph?achievement=galaxy-brain&tab=achievements"
+    },
     {
       "slug": "pull-shark",
       "name": "Pull Shark",
