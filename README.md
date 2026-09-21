@@ -225,15 +225,11 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 <!-- achievement_wall starts -->
 <details>
-<summary><b>Achievement wall</b> · <sub>GitHub achievements · auto-discovered</sub></summary>
+<summary><b>Achievement wall</b> · <sub>official GitHub achievement badges · auto-discovered</sub></summary>
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-achievements-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-achievements-light.svg">
-  <img alt="Achievement wall auto-discovered from the public GitHub profile." src="./assets/profile-achievements-light.svg" width="100%">
-</picture>
+<sub>No public GitHub Achievement badge is currently discoverable.</sub>
 
 </details>
 <!-- achievement_wall ends -->

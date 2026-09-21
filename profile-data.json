@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 3,
-  "snapshotHash": "1343535a39ede1586b7ced5c74b67aff3cc5fe5acdaa9a00b8a1b5897e126544",
+  "schemaVersion": 4,
+  "snapshotHash": "ffdfdf21e4a5485c8b3d7210c18fab4809bbcb5475917fbc16319239b388ec0f",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -59,7 +59,7 @@
       "number": 7902,
       "title": "fix(frame-transformer): keep duplicate implicit offsets distinct",
       "url": "https://github.com/isaac-sim/IsaacLab/pull/7902",
-      "occurredAt": "2026-09-21T05:42:56Z",
+      "occurredAt": "2026-09-21T05:43:09Z",
       "state": "OPEN"
     }
   },
@@ -221,7 +221,7 @@
       "from": "2025-09-22T00:00:00.000Z",
       "to": "2026-09-21T23:59:59.000Z",
       "summary": {
-        "total": 4771,
+        "total": 4775,
         "activeDays": 48,
         "maxDay": 1225,
         "longestStreak": 16
@@ -1685,7 +1685,7 @@
         ],
         [
           "2026-09-21",
-          618
+          622
         ]
       ]
     },
@@ -3179,7 +3179,7 @@
           "url": "https://github.com/huggingface/lerobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 27665,
+          "stars": 27666,
           "commits": 0,
           "pullRequests": 4,
           "reviews": 0,
@@ -3221,7 +3221,7 @@
       ],
       "recentPullRequests": [
         {
-          "occurredAt": "2026-09-21T05:42:56Z",
+          "occurredAt": "2026-09-21T05:43:09Z",
           "createdAt": "2026-09-19T11:24:24Z",
           "url": "https://github.com/isaac-sim/IsaacLab/pull/7902",
           "title": "fix(frame-transformer): keep duplicate implicit offsets distinct",
@@ -3464,26 +3464,7 @@
     }
   ],
   "publications": [],
-  "achievements": [
-    {
-      "slug": "pull-shark",
-      "name": "Pull Shark",
-      "multiplier": 2,
-      "url": "https://github.com/Xalzeroph?achievement=pull-shark&tab=achievements"
-    },
-    {
-      "slug": "quickdraw",
-      "name": "Quickdraw",
-      "multiplier": 2,
-      "url": "https://github.com/Xalzeroph?achievement=quickdraw&tab=achievements"
-    },
-    {
-      "slug": "yolo",
-      "name": "Yolo",
-      "multiplier": 2,
-      "url": "https://github.com/Xalzeroph?achievement=yolo&tab=achievements"
-    }
-  ],
+  "achievements": [],
   "releases": [
     {
       "repo": "Charterion",
