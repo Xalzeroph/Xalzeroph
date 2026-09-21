@@ -1,7 +1,7 @@
 // Information architecture authority for the generated profile.
 // Keep facts/ownership/composition here; visual grammar belongs in profile-visual-contracts.mjs.
 
-export const PROFILE_DATA_SCHEMA_VERSION = 5;
+export const PROFILE_DATA_SCHEMA_VERSION = 6;
 export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
 export const PROFILE_FIRST_PASS_SURFACE_BUDGET = PROFILE_CONTENT_SURFACE_BUDGET;
 
