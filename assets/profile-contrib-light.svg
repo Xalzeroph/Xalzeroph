@@ -4,9 +4,7 @@
     <text x="64" y="76" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="27">Public GitHub activity over the last year</text>
     <text x="88" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Sep</text><text x="118" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Oct</text><text x="178" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Nov</text><text x="253" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Dec</text><text x="313" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Jan</text><text x="373" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Feb</text><text x="433" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Mar</text><text x="508" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Apr</text><text x="568" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">May</text><text x="643" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Jun</text><text x="703" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Jul</text><text x="763" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Aug</text><text x="838" y="101" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9">Sep</text>
     <text x="72" y="136" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">M</text><text x="72" y="166" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">W</text><text x="72" y="196" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" text-anchor="end">F</text>
-    <rect x="88" y="112" width="11" height="11" rx="2" fill="#f4f4f4">
-        
-      </rect><rect x="88" y="127" width="11" height="11" rx="2" fill="#f4f4f4">
+    <rect x="88" y="127" width="11" height="11" rx="2" fill="#f4f4f4">
         
       </rect><rect x="88" y="142" width="11" height="11" rx="2" fill="#f4f4f4">
         
@@ -734,6 +732,8 @@
         <animate attributeName="opacity" values=".72;1;.72" dur="3.41s" repeatCount="indefinite"/>
       </rect><rect x="868" y="112" width="11" height="11" rx="2" fill="#216e39">
         <animate attributeName="opacity" values=".72;1;.72" dur="3.83s" repeatCount="indefinite"/>
+      </rect><rect x="868" y="127" width="11" height="11" rx="2" fill="#216e39">
+        <animate attributeName="opacity" values=".72;1;.72" dur="4.04s" repeatCount="indefinite"/>
       </rect>
     <g opacity=".55"><defs><linearGradient id="scan-80-104" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30a14e" stop-opacity="0"/><stop offset=".5" stop-color="#30a14e" stop-opacity=".34"/><stop offset="1" stop-color="#30a14e" stop-opacity="0"/></linearGradient></defs><rect x="80" y="104" width="145.44" height="112" fill="url(#scan-80-104)" opacity=".28"><animate attributeName="x" values="80;742.56;80" dur="8.5s" repeatCount="indefinite"/></rect></g>
     <circle r="4" fill="#00a7c4" opacity=".9">
@@ -744,9 +744,9 @@
     <line x1="916" y1="98" x2="916" y2="226" stroke="#d8d8d8"/>
     <g transform="translate(950 110)">
       <text x="0" y="0" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">CONTRIBUTIONS</text>
-      <text x="0" y="34" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="30" font-style="italic">4148</text>
+      <text x="0" y="34" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="30" font-style="italic">4481</text>
       <text x="0" y="68" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">ACTIVE DAYS</text>
-      <text x="0" y="96" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="23">47</text>
+      <text x="0" y="96" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="23">48</text>
       <text x="112" y="68" fill="#929292" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">LONGEST STREAK</text>
       <text x="112" y="96" fill="#0a0a0a" font-family="Georgia,'Times New Roman',serif" font-size="23">16d</text>
     </g>
