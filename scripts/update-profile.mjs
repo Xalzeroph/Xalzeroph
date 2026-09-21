@@ -4585,12 +4585,7 @@ const achievementWallMarkdown = (locale = 'en') => {
     ? '<summary><b>徽章墙</b> · <sub>GitHub 官方成就徽章 · 自动发现</sub></summary>'
     : '<summary><b>Achievement wall</b> · <sub>official GitHub achievement badges · auto-discovered</sub></summary>';
 
-  if (!items.length) {
-    const empty = locale === 'zh'
-      ? '<sub>当前公开 Profile 未解析到可展示的 GitHub Achievement。</sub>'
-      : '<sub>No public GitHub Achievement badge is currently discoverable.</sub>';
-    return '<details open>\n' + summary + '\n\n<br>\n\n' + empty + '\n\n</details>';
-  }
+  if (!items.length) return '';
 
   const cols = Math.min(4, items.length);
   const rows = [];
@@ -4789,11 +4784,7 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
 
 
 const collaborationStreamMarkdown = (locale = 'en') => {
-  if (!recentCollaborationPullRequests.length) {
-    return locale === 'zh'
-      ? '<sub>最近 365 天暂无可公开展示的协作 PR。</sub>'
-      : '<sub>No public collaboration pull requests are available in the current window.</sub>';
-  }
+  if (!recentCollaborationPullRequests.length) return '';
 
   const statusLabel = state => {
     if (locale !== 'zh') return state || 'UNKNOWN';
@@ -4803,15 +4794,20 @@ const collaborationStreamMarkdown = (locale = 'en') => {
     return state || '未知';
   };
 
-  return displayCollaborationPullRequests.map(item => {
+  const summary = locale === 'zh'
+    ? '<summary><b>近期协作证据</b> · <sub>公开 Pull Request</sub></summary>'
+    : '<summary><b>Recent collaboration evidence</b> · <sub>public pull requests</sub></summary>';
+
+  const rows = displayCollaborationPullRequests.map(item => {
     const date = String(item.occurredAt || '').slice(0, 10);
     const title = compactText(item.title || '', 96);
     const label = item.repository + ' #' + item.number;
-
     return '• ' + linkChip(label, item.url, { strong: true }) +
       (title ? ' — ' + xml(title) : '') +
       ' <sub>· ' + xml(date) + ' · ' + xml(statusLabel(item.state)) + '</sub><br>';
   }).join('');
+
+  return '<details open>\n' + summary + '\n\n<br>\n\n' + rows + '\n\n</details>';
 };
 
 const workflowStatusMarkdown = (locale = 'en') => {
@@ -5583,6 +5579,17 @@ const markerRendererRegistry = Object.freeze({
   long_view: longViewMarkdown
 });
 
+const normalizeOptionalSurfaceShells = source =>
+  source
+    .replace(
+      /<details(?:\s+open)?>\s*\n<summary><b>Recent collaboration evidence<\/b>[\s\S]*?<!-- collaboration_stream starts -->([\s\S]*?)<!-- collaboration_stream ends -->\s*\n<\/details>/,
+      '<!-- collaboration_stream starts -->$1<!-- collaboration_stream ends -->'
+    )
+    .replace(
+      /<details(?:\s+open)?>\s*\n<summary><b>近期协作证据<\/b>[\s\S]*?<!-- collaboration_stream starts -->([\s\S]*?)<!-- collaboration_stream ends -->\s*\n<\/details>/,
+      '<!-- collaboration_stream starts -->$1<!-- collaboration_stream ends -->'
+    );
+
 const applyDisclosurePolicy = source =>
   source.replace(
     /<details(?:\s+open)?([^>]*)>/g,
@@ -5591,6 +5598,7 @@ const applyDisclosurePolicy = source =>
 
 const patchReadme = async (target, locale) => {
   let source = await fs.readFile(target, 'utf8');
+  source = normalizeOptionalSurfaceShells(source);
   source = replaceLanguageSwitch(source, locale);
   for (const marker of markerOrder) {
     const render = markerRendererRegistry[marker];
