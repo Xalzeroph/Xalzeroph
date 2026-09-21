@@ -1866,11 +1866,17 @@ for (const [locale, source] of readmes) {
     const hrefs = [...currentSignalMatch[1].matchAll(/href="([^"]+)"/g)]
       .map(match => match[1].replaceAll('&amp;', '&'));
     const githubLinks = hrefs.filter(href => /^https:\/\/github\.com\//.test(href));
-    if (githubLinks.length > 5) {
-      fail(locale + ' Current Signal must contain at most 5 GitHub work pointers');
+    const expectedCurrentGithubPointers = [
+      canonicalNow.building?.url,
+      canonicalNow.shipping?.url,
+      canonicalNow.contributing?.url
+    ].filter(Boolean);
+    if (githubLinks.length !== expectedCurrentGithubPointers.length) {
+      fail(locale + ' Current Signal GitHub pointers must match canonical now lanes');
     }
-    const arcadeLinks = hrefs.filter(href => href === 'https://xalzeroph.github.io/arcade.html');
-    if (arcadeLinks.length !== 1) {
+    const expectedArcadeUrl = canonicalPagesOrigin ? canonicalPagesOrigin + 'arcade.html' : '';
+    const arcadeLinks = hrefs.filter(href => expectedArcadeUrl && href === expectedArcadeUrl);
+    if (expectedArcadeUrl && arcadeLinks.length !== 1) {
       fail(locale + ' Current Signal must expose exactly one Profile Arcade entry');
     }
   }
@@ -1882,7 +1888,12 @@ for (const [locale, source] of readmes) {
     const hrefs = [...collaborationMatch[1].matchAll(/href="([^"]+)"/g)]
       .map(match => match[1].replaceAll('&amp;', '&'));
     const links = hrefs.length;
-    if (links > 8) fail(locale + ' Collaboration evidence must contain at most 8 pull requests');
+    const expectedLinks = Array.isArray(data.visualModel?.selection?.collaborationPullRequests)
+      ? data.visualModel.selection.collaborationPullRequests.length
+      : 0;
+    if (links !== expectedLinks) {
+      fail(locale + ' Collaboration evidence must match adaptive selection view-model');
+    }
     if (Number(state.collaborationEvidenceCount || 0) !== links) {
       fail(locale + ' Collaboration evidence link count must match profile state');
     }
@@ -1904,9 +1915,18 @@ for (const [locale, source] of readmes) {
     /<!-- selected_systems starts -->([\s\S]*?)<!-- selected_systems ends -->/
   );
   if (selectedMatch) {
-    const cards = [...selectedMatch[1].matchAll(/<td\b/g)].length;
-    if (cards < 1 || cards > 6) {
-      fail(locale + ' Selected Systems must contain between 1 and 6 cards');
+    const selectedNames = Array.isArray(data.visualModel?.selection?.systems)
+      ? data.visualModel.selection.systems
+      : [];
+    const selectedReposByName = new Map(
+      (Array.isArray(data.repositories?.source) ? data.repositories.source : [])
+        .map(repo => [repo.name, repo])
+    );
+    for (const name of selectedNames) {
+      const repo = selectedReposByName.get(name);
+      if (!repo?.url || !selectedMatch[1].includes('href="' + repo.url + '"')) {
+        fail(locale + ' Selected Systems is missing adaptive repository: ' + name);
+      }
     }
     if (selectedMatch[1].includes('Public source repository.')) {
       fail(locale + ' Selected Systems contains placeholder prose');

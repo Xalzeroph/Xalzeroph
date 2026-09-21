@@ -3411,8 +3411,11 @@ const researchTopologySvg = (themeName) => {
 };
 const openSourceFootprintSvg = (themeName) => {
   const t = themes[themeName];
-  const height = 470;
   const repos = displayExternalContributions;
+  const repoPitch = 52;
+  const contentTop = 164;
+  const contentSpan = Math.max(224, Math.max(0, repos.length - 1) * repoPitch);
+  const height = Math.max(470, contentTop + contentSpan + 82);
   const totalsExternal = externalContributions.reduce((acc,item)=>{
     acc.commits += Number(item.commits||0);
     acc.pullRequests += Number(item.pullRequests||0);
@@ -3420,13 +3423,16 @@ const openSourceFootprintSvg = (themeName) => {
     return acc;
   },{commits:0,pullRequests:0,reviews:0});
 
+  const sourceTop = contentTop + 20;
+  const sourceBottom = contentTop + contentSpan - 20;
+  const sourceGap = (sourceBottom - sourceTop) / 2;
   const sources=[
-    {key:'commits',label:'COMMITS',value:totalsExternal.commits,color:semanticColors.blue,y:184},
-    {key:'pullRequests',label:'PULL REQUESTS',value:totalsExternal.pullRequests,color:semanticColors.violet,y:276},
-    {key:'reviews',label:'REVIEWS',value:totalsExternal.reviews,color:semanticColors.teal,y:368}
+    {key:'commits',label:'COMMITS',value:totalsExternal.commits,color:semanticColors.blue,y:sourceTop},
+    {key:'pullRequests',label:'PULL REQUESTS',value:totalsExternal.pullRequests,color:semanticColors.violet,y:sourceTop+sourceGap},
+    {key:'reviews',label:'REVIEWS',value:totalsExternal.reviews,color:semanticColors.teal,y:sourceBottom}
   ];
-  const repoTop=164;
-  const repoGap=repos.length>1?224/(repos.length-1):0;
+  const repoTop=contentTop;
+  const repoGap=repos.length>1?contentSpan/(repos.length-1):0;
   const repoNodes=repos.map((repo,i)=>({...repo,y:repoTop+i*repoGap,color:signalColor(i)}));
   const maxEdge=Math.max(1,...repos.flatMap(repo=>sources.map(s=>Number(repo[s.key]||0))));
 
@@ -3473,10 +3479,10 @@ const openSourceFootprintSvg = (themeName) => {
     '<text x="74" y="132" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ACTIVITY TYPE</text>' +
     '<text x="914" y="132" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">PUBLIC REPOSITORY</text>' +
     flows.join('') + sourceSvg + repoSvg +
-    '<text x="64" y="444" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="8.5">FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION</text>' +
+    '<text x="64" y="'+(height-26)+'" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="8.5">FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION</text>' +
     kineticGlyph(t,9,1080,58,.5) +
     sectionChrome(t,9,height,'open') +
-    svgBrandMark(t,1136,452) +
+    svgBrandMark(t,1136,height-18) +
   '</svg>';
 };
 
@@ -4533,7 +4539,7 @@ const achievementWallMarkdown = (locale = 'en') => {
     rows.join('') + '</table>\n\n' + sourceNote + '\n\n</details>';
 };
 const currentSignalMarkdown = (locale = 'en') => {
-  const buildingItems = recent.filter(repo => String(repo.pushed_at || ''));
+  const buildingItems = currentNow.building ? [currentNow.building] : [];
   const shipping = currentNow.shipping;
   const contributing = currentNow.contributing;
 
@@ -4559,9 +4565,9 @@ const currentSignalMarkdown = (locale = 'en') => {
 
   const buildingBody = buildingItems.length
     ? buildingItems.map(repo => {
-        const date = String(repo.pushed_at || '').slice(0, 10);
+        const date = String(repo.pushedAt || '').slice(0, 10);
         const meta = [date, repo.language || ''].filter(Boolean).join(' · ');
-        return linkChip(repo.name, repo.html_url, { strong: true }) +
+        return linkChip(repo.repository, repo.url, { strong: true }) +
           (meta ? '<br><sub>' + xml(meta) + '</sub>' : '');
       }).join('<br><br>')
     : '<sub>—</sub>';
@@ -4632,7 +4638,7 @@ const selectedSystemsMarkdown = (locale = 'en') => {
 
       const description = xml(
         compactText(
-          String(repo.description || 'Public source repository.')
+          String(repo.description || '')
             .replace(/\s+/g, ' ')
             .trim(),
           190
@@ -4642,7 +4648,7 @@ const selectedSystemsMarkdown = (locale = 'en') => {
       return '<td width="33%" valign="top">\n' +
         '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
         (systemType ? '<sub>' + xml(systemType) + '</sub>\n<br><br>\n' : '') +
-        description +
+        (description ? description : '') +
         '\n</td>';
     }).join('');
 
@@ -4965,7 +4971,7 @@ const mobileResearchSvg = (themeName) => {
 
 const mobileSystemsSvg = (themeName) => {
   const t = themes[themeName];
-  const systems = selectedRepos.slice(0, 4);
+  const systems = selectedRepos;
   const nowMs = Date.now();
   const validTimes = sourceRepos.flatMap(repo => [Date.parse(repo.created_at || ''), Date.parse(repo.pushed_at || '')]).filter(Number.isFinite);
   const startMs = validTimes.length ? Math.min(...validTimes) : nowMs - 365 * 86400000;
@@ -5013,10 +5019,14 @@ const mobileSystemsSvg = (themeName) => {
 const mobileFootprintSvg = (themeName) => {
   const t=themes[themeName];
   const repos=displayExternalContributions;
+  const rowPitch=78;
+  const firstRowY=166;
+  const footerSpace=78;
+  const height=Math.max(510, firstRowY + Math.max(0,repos.length-1)*rowPitch + footerSpace);
   const max=Math.max(1,...repos.map(i=>i.commits+i.pullRequests+i.reviews));
   const rows=repos.map((item,i)=>{
     const total=item.commits+item.pullRequests+item.reviews;
-    const y=166+i*78;
+    const y=firstRowY+i*rowPitch;
     const usable=370*(total/max);
     const denom=Math.max(1,total);
     const c=usable*(item.commits/denom), p=usable*(item.pullRequests/denom), r=usable*(item.reviews/denom);
@@ -5030,9 +5040,9 @@ const mobileFootprintSvg = (themeName) => {
       '<circle cx="'+(286+usable).toFixed(1)+'" cy="'+y+'" r="2.6" fill="'+signalColor(i)+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.2+i*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 720 510" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="'+height+'" viewBox="0 0 720 '+height+'" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '">' +
     '<rect width="720" height="510" fill="'+t.bg+'"/>' +
-    cosmicEditorialAtmosphereSvg(t, 9, 510, 'open', { width: 720, mobile: true }) +
+    cosmicEditorialAtmosphereSvg(t, 9, height, 'open', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN SOURCE</text>' +
     '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Collaboration composition</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
@@ -5040,7 +5050,7 @@ const mobileFootprintSvg = (themeName) => {
     '<text x="316" y="132" fill="'+semanticColors.violet+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">PR</text>' +
     '<text x="356" y="132" fill="'+semanticColors.teal+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">R</text>' +
     rows +
-    '<line x1="34" y1="466" x2="154" y2="466" stroke="'+semanticColors.cyan+'" stroke-width="1.2" opacity=".55"><animate attributeName="x2" values="96;206;96" dur="13s" repeatCount="indefinite"/></line>' +
+    '<line x1="34" y1="'+(height-34)+'" x2="154" y2="'+(height-34)+'" stroke="'+semanticColors.cyan+'" stroke-width="1.2" opacity=".55"><animate attributeName="x2" values="96;206;96" dur="13s" repeatCount="indefinite"/></line>' +
   '</svg>';
 };
 
@@ -5111,6 +5121,10 @@ const mobileActivitySvg = (themeName) => {
 const mobileLongViewSvg = (themeName) => {
   const t = themes[themeName];
   const repos = longViewRepos;
+  const rowPitch = 76;
+  const firstRowY = 164;
+  const footerSpace = 78;
+  const height = Math.max(580, firstRowY + Math.max(0,repos.length-1)*rowPitch + footerSpace);
   const nowMs = Date.now();
   const timeValues = repos.flatMap(repo => [Date.parse(repo.created_at || ''), Date.parse(repo.pushed_at || '')]).filter(Number.isFinite);
   const startMs = timeValues.length ? Math.min(...timeValues) : nowMs - 365 * 86400000;
@@ -5119,7 +5133,7 @@ const mobileLongViewSvg = (themeName) => {
   const left = 210, right = 680, width = right - left;
   const xFor = value => left + ((Math.max(startMs, Math.min(endMs, value)) - startMs) / spanMs) * width;
   const rows = repos.map((repo,i) => {
-    const y = 164 + i * 76;
+    const y = firstRowY + i * rowPitch;
     const created = Date.parse(repo.created_at || '') || startMs;
     const pushed = Date.parse(repo.pushed_at || '') || created;
     const recent = nowMs - pushed <= 30 * 86400000;
@@ -5137,15 +5151,15 @@ const mobileLongViewSvg = (themeName) => {
       '</circle>' +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" data-mobile-surface="long-view" data-visual-grammar="' + domainVisualManifest.long.visual + '" data-motion-grammar="' + domainVisualManifest.long.motion + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="'+height+'" viewBox="0 0 720 '+height+'" data-mobile-surface="long-view" data-visual-grammar="' + domainVisualManifest.long.visual + '" data-motion-grammar="' + domainVisualManifest.long.motion + '">' +
     '<rect width="720" height="580" fill="' + t.bg + '"/>' +
-    cosmicEditorialAtmosphereSvg(t, 18, 580, 'long', { width: 720, mobile: true }) +
+    cosmicEditorialAtmosphereSvg(t, 18, height, 'long', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">PORTFOLIO EVOLUTION</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="29">Creation → latest push</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
-    '<rect x="' + left + '" y="128" width="18" height="404" fill="' + semanticColors.redShift + '" opacity=".025"><animate attributeName="x" values="' + left + ';' + (right - 18) + ';' + left + '" dur="30s" repeatCount="indefinite"/></rect>' +
+    '<rect x="' + left + '" y="128" width="18" height="' + Math.max(220,height-176) + '" fill="' + semanticColors.redShift + '" opacity=".025"><animate attributeName="x" values="' + left + ';' + (right - 18) + ';' + left + '" dur="30s" repeatCount="indefinite"/></rect>' +
     rows +
-    '<text x="34" y="552" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">OPEN = CREATED · FILLED = LATEST PUBLIC PUSH</text>' +
+    '<text x="34" y="' + (height-28) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">OPEN = CREATED · FILLED = LATEST PUBLIC PUSH</text>' +
   '</svg>';
 };
 
@@ -5475,7 +5489,7 @@ await fs.writeFile(
       (sum, item) => sum + item.pullRequests,
       0
     ),
-    collaborationEvidenceCount: recentCollaborationPullRequests.length,
+    collaborationEvidenceCount: displayCollaborationPullRequests.length,
     generatedAt: new Date().toISOString()
   }, null, 2) + '\n'
 );
