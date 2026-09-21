@@ -3299,7 +3299,13 @@ const profileIndexMarkdown = (source, locale = 'en') => {
 };
 
 const reducedMotionStyle = '<style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>';
+const svgSansStack = '-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif';
+const svgMonoStack = 'ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace';
+const svgSerifStack = 'Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,Times New Roman,serif';
 const normalizeSvgSurface = (source) => source
+  .replaceAll('font-family="Arial,Helvetica,sans-serif"', 'font-family="' + svgSansStack + '"')
+  .replaceAll('font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"', 'font-family="' + svgMonoStack + '"')
+  .replaceAll('font-family="Georgia,Times New Roman,serif"', 'font-family="' + svgSerifStack + '"')
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
     '<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
