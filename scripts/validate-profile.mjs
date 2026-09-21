@@ -153,12 +153,10 @@ for (const [locale, source] of readmes) {
   for (const match of htmlAnchors) {
     const nativeWorkflowBadge =
       match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
-    const shieldsIdentityBadge =
-      match[1].includes('https://img.shields.io/static/v1?');
     const officialAchievementBadge =
       /href="https:\/\/github\.com\/[^"]+\?achievement=[^"&]+(?:&amp;|&)tab=achievements"/.test(match[0]) &&
       match[1].includes('https://github.githubassets.com/');
-    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !officialAchievementBadge) {
+    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !officialAchievementBadge) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
     }
@@ -557,19 +555,25 @@ const generatedMarkerBlock = (source, name) =>
 
 for (const [locale, source] of readmes) {
   const identityBlock = generatedMarkerBlock(source, 'profile_identity');
-  const shieldImages = [...identityBlock.matchAll(/<img\b[^>]+src="([^"]*img\.shields\.io[^"]*)"[^>]*>/g)]
-    .map(match => match[1].replaceAll('&amp;', '&'));
+  const identityPillRefs = [...identityBlock.matchAll(
+    /<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="32"><\/a>/g
+  )];
 
-  if (shieldImages.length < 3 || shieldImages.length > 8) {
-    fail(locale + ' identity Shields badge count outside curated bounds: ' + shieldImages.length);
+  const expectedIdentityUrls = new Set([
+    String(data.identity?.blog || '').trim(),
+    String(data.identity?.profileUrl || '').trim(),
+    String(data.identity?.orcid?.url || '').trim(),
+    ...(Array.isArray(data.identity?.social)
+      ? data.identity.social.map(item => String(item?.url || '').trim())
+      : [])
+  ].filter(Boolean));
+
+  if (identityPillRefs.length !== expectedIdentityUrls.size) {
+    fail(locale + ' identity link-pill count must match canonical public identity URLs: ' +
+      identityPillRefs.length + ' != ' + expectedIdentityUrls.size);
   }
-  for (const src of shieldImages) {
-    if (!/^https:\/\/img\.shields\.io\/static\/v1\?/.test(src)) {
-      fail(locale + ' identity badge must use Shields static/v1');
-    }
-    if (!/[?&]style=flat-square(?:&|$)/.test(src)) {
-      fail(locale + ' identity badge must use flat-square style');
-    }
+  if (/img\.shields\.io/i.test(identityBlock)) {
+    fail(locale + ' identity surface must be self-hosted and must not depend on Shields');
   }
 
   const outsideIdentity = source.replace(
@@ -577,7 +581,7 @@ for (const [locale, source] of readmes) {
     ''
   );
   if (/img\.shields\.io/i.test(outsideIdentity)) {
-    fail(locale + ' Shields badges are reserved for the identity surface');
+    fail(locale + ' README must not depend on Shields outside identity');
   }
 
   const researchBlock = sectionBlock(source, locale === 'zh' ? '研究图谱' : 'Research Atlas');
@@ -805,13 +809,10 @@ for (const [locale, source] of readmes) {
       const nativeWorkflowBadge =
         name === 'workflow_status' &&
         match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
-      const shieldsIdentityBadge =
-        name === 'profile_identity' &&
-        match[1].includes('https://img.shields.io/static/v1?');
       const officialAchievementBadge =
         name === 'achievement_wall' &&
         match[1].includes('https://github.githubassets.com/');
-      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !officialAchievementBadge) {
+      if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !officialAchievementBadge) {
         fail(locale + ' generated marker link is not an approved pill/badge: ' + name);
       }
     }
@@ -1459,10 +1460,8 @@ for (const [locale, source] of readmes) {
 
   for (const imageSource of localImageSources) {
     if (!imageSource.startsWith('./assets/')) {
-      const shieldsIdentityBadge =
-        /^https:\/\/img\.shields\.io\/static\/v1\?/.test(imageSource);
       const officialAchievementBadge = canonicalAchievementAssets.has(imageSource);
-      if (!nativeWorkflowBadgePattern.test(imageSource) && !shieldsIdentityBadge && !officialAchievementBadge) {
+      if (!nativeWorkflowBadgePattern.test(imageSource) && !officialAchievementBadge) {
         fail(locale + ' README image source must be repository-local, an approved Shields identity badge, a canonical live GitHub achievement asset, or the native updater badge: ' + imageSource);
       }
       continue;
@@ -1954,7 +1953,8 @@ const forbiddenExternalWidgets = [
   'readme-typing-svg',
   'streak-stats',
   'visitor-badge',
-  'komarev.com'
+  'komarev.com',
+  'img.shields.io'
 ];
 
 for (const [locale, source] of readmes) {
