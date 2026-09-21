@@ -4936,7 +4936,7 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
     '</g>';
   }).join('');
 
-  const title = locale === 'zh' ? '深空索引 / 17' : 'DEEP FIELD INDEX / 17';
+  const title = (locale === 'zh' ? '深空索引 / ' : 'DEEP FIELD INDEX / ') + headings.length;
   const subtitle = locale === 'zh'
     ? String(headings.length) + ' 个信息域，一条连续的阅读场'
     : String(headings.length) + ' domains, one continuous reading field';
@@ -4956,7 +4956,7 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
     '<circle r="4" fill="' + semanticColors.cyan + '"><animateMotion path="M ' + left + ' ' + y + ' L ' + right + ' ' + y + '" dur="' + Math.max(9, headings.length * 1.8).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
     nodes +
     '<text x="1136" y="304" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">STRUCTURE AS FIELD · NOT ORBIT</text>' +
-    sectionChrome(t, 17, 330) +
+    sectionChrome(t, Math.max(1, headings.length), 330) +
     svgBrandMark(t, 1136, 310) +
   '</svg>';
 };
