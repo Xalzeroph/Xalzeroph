@@ -248,3 +248,16 @@ The profile now treats first-pass attention as a budget, not just SVG count.
 - Long View changes from four abstract counters into a **portfolio timefield**: repository lifetimes are shown directly from creation to latest public push, with language color and recent-edge beacons.
 - Deep detail surfaces remain available but selected secondary disclosures default closed. This keeps the page information-complete without making the first reading pass visually flat or exhausting.
 - Mobile navigation now exposes all seven information domains instead of silently truncating the last one.
+
+
+## v42 generated-asset QA
+
+Contract validation was not treated as visual QA. The generated v41 SVGs were inspected after materialization.
+
+Two product-level issues were found from the actual output structure:
+- the selected Systems set currently contains three repositories, so a fixed 3×2 canvas left an empty second row;
+- after removing Observatory-owned star/fork facts from Systems, its explanatory subtitle still described the beacon as public traction.
+
+v42 therefore makes the Systems canvas height depend on the selected-system row count on both desktop and mobile, and defines the beacon correctly: size follows active lifetime while pulse indicates recent activity.
+
+Long View also drops per-repository star labels. Its job is now strictly temporal/language evolution; impact remains owned by Observatory. This is the same anti-duplication rule applied at the visual layer, not only in README prose.

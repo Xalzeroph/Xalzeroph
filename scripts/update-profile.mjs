@@ -2723,6 +2723,8 @@ const selectedSystemsConstellationSvg = (themeName) => {
   const startMs = validTimes.length ? Math.min(...validTimes) : nowMs - 365 * 86400000;
   const endMs = Math.max(nowMs, ...(validTimes.length ? validTimes : [nowMs]));
   const spanMs = Math.max(1, endMs - startMs);
+  const rowCount = Math.max(1, Math.ceil(systems.length / 3));
+  const height = rowCount === 1 ? 330 : 450;
   const cells = [
     [70, 154], [414, 154], [758, 154],
     [70, 294], [414, 294], [758, 294]
@@ -2759,19 +2761,19 @@ const selectedSystemsConstellationSvg = (themeName) => {
     '</g>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-layout="three-column-safe-grid" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '" width="1200" height="450" viewBox="0 0 1200 450">' +
-    '<rect width="1200" height="450" fill="' + t.bg + '"/>' +
-    cosmicEditorialAtmosphereSvg(t, 13, 450, 'systems') +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-layout="three-column-safe-grid" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '">' +
+    '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 13, height, 'systems') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM LIFECYCLE / 13</text>' +
     '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → latest public push</text>' +
-    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Comparable repository lifetimes · color = primary language · beacon scale = public traction.</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Comparable repository lifetimes · color = primary language · beacon size = active lifetime · pulse = active / 30d.</text>' +
     '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
-    '<rect x="64" y="132" width="36" height="286" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="64;1100;64" dur="28s" repeatCount="indefinite"/></rect>' +
+    '<rect x="64" y="132" width="36" height="' + Math.max(120, height - 164) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="64;1100;64" dur="28s" repeatCount="indefinite"/></rect>' +
     nodes +
-    '<text x="64" y="428" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATED → LATEST PUSH</text>' +
-    '<text x="1136" y="428" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS</text>' +
-    sectionChrome(t, 13, 450, 'systems') +
-    svgBrandMark(t, 1136, 428) +
+    '<text x="64" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATED → LATEST PUSH</text>' +
+    '<text x="1136" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS</text>' +
+    sectionChrome(t, 13, height, 'systems') +
+    svgBrandMark(t, 1136, height - 22) +
   '</svg>';
 };
 
@@ -3753,10 +3755,9 @@ const longViewSvg = (themeName) => {
     const recent = nowMs - pushed <= 30 * 86400000;
     const language = repo.language || 'Source';
     const color = languageColor(language, signalColor(i));
-    const stars = Number(repo.stargazers_count || 0);
     return '<g data-repo-lifecycle="' + i + '" data-repo="' + xml(repo.name) + '" data-recent="' + (recent ? 'true' : 'false') + '">' +
       '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
-      '<text x="64" y="' + (y + 14) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(language) + ' · ★' + stars + '</text>' +
+      '<text x="64" y="' + (y + 14) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(language) + '</text>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width=".8"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + pushedX.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="2.6" opacity=".58"/>' +
       '<circle cx="' + createdX.toFixed(1) + '" cy="' + y + '" r="3" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
@@ -3985,7 +3986,7 @@ const zhSvgReplacements = [
   ['SYSTEM LIFECYCLE', '系统生命周期'],
   ['Creation → latest public push', '创建 → 最近公开推送'],
   ['Creation → latest push', '创建 → 最近推送'],
-  ['Comparable repository lifetimes · color = primary language · beacon scale = public traction.', '可比较的仓库生命周期 · 颜色 = 主语言 · 信标大小 = 公开传播度。'],
+  ['Comparable repository lifetimes · color = primary language · beacon size = active lifetime · pulse = active / 30d.', '可比较的仓库生命周期 · 颜色 = 主语言 · 信标大小 = 活跃生命周期 · 脉冲 = 近 30 天活跃。'],
   ['CREATED → LATEST PUSH', '创建 → 最近推送'],
   ['SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS', '统一时间尺度 · 不重复描述卡片'],
   ['SAME TIME SCALE · COLOR = PRIMARY LANGUAGE', '统一时间尺度 · 颜色 = 主语言'],
@@ -4925,6 +4926,7 @@ const mobileSystemsSvg = (themeName) => {
   const trackLeft = 250;
   const trackRight = 668;
   const trackW = trackRight - trackLeft;
+  const height = Math.max(390, 184 + systems.length * 96);
   const rows = systems.map((repo, i) => {
     const y = 158 + i * 96;
     const language = repo.language || 'Source';
@@ -4948,15 +4950,15 @@ const mobileSystemsSvg = (themeName) => {
     '</g>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="570" viewBox="0 0 720 570" data-mobile-surface="systems" data-layout="four-safe-rows" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '">' +
-    '<rect width="720" height="570" fill="' + t.bg + '"/>' +
-    cosmicEditorialAtmosphereSvg(t, 13, 570, 'systems', { width: 720, mobile: true }) +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="' + height + '" viewBox="0 0 720 ' + height + '" data-mobile-surface="systems" data-layout="four-safe-rows" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '">' +
+    '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 13, height, 'systems', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEM LIFECYCLE</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → latest push</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
-    '<rect x="' + trackLeft + '" y="128" width="18" height="388" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="' + trackLeft + ';' + (trackRight - 18) + ';' + trackLeft + '" dur="27s" repeatCount="indefinite"/></rect>' +
+    '<rect x="' + trackLeft + '" y="128" width="18" height="' + Math.max(180, height - 182) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="' + trackLeft + ';' + (trackRight - 18) + ';' + trackLeft + '" dur="27s" repeatCount="indefinite"/></rect>' +
     rows +
-    '<text x="34" y="544" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">SAME TIME SCALE · COLOR = PRIMARY LANGUAGE</text>' +
+    '<text x="34" y="' + (height - 24) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">SAME TIME SCALE · COLOR = PRIMARY LANGUAGE</text>' +
   '</svg>';
 };
 
