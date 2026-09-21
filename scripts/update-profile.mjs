@@ -2592,6 +2592,15 @@ const zhSvgReplacements = [
   ['Repository × research signal matrix', '仓库 × 研究信号矩阵'],
   ['Derived from public repository topics, names, descriptions, activity, and open-source signals.', '由公开仓库主题、名称、描述、活跃度与开源信号自动推导。'],
   ['LARGER / DARKER DOT = STRONGER REPOSITORY-SIGNAL RELATION · NO MANUAL DOMAIN LIST', '圆点越大 / 越深 = 仓库与研究信号关联越强 · 无人工领域清单'],
+  ['CAPABILITY FIELD / 04', '能力场 / 04'],
+  ['Implementation × research, in polar form', '实现基础 × 研究方向 · 极坐标表达'],
+  ['NORMALIZED PER FIELD', '各字段独立归一化'],
+  ['CODE LANGUAGE FIELD', '代码语言场'],
+  ['RESEARCH SIGNAL FIELD', '研究信号场'],
+  ['languages · ', '种语言 · '],
+  ['% shown', '% 已展示'],
+  ['signals · ', '个信号 · '],
+  ['repo-relations', '仓库关联'],
   ['CAPABILITY INDEX / 04', '能力索引 / 04'],
   ['Code languages × research signals', '代码语言 × 研究信号'],
   ['CODE / BYTES', '代码 / 字节'],
@@ -2625,6 +2634,13 @@ const zhSvgReplacements = [
   ['STARS', 'STAR'],
   ['RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
   ['Repositories connected by live research signals', '由实时研究信号连接的仓库'],
+  ['OPEN-SOURCE FLOW / 09', '开源流 / 09'],
+  ['Contribution types flow into public repositories', '贡献类型流向公开仓库'],
+  ['CONTRIBUTED REPOS / 365D', '贡献仓库 / 365 天'],
+  ['ACTIVITY TYPE', '活动类型'],
+  ['PUBLIC REPOSITORY', '公开仓库'],
+  ['FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION', '流宽 ∝ 事件数量 · 虚线运动表示方向'],
+  [' events', ' 个事件'],
   ['OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
   ['Public repositories contributed to in the last 365 days', '最近 365 天参与贡献的公开仓库'],
   ['CONTRIBUTED REPOS', '贡献仓库'],
@@ -2657,6 +2673,16 @@ const zhSvgReplacements = [
   ['CURRENT', '当前'],
   ['PREVIOUS', '前一周期'],
   ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
+  ['REPOSITORY OBSERVATORY / 12', '仓库观测台 / 12'],
+  ['Repository health, one glance', '一屏观察仓库健康状态'],
+  ['FACTS · NO CONTRIBUTION DUPLICATION', '事实层 · 不重复贡献信息'],
+  ['REPOSITORY FRESHNESS / DAYS SINCE PUSH', '仓库新鲜度 / 距离最近推送天数'],
+  ['D AGO', ' 天前'],
+  ['REPOSITORY SNAPSHOT', '仓库快照'],
+  ['LANGUAGES', '语言数'],
+  ['LANGUAGE MOSAIC / CODE BYTES', '语言马赛克 / 代码字节'],
+  ['STAR + RELEASE TRACE', 'STAR + 发布轨迹'],
+  ['RECENT RELEASE TICKS', '近期发布刻度'],
   ['PROFILE OBSERVATORY / 12', '档案观测台 / 12'],
   ['One surface, multiple live signals', '单一视图，汇聚多路实时信号'],
   ['CONTRIBUTION / 53 WEEKS', '贡献 / 53 周'],
@@ -2699,6 +2725,8 @@ const localizeSvgZh = (source) => {
 
   localized = localized
     .replace(/(\d+) repos?\b/g, '$1 个仓库')
+    .replace(/>(\d+)d</g, '>$1天<')
+    .replace(/>(\d+)D AGO</g, '>$1 天前<')
     .replace(/(\d+) stargazer events? across (\d+) source repositories/g, '$1 次 STAR 事件 · $2 个源码仓库')
     .replace(/next (\d+)/g, '下一目标 $1')
     .replace(/>(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)</g, (_, month) => '>' + monthLabelsZh[month] + '<')
