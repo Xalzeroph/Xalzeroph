@@ -226,6 +226,9 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <p align="left"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img alt="Profile 自动更新状态" src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main"></a><br><sub>GitHub Actions 原生状态 · Profile 数据与视觉生成</sub></p>
 <!-- workflow_status ends -->
 
+<!-- achievement_wall starts -->
+<!-- achievement_wall ends -->
+
 <details>
 <summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
 
