@@ -227,7 +227,9 @@ const expectedWorkflowBase =
   'https://github.com/' + String(data.identity?.login || '') + '/' +
   String(data.identity?.login || '') + '/actions/workflows/update-profile.yml';
 for (const [locale, source] of readmes) {
-  const workflowBlock = generatedMarkerBlock(source, 'workflow_status');
+  const workflowBlock = source.match(
+    /<!-- workflow_status starts -->([\s\S]*?)<!-- workflow_status ends -->/
+  )?.[1] || '';
   if (!workflowBlock.includes('href="' + expectedWorkflowBase + '"')) {
     fail(locale + ' native workflow status link is not owner-derived');
   }
