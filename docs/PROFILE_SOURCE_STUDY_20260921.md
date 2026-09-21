@@ -270,3 +270,19 @@ The README now distinguishes total information capacity from default visible att
 A surface may remain generated, linkable, and fully validated without competing for the first reading pass. Contribution telemetry therefore moves under the existing Contribution analysis disclosure. The Open Source default path keeps two complementary signals visible: public-collaboration structure and one memorable algorithmic contribution object.
 
 The composition contract now caps visible-by-default `<picture>` surfaces separately from the total surface budget. This is intended to prevent future feature work from slowly turning progressive disclosure back into a fully expanded wall.
+
+
+## v43: adaptive view-model selection and generated disclosure state
+
+The remaining pseudo-hardcoding was not project names; it was repeated `slice(0, N)` decisions scattered across acquisition and presentation.
+
+v43 introduces `profile-selection-policy.mjs`. Canonical facts stay complete, while visible subsets are derived through a deterministic adaptive view-model:
+- repositories, languages, research signals, collaboration repositories, PRs, and releases are selected by cumulative weighted coverage;
+- target coverage rises with Shannon entropy, so concentrated datasets stay concise while diverse datasets retain more representatives;
+- the representative floor scales with the square root of source cardinality;
+- Long View uses temporal quantiles, preserving the full historical span instead of merely taking the first few repositories;
+- selection diagnostics and exact visible identities are serialized under `profile-data.json → visualModel.selection`.
+
+Numeric maxima now live only in `PROFILE_VIEW_CAPACITY` as canvas-safety constraints. They describe render capacity rather than project importance and do not need updates when repositories, languages, topics, releases, or collaborators change.
+
+Progressive disclosure is generated too. `PROFILE_DISCLOSURE_POLICY` is the single authority for default-open/default-closed panels; both updater and validator consume it, and every refresh rewrites the README state automatically.

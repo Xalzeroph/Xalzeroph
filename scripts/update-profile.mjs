@@ -1,10 +1,11 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
-import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems } from './profile-composition-contracts.mjs';
+import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_DISCLOSURE_BY_LOCALE, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_VIEW_CAPACITY } from './profile-composition-contracts.mjs';
 import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
 import { createProfileSourceClient } from './profile-source-client.mjs';
+import { deriveProfileSelections } from './profile-selection-policy.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -470,8 +471,7 @@ const recentCollaborationPullRequests = (publicPullRequestSearch.items || [])
     item.number &&
     item.owner.toLowerCase() !== username.toLowerCase()
   )
-  .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0))
-  .slice(0, 8);
+  .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0));
 
 const collaborationPullRequestSnapshot = recentCollaborationPullRequests.map(item => [
   item.repository,
@@ -537,7 +537,7 @@ const releaseSnapshot = releaseLists
     a.tag.localeCompare(b.tag)
   );
 
-const recentReleases = releaseSnapshot.slice(0, 6);
+const allReleases = releaseSnapshot;
 
 const snapshotJson = JSON.stringify({
   profile: profileAuthority,
@@ -690,17 +690,6 @@ const rankedRepos = [...sourceRepos]
     a.name.localeCompare(b.name)
   );
 
-const presentationReady = rankedRepos
-  .filter(repo => repositoryPresentationScore(repo) >= 2.5);
-
-const selectedRepos = (
-  presentationReady.length >= Math.min(3, rankedRepos.length)
-    ? presentationReady
-    : rankedRepos.slice(0, Math.min(3, rankedRepos.length))
-).slice(0, 6);
-
-const recent = sourceRepos.slice(0, 6);
-
 const compactText = (value, max = 118) => {
   const text = String(value || '')
     .replace(/\s+/g, ' ')
@@ -743,9 +732,8 @@ for (const languageMap of languageMaps) {
 const totalLanguageBytes = [...languageBytes.values()]
   .reduce((sum, value) => sum + value, 0);
 
-const languages = [...languageBytes.entries()]
+const allLanguages = [...languageBytes.entries()]
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-  .slice(0, 6)
   .map(([language, bytes]) => [
     language,
     bytes,
@@ -1446,7 +1434,7 @@ for (const repo of sourceRepos) {
   }
 }
 
-const researchSignals = [...topicSignals.values()]
+const allResearchSignals = [...topicSignals.values()]
   .map(signal => ({ ...signal, repoCount: signal.repos.size }))
   .sort((a, b) =>
     b.repoCount - a.repoCount ||
@@ -1454,8 +1442,29 @@ const researchSignals = [...topicSignals.values()]
     b.stars - a.stars ||
     b.latest - a.latest ||
     a.slug.localeCompare(b.slug)
-  )
-  .slice(0, 9);
+  );
+
+const profileSelections = deriveProfileSelections({
+  repositories: rankedRepos,
+  repositoryWeightOf: repo =>
+    Math.max(.01, repoSelectionScore(repo)) *
+    (1 + Math.max(0, repositoryPresentationScore(repo)) / 10),
+  languages: allLanguages,
+  researchSignals: allResearchSignals,
+  externalContributions,
+  collaborationPullRequests: recentCollaborationPullRequests,
+  releases: allReleases,
+  capacities: PROFILE_VIEW_CAPACITY
+});
+
+const selectedRepos = [...profileSelections.systems];
+const recent = [...profileSelections.recentRepositories];
+const languages = [...profileSelections.languages];
+const researchSignals = [...profileSelections.researchSignals];
+const displayExternalContributions = [...profileSelections.collaborationRepositories];
+const displayCollaborationPullRequests = [...profileSelections.collaborationPullRequests];
+const recentReleases = [...profileSelections.releases];
+const longViewRepos = [...profileSelections.longView];
 
 const profileSignals = deriveProfileSignals({
   languageWeights: [...languageBytes.values()],
@@ -1463,7 +1472,7 @@ const profileSignals = deriveProfileSignals({
   externalContributions,
   contributionDays,
   previousContributionDays,
-  researchSignals,
+  researchSignals: allResearchSignals,
   starHistory
 });
 
@@ -1489,7 +1498,7 @@ const motionDnaAttributes = (domain, dna) =>
 
 const latestBuildingRepo = sourceRepos[0] || null;
 const latestShippingRelease = recentReleases[0] || null;
-const latestContribution = recentCollaborationPullRequests[0] || null;
+const latestContribution = displayCollaborationPullRequests[0] || null;
 
 const currentNow = {
   building: latestBuildingRepo
@@ -1538,7 +1547,19 @@ const profileData = {
         amplitudeScale: Number(dna.amplitudeScale.toFixed(6)),
         durationScale: Number(dna.durationScale.toFixed(6))
       }
-    ]))
+    ])),
+    selection: {
+      policy: 'adaptive-coverage-v1',
+      diagnostics: profileSelections.diagnostics,
+      systems: selectedRepos.map(repo => repo.name),
+      languages: languages.map(([name]) => name),
+      researchSignals: researchSignals.map(signal => signal.slug),
+      recentRepositories: recent.map(repo => repo.name),
+      collaborationRepositories: displayExternalContributions.map(item => item.nameWithOwner),
+      collaborationPullRequests: displayCollaborationPullRequests.map(item => [item.repository, item.number]),
+      releases: recentReleases.map(item => [item.repo, item.tag]),
+      longView: longViewRepos.map(repo => repo.name)
+    }
   },
   repositories: {
     checked: snapshotRows.length,
@@ -1589,12 +1610,12 @@ const profileData = {
       recentPullRequests: recentCollaborationPullRequests
     }
   },
-  languages: languages.map(([name, bytes, percent]) => ({
+  languages: allLanguages.map(([name, bytes, percent]) => ({
     name,
     bytes,
     percent: Number(percent.toFixed(6))
   })),
-  researchSignals: researchSignals.map(signal => ({
+  researchSignals: allResearchSignals.map(signal => ({
     slug: signal.slug,
     score: Number(signal.score.toFixed(6)),
     repositoryCount: signal.repoCount,
@@ -1610,7 +1631,7 @@ const profileData = {
   })),
   publications: orcidWorks,
   achievements: githubAchievements,
-  releases: recentReleases,
+  releases: allReleases,
   stars: {
     history: starHistory
   },
@@ -3391,7 +3412,7 @@ const researchTopologySvg = (themeName) => {
 const openSourceFootprintSvg = (themeName) => {
   const t = themes[themeName];
   const height = 470;
-  const repos = externalContributions.slice(0, 5);
+  const repos = displayExternalContributions;
   const totalsExternal = externalContributions.reduce((acc,item)=>{
     acc.commits += Number(item.commits||0);
     acc.pullRequests += Number(item.pullRequests||0);
@@ -3690,12 +3711,7 @@ const publicationConstellationSvg = (themeName) => {
 
 const longViewSvg = (themeName) => {
   const t = themes[themeName];
-  const repos = [...sourceRepos]
-    .sort((a, b) =>
-      (Date.parse(a.created_at || '') || 0) - (Date.parse(b.created_at || '') || 0) ||
-      a.name.localeCompare(b.name)
-    )
-    .slice(0, 6);
+  const repos = longViewRepos;
   const nowMs = Date.now();
   const timeValues = repos.flatMap(repo => [
     Date.parse(repo.created_at || ''),
@@ -4517,9 +4533,7 @@ const achievementWallMarkdown = (locale = 'en') => {
     rows.join('') + '</table>\n\n' + sourceNote + '\n\n</details>';
 };
 const currentSignalMarkdown = (locale = 'en') => {
-  const buildingItems = sourceRepos
-    .filter(repo => String(repo.pushed_at || ''))
-    .slice(0, 3);
+  const buildingItems = recent.filter(repo => String(repo.pushed_at || ''));
   const shipping = currentNow.shipping;
   const contributing = currentNow.contributing;
 
@@ -4677,7 +4691,7 @@ const collaborationStreamMarkdown = (locale = 'en') => {
     return state || '未知';
   };
 
-  return recentCollaborationPullRequests.map(item => {
+  return displayCollaborationPullRequests.map(item => {
     const date = String(item.occurredAt || '').slice(0, 10);
     const title = compactText(item.title || '', 96);
     const label = item.repository + ' #' + item.number;
@@ -4998,7 +5012,7 @@ const mobileSystemsSvg = (themeName) => {
 
 const mobileFootprintSvg = (themeName) => {
   const t=themes[themeName];
-  const repos=externalContributions.slice(0,4);
+  const repos=displayExternalContributions;
   const max=Math.max(1,...repos.map(i=>i.commits+i.pullRequests+i.reviews));
   const rows=repos.map((item,i)=>{
     const total=item.commits+item.pullRequests+item.reviews;
@@ -5096,9 +5110,7 @@ const mobileActivitySvg = (themeName) => {
 
 const mobileLongViewSvg = (themeName) => {
   const t = themes[themeName];
-  const repos = [...sourceRepos]
-    .sort((a,b) => (Date.parse(a.created_at || '') || 0) - (Date.parse(b.created_at || '') || 0) || a.name.localeCompare(b.name))
-    .slice(0, 5);
+  const repos = longViewRepos;
   const nowMs = Date.now();
   const timeValues = repos.flatMap(repo => [Date.parse(repo.created_at || ''), Date.parse(repo.pushed_at || '')]).filter(Number.isFinite);
   const startMs = timeValues.length ? Math.min(...timeValues) : nowMs - 365 * 86400000;
@@ -5415,6 +5427,19 @@ const markerRendererRegistry = Object.freeze({
   long_view: longViewMarkdown
 });
 
+const applyDisclosurePolicy = (source, locale) => {
+  const policy = PROFILE_DISCLOSURE_BY_LOCALE[locale] || {};
+  return source.replace(
+    /<details(?:\s+open)?([^>]*)>\s*<summary><b>([^<]+)<\/b>/g,
+    (match, attrs, rawTitle) => {
+      const title = String(rawTitle || '').trim();
+      if (!(title in policy)) return match;
+      return '<details' + (policy[title] ? ' open' : '') + String(attrs || '') +
+        '>\n<summary><b>' + rawTitle + '</b>';
+    }
+  );
+};
+
 const patchReadme = async (target, locale) => {
   let source = await fs.readFile(target, 'utf8');
   source = replaceLanguageSwitch(source, locale);
@@ -5425,6 +5450,7 @@ const patchReadme = async (target, locale) => {
   }
   await writeNavigationAssets(source, locale);
   source = replaceMarker(source, PROFILE_NAVIGATION_MARKER, profileIndexMarkdown(source, locale));
+  source = applyDisclosurePolicy(source, locale);
   await fs.writeFile(target, source);
 };
 

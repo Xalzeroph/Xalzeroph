@@ -1,9 +1,47 @@
 // Information architecture authority for the generated profile.
 // Keep facts/ownership/composition here; visual grammar belongs in profile-visual-contracts.mjs.
 
-export const PROFILE_DATA_SCHEMA_VERSION = 4;
+export const PROFILE_DATA_SCHEMA_VERSION = 5;
 export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
 export const PROFILE_FIRST_PASS_SURFACE_BUDGET = 13;
+
+export const PROFILE_VIEW_CAPACITY = Object.freeze({
+  systems: 6,
+  languages: 6,
+  researchSignals: 10,
+  recentRepositories: 8,
+  collaborationRepositories: 8,
+  collaborationPullRequests: 8,
+  releases: 8,
+  longView: 8
+});
+
+export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
+  Object.freeze({ id: 'research-capability', defaultOpen: true, title: Object.freeze({ en: 'Capability field', zh: '能力场' }) }),
+  Object.freeze({ id: 'research-mosaic', defaultOpen: false, title: Object.freeze({ en: 'Signal mosaic', zh: '信号马赛克' }) }),
+  Object.freeze({ id: 'research-topology', defaultOpen: false, title: Object.freeze({ en: 'Topology view', zh: '拓扑视图' }) }),
+  Object.freeze({ id: 'research-outputs', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Research outputs', zh: '研究输出' }) }),
+  Object.freeze({ id: 'systems-selected', defaultOpen: true, title: Object.freeze({ en: 'Repository details', zh: '仓库详情' }) }),
+  Object.freeze({ id: 'systems-catalog', defaultOpen: false, title: Object.freeze({ en: 'All public source repositories', zh: '全部公开源码仓库' }) }),
+  Object.freeze({ id: 'open-contribution-analysis', defaultOpen: false, title: Object.freeze({ en: 'Contribution analysis', zh: '贡献分析' }) }),
+  Object.freeze({ id: 'open-collaboration-evidence', defaultOpen: true, title: Object.freeze({ en: 'Recent collaboration evidence', zh: '近期协作证据' }) }),
+  Object.freeze({ id: 'observatory-achievements', defaultOpen: true, title: Object.freeze({ en: 'Achievement wall', zh: '徽章墙' }) }),
+  Object.freeze({ id: 'observatory-analytics', defaultOpen: false, title: Object.freeze({ en: 'Repository analytics', zh: '仓库分析' }) }),
+  Object.freeze({ id: 'activity-cadence', defaultOpen: false, title: Object.freeze({ en: 'Cadence raster', zh: '活动节奏栅格' }) }),
+  Object.freeze({ id: 'activity-console', defaultOpen: false, title: Object.freeze({ en: 'Live console', zh: '实时终端' }) }),
+  Object.freeze({ id: 'activity-evidence', defaultOpen: true, title: Object.freeze({ en: 'Activity evidence', zh: '活动证据' }) }),
+  Object.freeze({ id: 'identity-name', defaultOpen: false, title: Object.freeze({ en: 'On the name — X / ZERO / ALEPH', zh: '关于名字 — X / ZERO / ALEPH' }) })
+]);
+
+export const PROFILE_DISCLOSURE_BY_LOCALE = Object.freeze({
+  en: Object.freeze(Object.fromEntries(PROFILE_DISCLOSURE_POLICY.map(item => [item.title.en, item.defaultOpen]))),
+  zh: Object.freeze(Object.fromEntries(PROFILE_DISCLOSURE_POLICY.map(item => [item.title.zh, item.defaultOpen])))
+});
+
+export const PROFILE_OPTIONAL_DISCLOSURES = Object.freeze({
+  en: Object.freeze(PROFILE_DISCLOSURE_POLICY.filter(item => item.optional).map(item => item.title.en)),
+  zh: Object.freeze(PROFILE_DISCLOSURE_POLICY.filter(item => item.optional).map(item => item.title.zh))
+});
 
 export const PROFILE_DESKTOP_SURFACE_STEMS = Object.freeze([
   'header',

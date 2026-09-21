@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
-import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
+import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
 
@@ -276,60 +276,19 @@ for (const [locale, source] of readmes) {
   }
 }
 
-const progressiveDisclosureContract = Object.freeze({
-  en: Object.freeze({
-    closed: Object.freeze([
-      'Signal mosaic',
-      'Topology view',
-      'All public source repositories',
-      'Contribution analysis',
-      'Repository analytics',
-      'Cadence raster',
-      'Live console',
-      'On the name — X / ZERO / ALEPH'
-    ]),
-    open: Object.freeze([
-      'Capability field',
-      'Repository details',
-      'Recent collaboration evidence',
-      'Achievement wall',
-      'Activity evidence'
-    ])
-  }),
-  zh: Object.freeze({
-    closed: Object.freeze([
-      '信号马赛克',
-      '拓扑视图',
-      '全部公开源码仓库',
-      '贡献分析',
-      '仓库分析',
-      '活动节奏栅格',
-      '实时终端',
-      '关于名字 — X / ZERO / ALEPH'
-    ]),
-    open: Object.freeze([
-      '能力场',
-      '仓库详情',
-      '近期协作证据',
-      '徽章墙',
-      '活动证据'
-    ])
-  })
-});
-
 for (const [locale, source] of readmes) {
   const entries = [...source.matchAll(/<details(\s+open)?[^>]*>\s*<summary><b>([^<]+)<\/b>/g)]
     .map(match => ({ open: Boolean(match[1]), title: match[2].trim() }));
   const byTitle = new Map(entries.map(item => [item.title, item.open]));
-  const contract = progressiveDisclosureContract[locale];
-  for (const title of contract.closed) {
-    if (!byTitle.has(title) || byTitle.get(title) !== false) {
-      fail(locale + ' progressive disclosure must default closed: ' + title);
+  const contract = progressiveDisclosureContract[locale] || {};
+  const optional = new Set(PROFILE_OPTIONAL_DISCLOSURES[locale] || []);
+  for (const [title, shouldOpen] of Object.entries(contract)) {
+    if (!byTitle.has(title)) {
+      if (!optional.has(title)) fail(locale + ' disclosure contract title missing: ' + title);
+      continue;
     }
-  }
-  for (const title of contract.open) {
-    if (!byTitle.has(title) || byTitle.get(title) !== true) {
-      fail(locale + ' primary evidence disclosure must remain open: ' + title);
+    if (byTitle.get(title) !== shouldOpen) {
+      fail(locale + ' disclosure default state drifted: ' + title);
     }
   }
 }
@@ -410,8 +369,8 @@ const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
-if (Number(data.schemaVersion || 0) !== 4) {
-  fail('canonical profile-data.json schemaVersion must be 4');
+if (Number(data.schemaVersion || 0) !== PROFILE_DATA_SCHEMA_VERSION) {
+  fail('canonical profile-data.json schemaVersion must match composition contract');
 }
 
 const expectedWorkflowBase =
@@ -504,19 +463,7 @@ for (const [locale, source] of readmes) {
 
 
 
-const markerNames = [
-  'profile_identity',
-  'publication_stream',
-  'current_signal',
-  'profile_index',
-  'selected_systems',
-  'repository_catalog',
-  'collaboration_stream',
-  'activity_stream',
-  'workflow_status',
-  'achievement_wall',
-  'long_view'
-];
+const markerNames = [...PROFILE_MARKER_ORDER, PROFILE_NAVIGATION_MARKER];
 
 const generatedMarkerBlock = (source, name) =>
   source.match(
@@ -2154,7 +2101,7 @@ if (exists('vercel.json') || exists('api/github-webhook.js')) {
   fail('external webhook/Vercel artifacts must remain removed');
 }
 
-if (data.schemaVersion !== 4) fail('profile-data.json schemaVersion must be 4');
+if (data.schemaVersion !== PROFILE_DATA_SCHEMA_VERSION) fail('profile-data.json schemaVersion must match composition contract');
 if (!/^[a-f0-9]{64}$/.test(String(data.snapshotHash || ''))) fail('profile-data.json snapshotHash must be SHA-256');
 if (!data.identity?.login) fail('profile-data.json identity.login is missing');
 if (!Array.isArray(data.repositories?.source)) fail('profile-data.json repositories.source must be an array');
@@ -2163,6 +2110,14 @@ for (const [index, repo] of (Array.isArray(data.repositories?.source) ? data.rep
 }
 if (!Array.isArray(data.languages)) fail('profile-data.json languages must be an array');
 if (!Array.isArray(data.researchSignals)) fail('profile-data.json researchSignals must be an array');
+if (data.visualModel?.selection?.policy !== 'adaptive-coverage-v1') {
+  fail('profile-data.json must expose adaptive selection policy');
+}
+for (const key of ['systems','languages','researchSignals','recentRepositories','collaborationRepositories','collaborationPullRequests','releases','longView']) {
+  if (!data.visualModel?.selection?.diagnostics?.[key]) {
+    fail('profile-data.json adaptive selection diagnostics missing: ' + key);
+  }
+}
 if (!Array.isArray(data.publications)) fail('profile-data.json publications must be an array');
 if (!Array.isArray(data.achievements)) fail('profile-data.json achievements must be an array');
 for (const [index, item] of (Array.isArray(data.achievements) ? data.achievements : []).entries()) {
