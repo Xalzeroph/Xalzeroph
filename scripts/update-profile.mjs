@@ -4592,83 +4592,106 @@ const achievementWallMarkdown = (locale = 'en') => {
     rows.join('') + '</table>\n\n' + sourceNote + '\n\n</details>';
 };
 const currentSignalMarkdown = (locale = 'en') => {
-  const buildingItems = currentNow.building ? [currentNow.building] : [];
-  const shipping = currentNow.shipping;
-  const contributing = currentNow.contributing;
-
   const labels = locale === 'zh'
     ? {
         title: '实时工作指针',
         building: '构建中',
         shipping: '已发布',
         contributing: '协作中',
-        play: '游玩',
-        emptyRelease: '暂无近期公开发布',
-        emptyContribution: '暂无近期公开协作'
+        site: '主页'
       }
     : {
         title: 'LIVE WORK POINTERS',
         building: 'BUILDING',
         shipping: 'SHIPPING',
         contributing: 'CONTRIBUTING',
-        play: 'PLAY',
-        emptyRelease: 'No recent public release',
-        emptyContribution: 'No recent public collaboration'
+        site: 'SITE'
       };
 
-  const buildingBody = buildingItems.length
-    ? buildingItems.map(repo => {
-        const date = String(repo.pushedAt || '').slice(0, 10);
-        const meta = [date, repo.language || ''].filter(Boolean).join(' · ');
-        return linkChip(repo.repository, repo.url, { strong: true }) +
-          (meta ? '<br><sub>' + xml(meta) + '</sub>' : '');
-      }).join('<br><br>')
-    : '<sub>—</sub>';
+  const lanes = [];
 
-  const shippingBody = shipping
-    ? (() => {
-        const date = String(shipping.publishedAt || '').slice(0, 10);
-        const releaseLabel = compactText(
-          [shipping.repository, shipping.tag || shipping.name].filter(Boolean).join(' · '),
-          44
-        );
-        return linkChip(releaseLabel, shipping.url, { strong: true }) +
-          (date ? '<br><sub>' + xml(date) + '</sub>' : '');
-      })()
-    : '<sub>' + labels.emptyRelease + '</sub>';
+  if (currentNow.building) {
+    const item = currentNow.building;
+    const date = String(item.pushedAt || '').slice(0, 10);
+    const meta = [date, item.language || ''].filter(Boolean).join(' · ');
+    lanes.push({
+      id: 'building',
+      body: linkChip(item.repository, item.url, { strong: true }) +
+        (meta ? '<br><sub>' + xml(meta) + '</sub>' : '')
+    });
+  }
 
-  const contributionBody = contributing
-    ? (() => {
-        const date = String(contributing.occurredAt || '').slice(0, 10);
-        const label = contributing.repository + ' #' + String(contributing.number || '');
-        const title = compactText(contributing.title || '', 72);
-        return linkChip(label, contributing.url, { strong: true }) +
-          (date ? '<br><sub>' + xml(date) + '</sub>' : '') +
-          (title ? '<br><sub>' + xml(title) + '</sub>' : '');
-      })()
-    : '<sub>' + labels.emptyContribution + '</sub>';
+  if (currentNow.shipping) {
+    const item = currentNow.shipping;
+    const date = String(item.publishedAt || '').slice(0, 10);
+    const releaseLabel = compactText(
+      [item.repository, item.tag || item.name].filter(Boolean).join(' · '),
+      44
+    );
+    lanes.push({
+      id: 'shipping',
+      body: linkChip(releaseLabel, item.url, { strong: true }) +
+        (date ? '<br><sub>' + xml(date) + '</sub>' : '')
+    });
+  }
 
-  const arcade = linkChip(
-    locale === 'zh' ? '互动游乐场' : 'Profile Arcade',
-    profileSiteUrl('arcade.html'),
-    { kind: 'website', strong: true }
-  );
+  if (currentNow.contributing) {
+    const item = currentNow.contributing;
+    const date = String(item.occurredAt || '').slice(0, 10);
+    const label = item.repository + ' #' + String(item.number || '');
+    const title = compactText(item.title || '', 72);
+    lanes.push({
+      id: 'contributing',
+      body: linkChip(label, item.url, { strong: true }) +
+        (date ? '<br><sub>' + xml(date) + '</sub>' : '') +
+        (title ? '<br><sub>' + xml(title) + '</sub>' : '')
+    });
+  }
 
+  if (currentNow.site?.url) {
+    lanes.push({
+      id: 'site',
+      body: linkChip(
+        currentNow.site.host || currentNow.site.url,
+        currentNow.site.url,
+        { kind: 'website', strong: true }
+      )
+    });
+  }
+
+  if (!lanes.length) {
+    return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
+      '<sub>—</sub>';
+  }
+
+  const primaryIndex = Math.max(0, lanes.findIndex(lane => lane.id === 'building'));
+  const primary = lanes[primaryIndex];
+  const secondary = lanes.filter((_, index) => index !== primaryIndex);
   const heading = value => '<sub><b>' + value + '</b></sub><br><br>';
 
+  if (!secondary.length) {
+    return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
+      '<table data-profile-now-layout="live-data-grid" data-live-lane-count="1"><tbody><tr>' +
+        '<td width="100%" valign="top">' + heading(labels[primary.id]) + primary.body + '</td>' +
+      '</tr></tbody></table>';
+  }
+
+  const sideWidth = 44;
+  const rows = secondary.map((lane, index) =>
+    '<tr>' +
+      (index === 0
+        ? '<td width="56%" rowspan="' + secondary.length + '" valign="top">' +
+            heading(labels[primary.id]) + primary.body + '</td>'
+        : '') +
+      '<td width="' + sideWidth + '%" valign="top">' +
+        heading(labels[lane.id]) + lane.body +
+      '</td>' +
+    '</tr>'
+  ).join('');
+
   return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
-    '<table data-profile-now-layout="asymmetric-live-grid"><tbody>' +
-      '<tr>' +
-        '<td width="56%" rowspan="3" valign="top">' + heading(labels.building) + buildingBody + '</td>' +
-        '<td width="44%" valign="top">' + heading(labels.shipping) + shippingBody + '</td>' +
-      '</tr>' +
-      '<tr>' +
-        '<td width="44%" valign="top">' + heading(labels.contributing) + contributionBody + '</td>' +
-      '</tr>' +
-      '<tr>' +
-        '<td width="44%" valign="top">' + heading(labels.play) + arcade + '</td>' +
-      '</tr>' +
-    '</tbody></table>';
+    '<table data-profile-now-layout="live-data-grid" data-live-lane-count="' + lanes.length + '">' +
+      '<tbody>' + rows + '</tbody></table>';
 };
 
 const selectedSystemsMarkdown = (locale = 'en') => {
