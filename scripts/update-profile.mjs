@@ -2790,7 +2790,6 @@ const identityMarkdown = (locale = 'en') => {
 const publicationsMarkdown = (locale = 'en') => {
   if (!orcidWorks.length) return '';
 
-  const heading = locale === 'zh' ? '## 研究输出' : '## Publications';
   const intro = locale === 'zh'
     ? '<sub>由 ORCID 公开 works 自动生成。</sub>'
     : '<sub>Generated automatically from public ORCID works.</sub>';
@@ -2812,7 +2811,11 @@ const publicationsMarkdown = (locale = 'en') => {
     ? '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-zh-light.svg">\n  <img alt="由 ORCID 公开研究成果生成的动态论文星座。" src="./assets/profile-publications-zh-light.svg" width="100%">\n</picture>'
     : '<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-publications-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-publications-light.svg">\n  <img alt="Animated publication constellation generated from public ORCID works." src="./assets/profile-publications-light.svg" width="100%">\n</picture>';
 
-  return heading + '\n\n' + visual + '\n\n' + intro + '\n\n' + rows;
+  return '<details>\n' +
+    '<summary><b>' + (locale === 'zh' ? '研究输出' : 'Research outputs') +
+    '</b> · <sub>ORCID</sub></summary>\n\n<br>\n\n' +
+    '### ' + (locale === 'zh' ? '研究输出' : 'Research outputs') + '\n\n' +
+    visual + '\n\n' + intro + '\n\n' + rows + '\n</details>';
 };
 
 const currentSignalMarkdown = (locale = 'en') => {
@@ -2822,35 +2825,29 @@ const currentSignalMarkdown = (locale = 'en') => {
   const contributing = currentNow.contributing;
 
   if (building) {
-    const date = String(building.pushedAt || '').slice(0, 10);
     segments.push(
       '<sub>' + (locale === 'zh' ? '构建' : 'BUILDING') + '</sub> ' +
-      linkChip(building.repository, building.url, { strong: true }) +
-      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
+      linkChip(building.repository, building.url, { strong: true })
     );
   }
 
   if (shipping) {
-    const date = String(shipping.publishedAt || '').slice(0, 10);
     const releaseLabel = compactText(
       [shipping.repository, shipping.tag || shipping.name].filter(Boolean).join(' · '),
       44
     );
     segments.push(
       '<sub>' + (locale === 'zh' ? '发布' : 'SHIPPING') + '</sub> ' +
-      linkChip(releaseLabel, shipping.url, { strong: true }) +
-      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
+      linkChip(releaseLabel, shipping.url, { strong: true })
     );
   }
 
   if (contributing) {
-    const date = String(contributing.occurredAt || '').slice(0, 10);
     const contributionLabel =
       contributing.repository + ' #' + String(contributing.number || '');
     segments.push(
       '<sub>' + (locale === 'zh' ? '协作' : 'CONTRIBUTING') + '</sub> ' +
-      linkChip(contributionLabel, contributing.url, { strong: true }) +
-      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
+      linkChip(contributionLabel, contributing.url, { strong: true })
     );
   }
 
@@ -2864,7 +2861,11 @@ const currentSignalMarkdown = (locale = 'en') => {
 };
 
 const selectedSystemsMarkdown = (locale = 'en') => {
-  if (!selectedRepos.length) return locale === 'zh' ? '_暂无公共源码仓库。_' : '_No public source repositories available._';
+  if (!selectedRepos.length) {
+    return locale === 'zh'
+      ? '_暂无公共源码仓库。_'
+      : '_No public source repositories available._';
+  }
 
   const rows = [];
   for (let i = 0; i < selectedRepos.length; i += 3) {
@@ -2874,32 +2875,18 @@ const selectedSystemsMarkdown = (locale = 'en') => {
     const cells = batch.map(repo => {
       if (!repo) return '<td width="33%"></td>';
 
-      const topics = (repo.topics || [])
-        .slice(0, 3)
-        .map(titleCaseTopic);
-
-      const stars = Number(repo.stargazers_count || 0);
-      const forks = Number(repo.forks_count || 0);
-      const meta = [
-        repo.language,
-        stars > 0 ? String(stars) + ' ★' : '',
-        forks > 0 ? String(forks) + (locale === 'zh' ? ' 分支' : ' fork' + (forks === 1 ? '' : 's')) : ''
-      ].filter(Boolean).join(' · ');
-
       const description = xml(
         compactText(
-          String(repo.description || 'Public source repository.')
+          String(repo.description || (locale === 'zh' ? '公共源码系统。' : 'Public source system.'))
             .replace(/\s+/g, ' ')
             .trim(),
-          170
+          190
         )
       );
 
       return '<td width="33%" valign="top">\n' +
         '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
-        '<sub>' + xml(meta) + '</sub>\n<br><br>\n' +
         description +
-        (topics.length ? '\n<br><br>\n<sub>' + topics.map(xml).join(' · ') + '</sub>' : '') +
         '\n</td>';
     }).join('');
 
@@ -2909,7 +2896,6 @@ const selectedSystemsMarkdown = (locale = 'en') => {
   return rows.join('\n');
 };
 
-
 const repositoryCatalogMarkdown = (locale = 'en') => {
   if (!sourceRepos.length) {
     return locale === 'zh'
@@ -2918,36 +2904,34 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
   }
 
   const repos = [...sourceRepos].sort((a, b) =>
-    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
-    Number(b.stargazers_count || 0) - Number(a.stargazers_count || 0) ||
     String(a.name || '').localeCompare(String(b.name || ''))
   );
 
-  return repos.map(repo => {
-    const pushed = String(repo.pushed_at || '').slice(0, 10);
-    const meta = [
-      repo.language || '',
-      Number(repo.stargazers_count || 0) > 0
-        ? String(repo.stargazers_count) + ' ★'
-        : '',
-      Number(repo.forks_count || 0) > 0
-        ? String(repo.forks_count) + (locale === 'zh' ? ' 分支' : ' forks')
-        : '',
-      pushed ? (locale === 'zh' ? '更新 ' : 'pushed ') + pushed : ''
-    ].filter(Boolean).join(' · ');
+  const items = repos.map(repo =>
+    '<span>' + linkChip(repo.name, repo.html_url) + '</span>'
+  );
 
-    return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
-      (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
-      '<br>';
-  }).join('');
+  const rows = [];
+  for (let i = 0; i < items.length; i += 3) {
+    rows.push(
+      '<p align="center">' +
+      items.slice(i, i + 3).join(' &nbsp;·&nbsp; ') +
+      '</p>'
+    );
+  }
+  return rows.join('\n');
 };
 
-
 const collaborationStreamMarkdown = (locale = 'en') => {
-  if (!recentCollaborationPullRequests.length) {
+  const currentUrl = String(currentNow.contributing?.url || '');
+  const evidence = recentCollaborationPullRequests
+    .filter(item => !currentUrl || item.url !== currentUrl)
+    .slice(0, 8);
+
+  if (!evidence.length) {
     return locale === 'zh'
-      ? '<sub>最近 365 天暂无可公开展示的协作 PR。</sub>'
-      : '<sub>No public collaboration pull requests are available in the current window.</sub>';
+      ? '<sub>当前 NOW 之外暂无额外公开协作 PR 证据。</sub>'
+      : '<sub>No additional public collaboration pull requests beyond the current NOW item.</sub>';
   }
 
   const statusLabel = state => {
@@ -2958,7 +2942,7 @@ const collaborationStreamMarkdown = (locale = 'en') => {
     return state || '未知';
   };
 
-  return recentCollaborationPullRequests.map(item => {
+  return evidence.map(item => {
     const date = String(item.occurredAt || '').slice(0, 10);
     const title = compactText(item.title || '', 96);
     const label = item.repository + ' #' + item.number;
@@ -2970,55 +2954,50 @@ const collaborationStreamMarkdown = (locale = 'en') => {
 };
 
 const activityStreamMarkdown = (locale = 'en') => {
-  const workItems = recent.slice(0, 6).map(repo => {
+  const currentBuilding = String(currentNow.building?.repository || '');
+  const currentShippingUrl = String(currentNow.shipping?.url || '');
+
+  const historicalWork = recent
+    .filter(repo => !currentBuilding || repo.name !== currentBuilding)
+    .slice(0, 5);
+
+  const historicalReleases = recentReleases
+    .filter(release => !currentShippingUrl || release.url !== currentShippingUrl)
+    .slice(0, 5);
+
+  const workItems = historicalWork.map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
-    const meta = [
-      date,
-      repo.language || '',
-      String(repo.stargazers_count || 0) + ' ★'
-    ].filter(Boolean).join(' · ');
-
     return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
-      ' <sub>— ' + xml(meta) + '</sub><br>';
+      (date ? ' <sub>— ' + xml(date) + '</sub>' : '') +
+      '<br>';
   }).join('');
 
-  const releaseItems = recentReleases.map(release => {
+  const releaseItems = historicalReleases.map(release => {
     const date = String(release.published_at || '').slice(0, 10);
-    const meta = [
-      date,
-      release.prerelease ? (locale === 'zh' ? '预发布' : 'prerelease') : ''
-    ].filter(Boolean).join(' · ');
-
-    return '• ' + linkChip(
-      release.repo + ' · ' + release.name,
-      release.url,
-      { strong: true }
-    ) + ' <sub>— ' + xml(meta) + '</sub><br>';
+    const label = compactText(
+      [release.repo, release.tag || release.name].filter(Boolean).join(' · '),
+      54
+    );
+    return '• ' + linkChip(label, release.url, { strong: true }) +
+      (date ? ' <sub>— ' + xml(date) + '</sub>' : '') +
+      '<br>';
   }).join('');
 
-  const pushedLabel = locale === 'zh' ? '工作流' : 'Work stream';
-  const releasesLabel = locale === 'zh' ? '发布流' : 'Release stream';
-  const emptyActivity = locale === 'zh'
-    ? '<sub>暂无公共仓库活动。</sub>'
-    : '<sub>No public repository activity found.</sub>';
-
-  if (!recentReleases.length) {
-    return '<table><tr><td width="100%" valign="top">' +
-      '<b>' + pushedLabel + '</b><br><br>' +
-      (workItems || emptyActivity) +
-      '</td></tr></table>';
-  }
+  const pushedLabel = locale === 'zh' ? '历史工作流' : 'Historical work';
+  const releasesLabel = locale === 'zh' ? '历史发布流' : 'Historical releases';
+  const empty = locale === 'zh'
+    ? '<sub>暂无 NOW 之外的历史事件。</sub>'
+    : '<sub>No historical events beyond the current NOW items.</sub>';
 
   return '<table><tr>' +
     '<td width="50%" valign="top"><b>' + pushedLabel + '</b><br><br>' +
-    (workItems || emptyActivity) +
+    (workItems || empty) +
     '</td>' +
     '<td width="50%" valign="top"><b>' + releasesLabel + '</b><br><br>' +
-    releaseItems +
+    (releaseItems || empty) +
     '</td>' +
     '</tr></table>';
 };
-
 
 const profileHeadings = (source) =>
   [...String(source || '').matchAll(/^##\s+(.+?)\s*$/gm)]
