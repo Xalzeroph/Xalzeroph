@@ -4987,7 +4987,7 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
     '</g>';
   }).join('');
 
-  const title = (locale === 'zh' ? '深空索引 / ' : 'DEEP FIELD INDEX / ') + headings.length;
+  const title = locale === 'zh' ? '深空索引' : 'DEEP FIELD INDEX';
   const subtitle = locale === 'zh'
     ? String(headings.length) + ' 个信息域，一条连续的阅读场'
     : String(headings.length) + ' domains, one continuous reading field';
