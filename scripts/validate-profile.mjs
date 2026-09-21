@@ -125,7 +125,11 @@ for (const [locale, source] of readmes) {
       match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
     const shieldsIdentityBadge =
       match[1].includes('https://img.shields.io/static/v1?');
-    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge) {
+    const arcadeContributionPicture =
+      match[0].includes('href="https://xalzeroph.github.io/arcade.html') &&
+      match[1].includes('<picture>') &&
+      match[1].includes('profile-contrib-');
+    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge && !shieldsIdentityBadge && !arcadeContributionPicture) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
     }
