@@ -183,30 +183,6 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="./assets/profile-trajectory-light.svg" width="100%">
 </picture>
 
-<details>
-<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-light.svg">
-  <img alt="Animated terminal-style summary generated from live GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>Profile pipeline</b> · <sub>GitHub-native health & provenance</sub></summary>
-
-<br>
-
-<!-- profile_pipeline starts -->
-
-<!-- profile_pipeline ends -->
-
-</details>
-
 
 
 ### Star momentum
@@ -253,6 +229,32 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-light.svg">
   <img alt="Animated work and release activity flow generated from live repository data." src="./assets/profile-activity-light.svg" width="100%">
 </picture>
+
+<details>
+<summary><b>Animated terminal</b> · <sub>live GitHub-native status</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-light.svg">
+  <img alt="Animated terminal-style summary generated from live GitHub-native profile data." src="./assets/profile-console-light.svg" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Profile pipeline</b> · <sub>GitHub-native health & provenance</sub></summary>
+
+<br>
+
+<!-- profile_pipeline starts -->
+
+<!-- profile_pipeline ends -->
+
+</details>
+
+
 
 
 
