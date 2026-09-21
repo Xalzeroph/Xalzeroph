@@ -61,7 +61,7 @@ jobs:
           if (!state.snapshotHash || state.snapshotHash !== data.snapshotHash) {
             throw new Error('Generated state/data snapshot hashes diverged.');
           }
-          if (state.version !== 18 || data.schemaVersion !== 4) {
+          if (state.version !== 19 || data.schemaVersion !== 4) {
             throw new Error('Generated profile schema/render contract is stale.');
           }
           console.log(JSON.stringify({ ok: true, snapshotHash: state.snapshotHash }));

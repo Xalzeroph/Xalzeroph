@@ -1236,8 +1236,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="cosmic-realism-v18"')) {
-      fail('v18 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="cosmic-observationalism-v19"')) {
+      fail('v19 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1247,21 +1247,38 @@ for (const theme of ['light', 'dark']) {
 
   const header = read('assets/profile-header-' + theme + '.svg');
   const headerLower = header.toLowerCase();
-  const galaxyCount = (header.match(/data-cosmic-scale="galaxy"/g) || []).length;
-  if (galaxyCount < 6) {
-    fail('hero must preserve a multi-scale universe with at least 6 galaxy fields in ' + theme);
+  const prominentGalaxies = (header.match(/data-cosmic-scale="galaxy"/g) || []).length;
+  const deepFieldObjects = (header.match(/data-deep-field-object=/g) || []).length;
+  if (prominentGalaxies < 7) {
+    fail('hero must preserve at least 7 prominent multi-morphology galaxies in ' + theme);
   }
-  if ((header.match(/data-galaxy-render="asymmetric-stellar-dust"/g) || []).length !== galaxyCount) {
-    fail('every hero galaxy must use the asymmetric stellar-dust renderer in ' + theme);
+  if (deepFieldObjects < 48) {
+    fail('hero must preserve a populated deep field with at least 48 distant galaxies in ' + theme);
+  }
+  for (const morphology of ['spiral', 'edge-on', 'elliptical', 'irregular']) {
+    if (!header.includes('data-galaxy-morphology="' + morphology + '"')) {
+      fail('hero lost galaxy morphology ' + morphology + ' in ' + theme);
+    }
+  }
+  for (const morphology of ['compact', 'edge-on', 'elliptical', 'irregular']) {
+    if (!header.includes('data-deep-field-object="' + morphology + '"')) {
+      fail('hero deep field lost distant morphology ' + morphology + ' in ' + theme);
+    }
+  }
+  if ((header.match(/data-galaxy-render="asymmetric-stellar-dust"/g) || []).length < 2) {
+    fail('hero must retain asymmetric stellar-dust spiral structure in ' + theme);
   }
   if (!header.includes('Snell Roundhand') || !header.includes('Segoe Script')) {
     fail('preferred artistic script wordmark stack regressed in ' + theme);
   }
-  if (!header.includes('DEEP UNIVERSE') || !header.includes('COSMIC WEB') || !header.includes('BLUE-BLACK VOID')) {
-    fail('hero deep-universe composition metadata missing in ' + theme);
+  if (!header.includes('DEEP UNIVERSE') || !header.includes('DEEP FIELD') || !header.includes('MIXED MORPHOLOGY')) {
+    fail('hero deep-field composition metadata missing in ' + theme);
+  }
+  if (header.includes('COSMIC WEB') || header.includes('data-cosmic-scale="web"')) {
+    fail('hero regressed to diagrammatic cosmic-web lines in ' + theme);
   }
   if (!header.includes('data-cosmic-palette="observational-deep-space"') ||
-      !header.includes('data-warm-accent-policy="stellar-core-only"')) {
+      !header.includes('data-warm-accent-policy="minor-galaxy-populations"')) {
     fail('hero observational color authority missing in ' + theme);
   }
   for (const required of ['#02040a', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff']) {
@@ -1271,24 +1288,38 @@ for (const theme of ['light', 'dark']) {
   }
   for (const forbidden of ['#d96df2', '#f39a70', '#e8c56f']) {
     if (headerLower.includes(forbidden)) {
-      fail('hero regressed to saturated v17 purple/gold palette via ' + forbidden + ' in ' + theme);
+      fail('hero regressed to saturated v17 palette via ' + forbidden + ' in ' + theme);
     }
   }
-  if (/<animatetransform\b[^>]*\btype="rotate"/i.test(header)) {
+  if (/<animatetransform\\b[^>]*\\btype="rotate"/i.test(header)) {
     fail('hero galaxy field must not use diagrammatic rotation animation in ' + theme);
   }
   const coolCount = ['#355f9b','#6ea6ff','#8ed8ff','#635f98','#4a4c8b']
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
-  const warmCount = ['#d5b871','#fff1d6','#b78156']
+  const warmCount = ['#d5b871','#fff1d6','#b78156','#a9655c','#c99564']
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
-  if (warmCount > Math.max(12, Math.floor(coolCount * .16))) {
-    fail('hero warm accents exceed the stellar-core-only budget in ' + theme);
+  if (warmCount > Math.max(20, Math.floor(coolCount * .24))) {
+    fail('hero warm galaxy population exceeds observational minority budget in ' + theme);
   }
 
   const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
+  const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
   if ((mobileHero.match(/data-cosmic-scale="galaxy"/g) || []).length < 5 ||
+      mobileDeepField < 24 ||
       !mobileHero.includes('data-cosmic-palette="observational-deep-space"')) {
-    fail('mobile hero must preserve an independently composed observational deep-space field in ' + theme);
+    fail('mobile hero must preserve an independently composed mixed-morphology deep field in ' + theme);
+  }
+}
+
+for (const theme of ['light', 'dark']) {
+  for (const stem of ['research','systems','footprint','observatory','activity']) {
+    const surface = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (!surface.includes('data-chrome="editorial-register"')) {
+      fail('editorial register chrome missing for ' + stem + ' in ' + theme);
+    }
+    if (surface.includes('M 26 54 L 26 26 L 54 26') || surface.includes('M 1146 26 L 1174 26 L 1174 54')) {
+      fail('legacy HUD corner framing returned for ' + stem + ' in ' + theme);
+    }
   }
 }
 
@@ -1485,7 +1516,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 18) fail('.profile-state.json version must be 17');
+if (state.version !== 19) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

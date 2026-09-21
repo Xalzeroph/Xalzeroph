@@ -1401,3 +1401,44 @@ v18 validation now rejects:
 - regression from the preferred script wordmark.
 
 The desired final reading is: **real deep space first, modern editorial system second, data visualization third**.
+
+
+## Tenth-pass authority — deep-field observational realism v19
+
+v19 corrects the remaining conceptual weakness in v18: a real deep field is not a collection of same-form spiral icons.
+
+Astronomical reference calibration follows NASA/Hubble deep-field imagery and its documented color interpretation: nearby and actively star-forming systems can appear blue, while older, dustier, or more distant systems can appear warmer/redder. The composition therefore allows a small minority of muted warm galaxies without returning to a purple-gold art palette.
+
+### Hero morphology authority
+
+The desktop Hero now requires two distinct depth systems:
+
+- prominent galaxies with mixed morphology: spiral, edge-on disk, elliptical, and irregular;
+- at least 48 distant deep-field objects using compact, edge-on, elliptical, and irregular forms.
+
+Mobile is independently composed and retains at least 24 distant deep-field objects.
+
+Visible cosmic-web connection lines are removed from the Hero. They are scientifically abstract and made the image read like a network diagram rather than observed deep space.
+
+### Color authority
+
+The base remains blue-black and cold. Warm color is now permitted only as a minority galaxy population and stellar-core signal:
+
+- cool blue / blue-white / cyan remain dominant;
+- muted amber and red-shifted tones appear only in selected distant galaxies;
+- high-saturation v17 magenta/orange/gold remains prohibited.
+
+### Surface authority
+
+The four-corner HUD frame is retired across the principal information surfaces.
+
+Research, Systems, Open Source, Observatory, and Activity now inherit an editorial registration system instead:
+
+- one quiet registration point;
+- restrained hairlines;
+- a small field index;
+- no screen-corner brackets.
+
+Shared scanning veils are also reduced in opacity, width, and speed so motion supports the information instead of advertising itself.
+
+The desired impression is no longer "space-themed interface." It is "an editorial research artifact placed inside a believable deep universe."
