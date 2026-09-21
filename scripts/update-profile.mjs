@@ -2632,58 +2632,55 @@ const publicationsMarkdown = (locale = 'en') => {
 };
 
 const currentSignalMarkdown = (locale = 'en') => {
-  const now = Date.now();
-  const withinDays = (value, days) => {
-    const time = Date.parse(value || '');
-    return Number.isFinite(time) && now - time <= days * 24 * 60 * 60 * 1000;
-  };
+  const active = [...sourceRepos].sort((a, b) =>
+    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
+    repoSelectionScore(b) - repoSelectionScore(a) ||
+    repositoryPresentationScore(b) - repositoryPresentationScore(a)
+  );
 
-  const active = sourceRepos
-    .filter(repo => withinDays(repo.pushed_at, 45))
-    .sort((a, b) =>
-      new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
-      repoSelectionScore(b) - repoSelectionScore(a) ||
-      repositoryPresentationScore(b) - repositoryPresentationScore(a)
-    );
-
-  const building = active[0] || selectedRepos[0] || sourceRepos[0] || null;
-  const shipping = recentReleases.find(release => withinDays(release.published_at, 90)) || null;
-  const contributing = recentCollaborationPullRequests.find(item =>
-    withinDays(item.occurredAt, 60)
-  ) || null;
-
+  const building = active[0] || selectedRepos[0] || null;
+  const shipping = recentReleases[0] || null;
+  const contributing = recentCollaborationPullRequests[0] || null;
   const segments = [];
 
   if (building) {
+    const date = String(building.pushed_at || '').slice(0, 10);
     segments.push(
       '<sub>' + (locale === 'zh' ? '构建' : 'BUILDING') + '</sub> ' +
-      '<a href="' + xml(building.html_url) + '"><b>' + xml(building.name) + '</b></a>'
+      '<a href="' + xml(building.html_url) + '"><b>' + xml(building.name) + '</b></a>' +
+      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
     );
   }
 
   if (shipping) {
+    const date = String(shipping.published_at || '').slice(0, 10);
     const releaseLabel = compactText(
       [shipping.repo, shipping.tag || shipping.name].filter(Boolean).join(' · '),
       44
     );
     segments.push(
       '<sub>' + (locale === 'zh' ? '发布' : 'SHIPPING') + '</sub> ' +
-      '<a href="' + xml(shipping.url) + '"><b>' + xml(releaseLabel) + '</b></a>'
+      '<a href="' + xml(shipping.url) + '"><b>' + xml(releaseLabel) + '</b></a>' +
+      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
     );
   }
 
   if (contributing) {
+    const date = String(contributing.occurredAt || '').slice(0, 10);
     const contributionLabel =
       contributing.repository + ' #' + String(contributing.number || '');
     segments.push(
       '<sub>' + (locale === 'zh' ? '协作' : 'CONTRIBUTING') + '</sub> ' +
-      '<a href="' + xml(contributing.url) + '"><b>' + xml(contributionLabel) + '</b></a>'
+      '<a href="' + xml(contributing.url) + '"><b>' + xml(contributionLabel) + '</b></a>' +
+      (date ? ' <sub>· ' + xml(date) + '</sub>' : '')
     );
   }
 
   if (!segments.length) return '';
 
-  return '<p align="center"><sub>NOW</sub><br>' +
+  return '<p align="center"><sub>' +
+    (locale === 'zh' ? 'NOW / 当前' : 'NOW') +
+    '</sub><br>' +
     segments.join(' &nbsp;·&nbsp; ') +
     '</p>';
 };
@@ -2732,6 +2729,39 @@ const selectedSystemsMarkdown = (locale = 'en') => {
   }
 
   return rows.join('\n');
+};
+
+
+const repositoryCatalogMarkdown = (locale = 'en') => {
+  if (!sourceRepos.length) {
+    return locale === 'zh'
+      ? '<sub>暂无公开源码仓库。</sub>'
+      : '<sub>No public source repositories available.</sub>';
+  }
+
+  const repos = [...sourceRepos].sort((a, b) =>
+    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
+    Number(b.stargazers_count || 0) - Number(a.stargazers_count || 0) ||
+    String(a.name || '').localeCompare(String(b.name || ''))
+  );
+
+  return repos.map(repo => {
+    const pushed = String(repo.pushed_at || '').slice(0, 10);
+    const meta = [
+      repo.language || '',
+      Number(repo.stargazers_count || 0) > 0
+        ? String(repo.stargazers_count) + ' ★'
+        : '',
+      Number(repo.forks_count || 0) > 0
+        ? String(repo.forks_count) + (locale === 'zh' ? ' 分支' : ' forks')
+        : '',
+      pushed ? (locale === 'zh' ? '更新 ' : 'pushed ') + pushed : ''
+    ].filter(Boolean).join(' · ');
+
+    return '• <a href="' + xml(repo.html_url) + '"><b>' + xml(repo.name) + '</b></a>' +
+      (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
+      '<br>';
+  }).join('');
 };
 
 
@@ -2999,6 +3029,7 @@ readme = replaceMarker(readme, 'profile_identity', identityMarkdown('en'));
 readme = replaceMarker(readme, 'publication_stream', publicationsMarkdown('en'));
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
 readme = replaceMarker(readme, 'selected_systems', selectedSystemsMarkdown('en'));
+readme = replaceMarker(readme, 'repository_catalog', repositoryCatalogMarkdown('en'));
 readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
 await writeNavigationAssets(readme, 'en');
@@ -3010,6 +3041,7 @@ readmeZh = replaceMarker(readmeZh, 'profile_identity', identityMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'publication_stream', publicationsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'selected_systems', selectedSystemsMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'repository_catalog', repositoryCatalogMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
 await writeNavigationAssets(readmeZh, 'zh');
