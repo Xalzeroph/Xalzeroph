@@ -1398,15 +1398,14 @@ const spiralGalaxySvg = (cx, cy, scale, colorA, colorB, phase = 0, density = 18)
       dots.push(
         '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' +
         size.toFixed(2) + '" fill="' + (step % 3 ? colorA : colorB) +
-        '" opacity="' + Math.max(.16, .82 - step * .028).toFixed(2) + '">' +
-          '<animate attributeName="opacity" values=".18;.86;.18" dur="' +
-          (3.8 + ((arm + step) % 7) * .47).toFixed(2) + 's" begin="-' +
-          ((arm * .31 + step * .07) % 2.8).toFixed(2) + 's" repeatCount="indefinite"/>' +
-        '</circle>'
+        '" opacity="' + Math.max(.16, .82 - step * .028).toFixed(2) + '"/>'
       );
     }
   }
   return '<g data-cosmic-scale="galaxy">' +
+    '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy +
+      '" to="360 ' + cx + ' ' + cy + '" dur="' + (96 / Math.max(.45, scale)).toFixed(1) +
+      's" repeatCount="indefinite"/>' +
     '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (92 * scale).toFixed(1) +
       '" ry="' + (36 * scale).toFixed(1) + '" fill="none" stroke="' + colorA +
       '" stroke-width="1" opacity=".16">' +
