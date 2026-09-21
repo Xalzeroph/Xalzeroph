@@ -42,10 +42,10 @@ if (!readmeZh.includes('<summary><b>动态活动</b> · <sub>工作与发布流<
 
 if (!readme.includes('<sub>SOCIAL &nbsp;·&nbsp;')) fail('English secondary social rail missing');
 if (!readmeZh.includes('<sub>社交 &nbsp;·&nbsp;')) fail('Chinese secondary social rail missing');
-if (!readme.includes('<sub>NOW</sub><br><sub>BUILDING</sub>')) fail('English live NOW signal missing');
+if (!readme.includes('<sub>NOW</sub> &nbsp;·&nbsp; <sub>BUILDING</sub>')) fail('English live NOW signal missing');
 if (!readme.includes('<sub>SHIPPING</sub>')) fail('English shipping signal missing');
 if (!readme.includes('<sub>CONTRIBUTING</sub>')) fail('English contributing signal missing');
-if (!readmeZh.includes('<sub>NOW / 当前</sub><br><sub>构建</sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub>')) fail('Chinese live NOW signal missing');
 if (!readmeZh.includes('<sub>发布</sub>')) fail('Chinese shipping signal missing');
 if (!readmeZh.includes('<sub>协作</sub>')) fail('Chinese contributing signal missing');
 
