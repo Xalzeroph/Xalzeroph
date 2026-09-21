@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "README.md"
+      - "README.zh-CN.md"
       - "assets/**"
       - "scripts/update-profile.mjs"
       - "scripts/validate-profile.mjs"
