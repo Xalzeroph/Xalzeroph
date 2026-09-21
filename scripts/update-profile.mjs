@@ -742,6 +742,24 @@ const wrapDisplayLines = (value, maxChars = 42, maxLines = 2) => {
   return lines.slice(0, maxLines);
 };
 
+const fitBySpacing = (items, extent, minSpacing, options = {}) => {
+  const source = Array.isArray(items) ? items : [];
+  if (!source.length) return [];
+  const minimum = Math.max(0, Math.floor(Number(options.minimum || 0)));
+  const explicitMaximum = Number.isFinite(Number(options.maximum))
+    ? Math.max(0, Math.floor(Number(options.maximum)))
+    : source.length;
+  const geometricCapacity = Number(minSpacing) > 0
+    ? Math.max(1, Math.floor(Number(extent || 0) / Number(minSpacing)))
+    : source.length;
+  const count = Math.min(
+    source.length,
+    explicitMaximum,
+    Math.max(minimum, geometricCapacity)
+  );
+  return source.slice(0, count);
+};
+
 const now = Date.now();
 const active30 = sourceRepos.filter(repo => {
   const pushed = Date.parse(repo.pushed_at || '');
@@ -1196,7 +1214,7 @@ const scanningVeil = (t, color, x, y, width, height, duration = 8) =>
 const heroGeometrySvg = (t) => {
   const cx = 958;
   const cy = 188;
-  const signalLabels = researchSignals.slice(0, 5);
+  const signalLabels = fitBySpacing(researchSignals, 650, 128);
   const orbitSpecs = [
     { rx: 54, ry: 22, angle: -12, color: semanticColors.gold, dur: 8.8 },
     { rx: 86, ry: 36, angle: 18, color: semanticColors.cyan, dur: 12.6 },
@@ -1979,7 +1997,7 @@ const profileHeaderSvg = (themeName) => {
   const displayName = profileAuthority.name || profileAuthority.login || username;
   const heroBioLines = wrapDisplayLines(
     profileAuthority.bio ||
-      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · '),
+      researchSignals.map(signal => titleCaseTopic(signal.slug)).join(' · '),
     46,
     2
   );
@@ -1990,7 +2008,7 @@ const profileHeaderSvg = (themeName) => {
     contributionSummary.total + ' contributions'
   ].join(' · ');
   const heroCodeMix = compactText(
-    languages.slice(0, 4)
+    languages
       .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
       .join(' · '),
     74
@@ -2023,7 +2041,7 @@ const profileHeaderSvg = (themeName) => {
       ellipticalGalaxySvg(mainGalaxyX - 180, Math.max(62, mainGalaxyY - 98), .22 + heroGlow * .08, heroAngle - 28, false) +
     '</g>';
 
-  const signalRail = researchSignals.slice(0, 5).map((signal, i) => {
+  const signalRail = fitBySpacing(researchSignals, 650, 128).map((signal, i) => {
     const x = 66 + i * 132;
     return '<circle cx="' + x + '" cy="442" r="2.5" fill="' + signalColor(i) + '">' +
       '<animate attributeName="opacity" values=".34;.92;.34" dur="' + (6.4 + i * .72).toFixed(2) +
@@ -2138,7 +2156,7 @@ const galaxyPortfolioSvg = (themeName) => {
     {
       name: 'RESEARCH',
       color: armColors[0],
-      items: researchSignals.slice(0, 4).map(signal => ({
+      items: fitBySpacing(researchSignals, 360, 88).map(signal => ({
         label: titleCaseTopic(signal.slug),
         meta: signal.repoCount + ' repos · ' + Number(signal.score || 0).toFixed(1)
       }))
@@ -2146,7 +2164,7 @@ const galaxyPortfolioSvg = (themeName) => {
     {
       name: 'SYSTEMS',
       color: armColors[1],
-      items: selectedRepos.slice(0, 4).map(repo => ({
+      items: fitBySpacing(selectedRepos, 360, 88).map(repo => ({
         label: repo.name,
         meta: (repo.language || 'Source') + ' · ★' + Number(repo.stargazers_count || 0)
       }))
@@ -2154,7 +2172,7 @@ const galaxyPortfolioSvg = (themeName) => {
     {
       name: 'STACK',
       color: armColors[2],
-      items: languages.slice(0, 4).map(([language, bytes, share]) => ({
+      items: fitBySpacing(languages, 360, 88).map(([language, bytes, share]) => ({
         label: language,
         meta: Number(share || 0).toFixed(1) + '% code'
       }))
@@ -2358,9 +2376,9 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
   const mobileDustCount=Math.round(14+14*Number(composition.dustDensity || .68));
   const mobileGlow=Math.max(.38,Math.min(.82,Number(composition.glow || .58)));
   const sectors=[
-    ['RESEARCH',semanticColors.blueBright,researchSignals.slice(0,2).map(s=>titleCaseTopic(s.slug))],
-    ['SYSTEMS',semanticColors.cyan,selectedRepos.slice(0,2).map(r=>r.name)],
-    ['STACK',semanticColors.violet,languages.slice(0,2).map(([l])=>l)],
+    ['RESEARCH',semanticColors.blueBright,fitBySpacing(researchSignals,190,90).map(s=>titleCaseTopic(s.slug))],
+    ['SYSTEMS',semanticColors.cyan,fitBySpacing(selectedRepos,190,90).map(r=>r.name)],
+    ['STACK',semanticColors.violet,fitBySpacing(languages,190,90).map(([l])=>l)],
     ['IMPACT',semanticColors.teal,[totals.repos+' repos',contributionSummary.total+' contribs']]
   ];
   const stars=animatedStarfieldSvg(720,730,mobileStarCount,517,{
@@ -2451,8 +2469,8 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
 
 const researchAtlasSvg = (themeName) => {
   const t = themes[themeName];
-  const matrixRepos = rankedRepos.slice(0, Math.min(6, rankedRepos.length));
-  const matrixSignals = researchSignals.slice(0, 8);
+  const matrixRepos = fitBySpacing(rankedRepos, 276, 46);
+  const matrixSignals = fitBySpacing(researchSignals, 760, 90);
 
   const left = 72;
   const top = 148;
@@ -2532,7 +2550,7 @@ const researchAtlasSvg = (themeName) => {
 
 const researchMosaicSvg = (themeName) => {
   const t = themes[themeName];
-  const items = researchSignals.slice(0, 10);
+  const items = researchSignals;
   const total = Math.max(
     1,
     items.reduce((sum, item) => sum + Math.max(.1, Number(item.score || item.repoCount || 0)), 0)
@@ -2839,7 +2857,7 @@ const tickerSvg = (themeName) => {
 
 const selectedSystemsConstellationSvg = (themeName) => {
   const t = themes[themeName];
-  const systems = selectedRepos.slice(0, 6);
+  const systems = selectedRepos;
   const validTimes = sourceRepos.flatMap(repo => [
     Date.parse(repo.created_at || ''),
     Date.parse(repo.pushed_at || '')
@@ -2904,8 +2922,8 @@ const selectedSystemsConstellationSvg = (themeName) => {
 
 const activityFlowSvg = (themeName) => {
   const t = themes[themeName];
-  const work = recent.slice(0, 6);
-  const releases = recentReleases.slice(0, 6);
+  const work = fitBySpacing(recent, 930, 145);
+  const releases = fitBySpacing(recentReleases, 930, 145);
 
   const lane = (items, y, color, kind) => {
     const step = items.length > 1 ? 930 / (items.length - 1) : 0;
@@ -2948,8 +2966,8 @@ const activityFlowSvg = (themeName) => {
 
 const capabilityIndexSvg = (themeName) => {
   const t = themes[themeName];
-  const languageItems = languages.slice(0, 6);
-  const signalItems = researchSignals.slice(0, 6);
+  const languageItems = languages;
+  const signalItems = fitBySpacing(researchSignals, 510, 84);
   const height = 430;
 
   const polar = (cx, cy, radius, items, valueOf, labelOf, colorOf, maxValue, fieldColor, phase) => {
@@ -3467,8 +3485,8 @@ const milestonesSvg = (themeName) => {
 
 const researchTopologySvg = (themeName) => {
   const t = themes[themeName];
-  const repos = rankedRepos.slice(0, 5);
-  const signals = researchSignals.slice(0, 7);
+  const repos = fitBySpacing(rankedRepos, 850, 165);
+  const signals = fitBySpacing(researchSignals, 1200, 170);
   const cx = 600;
   const cy = 350;
   const repoRadius = 112;
@@ -4905,7 +4923,7 @@ const workflowStatusMarkdown = (locale = 'en') => {
 };
 
 const activityStreamMarkdown = (locale = 'en') => {
-  const workItems = recent.slice(0, 6).map(repo => {
+  const workItems = recent.map(repo => {
     const date = String(repo.pushed_at || '').slice(0, 10);
     return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
       (date ? ' <sub>— ' + xml(date) + '</sub>' : '') + '<br>';
@@ -5066,7 +5084,7 @@ const mobileHeaderSvg = (themeName) => {
   const name = profileAuthority.name || profileAuthority.login || username;
   const mobileBioLines = wrapDisplayLines(
     profileAuthority.bio ||
-      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · '),
+      researchSignals.map(signal => titleCaseTopic(signal.slug)).join(' · '),
     34,
     2
   );
@@ -5077,7 +5095,7 @@ const mobileHeaderSvg = (themeName) => {
     contributionSummary.total + ' contributions'
   ].join(' · ');
   const mobileCodeMix = compactText(
-    languages.slice(0, 3)
+    languages
       .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
       .join(' · '),
     64
@@ -5152,8 +5170,8 @@ const mobileHeaderSvg = (themeName) => {
 
 const mobileResearchSvg = (themeName) => {
   const t = themes[themeName];
-  const repos = rankedRepos.slice(0, 4);
-  const signals = researchSignals.slice(0, 5);
+  const repos = fitBySpacing(rankedRepos, 304, 76);
+  const signals = fitBySpacing(researchSignals, 650, 128);
   const left = 230;
   const top = 174;
   const colStep = 94;
@@ -5303,7 +5321,7 @@ const mobileObservatorySvg = (themeName) => {
 
 const mobileActivitySvg = (themeName) => {
   const t=themes[themeName];
-  const work=recent.slice(0,4), releases=recentReleases.slice(0,3);
+  const work=fitBySpacing(recent,232,58), releases=fitBySpacing(recentReleases,138,46);
   const workSvg=work.map((repo,i)=>{
     const y=166+i*58;
     return '<g data-mobile-work="'+i+'">' +
