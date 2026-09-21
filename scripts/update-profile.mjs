@@ -1498,6 +1498,7 @@ const profileSelections = deriveProfileSelections({
   externalContributions,
   collaborationPullRequests: recentCollaborationPullRequests,
   releases: allReleases,
+  publications: orcidWorks,
   capacities: PROFILE_VIEW_CAPACITY
 });
 
@@ -1508,6 +1509,7 @@ const researchSignals = [...profileSelections.researchSignals];
 const displayExternalContributions = [...profileSelections.collaborationRepositories];
 const displayCollaborationPullRequests = [...profileSelections.collaborationPullRequests];
 const recentReleases = [...profileSelections.releases];
+const displayOrcidWorks = [...profileSelections.publications];
 const longViewRepos = [...profileSelections.longView];
 
 const portfolioRepos = [
@@ -1638,6 +1640,7 @@ const profileData = {
       collaborationRepositories: displayExternalContributions.map(item => item.nameWithOwner),
       collaborationPullRequests: displayCollaborationPullRequests.map(item => [item.repository, item.number]),
       releases: recentReleases.map(item => [item.repo, item.tag]),
+      publications: displayOrcidWorks.map(item => item.putCode || item.doi || item.url || item.title),
       longView: longViewRepos.map(repo => repo.name)
     }
   },
@@ -3811,7 +3814,7 @@ const nameGeometrySvg = (themeName) => {
 
 const publicationConstellationSvg = (themeName) => {
   const t = themes[themeName];
-  const works = orcidWorks.slice(0, 6);
+  const works = displayOrcidWorks;
   const cx = 600;
   const cy = 230;
   const rx = 390;
@@ -4615,7 +4618,7 @@ const publicationsMarkdown = (locale = 'en') => {
     ? '<sub>由 ORCID 公开 works 自动生成。</sub>'
     : '<sub>Generated automatically from public ORCID works.</sub>';
 
-  const rows = orcidWorks.slice(0, 6).map(work => {
+  const rows = displayOrcidWorks.map(work => {
     const title = work.url
       ? linkChip(compactText(work.title, 34), work.url, { arrow: true })
       : '<b>' + xml(work.title) + '</b>';
