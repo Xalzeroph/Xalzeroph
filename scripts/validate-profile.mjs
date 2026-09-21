@@ -12,6 +12,8 @@ const readmes = [
   ['en', readme],
   ['zh', readmeZh]
 ];
+const nativeWorkflowBadgePattern =
+  /^https:\/\/github\.com\/[^/]+\/[^/]+\/actions\/workflows\/update-profile\.yml\/badge\.svg\?branch=main$/;
 
 const levelTwoHeadings = source =>
   [...source.matchAll(/^##\s+(.+)$/gm)].map(match => match[1].trim());
@@ -104,7 +106,9 @@ for (const [locale, source] of readmes) {
 for (const [locale, source] of readmes) {
   const htmlAnchors = [...source.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)];
   for (const match of htmlAnchors) {
-    if (!match[1].includes('./assets/links/')) {
+    const nativeWorkflowBadge =
+      match[1].includes('/actions/workflows/update-profile.yml/badge.svg?branch=main');
+    if (!match[1].includes('./assets/links/') && !nativeWorkflowBadge) {
       fail(locale + ' README contains an unwrapped HTML hyperlink');
       break;
     }
@@ -219,6 +223,19 @@ if (Number(data.schemaVersion || 0) !== 2) {
   fail('canonical profile-data.json schemaVersion must be 2');
 }
 
+const expectedWorkflowBase =
+  'https://github.com/' + String(data.identity?.login || '') + '/' +
+  String(data.identity?.login || '') + '/actions/workflows/update-profile.yml';
+for (const [locale, source] of readmes) {
+  const workflowBlock = generatedMarkerBlock(source, 'workflow_status');
+  if (!workflowBlock.includes('href="' + expectedWorkflowBase + '"')) {
+    fail(locale + ' native workflow status link is not owner-derived');
+  }
+  if (!workflowBlock.includes('src="' + expectedWorkflowBase + '/badge.svg?branch=main"')) {
+    fail(locale + ' native workflow status badge is missing or not owner-derived');
+  }
+}
+
 const canonicalNow = data.now || {};
 for (const [lane, item] of Object.entries({
   building: canonicalNow.building,
@@ -288,7 +305,8 @@ const markerNames = [
   'selected_systems',
   'repository_catalog',
   'collaboration_stream',
-  'activity_stream'
+  'activity_stream',
+  'workflow_status'
 ];
 
 const generatedMarkerBlock = (source, name) =>
@@ -785,7 +803,9 @@ for (const [locale, source] of readmes) {
 
   for (const imageSource of localImageSources) {
     if (!imageSource.startsWith('./assets/')) {
-      fail(locale + ' README image source must be repository-local: ' + imageSource);
+      if (!nativeWorkflowBadgePattern.test(imageSource)) {
+        fail(locale + ' README image source must be repository-local or the native updater badge: ' + imageSource);
+      }
       continue;
     }
 
