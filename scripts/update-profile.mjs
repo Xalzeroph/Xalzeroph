@@ -1840,6 +1840,7 @@ const smoothPathFromPoints = points => {
 
 const profileHeaderSvg = (themeName) => {
   const t = cosmicTheme;
+  const pageT = themes[themeName];
   const displayName = profileAuthority.name || profileAuthority.login || username;
   const liveContext = compactText(
     profileAuthority.bio ||
@@ -1888,7 +1889,7 @@ const profileHeaderSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" data-source-theme="' + themeName +
     '" data-visual-grammar="cinematic-deep-field-banner" data-motion-grammar="' + domainVisualManifest.hero.motion + '" ' +
     'data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations" ' +
-    'width="1200" height="500" viewBox="0 0 1200 500">' +
+    'data-tonal-transition="embedded-hero-to-editorial" width="1200" height="500" viewBox="0 0 1200 500">' +
     '<defs>' +
       '<linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
         '<stop offset="0" stop-color="' + semanticColors.deepBlue + '"/>' +
@@ -1912,6 +1913,10 @@ const profileHeaderSvg = (themeName) => {
         '<stop offset=".56" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".08"/>' +
         '<stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/>' +
       '</radialGradient>' +
+      '<linearGradient id="heroExitFade" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="' + pageT.bg + '" stop-opacity="0"/>' +
+        '<stop offset="1" stop-color="' + pageT.bg + '" stop-opacity="1"/>' +
+      '</linearGradient>' +
     '</defs>' +
     '<rect width="1200" height="500" fill="' + cosmicTheme.bg + '"/>' +
     stars +
@@ -1953,6 +1958,10 @@ const profileHeaderSvg = (themeName) => {
     '<text x="1136" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · DEEP FIELD</text>' +
     '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
     signalRail +
+    '<rect x="0" y="454" width="1200" height="46" fill="url(#heroExitFade)" data-edge-fade="hero-to-editorial" pointer-events="none"/>' +
+    '<path data-embedded-seam="hero-to-editorial" d="M0 468 C168 456 318 482 492 464 C678 446 846 478 1010 460 C1086 452 1148 458 1200 454" fill="none" stroke="' + semanticColors.blueBright + '" stroke-width=".55" opacity=".12">' +
+      '<animate attributeName="opacity" values=".06;.16;.06" dur="29s" repeatCount="indefinite"/>' +
+    '</path>' +
     '<text x="1136" y="478" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">DEEP UNIVERSE · NEBULAE · METEORS · STELLAR DUST · DEEP FIELD</text>' +
   '</svg>';
 };
@@ -3615,38 +3624,6 @@ const longViewSvg = (themeName) => {
   '</svg>';
 };
 
-const horizonSvg = (themeName) => {
-  const t = themes[themeName];
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" data-visual-grammar="event-horizon-transition" data-motion-grammar="contour-morph" data-tonal-transition="hero-to-editorial">' +
-    '<rect width="1200" height="118" fill="' + t.bg + '"/>' +
-    '<path fill="' + cosmicTheme.bg + '" d="M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z">' +
-      '<animate attributeName="d" dur="34s" repeatCount="indefinite" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" values="' +
-        'M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z;' +
-        'M0 0H1200V66 C1040 48 926 84 758 58 C580 34 418 76 252 54 C150 42 72 70 0 60 Z;' +
-        'M0 0H1200V48 C1056 86 928 58 770 76 C594 94 426 42 264 72 C152 92 80 54 0 82 Z;' +
-        'M0 0H1200V54 C1060 72 940 42 780 62 C596 86 444 48 270 66 C160 78 84 60 0 72 Z"/>' +
-    '</path>' +
-    '<path fill="' + semanticColors.deepBlue + '" opacity=".20" d="M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z">' +
-      '<animate attributeName="d" dur="41s" begin="-13s" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
-        'M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z;' +
-        'M0 0H1200V76 C1048 60 912 94 742 68 C574 48 414 88 246 66 C138 54 68 84 0 72 Z;' +
-        'M0 0H1200V64 C1020 88 888 56 734 74 C560 96 400 60 238 80 C132 92 64 74 0 86 Z"/>' +
-    '</path>' +
-    '<line x1="0" y1="72" x2="1200" y2="72" stroke="' + (themeName === 'dark' ? '#f8fafc' : '#050811') + '" stroke-width=".45" opacity=".12"/>' +
-    '<path fill="none" stroke="' + semanticColors.blueBright + '" stroke-width=".7" opacity=".24" d="M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58">' +
-      '<animate attributeName="d" dur="47s" repeatCount="indefinite" keyTimes="0;.5;1" values="' +
-        'M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58;' +
-        'M0 66 C152 88 310 52 478 78 C650 100 824 56 988 82 C1078 94 1148 70 1200 76;' +
-        'M0 78 C156 58 304 94 468 70 C650 44 814 88 982 64 C1070 52 1142 68 1200 58"/>' +
-    '</path>' +
-    '<g opacity=".38">' +
-      '<circle cx="176" cy="70" r="1.5" fill="' + semanticColors.cyan + '"><animate attributeName="cy" values="66;76;66" dur="13s" repeatCount="indefinite"/></circle>' +
-      '<circle cx="638" cy="62" r="1.3" fill="' + semanticColors.starWhite + '"><animate attributeName="opacity" values=".16;.92;.16" dur="9s" repeatCount="indefinite"/></circle>' +
-      '<circle cx="1042" cy="68" r="1.8" fill="' + semanticColors.blueBright + '"><animate attributeName="cy" values="72;60;72" dur="17s" repeatCount="indefinite"/></circle>' +
-    '</g>' +
-  '</svg>';
-};
-
 const footerSvg = (themeName) => {
   const t = themes[themeName];
   const dots = Array.from({length:18},(_,i) => {
@@ -4643,6 +4620,7 @@ const profileIndexMarkdown = (source, locale = 'en') => {
 
 const mobileHeaderSvg = (themeName) => {
   const t = cosmicTheme;
+  const pageT = themes[themeName];
   const name = profileAuthority.name || profileAuthority.login || username;
   const stars = animatedStarfieldSvg(720, 680, 144, 619, {
     id: 'hero-mobile',
@@ -4659,10 +4637,11 @@ const mobileHeaderSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" ' +
     'data-source-theme="' + themeName + '" data-mobile-surface="hero" data-visual-grammar="cinematic-deep-field-banner" ' +
-    'data-motion-grammar="' + domainVisualManifest.hero.motion + '" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations">' +
+    'data-motion-grammar="' + domainVisualManifest.hero.motion + '" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations" data-tonal-transition="embedded-hero-to-editorial">' +
     '<defs>' +
       '<radialGradient id="mobileNebulaA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".105"/><stop offset=".52" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".052"/><stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="mobileNebulaB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".075"/><stop offset=".58" stop-color="' + semanticColors.cyan + '" stop-opacity=".028"/><stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="mobileHeroExitFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + pageT.bg + '" stop-opacity="0"/><stop offset="1" stop-color="' + pageT.bg + '" stop-opacity="1"/></linearGradient>' +
     '</defs>' +
     '<rect width="720" height="680" fill="' + cosmicTheme.bg + '"/>' +
     stars +
@@ -4695,6 +4674,8 @@ const mobileHeaderSvg = (themeName) => {
     '<text x="42" y="222" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Questions become models.</text>' +
     '<text x="42" y="254" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="23">Models become code.</text>' +
     '<text x="42" y="286" fill="' + semanticColors.blueBright + '" font-family="Georgia,Times New Roman,serif" font-size="23" font-style="italic">Reality tests both.</text>' +
+    '<rect x="0" y="626" width="720" height="54" fill="url(#mobileHeroExitFade)" data-edge-fade="hero-to-editorial" pointer-events="none"/>' +
+    '<line x1="0" y1="644" x2="720" y2="644" stroke="' + semanticColors.blueBright + '" stroke-width=".45" opacity=".10" data-embedded-seam="hero-to-editorial"/>' +
     '<text x="42" y="650" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">UNKNOWN → ZERO → ALEPH → ∞ · DEEP FIELD</text>' +
   '</svg>';
 };
@@ -4969,20 +4950,23 @@ const replaceMarker = (source, name, content) => {
 };
 
 await fs.mkdir(ASSETS, { recursive: true });
-const obsoleteAchievementAssets = [
+const obsoleteGeneratedAssets = [
   'profile-achievements-light.svg',
   'profile-achievements-dark.svg',
   'profile-achievements-zh-light.svg',
-  'profile-achievements-zh-dark.svg'
+  'profile-achievements-zh-dark.svg',
+  'profile-horizon-light.svg',
+  'profile-horizon-dark.svg',
+  'profile-horizon-zh-light.svg',
+  'profile-horizon-zh-dark.svg'
 ];
-for (const name of obsoleteAchievementAssets) {
+for (const name of obsoleteGeneratedAssets) {
   await fs.unlink(new URL(name, ASSETS)).catch(error => {
     if (error?.code !== 'ENOENT') throw error;
   });
 }
 const svgRenderers = [
   ['header', profileHeaderSvg],
-  ['horizon', horizonSvg],
   ['galaxy', galaxyPortfolioSvg],
   ['research', researchAtlasSvg],
   ['research-mosaic', researchMosaicSvg],

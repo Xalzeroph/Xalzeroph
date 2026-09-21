@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
@@ -473,20 +473,8 @@ for (const [locale, source] of readmes) {
   }
 }
 
-for (const theme of ['light','dark']) {
-  const horizon = read('assets/profile-horizon-' + theme + '.svg');
-  if (!horizon.includes('data-visual-grammar="event-horizon-transition"') ||
-      !horizon.includes('data-motion-grammar="contour-morph"')) {
-    fail('event-horizon transition grammar missing in ' + theme);
-  }
-  if ((horizon.match(/<animate\b/g) || []).length < 5) {
-    fail('event-horizon transition lost kinetic contour layers in ' + theme);
-  }
-}
-
 const motionGrammarContract = new Map([
   ['header', 'nebula-meteor-parallax'],
-  ['horizon', 'contour-morph'],
   ['galaxy', 'spiral-rotation-and-pulse'],
   ['ticker', 'marquee-lane'],
   ...domainVisualContracts.map(({ stem, motion }) => [stem, motion]),
@@ -667,7 +655,6 @@ for (const [locale, source] of readmes) {
 const generatedStems = [
   'ticker',
   'header',
-  'horizon',
   'galaxy',
   'research',
   'research-mosaic',
@@ -750,6 +737,17 @@ for (const asset of expectedMobileAssets) {
   if (asset.includes('-zh-') && !source.includes('lang="zh-CN"')) {
     fail('Chinese mobile SVG language metadata missing: ' + asset);
   }
+  const mobileStem = asset.match(/profile-([a-z0-9-]+)-mobile(?:-zh)?-(?:light|dark)\.svg$/)?.[1] || '';
+  const mobileCeiling = mobileAnimationCeilings[mobileStem];
+  if (mobileCeiling) {
+    const mobileAnimationCount =
+      [...source.matchAll(/<animate\b/g)].length +
+      [...source.matchAll(/<animateTransform\b/g)].length +
+      [...source.matchAll(/<animateMotion\b/g)].length;
+    if (mobileAnimationCount > mobileCeiling) {
+      fail('mobile kinetic motion ceiling exceeded for ' + asset + ': ' + mobileAnimationCount + ' > ' + mobileCeiling);
+    }
+  }
 }
 
 const compactRailAssets = new Set([
@@ -761,15 +759,10 @@ const compactRailAssets = new Set([
   'assets/profile-footer-dark.svg',
   'assets/profile-footer-zh-light.svg',
   'assets/profile-footer-zh-dark.svg',
-  'assets/profile-horizon-light.svg',
-  'assets/profile-horizon-dark.svg',
-  'assets/profile-horizon-zh-light.svg',
-  'assets/profile-horizon-zh-dark.svg'
 ]);
 
 const animationCeilings = new Map([
   ['header', 140],
-  ['horizon', 16],
   ['galaxy', 170],
   ['research', 78],
   ['research-mosaic', 48],
@@ -797,7 +790,6 @@ const animationCeilings = new Map([
 
 const animationFloors = new Map([
   ['header', 20],
-  ['horizon', 6],
   ['galaxy', 14],
   ['research', 4],
   ['research-mosaic', 8],
@@ -1655,7 +1647,33 @@ for (const theme of ['light','dark']) {
   }
 }
 
+const obsoleteTransitionAssets = [
+  'assets/profile-horizon-light.svg',
+  'assets/profile-horizon-dark.svg',
+  'assets/profile-horizon-zh-light.svg',
+  'assets/profile-horizon-zh-dark.svg'
+];
+if (transitionPolicy.standalonePanels !== false) fail('profile transition policy must forbid standalone panels');
+for (const asset of obsoleteTransitionAssets) {
+  if (exists(asset)) fail('standalone transition asset must stay deleted: ' + asset);
+}
+
+for (const theme of ['light','dark']) {
+  const hero = read('assets/profile-header-' + theme + '.svg');
+  const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
+  for (const [surface, name] of [[hero, 'desktop Hero'], [mobileHero, 'mobile Hero']]) {
+    if (!surface.includes('data-tonal-transition="embedded-hero-to-editorial"') ||
+        !surface.includes('data-edge-fade="' + transitionPolicy.heroExit + '"') ||
+        !surface.includes('data-embedded-seam="' + transitionPolicy.heroExit + '"')) {
+      fail(name + ' lost embedded hero-to-editorial seam in ' + theme);
+    }
+  }
+}
+
 for (const [locale, source] of readmes) {
+  if (source.includes('profile-horizon-')) {
+    fail(locale + ' README must not contain standalone horizon transition surfaces');
+  }
   if (source.includes('profile-transition-')) {
     fail(locale + ' README must not contain standalone transition surfaces');
   }
