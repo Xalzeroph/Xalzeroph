@@ -148,7 +148,7 @@ export const deriveProfileSelections = ({
 
   const collaboration = selectAdaptiveCoverage(
     externalContributions,
-    item => Number(item?.total ??
+    item => Number(item?.selectionScore ?? item?.impactScore ?? item?.total ??
       (Number(item?.commits || 0) +
        Number(item?.pullRequests || 0) +
        Number(item?.reviews || 0))),

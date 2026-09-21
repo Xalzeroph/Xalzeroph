@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
-import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_DISCLOSURE_BY_LOCALE, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_VIEW_CAPACITY } from './profile-composition-contracts.mjs';
 import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
@@ -136,6 +136,7 @@ const profileAuthority = {
   followers: Number(githubProfile.followers || 0),
   following: Number(githubProfile.following || 0),
   publicRepos: Number(githubProfile.public_repos || 0),
+  createdAt: githubProfile.created_at || '',
   updatedAt: githubProfile.updated_at || '',
   social: (Array.isArray(githubSocialAccounts) ? githubSocialAccounts : [])
     .map(item => ({
@@ -1588,6 +1589,36 @@ const allResearchSignals = [...topicSignals.values()]
     a.slug.localeCompare(b.slug)
   );
 
+const contributorImpactByRepository = new Map(
+  externalContributorProjects.map(item => [item.repository, item])
+);
+const impactAwareExternalContributions = externalContributions
+  .map(item => {
+    const project = contributorImpactByRepository.get(item.nameWithOwner);
+    const eventCount = Number(item.total || 0);
+    const impactScore = Number(project?.impactScore || 0);
+    const selectionScore = impactScore > 0
+      ? impactScore * (1 + Math.log2(eventCount + 1) * .08)
+      : contributorPortfolioUsesAdoption
+        ? 0
+        : Math.log2(eventCount + 1);
+    return {
+      ...item,
+      contributorImpactScore: impactScore,
+      adoptionSignal: Number(project?.adoptionSignal || 0),
+      selectionScore
+    };
+  })
+  .filter(item => item.selectionScore > 0)
+  .sort((a, b) =>
+    b.selectionScore - a.selectionScore ||
+    b.total - a.total ||
+    a.nameWithOwner.localeCompare(b.nameWithOwner)
+  );
+const collaborationSelectionSource = impactAwareExternalContributions.length
+  ? impactAwareExternalContributions
+  : externalContributions;
+
 const profileSelections = deriveProfileSelections({
   repositories: rankedRepos,
   repositoryWeightOf: repo =>
@@ -1595,7 +1626,7 @@ const profileSelections = deriveProfileSelections({
     (1 + Math.max(0, repositoryPresentationScore(repo)) / 10),
   languages: allLanguages,
   researchSignals: allResearchSignals,
-  externalContributions,
+  externalContributions: collaborationSelectionSource,
   contributorProjects: contributorPortfolioCandidates,
   collaborationPullRequests: recentCollaborationPullRequests,
   releases: allReleases,
@@ -1675,7 +1706,28 @@ const motionDnaAttributes = (domain, dna) =>
 
 const latestBuildingRepo = sourceRepos[0] || null;
 const latestShippingRelease = recentReleases[0] || null;
-const latestContribution = displayCollaborationPullRequests[0] || null;
+const selectedContributorProjectNames = new Set(
+  displayContributorProjects.map(item => item.repository)
+);
+const latestSelectedContribution = recentCollaborationPullRequests.find(item =>
+  selectedContributorProjectNames.has(item.repository)
+) || null;
+const contributorPortfolioFallback = [...displayContributorProjects]
+  .filter(item => item.lastPullRequestUrl && item.lastPullRequestNumber)
+  .sort((a, b) =>
+    (Date.parse(b.lastMergedAt || '') || 0) - (Date.parse(a.lastMergedAt || '') || 0)
+  )[0] || null;
+const latestContribution = latestSelectedContribution ||
+  (contributorPortfolioFallback ? {
+    repository: contributorPortfolioFallback.repository,
+    number: Number(contributorPortfolioFallback.lastPullRequestNumber || 0),
+    title: contributorPortfolioFallback.lastPullRequestTitle || '',
+    url: contributorPortfolioFallback.lastPullRequestUrl || '',
+    occurredAt: contributorPortfolioFallback.lastMergedAt || '',
+    state: 'MERGED'
+  } : null) ||
+  displayCollaborationPullRequests[0] ||
+  null;
 
 const canonicalProfileSite = (() => {
   const raw = String(profileAuthority.blog || '').trim();
@@ -2146,12 +2198,14 @@ const profileHeaderSvg = (themeName) => {
     46,
     2
   );
+  const githubSinceYear = String(profileAuthority.createdAt || '').slice(0, 4);
   const heroStatus = [
-    totals.repos + ' repos',
+    githubSinceYear ? 'GitHub since ' + githubSinceYear : '',
+    totals.repos + ' source repos',
     allLanguages.length + ' languages',
     totals.active30 + ' active / 30d',
-    contributionSummary.total + ' contributions'
-  ].join(' · ');
+    contributionSummary.total + ' contributions / 365d'
+  ].filter(Boolean).join(' · ');
   const heroCodeMix = compactText(
     languages
       .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
@@ -3790,7 +3844,7 @@ const openSourceFootprintSvg = (themeName) => {
     cosmicEditorialAtmosphereSvg(t, 9, height, 'open') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE FLOW / 09</text>' +
     '<text x="64" y="78" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Contribution types flow into public repositories</text>' +
-    '<text x="1136" y="78" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">'+externalContributions.length+' CONTRIBUTED REPOS / 365D</text>' +
+    '<text x="1136" y="78" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">'+displayExternalContributions.length+' CONTRIBUTED REPOS / 365D</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="'+t.line+'"/>' +
     '<text x="74" y="132" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ACTIVITY TYPE</text>' +
     '<text x="914" y="132" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">PUBLIC REPOSITORY</text>' +
@@ -4160,7 +4214,7 @@ const eventHorizonSvg = (themeName, variant = 'hero') => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="118" viewBox="0 0 1200 118" ' +
     'data-visual-grammar="event-horizon-transition" data-motion-grammar="contour-morph" ' +
-    'data-event-horizon-style="signal-shaped-v48" data-event-horizon-variant="' + variant + '" ' +
+    'data-event-horizon-style="signal-shaped-v' + PROFILE_RENDER_CONTRACT + '" data-event-horizon-variant="' + variant + '" ' +
     'data-tonal-transition="' + tonal + '" data-composition-dna="live" ' +
     'data-motion-energy="' + energy.toFixed(3) + '">' +
     '<rect width="1200" height="118" fill="' + t.bg + '"/>' +
@@ -4217,6 +4271,7 @@ const zhSvgReplacements = [
   ['Questions become models. Models become code.', '问题成为模型。模型成为代码。'],
   ['Reality tests both.', '现实检验二者。'],
   ['LIVE CONTEXT', '实时语境'],
+  ['GitHub since ', 'GitHub 始于 '],
   ['QUESTION → MODEL → CODE → REALITY', '问题 → 模型 → 代码 → 现实'],
   ['UNKNOWN · ZERO · INFINITY', '未知 · 零 · 无限'],
   ['unknown / x', '未知 / x'],
@@ -5622,20 +5677,54 @@ const reducedMotionStyle = '<style>@media (prefers-reduced-motion: reduce){anima
 const svgSansStack = '-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif';
 const svgMonoStack = 'ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace';
 const svgSerifStack = 'Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,Times New Roman,serif';
-const normalizeSvgSurface = (source) => source
-  .replaceAll('font-family="Arial,Helvetica,sans-serif"', 'font-family="' + svgSansStack + '"')
-  .replaceAll('font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"', 'font-family="' + svgMonoStack + '"')
-  .replaceAll('font-family="Georgia,Times New Roman,serif"', 'font-family="' + svgSerifStack + '"')
-  .replace(/font-size="(\d+(?:\.\d+)?)"/g, (_, raw) => {
-    const size = Number(raw);
-    if (!Number.isFinite(size) || size >= 12) return 'font-size="' + raw + '"';
-    return 'font-size="12"';
-  })
-  .replace(
-    '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="' + PROFILE_ART_DIRECTION + '" data-render-contract="' + PROFILE_RENDER_CONTRACT + '" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
-  )
-  .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
+const stableMotionPhaseUnit = (surfaceId, index) => {
+  const digest = crypto.createHash('sha256')
+    .update(String(username) + '|' + String(surfaceId) + '|' + String(index))
+    .digest();
+  return digest.readUInt32BE(0) / 0xffffffff;
+};
+
+const phaseShiftLoopingAnimations = (source, surfaceId) => {
+  let index = 0;
+  return source.replace(
+    /<(animate(?:Transform|Motion)?)(\b[^>]*\brepeatCount="indefinite"[^>]*?)(\/?)>/g,
+    (match, tag, attrs, slash) => {
+      const animationIndex = index++;
+      if (/\bbegin="/.test(attrs)) return match;
+      const durationMatch = attrs.match(/\bdur="([\d.]+)s"/i);
+      const duration = Number(durationMatch?.[1] || 0);
+      if (!Number.isFinite(duration) || duration <= 0) return match;
+      const unit = stableMotionPhaseUnit(surfaceId, animationIndex);
+      const ratio = PROFILE_MOTION_CHOREOGRAPHY.phaseMin +
+        (PROFILE_MOTION_CHOREOGRAPHY.phaseMax - PROFILE_MOTION_CHOREOGRAPHY.phaseMin) * unit;
+      const offset = Math.max(.1, duration * ratio);
+      return '<' + tag + attrs + ' begin="-' + offset.toFixed(2) + 's"' + slash + '>';
+    }
+  );
+};
+
+const normalizeSvgSurface = (source, surfaceId = 'surface') => {
+  const normalized = source
+    .replaceAll('font-family="Arial,Helvetica,sans-serif"', 'font-family="' + svgSansStack + '"')
+    .replaceAll('font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"', 'font-family="' + svgMonoStack + '"')
+    .replaceAll('font-family="Georgia,Times New Roman,serif"', 'font-family="' + svgSerifStack + '"')
+    .replace(/font-size="(\d+(?:\.\d+)?)"/g, (_, raw) => {
+      const size = Number(raw);
+      if (!Number.isFinite(size) || size >= 12) return 'font-size="' + raw + '"';
+      return 'font-size="12"';
+    })
+    .replace(
+      '<svg xmlns="http://www.w3.org/2000/svg"',
+      '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="' + PROFILE_ART_DIRECTION +
+        '" data-render-contract="' + PROFILE_RENDER_CONTRACT +
+        '" data-motion-phase-policy="' + PROFILE_MOTION_CHOREOGRAPHY.policy +
+        '" data-motion-phase-surface="' + xml(surfaceId) +
+        '" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    )
+    .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
+
+  return phaseShiftLoopingAnimations(normalized, surfaceId);
+};
 
 
 const detailSignatureSvg = (t, stem, width) => {
@@ -5729,11 +5818,11 @@ const writeNavigationAssets = async (source, locale = 'en') => {
     const suffix = locale === 'zh' ? '-zh-' : '-';
     await fs.writeFile(
       new URL('profile-navigation' + suffix + themeName + '.svg', ASSETS),
-      normalizeSvgSurface(profileNavigationSvg(themeName, headings, locale))
+      normalizeSvgSurface(profileNavigationSvg(themeName, headings, locale), 'navigation:desktop')
     );
     await fs.writeFile(
       new URL('profile-navigation-mobile' + suffix + themeName + '.svg', ASSETS),
-      normalizeSvgSurface(profileNavigationMobileSvg(themeName, headings, locale))
+      normalizeSvgSurface(profileNavigationMobileSvg(themeName, headings, locale), 'navigation:mobile')
     );
   }
   return headings;
@@ -5806,7 +5895,10 @@ const svgRenderers = desktopSurfaceStems.map(name => {
 
 for (const themeName of Object.keys(themes)) {
   for (const [name, render] of svgRenderers) {
-    const source = normalizeSvgSurface(applyDetailVisualContract(render(themeName), name, themeName));
+    const source = normalizeSvgSurface(
+      applyDetailVisualContract(render(themeName), name, themeName),
+      'desktop:' + name
+    );
     await fs.writeFile(new URL(`profile-${name}-${themeName}.svg`, ASSETS), source);
     await fs.writeFile(
       new URL(`profile-${name}-zh-${themeName}.svg`, ASSETS),
@@ -5817,7 +5909,7 @@ for (const themeName of Object.keys(themes)) {
   for (const name of tonalSeparatorStems) {
     const render = tonalSeparatorRendererRegistry[name];
     if (!render) throw new Error('Missing tonal separator renderer: ' + name);
-    const source = normalizeSvgSurface(render(themeName));
+    const source = normalizeSvgSurface(render(themeName), 'transition:' + name);
     await fs.writeFile(new URL(`profile-${name}-${themeName}.svg`, ASSETS), source);
     await fs.writeFile(
       new URL(`profile-${name}-zh-${themeName}.svg`, ASSETS),
@@ -5844,7 +5936,10 @@ for (const themeName of Object.keys(themes)) {
       return [name, render];
     });
   for (const [name, render] of mobileSurfaces) {
-    const source = normalizeSvgSurface(applyDetailVisualContract(render(themeName), name, themeName));
+    const source = normalizeSvgSurface(
+      applyDetailVisualContract(render(themeName), name, themeName),
+      'mobile:' + name
+    );
     await fs.writeFile(new URL(`profile-${name}-mobile-${themeName}.svg`, ASSETS), source);
     await fs.writeFile(
       new URL(`profile-${name}-mobile-zh-${themeName}.svg`, ASSETS),
@@ -5878,11 +5973,18 @@ const normalizeOptionalSurfaceShells = source =>
       '<!-- collaboration_stream starts -->$1<!-- collaboration_stream ends -->'
     );
 
-const applyDisclosurePolicy = source =>
-  source.replace(
-    /<details(?:\s+open)?([^>]*)>/g,
-    (match, attrs) => '<details open' + String(attrs || '') + '>'
+const applyDisclosurePolicy = (source, locale = 'en') => {
+  const policy = PROFILE_DISCLOSURE_BY_LOCALE[locale] || {};
+  return source.replace(
+    /<details(\s+open)?([^>]*)>\s*\n(<summary><b>([^<]+)<\/b>[\s\S]*?<\/summary>)/g,
+    (match, wasOpen, attrs, summary, title) => {
+      const normalizedTitle = String(title || '').trim();
+      if (!(normalizedTitle in policy)) return match;
+      const open = Boolean(policy[normalizedTitle]);
+      return '<details' + (open ? ' open' : '') + String(attrs || '') + '>\n' + summary;
+    }
   );
+};
 
 const patchReadme = async (target, locale) => {
   let source = await fs.readFile(target, 'utf8');

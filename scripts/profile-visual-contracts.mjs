@@ -1,5 +1,12 @@
-export const PROFILE_RENDER_CONTRACT = 48;
+export const PROFILE_RENDER_CONTRACT = 49;
 export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
+
+export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
+  policy: 'stable-negative-offset-v1',
+  phaseMin: 0.17,
+  phaseMax: 0.83,
+  preserveExplicitBegin: true
+});
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   hero: Object.freeze({

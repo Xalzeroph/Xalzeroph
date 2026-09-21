@@ -1,7 +1,7 @@
 // Information architecture authority for the generated profile.
 // Keep facts/ownership/composition here; visual grammar belongs in profile-visual-contracts.mjs.
 
-export const PROFILE_DATA_SCHEMA_VERSION = 9;
+export const PROFILE_DATA_SCHEMA_VERSION = 10;
 export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
 export const PROFILE_FIRST_PASS_SURFACE_BUDGET = PROFILE_CONTENT_SURFACE_BUDGET;
 
@@ -20,20 +20,20 @@ export const PROFILE_VIEW_CAPACITY = Object.freeze({
 
 export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
   Object.freeze({ id: 'research-capability', defaultOpen: true, title: Object.freeze({ en: 'Capability field', zh: '能力场' }) }),
-  Object.freeze({ id: 'research-mosaic', defaultOpen: true, title: Object.freeze({ en: 'Signal mosaic', zh: '信号马赛克' }) }),
-  Object.freeze({ id: 'research-topology', defaultOpen: true, title: Object.freeze({ en: 'Topology view', zh: '拓扑视图' }) }),
+  Object.freeze({ id: 'research-mosaic', defaultOpen: false, title: Object.freeze({ en: 'Signal mosaic', zh: '信号马赛克' }) }),
+  Object.freeze({ id: 'research-topology', defaultOpen: false, title: Object.freeze({ en: 'Topology view', zh: '拓扑视图' }) }),
   Object.freeze({ id: 'research-outputs', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Research outputs', zh: '研究输出' }) }),
   Object.freeze({ id: 'systems-selected', defaultOpen: true, title: Object.freeze({ en: 'Repository details', zh: '仓库详情' }) }),
-  Object.freeze({ id: 'systems-catalog', defaultOpen: true, title: Object.freeze({ en: 'All public source repositories', zh: '全部公开源码仓库' }) }),
-  Object.freeze({ id: 'open-contribution-analysis', defaultOpen: true, title: Object.freeze({ en: 'Contribution analysis', zh: '贡献分析' }) }),
+  Object.freeze({ id: 'systems-catalog', defaultOpen: false, title: Object.freeze({ en: 'All public source repositories', zh: '全部公开源码仓库' }) }),
+  Object.freeze({ id: 'open-contribution-analysis', defaultOpen: false, title: Object.freeze({ en: 'Contribution analysis', zh: '贡献分析' }) }),
   Object.freeze({ id: 'open-contributor-projects', defaultOpen: true, optional: true, title: Object.freeze({ en: 'External contributor portfolio', zh: '外部项目贡献者作品集' }) }),
-  Object.freeze({ id: 'open-collaboration-evidence', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Recent collaboration evidence', zh: '近期协作证据' }) }),
+  Object.freeze({ id: 'open-collaboration-evidence', defaultOpen: false, optional: true, title: Object.freeze({ en: 'Recent collaboration evidence', zh: '近期协作证据' }) }),
   Object.freeze({ id: 'observatory-achievements', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Achievement wall', zh: '徽章墙' }) }),
-  Object.freeze({ id: 'observatory-analytics', defaultOpen: true, title: Object.freeze({ en: 'Repository analytics', zh: '仓库分析' }) }),
-  Object.freeze({ id: 'activity-cadence', defaultOpen: true, title: Object.freeze({ en: 'Cadence raster', zh: '活动节奏栅格' }) }),
-  Object.freeze({ id: 'activity-console', defaultOpen: true, title: Object.freeze({ en: 'Live console', zh: '实时终端' }) }),
-  Object.freeze({ id: 'activity-evidence', defaultOpen: true, title: Object.freeze({ en: 'Activity evidence', zh: '活动证据' }) }),
-  Object.freeze({ id: 'identity-name', defaultOpen: true, title: Object.freeze({ en: 'On the name — X / ZERO / ALEPH', zh: '关于名字 — X / ZERO / ALEPH' }) })
+  Object.freeze({ id: 'observatory-analytics', defaultOpen: false, title: Object.freeze({ en: 'Repository analytics', zh: '仓库分析' }) }),
+  Object.freeze({ id: 'activity-cadence', defaultOpen: false, title: Object.freeze({ en: 'Cadence raster', zh: '活动节奏栅格' }) }),
+  Object.freeze({ id: 'activity-console', defaultOpen: false, title: Object.freeze({ en: 'Live console', zh: '实时终端' }) }),
+  Object.freeze({ id: 'activity-evidence', defaultOpen: false, title: Object.freeze({ en: 'Activity evidence', zh: '活动证据' }) }),
+  Object.freeze({ id: 'identity-name', defaultOpen: false, title: Object.freeze({ en: 'On the name — X / ZERO / ALEPH', zh: '关于名字 — X / ZERO / ALEPH' }) })
 ]);
 
 export const PROFILE_DISCLOSURE_BY_LOCALE = Object.freeze({
