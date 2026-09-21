@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 26;
+const STATE_SCHEMA_VERSION = 27;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -935,6 +935,36 @@ const sectionChrome = (t, index, height) => {
   '</g>';
 };
 
+const cosmicEditorialAtmosphereSvg = (t, index, height, mode = 'field') => {
+  const colorA = signalColor(index);
+  const colorB = signalColor(index + 3);
+  const stars = Array.from({ length: 11 }, (_, i) => {
+    const x = i < 6
+      ? 928 + ((i * 37 + index * 19) % 184)
+      : 74 + ((i * 53 + index * 17) % 184);
+    const y = 126 + ((i * 79 + index * 31) % Math.max(80, height - 190));
+    const r = .45 + (i % 4) * .27;
+    const fill = i % 5 === 0 ? colorA : i % 7 === 0 ? colorB : semanticColors.starWhite;
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(2) +
+      '" fill="' + fill + '" opacity="' + (.07 + (i % 6) * .035).toFixed(2) + '">' +
+      (i % 4 === 0
+        ? '<animate attributeName="opacity" values=".05;.42;.05" dur="' +
+          (12.5 + i * .71 + index * .09).toFixed(1) + 's" repeatCount="indefinite"/>'
+        : '') +
+    '</circle>';
+  }).join('');
+  const trailY = Math.max(118, Math.min(height - 52, 152 + (index % 5) * 44));
+  return '<g data-cosmic-atmosphere="' + mode + '" opacity=".72">' +
+    stars +
+    '<path d="M 930 ' + trailY + ' C 982 ' + (trailY - 18) + ', 1044 ' + (trailY + 14) +
+      ', 1114 ' + (trailY - 6) + '" fill="none" stroke="' + colorA +
+      '" stroke-width=".65" opacity=".18" stroke-dasharray="1 12">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-72" dur="' +
+      (24 + index * .43).toFixed(1) + 's" repeatCount="indefinite"/>' +
+    '</path>' +
+  '</g>';
+};
+
 const kineticGlyph = (t, index, x = 1088, y = 58, scale = 1) => {
   const colorA = signalColor(index);
   const colorB = signalColor(index + 2);
@@ -1832,6 +1862,35 @@ const galaxyPortfolioSvg = (themeName) => {
     '</g>';
   }).join('');
 
+  const projectStars = sourceRepos.slice(0, 10).map((repo, i) => {
+    const armIndex = i % 4;
+    const pts = portfolioSpiralPoints(cx, cy, armIndex, 29, 252, .56);
+    const pointIndex = Math.min(pts.length - 2, 9 + Math.floor(i / 4) * 5 + (i % 4));
+    const point = pts[pointIndex];
+    const stars = Number(repo.stargazers_count || 0);
+    const ageDays = Math.max(0, (Date.now() - (Date.parse(repo.pushed_at || '') || 0)) / 86400000);
+    const recent = ageDays <= 30;
+    const radius = Math.min(7.4, 2.6 + Math.log2(stars + 2) * .78 + (recent ? 1.1 : 0));
+    const color = languageColor(repo.language, armColors[armIndex]);
+    const tail = recent
+      ? '<line x1="' + (point[0] - 26).toFixed(1) + '" y1="' + (point[1] - 9).toFixed(1) +
+        '" x2="' + (point[0] - 5).toFixed(1) + '" y2="' + (point[1] - 2).toFixed(1) +
+        '" stroke="' + color + '" stroke-width=".8" opacity=".34" data-project-comet-tail="1">' +
+          '<animate attributeName="opacity" values=".08;.48;.08" dur="' + (8.6 + i * .47).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '</line>'
+      : '';
+    return '<g data-project-star="' + i + '" data-project-recent="' + (recent ? 'true' : 'false') + '">' +
+      tail +
+      '<circle cx="' + point[0].toFixed(1) + '" cy="' + point[1].toFixed(1) + '" r="' + radius.toFixed(2) +
+        '" fill="' + color + '" opacity="' + (recent ? '.92' : '.60') + '">' +
+        '<title>' + xml(repo.name + ' · ' + (repo.language || 'Source') + ' · ★' + stars) + '</title>' +
+        (recent ? '<animate attributeName="r" values="' + (radius*.82).toFixed(2) + ';' +
+          (radius*1.14).toFixed(2) + ';' + (radius*.82).toFixed(2) + '" dur="' +
+          (6.2 + i * .31).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+      '</circle>' +
+    '</g>';
+  }).join('');
+
   const rotatingDust = '<g data-galaxy-rotation="slow-spiral">' +
     sectors.map((sector,armIndex)=>{
       const pts=portfolioSpiralPoints(cx,cy,armIndex,19,214,.53);
@@ -1890,6 +1949,7 @@ const galaxyPortfolioSvg = (themeName) => {
     meteorShowerSvg(1200,640,3,811) +
     rotatingDust +
     armPaths +
+    projectStars +
     '<circle cx="' + cx + '" cy="' + cy + '" r="86" fill="url(#portfolioCore)" opacity=".70">' +
       '<animate attributeName="r" values="78;94;78" dur="17s" repeatCount="indefinite"/>' +
     '</circle>' +
@@ -1920,6 +1980,22 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     const y=(17+i*41+(i%13)*23+i*i*7)%704+12;
     return '<circle cx="'+x+'" cy="'+y+'" r="'+(.35+(i%5)*.18).toFixed(2)+'" fill="'+(i%23===0?semanticColors.cyan:semanticColors.starWhite)+'" opacity="'+(.08+(i%7)*.05).toFixed(2)+'"/>';
   }).join('');
+  const mobileProjectStars=sourceRepos.slice(0,8).map((repo,i)=>{
+    const armIndex=i%4;
+    const pts=portfolioSpiralPoints(cx,cy,armIndex,21,202,.62);
+    const p=pts[Math.min(pts.length-2,9+Math.floor(i/4)*5+(i%4))];
+    const stars=Number(repo.stargazers_count||0);
+    const ageDays=Math.max(0,(Date.now()-(Date.parse(repo.pushed_at||'')||0))/86400000);
+    const recent=ageDays<=30;
+    const radius=Math.min(6.4,2.5+Math.log2(stars+2)*.66+(recent?.9:0));
+    const color=languageColor(repo.language,sectors[armIndex][1]);
+    return '<g data-mobile-project-star="'+i+'" data-project-recent="'+(recent?'true':'false')+'">' +
+      (recent?'<line x1="'+(p[0]-18).toFixed(1)+'" y1="'+(p[1]-7).toFixed(1)+'" x2="'+(p[0]-4).toFixed(1)+'" y2="'+(p[1]-2).toFixed(1)+'" stroke="'+color+'" stroke-width=".7" opacity=".32"/>':'') +
+      '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+radius.toFixed(2)+'" fill="'+color+'" opacity="'+(recent?'.9':'.58')+'"><title>'+xml(repo.name)+'</title>' +
+      (recent?'<animate attributeName="opacity" values=".48;1;.48" dur="'+(6.4+i*.4).toFixed(1)+'s" repeatCount="indefinite"/>':'') +
+      '</circle></g>';
+  }).join('');
+
   const arms=sectors.map((sector,armIndex)=>{
     const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,.62);
     const path=smoothPathFromPoints(pts);
@@ -1944,6 +2020,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
       '<animateTransform attributeName="transform" type="rotate" from="0 '+cx+' '+cy+'" to="360 '+cx+' '+cy+'" dur="154s" repeatCount="indefinite"/>' +
     '</g>' +
     arms +
+    mobileProjectStars +
     '<circle cx="'+cx+'" cy="'+cy+'" r="70" fill="url(#mobilePortfolioCore)" opacity=".74"><animate attributeName="r" values="64;78;64" dur="18s" repeatCount="indefinite"/></circle>' +
     '<circle cx="'+cx+'" cy="'+cy+'" r="16" fill="'+semanticColors.starWhite+'"/>' +
     '<text x="'+cx+'" y="'+(cy+5)+'" fill="'+cosmicTheme.bg+'" font-family="Georgia,Times New Roman,serif" font-size="15" font-weight="700" text-anchor="middle">X</text>' +
@@ -2019,6 +2096,7 @@ const researchAtlasSvg = (themeName) => {
 
   return `<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="relation-matrix" data-motion-grammar="scan-pulse" width="1200" height="${height}" viewBox="0 0 1200 ${height}">
     <rect width="1200" height="${height}" fill="${t.bg}"/>
+    ${cosmicEditorialAtmosphereSvg(t, 1, height, 'signal-nebula')}
     <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH RELATIONS / 01</text>
     <text x="64" y="78" fill="${t.ink}" font-family="Georgia,'Times New Roman',serif" font-size="30">Repository × research signal matrix</text>
     <text x="64" y="102" fill="${t.muted}" font-family="Arial,Helvetica,sans-serif" font-size="10">Derived from public repository topics, names, descriptions, and code-language context.</text>
@@ -2371,6 +2449,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-layout="three-column-safe-grid" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace" width="1200" height="450" viewBox="0 0 1200 450">' +
     '<rect width="1200" height="450" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 13, 450, 'constellation-dust') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM CONSTELLATION / 13</text>' +
     '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
     '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Three fixed columns · bounded labels · relationship thread kept outside text.</text>' +
@@ -2414,6 +2493,7 @@ const activityFlowSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="dual-timeline" data-motion-grammar="timeline-tracer-halo" width="1200" height="390" viewBox="0 0 1200 390">' +
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 14, 390, 'chronology-comet') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY FLOW / 14</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Two chronologies, no activity score</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
@@ -2813,6 +2893,7 @@ const profileObservatorySvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="spectral-type-grid" data-motion-grammar="trace-breathe" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
+    cosmicEditorialAtmosphereSvg(t, 12, height, 'stellar-observation') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">REPOSITORY OBSERVATORY / 12</text>' +
     '<text x="64" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Portfolio scale and propagation, one glance</text>' +
     '<line x1="64" y1="102" x2="1136" y2="102" stroke="'+t.line+'"/>' +
@@ -3099,6 +3180,7 @@ const openSourceFootprintSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="alluvial-flow" data-motion-grammar="dash-flow" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
+    cosmicEditorialAtmosphereSvg(t, 9, height, 'collaboration-stream') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE FLOW / 09</text>' +
     '<text x="64" y="78" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Contribution types flow into public repositories</text>' +
     '<text x="1136" y="78" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">'+externalContributions.length+' CONTRIBUTED REPOS / 365D</text>' +
@@ -3339,6 +3421,7 @@ const longViewSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" data-visual-grammar="archive-bridge" data-motion-grammar="long-view-drift">' +
     '<rect width="1200" height="300" fill="' + t.bg + '"/>' +
+    cosmicEditorialAtmosphereSvg(t, 18, 300, 'archive-horizon') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LONG VIEW / 18</text>' +
     '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Profile is the snapshot. Archive is the long view.</text>' +
     '<text x="64" y="106" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">A compact bridge from current public signals to the growing personal archive.</text>' +
@@ -4664,7 +4747,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="cinematic-cosmic-portfolio-v26" data-render-contract="26" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="cinematic-cosmic-portfolio-v27" data-render-contract="27" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 

@@ -1553,3 +1553,13 @@ The Open Source domain gains a native 3D contribution view inspired by the usefu
 The full 53-week × 7-day calendar is projected into an isometric field. Active cells receive logarithmically scaled extrusions with separate top / left / right faces; zero cells stay on the ground plane. Motion is limited to one slow scan and one tracer rather than hundreds of independently animated towers.
 
 The information roles are deliberately orthogonal: snake = traversal and consumption; telemetry = exact statistics; depth field = spatial density; terrain = weekly ridge; trajectory = current-versus-previous comparison. Desktop and mobile are independently projected from the same live calendar.
+
+
+## Nineteenth-pass authority — live project stars + global cosmic atmosphere v27
+
+Galaxy Portfolio now maps the repository population itself, not only aggregate sector labels. Up to ten live public repositories become project stars placed on the four spiral sectors. Radius is driven by stars plus recent activity, color follows the repository's primary language when known, and repositories pushed in the last 30 days receive restrained comet tails. Mobile independently maps up to eight repositories.
+
+The rest of the page adopts a unified cosmic atmosphere without collapsing into repeated galaxy diagrams. Research, Systems, Open Source, Observatory, Activity, and Long View each receive a distinct low-opacity ambient signature in their margins:
+signal nebula, constellation dust, collaboration stream, stellar observation, chronology comet, and archive horizon.
+
+These atmospheres deliberately sit behind each module's existing data grammar. The global language is cosmic; the analytical semantics remain unique.

@@ -759,26 +759,26 @@ const compactRailAssets = new Set([
 const animationCeilings = new Map([
   ['header', 96],
   ['horizon', 16],
-  ['galaxy', 96],
-  ['research', 42],
+  ['galaxy', 120],
+  ['research', 58],
   ['research-mosaic', 48],
-  ['systems', 56],
+  ['systems', 72],
   ['capabilities', 42],
   ['contrib', 72],
   ['contrib3d', 18],
   ['terrain', 48],
   ['trajectory', 36],
-  ['observatory', 48],
+  ['observatory', 64],
   ['stars', 42],
   ['milestones', 56],
   ['topology', 110],
-  ['footprint', 48],
+  ['footprint', 64],
   ['console', 42],
-  ['activity', 56],
+  ['activity', 72],
   ['cadence', 36],
   ['name', 60],
   ['publications', 60],
-  ['archive', 28],
+  ['archive', 44],
   ['navigation', 48],
   ['ticker', 24],
   ['footer', 32]
@@ -1351,8 +1351,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="cinematic-cosmic-portfolio-v26"')) {
-      fail('v26 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="cinematic-cosmic-portfolio-v27"')) {
+      fail('v27 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1570,6 +1570,34 @@ for (const theme of ['light','dark']) {
   }
 }
 
+for (const theme of ['light','dark']) {
+  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+
+  if ((galaxy.match(/data-project-star=/g) || []).length < Math.min(6, Number(state.repositoriesChecked || 0)) ||
+      !galaxy.includes('data-project-recent=')) {
+    fail('Galaxy Portfolio lost live project-star encoding in ' + theme);
+  }
+  if ((mobileGalaxy.match(/data-mobile-project-star=/g) || []).length < Math.min(6, Number(state.repositoriesChecked || 0))) {
+    fail('mobile Galaxy Portfolio lost live project-star encoding in ' + theme);
+  }
+
+  const ambientContracts = [
+    ['research','signal-nebula'],
+    ['systems','constellation-dust'],
+    ['footprint','collaboration-stream'],
+    ['observatory','stellar-observation'],
+    ['activity','chronology-comet'],
+    ['archive','archive-horizon']
+  ];
+  for (const [stem, mode] of ambientContracts) {
+    const surface = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (!surface.includes('data-cosmic-atmosphere="' + mode + '"')) {
+      fail('global cosmic language missing ' + mode + ' atmosphere for ' + stem + ' in ' + theme);
+    }
+  }
+}
+
 const forbiddenExternalWidgets = [
   'github-readme-stats',
   'github-profile-trophy',
@@ -1763,7 +1791,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 26) fail('.profile-state.json version must be 17');
+if (state.version !== 27) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }
