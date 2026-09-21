@@ -1491,6 +1491,14 @@ const displayCollaborationPullRequests = [...profileSelections.collaborationPull
 const recentReleases = [...profileSelections.releases];
 const longViewRepos = [...profileSelections.longView];
 
+const portfolioRepos = [
+  ...new Map(
+    [...selectedRepos, ...recent]
+      .filter(Boolean)
+      .map(repo => [String(repo.name || repo.full_name || ''), repo])
+  ).values()
+].filter(repo => String(repo.name || repo.full_name || ''));
+
 const profileSignals = deriveProfileSignals({
   languageWeights: [...languageBytes.values()],
   repositories: sourceRepos,
@@ -1607,6 +1615,7 @@ const profileData = {
       languages: languages.map(([name]) => name),
       researchSignals: researchSignals.map(signal => signal.slug),
       recentRepositories: recent.map(repo => repo.name),
+      portfolioRepositories: portfolioRepos.map(repo => repo.name),
       collaborationRepositories: displayExternalContributions.map(item => item.nameWithOwner),
       collaborationPullRequests: displayCollaborationPullRequests.map(item => [item.repository, item.number]),
       releases: recentReleases.map(item => [item.repo, item.tag]),
@@ -2141,7 +2150,7 @@ const galaxyPortfolioSvg = (themeName) => {
     '</g>';
   }).join('');
 
-  const projectStars = sourceRepos.slice(0, 10).map((repo, i) => {
+  const projectStars = portfolioRepos.map((repo, i) => {
     const armIndex = i % 4;
     const pts = portfolioSpiralPoints(cx, cy, armIndex, 29, 252, .56);
     const pointIndex = Math.min(pts.length - 2, 9 + Math.floor(i / 4) * 5 + (i % 4));
@@ -2273,7 +2282,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     durations:(dna?.durations || domainVisualManifest.galaxy.durations).map(value=>value*.96),
     motion:'spiral-parallax-mobile'
   });
-  const mobileProjectStars=sourceRepos.slice(0,8).map((repo,i)=>{
+  const mobileProjectStars=portfolioRepos.map((repo,i)=>{
     const armIndex=i%4;
     const pts=portfolioSpiralPoints(cx,cy,armIndex,21,202,.62);
     const p=pts[Math.min(pts.length-2,9+Math.floor(i/4)*5+(i%4))];
