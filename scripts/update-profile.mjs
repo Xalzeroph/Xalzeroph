@@ -525,7 +525,8 @@ const requiredGeneratedFiles = [
   new URL('../assets/profile-header-light.svg', import.meta.url),
   new URL('../assets/profile-header-dark.svg', import.meta.url),
   new URL('../assets/profile-observatory-light.svg', import.meta.url),
-  new URL('../assets/profile-observatory-dark.svg', import.meta.url)
+  new URL('../assets/profile-observatory-dark.svg', import.meta.url),
+  new URL('../assets/links/', import.meta.url)
 ];
 
 const generatedSurfaceReady = (
@@ -2585,15 +2586,134 @@ const normalizedLink = value => {
   return /^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '');
 };
 
+const linkPillRegistry = new Map();
+
+const linkPillKind = (label, href, options = {}) => {
+  if (options.kind) return options.kind;
+  const value = (String(label || '') + ' ' + String(href || '')).toLowerCase();
+  if (/orcid\.org|\borcid\b/.test(value)) return 'orcid';
+  if (/github\.com/.test(value) && /\/pull\//.test(value)) return 'pr';
+  if (/github\.com/.test(value) && /\/releases?\//.test(value)) return 'release';
+  if (/github\.com/.test(value)) return 'github';
+  if (/youtube\.com|youtu\.be/.test(value)) return 'youtube';
+  if (/instagram\.com/.test(value)) return 'instagram';
+  if (/(?:^|\W)x\.com|twitter\.com/.test(value)) return 'x';
+  if (/patreon\.com/.test(value)) return 'patreon';
+  if (/linkedin\.com/.test(value)) return 'linkedin';
+  if (/mastodon|fosstodon/.test(value)) return 'mastodon';
+  if (/bsky\.app|bluesky/.test(value)) return 'bluesky';
+  if (/^#/.test(String(href || ''))) return 'anchor';
+  if (/^https?:\/\//.test(String(href || ''))) return 'website';
+  return 'link';
+};
+
+const linkPillTheme = kind => ({
+  website: { bg: '#0969da', fg: '#ffffff', mark: '↗' },
+  github: { bg: '#24292f', fg: '#ffffff', mark: 'GH' },
+  orcid: { bg: '#a6ce39', fg: '#17220a', mark: 'iD' },
+  youtube: { bg: '#cf222e', fg: '#ffffff', mark: '▶' },
+  instagram: { bg: '#bf3989', fg: '#ffffff', mark: '◎' },
+  x: { bg: '#24292f', fg: '#ffffff', mark: 'X' },
+  patreon: { bg: '#bc4c00', fg: '#ffffff', mark: 'P' },
+  linkedin: { bg: '#0969da', fg: '#ffffff', mark: 'in' },
+  mastodon: { bg: '#8250df', fg: '#ffffff', mark: 'M' },
+  bluesky: { bg: '#218bff', fg: '#ffffff', mark: 'B' },
+  pr: { bg: '#8250df', fg: '#ffffff', mark: 'PR' },
+  release: { bg: '#1a7f37', fg: '#ffffff', mark: 'R' },
+  anchor: { bg: '#57606a', fg: '#ffffff', mark: '§' },
+  language: { bg: '#30363d', fg: '#ffffff', mark: '文' },
+  link: { bg: '#57606a', fg: '#ffffff', mark: '↗' }
+}[kind] || { bg: '#57606a', fg: '#ffffff', mark: '↗' });
+
+const pillVisualUnits = value =>
+  [...String(value || '')].reduce((sum, char) =>
+    sum + (/[^\u0000-\u00ff]/.test(char) ? 1.8 : /[A-Z0-9]/.test(char) ? 1.05 : .92), 0);
+
+const pillSlug = value => String(value || '')
+  .toLowerCase()
+  .replace(/https?:\/\//g, '')
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-+|-+$/g, '')
+  .slice(0, 44) || 'link';
+
+const linkPillSvg = descriptor => {
+  const theme = linkPillTheme(descriptor.kind);
+  const label = compactText(descriptor.label, 48);
+  const mark = theme.mark;
+  const labelUnits = pillVisualUnits(label);
+  const markWidth = Math.max(24, 14 + pillVisualUnits(mark) * 7);
+  const width = Math.max(68, Math.min(360, Math.ceil(28 + markWidth + labelUnits * 7.4)));
+  const labelX = 14 + markWidth;
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="28" viewBox="0 0 ' + width + ' 28" role="img" aria-label="' + xml(label) + '">' +
+    '<rect x=".5" y=".5" width="' + (width - 1) + '" height="27" rx="13.5" fill="' + theme.bg + '" stroke="' + theme.bg + '"/>' +
+    '<circle cx="' + (13 + markWidth / 2) + '" cy="14" r="' + Math.min(9.2, markWidth / 2 - 2) + '" fill="#ffffff" fill-opacity=".16"/>' +
+    '<text x="' + (13 + markWidth / 2) + '" y="17.2" fill="' + theme.fg + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (mark.length > 1 ? 7.2 : 9.2) + '" font-weight="800" text-anchor="middle">' + xml(mark) + '</text>' +
+    '<text x="' + labelX + '" y="17.4" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="10.4" font-weight="700">' + xml(label) + '</text>' +
+  '</svg>';
+};
+
 const linkChip = (label, href, options = {}) => {
   const url = String(href || '').trim();
   if (!url) return xml(label);
-  const body =
-    (options.strong ? '<b>' : '') +
-    xml(label) +
-    (options.arrow ? ' ↗' : '') +
-    (options.strong ? '</b>' : '');
-  return '<kbd><a href="' + xml(url) + '">' + body + '</a></kbd>';
+
+  const kind = linkPillKind(label, url, options);
+  const display = compactText(
+    String(label || '') + (options.arrow ? ' ↗' : ''),
+    48
+  );
+  const key = kind + '|' + display + '|' + url;
+  let descriptor = linkPillRegistry.get(key);
+
+  if (!descriptor) {
+    const stem = pillSlug(kind + '-' + display);
+    let filename = stem + '.svg';
+    let collision = 1;
+    const used = new Set([...linkPillRegistry.values()].map(item => item.filename));
+    while (used.has(filename)) filename = stem + '-' + (++collision) + '.svg';
+
+    descriptor = { kind, label: display, href: url, filename };
+    linkPillRegistry.set(key, descriptor);
+  }
+
+  return '<a href="' + xml(url) + '"><img alt="' + xml(display) + '" src="./assets/links/' + xml(descriptor.filename) + '" height="28"></a>';
+};
+
+const writeLinkPillAssets = async () => {
+  const dir = new URL('links/', ASSETS);
+  await fs.mkdir(dir, { recursive: true });
+
+  const expected = new Set();
+  for (const descriptor of linkPillRegistry.values()) {
+    expected.add(descriptor.filename);
+    await fs.writeFile(
+      new URL(descriptor.filename, dir),
+      linkPillSvg(descriptor)
+    );
+  }
+
+  for (const name of await fs.readdir(dir)) {
+    if (name.endsWith('.svg') && !expected.has(name)) {
+      await fs.unlink(new URL(name, dir));
+    }
+  }
+};
+
+const languageSwitchMarkdown = (locale = 'en') => {
+  const english = linkChip('English', './README.md', { kind: 'language' });
+  const chinese = linkChip('中文', './README.zh-CN.md', { kind: 'language' });
+  return '<p align="right">' +
+    (locale === 'zh' ? english + ' &nbsp;' + chinese : english + ' &nbsp;' + chinese) +
+    '</p>';
+};
+
+const replaceLanguageSwitch = (source, locale = 'en') => {
+  const next = source.replace(
+    /^<p align="right">[^\n]*<\/p>$/m,
+    languageSwitchMarkdown(locale)
+  );
+  if (next === source) throw new Error('Language switch rail not found');
+  return next;
 };
 
 const identityMarkdown = (locale = 'en') => {
@@ -3083,6 +3203,7 @@ for (const themeName of Object.keys(themes)) {
 }
 
 let readme = await fs.readFile(README, 'utf8');
+readme = replaceLanguageSwitch(readme, 'en');
 readme = replaceMarker(readme, 'profile_identity', identityMarkdown('en'));
 readme = replaceMarker(readme, 'publication_stream', publicationsMarkdown('en'));
 readme = replaceMarker(readme, 'current_signal', currentSignalMarkdown('en'));
@@ -3095,6 +3216,7 @@ readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en
 await fs.writeFile(README, readme);
 
 let readmeZh = await fs.readFile(README_ZH, 'utf8');
+readmeZh = replaceLanguageSwitch(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_identity', identityMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'publication_stream', publicationsMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'current_signal', currentSignalMarkdown('zh'));
@@ -3105,6 +3227,8 @@ readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMa
 await writeNavigationAssets(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);
+
+await writeLinkPillAssets();
 
 await fs.writeFile(
   DATA,
