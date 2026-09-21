@@ -1525,6 +1525,23 @@ const latestBuildingRepo = sourceRepos[0] || null;
 const latestShippingRelease = recentReleases[0] || null;
 const latestContribution = displayCollaborationPullRequests[0] || null;
 
+const canonicalProfileSite = (() => {
+  const raw = String(profileAuthority.blog || '').trim();
+  if (!raw) return null;
+  const normalized = /^https?:\/\//i.test(raw)
+    ? raw
+    : 'https://' + raw.replace(/^\/+/, '');
+  try {
+    const parsed = new URL(normalized);
+    return Object.freeze({
+      url: parsed.toString(),
+      host: parsed.hostname.replace(/^www\./, '') || parsed.toString()
+    });
+  } catch {
+    return null;
+  }
+})();
+
 const currentNow = {
   building: latestBuildingRepo
     ? {
@@ -1555,18 +1572,7 @@ const currentNow = {
         state: latestContribution.state || ''
       }
     : null,
-  site: profileAuthority.blog
-    ? {
-        url: normalizedLink(profileAuthority.blog),
-        host: (() => {
-          try {
-            return new URL(normalizedLink(profileAuthority.blog)).hostname.replace(/^www\./, '');
-          } catch {
-            return profileAuthority.blog;
-          }
-        })()
-      }
-    : null
+  site: canonicalProfileSite
 };
 
 const profileData = {
