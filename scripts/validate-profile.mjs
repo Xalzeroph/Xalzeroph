@@ -170,10 +170,10 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
 
 if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
 if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
-if (!readme.includes('<sub><b>NOW / LIVE WORK POINTERS</b></sub>')) fail('English live NOW signal missing');
+if (!readme.includes('<sub><b>LIVE WORK POINTERS</b></sub>')) fail('English live work-pointer heading missing');
 if (!readme.includes('<sub><b>BUILDING</b></sub>')) fail('English building signal missing');
 if (!readme.includes('<sub><b>SHIPPING</b></sub>')) fail('English shipping signal missing');
-if (!readmeZh.includes('<sub><b>NOW · 当前 / 实时工作指针</b></sub>')) fail('Chinese live NOW signal missing');
+if (!readmeZh.includes('<sub><b>实时工作指针</b></sub>')) fail('Chinese live work-pointer heading missing');
 if (!readmeZh.includes('<sub><b>构建中</b></sub>')) fail('Chinese building signal missing');
 if (!readmeZh.includes('<sub><b>已发布</b></sub>')) fail('Chinese shipping signal missing');
 
@@ -1804,11 +1804,11 @@ for (const [locale, source] of readmes) {
     const rows = laneLabels.filter(label =>
       currentSignalMatch[1].includes('<sub><b>' + label + '</b></sub>')
     ).length;
-    if (rows < 3 || rows > 4) {
-      fail(locale + ' Current Signal must expose 3-4 separated editorial ledger lanes');
+    if (rows !== 4) {
+      fail(locale + ' Current Signal must expose exactly four live-work lanes');
     }
-    if (/<table\b|<tr\b|<td\b/i.test(currentSignalMatch[1])) {
-      fail(locale + ' Current Signal must remain text-led rather than table/dashboard UI');
+    if (!currentSignalMatch[1].includes('data-profile-now-layout="asymmetric-live-grid"')) {
+      fail(locale + ' Current Signal must use the asymmetric live-grid composition');
     }
     const hrefs = [...currentSignalMatch[1].matchAll(/href="([^"]+)"/g)]
       .map(match => match[1].replaceAll('&amp;', '&'));
