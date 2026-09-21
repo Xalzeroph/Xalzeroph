@@ -1979,12 +1979,6 @@ const profileHeaderSvg = (themeName) => {
   const mainGalaxyX = 1014 + (Number(composition.centerX || .5) - .5) * 116;
   const mainGalaxyY = 174 + (Number(composition.centerY || .5) - .5) * 108;
   const displayName = profileAuthority.name || profileAuthority.login || username;
-  const liveContext = compactText(
-    profileAuthority.bio ||
-      researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · ') ||
-      'Open-source systems',
-    74
-  );
   const heroBioLines = wrapDisplayLines(
     profileAuthority.bio ||
       researchSignals.slice(0, 4).map(signal => titleCaseTopic(signal.slug)).join(' · '),
@@ -1997,6 +1991,12 @@ const profileHeaderSvg = (themeName) => {
     totals.active30 + ' active / 30d',
     contributionSummary.total + ' contributions'
   ].join(' · ');
+  const heroCodeMix = compactText(
+    languages.slice(0, 4)
+      .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
+      .join(' · '),
+    74
+  );
 
   const stars = animatedStarfieldSvg(1200, 500, heroStarCount, 17, {
     id: 'hero-desktop',
@@ -2107,7 +2107,7 @@ const profileHeaderSvg = (themeName) => {
     ).join('') +
     '<text x="66" y="328" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">LIVE CONTEXT</text>' +
     '<text x="154" y="328" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(compactText(heroStatus, 74)) + '</text>' +
-    '<text x="66" y="356" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.05">UNKNOWN → ZERO → ALEPH → ∞</text>' +
+    '<text x="66" y="356" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.05">' + xml(heroCodeMix.toUpperCase()) + '</text>' +
     '<text x="1136" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · DEEP FIELD</text>' +
     '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
     signalRail +
@@ -4294,10 +4294,7 @@ const normalizedLink = value => {
 };
 
 const profileSiteUrl = path => {
-  const candidates = [
-    profileAuthority.blog,
-    'https://' + username + '.github.io/'
-  ].filter(Boolean);
+  const candidates = [profileAuthority.blog].filter(Boolean);
 
   for (const candidate of candidates) {
     try {
@@ -5002,6 +4999,12 @@ const mobileHeaderSvg = (themeName) => {
     totals.active30 + ' active',
     contributionSummary.total + ' contributions'
   ].join(' · ');
+  const mobileCodeMix = compactText(
+    languages.slice(0, 3)
+      .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
+      .join(' · '),
+    64
+  );
   const stars = animatedStarfieldSvg(720, 680, mobileStarCount, 619, {
     id: 'hero-mobile',
     opacityScale: .90,
@@ -5066,7 +5069,7 @@ const mobileHeaderSvg = (themeName) => {
       (index === 1 ? ' font-style="italic"' : '') + '>' + xml(line) + '</text>'
     ).join('') +
     '<text x="42" y="306" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">' + xml(compactText(mobileStatus, 70)) + '</text>' +
-    '<text x="42" y="650" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">UNKNOWN → ZERO → ALEPH → ∞ · DEEP FIELD</text>' +
+    '<text x="42" y="650" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(mobileCodeMix.toUpperCase()) + '</text>' +
   '</svg>';
 };
 
