@@ -1,4 +1,6 @@
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-header-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-header-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-zh-light.svg">
   <img alt="实时 GitHub 资料页头。" src="./assets/profile-header-zh-light.svg" width="100%">
@@ -39,6 +41,8 @@
 ## 研究图谱
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-research-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-research-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-zh-light.svg">
   <img alt="由公开 GitHub 元数据推导的仓库 × 研究信号矩阵。" src="./assets/profile-research-zh-light.svg" width="100%">
@@ -98,6 +102,8 @@
 ## 系统
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-systems-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-systems-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-systems-zh-light.svg">
   <img alt="由当前精选仓库自动生成的动态系统星座。" src="./assets/profile-systems-zh-light.svg" width="100%">
@@ -151,6 +157,8 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 ## 开源
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footprint-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-footprint-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-zh-light.svg">
   <img alt="提交、PR 与评审流向公开仓库的动态 alluvial 流图。" src="./assets/profile-footprint-zh-light.svg" width="100%">
@@ -203,6 +211,8 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 ## 观测台
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-observatory-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-zh-light.svg">
   <img alt="展示新鲜度、仓库数量、语言、Star、Fork 与发布状态的仓库健康观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
@@ -248,6 +258,8 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 ## 活动
 
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-activity-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-activity-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
   <img alt="由实时仓库数据生成的动态工作与发布活动流。" src="./assets/profile-activity-zh-light.svg" width="100%">
