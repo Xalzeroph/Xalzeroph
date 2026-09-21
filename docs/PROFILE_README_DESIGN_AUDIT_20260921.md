@@ -636,3 +636,188 @@ Consequences:
 The pull-request preview artifact explicitly enables hidden files so `.profile-state.json` is included alongside README, canonical data, and assets. The preview is therefore a complete internally consistent generated snapshot, not a partial rendering package.
 
 Finally, hyperlink treatment is a profile-wide contract: every HTML hyperlink in either localized README must render through the local capsule system. Bare `<a>` UI links and `<kbd>` pseudo-chips are rejected by validation.
+
+
+### Information architecture v5 — five owner modules
+
+The profile is now organized around **five factual owner modules**, plus an identity/navigation fold above them and provenance/identity disclosures below them.
+
+The goal is not fewer visuals. The goal is fewer competing information owners.
+
+#### 0. Identity fold — not a content module
+
+Owns only:
+
+- identity / Bio / stable signature;
+- Website, GitHub, ORCID and public social navigation;
+- canonical `NOW` — Building / Shipping / Contributing;
+- visual section navigation.
+
+The identity ticker is decorative/semantic identity motion. It must not repeat NOW values, repository metrics, or activity chronology.
+
+#### 1. Research
+
+Owns:
+
+- repository ↔ research-signal semantics;
+- research-topic relationships;
+- research topology;
+- public research outputs from ORCID.
+
+Subviews:
+
+1. **Research Atlas** — matrix / heatmap vocabulary.
+2. **Research Topology** — node-link network vocabulary.
+3. **Research Outputs** — publication constellation + evidence list, conditional on ORCID works.
+
+Research owns topics. Other modules must not repeat topic lists.
+
+#### 2. Systems
+
+Owns:
+
+- source-repository identity;
+- selected-system identity and descriptions;
+- aggregate technical/language capability;
+- repository-level operational facts;
+- complete source-repository catalog.
+
+Subviews:
+
+1. **System Constellation** — selected systems as a spatial constellation.
+2. **Capability Spectrum** — aggregate language/runtime composition; redesign toward radial/polar vocabulary instead of bars.
+3. **Portfolio Pulse** — aggregate repository counts / Stars / Forks / active-source facts.
+4. **Repository Evidence** — selected descriptions plus complete source index.
+
+Systems owns repository counts, language composition, Stars/Forks, descriptions and licenses. Observatory and Activity must not repeat them.
+
+#### 3. Observatory
+
+Owns **historical quantitative behavior only**.
+
+Subviews:
+
+1. **Observatory Overview** — current-vs-previous longitudinal summary.
+2. **Contribution Rhythm** — calendar heatmap.
+3. **Contribution Terrain** — line/area terrain.
+4. **Activity Trajectory** — paired comparative bars / slope semantics.
+5. **Star Momentum** — time-series line + area.
+6. **Milestones** — radial progress / objective thresholds.
+
+Observatory must not contain repository inventory, collaboration PR counts, release counts, language mix, or current-project metadata.
+
+#### 4. Collaboration
+
+Owns external open-source work only.
+
+Subviews:
+
+1. **Collaboration Flow** — redesign the current footprint as a ribbon / Sankey-like flow from the identity to external repositories.
+2. **Recent PR Evidence** — canonical public PR evidence.
+
+The canonical `NOW.contributing` PR is shown only in the identity fold and is excluded from the detailed recent-PR evidence list to prevent duplication.
+
+#### 5. Activity
+
+Owns chronology and operational provenance.
+
+Subviews:
+
+1. **Activity Flow** — two-lane event timeline for pushes and releases.
+2. **Historical Evidence** — event list, excluding the canonical NOW building/shipping items.
+3. **Live Console** — terminal-style operational summary, without repeating repository metrics.
+4. **Profile Pipeline** — GitHub-native workflow health and provenance.
+
+Activity owns dates/chronology. Systems must not repeat recent-push dates; NOW must not repeat dates.
+
+#### Tail disclosures
+
+The X / ZERO / ALEPH identity geometry remains a non-data narrative disclosure after the factual modules.
+
+### Visualization grammar
+
+Each major information owner should have a different primary visual grammar.
+
+- Identity: projected polyhedron / axes / orbital particles.
+- Navigation: serpentine reading path.
+- Research Atlas: matrix / heatmap.
+- Research Topology: graph / network.
+- Publications: constellation.
+- Systems: constellation/orbit for selected systems.
+- Capability: polar/radial fan.
+- Portfolio Pulse: compact numeric blocks / micro-gauges.
+- Observatory overview: small-multiple longitudinal command surface.
+- Contribution rhythm: calendar heatmap.
+- Terrain: line/area landscape.
+- Trajectory: comparative bars / slope.
+- Stars: line/area sparkline.
+- Milestones: progress rings.
+- Collaboration: Bezier ribbon / Sankey-like flow.
+- Activity: two-lane timeline.
+- Console: terminal / waveform.
+- Pipeline: native GitHub workflow badges + Alert.
+- Name: typographic path / ordered-subsequence geometry.
+
+Repeated orbit/ring and repeated rectangular-bar vocabularies should be progressively eliminated.
+
+### Motion vocabulary
+
+Use the full animation vocabulary, but assign techniques to semantic roles rather than applying every effect everywhere:
+
+- stroke draw;
+- stroke dash phase;
+- path tracer;
+- animateMotion data packet;
+- orbital rotation;
+- counter-rotation;
+- radial pulse;
+- opacity breathing;
+- staggered reveal;
+- scanline;
+- clip-path wipe;
+- mask reveal;
+- bar growth;
+- area reveal;
+- timeline sweep;
+- radar sweep;
+- particle drift;
+- beacon pulse;
+- ribbon flow;
+- cursor blink;
+- waveform phase;
+- parallax translation;
+- endpoint halo;
+- gradient/halo breathing where performance permits.
+
+A module should have one dominant motion metaphor and at most two supporting metaphors. Adjacent modules must not share the same dominant metaphor.
+
+### Typography system
+
+GitHub cannot guarantee downloaded webfonts inside profile SVGs, so the design uses stable system stacks:
+
+- **Display/editorial:** `Georgia, Cambria, "Times New Roman", serif`.
+- **Interface/body:** `-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif`.
+- **Data/technical:** `ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace`.
+
+1200px SVG token targets:
+
+- hero display: 40–46px;
+- module title: 26–30px;
+- subhead: 15–18px;
+- primary body/data labels: 11–14px;
+- secondary metadata: 9.5–11px;
+- micro labels: 8.5–9.5px, never carrying essential meaning alone.
+
+Critical labels must never depend on 7px text. Small text may annotate, but not carry the only copy of a fact.
+
+### De-duplication contract
+
+The same mutable fact should have exactly one owner module.
+
+Allowed cross-module repetition is limited to:
+
+- entity names needed to identify a link;
+- a compact NOW pointer to the latest event;
+- a navigation label that points to the owning module.
+
+Repeated numeric values, dates, topic lists, descriptions, and status labels across modules are considered architecture regressions and should be removed or gated.
