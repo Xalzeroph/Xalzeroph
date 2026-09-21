@@ -21,7 +21,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>NOW</sub><br><sub>构建</sub> <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> &nbsp;·&nbsp; <sub>发布</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a> &nbsp;·&nbsp; <sub>协作</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a></p>
+<p align="center"><sub>NOW / 当前</sub><br><sub>构建</sub> <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>发布</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>协作</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> <sub>· 2026-09-20</sub></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -100,6 +100,17 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <sub>Agent Orchestration · AI Agents · Browser Automation</sub>
 </td></tr></table>
 <!-- selected_systems ends -->
+
+</details>
+
+<details>
+<summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>
+
+<br>
+
+<!-- repository_catalog starts -->
+• <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>— Python · 2 ★ · 1 分支 · 更新 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><b>AnchorBell</b></a> <sub>— Rust · 3 ★ · 更新 2026-09-20</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><b>vehicle-window-restoration</b></a> <sub>— Python · 1 ★ · 更新 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><b>Charterion</b></a> <sub>— TypeScript · 3 ★ · 更新 2026-09-08</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><b>C-ACT</b></a> <sub>— Python · 1 ★ · 更新 2026-07-18</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><b>math_modeling-agent</b></a> <sub>— Python · 1 ★ · 更新 2026-05-23</sub><br>
+<!-- repository_catalog ends -->
 
 </details>
 
