@@ -8,7 +8,7 @@ const ASSETS = new URL('../assets/', import.meta.url);
 const STATE = new URL('../.profile-state.json', import.meta.url);
 const DATA = new URL('../profile-data.json', import.meta.url);
 const PROFILE_DATA_SCHEMA_VERSION = 4;
-const STATE_SCHEMA_VERSION = 21;
+const STATE_SCHEMA_VERSION = 22;
 
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const orcidId = process.env.PROFILE_ORCID || '0009-0000-1782-2981';
@@ -1676,10 +1676,27 @@ const profileHeaderSvg = (themeName) => {
     '</defs>' +
     '<rect width="1200" height="500" fill="' + cosmicTheme.bg + '"/>' +
     stars +
-    '<ellipse cx="1000" cy="182" rx="336" ry="174" fill="url(#nebulaA)" transform="rotate(-15 1000 182)"><animate attributeName="opacity" values=".26;.52;.26" dur="29s" repeatCount="indefinite"/></ellipse>' +
-    '<ellipse cx="934" cy="366" rx="326" ry="112" fill="url(#nebulaB)" transform="rotate(10 934 366)"><animate attributeName="opacity" values=".14;.34;.14" dur="37s" repeatCount="indefinite"/></ellipse>' +
-    deepField +
-    galaxyField +
+    '<ellipse cx="1000" cy="182" rx="336" ry="174" fill="url(#nebulaA)" transform="rotate(-15 1000 182)" data-nebula-motion="drift-breathe">' +
+      '<animate attributeName="opacity" values=".22;.54;.22" dur="31s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cx" values="982;1018;982" dur="43s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cy" values="174;194;174" dur="47s" repeatCount="indefinite"/>' +
+      '<animate attributeName="rx" values="324;350;324" dur="53s" repeatCount="indefinite"/>' +
+      '<animate attributeName="ry" values="166;184;166" dur="49s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<ellipse cx="934" cy="366" rx="326" ry="112" fill="url(#nebulaB)" transform="rotate(10 934 366)" data-nebula-motion="drift-breathe">' +
+      '<animate attributeName="opacity" values=".12;.36;.12" dur="39s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cx" values="950;916;950" dur="57s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cy" values="358;376;358" dur="51s" repeatCount="indefinite"/>' +
+      '<animate attributeName="rx" values="314;338;314" dur="61s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<g data-deep-field-motion="parallax-drift">' +
+      deepField +
+      '<animateTransform attributeName="transform" type="translate" values="0 0;-5 3;0 0" dur="68s" repeatCount="indefinite"/>' +
+    '</g>' +
+    '<g data-prominent-field-motion="slow-drift">' +
+      galaxyField +
+      '<animateTransform attributeName="transform" type="translate" values="0 0;4 -2;0 0" dur="79s" repeatCount="indefinite"/>' +
+    '</g>' +
     artisticWordmarkSvg(t, 50, 34, 638, false) +
     '<text x="66" y="194" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="3.2">' + xml(displayName.toUpperCase()) + '</text>' +
     '<line x1="66" y1="218" x2="690" y2="218" stroke="url(#headerAccent)" stroke-width="1.35" opacity=".66"><animate attributeName="x2" values="280;690;280" dur="17s" repeatCount="indefinite"/></line>' +
@@ -2084,59 +2101,46 @@ const tickerSvg = (themeName) => {
 const selectedSystemsConstellationSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos.slice(0, 6);
-  const anchors = [
-    [98, 176], [454, 150], [812, 176],
-    [226, 316], [594, 298], [1004, 316]
+  const cells = [
+    [78, 172], [426, 172], [774, 172],
+    [78, 310], [426, 310], [774, 310]
   ];
+
   const nodes = systems.map((repo, i) => {
-    const [x, y] = anchors[i] || [110 + i * 172, 230];
+    const [x, y] = cells[i];
     const color = signalColor(i);
     const license = repo.license?.spdx_id || repo.license?.name || '';
     const meta = [license, repo.homepage ? 'HOMEPAGE' : 'PUBLIC SOURCE'].filter(Boolean).join(' · ');
-    const right = x > 760;
-    const textX = right ? x - 18 : x + 18;
-    const anchor = right ? 'end' : 'start';
-    const desc = compactText(repo.description || 'Public source system', right ? 42 : 48);
-    return '<g data-system-node="' + i + '">' +
-      '<circle cx="' + x + '" cy="' + y + '" r="2.8" fill="' + color + '">' +
-        '<animate attributeName="r" values="2.1;4.1;2.1" dur="' + (5.8 + i * .47).toFixed(2) + 's" repeatCount="indefinite"/>' +
-        '<animate attributeName="opacity" values=".46;1;.46" dur="' + (5.8 + i * .47).toFixed(2) + 's" repeatCount="indefinite"/>' +
+    return '<g data-system-cell="' + i + '" data-column="' + (i % 3) + '" data-row="' + Math.floor(i / 3) + '">' +
+      '<circle cx="' + x + '" cy="' + y + '" r="3" fill="' + color + '">' +
+        '<animate attributeName="opacity" values=".34;1;.34" dur="' + (6.2 + i * .49).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
-      '<line x1="' + (right ? x - 74 : x + 10) + '" y1="' + y + '" x2="' + (right ? x - 10 : x + 74) + '" y2="' + y + '" stroke="' + color + '" stroke-width=".8" opacity=".44"/>' +
-      '<text x="' + textX + '" y="' + (y - 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="19" font-style="italic" text-anchor="' + anchor + '">' + xml(compactText(repo.name, 24)) + '</text>' +
-      '<text x="' + textX + '" y="' + (y + 21) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10" text-anchor="' + anchor + '">' + xml(desc) + '</text>' +
-      '<text x="' + textX + '" y="' + (y + 41) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="' + anchor + '">' + xml(meta) + '</text>' +
+      '<line x1="' + (x + 12) + '" y1="' + y + '" x2="' + (x + 48) + '" y2="' + y + '" stroke="' + color + '" stroke-width=".9" opacity=".48"/>' +
+      '<text x="' + (x + 60) + '" y="' + (y - 17) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 22)) + '</text>' +
+      '<text x="' + (x + 60) + '" y="' + (y + 15) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="9.5">' + xml(compactText(repo.description || 'Public source system', 38)) + '</text>' +
+      '<text x="' + (x + 60) + '" y="' + (y + 37) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(meta) + '</text>' +
     '</g>';
   }).join('');
 
-  const active = anchors.slice(0, Math.max(1, systems.length));
-  const primaryPath = active.map(([x,y],i)=>(i?'L ':'M ')+x+' '+y).join(' ');
-  const secondary = active.slice(0,-2).map(([x,y],i)=>{
-    const q=active[i+2];
-    return '<line x1="'+x+'" y1="'+y+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+t.line+'" stroke-width=".6" opacity=".22"/>';
+  const connectors = systems.map((_, i) => {
+    const [x, y] = cells[i];
+    const targetY = i < 3 ? 246 : 258;
+    return '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + targetY + '" stroke="' + t.line + '" stroke-width=".6" opacity=".20"/>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace" width="1200" height="440" viewBox="0 0 1200 440">' +
-    '<defs><linearGradient id="systemThread" x1="0" y1="0" x2="1" y2="0">' +
-      '<stop offset="0" stop-color="' + semanticColors.deepBlue + '"/>' +
-      '<stop offset=".42" stop-color="' + semanticColors.blue + '"/>' +
-      '<stop offset=".76" stop-color="' + semanticColors.cyan + '"/>' +
-      '<stop offset="1" stop-color="' + semanticColors.violet + '"/>' +
-    '</linearGradient></defs>' +
-    '<rect width="1200" height="440" fill="' + t.bg + '"/>' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-layout="three-column-safe-grid" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace" width="1200" height="450" viewBox="0 0 1200 450">' +
+    '<rect width="1200" height="450" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM CONSTELLATION / 13</text>' +
     '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
-    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Identity and purpose only · metrics live in their owning domains.</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Three fixed columns · bounded labels · relationship thread kept outside text.</text>' +
     '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
-    secondary +
-    '<path d="' + primaryPath + '" fill="none" stroke="url(#systemThread)" stroke-width=".9" opacity=".26" stroke-dasharray="1 11">' +
-      '<animate attributeName="stroke-dashoffset" values="0;-96" dur="24s" repeatCount="indefinite"/>' +
-    '</path>' +
-    (systems.length > 1 ? '<circle r="2.8" fill="' + semanticColors.cyan + '" opacity=".74"><animateMotion path="' + primaryPath + '" dur="18s" repeatCount="indefinite"/></circle>' : '') +
+    connectors +
+    '<line x1="78" y1="252" x2="1120" y2="252" stroke="' + t.line + '" stroke-width=".7" stroke-dasharray="1 13" opacity=".30"><animate attributeName="stroke-dashoffset" values="0;-84" dur="26s" repeatCount="indefinite"/></line>' +
+    '<circle cx="78" cy="252" r="2.8" fill="' + semanticColors.cyan + '" opacity=".75"><animate attributeName="cx" values="78;1120;78" dur="21s" repeatCount="indefinite"/></circle>' +
     nodes +
-    '<text x="1136" y="412" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">RELATIONSHIP AS THREAD · IDENTITY AS TYPE</text>' +
-    sectionChrome(t,13,440) +
-    svgBrandMark(t,1136,418) +
+    '<text x="1136" y="422" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">SAFE GRID · NO TEXT CROSSOVER</text>' +
+    sectionChrome(t, 13, 450) +
+    svgBrandMark(t, 1136, 428) +
   '</svg>';
 };
 
@@ -2992,6 +2996,38 @@ const publicationConstellationSvg = (themeName) => {
   '</svg>';
 };
 
+const longViewSvg = (themeName) => {
+  const t = themes[themeName];
+  const lanes = [
+    ['RESEARCH', researchSignals.length, semanticColors.blueBright],
+    ['SYSTEMS', sourceRepos.length, semanticColors.cyan],
+    ['COLLAB', externalContributions.length, semanticColors.violet],
+    ['OUTPUTS', liveOrcidWorks.length + recentReleases.length, semanticColors.teal]
+  ];
+  const laneSvg = lanes.map(([label, value, color], i) => {
+    const x = 92 + i * 258;
+    return '<g data-long-view-lane="' + i + '">' +
+      '<text x="' + x + '" y="160" fill="' + color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="1.4">' + label + '</text>' +
+      '<text x="' + x + '" y="202" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="34" font-style="italic">' + value + '</text>' +
+      '<line x1="' + x + '" y1="222" x2="' + (x + 174) + '" y2="222" stroke="' + t.line + '" stroke-width=".8"/>' +
+      '<circle cx="' + x + '" cy="222" r="2.5" fill="' + color + '"><animate attributeName="cx" values="' + x + ';' + (x + 174) + ';' + x + '" dur="' + (15 + i * 2.4).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
+    '</g>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" data-visual-grammar="archive-bridge" data-motion-grammar="long-view-drift">' +
+    '<rect width="1200" height="300" fill="' + t.bg + '"/>' +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LONG VIEW / 18</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Profile is the snapshot. Archive is the long view.</text>' +
+    '<text x="64" y="106" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">A compact bridge from current public signals to the growing personal archive.</text>' +
+    '<line x1="64" y1="124" x2="1136" y2="124" stroke="' + t.line + '"/>' +
+    laneSvg +
+    '<path d="M 92 252 C 340 274, 612 234, 1104 252" fill="none" stroke="' + semanticColors.blue + '" stroke-width=".8" opacity=".30" stroke-dasharray="1 13"><animate attributeName="stroke-dashoffset" values="0;-82" dur="24s" repeatCount="indefinite"/></path>' +
+    '<text x="1136" y="274" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">CURATED SNAPSHOT → GROWING ARCHIVE</text>' +
+    sectionChrome(t, 18, 300) +
+    svgBrandMark(t, 1136, 280) +
+  '</svg>';
+};
+
 const footerSvg = (themeName) => {
   const t = themes[themeName];
   const dots = Array.from({length:18},(_,i) => {
@@ -3199,7 +3235,17 @@ const zhSvgReplacements = [
   ['ORCID works in research orbit', 'ORCID 研究成果轨道'],
   ['Nodes, dates, and titles are generated from public ORCID works.', '节点、日期与标题由公开 ORCID works 自动生成。'],
   ['ORCID constellation dormant · no public works yet', 'ORCID 星座休眠中 · 暂无公开 works'],
-  ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。']
+  ['FROM THE UNKNOWN, THROUGH ZERO, TOWARD INFINITY.', '从未知出发，穿过零，走向无限。'],
+  ['LONG VIEW / 18', '长期索引 / 18'],
+  ['Profile is the snapshot. Archive is the long view.', 'Profile 是当前快照，Archive 是长期视野。'],
+  ['A compact bridge from current public signals to the growing personal archive.', '从当前公开信号通往持续生长个人档案的紧凑桥梁。'],
+  ['CURATED SNAPSHOT → GROWING ARCHIVE', '精选快照 → 生长档案'],
+  ['Snapshot → archive', '快照 → 档案'],
+  ['CURRENT SIGNALS · LONG-TERM INDEX', '当前信号 · 长期索引'],
+  ['RESEARCH', '研究'],
+  ['SYSTEMS', '系统'],
+  ['COLLAB', '协作'],
+  ['OUTPUTS', '成果']
 ];
 
 const monthLabelsZh = {
@@ -3334,7 +3380,7 @@ const linkPillTheme = kind => ({
   pr: { bg: '#635f98', fg: '#ffffff', mark: 'PR' },
   release: { bg: '#2e8658', fg: '#ffffff', mark: 'R' },
   anchor: { bg: '#4a4c8b', fg: '#ffffff', mark: '§' },
-  language: { bg: '#337fa5', fg: '#ffffff', mark: '文' },
+  language: { bg: '#337fa5', fg: '#ffffff', mark: '' },
   link: { bg: '#355f9b', fg: '#ffffff', mark: '↗' }
 }[kind] || { bg: '#355f9b', fg: '#ffffff', mark: '↗' });
 
@@ -3352,17 +3398,21 @@ const pillSlug = value => String(value || '')
 const linkPillSvg = descriptor => {
   const theme = linkPillTheme(descriptor.kind);
   const label = compactText(descriptor.label, 48);
-  const mark = theme.mark;
+  const isLanguage = descriptor.kind === 'language';
+  const mark = isLanguage ? '' : theme.mark;
   const labelUnits = pillVisualUnits(label);
-  const markWidth = Math.max(24, 14 + pillVisualUnits(mark) * 7);
-  const width = Math.max(76, Math.min(420, Math.ceil(32 + markWidth + labelUnits * 8.5)));
-  const labelX = 14 + markWidth;
+  const markWidth = isLanguage ? 0 : Math.max(24, 14 + pillVisualUnits(mark) * 7);
+  const width = isLanguage
+    ? Math.max(70, Math.min(180, Math.ceil(34 + labelUnits * 8.8)))
+    : Math.max(76, Math.min(420, Math.ceil(32 + markWidth + labelUnits * 8.5)));
+  const labelX = isLanguage ? width / 2 : 14 + markWidth;
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="32" viewBox="0 0 ' + width + ' 32" role="img" aria-label="' + xml(label) + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-pill-kind="' + descriptor.kind + '" width="' + width + '" height="32" viewBox="0 0 ' + width + ' 32" role="img" aria-label="' + xml(label) + '">' +
     '<rect x=".5" y=".5" width="' + (width - 1) + '" height="31" rx="15.5" fill="' + theme.bg + '" stroke="' + theme.bg + '"/>' +
-    '<circle cx="' + (13 + markWidth / 2) + '" cy="16" r="' + Math.min(10.2, markWidth / 2 - 2) + '" fill="#ffffff" fill-opacity=".16"/>' +
-    '<text x="' + (13 + markWidth / 2) + '" y="19.6" fill="' + theme.fg + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (mark.length > 1 ? 10.8 : 11.6) + '" font-weight="800" text-anchor="middle">' + xml(mark) + '</text>' +
-    '<text x="' + labelX + '" y="20.2" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.2" font-weight="700">' + xml(label) + '</text>' +
+    (isLanguage ? '' :
+      '<circle cx="' + (13 + markWidth / 2) + '" cy="16" r="' + Math.min(10.2, markWidth / 2 - 2) + '" fill="#ffffff" fill-opacity=".16"/>' +
+      '<text x="' + (13 + markWidth / 2) + '" y="19.6" fill="' + theme.fg + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (mark.length > 1 ? 10.8 : 11.6) + '" font-weight="800" text-anchor="middle">' + xml(mark) + '</text>') +
+    '<text x="' + labelX + '" y="20.2" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.2" font-weight="700"' + (isLanguage ? ' text-anchor="middle"' : '') + '>' + xml(label) + '</text>' +
   '</svg>';
 };
 
@@ -3564,6 +3614,19 @@ const publicationsMarkdown = (locale = 'en') => {
 };
 
 
+
+const longViewMarkdown = (locale = 'en') => {
+  let archiveUrl = '';
+  try {
+    const base = new URL(normalizedLink(profileAuthority.blog || 'https://' + username + '.github.io/'));
+    archiveUrl = new URL('archive.html', base).toString();
+  } catch {
+    archiveUrl = 'https://' + username + '.github.io/archive.html';
+  }
+  return '<p align="center">' +
+    linkChip(locale === 'zh' ? '打开完整档案' : 'Open the full archive', archiveUrl, { kind: 'website', arrow: true }) +
+    '</p>';
+};
 
 const achievementWallMarkdown = (locale = 'en') => {
   const items = githubAchievements
@@ -3870,8 +3933,8 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
 
   const title = locale === 'zh' ? '深空索引 / 17' : 'DEEP FIELD INDEX / 17';
   const subtitle = locale === 'zh'
-    ? '五个信息域，一条连续的阅读场'
-    : 'Five domains, one continuous reading field';
+    ? String(headings.length) + ' 个信息域，一条连续的阅读场'
+    : String(headings.length) + ' domains, one continuous reading field';
   const countLabel = locale === 'zh' ? '章节数' : 'SECTION COUNT';
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" data-section-count="' + headings.length + '" data-locale="' + locale + '" data-visual-grammar="field-index" data-motion-grammar="index-trace">' +
@@ -3953,9 +4016,20 @@ const mobileHeaderSvg = (themeName) => {
     '</defs>' +
     '<rect width="720" height="680" fill="' + cosmicTheme.bg + '"/>' +
     stars +
-    '<ellipse cx="512" cy="456" rx="260" ry="150" fill="url(#mobileNebulaA)" transform="rotate(-13 512 456)"><animate attributeName="opacity" values=".24;.50;.24" dur="31s" repeatCount="indefinite"/></ellipse>' +
-    '<ellipse cx="312" cy="570" rx="226" ry="92" fill="url(#mobileNebulaB)" transform="rotate(11 312 570)"><animate attributeName="opacity" values=".13;.32;.13" dur="39s" repeatCount="indefinite"/></ellipse>' +
-    deepField +
+    '<ellipse cx="512" cy="456" rx="260" ry="150" fill="url(#mobileNebulaA)" transform="rotate(-13 512 456)" data-nebula-motion="drift-breathe">' +
+      '<animate attributeName="opacity" values=".20;.50;.20" dur="33s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cx" values="500;526;500" dur="47s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cy" values="448;466;448" dur="53s" repeatCount="indefinite"/>' +
+      '<animate attributeName="rx" values="250;270;250" dur="59s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<ellipse cx="312" cy="570" rx="226" ry="92" fill="url(#mobileNebulaB)" transform="rotate(11 312 570)" data-nebula-motion="drift-breathe">' +
+      '<animate attributeName="opacity" values=".11;.32;.11" dur="41s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cx" values="322;302;322" dur="55s" repeatCount="indefinite"/>' +
+      '<animate attributeName="cy" values="564;578;564" dur="61s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<g data-deep-field-motion="parallax-drift">' + deepField +
+      '<animateTransform attributeName="transform" type="translate" values="0 0;-3 2;0 0" dur="66s" repeatCount="indefinite"/>' +
+    '</g>' +
     '<g opacity=".92">' + spiralGalaxySvg(522, 452, .94, semanticColors.blueBright, semanticColors.violet, .25, 24) + '</g>' +
     '<g opacity=".70">' +
       edgeOnGalaxySvg(210, 548, .52, -18, false) +
@@ -4013,23 +4087,25 @@ const mobileResearchSvg = (themeName) => {
 const mobileSystemsSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos.slice(0, 4);
-  const rows = systems.map((repo,i)=>{
-    const y=164+i*88, color=signalColor(i);
-    return '<g data-mobile-system="'+i+'">' +
-      '<circle cx="48" cy="'+y+'" r="3" fill="'+color+'"><animate attributeName="opacity" values=".34;1;.34" dur="'+(5.8+i*.5).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
-      '<line x1="60" y1="'+y+'" x2="102" y2="'+y+'" stroke="'+color+'" stroke-width=".9" opacity=".48"/>' +
-      '<text x="116" y="'+(y-14)+'" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="22" font-style="italic">'+xml(compactText(repo.name,26))+'</text>' +
-      '<text x="116" y="'+(y+18)+'" fill="'+t.muted+'" font-family="Arial,Helvetica,sans-serif" font-size="12">'+xml(compactText(repo.description||'Public source system',58))+'</text>' +
-      '<line x1="116" y1="'+(y+34)+'" x2="680" y2="'+(y+34)+'" stroke="'+t.line+'" stroke-width=".7"/>' +
+  const rows = systems.map((repo, i) => {
+    const y = 160 + i * 94;
+    const color = signalColor(i);
+    return '<g data-mobile-system="' + i + '" data-mobile-safe-row="' + i + '">' +
+      '<circle cx="48" cy="' + y + '" r="3" fill="' + color + '"><animate attributeName="opacity" values=".34;1;.34" dur="' + (5.8 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
+      '<line x1="60" y1="' + y + '" x2="94" y2="' + y + '" stroke="' + color + '" stroke-width=".9" opacity=".48"/>' +
+      '<text x="108" y="' + (y - 16) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
+      '<text x="108" y="' + (y + 17) + '" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="12">' + xml(compactText(repo.description || 'Public source system', 50)) + '</text>' +
+      '<line x1="108" y1="' + (y + 38) + '" x2="680" y2="' + (y + 38) + '" stroke="' + t.line + '" stroke-width=".7"/>' +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="540" viewBox="0 0 720 540" data-mobile-surface="systems" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace">' +
-    '<rect width="720" height="540" fill="'+t.bg+'"/>' +
-    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEMS</text>' +
-    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
-    '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="560" viewBox="0 0 720 560" data-mobile-surface="systems" data-layout="four-safe-rows" data-visual-grammar="constellation-ledger" data-motion-grammar="thread-trace">' +
+    '<rect width="720" height="560" fill="' + t.bg + '"/>' +
+    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEMS</text>' +
+    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Selected systems</text>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
     rows +
-    '<line x1="48" y1="146" x2="48" y2="446" stroke="'+t.line+'" stroke-width=".7" stroke-dasharray="1 11"><animate attributeName="stroke-dashoffset" values="0;-54" dur="22s" repeatCount="indefinite"/></line>' +
+    '<line x1="48" y1="144" x2="48" y2="452" stroke="' + t.line + '" stroke-width=".7" stroke-dasharray="1 11"><animate attributeName="stroke-dashoffset" values="0;-54" dur="22s" repeatCount="indefinite"/></line>' +
   '</svg>';
 };
 
@@ -4128,6 +4204,34 @@ const mobileActivitySvg = (themeName) => {
   '</svg>';
 };
 
+const mobileLongViewSvg = (themeName) => {
+  const t = themes[themeName];
+  const lanes = [
+    ['RESEARCH', researchSignals.length, semanticColors.blueBright],
+    ['SYSTEMS', sourceRepos.length, semanticColors.cyan],
+    ['COLLAB', externalContributions.length, semanticColors.violet],
+    ['OUTPUTS', liveOrcidWorks.length + recentReleases.length, semanticColors.teal]
+  ];
+  const rows = lanes.map(([label, value, color], i) => {
+    const y = 156 + i * 72;
+    return '<g data-mobile-long-view="' + i + '">' +
+      '<text x="40" y="' + y + '" fill="' + color + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800">' + label + '</text>' +
+      '<text x="650" y="' + y + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="26" font-style="italic" text-anchor="end">' + value + '</text>' +
+      '<line x1="160" y1="' + (y - 5) + '" x2="612" y2="' + (y - 5) + '" stroke="' + t.line + '" stroke-width=".8"/>' +
+      '<circle cx="160" cy="' + (y - 5) + '" r="2.5" fill="' + color + '"><animate attributeName="cx" values="160;612;160" dur="' + (14 + i * 2.2).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
+    '</g>';
+  }).join('');
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480" data-mobile-surface="long-view" data-visual-grammar="archive-bridge" data-motion-grammar="long-view-drift">' +
+    '<rect width="720" height="480" fill="' + t.bg + '"/>' +
+    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">LONG VIEW</text>' +
+    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="29">Snapshot → archive</text>' +
+    '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
+    rows +
+    '<text x="34" y="454" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">CURRENT SIGNALS · LONG-TERM INDEX</text>' +
+  '</svg>';
+};
+
 const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
   const t = themes[themeName];
   const items = headings.slice(0, 6);
@@ -4171,7 +4275,7 @@ const normalizeSvgSurface = (source) => source
   })
   .replace(
     '<svg xmlns="http://www.w3.org/2000/svg"',
-    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="deep-field-editorial-v21" data-render-contract="21" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
+    '<svg xmlns="http://www.w3.org/2000/svg" data-art-direction="kinetic-deep-field-editorial-v22" data-render-contract="22" preserveAspectRatio="xMidYMid meet" overflow="hidden" shape-rendering="geometricPrecision" text-rendering="geometricPrecision"'
   )
   .replace(/(<svg\b[^>]*>)/, '$1' + reducedMotionStyle);
 
@@ -4239,6 +4343,7 @@ const svgRenderers = [
   ['cadence', activityCadenceSvg],
   ['name', nameGeometrySvg],
   ['publications', publicationConstellationSvg],
+  ['archive', longViewSvg],
   ['footer', footerSvg]
 ];
 
@@ -4258,7 +4363,8 @@ for (const themeName of Object.keys(themes)) {
     ['systems', mobileSystemsSvg],
     ['footprint', mobileFootprintSvg],
     ['observatory', mobileObservatorySvg],
-    ['activity', mobileActivitySvg]
+    ['activity', mobileActivitySvg],
+    ['archive', mobileLongViewSvg]
   ];
   for (const [name, render] of mobileSurfaces) {
     const source = normalizeSvgSurface(render(themeName));
@@ -4281,6 +4387,7 @@ readme = replaceMarker(readme, 'activity_stream', activityStreamMarkdown('en'));
 readme = replaceMarker(readme, 'collaboration_stream', collaborationStreamMarkdown('en'));
 readme = replaceMarker(readme, 'workflow_status', workflowStatusMarkdown('en'));
 readme = replaceMarker(readme, 'achievement_wall', achievementWallMarkdown('en'));
+readme = replaceMarker(readme, 'long_view', longViewMarkdown('en'));
 await writeNavigationAssets(readme, 'en');
 readme = replaceMarker(readme, 'profile_index', profileIndexMarkdown(readme, 'en'));
 await fs.writeFile(README, readme);
@@ -4296,6 +4403,7 @@ readmeZh = replaceMarker(readmeZh, 'activity_stream', activityStreamMarkdown('zh
 readmeZh = replaceMarker(readmeZh, 'collaboration_stream', collaborationStreamMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'workflow_status', workflowStatusMarkdown('zh'));
 readmeZh = replaceMarker(readmeZh, 'achievement_wall', achievementWallMarkdown('zh'));
+readmeZh = replaceMarker(readmeZh, 'long_view', longViewMarkdown('zh'));
 await writeNavigationAssets(readmeZh, 'zh');
 readmeZh = replaceMarker(readmeZh, 'profile_index', profileIndexMarkdown(readmeZh, 'zh'));
 await fs.writeFile(README_ZH, readmeZh);

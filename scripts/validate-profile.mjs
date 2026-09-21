@@ -19,8 +19,8 @@ const levelTwoHeadings = source =>
   [...source.matchAll(/^##\s+(.+)$/gm)].map(match => match[1].trim());
 
 const expectedTopLevelHeadings = {
-  en: ['Research Atlas', 'Systems', 'Open Source', 'Observatory', 'Activity'],
-  zh: ['研究图谱', '系统', '开源', '观测台', '活动']
+  en: ['Research Atlas', 'Systems', 'Open Source', 'Observatory', 'Activity', 'Long View'],
+  zh: ['研究图谱', '系统', '开源', '观测台', '活动', '长期索引']
 };
 
 const sectionBlock = (source, heading) => {
@@ -49,14 +49,16 @@ const ownership = {
     systems: ['Systems', ['profile-systems-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['Open Source', ['profile-footprint-', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- collaboration_stream starts -->']],
     observatory: ['Observatory', ['profile-observatory-', '<!-- achievement_wall starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']],
-    activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']]
+    activity: ['Activity', ['profile-activity-', 'profile-console-', '<!-- activity_stream starts -->', 'profile-name-']],
+    longView: ['Long View', ['profile-archive-', '<!-- long_view starts -->']]
   },
   zh: {
     research: ['研究图谱', ['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->']],
     systems: ['系统', ['profile-systems-zh-', '<!-- selected_systems starts -->', '<!-- repository_catalog starts -->']],
     open: ['开源', ['profile-footprint-zh-', 'profile-contrib-zh-', 'profile-terrain-zh-', 'profile-trajectory-zh-', '<!-- collaboration_stream starts -->']],
     observatory: ['观测台', ['profile-observatory-zh-', '<!-- achievement_wall starts -->', 'profile-metrics-zh-', 'profile-stars-zh-', 'profile-milestones-zh-']],
-    activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']]
+    activity: ['活动', ['profile-activity-zh-', 'profile-console-zh-', '<!-- activity_stream starts -->', 'profile-name-zh-']],
+    longView: ['长期索引', ['profile-archive-zh-', '<!-- long_view starts -->']]
   }
 };
 
@@ -94,7 +96,8 @@ for (const [locale, source] of readmes) {
     'profile-systems-mobile',
     'profile-footprint-mobile',
     'profile-observatory-mobile',
-    'profile-activity-mobile'
+    'profile-activity-mobile',
+    'profile-archive-mobile'
   ];
   for (const token of expectedMobileRefs) {
     if (!source.includes('(max-width: 640px)') || !source.includes(token)) {
@@ -190,8 +193,17 @@ for (const name of linkAssets) {
   if (!source.includes('rx="15.5"')) {
     fail('link label lost colorful rounded-pill geometry: ' + name);
   }
-  if (!/<circle\b/.test(source)) {
+  const languagePill = name.startsWith('language-');
+  if (!languagePill && !/<circle\b/.test(source)) {
     fail('link label lost its colored provider-mark disc: ' + name);
+  }
+  if (languagePill) {
+    if (/<circle\b/.test(source) || source.includes('>文<')) {
+      fail('language switch must remain text-only with no stray glyph disc: ' + name);
+    }
+    if (!source.includes('data-pill-kind="language"') || !source.includes('text-anchor="middle"')) {
+      fail('language switch lost centered text-only pill geometry: ' + name);
+    }
   }
   if (source.includes('stroke="#3a3d42"')) {
     fail('link label regressed to monochrome editorial hairline styling: ' + name);
@@ -342,7 +354,8 @@ const markerNames = [
   'collaboration_stream',
   'activity_stream',
   'workflow_status',
-  'achievement_wall'
+  'achievement_wall',
+  'long_view'
 ];
 
 const generatedMarkerBlock = (source, name) =>
@@ -587,6 +600,7 @@ const generatedStems = [
   'cadence',
   'name',
   'publications',
+  'archive',
   'navigation',
   'footer'
 ];
@@ -612,7 +626,8 @@ const mobileSurfaceStems = [
   'systems',
   'footprint',
   'observatory',
-  'activity'
+  'activity',
+  'archive'
 ];
 
 const expectedMobileAssets = [];
@@ -674,6 +689,7 @@ const animationCeilings = new Map([
   ['cadence', 36],
   ['name', 60],
   ['publications', 60],
+  ['archive', 28],
   ['navigation', 48],
   ['ticker', 24],
   ['footer', 32]
@@ -698,6 +714,7 @@ const animationFloors = new Map([
   ['cadence', 6],
   ['name', 16],
   ['publications', 8],
+  ['archive', 6],
   ['navigation', 8],
   ['ticker', 3],
   ['footer', 8]
@@ -1222,7 +1239,8 @@ const defaultArtDirectionAssets = [
   'systems',
   'footprint',
   'observatory',
-  'activity'
+  'activity',
+  'archive'
 ];
 const premiumSpectrum = [
   '#355f9b',
@@ -1236,8 +1254,8 @@ const premiumSpectrum = [
 for (const theme of ['light', 'dark']) {
   for (const stem of defaultArtDirectionAssets) {
     const source = read('assets/profile-' + stem + '-' + theme + '.svg').toLowerCase();
-    if (!source.includes('data-art-direction="deep-field-editorial-v21"')) {
-      fail('v21 art-direction metadata missing for ' + stem + ' in ' + theme);
+    if (!source.includes('data-art-direction="kinetic-deep-field-editorial-v22"')) {
+      fail('v22 art-direction metadata missing for ' + stem + ' in ' + theme);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
     if (accentCount < 2) {
@@ -1356,6 +1374,35 @@ for (const theme of ['light','dark']) {
   }
   if ((mobileActivity.match(/<circle\b/g) || []).length > 10) {
     fail('mobile activity regressed to oversized event markers in ' + theme);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const systems = read('assets/profile-systems-' + theme + '.svg');
+  const mobileSystems = read('assets/profile-systems-mobile-' + theme + '.svg');
+  const header = read('assets/profile-header-' + theme + '.svg');
+  const mobileHeader = read('assets/profile-header-mobile-' + theme + '.svg');
+  const archive = read('assets/profile-archive-' + theme + '.svg');
+
+  if (!systems.includes('data-layout="three-column-safe-grid"') ||
+      (systems.match(/data-system-cell=/g) || []).length < 4) {
+    fail('desktop Systems lost bounded three-column safe grid in ' + theme);
+  }
+  if (!mobileSystems.includes('data-layout="four-safe-rows"')) {
+    fail('mobile Systems lost bounded row layout in ' + theme);
+  }
+  if ((header.match(/data-nebula-motion="drift-breathe"/g) || []).length < 2 ||
+      !header.includes('data-deep-field-motion="parallax-drift"') ||
+      !header.includes('data-prominent-field-motion="slow-drift"')) {
+    fail('desktop Hero lost layered deep-space motion in ' + theme);
+  }
+  if ((mobileHeader.match(/data-nebula-motion="drift-breathe"/g) || []).length < 2 ||
+      !mobileHeader.includes('data-deep-field-motion="parallax-drift"')) {
+    fail('mobile Hero lost layered deep-space motion in ' + theme);
+  }
+  if (!archive.includes('data-visual-grammar="archive-bridge"') ||
+      !archive.includes('data-motion-grammar="long-view-drift"')) {
+    fail('Long View archive bridge missing in ' + theme);
   }
 }
 
@@ -1552,7 +1599,7 @@ if (!Number.isInteger(state.repositoriesChecked) || state.repositoriesChecked < 
   fail('.profile-state.json repositoriesChecked is invalid');
 }
 
-if (state.version !== 21) fail('.profile-state.json version must be 17');
+if (state.version !== 22) fail('.profile-state.json version must be 17');
 if (!Number.isInteger(state.externalPullRequests365) || state.externalPullRequests365 < 0) {
   fail('.profile-state.json externalPullRequests365 is invalid');
 }

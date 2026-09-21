@@ -340,6 +340,21 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 
 ---
 
+## 长期索引
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-archive-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-archive-mobile-zh-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-archive-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-archive-zh-light.svg">
+  <img alt="从当前公开信号通往持续生长个人档案的长期索引桥梁。" src="./assets/profile-archive-zh-light.svg" width="100%">
+</picture>
+
+<!-- long_view starts -->
+<!-- long_view ends -->
+
+---
+
 <p align="center">
   <sub>问题成为模型。模型成为代码。现实检验二者。</sub>
 </p>

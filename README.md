@@ -340,6 +340,21 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 ---
 
+## Long View
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-archive-mobile-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-archive-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-archive-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-archive-light.svg">
+  <img alt="Long-view archive bridge from current public signals to the growing personal archive." src="./assets/profile-archive-light.svg" width="100%">
+</picture>
+
+<!-- long_view starts -->
+<!-- long_view ends -->
+
+---
+
 <p align="center">
   <sub>Questions become models. Models become code. Reality tests both.</sub>
 </p>

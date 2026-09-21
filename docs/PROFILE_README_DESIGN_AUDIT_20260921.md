@@ -1470,3 +1470,22 @@ The mobile surfaces are no longer allowed to be simplified dashboard variants of
 Systems uses one-dimensional typographic constellation rows without halos. Open Source uses thin contribution-composition traces rather than progress bars. Observatory uses a quiet 2×2 typographic metric sheet. Activity uses factual vertical chronology ticks without large nodes or release cards.
 
 The mobile layouts preserve the same data authority as desktop while optimizing for narrow-screen reading rhythm rather than literal geometric downscaling.
+
+
+## Thirteenth-pass authority — kinetic deep field + safe systems + long view v22
+
+This pass addresses direct visual inspection feedback and incorporates structural lessons from strong profile READMEs without copying their visual identity.
+
+### Systems collision fix
+The free-anchor left/right typography layout is retired. Desktop Systems now uses a strict three-column × two-row safe grid with bounded labels. Relationship motion is routed through a dedicated whitespace backbone. Mobile uses four fixed safe rows with shorter descriptions and larger row spacing.
+
+### Language switch correction
+Language pills are a special UI class. They are text-only and centered. The former generic provider-disc treatment produced a meaningless “文” glyph next to the label; CI now prohibits that regression.
+
+### Kinetic deep space
+The Hero's dark field now moves at astronomical tempo. Nebulae drift in position and breathe in radius over long 31–61 second cycles. Distant deep-field galaxies and prominent galaxies use independent minute-scale parallax drifts. The effect is motion in depth, not a game-like animated background.
+
+### Long View / Archive
+A sixth top-level domain is added. The pattern is informed by profiles that separate current activity from durable writing/project archives: the GitHub README remains a curated current snapshot, while the existing personal-site archive remains the long-term index. The new module summarizes live public signal counts and provides one clean route into the archive instead of duplicating archive content.
+
+Navigation copy is now generated from the actual top-level domain count rather than hard-coding “five domains”.
