@@ -21,7 +21,7 @@
 </picture>
 
 <!-- current_signal starts -->
-<p align="center"><sub>NOW / 当前</sub><br><sub>构建</sub> <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>发布</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>协作</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> <sub>· 2026-09-20</sub></p>
+<p align="center"><sub>NOW / 当前</sub> &nbsp;·&nbsp; <sub>构建</sub> <a href="https://github.com/Xalzeroph/Noetrium"><b>Noetrium</b></a> <sub>· 2026-09-21</sub> &nbsp;·&nbsp; <sub>发布</sub> <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><b>Charterion · v0.5.0</b></a> <sub>· 2026-08-31</sub> &nbsp;·&nbsp; <sub>协作</sub> <a href="https://github.com/huggingface/lerobot/pull/4683"><b>huggingface/lerobot #4683</b></a> <sub>· 2026-09-20</sub></p>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
