@@ -483,3 +483,55 @@ The website expresses this with DOM/CSS interaction, crosshairs, orbital geometr
 - research-signal labels continue to come from the canonical profile model.
 
 This creates visual continuity without copying website implementation details into GitHub Markdown.
+
+
+### External profile pattern absorption — fourth pass
+
+A new comparison pass reviewed several high-signal public profile patterns and absorbed mechanisms rather than appearances.
+
+Useful mechanisms adopted:
+
+- **Compact live status** — the top fold now exposes `Building / Shipping / Contributing` from canonical repository pushes, releases, and public collaboration PRs. This captures the value of “what I am working on” sections without manually maintained status prose.
+- **Release prominence without another section** — the latest release is surfaced in the live status/ticker while the full release stream remains under Activity evidence.
+- **Large project inventory through progressive disclosure** — Selected Systems remains curated, while a generated `All public source repositories` disclosure exposes the complete source-repository set. This scales to many repositories without turning the main page into a catalog.
+- **Minimal identity hierarchy** — Website / GitHub / ORCID remain first-order identity links; authority-derived social links move to a quieter secondary rail.
+- **One signature visual first** — the Hero remains the primary identity image. Extra kinetic surfaces are still bounded by the default visual budget and increasingly move under disclosures when they are analytical rather than narrative.
+
+Patterns deliberately rejected:
+
+- visitor counters;
+- third-party stats/trophy/streak cards;
+- externally hosted typing/snake widgets;
+- giant manually maintained technology-icon walls;
+- duplicated project catalogs on the default page;
+- manually written “currently learning/working on” claims that can drift from repository truth.
+
+The resulting rule is:
+
+`stable identity → live current state → curated systems → complete evidence on demand`.
+
+### Live workbench ticker
+
+The compact ticker is no longer a generic statistics marquee.
+
+It now streams, from the canonical profile model:
+
+- latest repository work;
+- latest release;
+- latest public external contribution;
+- source-repository count;
+- stars;
+- active-day summary.
+
+Ticker travel is calculated from generated content length and rendered as two consecutive copies, eliminating the previous fixed translation distance. The animation therefore remains coherent as repository names and live state change.
+
+The visible `NOW` text is the accessible/clickable equivalent of the kinetic ticker. It includes dates so “latest” state is factual even when an event is not recent in wall-clock terms, and it avoids time-window logic that could become stale behind snapshot-hash no-op behavior.
+
+### Full repository evidence catalog
+
+The Profile README now mirrors the curated/factual separation used on GitHub Pages:
+
+- **Selected Systems** = curated high-signal systems.
+- **All public source repositories** = complete authority-derived evidence catalog.
+
+The catalog is collapsed by default, sorted by latest push, and includes language, stars, forks, and push date. CI requires its link count to exactly match the canonical source-repository count.
