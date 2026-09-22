@@ -5437,7 +5437,7 @@ const currentSignalMarkdown = (locale = 'en') => {
       '<p align="center"><sub>—</sub></p>';
   }
 
-  const laneWidth = (100 / lanes.length).toFixed(3).replace(/\\.?0+$/, '');
+  const laneWidth = (100 / lanes.length).toFixed(3);
   const cells = lanes.map(lane =>
     '<td width="' + laneWidth + '%" align="center" valign="middle">' +
       '<sub><b>' + labels[lane.id] + '</b></sub><br>' +
