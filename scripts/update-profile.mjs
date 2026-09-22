@@ -1507,6 +1507,43 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     '<!-- cosmic-atmosphere:end -->';
 };
 
+
+const detailCosmicBackdropSvg = (t, width, height, index, stem = 'detail') => {
+  const colorA = signalColor(index);
+  const colorB = signalColor(index + 2);
+  const points = Array.from({ length: 10 }, (_, i) => {
+    const seed = index * 131 + i * 47 + 19;
+    const x = 34 + galaxyNoise(seed) * Math.max(1, width - 68);
+    const y = 82 + galaxyNoise(seed + 11) * Math.max(1, height - 122);
+    const r = .45 + galaxyNoise(seed + 23) * .95;
+    const bright = i % 3 === 0;
+    return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + r.toFixed(2) + '" fill="' +
+      (i % 4 === 0 ? colorB : semanticColors.starWhite) + '" opacity="' + (bright ? '.28' : '.14') + '">' +
+      (bright ? '<animate attributeName="opacity" values=".08;.42;.08" dur="' + (12 + i * 1.7).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+      '</circle>';
+  }).join('');
+  const cx = width * (.72 + (index % 3) * .055);
+  const cy = height * (.44 + (index % 2) * .10);
+  const rx = width * .24;
+  const ry = Math.max(42, height * .18);
+  return '<g data-detail-cosmic-field="' + stem + '" data-cosmic-role="secondary" opacity=".78">' +
+    '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) +
+      '" fill="' + colorA + '" opacity=".020">' +
+      '<animate attributeName="opacity" values=".012;.055;.018;.012" dur="' + (24 + index % 5 * 3) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="rx" values="' + (rx * .90).toFixed(1) + ';' + (rx * 1.08).toFixed(1) + ';' + (rx * .94).toFixed(1) + ';' + (rx * .90).toFixed(1) +
+        '" dur="' + (29 + index % 4 * 4) + 's" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<path d="M ' + (width * .08).toFixed(1) + ' ' + (height * .76).toFixed(1) + ' C ' + (width * .34).toFixed(1) + ' ' + (height * .60).toFixed(1) +
+      ', ' + (width * .62).toFixed(1) + ' ' + (height * .88).toFixed(1) + ', ' + (width * .94).toFixed(1) + ' ' + (height * .68).toFixed(1) +
+      '" fill="none" stroke="' + colorB + '" stroke-width=".55" opacity=".10" stroke-dasharray="2 14">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-96" dur="' + (20 + index % 6 * 2) + 's" repeatCount="indefinite"/>' +
+    '</path>' +
+    '<g>' + points +
+      '<animateTransform attributeName="transform" type="translate" values="0 0;5 -3;-4 4;0 0" dur="' + (42 + index % 5 * 5) + 's" repeatCount="indefinite"/>' +
+    '</g>' +
+  '</g>';
+};
+
 const kineticGlyph = (t, index, x = 1088, y = 58, scale = 1) => {
   const colorA = signalColor(index);
   const colorB = signalColor(index + 2);
@@ -3076,6 +3113,7 @@ const researchMosaicSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="weighted-treemap" data-motion-grammar="tile-reveal" width="1200" height="390" viewBox="0 0 1200 390">' +
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 390, 4, 'research-mosaic') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH COMPOSITION / 01B</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Weighted research-signal mosaic</text>' +
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Tile area follows the current research-signal score; labels report repository coverage.</text>' +
@@ -3156,6 +3194,7 @@ const activityCadenceSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="event-raster" data-motion-grammar="sweep-cursor" width="1200" height="390" viewBox="0 0 1200 390">' +
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 390, 14, 'cadence') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY CADENCE / 14B</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Push and release event raster</text>' +
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Recent repository pushes and releases projected onto a common 180-day cadence window.</text>' +
@@ -3226,6 +3265,7 @@ const metricsSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410">' +
     '<rect width="1200" height="410" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 410, 2, 'metrics') +
     '<text x="64" y="48" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">REPOSITORY DISTRIBUTION / 02</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Public adoption distribution by repository</text>' +
     '<line x1="64" y1="96" x2="1136" y2="96" stroke="' + t.line + '"/>' +
@@ -3496,6 +3536,7 @@ const capabilityIndexSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '">' +
     '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, height, 4, 'capabilities') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CAPABILITY FIELD / 04</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Implementation × research, in polar form</text>' +
     '<text x="1136" y="78" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">NORMALIZED PER FIELD</text>' +
@@ -3562,6 +3603,7 @@ const contributionDepthFieldSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" data-visual-grammar="isometric-contribution-field" data-motion-grammar="isometric-scan" data-depth-authority="github-calendar">' +
     '<defs><linearGradient id="depthScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+semanticColors.cyan+'" stop-opacity="0"/><stop offset=".5" stop-color="'+semanticColors.cyan+'" stop-opacity=".22"/><stop offset="1" stop-color="'+semanticColors.cyan+'" stop-opacity="0"/></linearGradient></defs>' +
     '<rect width="1200" height="430" fill="'+t.bg+'"/>' +
+    detailCosmicBackdropSvg(t, 1200, 430, 6, 'contrib3d') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">CONTRIBUTION DEPTH FIELD / 03B</text>' +
     '<text x="64" y="78" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="28">365 days, projected into contribution depth</text>' +
     '<text x="1136" y="42" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="end">'+active+' ACTIVE CELLS · PEAK '+peak+'</text>' +
@@ -3595,6 +3637,7 @@ const mobileContributionDepthFieldSvg = (themeName) => {
   }));
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" data-mobile-surface="contrib3d" data-visual-grammar="isometric-contribution-field" data-motion-grammar="isometric-scan">' +
     '<rect width="720" height="420" fill="'+t.bg+'"/>' +
+    detailCosmicBackdropSvg(t, 720, 420, 6, 'contrib3d-mobile') +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">CONTRIBUTION DEPTH</text>' +
     '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="27">53 weeks × 7 days</text>' +
     '<g data-isometric-grid="53x7">'+bars.join('')+'</g>' +
@@ -3637,6 +3680,7 @@ const contributionTerrainSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">' +
     '<rect width="1200" height="320" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 320, 7, 'terrain') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">CONTRIBUTION TERRAIN / 05</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Weekly contribution terrain</text>' +
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">53-week activity ridge · logarithmic vertical scale</text>' +
@@ -3693,6 +3737,7 @@ const activityTrajectorySvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">' +
     '<rect width="1200" height="380" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 380, 11, 'trajectory') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY TRAJECTORY / 11</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Current 365 days vs previous 365 days</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
@@ -3838,6 +3883,7 @@ const starMomentumSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310">' +
     '<rect width="1200" height="310" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 310, 5, 'stars') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">STAR MOMENTUM / 06</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Aggregate public-source star history</text>' +
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">' +
@@ -3914,6 +3960,7 @@ const milestonesSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">' +
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 390, 6, 'milestones') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OBJECTIVE MILESTONES / 07</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Public adoption thresholds</text>' +
     '<text x="64" y="98" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">OBJECTIVE STAR / FORK SIGNALS ONLY · NO ACTIVITY OR PORTFOLIO-SIZE METRICS</text>' +
@@ -4007,6 +4054,7 @@ const researchTopologySvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" data-visual-grammar="bounded-relation-orbit">' +
     '<rect width="1200" height="620" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 620, 8, 'topology') +
     '<text x="64" y="42" fill="' + t.soft +
       '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH TOPOLOGY / 08</text>' +
     '<text x="64" y="78" fill="' + t.ink +
@@ -4155,6 +4203,7 @@ const liveConsoleSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">' +
     '<defs>' + clips + '</defs>' +
     '<rect width="1200" height="300" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 300, 10, 'console') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">LIVE CONSOLE / 10</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Activity runtime · current public event pointers</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
@@ -4250,6 +4299,7 @@ const nameGeometrySvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">' +
     '<rect width="1200" height="320" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 320, 15, 'name') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">IDENTITY GEOMETRY / 15</text>' +
     '<text x="64" y="77" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">Unknown → zero → aleph → infinity</text>' +
     '<line x1="64" y1="96" x2="1136" y2="96" stroke="' + t.line + '"/>' +
@@ -4317,6 +4367,7 @@ const publicationConstellationSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">' +
     '<rect width="1200" height="420" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 420, 16, 'publications') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PUBLICATION CONSTELLATION / 16</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">ORCID works in research orbit</text>' +
     '<text x="64" y="101" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Nodes, dates, and titles are generated from public ORCID works.</text>' +
