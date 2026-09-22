@@ -1,24 +1,39 @@
 import { crossedMilestones, daysSince, finite, hash, isoDate, unique } from './profile-platform-utils.mjs';
 
 export const buildProfileSnapshot = profile => {
-  const repos=(profile?.repositories?.source||[]).map(repo=>({name:repo.name,stars:finite(repo.stars),forks:finite(repo.forks),pushedAt:repo.pushedAt||'',updatedAt:repo.updatedAt||'',createdAt:repo.createdAt||''}));
+  const repos=(profile?.repositories?.source||[]).map(repo=>({name:repo.name,stars:finite(repo.stars),forks:finite(repo.forks),subscribers:finite(repo.subscribers),openIssues:finite(repo.openIssues),pushedAt:repo.pushedAt||'',updatedAt:repo.updatedAt||'',createdAt:repo.createdAt||''}));
   const contributions=profile?.contributions?.current?.summary||{};
   const recentPullRequests=profile?.contributions?.collaboration?.recentPullRequests||[];
   const achievements=(profile?.achievements||[]).map(item=>item.slug||item.name||item.title).filter(Boolean).sort();
   const releases=(profile?.releases||[]).map(item=>`${item.repo||''}@${item.tag||''}`).filter(Boolean).sort();
   const languages=(profile?.languages||[]).map(item=>item.name).filter(Boolean).sort();
+  const languageShares=Object.fromEntries((profile?.languages||[]).map(item=>[item.name,Number(finite(item.percent).toFixed(6))]).filter(([name])=>Boolean(name)));
   const topics=unique((profile?.researchSignals||[]).map(item=>item.slug)).sort();
-  return {date:isoDate(),followers:finite(profile?.identity?.followers),following:finite(profile?.identity?.following),publicRepos:finite(profile?.identity?.publicRepos),repositories:repos,totals:{repos:finite(profile?.repositories?.totals?.repos),stars:finite(profile?.repositories?.totals?.stars),forks:finite(profile?.repositories?.totals?.forks),active30:finite(profile?.repositories?.totals?.active30),contributions365:finite(contributions.totalContributions||contributions.total),activeDays365:finite(contributions.activeDays),releases:releases.length,externalPullRequests:finite(profile?.contributions?.collaboration?.contributorPortfolio?.searchTotal)},achievements,releases,languages,topics,recentMergedPullRequests:recentPullRequests.filter(x=>String(x.state||'').toUpperCase()==='MERGED').map(x=>`${x.repository||''}#${x.number||0}`).sort()};
+  const researchSignals=Object.fromEntries((profile?.researchSignals||[]).map(item=>[item.slug,Number(finite(item.score).toFixed(6))]).filter(([slug])=>Boolean(slug)));
+  return {date:isoDate(),accountCreatedAt:profile?.identity?.createdAt||'',followers:finite(profile?.identity?.followers),following:finite(profile?.identity?.following),publicRepos:finite(profile?.identity?.publicRepos),repositories:repos,totals:{repos:finite(profile?.repositories?.totals?.repos),stars:finite(profile?.repositories?.totals?.stars),forks:finite(profile?.repositories?.totals?.forks),active30:finite(profile?.repositories?.totals?.active30),contributions365:finite(contributions.totalContributions||contributions.total),activeDays365:finite(contributions.activeDays),releases:releases.length,externalPullRequests:finite(profile?.contributions?.collaboration?.contributorPortfolio?.searchTotal)},achievements,releases,languages,languageShares,topics,researchSignals,recentMergedPullRequests:recentPullRequests.filter(x=>String(x.state||'').toUpperCase()==='MERGED').map(x=>`${x.repository||''}#${x.number||0}`).sort()};
 };
 
 export const updateProfileHistory = (history, snapshot, limit=3650) => {
-  const compact={date:snapshot.date,followers:snapshot.followers,following:snapshot.following,publicRepos:snapshot.publicRepos,...snapshot.totals,achievementCount:snapshot.achievements.length,languageCount:snapshot.languages.length,topicCount:snapshot.topics.length};
+  const compact={date:snapshot.date,followers:snapshot.followers,following:snapshot.following,publicRepos:snapshot.publicRepos,...snapshot.totals,achievementCount:snapshot.achievements.length,languageCount:snapshot.languages.length,topicCount:snapshot.topics.length,repositorySignals:Object.fromEntries(snapshot.repositories.map(repo=>[repo.name,{stars:repo.stars,forks:repo.forks,subscribers:repo.subscribers,openIssues:repo.openIssues}])),languageShares:snapshot.languageShares,researchSignals:snapshot.researchSignals};
   const out=(history||[]).filter(x=>x?.date&&x.date!==compact.date); out.push(compact); out.sort((a,b)=>a.date.localeCompare(b.date)); return out.slice(-limit);
 };
 
 export const buildProfileEvents = (previous,current,previousEvents=[],limit=512) => {
   const events=[];
   const push=(type,key,payload={},occurredAt=current.date)=>{ const id=hash({type,key,occurredAt,payload}).slice(0,20); events.push({id,type,key,occurredAt,...payload}); };
+  const anniversaryYears = createdAt => {
+    const created=Date.parse(createdAt||''); const now=Date.parse(current.date+'T00:00:00Z');
+    if (!Number.isFinite(created)||!Number.isFinite(now)||now<=created) return 0;
+    const createdDate=new Date(created), currentDate=new Date(now);
+    if (createdDate.getUTCMonth()!==currentDate.getUTCMonth()||createdDate.getUTCDate()!==currentDate.getUTCDate()) return 0;
+    return Math.max(0,currentDate.getUTCFullYear()-createdDate.getUTCFullYear());
+  };
+  const accountYears=anniversaryYears(current.accountCreatedAt);
+  if (accountYears>0) push('ProfileAnniversary','profile:'+accountYears,{years:accountYears,createdAt:current.accountCreatedAt});
+  for (const repo of current.repositories||[]) {
+    const years=anniversaryYears(repo.createdAt);
+    if (years>0) push('RepositoryAnniversary',repo.name+':'+years,{repository:repo.name,years,createdAt:repo.createdAt});
+  }
   if (previous) {
     const beforeRepos=new Map((previous.repositories||[]).map(x=>[x.name,x])), afterRepos=new Map((current.repositories||[]).map(x=>[x.name,x]));
     for (const [name,repo] of afterRepos) {
@@ -26,6 +41,8 @@ export const buildProfileEvents = (previous,current,previousEvents=[],limit=512)
       const prior=beforeRepos.get(name);
       if (prior) {
         for (const milestone of crossedMilestones(prior.stars,repo.stars)) push('StarMilestone',name+':'+milestone,{repository:name,milestone,stars:repo.stars});
+        for (const milestone of crossedMilestones(prior.forks,repo.forks)) push('ForkMilestone',name+':'+milestone,{repository:name,milestone,forks:repo.forks});
+        for (const milestone of crossedMilestones(prior.subscribers,repo.subscribers)) push('SubscriberMilestone',name+':'+milestone,{repository:name,milestone,subscribers:repo.subscribers});
         const beforeDormant=daysSince(prior.pushedAt)>=90, afterDormant=daysSince(repo.pushedAt)>=90;
         if (beforeDormant&&!afterDormant) push('RepositoryActivated',name,{repository:name});
         if (!beforeDormant&&afterDormant) push('RepositoryDormant',name,{repository:name});
