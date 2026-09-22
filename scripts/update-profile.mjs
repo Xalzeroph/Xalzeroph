@@ -5667,7 +5667,11 @@ const mobileFootprintSvg = (themeName) => {
   const rowPitch=78;
   const firstRowY=166;
   const footerSpace=78;
-  const height=Math.max(510, firstRowY + Math.max(0,repos.length-1)*rowPitch + footerSpace);
+  const compactSingleRowHeight=330;
+  const height=Math.max(
+    compactSingleRowHeight,
+    firstRowY + Math.max(0,repos.length-1)*rowPitch + footerSpace
+  );
   const max=Math.max(1,...repos.map(i=>i.commits+i.pullRequests+i.reviews));
   const rows=repos.map((item,i)=>{
     const total=item.commits+item.pullRequests+item.reviews;
@@ -5686,7 +5690,7 @@ const mobileFootprintSvg = (themeName) => {
     '</g>';
   }).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="'+height+'" viewBox="0 0 720 '+height+'" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '" data-flow-scope="adaptive-selected">' +
-    '<rect width="720" height="510" fill="'+t.bg+'"/>' +
+    '<rect width="720" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 9, height, 'open', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN SOURCE</text>' +
     '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Collaboration composition</text>' +
