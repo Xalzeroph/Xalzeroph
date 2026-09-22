@@ -2321,6 +2321,13 @@ for (const [locale, source] of readmes) {
   }
 
 
+  const contributorEvidenceBlock = generatedMarkerBlock(source, 'contributor_projects');
+  for (const forbidden of ['★ ', '⑂ ', 'Python ·', 'Rust ·', 'TypeScript ·', 'JavaScript ·']) {
+    if (contributorEvidenceBlock.includes(forbidden)) {
+      fail(locale + ' external contributor evidence leaks non-collaboration project facts: ' + forbidden);
+    }
+  }
+
   const contributorMatch = source.match(
     /<!-- contributor_projects starts -->([\s\S]*?)<!-- contributor_projects ends -->/
   );
