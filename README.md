@@ -101,7 +101,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
   <img alt="Spatial constellation ledger generated from the current selected repositories." src="./assets/profile-systems-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>Repository details</b> · <sub>live metadata and topics</sub></summary>
 
 <br>
