@@ -2274,7 +2274,7 @@ for (const theme of ['light','dark']) {
   if ((galaxy.match(/data-galaxy-arm=/g) || []).length !== 4 ||
       (galaxy.match(/data-galaxy-data-node=/g) || []).length < minimumProjectNodes ||
       !galaxy.includes('data-galaxy-rotation="slow-spiral"')) {
-    fail('Portfolio Galaxy must preserve four project orbits with live repository nodes in ' + theme);
+    fail('Portfolio Galaxy must preserve four project fields with live repository nodes in ' + theme);
   }
   if (!galaxy.includes('data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '"') ||
       !galaxy.includes('data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '"') ||
@@ -2282,9 +2282,9 @@ for (const theme of ['light','dark']) {
       (galaxy.match(/data-galaxy-dust-lane=/g) || []).length !== Number(domainVisualManifest.galaxy.dustLanes || 0)) {
     fail('Portfolio Galaxy lost restrained physical spiral structure in ' + theme);
   }
-  for (const sector of ['ORBIT 01','ORBIT 02','ORBIT 03','ORBIT 04']) {
+  for (const sector of ['FIELD 01','FIELD 02','FIELD 03','FIELD 04']) {
     if (!galaxy.includes('>' + sector + '<')) {
-      fail('Portfolio Galaxy lost project orbit ' + sector + ' in ' + theme);
+      fail('Portfolio Galaxy lost project field ' + sector + ' in ' + theme);
     }
   }
   for (const forbidden of ['>RESEARCH<','>SYSTEMS<','>STACK<','>IMPACT<',' contributions<',' stars<',' collab repos<',' recent PRs<','% code<']) {
@@ -2293,7 +2293,7 @@ for (const theme of ['light','dark']) {
   if (!mobileGalaxy.includes('data-mobile-surface="galaxy"') ||
       !mobileGalaxy.includes('data-galaxy-content="portfolio-only"') ||
       (mobileGalaxy.match(/data-mobile-galaxy-arm=/g) || []).length !== 4) {
-    fail('mobile Portfolio Galaxy lost four-orbit project composition in ' + theme);
+    fail('mobile Portfolio Galaxy lost four-field project composition in ' + theme);
   }
   if (!mobileGalaxy.includes('data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '"') ||
       !mobileGalaxy.includes('data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '"') ||
