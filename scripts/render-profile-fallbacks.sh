@@ -60,8 +60,19 @@ PY
         "$CHROME" --headless=new --disable-gpu --no-sandbox --hide-scrollbars           --force-device-scale-factor=1 --window-size="720,${height}"           --run-all-compositor-stages-before-draw --virtual-time-budget="$budget"           --screenshot="$frame" "file://$ROOT/$src" >/dev/null 2>&1
         i=$((i+1))
       done
-      "$IM" -delay 18 -loop 0 "$tmp"/frame-*.png -layers Optimize -strip "$out"
+      unique_frames="$(sha256sum "$tmp"/frame-*.png | awk '{print $1}' | sort -u | wc -l)"
+      if [[ "$unique_frames" -lt 2 ]]; then
+        echo "Animated fallback capture is static: $src" >&2
+        rm -rf "$tmp"
+        exit 1
+      fi
+      "$IM" -delay 18 -loop 0 "$tmp"/frame-*.png -colors 160 -dither FloydSteinberg -layers Optimize -strip "$out"
       rm -rf "$tmp"
+      gif_size="$(stat -c%s "$out")"
+      if [[ "$gif_size" -gt 6291456 ]]; then
+        echo "Animated fallback exceeds 6 MiB budget: $out ($gif_size bytes)" >&2
+        exit 1
+      fi
       python3 - "$HASH_FILE" "$src" "$source_hash" <<'PY'
 import json,sys
 p,key,value=sys.argv[1:]
