@@ -4518,6 +4518,7 @@ const zhSvgReplacements = [
   ['ACTIVITY TYPE', '活动类型'],
   ['PUBLIC REPOSITORY', '公开仓库'],
   ['FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION', '流宽 ∝ 事件数量 · 虚线运动表示方向'],
+  ['SELECTED HIGH-SIGNAL VIEW · FLOW WIDTH ∝ DISPLAYED EVENT COUNT · DASH MOTION = DIRECTION', '精选高信号视图 · 流宽 ∝ 已展示事件数量 · 虚线运动表示方向'],
   [' events', ' 个事件'],
   ['OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
   ['Public repositories contributed to in the last 365 days', '最近 365 天参与贡献的公开仓库'],
