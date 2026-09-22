@@ -11,7 +11,7 @@ const FORCE=/^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_PLATFORM||''), toke
 
 const profile=await readJson(fs,DATA_FILE,null); if (!profile) throw new Error('profile-data.json is required before profile platform generation.');
 const profileState=await readJson(fs,PROFILE_STATE_FILE,{}), previousState=await readJson(fs,PLATFORM_STATE_FILE,{}), sourceHash=String(profile.snapshotHash||profileState.snapshotHash||'');
-if (!FORCE&&previousState.version===PROFILE_PLATFORM_CONTRACT&&previousState.sourceHash===sourceHash) {console.log(JSON.stringify({changed:false,sourceHash,platformContract:PROFILE_PLATFORM_CONTRACT}));process.exit(0);}
+if (!FORCE&&previousState.version===PROFILE_PLATFORM_CONTRACT&&previousState.sourceHash===sourceHash&&previousState.snapshot?.date===today) {console.log(JSON.stringify({changed:false,sourceHash,platformContract:PROFILE_PLATFORM_CONTRACT,date:today}));process.exit(0);}
 await fs.mkdir(DATA_DIR,{recursive:true}); await fs.mkdir(ARCHIVE_ASSET_DIR,{recursive:true});
 const cache=await readJson(fs,SOURCE_CACHE_FILE,{version:1,repositories:{},requests:{}}), username=String(profile?.identity?.login||process.env.PROFILE_USERNAME||process.env.GITHUB_REPOSITORY_OWNER||'');
 const {results:manifestInfo,cache:nextCache}=await fetchRepositoryManifests({username,repositories:profile?.repositories?.source||[],cache,token});
