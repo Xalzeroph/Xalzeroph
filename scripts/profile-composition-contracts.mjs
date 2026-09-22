@@ -7,8 +7,8 @@
 // - cross-domain references may carry identity/relationship labels only, not duplicate metrics.
 
 export const PROFILE_DATA_SCHEMA_VERSION = 12;
-export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
-export const PROFILE_FIRST_PASS_SURFACE_BUDGET = PROFILE_CONTENT_SURFACE_BUDGET;
+export const PROFILE_CONTENT_SURFACE_BUDGET = 24;
+export const PROFILE_FIRST_PASS_SURFACE_BUDGET = 12;
 
 export const PROFILE_VIEW_CAPACITY = Object.freeze({
   systems: 6,
