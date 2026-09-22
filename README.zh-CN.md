@@ -101,7 +101,7 @@
   <img alt="由当前精选仓库生成的空间星座式系统索引。" src="./assets/profile-systems-zh-light.svg" width="100%">
 </picture>
 
-<details open>
+<details>
 <summary><b>仓库详情</b> · <sub>实时元数据与主题</sub></summary>
 
 <br>
