@@ -3877,37 +3877,52 @@ const profileObservatorySvg = (themeName) => {
     starPanel='<text x="'+left+'" y="394" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CUMULATIVE STAR TRACE</text>' +
       '<path d="'+path+'" fill="none" stroke="'+semanticColors.gold+'" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"><animate attributeName="stroke-dashoffset" values="900;0;0" keyTimes="0;.44;1" dur="12s" repeatCount="indefinite"/></path>';
   }else{
+    const adoptionCenterX = (left + right) / 2;
+    const adoptionCenterY = (top + bottom) / 2;
+    const adoptionRadiusX = (right - left) * .39;
+    const adoptionRadiusY = (bottom - top) * .37;
     const adoptionPoints = rows.map((repo, i) => {
       const stars = Number(repo.stargazers_count || 0);
       const forks = Number(repo.forks_count || 0);
       const starRatio = Math.max(0, Math.min(1, stars / maxStars));
       const forkRatio = Math.max(0, Math.min(1, forks / maxForks));
-      const rank = rows.length > 1 ? i / (rows.length - 1) : .5;
+      const angle = -Math.PI / 2 + (Math.PI * 2 * i) / Math.max(1, rows.length);
+      const radialScale = .82 + starRatio * .12 + forkRatio * .06;
       return {
         i,
         repo,
         stars,
         forks,
         color: signalColor(i),
-        x: left + 26 + starRatio * (right - left - 52),
-        y: top + 18 + rank * (bottom - top - 36) + (forkRatio - .5) * 9,
+        x: adoptionCenterX + Math.cos(angle) * adoptionRadiusX * radialScale,
+        y: adoptionCenterY + Math.sin(angle) * adoptionRadiusY * (.92 + forkRatio * .08),
         radius: 3.2 + Math.sqrt(starRatio) * 4.8 + Math.sqrt(forkRatio) * 1.2
       };
     });
     const adoptionPath = adoptionPoints.length > 1
       ? adoptionPoints.map((point, i) =>
           (i ? 'L ' : 'M ') + point.x.toFixed(1) + ' ' + point.y.toFixed(1)
-        ).join(' ')
+        ).join(' ') + ' Z'
       : '';
-    starPanel='<g data-current-adoption-constellation="true">' +
+    starPanel='<g data-current-adoption-constellation="true" data-adoption-layout="weighted-observation-orbit">' +
       '<text x="'+left+'" y="394" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CURRENT ADOPTION CONSTELLATION</text>' +
+      '<ellipse cx="'+adoptionCenterX.toFixed(1)+'" cy="'+adoptionCenterY.toFixed(1)+'" rx="'+adoptionRadiusX.toFixed(1)+'" ry="'+adoptionRadiusY.toFixed(1)+'" fill="none" stroke="'+t.line+'" stroke-width=".55" opacity=".14" stroke-dasharray="1 12" data-adoption-observation-orbit="true">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-64" dur="24s" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<circle cx="'+adoptionCenterX.toFixed(1)+'" cy="'+adoptionCenterY.toFixed(1)+'" r="7.5" fill="none" stroke="'+semanticColors.cyan+'" stroke-width=".7" opacity=".16" data-adoption-lens-core="true">' +
+        '<animate attributeName="r" values="5.5;10.5;5.5" dur="7.8s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".08;.24;.08" dur="7.8s" repeatCount="indefinite"/>' +
+      '</circle>' +
+      adoptionPoints.map(point =>
+        '<line x1="'+adoptionCenterX.toFixed(1)+'" y1="'+adoptionCenterY.toFixed(1)+'" x2="'+point.x.toFixed(1)+'" y2="'+point.y.toFixed(1)+'" stroke="'+point.color+'" stroke-width=".45" opacity=".08"/>'
+      ).join('') +
       (adoptionPath
         ? '<path d="'+adoptionPath+'" data-adoption-constellation-thread="ranked" fill="none" stroke="'+semanticColors.violet+'" stroke-width=".75" opacity=".16" stroke-dasharray="1 11">' +
             '<animate attributeName="stroke-dashoffset" values="0;-72" dur="'+(15+rows.length*.6).toFixed(1)+'s" repeatCount="indefinite"/>' +
           '</path>'
         : '') +
       adoptionPoints.map(point =>
-        '<g data-adoption-constellation-node="'+point.i+'">' +
+        '<g data-adoption-constellation-node="'+point.i+'" data-adoption-x="'+point.x.toFixed(1)+'" data-adoption-y="'+point.y.toFixed(1)+'">' +
           '<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="'+(point.radius+3).toFixed(1)+'" fill="none" stroke="'+point.color+'" stroke-width=".55" opacity=".10">' +
             '<animate attributeName="opacity" values=".05;.20;.07;.05" dur="'+(8.2+point.i*.37).toFixed(1)+'s" repeatCount="indefinite"/>' +
           '</circle>' +

@@ -1050,10 +1050,22 @@ for (const theme of ['light', 'dark']) {
       3,
       Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0
     );
+    const adoptionXs = [...observatoryAsset.matchAll(/data-adoption-x="([\d.]+)"/g)]
+      .map(match => Number(match[1]))
+      .filter(Number.isFinite);
+    const adoptionYs = [...observatoryAsset.matchAll(/data-adoption-y="([\d.]+)"/g)]
+      .map(match => Number(match[1]))
+      .filter(Number.isFinite);
+    const adoptionXSpan = adoptionXs.length ? Math.max(...adoptionXs) - Math.min(...adoptionXs) : 0;
+    const adoptionYSpan = adoptionYs.length ? Math.max(...adoptionYs) - Math.min(...adoptionYs) : 0;
     if (!observatoryAsset.includes('data-current-adoption-constellation="true"') ||
+        !observatoryAsset.includes('data-adoption-layout="weighted-observation-orbit"') ||
+        !observatoryAsset.includes('data-adoption-observation-orbit="true"') ||
+        !observatoryAsset.includes('data-adoption-lens-core="true"') ||
         (observatoryAsset.match(/data-adoption-constellation-node=/g) || []).length < expectedAdoptionNodes ||
-        (observatoryAsset.match(/data-adoption-repo-label=/g) || []).length > 0) {
-      fail('desktop Observatory fallback must use geometric adoption nodes without repeated visible repository labels in ' + theme);
+        (observatoryAsset.match(/data-adoption-repo-label=/g) || []).length > 0 ||
+        (expectedAdoptionNodes >= 3 && (adoptionXSpan < 220 || adoptionYSpan < 55))) {
+      fail('desktop Observatory fallback must use a spatially balanced geometric adoption orbit without repeated visible repository labels in ' + theme);
     }
   }
   const impactForbiddenFacts = [
