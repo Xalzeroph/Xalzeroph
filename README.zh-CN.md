@@ -158,7 +158,6 @@
 <h3><a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent ↗" src="./assets/links/github-math-modeling-agent-9357ebda.svg" height="32"></a></h3>
 <p><sub>Python</sub></p>
 <p>a math_modeling-agent</p>
-
 <!-- selected_systems ends -->
 
 </details>
