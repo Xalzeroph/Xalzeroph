@@ -195,23 +195,32 @@ async function captureSurface(entry) {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await pageSocket.call('Emulation.setVirtualTimePolicy', { policy: 'pause' });
 
     const loaded = pageSocket.waitFor('Page.loadEventFired');
     await pageSocket.call('Page.navigate', { url: pathToFileURL(sourcePath).href });
     await Promise.race([loaded, delay(1500)]);
 
-    let previous = 0;
+    await pageSocket.call('Runtime.evaluate', {
+      expression: `(() => {
+        const root = document.documentElement;
+        if (typeof root.pauseAnimations === 'function') root.pauseAnimations();
+        return true;
+      })()`,
+    });
+
     for (let index = 0; index < times.length; index += 1) {
-      const budget = times[index] - previous;
-      previous = times[index];
-      const expired = pageSocket.waitFor('Emulation.virtualTimeBudgetExpired');
-      await pageSocket.call('Emulation.setVirtualTimePolicy', {
-        policy: 'advance',
-        budget,
-        maxVirtualTimeTaskStarvationCount: 10000,
+      const milliseconds = times[index];
+      await pageSocket.call('Runtime.evaluate', {
+        expression: `(() => {
+          const root = document.documentElement;
+          if (typeof root.setCurrentTime !== 'function') {
+            throw new Error('SVG timeline seeking is unavailable');
+          }
+          root.setCurrentTime(${JSON.stringify(milliseconds)} / 1000);
+          root.getBoundingClientRect();
+          return typeof root.getCurrentTime === 'function' ? root.getCurrentTime() : null;
+        })()`,
       });
-      await withTimeout(expired, 4000, 'virtual time advance');
 
       const screenshot = await pageSocket.call('Page.captureScreenshot', {
         format: 'png',
