@@ -224,7 +224,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 <!-- writing_stream ends -->
 
-## Open Source
+## Open Source Collaboration
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footprint-mobile-dark.svg">
@@ -343,7 +343,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 </details>
 
-## Impact
+## Public Adoption
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-dark.svg">
