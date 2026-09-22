@@ -949,6 +949,16 @@ const compactText = (value, max = 118) => {
   return text.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
 };
 
+const svgFitAttributes = (value, maxWidth, fontSize = 12, averageEm = .56) => {
+  const text = String(value || '').replace(/\s+/g, ' ').trim();
+  const estimatedWidth = [...text].length * Number(fontSize || 12) * Number(averageEm || .56);
+  if (!text || !Number.isFinite(estimatedWidth) || estimatedWidth <= Number(maxWidth || 0)) {
+    return ' data-text-fit="natural"';
+  }
+  return ' textLength="' + Number(maxWidth || 0).toFixed(1) +
+    '" lengthAdjust="spacingAndGlyphs" data-text-fit="geometry"';
+};
+
 const wrapDisplayLines = (value, maxChars = 42, maxLines = 2) => {
   const words = String(value || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
   const lines = [];
@@ -3229,7 +3239,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
     const pushedDate = String(repo.pushed_at || '').slice(0, 10) || '—';
 
     return '<g data-system-lifecycle="' + i + '" data-system-recent="' + (recent ? 'true' : 'false') + '">' +
-      '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 22)) + '</text>' +
+      '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic"' + svgFitAttributes(repo.name, 220, 18, .52) + '>' + xml(repo.name) + '</text>' +
       '<text x="' + (x + 310) + '" y="' + (y + 18) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">' + xml(language) + '</text>' +
       '<line x1="' + trackX + '" y1="' + (y + 54) + '" x2="' + (trackX + trackW) + '" y2="' + (y + 54) + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + pushedX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".62"/>' +
@@ -3252,7 +3262,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
     '<rect x="64" y="132" width="36" height="' + Math.max(120, height - 164) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="64;1100;64" dur="28s" repeatCount="indefinite"/></rect>' +
     nodes +
     '<text x="64" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATED → LATEST PUSH</text>' +
-    '<text x="1136" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS</text>' +
+    '<text x="920" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end" data-footer-role="systems-note">SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS</text>' +
     sectionChrome(t, 13, height, 'systems') +
     svgBrandMark(t, 1136, height - 22) +
   '</svg>';
@@ -3269,15 +3279,22 @@ const activityFlowSvg = (themeName) => {
     const entries = items.map((item,i)=>{
       const x=118+i*step;
       const label=kind==='work'?item.name:item.repo;
+      const releaseDetail=kind==='release'
+        ?String(item.tag||item.name||'').trim()
+        :'';
       const date=kind==='work'
         ?String(item.pushed_at||'').slice(0,10)
         :String(item.published_at||item.created_at||'').slice(0,10);
-      return '<g data-chronology-event="'+kind+'">' +
+      return '<g data-chronology-event="'+kind+'"' +
+        (kind==='release' ? ' data-release-detail="'+xml(releaseDetail)+'"' : '') + '>' +
         '<line x1="'+x.toFixed(1)+'" y1="'+(y-12)+'" x2="'+x.toFixed(1)+'" y2="'+(y+12)+'" stroke="'+color+'" stroke-width="1.2" opacity=".68"/>' +
         '<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="2.8" fill="'+color+'">' +
           '<animate attributeName="opacity" values=".38;1;.38" dur="'+(4.8+i*.42).toFixed(2)+'s" repeatCount="indefinite"/>' +
         '</circle>' +
-        '<text x="'+x.toFixed(1)+'" y="'+(y-27)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">'+xml(compactText(label,14))+'</text>' +
+        '<text x="'+x.toFixed(1)+'" y="'+(y-(kind==='release'&&releaseDetail?36:27))+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle"' + svgFitAttributes(label, 164, 12, .56) + '>'+xml(label)+'</text>' +
+        (kind==='release'&&releaseDetail
+          ? '<text x="'+x.toFixed(1)+'" y="'+(y-20)+'" fill="'+color+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" text-anchor="middle"' + svgFitAttributes(releaseDetail, 164, 12, .56) + '>'+xml(releaseDetail)+'</text>'
+          : '') +
         '<text x="'+x.toFixed(1)+'" y="'+(y+31)+'" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" text-anchor="middle">'+xml(date)+'</text>' +
       '</g>';
     }).join('');
@@ -3642,7 +3659,7 @@ const profileObservatorySvg = (themeName) => {
     const fx=x0+(forks/maxForks)*(x1-x0);
     const color=signalColor(i);
     return '<g data-repo-distribution="'+i+'">' +
-      '<text x="'+x0+'" y="'+(y-9)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="650">'+xml(compactText(repo.name,24))+'</text>' +
+      '<text x="'+x0+'" y="'+(y-9)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="650"' + svgFitAttributes(repo.name, 224, 12, .56) + '>'+xml(repo.name)+'</text>' +
       '<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="'+t.line+'" stroke-width=".8"/>' +
       '<line x1="'+x0+'" y1="'+y+'" x2="'+sx.toFixed(1)+'" y2="'+y+'" stroke="'+color+'" stroke-width="2.2" opacity=".38"/>' +
       '<circle cx="'+sx.toFixed(1)+'" cy="'+y+'" r="4.6" fill="'+color+'"><animate attributeName="r" values="3.8;5.6;3.8" dur="'+(5.4+i*.29).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
@@ -3681,7 +3698,7 @@ const profileObservatorySvg = (themeName) => {
       rows.map((repo,i)=>{
         const x=710+(i%3)*148,y=440+Math.floor(i/3)*70,color=signalColor(i);
         return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.1+i*.31).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
-          '<text x="'+(x+12)+'" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="10">'+xml(compactText(repo.name,15))+'</text>';
+          '<text x="'+(x+12)+'" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="10"' + svgFitAttributes(repo.name, 118, 12, .56) + '>'+xml(repo.name)+'</text>';
       }).join('');
   }
 
@@ -4261,7 +4278,7 @@ const longViewSvg = (themeName) => {
     const language = repo.language || 'Source';
     const color = languageColor(language, signalColor(i));
     return '<g data-repo-lifecycle="' + i + '" data-repo="' + xml(repo.name) + '" data-recent="' + (recent ? 'true' : 'false') + '">' +
-      '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
+      '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15" font-style="italic"' + svgFitAttributes(repo.name, 214, 15, .52) + '>' + xml(repo.name) + '</text>' +
       '<text x="64" y="' + (y + 14) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(language) + '</text>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width=".8"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + pushedX.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="2.6" opacity=".58"/>' +
