@@ -4,7 +4,7 @@
   "summary": {
     "surfaces": 164,
     "animated": 164,
-    "totalAnimations": 6724,
+    "totalAnimations": 6728,
     "failures": 0
   },
   "budgets": {
@@ -32,7 +32,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 662,
+      "shapeCount": 660,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -42,7 +42,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 10.3,
+      "minDuration": 9.5,
       "maxDuration": 119.4
     },
     "galaxy": {
@@ -106,7 +106,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 3.4,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     "open": {
       "surface": "profile-footprint-dark",
@@ -148,7 +148,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 3.4,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     "activity": {
       "surface": "profile-activity-dark",
@@ -1714,7 +1714,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 662,
+      "shapeCount": 660,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1724,7 +1724,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 10.3,
+      "minDuration": 9.5,
       "maxDuration": 119.4
     },
     {
@@ -1735,7 +1735,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 662,
+      "shapeCount": 660,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1745,7 +1745,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 10.3,
+      "minDuration": 9.5,
       "maxDuration": 119.4
     },
     {
@@ -1754,9 +1754,9 @@
       "width": 720,
       "height": 680,
       "aspect": 1.0588,
-      "animationCount": 80,
+      "animationCount": 81,
       "textCount": 8,
-      "shapeCount": 432,
+      "shapeCount": 430,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1766,7 +1766,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 11.5,
+      "minDuration": 10,
       "maxDuration": 112.2
     },
     {
@@ -1775,9 +1775,9 @@
       "width": 720,
       "height": 680,
       "aspect": 1.0588,
-      "animationCount": 80,
+      "animationCount": 81,
       "textCount": 8,
-      "shapeCount": 432,
+      "shapeCount": 430,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1787,7 +1787,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 11.5,
+      "minDuration": 10,
       "maxDuration": 112.2
     },
     {
@@ -1796,9 +1796,9 @@
       "width": 720,
       "height": 680,
       "aspect": 1.0588,
-      "animationCount": 80,
+      "animationCount": 81,
       "textCount": 8,
-      "shapeCount": 432,
+      "shapeCount": 430,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1808,7 +1808,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 11.5,
+      "minDuration": 10,
       "maxDuration": 112.2
     },
     {
@@ -1817,9 +1817,9 @@
       "width": 720,
       "height": 680,
       "aspect": 1.0588,
-      "animationCount": 80,
+      "animationCount": 81,
       "textCount": 8,
-      "shapeCount": 432,
+      "shapeCount": 430,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1829,7 +1829,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 11.5,
+      "minDuration": 10,
       "maxDuration": 112.2
     },
     {
@@ -1840,7 +1840,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 662,
+      "shapeCount": 660,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1850,7 +1850,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 10.3,
+      "minDuration": 9.5,
       "maxDuration": 119.4
     },
     {
@@ -1861,7 +1861,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 662,
+      "shapeCount": 660,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1871,7 +1871,7 @@
       "contract": 57,
       "artContract": 57,
       "artSurface": "hero",
-      "minDuration": 10.3,
+      "minDuration": 9.5,
       "maxDuration": 119.4
     },
     {
@@ -2397,7 +2397,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 3.4,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-observatory-light",
@@ -2418,7 +2418,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 3.4,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-observatory-mobile-dark",
@@ -2439,7 +2439,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 7.5,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-observatory-mobile-light",
@@ -2460,7 +2460,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 7.5,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-observatory-mobile-zh-dark",
@@ -2481,7 +2481,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 7.5,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-observatory-mobile-zh-light",
@@ -2502,7 +2502,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 7.5,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-observatory-zh-dark",
@@ -2523,7 +2523,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 3.4,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-observatory-zh-light",
@@ -2544,7 +2544,7 @@
       "artContract": 57,
       "artSurface": "observatory",
       "minDuration": 3.4,
-      "maxDuration": 147
+      "maxDuration": 146.9
     },
     {
       "surface": "profile-open-horizon-dark",
@@ -3153,7 +3153,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 3.4,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-systems-light",
@@ -3174,7 +3174,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 3.4,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-systems-mobile-dark",
@@ -3195,7 +3195,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 5.8,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-systems-mobile-light",
@@ -3216,7 +3216,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 5.8,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-systems-mobile-zh-dark",
@@ -3237,7 +3237,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 5.8,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-systems-mobile-zh-light",
@@ -3258,7 +3258,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 5.8,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-systems-zh-dark",
@@ -3279,7 +3279,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 3.4,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-systems-zh-light",
@@ -3300,7 +3300,7 @@
       "artContract": 57,
       "artSurface": "systems",
       "minDuration": 3.4,
-      "maxDuration": 143.2
+      "maxDuration": 143.3
     },
     {
       "surface": "profile-terrain-dark",

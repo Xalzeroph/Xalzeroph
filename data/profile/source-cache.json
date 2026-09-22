@@ -2,7 +2,7 @@
   "version": 1,
   "repositories": {
     "Noetrium": {
-      "fingerprint": "2026-09-21T12:07:36Z",
+      "fingerprint": "2026-09-22T15:35:43Z",
       "result": {
         "technologies": [
           "Python"
@@ -48,20 +48,20 @@
         "manifests": [
           {
             "path": "pyproject.toml",
-            "sha": "63231ed6a73e4bcfe87b88d33438892dd96c6d10",
-            "size": 2582
+            "sha": "2777a6d3550923fe6bce733b2c2cf92f6d64b761",
+            "size": 2609
           }
         ],
         "workflowHealth": {
           "sample": 10,
-          "completed": 10,
+          "completed": 9,
           "successes": 7,
-          "failures": 0,
-          "successRate": 0.7,
+          "failures": 1,
+          "successRate": 0.777778,
           "latestStatus": "completed",
-          "latestConclusion": "success",
-          "latestAt": "2026-09-21T11:41:56Z",
-          "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35595383492"
+          "latestConclusion": "failure",
+          "latestAt": "2026-09-22T15:36:14Z",
+          "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35748463160"
         }
       }
     },
@@ -239,22 +239,22 @@
       "status": 404
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/contents/pyproject.toml": {
-      "etag": "\"63231ed6a73e4bcfe87b88d33438892dd96c6d10\"",
+      "etag": "\"2777a6d3550923fe6bce733b2c2cf92f6d64b761\"",
       "payload": {
         "name": "pyproject.toml",
         "path": "pyproject.toml",
-        "sha": "63231ed6a73e4bcfe87b88d33438892dd96c6d10",
-        "size": 2582,
+        "sha": "2777a6d3550923fe6bce733b2c2cf92f6d64b761",
+        "size": 2609,
         "url": "https://api.github.com/repos/Xalzeroph/Noetrium/contents/pyproject.toml?ref=main",
         "html_url": "https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml",
-        "git_url": "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/63231ed6a73e4bcfe87b88d33438892dd96c6d10",
+        "git_url": "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/2777a6d3550923fe6bce733b2c2cf92f6d64b761",
         "download_url": "https://raw.githubusercontent.com/Xalzeroph/Noetrium/main/pyproject.toml",
         "type": "file",
-        "content": "W2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInNldHVwdG9vbHM+PTc3Il0K\nYnVpbGQtYmFja2VuZCA9ICJzZXR1cHRvb2xzLmJ1aWxkX21ldGEiCgpbcHJv\namVjdF0KbmFtZSA9ICJub2V0cml1bSIKdmVyc2lvbiA9ICIwLjQ0LjAiCmRl\nc2NyaXB0aW9uID0gIlJlcHJvZHVjaWJsZSBSZXNlYXJjaCBJbmZyYXN0cnVj\ndHVyZSBmb3IgQUkgQWdlbnRzIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgprZXl3\nb3JkcyA9IFsiYWktYWdlbnRzIiwgImFnZW50LXJlc2VhcmNoIiwgInJlc2Vh\ncmNoLWluZnJhc3RydWN0dXJlIiwgInJlcHJvZHVjaWJpbGl0eSIsICJleHBl\ncmltZW50LW1hbmFnZW1lbnQiLCAibXVsdGktYWdlbnQtc3lzdGVtcyIsICJh\nZ2VudC1ldmFsdWF0aW9uIiwgImFpLWluZnJhc3RydWN0dXJlIiwgImV2aWRl\nbmNlIiwgInNjaWVudGlmaWMtY29tcHV0aW5nIl0KbGljZW5zZSA9ICJBcGFj\naGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIiwgIk5PVElDRSIs\nICJUSElSRF9QQVJUWV9OT1RJQ0VTLm1kIl0KcmVxdWlyZXMtcHl0aG9uID0g\nIj49My4xMSIKCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8v\nZ2l0aHViLmNvbS9YYWx6ZXJvcGgvbm9ldHJpdW0iClJlcG9zaXRvcnkgPSAi\naHR0cHM6Ly9naXRodWIuY29tL1hhbHplcm9waC9ub2V0cml1bSIKRG9jdW1l\nbnRhdGlvbiA9ICJodHRwczovL2dpdGh1Yi5jb20vWGFsemVyb3BoL05vZXRy\naXVtL3RyZWUvbWFpbi9kb2NzIgpFeGFtcGxlcyA9ICJodHRwczovL2dpdGh1\nYi5jb20vWGFsemVyb3BoL05vZXRyaXVtL3RyZWUvbWFpbi9leGFtcGxlcyIK\nRGlzY3Vzc2lvbnMgPSAiaHR0cHM6Ly9naXRodWIuY29tL1hhbHplcm9waC9u\nb2V0cml1bS9kaXNjdXNzaW9ucyIKU2VjdXJpdHkgPSAiaHR0cHM6Ly9naXRo\ndWIuY29tL1hhbHplcm9waC9ub2V0cml1bS9zZWN1cml0eS9wb2xpY3kiCkNv\nbnRyaWJ1dGluZyA9ICJodHRwczovL2dpdGh1Yi5jb20vWGFsemVyb3BoL05v\nZXRyaXVtL2Jsb2IvbWFpbi9DT05UUklCVVRJTkcubWQiCkNpdGF0aW9uID0g\nImh0dHBzOi8vZ2l0aHViLmNvbS9YYWx6ZXJvcGgvTm9ldHJpdW0vYmxvYi9t\nYWluL0NJVEFUSU9OLmNmZiIKSXNzdWVzID0gImh0dHBzOi8vZ2l0aHViLmNv\nbS9YYWx6ZXJvcGgvbm9ldHJpdW0vaXNzdWVzIgoKW3Byb2plY3Qub3B0aW9u\nYWwtZGVwZW5kZW5jaWVzXQp0ZXN0ID0gWyJweXRlc3Q+PTgsPDEwIl0KcmVs\nZWFzZSA9IFsiYnVpbGQ+PTEuMiw8MiIsICJ0d2luZT49NSw8NyJdCgpbcHJv\namVjdC5zY3JpcHRzXQpub2V0cml1bSA9ICJub2V0cml1bV9wbGF0Zm9ybS5w\ncm9kdWN0Lm9wZXJhdG9yLmNvbXBvc2l0aW9uLnJlc2VhcmNoOm1haW4iCm5v\nZXRyaXVtLWZvcmVuc2ljcyA9ICJub2V0cml1bV9wbGF0Zm9ybS5wcm9kdWN0\nLm9wZXJhdG9yLmNvbXBvc2l0aW9uLmNsaTptYWluIgpub2V0cml1bS1hcmNo\naXRlY3R1cmUtZ2F0ZSA9ICJub2V0cml1bV9wbGF0Zm9ybS5mb3VuZGF0aW9u\nLmdvdmVybmFuY2UuYXJjaGl0ZWN0dXJlLmdhdGU6bWFpbiIKbm9ldHJpdW0t\nbWFuYWdlID0gIm5vZXRyaXVtX3BsYXRmb3JtLnByb2R1Y3Qub3BlcmF0b3Iu\nbWFpbnRlbmFuY2UucnVudGltZS5tYW5hZ2VtZW50X2NsaTptYWluIgpub2V0\ncml1bS1hbGdvcml0aG0gPSAibm9ldHJpdW1fcGxhdGZvcm0uZm91bmRhdGlv\nbi5nb3Zlcm5hbmNlLmFsZ29yaXRobS5jbGk6bWFpbiIKbm9ldHJpdW0tY29u\nY3VycmVuY3kgPSAibm9ldHJpdW1fcGxhdGZvcm0uZm91bmRhdGlvbi5nb3Zl\ncm5hbmNlLmNvbmN1cnJlbmN5LmNsaTptYWluIgpub2V0cml1bS1wZXJmb3Jt\nYW5jZSA9ICJub2V0cml1bV9wbGF0Zm9ybS5mb3VuZGF0aW9uLmdvdmVybmFu\nY2UucGVyZm9ybWFuY2UuY2xpOm1haW4iCm5vZXRyaXVtLXJlcG9zaXRvcnkt\nYm91bmRhcnkgPSAibm9ldHJpdW1fcGxhdGZvcm0uZm91bmRhdGlvbi5nb3Zl\ncm5hbmNlLnJlcG9zaXRvcnlfYm91bmRhcnkuY2xpOm1haW4iCgpbdG9vbC5z\nZXR1cHRvb2xzLnBhY2thZ2VzLmZpbmRdCmluY2x1ZGUgPSBbImNvbXBvbmVu\ndHMqIiwgIm9yY2hlc3RyYXRpb24qIiwgIm5vZXRyaXVtKiIsICJub2V0cml1\nbV9wbGF0Zm9ybSoiXQoKW3Rvb2wuc2V0dXB0b29scy5wYWNrYWdlLWRhdGFd\nCiJub2V0cml1bV9wbGF0Zm9ybS5mb3VuZGF0aW9uLmdvdmVybmFuY2Uuc3lz\ndGVtX3JlZ2lzdHJ5IiA9IFsiY2F0YWxvZy5qc29uIl0KIm5vZXRyaXVtLmNv\nbnRyYWN0cyIgPSBbImRvd25zdHJlYW1fY2FwYWJpbGl0eV9jYXRhbG9nLmpz\nb24iLCAiaW50ZXJmYWNlX3NjaGVtYS5qc29uIl0KIm5vZXRyaXVtIiA9IFsi\nYXBpLnB5aSIsICJweS50eXBlZCJdCiJub2V0cml1bV9wbGF0Zm9ybS5jYXBh\nYmlsaXRpZXMuZW52aXJvbm1lbnQubWluZWNyYWZ0LnByb3ZpZGVycyIgPSBb\nImFzc2V0cy9taW5lZmxheWVyX2JyaWRnZS8qLmpzIiwgImFzc2V0cy9taW5l\nZmxheWVyX2JyaWRnZS9wYWNrYWdlLmpzb24iLCAiYXNzZXRzL21pbmVmbGF5\nZXJfYnJpZGdlL3BhY2thZ2UtbG9jay5qc29uIl0KClt0b29sLnB5dGVzdC5p\nbmlfb3B0aW9uc10KcHl0aG9ucGF0aCA9IFsiLiIsICJ0ZXN0cyJdCnRlc3Rw\nYXRocyA9IFsidGVzdHMiXQo=\n",
+        "content": "W2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInNldHVwdG9vbHM+PTc3Il0K\nYnVpbGQtYmFja2VuZCA9ICJzZXR1cHRvb2xzLmJ1aWxkX21ldGEiCgpbcHJv\namVjdF0KbmFtZSA9ICJub2V0cml1bSIKdmVyc2lvbiA9ICIwLjQ0LjAiCmRl\nc2NyaXB0aW9uID0gIlJlcHJvZHVjaWJsZSBSZXNlYXJjaCBJbmZyYXN0cnVj\ndHVyZSBmb3IgQUkgQWdlbnRzIgpyZWFkbWUgPSAiUkVBRE1FLm1kIgprZXl3\nb3JkcyA9IFsiYWktYWdlbnRzIiwgImFnZW50LXJlc2VhcmNoIiwgInJlc2Vh\ncmNoLWluZnJhc3RydWN0dXJlIiwgInJlcHJvZHVjaWJpbGl0eSIsICJleHBl\ncmltZW50LW1hbmFnZW1lbnQiLCAibXVsdGktYWdlbnQtc3lzdGVtcyIsICJh\nZ2VudC1ldmFsdWF0aW9uIiwgImFpLWluZnJhc3RydWN0dXJlIiwgImV2aWRl\nbmNlIiwgInNjaWVudGlmaWMtY29tcHV0aW5nIl0KbGljZW5zZSA9ICJBcGFj\naGUtMi4wIgpsaWNlbnNlLWZpbGVzID0gWyJMSUNFTlNFIiwgIk5PVElDRSIs\nICJUSElSRF9QQVJUWV9OT1RJQ0VTLm1kIl0KcmVxdWlyZXMtcHl0aG9uID0g\nIj49My4xMSIKCltwcm9qZWN0LnVybHNdCkhvbWVwYWdlID0gImh0dHBzOi8v\nZ2l0aHViLmNvbS9YYWx6ZXJvcGgvbm9ldHJpdW0iClJlcG9zaXRvcnkgPSAi\naHR0cHM6Ly9naXRodWIuY29tL1hhbHplcm9waC9ub2V0cml1bSIKRG9jdW1l\nbnRhdGlvbiA9ICJodHRwczovL2dpdGh1Yi5jb20vWGFsemVyb3BoL05vZXRy\naXVtL3RyZWUvbWFpbi9kb2NzIgpFeGFtcGxlcyA9ICJodHRwczovL2dpdGh1\nYi5jb20vWGFsemVyb3BoL05vZXRyaXVtL3RyZWUvbWFpbi9leGFtcGxlcyIK\nRGlzY3Vzc2lvbnMgPSAiaHR0cHM6Ly9naXRodWIuY29tL1hhbHplcm9waC9u\nb2V0cml1bS9kaXNjdXNzaW9ucyIKU2VjdXJpdHkgPSAiaHR0cHM6Ly9naXRo\ndWIuY29tL1hhbHplcm9waC9ub2V0cml1bS9zZWN1cml0eS9wb2xpY3kiCkNv\nbnRyaWJ1dGluZyA9ICJodHRwczovL2dpdGh1Yi5jb20vWGFsemVyb3BoL05v\nZXRyaXVtL2Jsb2IvbWFpbi9DT05UUklCVVRJTkcubWQiCkNpdGF0aW9uID0g\nImh0dHBzOi8vZ2l0aHViLmNvbS9YYWx6ZXJvcGgvTm9ldHJpdW0vYmxvYi9t\nYWluL0NJVEFUSU9OLmNmZiIKSXNzdWVzID0gImh0dHBzOi8vZ2l0aHViLmNv\nbS9YYWx6ZXJvcGgvbm9ldHJpdW0vaXNzdWVzIgoKW3Byb2plY3Qub3B0aW9u\nYWwtZGVwZW5kZW5jaWVzXQp0ZXN0ID0gWyJweXRlc3Q+PTgsPDEwIl0KcmVs\nZWFzZSA9IFsiYnVpbGQ+PTEuMiw8MiIsICJ0d2luZT49NSw8NyJdCgpbcHJv\namVjdC5zY3JpcHRzXQpub2V0cml1bSA9ICJub2V0cml1bV9wbGF0Zm9ybS5w\ncm9kdWN0Lm9wZXJhdG9yLmNvbXBvc2l0aW9uLnJlc2VhcmNoOm1haW4iCm5v\nZXRyaXVtLWZvcmVuc2ljcyA9ICJub2V0cml1bV9wbGF0Zm9ybS5wcm9kdWN0\nLm9wZXJhdG9yLmNvbXBvc2l0aW9uLmNsaTptYWluIgpub2V0cml1bS1hcmNo\naXRlY3R1cmUtZ2F0ZSA9ICJub2V0cml1bV9wbGF0Zm9ybS5mb3VuZGF0aW9u\nLmdvdmVybmFuY2UuYXJjaGl0ZWN0dXJlLmdhdGU6bWFpbiIKbm9ldHJpdW0t\nbWFuYWdlID0gIm5vZXRyaXVtX3BsYXRmb3JtLnByb2R1Y3Qub3BlcmF0b3Iu\nbWFpbnRlbmFuY2UucnVudGltZS5tYW5hZ2VtZW50X2NsaTptYWluIgpub2V0\ncml1bS1hbGdvcml0aG0gPSAibm9ldHJpdW1fcGxhdGZvcm0uZm91bmRhdGlv\nbi5nb3Zlcm5hbmNlLmFuYWx5c2lzLmFsZ29yaXRobS5jbGk6bWFpbiIKbm9l\ndHJpdW0tY29uY3VycmVuY3kgPSAibm9ldHJpdW1fcGxhdGZvcm0uZm91bmRh\ndGlvbi5nb3Zlcm5hbmNlLmFuYWx5c2lzLmNvbmN1cnJlbmN5LmNsaTptYWlu\nIgpub2V0cml1bS1wZXJmb3JtYW5jZSA9ICJub2V0cml1bV9wbGF0Zm9ybS5m\nb3VuZGF0aW9uLmdvdmVybmFuY2UuYW5hbHlzaXMucGVyZm9ybWFuY2UuY2xp\nOm1haW4iCm5vZXRyaXVtLXJlcG9zaXRvcnktYm91bmRhcnkgPSAibm9ldHJp\ndW1fcGxhdGZvcm0uZm91bmRhdGlvbi5nb3Zlcm5hbmNlLnJlcG9zaXRvcnlf\nYm91bmRhcnkuY2xpOm1haW4iCgpbdG9vbC5zZXR1cHRvb2xzLnBhY2thZ2Vz\nLmZpbmRdCmluY2x1ZGUgPSBbImNvbXBvbmVudHMqIiwgIm9yY2hlc3RyYXRp\nb24qIiwgIm5vZXRyaXVtKiIsICJub2V0cml1bV9wbGF0Zm9ybSoiXQoKW3Rv\nb2wuc2V0dXB0b29scy5wYWNrYWdlLWRhdGFdCiJub2V0cml1bV9wbGF0Zm9y\nbS5mb3VuZGF0aW9uLmdvdmVybmFuY2Uuc3lzdGVtX3JlZ2lzdHJ5IiA9IFsi\nY2F0YWxvZy5qc29uIl0KIm5vZXRyaXVtLmNvbnRyYWN0cyIgPSBbImRvd25z\ndHJlYW1fY2FwYWJpbGl0eV9jYXRhbG9nLmpzb24iLCAiaW50ZXJmYWNlX3Nj\naGVtYS5qc29uIl0KIm5vZXRyaXVtIiA9IFsiYXBpLnB5aSIsICJweS50eXBl\nZCJdCiJub2V0cml1bV9wbGF0Zm9ybS5jYXBhYmlsaXRpZXMuZW52aXJvbm1l\nbnQubWluZWNyYWZ0LnByb3ZpZGVycyIgPSBbImFzc2V0cy9taW5lZmxheWVy\nX2JyaWRnZS8qLmpzIiwgImFzc2V0cy9taW5lZmxheWVyX2JyaWRnZS9wYWNr\nYWdlLmpzb24iLCAiYXNzZXRzL21pbmVmbGF5ZXJfYnJpZGdlL3BhY2thZ2Ut\nbG9jay5qc29uIl0KClt0b29sLnB5dGVzdC5pbmlfb3B0aW9uc10KcHl0aG9u\ncGF0aCA9IFsiLiIsICJ0ZXN0cyJdCnRlc3RwYXRocyA9IFsidGVzdHMiXQo=\n",
         "encoding": "base64",
         "_links": {
           "self": "https://api.github.com/repos/Xalzeroph/Noetrium/contents/pyproject.toml?ref=main",
-          "git": "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/63231ed6a73e4bcfe87b88d33438892dd96c6d10",
+          "git": "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/2777a6d3550923fe6bce733b2c2cf92f6d64b761",
           "html": "https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml"
         }
       }
