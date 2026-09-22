@@ -602,23 +602,34 @@ const contributorSearchQuery = [
   'is:merged'
 ].join(' ');
 
-const contributorSearchItems = [];
-let contributorSearchTotal = 0;
-for (let page = 1; page <= 10; page += 1) {
-  const payload = await fetchJson(
-    'https://api.github.com/search/issues?q=' +
-      encodeURIComponent(contributorSearchQuery) +
-      '&sort=updated&order=desc&per_page=100&page=' + page,
-    { Accept: 'application/vnd.github+json' }
-  );
-  if (page === 1) contributorSearchTotal = Number(payload?.total_count || 0);
-  const batch = Array.isArray(payload?.items) ? payload.items : [];
-  contributorSearchItems.push(...batch);
-  if (
-    batch.length < 100 ||
-    contributorSearchItems.length >= Math.min(contributorSearchTotal, 1000)
-  ) break;
-}
+const contributorSearchPageUrl = page =>
+  'https://api.github.com/search/issues?q=' +
+  encodeURIComponent(contributorSearchQuery) +
+  '&sort=updated&order=desc&per_page=100&page=' + page;
+
+const firstContributorSearchPage = await fetchJson(
+  contributorSearchPageUrl(1),
+  { Accept: 'application/vnd.github+json' }
+);
+const contributorSearchTotal = Number(firstContributorSearchPage?.total_count || 0);
+const contributorSearchTarget = Math.min(contributorSearchTotal, 1000);
+const contributorSearchPageCount = Math.min(10, Math.max(1, Math.ceil(contributorSearchTarget / 100)));
+const remainingContributorSearchPages = contributorSearchPageCount > 1
+  ? await Promise.all(
+      Array.from({ length: contributorSearchPageCount - 1 }, (_, index) =>
+        fetchJson(
+          contributorSearchPageUrl(index + 2),
+          { Accept: 'application/vnd.github+json' }
+        )
+      )
+    )
+  : [];
+const contributorSearchItems = [
+  ...(Array.isArray(firstContributorSearchPage?.items) ? firstContributorSearchPage.items : []),
+  ...remainingContributorSearchPages.flatMap(payload =>
+    Array.isArray(payload?.items) ? payload.items : []
+  ),
+].slice(0, contributorSearchTarget);
 
 const contributorProjectMap = new Map();
 for (const item of contributorSearchItems) {
