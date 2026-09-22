@@ -1922,13 +1922,32 @@ for (const theme of ['light','dark']) {
       (mobileHeader.match(/data-meteor=/g) || []).length < 3) {
     fail('mobile Hero lost visible layered cinematic deep-space motion in ' + theme);
   }
-  const heroContextLanes = [...header.matchAll(/data-hero-context-lane="([^"]+)"/g)]
-    .map(match => match[1]);
-  if (JSON.stringify(heroContextLanes) !== JSON.stringify(['identity','activity','code'])) {
-    fail(
-      'desktop Hero context ledger must expose identity/activity/code lanes in ' +
-      theme + ': ' + JSON.stringify(heroContextLanes)
-    );
+  for (const [heroSource, heroLabel] of [
+    [header, 'desktop Hero'],
+    [mobileHeader, 'mobile Hero']
+  ]) {
+    if (!heroSource.includes('data-hero-content="identity-only"') ||
+        !heroSource.includes('data-hero-fact-scope="identity-and-purpose"') ||
+        !heroSource.includes('data-hero-identity-vector="x-zero-aleph-infinity"')) {
+      fail(heroLabel + ' lost identity-only semantic contract in ' + theme);
+    }
+    if (heroSource.includes('data-hero-context-lane=')) {
+      fail(heroLabel + ' reintroduced cross-domain context lanes in ' + theme);
+    }
+    for (const forbidden of [
+      'SOURCE REPOS',
+      'ACTIVE / 30D',
+      'CONTRIBUTIONS / 365D',
+      'CODE MIX',
+      ' source repos',
+      ' languages',
+      ' active / 30d',
+      ' contributions / 365d'
+    ]) {
+      if (heroSource.includes(forbidden)) {
+        fail(heroLabel + ' leaks a cross-domain fact: ' + forbidden + ' in ' + theme);
+      }
+    }
   }
   const longViewContract = domainVisualContracts.find(contract => contract.domain === 'long');
   if (!archive.includes('data-visual-grammar="' + longViewContract.visual + '"') ||
