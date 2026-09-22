@@ -2725,11 +2725,12 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
       const right = p[0] >= cx;
       const lx = p[0] + (right?15:-15);
       const anchor = right?'start':'end';
+      const labelFontSize = adaptiveFontSize(item.label, 12, 8.4, 13, 0.24);
       return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="' + sector.color + '">' +
         '<animate attributeName="opacity" values=".38;1;.38" dur="' + (5.4+i+armIndex*.4).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
-        '<text data-project-name="' + xml(item.label) + '" x="' + (lx+(right?6:-6)).toFixed(1) + '" y="' + (p[1]+4).toFixed(1) +
-        '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" text-anchor="' + anchor + '">' +
-        xml(compactText(item.label,15)) + '</text>';
+        '<text data-project-name="' + xml(item.label) + '" data-full-label="' + xml(item.label) + '" x="' + (lx+(right?6:-6)).toFixed(1) + '" y="' + (p[1]+4).toFixed(1) +
+        '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="' + labelFontSize.toFixed(1) + '" font-weight="700" text-anchor="' + anchor + '">' +
+        xml(item.label) + '</text>';
     }).join('');
     return '<g data-mobile-galaxy-arm="' + sector.name.toLowerCase().replaceAll(' ','-') + '">' +
       '<path d="' + path + '" fill="none" stroke="' + sector.color + '" stroke-width=".9" opacity=".17" stroke-dasharray="1 9">' +
@@ -3850,15 +3851,25 @@ const researchTopologySvg = (themeName) => {
 
   const repoNodes = repos.map((repo, i) => {
     const [x, y] = repoPos.get(repo.name);
-    return '<g>' +
+    const rightSide = x >= cx;
+    const labelX = x + (rightSide ? 34 : -34);
+    const labelAnchor = rightSide ? 'start' : 'end';
+    const nameFontSize = adaptiveFontSize(repo.name, 11, 8.4, 16, 0.20);
+    const indexLabel = String(i + 1).padStart(2, '0');
+    return '<g data-repository-node="' + i + '" data-full-label="' + xml(repo.name) + '">' +
       '<circle cx="' + x + '" cy="' + y + '" r="24" fill="' + t.bg +
       '" stroke="' + t.ink + '" stroke-width="1.6">' +
         '<animate attributeName="r" values="22;25;22" dur="' + (3.1 + i * .22).toFixed(2) +
         's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<text x="' + x + '" y="' + (y + 4) + '" fill="' + t.ink +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="8" font-weight="700" text-anchor="middle">' +
-      xml(compactText(repo.name, 12)) + '</text>' +
+      '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" font-weight="800" text-anchor="middle">' +
+      indexLabel + '</text>' +
+      '<line x1="' + (x + (rightSide ? 24 : -24)) + '" y1="' + y + '" x2="' + (x + (rightSide ? 30 : -30)) + '" y2="' + y +
+      '" stroke="' + t.line + '" stroke-width=".8"/>' +
+      '<text x="' + labelX + '" y="' + (y + 4) + '" fill="' + t.ink +
+      '" font-family="Arial,Helvetica,sans-serif" font-size="' + nameFontSize.toFixed(1) + '" font-weight="700" text-anchor="' + labelAnchor + '">' +
+      xml(repo.name) + '</text>' +
     '</g>';
   }).join('');
 
@@ -5519,10 +5530,12 @@ const mobileResearchSvg = (themeName) => {
     }).join('');
     return '<text x="34" y="' + (y + 5) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '">' + xml(repo.name) + '</text>' + dots;
   }).join('');
-  const labels = signals.map((signal, i) =>
-    '<text x="' + (left + i * colStep) + '" y="142" fill="' + signalColor(i) + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" text-anchor="middle">' +
-    xml(compactText(titleCaseTopic(signal.slug), 11)) + '</text>'
-  ).join('');
+  const labels = signals.map((signal, i) => {
+    const label = titleCaseTopic(signal.slug);
+    const labelFontSize = adaptiveFontSize(label, 11, 8.2, 9, 0.20);
+    return '<text data-full-label="' + xml(label) + '" x="' + (left + i * colStep) + '" y="142" fill="' + signalColor(i) + '" font-family="Arial,Helvetica,sans-serif" font-size="' + labelFontSize.toFixed(1) + '" font-weight="700" text-anchor="middle">' +
+      xml(label) + '</text>';
+  }).join('');
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" data-mobile-surface="research" data-visual-grammar="relation-matrix" data-motion-grammar="' + domainVisualManifest.research.motion + '">' +
     '<rect width="720" height="520" fill="' + t.bg + '"/>' +
