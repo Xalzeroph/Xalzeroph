@@ -1980,6 +1980,40 @@ for (const theme of ['light','dark']) {
       !archive.includes('data-motion-grammar="' + longViewContract.motion + '"')) {
     fail('Long View portfolio timefield missing in ' + theme);
   }
+
+  const mobileArchive = read('assets/profile-archive-mobile-' + theme + '.svg');
+  const portfolioVisuals = [
+    [read('assets/profile-galaxy-' + theme + '.svg'), 'Portfolio Galaxy'],
+    [systems, 'Portfolio Systems'],
+    [mobileSystems, 'Mobile Portfolio Systems'],
+    [archive, 'Portfolio timeline'],
+    [mobileArchive, 'Mobile Portfolio timeline']
+  ];
+  const portfolioForbiddenFacts = [
+    'LATEST PUSH',
+    'LATEST PUBLIC PUSH',
+    'ACTIVE/30D',
+    'active / 30d',
+    'data-system-recent=',
+    'data-recent=',
+    'COLOR = PRIMARY LANGUAGE',
+    'LANGUAGES ·'
+  ];
+  const portfolioLanguages = [...new Set(
+    (Array.isArray(data.repositories?.source) ? data.repositories.source : [])
+      .map(repo => String(repo?.language || '').trim())
+      .filter(Boolean)
+  )];
+  for (const [asset, label] of portfolioVisuals) {
+    for (const forbidden of portfolioForbiddenFacts) {
+      if (asset.includes(forbidden)) fail(label + ' leaked Activity/Research fact: ' + forbidden + ' in ' + theme);
+    }
+    for (const language of portfolioLanguages) {
+      if (asset.includes('>' + language + '<')) {
+        fail(label + ' leaked Research technology label: ' + language + ' in ' + theme);
+      }
+    }
+  }
 }
 
 for (const theme of ['light','dark']) {
@@ -2301,6 +2335,26 @@ for (const [locale, source] of readmes) {
       }
       if (internal.has(match[1].toLowerCase()) || contributorNamespaceIsInternal(match[1])) {
         fail(locale + ' External contributor portfolio leaked an internal namespace: ' + href);
+      }
+    }
+  }
+
+  const selectedSystemsMatch = source.match(
+    /<!-- selected_systems starts -->([\s\S]*?)<!-- selected_systems ends -->/
+  );
+  if (selectedSystemsMatch) {
+    const metadataRows = [...selectedSystemsMatch[1].matchAll(/<p><sub>([^<]*)<\/sub><\/p>/g)]
+      .map(match => match[1]);
+    const repoLanguages = [...new Set(
+      (Array.isArray(data.repositories?.source) ? data.repositories.source : [])
+        .map(repo => String(repo?.language || '').trim())
+        .filter(Boolean)
+    )];
+    for (const row of metadataRows) {
+      for (const language of repoLanguages) {
+        if (row.split(' · ').includes(language)) {
+          fail(locale + ' Portfolio repository details leaked Research technology metadata: ' + language);
+        }
       }
     }
   }
