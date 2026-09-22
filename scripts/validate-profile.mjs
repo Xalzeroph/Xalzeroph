@@ -641,6 +641,22 @@ for (const [locale, source] of readmes) {
       expectedUrls.some(url => !hrefs.includes(url))) {
     fail(locale + ' Current Signal hyperlinks do not exactly match canonical now URLs');
   }
+
+  const forbiddenNowDetails = [
+    String(canonicalNow.building?.pushedAt || '').slice(0, 10),
+    String(canonicalNow.building?.language || '').trim(),
+    String(canonicalNow.shipping?.publishedAt || '').slice(0, 10),
+    String(canonicalNow.shipping?.tag || '').trim(),
+    String(canonicalNow.shipping?.name || '').trim(),
+    canonicalNow.contributing?.number ? '#' + String(canonicalNow.contributing.number) : '',
+    String(canonicalNow.contributing?.occurredAt || '').slice(0, 10),
+    String(canonicalNow.contributing?.title || '').trim()
+  ].filter(value => value.length >= 2);
+  for (const detail of forbiddenNowDetails) {
+    if (block.includes(detail)) {
+      fail(locale + ' Current Signal must remain a project pointer, not duplicate event detail: ' + detail);
+    }
+  }
 }
 
 if (hasCanonicalContribution) {
