@@ -8,17 +8,10 @@ on:
       - "README.md"
       - "README.zh-CN.md"
       - "assets/**"
-      - "scripts/update-profile.mjs"
-      - "scripts/profile-visual-contracts.mjs"
-      - "scripts/profile-composition-contracts.mjs"
-      - "scripts/profile-selection-policy.mjs"
-      - "scripts/profile-motion-dna.mjs"
-      - "scripts/profile-scale-contracts.mjs"
-      - "scripts/profile-source-client.mjs"
-      - "scripts/profile-writing-source.mjs"
-      - "scripts/validate-profile.mjs"
-      - "scripts/augment-snake-growth.mjs"
+      - "data/profile/**"
+      - "scripts/**"
       - ".profile-state.json"
+      - ".profile-platform-state.json"
       - ".github/workflows/update-profile.yml"
       - ".github/workflows/profile-integrity.yml"
 
@@ -28,13 +21,24 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      - name: Ensure deterministic rendering tools
+        run: |
+          missing=()
+          command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
+          command -v rsvg-convert >/dev/null 2>&1 || missing+=(librsvg2-bin)
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+          fi
+          command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1
 
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3
@@ -48,9 +52,7 @@ jobs:
 
       - name: Grow snake one segment per eaten contribution cell
         run: |
-          node scripts/augment-snake-growth.mjs \
-            assets/github-contribution-grid-snake.svg \
-            assets/github-contribution-grid-snake-dark.svg
+          node scripts/augment-snake-growth.mjs             assets/github-contribution-grid-snake.svg             assets/github-contribution-grid-snake-dark.svg
 
       - name: Materialize generated profile
         env:
@@ -59,5 +61,21 @@ jobs:
           FORCE_PROFILE_REFRESH: "true"
         run: node scripts/update-profile.mjs
 
-      - name: Validate profile contract
-        run: node scripts/validate-profile.mjs
+      - name: Materialize deterministic profile platform
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          FORCE_PROFILE_PLATFORM: "true"
+        run: node scripts/update-profile-platform.mjs
+
+      - name: Generate and route mobile animation fallbacks
+        run: |
+          node scripts/profile-visual-qa.mjs
+          bash scripts/render-profile-fallbacks.sh
+          node scripts/route-profile-mobile-fallbacks.mjs
+
+      - name: Validate profile contracts
+        run: |
+          node scripts/validate-profile.mjs
+          node scripts/validate-profile-platform.mjs
+          bash scripts/render-profile-qa.sh
