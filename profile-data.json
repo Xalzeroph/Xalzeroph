@@ -1,6 +1,6 @@
 {
   "schemaVersion": 10,
-  "snapshotHash": "775fa204619a98681427f5ebc791d738e5f84237a4b9b37e57caa66f1afd44cb",
+  "snapshotHash": "f35f012cd89ff3070c9617b34b557a70b47320715adcdd9a6854fceda46ba67a",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -57,11 +57,11 @@
     },
     "contributing": {
       "repository": "isaac-sim/IsaacLab",
-      "number": 7902,
-      "title": "fix(frame-transformer): keep duplicate implicit offsets distinct",
-      "url": "https://github.com/isaac-sim/IsaacLab/pull/7902",
-      "occurredAt": "2026-09-21T07:06:59Z",
-      "state": "MERGED"
+      "number": 7893,
+      "title": "Fix DelayBuffer state mutation on invalid lag",
+      "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+      "occurredAt": "2026-09-22T00:03:47Z",
+      "state": "OPEN"
     },
     "site": {
       "url": "https://xalzeroph.github.io/",
@@ -73,31 +73,31 @@
       "languageDiversity": 0.3539278246597007,
       "repositoryConcentration": 0.2222222222222222,
       "repositoryActivity": 0.6666666666666666,
-      "contributionBurstiness": 0.8166999364256238,
-      "contributionMomentum": 0.9998990519790497,
-      "activityIntensity": 0.9693121629101231,
-      "continuity": 0.13150684931506848,
+      "contributionBurstiness": 0.8509015871155496,
+      "contributionMomentum": 0.9999018292388953,
+      "activityIntensity": 0.9718441463196998,
+      "continuity": 0.13424657534246576,
       "collaborationBreadth": 0.8646647167633873,
-      "collaborationIntensity": 0.9999861538037218,
+      "collaborationIntensity": 0.9999999732705531,
       "researchBreadth": 1,
       "starMomentum": 0.5
     },
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.825558,
-        "amplitudeScale": 1.155572,
-        "durationScale": 0.871101,
+        "energy": 0.826267,
+        "amplitudeScale": 1.155756,
+        "durationScale": 0.870923,
         "composition": {
           "centerX": 0.4967,
           "centerY": 0.4965,
           "rotationDirection": -1,
-          "baseRotation": 6.399,
-          "eccentricity": 0.6917,
-          "dustDensity": 0.7926,
-          "starDensity": 0.8521,
-          "glow": 0.7037,
-          "armTwist": 0.5944
+          "baseRotation": 6.404,
+          "eccentricity": 0.6918,
+          "dustDensity": 0.7929,
+          "starDensity": 0.8523,
+          "glow": 0.7039,
+          "armTwist": 0.5945
         }
       },
       "galaxy": {
@@ -153,88 +153,88 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.928284,
-        "amplitudeScale": 1.128721,
-        "durationScale": 0.874877,
+        "energy": 0.928845,
+        "amplitudeScale": 1.128867,
+        "durationScale": 0.874737,
         "composition": {
           "centerX": 0.5882,
           "centerY": 0.5763,
           "rotationDirection": 1,
-          "baseRotation": -10.573,
-          "eccentricity": 0.7026,
-          "dustDensity": 0.9156,
-          "starDensity": 0.7963,
-          "glow": 0.697,
-          "armTwist": 0.6345
+          "baseRotation": -10.569,
+          "eccentricity": 0.7027,
+          "dustDensity": 0.9158,
+          "starDensity": 0.7965,
+          "glow": 0.6971,
+          "armTwist": 0.6346
         }
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.668995,
-        "amplitudeScale": 1.069869,
-        "durationScale": 0.93499,
+        "energy": 0.669628,
+        "amplitudeScale": 1.070033,
+        "durationScale": 0.934832,
         "composition": {
-          "centerX": 0.4047,
+          "centerX": 0.4048,
           "centerY": 0.4174,
           "rotationDirection": 1,
-          "baseRotation": 22.659,
-          "eccentricity": 0.6262,
-          "dustDensity": 0.818,
-          "starDensity": 0.7683,
-          "glow": 0.5904,
-          "armTwist": 0.6583
+          "baseRotation": 22.664,
+          "eccentricity": 0.6264,
+          "dustDensity": 0.8183,
+          "starDensity": 0.7685,
+          "glow": 0.5906,
+          "armTwist": 0.6584
         }
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.915615,
-        "amplitudeScale": 1.139703,
-        "durationScale": 0.870192,
+        "energy": 0.930588,
+        "amplitudeScale": 1.143597,
+        "durationScale": 0.866449,
         "composition": {
-          "centerX": 0.4129,
-          "centerY": 0.4248,
+          "centerX": 0.4133,
+          "centerY": 0.425,
           "rotationDirection": -1,
-          "baseRotation": -14.417,
-          "eccentricity": 0.7269,
-          "dustDensity": 0.7852,
-          "starDensity": 0.852,
-          "glow": 0.7101,
-          "armTwist": 0.6276
+          "baseRotation": -14.312,
+          "eccentricity": 0.7299,
+          "dustDensity": 0.7903,
+          "starDensity": 0.8565,
+          "glow": 0.7143,
+          "armTwist": 0.6303
         }
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.427755,
-        "amplitudeScale": 1.006469,
-        "durationScale": 0.995672,
+        "energy": 0.422297,
+        "amplitudeScale": 1.00505,
+        "durationScale": 0.997037,
         "composition": {
-          "centerX": 0.6053,
-          "centerY": 0.5887,
+          "centerX": 0.6054,
+          "centerY": 0.5888,
           "rotationDirection": -1,
-          "baseRotation": 3.5,
-          "eccentricity": 0.5249,
-          "dustDensity": 0.7393,
-          "starDensity": 0.681,
-          "glow": 0.5485,
-          "armTwist": 0.5701
+          "baseRotation": 3.462,
+          "eccentricity": 0.5238,
+          "dustDensity": 0.7374,
+          "starDensity": 0.6794,
+          "glow": 0.5469,
+          "armTwist": 0.5691
         }
       }
     },
     "focus": {
       "policy": "relative-domain-energy-v1",
       "weights": {
-        "research": 0.8362,
-        "systems": 0.6371,
-        "open": 1,
-        "observatory": 0.7513,
-        "activity": 0.9879,
+        "research": 0.8365,
+        "systems": 0.6405,
+        "open": 0.9984,
+        "observatory": 0.7536,
+        "activity": 1,
         "long": 0.52
       }
     },
     "languageColorAuthority": {
       "source": "https://raw.githubusercontent.com/ozh/github-colors/master/colors.json",
       "mode": "live",
-      "catalogHash": "277e18034f13d32523fbcde77ad1272cd7acb06b124959b96f54c7ffda51f781",
+      "catalogHash": "db1bd99228df0a47d881406bf23807d8c2b586726ed7db828a0e4c4e7559d4b4",
       "colors": {
         "Python": "#3572A5",
         "Rust": "#dea584",
@@ -260,9 +260,9 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9275291045397618,
-          "entropy": 0.9189192272698986,
-          "targetCoverage": 0.9270270763631838
+          "coverage": 0.9275355205251914,
+          "entropy": 0.9189068085469002,
+          "targetCoverage": 0.927025089367504
         },
         "languages": {
           "count": 3,
@@ -284,27 +284,27 @@
         },
         "contributorProjects": {
           "count": 1,
-          "coverage": 0.9444099493275819,
-          "entropy": 0.18030580032923652,
-          "targetCoverage": 0.8088489280526778
+          "coverage": 0.9444099486975355,
+          "entropy": 0.18030580238718424,
+          "targetCoverage": 0.8088489283819496
         },
         "collaborationRepositories": {
           "count": 1,
-          "coverage": 0.9356546241633505,
-          "entropy": 0.20223191366171178,
-          "targetCoverage": 0.8123571061858739
+          "coverage": 0.9342779150955464,
+          "entropy": 0.20531979996243102,
+          "targetCoverage": 0.8128511679939889
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.08248189336008134,
-          "entropy": 0.9999999994024142,
-          "targetCoverage": 0.9399999999043863
+          "coverage": 0.0825045667961502,
+          "entropy": 0.9999999924405573,
+          "targetCoverage": 0.9399999987904892
         },
         "releases": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9647799759452608,
-          "targetCoverage": 0.9343647961512418
+          "entropy": 0.9647799759452605,
+          "targetCoverage": 0.9343647961512417
         },
         "publications": {
           "count": 0,
@@ -363,6 +363,10 @@
       ],
       "collaborationPullRequests": [
         [
+          "isaac-sim/IsaacLab",
+          7893
+        ],
+        [
           "00zero-zero/pair-engineering-lab",
           100
         ],
@@ -389,10 +393,6 @@
         [
           "00zero-zero/pair-engineering-lab",
           94
-        ],
-        [
-          "00zero-zero/pair-engineering-lab",
-          93
         ]
       ],
       "releases": [
@@ -582,19 +582,15 @@
   },
   "contributions": {
     "current": {
-      "from": "2025-09-22T00:00:00.000Z",
-      "to": "2026-09-21T23:59:59.000Z",
+      "from": "2025-09-23T00:00:00.000Z",
+      "to": "2026-09-22T23:59:59.000Z",
       "summary": {
-        "total": 6271,
-        "activeDays": 48,
-        "maxDay": 1479,
+        "total": 6426,
+        "activeDays": 49,
+        "maxDay": 1480,
         "longestStreak": 16
       },
       "days": [
-        [
-          "2025-09-22",
-          0
-        ],
         [
           "2025-09-23",
           0
@@ -2049,13 +2045,17 @@
         ],
         [
           "2026-09-21",
-          1479
+          1480
+        ],
+        [
+          "2026-09-22",
+          154
         ]
       ]
     },
     "previous": {
-      "from": "2024-09-22T00:00:00.000Z",
-      "to": "2025-09-21T23:59:59.999Z",
+      "from": "2024-09-23T00:00:00.000Z",
+      "to": "2025-09-22T23:59:59.999Z",
       "summary": {
         "total": 1,
         "activeDays": 1,
@@ -2063,10 +2063,6 @@
         "longestStreak": 1
       },
       "days": [
-        [
-          "2024-09-22",
-          0
-        ],
         [
           "2024-09-23",
           0
@@ -3522,6 +3518,10 @@
         [
           "2025-09-21",
           0
+        ],
+        [
+          "2025-09-22",
+          0
         ]
       ]
     },
@@ -3554,7 +3554,7 @@
               "robotics"
             ],
             "archived": false,
-            "pushedAt": "2026-09-21T19:15:12Z",
+            "pushedAt": "2026-09-21T23:18:50Z",
             "mergedPullRequests": 1,
             "firstMergedAt": "2026-09-21T07:06:59Z",
             "lastMergedAt": "2026-09-21T07:06:59Z",
@@ -3562,7 +3562,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7902",
             "lastPullRequestTitle": "fix(frame-transformer): keep duplicate implicit offsets distinct",
             "adoptionSignal": 12098,
-            "impactScore": 367.76666
+            "impactScore": 367.74017
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3583,7 +3583,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
             "lastPullRequestTitle": "docs: add Secret rotation",
             "adoptionSignal": 1,
-            "impactScore": 7.643045
+            "impactScore": 7.642494
           },
           {
             "repository": "00zero-zero/github-collaboration-lab",
@@ -3604,7 +3604,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
             "lastPullRequestTitle": "chore: add markdownlint configuration",
             "adoptionSignal": 1,
-            "impactScore": 5.086815
+            "impactScore": 5.086449
           },
           {
             "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -3625,7 +3625,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/20",
             "lastPullRequestTitle": "docs: add shutdown ordering guide",
             "adoptionSignal": 1,
-            "impactScore": 4.458849
+            "impactScore": 4.458528
           },
           {
             "repository": "00zero-zero/research-reproducibility-notes",
@@ -3646,7 +3646,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
             "lastPullRequestTitle": "docs: add hardware provenance guide",
             "adoptionSignal": 1,
-            "impactScore": 4.458847
+            "impactScore": 4.458526
           }
         ]
       },
@@ -3657,10 +3657,10 @@
           "language": "",
           "languageColor": "",
           "stars": 0,
-          "commits": 31,
-          "pullRequests": 49,
+          "commits": 80,
+          "pullRequests": 100,
           "reviews": 0,
-          "total": 80
+          "total": 180
         },
         {
           "repository": "00zero-zero/github-collaboration-lab",
@@ -3711,7 +3711,7 @@
           "url": "https://github.com/huggingface/lerobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 27685,
+          "stars": 27686,
           "commits": 0,
           "pullRequests": 4,
           "reviews": 0,
@@ -3722,7 +3722,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88734,
+          "stars": 88743,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3741,6 +3741,18 @@
         }
       ],
       "recentPullRequests": [
+        {
+          "occurredAt": "2026-09-22T00:03:47Z",
+          "createdAt": "2026-09-19T01:44:22Z",
+          "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+          "title": "Fix DelayBuffer state mutation on invalid lag",
+          "number": 7893,
+          "state": "OPEN",
+          "mergedAt": "",
+          "repository": "isaac-sim/IsaacLab",
+          "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
+          "owner": "isaac-sim"
+        },
         {
           "occurredAt": "2026-09-21T16:34:34Z",
           "createdAt": "2026-09-21T16:24:12Z",
@@ -4889,18 +4901,6 @@
           "number": 4,
           "state": "MERGED",
           "mergedAt": "2026-09-21T16:00:59Z",
-          "repository": "00zero-zero/pair-engineering-lab",
-          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
-          "owner": "00zero-zero"
-        },
-        {
-          "occurredAt": "2026-09-21T16:00:56Z",
-          "createdAt": "2026-09-21T15:57:40Z",
-          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/3",
-          "title": "docs: add branch naming contract",
-          "number": 3,
-          "state": "MERGED",
-          "mergedAt": "2026-09-21T16:00:55Z",
           "repository": "00zero-zero/pair-engineering-lab",
           "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
           "owner": "00zero-zero"
