@@ -965,6 +965,23 @@ for (const theme of ['light', 'dark']) {
   assertNoOwnedFactLeak('Hero ticker ' + theme, tickerAsset, ['SOURCE REPOS', ' STARS', 'ACTIVE DAYS']);
   assertNoOwnedFactLeak('Activity console ' + theme, consoleAsset, ['repos=', 'stars=', 'contributions=', 'activeDays=', 'streakDays=']);
   assertNoOwnedFactLeak('Observatory detail ' + theme, metricsAsset, ['LANGUAGE', 'RECENTLY PUSHED', 'ACTIVE / 30D', 'RELEASE']);
+
+  const observatoryAsset = read('assets/profile-observatory-' + theme + '.svg');
+  const mobileObservatoryAsset = read('assets/profile-observatory-mobile-' + theme + '.svg');
+  const milestoneAsset = read('assets/profile-milestones-' + theme + '.svg');
+  const impactForbiddenFacts = [
+    'SOURCE REPOS',
+    'RELEASES',
+    'CONTRIBUTIONS / 365D',
+    'ACTIVE DAYS / 365D',
+    'LANGUAGE MOSAIC',
+    'DAYS SINCE PUSH',
+    'RECENTLY PUSHED'
+  ];
+  assertNoOwnedFactLeak('Impact observatory ' + theme, observatoryAsset, impactForbiddenFacts);
+  assertNoOwnedFactLeak('Mobile Impact observatory ' + theme, mobileObservatoryAsset, impactForbiddenFacts);
+  assertNoOwnedFactLeak('Impact metrics ' + theme, metricsAsset, impactForbiddenFacts);
+  assertNoOwnedFactLeak('Impact milestones ' + theme, milestoneAsset, impactForbiddenFacts);
 }
 
 for (const [locale, source] of readmes) {
