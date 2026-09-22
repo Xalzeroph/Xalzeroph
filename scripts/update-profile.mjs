@@ -1276,7 +1276,9 @@ const volumetricNebulaSvg = (width, height, index, domainId = 'field', options =
   const nearOpacity = (.064 + intensity * .086) * (.74 + focusWeight * .26);
   const dur = seconds => (seconds * durationScale).toFixed(1);
 
-  return '<g data-volumetric-nebula="' + safeId + '" data-nebula-motion="turbulence-drift-breathe" data-nebula-animated="true">' +
+  return '<g data-volumetric-nebula="' + safeId + '" data-nebula-motion="turbulence-drift-breathe" data-nebula-animated="true"' +
+    ' data-nebula-intensity="' + intensity.toFixed(3) + '" data-nebula-motion-amplitude="' + motionAmplitude.toFixed(3) +
+    '" data-nebula-duration-scale="' + durationScale.toFixed(3) + '">' +
     '<defs>' +
       '<filter id="' + prefix + '-warp" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">' +
         '<feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="3" seed="' + ((index * 17 + (mobile ? 7 : 3)) % 97 + 1) + '" result="noise">' +
