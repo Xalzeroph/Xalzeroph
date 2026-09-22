@@ -170,6 +170,24 @@ const browser = spawn(
 let devTools;
 let browserSocket;
 
+const screenshotConcurrency = Math.max(1, Math.min(2, concurrency));
+let activeScreenshots = 0;
+const screenshotWaiters = [];
+
+async function withScreenshotSlot(operation) {
+  if (activeScreenshots >= screenshotConcurrency) {
+    await new Promise(resolve => screenshotWaiters.push(resolve));
+  }
+  activeScreenshots += 1;
+  try {
+    return await operation();
+  } finally {
+    activeScreenshots -= 1;
+    const next = screenshotWaiters.shift();
+    if (next) next();
+  }
+}
+
 async function captureSurface(entry) {
   const sourcePath = path.resolve(entry.sourcePath);
   const outputDir = path.resolve(entry.outputDir);
@@ -241,13 +259,15 @@ async function captureSurface(entry) {
         })()`,
       });
 
-      const screenshot = await withTimeout(
-        pageSocket.call('Page.captureScreenshot', {
-          format: 'png',
-          fromSurface: true,
-        }),
-        8000,
-        'screenshot capture',
+      const screenshot = await withScreenshotSlot(() =>
+        withTimeout(
+          pageSocket.call('Page.captureScreenshot', {
+            format: 'png',
+            fromSurface: true,
+          }),
+          12000,
+          'screenshot capture',
+        )
       );
       const frame = path.join(outputDir, 'frame-' + String(index).padStart(2, '0') + '.png');
       await fs.writeFile(frame, Buffer.from(screenshot.data, 'base64'));
