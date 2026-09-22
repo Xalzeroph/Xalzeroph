@@ -652,8 +652,11 @@ for (const [locale, source] of readmes) {
     String(canonicalNow.contributing?.occurredAt || '').slice(0, 10),
     String(canonicalNow.contributing?.title || '').trim()
   ].filter(value => value.length >= 2);
+  const visibleCurrentSignal = block
+    .replace(/href="[^"]*"/g, 'href=""')
+    .replace(/src="[^"]*"/g, 'src=""');
   for (const detail of forbiddenNowDetails) {
-    if (block.includes(detail)) {
+    if (visibleCurrentSignal.includes(detail)) {
       fail(locale + ' Current Signal must remain a project pointer, not duplicate event detail: ' + detail);
     }
   }
