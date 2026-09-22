@@ -2276,6 +2276,13 @@ for (const [locale, source] of readmes) {
     if (Number(state.collaborationEvidenceCount || 0) !== links) {
       fail(locale + ' Collaboration evidence link count must match profile state');
     }
+    const collaborationRepositories = hrefs.map(href => {
+      const match = href.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/\d+/);
+      return match?.[1] || '';
+    }).filter(Boolean);
+    if (new Set(collaborationRepositories).size !== collaborationRepositories.length) {
+      fail(locale + ' Collaboration evidence must contain at most one representative PR per repository');
+    }
     const login = String(data.identity?.login || '');
     for (const href of hrefs) {
       if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+(?:$|[?#])/.test(href)) {
