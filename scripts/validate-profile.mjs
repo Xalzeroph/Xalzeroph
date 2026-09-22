@@ -368,6 +368,23 @@ const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
 const data = exists('profile-data.json') ? JSON.parse(read('profile-data.json')) : {};
 
+const selectedCollaborationRepositories = new Set(
+  Array.isArray(data.visualModel?.selection?.collaborationRepositories)
+    ? data.visualModel.selection.collaborationRepositories
+    : []
+);
+const selectedOpenSourceFlowTotals = (
+  Array.isArray(data.contributions?.collaboration?.repositories)
+    ? data.contributions.collaboration.repositories
+    : []
+).filter(item => selectedCollaborationRepositories.has(String(item?.repository || '')))
+  .reduce((acc, item) => {
+    acc.commits += Number(item?.commits || 0);
+    acc.pullRequests += Number(item?.pullRequests || 0);
+    acc.reviews += Number(item?.reviews || 0);
+    return acc;
+  }, { commits: 0, pullRequests: 0, reviews: 0 });
+
 const canonicalLogin = String(data.identity?.login || '').trim();
 
 const contributorPortfolio = data.contributions?.collaboration?.contributorPortfolio || {};
@@ -720,6 +737,30 @@ for (const theme of ['light', 'dark']) {
     if (!source.includes('data-nebula-rotation="continuous"') ||
         !/animateTransform[^>]+type="rotate"/.test(source)) {
       fail(label + ' must contain continuous visible nebula rotation in ' + theme);
+    }
+  }
+
+  const galaxyLabels = [...galaxy.matchAll(
+    /data-label-layout="collision-aware-v1" data-label-side="(left|right)" data-label-y="([\d.]+)"/g
+  )].map(match => ({ side: match[1], y: Number(match[2]) }));
+  if (!galaxyLabels.length) {
+    fail('desktop Galaxy lost collision-aware label metadata in ' + theme);
+  }
+  for (const side of ['left','right']) {
+    const ys = galaxyLabels
+      .filter(item => item.side === side)
+      .map(item => item.y)
+      .sort((a,b)=>a-b);
+    for (let i = 0; i < ys.length; i += 1) {
+      if (!Number.isFinite(ys[i]) || ys[i] < 168 - .5 || ys[i] > 482.5) {
+        fail('desktop Galaxy label escaped bounded editorial field in ' + theme + ': ' + side);
+      }
+      if (i > 0 && ys[i] - ys[i-1] < 38.5) {
+        fail(
+          'desktop Galaxy label collision gap regressed in ' + theme +
+          ': ' + side + ' gap=' + (ys[i] - ys[i-1]).toFixed(1)
+        );
+      }
     }
   }
 }
@@ -1411,12 +1452,34 @@ for (const theme of ['light', 'dark']) {
   const footprint = read('assets/profile-footprint-' + theme + '.svg');
   const footprintZh = read('assets/profile-footprint-zh-' + theme + '.svg');
   if (!footprint.includes('OPEN-SOURCE FLOW / 09') ||
-      !footprint.includes('FLOW WIDTH ∝ EVENT COUNT') ||
+      !footprint.includes('SELECTED HIGH-SIGNAL VIEW') ||
+      !footprint.includes('FLOW WIDTH ∝ DISPLAYED EVENT COUNT') ||
       !/C\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?/.test(footprint)) {
     fail('open-source alluvial grammar regressed in ' + theme + ' asset');
   }
-  if (!footprintZh.includes('开源流 / 09') || !footprintZh.includes('流宽 ∝ 事件数量')) {
+  if (!footprintZh.includes('开源流 / 09') ||
+      !footprintZh.includes('精选高信号视图') ||
+      !footprintZh.includes('流宽 ∝ 已展示事件数量')) {
     fail('Chinese open-source alluvial grammar missing in ' + theme + ' asset');
+  }
+
+  const flowRoot = footprint.match(/^<svg\b[^>]*>/)?.[0] || '';
+  if (!flowRoot.includes('data-flow-scope="adaptive-selected"')) {
+    fail('open-source flow lost adaptive-selected scope metadata in ' + theme);
+  }
+  const flowMeta = {
+    commits: Number(flowRoot.match(/data-flow-commits="(\d+)"/)?.[1] || -1),
+    pullRequests: Number(flowRoot.match(/data-flow-pull-requests="(\d+)"/)?.[1] || -1),
+    reviews: Number(flowRoot.match(/data-flow-reviews="(\d+)"/)?.[1] || -1)
+  };
+  for (const key of ['commits','pullRequests','reviews']) {
+    if (flowMeta[key] !== selectedOpenSourceFlowTotals[key]) {
+      fail(
+        'open-source flow source total must equal displayed adaptive selection in ' +
+        theme + ' for ' + key + ': ' + flowMeta[key] +
+        ' != ' + selectedOpenSourceFlowTotals[key]
+      );
+    }
   }
 
   const observatory = read('assets/profile-observatory-' + theme + '.svg');
@@ -1794,6 +1857,14 @@ for (const theme of ['light','dark']) {
       !mobileHeader.includes('data-deep-field-motion="parallax-drift"') ||
       (mobileHeader.match(/data-meteor=/g) || []).length < 3) {
     fail('mobile Hero lost visible layered cinematic deep-space motion in ' + theme);
+  }
+  const heroContextLanes = [...header.matchAll(/data-hero-context-lane="([^"]+)"/g)]
+    .map(match => match[1]);
+  if (JSON.stringify(heroContextLanes) !== JSON.stringify(['identity','activity','code'])) {
+    fail(
+      'desktop Hero context ledger must expose identity/activity/code lanes in ' +
+      theme + ': ' + JSON.stringify(heroContextLanes)
+    );
   }
   const longViewContract = domainVisualContracts.find(contract => contract.domain === 'long');
   if (!archive.includes('data-visual-grammar="' + longViewContract.visual + '"') ||

@@ -2280,18 +2280,20 @@ const profileHeaderSvg = (themeName) => {
     2
   );
   const githubSinceYear = String(profileAuthority.createdAt || '').slice(0, 4);
-  const heroStatus = [
+  const heroIdentityStatus = [
     githubSinceYear ? 'GitHub since ' + githubSinceYear : '',
     totals.repos + ' source repos',
-    allLanguages.length + ' languages',
+    allLanguages.length + ' languages'
+  ].filter(Boolean).join(' · ');
+  const heroActivityStatus = [
     totals.active30 + ' active / 30d',
     contributionSummary.total + ' contributions / 365d'
-  ].filter(Boolean).join(' · ');
+  ].join(' · ');
   const heroCodeMix = compactText(
     languages
       .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
       .join(' · '),
-    74
+    62
   );
 
   const stars = animatedStarfieldSvg(1200, 500, heroStarCount, 17, {
@@ -2402,8 +2404,11 @@ const profileHeaderSvg = (themeName) => {
       (index === 1 ? ' font-style="italic"' : '') + '>' + xml(line) + '</text>'
     ).join('') +
     '<text x="66" y="328" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">LIVE CONTEXT</text>' +
-    '<text x="154" y="328" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(compactText(heroStatus, 74)) + '</text>' +
-    '<text x="66" y="356" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.05">' + xml(heroCodeMix.toUpperCase()) + '</text>' +
+    '<text data-hero-context-lane="identity" x="210" y="328" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(heroIdentityStatus) + '</text>' +
+    '<text x="66" y="352" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">ACTIVITY</text>' +
+    '<text data-hero-context-lane="activity" x="210" y="352" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(heroActivityStatus) + '</text>' +
+    '<text x="66" y="376" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">CODE MIX</text>' +
+    '<text data-hero-context-lane="code" x="210" y="376" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.05">' + xml(heroCodeMix.toUpperCase()) + '</text>' +
     '<text x="1136" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · DEEP FIELD</text>' +
     '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
     signalRail +
@@ -2543,29 +2548,82 @@ const galaxyPortfolioSvg = (themeName) => {
     '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="' + (rotationDirection * 360) + ' ' + cx + ' ' + cy + '" dur="' + motionSeconds(dna, 168) + 's" repeatCount="indefinite"/>' +
   '</g>';
 
-  const sectorLabels = sectors.map((sector,armIndex)=>{
-    const pts = portfolioSpiralPoints(cx,cy,armIndex,27,250,galaxyFlatten,galaxyTurns);
-    const indices = [11,15,19,23];
-    const rows = sector.items.slice(0,4).map((item,i)=>{
-      const p=pts[indices[i]];
-      const onRight=p[0]>=cx;
-      const lx=p[0]+(onRight?18:-18);
-      const anchor=onRight?'start':'end';
-      return '<g data-galaxy-data-node="' + sector.name.toLowerCase() + '-' + i + '">' +
-        '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (3.6+i*.35).toFixed(1) + '" fill="' + sector.color + '" opacity=".88">' +
-          '<animate attributeName="r" values="' + (2.8+i*.25).toFixed(1) + ';' + (4.5+i*.35).toFixed(1) + ';' + (2.8+i*.25).toFixed(1) + '" dur="' + (5.8+i*.7+armIndex*.4).toFixed(1) + 's" repeatCount="indefinite"/>' +
-        '</circle>' +
-        '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="' + sector.color + '" stroke-width=".65" opacity=".42"/>' +
-        '<text x="' + (lx+(onRight?8:-8)).toFixed(1) + '" y="' + (p[1]-4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" text-anchor="' + anchor + '">' + xml(compactText(item.label,18)) + '</text>' +
-        '<text x="' + (lx+(onRight?8:-8)).toFixed(1) + '" y="' + (p[1]+11).toFixed(1) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" text-anchor="' + anchor + '">' + xml(compactText(item.meta,24)) + '</text>' +
-      '</g>';
-    }).join('');
+  const rawGalaxyLabels = sectors.flatMap((sector, armIndex) => {
+    const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, galaxyFlatten, galaxyTurns);
+    const indices = [11, 15, 19, 23];
+    return sector.items.slice(0, 4).map((item, i) => {
+      const point = pts[indices[i]];
+      return {
+        sector,
+        armIndex,
+        item,
+        itemIndex: i,
+        point,
+        onRight: point[0] >= cx
+      };
+    });
+  });
+
+  const spreadGalaxyLabels = onRight => {
+    const minY = 168;
+    const maxY = 482;
+    const minGap = 39;
+    const rows = rawGalaxyLabels
+      .filter(item => item.onRight === onRight)
+      .sort((a, b) => a.point[1] - b.point[1])
+      .map(item => ({ ...item, labelY: item.point[1] }));
+
+    let cursor = minY;
+    for (const row of rows) {
+      row.labelY = Math.max(row.labelY, cursor);
+      cursor = row.labelY + minGap;
+    }
+
+    cursor = maxY;
+    for (let i = rows.length - 1; i >= 0; i -= 1) {
+      rows[i].labelY = Math.min(rows[i].labelY, cursor);
+      cursor = rows[i].labelY - minGap;
+    }
+
+    cursor = minY;
+    for (const row of rows) {
+      row.labelY = Math.max(row.labelY, cursor);
+      cursor = row.labelY + minGap;
+    }
+
+    return rows;
+  };
+
+  const resolvedGalaxyLabels = [
+    ...spreadGalaxyLabels(false),
+    ...spreadGalaxyLabels(true)
+  ];
+
+  const sectorDataLabels = resolvedGalaxyLabels.map(row => {
+    const { sector, armIndex, item, itemIndex: i, point: p, onRight, labelY } = row;
+    const lx = p[0] + (onRight ? 28 : -28);
+    const tx = lx + (onRight ? 8 : -8);
+    const anchor = onRight ? 'start' : 'end';
+    return '<g data-galaxy-data-node="' + sector.name.toLowerCase() + '-' + i +
+      '" data-label-layout="collision-aware-v1" data-label-side="' + (onRight ? 'right' : 'left') +
+      '" data-label-y="' + labelY.toFixed(1) + '">' +
+      '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (3.6+i*.35).toFixed(1) + '" fill="' + sector.color + '" opacity=".88">' +
+        '<animate attributeName="r" values="' + (2.8+i*.25).toFixed(1) + ';' + (4.5+i*.35).toFixed(1) + ';' + (2.8+i*.25).toFixed(1) + '" dur="' + (5.8+i*.7+armIndex*.4).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + labelY.toFixed(1) + '" stroke="' + sector.color + '" stroke-width=".65" opacity=".42"/>' +
+      '<text x="' + tx.toFixed(1) + '" y="' + (labelY-4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" text-anchor="' + anchor + '">' + xml(compactText(item.label,18)) + '</text>' +
+      '<text x="' + tx.toFixed(1) + '" y="' + (labelY+11).toFixed(1) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" text-anchor="' + anchor + '">' + xml(compactText(item.meta,24)) + '</text>' +
+    '</g>';
+  }).join('');
+
+  const sectorTitles = sectors.map((sector, armIndex) => {
     const titlePos = [
       [92,116,'start'],[1108,116,'end'],[92,548,'start'],[1108,548,'end']
     ][armIndex];
-    return rows +
-      '<text x="' + titlePos[0] + '" y="' + titlePos[1] + '" fill="' + sector.color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="1.8" text-anchor="' + titlePos[2] + '">' + sector.name + '</text>';
+    return '<text x="' + titlePos[0] + '" y="' + titlePos[1] + '" fill="' + sector.color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="1.8" text-anchor="' + titlePos[2] + '">' + sector.name + '</text>';
   }).join('');
+
+  const sectorLabels = sectorDataLabels + sectorTitles;
 
   const nebulaFilaments = [0, 1, 2].map((index) => {
     const angle = haloAngle + [0, 41, -33][index];
@@ -3867,7 +3925,7 @@ const openSourceFootprintSvg = (themeName) => {
   const contentTop = 164;
   const contentSpan = Math.max(224, Math.max(0, repos.length - 1) * repoPitch);
   const height = Math.max(470, contentTop + contentSpan + 82);
-  const totalsExternal = externalContributions.reduce((acc,item)=>{
+  const totalsExternal = repos.reduce((acc,item)=>{
     acc.commits += Number(item.commits||0);
     acc.pullRequests += Number(item.pullRequests||0);
     acc.reviews += Number(item.reviews||0);
@@ -3920,7 +3978,7 @@ const openSourceFootprintSvg = (themeName) => {
     '</g>';
   }).join(''):'<text x="600" y="270" fill="'+t.muted+'" font-family="Georgia,Times New Roman,serif" font-size="18" text-anchor="middle">No public collaboration history in this window.</text>';
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '" data-flow-scope="adaptive-selected" data-flow-commits="' + totalsExternal.commits + '" data-flow-pull-requests="' + totalsExternal.pullRequests + '" data-flow-reviews="' + totalsExternal.reviews + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 9, height, 'open') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE FLOW / 09</text>' +
@@ -3930,7 +3988,7 @@ const openSourceFootprintSvg = (themeName) => {
     '<text x="74" y="132" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ACTIVITY TYPE</text>' +
     '<text x="914" y="132" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">PUBLIC REPOSITORY</text>' +
     flows.join('') + sourceSvg + repoSvg +
-    '<text x="64" y="'+(height-26)+'" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="8.5">FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION</text>' +
+    '<text x="64" y="'+(height-26)+'" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="8.5">SELECTED HIGH-SIGNAL VIEW · FLOW WIDTH ∝ DISPLAYED EVENT COUNT · DASH MOTION = DIRECTION</text>' +
     kineticGlyph(t,9,1080,58,.5) +
     sectionChrome(t,9,height,'open') +
     svgBrandMark(t,1136,height-18) +
@@ -4352,6 +4410,7 @@ const zhSvgReplacements = [
   ['Questions become models. Models become code.', '问题成为模型。模型成为代码。'],
   ['Reality tests both.', '现实检验二者。'],
   ['LIVE CONTEXT', '实时语境'],
+  ['CODE MIX', '代码构成'],
   ['GitHub since ', 'GitHub 始于 '],
   ['QUESTION → MODEL → CODE → REALITY', '问题 → 模型 → 代码 → 现实'],
   ['UNKNOWN · ZERO · INFINITY', '未知 · 零 · 无限'],
@@ -4459,6 +4518,7 @@ const zhSvgReplacements = [
   ['ACTIVITY TYPE', '活动类型'],
   ['PUBLIC REPOSITORY', '公开仓库'],
   ['FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION', '流宽 ∝ 事件数量 · 虚线运动表示方向'],
+  ['SELECTED HIGH-SIGNAL VIEW · FLOW WIDTH ∝ DISPLAYED EVENT COUNT · DASH MOTION = DIRECTION', '精选高信号视图 · 流宽 ∝ 已展示事件数量 · 虚线运动表示方向'],
   [' events', ' 个事件'],
   ['OPEN-SOURCE FOOTPRINT / 09', '开源足迹 / 09'],
   ['Public repositories contributed to in the last 365 days', '最近 365 天参与贡献的公开仓库'],
@@ -5625,7 +5685,7 @@ const mobileFootprintSvg = (themeName) => {
       '<circle cx="'+(286+usable).toFixed(1)+'" cy="'+y+'" r="2.6" fill="'+signalColor(i)+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.2+i*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="'+height+'" viewBox="0 0 720 '+height+'" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="'+height+'" viewBox="0 0 720 '+height+'" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '" data-flow-scope="adaptive-selected">' +
     '<rect width="720" height="510" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 9, height, 'open', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN SOURCE</text>' +
