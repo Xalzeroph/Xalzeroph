@@ -10,7 +10,7 @@
     "activeDayRatio": 0,
     "burstiness": 0,
     "activeRepositoryRatio": 0.666667,
-    "medianRepositoryInactivityDays": 3.253
+    "medianRepositoryInactivityDays": 3.254
   },
   "diversity": {
     "languageEntropy": 0.353928,
@@ -20,7 +20,7 @@
   "portfolio": {
     "starGini": 0.257576,
     "topRepositoryStarShare": 0.272727,
-    "weightedAgeDays": 51.552,
+    "weightedAgeDays": 51.553,
     "repositories": 6,
     "nextStarMilestone": 25,
     "epochs": [
@@ -130,27 +130,27 @@
   "repositoryMomentum": [
     {
       "repository": "Noetrium",
-      "score": 0.754067
+      "score": 0.754061
     },
     {
       "repository": "Charterion",
-      "score": 0.742108
+      "score": 0.742103
     },
     {
       "repository": "AnchorBell",
-      "score": 0.712698
+      "score": 0.712693
     },
     {
       "repository": "vehicle-window-restoration",
-      "score": 0.681419
+      "score": 0.681414
     },
     {
       "repository": "C-ACT",
-      "score": 0.43158
+      "score": 0.431577
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.35353
+      "score": 0.353528
     }
   ]
 }

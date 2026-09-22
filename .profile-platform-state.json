@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceHash": "03b66c79b2f383bd9c92b45bd7a9df191c79d9de3dc4be901062ccb468ab99f5",
+  "sourceHash": "597fef960d692d07243269da7e934b992a852c41fc71b5d357c208041262a535",
   "snapshot": {
     "date": "2026-09-22",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -2221,7 +2221,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12109,
-              "impactScore": 475.500672
+              "impactScore": 475.500323
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2242,7 +2242,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
               "lastPullRequestTitle": "docs: add Secret rotation",
               "adoptionSignal": 1,
-              "impactScore": 7.639824
+              "impactScore": 7.639818
             },
             {
               "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -2263,7 +2263,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
               "lastPullRequestTitle": "docs: add metric provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 6.88234
+              "impactScore": 6.882335
             },
             {
               "repository": "00zero-zero/github-collaboration-lab",
@@ -2284,7 +2284,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
               "lastPullRequestTitle": "chore: add markdownlint configuration",
               "adoptionSignal": 1,
-              "impactScore": 5.084672
+              "impactScore": 5.084668
             },
             {
               "repository": "00zero-zero/research-reproducibility-notes",
@@ -2305,7 +2305,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
               "lastPullRequestTitle": "docs: add hardware provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 4.456968
+              "impactScore": 4.456965
             }
           ]
         },
@@ -6451,9 +6451,9 @@
         "diagnostics": {
           "systems": {
             "count": 5,
-            "coverage": 0.927566624498369,
-            "entropy": 0.9188465808089883,
-            "targetCoverage": 0.9270154529294381
+            "coverage": 0.927566689767738,
+            "entropy": 0.9188464543851697,
+            "targetCoverage": 0.9270154327016271
           },
           "languages": {
             "count": 3,
@@ -6469,27 +6469,27 @@
           },
           "recentRepositories": {
             "count": 5,
-            "coverage": 0.9470912052058557,
+            "coverage": 0.9470912052058558,
             "entropy": 0.9495700187750127,
             "targetCoverage": 0.9319312030040021
           },
           "contributorProjects": {
             "count": 1,
-            "coverage": 0.9518304339958712,
-            "entropy": 0.16076855791041442,
-            "targetCoverage": 0.8057229692656663
+            "coverage": 0.9518304346399712,
+            "entropy": 0.16076855631430412,
+            "targetCoverage": 0.8057229690102887
           },
           "collaborationRepositories": {
             "count": 1,
-            "coverage": 0.9426246072533055,
-            "entropy": 0.18462842062916643,
-            "targetCoverage": 0.8095405473006667
+            "coverage": 0.9426246080990793,
+            "entropy": 0.18462841867199878,
+            "targetCoverage": 0.8095405469875199
           },
           "collaborationPullRequests": {
             "count": 7,
-            "coverage": 0.9213371806023584,
-            "entropy": 0.796229142325349,
-            "targetCoverage": 0.9073966627720559
+            "coverage": 0.9213371711440678,
+            "entropy": 0.7962291596467833,
+            "targetCoverage": 0.9073966655434853
           },
           "releases": {
             "count": 3,
@@ -6615,5 +6615,5 @@
       }
     }
   },
-  "generatedAt": "2026-09-22T14:49:06.941Z"
+  "generatedAt": "2026-09-22T14:50:58.119Z"
 }
