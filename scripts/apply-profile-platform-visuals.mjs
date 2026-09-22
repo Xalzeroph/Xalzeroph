@@ -71,7 +71,10 @@ const eventOverlay=(source,dark,mobile)=>{
     const y=y0-(i%3)*h*.022, len=h*(mobile?.045:.06)*amp;
     const color=/Release|Achievement/.test(type)?p.warm:/ExternalPR/.test(type)?p.cyan:p.blue;
     const headX=x+w*.025,headY=y-len,head=mobile?1.5:2.0;
-    return '<g data-profile-event="'+esc(type)+'" data-event-id="'+esc(event.id||'')+'"><line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+headX.toFixed(1)+'" y2="'+headY.toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.7:.9)+'" opacity=".18"><animate attributeName="opacity" values=".06;.38;.06" dur="'+(9+i%5*1.7).toFixed(1)+'s" repeatCount="indefinite"/></line><line x1="'+(headX-head).toFixed(1)+'" y1="'+(headY+head*.45).toFixed(1)+'" x2="'+(headX+head).toFixed(1)+'" y2="'+(headY-head*.45).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.8:1)+'" opacity=".42" data-event-head="meteor-tick"/></g>';
+    const pulse=(!mobile||i%2===0)
+      ? '<animate attributeName="opacity" values=".06;.38;.06" dur="'+(9+i%5*1.7).toFixed(1)+'s" repeatCount="indefinite"/>'
+      : '';
+    return '<g data-profile-event="'+esc(type)+'" data-event-id="'+esc(event.id||'')+'"><line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+headX.toFixed(1)+'" y2="'+headY.toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.7:.9)+'" opacity=".18">'+pulse+'</line><line x1="'+(headX-head).toFixed(1)+'" y1="'+(headY+head*.45).toFixed(1)+'" x2="'+(headX+head).toFixed(1)+'" y2="'+(headY-head*.45).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.8:1)+'" opacity=".42" data-event-head="meteor-tick"/></g>';
   }).join('');
   return '<g data-platform-overlay="event-meteor-field-v1">'+marks+'</g>';
 };
