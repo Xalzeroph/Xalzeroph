@@ -8,6 +8,7 @@ import { archiveSvg } from './profile-platform-archive.mjs';
 
 const DATA_FILE=new URL('../profile-data.json',import.meta.url), PROFILE_STATE_FILE=new URL('../.profile-state.json',import.meta.url), PLATFORM_STATE_FILE=new URL('../.profile-platform-state.json',import.meta.url), DATA_DIR=new URL('../data/profile/',import.meta.url), HISTORY_FILE=new URL('../data/profile/history.jsonl',import.meta.url), EVENTS_FILE=new URL('../data/profile/events.json',import.meta.url), ANALYTICS_FILE=new URL('../data/profile/analytics.json',import.meta.url), GRAPH_FILE=new URL('../data/profile/graph.json',import.meta.url), CHANGE_GRAPH_FILE=new URL('../data/profile/change-graph.json',import.meta.url), ARCHIVE_FILE=new URL('../data/profile/archive.json',import.meta.url), SOURCE_CACHE_FILE=new URL('../data/profile/source-cache.json',import.meta.url), ARCHIVE_ASSET_DIR=new URL('../assets/archive/',import.meta.url);
 const FORCE=/^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_PLATFORM||''), token=process.env.GITHUB_TOKEN||'';
+const today=new Date().toISOString().slice(0,10);
 
 const profile=await readJson(fs,DATA_FILE,null); if (!profile) throw new Error('profile-data.json is required before profile platform generation.');
 const profileState=await readJson(fs,PROFILE_STATE_FILE,{}), previousState=await readJson(fs,PLATFORM_STATE_FILE,{}), sourceHash=String(profile.snapshotHash||profileState.snapshotHash||'');
