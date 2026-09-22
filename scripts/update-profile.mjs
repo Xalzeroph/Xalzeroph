@@ -1271,9 +1271,9 @@ const volumetricNebulaSvg = (width, height, index, domainId = 'field', options =
   const spreadX = width * (mobile ? .44 : .38);
   const spreadY = height * (mobile ? .26 : .24);
   const warpScale = (mobile ? 12 : 18) * intensity;
-  const farOpacity = (.055 + intensity * .060) * (.75 + focusWeight * .25);
-  const midOpacity = (.070 + intensity * .078) * (.76 + focusWeight * .24);
-  const nearOpacity = (.042 + intensity * .060) * (.74 + focusWeight * .26);
+  const farOpacity = (.088 + intensity * .094) * (.75 + focusWeight * .25);
+  const midOpacity = (.112 + intensity * .116) * (.76 + focusWeight * .24);
+  const nearOpacity = (.064 + intensity * .086) * (.74 + focusWeight * .26);
   const dur = seconds => (seconds * durationScale).toFixed(1);
 
   return '<g data-volumetric-nebula="' + safeId + '" data-nebula-motion="turbulence-drift-breathe" data-nebula-animated="true">' +
@@ -1702,6 +1702,15 @@ const contributionRhythmSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="contribution-telemetry" data-motion-grammar="heatmap-pulse" width="1200" height="330" viewBox="0 0 1200 330">' +
     '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 330, 5, 'navigation') +
+    '<g data-navigation-cosmic-orbits="true" opacity=".42">' +
+      '<ellipse cx="600" cy="176" rx="488" ry="88" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".55" opacity=".24" stroke-dasharray="2 16">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 600 176" to="360 600 176" dur="88s" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<ellipse cx="600" cy="176" rx="362" ry="62" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".5" opacity=".18" stroke-dasharray="1 18">' +
+        '<animateTransform attributeName="transform" type="rotate" from="360 600 176" to="0 600 176" dur="116s" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+    '</g>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">CONTRIBUTION TELEMETRY / 03</text>' +
     '<text x="64" y="76" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">365 days of public GitHub contribution evidence</text>' +
     monthLabels.join('') + weekdayLabels + squares +
@@ -4580,9 +4589,9 @@ const domainContinuumSvg = (themeName, variant = 'research') => {
       const y = 30 + i * 11;
       return '<path d="M 40 ' + y + ' C 280 ' + (y-12+i*3) + ', 520 ' + (y+15-i*2) + ', 760 ' + (y-5+i*4) +
         ' S 1010 ' + (y+12-i*3) + ', 1160 ' + (y-4) + '" fill="none" stroke="' + (i%2?accentB:accent) +
-        '" stroke-width="' + (.55+i*.08).toFixed(2) + '" opacity=".16" stroke-dasharray="' + (2+i) + ' ' + (14+i*2) + '">' +
+        '" stroke-width="' + (.62+i*.10).toFixed(2) + '" opacity=".24" stroke-dasharray="' + (2+i) + ' ' + (14+i*2) + '">' +
         '<animate attributeName="stroke-dashoffset" values="0;-120" dur="' + (18+i*3) + 's" repeatCount="indefinite"/>' +
-        '<animate attributeName="opacity" values=".07;.26;.07" dur="' + (13+i*2) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".11;.38;.11" dur="' + (13+i*2) + 's" repeatCount="indefinite"/>' +
       '</path>';
     }).join('');
   } else if (variant === 'open') {
@@ -4590,7 +4599,7 @@ const domainContinuumSvg = (themeName, variant = 'research') => {
       const y = 26 + i * 21;
       const path = 'M 50 ' + y + ' C 300 ' + (y-18) + ', 560 ' + (y+20) + ', 820 ' + (y-5) + ' S 1050 ' + (y+18) + ', 1160 ' + y;
       return '<path id="continuum-open-' + i + '" d="' + path + '" fill="none" stroke="' + (i===1?accentB:accent) +
-        '" stroke-width="' + (1.0+i*.25).toFixed(2) + '" opacity=".15"/>' +
+        '" stroke-width="' + (1.05+i*.28).toFixed(2) + '" opacity=".24"/>' +
         '<circle r="' + (1.5+i*.35).toFixed(1) + '" fill="' + (i===1?accentB:accent) + '" opacity=".72">' +
           '<animateMotion path="' + path + '" dur="' + (10+i*3) + 's" begin="' + (-i*2.3).toFixed(1) + 's" repeatCount="indefinite"/>' +
           '<animate attributeName="opacity" values=".18;.86;.18" dur="' + (5+i) + 's" repeatCount="indefinite"/>' +
@@ -4602,7 +4611,7 @@ const domainContinuumSvg = (themeName, variant = 'research') => {
       const x1 = 80 + i * 120;
       return '<g opacity=".62">' +
         '<line x1="' + x1 + '" y1="' + (y+8) + '" x2="' + (x1+180) + '" y2="' + (y-9) +
-          '" stroke="' + (i%2?accentB:accent) + '" stroke-width="' + (1.2+i*.15).toFixed(2) + '" opacity=".18"/>' +
+          '" stroke="' + (i%2?accentB:accent) + '" stroke-width="' + (1.25+i*.17).toFixed(2) + '" opacity=".28"/>' +
         '<circle cx="' + (x1+22) + '" cy="' + (y+6) + '" r="' + (1.8+i*.18).toFixed(1) + '" fill="' + (i%2?accentB:accent) + '">' +
           '<animate attributeName="cx" values="' + x1 + ';' + (x1+880) + ';' + x1 + '" dur="' + (13+i*2.2).toFixed(1) + 's" repeatCount="indefinite"/>' +
           '<animate attributeName="cy" values="' + (y+9) + ';' + (y-5) + ';' + (y+9) + '" dur="' + (13+i*2.2).toFixed(1) + 's" repeatCount="indefinite"/>' +
@@ -4615,9 +4624,9 @@ const domainContinuumSvg = (themeName, variant = 'research') => {
       '<g transform="translate(600 48)">' +
         [0,1,2].map(i =>
           '<ellipse cx="0" cy="0" rx="' + (120+i*92) + '" ry="' + (16+i*9) + '" fill="none" stroke="' + (i===1?accentB:accent) +
-          '" stroke-width="' + (.7-i*.1).toFixed(2) + '" opacity="' + (.16-i*.03).toFixed(2) + '">' +
+          '" stroke-width="' + (.76-i*.08).toFixed(2) + '" opacity="' + (.24-i*.035).toFixed(3) + '">' +
             '<animate attributeName="rx" values="' + (105+i*88) + ';' + (145+i*102) + ';' + (105+i*88) + '" dur="' + (18+i*6) + 's" repeatCount="indefinite"/>' +
-            '<animate attributeName="opacity" values=".05;.22;.05" dur="' + (15+i*5) + 's" repeatCount="indefinite"/>' +
+            '<animate attributeName="opacity" values=".08;.34;.08" dur="' + (15+i*5) + 's" repeatCount="indefinite"/>' +
           '</ellipse>'
         ).join('') +
       '</g>' +
@@ -5863,6 +5872,11 @@ const mobileSystemsSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="' + height + '" viewBox="0 0 720 ' + height + '" data-mobile-surface="systems" data-layout="adaptive-safe-rows" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 720, height, 5, 'navigation-mobile') +
+    '<ellipse cx="430" cy="' + (height*.52).toFixed(1) + '" rx="230" ry="' + Math.max(82,height*.20).toFixed(1) + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".7" opacity=".16" stroke-dasharray="2 18">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 430 ' + (height*.52).toFixed(1) + '" to="360 430 ' + (height*.52).toFixed(1) + '" dur="96s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".08;.26;.08" dur="18s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
     cosmicEditorialAtmosphereSvg(t, 13, height, 'systems', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEM LIFECYCLE</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
