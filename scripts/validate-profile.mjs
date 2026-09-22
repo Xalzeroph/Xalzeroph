@@ -1895,8 +1895,8 @@ for (const theme of ['light','dark']) {
   );
   const selectedCollaborationCount = selectedCollaborationRepositories.size;
   const expectedMobileFootprintHeight = Math.max(
-    330,
-    166 + Math.max(0, selectedCollaborationCount - 1) * 78 + 78
+    250,
+    166 + Math.max(0, selectedCollaborationCount - 1) * 78 + 58
   );
   if (!mobileFootprintRoot.includes('data-flow-scope="adaptive-selected"')) {
     fail('mobile open-source view lost adaptive-selected scope in ' + theme);
