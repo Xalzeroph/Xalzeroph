@@ -3069,12 +3069,13 @@ const metricsSvg = (themeName) => {
   const maxForks = Math.max(1, ...rows.map(repo => Number(repo.forks_count || 0)));
   const maxMetric = Math.max(maxStars, maxForks, 1);
   const topStar = Math.max(0, ...sourceRepos.map(repo => Number(repo.stargazers_count || 0)));
+  const topFork = Math.max(0, ...sourceRepos.map(repo => Number(repo.forks_count || 0)));
 
   const metricBlocks = [
-    ['SOURCE REPOS', totals.repos],
     ['TOTAL STARS', totals.stars],
     ['TOTAL FORKS', totals.forks],
-    ['MAX STARS / REPO', topStar]
+    ['MAX STARS / REPO', topStar],
+    ['MAX FORKS / REPO', topFork]
   ].map(([label, value], i) => {
     const x = 64 + i * 268;
     return '<g transform="translate(' + x + ' 92)">' +
@@ -3108,7 +3109,7 @@ const metricsSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410">' +
     '<rect width="1200" height="410" fill="' + t.bg + '"/>' +
     '<text x="64" y="48" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">REPOSITORY DISTRIBUTION / 02</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Portfolio scale and repository propagation</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Public adoption distribution by repository</text>' +
     '<line x1="64" y1="96" x2="1136" y2="96" stroke="' + t.line + '"/>' +
     metricBlocks +
     '<line x1="64" y1="178" x2="1136" y2="178" stroke="' + t.line + '"/>' +
@@ -3277,7 +3278,8 @@ const activityFlowSvg = (themeName) => {
     cosmicEditorialAtmosphereSvg(t, 14, 390, 'activity') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY FLOW / 14</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Two chronologies, no activity score</text>' +
-    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+    '<text x="64" y="98" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">OBJECTIVE STAR / FORK SIGNALS ONLY · NO ACTIVITY OR PORTFOLIO-SIZE METRICS</text>' +
+    '<line x1="64" y1="112" x2="1136" y2="112" stroke="' + t.line + '"/>' +
     '<text x="72" y="136" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">WORK STREAM</text>' +
     lane(work,190,semanticColors.blue,'work') +
     '<text x="72" y="252" fill="' + semanticColors.violet + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">RELEASE STREAM</text>' +
@@ -3607,11 +3609,11 @@ const profileObservatorySvg = (themeName) => {
   const forked=sourceRepos.filter(r=>Number(r.forks_count||0)>0).length;
 
   const headline=[
-    ['SOURCE REPOS',totals.repos,semanticColors.cyan],
     ['STARS',totals.stars,semanticColors.gold],
     ['FORKS',totals.forks,semanticColors.violet],
     ['STARRED REPOS',starred,semanticColors.blue],
-    ['FORKED REPOS',forked,semanticColors.teal]
+    ['FORKED REPOS',forked,semanticColors.teal],
+    ['MAX STARS / REPO',maxStars,semanticColors.cyan]
   ].map(([label,value,color],i)=>{
     const x=68+i*214;
     return '<g data-observatory-metric="'+i+'">' +
@@ -3676,9 +3678,9 @@ const profileObservatorySvg = (themeName) => {
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, height, 'observatory') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">REPOSITORY OBSERVATORY / 12</text>' +
-    '<text x="64" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Portfolio scale and propagation, one glance</text>' +
+    '<text x="64" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Public adoption, one glance</text>' +
     '<line x1="64" y1="102" x2="1136" y2="102" stroke="'+t.line+'"/>' +
-    '<text x="68" y="130" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">PORTFOLIO SNAPSHOT</text>' +
+    '<text x="68" y="130" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ADOPTION SNAPSHOT</text>' +
     headline +
     '<text x="88" y="272" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">STAR DISTRIBUTION / REPOSITORY</text>' +
     distribution +
@@ -3747,15 +3749,13 @@ const starMomentumSvg = (themeName) => {
 };
 
 const milestoneItems = () => {
-  const releaseCount = releaseLists.flat().filter(release => !release.draft).length;
-  const totalContrib = Number(contributionCalendar.totalContributions || 0);
+  const starredRepos = sourceRepos.filter(repo => Number(repo.stargazers_count || 0) > 0).length;
+  const forkedRepos = sourceRepos.filter(repo => Number(repo.forks_count || 0) > 0).length;
   const candidates = [
-    ['SOURCE REPOS', totals.repos, [1,3,5,10,25,50,100]],
     ['STARS', totals.stars, [1,5,10,25,50,100,250,500,1000]],
-    ['FORKS', totals.forks, [1,5,10,25,50,100,250]],
-    ['RELEASES', releaseCount, [1,3,5,10,25,50,100]],
-    ['CONTRIBUTIONS / 365D', totalContrib, [50,100,250,500,1000,2500,5000]],
-    ['ACTIVE DAYS / 365D', contributionActiveDays, [25,50,100,150,200,250,300]]
+    ['FORKS', totals.forks, [1,5,10,25,50,100,250,500]],
+    ['STARRED REPOS', starredRepos, [1,3,5,10,25,50,100]],
+    ['FORKED REPOS', forkedRepos, [1,3,5,10,25,50,100]]
   ];
 
   return candidates.map(([label,value,thresholds]) => {
@@ -3771,9 +3771,9 @@ const milestonesSvg = (themeName) => {
   const t = themes[themeName];
   const items = milestoneItems();
   const cells = items.map((item,i) => {
-    const col = i % 3;
-    const row = Math.floor(i / 3);
-    const x = 72 + col * 356;
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const x = 140 + col * 500;
     const y = 130 + row * 128;
     const color = [semanticColors.gold, semanticColors.blue, semanticColors.violet][col];
     const circumference = 2 * Math.PI * 30;
@@ -3799,7 +3799,7 @@ const milestonesSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">' +
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OBJECTIVE MILESTONES / 07</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Measured progress, not decorative trophies</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Public adoption thresholds</text>' +
     '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
     cells +
     kineticGlyph(t, 7, 1082, 58, .52) +
@@ -4451,6 +4451,7 @@ const zhSvgReplacements = [
   ['REPOSITORY DISTRIBUTION / 02', '仓库分布 / 02'],
   ['Portfolio scale and repository propagation', '仓库组合规模与传播'],
   ['MAX STARS / REPO', '单仓库最高 STAR'],
+  ['MAX FORKS / REPO', '单仓库最高 FORK'],
   ['STARS ↔ FORKS / REPOSITORY', 'STAR ↔ FORK / 仓库'],
   ['ACTIVE / 30D', '近 30 天活跃'],
   ['LANGUAGE MIX / CODE BYTES', '语言构成 / 代码字节'],
@@ -4485,7 +4486,8 @@ const zhSvgReplacements = [
   ['Aggregate public-source star history', '公共源码仓库 STAR 聚合历史'],
   ['NO HISTORY YET', '暂无 STAR 历史'],
   ['OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
-  ['Measured progress, not decorative trophies', '可度量进展，而非装饰性奖杯'],
+  ['OBJECTIVE STAR / FORK SIGNALS ONLY · NO ACTIVITY OR PORTFOLIO-SIZE METRICS', '仅使用客观 STAR / FORK 信号 · 不混入活动或作品规模指标'],
+  ['Public adoption thresholds', '公共采用阈值'],
   ['CONTRIBUTIONS / 365D', '贡献数 / 365 天'],
   ['ACTIVE DAYS / 365D', '活跃天数 / 365 天'],
   ['SOURCE REPOS', '源码仓库'],
@@ -4549,11 +4551,11 @@ const zhSvgReplacements = [
   ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
   ['REPOSITORY OBSERVATORY / 12', '仓库观测台 / 12'],
   ['OBSERVATORY', '观测台'],
-  ['Repository portfolio', '仓库组合'],
+  ['Public adoption', '公共采用'],
   ['Portfolio scale and propagation, one glance', '一屏观察仓库组合规模与传播'],
   ['OWNED FACTS · REPOS / STARS / FORKS', '专属事实 · 仓库 / STAR / FORK'],
   ['STAR DISTRIBUTION / REPOSITORY', 'STAR 分布 / 仓库'],
-  ['PORTFOLIO SNAPSHOT', '仓库组合快照'],
+  ['ADOPTION SNAPSHOT', '采用信号快照'],
   ['STARRED REPOS', '有 STAR 仓库'],
   ['FORKED REPOS', '有 FORK 仓库'],
   ['STAR SHARE / REPOSITORY', 'STAR 占比 / 仓库'],
@@ -5625,10 +5627,10 @@ const mobileFootprintSvg = (themeName) => {
 const mobileObservatorySvg = (themeName) => {
   const t=themes[themeName];
   const metrics=[
-    ['REPOS',totals.repos,semanticColors.cyan],
     ['STARS',totals.stars,semanticColors.gold],
     ['FORKS',totals.forks,semanticColors.violet],
-    ['STARRED',sourceRepos.filter(repo=>Number(repo.stargazers_count||0)>0).length,semanticColors.blue]
+    ['STARRED REPOS',sourceRepos.filter(repo=>Number(repo.stargazers_count||0)>0).length,semanticColors.blue],
+    ['FORKED REPOS',sourceRepos.filter(repo=>Number(repo.forks_count||0)>0).length,semanticColors.teal]
   ];
   const metricSvg=metrics.map(([label,value,color],i)=>{
     const col=i%2,row=Math.floor(i/2),x=36+col*328,y=146+row*148;
@@ -5643,10 +5645,10 @@ const mobileObservatorySvg = (themeName) => {
     '<rect width="720" height="500" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, 500, 'observatory', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OBSERVATORY</text>' +
-    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Repository portfolio</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Public adoption</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
     metricSvg +
-    '<text x="34" y="466" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">PORTFOLIO SNAPSHOT · LIVE PUBLIC DATA</text>' +
+    '<text x="34" y="466" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">STARS · FORKS · LIVE PUBLIC ADOPTION</text>' +
   '</svg>';
 };
 
