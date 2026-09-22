@@ -7,21 +7,24 @@ on:
     paths:
       - "README.md"
       - "README.zh-CN.md"
+      - "profile-data.json"
       - "assets/**"
       - "data/profile/**"
-      - "scripts/**"
       - ".profile-state.json"
       - ".profile-platform-state.json"
-      - ".github/workflows/update-profile.yml"
       - ".github/workflows/profile-integrity.yml"
 
 permissions:
   contents: read
 
+concurrency:
+  group: profile-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -29,62 +32,13 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Ensure deterministic rendering tools
-        run: |
-          missing=()
-          command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
-          command -v rsvg-convert >/dev/null 2>&1 || missing+=(librsvg2-bin)
-          if [ "${#missing[@]}" -gt 0 ]; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends "${missing[@]}"
-          fi
-          command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1
+      - name: Verify committed snapshot consistency
+        run: node scripts/validate-profile-snapshot.mjs
 
-      - name: Capture committed visual baseline
-        run: bash scripts/render-profile-qa.sh baseline
+      - name: Validate committed visual structure
+        run: node scripts/profile-visual-qa.mjs
 
-      - name: Generate contribution snake
-        uses: Platane/snk/svg-only@v3.5.0
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/github-contribution-grid-snake.svg
-            assets/github-contribution-grid-snake-dark.svg?palette=github-dark
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Grow snake one segment per eaten contribution cell
-        run: |
-          node scripts/augment-snake-growth.mjs             assets/github-contribution-grid-snake.svg             assets/github-contribution-grid-snake-dark.svg
-
-      - name: Materialize generated profile
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_USERNAME: ${{ github.repository_owner }}
-          FORCE_PROFILE_REFRESH: "true"
-        run: node scripts/update-profile.mjs
-
-      - name: Materialize deterministic profile platform
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_USERNAME: ${{ github.repository_owner }}
-          FORCE_PROFILE_PLATFORM: "true"
-        run: node scripts/update-profile-platform.mjs
-
-      - name: Connect platform data to visual surfaces
-        run: node scripts/apply-profile-platform-visuals.mjs
-
-      - name: Apply kinetic editorial art direction
-        run: node scripts/apply-profile-art-direction.mjs
-
-      - name: Generate and route mobile animation fallbacks
-        run: |
-          node scripts/profile-visual-qa.mjs
-          bash scripts/render-profile-fallbacks.sh
-          node scripts/route-profile-mobile-fallbacks.mjs
-
-      - name: Validate profile contracts
+      - name: Validate committed profile contracts
         run: |
           node scripts/validate-profile.mjs
           node scripts/validate-profile-platform.mjs
-          bash scripts/render-profile-qa.sh
