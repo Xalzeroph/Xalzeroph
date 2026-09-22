@@ -6545,6 +6545,17 @@ const normalizeOptionalSurfaceShells = source =>
       '<!-- collaboration_stream starts -->$1<!-- collaboration_stream ends -->'
     );
 
+const PROFILE_RAW_ASSET_BASE =
+  'https://raw.githubusercontent.com/' + username + '/' + username + '/main/assets/';
+
+const routeAnimatedProfileAssetsToRaw = source =>
+  source.replace(
+    /\b(src|srcset)="\.\/assets\/(profile-[^"?]+\.svg)"/g,
+    (_, attribute, fileName) =>
+      attribute + '="' + PROFILE_RAW_ASSET_BASE + fileName +
+      '?v=' + PROFILE_RENDER_CONTRACT + '"'
+  );
+
 const applyDisclosurePolicy = (source, locale = 'en') => {
   const policy = PROFILE_DISCLOSURE_BY_LOCALE[locale] || {};
   return source.replace(
@@ -6570,6 +6581,7 @@ const patchReadme = async (target, locale) => {
   await writeNavigationAssets(source, locale);
   source = replaceMarker(source, PROFILE_NAVIGATION_MARKER, profileIndexMarkdown(source, locale));
   source = applyDisclosurePolicy(source, locale);
+  source = routeAnimatedProfileAssetsToRaw(source);
   await fs.writeFile(target, source);
 };
 
