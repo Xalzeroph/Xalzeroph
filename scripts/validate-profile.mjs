@@ -1041,6 +1041,21 @@ for (const theme of ['light', 'dark']) {
   const observatoryAsset = read('assets/profile-observatory-' + theme + '.svg');
   const mobileObservatoryAsset = read('assets/profile-observatory-mobile-' + theme + '.svg');
   const milestoneAsset = read('assets/profile-milestones-' + theme + '.svg');
+  const observatoryTextCount = (observatoryAsset.match(/<text\b/g) || []).length;
+  if (observatoryTextCount > 32) {
+    fail('desktop Observatory visible text density regressed in ' + theme + ': ' + observatoryTextCount + ' > 32');
+  }
+  if (observatoryAsset.includes('CURRENT ADOPTION CONSTELLATION')) {
+    const expectedAdoptionNodes = Math.min(
+      3,
+      Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0
+    );
+    if (!observatoryAsset.includes('data-current-adoption-constellation="true"') ||
+        (observatoryAsset.match(/data-adoption-constellation-node=/g) || []).length < expectedAdoptionNodes ||
+        (observatoryAsset.match(/data-adoption-repo-label=/g) || []).length > 0) {
+      fail('desktop Observatory fallback must use geometric adoption nodes without repeated visible repository labels in ' + theme);
+    }
+  }
   const impactForbiddenFacts = [
     'SOURCE REPOS',
     'RELEASES',
@@ -1456,7 +1471,7 @@ const forbiddenChineseUiFragments = [
   'FORKED REPOS',
   'STAR SHARE / REPOSITORY',
   'CUMULATIVE STAR TRACE',
-  'CURRENT STAR CONSTELLATION',
+  'CURRENT ADOPTION CONSTELLATION',
   'Identity and purpose only · metrics live in their owning domains.',
   '>HOMEPAGE<',
   '>PUBLIC SOURCE<'
@@ -1639,8 +1654,8 @@ for (const theme of ['light', 'dark']) {
     if (!observatory.includes(token)) fail('repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
   const starHistoryLength = Array.isArray(data.stars?.history) ? data.stars.history.length : 0;
-  const expectedStarPanel = starHistoryLength > 1 ? 'CUMULATIVE STAR TRACE' : 'CURRENT STAR CONSTELLATION';
-  const expectedStarPanelZh = starHistoryLength > 1 ? '累计 STAR 轨迹' : '当前 STAR 星座';
+  const expectedStarPanel = starHistoryLength > 1 ? 'CUMULATIVE STAR TRACE' : 'CURRENT ADOPTION CONSTELLATION';
+  const expectedStarPanelZh = starHistoryLength > 1 ? '累计 STAR 轨迹' : '当前采用星座';
   if (!observatory.includes(expectedStarPanel)) {
     fail('repository observatory star panel does not match available history in ' + theme + ': ' + expectedStarPanel);
   }
@@ -2017,8 +2032,18 @@ for (const theme of ['light','dark']) {
       (systems.match(/data-system-lifecycle=/g) || []).length < 3) {
     fail('desktop Systems lost bounded three-column safe grid in ' + theme);
   }
+  if (!systems.includes('data-system-constellation-network="creation-order"') ||
+      !systems.includes('data-lifecycle-relay="true"') ||
+      !systems.includes('<animateMotion')) {
+    fail('desktop Systems lost perceptible creation-order constellation relay in ' + theme);
+  }
   if (!mobileSystems.includes('data-layout="adaptive-safe-rows"')) {
     fail('mobile Systems lost adaptive row layout in ' + theme);
+  }
+  if (!mobileSystems.includes('data-mobile-system-constellation-network="row-spine"') ||
+      !mobileSystems.includes('data-mobile-lifecycle-relay="true"') ||
+      !mobileSystems.includes('<animateMotion')) {
+    fail('mobile Systems lost perceptible lifecycle relay spine in ' + theme);
   }
   if ((header.match(/data-nebula-parallax="visible"/g) || []).length < 2 ||
       (header.match(/<animateTransform\b/g) || []).length < 6 ||
@@ -2283,7 +2308,7 @@ if (transitionPolicy.standalonePanels !== 'cosmic-continuum' ||
     transitionPolicy.heroExit !== 'hero-event-horizon' ||
     transitionPolicy.galaxyExit !== 'galaxy-event-horizon' ||
     transitionPolicy.domainBoundary !== 'animated-cosmic-horizon') {
-  fail('profile transition policy drifted from v54 layered cosmic-continuum authority');
+  fail('profile transition policy drifted from v55 layered cosmic-continuum authority');
 }
 
 for (const theme of ['light','dark']) {
@@ -2301,7 +2326,7 @@ for (const theme of ['light','dark']) {
         !source.includes('data-cosmic-continuum="true"') ||
         !source.includes('data-continuum-variant="' + variant + '"') ||
         !source.includes('data-volumetric-nebula=')) {
-      fail(stem + ' lost its distinct v54 cosmic continuum contract in ' + theme);
+      fail(stem + ' lost its distinct v55 cosmic continuum contract in ' + theme);
     }
     seenMotions.add(motion);
   }
@@ -2380,10 +2405,28 @@ for (const theme of ['light','dark']) {
       !nav.includes('<animateMotion')) {
     fail('desktop navigation lost deep-field cosmic filament motion in ' + theme);
   }
+  if (!nav.includes('data-navigation-far-field="turbulent-haze"') ||
+      !nav.includes('data-cosmic-role="tertiary"') ||
+      !nav.includes('<feTurbulence') ||
+      !nav.includes('<feDisplacementMap')) {
+    fail('desktop navigation lost subtle turbulent far-field depth in ' + theme);
+  }
+  if (nav.includes('data-cosmic-atmosphere=')) {
+    fail('desktop navigation must remain a structural field-index rather than duplicate a full cosmic domain in ' + theme);
+  }
   if (!navMobile.includes('data-detail-cosmic-field="navigation-mobile"') ||
       !navMobile.includes('data-navigation-cosmic-field="filament-trace-mobile"') ||
       !navMobile.includes('<animateMotion')) {
     fail('mobile navigation lost deep-field cosmic filament motion in ' + theme);
+  }
+  if (!navMobile.includes('data-navigation-far-field="turbulent-haze"') ||
+      !navMobile.includes('data-cosmic-role="tertiary"') ||
+      !navMobile.includes('<feTurbulence') ||
+      !navMobile.includes('<feDisplacementMap')) {
+    fail('mobile navigation lost subtle turbulent far-field depth in ' + theme);
+  }
+  if (navMobile.includes('data-cosmic-atmosphere=')) {
+    fail('mobile navigation must remain a structural field-index rather than duplicate a full cosmic domain in ' + theme);
   }
 }
 
@@ -2403,7 +2446,7 @@ for (const theme of ['light','dark']) {
         !source.includes('data-nebula-motion="turbulence-drift-breathe"') ||
         !source.includes('<feTurbulence') ||
         !source.includes('<feDisplacementMap')) {
-      fail(label + ' lost v54 animated volumetric nebula infrastructure in ' + theme);
+      fail(label + ' lost v55 animated volumetric nebula infrastructure in ' + theme);
     }
   }
 

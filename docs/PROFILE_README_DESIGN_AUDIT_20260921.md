@@ -1699,3 +1699,14 @@ This hierarchy prevents the page from becoming a collection of equally noisy ani
 
 Validation now fails if a primary cosmic surface loses animated turbulence/displacement, if domain transitions collapse to one repeated motion grammar, if navigation loses its cosmic field, or if a designated detail surface falls back to a visually isolated plain chart. Mobile motion still has explicit ceilings; v54 raises those ceilings only where the new volumetric system requires it.
 
+## v55 authority — perceptual hierarchy and domain-preserving depth
+
+v55 keeps the v54 information architecture and full-site cosmic substrate intact, but tightens perceptual hierarchy where the generated surfaces were measurably uneven.
+
+- **Systems remains a lifecycle map, not another galaxy.** Existing creation-to-present lanes are now joined by a creation-order constellation relay. The relay is derived from the selected repositories and their creation timestamps, so visual motion does not invent new facts or override the fact-derived motion-energy model. Mobile uses the same idea as a restrained vertical lifecycle spine.
+- **Navigation remains a field index.** It gains only a tertiary turbulent far-field haze using low-amplitude fractal noise and displacement. The primary grammar is still the structural filament trace with ordered section nodes; full-domain cosmic atmosphere is explicitly forbidden by validation.
+- **Observatory reduces visible duplication.** Repository names and adoption counts remain in the quantitative distribution view. When no multi-snapshot star history exists, the lower-right fallback becomes a geometric adoption constellation with repository details in SVG titles rather than repeating the same names as visible text.
+- **Perceptibility is now contractual.** Validators require the Systems relay, Navigation turbulent depth, the Navigation non-Galaxy boundary, and a bounded Observatory visible-text count. This moves the contract from “cosmic elements exist” toward “the intended hierarchy remains visibly distinct.”
+
+The v55 objective is not higher decoration density. It is stronger depth separation, clearer motion hierarchy, less repeated copy, and more consistent use of the full visual field while preserving each domain's own analytical identity.
+

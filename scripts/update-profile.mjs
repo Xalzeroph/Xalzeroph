@@ -3398,9 +3398,39 @@ const selectedSystemsConstellationSvg = (themeName) => {
     '</g>';
   }).join('');
 
+  const constellationPoints = systems
+    .map((repo, i) => {
+      const [x, y] = cells[i];
+      return {
+        x: x + 310,
+        y: y + 54,
+        created: Date.parse(repo.created_at || '') || startMs
+      };
+    })
+    .sort((a, b) => a.created - b.created);
+  const constellationPath = constellationPoints.length > 1
+    ? constellationPoints
+        .map((point, i) => (i ? 'L ' : 'M ') + point.x.toFixed(1) + ' ' + point.y.toFixed(1))
+        .join(' ')
+    : '';
+  const constellationNetwork = constellationPath
+    ? '<g data-system-constellation-network="creation-order" opacity=".74">' +
+        '<path d="' + constellationPath + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".7" opacity=".13"/>' +
+        '<path d="' + constellationPath + '" fill="none" stroke="' + semanticColors.cyan + '" stroke-width=".75" opacity=".19" stroke-dasharray="1 13">' +
+          '<animate attributeName="stroke-dashoffset" values="0;-84" dur="' + (15 + systems.length * .7).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="opacity" values=".08;.26;.10;.08" dur="' + (11 + systems.length * .5).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '</path>' +
+        '<circle r="2.4" fill="' + semanticColors.starWhite + '" opacity=".88" data-lifecycle-relay="true">' +
+          '<animateMotion path="' + constellationPath + '" dur="' + (13 + systems.length * .9).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="opacity" values=".12;.92;.18;.12" dur="5.6s" repeatCount="indefinite"/>' +
+        '</circle>' +
+      '</g>'
+    : '';
+
   return '<svg xmlns="http://www.w3.org/2000/svg" data-layout="three-column-safe-grid" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '">' +
     '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 13, height, 'systems') +
+    constellationNetwork +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM LIFECYCLE / 13</text>' +
     '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
     '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Comparable public project tenures · color = stable project accent · beacon size = portfolio age.</text>' +
@@ -3847,15 +3877,49 @@ const profileObservatorySvg = (themeName) => {
     starPanel='<text x="'+left+'" y="394" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CUMULATIVE STAR TRACE</text>' +
       '<path d="'+path+'" fill="none" stroke="'+semanticColors.gold+'" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="900" stroke-dashoffset="900"><animate attributeName="stroke-dashoffset" values="900;0;0" keyTimes="0;.44;1" dur="12s" repeatCount="indefinite"/></path>';
   }else{
-    starPanel='<text x="'+left+'" y="394" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CURRENT STAR CONSTELLATION</text>' +
-      rows.map((repo,i)=>{
-        const x=704+(i%2)*208,y=438+Math.floor(i/2)*42,color=signalColor(i);
-        const nameFontSize = adaptiveFontSize(repo.name, 10, 7.8, 18, 0.18);
-        return '<g data-adoption-repo-label="'+i+'" data-full-label="'+xml(repo.name)+'">' +
-          '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.1+i*.31).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
-          '<text x="'+(x+12)+'" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+nameFontSize.toFixed(1)+'">'+xml(repo.name)+'</text>' +
-        '</g>';
-      }).join('');
+    const adoptionPoints = rows.map((repo, i) => {
+      const stars = Number(repo.stargazers_count || 0);
+      const forks = Number(repo.forks_count || 0);
+      const starRatio = Math.max(0, Math.min(1, stars / maxStars));
+      const forkRatio = Math.max(0, Math.min(1, forks / maxForks));
+      const rank = rows.length > 1 ? i / (rows.length - 1) : .5;
+      return {
+        i,
+        repo,
+        stars,
+        forks,
+        color: signalColor(i),
+        x: left + 26 + starRatio * (right - left - 52),
+        y: top + 18 + rank * (bottom - top - 36) + (forkRatio - .5) * 9,
+        radius: 3.2 + Math.sqrt(starRatio) * 4.8 + Math.sqrt(forkRatio) * 1.2
+      };
+    });
+    const adoptionPath = adoptionPoints.length > 1
+      ? adoptionPoints.map((point, i) =>
+          (i ? 'L ' : 'M ') + point.x.toFixed(1) + ' ' + point.y.toFixed(1)
+        ).join(' ')
+      : '';
+    starPanel='<g data-current-adoption-constellation="true">' +
+      '<text x="'+left+'" y="394" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CURRENT ADOPTION CONSTELLATION</text>' +
+      (adoptionPath
+        ? '<path d="'+adoptionPath+'" data-adoption-constellation-thread="ranked" fill="none" stroke="'+semanticColors.violet+'" stroke-width=".75" opacity=".16" stroke-dasharray="1 11">' +
+            '<animate attributeName="stroke-dashoffset" values="0;-72" dur="'+(15+rows.length*.6).toFixed(1)+'s" repeatCount="indefinite"/>' +
+          '</path>'
+        : '') +
+      adoptionPoints.map(point =>
+        '<g data-adoption-constellation-node="'+point.i+'">' +
+          '<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="'+(point.radius+3).toFixed(1)+'" fill="none" stroke="'+point.color+'" stroke-width=".55" opacity=".10">' +
+            '<animate attributeName="opacity" values=".05;.20;.07;.05" dur="'+(8.2+point.i*.37).toFixed(1)+'s" repeatCount="indefinite"/>' +
+          '</circle>' +
+          '<circle cx="'+point.x.toFixed(1)+'" cy="'+point.y.toFixed(1)+'" r="'+point.radius.toFixed(1)+'" fill="'+point.color+'" opacity=".66">' +
+            '<title>'+xml(point.repo.name)+' · '+point.stars+' stars · '+point.forks+' forks</title>' +
+            '<animate attributeName="r" values="'+Math.max(2.8,point.radius-.8).toFixed(1)+';'+(point.radius+1.2).toFixed(1)+';'+Math.max(2.8,point.radius-.8).toFixed(1)+'" dur="'+(6.0+point.i*.31).toFixed(1)+'s" repeatCount="indefinite"/>' +
+            '<animate attributeName="opacity" values=".42;.86;.48;.42" dur="'+(6.6+point.i*.29).toFixed(1)+'s" repeatCount="indefinite"/>' +
+          '</circle>' +
+        '</g>'
+      ).join('') +
+    '</g>';
+
   }
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="' + domainVisualManifest.observatory.visual + '" data-motion-grammar="' + domainVisualManifest.observatory.motion + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
@@ -4867,7 +4931,7 @@ const zhSvgReplacements = [
   ['FORKED REPOS', '有 FORK 仓库'],
   ['STAR SHARE / REPOSITORY', 'STAR 占比 / 仓库'],
   ['CUMULATIVE STAR TRACE', '累计 STAR 轨迹'],
-  ['CURRENT STAR CONSTELLATION', '当前 STAR 星座'],
+  ['CURRENT ADOPTION CONSTELLATION', '当前采用星座'],
   ['Repository health, one glance', '一屏观察仓库健康状态'],
   ['FACTS · NO CONTRIBUTION DUPLICATION', '事实层 · 不重复贡献信息'],
   ['REPOSITORY FRESHNESS / DAYS SINCE PUSH', '仓库新鲜度 / 距离最近推送天数'],
@@ -5614,6 +5678,44 @@ const profileHeadings = (source) =>
     .map(match => match[1].trim())
     .filter(Boolean);
 
+const navigationFarFieldHazeSvg = (t, width, height, { mobile = false } = {}) => {
+  const suffix = mobile ? 'Mobile' : 'Desktop';
+  const filterId = 'navigationFarFieldWarp' + suffix;
+  const gradientId = 'navigationFarFieldGlow' + suffix;
+  const cx = width * (mobile ? .68 : .74);
+  const cy = height * (mobile ? .48 : .47);
+  const rx = width * (mobile ? .44 : .38);
+  const ry = Math.max(42, height * (mobile ? .18 : .20));
+  const drift = width * (mobile ? .035 : .045);
+
+  return '<g data-navigation-far-field="turbulent-haze" data-cosmic-role="tertiary" opacity=".56">' +
+    '<defs>' +
+      '<filter id="' + filterId + '" x="-30%" y="-45%" width="160%" height="190%" color-interpolation-filters="sRGB">' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".004 .009" numOctaves="2" seed="' + (mobile ? 37 : 29) + '" result="noise">' +
+          '<animate attributeName="baseFrequency" values=".004 .009;.006 .013;.0045 .008;.004 .009" dur="' + (mobile ? 39 : 35) + 's" repeatCount="indefinite"/>' +
+        '</feTurbulence>' +
+        '<feDisplacementMap in="SourceGraphic" in2="noise" scale="' + (mobile ? 8 : 10) + '" xChannelSelector="R" yChannelSelector="B">' +
+          '<animate attributeName="scale" values="' + (mobile ? '4;10;6;4' : '5;13;7;5') + '" dur="' + (mobile ? 31 : 27) + 's" repeatCount="indefinite"/>' +
+        '</feDisplacementMap>' +
+      '</filter>' +
+      '<radialGradient id="' + gradientId + '" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".22"/>' +
+        '<stop offset=".46" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".10"/>' +
+        '<stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+    '</defs>' +
+    '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="url(#' + gradientId + ')" filter="url(#' + filterId + ')" opacity=".42">' +
+      '<animate attributeName="cx" values="' + (cx - drift).toFixed(1) + ';' + (cx + drift).toFixed(1) + ';' + cx.toFixed(1) + ';' + (cx - drift).toFixed(1) + '" dur="' + (mobile ? 43 : 38) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="rx" values="' + (rx * .92).toFixed(1) + ';' + (rx * 1.08).toFixed(1) + ';' + (rx * .97).toFixed(1) + ';' + (rx * .92).toFixed(1) + '" dur="' + (mobile ? 34 : 30) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".24;.48;.31;.24" dur="' + (mobile ? 23 : 21) + 's" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+    '<ellipse cx="' + (width * .30).toFixed(1) + '" cy="' + (height * .66).toFixed(1) + '" rx="' + (width * .20).toFixed(1) + '" ry="' + Math.max(28,height*.09).toFixed(1) + '" fill="' + semanticColors.cyan + '" opacity=".018">' +
+      '<animate attributeName="opacity" values=".008;.032;.012;.008" dur="' + (mobile ? 29 : 26) + 's" repeatCount="indefinite"/>' +
+      '<animate attributeName="cx" values="' + (width*.27).toFixed(1) + ';' + (width*.34).toFixed(1) + ';' + (width*.27).toFixed(1) + '" dur="' + (mobile ? 41 : 36) + 's" repeatCount="indefinite"/>' +
+    '</ellipse>' +
+  '</g>';
+};
+
 const profileNavigationSvg = (themeName, headings, locale = 'en') => {
   const t = themes[themeName];
   const count = Math.max(1, headings.length);
@@ -5661,6 +5763,7 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
       '<stop offset="0" stop-color="' + semanticColors.deepBlue + '"/><stop offset=".26" stop-color="' + semanticColors.blue + '"/><stop offset=".52" stop-color="' + semanticColors.violet + '"/><stop offset=".76" stop-color="' + semanticColors.cyan + '"/><stop offset="1" stop-color="' + semanticColors.teal + '"/>' +
     '</linearGradient></defs>' +
     '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
+    navigationFarFieldHazeSvg(t, 1200, 330) +
     detailCosmicBackdropSvg(t, 1200, 330, 5, 'navigation') +
     '<g data-navigation-cosmic-field="filament-trace" opacity=".70">' +
       '<path d="M 64 226 C 268 150, 418 238, 602 176 S 930 128, 1136 212" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".9" opacity=".34" stroke-dasharray="2 15">' +
@@ -5900,10 +6003,26 @@ const mobileSystemsSvg = (themeName) => {
     '</g>';
   }).join('');
 
+  const mobileSpinePath = systems.length > 1
+    ? systems.map((_, i) => (i ? 'L ' : 'M ') + '38 ' + (172 + i * 96)).join(' ')
+    : '';
+  const mobileConstellationNetwork = mobileSpinePath
+    ? '<g data-mobile-system-constellation-network="row-spine">' +
+        '<path d="' + mobileSpinePath + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".8" opacity=".16" stroke-dasharray="1 12">' +
+          '<animate attributeName="stroke-dashoffset" values="0;-72" dur="' + (16 + systems.length * .8).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '</path>' +
+        '<circle r="2.5" fill="' + semanticColors.cyan + '" opacity=".82" data-mobile-lifecycle-relay="true">' +
+          '<animateMotion path="' + mobileSpinePath + '" dur="' + (14 + systems.length).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="opacity" values=".10;.88;.16;.10" dur="5.8s" repeatCount="indefinite"/>' +
+        '</circle>' +
+      '</g>'
+    : '';
+
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="' + height + '" viewBox="0 0 720 ' + height + '" data-mobile-surface="systems" data-layout="adaptive-safe-rows" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
 
     cosmicEditorialAtmosphereSvg(t, 13, height, 'systems', { width: 720, mobile: true }) +
+    mobileConstellationNetwork +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEM LIFECYCLE</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
@@ -6084,6 +6203,7 @@ const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
     ' width="720" height="' + height + '" viewBox="0 0 720 ' + height +
     '" data-section-count="' + headings.length + '" data-mobile-surface="navigation" data-visual-grammar="field-index" data-motion-grammar="index-trace">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
+    navigationFarFieldHazeSvg(t, 720, height, { mobile: true }) +
     detailCosmicBackdropSvg(t, 720, height, 5, 'navigation-mobile') +
     '<g data-navigation-cosmic-field="filament-trace-mobile">' +
       '<path d="M 38 176 C 166 128, 300 214, 430 164 S 602 132, 686 190" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".75" opacity=".20" stroke-dasharray="2 17">' +
