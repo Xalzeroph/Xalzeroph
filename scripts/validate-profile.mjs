@@ -969,6 +969,25 @@ for (const [locale, source] of readmes) {
 }
 
 for (const theme of ['light', 'dark']) {
+  for (const stem of ['activity', 'observatory']) {
+    const asset = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (asset.includes('…')) {
+      fail(stem + ' desktop surface must preserve full labels without ellipsis in ' + theme);
+    }
+    if (!asset.includes('data-full-label=')) {
+      fail(stem + ' desktop surface lost full-label metadata in ' + theme);
+    }
+  }
+  const mobileActivity = read('assets/profile-activity-mobile-' + theme + '.svg');
+  if (mobileActivity.includes('…')) {
+    fail('mobile Activity must preserve full repository/release labels without ellipsis in ' + theme);
+  }
+  if (!mobileActivity.includes('data-full-label=')) {
+    fail('mobile Activity lost full-label metadata in ' + theme);
+  }
+}
+
+for (const theme of ['light', 'dark']) {
   const systemsAsset = read('assets/profile-systems-' + theme + '.svg');
   const researchAsset = read('assets/profile-research-' + theme + '.svg');
   const footprintAsset = read('assets/profile-footprint-' + theme + '.svg');
