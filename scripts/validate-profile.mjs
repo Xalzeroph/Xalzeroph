@@ -709,6 +709,40 @@ const generatedMarkerBlock = (source, name) =>
   )?.[1] || '';
 
 for (const [locale, source] of readmes) {
+  const identityLogin = String(data.identity?.login || '').trim();
+  const rawPrefix = identityLogin
+    ? 'https://raw.githubusercontent.com/' + identityLogin + '/' + identityLogin + '/main/assets/'
+    : '';
+  const profileImageRefs = [...source.matchAll(/\b(?:src|srcset)="([^"]*profile-[^"]+\.svg[^"]*)"/g)]
+    .map(match => match[1].replaceAll('&amp;', '&'));
+
+  if (!profileImageRefs.length) {
+    fail(locale + ' README lost generated profile SVG references');
+    continue;
+  }
+
+  for (const imageSource of profileImageRefs) {
+    if (!rawPrefix || !imageSource.startsWith(rawPrefix)) {
+      fail(locale + ' animated profile SVG must use canonical raw.githubusercontent.com delivery: ' + imageSource);
+      continue;
+    }
+
+    const rest = imageSource.slice(rawPrefix.length);
+    const match = rest.match(/^(profile-[^?]+\.svg)\?v=(\d+)$/);
+    if (!match) {
+      fail(locale + ' raw animated profile SVG must carry a render-contract cache bust: ' + imageSource);
+      continue;
+    }
+    if (Number(match[2]) !== PROFILE_RENDER_CONTRACT) {
+      fail(locale + ' raw animated profile SVG cache-bust version drifted: ' + imageSource);
+    }
+    if (!exists('assets/' + match[1])) {
+      fail(locale + ' raw animated profile SVG has no repository-local source: ' + match[1]);
+    }
+  }
+}
+
+for (const [locale, source] of readmes) {
   const identityBlock = generatedMarkerBlock(source, 'profile_identity');
   const identityPillRefs = [...identityBlock.matchAll(
     /<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="32"><\/a>/g
@@ -1802,11 +1836,32 @@ for (const [locale, source] of readmes) {
   const localImageSources = [...source.matchAll(/<(?:img|source)[^>]+(?:src|srcset)="([^"]+)"/g)]
     .map(match => match[1].replaceAll('&amp;', '&'));
 
+  const identityLogin = String(data.identity?.login || '').trim();
+  const rawProfilePrefix = identityLogin
+    ? 'https://raw.githubusercontent.com/' + identityLogin + '/' + identityLogin + '/main/assets/'
+    : '';
+
   for (const imageSource of localImageSources) {
+    if (rawProfilePrefix && imageSource.startsWith(rawProfilePrefix)) {
+      const rest = imageSource.slice(rawProfilePrefix.length);
+      const match = rest.match(/^(profile-[^?]+\.svg)\?v=(\d+)$/);
+      if (!match) {
+        fail(locale + ' canonical same-repository raw image source is malformed: ' + imageSource);
+      } else {
+        if (Number(match[2]) !== PROFILE_RENDER_CONTRACT) {
+          fail(locale + ' canonical same-repository raw image version drifted: ' + imageSource);
+        }
+        if (!exists('assets/' + match[1])) {
+          fail(locale + ' canonical same-repository raw image has no local source: ' + match[1]);
+        }
+      }
+      continue;
+    }
+
     if (!imageSource.startsWith('./assets/')) {
       const officialAchievementBadge = canonicalAchievementAssets.has(imageSource);
       if (!nativeWorkflowBadgePattern.test(imageSource) && !officialAchievementBadge) {
-        fail(locale + ' README image source must be repository-local, an approved Shields identity badge, a canonical live GitHub achievement asset, or the native updater badge: ' + imageSource);
+        fail(locale + ' README image source must be repository-local, a canonical same-repository raw animated profile asset, a canonical live GitHub achievement asset, or the native updater badge: ' + imageSource);
       }
       continue;
     }
