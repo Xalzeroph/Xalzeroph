@@ -3,8 +3,8 @@
   "domains": {
     "identity": {
       "hash": "9ba1fa881b3de8a3a4d1266a38d8baf82b76f62d6f424cf911d13c852144a807",
-      "previousHash": "911bd59c1c8aa31c685a0dbf6cdb6168d724409643dd0b9162ff8cc2405137ae",
-      "changed": true
+      "previousHash": "9ba1fa881b3de8a3a4d1266a38d8baf82b76f62d6f424cf911d13c852144a807",
+      "changed": false
     },
     "portfolio": {
       "hash": "0efe9fb5f7565e3abe8f553dee0df62d6cccf6f794eaacbfb87c9b8d11c2946c",
@@ -17,13 +17,13 @@
       "changed": false
     },
     "openSource": {
-      "hash": "ed615bd4d44e720779f7a80440468d8c1d978715159185df4507e7f571d8d1a0",
-      "previousHash": "f9667c603656e66711cef65334811b75f1a9196fc8458d29aa2eb95d241626b4",
+      "hash": "a30b83e285d5826f29a4423818070c0435972571c4232fbbbb9c6cbb8f5c9c6e",
+      "previousHash": "d26914c60215e3e2c12fab45805e24d1d1054acb536cccc2c84d22f88164bf82",
       "changed": true
     },
     "activity": {
-      "hash": "82046b530ce1e7de6bcb6755d57f8ecc860f706314821a52857264ac6a1736c5",
-      "previousHash": "82046b530ce1e7de6bcb6755d57f8ecc860f706314821a52857264ac6a1736c5",
+      "hash": "08bdb005cf7de1942c85804274049d34aca5e2ee4f0dce758713782a22915fa9",
+      "previousHash": "08bdb005cf7de1942c85804274049d34aca5e2ee4f0dce758713782a22915fa9",
       "changed": false
     },
     "adoption": {
@@ -37,13 +37,12 @@
       "changed": false
     },
     "navigation": {
-      "hash": "2b72709f43f8611607256a345735af80b643fadd9dde3c278ec1ba788f53da1d",
-      "previousHash": "99bc91dba131667905f6df22103c4754895c2d0ffdbfed2a9898a8f1894d5059",
+      "hash": "fe67a9e9d3025cb611a616a36f96e50b7fe2b0e4bc88ad65d46bb51d53272bf2",
+      "previousHash": "374de42187d7c527fb3b7b09fa7d4ab02a28cb3750336c7118901bff69cb7d94",
       "changed": true
     }
   },
   "changedDomains": [
-    "identity",
     "openSource",
     "navigation"
   ]
