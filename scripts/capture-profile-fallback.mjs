@@ -126,10 +126,8 @@ async function closeBrowser(port, browserPath) {
   const socket = new CdpSocket('ws://127.0.0.1:' + port + browserPath);
   try {
     await socket.open();
-    await Promise.race([
-      socket.call('Browser.close').catch(() => undefined),
-      delay(800),
-    ]);
+    socket.call('Browser.close').catch(() => undefined);
+    await delay(100);
   } catch {
     // Process termination below is the final fallback.
   } finally {
