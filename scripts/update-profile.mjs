@@ -6,6 +6,7 @@ import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
 import { createProfileSourceClient } from './profile-source-client.mjs';
 import { deriveProfileSelections } from './profile-selection-policy.mjs';
+import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
 
 const ROOT = new URL('../', import.meta.url);
@@ -1721,6 +1722,13 @@ const recentReleases = [...profileSelections.releases];
 const displayOrcidWorks = [...profileSelections.publications];
 const displayWriting = [...profileSelections.writing];
 const longViewRepos = [...profileSelections.longView];
+
+const repositoryFamilies = deriveRepositoryFamilies({
+  repositories: sourceRepos,
+  researchSignals: allResearchSignals,
+  selectedSignalSlugs: researchSignals.map(signal => signal.slug),
+  minSignalScore: 2.5
+});
 
 const portfolioRepos = [
   ...new Map(
@@ -5231,19 +5239,35 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
       : '<sub>No public source repositories available.</sub>';
   }
 
-  const repos = [...sourceRepos].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
+  return repositoryFamilies.map(family => {
+    const familyLabel = family.kind === 'signal'
+      ? titleCaseTopic(family.value)
+      : (locale === 'zh' ? '主语言 · ' : 'Primary language · ') + family.value;
+    const derivation = family.kind === 'signal'
+      ? (locale === 'zh' ? '主研究信号' : 'dominant research signal')
+      : (locale === 'zh' ? '信号不足时按主语言回退' : 'primary-language fallback');
+    const countLabel = locale === 'zh'
+      ? family.repositories.length + ' 个仓库'
+      : family.repositories.length + ' repositor' + (family.repositories.length === 1 ? 'y' : 'ies');
 
-  return repos.map(repo => {
-    const license = repo.license?.spdx_id || repo.license?.name || '';
-    const description = compactText(String(repo.description || '').replace(/\s+/g, ' ').trim(), 118);
-    const meta = [license, description].filter(Boolean).join(' · ');
+    const rows = family.repositories.map(repo => {
+      const license = repo.license?.spdx_id || repo.license?.name || '';
+      const description = compactText(
+        String(repo.description || '').replace(/\s+/g, ' ').trim(),
+        118
+      );
+      const meta = [license, description].filter(Boolean).join(' · ');
 
-    return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
-      (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
-      '<br>';
-  }).join('');
+      return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
+        (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
+        '<br>';
+    }).join('');
+
+    return '<!-- repository_family:' + encodeURIComponent(family.key) + ' -->\n' +
+      '<p><b>' + xml(familyLabel) + '</b> <sub>· ' +
+      xml(countLabel + ' · ' + derivation) + '</sub></p>\n' +
+      rows;
+  }).join('\n\n');
 };
 
 
