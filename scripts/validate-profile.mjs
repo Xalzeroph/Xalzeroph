@@ -156,9 +156,9 @@ for (const [locale, source] of readmes) {
 
   const portfolioBlock = sectionBlock(source, locale === 'zh' ? '作品' : 'Portfolio');
   const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与技术' : 'Research & Technology');
-  const openBlock = sectionBlock(source, locale === 'zh' ? '开源协作' : 'Open Source');
+  const openBlock = sectionBlock(source, locale === 'zh' ? '开源协作' : 'Open Source Collaboration');
   const activityBlock = sectionBlock(source, locale === 'zh' ? '活动' : 'Activity');
-  const impactBlock = sectionBlock(source, locale === 'zh' ? '影响' : 'Impact');
+  const impactBlock = sectionBlock(source, locale === 'zh' ? '公开采用' : 'Public Adoption');
 
   for (const forbidden of ['profile-research-', 'profile-footprint-', 'profile-contrib-', 'profile-observatory-']) {
     if (portfolioBlock.includes(forbidden)) fail(locale + ' Portfolio crosses semantic ownership: ' + forbidden);
@@ -167,13 +167,13 @@ for (const [locale, source] of readmes) {
     if (researchBlock.includes(forbidden)) fail(locale + ' Research & Technology crosses semantic ownership: ' + forbidden);
   }
   for (const forbidden of ['github-contribution-grid-snake', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', 'profile-cadence-', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']) {
-    if (openBlock.includes(forbidden)) fail(locale + ' Open Source crosses semantic ownership: ' + forbidden);
+    if (openBlock.includes(forbidden)) fail(locale + ' Open Source Collaboration crosses semantic ownership: ' + forbidden);
   }
   for (const forbidden of ['profile-footprint-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']) {
     if (activityBlock.includes(forbidden)) fail(locale + ' Activity crosses semantic ownership: ' + forbidden);
   }
   for (const forbidden of ['profile-footprint-', 'github-contribution-grid-snake', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->', '<!-- achievement_wall starts -->']) {
-    if (impactBlock.includes(forbidden)) fail(locale + ' Impact crosses semantic ownership: ' + forbidden);
+    if (impactBlock.includes(forbidden)) fail(locale + ' Public Adoption crosses semantic ownership: ' + forbidden);
   }
 }
 const defaultVisiblePictureCount = source => {
@@ -2180,8 +2180,8 @@ for (const [locale, source] of readmes) {
   }
 
   const hardTopLevelBreaks = locale === 'zh'
-    ? ['---\n\n## 作品','---\n\n## 研究与技术','---\n\n## 开源协作','---\n\n## 活动','---\n\n## 影响']
-    : ['---\n\n## Portfolio','---\n\n## Research & Technology','---\n\n## Open Source','---\n\n## Activity','---\n\n## Impact'];
+    ? ['---\n\n## 作品','---\n\n## 研究与技术','---\n\n## 开源协作','---\n\n## 活动','---\n\n## 公开采用']
+    : ['---\n\n## Portfolio','---\n\n## Research & Technology','---\n\n## Open Source Collaboration','---\n\n## Activity','---\n\n## Public Adoption'];
   for (const token of hardTopLevelBreaks) {
     if (source.includes(token)) {
       fail(locale + ' README retained a hard top-level thematic break: ' + token);
