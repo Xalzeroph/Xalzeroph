@@ -2274,26 +2274,9 @@ const profileHeaderSvg = (themeName) => {
   const mainGalaxyY = 174 + (Number(composition.centerY || .5) - .5) * 108;
   const displayName = profileAuthority.name || profileAuthority.login || username;
   const heroBioLines = wrapDisplayLines(
-    profileAuthority.bio ||
-      researchSignals.map(signal => titleCaseTopic(signal.slug)).join(' · '),
+    profileAuthority.bio || '',
     46,
     2
-  );
-  const githubSinceYear = String(profileAuthority.createdAt || '').slice(0, 4);
-  const heroIdentityStatus = [
-    githubSinceYear ? 'GitHub since ' + githubSinceYear : '',
-    totals.repos + ' source repos',
-    allLanguages.length + ' languages'
-  ].filter(Boolean).join(' · ');
-  const heroActivityStatus = [
-    totals.active30 + ' active / 30d',
-    contributionSummary.total + ' contributions / 365d'
-  ].join(' · ');
-  const heroCodeMix = compactText(
-    languages
-      .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
-      .join(' · '),
-    62
   );
 
   const stars = animatedStarfieldSvg(1200, 500, heroStarCount, 17, {
@@ -2323,20 +2306,12 @@ const profileHeaderSvg = (themeName) => {
       ellipticalGalaxySvg(mainGalaxyX - 180, Math.max(62, mainGalaxyY - 98), .22 + heroGlow * .08, heroAngle - 28, false) +
     '</g>';
 
-  const signalRail = fitBySpacing(researchSignals, 650, 128).map((signal, i) => {
-    const x = 66 + i * 132;
-    return '<circle cx="' + x + '" cy="442" r="2.5" fill="' + signalColor(i) + '">' +
-      '<animate attributeName="opacity" values=".34;.92;.34" dur="' + (6.4 + i * .72).toFixed(2) +
-      's" repeatCount="indefinite"/></circle>' +
-      '<text x="' + (x + 12) + '" y="446" fill="' + t.muted +
-      '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" letter-spacing=".8">' +
-      xml(compactText(titleCaseTopic(signal.slug).toUpperCase(), 14)) + '</text>';
-  }).join('');
+
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-source-theme="' + themeName +
     '" ' + motionDnaAttributes('hero', dna) + ' data-visual-grammar="cinematic-deep-field-banner" data-motion-grammar="' + domainVisualManifest.hero.motion + '" ' +
     'data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations" ' +
-    'data-tonal-transition="embedded-wave-to-editorial" width="1200" height="500" viewBox="0 0 1200 500">' +
+    'data-tonal-transition="embedded-wave-to-editorial" data-hero-content="identity-only" data-hero-fact-scope="identity-and-purpose" width="1200" height="500" viewBox="0 0 1200 500">' +
     '<defs>' +
       '<linearGradient id="headerAccent" x1="0" y1="0" x2="1" y2="0">' +
         '<stop offset="0" stop-color="' + semanticColors.deepBlue + '"/>' +
@@ -2403,15 +2378,21 @@ const profileHeaderSvg = (themeName) => {
       '" font-family="Georgia,Times New Roman,serif" font-size="21"' +
       (index === 1 ? ' font-style="italic"' : '') + '>' + xml(line) + '</text>'
     ).join('') +
-    '<text x="66" y="328" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">LIVE CONTEXT</text>' +
-    '<text data-hero-context-lane="identity" x="210" y="328" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(heroIdentityStatus) + '</text>' +
-    '<text x="66" y="352" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">ACTIVITY</text>' +
-    '<text data-hero-context-lane="activity" x="210" y="352" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9">' + xml(heroActivityStatus) + '</text>' +
-    '<text x="66" y="376" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.2">CODE MIX</text>' +
-    '<text data-hero-context-lane="code" x="210" y="376" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.05">' + xml(heroCodeMix.toUpperCase()) + '</text>' +
+    '<g data-hero-identity-vector="x-zero-aleph-infinity">' +
+      '<text x="66" y="330" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.5">IDENTITY VECTOR</text>' +
+      '<line x1="66" y1="362" x2="650" y2="362" stroke="url(#headerAccent)" stroke-width=".9" opacity=".48"/>' +
+      '<circle cx="76" cy="362" r="3.6" fill="' + semanticColors.blueBright + '"/>' +
+      '<circle cx="266" cy="362" r="3.6" fill="' + semanticColors.cyan + '"/>' +
+      '<circle cx="456" cy="362" r="3.6" fill="' + semanticColors.violet + '"/>' +
+      '<circle cx="646" cy="362" r="3.6" fill="' + semanticColors.teal + '"/>' +
+      '<text x="76" y="354" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic" text-anchor="middle">X</text>' +
+      '<text x="266" y="354" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic" text-anchor="middle">0</text>' +
+      '<text x="456" y="354" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic" text-anchor="middle">ℵ₀</text>' +
+      '<text x="646" y="354" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="21" font-style="italic" text-anchor="middle">∞</text>' +
+      '<text x="358" y="394" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" letter-spacing="1.4" text-anchor="middle">UNKNOWN → ZERO → ALEPH → INFINITY</text>' +
+    '</g>' +
     '<text x="1136" y="34" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" text-anchor="end" letter-spacing="1.8">PROFILE / 00 · DEEP FIELD</text>' +
-    '<line x1="64" y1="412" x2="1136" y2="412" stroke="' + t.line + '"/>' +
-    signalRail +
+    '<line x1="64" y1="418" x2="1136" y2="418" stroke="' + t.line + '"/>' +
     '<text x="1136" y="478" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">DEEP UNIVERSE · NEBULAE · METEORS · STELLAR DUST · DEEP FIELD</text>' +
   '</svg>';
 };
@@ -4415,6 +4396,8 @@ const zhSvgReplacements = [
   ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
   ['Questions become models. Models become code.', '问题成为模型。模型成为代码。'],
   ['Reality tests both.', '现实检验二者。'],
+  ['IDENTITY VECTOR', '身份向量'],
+  ['UNKNOWN → ZERO → ALEPH → INFINITY', '未知 → 零 → 阿列夫 → 无限'],
   ['LIVE CONTEXT', '实时语境'],
   ['CODE MIX', '代码构成'],
   ['GitHub since ', 'GitHub 始于 '],
@@ -5381,7 +5364,7 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
     '<line x1="' + left + '" y1="' + (y + 1) + '" x2="' + right + '" y2="' + (y + 1) + '" stroke="' + t.line + '" stroke-width=".6" stroke-dasharray="2 12"/>' +
     '<circle r="4" fill="' + semanticColors.cyan + '"><animateMotion path="M ' + left + ' ' + y + ' L ' + right + ' ' + y + '" dur="' + Math.max(9, headings.length * 1.8).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
     nodes +
-    '<text x="1136" y="304" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">STRUCTURE AS FIELD · NOT ORBIT</text>' +
+    '<text x="600" y="304" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">STRUCTURE AS FIELD · NOT ORBIT</text>' +
     sectionChrome(t, Math.max(1, headings.length), 330) +
     svgBrandMark(t, 1136, 310) +
   '</svg>';
@@ -5437,22 +5420,9 @@ const mobileHeaderSvg = (themeName) => {
   const mobileGalaxyY = 452 + (Number(composition.centerY || .5) - .5) * 86;
   const name = profileAuthority.name || profileAuthority.login || username;
   const mobileBioLines = wrapDisplayLines(
-    profileAuthority.bio ||
-      researchSignals.map(signal => titleCaseTopic(signal.slug)).join(' · '),
+    profileAuthority.bio || '',
     34,
     2
-  );
-  const mobileStatus = [
-    totals.repos + ' repos',
-    allLanguages.length + ' languages',
-    totals.active30 + ' active',
-    contributionSummary.total + ' contributions'
-  ].join(' · ');
-  const mobileCodeMix = compactText(
-    languages
-      .map(([language, bytes, share]) => language + ' ' + Number(share || 0).toFixed(1) + '%')
-      .join(' · '),
-    64
   );
   const stars = animatedStarfieldSvg(720, 680, mobileStarCount, 619, {
     id: 'hero-mobile',
@@ -5469,7 +5439,7 @@ const mobileHeaderSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="680" viewBox="0 0 720 680" ' +
     'data-source-theme="' + themeName + '" ' + motionDnaAttributes('hero', dna) + ' data-mobile-surface="hero" data-visual-grammar="cinematic-deep-field-banner" ' +
-    'data-motion-grammar="' + domainVisualManifest.hero.motion + '" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations">' +
+    'data-motion-grammar="' + domainVisualManifest.hero.motion + '" data-cosmic-palette="observational-deep-space" data-warm-accent-policy="minor-galaxy-populations" data-hero-content="identity-only" data-hero-fact-scope="identity-and-purpose">' +
     '<defs>' +
       '<radialGradient id="mobileNebulaA" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.violet + '" stop-opacity=".105"/><stop offset=".52" stop-color="' + semanticColors.deepBlue + '" stop-opacity=".052"/><stop offset="1" stop-color="' + semanticColors.deepBlue + '" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="mobileNebulaB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".075"/><stop offset=".58" stop-color="' + semanticColors.cyan + '" stop-opacity=".028"/><stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/></radialGradient>' +
@@ -5517,8 +5487,11 @@ const mobileHeaderSvg = (themeName) => {
       '" font-family="Georgia,Times New Roman,serif" font-size="23"' +
       (index === 1 ? ' font-style="italic"' : '') + '>' + xml(line) + '</text>'
     ).join('') +
-    '<text x="42" y="306" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">' + xml(compactText(mobileStatus, 70)) + '</text>' +
-    '<text x="42" y="650" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(mobileCodeMix.toUpperCase()) + '</text>' +
+    '<g data-hero-identity-vector="x-zero-aleph-infinity">' +
+      '<text x="42" y="316" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="1.6">IDENTITY VECTOR</text>' +
+      '<text x="42" y="354" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="25" font-style="italic">X  →  0  →  ℵ₀  →  ∞</text>' +
+      '<text x="42" y="382" fill="' + t.muted + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" letter-spacing="1.1">UNKNOWN → ZERO → ALEPH → INFINITY</text>' +
+    '</g>' +
   '</svg>';
 };
 
