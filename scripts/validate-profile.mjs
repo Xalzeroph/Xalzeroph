@@ -1149,27 +1149,27 @@ const compactRailAssets = new Set([
 ]);
 
 const animationCeilings = new Map([
-  ['header', 140],
-  ['galaxy', 170],
-  ['research', 78],
-  ['research-mosaic', 48],
-  ['systems', 92],
-  ['capabilities', 42],
+  ['header', 190],
+  ['galaxy', 220],
+  ['research', 120],
+  ['research-mosaic', 62],
+  ['systems', 130],
+  ['capabilities', 58],
   ['contrib', 72],
-  ['contrib3d', 18],
-  ['terrain', 48],
-  ['trajectory', 36],
-  ['observatory', 84],
-  ['stars', 42],
-  ['milestones', 56],
-  ['topology', 110],
-  ['footprint', 84],
-  ['console', 42],
-  ['activity', 94],
-  ['cadence', 36],
-  ['name', 60],
-  ['publications', 60],
-  ['archive', 64],
+  ['contrib3d', 30],
+  ['terrain', 62],
+  ['trajectory', 50],
+  ['observatory', 130],
+  ['stars', 58],
+  ['milestones', 72],
+  ['topology', 130],
+  ['footprint', 125],
+  ['console', 56],
+  ['activity', 135],
+  ['cadence', 52],
+  ['name', 74],
+  ['publications', 76],
+  ['archive', 105],
   ['navigation', 48],
   ['ticker', 24],
   ['footer', 32]
@@ -2308,6 +2308,42 @@ for (const contract of domainVisualContracts) {
   const weight = Number(canonicalFocusWeights[contract.domain]);
   if (!Number.isFinite(weight) || weight < .52 || weight > 1) {
     fail('canonical focus weight invalid for ' + contract.domain);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const fullCosmicSurfaces = [
+    ['header', read('assets/profile-header-' + theme + '.svg')],
+    ['header-mobile', read('assets/profile-header-mobile-' + theme + '.svg')],
+    ['galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
+    ['galaxy-mobile', read('assets/profile-galaxy-mobile-' + theme + '.svg')],
+    ...domainVisualContracts.flatMap(contract => [
+      [contract.stem, read('assets/profile-' + contract.stem + '-' + theme + '.svg')],
+      [contract.stem + '-mobile', read('assets/profile-' + contract.stem + '-mobile-' + theme + '.svg')]
+    ])
+  ];
+  for (const [label, source] of fullCosmicSurfaces) {
+    if (!source.includes('data-volumetric-nebula=') ||
+        !source.includes('data-nebula-motion="turbulence-drift-breathe"') ||
+        !source.includes('<feTurbulence') ||
+        !source.includes('<feDisplacementMap')) {
+      fail(label + ' lost v54 animated volumetric nebula infrastructure in ' + theme);
+    }
+  }
+
+  for (const stem of [
+    'research-mosaic','cadence','metrics','capabilities','contrib3d','terrain',
+    'trajectory','stars','milestones','topology','console','name','publications'
+  ]) {
+    const detail = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (!detail.includes('data-detail-cosmic-field="' + stem + '"') ||
+        !detail.includes('data-cosmic-role="secondary"')) {
+      fail(stem + ' lost secondary cosmic field in ' + theme);
+    }
+  }
+  const mobileDepth = read('assets/profile-contrib3d-mobile-' + theme + '.svg');
+  if (!mobileDepth.includes('data-detail-cosmic-field="contrib3d-mobile"')) {
+    fail('mobile contrib3d lost secondary cosmic field in ' + theme);
   }
 }
 
