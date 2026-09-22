@@ -1389,12 +1389,20 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
       motion: profile.motion
     }
   );
+  const domainNebulaBoost = ({
+    systems: 1.34,
+    activity: 1.30,
+    research: 1.08,
+    open: 1.10,
+    observatory: 1.06,
+    long: 1.08
+  })[domainId] || 1;
   const volumetricNebula = volumetricNebulaSvg(width, height, index, domainId, {
     mobile,
-    intensity: (mobile ? .78 : .90) + focusWeight * .16,
+    intensity: Math.min(1.24, ((mobile ? .78 : .90) + focusWeight * .16) * (1 + (domainNebulaBoost - 1) * .46)),
     focusWeight,
-    motionAmplitude,
-    durationScale: dna?.durationScale || 1,
+    motionAmplitude: motionAmplitude * domainNebulaBoost,
+    durationScale: Math.max(.72, (dna?.durationScale || 1) / (1 + (domainNebulaBoost - 1) * .82)),
     centerX: mobile ? .62 : .60,
     centerY: .52
   });
@@ -2510,7 +2518,7 @@ const profileHeaderSvg = (themeName) => {
     '</g>' +
     artisticWordmarkSvg(t, 50, 34, 638, false) +
     '<text x="66" y="194" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" letter-spacing="3.2">' + xml(displayName.toUpperCase()) + '</text>' +
-    '<line x1="66" y1="218" x2="690" y2="218" stroke="url(#headerAccent)" stroke-width="1.35" opacity=".66"><animate attributeName="x2" values="280;690;280" dur="17s" repeatCount="indefinite"/></line>' +
+    '<line x1="66" y1="218" x2="690" y2="218" stroke="url(#headerAccent)" stroke-width="1.35" opacity=".66"><animate attributeName="x2" values="280;690;280" dur="11.5s" repeatCount="indefinite"/></line>' +
     heroBioLines.map((line, index) =>
       '<text x="66" y="' + (256 + index * 30) + '" fill="' + (index === 0 ? t.ink : semanticColors.blueBright) +
       '" font-family="Georgia,Times New Roman,serif" font-size="21"' +
@@ -2635,7 +2643,7 @@ const galaxyPortfolioSvg = (themeName) => {
         '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (.45+(i%4)*.22).toFixed(2) + '" fill="' + sector.color + '" opacity="' + (.09+(i%5)*.035).toFixed(2) + '"/>'
       ).join('');
     }).join('') +
-    '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="' + (rotationDirection * 360) + ' ' + cx + ' ' + cy + '" dur="' + motionSeconds(dna, 168) + 's" repeatCount="indefinite"/>' +
+    '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="' + (rotationDirection * 360) + ' ' + cx + ' ' + cy + '" dur="' + motionSeconds(dna, 104) + 's" repeatCount="indefinite"/>' +
   '</g>';
 
   const rawGalaxyLabels = sectors.flatMap((sector, armIndex) => {
@@ -2749,10 +2757,10 @@ const galaxyPortfolioSvg = (themeName) => {
     '</defs>' +
     '<rect width="1200" height="640" fill="' + t.bg + '"/>' +
     volumetricNebulaSvg(1200, 640, 23, 'galaxy', {
-      intensity: 1.04,
-      focusWeight: .94,
-      motionAmplitude: motionAmplitude,
-      durationScale: .92,
+      intensity: 1.18,
+      focusWeight: .98,
+      motionAmplitude: motionAmplitude * 1.46,
+      durationScale: .72,
       centerX: cx / 1200,
       centerY: cy / 640,
       colorA: semanticColors.deepBlue,
@@ -2769,10 +2777,10 @@ const galaxyPortfolioSvg = (themeName) => {
           (.50 + glowStrength * .34).toFixed(3) + ';' + (.31 + glowStrength * .18).toFixed(3) +
           '" dur="' + motionSeconds(dna, 24) + 's" repeatCount="indefinite"/>' +
       '</ellipse>' +
-      '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-18,-8],[24,12],[-10,18],[-18,-8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 27) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-18,-8],[24,12],[-10,18],[-18,-8]], motionAmplitude) + '" dur="' + motionSeconds(dna, 20) + 's" repeatCount="indefinite"/>' +
       '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' +
         cx.toFixed(1) + ' ' + cy.toFixed(1) + ';' + (rotationDirection * 360) + ' ' + cx.toFixed(1) + ' ' +
-        cy.toFixed(1) + '" dur="' + motionSeconds(dna, 74) + 's" repeatCount="indefinite" additive="sum"/>' +
+        cy.toFixed(1) + '" dur="' + motionSeconds(dna, 56) + 's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
     nebulaFilaments +
     cosmicDustLayerSvg(1200,640,dustCount,719) +
@@ -2896,10 +2904,10 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     '<rect width="720" height="730" fill="' + t.bg + '"/>' +
     volumetricNebulaSvg(720, 730, 23, 'galaxy', {
       mobile: true,
-      intensity: .96,
-      focusWeight: .92,
-      motionAmplitude: motionAmplitude * .82,
-      durationScale: .92,
+      intensity: 1.10,
+      focusWeight: .96,
+      motionAmplitude: motionAmplitude * 1.16,
+      durationScale: .76,
       centerX: cx / 720,
       centerY: cy / 730,
       colorA: semanticColors.deepBlue,
@@ -2916,7 +2924,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
           (.28+mobileGlow*.16).toFixed(3) + '" dur="' + motionSeconds(dna,23) + 's" repeatCount="indefinite"/>' +
       '</ellipse>' +
       '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-12,-6],[16,10],[-8,14],[-12,-6]], motionAmplitude) +
-        '" dur="' + motionSeconds(dna,26) + 's" repeatCount="indefinite"/>' +
+        '" dur="' + motionSeconds(dna,20) + 's" repeatCount="indefinite"/>' +
       '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
         ';' + (rotationDirection*360) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + '" dur="' + motionSeconds(dna,82) +
         's" repeatCount="indefinite" additive="sum"/>' +
@@ -2927,7 +2935,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
         .map((p,i) => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (.5+(i%3)*.25).toFixed(2) +
           '" fill="' + sector.color + '" opacity=".20"/>').join('')).join('') +
       '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="' + (rotationDirection*360) + ' ' +
-        cx + ' ' + cy + '" dur="' + motionSeconds(dna,154) + 's" repeatCount="indefinite"/>' +
+        cx + ' ' + cy + '" dur="' + motionSeconds(dna,108) + 's" repeatCount="indefinite"/>' +
     '</g>' +
     mobileDustLanes +
     arms +
@@ -3376,7 +3384,12 @@ const selectedSystemsConstellationSvg = (themeName) => {
       '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + presentX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".52"/>' +
       '<circle cx="' + createdX.toFixed(1) + '" cy="' + (y + 54) + '" r="3.2" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
       '<circle cx="' + presentX.toFixed(1) + '" cy="' + (y + 54) + '" r="' + markerR.toFixed(1) + '" fill="' + color + '" opacity=".68">' +
-        '<animate attributeName="opacity" values=".42;.82;.42" dur="' + (7.0 + i * .55).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".34;.94;.34" dur="' + (5.4 + i * .45).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="r" values="' + Math.max(2.8, markerR - 1).toFixed(1) + ';' + (markerR + 1.8).toFixed(1) + ';' + Math.max(2.8, markerR - 1).toFixed(1) + '" dur="' + (5.4 + i * .45).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</circle>' +
+      '<circle r="2.6" fill="' + color + '" opacity=".82" data-lifecycle-traveling-beacon="' + i + '">' +
+        '<animateMotion path="M ' + createdX.toFixed(1) + ' ' + (y + 54) + ' L ' + presentX.toFixed(1) + ' ' + (y + 54) + '" dur="' + (8.8 + i * .55).toFixed(1) + 's" begin="' + (-i * 1.1).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".08;.95;.18" dur="' + (4.4 + i * .2).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<text x="' + trackX + '" y="' + (y + 82) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(createdDate) + '</text>' +
       '<text x="' + (trackX + trackW) + '" y="' + (y + 82) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">NOW</text>' +
@@ -3423,8 +3436,15 @@ const activityFlowSvg = (themeName) => {
         '<text x="'+x.toFixed(1)+'" y="'+(y+31)+'" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" text-anchor="middle">'+xml(date)+'</text>' +
       '</g>';
     }).join('');
-    const tracer='<circle r="2.6" fill="'+color+'" opacity=".72"><animateMotion path="M 104 '+y+' L 1098 '+y+'" dur="'+(kind==='work'?11.5:14.5)+'s" repeatCount="indefinite"/></circle>';
-    return baseline+entries+tracer;
+    const flowCurrent='<path d="M 104 '+y+' L 1098 '+y+'" fill="none" stroke="'+color+'" stroke-width="1.35" opacity=".28" stroke-dasharray="3 19">' +
+      '<animate attributeName="stroke-dashoffset" values="0;-132" dur="'+(kind==='work'?6.8:8.6)+'s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".12;.42;.12" dur="'+(kind==='work'?7.4:9.2)+'s" repeatCount="indefinite"/>' +
+    '</path>';
+    const tracer='<g data-chronology-comet="'+kind+'">' +
+      '<circle r="4.0" fill="'+color+'" opacity=".90"><animateMotion path="M 104 '+y+' L 1098 '+y+'" dur="'+(kind==='work'?8.4:10.6)+'s" repeatCount="indefinite"/><animate attributeName="r" values="2.8;4.8;2.8" dur="3.8s" repeatCount="indefinite"/></circle>' +
+      '<circle r="1.7" fill="'+semanticColors.starWhite+'" opacity=".92"><animateMotion path="M 104 '+y+' L 1098 '+y+'" dur="'+(kind==='work'?8.4:10.6)+'s" repeatCount="indefinite"/></circle>' +
+    '</g>';
+    return baseline+flowCurrent+entries+tracer;
   };
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="' + domainVisualManifest.activity.visual + '" data-motion-grammar="' + domainVisualManifest.activity.motion + '" width="1200" height="390" viewBox="0 0 1200 390">' +
@@ -5638,13 +5658,13 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
     '</linearGradient></defs>' +
     '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
     detailCosmicBackdropSvg(t, 1200, 330, 5, 'navigation') +
-    '<g data-navigation-cosmic-field="filament-trace" opacity=".52">' +
-      '<path d="M 64 226 C 268 150, 418 238, 602 176 S 930 128, 1136 212" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".7" opacity=".28" stroke-dasharray="2 17">' +
-        '<animate attributeName="stroke-dashoffset" values="0;-124" dur="26s" repeatCount="indefinite"/>' +
+    '<g data-navigation-cosmic-field="filament-trace" opacity=".70">' +
+      '<path d="M 64 226 C 268 150, 418 238, 602 176 S 930 128, 1136 212" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".9" opacity=".34" stroke-dasharray="2 15">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-124" dur="18s" repeatCount="indefinite"/>' +
         '<animate attributeName="opacity" values=".12;.36;.12" dur="18s" repeatCount="indefinite"/>' +
       '</path>' +
-      '<path d="M 64 142 C 250 212, 438 126, 616 188 S 946 242, 1136 154" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".55" opacity=".22" stroke-dasharray="1 19">' +
-        '<animate attributeName="stroke-dashoffset" values="-96;0;-96" dur="34s" repeatCount="indefinite"/>' +
+      '<path d="M 64 142 C 250 212, 438 126, 616 188 S 946 242, 1136 154" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".72" opacity=".29" stroke-dasharray="1 17">' +
+        '<animate attributeName="stroke-dashoffset" values="-96;0;-96" dur="23s" repeatCount="indefinite"/>' +
       '</path>' +
       '<circle r="2.4" fill="' + semanticColors.cyan + '" opacity=".72">' +
         '<animateMotion path="M 64 226 C 268 150, 418 238, 602 176 S 930 128, 1136 212" dur="17s" repeatCount="indefinite"/>' +
