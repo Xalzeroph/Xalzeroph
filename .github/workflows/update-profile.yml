@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
       - name: Sync latest main for writer runs
         if: github.event_name != 'pull_request'
@@ -40,7 +40,7 @@ jobs:
           git checkout -B main origin/main
           git reset --hard origin/main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.0.0
         with:
           node-version: "22"
 
@@ -59,7 +59,7 @@ jobs:
         run: bash scripts/render-profile-qa.sh baseline
 
       - name: Generate contribution snake
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -129,7 +129,7 @@ jobs:
 
       - name: Upload generated profile preview
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.1
         with:
           name: profile-generated-preview
           path: |
