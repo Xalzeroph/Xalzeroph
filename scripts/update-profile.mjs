@@ -5068,12 +5068,8 @@ const achievementWallMarkdown = (locale = 'en') => {
     );
   }
 
-  const sourceNote = locale === 'zh'
-    ? '<p align="center"><sub>徽章图像直接使用 GitHub 官方 Profile Achievement 资产；不重绘、不改色、不硬编码徽章列表。</sub></p>'
-    : '<p align="center"><sub>Badge artwork is used directly from GitHub Profile Achievement assets; no redraw, recolor, or hard-coded badge inventory.</sub></p>';
-
   return '<details open>\n' + summary + '\n\n<br>\n\n<table>' +
-    rows.join('') + '</table>\n\n' + sourceNote + '\n\n</details>';
+    rows.join('') + '</table>\n\n</details>';
 };
 const currentSignalMarkdown = (locale = 'en') => {
   const labels = locale === 'zh'
