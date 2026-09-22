@@ -1,7 +1,7 @@
 // Information architecture authority for the generated profile.
 // Keep facts/ownership/composition here; visual grammar belongs in profile-visual-contracts.mjs.
 
-export const PROFILE_DATA_SCHEMA_VERSION = 10;
+export const PROFILE_DATA_SCHEMA_VERSION = 11;
 export const PROFILE_CONTENT_SURFACE_BUDGET = 26;
 export const PROFILE_FIRST_PASS_SURFACE_BUDGET = PROFILE_CONTENT_SURFACE_BUDGET;
 
@@ -15,6 +15,7 @@ export const PROFILE_VIEW_CAPACITY = Object.freeze({
   collaborationPullRequests: 8,
   releases: 8,
   publications: 8,
+  writing: 5,
   longView: 8
 });
 
@@ -23,6 +24,7 @@ export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
   Object.freeze({ id: 'research-mosaic', defaultOpen: false, title: Object.freeze({ en: 'Signal mosaic', zh: '信号马赛克' }) }),
   Object.freeze({ id: 'research-topology', defaultOpen: false, title: Object.freeze({ en: 'Topology view', zh: '拓扑视图' }) }),
   Object.freeze({ id: 'research-outputs', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Research outputs', zh: '研究输出' }) }),
+  Object.freeze({ id: 'research-writing', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Recent writing', zh: '近期写作' }) }),
   Object.freeze({ id: 'systems-selected', defaultOpen: true, title: Object.freeze({ en: 'Repository details', zh: '仓库详情' }) }),
   Object.freeze({ id: 'systems-catalog', defaultOpen: false, title: Object.freeze({ en: 'All public source repositories', zh: '全部公开源码仓库' }) }),
   Object.freeze({ id: 'open-contribution-analysis', defaultOpen: false, title: Object.freeze({ en: 'Contribution analysis', zh: '贡献分析' }) }),
@@ -106,6 +108,7 @@ export const PROFILE_STANDARD_GENERATED_STEMS = Object.freeze([
 export const PROFILE_MARKER_ORDER = Object.freeze([
   'profile_identity',
   'publication_stream',
+  'writing_stream',
   'current_signal',
   'selected_systems',
   'repository_catalog',
@@ -132,8 +135,8 @@ export const PROFILE_INFORMATION_DOMAINS = Object.freeze([
     id: 'research',
     heading: Object.freeze({ en: 'Research Atlas', zh: '研究图谱' }),
     required: Object.freeze({
-      en: Object.freeze(['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->']),
-      zh: Object.freeze(['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->'])
+      en: Object.freeze(['profile-research-', 'profile-capabilities-', 'profile-topology-', '<!-- publication_stream starts -->', '<!-- writing_stream starts -->']),
+      zh: Object.freeze(['profile-research-zh-', 'profile-capabilities-zh-', 'profile-topology-zh-', '<!-- publication_stream starts -->', '<!-- writing_stream starts -->'])
     })
   }),
   Object.freeze({
