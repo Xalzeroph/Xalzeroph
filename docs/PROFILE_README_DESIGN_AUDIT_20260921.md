@@ -1710,3 +1710,20 @@ v55 keeps the v54 information architecture and full-site cosmic substrate intact
 
 The v55 objective is not higher decoration density. It is stronger depth separation, clearer motion hierarchy, less repeated copy, and more consistent use of the full visual field while preserving each domain's own analytical identity.
 
+
+
+## v56 deterministic Profile platform authority — 2026-09-22
+
+v56 does not change the established information architecture. It upgrades the Profile repository itself into a deterministic GitHub-native data and visual platform.
+
+- Scope remains only `Xalzeroph/Xalzeroph`; ordinary repositories receive no workflow and are read-only public data sources.
+- AI/LLM inference is prohibited in the Profile pipeline.
+- Acquisition, normalization, derivation, history/events/graph, visual modeling, rendering, validation and publishing are adjacent layers.
+- Durable daily history, bounded public-state events, deterministic analytics and project relations become first-class generated authorities.
+- Public manifests may be discovered automatically to derive technologies and dependency overlap; no manual per-repository Profile metadata is required when GitHub state can supply it.
+- Hero, Galaxy and Research retain animated SVG as their canonical source; mobile delivery may use generated animated GIF transport fallbacks where GitHub clients freeze SMIL.
+- GIF fallback acceptance requires source-hash invalidation, multiple distinct captured frames and a bounded output size.
+- Structural SVG QA and real raster QA are both required; source-code animation counts alone are no longer accepted as visual proof.
+- Global color and motion budgets preserve the black/white-dominant, deep-space, restrained modern-art hierarchy.
+- Monthly/yearly Time Machine assets are historical projections and must not duplicate ownership of current Portfolio/Activity/Adoption facts.
+- Scheduled reconciliation must not generate hourly noise; unchanged state is skipped within a UTC day, while a daily longitudinal heartbeat is allowed because it is real archive data.

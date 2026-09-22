@@ -2050,6 +2050,13 @@ const profileData = {
       language: repo.language || '',
       stars: Number(repo.stargazers_count || 0),
       forks: Number(repo.forks_count || 0),
+      subscribers: Number(repo.subscribers_count || 0),
+      openIssues: Number(repo.open_issues_count || 0),
+      sizeKiB: Number(repo.size || 0),
+      defaultBranch: repo.default_branch || '',
+      hasIssues: Boolean(repo.has_issues),
+      hasDiscussions: Boolean(repo.has_discussions),
+      isTemplate: Boolean(repo.is_template),
       createdAt: repo.created_at || '',
       pushedAt: repo.pushed_at || '',
       updatedAt: repo.updated_at || '',
@@ -6548,13 +6555,21 @@ const normalizeOptionalSurfaceShells = source =>
 const PROFILE_RAW_ASSET_BASE =
   'https://raw.githubusercontent.com/' + username + '/' + username + '/main/assets/';
 
-const routeAnimatedProfileAssetsToRaw = source =>
-  source.replace(
+const routeAnimatedProfileAssetsToRaw = source => {
+  const relativeRouted = source.replace(
     /\b(src|srcset)="\.\/assets\/(profile-[^"?]+\.svg)"/g,
     (_, attribute, fileName) =>
       attribute + '="' + PROFILE_RAW_ASSET_BASE + fileName +
       '?v=' + PROFILE_RENDER_CONTRACT + '"'
   );
+  return relativeRouted.replace(
+    /\b(src|srcset)="(https:\/\/raw\.githubusercontent\.com\/[^"]+\/assets\/profile-[^"?]+\.svg)(?:\?v=\d+)?"/g,
+    (match, attribute, rawUrl) =>
+      rawUrl.startsWith(PROFILE_RAW_ASSET_BASE)
+        ? attribute + '="' + rawUrl + '?v=' + PROFILE_RENDER_CONTRACT + '"'
+        : match
+  );
+};
 
 const applyDisclosurePolicy = (source, locale = 'en') => {
   const policy = PROFILE_DISCLOSURE_BY_LOCALE[locale] || {};

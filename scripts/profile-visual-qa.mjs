@@ -1,0 +1,79 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { DOMAIN_VISUAL_MANIFEST } from './profile-visual-contracts.mjs';
+
+const ROOT=fileURLToPath(new URL('../',import.meta.url));
+const ASSETS=path.join(ROOT,'assets');
+const OUT=path.join(ROOT,'data/profile/visual-qa.json');
+
+const walk=async dir=>{
+  const out=[];
+  for (const entry of await fs.readdir(dir,{withFileTypes:true})) {
+    const p=path.join(dir,entry.name);
+    if (entry.isDirectory()) out.push(...await walk(p)); else out.push(p);
+  }
+  return out;
+};
+const finite=v=>Number.isFinite(Number(v))?Number(v):0;
+const uniq=a=>[...new Set(a)];
+const parseSurface=(file,source)=>{
+  const vb=source.match(/viewBox="([^"]+)"/)?.[1]?.trim().split(/\s+/).map(Number)||[];
+  const width=finite(vb[2]),height=finite(vb[3]);
+  const animationCount=(source.match(/<(?:animate|animateTransform|animateMotion)\b/g)||[]).length;
+  const motionDurations=[...source.matchAll(/\bdur="([\d.]+)s"/g)].map(m=>Number(m[1])).filter(Number.isFinite);
+  const colors=uniq([...source.matchAll(/#[0-9a-f]{6}\b/gi)].map(m=>m[0].toLowerCase()));
+  const textCount=(source.match(/<text\b/g)||[]).length;
+  const shapeCount=(source.match(/<(?:path|circle|ellipse|rect|line|polyline|polygon)\b/g)||[]).length;
+  const filters=(source.match(/<filter\b/g)||[]).length;
+  const turbulence=(source.match(/<feTurbulence\b/g)||[]).length;
+  const displacement=(source.match(/<feDisplacementMap\b/g)||[]).length;
+  const gradients=(source.match(/<(?:linearGradient|radialGradient)\b/g)||[]).length;
+  const reducedMotion=/prefers-reduced-motion:\s*reduce/.test(source);
+  const contract=Number(source.match(/data-render-contract="(\d+)"/)?.[1]||0);
+  const surface=path.basename(file,'.svg');
+  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
+};
+
+const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!/\/archive\//.test(f));
+const surfaces=[];
+for (const file of files) surfaces.push(parseSurface(file,await fs.readFile(file,'utf8')));
+surfaces.sort((a,b)=>a.file.localeCompare(b.file));
+
+const failures=[];
+for (const item of surfaces) {
+  if (item.contract!==PROFILE_RENDER_CONTRACT) failures.push(`${item.file}: render contract ${item.contract} != ${PROFILE_RENDER_CONTRACT}`);
+  if (!item.reducedMotion) failures.push(`${item.file}: missing reduced-motion contract`);
+  if (item.width<=0||item.height<=0) failures.push(`${item.file}: invalid viewBox`);
+  if (/-(dark|light)\.svg$/.test(item.file)&&!/-horizon-/.test(item.file)&&!/-footer-/.test(item.file)&&item.animationCount<1) failures.push(`${item.file}: unexpectedly static`);
+}
+
+const core={};
+const primaryDomains=['hero','galaxy','research','systems','open','observatory','activity','long'];
+const primaryFiles={hero:'profile-header-dark.svg',galaxy:'profile-galaxy-dark.svg',research:'profile-research-dark.svg',systems:'profile-systems-dark.svg',open:'profile-footprint-dark.svg',observatory:'profile-observatory-dark.svg',activity:'profile-activity-dark.svg',long:'profile-archive-dark.svg'};
+for (const domain of primaryDomains) {
+  if (!DOMAIN_VISUAL_MANIFEST[domain]) continue;
+  const candidate=surfaces.find(x=>x.file.endsWith(primaryFiles[domain]));
+  if (candidate) core[domain]=candidate;
+}
+const budgets={
+  maxDistinctColors:28,
+  maxTextPerCoreSurface:64,
+  minCoreShapeCount:10,
+  requireAnimatedCore:true
+};
+for (const [domain,item] of Object.entries(core)) {
+  if (item.colorCount>budgets.maxDistinctColors) failures.push(`${domain}: color budget exceeded (${item.colorCount})`);
+  if (item.textCount>budgets.maxTextPerCoreSurface) failures.push(`${domain}: text density exceeded (${item.textCount})`);
+  if (item.shapeCount<budgets.minCoreShapeCount) failures.push(`${domain}: too little geometric structure (${item.shapeCount})`);
+  if (budgets.requireAnimatedCore&&item.animationCount<2) failures.push(`${domain}: insufficient motion grammar (${item.animationCount})`);
+}
+
+const report={contract:'profile-visual-qa-v1',renderContract:PROFILE_RENDER_CONTRACT,summary:{surfaces:surfaces.length,animated:surfaces.filter(x=>x.animationCount>0).length,totalAnimations:surfaces.reduce((s,x)=>s+x.animationCount,0),failures:failures.length},budgets,core,surfaces,failures};
+await fs.mkdir(path.dirname(OUT),{recursive:true});
+await fs.writeFile(OUT,JSON.stringify(report,null,2)+'\n');
+if (failures.length) {
+  console.error(failures.join('\n'));
+  process.exitCode=1;
+} else console.log(JSON.stringify(report.summary));
