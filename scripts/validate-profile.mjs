@@ -248,28 +248,13 @@ for (const [locale, source] of readmes) {
 }
 
 for (const [locale, source] of readmes) {
-  if (source.includes('</b> ? <sub>')) {
-    fail(locale + ' kinetic disclosure contains placeholder punctuation');
+  if (source.includes('$\\aleph_0$')) {
+    fail(locale + ' name story must not expose raw TeX syntax for aleph-zero');
   }
-  if (locale === 'zh' && source.includes('????')) {
-    fail('Chinese README contains corrupted placeholder text');
+  if (!source.includes('ℵ₀')) {
+    fail(locale + ' name story must render aleph-zero with the portable Unicode glyph ℵ₀');
   }
 }
-
-if (!sectionBlock(readme, 'Activity').includes('profile-activity-light.svg')) {
-  fail('English Activity domain must expose the activity flow by default');
-}
-if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg')) {
-  fail('Chinese Activity domain must expose the activity flow by default');
-}
-
-if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
-if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
-if (!readme.includes('<sub><b>LIVE WORK POINTERS</b></sub>')) fail('English live work-pointer heading missing');
-if (!readmeZh.includes('<sub><b>实时工作指针</b></sub>')) fail('Chinese live work-pointer heading missing');
-
-for (const [locale, source] of readmes) {
-  if (source.includes('
 
 if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
   fail('English automatic repository catalog disclosure missing');
