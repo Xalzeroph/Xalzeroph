@@ -23,13 +23,13 @@ permissions:
   contents: write
 
 concurrency:
-  group: profile-readme-update
+  group: ${{ github.event_name == 'pull_request' && format('profile-preview-{0}', github.event.pull_request.number) || 'profile-writer' }}
   cancel-in-progress: true
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -48,7 +48,7 @@ jobs:
         run: |
           missing=()
           command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
-          if [ "${{ github.event_name }}" != "schedule" ]; then
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
             command -v rsvg-convert >/dev/null 2>&1 || missing+=(librsvg2-bin)
           fi
           if [ "${#missing[@]}" -gt 0 ]; then
@@ -58,7 +58,7 @@ jobs:
           command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1
 
       - name: Capture committed visual baseline
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'pull_request'
         run: bash scripts/render-profile-qa.sh baseline
 
       - name: Generate contribution snake
@@ -73,7 +73,7 @@ jobs:
 
       - name: Grow snake one segment per eaten contribution cell
         run: |
-          node scripts/augment-snake-growth.mjs             assets/github-contribution-grid-snake.svg             assets/github-contribution-grid-snake-dark.svg
+          node scripts/augment-snake-growth.mjs assets/github-contribution-grid-snake.svg assets/github-contribution-grid-snake-dark.svg
 
       - name: Acquire normalize and render public profile state
         env:
@@ -105,24 +105,7 @@ jobs:
         run: node scripts/route-profile-mobile-fallbacks.mjs
 
       - name: Verify generated snapshot consistency
-        if: github.event_name != 'schedule'
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import { PROFILE_RENDER_CONTRACT } from './scripts/profile-visual-contracts.mjs';
-          import { PROFILE_DATA_SCHEMA_VERSION } from './scripts/profile-composition-contracts.mjs';
-          import { PROFILE_PLATFORM_CONTRACT } from './scripts/profile-platform-contracts.mjs';
-          const state = JSON.parse(fs.readFileSync('.profile-state.json', 'utf8'));
-          const platform = JSON.parse(fs.readFileSync('.profile-platform-state.json', 'utf8'));
-          const data = JSON.parse(fs.readFileSync('profile-data.json', 'utf8'));
-          if (!state.snapshotHash || state.snapshotHash !== data.snapshotHash || platform.sourceHash !== data.snapshotHash) {
-            throw new Error('Generated state/data/platform snapshot hashes diverged.');
-          }
-          if (state.version !== PROFILE_RENDER_CONTRACT || data.schemaVersion !== PROFILE_DATA_SCHEMA_VERSION || data.platform?.contract !== PROFILE_PLATFORM_CONTRACT) {
-            throw new Error('Generated profile schema/render/platform contract is stale.');
-          }
-          console.log(JSON.stringify({ ok: true, snapshotHash: state.snapshotHash }));
-          NODE
+        run: node scripts/validate-profile-snapshot.mjs
 
       - name: Validate generated profile
         run: |
@@ -130,7 +113,7 @@ jobs:
           node scripts/validate-profile-platform.mjs
 
       - name: Rasterize visual QA surfaces
-        if: github.event_name != 'schedule'
+        if: github.event_name == 'pull_request'
         run: bash scripts/render-profile-qa.sh current
 
       - name: Upload generated profile preview
@@ -159,30 +142,23 @@ jobs:
             exit 0
           fi
 
+          git fetch origin main
+          current_head="$(git rev-parse HEAD)"
+          remote_head="$(git rev-parse origin/main)"
+          if [ "$remote_head" != "$current_head" ]; then
+            echo "main advanced from $current_head to $remote_head while this run was rendering."
+            echo "Skipping a stale generated commit; the newer writer run owns publication."
+            exit 0
+          fi
+
           git config user.name "${{ github.repository_owner }}"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
 
           git add README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json
-          git commit -m "Update profile data"
-
-          git pull --rebase origin main
-
-          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}"           PROFILE_USERNAME="${{ github.repository_owner }}"           FORCE_PROFILE_REFRESH=true           node scripts/update-profile.mjs
-
-          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}"           PROFILE_USERNAME="${{ github.repository_owner }}"           FORCE_PROFILE_PLATFORM=true           node scripts/update-profile-platform.mjs
-
-          node scripts/apply-profile-platform-visuals.mjs
-          node scripts/apply-profile-art-direction.mjs
-          node scripts/profile-visual-qa.mjs
-          bash scripts/render-profile-fallbacks.sh
-          node scripts/route-profile-mobile-fallbacks.mjs
-          node scripts/validate-profile.mjs
-          node scripts/validate-profile-platform.mjs
-
-          git add README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json
-
-          if ! git diff --cached --quiet; then
-            git commit --amend --no-edit
+          if git diff --cached --quiet; then
+            echo "Repository snapshot unchanged after staging; nothing to commit."
+            exit 0
           fi
 
-          git push
+          git commit -m "Update profile data"
+          git push origin HEAD:main
