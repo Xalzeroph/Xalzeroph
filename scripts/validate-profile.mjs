@@ -2361,12 +2361,14 @@ for (const theme of ['light','dark']) {
   const nav = read('assets/profile-navigation-' + theme + '.svg');
   const navMobile = read('assets/profile-navigation-mobile-' + theme + '.svg');
   if (!nav.includes('data-detail-cosmic-field="navigation"') ||
-      !nav.includes('data-navigation-cosmic-orbits="true"')) {
-    fail('desktop navigation lost cosmic field/orbital motion in ' + theme);
+      !nav.includes('data-navigation-cosmic-field="filament-trace"') ||
+      !nav.includes('<animateMotion')) {
+    fail('desktop navigation lost deep-field cosmic filament motion in ' + theme);
   }
   if (!navMobile.includes('data-detail-cosmic-field="navigation-mobile"') ||
-      !navMobile.includes('<animateTransform')) {
-    fail('mobile navigation lost cosmic field/orbital motion in ' + theme);
+      !navMobile.includes('data-navigation-cosmic-field="filament-trace-mobile"') ||
+      !navMobile.includes('<animateMotion')) {
+    fail('mobile navigation lost deep-field cosmic filament motion in ' + theme);
   }
 }
 
