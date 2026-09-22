@@ -102,7 +102,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </picture>
 
 <details>
-<summary><b>Repository details</b> · <sub>live metadata and topics</sub></summary>
+<summary><b>Project notes</b> · <sub>descriptions, licenses, and source links</sub></summary>
 
 <br>
 
