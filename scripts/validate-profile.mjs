@@ -1340,9 +1340,9 @@ const forbiddenChineseUiFragments = [
   'Repository × signal matrix',
   'DOT AREA = RELATION STRENGTH',
   'Selected systems',
-  'OPEN SOURCE',
+  'OPEN-SOURCE COLLAB',
   'Collaboration flow',
-  'OBSERVATORY',
+  'PUBLIC ADOPTION',
   'Repository portfolio',
   '>ACTIVITY<',
   'Work → release timeline',
@@ -1359,12 +1359,12 @@ const forbiddenChineseUiFragments = [
   'NORMALIZED PER FIELD',
   'CODE LANGUAGE FIELD',
   'RESEARCH SIGNAL FIELD',
-  'OPEN-SOURCE FLOW / 09',
+  'OPEN-SOURCE COLLAB / 09',
   'Contribution types flow into public repositories',
   'ACTIVITY TYPE',
   'PUBLIC REPOSITORY',
   'FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION',
-  'REPOSITORY OBSERVATORY / 12',
+  'PUBLIC ADOPTION / 12',
   'Repository health, one glance',
   'FACTS · NO CONTRIBUTION DUPLICATION',
   'REPOSITORY FRESHNESS / DAYS SINCE PUSH',
@@ -1505,10 +1505,10 @@ for (const theme of ['light', 'dark']) {
     ['stars', 'STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
     ['milestones', 'OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
     ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
-    ['footprint', 'OPEN-SOURCE FLOW / 09', '开源流 / 09'],
+    ['footprint', 'OPEN-SOURCE COLLAB / 09', '开源协作 / 09'],
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
-    ['observatory', 'REPOSITORY OBSERVATORY / 12', '仓库观测台 / 12'],
+    ['observatory', 'PUBLIC ADOPTION / 12', '公开采用 / 12'],
     ['systems', 'SYSTEM LIFECYCLE / 13', '系统生命周期 / 13'],
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
@@ -1536,13 +1536,13 @@ for (const theme of ['light', 'dark']) {
 
   const footprint = read('assets/profile-footprint-' + theme + '.svg');
   const footprintZh = read('assets/profile-footprint-zh-' + theme + '.svg');
-  if (!footprint.includes('OPEN-SOURCE FLOW / 09') ||
+  if (!footprint.includes('OPEN-SOURCE COLLAB / 09') ||
       !footprint.includes('SELECTED HIGH-SIGNAL VIEW') ||
       !footprint.includes('FLOW WIDTH ∝ DISPLAYED EVENT COUNT') ||
       !/C\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?/.test(footprint)) {
     fail('open-source alluvial grammar regressed in ' + theme + ' asset');
   }
-  if (!footprintZh.includes('开源流 / 09') ||
+  if (!footprintZh.includes('开源协作 / 09') ||
       !footprintZh.includes('精选高信号视图') ||
       !footprintZh.includes('流宽 ∝ 已展示事件数量')) {
     fail('Chinese open-source alluvial grammar missing in ' + theme + ' asset');
