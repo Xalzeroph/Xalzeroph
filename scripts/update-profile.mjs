@@ -2421,17 +2421,10 @@ const galaxyPortfolioSvg = (themeName) => {
   // Galaxy is the portfolio map only. Research composition, language share,
   // activity, collaboration and impact metrics have their own semantic owners.
   const selectedNames = new Set(selectedRepos.map(repo => String(repo.name || repo.full_name || '')));
-  const descriptorFor = repo => {
-    const parts = [String(repo.language || 'Source')];
-    const license = String(repo?.license?.spdx_id || repo?.license?.name || '').trim();
-    if (license && license !== 'NOASSERTION') parts.push(license);
-    return parts.join(' · ');
-  };
   const projects = portfolioRepos.map((repo, index) => ({
     repo,
     index,
     label: String(repo.name || repo.full_name || 'repository'),
-    meta: descriptorFor(repo),
     primary: selectedNames.has(String(repo.name || repo.full_name || ''))
   }));
   const sectors = Array.from({ length: 4 }, (_, armIndex) => ({
@@ -2481,7 +2474,7 @@ const galaxyPortfolioSvg = (themeName) => {
     const pointIndex = Math.min(pts.length - 2, 9 + Math.floor(i / 4) * 5 + (i % 4));
     const point = pts[pointIndex];
     const radius = project.primary ? 6.2 : 4.1;
-    const color = languageColor(project.repo.language, armColors[armIndex]);
+    const color = armColors[armIndex];
     return '<g data-project-body="' + i + '" data-project-role="' + (project.primary ? 'selected' : 'supporting') + '">' +
       (project.primary
         ? '<circle cx="' + point[0].toFixed(1) + '" cy="' + point[1].toFixed(1) + '" r="' + (radius + 3.8).toFixed(1) +
@@ -2490,7 +2483,7 @@ const galaxyPortfolioSvg = (themeName) => {
         : '') +
       '<circle cx="' + point[0].toFixed(1) + '" cy="' + point[1].toFixed(1) + '" r="' + radius.toFixed(1) +
         '" fill="' + color + '" opacity="' + (project.primary ? '.90' : '.62') + '">' +
-        '<title>' + xml(project.label + ' · ' + project.meta) + '</title>' +
+        '<title>' + xml(project.label) + '</title>' +
         '<animate attributeName="opacity" values="' + (project.primary ? '.62;.96;.62' : '.42;.72;.42') +
           '" dur="' + (7.0 + i * .29).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
@@ -2568,7 +2561,7 @@ const galaxyPortfolioSvg = (themeName) => {
       '</circle>' +
       '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + labelY.toFixed(1) + '" stroke="' + sector.color + '" stroke-width=".65" opacity=".42"/>' +
       '<text x="' + tx.toFixed(1) + '" y="' + (labelY-4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" text-anchor="' + anchor + '">' + xml(compactText(item.label,18)) + '</text>' +
-      '<text x="' + tx.toFixed(1) + '" y="' + (labelY+11).toFixed(1) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" text-anchor="' + anchor + '">' + xml(compactText(item.meta,24)) + '</text>' +
+      '<text x="' + tx.toFixed(1) + '" y="' + (labelY+11).toFixed(1) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" text-anchor="' + anchor + '">' + (item.primary ? 'SELECTED' : 'PUBLIC SOURCE') + '</text>' +
     '</g>';
   }).join('');
 
@@ -2698,7 +2691,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     const pts = portfolioSpiralPoints(cx,cy,armIndex,21,202,mobileFlatten,mobileTurns);
     const p = pts[Math.min(pts.length-2,9+Math.floor(i/4)*5+(i%4))];
     const radius = project.primary ? 5.6 : 3.8;
-    const color = languageColor(project.repo.language,sectors[armIndex].color);
+    const color = sectors[armIndex].color;
     return '<g data-mobile-project-body="' + i + '" data-project-role="' + (project.primary?'selected':'supporting') + '">' +
       (project.primary ? '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (radius+3.2).toFixed(1) +
         '" fill="none" stroke="' + color + '" stroke-width=".7" opacity=".22"/>' : '') +
@@ -3198,8 +3191,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
 
   const nodes = systems.map((repo, i) => {
     const [x, y] = cells[i];
-    const language = repo.language || 'Source';
-    const color = languageColor(language, signalColor(i));
+    const color = signalColor(i);
     const created = Date.parse(repo.created_at || '') || startMs;
     const trackX = x + 10;
     const trackW = 300;
@@ -3212,7 +3204,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
 
     return '<g data-system-lifecycle="' + i + '" data-system-tenure="creation-to-present">' +
       '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 22)) + '</text>' +
-      '<text x="' + (x + 310) + '" y="' + (y + 18) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">' + xml(language) + '</text>' +
+      '<circle cx="' + (x + 306) + '" cy="' + (y + 12) + '" r="2.8" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + trackX + '" y1="' + (y + 54) + '" x2="' + (trackX + trackW) + '" y2="' + (y + 54) + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + presentX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".52"/>' +
       '<circle cx="' + createdX.toFixed(1) + '" cy="' + (y + 54) + '" r="3.2" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
@@ -3229,7 +3221,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
     cosmicEditorialAtmosphereSvg(t, 13, height, 'systems') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM LIFECYCLE / 13</text>' +
     '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
-    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Comparable public project tenures · color = primary language · beacon size = portfolio age.</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Comparable public project tenures · color = stable project accent · beacon size = portfolio age.</text>' +
     '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
     '<rect x="64" y="132" width="36" height="' + Math.max(120, height - 164) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="64;1100;64" dur="28s" repeatCount="indefinite"/></rect>' +
     nodes +
@@ -4236,11 +4228,10 @@ const longViewSvg = (themeName) => {
     const created = Date.parse(repo.created_at || '') || startMs;
     const createdX = xFor(created);
     const presentX = right;
-    const language = repo.language || 'Source';
-    const color = languageColor(language, signalColor(i));
+    const color = signalColor(i);
     return '<g data-repo-lifecycle="' + i + '" data-repo="' + xml(repo.name) + '" data-repo-tenure="creation-to-present">' +
       '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
-      '<text x="64" y="' + (y + 14) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(language) + '</text>' +
+      '<circle cx="286" cy="' + y + '" r="2.4" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width=".8"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + presentX.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="2.6" opacity=".48"/>' +
       '<circle cx="' + createdX.toFixed(1) + '" cy="' + y + '" r="3" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
@@ -4250,16 +4241,15 @@ const longViewSvg = (themeName) => {
     '</g>';
   }).join('');
 
-  const languageCount = new Set(repos.map(repo => repo.language).filter(Boolean)).size;
   const earliest = new Date(startMs).toISOString().slice(0, 10);
   return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '" data-visual-grammar="' + domainVisualManifest.long.visual + '" data-motion-grammar="' + domainVisualManifest.long.motion + '">' +
     '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 18, height, 'long') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PORTFOLIO EVOLUTION / 18</text>' +
     '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Repositories across their public tenures</text>' +
-    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Each lane spans creation → present · color = primary language.</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Each lane spans creation → present · color = stable project accent.</text>' +
     '<text x="1136" y="80" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="end">' +
-      repos.length + ' REPOS · ' + languageCount + ' LANGUAGES · SINCE ' + earliest +
+      repos.length + ' REPOS · SINCE ' + earliest +
     '</text>' +
     '<line x1="64" y1="116" x2="1136" y2="116" stroke="' + t.line + '"/>' +
     ticks + rows +
@@ -4384,6 +4374,11 @@ const footerSvg = (themeName) => {
 };
 
 const zhSvgReplacements = [
+  ['SELECTED', '精选'],
+  ['PUBLIC SOURCE', '公开源码'],
+  ['Comparable public project tenures · color = stable project accent · beacon size = portfolio age.', '可比较的公开项目存续期 · 颜色 = 稳定项目强调色 · 信标大小 = 作品年龄。'],
+  ['SAME TIME SCALE · STABLE PROJECT ACCENTS', '统一时间尺度 · 稳定项目强调色'],
+  ['Each lane spans creation → present · color = stable project accent.', '每条轨道表示创建 → 当前 · 颜色 = 稳定项目强调色。'],
   ['Creation → present', '创建 → 当前'],
   ['Comparable public project tenures · color = primary language · beacon size = portfolio age.', '可比较的公开项目存续期 · 颜色 = 主语言 · 信标大小 = 作品年龄。'],
   ['CREATED → PRESENT', '创建 → 当前'],
@@ -4583,7 +4578,7 @@ const zhSvgReplacements = [
   ['Comparable repository lifetimes · color = primary language · beacon size = active lifetime · pulse = active / 30d.', '可比较的仓库生命周期 · 颜色 = 主语言 · 信标大小 = 活跃生命周期 · 脉冲 = 近 30 天活跃。'],
   ['CREATED → LATEST PUSH', '创建 → 最近推送'],
   ['SAME TIME SCALE · LIVE REPOSITORY LIFECYCLES', '统一时间尺度 · 实时仓库生命周期'],
-  ['SAME TIME SCALE · COLOR = PRIMARY LANGUAGE', '统一时间尺度 · 颜色 = 主语言'],
+  ['SAME TIME SCALE · STABLE PROJECT ACCENTS', '统一时间尺度 · 颜色 = 主语言'],
   ['PORTFOLIO EVOLUTION / 18', '项目演化 / 18'],
   ['PORTFOLIO EVOLUTION', '项目演化'],
   ['Repositories across their public lifetimes', '公开生命周期中的仓库演化'],
@@ -5161,7 +5156,7 @@ const selectedSystemsMarkdown = (locale = 'en') => {
   // One reading column survives GitHub's HTML sanitizer at every viewport.
   return selectedRepos.map(repo => {
     const license = repo.license?.spdx_id || repo.license?.name || '';
-    const metadata = [repo.language || '', license].filter(Boolean).join(' · ');
+    const metadata = [license].filter(Boolean).join(' · ');
     const description = compactText(String(repo.description || '').replace(/\s+/g, ' ').trim(), 260);
     return '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
       (metadata ? '<p><sub>' + xml(metadata) + '</sub></p>\n' : '') +
@@ -5558,14 +5553,13 @@ const mobileSystemsSvg = (themeName) => {
   const height = Math.max(390, 184 + systems.length * 96);
   const rows = systems.map((repo, i) => {
     const y = 158 + i * 96;
-    const language = repo.language || 'Source';
-    const color = languageColor(language, signalColor(i));
+    const color = signalColor(i);
     const created = Date.parse(repo.created_at || '') || startMs;
     const x0 = trackLeft + ((created - startMs) / spanMs) * trackW;
     const x1 = trackRight;
     return '<g data-mobile-system-lifecycle="' + i + '" data-system-tenure="creation-to-present">' +
       '<text x="34" y="' + (y - 12) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="19" font-style="italic">' + xml(compactText(repo.name, 20)) + '</text>' +
-      '<text x="34" y="' + (y + 15) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(language) + '</text>' +
+      '<circle cx="38" cy="' + (y + 14) + '" r="2.8" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + trackLeft + '" y1="' + y + '" x2="' + trackRight + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + x1.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3" opacity=".62"/>' +
       '<circle cx="' + x0.toFixed(1) + '" cy="' + y + '" r="3.4" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
@@ -5713,11 +5707,10 @@ const mobileLongViewSvg = (themeName) => {
     const y = firstRowY + i * rowPitch;
     const created = Date.parse(repo.created_at || '') || startMs;
     const x0 = xFor(created), x1 = right;
-    const language = repo.language || 'Source';
-    const color = languageColor(language, signalColor(i));
+    const color = signalColor(i);
     return '<g data-mobile-repo-lifecycle="' + i + '">' +
       '<text x="34" y="' + (y - 11) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 18)) + '</text>' +
-      '<text x="34" y="' + (y + 15) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(language) + '</text>' +
+      '<circle cx="38" cy="' + (y + 14) + '" r="2.8" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + x1.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3" opacity=".60"/>' +
       '<circle cx="' + x0.toFixed(1) + '" cy="' + y + '" r="3.3" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
@@ -5730,11 +5723,11 @@ const mobileLongViewSvg = (themeName) => {
     '<rect width="720" height="580" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 18, height, 'long', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">PORTFOLIO EVOLUTION</text>' +
-    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="29">Creation → latest push</text>' +
+    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="29">Creation → present</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
     '<rect x="' + left + '" y="128" width="18" height="' + Math.max(220,height-176) + '" fill="' + semanticColors.redShift + '" opacity=".025"><animate attributeName="x" values="' + left + ';' + (right - 18) + ';' + left + '" dur="30s" repeatCount="indefinite"/></rect>' +
     rows +
-    '<text x="34" y="' + (height-28) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">OPEN = CREATED · FILLED = LATEST PUBLIC PUSH</text>' +
+    '<text x="34" y="' + (height-28) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">OPEN = CREATED · FILLED = CURRENT HORIZON</text>' +
   '</svg>';
 };
 
