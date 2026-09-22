@@ -672,7 +672,7 @@ for (const [locale, source] of readmes) {
     fail(locale + ' README must not depend on Shields outside identity');
   }
 
-  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究图谱' : 'Research Atlas');
+  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与技术' : 'Research & Technology');
   if (!researchBlock.includes('profile-research-mosaic-')) {
     fail(locale + ' Research domain lost weighted signal mosaic detail');
   }
