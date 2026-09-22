@@ -1248,12 +1248,15 @@ for (const asset of expectedAssets) {
   if (readableFontSizes.length && Math.min(...readableFontSizes) < 12) {
     fail('profile SVG contains text below the 12px readability floor: ' + asset + ' (' + Math.min(...readableFontSizes) + 'px)');
   }
-  const tonalSeparator =
-    source.includes('data-visual-grammar="event-horizon-transition"') ||
-    source.includes('data-visual-grammar="cosmic-domain-continuum"');
+  const eventHorizonSeparator = source.includes('data-visual-grammar="event-horizon-transition"');
+  const cosmicDomainContinuum = source.includes('data-visual-grammar="cosmic-domain-continuum"');
+  const tonalSeparator = eventHorizonSeparator || cosmicDomainContinuum;
   if (tonalSeparator) {
-    if (height !== 118) {
+    if (eventHorizonSeparator && height !== 118) {
       fail('Event Horizon tonal separator must preserve historical 118px height: ' + asset + ' (' + height + ')');
+    }
+    if (cosmicDomainContinuum && height !== 96) {
+      fail('Cosmic domain continuum must preserve compact 96px height: ' + asset + ' (' + height + ')');
     }
   } else if (compactRailAssets.has(asset)) {
     if (height < 60 || height > 140) {
