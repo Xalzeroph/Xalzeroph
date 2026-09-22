@@ -198,7 +198,7 @@ export const PROFILE_INFORMATION_DOMAINS = Object.freeze([
   }),
   Object.freeze({
     id: 'open',
-    heading: Object.freeze({ en: 'Open Source', zh: '开源协作' }),
+    heading: Object.freeze({ en: 'Open Source Collaboration', zh: '开源协作' }),
     required: Object.freeze({
       en: Object.freeze([
         'profile-footprint-',
@@ -238,7 +238,7 @@ export const PROFILE_INFORMATION_DOMAINS = Object.freeze([
   }),
   Object.freeze({
     id: 'impact',
-    heading: Object.freeze({ en: 'Impact', zh: '影响' }),
+    heading: Object.freeze({ en: 'Public Adoption', zh: '公开采用' }),
     required: Object.freeze({
       en: Object.freeze([
         'profile-observatory-',
