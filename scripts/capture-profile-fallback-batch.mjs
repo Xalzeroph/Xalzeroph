@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
@@ -138,9 +139,7 @@ async function closeBrowser(port, browserPath) {
   }
 }
 
-const profileDir = path.join(path.dirname(path.resolve(manifestPath)), 'batch-chrome-profile');
-await fs.rm(profileDir, { recursive: true, force: true });
-await fs.mkdir(profileDir, { recursive: true });
+const profileDir = await fs.mkdtemp(path.join(os.tmpdir(), 'profile-fallback-batch-'));
 
 const browser = spawn(
   chrome,
