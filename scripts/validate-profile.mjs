@@ -307,11 +307,8 @@ for (const name of linkAssets) {
 }
 
 for (const name of linkAssets) {
-  if (!/-[a-f0-9]{8}\.svg$/.test(name)) {
-    fail('link pill filename must end in a stable 8-char identity hash: ' + name);
-  }
-  if (/-\d+\.svg$/.test(name)) {
-    fail('link pill must not use order-dependent numeric collision suffixes: ' + name);
+  if (!/-h[a-f0-9]{8}\.svg$/.test(name)) {
+    fail('link pill filename must end in an explicit stable h+8-char identity hash: ' + name);
   }
 }
 
