@@ -38,6 +38,9 @@ jobs:
       - name: Validate committed visual structure
         run: node scripts/profile-visual-qa.mjs
 
+      - name: Validate contribution snake state
+        run: node scripts/profile-snake-state.mjs validate
+
       - name: Validate committed profile contracts
         run: |
           node scripts/validate-profile.mjs
