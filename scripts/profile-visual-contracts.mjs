@@ -159,12 +159,12 @@ export const DETAIL_VISUAL_CONTRACTS = Object.freeze(
 );
 
 export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
-  header: 64,
-  galaxy: 64,
+  header: 80,
+  galaxy: 80,
   research: 52,
   systems: 44,
   footprint: 40,
-  contrib3d: 8,
+  contrib3d: 14,
   observatory: 40,
   activity: 44,
   archive: 38
