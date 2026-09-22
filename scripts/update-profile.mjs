@@ -6,6 +6,7 @@ import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
 import { createProfileSourceClient } from './profile-source-client.mjs';
 import { deriveProfileSelections } from './profile-selection-policy.mjs';
+import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -149,6 +150,79 @@ const profileAuthority = {
     id: orcidId,
     url: `https://orcid.org/${orcidId}`
   } : null
+};
+
+const canonicalProfileWebsite = (() => {
+  const raw = String(profileAuthority.blog || '').trim();
+  if (!raw) return '';
+  const candidate = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw.replace(/^\/+/, '');
+  try {
+    return new URL(candidate).toString();
+  } catch {
+    return '';
+  }
+})();
+
+const previousWritingAuthority =
+  previousProfileData.writing && typeof previousProfileData.writing === 'object'
+    ? previousProfileData.writing
+    : { siteUrl: canonicalProfileWebsite, feedUrl: '', feedType: '', items: [] };
+
+let writingAuthority = {
+  siteUrl: canonicalProfileWebsite,
+  feedUrl: '',
+  feedType: '',
+  items: []
+};
+
+if (canonicalProfileWebsite) {
+  const siteHtml = await fetchPublicText(canonicalProfileWebsite).catch(() => null);
+  if (siteHtml === null) {
+    writingAuthority = previousWritingAuthority;
+  } else {
+    const discoveredFeed = discoverSyndicationFeed(siteHtml, canonicalProfileWebsite);
+    if (discoveredFeed) {
+      const feedText = await fetchPublicText(discoveredFeed.url, {
+        Accept: 'application/rss+xml,application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8'
+      }).catch(() => null);
+
+      if (feedText === null) {
+        writingAuthority =
+          String(previousWritingAuthority.feedUrl || '') === discoveredFeed.url
+            ? previousWritingAuthority
+            : writingAuthority;
+      } else {
+        writingAuthority = {
+          siteUrl: canonicalProfileWebsite,
+          feedUrl: discoveredFeed.url,
+          feedType: discoveredFeed.type,
+          items: [...parseSyndicationFeed(feedText, discoveredFeed.url)]
+        };
+      }
+    }
+  }
+}
+
+const writingItems = Array.isArray(writingAuthority.items)
+  ? writingAuthority.items
+      .map(item => ({
+        title: String(item?.title || '').trim(),
+        url: String(item?.url || '').trim(),
+        publishedAt: String(item?.publishedAt || '').trim()
+      }))
+      .filter(item => item.title && /^https?:\/\//.test(item.url))
+      .sort((a, b) =>
+        (Date.parse(b.publishedAt || '') || 0) -
+          (Date.parse(a.publishedAt || '') || 0) ||
+        a.title.localeCompare(b.title)
+      )
+  : [];
+
+writingAuthority = {
+  siteUrl: canonicalProfileWebsite,
+  feedUrl: String(writingAuthority.feedUrl || ''),
+  feedType: String(writingAuthority.feedType || ''),
+  items: writingItems
 };
 
 const githubProfileHtml = await fetchPublicText(
@@ -714,6 +788,7 @@ const allReleases = releaseSnapshot;
 const snapshotJson = JSON.stringify({
   profile: profileAuthority,
   publications: orcidWorks,
+  writing: writingAuthority,
   repositories: snapshotRows,
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
@@ -1631,6 +1706,7 @@ const profileSelections = deriveProfileSelections({
   collaborationPullRequests: recentCollaborationPullRequests,
   releases: allReleases,
   publications: orcidWorks,
+  writing: writingItems,
   capacities: PROFILE_VIEW_CAPACITY
 });
 
@@ -1643,6 +1719,7 @@ const displayExternalContributions = [...profileSelections.collaborationReposito
 const displayCollaborationPullRequests = [...profileSelections.collaborationPullRequests];
 const recentReleases = [...profileSelections.releases];
 const displayOrcidWorks = [...profileSelections.publications];
+const displayWriting = [...profileSelections.writing];
 const longViewRepos = [...profileSelections.longView];
 
 const portfolioRepos = [
@@ -1821,6 +1898,7 @@ const profileData = {
       collaborationPullRequests: displayCollaborationPullRequests.map(item => [item.repository, item.number]),
       releases: recentReleases.map(item => [item.repo, item.tag]),
       publications: displayOrcidWorks.map(item => item.putCode || item.doi || item.url || item.title),
+      writing: displayWriting.map(item => item.url || item.title),
       longView: longViewRepos.map(repo => repo.name)
     }
   },
@@ -1926,6 +2004,7 @@ const profileData = {
       }))
   })),
   publications: orcidWorks,
+  writing: writingAuthority,
   achievements: githubAchievements,
   releases: allReleases,
   stars: {
@@ -1938,6 +2017,8 @@ const profileData = {
     githubMergedPullRequests: 'https://api.github.com/search/issues?q=' + encodeURIComponent(contributorSearchQuery),
     githubGraphql: 'https://api.github.com/graphql',
     githubProfileHtml: 'https://github.com/' + encodeURIComponent(username),
+    profileWebsite: canonicalProfileWebsite || null,
+    writingFeed: writingAuthority.feedUrl || null,
     githubLanguageColors: LANGUAGE_COLOR_CATALOG_URL,
     orcidWorks: orcidId
       ? `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`
@@ -4808,6 +4889,7 @@ const identityMarkdown = (locale = 'en') => {
   }
 
   const context = [
+    profileAuthority.company,
     profileAuthority.location,
     profileAuthority.hireable ? (locale === 'zh' ? '可合作' : 'Open to work') : ''
   ].filter(Boolean).join(' · ');
@@ -4858,6 +4940,29 @@ const publicationsMarkdown = (locale = 'en') => {
     '\n\n</details>';
 };
 
+
+
+const writingMarkdown = (locale = 'en') => {
+  if (!displayWriting.length) return '';
+
+  const summary = locale === 'zh'
+    ? '<summary><b>近期写作</b> · <sub>个人站 RSS / Atom 自动发现</sub></summary>'
+    : '<summary><b>Recent writing</b> · <sub>auto-discovered from personal-site RSS / Atom</sub></summary>';
+
+  let sourceLabel = '';
+  try {
+    sourceLabel = new URL(writingAuthority.feedUrl || writingAuthority.siteUrl).hostname.replace(/^www\./, '');
+  } catch {}
+
+  const rows = displayWriting.map(item => {
+    const published = String(item.publishedAt || '').slice(0, 10);
+    const meta = [published, sourceLabel].filter(Boolean).join(' · ');
+    return '• ' + linkChip(compactText(item.title, 48), item.url, { arrow: true }) +
+      (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') + '<br>';
+  }).join('');
+
+  return '<details open>\n' + summary + '\n\n<br>\n\n' + rows + '\n\n</details>';
+};
 
 
 const longViewMarkdown = (locale = 'en') => {
@@ -5951,6 +6056,7 @@ for (const themeName of Object.keys(themes)) {
 const markerRendererRegistry = Object.freeze({
   profile_identity: identityMarkdown,
   publication_stream: publicationsMarkdown,
+  writing_stream: writingMarkdown,
   current_signal: currentSignalMarkdown,
   selected_systems: selectedSystemsMarkdown,
   repository_catalog: repositoryCatalogMarkdown,
