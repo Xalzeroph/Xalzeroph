@@ -42,8 +42,11 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
 const heroArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),cx=w*(mobile?.73:.82),cy=h*(mobile?.63:.48);
   source=appendStyle(source,
-    '[data-deep-field-object],[data-galaxy-morphology]{opacity:'+(mobile?'.07':'.11')+'}'+
-    '[data-cosmic-scale="galaxy"]{filter:saturate(.72)}'
+    '[data-deep-field-object],[data-galaxy-morphology]{opacity:'+(mobile?'.035':'.055')+'}'+
+    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.20':'.24')+'}'+
+    '[data-hero-secondary-population]{opacity:'+(mobile?'.11':'.14')+'}'+
+    '[data-hero-background-population]{opacity:'+(mobile?'.08':'.10')+'}'+
+    '[data-cosmic-scale="galaxy"]{filter:saturate(.62)}'
   );
   const arcs=[1,1.34,1.72].map((s,i)=>
     '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*.18*s).toFixed(1)+'" ry="'+(h*.09*s).toFixed(1)+'" fill="none" stroke="'+(i===1?p.violet:p.blue)+'" stroke-width="'+(i===0?'1.1':'.7')+'" opacity="'+(.09-i*.015).toFixed(3)+'" stroke-dasharray="'+(3+i*2)+' '+(18+i*7)+'" transform="rotate(-11 '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(70+i*30)+'" dur="'+(22+i*11)+'s" repeatCount="indefinite"/></ellipse>'
@@ -65,6 +68,7 @@ const heroArt=(source,dark,mobile)=>{
 
 const galaxyArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),cx=w*.5,cy=h*(mobile?.52:.50);
+  source=source.replaceAll('ORBIT 01','FIELD 01').replaceAll('ORBIT 02','FIELD 02').replaceAll('ORBIT 03','FIELD 03').replaceAll('ORBIT 04','FIELD 04');
   const contours=[.21,.30,.40,.50].map((r,i)=>
     '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*.34).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width=".65" opacity="'+(.035+i*.012).toFixed(3)+'" stroke-dasharray="'+(2+i)+' '+(18+i*4)+'" transform="rotate('+(i%2?-10:9)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(44+i*18)+'" dur="'+(28+i*9)+'s" repeatCount="indefinite"/></ellipse>'
   ).join('');
@@ -118,7 +122,8 @@ const activityArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark);
   const events=(DATA.contributions?.collaboration?.recentPullRequests||[]).slice(0,mobile?8:14);
   const times=events.map(e=>Date.parse(e.occurredAt||e.mergedAt||e.createdAt||'')).filter(Number.isFinite);
-  const lo=Math.min(...times,Date.now()-30*86400000), hi=Math.max(...times,Date.now()), span=Math.max(1,hi-lo);
+  const now=Date.now(), fallbackLo=now-7*86400000;
+  const lo=times.length?Math.min(...times):fallbackLo, hi=times.length?Math.max(...times):now, span=Math.max(1,hi-lo);
   const trails=events.map((event,i)=>{
     const t=Date.parse(event.occurredAt||event.mergedAt||event.createdAt||'')||lo;
     const x=w*(.10+.82*((t-lo)/span)), lane=i%2, y=h*(lane?.69:.43)+(i%4-1.5)*h*.025;
@@ -132,9 +137,15 @@ const activityArt=(source,dark,mobile)=>{
 
 const observatoryArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),repos=(DATA.repositories?.source||[]).slice().sort((a,b)=>finite(b.stars)-finite(a.stars)).slice(0,6);
+  source=appendStyle(source,
+    '[data-observatory-metric] line{opacity:.42}'+
+    '[data-repo-distribution]{opacity:.88}'+
+    '[data-repo-distribution] line{opacity:.58}'+
+    '[data-current-adoption-constellation]{opacity:.92}'
+  );
   const cx=w*(mobile?.72:.82),cy=h*(mobile?.78:.74),max=Math.max(1,...repos.map(r=>finite(r.stars)+finite(r.forks)*.7));
-  const rings=[.10,.16,.22].map((r,i)=>
-    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*.42).toFixed(1)+'" fill="none" stroke="'+(i===1?p.violet:p.blue)+'" stroke-width=".7" opacity="'+(.06+i*.025).toFixed(3)+'" stroke-dasharray="'+(2+i*2)+' '+(15+i*7)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(48+i*20)+'" dur="'+(20+i*8)+'s" repeatCount="indefinite"/></ellipse>'
+  const rings=[.10,.16,.22,.31].map((r,i)=>
+    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*(i===3?.25:.42)).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width="'+(i===3?'.55':'.7')+'" opacity="'+(.045+i*.018).toFixed(3)+'" stroke-dasharray="'+(2+i*2)+' '+(15+i*7)+'" transform="rotate('+(i===3?-9:0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(48+i*20)+'" dur="'+(20+i*8)+'s" repeatCount="indefinite"/></ellipse>'
   ).join('');
   const nodes=repos.map((repo,i)=>{
     const a=(i/repos.length)*Math.PI*2-.4,x=cx+Math.cos(a)*w*.17,y=cy+Math.sin(a)*h*.095,q=clamp((finite(repo.stars)+finite(repo.forks)*.7)/max);
