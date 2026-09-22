@@ -15,6 +15,7 @@ on:
       - "scripts/profile-motion-dna.mjs"
       - "scripts/profile-scale-contracts.mjs"
       - "scripts/profile-source-client.mjs"
+      - "scripts/profile-taxonomy.mjs"
       - "scripts/profile-writing-source.mjs"
       - "scripts/validate-profile.mjs"
       - "scripts/augment-snake-growth.mjs"
