@@ -32,13 +32,21 @@ MAX_BYTES="${PROFILE_FALLBACK_MAX_BYTES:-6291456}"
 
 cpu_count="$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || echo 2)"
 if [[ -n "${PROFILE_FALLBACK_JOBS:-}" ]]; then
-  JOBS="$PROFILE_FALLBACK_JOBS"
+  ASSEMBLY_JOBS="$PROFILE_FALLBACK_JOBS"
 else
-  JOBS="$cpu_count"
-  (( JOBS > 4 )) && JOBS=4
+  ASSEMBLY_JOBS="$cpu_count"
+  (( ASSEMBLY_JOBS > 4 )) && ASSEMBLY_JOBS=4
 fi
-[[ "$JOBS" =~ ^[1-9][0-9]*$ ]] || { echo "PROFILE_FALLBACK_JOBS must be a positive integer" >&2; exit 1; }
-(( JOBS > 8 )) && JOBS=8
+if [[ -n "${PROFILE_FALLBACK_CAPTURE_JOBS:-}" ]]; then
+  CAPTURE_JOBS="$PROFILE_FALLBACK_CAPTURE_JOBS"
+else
+  CAPTURE_JOBS=$((cpu_count * 2))
+  (( CAPTURE_JOBS > 8 )) && CAPTURE_JOBS=8
+fi
+[[ "$ASSEMBLY_JOBS" =~ ^[1-9][0-9]*$ ]] || { echo "PROFILE_FALLBACK_JOBS must be a positive integer" >&2; exit 1; }
+[[ "$CAPTURE_JOBS" =~ ^[1-9][0-9]*$ ]] || { echo "PROFILE_FALLBACK_CAPTURE_JOBS must be a positive integer" >&2; exit 1; }
+(( ASSEMBLY_JOBS > 8 )) && ASSEMBLY_JOBS=8
+(( CAPTURE_JOBS > 12 )) && CAPTURE_JOBS=12
 
 stems=(header galaxy research)
 locales=("" "-zh")
@@ -124,9 +132,9 @@ with open(sys.argv[2], "w", encoding="utf-8") as handle:
     json.dump(rows, handle)
 PY
 
-echo "capturing ${#sources[@]} fallback surface(s) in one Chromium process with $JOBS page worker(s)"
+echo "capturing ${#sources[@]} fallback surface(s) in one Chromium process with $CAPTURE_JOBS page worker(s)"
 batch_ok=1
-if ! node "$CAPTURE_BATCH" "$CHROME" "$manifest_json" "$TIMES" "$JOBS"; then
+if ! node "$CAPTURE_BATCH" "$CHROME" "$manifest_json" "$TIMES" "$CAPTURE_JOBS"; then
   batch_ok=0
   echo "Shared-browser capture failed; falling back to isolated capture sessions." >&2
 fi
@@ -148,7 +156,7 @@ capture_isolated() {
 }
 
 if (( batch_ok == 0 )); then
-  isolated_jobs="$JOBS"
+  isolated_jobs="$ASSEMBLY_JOBS"
   (( isolated_jobs > 2 )) && isolated_jobs=2
   running=0
   failed=0
@@ -197,11 +205,11 @@ assemble_one() {
   echo "generated $out (${unique_frames} unique frames, ${gif_size} bytes)"
 }
 
-echo "assembling ${#sources[@]} GIF fallback(s) with $JOBS worker(s)"
+echo "assembling ${#sources[@]} GIF fallback(s) with $ASSEMBLY_JOBS worker(s)"
 running=0
 failed=0
 for index in "${!sources[@]}"; do
-  while (( running >= JOBS )); do
+  while (( running >= ASSEMBLY_JOBS )); do
     if wait -n; then :; else failed=1; fi
     running=$((running - 1))
   done
