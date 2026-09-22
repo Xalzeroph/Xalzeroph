@@ -71,6 +71,9 @@ jobs:
           FORCE_PROFILE_PLATFORM: "true"
         run: node scripts/update-profile-platform.mjs
 
+      - name: Connect platform data to visual surfaces
+        run: node scripts/apply-profile-platform-visuals.mjs
+
       - name: Generate and route mobile animation fallbacks
         run: |
           node scripts/profile-visual-qa.mjs
