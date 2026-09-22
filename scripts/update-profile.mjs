@@ -5096,39 +5096,25 @@ const currentSignalMarkdown = (locale = 'en') => {
 
   if (currentNow.building) {
     const item = currentNow.building;
-    const date = String(item.pushedAt || '').slice(0, 10);
-    const meta = [date, item.language || ''].filter(Boolean).join(' · ');
     lanes.push({
       id: 'building',
-      body: linkChip(item.repository, item.url, { strong: true }) +
-        (meta ? '<br><sub>' + xml(meta) + '</sub>' : '')
+      body: linkChip(item.repository, item.url, { strong: true })
     });
   }
 
   if (currentNow.shipping) {
     const item = currentNow.shipping;
-    const date = String(item.publishedAt || '').slice(0, 10);
-    const releaseLabel = compactText(
-      [item.repository, item.tag || item.name].filter(Boolean).join(' · '),
-      44
-    );
     lanes.push({
       id: 'shipping',
-      body: linkChip(releaseLabel, item.url, { strong: true }) +
-        (date ? '<br><sub>' + xml(date) + '</sub>' : '')
+      body: linkChip(item.repository, item.url, { strong: true })
     });
   }
 
   if (currentNow.contributing) {
     const item = currentNow.contributing;
-    const date = String(item.occurredAt || '').slice(0, 10);
-    const label = item.repository + ' #' + String(item.number || '');
-    const title = compactText(item.title || '', 72);
     lanes.push({
       id: 'contributing',
-      body: linkChip(label, item.url, { strong: true }) +
-        (date ? '<br><sub>' + xml(date) + '</sub>' : '') +
-        (title ? '<br><sub>' + xml(title) + '</sub>' : '')
+      body: linkChip(item.repository, item.url, { strong: true })
     });
   }
 
