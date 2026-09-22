@@ -4653,6 +4653,8 @@ const zhSvgReplacements = [
   ['LIVE REPOSITORY DATA → ADAPTIVE PROJECT ORBITS · NO MANUAL MAP', '实时仓库数据 → 自适应项目轨道 · 无需手工映射'],
   ['ADAPTIVE PROJECT ORBITS · LIVE REPOSITORY DATA', '自适应项目轨道 · 实时仓库数据'],
   ['ORBIT', '轨道'],
+  ['STACK', '技术栈'],
+  ['IMPACT', '影响'],
   [' source repos', ' 个源码仓库'],
   [' active / 30d', ' 个近30天活跃'],
   [' stars', ' STAR'],
