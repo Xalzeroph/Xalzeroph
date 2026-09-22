@@ -9,6 +9,10 @@ MONTAGE="$(command -v montage || true)"
 COMPARE="$(command -v compare || true)"
 OUT="profile-qa/$MODE/raster"
 mkdir -p "$OUT"
+cpu_count="$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || echo 2)"
+JOBS="${PROFILE_QA_JOBS:-$cpu_count}"
+[[ "$JOBS" =~ ^[1-9][0-9]*$ ]] || { echo "PROFILE_QA_JOBS must be a positive integer" >&2; exit 1; }
+(( JOBS > 8 )) && JOBS=8
 assets=(
   profile-header-dark.svg profile-galaxy-dark.svg profile-research-dark.svg profile-systems-dark.svg
   profile-footprint-dark.svg profile-activity-dark.svg profile-observatory-dark.svg profile-navigation-dark.svg
@@ -17,14 +21,34 @@ assets=(
   profile-header-mobile-dark.svg profile-galaxy-mobile-dark.svg profile-research-mobile-dark.svg
   profile-systems-mobile-dark.svg profile-footprint-mobile-dark.svg profile-activity-mobile-dark.svg profile-observatory-mobile-dark.svg
 )
-for name in "${assets[@]}"; do
+render_asset() {
+  local name="$1" src out
   src="assets/$name"
-  [[ -f "$src" ]] || { echo "missing $src" >&2; exit 1; }
+  [[ -f "$src" ]] || { echo "missing $src" >&2; return 1; }
   out="$OUT/${name%.svg}.png"
   rsvg-convert -w 1200 "$src" -o "$out"
   identify "$out" >/dev/null
-  [[ "$(stat -c%s "$out")" -gt 5000 ]] || { echo "suspiciously empty raster: $out" >&2; exit 1; }
+  [[ "$(stat -c%s "$out")" -gt 5000 ]] || {
+    echo "suspiciously empty raster: $out" >&2
+    return 1
+  }
+}
+
+running=0
+failed=0
+for name in "${assets[@]}"; do
+  while (( running >= JOBS )); do
+    if wait -n; then :; else failed=1; fi
+    running=$((running - 1))
+  done
+  render_asset "$name" &
+  running=$((running + 1))
 done
+while (( running > 0 )); do
+  if wait -n; then :; else failed=1; fi
+  running=$((running - 1))
+done
+(( failed == 0 )) || { echo "profile QA rasterization failed" >&2; exit 1; }
 if [[ -n "$MONTAGE" ]]; then
   montage "$OUT"/profile-*-dark.png -thumbnail 600x -tile 2x -geometry +12+12 -background '#0b0d12' "profile-qa/contact-sheet-$MODE-dark.png"
   montage "$OUT"/profile-*-light.png -thumbnail 600x -tile 2x -geometry +12+12 -background '#f5f7fa' "profile-qa/contact-sheet-$MODE-light.png"
