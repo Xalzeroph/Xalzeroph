@@ -4576,17 +4576,17 @@ const zhSvgReplacements = [
   ['SYSTEM LIFECYCLE / 13', '系统生命周期 / 13'],
   ['SYSTEM LIFECYCLE', '系统生命周期'],
   ['Creation → latest public push', '创建 → 最近公开推送'],
-  ['Creation → present', '创建 → 最近推送'],
+  ['Creation → present', '创建 → 当前'],
   ['Comparable repository lifetimes · color = primary language · beacon size = active lifetime · pulse = active / 30d.', '可比较的仓库生命周期 · 颜色 = 主语言 · 信标大小 = 活跃生命周期 · 脉冲 = 近 30 天活跃。'],
   ['CREATED → LATEST PUSH', '创建 → 最近推送'],
   ['SAME TIME SCALE · LIVE REPOSITORY LIFECYCLES', '统一时间尺度 · 实时仓库生命周期'],
-  ['SAME TIME SCALE · STABLE PROJECT ACCENTS', '统一时间尺度 · 颜色 = 主语言'],
+  ['SAME TIME SCALE · STABLE PROJECT ACCENTS', '统一时间尺度 · 稳定项目强调色'],
   ['PORTFOLIO EVOLUTION / 18', '项目演化 / 18'],
   ['PORTFOLIO EVOLUTION', '项目演化'],
   ['Repositories across their public lifetimes', '公开生命周期中的仓库演化'],
   ['Each lane spans creation → latest public push · color = primary language.', '每条轨道表示创建 → 最近公开推送 · 颜色 = 主语言。'],
   ['CREATION → LATEST PUBLIC PUSH · OPEN CIRCLE = ORIGIN · FILLED BEACON = CURRENT EDGE', '创建 → 最近公开推送 · 空心圆 = 起点 · 实心信标 = 当前边界'],
-  ['OPEN = CREATED · FILLED = CURRENT HORIZON', '空心 = 创建 · 实心 = 最近公开推送'],
+  ['OPEN = CREATED · FILLED = CURRENT HORIZON', '空心 = 创建 · 实心 = 当前边界'],
   ['SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
   ['Selected systems', '精选系统'],
   ['Selected systems in live orbit', '精选系统实时轨道'],
@@ -5564,7 +5564,7 @@ const mobileSystemsSvg = (themeName) => {
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
     '<rect x="' + trackLeft + '" y="128" width="18" height="' + Math.max(180, height - 182) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="' + trackLeft + ';' + (trackRight - 18) + ';' + trackLeft + '" dur="27s" repeatCount="indefinite"/></rect>' +
     rows +
-    '<text x="34" y="' + (height - 24) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">SAME TIME SCALE · COLOR = PRIMARY LANGUAGE</text>' +
+    '<text x="34" y="' + (height - 24) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">SAME TIME SCALE · STABLE PROJECT ACCENTS</text>' +
   '</svg>';
 };
 
