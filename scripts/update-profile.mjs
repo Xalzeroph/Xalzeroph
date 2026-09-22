@@ -3910,8 +3910,10 @@ const openSourceFootprintSvg = (themeName) => {
   const repos = displayExternalContributions;
   const repoPitch = 52;
   const contentTop = 164;
-  const contentSpan = Math.max(224, Math.max(0, repos.length - 1) * repoPitch);
-  const height = Math.max(470, contentTop + contentSpan + 82);
+  const contentSpan = repos.length <= 1
+    ? 124
+    : Math.max(180, Math.max(0, repos.length - 1) * repoPitch);
+  const height = Math.max(360, contentTop + contentSpan + 64);
   const totalsExternal = repos.reduce((acc,item)=>{
     acc.commits += Number(item.commits||0);
     acc.pullRequests += Number(item.pullRequests||0);
@@ -5587,8 +5589,8 @@ const mobileFootprintSvg = (themeName) => {
   const repos=displayExternalContributions;
   const rowPitch=78;
   const firstRowY=166;
-  const footerSpace=78;
-  const compactSingleRowHeight=330;
+  const footerSpace=58;
+  const compactSingleRowHeight=250;
   const height=Math.max(
     compactSingleRowHeight,
     firstRowY + Math.max(0,repos.length-1)*rowPitch + footerSpace
