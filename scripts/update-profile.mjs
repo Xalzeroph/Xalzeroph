@@ -2817,7 +2817,7 @@ const researchAtlasSvg = (themeName) => {
   const matrixSignals = fitBySpacing(researchSignals, 760, 90);
 
   const left = 72;
-  const top = 148;
+  const top = 190;
   const labelWidth = 260;
   const matrixX = left + labelWidth;
   const colStep = matrixSignals.length > 1
@@ -3258,7 +3258,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
     '<rect x="64" y="132" width="36" height="' + Math.max(120, height - 164) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="64;1100;64" dur="28s" repeatCount="indefinite"/></rect>' +
     nodes +
     '<text x="64" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATED → LATEST PUSH</text>' +
-    '<text x="1136" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS</text>' +
+    '<text x="600" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">SAME TIME SCALE · LIVE REPOSITORY LIFECYCLES</text>' +
     sectionChrome(t, 13, height, 'systems') +
     svgBrandMark(t, 1136, height - 22) +
   '</svg>';
@@ -4598,7 +4598,7 @@ const zhSvgReplacements = [
   ['Creation → latest push', '创建 → 最近推送'],
   ['Comparable repository lifetimes · color = primary language · beacon size = active lifetime · pulse = active / 30d.', '可比较的仓库生命周期 · 颜色 = 主语言 · 信标大小 = 活跃生命周期 · 脉冲 = 近 30 天活跃。'],
   ['CREATED → LATEST PUSH', '创建 → 最近推送'],
-  ['SAME TIME SCALE · NO DUPLICATE DESCRIPTION CARDS', '统一时间尺度 · 不重复描述卡片'],
+  ['SAME TIME SCALE · LIVE REPOSITORY LIFECYCLES', '统一时间尺度 · 实时仓库生命周期'],
   ['SAME TIME SCALE · COLOR = PRIMARY LANGUAGE', '统一时间尺度 · 颜色 = 主语言'],
   ['PORTFOLIO EVOLUTION / 18', '项目演化 / 18'],
   ['PORTFOLIO EVOLUTION', '项目演化'],
