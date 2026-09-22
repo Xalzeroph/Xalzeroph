@@ -1680,7 +1680,7 @@ These continua are placed inside the destination semantic domain so visual trans
 
 ### Navigation as part of the universe
 
-The generated index is no longer a neutral diagram sitting between cosmic surfaces. Desktop navigation now carries a secondary starfield plus counter-rotating orbital traces; mobile navigation carries the same secondary field with a restrained observatory halo. Navigation remains information-neutral, but visually belongs to the same universe.
+The generated index is no longer a neutral diagram sitting between cosmic surfaces. Desktop navigation now carries a secondary starfield plus animated deep-field filament traces and a moving signal point; mobile navigation carries the same secondary field with a lighter filament trace. The index deliberately remains a field rather than an orbital UI, so navigation stays information-neutral while visually belonging to the same universe.
 
 ### Strength hierarchy
 
