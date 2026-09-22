@@ -48,7 +48,7 @@
 
 **Xalzeroph** *(zal-ZEH-roff)* 从代数中的未知数 **X** 开始。
 
-名字中完整保留了 `ZERO`，同时按顺序保留 `ALEPH`——`A–L–E–P–H`——两者共享同一个 `E`。这种重叠让人联想到 $\aleph_0$，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。
+名字中完整保留了 `ZERO`，同时按顺序保留 `ALEPH`——`A–L–E–P–H`——两者共享同一个 `E`。这种重叠让人联想到 ℵ₀，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。
 
 这个名字也有一层文学回声。在 Borges 的作品中，Aleph 是一个包含所有其他点的单一点——无限被压缩进一个奇点。
 
@@ -57,8 +57,8 @@
 </details>
 
 <!-- current_signal starts -->
-<p align="left"><sub><b>实时工作指针</b></sub></p>
-<table data-profile-now-layout="readable-ledger" data-live-lane-count="3"><tbody><tr><td width="100%" valign="top"><sub><b>构建中</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>已发布</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h1697868f.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>协作中</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-haa3c95e4.svg" height="32"></a></td></tr></tbody></table>
+<p align="center"><sub><b>实时工作指针</b></sub></p>
+<table width="100%" data-profile-now-layout="full-width-signal-rail" data-live-lane-count="3"><tbody><tr><td width="33.333%" align="center" valign="middle"><sub><b>构建中</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>已发布</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h1697868f.svg" height="32"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>协作中</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-haa3c95e4.svg" height="32"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
