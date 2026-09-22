@@ -194,23 +194,52 @@ async function captureSurface(entry) {
       deviceScaleFactor: 1,
       mobile: false,
     });
-    await pageSocket.call('Emulation.setVirtualTimePolicy', { policy: 'pause' });
-
     const loaded = pageSocket.waitFor('Page.loadEventFired');
     await pageSocket.call('Page.navigate', { url: pathToFileURL(sourcePath).href });
     await Promise.race([loaded, delay(1500)]);
 
-    let previous = 0;
+    const animationModel = await pageSocket.call('Runtime.evaluate', {
+      expression: `(() => {
+        const root = document.documentElement;
+        if (document.scripts.length > 0) {
+          return { seekable: false, reason: 'script-driven animation' };
+        }
+        const hasSvgTimeline = typeof root.pauseAnimations === 'function' &&
+          typeof root.setCurrentTime === 'function';
+        const webAnimations = document.getAnimations();
+        if (!hasSvgTimeline && webAnimations.length === 0) {
+          return { seekable: false, reason: 'no seekable animation timeline' };
+        }
+        if (hasSvgTimeline) root.pauseAnimations();
+        for (const animation of webAnimations) animation.pause();
+        return { seekable: true, hasSvgTimeline, webAnimationCount: webAnimations.length };
+      })()`,
+      returnByValue: true,
+    });
+    if (!animationModel.result?.value?.seekable) {
+      throw new Error(
+        'direct animation seeking unavailable: ' +
+        (animationModel.result?.value?.reason || 'unknown animation model'),
+      );
+    }
+
     for (let index = 0; index < times.length; index += 1) {
-      const budget = times[index] - previous;
-      previous = times[index];
-      const expired = pageSocket.waitFor('Emulation.virtualTimeBudgetExpired');
-      await pageSocket.call('Emulation.setVirtualTimePolicy', {
-        policy: 'advance',
-        budget,
-        maxVirtualTimeTaskStarvationCount: 10000,
+      const milliseconds = times[index];
+      await pageSocket.call('Runtime.evaluate', {
+        expression: `(() => {
+          const milliseconds = ${JSON.stringify(milliseconds)};
+          const root = document.documentElement;
+          if (typeof root.setCurrentTime === 'function') {
+            root.setCurrentTime(milliseconds / 1000);
+          }
+          for (const animation of document.getAnimations()) {
+            animation.pause();
+            animation.currentTime = milliseconds;
+          }
+          root.getBoundingClientRect();
+          return true;
+        })()`,
       });
-      await withTimeout(expired, 4000, 'virtual time advance');
 
       const screenshot = await withTimeout(
         pageSocket.call('Page.captureScreenshot', {
