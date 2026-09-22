@@ -343,7 +343,7 @@
 
 </details>
 
-## 影响
+## 公开采用
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-zh-dark.svg">
