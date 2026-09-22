@@ -709,6 +709,24 @@ const generatedMarkerBlock = (source, name) =>
   )?.[1] || '';
 
 for (const [locale, source] of readmes) {
+  const relativeProfileSvgRefs = [...source.matchAll(/\b(?:src|srcset)="\.\/assets\/(profile-[^"?]+\.svg)"/g)];
+  if (relativeProfileSvgRefs.length) {
+    fail(locale + ' animated profile SVGs must use raw.githubusercontent.com delivery, not relative GitHub image routing');
+  }
+  const rawProfileSvgRefs = [...source.matchAll(
+    /\b(?:src|srcset)="https:\/\/raw\.githubusercontent\.com\/Xalzeroph\/Xalzeroph\/main\/assets\/(profile-[^"?]+\.svg)\?v=(\d+)"/g
+  )];
+  if (!rawProfileSvgRefs.length) {
+    fail(locale + ' README lost raw GitHub delivery for animated profile SVGs');
+  }
+  for (const match of rawProfileSvgRefs) {
+    if (Number(match[2]) !== PROFILE_RENDER_CONTRACT) {
+      fail(locale + ' raw profile SVG cache-bust version drifted from render contract: ' + match[1]);
+    }
+  }
+}
+
+for (const [locale, source] of readmes) {
   const identityBlock = generatedMarkerBlock(source, 'profile_identity');
   const identityPillRefs = [...identityBlock.matchAll(
     /<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="32"><\/a>/g
