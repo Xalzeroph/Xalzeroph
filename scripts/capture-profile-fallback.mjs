@@ -1,0 +1,219 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+
+const [, , chrome, sourcePath, outputDir, heightArg, timesArg] = process.argv;
+if (!chrome || !sourcePath || !outputDir || !heightArg) {
+  throw new Error('usage: node capture-profile-fallback.mjs <chrome> <source> <output-dir> <height> [times-csv]');
+}
+
+const height = Number(heightArg);
+const times = (timesArg || '500,1800,3100,4400,5700,7000,8300,9600')
+  .split(',')
+  .map(Number)
+  .filter(Number.isFinite);
+
+if (!Number.isFinite(height) || height < 1 || times.length < 2) {
+  throw new Error('invalid fallback capture geometry or frame times');
+}
+
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+class CdpSocket {
+  constructor(url) {
+    this.url = url;
+    this.ws = null;
+    this.sequence = 0;
+    this.pending = new Map();
+    this.waiters = new Map();
+  }
+
+  async open() {
+    this.ws = new WebSocket(this.url);
+    await new Promise((resolve, reject) => {
+      this.ws.addEventListener('open', resolve, { once: true });
+      this.ws.addEventListener('error', reject, { once: true });
+    });
+    this.ws.addEventListener('message', event => {
+      const message = JSON.parse(event.data);
+      if (message.id && this.pending.has(message.id)) {
+        const pending = this.pending.get(message.id);
+        this.pending.delete(message.id);
+        if (message.error) pending.reject(new Error(JSON.stringify(message.error)));
+        else pending.resolve(message.result);
+        return;
+      }
+      if (!message.method || !this.waiters.has(message.method)) return;
+      const waiters = this.waiters.get(message.method);
+      this.waiters.delete(message.method);
+      for (const resolve of waiters) resolve(message.params);
+    });
+    this.ws.addEventListener('close', () => {
+      for (const pending of this.pending.values()) {
+        pending.reject(new Error('CDP socket closed'));
+      }
+      this.pending.clear();
+    });
+  }
+
+  call(method, params = {}) {
+    if (!this.ws) throw new Error('CDP socket is not open');
+    return new Promise((resolve, reject) => {
+      const id = ++this.sequence;
+      this.pending.set(id, { resolve, reject });
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+
+  waitFor(method) {
+    return new Promise(resolve => {
+      const waiters = this.waiters.get(method) || [];
+      waiters.push(resolve);
+      this.waiters.set(method, waiters);
+    });
+  }
+
+  close() {
+    try {
+      this.ws?.close();
+    } catch {}
+  }
+}
+
+async function withTimeout(promise, milliseconds, label) {
+  let timer;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(label + ' timed out')), milliseconds);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function waitForDevTools(profileDir) {
+  const portFile = path.join(profileDir, 'DevToolsActivePort');
+  for (let attempt = 0; attempt < 240; attempt += 1) {
+    try {
+      const lines = (await fs.readFile(portFile, 'utf8')).trim().split(/\r?\n/);
+      const port = Number(lines[0]);
+      if (port && lines[1]) return { port, browserPath: lines[1] };
+    } catch {}
+    await delay(25);
+  }
+  throw new Error('Chrome did not publish DevToolsActivePort');
+}
+
+async function waitForPageTarget(port, expectedUrl) {
+  for (let attempt = 0; attempt < 160; attempt += 1) {
+    const targets = await fetch('http://127.0.0.1:' + port + '/json/list')
+      .then(response => response.json())
+      .catch(() => []);
+    const page =
+      targets.find(target => target.type === 'page' && target.url === expectedUrl) ||
+      targets.find(target => target.type === 'page');
+    if (page?.webSocketDebuggerUrl) return page;
+    await delay(25);
+  }
+  throw new Error('Chrome page target was not available');
+}
+
+async function closeBrowser(port, browserPath) {
+  const socket = new CdpSocket('ws://127.0.0.1:' + port + browserPath);
+  try {
+    await socket.open();
+    socket.call('Browser.close').catch(() => undefined);
+    await delay(100);
+  } catch {
+    // Process termination below is the final fallback.
+  } finally {
+    socket.close();
+  }
+}
+
+await fs.rm(outputDir, { recursive: true, force: true });
+await fs.mkdir(outputDir, { recursive: true });
+const profileDir = path.join(outputDir, 'chrome-profile');
+await fs.mkdir(profileDir, { recursive: true });
+
+const sourceUrl = pathToFileURL(path.resolve(sourcePath)).href;
+const browser = spawn(
+  chrome,
+  [
+    '--headless=new',
+    '--disable-background-networking',
+    '--disable-component-update',
+    '--disable-default-apps',
+    '--disable-extensions',
+    '--disable-features=Translate,MediaRouter,OptimizationHints',
+    '--disable-gpu',
+    '--disable-sync',
+    '--hide-scrollbars',
+    '--metrics-recording-only',
+    '--mute-audio',
+    '--no-first-run',
+    '--no-sandbox',
+    '--force-device-scale-factor=1',
+    '--window-size=720,' + height,
+    '--remote-debugging-port=0',
+    '--user-data-dir=' + profileDir,
+    sourceUrl,
+  ],
+  { stdio: 'ignore' },
+);
+
+let devTools;
+let pageSocket;
+try {
+  devTools = await withTimeout(waitForDevTools(profileDir), 8000, 'Chrome startup');
+  const target = await withTimeout(
+    waitForPageTarget(devTools.port, sourceUrl),
+    5000,
+    'page target discovery',
+  );
+
+  pageSocket = new CdpSocket(target.webSocketDebuggerUrl);
+  await pageSocket.open();
+  await pageSocket.call('Page.enable');
+  await pageSocket.call('Runtime.enable');
+  await pageSocket.call('Emulation.setVirtualTimePolicy', { policy: 'pause' });
+
+  const loadEvent = pageSocket.waitFor('Page.loadEventFired');
+  await pageSocket.call('Page.reload', { ignoreCache: true });
+  await Promise.race([loadEvent, delay(1500)]);
+
+  let previous = 0;
+  for (let index = 0; index < times.length; index += 1) {
+    const budget = times[index] - previous;
+    previous = times[index];
+    if (budget <= 0) throw new Error('frame times must be strictly increasing');
+
+    const expired = pageSocket.waitFor('Emulation.virtualTimeBudgetExpired');
+    await pageSocket.call('Emulation.setVirtualTimePolicy', {
+      policy: 'advance',
+      budget,
+      maxVirtualTimeTaskStarvationCount: 10000,
+    });
+    await withTimeout(expired, 4000, 'virtual time advance');
+
+    const screenshot = await pageSocket.call('Page.captureScreenshot', {
+      format: 'png',
+      fromSurface: true,
+    });
+    const frame = path.join(outputDir, 'frame-' + String(index).padStart(2, '0') + '.png');
+    await fs.writeFile(frame, Buffer.from(screenshot.data, 'base64'));
+  }
+} finally {
+  pageSocket?.close();
+  if (devTools) await closeBrowser(devTools.port, devTools.browserPath);
+  await Promise.race([
+    new Promise(resolve => browser.once('exit', resolve)),
+    delay(1200),
+  ]);
+  if (browser.exitCode === null) browser.kill('SIGKILL');
+  await fs.rm(profileDir, { recursive: true, force: true }).catch(() => undefined);
+}

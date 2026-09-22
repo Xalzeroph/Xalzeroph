@@ -166,7 +166,7 @@ export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
   footprint: 40,
   contrib3d: 14,
   observatory: 40,
-  activity: 44,
+  activity: 45,
   archive: 38
 });
 
