@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 57;
+export const PROFILE_RENDER_CONTRACT = 58;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
