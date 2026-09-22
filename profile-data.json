@@ -1,6 +1,6 @@
 {
   "schemaVersion": 12,
-  "snapshotHash": "cecf059a1ae1df8a537bb331ba351bfaf9319b8982ff245b2e5f412b5eaad3f4",
+  "snapshotHash": "cdd1d47d09120e6d2b80eac6c10a02c332fd0e8d2ef2cdd4561cb9de46880753",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -57,11 +57,11 @@
     },
     "contributing": {
       "repository": "isaac-sim/IsaacLab",
-      "number": 7898,
-      "title": "fix(camera): reject intrinsic matrix batch mismatches",
-      "url": "https://github.com/isaac-sim/IsaacLab/pull/7898",
-      "occurredAt": "2026-09-22T04:47:28Z",
-      "state": "CLOSED"
+      "number": 7893,
+      "title": "Fix DelayBuffer state mutation on invalid lag",
+      "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+      "occurredAt": "2026-09-22T05:47:25Z",
+      "state": "OPEN"
     },
     "site": {
       "url": "https://xalzeroph.github.io/",
@@ -73,9 +73,9 @@
       "languageDiversity": 0.3539278246597007,
       "repositoryConcentration": 0.2222222222222222,
       "repositoryActivity": 0.6666666666666666,
-      "contributionBurstiness": 0.8503750890659878,
-      "contributionMomentum": 0.9999022984156911,
-      "activityIntensity": 0.9722633323698195,
+      "contributionBurstiness": 0.8503362598463473,
+      "contributionMomentum": 0.9999023330023011,
+      "activityIntensity": 0.9722941337743484,
       "continuity": 0.13424657534246576,
       "collaborationBreadth": 0.8646647167633873,
       "collaborationIntensity": 0.9999999732705531,
@@ -85,9 +85,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.826385,
-        "amplitudeScale": 1.155787,
-        "durationScale": 0.870894,
+        "energy": 0.826393,
+        "amplitudeScale": 1.155789,
+        "durationScale": 0.870892,
         "composition": {
           "centerX": 0.4967,
           "centerY": 0.4965,
@@ -153,9 +153,9 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.928937,
-        "amplitudeScale": 1.128891,
-        "durationScale": 0.874713,
+        "energy": 0.928944,
+        "amplitudeScale": 1.128893,
+        "durationScale": 0.874712,
         "composition": {
           "centerX": 0.5882,
           "centerY": 0.5763,
@@ -170,9 +170,9 @@
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.669732,
-        "amplitudeScale": 1.07006,
-        "durationScale": 0.934805,
+        "energy": 0.66974,
+        "amplitudeScale": 1.070062,
+        "durationScale": 0.934803,
         "composition": {
           "centerX": 0.4048,
           "centerY": 0.4174,
@@ -187,9 +187,9 @@
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.930468,
-        "amplitudeScale": 1.143565,
-        "durationScale": 0.866479,
+        "energy": 0.930459,
+        "amplitudeScale": 1.143563,
+        "durationScale": 0.866481,
         "composition": {
           "centerX": 0.4133,
           "centerY": 0.425,
@@ -204,9 +204,9 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.422556,
-        "amplitudeScale": 1.005117,
-        "durationScale": 0.996972,
+        "energy": 0.422575,
+        "amplitudeScale": 1.005122,
+        "durationScale": 0.996967,
         "composition": {
           "centerX": 0.6054,
           "centerY": 0.5888,
@@ -260,9 +260,9 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9275475558266886,
-          "entropy": 0.9188835087183215,
-          "targetCoverage": 0.9270213613949314
+          "coverage": 0.9275475913374256,
+          "entropy": 0.9188834399625438,
+          "targetCoverage": 0.927021350394007
         },
         "languages": {
           "count": 3,
@@ -278,27 +278,27 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9470912052058558,
+          "coverage": 0.9470912052058557,
           "entropy": 0.9495700187750129,
           "targetCoverage": 0.9319312030040021
         },
         "contributorProjects": {
           "count": 1,
-          "coverage": 0.944414568373919,
-          "entropy": 0.18029377129322433,
-          "targetCoverage": 0.808847003406916
+          "coverage": 0.9444145693608011,
+          "entropy": 0.1802937685462311,
+          "targetCoverage": 0.808847002967397
         },
         "collaborationRepositories": {
           "count": 1,
-          "coverage": 0.9342833180104081,
-          "entropy": 0.2053063926850457,
-          "targetCoverage": 0.8128490228296074
+          "coverage": 0.9342833190703781,
+          "entropy": 0.20530638978170668,
+          "targetCoverage": 0.8128490223650731
         },
         "collaborationPullRequests": {
           "count": 2,
-          "coverage": 0.9356358167656791,
-          "entropy": 0.7538208968600053,
-          "targetCoverage": 0.9006113434976009
+          "coverage": 0.935648863524023,
+          "entropy": 0.7537525987383066,
+          "targetCoverage": 0.9006004157981291
         },
         "releases": {
           "count": 3,
@@ -370,7 +370,7 @@
       "collaborationPullRequests": [
         [
           "isaac-sim/IsaacLab",
-          7898
+          7893
         ],
         [
           "00zero-zero/pair-engineering-lab",
@@ -568,7 +568,7 @@
       "from": "2025-09-23T00:00:00.000Z",
       "to": "2026-09-22T23:59:59.000Z",
       "summary": {
-        "total": 6453,
+        "total": 6455,
         "activeDays": 49,
         "maxDay": 1480,
         "longestStreak": 16
@@ -2032,7 +2032,7 @@
         ],
         [
           "2026-09-22",
-          181
+          183
         ]
       ]
     },
@@ -3545,7 +3545,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7902",
             "lastPullRequestTitle": "fix(frame-transformer): keep duplicate implicit offsets distinct",
             "adoptionSignal": 12103,
-            "impactScore": 367.722801
+            "impactScore": 367.722655
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3566,7 +3566,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
             "lastPullRequestTitle": "docs: add Secret rotation",
             "adoptionSignal": 1,
-            "impactScore": 7.641461
+            "impactScore": 7.641458
           },
           {
             "repository": "00zero-zero/github-collaboration-lab",
@@ -3587,7 +3587,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
             "lastPullRequestTitle": "chore: add markdownlint configuration",
             "adoptionSignal": 1,
-            "impactScore": 5.085761
+            "impactScore": 5.085759
           },
           {
             "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -3608,7 +3608,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/20",
             "lastPullRequestTitle": "docs: add shutdown ordering guide",
             "adoptionSignal": 1,
-            "impactScore": 4.457925
+            "impactScore": 4.457923
           },
           {
             "repository": "00zero-zero/research-reproducibility-notes",
@@ -3629,7 +3629,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
             "lastPullRequestTitle": "docs: add hardware provenance guide",
             "adoptionSignal": 1,
-            "impactScore": 4.457923
+            "impactScore": 4.457921
           }
         ]
       },
@@ -3725,24 +3725,24 @@
       ],
       "recentPullRequests": [
         {
-          "occurredAt": "2026-09-22T04:47:28Z",
-          "createdAt": "2026-09-19T10:47:58Z",
-          "url": "https://github.com/isaac-sim/IsaacLab/pull/7898",
-          "title": "fix(camera): reject intrinsic matrix batch mismatches",
-          "number": 7898,
-          "state": "CLOSED",
+          "occurredAt": "2026-09-22T05:47:25Z",
+          "createdAt": "2026-09-19T01:44:22Z",
+          "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+          "title": "Fix DelayBuffer state mutation on invalid lag",
+          "number": 7893,
+          "state": "OPEN",
           "mergedAt": "",
           "repository": "isaac-sim/IsaacLab",
           "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
           "owner": "isaac-sim"
         },
         {
-          "occurredAt": "2026-09-22T04:46:47Z",
-          "createdAt": "2026-09-19T01:44:22Z",
-          "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
-          "title": "Fix DelayBuffer state mutation on invalid lag",
-          "number": 7893,
-          "state": "OPEN",
+          "occurredAt": "2026-09-22T04:47:28Z",
+          "createdAt": "2026-09-19T10:47:58Z",
+          "url": "https://github.com/isaac-sim/IsaacLab/pull/7898",
+          "title": "fix(camera): reject intrinsic matrix batch mismatches",
+          "number": 7898,
+          "state": "CLOSED",
           "mergedAt": "",
           "repository": "isaac-sim/IsaacLab",
           "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
