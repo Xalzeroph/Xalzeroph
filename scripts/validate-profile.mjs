@@ -1856,6 +1856,9 @@ for (const [locale, source] of readmes) {
   const rawProfilePrefix = identityLogin
     ? 'https://raw.githubusercontent.com/' + identityLogin + '/' + identityLogin + '/main/assets/'
     : '';
+  const approvedGifPattern = new RegExp(
+    '^profile-(?:' + mobileGifFallbackStems.join('|') + ')-mobile(?:-zh)?-(?:dark|light)\\.gif$'
+  );
 
   for (const imageSource of localImageSources) {
     if (rawProfilePrefix && imageSource.startsWith(rawProfilePrefix)) {
@@ -1867,9 +1870,13 @@ for (const [locale, source] of readmes) {
         if (Number(match[3]) !== PROFILE_RENDER_CONTRACT) {
           fail(locale + ' canonical same-repository raw image version drifted: ' + imageSource);
         }
-        if (match[2] === 'gif') {
-          const approvedGif = new RegExp(
-            '^profile-(?:' + mobileGifFallbackStems.join('|') + ')-mobile(?:-zh)?-(?:dark|light)\\.gif
+        if (match[2] === 'gif' && !approvedGifPattern.test(match[1])) {
+          fail(locale + ' canonical GIF fallback is outside approved high-motion mobile surfaces: ' + match[1]);
+        }
+        if (!exists('assets/' + match[1])) {
+          fail(locale + ' canonical same-repository raw image has no local source: ' + match[1]);
+        }
+      }
       continue;
     }
 
@@ -1887,7 +1894,6 @@ for (const [locale, source] of readmes) {
     }
   }
 }
-
 for (const [locale, source] of readmes) {
   const achievementBlock = generatedMarkerBlock(source, 'achievement_wall');
   const outsideAchievements = source.replace(
