@@ -28,7 +28,7 @@ export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
   Object.freeze({ id: 'identity-achievements', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Achievement wall', zh: '徽章墙' }) }),
   Object.freeze({ id: 'identity-name', defaultOpen: false, title: Object.freeze({ en: 'On the name — X / ZERO / ALEPH', zh: '关于名字 — X / ZERO / ALEPH' }) }),
 
-  Object.freeze({ id: 'portfolio-selected', defaultOpen: false, title: Object.freeze({ en: 'Repository details', zh: '仓库详情' }) }),
+  Object.freeze({ id: 'portfolio-selected', defaultOpen: false, title: Object.freeze({ en: 'Project notes', zh: '项目说明' }) }),
   Object.freeze({ id: 'portfolio-catalog', defaultOpen: false, title: Object.freeze({ en: 'All public source repositories', zh: '全部公开源码仓库' }) }),
   Object.freeze({ id: 'portfolio-timeline', defaultOpen: false, title: Object.freeze({ en: 'Portfolio timeline', zh: '作品时间轴' }) }),
 
