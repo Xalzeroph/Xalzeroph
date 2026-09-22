@@ -6550,16 +6550,16 @@ const PROFILE_RAW_ASSET_BASE =
 
 const routeAnimatedProfileAssetsToRaw = source => {
   const relativeRouted = source.replace(
-    /\\b(src|srcset)=\"\\.\\/assets\\/(profile-[^\"?]+\\.svg)\"/g,
+    /\b(src|srcset)="\.\/assets\/(profile-[^"?]+\.svg)"/g,
     (_, attribute, fileName) =>
-      attribute + '=\"' + PROFILE_RAW_ASSET_BASE + fileName +
-      '?v=' + PROFILE_RENDER_CONTRACT + '\"'
+      attribute + '="' + PROFILE_RAW_ASSET_BASE + fileName +
+      '?v=' + PROFILE_RENDER_CONTRACT + '"'
   );
   return relativeRouted.replace(
-    /\\b(src|srcset)=\"(https:\\/\\/raw\\.githubusercontent\\.com\\/[^\"]+\\/assets\\/profile-[^\"?]+\\.svg)(?:\\?v=\\d+)?\"/g,
+    /\b(src|srcset)="(https:\/\/raw\.githubusercontent\.com\/[^"]+\/assets\/profile-[^"?]+\.svg)(?:\?v=\d+)?"/g,
     (match, attribute, rawUrl) =>
       rawUrl.startsWith(PROFILE_RAW_ASSET_BASE)
-        ? attribute + '=\"' + rawUrl + '?v=' + PROFILE_RENDER_CONTRACT + '\"'
+        ? attribute + '="' + rawUrl + '?v=' + PROFILE_RENDER_CONTRACT + '"'
         : match
   );
 };
