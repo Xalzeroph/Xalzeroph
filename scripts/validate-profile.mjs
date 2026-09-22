@@ -1471,7 +1471,7 @@ const forbiddenChineseUiFragments = [
   'FORKED REPOS',
   'STAR SHARE / REPOSITORY',
   'CUMULATIVE STAR TRACE',
-  'CURRENT STAR CONSTELLATION',
+  'CURRENT ADOPTION CONSTELLATION',
   'Identity and purpose only · metrics live in their owning domains.',
   '>HOMEPAGE<',
   '>PUBLIC SOURCE<'
@@ -1654,8 +1654,8 @@ for (const theme of ['light', 'dark']) {
     if (!observatory.includes(token)) fail('repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
   const starHistoryLength = Array.isArray(data.stars?.history) ? data.stars.history.length : 0;
-  const expectedStarPanel = starHistoryLength > 1 ? 'CUMULATIVE STAR TRACE' : 'CURRENT STAR CONSTELLATION';
-  const expectedStarPanelZh = starHistoryLength > 1 ? '累计 STAR 轨迹' : '当前 STAR 星座';
+  const expectedStarPanel = starHistoryLength > 1 ? 'CUMULATIVE STAR TRACE' : 'CURRENT ADOPTION CONSTELLATION';
+  const expectedStarPanelZh = starHistoryLength > 1 ? '累计 STAR 轨迹' : '当前采用星座';
   if (!observatory.includes(expectedStarPanel)) {
     fail('repository observatory star panel does not match available history in ' + theme + ': ' + expectedStarPanel);
   }
