@@ -196,12 +196,12 @@ Default visible:
 - navigation;
 - primary surface for each of the five domains;
 - Systems map;
-- repository details;
 - contribution snake;
 - external contributor portfolio when evidence exists.
 
 Collapsed evidence:
 - name semantics;
+- selected repository details;
 - full repository catalog;
 - portfolio timeline;
 - research mosaic/topology;
