@@ -5232,6 +5232,34 @@ const selectedSystemsMarkdown = (locale = 'en') => {
 };
 
 
+const liveTopicDisplayLexicon = (() => {
+  const lexicon = new Map();
+  const corpus = sourceRepos.flatMap(repo => [
+    String(repo.name || ''),
+    String(repo.description || '')
+  ]);
+  for (const text of corpus) {
+    for (const token of text.match(/[A-Za-z][A-Za-z0-9+.#-]*/g) || []) {
+      const key = token.toLowerCase();
+      const current = lexicon.get(key);
+      const mixedCaseSignal = /[A-Z].*[A-Z]|[a-z][A-Z]/.test(token);
+      const currentMixed = current && /[A-Z].*[A-Z]|[a-z][A-Z]/.test(current);
+      if (!current || (mixedCaseSignal && !currentMixed)) {
+        lexicon.set(key, token);
+      }
+    }
+  }
+  return lexicon;
+})();
+
+const semanticFamilyDisplayLabel = value =>
+  String(value || '')
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map(word => liveTopicDisplayLexicon.get(word.toLowerCase()) || titleCaseTopic(word))
+    .join(' ');
+
+
 const repositoryCatalogMarkdown = (locale = 'en') => {
   if (!sourceRepos.length) {
     return locale === 'zh'
@@ -5241,7 +5269,7 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
 
   return repositoryFamilies.map(family => {
     const familyLabel = family.kind === 'signal'
-      ? titleCaseTopic(family.value)
+      ? semanticFamilyDisplayLabel(family.value)
       : (locale === 'zh' ? '主语言 · ' : 'Primary language · ') + family.value;
     const derivation = family.kind === 'signal'
       ? (locale === 'zh' ? '主研究信号' : 'dominant research signal')
