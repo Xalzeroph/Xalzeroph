@@ -1170,7 +1170,7 @@ const animationCeilings = new Map([
   ['name', 74],
   ['publications', 76],
   ['archive', 105],
-  ['navigation', 48],
+  ['navigation', 64],
   ['ticker', 24],
   ['footer', 32],
   ['research-horizon', 56],
@@ -2354,6 +2354,19 @@ for (const contract of domainVisualContracts) {
   const weight = Number(canonicalFocusWeights[contract.domain]);
   if (!Number.isFinite(weight) || weight < .52 || weight > 1) {
     fail('canonical focus weight invalid for ' + contract.domain);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const nav = read('assets/profile-navigation-' + theme + '.svg');
+  const navMobile = read('assets/profile-navigation-mobile-' + theme + '.svg');
+  if (!nav.includes('data-detail-cosmic-field="navigation"') ||
+      !nav.includes('data-navigation-cosmic-orbits="true"')) {
+    fail('desktop navigation lost cosmic field/orbital motion in ' + theme);
+  }
+  if (!navMobile.includes('data-detail-cosmic-field="navigation-mobile"') ||
+      !navMobile.includes('<animateTransform')) {
+    fail('mobile navigation lost cosmic field/orbital motion in ' + theme);
   }
 }
 
