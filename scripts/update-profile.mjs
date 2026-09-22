@@ -2426,6 +2426,17 @@ const profileHeaderSvg = (themeName) => {
       '</radialGradient>' +
     '</defs>' +
     '<rect width="1200" height="500" fill="' + cosmicTheme.bg + '"/>' +
+    volumetricNebulaSvg(1200, 500, 17, 'hero', {
+      intensity: 1.18,
+      focusWeight: 1,
+      motionAmplitude: motionAmplitude * 1.18,
+      durationScale: .82,
+      centerX: mainGalaxyX / 1200,
+      centerY: mainGalaxyY / 500,
+      colorA: semanticColors.violet,
+      colorB: semanticColors.blueBright,
+      colorC: semanticColors.deepBlue
+    }) +
     stars +
     foregroundDust +
     '<circle cx="' + mainGalaxyX.toFixed(1) + '" cy="' + mainGalaxyY.toFixed(1) + '" r="' + (78 + heroGlow * 30).toFixed(1) + '" fill="url(#heroCoreGlow)" opacity="' + (.28 + heroGlow * .28).toFixed(3) + '" data-hero-core-glow="procedural">' +
@@ -2699,6 +2710,17 @@ const galaxyPortfolioSvg = (themeName) => {
       '</radialGradient>' +
     '</defs>' +
     '<rect width="1200" height="640" fill="' + t.bg + '"/>' +
+    volumetricNebulaSvg(1200, 640, 23, 'galaxy', {
+      intensity: 1.04,
+      focusWeight: .94,
+      motionAmplitude: motionAmplitude,
+      durationScale: .92,
+      centerX: cx / 1200,
+      centerY: cy / 640,
+      colorA: semanticColors.deepBlue,
+      colorB: semanticColors.violet,
+      colorC: semanticColors.blue
+    }) +
     stars +
     '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible" data-composition-dna="live">' +
       '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (410 + glowStrength * 62).toFixed(1) +
@@ -2834,6 +2856,18 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
       semanticColors.deepBlue + '" stop-opacity=".18"/><stop offset=".58" stop-color="' + semanticColors.violet +
       '" stop-opacity=".06"/><stop offset="1" stop-color="' + semanticColors.violet + '" stop-opacity="0"/></radialGradient></defs>' +
     '<rect width="720" height="730" fill="' + t.bg + '"/>' +
+    volumetricNebulaSvg(720, 730, 23, 'galaxy', {
+      mobile: true,
+      intensity: .96,
+      focusWeight: .92,
+      motionAmplitude: motionAmplitude * .82,
+      durationScale: .92,
+      centerX: cx / 720,
+      centerY: cy / 730,
+      colorA: semanticColors.deepBlue,
+      colorB: semanticColors.violet,
+      colorC: semanticColors.blue
+    }) +
     stars +
     '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible" data-composition-dna="live">' +
       '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (250+mobileGlow*48).toFixed(1) +
@@ -2940,7 +2974,7 @@ const researchAtlasSvg = (themeName) => {
 
   const footerY = height - 22;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="relation-matrix" data-motion-grammar="${domainVisualManifest.research.motion}" width="1200" height="${height}" viewBox="0 0 1200 ${height}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="${domainVisualManifest.research.visual}" data-motion-grammar="${domainVisualManifest.research.motion}" width="1200" height="${height}" viewBox="0 0 1200 ${height}">
     <rect width="1200" height="${height}" fill="${t.bg}"/>
     ${cosmicEditorialAtmosphereSvg(t, 1, height, 'research')}
     <text x="64" y="42" fill="${t.soft}" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">RESEARCH RELATIONS / 01</text>
@@ -3352,7 +3386,7 @@ const activityFlowSvg = (themeName) => {
     return baseline+entries+tracer;
   };
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="dual-timeline" data-motion-grammar="' + domainVisualManifest.activity.motion + '" width="1200" height="390" viewBox="0 0 1200 390">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="' + domainVisualManifest.activity.visual + '" data-motion-grammar="' + domainVisualManifest.activity.motion + '" width="1200" height="390" viewBox="0 0 1200 390">' +
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 14, 390, 'activity') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY FLOW / 14</text>' +
@@ -3756,7 +3790,7 @@ const profileObservatorySvg = (themeName) => {
       }).join('');
   }
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="spectral-type-grid" data-motion-grammar="' + domainVisualManifest.observatory.motion + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="' + domainVisualManifest.observatory.visual + '" data-motion-grammar="' + domainVisualManifest.observatory.motion + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, height, 'observatory') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PUBLIC ADOPTION / 12</text>' +
@@ -4060,7 +4094,7 @@ const openSourceFootprintSvg = (themeName) => {
     '</g>';
   }).join(''):'<text x="600" y="270" fill="'+t.muted+'" font-family="Georgia,Times New Roman,serif" font-size="18" text-anchor="middle">No public collaboration history in this window.</text>';
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '" data-flow-scope="adaptive-selected" data-flow-commits="' + totalsExternal.commits + '" data-flow-pull-requests="' + totalsExternal.pullRequests + '" data-flow-reviews="' + totalsExternal.reviews + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="' + domainVisualManifest.open.visual + '" data-motion-grammar="' + domainVisualManifest.open.motion + '" data-flow-scope="adaptive-selected" data-flow-commits="' + totalsExternal.commits + '" data-flow-pull-requests="' + totalsExternal.pullRequests + '" data-flow-reviews="' + totalsExternal.reviews + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 9, height, 'open') +
     '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OPEN-SOURCE COLLAB / 09</text>' +
@@ -5545,6 +5579,18 @@ const mobileHeaderSvg = (themeName) => {
       '<radialGradient id="mobileNebulaB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".075"/><stop offset=".58" stop-color="' + semanticColors.cyan + '" stop-opacity=".028"/><stop offset="1" stop-color="' + semanticColors.cyan + '" stop-opacity="0"/></radialGradient>' +
     '</defs>' +
     '<rect width="720" height="680" fill="' + cosmicTheme.bg + '"/>' +
+    volumetricNebulaSvg(720, 680, 17, 'hero', {
+      mobile: true,
+      intensity: 1.08,
+      focusWeight: 1,
+      motionAmplitude: motionAmplitude * .92,
+      durationScale: .86,
+      centerX: mobileGalaxyX / 720,
+      centerY: mobileGalaxyY / 680,
+      colorA: semanticColors.violet,
+      colorB: semanticColors.blueBright,
+      colorC: semanticColors.deepBlue
+    }) +
     stars +
     foregroundDust +
     meteorField +
@@ -5621,7 +5667,7 @@ const mobileResearchSvg = (themeName) => {
       xml(label) + '</text>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" data-mobile-surface="research" data-visual-grammar="relation-matrix" data-motion-grammar="' + domainVisualManifest.research.motion + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="520" viewBox="0 0 720 520" data-mobile-surface="research" data-visual-grammar="' + domainVisualManifest.research.visual + '" data-motion-grammar="' + domainVisualManifest.research.motion + '">' +
     '<rect width="720" height="520" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 1, 520, 'research', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">RESEARCH ATLAS</text>' +
@@ -5709,7 +5755,7 @@ const mobileFootprintSvg = (themeName) => {
       '<circle cx="'+(286+usable).toFixed(1)+'" cy="'+y+'" r="2.6" fill="'+signalColor(i)+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.2+i*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="'+height+'" viewBox="0 0 720 '+height+'" data-mobile-surface="open-source" data-visual-grammar="alluvial-flow" data-motion-grammar="' + domainVisualManifest.open.motion + '" data-flow-scope="adaptive-selected">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="'+height+'" viewBox="0 0 720 '+height+'" data-mobile-surface="open-source" data-visual-grammar="' + domainVisualManifest.open.visual + '" data-motion-grammar="' + domainVisualManifest.open.motion + '" data-flow-scope="adaptive-selected">' +
     '<rect width="720" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 9, height, 'open', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">OPEN-SOURCE COLLAB</text>' +
@@ -5740,7 +5786,7 @@ const mobileObservatorySvg = (themeName) => {
       '<line x1="'+x+'" y1="'+(y+84)+'" x2="'+(x+76)+'" y2="'+(y+84)+'" stroke="'+color+'" stroke-width="1.4" opacity=".58"><animate attributeName="x2" values="'+(x+42)+';'+(x+118)+';'+(x+42)+'" dur="'+(8.5+i*.6).toFixed(1)+'s" repeatCount="indefinite"/></line>' +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory" data-visual-grammar="spectral-type-grid" data-motion-grammar="' + domainVisualManifest.observatory.motion + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory" data-visual-grammar="' + domainVisualManifest.observatory.visual + '" data-motion-grammar="' + domainVisualManifest.observatory.motion + '">' +
     '<rect width="720" height="500" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, 500, 'observatory', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">PUBLIC ADOPTION</text>' +
@@ -5774,7 +5820,7 @@ const mobileActivitySvg = (themeName) => {
       '<text x="82" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+releaseFontSize.toFixed(1)+'">'+xml(releaseLabel)+'</text>' +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" data-mobile-surface="activity" data-visual-grammar="dual-timeline" data-motion-grammar="' + domainVisualManifest.activity.motion + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" data-mobile-surface="activity" data-visual-grammar="' + domainVisualManifest.activity.visual + '" data-motion-grammar="' + domainVisualManifest.activity.motion + '">' +
     '<rect width="720" height="580" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 14, 580, 'activity', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">ACTIVITY</text>' +
