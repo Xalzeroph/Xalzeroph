@@ -59,6 +59,43 @@ if (!motionProbeA.composition ||
   fail('profile composition DNA must remain bounded, deterministic, and directionally explicit');
 }
 
+const expectedDomainSurfaceOwners = Object.freeze({
+  research: 'research',
+  systems: 'portfolio',
+  open: 'open',
+  observatory: 'impact',
+  activity: 'activity',
+  long: 'portfolio'
+});
+for (const contract of domainVisualContracts) {
+  const expectedOwner = expectedDomainSurfaceOwners[contract.domain];
+  if (expectedOwner && contract.owner !== expectedOwner) {
+    fail('visual surface semantic owner drifted: ' + contract.domain + ' -> ' + String(contract.owner));
+  }
+}
+const expectedDetailSurfaceOwners = Object.freeze({
+  capabilities: 'research',
+  'research-mosaic': 'research',
+  topology: 'research',
+  contrib: 'activity',
+  contrib3d: 'activity',
+  terrain: 'activity',
+  trajectory: 'activity',
+  metrics: 'impact',
+  stars: 'impact',
+  milestones: 'impact',
+  cadence: 'activity',
+  console: 'activity',
+  name: 'identity',
+  publications: 'research'
+});
+for (const contract of detailVisualContracts) {
+  const expectedOwner = expectedDetailSurfaceOwners[contract.stem];
+  if (expectedOwner && contract.owner !== expectedOwner) {
+    fail('detail surface semantic owner drifted: ' + contract.stem + ' -> ' + String(contract.owner));
+  }
+}
+
 
 const readme = read('README.md');
 const readmeZh = read('README.zh-CN.md');
