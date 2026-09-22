@@ -5241,10 +5241,8 @@ const liveTopicDisplayLexicon = (() => {
   for (const text of corpus) {
     for (const token of text.match(/[A-Za-z][A-Za-z0-9+.#-]*/g) || []) {
       const key = token.toLowerCase();
-      const current = lexicon.get(key);
       const mixedCaseSignal = /[A-Z].*[A-Z]|[a-z][A-Z]/.test(token);
-      const currentMixed = current && /[A-Z].*[A-Z]|[a-z][A-Z]/.test(current);
-      if (!current || (mixedCaseSignal && !currentMixed)) {
+      if (mixedCaseSignal && !lexicon.has(key)) {
         lexicon.set(key, token);
       }
     }
