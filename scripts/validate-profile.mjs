@@ -1593,8 +1593,8 @@ if (!readme.includes('<summary><b>Portfolio timeline</b>')) fail('English Portfo
 if (!readmeZh.includes('<summary><b>作品时间轴</b>')) fail('Chinese Portfolio timeline must use progressive disclosure');
 if (/^##\s+(?:Galaxy Portfolio|Research Atlas|Systems|Observatory|Long View)\s*$/m.test(readme)) fail('legacy English top-level domain survived IA consolidation');
 if (/^##\s+(?:银河作品集|研究图谱|系统|观测台|长期索引|开源)\s*$/m.test(readmeZh)) fail('legacy Chinese top-level domain survived IA consolidation');
-if (!readme.includes('<summary><b>Repository details</b>')) fail('English selected-system evidence must use progressive disclosure');
-if (!readmeZh.includes('<summary><b>仓库详情</b>')) fail('Chinese selected-system evidence must use progressive disclosure');
+if (!readme.includes('<summary><b>Project notes</b>')) fail('English project evidence must use progressive disclosure');
+if (!readmeZh.includes('<summary><b>项目说明</b>')) fail('Chinese project evidence must use progressive disclosure');
 if (!readme.includes('<summary><b>Activity evidence</b>')) fail('English activity evidence must use progressive disclosure');
 if (!readmeZh.includes('<summary><b>活动证据</b>')) fail('Chinese activity evidence must use progressive disclosure');
 if (!readme.includes('profile-systems-light.svg')) fail('English README system constellation missing');
