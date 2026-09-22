@@ -97,7 +97,7 @@ async function withTimeout(promise, milliseconds, label) {
 
 async function waitForDevTools(profileDir) {
   const portFile = path.join(profileDir, 'DevToolsActivePort');
-  for (let attempt = 0; attempt < 240; attempt += 1) {
+  for (let attempt = 0; attempt < 800; attempt += 1) {
     try {
       const lines = (await fs.readFile(portFile, 'utf8')).trim().split(/\r?\n/);
       const port = Number(lines[0]);
@@ -109,7 +109,7 @@ async function waitForDevTools(profileDir) {
 }
 
 async function waitForPageTarget(port, expectedUrl) {
-  for (let attempt = 0; attempt < 160; attempt += 1) {
+  for (let attempt = 0; attempt < 400; attempt += 1) {
     const targets = await fetch('http://127.0.0.1:' + port + '/json/list')
       .then(response => response.json())
       .catch(() => []);
@@ -148,6 +148,7 @@ const browser = spawn(
     '--disable-background-networking',
     '--disable-component-update',
     '--disable-default-apps',
+    '--disable-dev-shm-usage',
     '--disable-extensions',
     '--disable-features=Translate,MediaRouter,OptimizationHints',
     '--disable-gpu',
@@ -169,10 +170,10 @@ const browser = spawn(
 let devTools;
 let pageSocket;
 try {
-  devTools = await withTimeout(waitForDevTools(profileDir), 8000, 'Chrome startup');
+  devTools = await withTimeout(waitForDevTools(profileDir), 22000, 'Chrome startup');
   const target = await withTimeout(
     waitForPageTarget(devTools.port, sourceUrl),
-    5000,
+    12000,
     'page target discovery',
   );
 
