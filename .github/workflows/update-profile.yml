@@ -89,6 +89,9 @@ jobs:
       - name: Connect platform data to visual surfaces
         run: node scripts/apply-profile-platform-visuals.mjs
 
+      - name: Apply kinetic editorial art direction
+        run: node scripts/apply-profile-art-direction.mjs
+
       - name: Validate structural visual budgets
         run: node scripts/profile-visual-qa.mjs
 
@@ -166,6 +169,7 @@ jobs:
           GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}"           PROFILE_USERNAME="${{ github.repository_owner }}"           FORCE_PROFILE_PLATFORM=true           node scripts/update-profile-platform.mjs
 
           node scripts/apply-profile-platform-visuals.mjs
+          node scripts/apply-profile-art-direction.mjs
           node scripts/profile-visual-qa.mjs
           bash scripts/render-profile-fallbacks.sh
           node scripts/route-profile-mobile-fallbacks.mjs

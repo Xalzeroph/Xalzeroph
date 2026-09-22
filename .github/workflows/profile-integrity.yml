@@ -74,6 +74,9 @@ jobs:
       - name: Connect platform data to visual surfaces
         run: node scripts/apply-profile-platform-visuals.mjs
 
+      - name: Apply kinetic editorial art direction
+        run: node scripts/apply-profile-art-direction.mjs
+
       - name: Generate and route mobile animation fallbacks
         run: |
           node scripts/profile-visual-qa.mjs
