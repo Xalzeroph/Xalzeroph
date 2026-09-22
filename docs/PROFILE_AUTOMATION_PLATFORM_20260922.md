@@ -72,7 +72,7 @@ No subjective skill percentages are generated.
 
 Graph edges combine topic overlap, detected technology overlap, dependency overlap, lexical repository metadata and shared primary language. Node physics expose deterministic mass, luminosity, orbit radius, orbit phase, spectral class and adoption halo. Stable repository identity seeds prevent arbitrary reshuffling when unrelated state changes.
 
-This graph is the authority for future spatial rendering. Visual geometry should consume these values instead of inventing per-surface importance scores.
+This graph is the authority for spatial rendering. The Galaxy now consumes node physics and relation edges as a label-free constellation overlay instead of inventing a second per-surface importance model.
 
 ## Event stream
 
@@ -88,7 +88,7 @@ The platform emits bounded deduplicated events:
 - `TopicEntered`
 - `ExternalPRMerged`
 
-Events record real public state transitions only. They never fabricate activity or create issues/PRs/commits for engagement.
+Events record real public state transitions only. Activity consumes the bounded stream as a label-free meteor-event layer; milestone/release/achievement events may change pulse strength but never fabricate activity or create issues/PRs/commits for engagement.
 
 ## Change graph
 
@@ -113,7 +113,7 @@ PR previews therefore contain both generated source assets and real raster evide
 
 The platform records a global color budget dominated by neutral values with restrained blue, violet, cyan and warm accents. It also records a per-domain motion budget: Hero and Galaxy carry the highest energy; Research and Activity are medium; Systems, Open Source and Observatory are restrained; Navigation and Archive are lowest.
 
-These budgets prevent progressive animation inflation from destroying hierarchy.
+These budgets prevent progressive animation inflation from destroying hierarchy. Current visual integration also projects workflow health into Systems, manifest-derived technology signals into Capability Field, longitudinal adoption into Observatory, and month/year history into Archive without creating duplicate top-level modules.
 
 ## Temporal model
 
