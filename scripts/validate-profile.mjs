@@ -1172,7 +1172,11 @@ const animationCeilings = new Map([
   ['archive', 105],
   ['navigation', 48],
   ['ticker', 24],
-  ['footer', 32]
+  ['footer', 32],
+  ['research-horizon', 56],
+  ['open-horizon', 56],
+  ['activity-horizon', 64],
+  ['adoption-horizon', 56]
 ]);
 
 const animationFloors = new Map([
@@ -1199,7 +1203,11 @@ const animationFloors = new Map([
   ['archive', 6],
   ['navigation', 8],
   ['ticker', 3],
-  ['footer', 8]
+  ['footer', 8],
+  ['research-horizon', 8],
+  ['open-horizon', 8],
+  ['activity-horizon', 10],
+  ['adoption-horizon', 8]
 ]);
 
 for (const asset of expectedAssets) {
@@ -2250,11 +2258,36 @@ for (const theme of ['light','dark']) {
   }
 }
 
-if (transitionPolicy.standalonePanels !== 'event-horizon-only' ||
-    transitionPolicy.style !== 'event-horizon-signal-contour-morph' ||
+if (transitionPolicy.standalonePanels !== 'cosmic-continuum' ||
+    transitionPolicy.style !== 'event-horizon-plus-domain-cosmic-continuum' ||
     transitionPolicy.heroExit !== 'hero-event-horizon' ||
-    transitionPolicy.galaxyExit !== 'galaxy-event-horizon') {
-  fail('profile transition policy drifted from signal-shaped Event Horizon authority');
+    transitionPolicy.galaxyExit !== 'galaxy-event-horizon' ||
+    transitionPolicy.domainBoundary !== 'animated-cosmic-horizon') {
+  fail('profile transition policy drifted from v54 layered cosmic-continuum authority');
+}
+
+for (const theme of ['light','dark']) {
+  const continuumContracts = [
+    ['research-horizon','research','spectral-residue-flow'],
+    ['open-horizon','open','stellar-current-flow'],
+    ['activity-horizon','activity','meteor-crossing-flow'],
+    ['adoption-horizon','adoption','observatory-lens-flow']
+  ];
+  const seenMotions = new Set();
+  for (const [stem, variant, motion] of continuumContracts) {
+    const source = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (!source.includes('data-visual-grammar="cosmic-domain-continuum"') ||
+        !source.includes('data-motion-grammar="' + motion + '"') ||
+        !source.includes('data-cosmic-continuum="true"') ||
+        !source.includes('data-continuum-variant="' + variant + '"') ||
+        !source.includes('data-volumetric-nebula=')) {
+      fail(stem + ' lost its distinct v54 cosmic continuum contract in ' + theme);
+    }
+    seenMotions.add(motion);
+  }
+  if (seenMotions.size !== continuumContracts.length) {
+    fail('cosmic domain transitions collapsed onto repeated motion grammar in ' + theme);
+  }
 }
 
 for (const [locale, source] of readmes) {
@@ -2265,6 +2298,14 @@ for (const [locale, source] of readmes) {
 
   if (!source.includes(heroStem) || !source.includes(galaxyStem)) {
     fail(locale + ' README lost Event Horizon tonal separators');
+  }
+  for (const stem of ['research-horizon','open-horizon','activity-horizon','adoption-horizon']) {
+    const expected = locale === 'zh'
+      ? 'profile-' + stem + '-zh-'
+      : 'profile-' + stem + '-';
+    if (!source.includes(expected)) {
+      fail(locale + ' README lost cosmic domain transition: ' + stem);
+    }
   }
   if (source.includes('profile-transition-')) {
     fail(locale + ' README must not contain generic standalone transition surfaces');
