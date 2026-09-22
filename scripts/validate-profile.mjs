@@ -969,6 +969,25 @@ for (const [locale, source] of readmes) {
 }
 
 for (const theme of ['light', 'dark']) {
+  for (const file of [
+    'assets/profile-galaxy-mobile-' + theme + '.svg',
+    'assets/profile-galaxy-mobile-zh-' + theme + '.svg',
+    'assets/profile-research-mobile-' + theme + '.svg',
+    'assets/profile-research-mobile-zh-' + theme + '.svg',
+    'assets/profile-topology-' + theme + '.svg',
+    'assets/profile-topology-zh-' + theme + '.svg'
+  ]) {
+    const asset = read(file);
+    if (asset.includes('…')) {
+      fail('generated visual must preserve full semantic labels without ellipsis: ' + file);
+    }
+    if (!asset.includes('data-full-label=')) {
+      fail('generated visual lost full-label metadata: ' + file);
+    }
+  }
+}
+
+for (const theme of ['light', 'dark']) {
   for (const stem of ['activity', 'observatory']) {
     const asset = read('assets/profile-' + stem + '-' + theme + '.svg');
     if (asset.includes('…')) {
