@@ -3253,12 +3253,13 @@ const activityFlowSvg = (themeName) => {
       const date=kind==='work'
         ?String(item.pushed_at||'').slice(0,10)
         :String(item.published_at||item.created_at||'').slice(0,10);
-      return '<g data-chronology-event="'+kind+'">' +
+      const labelFontSize = adaptiveFontSize(label, 8.5, 6.2, 14, 0.20);
+      return '<g data-chronology-event="'+kind+'" data-full-label="'+xml(label)+'">' +
         '<line x1="'+x.toFixed(1)+'" y1="'+(y-12)+'" x2="'+x.toFixed(1)+'" y2="'+(y+12)+'" stroke="'+color+'" stroke-width="1.2" opacity=".68"/>' +
         '<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="2.8" fill="'+color+'">' +
           '<animate attributeName="opacity" values=".38;1;.38" dur="'+(4.8+i*.42).toFixed(2)+'s" repeatCount="indefinite"/>' +
         '</circle>' +
-        '<text x="'+x.toFixed(1)+'" y="'+(y-27)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">'+xml(compactText(label,14))+'</text>' +
+        '<text x="'+x.toFixed(1)+'" y="'+(y-27)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+labelFontSize.toFixed(1)+'" font-weight="700" text-anchor="middle">'+xml(label)+'</text>' +
         '<text x="'+x.toFixed(1)+'" y="'+(y+31)+'" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" text-anchor="middle">'+xml(date)+'</text>' +
       '</g>';
     }).join('');
@@ -3622,8 +3623,9 @@ const profileObservatorySvg = (themeName) => {
     const sx=x0+(stars/maxStars)*(x1-x0);
     const fx=x0+(forks/maxForks)*(x1-x0);
     const color=signalColor(i);
-    return '<g data-repo-distribution="'+i+'">' +
-      '<text x="'+x0+'" y="'+(y-9)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="650">'+xml(compactText(repo.name,24))+'</text>' +
+    const nameFontSize = adaptiveFontSize(repo.name, 10, 8.2, 22, 0.16);
+    return '<g data-repo-distribution="'+i+'" data-full-label="'+xml(repo.name)+'">' +
+      '<text x="'+x0+'" y="'+(y-9)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+nameFontSize.toFixed(1)+'" font-weight="650">'+xml(repo.name)+'</text>' +
       '<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="'+t.line+'" stroke-width=".8"/>' +
       '<line x1="'+x0+'" y1="'+y+'" x2="'+sx.toFixed(1)+'" y2="'+y+'" stroke="'+color+'" stroke-width="2.2" opacity=".38"/>' +
       '<circle cx="'+sx.toFixed(1)+'" cy="'+y+'" r="4.6" fill="'+color+'"><animate attributeName="r" values="3.8;5.6;3.8" dur="'+(5.4+i*.29).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
@@ -3660,9 +3662,12 @@ const profileObservatorySvg = (themeName) => {
   }else{
     starPanel='<text x="'+left+'" y="394" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">CURRENT STAR CONSTELLATION</text>' +
       rows.map((repo,i)=>{
-        const x=710+(i%3)*148,y=440+Math.floor(i/3)*70,color=signalColor(i);
-        return '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.1+i*.31).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
-          '<text x="'+(x+12)+'" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="10">'+xml(compactText(repo.name,15))+'</text>';
+        const x=704+(i%2)*208,y=438+Math.floor(i/2)*42,color=signalColor(i);
+        const nameFontSize = adaptiveFontSize(repo.name, 10, 7.8, 18, 0.18);
+        return '<g data-adoption-repo-label="'+i+'" data-full-label="'+xml(repo.name)+'">' +
+          '<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"><animate attributeName="opacity" values=".3;1;.3" dur="'+(5.1+i*.31).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
+          '<text x="'+(x+12)+'" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+nameFontSize.toFixed(1)+'">'+xml(repo.name)+'</text>' +
+        '</g>';
       }).join('');
   }
 
@@ -5654,19 +5659,22 @@ const mobileActivitySvg = (themeName) => {
   const work=fitBySpacing(recent,232,58), releases=fitBySpacing(recentReleases,138,46);
   const workSvg=work.map((repo,i)=>{
     const y=166+i*58;
-    return '<g data-mobile-work="'+i+'">' +
+    const nameFontSize = adaptiveFontSize(repo.name, 15, 10.8, 20, 0.30);
+    return '<g data-mobile-work="'+i+'" data-full-label="'+xml(repo.name)+'">' +
       '<line x1="54" y1="'+(y-9)+'" x2="54" y2="'+(y+9)+'" stroke="'+semanticColors.blue+'" stroke-width="1.4"/>' +
       '<circle cx="54" cy="'+y+'" r="2.7" fill="'+semanticColors.blue+'"><animate attributeName="opacity" values=".35;1;.35" dur="'+(5+i*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
-      '<text x="82" y="'+(y+5)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="700">'+xml(compactText(repo.name,26))+'</text>' +
+      '<text x="82" y="'+(y+5)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+nameFontSize.toFixed(1)+'" font-weight="700">'+xml(repo.name)+'</text>' +
       '<text x="660" y="'+(y+5)+'" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="end">'+xml(String(repo.pushed_at||'').slice(0,10))+'</text>' +
     '</g>';
   }).join('');
   const releaseSvg=releases.map((release,i)=>{
     const y=410+i*46;
-    return '<g data-mobile-release="'+i+'">' +
+    const releaseLabel = release.repo+' · '+(release.tag||release.name);
+    const releaseFontSize = adaptiveFontSize(releaseLabel, 13, 9.8, 34, 0.16);
+    return '<g data-mobile-release="'+i+'" data-full-label="'+xml(releaseLabel)+'">' +
       '<line x1="54" y1="'+(y-8)+'" x2="54" y2="'+(y+8)+'" stroke="'+semanticColors.violet+'" stroke-width="1.4"/>' +
       '<circle cx="54" cy="'+y+'" r="2.7" fill="'+semanticColors.violet+'"><animate attributeName="opacity" values=".35;1;.35" dur="'+(5.4+i*.5).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
-      '<text x="82" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="13">'+xml(compactText(release.repo+' · '+(release.tag||release.name),42))+'</text>' +
+      '<text x="82" y="'+(y+4)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+releaseFontSize.toFixed(1)+'">'+xml(releaseLabel)+'</text>' +
     '</g>';
   }).join('');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="580" viewBox="0 0 720 580" data-mobile-surface="activity" data-visual-grammar="dual-timeline" data-motion-grammar="' + domainVisualManifest.activity.motion + '">' +
