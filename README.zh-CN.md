@@ -1,15 +1,15 @@
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-header-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-header-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-header-zh-light.svg">
-  <img alt="实时 GitHub 资料页头。" src="./assets/profile-header-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-zh-light.svg?v=55">
+  <img alt="实时 GitHub 资料页头。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-zh-light.svg?v=55" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-horizon-zh-light.svg">
-  <img alt="动态深空事件视界过渡。" src="./assets/profile-horizon-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-zh-light.svg?v=55">
+  <img alt="动态深空事件视界过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-zh-light.svg?v=55" width="100%">
 </picture>
 
 <p align="right"><a href="./README.md"><img alt="English" src="./assets/links/language-english-hdf2d7441.svg" height="32"></a> &nbsp;<a href="./README.zh-CN.md"><img alt="中文" src="./assets/links/language-hfa8da8e8.svg" height="32"></a></p>
@@ -39,9 +39,9 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-name-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-name-zh-light.svg">
-  <img alt="解释 X、ZERO、ALEPH、aleph-zero 与无限关系的动态身份几何图。" src="./assets/profile-name-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-light.svg?v=55">
+  <img alt="解释 X、ZERO、ALEPH、aleph-zero 与无限关系的动态身份几何图。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-light.svg?v=55" width="100%">
 </picture>
 
 <br>
@@ -63,11 +63,11 @@
 
 <!-- profile_index starts -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">
-  <img alt="由当前 README 章节结构自动生成的深空阅读索引。" src="./assets/profile-navigation-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-zh-light.svg?v=55">
+  <img alt="由当前 README 章节结构自动生成的深空阅读索引。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-zh-light.svg?v=55" width="100%">
 </picture>
 
 <p align="center"><sub>档案索引</sub><br><a href="#作品"><img alt="作品" src="./assets/links/anchor-hba3fd90c.svg" height="32"></a> &nbsp;·&nbsp; <a href="#研究与技术"><img alt="研究与技术" src="./assets/links/anchor-h6e22dded.svg" height="32"></a> &nbsp;·&nbsp; <a href="#开源协作"><img alt="开源协作" src="./assets/links/anchor-h937a3bd5.svg" height="32"></a> &nbsp;·&nbsp; <a href="#活动"><img alt="活动" src="./assets/links/anchor-hc16c20c0.svg" height="32"></a><br><a href="#公开采用"><img alt="公开采用" src="./assets/links/anchor-hd1410143.svg" height="32"></a></p>
@@ -76,27 +76,27 @@
 ## 作品
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-galaxy-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-zh-light.svg">
-  <img alt="由自适应精选公开仓库生成的实时项目星系。" src="./assets/profile-galaxy-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-zh-light.svg?v=55">
+  <img alt="由自适应精选公开仓库生成的实时项目星系。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-zh-light.svg?v=55" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-horizon-zh-light.svg">
-  <img alt="动态银河到编辑页面的事件视界过渡。" src="./assets/profile-galaxy-horizon-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-zh-light.svg?v=55">
+  <img alt="动态银河到编辑页面的事件视界过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-zh-light.svg?v=55" width="100%">
 </picture>
 
 ### 系统图谱
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-systems-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-systems-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-systems-zh-light.svg">
-  <img alt="由当前精选仓库生成的空间星座式系统索引。" src="./assets/profile-systems-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-zh-light.svg?v=55">
+  <img alt="由当前精选仓库生成的空间星座式系统索引。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-zh-light.svg?v=55" width="100%">
 </picture>
 
 <details>
@@ -144,11 +144,11 @@
 ### 作品时间轴
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-archive-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-archive-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-archive-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-archive-zh-light.svg">
-  <img alt="按仓库创建时间与最近公开推送时间展示的项目演化时间场。" src="./assets/profile-archive-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-zh-light.svg?v=55">
+  <img alt="按仓库创建时间与最近公开推送时间展示的项目演化时间场。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-zh-light.svg?v=55" width="100%">
 </picture>
 
 <!-- long_view starts -->
@@ -160,17 +160,17 @@
 ## 研究与技术
 
 <picture data-cosmic-boundary="research">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-horizon-zh-light.svg">
-  <img alt="进入研究与技术域的动态光谱星云过渡。" src="./assets/profile-research-horizon-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-zh-light.svg?v=55">
+  <img alt="进入研究与技术域的动态光谱星云过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-zh-light.svg?v=55" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-research-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-research-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-zh-light.svg">
-  <img alt="由实时仓库证据生成的深空光谱研究信号场。" src="./assets/profile-research-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-zh-light.svg?v=55">
+  <img alt="由实时仓库证据生成的深空光谱研究信号场。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-zh-light.svg?v=55" width="100%">
 </picture>
 
 <details open>
@@ -181,9 +181,9 @@
 ### 能力场
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-capabilities-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-capabilities-zh-light.svg">
-  <img alt="代码语言与研究信号的双极坐标能力场。" src="./assets/profile-capabilities-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-zh-light.svg?v=55">
+  <img alt="代码语言与研究信号的双极坐标能力场。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-zh-light.svg?v=55" width="100%">
 </picture>
 
 </details>
@@ -196,9 +196,9 @@
 ### 研究构成
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-mosaic-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-mosaic-zh-light.svg">
-  <img alt="按实时研究信号权重生成的加权研究马赛克。" src="./assets/profile-research-mosaic-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-zh-light.svg?v=55">
+  <img alt="按实时研究信号权重生成的加权研究马赛克。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-zh-light.svg?v=55" width="100%">
 </picture>
 
 </details>
@@ -211,9 +211,9 @@
 ### 研究拓扑
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-topology-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-topology-zh-light.svg">
-  <img alt="根据公开 GitHub 元数据生成的动态仓库与研究主题拓扑。" src="./assets/profile-topology-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-zh-light.svg?v=55">
+  <img alt="根据公开 GitHub 元数据生成的动态仓库与研究主题拓扑。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-zh-light.svg?v=55" width="100%">
 </picture>
 
 </details>
@@ -229,17 +229,17 @@
 ## 开源协作
 
 <picture data-cosmic-boundary="open">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-open-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-open-horizon-zh-light.svg">
-  <img alt="进入开源协作域的动态星流过渡。" src="./assets/profile-open-horizon-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-zh-light.svg?v=55">
+  <img alt="进入开源协作域的动态星流过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-zh-light.svg?v=55" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footprint-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-footprint-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-zh-light.svg">
-  <img alt="由提交、PR 与评审生成的深空光谱公开协作线场。" src="./assets/profile-footprint-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-zh-light.svg?v=55">
+  <img alt="由提交、PR 与评审生成的深空光谱公开协作线场。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-zh-light.svg?v=55" width="100%">
 </picture>
 
 <!-- contributor_projects starts -->
@@ -269,17 +269,17 @@
 ## 活动
 
 <picture data-cosmic-boundary="activity">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-horizon-zh-light.svg">
-  <img alt="进入活动域的动态流星过渡。" src="./assets/profile-activity-horizon-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-light.svg?v=55">
+  <img alt="进入活动域的动态流星过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-light.svg?v=55" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-activity-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-activity-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
-  <img alt="由近期推送与发布生成的深空时间序列。" src="./assets/profile-activity-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-light.svg?v=55">
+  <img alt="由近期推送与发布生成的深空时间序列。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-light.svg?v=55" width="100%">
 </picture>
 
 ### 贡献贪吃蛇
@@ -300,35 +300,35 @@
 ### 贡献遥测
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib-zh-light.svg">
-  <img alt="包含 365 天热力图、贡献总量、活跃天数、连续贡献、峰值日与上一窗口对比的贡献遥测。" src="./assets/profile-contrib-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-light.svg?v=55">
+  <img alt="包含 365 天热力图、贡献总量、活跃天数、连续贡献、峰值日与上一窗口对比的贡献遥测。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-light.svg?v=55" width="100%">
 </picture>
 
 ### 贡献深度场
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-contrib3d-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-contrib3d-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-contrib3d-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-contrib3d-zh-light.svg">
-  <img alt="由同一份实时 365 天 GitHub 贡献日历生成的等距三维贡献深度场。" src="./assets/profile-contrib3d-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-zh-light.svg?v=55">
+  <img alt="由同一份实时 365 天 GitHub 贡献日历生成的等距三维贡献深度场。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-zh-light.svg?v=55" width="100%">
 </picture>
 
 ### 贡献地形
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-terrain-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-terrain-zh-light.svg">
-  <img alt="根据 GitHub 贡献日历生成的动态贡献地形。" src="./assets/profile-terrain-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-light.svg?v=55">
+  <img alt="根据 GitHub 贡献日历生成的动态贡献地形。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-light.svg?v=55" width="100%">
 </picture>
 
 ### 活动轨迹
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-trajectory-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-trajectory-zh-light.svg">
-  <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="./assets/profile-trajectory-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-zh-light.svg?v=55">
+  <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-zh-light.svg?v=55" width="100%">
 </picture>
 
 </details>
@@ -339,9 +339,9 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-cadence-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-cadence-zh-light.svg">
-  <img alt="最近 180 天推送与发布事件的动态节奏栅格。" src="./assets/profile-cadence-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-light.svg?v=55">
+  <img alt="最近 180 天推送与发布事件的动态节奏栅格。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-light.svg?v=55" width="100%">
 </picture>
 
 </details>
@@ -360,17 +360,17 @@
 ## 公开采用
 
 <picture data-cosmic-boundary="adoption">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-adoption-horizon-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-adoption-horizon-zh-light.svg">
-  <img alt="进入公开采用域的动态观测透镜过渡。" src="./assets/profile-adoption-horizon-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-zh-light.svg?v=55">
+  <img alt="进入公开采用域的动态观测透镜过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-zh-light.svg?v=55" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-observatory-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-zh-light.svg">
-  <img alt="以光谱排版呈现的仓库组合事实观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-mobile-zh-dark.svg?v=55">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-mobile-zh-light.svg?v=55">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-zh-light.svg?v=55">
+  <img alt="以光谱排版呈现的仓库组合事实观测台。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-zh-light.svg?v=55" width="100%">
 </picture>
 
 <details>
@@ -381,25 +381,25 @@
 ### 开源脉搏
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-metrics-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-metrics-zh-light.svg">
-  <img alt="包含源码仓库数量、Star、Fork、语言构成与近期推送的详细仓库脉搏。" src="./assets/profile-metrics-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-zh-light.svg?v=55">
+  <img alt="包含源码仓库数量、Star、Fork、语言构成与近期推送的详细仓库脉搏。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-zh-light.svg?v=55" width="100%">
 </picture>
 
 ### Star 趋势
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-stars-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-stars-zh-light.svg">
-  <img alt="公共源码仓库的聚合 Star 历史。" src="./assets/profile-stars-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-zh-light.svg?v=55">
+  <img alt="公共源码仓库的聚合 Star 历史。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-zh-light.svg?v=55" width="100%">
 </picture>
 
 ### 里程碑
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-milestones-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-milestones-zh-light.svg">
-  <img alt="根据仓库与贡献数据生成的客观 GitHub 里程碑。" src="./assets/profile-milestones-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-zh-light.svg?v=55">
+  <img alt="根据仓库与贡献数据生成的客观 GitHub 里程碑。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-zh-light.svg?v=55" width="100%">
 </picture>
 
 </details>
@@ -415,7 +415,7 @@
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footer-zh-light.svg">
-  <img alt="" src="./assets/profile-footer-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-zh-dark.svg?v=55">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-zh-light.svg?v=55">
+  <img alt="" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-zh-light.svg?v=55" width="100%">
 </picture>
