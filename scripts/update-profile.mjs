@@ -1254,6 +1254,81 @@ const animatedStarfieldSvg = (width, height, count, seedOffset = 0, options = {}
   '</g>';
 };
 
+
+const volumetricNebulaSvg = (width, height, index, domainId = 'field', options = {}) => {
+  const mobile = Boolean(options.mobile);
+  const intensity = Math.max(.35, Math.min(1.25, Number(options.intensity ?? .78)));
+  const focusWeight = Math.max(.35, Math.min(1, Number(options.focusWeight ?? .70)));
+  const motionAmplitude = Math.max(.6, Number(options.motionAmplitude ?? 1));
+  const durationScale = Math.max(.72, Number(options.durationScale ?? 1));
+  const safeId = String(domainId).replace(/[^a-z0-9-]+/gi, '-').toLowerCase();
+  const prefix = 'vol-nebula-' + safeId + '-' + index + (mobile ? '-m' : '-d');
+  const colorA = options.colorA || signalColor(index);
+  const colorB = options.colorB || signalColor(index + 3);
+  const colorC = options.colorC || semanticColors.deepBlue;
+  const cx = width * Number(options.centerX ?? (mobile ? .64 : .64));
+  const cy = height * Number(options.centerY ?? .50);
+  const spreadX = width * (mobile ? .44 : .38);
+  const spreadY = height * (mobile ? .26 : .24);
+  const warpScale = (mobile ? 12 : 18) * intensity;
+  const farOpacity = (.055 + intensity * .060) * (.75 + focusWeight * .25);
+  const midOpacity = (.070 + intensity * .078) * (.76 + focusWeight * .24);
+  const nearOpacity = (.042 + intensity * .060) * (.74 + focusWeight * .26);
+  const dur = seconds => (seconds * durationScale).toFixed(1);
+
+  return '<g data-volumetric-nebula="' + safeId + '" data-nebula-motion="turbulence-drift-breathe" data-nebula-animated="true">' +
+    '<defs>' +
+      '<filter id="' + prefix + '-warp" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="3" seed="' + ((index * 17 + (mobile ? 7 : 3)) % 97 + 1) + '" result="noise">' +
+          '<animate attributeName="baseFrequency" values=".006 .011;.010 .017;.007 .009;.006 .011" dur="' + dur(32) + 's" repeatCount="indefinite"/>' +
+        '</feTurbulence>' +
+        '<feDisplacementMap in="SourceGraphic" in2="noise" scale="' + warpScale.toFixed(1) + '" xChannelSelector="R" yChannelSelector="B">' +
+          '<animate attributeName="scale" values="' + (warpScale * .55).toFixed(1) + ';' + (warpScale * 1.22).toFixed(1) + ';' + (warpScale * .72).toFixed(1) + ';' + (warpScale * .55).toFixed(1) + '" dur="' + dur(27) + 's" repeatCount="indefinite"/>' +
+        '</feDisplacementMap>' +
+      '</filter>' +
+      '<radialGradient id="' + prefix + '-far" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + colorC + '" stop-opacity=".82"/>' +
+        '<stop offset=".48" stop-color="' + colorA + '" stop-opacity=".34"/>' +
+        '<stop offset="1" stop-color="' + colorA + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="' + prefix + '-mid" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + colorB + '" stop-opacity=".62"/>' +
+        '<stop offset=".44" stop-color="' + colorA + '" stop-opacity=".30"/>' +
+        '<stop offset="1" stop-color="' + colorB + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="' + prefix + '-near" cx=".5" cy=".5" r=".5">' +
+        '<stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".46"/>' +
+        '<stop offset=".38" stop-color="' + colorB + '" stop-opacity=".22"/>' +
+        '<stop offset="1" stop-color="' + colorB + '" stop-opacity="0"/>' +
+      '</radialGradient>' +
+    '</defs>' +
+    '<g data-nebula-depth="far" filter="url(#' + prefix + '-warp)" opacity="' + farOpacity.toFixed(3) + '">' +
+      '<ellipse cx="' + (cx - spreadX * .52).toFixed(1) + '" cy="' + (cy - spreadY * .18).toFixed(1) + '" rx="' + (spreadX * 1.12).toFixed(1) + '" ry="' + (spreadY * 1.02).toFixed(1) + '" fill="url(#' + prefix + '-far)">' +
+        '<animate attributeName="cx" values="' + (cx - spreadX * .62).toFixed(1) + ';' + (cx - spreadX * .34).toFixed(1) + ';' + (cx - spreadX * .58).toFixed(1) + ';' + (cx - spreadX * .62).toFixed(1) + '" dur="' + dur(38) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="cy" values="' + (cy - spreadY * .28).toFixed(1) + ';' + (cy - spreadY * .04).toFixed(1) + ';' + (cy - spreadY * .34).toFixed(1) + ';' + (cy - spreadY * .28).toFixed(1) + '" dur="' + dur(43) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="rx" values="' + (spreadX * 1.00).toFixed(1) + ';' + (spreadX * 1.20).toFixed(1) + ';' + (spreadX * 1.06).toFixed(1) + ';' + (spreadX * 1.00).toFixed(1) + '" dur="' + dur(31) + 's" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<animateTransform attributeName="transform" type="translate" values="' + (-18 * motionAmplitude).toFixed(1) + ' ' + (-6 * motionAmplitude).toFixed(1) + ';' + (24 * motionAmplitude).toFixed(1) + ' ' + (10 * motionAmplitude).toFixed(1) + ';' + (-8 * motionAmplitude).toFixed(1) + ' ' + (16 * motionAmplitude).toFixed(1) + ';' + (-18 * motionAmplitude).toFixed(1) + ' ' + (-6 * motionAmplitude).toFixed(1) + '" dur="' + dur(44) + 's" repeatCount="indefinite"/>' +
+    '</g>' +
+    '<g data-nebula-depth="mid" filter="url(#' + prefix + '-warp)" opacity="' + midOpacity.toFixed(3) + '">' +
+      '<ellipse cx="' + (cx + spreadX * .34).toFixed(1) + '" cy="' + (cy + spreadY * .18).toFixed(1) + '" rx="' + (spreadX * .86).toFixed(1) + '" ry="' + (spreadY * .76).toFixed(1) + '" fill="url(#' + prefix + '-mid)">' +
+        '<animate attributeName="cx" values="' + (cx + spreadX * .22).toFixed(1) + ';' + (cx + spreadX * .48).toFixed(1) + ';' + (cx + spreadX * .30).toFixed(1) + ';' + (cx + spreadX * .22).toFixed(1) + '" dur="' + dur(29) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="cy" values="' + (cy + spreadY * .08).toFixed(1) + ';' + (cy + spreadY * .31).toFixed(1) + ';' + (cy + spreadY * .02).toFixed(1) + ';' + (cy + spreadY * .08).toFixed(1) + '" dur="' + dur(35) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="ry" values="' + (spreadY * .68).toFixed(1) + ';' + (spreadY * .88).toFixed(1) + ';' + (spreadY * .72).toFixed(1) + ';' + (spreadY * .68).toFixed(1) + '" dur="' + dur(26) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".58;.96;.66;.58" dur="' + dur(21) + 's" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<animateTransform attributeName="transform" type="translate" values="' + (15 * motionAmplitude).toFixed(1) + ' ' + (9 * motionAmplitude).toFixed(1) + ';' + (-22 * motionAmplitude).toFixed(1) + ' ' + (-12 * motionAmplitude).toFixed(1) + ';' + (11 * motionAmplitude).toFixed(1) + ' ' + (-18 * motionAmplitude).toFixed(1) + ';' + (15 * motionAmplitude).toFixed(1) + ' ' + (9 * motionAmplitude).toFixed(1) + '" dur="' + dur(34) + 's" repeatCount="indefinite"/>' +
+    '</g>' +
+    '<g data-nebula-depth="near" opacity="' + nearOpacity.toFixed(3) + '">' +
+      '<ellipse cx="' + (cx - spreadX * .06).toFixed(1) + '" cy="' + (cy + spreadY * .46).toFixed(1) + '" rx="' + (spreadX * .62).toFixed(1) + '" ry="' + (spreadY * .42).toFixed(1) + '" fill="url(#' + prefix + '-near)">' +
+        '<animate attributeName="opacity" values=".44;.94;.52;.44" dur="' + dur(17) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="rx" values="' + (spreadX * .54).toFixed(1) + ';' + (spreadX * .70).toFixed(1) + ';' + (spreadX * .58).toFixed(1) + ';' + (spreadX * .54).toFixed(1) + '" dur="' + dur(23) + 's" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<animateTransform attributeName="transform" type="translate" values="0 0;' + (9 * motionAmplitude).toFixed(1) + ' ' + (-11 * motionAmplitude).toFixed(1) + ';' + (-7 * motionAmplitude).toFixed(1) + ' ' + (8 * motionAmplitude).toFixed(1) + ';0 0" dur="' + dur(25) + 's" repeatCount="indefinite"/>' +
+    '</g>' +
+  '</g>';
+};
+
 const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', options = {}) => {
   const width = Number(options.width || 1200);
   const mobile = Boolean(options.mobile);
@@ -1282,9 +1357,9 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
   const compositionAngle = Number(composition.baseRotation || 0);
   const colorA = signalColor(index);
   const colorB = signalColor(index + 3);
-  const xMin = mobile ? width * .52 : width * .70;
-  const xMax = width - (mobile ? 18 : 40);
-  const yMin = mobile ? 112 : 116;
+  const xMin = mobile ? 18 : 36;
+  const xMax = width - (mobile ? 18 : 36);
+  const yMin = mobile ? 92 : 96;
   const yMax = Math.max(yMin + 40, height - (mobile ? 28 : 42));
   const starMaximum = mobile
     ? Number(spec.stars?.mobile || 12)
@@ -1314,6 +1389,15 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
       motion: profile.motion
     }
   );
+  const volumetricNebula = volumetricNebulaSvg(width, height, index, domainId, {
+    mobile,
+    intensity: (mobile ? .78 : .90) + focusWeight * .16,
+    focusWeight,
+    motionAmplitude,
+    durationScale: dna?.durationScale || 1,
+    centerX: mobile ? .62 : .60,
+    centerY: .52
+  });
 
   const sx = value => mobile ? value * .60 : value;
   const sy = value => mobile ? value * .94 : value;
@@ -1417,8 +1501,8 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     '" data-motion-dna-seed="' + (dna?.seed || '00000000') +
     '" data-motion-energy="' + Number(dna?.energy ?? .5).toFixed(3) +
     '" data-visual-focus-weight="' + focusWeight.toFixed(3) +
-    '" data-composition-dna="live" opacity="' + (.44 + focusWeight * .38).toFixed(3) + '">' +
-    starfield + phenomenon +
+    '" data-composition-dna="live" opacity="' + (.62 + focusWeight * .28).toFixed(3) + '">' +
+    volumetricNebula + starfield + phenomenon +
     '</g>' +
     '<!-- cosmic-atmosphere:end -->';
 };
