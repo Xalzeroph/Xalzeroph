@@ -4,18 +4,13 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-CHROME="${PROFILE_CHROME_PATH:-$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)}"
-IM="${PROFILE_IMAGEMAGICK_PATH:-$(command -v magick || command -v convert || true)}"
-CAPTURE="$ROOT/scripts/capture-profile-fallback.mjs"
+MODE="${1:-render}"
+[[ "$MODE" == "render" || "$MODE" == "--count" ]] || {
+  echo "usage: $0 [--count]" >&2
+  exit 2
+}
 
-if [[ -z "$CHROME" ]]; then
-  echo "Chrome/Chromium is required for animated SVG fallback capture." >&2
-  exit 1
-fi
-if [[ -z "$IM" ]]; then
-  echo "ImageMagick is required for GIF fallback assembly." >&2
-  exit 1
-fi
+CAPTURE="$ROOT/scripts/capture-profile-fallback.mjs"
 if [[ ! -f "$CAPTURE" ]]; then
   echo "Missing fallback capture helper: $CAPTURE" >&2
   exit 1
@@ -61,12 +56,6 @@ for key, value in sorted(data.items()):
 PY
 )
 
-work_root="$(mktemp -d)"
-logs_dir="$work_root/logs"
-updates_dir="$work_root/updates"
-mkdir -p "$logs_dir" "$updates_dir"
-trap 'rm -rf "$work_root"' EXIT
-
 sources=()
 keys=()
 
@@ -79,7 +68,7 @@ for stem in "${stems[@]}"; do
       source_hash="$(sha256sum "$src" | awk '{print $1}')"
       render_key="$(printf '%s|%s' "$source_hash" "$renderer_fingerprint" | sha256sum | awk '{print $1}')"
       if [[ -f "$out" && "${cached[$src]:-}" == "$render_key" ]]; then
-        echo "unchanged fallback source: $src"
+        [[ "$MODE" == "render" ]] && echo "unchanged fallback source: $src"
         continue
       fi
       sources+=("$src")
@@ -88,10 +77,32 @@ for stem in "${stems[@]}"; do
   done
 done
 
+if [[ "$MODE" == "--count" ]]; then
+  printf '%d\n' "${#sources[@]}"
+  exit 0
+fi
+
 if (( ${#sources[@]} == 0 )); then
   echo "all animated fallbacks are current"
   exit 0
 fi
+
+CHROME="${PROFILE_CHROME_PATH:-$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)}"
+IM="${PROFILE_IMAGEMAGICK_PATH:-$(command -v magick || command -v convert || true)}"
+if [[ -z "$CHROME" ]]; then
+  echo "Chrome/Chromium is required for animated SVG fallback capture." >&2
+  exit 1
+fi
+if [[ -z "$IM" ]]; then
+  echo "ImageMagick is required for GIF fallback assembly." >&2
+  exit 1
+fi
+
+work_root="$(mktemp -d)"
+logs_dir="$work_root/logs"
+updates_dir="$work_root/updates"
+mkdir -p "$logs_dir" "$updates_dir"
+trap 'rm -rf "$work_root"' EXIT
 
 echo "rendering ${#sources[@]} fallback surface(s) with $JOBS parallel browser session(s)"
 

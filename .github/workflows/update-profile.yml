@@ -44,18 +44,16 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Ensure deterministic rendering tools
+      - name: Ensure PR visual QA tools
+        if: github.event_name == 'pull_request'
         run: |
           missing=()
           command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            command -v rsvg-convert >/dev/null 2>&1 || missing+=(librsvg2-bin)
-          fi
+          command -v rsvg-convert >/dev/null 2>&1 || missing+=(librsvg2-bin)
           if [ "${#missing[@]}" -gt 0 ]; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends "${missing[@]}"
           fi
-          command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1
 
       - name: Capture committed visual baseline
         if: github.event_name == 'pull_request'
@@ -98,7 +96,23 @@ jobs:
       - name: Validate structural visual budgets
         run: node scripts/profile-visual-qa.mjs
 
+      - name: Plan animated mobile fallbacks
+        id: fallback-plan
+        run: echo "count=$(bash scripts/render-profile-fallbacks.sh --count)" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure fallback rendering tools
+        if: steps.fallback-plan.outputs.count != '0'
+        run: |
+          missing=()
+          command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
+          if [ "${#missing[@]}" -gt 0 ]; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+          fi
+          command -v google-chrome >/dev/null 2>&1 || command -v google-chrome-stable >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1
+
       - name: Generate animated mobile fallbacks
+        if: steps.fallback-plan.outputs.count != '0'
         run: bash scripts/render-profile-fallbacks.sh
 
       - name: Route mobile cosmic surfaces to GIF fallbacks

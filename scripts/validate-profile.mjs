@@ -437,6 +437,21 @@ if (!workflow.includes('scripts/augment-snake-growth.mjs') ||
     !workflow.includes('Grow snake one segment per eaten contribution cell')) {
   fail('workflow must augment Platane/snk with one-cell-one-segment growth');
 }
+if ((workflow.match(/node scripts\/update-profile\.mjs/g) || []).length !== 1) {
+  fail('profile writer must materialize public profile state exactly once per run');
+}
+if ((workflow.match(/node scripts\/update-profile-platform\.mjs/g) || []).length !== 1) {
+  fail('profile writer must derive platform state exactly once per run');
+}
+for (const required of [
+  'id: fallback-plan',
+  'scripts/render-profile-fallbacks.sh --count',
+  "if: steps.fallback-plan.outputs.count != '0'",
+]) {
+  if (!workflow.includes(required)) {
+    fail('profile writer is missing fallback fast-path contract: ' + required);
+  }
+}
 const integrityWorkflow = read('.github/workflows/profile-integrity.yml');
 for (const forbidden of [
   'uses: Platane/snk/svg-only@v3',
@@ -463,6 +478,10 @@ for (const required of [
 }
 if (!integrityWorkflow.includes('contents: read')) {
   fail('profile integrity workflow must keep read-only contents permission');
+}
+if (!integrityWorkflow.includes('workflow_run:') ||
+    !integrityWorkflow.includes('workflows: ["Update profile"]')) {
+  fail('profile integrity workflow must audit completed profile writer runs');
 }
 
 const updaterSource = read('scripts/update-profile.mjs');

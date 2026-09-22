@@ -2,6 +2,9 @@ name: Profile integrity
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Update profile"]
+    types: [completed]
   push:
     branches: [main]
     paths:
@@ -18,15 +21,18 @@ permissions:
   contents: read
 
 concurrency:
-  group: profile-integrity-${{ github.ref }}
+  group: profile-integrity-${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
 
       - uses: actions/setup-node@v7.0.0
         with:
