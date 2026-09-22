@@ -1702,15 +1702,7 @@ const contributionRhythmSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="contribution-telemetry" data-motion-grammar="heatmap-pulse" width="1200" height="330" viewBox="0 0 1200 330">' +
     '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
-    detailCosmicBackdropSvg(t, 1200, 330, 5, 'navigation') +
-    '<g data-navigation-cosmic-orbits="true" opacity=".42">' +
-      '<ellipse cx="600" cy="176" rx="488" ry="88" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".55" opacity=".24" stroke-dasharray="2 16">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 600 176" to="360 600 176" dur="88s" repeatCount="indefinite"/>' +
-      '</ellipse>' +
-      '<ellipse cx="600" cy="176" rx="362" ry="62" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".5" opacity=".18" stroke-dasharray="1 18">' +
-        '<animateTransform attributeName="transform" type="rotate" from="360 600 176" to="0 600 176" dur="116s" repeatCount="indefinite"/>' +
-      '</ellipse>' +
-    '</g>' +
+    detailCosmicBackdropSvg(t, 1200, 330, 3, 'contrib') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" letter-spacing="1.8">CONTRIBUTION TELEMETRY / 03</text>' +
     '<text x="64" y="76" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">365 days of public GitHub contribution evidence</text>' +
     monthLabels.join('') + weekdayLabels + squares +
@@ -5645,6 +5637,15 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
       '<stop offset="0" stop-color="' + semanticColors.deepBlue + '"/><stop offset=".26" stop-color="' + semanticColors.blue + '"/><stop offset=".52" stop-color="' + semanticColors.violet + '"/><stop offset=".76" stop-color="' + semanticColors.cyan + '"/><stop offset="1" stop-color="' + semanticColors.teal + '"/>' +
     '</linearGradient></defs>' +
     '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 1200, 330, 5, 'navigation') +
+    '<g data-navigation-cosmic-orbits="true" opacity=".42">' +
+      '<ellipse cx="600" cy="176" rx="488" ry="88" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".55" opacity=".24" stroke-dasharray="2 16">' +
+        '<animateTransform attributeName="transform" type="rotate" from="0 600 176" to="360 600 176" dur="88s" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<ellipse cx="600" cy="176" rx="362" ry="62" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".5" opacity=".18" stroke-dasharray="1 18">' +
+        '<animateTransform attributeName="transform" type="rotate" from="360 600 176" to="0 600 176" dur="116s" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+    '</g>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">' + title + '</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">' + subtitle + '</text>' +
     '<text x="1136" y="42" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="700" text-anchor="end">' + countLabel + ' / ' + headings.length + '</text>' +
@@ -5872,11 +5873,7 @@ const mobileSystemsSvg = (themeName) => {
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="' + height + '" viewBox="0 0 720 ' + height + '" data-mobile-surface="systems" data-layout="adaptive-safe-rows" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
-    detailCosmicBackdropSvg(t, 720, height, 5, 'navigation-mobile') +
-    '<ellipse cx="430" cy="' + (height*.52).toFixed(1) + '" rx="230" ry="' + Math.max(82,height*.20).toFixed(1) + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".7" opacity=".16" stroke-dasharray="2 18">' +
-      '<animateTransform attributeName="transform" type="rotate" from="0 430 ' + (height*.52).toFixed(1) + '" to="360 430 ' + (height*.52).toFixed(1) + '" dur="96s" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values=".08;.26;.08" dur="18s" repeatCount="indefinite"/>' +
-    '</ellipse>' +
+
     cosmicEditorialAtmosphereSvg(t, 13, height, 'systems', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEM LIFECYCLE</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
@@ -6058,6 +6055,11 @@ const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
     ' width="720" height="' + height + '" viewBox="0 0 720 ' + height +
     '" data-section-count="' + headings.length + '" data-mobile-surface="navigation" data-visual-grammar="field-index" data-motion-grammar="index-trace">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
+    detailCosmicBackdropSvg(t, 720, height, 5, 'navigation-mobile') +
+    '<ellipse cx="430" cy="' + (height*.52).toFixed(1) + '" rx="230" ry="' + Math.max(82,height*.20).toFixed(1) + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".7" opacity=".16" stroke-dasharray="2 18">' +
+      '<animateTransform attributeName="transform" type="rotate" from="0 430 ' + (height*.52).toFixed(1) + '" to="360 430 ' + (height*.52).toFixed(1) + '" dur="96s" repeatCount="indefinite"/>' +
+      '<animate attributeName="opacity" values=".08;.26;.08" dur="18s" repeatCount="indefinite"/>' +
+    '</ellipse>' +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">' + (locale === 'zh' ? '深空索引' : 'DEEP FIELD INDEX') + '</text>' +
     '<text x="34" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">' + (locale === 'zh'
       ? items.length + ' 个信息域，一条连续阅读场'
