@@ -4931,7 +4931,7 @@ const zhSvgReplacements = [
   ['FORKED REPOS', '有 FORK 仓库'],
   ['STAR SHARE / REPOSITORY', 'STAR 占比 / 仓库'],
   ['CUMULATIVE STAR TRACE', '累计 STAR 轨迹'],
-  ['CURRENT STAR CONSTELLATION', '当前 STAR 星座'],
+  ['CURRENT ADOPTION CONSTELLATION', '当前采用星座'],
   ['Repository health, one glance', '一屏观察仓库健康状态'],
   ['FACTS · NO CONTRIBUTION DUPLICATION', '事实层 · 不重复贡献信息'],
   ['REPOSITORY FRESHNESS / DAYS SINCE PUSH', '仓库新鲜度 / 距离最近推送天数'],
