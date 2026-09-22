@@ -1382,7 +1382,7 @@ const forbiddenChineseUiFragments = [
   'Portfolio scale and propagation, one glance',
   'OWNED FACTS · REPOS / STARS / FORKS',
   'STAR DISTRIBUTION / REPOSITORY',
-  'PORTFOLIO SNAPSHOT',
+  'ADOPTION SNAPSHOT',
   'STARRED REPOS',
   'FORKED REPOS',
   'STAR SHARE / REPOSITORY',
@@ -1566,7 +1566,7 @@ for (const theme of ['light', 'dark']) {
 
   const observatory = read('assets/profile-observatory-' + theme + '.svg');
   const observatoryZh = read('assets/profile-observatory-zh-' + theme + '.svg');
-  for (const token of ['STAR DISTRIBUTION / REPOSITORY', 'PORTFOLIO SNAPSHOT', 'STAR SHARE / REPOSITORY']) {
+  for (const token of ['STAR DISTRIBUTION / REPOSITORY', 'ADOPTION SNAPSHOT', 'STAR SHARE / REPOSITORY']) {
     if (!observatory.includes(token)) fail('repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
   const starHistoryLength = Array.isArray(data.stars?.history) ? data.stars.history.length : 0;
@@ -1578,7 +1578,7 @@ for (const theme of ['light', 'dark']) {
   for (const forbidden of ['LANGUAGE', 'DAYS SINCE PUSH', 'RELEASE', 'ACTIVE / 30D', 'CONTRIBUTION / 53 WEEKS', 'COLLAB PRS / 365D', 'TRAJECTORY / CURRENT']) {
     if (observatory.includes(forbidden)) fail('repository observatory crosses information-domain ownership: ' + forbidden + ' in ' + theme);
   }
-  for (const token of ['STAR 分布 / 仓库', '仓库组合快照', 'STAR 占比 / 仓库']) {
+  for (const token of ['STAR 分布 / 仓库', '采用信号快照', 'STAR 占比 / 仓库']) {
     if (!observatoryZh.includes(token)) fail('Chinese repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
   if (!observatoryZh.includes(expectedStarPanelZh)) {
