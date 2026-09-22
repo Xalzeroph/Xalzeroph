@@ -3,6 +3,7 @@ import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRAC
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
+import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
@@ -10,6 +11,23 @@ const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
 
 const failures = [];
 const fail = (message) => failures.push(message);
+const taxonomyProbe = deriveRepositoryFamilies({
+  repositories: [
+    { name: 'agent-core', language: 'Python', stars: 2, pushedAt: '2026-09-20T00:00:00Z' },
+    { name: 'vision-tool', language: 'Rust', stars: 1, pushedAt: '2026-09-19T00:00:00Z' }
+  ],
+  researchSignals: [
+    { slug: 'agents', repositoryScores: [{ repository: 'agent-core', score: 8 }] }
+  ],
+  selectedSignalSlugs: ['agents'],
+  minSignalScore: 2.5
+});
+if (taxonomyProbe.length !== 2 ||
+    taxonomyProbe[0]?.key !== 'signal:agents' ||
+    taxonomyProbe[1]?.key !== 'language:Rust') {
+  fail('repository taxonomy deterministic signal/fallback probe failed');
+}
+
 const writingDiscoveryProbe = discoverSyndicationFeed(
   '<html><head><link rel="alternate" type="application/atom+xml" href="/feed.xml"></head></html>',
   'https://example.com/about'
@@ -385,6 +403,16 @@ const selectedOpenSourceFlowTotals = (
     return acc;
   }, { commits: 0, pullRequests: 0, reviews: 0 });
 
+
+const expectedRepositoryFamilies = deriveRepositoryFamilies({
+  repositories: Array.isArray(data.repositories?.source) ? data.repositories.source : [],
+  researchSignals: Array.isArray(data.researchSignals) ? data.researchSignals : [],
+  selectedSignalSlugs: Array.isArray(data.visualModel?.selection?.researchSignals)
+    ? data.visualModel.selection.researchSignals
+    : [],
+  minSignalScore: 2.5
+});
+
 const canonicalLogin = String(data.identity?.login || '').trim();
 
 const contributorPortfolio = data.contributions?.collaboration?.contributorPortfolio || {};
@@ -420,6 +448,7 @@ const authorityScriptFiles = Object.freeze([
   'scripts/profile-visual-contracts.mjs',
   'scripts/profile-composition-contracts.mjs',
   'scripts/profile-source-client.mjs',
+  'scripts/profile-taxonomy.mjs',
   'scripts/profile-scale-contracts.mjs'
 ]);
 const authoritySource = authorityScriptFiles.map(read).join('\n');
@@ -618,10 +647,32 @@ for (const [locale, source] of readmes) {
   const catalogMatch = source.match(
     /<!-- repository_catalog starts -->([\s\S]*?)<!-- repository_catalog ends -->/
   );
-  const links = catalogMatch ? [...catalogMatch[1].matchAll(/<a\s+href=/g)].length : 0;
+  const catalogBody = catalogMatch?.[1] || '';
+  const links = [...catalogBody.matchAll(/<a\s+href=/g)].length;
   const expected = Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0;
   if (links !== expected) {
     fail(locale + ' repository catalog count does not match canonical source repositories');
+  }
+
+  const familyKeys = [...catalogBody.matchAll(/<!-- repository_family:([^\s]+) -->/g)]
+    .map(match => decodeURIComponent(match[1]));
+  const expectedFamilyKeys = expectedRepositoryFamilies.map(family => family.key);
+  if (JSON.stringify(familyKeys) !== JSON.stringify(expectedFamilyKeys)) {
+    fail(
+      locale + ' repository taxonomy families drifted from canonical derivation: ' +
+      JSON.stringify(familyKeys) + ' != ' + JSON.stringify(expectedFamilyKeys)
+    );
+  }
+
+  const repoNames = Array.isArray(data.repositories?.source)
+    ? data.repositories.source.map(repo => String(repo?.name || '')).filter(Boolean)
+    : [];
+  for (const name of repoNames) {
+    const token = 'alt="' + name.replaceAll('&', '&amp;').replaceAll('"', '&quot;') + '"';
+    const occurrences = catalogBody.split(token).length - 1;
+    if (occurrences !== 1) {
+      fail(locale + ' repository catalog must expose each source repository exactly once: ' + name);
+    }
   }
 }
 
