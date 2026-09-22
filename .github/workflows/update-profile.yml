@@ -47,8 +47,8 @@ jobs:
       - name: Ensure deterministic rendering tools
         run: |
           missing=()
-          command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
+            command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
             command -v rsvg-convert >/dev/null 2>&1 || missing+=(librsvg2-bin)
           fi
           if [ "${#missing[@]}" -gt 0 ]; then
@@ -57,7 +57,6 @@ jobs:
               sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${missing[@]}"
             fi
           fi
-          command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1
 
       - name: Capture committed visual baseline
         if: github.event_name == 'pull_request'
@@ -100,7 +99,22 @@ jobs:
       - name: Validate structural visual budgets
         run: node scripts/profile-visual-qa.mjs
 
+      - name: Plan animated mobile fallbacks
+        id: fallback-plan
+        run: echo "needs_render=$(bash scripts/render-profile-fallbacks.sh --needs-render)" >> "$GITHUB_OUTPUT"
+
+      - name: Ensure GIF encoder
+        if: steps.fallback-plan.outputs.needs_render == 'true'
+        run: |
+          if ! command -v convert >/dev/null 2>&1 && ! command -v magick >/dev/null 2>&1; then
+            if ! sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends imagemagick; then
+              sudo apt-get update -qq
+              sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends imagemagick
+            fi
+          fi
+
       - name: Generate animated mobile fallbacks
+        if: steps.fallback-plan.outputs.needs_render == 'true'
         run: bash scripts/render-profile-fallbacks.sh
 
       - name: Route mobile cosmic surfaces to GIF fallbacks
