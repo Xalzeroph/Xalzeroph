@@ -55,10 +55,12 @@ Owned surfaces:
 
 The former Systems and Long View top-level domains are consolidated here because both describe the same object set — repositories/projects — at different scales.
 
-Allowed repeated facts inside Portfolio:
-- repository name;
-- language/license metadata;
-- lifecycle relation.
+Allowed facts inside Portfolio:
+- repository/project identity;
+- project description and license;
+- creation → present tenure.
+
+Technology/language facts are owned by Research & Technology, even when they originate from repositories.
 
 Disallowed:
 - stars/forks as Galaxy encoding;
@@ -118,9 +120,9 @@ Owned surfaces:
 - star history;
 - objective milestones.
 
-Achievements are not Impact: they are GitHub identity signals and therefore live in the intro.
+Achievements are not Public Adoption: they are GitHub identity signals and therefore live in the intro.
 
-The profile updater workflow badge is not Impact either. It is page infrastructure and belongs in the footer/meta layer.
+The profile updater workflow badge is not Public Adoption either. It is page infrastructure and belongs in the footer/meta layer.
 
 ## Ownership matrix
 
@@ -131,7 +133,8 @@ The profile updater workflow badge is not Impact either. It is page infrastructu
 | Name semantics | Intro | nothing |
 | Current Building / Shipping / Contributing | Intro / Current Signal | repository names only when needed for context |
 | Repository/project identity | Portfolio | repository name as a relationship label |
-| Repository description, language, license | Portfolio | language may also participate in Research capability aggregation, never as duplicated per-repo cards |
+| Repository description / license | Portfolio | project name as a relationship label only |
+| Language / code stack / technical capability | Research & Technology | repository name only when explaining a research relationship |
 | Repository lifecycle | Portfolio | repository name only |
 | Research signals / topology / capabilities | Research & Technology | related repository names only |
 | Publications / writing | Research & Technology | nothing |
@@ -157,11 +160,11 @@ The Galaxy is now a **portfolio-only** visualization.
 It may encode:
 - adaptively selected project/repository identity;
 - selected vs supporting compositional role;
-- repository language/license as project metadata.
+- stable compositional project accent with no technical meaning.
 
 It must not encode:
 - research scores;
-- language-share percentages;
+- language names, language shares, or code-stack facts;
 - star/fork magnitude;
 - contribution totals;
 - activity recency;
@@ -219,7 +222,8 @@ The architecture is not a prose convention.
 
 - profile-composition-contracts.mjs defines top-level order, required owned surfaces, disclosure policy and cross-domain reference policy.
 - profile-visual-contracts.mjs separates visual/motion domain from semantic owner.
-- validate-profile.mjs rejects legacy top-level domains, misplaced contribution surfaces, duplicate ticker/console rendering, cross-domain surface leakage and a Galaxy that reintroduces research/stack/impact metrics.
+- validate-profile.mjs rejects legacy top-level domains, misplaced contribution surfaces, duplicate ticker/console rendering, cross-domain surface leakage, Portfolio activity/technology leakage, Public Adoption activity/portfolio-size leakage, and a Galaxy that reintroduces research/stack/adoption metrics.
+- the first-pass visual budget is 12 surfaces and the total content-surface budget is 24, keeping one deliberate expansion slot above the current 11 / 23 generated state.
 - the profile generator remains data-driven; there are no manual repository allowlists.
 
 ## Result
