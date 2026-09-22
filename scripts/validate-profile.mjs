@@ -1826,6 +1826,24 @@ for (const theme of ['light','dark']) {
   if (/<rect\b[^>]*height="16"/.test(mobileFootprint)) {
     fail('mobile open-source view regressed to block progress bars in ' + theme);
   }
+  const mobileFootprintRoot = mobileFootprint.match(/^<svg\b[^>]*>/)?.[0] || '';
+  const mobileFootprintHeight = Number(
+    mobileFootprintRoot.match(/\bheight="([\d.]+)"/)?.[1] || 0
+  );
+  const selectedCollaborationCount = selectedCollaborationRepositories.size;
+  const expectedMobileFootprintHeight = Math.max(
+    330,
+    166 + Math.max(0, selectedCollaborationCount - 1) * 78 + 78
+  );
+  if (!mobileFootprintRoot.includes('data-flow-scope="adaptive-selected"')) {
+    fail('mobile open-source view lost adaptive-selected scope in ' + theme);
+  }
+  if (Math.abs(mobileFootprintHeight - expectedMobileFootprintHeight) > .5) {
+    fail(
+      'mobile open-source height must adapt to selected repository count in ' +
+      theme + ': ' + mobileFootprintHeight + ' != ' + expectedMobileFootprintHeight
+    );
+  }
   if ((structuralMobileActivity.match(/<circle\b/g) || []).length > 10) {
     fail('mobile activity regressed to oversized event markers in ' + theme);
   }
