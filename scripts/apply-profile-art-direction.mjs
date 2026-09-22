@@ -124,7 +124,8 @@ const activityArt=(source,dark,mobile)=>{
     const x=w*(.10+.82*((t-lo)/span)), lane=i%2, y=h*(lane?.69:.43)+(i%4-1.5)*h*.025;
     const len=w*(mobile?.035:.05)*(String(event.state||'').toUpperCase()==='MERGED'?1.15:.72);
     const color=String(event.state||'').toUpperCase()==='MERGED'?p.cyan:p.violet;
-    return '<g data-activity-pulse="'+esc(event.repository||'')+'"><line x1="'+(x-len).toFixed(1)+'" y1="'+(y+len*.12).toFixed(1)+'" x2="'+(x+len*.22).toFixed(1)+'" y2="'+(y-len*.08).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.65:.85)+'" opacity=".13"><animate attributeName="opacity" values=".04;.34;.04" dur="'+(7+i%6*1.6)+'s" repeatCount="indefinite"/></line><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(mobile?1.1:1.45)+'" fill="'+color+'" opacity=".42"/></g>';
+    const tick=(mobile?2.4:3.2);
+    return '<g data-activity-pulse="'+esc(event.repository||'')+'"><line x1="'+(x-len).toFixed(1)+'" y1="'+(y+len*.12).toFixed(1)+'" x2="'+(x+len*.22).toFixed(1)+'" y2="'+(y-len*.08).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.55:.72)+'" opacity=".11"><animate attributeName="opacity" values=".03;.26;.03" dur="'+(7+i%6*1.6)+'s" repeatCount="indefinite"/></line><line x1="'+(x-tick).toFixed(1)+'" y1="'+(y+tick*.45).toFixed(1)+'" x2="'+(x+tick).toFixed(1)+'" y2="'+(y-tick*.45).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.72:.88)+'" opacity=".34"/></g>';
   }).join('');
   return replaceMarker(source,'activity-meteor-field','<g data-v57-activity-field="temporal-meteors">'+trails+'</g>');
 };
