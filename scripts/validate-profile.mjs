@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems } from './profile-platform-contracts.mjs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
@@ -713,31 +714,46 @@ for (const [locale, source] of readmes) {
   const rawPrefix = identityLogin
     ? 'https://raw.githubusercontent.com/' + identityLogin + '/' + identityLogin + '/main/assets/'
     : '';
-  const profileImageRefs = [...source.matchAll(/\b(?:src|srcset)="([^"]*profile-[^"]+\.svg[^"]*)"/g)]
+  const profileImageRefs = [...source.matchAll(/\b(?:src|srcset)="([^"]*profile-[^"]+\.(?:svg|gif)[^"]*)"/g)]
     .map(match => match[1].replaceAll('&amp;', '&'));
+  const mobileGifPattern = new RegExp(
+    '^profile-(?:' + mobileGifFallbackStems.join('|') + ')-mobile(?:-zh)?-(?:dark|light)\\.gif$'
+  );
 
   if (!profileImageRefs.length) {
-    fail(locale + ' README lost generated profile SVG references');
+    fail(locale + ' README lost generated profile visual references');
     continue;
   }
 
   for (const imageSource of profileImageRefs) {
     if (!rawPrefix || !imageSource.startsWith(rawPrefix)) {
-      fail(locale + ' animated profile SVG must use canonical raw.githubusercontent.com delivery: ' + imageSource);
+      fail(locale + ' generated profile visual must use canonical raw.githubusercontent.com delivery: ' + imageSource);
       continue;
     }
 
     const rest = imageSource.slice(rawPrefix.length);
-    const match = rest.match(/^(profile-[^?]+\.svg)\?v=(\d+)$/);
+    const match = rest.match(/^(profile-[^?]+\.(svg|gif))\?v=(\d+)$/);
     if (!match) {
-      fail(locale + ' raw animated profile SVG must carry a render-contract cache bust: ' + imageSource);
+      fail(locale + ' raw profile visual must carry a render-contract cache bust: ' + imageSource);
       continue;
     }
-    if (Number(match[2]) !== PROFILE_RENDER_CONTRACT) {
-      fail(locale + ' raw animated profile SVG cache-bust version drifted: ' + imageSource);
+    if (Number(match[3]) !== PROFILE_RENDER_CONTRACT) {
+      fail(locale + ' raw profile visual cache-bust version drifted: ' + imageSource);
+    }
+    if (match[2] === 'gif' && !mobileGifPattern.test(match[1])) {
+      fail(locale + ' GIF transport fallback escaped the approved mobile high-motion surfaces: ' + match[1]);
     }
     if (!exists('assets/' + match[1])) {
-      fail(locale + ' raw animated profile SVG has no repository-local source: ' + match[1]);
+      fail(locale + ' raw profile visual has no repository-local source: ' + match[1]);
+    }
+  }
+
+  for (const stem of mobileGifFallbackStems) {
+    const expected = new RegExp(
+      'profile-' + stem + '-mobile(?:-zh)?-(?:dark|light)\\.gif\\?v=' + PROFILE_RENDER_CONTRACT
+    );
+    if (!expected.test(source)) {
+      fail(locale + ' high-motion mobile surface is not routed to its deterministic GIF transport fallback: ' + stem);
     }
   }
 }
@@ -2375,7 +2391,7 @@ if (transitionPolicy.standalonePanels !== 'cosmic-continuum' ||
     transitionPolicy.heroExit !== 'hero-event-horizon' ||
     transitionPolicy.galaxyExit !== 'galaxy-event-horizon' ||
     transitionPolicy.domainBoundary !== 'animated-cosmic-horizon') {
-  fail('profile transition policy drifted from v55 layered cosmic-continuum authority');
+  fail('profile transition policy drifted from v56 layered cosmic-continuum authority');
 }
 
 for (const theme of ['light','dark']) {
@@ -2393,7 +2409,7 @@ for (const theme of ['light','dark']) {
         !source.includes('data-cosmic-continuum="true"') ||
         !source.includes('data-continuum-variant="' + variant + '"') ||
         !source.includes('data-volumetric-nebula=')) {
-      fail(stem + ' lost its distinct v55 cosmic continuum contract in ' + theme);
+      fail(stem + ' lost its distinct v56 cosmic continuum contract in ' + theme);
     }
     seenMotions.add(motion);
   }
@@ -2513,7 +2529,7 @@ for (const theme of ['light','dark']) {
         !source.includes('data-nebula-motion="turbulence-drift-breathe"') ||
         !source.includes('<feTurbulence') ||
         !source.includes('<feDisplacementMap')) {
-      fail(label + ' lost v55 animated volumetric nebula infrastructure in ' + theme);
+      fail(label + ' lost v56 animated volumetric nebula infrastructure in ' + theme);
     }
   }
 
