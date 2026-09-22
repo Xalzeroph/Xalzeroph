@@ -20,7 +20,9 @@
 <p align="center"><sub>SOCIAL</sub><br><a href="https://www.patreon.com/cw/Xalzeroph0"><img alt="Patreon · cw/Xalzeroph0" src="./assets/links/social-patreon-cw-xalzeroph0-da4a5982.svg" height="32"></a> <a href="https://instagram.com/Xalzeroph"><img alt="Instagram · Xalzeroph" src="./assets/links/social-instagram-xalzeroph-db3150e8.svg" height="32"></a> <a href="https://x.com/Xalzeroph"><img alt="Twitter · Xalzeroph" src="./assets/links/social-twitter-xalzeroph-96d269b3.svg" height="32"></a> <a href="https://youtube.com/@Xalzeroph"><img alt="Youtube · @Xalzeroph" src="./assets/links/social-youtube-xalzeroph-fc7794de.svg" height="32"></a></p>
 
 <p align="center"><sub>Chengdu Sichuan · Open to work</sub></p>
-<!-- profile_identity ends -->\n\n<!-- achievement_wall starts -->
+<!-- profile_identity ends -->
+
+<!-- achievement_wall starts -->
 <details open>
 <summary><b>Achievement wall</b> · <sub>official GitHub achievement badges · auto-discovered</sub></summary>
 
@@ -31,7 +33,9 @@
 <p align="center"><sub>Badge artwork is used directly from GitHub Profile Achievement assets; no redraw, recolor, or hard-coded badge inventory.</sub></p>
 
 </details>
-<!-- achievement_wall ends -->\n\n<details>
+<!-- achievement_wall ends -->
+
+<details>
 <summary><b>On the name — X / ZERO / ALEPH</b></summary>
 
 <br>
@@ -52,10 +56,14 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 *From the unknown, through zero, toward infinity.*
 
-</details>\n\n<!-- current_signal starts -->
+</details>
+
+<!-- current_signal starts -->
 <p align="left"><sub><b>LIVE WORK POINTERS</b></sub></p>
 <table data-profile-now-layout="readable-ledger" data-live-lane-count="4"><tbody><tr><td width="100%" valign="top"><sub><b>BUILDING</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td></tr><tr><td width="100%" valign="top"><sub><b>SHIPPING</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="100%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab #7893" src="./assets/links/pr-isaac-sim-isaaclab-7893-6d051645.svg" height="32"></a><br><sub>2026-09-22</sub><br><sub>Fix DelayBuffer state mutation on invalid lag</sub></td></tr><tr><td width="100%" valign="top"><sub><b>SITE</b></sub><br><a href="https://xalzeroph.github.io/"><img alt="xalzeroph.github.io" src="./assets/links/website-xalzeroph-github-io-39f035d2.svg" height="32"></a></td></tr></tbody></table>
-<!-- current_signal ends -->\n\n<!-- profile_index starts -->
+<!-- current_signal ends -->
+
+<!-- profile_index starts -->
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-light.svg">
@@ -65,7 +73,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </picture>
 
 <p align="center"><sub>PROFILE INDEX</sub><br><a href="#galaxy-portfolio"><img alt="Galaxy Portfolio" src="./assets/links/anchor-galaxy-portfolio-88f9044e.svg" height="32"></a> &nbsp;·&nbsp; <a href="#research-atlas"><img alt="Research Atlas" src="./assets/links/anchor-research-atlas-1276a968.svg" height="32"></a> &nbsp;·&nbsp; <a href="#systems"><img alt="Systems" src="./assets/links/anchor-systems-988ba9bb.svg" height="32"></a> &nbsp;·&nbsp; <a href="#open-source"><img alt="Open Source" src="./assets/links/anchor-open-source-1d9d1f08.svg" height="32"></a><br><a href="#observatory"><img alt="Observatory" src="./assets/links/anchor-observatory-3b1514a4.svg" height="32"></a> &nbsp;·&nbsp; <a href="#activity"><img alt="Activity" src="./assets/links/anchor-activity-877002dd.svg" height="32"></a> &nbsp;·&nbsp; <a href="#long-view"><img alt="Long View" src="./assets/links/anchor-long-view-afdae30c.svg" height="32"></a></p>
-<!-- profile_index ends -->\n\n## Portfolio\n\n<picture>
+<!-- profile_index ends -->
+
+## Portfolio
+
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-galaxy-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-dark.svg">
@@ -77,7 +89,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-horizon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-horizon-light.svg">
   <img alt="Animated galaxy-to-editorial event-horizon transition." src="./assets/profile-galaxy-horizon-light.svg" width="100%">
-</picture>\n\n### Systems map\n\n<picture>
+</picture>
+
+### Systems map
+
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-systems-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-systems-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-dark.svg">
@@ -122,7 +138,9 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 • <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-733a79f1.svg" height="32"></a> <sub>— Apache-2.0 · AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtes…</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-a3a5c61b.svg" height="32"></a><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-365fa7d0.svg" height="32"></a> <sub>— Apache-2.0 · Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser cont…</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent" src="./assets/links/github-math-modeling-agent-baba03a9.svg" height="32"></a> <sub>— a math_modeling-agent</sub><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>— Apache-2.0 · Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery,…</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-2aee4d2b.svg" height="32"></a><br>
 <!-- repository_catalog ends -->
 
-</details>\n\n<details>
+</details>
+
+<details>
 <summary><b>Portfolio timeline</b> · <sub>repository lifecycle from creation to present</sub></summary>
 
 <br>
@@ -141,7 +159,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 <p align="center"><a href="https://xalzeroph.github.io/archive.html"><img alt="Open the full archive ↗" src="./assets/links/website-open-the-full-archive-0def1e0c.svg" height="32"></a></p>
 <!-- long_view ends -->
 
-</details>\n\n## Research & Technology\n\n<picture>
+</details>
+
+## Research & Technology
+
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-research-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-research-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-dark.svg">
@@ -200,7 +222,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 <!-- writing_stream starts -->
 
-<!-- writing_stream ends -->\n\n## Open Source\n\n<picture>
+<!-- writing_stream ends -->
+
+## Open Source
+
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footprint-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-footprint-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-dark.svg">
@@ -230,7 +256,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 • <a href="https://github.com/OpenHands/OpenHands/pull/17544"><img alt="OpenHands/OpenHands #17544" src="./assets/links/pr-openhands-openhands-17544-0ba94a6e.svg" height="32"></a> — ci(docker): verify agent server version in image <sub>· 2026-09-22 · OPEN</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab #7893" src="./assets/links/pr-isaac-sim-isaaclab-7893-6d051645.svg" height="32"></a> — Fix DelayBuffer state mutation on invalid lag <sub>· 2026-09-22 · OPEN</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-894dcdf1.svg" height="32"></a> — docs: add Secret rotation <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/99"><img alt="00zero-zero/pair-engineering-lab #99" src="./assets/links/pr-00zero-zero-pair-engineering-lab-99-bb1f6394.svg" height="32"></a> — docs: add Configuration rollout <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/98"><img alt="00zero-zero/pair-engineering-lab #98" src="./assets/links/pr-00zero-zero-pair-engineering-lab-98-5ba446c3.svg" height="32"></a> — docs: add Rollback strategy <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/97"><img alt="00zero-zero/pair-engineering-lab #97" src="./assets/links/pr-00zero-zero-pair-engineering-lab-97-cee0bd3a.svg" height="32"></a> — docs: add Feature flags <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/96"><img alt="00zero-zero/pair-engineering-lab #96" src="./assets/links/pr-00zero-zero-pair-engineering-lab-96-d9f8a8c3.svg" height="32"></a> — docs: add Canary release <sub>· 2026-09-21 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/95"><img alt="00zero-zero/pair-engineering-lab #95" src="./assets/links/pr-00zero-zero-pair-engineering-lab-95-f0b4a152.svg" height="32"></a> — docs: add Admission control <sub>· 2026-09-21 · MERGED</sub><br>
 
 </details>
-<!-- collaboration_stream ends -->\n\n## Activity\n\n<picture>
+<!-- collaboration_stream ends -->
+
+## Activity
+
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-activity-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-activity-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-dark.svg">
@@ -311,7 +341,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 <table><tr><td width="50%" valign="top"><b>Push timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-733a79f1.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-365fa7d0.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-2aee4d2b.svg" height="32"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-a3a5c61b.svg" height="32"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>Release timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-89a7dbb0.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-0824e27a.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-c2ce8771.svg" height="32"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
 <!-- activity_stream ends -->
 
-</details>\n\n## Impact\n\n<picture>
+</details>
+
+## Impact
+
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-observatory-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-observatory-dark.svg">
@@ -348,9 +382,13 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
   <img alt="Objective GitHub milestones derived from repository and contribution data." src="./assets/profile-milestones-light.svg" width="100%">
 </picture>
 
-</details>\n\n<!-- workflow_status starts -->
+</details>
+
+<!-- workflow_status starts -->
 <p align="left"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img alt="Profile updater status" src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main"></a><br><sub>GitHub-native Actions status · profile data and visual generation</sub></p>
-<!-- workflow_status ends -->\n\n---
+<!-- workflow_status ends -->
+
+---
 
 <p align="center">
   <sub>Questions become models. Models become code. Reality tests both.</sub>
@@ -360,4 +398,4 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footer-light.svg">
   <img alt="" src="./assets/profile-footer-light.svg" width="100%">
-</picture>\n
+</picture>
