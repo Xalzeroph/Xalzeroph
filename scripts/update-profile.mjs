@@ -2437,42 +2437,27 @@ const galaxyPortfolioSvg = (themeName) => {
     semanticColors.teal
   ];
 
-  const sectors = [
-    {
-      name: 'RESEARCH',
-      color: armColors[0],
-      items: fitBySpacing(researchSignals, 360, 88).map(signal => ({
-        label: titleCaseTopic(signal.slug),
-        meta: signal.repoCount + ' repos · ' + Number(signal.score || 0).toFixed(1)
-      }))
-    },
-    {
-      name: 'SYSTEMS',
-      color: armColors[1],
-      items: fitBySpacing(selectedRepos, 360, 88).map(repo => ({
-        label: repo.name,
-        meta: (repo.language || 'Source') + ' · ★' + Number(repo.stargazers_count || 0)
-      }))
-    },
-    {
-      name: 'STACK',
-      color: armColors[2],
-      items: fitBySpacing(languages, 360, 88).map(([language, bytes, share]) => ({
-        label: language,
-        meta: Number(share || 0).toFixed(1) + '% code'
-      }))
-    },
-    {
-      name: 'IMPACT',
-      color: armColors[3],
-      items: [
-        { label: totals.repos + ' source repos', meta: totals.active30 + ' active / 30d' },
-        { label: totals.stars + ' stars', meta: totals.forks + ' forks' },
-        { label: contributionSummary.total + ' contributions', meta: contributionSummary.activeDays + ' active days' },
-        { label: externalContributions.length + ' collab repos', meta: recentCollaborationPullRequests.length + ' recent PRs' }
-      ]
-    }
-  ];
+  // Galaxy is the portfolio map only. Research composition, language share,
+  // activity, collaboration and impact metrics have their own semantic owners.
+  const selectedNames = new Set(selectedRepos.map(repo => String(repo.name || repo.full_name || '')));
+  const descriptorFor = repo => {
+    const parts = [String(repo.language || 'Source')];
+    const license = String(repo?.license?.spdx_id || repo?.license?.name || '').trim();
+    if (license && license !== 'NOASSERTION') parts.push(license);
+    return parts.join(' · ');
+  };
+  const projects = portfolioRepos.map((repo, index) => ({
+    repo,
+    index,
+    label: String(repo.name || repo.full_name || 'repository'),
+    meta: descriptorFor(repo),
+    primary: selectedNames.has(String(repo.name || repo.full_name || ''))
+  }));
+  const sectors = Array.from({ length: 4 }, (_, armIndex) => ({
+    name: 'ORBIT ' + String(armIndex + 1).padStart(2, '0'),
+    color: armColors[armIndex],
+    items: projects.filter((_, index) => index % 4 === armIndex)
+  }));
 
   const stars = animatedStarfieldSvg(1200, 640, starCount, 311, {
     id: 'galaxy-desktop',
@@ -2486,12 +2471,12 @@ const galaxyPortfolioSvg = (themeName) => {
   const armPaths = sectors.map((sector, armIndex) => {
     const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, galaxyFlatten, galaxyTurns);
     const path = smoothPathFromPoints(pts);
-    const particles = [8,14,20,25].map((idx,p)=>{
-      const pt=pts[Math.min(idx,pts.length-1)];
+    const particles = [8,14,20,25].map((idx,p) => {
+      const pt = pts[Math.min(idx,pts.length-1)];
       return '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (1.2+p*.25).toFixed(2) +
         '" fill="' + sector.color + '" opacity="' + (.34+p*.08).toFixed(2) + '"/>';
     }).join('');
-    return '<g data-galaxy-arm="' + sector.name.toLowerCase() + '">' +
+    return '<g data-galaxy-arm="' + sector.name.toLowerCase().replaceAll(' ', '-') + '">' +
       '<path d="' + path + '" fill="none" stroke="' + sector.color + '" stroke-width="' + (1.55-armIndex*.12).toFixed(2) + '" opacity=".11"/>' +
       '<path d="' + path + '" fill="none" stroke="' + sector.color + '" stroke-width=".60" opacity=".22" stroke-dasharray="1 10">' +
         '<animate attributeName="stroke-dashoffset" values="0;-88" dur="' + motionSeconds(dna, 18 + armIndex * 3.2) + 's" repeatCount="indefinite"/>' +
@@ -2503,46 +2488,39 @@ const galaxyPortfolioSvg = (themeName) => {
   const dustLanes = sectors.map((sector, armIndex) => {
     const pts = portfolioSpiralPoints(cx, cy, armIndex, 27, 250, galaxyFlatten, galaxyTurns);
     const path = smoothPathFromPoints(pts);
-    return '<g data-galaxy-dust-lane="' + sector.name.toLowerCase() + '">' +
+    return '<g data-galaxy-dust-lane="' + sector.name.toLowerCase().replaceAll(' ', '-') + '">' +
       '<path d="' + path + '" fill="none" stroke="' + cosmicTheme.bg + '" stroke-width="8.6" opacity=".46"/>' +
       '<path d="' + path + '" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width="2.6" opacity=".16"/>' +
     '</g>';
   }).join('');
 
-  const projectStars = portfolioRepos.map((repo, i) => {
+  const projectBodies = projects.map((project, i) => {
     const armIndex = i % 4;
     const pts = portfolioSpiralPoints(cx, cy, armIndex, 29, 252, galaxyFlatten, galaxyTurns);
     const pointIndex = Math.min(pts.length - 2, 9 + Math.floor(i / 4) * 5 + (i % 4));
     const point = pts[pointIndex];
-    const stars = Number(repo.stargazers_count || 0);
-    const ageDays = Math.max(0, (Date.now() - (Date.parse(repo.pushed_at || '') || 0)) / 86400000);
-    const recent = ageDays <= 30;
-    const radius = Math.min(7.4, 2.6 + Math.log2(stars + 2) * .78 + (recent ? 1.1 : 0));
-    const color = languageColor(repo.language, armColors[armIndex]);
-    const tail = recent
-      ? '<line x1="' + (point[0] - 26).toFixed(1) + '" y1="' + (point[1] - 9).toFixed(1) +
-        '" x2="' + (point[0] - 5).toFixed(1) + '" y2="' + (point[1] - 2).toFixed(1) +
-        '" stroke="' + color + '" stroke-width=".8" opacity=".34" data-project-comet-tail="1">' +
-          '<animate attributeName="opacity" values=".08;.48;.08" dur="' + (8.6 + i * .47).toFixed(1) + 's" repeatCount="indefinite"/>' +
-        '</line>'
-      : '';
-    return '<g data-project-star="' + i + '" data-project-recent="' + (recent ? 'true' : 'false') + '">' +
-      tail +
-      '<circle cx="' + point[0].toFixed(1) + '" cy="' + point[1].toFixed(1) + '" r="' + radius.toFixed(2) +
-        '" fill="' + color + '" opacity="' + (recent ? '.92' : '.60') + '">' +
-        '<title>' + xml(repo.name + ' · ' + (repo.language || 'Source') + ' · ★' + stars) + '</title>' +
-        (recent ? '<animate attributeName="r" values="' + (radius*.82).toFixed(2) + ';' +
-          (radius*1.14).toFixed(2) + ';' + (radius*.82).toFixed(2) + '" dur="' +
-          (6.2 + i * .31).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+    const radius = project.primary ? 6.2 : 4.1;
+    const color = languageColor(project.repo.language, armColors[armIndex]);
+    return '<g data-project-body="' + i + '" data-project-role="' + (project.primary ? 'selected' : 'supporting') + '">' +
+      (project.primary
+        ? '<circle cx="' + point[0].toFixed(1) + '" cy="' + point[1].toFixed(1) + '" r="' + (radius + 3.8).toFixed(1) +
+          '" fill="none" stroke="' + color + '" stroke-width=".7" opacity=".24"><animate attributeName="opacity" values=".10;.34;.10" dur="' +
+          (8.4 + i * .37).toFixed(1) + 's" repeatCount="indefinite"/></circle>'
+        : '') +
+      '<circle cx="' + point[0].toFixed(1) + '" cy="' + point[1].toFixed(1) + '" r="' + radius.toFixed(1) +
+        '" fill="' + color + '" opacity="' + (project.primary ? '.90' : '.62') + '">' +
+        '<title>' + xml(project.label + ' · ' + project.meta) + '</title>' +
+        '<animate attributeName="opacity" values="' + (project.primary ? '.62;.96;.62' : '.42;.72;.42') +
+          '" dur="' + (7.0 + i * .29).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
     '</g>';
   }).join('');
 
   const rotatingDust = '<g data-galaxy-rotation="slow-spiral">' +
-    sectors.map((sector,armIndex)=>{
-      const pts=portfolioSpiralPoints(cx,cy,armIndex,19,214,Math.max(.44,galaxyFlatten-.03),galaxyTurns);
-      return pts.slice(4).map((pt,i)=>
-        '<circle cx="'+pt[0].toFixed(1)+'" cy="'+pt[1].toFixed(1)+'" r="'+(.45+(i%4)*.22).toFixed(2)+'" fill="'+sector.color+'" opacity="'+(.09+(i%5)*.035).toFixed(2)+'"/>'
+    sectors.map((sector,armIndex) => {
+      const pts = portfolioSpiralPoints(cx,cy,armIndex,19,214,Math.max(.44,galaxyFlatten-.03),galaxyTurns);
+      return pts.slice(4).map((pt,i) =>
+        '<circle cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="' + (.45+(i%4)*.22).toFixed(2) + '" fill="' + sector.color + '" opacity="' + (.09+(i%5)*.035).toFixed(2) + '"/>'
       ).join('');
     }).join('') +
     '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="' + (rotationDirection * 360) + ' ' + cx + ' ' + cy + '" dur="' + motionSeconds(dna, 168) + 's" repeatCount="indefinite"/>' +
@@ -2578,19 +2556,16 @@ const galaxyPortfolioSvg = (themeName) => {
       row.labelY = Math.max(row.labelY, cursor);
       cursor = row.labelY + minGap;
     }
-
     cursor = maxY;
     for (let i = rows.length - 1; i >= 0; i -= 1) {
       rows[i].labelY = Math.min(rows[i].labelY, cursor);
       cursor = rows[i].labelY - minGap;
     }
-
     cursor = minY;
     for (const row of rows) {
       row.labelY = Math.max(row.labelY, cursor);
       cursor = row.labelY + minGap;
     }
-
     return rows;
   };
 
@@ -2604,8 +2579,8 @@ const galaxyPortfolioSvg = (themeName) => {
     const lx = p[0] + (onRight ? 28 : -28);
     const tx = lx + (onRight ? 8 : -8);
     const anchor = onRight ? 'start' : 'end';
-    return '<g data-galaxy-data-node="' + sector.name.toLowerCase() + '-' + i +
-      '" data-label-layout="collision-aware-v1" data-label-side="' + (onRight ? 'right' : 'left') +
+    return '<g data-galaxy-data-node="' + sector.name.toLowerCase().replaceAll(' ', '-') + '-' + i +
+      '" data-project-name="' + xml(item.label) + '" data-label-layout="collision-aware-v1" data-label-side="' + (onRight ? 'right' : 'left') +
       '" data-label-y="' + labelY.toFixed(1) + '">' +
       '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (3.6+i*.35).toFixed(1) + '" fill="' + sector.color + '" opacity=".88">' +
         '<animate attributeName="r" values="' + (2.8+i*.25).toFixed(1) + ';' + (4.5+i*.35).toFixed(1) + ';' + (2.8+i*.25).toFixed(1) + '" dur="' + (5.8+i*.7+armIndex*.4).toFixed(1) + 's" repeatCount="indefinite"/>' +
@@ -2623,9 +2598,7 @@ const galaxyPortfolioSvg = (themeName) => {
     return '<text x="' + titlePos[0] + '" y="' + titlePos[1] + '" fill="' + sector.color + '" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="800" letter-spacing="1.8" text-anchor="' + titlePos[2] + '">' + sector.name + '</text>';
   }).join('');
 
-  const sectorLabels = sectorDataLabels + sectorTitles;
-
-  const nebulaFilaments = [0, 1, 2].map((index) => {
+  const nebulaFilaments = [0, 1, 2].map(index => {
     const angle = haloAngle + [0, 41, -33][index];
     const rx = 286 + index * 56 + glowStrength * 42;
     const ry = 82 + index * 27 + galaxyFlatten * 24;
@@ -2644,7 +2617,10 @@ const galaxyPortfolioSvg = (themeName) => {
       '</ellipse>';
   }).join('');
 
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" ' + motionDnaAttributes('galaxy', dna) + ' data-visual-grammar="live-galaxy-portfolio" data-motion-grammar="' + domainVisualManifest.galaxy.motion + '" data-data-authority="github-live" data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '" data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '">' +
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" ' + motionDnaAttributes('galaxy', dna) +
+    ' data-visual-grammar="live-galaxy-portfolio" data-motion-grammar="' + domainVisualManifest.galaxy.motion +
+    '" data-data-authority="github-live" data-galaxy-content="portfolio-only" data-galaxy-fact-scope="repository-identity" data-galaxy-structure="' +
+    domainVisualManifest.galaxy.structure + '" data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '">' +
     '<defs>' +
       '<radialGradient id="portfolioCore" cx=".5" cy=".5" r=".5">' +
         '<stop offset="0" stop-color="' + semanticColors.starWhite + '" stop-opacity=".92"/>' +
@@ -2680,7 +2656,7 @@ const galaxyPortfolioSvg = (themeName) => {
     rotatingDust +
     dustLanes +
     armPaths +
-    projectStars +
+    projectBodies +
     '<g data-galaxy-core="' + domainVisualManifest.galaxy.core + '" transform="rotate(-10 ' + cx + ' ' + cy + ')">' +
       '<ellipse cx="' + cx + '" cy="' + cy + '" rx="112" ry="54" fill="url(#portfolioCore)" opacity=".62">' +
         '<animate attributeName="rx" values="104;118;104" dur="23s" repeatCount="indefinite"/>' +
@@ -2692,116 +2668,146 @@ const galaxyPortfolioSvg = (themeName) => {
     '</g>' +
     '<text x="' + cx + '" y="' + (cy-3) + '" fill="' + cosmicTheme.bg + '" font-family="Georgia,Times New Roman,serif" font-size="16" font-weight="700" text-anchor="middle">X</text>' +
     '<text x="' + cx + '" y="' + (cy+42) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="17" font-style="italic" text-anchor="middle">' + xml(profileAuthority.login || username) + '</text>' +
-    '<text x="' + cx + '" y="' + (cy+62) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">LIVE PUBLIC SIGNAL CORE</text>' +
-    sectorLabels +
-    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">GALAXY PORTFOLIO / 00A</text>' +
-    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Research, systems, stack, and impact as one living galaxy</text>' +
-    '<text x="1136" y="580" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">LIVE DATA → SPIRAL STRUCTURE · NO MANUAL PROJECT MAP</text>' +
+    '<text x="' + cx + '" y="' + (cy+62) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">PORTFOLIO CORE</text>' +
+    sectorDataLabels +
+    sectorTitles +
+    '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PORTFOLIO GALAXY / 00A</text>' +
+    '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Selected work as one living project galaxy</text>' +
+    '<text x="1136" y="580" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">LIVE REPOSITORY DATA → ADAPTIVE PROJECT ORBITS · NO MANUAL MAP</text>' +
   '</svg>';
 };
 
 const mobileGalaxyPortfolioSvg = (themeName) => {
-  const t=cosmicTheme;
-  const dna=domainMotionDna.galaxy;
-  const composition=dna?.composition || {};
-  const motionAmplitude=Number(dna?.amplitudeScale || 1);
-  const cx=360+(Number(composition.centerX || .5)-.5)*72;
-  const cy=320+(Number(composition.centerY || .5)-.5)*60;
-  const mobileFlatten=Math.max(.52,Math.min(.70,Number(composition.eccentricity || .58)+.05));
-  const mobileTurns=1.52+Math.max(.40,Math.min(.74,Number(composition.armTwist || .55)))*.54;
-  const rotationDirection=Number(composition.rotationDirection || 1)>=0?1:-1;
-  const mobileStarCount=Math.round(88+42*Number(composition.starDensity || .68));
-  const mobileDustCount=Math.round(14+14*Number(composition.dustDensity || .68));
-  const mobileGlow=Math.max(.38,Math.min(.82,Number(composition.glow || .58)));
-  const sectors=[
-    ['RESEARCH',semanticColors.blueBright,fitBySpacing(researchSignals,190,90).map(s=>titleCaseTopic(s.slug))],
-    ['SYSTEMS',semanticColors.cyan,fitBySpacing(selectedRepos,190,90).map(r=>r.name)],
-    ['STACK',semanticColors.violet,fitBySpacing(languages,190,90).map(([l])=>l)],
-    ['IMPACT',semanticColors.teal,[totals.repos+' repos',contributionSummary.total+' contribs']]
-  ];
-  const stars=animatedStarfieldSvg(720,730,mobileStarCount,517,{
+  const t = cosmicTheme;
+  const dna = domainMotionDna.galaxy;
+  const composition = dna?.composition || {};
+  const motionAmplitude = Number(dna?.amplitudeScale || 1);
+  const cx = 360 + (Number(composition.centerX || .5) - .5) * 72;
+  const cy = 320 + (Number(composition.centerY || .5) - .5) * 60;
+  const mobileFlatten = Math.max(.52,Math.min(.70,Number(composition.eccentricity || .58)+.05));
+  const mobileTurns = 1.52 + Math.max(.40,Math.min(.74,Number(composition.armTwist || .55))) * .54;
+  const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
+  const mobileStarCount = Math.round(88 + 42 * Number(composition.starDensity || .68));
+  const mobileDustCount = Math.round(14 + 14 * Number(composition.dustDensity || .68));
+  const mobileGlow = Math.max(.38,Math.min(.82,Number(composition.glow || .58)));
+  const armColors = [semanticColors.blueBright, semanticColors.cyan, semanticColors.violet, semanticColors.teal];
+  const selectedNames = new Set(selectedRepos.map(repo => String(repo.name || repo.full_name || '')));
+  const projects = portfolioRepos.map((repo,index) => ({
+    repo,
+    index,
+    label: String(repo.name || repo.full_name || 'repository'),
+    primary: selectedNames.has(String(repo.name || repo.full_name || ''))
+  }));
+  const sectors = Array.from({length:4},(_,armIndex) => ({
+    name:'ORBIT ' + String(armIndex + 1).padStart(2,'0'),
+    color:armColors[armIndex],
+    items:projects.filter((_,index) => index % 4 === armIndex)
+  }));
+  const stars = animatedStarfieldSvg(720,730,mobileStarCount,517,{
     id:'galaxy-mobile',
     opacityScale:.78,
     twinkleEvery:8,
-    drifts:(dna?.drifts || domainVisualManifest.galaxy.drifts).map(([x,y])=>[x*.72,y*.72]),
-    durations:(dna?.durations || domainVisualManifest.galaxy.durations).map(value=>value*.96),
+    drifts:(dna?.drifts || domainVisualManifest.galaxy.drifts).map(([x,y]) => [x*.72,y*.72]),
+    durations:(dna?.durations || domainVisualManifest.galaxy.durations).map(value => value*.96),
     motion:'spiral-parallax-mobile'
   });
-  const mobileProjectStars=portfolioRepos.map((repo,i)=>{
-    const armIndex=i%4;
-    const pts=portfolioSpiralPoints(cx,cy,armIndex,21,202,mobileFlatten,mobileTurns);
-    const p=pts[Math.min(pts.length-2,9+Math.floor(i/4)*5+(i%4))];
-    const stars=Number(repo.stargazers_count||0);
-    const ageDays=Math.max(0,(Date.now()-(Date.parse(repo.pushed_at||'')||0))/86400000);
-    const recent=ageDays<=30;
-    const radius=Math.min(6.4,2.5+Math.log2(stars+2)*.66+(recent?.9:0));
-    const color=languageColor(repo.language,sectors[armIndex][1]);
-    return '<g data-mobile-project-star="'+i+'" data-project-recent="'+(recent?'true':'false')+'">' +
-      (recent?'<line x1="'+(p[0]-18).toFixed(1)+'" y1="'+(p[1]-7).toFixed(1)+'" x2="'+(p[0]-4).toFixed(1)+'" y2="'+(p[1]-2).toFixed(1)+'" stroke="'+color+'" stroke-width=".7" opacity=".32"/>':'') +
-      '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+radius.toFixed(2)+'" fill="'+color+'" opacity="'+(recent?'.9':'.58')+'"><title>'+xml(repo.name)+'</title>' +
-      (recent?'<animate attributeName="opacity" values=".48;1;.48" dur="'+(6.4+i*.4).toFixed(1)+'s" repeatCount="indefinite"/>':'') +
+
+  const mobileProjectBodies = projects.map((project,i) => {
+    const armIndex = i % 4;
+    const pts = portfolioSpiralPoints(cx,cy,armIndex,21,202,mobileFlatten,mobileTurns);
+    const p = pts[Math.min(pts.length-2,9+Math.floor(i/4)*5+(i%4))];
+    const radius = project.primary ? 5.6 : 3.8;
+    const color = languageColor(project.repo.language,sectors[armIndex].color);
+    return '<g data-mobile-project-body="' + i + '" data-project-role="' + (project.primary?'selected':'supporting') + '">' +
+      (project.primary ? '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (radius+3.2).toFixed(1) +
+        '" fill="none" stroke="' + color + '" stroke-width=".7" opacity=".22"/>' : '') +
+      '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + radius.toFixed(1) + '" fill="' + color +
+        '" opacity="' + (project.primary?'.90':'.60') + '"><title>' + xml(project.label) + '</title>' +
+        '<animate attributeName="opacity" values="' + (project.primary?'.60;.96;.60':'.40;.70;.40') + '" dur="' + (6.4+i*.4).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle></g>';
   }).join('');
 
-  const mobileDustLanes=sectors.map((sector,armIndex)=>{
-    const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,mobileFlatten,mobileTurns);
-    const path=smoothPathFromPoints(pts);
-    return '<g data-galaxy-dust-lane="'+sector[0].toLowerCase()+'">' +
-      '<path d="'+path+'" fill="none" stroke="'+cosmicTheme.bg+'" stroke-width="6.4" opacity=".44"/>' +
-      '<path d="'+path+'" fill="none" stroke="'+semanticColors.deepBlue+'" stroke-width="2.0" opacity=".14"/>' +
+  const mobileDustLanes = sectors.map((sector,armIndex) => {
+    const pts = portfolioSpiralPoints(cx,cy,armIndex,19,210,mobileFlatten,mobileTurns);
+    const path = smoothPathFromPoints(pts);
+    return '<g data-galaxy-dust-lane="' + sector.name.toLowerCase().replaceAll(' ','-') + '">' +
+      '<path d="' + path + '" fill="none" stroke="' + cosmicTheme.bg + '" stroke-width="6.4" opacity=".44"/>' +
+      '<path d="' + path + '" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width="2.0" opacity=".14"/>' +
     '</g>';
   }).join('');
 
-  const arms=sectors.map((sector,armIndex)=>{
-    const pts=portfolioSpiralPoints(cx,cy,armIndex,19,210,mobileFlatten,mobileTurns);
-    const path=smoothPathFromPoints(pts);
-    const anchors=[pts[11],pts[15]];
-    const items=sector[2];
-    const labels=anchors.map((p,i)=>{
-      const right=p[0]>=cx, lx=p[0]+(right?15:-15), anchor=right?'start':'end';
-      return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="'+sector[1]+'"><animate attributeName="opacity" values=".38;1;.38" dur="'+(5.4+i+armIndex*.4).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
-        '<text x="'+(lx+(right?6:-6)).toFixed(1)+'" y="'+(p[1]+4).toFixed(1)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" text-anchor="'+anchor+'">'+xml(compactText(items[i]||'',15))+'</text>';
+  const arms = sectors.map((sector,armIndex) => {
+    const pts = portfolioSpiralPoints(cx,cy,armIndex,19,210,mobileFlatten,mobileTurns);
+    const path = smoothPathFromPoints(pts);
+    const anchors = [pts[11],pts[15]];
+    const labels = sector.items.slice(0,2).map((item,i) => {
+      const p = anchors[i];
+      const right = p[0] >= cx;
+      const lx = p[0] + (right?15:-15);
+      const anchor = right?'start':'end';
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4" fill="' + sector.color + '">' +
+        '<animate attributeName="opacity" values=".38;1;.38" dur="' + (5.4+i+armIndex*.4).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
+        '<text data-project-name="' + xml(item.label) + '" x="' + (lx+(right?6:-6)).toFixed(1) + '" y="' + (p[1]+4).toFixed(1) +
+        '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" text-anchor="' + anchor + '">' +
+        xml(compactText(item.label,15)) + '</text>';
     }).join('');
-    return '<g data-mobile-galaxy-arm="'+sector[0].toLowerCase()+'">' +
-      '<path d="'+path+'" fill="none" stroke="'+sector[1]+'" stroke-width=".9" opacity=".17" stroke-dasharray="1 9"><animate attributeName="stroke-dashoffset" values="0;-64" dur="'+motionSeconds(dna,17+armIndex*3)+'s" repeatCount="indefinite"/></path>' +
+    return '<g data-mobile-galaxy-arm="' + sector.name.toLowerCase().replaceAll(' ','-') + '">' +
+      '<path d="' + path + '" fill="none" stroke="' + sector.color + '" stroke-width=".9" opacity=".17" stroke-dasharray="1 9">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-64" dur="' + motionSeconds(dna,17+armIndex*3) + 's" repeatCount="indefinite"/></path>' +
       labels +
     '</g>';
   }).join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="730" viewBox="0 0 720 730" ' + motionDnaAttributes('galaxy', dna) + ' data-mobile-surface="galaxy" data-visual-grammar="live-galaxy-portfolio" data-motion-grammar="' + domainVisualManifest.galaxy.motion + '" data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '" data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '">' +
-    '<defs><radialGradient id="mobilePortfolioCore" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+semanticColors.starWhite+'" stop-opacity=".92"/><stop offset=".18" stop-color="'+semanticColors.blueBright+'" stop-opacity=".46"/><stop offset=".62" stop-color="'+semanticColors.deepBlue+'" stop-opacity=".10"/><stop offset="1" stop-color="'+semanticColors.deepBlue+'" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="mobilePortfolioNebula" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+semanticColors.deepBlue+'" stop-opacity=".18"/><stop offset=".58" stop-color="'+semanticColors.violet+'" stop-opacity=".06"/><stop offset="1" stop-color="'+semanticColors.violet+'" stop-opacity="0"/></radialGradient></defs>' +
-    '<rect width="720" height="730" fill="'+t.bg+'"/>' +
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="730" viewBox="0 0 720 730" ' + motionDnaAttributes('galaxy', dna) +
+    ' data-mobile-surface="galaxy" data-visual-grammar="live-galaxy-portfolio" data-motion-grammar="' + domainVisualManifest.galaxy.motion +
+    '" data-galaxy-content="portfolio-only" data-galaxy-fact-scope="repository-identity" data-galaxy-structure="' +
+    domainVisualManifest.galaxy.structure + '" data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '">' +
+    '<defs><radialGradient id="mobilePortfolioCore" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + semanticColors.starWhite +
+      '" stop-opacity=".92"/><stop offset=".18" stop-color="' + semanticColors.blueBright + '" stop-opacity=".46"/><stop offset=".62" stop-color="' +
+      semanticColors.deepBlue + '" stop-opacity=".10"/><stop offset="1" stop-color="' + semanticColors.deepBlue +
+      '" stop-opacity="0"/></radialGradient><radialGradient id="mobilePortfolioNebula" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' +
+      semanticColors.deepBlue + '" stop-opacity=".18"/><stop offset=".58" stop-color="' + semanticColors.violet +
+      '" stop-opacity=".06"/><stop offset="1" stop-color="' + semanticColors.violet + '" stop-opacity="0"/></radialGradient></defs>' +
+    '<rect width="720" height="730" fill="' + t.bg + '"/>' +
     stars +
     '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible" data-composition-dna="live">' +
-      '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(250+mobileGlow*48).toFixed(1)+
-        '" ry="'+(118+mobileFlatten*62).toFixed(1)+'" fill="url(#mobilePortfolioNebula)" opacity="'+
-        (.38+mobileGlow*.32).toFixed(3)+'" transform="rotate('+Number(composition.baseRotation || 0).toFixed(1)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')">' +
-        '<animate attributeName="opacity" values="'+(.26+mobileGlow*.16).toFixed(3)+';'+(.46+mobileGlow*.30).toFixed(3)+';'+(.28+mobileGlow*.16).toFixed(3)+'" dur="'+motionSeconds(dna,23)+'s" repeatCount="indefinite"/>' +
+      '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (250+mobileGlow*48).toFixed(1) +
+        '" ry="' + (118+mobileFlatten*62).toFixed(1) + '" fill="url(#mobilePortfolioNebula)" opacity="' +
+        (.38+mobileGlow*.32).toFixed(3) + '" transform="rotate(' + Number(composition.baseRotation || 0).toFixed(1) + ' ' +
+        cx.toFixed(1) + ' ' + cy.toFixed(1) + ')">' +
+        '<animate attributeName="opacity" values="' + (.26+mobileGlow*.16).toFixed(3) + ';' + (.46+mobileGlow*.30).toFixed(3) + ';' +
+          (.28+mobileGlow*.16).toFixed(3) + '" dur="' + motionSeconds(dna,23) + 's" repeatCount="indefinite"/>' +
       '</ellipse>' +
-      '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-12,-6],[16,10],[-8,14],[-12,-6]], motionAmplitude) + '" dur="' + motionSeconds(dna,26) + 's" repeatCount="indefinite"/>' +
-      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 '+cx.toFixed(1)+' '+cy.toFixed(1)+';'+(rotationDirection*360)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+'" dur="' + motionSeconds(dna,82) + 's" repeatCount="indefinite" additive="sum"/>' +
+      '<animateTransform attributeName="transform" type="translate" values="' + scaledMotionPath([[-12,-6],[16,10],[-8,14],[-12,-6]], motionAmplitude) +
+        '" dur="' + motionSeconds(dna,26) + 's" repeatCount="indefinite"/>' +
+      '<animateTransform data-nebula-rotation="continuous" attributeName="transform" type="rotate" values="0 ' + cx.toFixed(1) + ' ' + cy.toFixed(1) +
+        ';' + (rotationDirection*360) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + '" dur="' + motionSeconds(dna,82) +
+        's" repeatCount="indefinite" additive="sum"/>' +
     '</g>' +
     cosmicDustLayerSvg(720,730,mobileDustCount,931) + meteorShowerSvg(720,730,2,997) +
     '<g data-galaxy-rotation="slow-spiral">' +
-      sectors.map((sector,armIndex)=>portfolioSpiralPoints(cx,cy,armIndex,15,174,Math.max(.50,mobileFlatten-.03),mobileTurns).slice(3).map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(.5+(i%3)*.25).toFixed(2)+'" fill="'+sector[1]+'" opacity=".20"/>').join('')).join('') +
-      '<animateTransform attributeName="transform" type="rotate" from="0 '+cx+' '+cy+'" to="'+(rotationDirection*360)+' '+cx+' '+cy+'" dur="'+motionSeconds(dna,154)+'s" repeatCount="indefinite"/>' +
+      sectors.map((sector,armIndex) => portfolioSpiralPoints(cx,cy,armIndex,15,174,Math.max(.50,mobileFlatten-.03),mobileTurns).slice(3)
+        .map((p,i) => '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (.5+(i%3)*.25).toFixed(2) +
+          '" fill="' + sector.color + '" opacity=".20"/>').join('')).join('') +
+      '<animateTransform attributeName="transform" type="rotate" from="0 ' + cx + ' ' + cy + '" to="' + (rotationDirection*360) + ' ' +
+        cx + ' ' + cy + '" dur="' + motionSeconds(dna,154) + 's" repeatCount="indefinite"/>' +
     '</g>' +
     mobileDustLanes +
     arms +
-    mobileProjectStars +
-    '<g data-galaxy-core="' + domainVisualManifest.galaxy.core + '" transform="rotate(-10 '+cx+' '+cy+')">' +
-      '<ellipse cx="'+cx+'" cy="'+cy+'" rx="76" ry="38" fill="url(#mobilePortfolioCore)" opacity=".66">' +
+    mobileProjectBodies +
+    '<g data-galaxy-core="' + domainVisualManifest.galaxy.core + '" transform="rotate(-10 ' + cx + ' ' + cy + ')">' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="76" ry="38" fill="url(#mobilePortfolioCore)" opacity=".66">' +
         '<animate attributeName="rx" values="70;82;70" dur="24s" repeatCount="indefinite"/>' +
         '<animate attributeName="ry" values="34;42;34" dur="30s" repeatCount="indefinite"/>' +
       '</ellipse>' +
-      '<ellipse cx="'+cx+'" cy="'+cy+'" rx="20" ry="7" fill="'+semanticColors.warmWhite+'" opacity=".90">' +
+      '<ellipse cx="' + cx + '" cy="' + cy + '" rx="20" ry="7" fill="' + semanticColors.warmWhite + '" opacity=".90">' +
         '<animate attributeName="opacity" values=".70;.96;.70" dur="8.2s" repeatCount="indefinite"/>' +
       '</ellipse>' +
     '</g>' +
-    '<text x="'+cx+'" y="'+(cy+5)+'" fill="'+cosmicTheme.bg+'" font-family="Georgia,Times New Roman,serif" font-size="15" font-weight="700" text-anchor="middle">X</text>' +
-    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">GALAXY PORTFOLIO</text>' +
-    '<text x="34" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="28">One living map of the work</text>' +
-    '<text x="34" y="676" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">RESEARCH · SYSTEMS · STACK · IMPACT</text>' +
+    '<text x="' + cx + '" y="' + (cy+5) + '" fill="' + cosmicTheme.bg + '" font-family="Georgia,Times New Roman,serif" font-size="15" font-weight="700" text-anchor="middle">X</text>' +
+    '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">PORTFOLIO GALAXY</text>' +
+    '<text x="34" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">One living map of selected work</text>' +
+    '<text x="34" y="676" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">ADAPTIVE PROJECT ORBITS · LIVE REPOSITORY DATA</text>' +
   '</svg>';
 };
 
@@ -4639,14 +4645,14 @@ const zhSvgReplacements = [
   ['SYSTEMS', '系统'],
   ['COLLAB', '协作'],
   ['OUTPUTS', '成果'],
-  ['GALAXY PORTFOLIO / 00A', '银河作品集 / 00A'],
-  ['GALAXY PORTFOLIO', '银河作品集'],
-  ['Research, systems, stack, and impact as one living galaxy', '研究、系统、技术栈与影响汇聚成一座活的星系'],
-  ['One living map of the work', '一张持续生长的工作星图'],
-  ['LIVE PUBLIC SIGNAL CORE', '实时公开信号核心'],
-  ['LIVE DATA → SPIRAL STRUCTURE · NO MANUAL PROJECT MAP', '实时数据 → 螺旋结构 · 无需手工项目映射'],
-  ['STACK', '技术栈'],
-  ['IMPACT', '影响'],
+  ['PORTFOLIO GALAXY / 00A', '作品星系 / 00A'],
+  ['PORTFOLIO GALAXY', '作品星系'],
+  ['Selected work as one living project galaxy', '将精选作品汇聚成一座持续生长的项目星系'],
+  ['One living map of selected work', '一张持续生长的精选作品星图'],
+  ['PORTFOLIO CORE', '作品核心'],
+  ['LIVE REPOSITORY DATA → ADAPTIVE PROJECT ORBITS · NO MANUAL MAP', '实时仓库数据 → 自适应项目轨道 · 无需手工映射'],
+  ['ADAPTIVE PROJECT ORBITS · LIVE REPOSITORY DATA', '自适应项目轨道 · 实时仓库数据'],
+  ['ORBIT', '轨道'],
   [' source repos', ' 个源码仓库'],
   [' active / 30d', ' 个近30天活跃'],
   [' stars', ' STAR'],
