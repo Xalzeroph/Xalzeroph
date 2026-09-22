@@ -949,6 +949,11 @@ const compactText = (value, max = 118) => {
   return text.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
 };
 
+const adaptiveFontSize = (value, base = 18, min = 12, softLimit = 18, decay = 0.32) => {
+  const length = String(value || '').trim().length;
+  return Math.max(min, base - Math.max(0, length - softLimit) * decay);
+};
+
 const wrapDisplayLines = (value, maxChars = 42, maxLines = 2) => {
   const words = String(value || '').replace(/\s+/g, ' ').trim().split(' ').filter(Boolean);
   const lines = [];
@@ -2553,6 +2558,7 @@ const galaxyPortfolioSvg = (themeName) => {
     const lx = p[0] + (onRight ? 28 : -28);
     const tx = lx + (onRight ? 8 : -8);
     const anchor = onRight ? 'start' : 'end';
+    const labelFontSize = adaptiveFontSize(item.label, 10.5, 8.8, 14, 0.17);
     return '<g data-galaxy-data-node="' + sector.name.toLowerCase().replaceAll(' ', '-') + '-' + i +
       '" data-project-name="' + xml(item.label) + '" data-label-layout="collision-aware-v1" data-label-side="' + (onRight ? 'right' : 'left') +
       '" data-label-y="' + labelY.toFixed(1) + '">' +
@@ -2560,7 +2566,7 @@ const galaxyPortfolioSvg = (themeName) => {
         '<animate attributeName="r" values="' + (2.8+i*.25).toFixed(1) + ';' + (4.5+i*.35).toFixed(1) + ';' + (2.8+i*.25).toFixed(1) + '" dur="' + (5.8+i*.7+armIndex*.4).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<line x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + lx.toFixed(1) + '" y2="' + labelY.toFixed(1) + '" stroke="' + sector.color + '" stroke-width=".65" opacity=".42"/>' +
-      '<text x="' + tx.toFixed(1) + '" y="' + (labelY-4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="700" text-anchor="' + anchor + '">' + xml(compactText(item.label,18)) + '</text>' +
+      '<text x="' + tx.toFixed(1) + '" y="' + (labelY-4).toFixed(1) + '" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="' + labelFontSize.toFixed(1) + '" font-weight="700" text-anchor="' + anchor + '">' + xml(item.label) + '</text>' +
       '<text x="' + tx.toFixed(1) + '" y="' + (labelY+11).toFixed(1) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" text-anchor="' + anchor + '">' + (item.primary ? 'SELECTED' : 'PUBLIC SOURCE') + '</text>' +
     '</g>';
   }).join('');
@@ -3192,6 +3198,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
   const nodes = systems.map((repo, i) => {
     const [x, y] = cells[i];
     const color = signalColor(i);
+    const nameFontSize = adaptiveFontSize(repo.name, 18, 14.2, 18, 0.28);
     const created = Date.parse(repo.created_at || '') || startMs;
     const trackX = x + 10;
     const trackW = 300;
@@ -3203,7 +3210,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
     const createdDate = String(repo.created_at || '').slice(0, 10) || '—';
 
     return '<g data-system-lifecycle="' + i + '" data-system-tenure="creation-to-present">' +
-      '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 22)) + '</text>' +
+      '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic">' + xml(repo.name) + '</text>' +
       '<circle cx="' + (x + 306) + '" cy="' + (y + 12) + '" r="2.8" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + trackX + '" y1="' + (y + 54) + '" x2="' + (trackX + trackW) + '" y2="' + (y + 54) + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + presentX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".52"/>' +
@@ -4225,12 +4232,13 @@ const longViewSvg = (themeName) => {
 
   const rows = repos.map((repo, i) => {
     const y = 166 + i * 46;
+    const nameFontSize = adaptiveFontSize(repo.name, 15, 12.2, 18, 0.23);
     const created = Date.parse(repo.created_at || '') || startMs;
     const createdX = xFor(created);
     const presentX = right;
     const color = signalColor(i);
     return '<g data-repo-lifecycle="' + i + '" data-repo="' + xml(repo.name) + '" data-repo-tenure="creation-to-present">' +
-      '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
+      '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic">' + xml(repo.name) + '</text>' +
       '<circle cx="286" cy="' + y + '" r="2.4" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width=".8"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + presentX.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="2.6" opacity=".48"/>' +
@@ -5319,7 +5327,8 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
 
   const nodes = points.map(({ heading, i, x, y, color }) => {
     const number = String(i + 1).padStart(2, '0');
-    const label = compactText(heading, 22);
+    const label = heading;
+    const labelFontSize = adaptiveFontSize(heading, 17, 12.8, 17, 0.28);
     const slug = githubHeadingAnchor(heading);
     const above = i % 2 === 0;
     const labelY = above ? y - 38 : y + 48;
@@ -5331,7 +5340,7 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
         '<animate attributeName="opacity" values=".45;1;.45" dur="' + (4.2 + i * .37).toFixed(2) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<text x="' + x.toFixed(1) + '" y="' + (labelY - 19) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="800" text-anchor="middle">' + number + '</text>' +
-      '<text x="' + x.toFixed(1) + '" y="' + labelY + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="17" font-style="italic" text-anchor="middle">' + xml(label) + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + labelY + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + labelFontSize.toFixed(1) + '" font-style="italic" text-anchor="middle">' + xml(label) + '</text>' +
       '<text x="' + x.toFixed(1) + '" y="' + slugY + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">#' + xml(slug) + '</text>' +
     '</g>';
   }).join('');
@@ -5495,6 +5504,7 @@ const mobileResearchSvg = (themeName) => {
   const colStep = 94;
   const rows = repos.map((repo, ri) => {
     const y = top + ri * 76;
+    const nameFontSize = adaptiveFontSize(repo.name, 18, 13.8, 16, 0.30);
     const dots = signals.map((signal, si) => {
       const score = Number(signal.repoScores.get(repo.name) || 0);
       const r = score ? Math.min(13, 5 + score * 2.2) : 3.5;
@@ -5502,7 +5512,7 @@ const mobileResearchSvg = (themeName) => {
         (score ? '<animate attributeName="r" values="' + Math.max(3, r - 1).toFixed(1) + ';' + (r + 1.5).toFixed(1) + ';' + Math.max(3, r - 1).toFixed(1) + '" dur="' + (3 + si * .2 + ri * .1).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
       '</circle>';
     }).join('');
-    return '<text x="34" y="' + (y + 5) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18">' + xml(compactText(repo.name, 18)) + '</text>' + dots;
+    return '<text x="34" y="' + (y + 5) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '">' + xml(repo.name) + '</text>' + dots;
   }).join('');
   const labels = signals.map((signal, i) =>
     '<text x="' + (left + i * colStep) + '" y="142" fill="' + signalColor(i) + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" text-anchor="middle">' +
@@ -5539,11 +5549,12 @@ const mobileSystemsSvg = (themeName) => {
   const rows = systems.map((repo, i) => {
     const y = 158 + i * 96;
     const color = signalColor(i);
+    const nameFontSize = adaptiveFontSize(repo.name, 19, 13.8, 16, 0.34);
     const created = Date.parse(repo.created_at || '') || startMs;
     const x0 = trackLeft + ((created - startMs) / spanMs) * trackW;
     const x1 = trackRight;
     return '<g data-mobile-system-lifecycle="' + i + '" data-system-tenure="creation-to-present">' +
-      '<text x="34" y="' + (y - 12) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="19" font-style="italic">' + xml(compactText(repo.name, 20)) + '</text>' +
+      '<text x="34" y="' + (y - 12) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic">' + xml(repo.name) + '</text>' +
       '<circle cx="38" cy="' + (y + 14) + '" r="2.8" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + trackLeft + '" y1="' + y + '" x2="' + trackRight + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + x1.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3" opacity=".62"/>' +
@@ -5690,11 +5701,12 @@ const mobileLongViewSvg = (themeName) => {
   const xFor = value => left + ((Math.max(startMs, Math.min(endMs, value)) - startMs) / spanMs) * width;
   const rows = repos.map((repo,i) => {
     const y = firstRowY + i * rowPitch;
+    const nameFontSize = adaptiveFontSize(repo.name, 18, 13.2, 15, 0.34);
     const created = Date.parse(repo.created_at || '') || startMs;
     const x0 = xFor(created), x1 = right;
     const color = signalColor(i);
     return '<g data-mobile-repo-lifecycle="' + i + '">' +
-      '<text x="34" y="' + (y - 11) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 18)) + '</text>' +
+      '<text x="34" y="' + (y - 11) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic">' + xml(repo.name) + '</text>' +
       '<circle cx="38" cy="' + (y + 14) + '" r="2.8" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + x1.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3" opacity=".60"/>' +
