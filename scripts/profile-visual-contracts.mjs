@@ -10,6 +10,7 @@ export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   hero: Object.freeze({
+    owner: 'identity',
     atmosphere: 'deep-cinematic-field',
     motion: 'nebula-meteor-parallax',
     composition: 'signal-derived-layout',
@@ -18,6 +19,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([136,98,72])
   }),
   galaxy: Object.freeze({
+    owner: 'portfolio',
     atmosphere: 'spiral-galaxy',
     motion: 'spiral-rotation-and-pulse',
     composition: 'signal-derived-layout',
@@ -30,6 +32,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([172,128,94])
   }),
   research: Object.freeze({
+    owner: 'research',
     stem: 'research',
     visual: 'relation-matrix',
     atmosphere: 'signal-nebula',
@@ -45,6 +48,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([132,101,76])
   }),
   systems: Object.freeze({
+    owner: 'portfolio',
     stem: 'systems',
     visual: 'system-lifecycle-ledger',
     atmosphere: 'constellation-dust',
@@ -60,6 +64,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([146,109,82])
   }),
   open: Object.freeze({
+    owner: 'open',
     stem: 'footprint',
     visual: 'alluvial-flow',
     atmosphere: 'collaboration-stream',
@@ -75,6 +80,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([124,92,68])
   }),
   observatory: Object.freeze({
+    owner: 'impact',
     stem: 'observatory',
     visual: 'spectral-type-grid',
     atmosphere: 'stellar-observation',
@@ -90,6 +96,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([154,118,89])
   }),
   activity: Object.freeze({
+    owner: 'activity',
     stem: 'activity',
     visual: 'dual-timeline',
     atmosphere: 'chronology-comet',
@@ -105,6 +112,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     durations: Object.freeze([138,97,71])
   }),
   long: Object.freeze({
+    owner: 'portfolio',
     stem: 'archive',
     visual: 'portfolio-timefield',
     atmosphere: 'archive-horizon',
@@ -123,26 +131,27 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
 
 
 export const DETAIL_VISUAL_MANIFEST = Object.freeze({
-  capabilities: Object.freeze({ domain: 'research', visual: 'dual-polar-capability', motion: 'polar-breathe', signature: 'polar-echo', accent: 2 }),
-  'research-mosaic': Object.freeze({ domain: 'research', visual: 'weighted-treemap', motion: 'tile-reveal', signature: 'spectral-tiles', accent: 4 }),
-  topology: Object.freeze({ domain: 'research', visual: 'bounded-relation-orbit', motion: 'graph-locator', signature: 'node-whisper', accent: 0 }),
-  contrib: Object.freeze({ domain: 'activity', visual: 'contribution-telemetry', motion: 'heatmap-pulse', signature: 'calendar-dust', accent: 2 }),
-  contrib3d: Object.freeze({ domain: 'activity', visual: 'isometric-contribution-field', motion: 'isometric-scan', signature: 'depth-ray', accent: 4 }),
-  terrain: Object.freeze({ domain: 'activity', visual: 'contribution-terrain', motion: 'ridge-drift', signature: 'contour-ridge', accent: 1 }),
-  trajectory: Object.freeze({ domain: 'activity', visual: 'comparative-trajectory', motion: 'phase-trace', signature: 'phase-arc', accent: 3 }),
-  metrics: Object.freeze({ domain: 'observatory', visual: 'repository-metrics', motion: 'metric-breathe', signature: 'scale-ticks', accent: 1 }),
-  stars: Object.freeze({ domain: 'observatory', visual: 'star-momentum', motion: 'stellar-history-pulse', signature: 'stellar-pulse', accent: 4 }),
-  milestones: Object.freeze({ domain: 'observatory', visual: 'milestone-ladder', motion: 'beacon-sequence', signature: 'event-beacons', accent: 0 }),
-  cadence: Object.freeze({ domain: 'activity', visual: 'event-raster', motion: 'sweep-cursor', signature: 'raster-ticks', accent: 2 }),
-  console: Object.freeze({ domain: 'activity', visual: 'live-console', motion: 'cursor-pulse', signature: 'cursor-thread', accent: 5 }),
-  name: Object.freeze({ domain: 'hero', visual: 'name-geometry', motion: 'glyph-breathe', signature: 'glyph-orbit', accent: 3 }),
-  publications: Object.freeze({ domain: 'research', visual: 'publication-constellation', motion: 'citation-drift', signature: 'citation-orbit', accent: 4 })
+  capabilities: Object.freeze({ domain: 'research', owner: 'research', visual: 'dual-polar-capability', motion: 'polar-breathe', signature: 'polar-echo', accent: 2 }),
+  'research-mosaic': Object.freeze({ domain: 'research', owner: 'research', visual: 'weighted-treemap', motion: 'tile-reveal', signature: 'spectral-tiles', accent: 4 }),
+  topology: Object.freeze({ domain: 'research', owner: 'research', visual: 'bounded-relation-orbit', motion: 'graph-locator', signature: 'node-whisper', accent: 0 }),
+  contrib: Object.freeze({ domain: 'activity', owner: 'activity', visual: 'contribution-telemetry', motion: 'heatmap-pulse', signature: 'calendar-dust', accent: 2 }),
+  contrib3d: Object.freeze({ domain: 'activity', owner: 'activity', visual: 'isometric-contribution-field', motion: 'isometric-scan', signature: 'depth-ray', accent: 4 }),
+  terrain: Object.freeze({ domain: 'activity', owner: 'activity', visual: 'contribution-terrain', motion: 'ridge-drift', signature: 'contour-ridge', accent: 1 }),
+  trajectory: Object.freeze({ domain: 'activity', owner: 'activity', visual: 'comparative-trajectory', motion: 'phase-trace', signature: 'phase-arc', accent: 3 }),
+  metrics: Object.freeze({ domain: 'observatory', owner: 'impact', visual: 'repository-metrics', motion: 'metric-breathe', signature: 'scale-ticks', accent: 1 }),
+  stars: Object.freeze({ domain: 'observatory', owner: 'impact', visual: 'star-momentum', motion: 'stellar-history-pulse', signature: 'stellar-pulse', accent: 4 }),
+  milestones: Object.freeze({ domain: 'observatory', owner: 'impact', visual: 'milestone-ladder', motion: 'beacon-sequence', signature: 'event-beacons', accent: 0 }),
+  cadence: Object.freeze({ domain: 'activity', owner: 'activity', visual: 'event-raster', motion: 'sweep-cursor', signature: 'raster-ticks', accent: 2 }),
+  console: Object.freeze({ domain: 'activity', owner: 'activity', visual: 'live-console', motion: 'cursor-pulse', signature: 'cursor-thread', accent: 5 }),
+  name: Object.freeze({ domain: 'hero', owner: 'identity', visual: 'name-geometry', motion: 'glyph-breathe', signature: 'glyph-orbit', accent: 3 }),
+  publications: Object.freeze({ domain: 'research', owner: 'research', visual: 'publication-constellation', motion: 'citation-drift', signature: 'citation-orbit', accent: 4 })
 });
 
 export const DETAIL_VISUAL_CONTRACTS = Object.freeze(
   Object.entries(DETAIL_VISUAL_MANIFEST).map(([stem, spec]) => Object.freeze({
     stem,
     domain: spec.domain,
+    owner: spec.owner,
     visual: spec.visual,
     motion: spec.motion,
     signature: spec.signature
@@ -180,6 +189,7 @@ export const DOMAIN_VISUAL_CONTRACTS = Object.freeze(
     const spec = DOMAIN_VISUAL_MANIFEST[domain];
     return Object.freeze({
       domain,
+      owner: spec.owner,
       stem: spec.stem,
       visual: spec.visual,
       atmosphere: spec.atmosphere,
