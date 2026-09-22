@@ -157,13 +157,13 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 </details>
 
+## Research & Technology
+
 <picture data-cosmic-boundary="research">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-horizon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-horizon-light.svg">
   <img alt="Animated spectral residue transition into the research domain." src="./assets/profile-research-horizon-light.svg" width="100%">
 </picture>
-
-## Research & Technology
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-research-mobile-dark.svg">
@@ -226,13 +226,13 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 <!-- writing_stream ends -->
 
+## Open Source Collaboration
+
 <picture data-cosmic-boundary="open">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-open-horizon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-open-horizon-light.svg">
   <img alt="Animated collaboration current transition into open source." src="./assets/profile-open-horizon-light.svg" width="100%">
 </picture>
-
-## Open Source Collaboration
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footprint-mobile-dark.svg">
@@ -266,13 +266,13 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </details>
 <!-- collaboration_stream ends -->
 
+## Activity
+
 <picture data-cosmic-boundary="activity">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-horizon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-horizon-light.svg">
   <img alt="Animated meteor-flow transition into activity." src="./assets/profile-activity-horizon-light.svg" width="100%">
 </picture>
-
-## Activity
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-activity-mobile-dark.svg">
@@ -357,13 +357,13 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 </details>
 
+## Public Adoption
+
 <picture data-cosmic-boundary="adoption">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-adoption-horizon-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-adoption-horizon-light.svg">
   <img alt="Animated observatory-lens transition into public adoption." src="./assets/profile-adoption-horizon-light.svg" width="100%">
 </picture>
-
-## Public Adoption
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-dark.svg">
