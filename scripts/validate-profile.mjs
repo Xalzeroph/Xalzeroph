@@ -438,9 +438,26 @@ if (!workflow.includes('scripts/augment-snake-growth.mjs') ||
   fail('workflow must augment Platane/snk with one-cell-one-segment growth');
 }
 const integrityWorkflow = read('.github/workflows/profile-integrity.yml');
-if (!integrityWorkflow.includes('uses: Platane/snk/svg-only@v3') ||
-    !integrityWorkflow.includes('scripts/augment-snake-growth.mjs')) {
-  fail('profile integrity workflow must materialize the same grown snake pipeline');
+for (const forbidden of [
+  'uses: Platane/snk/svg-only@v3',
+  'scripts/augment-snake-growth.mjs',
+  'scripts/update-profile.mjs',
+  'scripts/update-profile-platform.mjs',
+  'scripts/render-profile-fallbacks.sh',
+]) {
+  if (integrityWorkflow.includes(forbidden)) {
+    fail('profile integrity workflow must remain read-only: ' + forbidden);
+  }
+}
+for (const required of [
+  'scripts/validate-profile-snapshot.mjs',
+  'scripts/profile-visual-qa.mjs',
+  'scripts/validate-profile.mjs',
+  'scripts/validate-profile-platform.mjs',
+]) {
+  if (!integrityWorkflow.includes(required)) {
+    fail('profile integrity workflow is missing read-only validation: ' + required);
+  }
 }
 
 const updaterSource = read('scripts/update-profile.mjs');
