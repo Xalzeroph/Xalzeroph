@@ -1,6 +1,6 @@
 {
-  "schemaVersion": 12,
-  "snapshotHash": "c800fb8c56b7a4cbfc8858c624245486fe870a197bbd4a51645235066cc8d433",
+  "schemaVersion": 13,
+  "snapshotHash": "146e794542dd89bce90018d06a03ca562bc5bd38e15a2c264225426cf9fa530c",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -60,8 +60,8 @@
       "number": 7893,
       "title": "Fix DelayBuffer state mutation on invalid lag",
       "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
-      "occurredAt": "2026-09-22T05:47:25Z",
-      "state": "OPEN"
+      "occurredAt": "2026-09-22T07:44:12Z",
+      "state": "MERGED"
     },
     "site": {
       "url": "https://xalzeroph.github.io/",
@@ -73,21 +73,21 @@
       "languageDiversity": 0.3539278246597007,
       "repositoryConcentration": 0.2222222222222222,
       "repositoryActivity": 0.6666666666666666,
-      "contributionBurstiness": 0.8501618205199316,
-      "contributionMomentum": 0.9999024883583651,
-      "activityIntensity": 0.9724323173586336,
+      "contributionBurstiness": 0.8500844455741038,
+      "contributionMomentum": 0.9999025572568624,
+      "activityIntensity": 0.9724935108576551,
       "continuity": 0.13424657534246576,
       "collaborationBreadth": 0.8646647167633873,
-      "collaborationIntensity": 0.9999999732705531,
+      "collaborationIntensity": 0.9999999748900085,
       "researchBreadth": 1,
       "starMomentum": 0.5
     },
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.826432,
-        "amplitudeScale": 1.155799,
-        "durationScale": 0.870882,
+        "energy": 0.826449,
+        "amplitudeScale": 1.155804,
+        "durationScale": 0.870878,
         "composition": {
           "centerX": 0.4967,
           "centerY": 0.4965,
@@ -95,7 +95,7 @@
           "baseRotation": 6.405,
           "eccentricity": 0.6918,
           "dustDensity": 0.7929,
-          "starDensity": 0.8523,
+          "starDensity": 0.8524,
           "glow": 0.704,
           "armTwist": 0.5945
         }
@@ -153,16 +153,16 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.928974,
-        "amplitudeScale": 1.128901,
-        "durationScale": 0.874704,
+        "energy": 0.928988,
+        "amplitudeScale": 1.128905,
+        "durationScale": 0.874701,
         "composition": {
           "centerX": 0.5882,
           "centerY": 0.5763,
           "rotationDirection": 1,
           "baseRotation": -10.568,
           "eccentricity": 0.7027,
-          "dustDensity": 0.9158,
+          "dustDensity": 0.9159,
           "starDensity": 0.7965,
           "glow": 0.6972,
           "armTwist": 0.6346
@@ -170,9 +170,9 @@
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.669775,
-        "amplitudeScale": 1.070071,
-        "durationScale": 0.934795,
+        "energy": 0.66979,
+        "amplitudeScale": 1.070075,
+        "durationScale": 0.934791,
         "composition": {
           "centerX": 0.4048,
           "centerY": 0.4174,
@@ -187,14 +187,14 @@
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.930419,
-        "amplitudeScale": 1.143553,
-        "durationScale": 0.866491,
+        "energy": 0.930401,
+        "amplitudeScale": 1.143548,
+        "durationScale": 0.866496,
         "composition": {
           "centerX": 0.4133,
           "centerY": 0.425,
           "rotationDirection": -1,
-          "baseRotation": -14.313,
+          "baseRotation": -14.314,
           "eccentricity": 0.7299,
           "dustDensity": 0.7902,
           "starDensity": 0.8565,
@@ -204,9 +204,9 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.42266,
-        "amplitudeScale": 1.005144,
-        "durationScale": 0.996946,
+        "energy": 0.422698,
+        "amplitudeScale": 1.005154,
+        "durationScale": 0.996937,
         "composition": {
           "centerX": 0.6054,
           "centerY": 0.5888,
@@ -215,7 +215,7 @@
           "eccentricity": 0.5239,
           "dustDensity": 0.7375,
           "starDensity": 0.6795,
-          "glow": 0.547,
+          "glow": 0.5471,
           "armTwist": 0.5692
         }
       }
@@ -224,8 +224,8 @@
       "policy": "relative-domain-energy-v1",
       "weights": {
         "research": 0.8365,
-        "systems": 0.6403,
-        "open": 0.9986,
+        "systems": 0.6402,
+        "open": 0.9987,
         "observatory": 0.7536,
         "activity": 1,
         "long": 0.52
@@ -260,9 +260,9 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9275509649386647,
-          "entropy": 0.9188769077780603,
-          "targetCoverage": 0.9270203052444896
+          "coverage": 0.9275540618411591,
+          "entropy": 0.918870910957646,
+          "targetCoverage": 0.9270193457532234
         },
         "languages": {
           "count": 3,
@@ -278,33 +278,33 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9470912052058558,
-          "entropy": 0.9495700187750129,
+          "coverage": 0.9470912052058557,
+          "entropy": 0.9495700187750128,
           "targetCoverage": 0.9319312030040021
         },
         "contributorProjects": {
           "count": 1,
-          "coverage": 0.9444145719387507,
-          "entropy": 0.18029376196236258,
-          "targetCoverage": 0.8088470019139781
+          "coverage": 0.9564726298300498,
+          "entropy": 0.14796493999249272,
+          "targetCoverage": 0.8036743903987988
         },
         "collaborationRepositories": {
           "count": 1,
-          "coverage": 0.9342833221546311,
-          "entropy": 0.2053063823289686,
-          "targetCoverage": 0.812849021172635
+          "coverage": 0.9490275079122783,
+          "entropy": 0.16753339114821883,
+          "targetCoverage": 0.8068053425837151
         },
         "collaborationPullRequests": {
           "count": 2,
-          "coverage": 0.9356484284888464,
-          "entropy": 0.7537527019108402,
-          "targetCoverage": 0.9006004323057345
+          "coverage": 0.9372440254841782,
+          "entropy": 0.7452362201437565,
+          "targetCoverage": 0.8992377952230011
         },
         "releases": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9647799759452608,
-          "targetCoverage": 0.9343647961512418
+          "entropy": 0.9647799759452605,
+          "targetCoverage": 0.9343647961512417
         },
         "publications": {
           "count": 0,
@@ -432,6 +432,13 @@
         "language": "Python",
         "stars": 2,
         "forks": 1,
+        "subscribers": 0,
+        "openIssues": 2,
+        "sizeKiB": 13335,
+        "defaultBranch": "main",
+        "hasIssues": true,
+        "hasDiscussions": true,
+        "isTemplate": false,
         "createdAt": "2026-08-20T15:28:20Z",
         "pushedAt": "2026-09-21T12:07:36Z",
         "updatedAt": "2026-09-21T11:41:55Z",
@@ -464,6 +471,13 @@
         "language": "Rust",
         "stars": 3,
         "forks": 0,
+        "subscribers": 0,
+        "openIssues": 1,
+        "sizeKiB": 2475,
+        "defaultBranch": "main",
+        "hasIssues": true,
+        "hasDiscussions": false,
+        "isTemplate": false,
         "createdAt": "2026-09-01T04:51:02Z",
         "pushedAt": "2026-09-21T03:05:43Z",
         "updatedAt": "2026-09-21T03:05:47Z",
@@ -490,6 +504,13 @@
         "language": "TypeScript",
         "stars": 3,
         "forks": 0,
+        "subscribers": 0,
+        "openIssues": 1,
+        "sizeKiB": 908,
+        "defaultBranch": "main",
+        "hasIssues": true,
+        "hasDiscussions": false,
+        "isTemplate": false,
         "createdAt": "2026-08-29T16:31:53Z",
         "pushedAt": "2026-09-21T03:03:11Z",
         "updatedAt": "2026-09-21T03:00:54Z",
@@ -505,6 +526,13 @@
         "language": "Python",
         "stars": 1,
         "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "sizeKiB": 191026,
+        "defaultBranch": "main",
+        "hasIssues": true,
+        "hasDiscussions": false,
+        "isTemplate": false,
         "createdAt": "2026-09-10T08:43:28Z",
         "pushedAt": "2026-09-17T14:27:01Z",
         "updatedAt": "2026-09-10T15:29:53Z",
@@ -520,6 +548,13 @@
         "language": "Python",
         "stars": 1,
         "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "sizeKiB": 93169,
+        "defaultBranch": "master",
+        "hasIssues": true,
+        "hasDiscussions": false,
+        "isTemplate": false,
         "createdAt": "2026-05-26T08:13:41Z",
         "pushedAt": "2026-07-18T13:10:49Z",
         "updatedAt": "2026-08-31T09:02:02Z",
@@ -535,6 +570,13 @@
         "language": "Python",
         "stars": 1,
         "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "sizeKiB": 1480435,
+        "defaultBranch": "master",
+        "hasIssues": true,
+        "hasDiscussions": false,
+        "isTemplate": false,
         "createdAt": "2026-05-10T15:46:40Z",
         "pushedAt": "2026-05-23T10:05:48Z",
         "updatedAt": "2026-09-11T05:38:50Z",
@@ -568,7 +610,7 @@
       "from": "2025-09-23T00:00:00.000Z",
       "to": "2026-09-22T23:59:59.000Z",
       "summary": {
-        "total": 6464,
+        "total": 6468,
         "activeDays": 49,
         "maxDay": 1480,
         "longestStreak": 16
@@ -2032,7 +2074,7 @@
         ],
         [
           "2026-09-22",
-          192
+          196
         ]
       ]
     },
@@ -3511,8 +3553,8 @@
     "collaboration": {
       "contributorPortfolio": {
         "query": "author:Xalzeroph is:pr is:merged",
-        "searchTotal": 542,
-        "indexedMergedPullRequests": 542,
+        "searchTotal": 544,
+        "indexedMergedPullRequests": 544,
         "truncated": false,
         "internalNamespaces": [
           "xalzeroph"
@@ -3528,7 +3570,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "description": "Unified framework for robot learning with multi-physics/renderer support",
             "language": "Python",
-            "stars": 8192,
+            "stars": 8196,
             "forks": 3911,
             "topics": [
               "isaac-sim",
@@ -3537,15 +3579,15 @@
               "robotics"
             ],
             "archived": false,
-            "pushedAt": "2026-09-22T05:40:09Z",
-            "mergedPullRequests": 1,
+            "pushedAt": "2026-09-22T08:46:40Z",
+            "mergedPullRequests": 2,
             "firstMergedAt": "2026-09-21T07:06:59Z",
-            "lastMergedAt": "2026-09-21T07:06:59Z",
-            "lastPullRequestNumber": 7902,
-            "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7902",
-            "lastPullRequestTitle": "fix(frame-transformer): keep duplicate implicit offsets distinct",
-            "adoptionSignal": 12103,
-            "impactScore": 367.708724
+            "lastMergedAt": "2026-09-22T07:44:12Z",
+            "lastPullRequestNumber": 7893,
+            "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+            "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
+            "adoptionSignal": 12107,
+            "impactScore": 475.55115
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3566,7 +3608,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
             "lastPullRequestTitle": "docs: add Secret rotation",
             "adoptionSignal": 1,
-            "impactScore": 7.641168
+            "impactScore": 7.640903
           },
           {
             "repository": "00zero-zero/github-collaboration-lab",
@@ -3587,7 +3629,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
             "lastPullRequestTitle": "chore: add markdownlint configuration",
             "adoptionSignal": 1,
-            "impactScore": 5.085566
+            "impactScore": 5.085389
           },
           {
             "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -3608,7 +3650,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/20",
             "lastPullRequestTitle": "docs: add shutdown ordering guide",
             "adoptionSignal": 1,
-            "impactScore": 4.457754
+            "impactScore": 4.457599
           },
           {
             "repository": "00zero-zero/research-reproducibility-notes",
@@ -3629,7 +3671,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
             "lastPullRequestTitle": "docs: add hardware provenance guide",
             "adoptionSignal": 1,
-            "impactScore": 4.457752
+            "impactScore": 4.457597
           }
         ]
       },
@@ -3683,18 +3725,18 @@
           "url": "https://github.com/isaac-sim/IsaacLab",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 8192,
-          "commits": 1,
+          "stars": 8196,
+          "commits": 2,
           "pullRequests": 5,
           "reviews": 0,
-          "total": 6
+          "total": 7
         },
         {
           "repository": "huggingface/lerobot",
           "url": "https://github.com/huggingface/lerobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 27698,
+          "stars": 27700,
           "commits": 0,
           "pullRequests": 4,
           "reviews": 0,
@@ -3705,7 +3747,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 88774,
+          "stars": 88784,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3716,7 +3758,7 @@
           "url": "https://github.com/PrismarineJS/mineflayer",
           "language": "JavaScript",
           "languageColor": "#f1e05a",
-          "stars": 7482,
+          "stars": 7483,
           "commits": 0,
           "pullRequests": 1,
           "reviews": 0,
@@ -3725,13 +3767,13 @@
       ],
       "recentPullRequests": [
         {
-          "occurredAt": "2026-09-22T05:47:25Z",
+          "occurredAt": "2026-09-22T07:44:12Z",
           "createdAt": "2026-09-19T01:44:22Z",
           "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
           "title": "Fix DelayBuffer state mutation on invalid lag",
           "number": 7893,
-          "state": "OPEN",
-          "mergedAt": "",
+          "state": "MERGED",
+          "mergedAt": "2026-09-22T07:44:12Z",
           "repository": "isaac-sim/IsaacLab",
           "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
           "owner": "isaac-sim"
@@ -4704,18 +4746,6 @@
           "number": 21,
           "state": "MERGED",
           "mergedAt": "2026-09-21T16:02:05Z",
-          "repository": "00zero-zero/pair-engineering-lab",
-          "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
-          "owner": "00zero-zero"
-        },
-        {
-          "occurredAt": "2026-09-21T16:02:02Z",
-          "createdAt": "2026-09-21T15:58:47Z",
-          "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/20",
-          "title": "docs: add flaky test quarantine",
-          "number": 20,
-          "state": "MERGED",
-          "mergedAt": "2026-09-21T16:02:01Z",
           "repository": "00zero-zero/pair-engineering-lab",
           "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
           "owner": "00zero-zero"
@@ -6219,8 +6249,8 @@
     {
       "slug": "pull-shark",
       "name": "Pull Shark",
-      "multiplier": 2,
-      "imageUrl": "https://github.githubassets.com/assets/pull-shark-bronze-a37accb528d1.png",
+      "multiplier": 3,
+      "imageUrl": "https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png",
       "imageAlt": "Achievement: Pull Shark",
       "url": "https://github.com/Xalzeroph?achievement=pull-shark&tab=achievements"
     },
@@ -6287,5 +6317,1906 @@
     "githubLanguageColors": "https://raw.githubusercontent.com/ozh/github-colors/master/colors.json",
     "orcidWorks": "https://pub.orcid.org/v3.0/0009-0000-1782-2981/works",
     "generatedBy": "scripts/update-profile.mjs"
+  },
+  "platform": {
+    "contract": 1,
+    "snapshot": {
+      "date": "2026-09-22",
+      "accountCreatedAt": "2025-03-13T09:21:31Z",
+      "followers": 7,
+      "following": 5,
+      "publicRepos": 17,
+      "repositories": [
+        {
+          "name": "Noetrium",
+          "stars": 2,
+          "forks": 1,
+          "subscribers": 0,
+          "openIssues": 2,
+          "pushedAt": "2026-09-21T12:07:36Z",
+          "updatedAt": "2026-09-21T11:41:55Z",
+          "createdAt": "2026-08-20T15:28:20Z"
+        },
+        {
+          "name": "AnchorBell",
+          "stars": 3,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 1,
+          "pushedAt": "2026-09-21T03:05:43Z",
+          "updatedAt": "2026-09-21T03:05:47Z",
+          "createdAt": "2026-09-01T04:51:02Z"
+        },
+        {
+          "name": "Charterion",
+          "stars": 3,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 1,
+          "pushedAt": "2026-09-21T03:03:11Z",
+          "updatedAt": "2026-09-21T03:00:54Z",
+          "createdAt": "2026-08-29T16:31:53Z"
+        },
+        {
+          "name": "vehicle-window-restoration",
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0,
+          "pushedAt": "2026-09-17T14:27:01Z",
+          "updatedAt": "2026-09-10T15:29:53Z",
+          "createdAt": "2026-09-10T08:43:28Z"
+        },
+        {
+          "name": "C-ACT",
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0,
+          "pushedAt": "2026-07-18T13:10:49Z",
+          "updatedAt": "2026-08-31T09:02:02Z",
+          "createdAt": "2026-05-26T08:13:41Z"
+        },
+        {
+          "name": "math_modeling-agent",
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0,
+          "pushedAt": "2026-05-23T10:05:48Z",
+          "updatedAt": "2026-09-11T05:38:50Z",
+          "createdAt": "2026-05-10T15:46:40Z"
+        }
+      ],
+      "totals": {
+        "repos": 6,
+        "stars": 11,
+        "forks": 1,
+        "active30": 4,
+        "contributions365": 6468,
+        "activeDays365": 49,
+        "releases": 3,
+        "externalPullRequests": 544
+      },
+      "achievements": [
+        "galaxy-brain",
+        "pull-shark",
+        "quickdraw",
+        "yolo"
+      ],
+      "releases": [
+        "Charterion@v0.4.1",
+        "Charterion@v0.5.0",
+        "math_modeling-agent@v1.0"
+      ],
+      "languages": [
+        "Batchfile",
+        "C#",
+        "CMake",
+        "CSS",
+        "Dockerfile",
+        "GLSL",
+        "HTML",
+        "Java",
+        "JavaScript",
+        "Jinja",
+        "Makefile",
+        "PowerShell",
+        "Python",
+        "Rust",
+        "Shell",
+        "TeX",
+        "TypeScript"
+      ],
+      "languageShares": {
+        "Python": 73.800464,
+        "Rust": 7.698384,
+        "HTML": 5.839805,
+        "Java": 5.746154,
+        "TypeScript": 5.067056,
+        "JavaScript": 0.941448,
+        "TeX": 0.520036,
+        "Shell": 0.146796,
+        "PowerShell": 0.066675,
+        "C#": 0.036684,
+        "CSS": 0.036483,
+        "CMake": 0.034039,
+        "Dockerfile": 0.022731,
+        "Batchfile": 0.022024,
+        "Jinja": 0.009344,
+        "GLSL": 0.009139,
+        "Makefile": 0.002738
+      },
+      "topics": [
+        "agent",
+        "agent-evaluation",
+        "agent-orchestration",
+        "agent-research",
+        "agentic-ai",
+        "agents",
+        "ai-agents",
+        "ai-infrastructure",
+        "algorithmic-trading",
+        "anchorbell",
+        "artificial-intelligence",
+        "backtesting",
+        "benchmarking",
+        "binance",
+        "binance-futures",
+        "browser",
+        "browser-automation",
+        "charterion",
+        "chatgpt",
+        "chatgpt-web",
+        "control",
+        "control-plane",
+        "controlled",
+        "controls",
+        "dispatch",
+        "durable",
+        "environments",
+        "equity",
+        "evaluation",
+        "event-driven",
+        "evidence",
+        "execution",
+        "experiment-management",
+        "experiments",
+        "fault-tolerance",
+        "first",
+        "historical",
+        "hosting",
+        "infrastructure",
+        "lifecycle",
+        "llm-agents",
+        "low-latency",
+        "maker",
+        "maker-only",
+        "management",
+        "market",
+        "market-making",
+        "math",
+        "modeling",
+        "models",
+        "multi",
+        "multi-agent",
+        "noetrium",
+        "observability",
+        "only",
+        "open-source",
+        "orchestration",
+        "order",
+        "order-management",
+        "perpetual",
+        "plane",
+        "quantitative-trading",
+        "recovery",
+        "replay",
+        "reproducibility",
+        "reproducible",
+        "reproducible-research",
+        "research-infrastructure",
+        "restoration",
+        "review",
+        "risk",
+        "risk-management",
+        "scientific-computing",
+        "self",
+        "state",
+        "task",
+        "testnet",
+        "trading",
+        "trading-engine",
+        "vehicle",
+        "verification",
+        "window",
+        "worktrees"
+      ],
+      "researchSignals": {
+        "recovery": 3.75,
+        "open-source": 20.643856,
+        "ai-agents": 20.321928,
+        "llm-agents": 20.321928,
+        "multi-agent": 20.321928,
+        "reproducibility": 20.321928,
+        "observability": 11.25,
+        "agents": 2.5,
+        "evidence": 2.5,
+        "reproducible": 2.5,
+        "agent": 2.5,
+        "backtesting": 11.571928,
+        "binance": 11.571928,
+        "testnet": 11.571928,
+        "chatgpt": 11.571928,
+        "algorithmic-trading": 10.321928,
+        "binance-futures": 10.321928,
+        "event-driven": 10.321928,
+        "low-latency": 10.321928,
+        "maker-only": 10.321928,
+        "market-making": 10.321928,
+        "order-management": 10.321928,
+        "quantitative-trading": 10.321928,
+        "risk-management": 10.321928,
+        "trading-engine": 10.321928,
+        "agent-orchestration": 10.321928,
+        "browser-automation": 10.321928,
+        "chatgpt-web": 10.321928,
+        "control-plane": 10.321928,
+        "agent-evaluation": 10,
+        "agent-research": 10,
+        "agentic-ai": 10,
+        "ai-infrastructure": 10,
+        "artificial-intelligence": 10,
+        "benchmarking": 10,
+        "experiment-management": 10,
+        "fault-tolerance": 10,
+        "reproducible-research": 10,
+        "research-infrastructure": 10,
+        "scientific-computing": 10,
+        "anchorbell": 1.25,
+        "controlled": 1.25,
+        "controls": 1.25,
+        "equity": 1.25,
+        "execution": 1.25,
+        "first": 1.25,
+        "historical": 1.25,
+        "lifecycle": 1.25,
+        "maker": 1.25,
+        "management": 1.25,
+        "market": 1.25,
+        "only": 1.25,
+        "order": 1.25,
+        "perpetual": 1.25,
+        "replay": 1.25,
+        "risk": 1.25,
+        "trading": 1.25,
+        "browser": 1.25,
+        "charterion": 1.25,
+        "control": 1.25,
+        "dispatch": 1.25,
+        "durable": 1.25,
+        "hosting": 1.25,
+        "multi": 1.25,
+        "orchestration": 1.25,
+        "plane": 1.25,
+        "review": 1.25,
+        "self": 1.25,
+        "state": 1.25,
+        "task": 1.25,
+        "worktrees": 1.25,
+        "environments": 1.25,
+        "evaluation": 1.25,
+        "experiments": 1.25,
+        "infrastructure": 1.25,
+        "models": 1.25,
+        "noetrium": 1.25,
+        "verification": 1.25,
+        "restoration": 1.25,
+        "vehicle": 1.25,
+        "window": 1.25,
+        "math": 1.25,
+        "modeling": 1.25
+      },
+      "recentMergedPullRequests": [
+        "00zero-zero/pair-engineering-lab#100",
+        "00zero-zero/pair-engineering-lab#21",
+        "00zero-zero/pair-engineering-lab#22",
+        "00zero-zero/pair-engineering-lab#23",
+        "00zero-zero/pair-engineering-lab#24",
+        "00zero-zero/pair-engineering-lab#25",
+        "00zero-zero/pair-engineering-lab#26",
+        "00zero-zero/pair-engineering-lab#28",
+        "00zero-zero/pair-engineering-lab#29",
+        "00zero-zero/pair-engineering-lab#30",
+        "00zero-zero/pair-engineering-lab#31",
+        "00zero-zero/pair-engineering-lab#32",
+        "00zero-zero/pair-engineering-lab#33",
+        "00zero-zero/pair-engineering-lab#34",
+        "00zero-zero/pair-engineering-lab#35",
+        "00zero-zero/pair-engineering-lab#36",
+        "00zero-zero/pair-engineering-lab#37",
+        "00zero-zero/pair-engineering-lab#38",
+        "00zero-zero/pair-engineering-lab#39",
+        "00zero-zero/pair-engineering-lab#40",
+        "00zero-zero/pair-engineering-lab#41",
+        "00zero-zero/pair-engineering-lab#42",
+        "00zero-zero/pair-engineering-lab#43",
+        "00zero-zero/pair-engineering-lab#44",
+        "00zero-zero/pair-engineering-lab#45",
+        "00zero-zero/pair-engineering-lab#46",
+        "00zero-zero/pair-engineering-lab#47",
+        "00zero-zero/pair-engineering-lab#48",
+        "00zero-zero/pair-engineering-lab#49",
+        "00zero-zero/pair-engineering-lab#50",
+        "00zero-zero/pair-engineering-lab#51",
+        "00zero-zero/pair-engineering-lab#52",
+        "00zero-zero/pair-engineering-lab#53",
+        "00zero-zero/pair-engineering-lab#54",
+        "00zero-zero/pair-engineering-lab#55",
+        "00zero-zero/pair-engineering-lab#56",
+        "00zero-zero/pair-engineering-lab#57",
+        "00zero-zero/pair-engineering-lab#58",
+        "00zero-zero/pair-engineering-lab#59",
+        "00zero-zero/pair-engineering-lab#60",
+        "00zero-zero/pair-engineering-lab#61",
+        "00zero-zero/pair-engineering-lab#62",
+        "00zero-zero/pair-engineering-lab#63",
+        "00zero-zero/pair-engineering-lab#64",
+        "00zero-zero/pair-engineering-lab#65",
+        "00zero-zero/pair-engineering-lab#66",
+        "00zero-zero/pair-engineering-lab#67",
+        "00zero-zero/pair-engineering-lab#68",
+        "00zero-zero/pair-engineering-lab#69",
+        "00zero-zero/pair-engineering-lab#70",
+        "00zero-zero/pair-engineering-lab#71",
+        "00zero-zero/pair-engineering-lab#72",
+        "00zero-zero/pair-engineering-lab#73",
+        "00zero-zero/pair-engineering-lab#74",
+        "00zero-zero/pair-engineering-lab#75",
+        "00zero-zero/pair-engineering-lab#76",
+        "00zero-zero/pair-engineering-lab#77",
+        "00zero-zero/pair-engineering-lab#78",
+        "00zero-zero/pair-engineering-lab#79",
+        "00zero-zero/pair-engineering-lab#80",
+        "00zero-zero/pair-engineering-lab#81",
+        "00zero-zero/pair-engineering-lab#82",
+        "00zero-zero/pair-engineering-lab#83",
+        "00zero-zero/pair-engineering-lab#84",
+        "00zero-zero/pair-engineering-lab#85",
+        "00zero-zero/pair-engineering-lab#86",
+        "00zero-zero/pair-engineering-lab#87",
+        "00zero-zero/pair-engineering-lab#88",
+        "00zero-zero/pair-engineering-lab#89",
+        "00zero-zero/pair-engineering-lab#90",
+        "00zero-zero/pair-engineering-lab#91",
+        "00zero-zero/pair-engineering-lab#92",
+        "00zero-zero/pair-engineering-lab#93",
+        "00zero-zero/pair-engineering-lab#94",
+        "00zero-zero/pair-engineering-lab#95",
+        "00zero-zero/pair-engineering-lab#96",
+        "00zero-zero/pair-engineering-lab#97",
+        "00zero-zero/pair-engineering-lab#98",
+        "00zero-zero/pair-engineering-lab#99",
+        "isaac-sim/IsaacLab#7893"
+      ]
+    },
+    "analytics": {
+      "contract": "deterministic-profile-analytics-v1",
+      "growth": {
+        "starsPerDay": 0,
+        "followersPerDay": 0,
+        "forksPerDay": 0
+      },
+      "activity": {
+        "contributionDensity": 17.720548,
+        "activeDayRatio": 0,
+        "burstiness": 0,
+        "activeRepositoryRatio": 0.666667,
+        "medianRepositoryInactivityDays": 3.005
+      },
+      "diversity": {
+        "languageEntropy": 0.353928,
+        "researchTopicEntropy": 0.897463,
+        "technologyEntropy": 0.898244
+      },
+      "portfolio": {
+        "starGini": 0.257576,
+        "topRepositoryStarShare": 0.272727,
+        "weightedAgeDays": 51.304,
+        "repositories": 6,
+        "nextStarMilestone": 25,
+        "epochs": [
+          {
+            "year": "2026",
+            "count": 6
+          }
+        ]
+      },
+      "adoption": {
+        "stars": 11,
+        "subscribers": 0,
+        "openIssues": 4,
+        "starsPerRepositoryYear": 1.833333
+      },
+      "shipping": {
+        "releasesPerMonth": 0.25,
+        "releases365": 3
+      },
+      "collaboration": {
+        "externalityRatio": 0.077581,
+        "indexedExternalPullRequests": 544
+      },
+      "workflowHealth": {
+        "repositoriesObserved": 4,
+        "completed": 40,
+        "successes": 33,
+        "failures": 3,
+        "successRate": 0.825,
+        "byRepository": [
+          {
+            "repository": "Noetrium",
+            "sample": 10,
+            "completed": 10,
+            "successes": 7,
+            "failures": 0,
+            "successRate": 0.7,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-09-21T11:41:56Z",
+            "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35595383492"
+          },
+          {
+            "repository": "AnchorBell",
+            "sample": 10,
+            "completed": 10,
+            "successes": 8,
+            "failures": 1,
+            "successRate": 0.8,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-09-21T03:11:32Z",
+            "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35556324635"
+          },
+          {
+            "repository": "Charterion",
+            "sample": 10,
+            "completed": 10,
+            "successes": 8,
+            "failures": 2,
+            "successRate": 0.8,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-09-21T09:01:40Z",
+            "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+          },
+          {
+            "repository": "C-ACT",
+            "sample": 10,
+            "completed": 10,
+            "successes": 10,
+            "failures": 0,
+            "successRate": 1,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-07-10T05:33:21Z",
+            "latestUrl": "https://github.com/Xalzeroph/C-ACT/actions/runs/29071627954"
+          }
+        ]
+      },
+      "technologies": [
+        {
+          "name": "Python",
+          "count": 4
+        },
+        {
+          "name": "NumPy",
+          "count": 2
+        },
+        {
+          "name": "Node.js",
+          "count": 1
+        },
+        {
+          "name": "PyTorch",
+          "count": 1
+        },
+        {
+          "name": "Rust",
+          "count": 1
+        },
+        {
+          "name": "TypeScript",
+          "count": 1
+        }
+      ],
+      "repositoryMomentum": [
+        {
+          "repository": "Noetrium",
+          "score": 0.755194
+        },
+        {
+          "repository": "Charterion",
+          "score": 0.743232
+        },
+        {
+          "repository": "AnchorBell",
+          "score": 0.713822
+        },
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 0.682511
+        },
+        {
+          "repository": "C-ACT",
+          "score": 0.432236
+        },
+        {
+          "repository": "math_modeling-agent",
+          "score": 0.353941
+        }
+      ]
+    },
+    "projectGraph": {
+      "contract": "profile-project-graph-v1",
+      "nodes": [
+        {
+          "id": "Noetrium",
+          "label": "Noetrium",
+          "language": "Python",
+          "topics": [
+            "agent-evaluation",
+            "agent-research",
+            "agentic-ai",
+            "ai-agents",
+            "ai-infrastructure",
+            "artificial-intelligence",
+            "benchmarking",
+            "experiment-management",
+            "fault-tolerance",
+            "llm-agents",
+            "multi-agent",
+            "observability",
+            "reproducibility",
+            "reproducible-research",
+            "research-infrastructure",
+            "scientific-computing"
+          ],
+          "technologies": [
+            "Python"
+          ],
+          "dependencies": [
+            "build",
+            "build-backend",
+            "citation",
+            "contributing",
+            "description",
+            "discussions",
+            "documentation",
+            "examples",
+            "homepage",
+            "include",
+            "issues",
+            "keywords",
+            "license",
+            "license-files",
+            "name",
+            "noetrium",
+            "noetrium-algorithm",
+            "noetrium-architecture-gate",
+            "noetrium-concurrency",
+            "noetrium-forensics",
+            "noetrium-manage",
+            "noetrium-performance",
+            "noetrium-repository-boundary",
+            "pytest",
+            "pythonpath",
+            "readme",
+            "release",
+            "repository",
+            "requires",
+            "requires-python",
+            "security",
+            "setuptools",
+            "test",
+            "testpaths",
+            "twine",
+            "version"
+          ],
+          "stars": 2,
+          "forks": 1,
+          "subscribers": 0,
+          "openIssues": 2,
+          "workflowHealth": {
+            "sample": 10,
+            "completed": 10,
+            "successes": 7,
+            "failures": 0,
+            "successRate": 0.7,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-09-21T11:41:56Z",
+            "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35595383492"
+          },
+          "createdAt": "2026-08-20T15:28:20Z",
+          "pushedAt": "2026-09-21T12:07:36Z",
+          "physics": {
+            "mass": 2.791759,
+            "luminosity": 0.992825,
+            "orbitRadius": 0.482402,
+            "orbitPhase": 0.46828,
+            "spectralClass": "Python",
+            "halo": 0.333333
+          }
+        },
+        {
+          "id": "AnchorBell",
+          "label": "AnchorBell",
+          "language": "Rust",
+          "topics": [
+            "algorithmic-trading",
+            "backtesting",
+            "binance",
+            "binance-futures",
+            "event-driven",
+            "low-latency",
+            "maker-only",
+            "market-making",
+            "open-source",
+            "order-management",
+            "quantitative-trading",
+            "reproducibility",
+            "risk-management",
+            "rust",
+            "testnet",
+            "trading-engine"
+          ],
+          "technologies": [
+            "Rust"
+          ],
+          "dependencies": [],
+          "stars": 3,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 1,
+          "workflowHealth": {
+            "sample": 10,
+            "completed": 10,
+            "successes": 8,
+            "failures": 1,
+            "successRate": 0.8,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-09-21T03:11:32Z",
+            "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35556324635"
+          },
+          "createdAt": "2026-09-01T04:51:02Z",
+          "pushedAt": "2026-09-21T03:05:43Z",
+          "physics": {
+            "mass": 2.94591,
+            "luminosity": 0.989716,
+            "orbitRadius": 0.476027,
+            "orbitPhase": 0.39077,
+            "spectralClass": "Rust",
+            "halo": 0.333333
+          }
+        },
+        {
+          "id": "Charterion",
+          "label": "Charterion",
+          "language": "TypeScript",
+          "topics": [
+            "agent-orchestration",
+            "ai-agents",
+            "browser-automation",
+            "chatgpt",
+            "chatgpt-web",
+            "control-plane",
+            "engineering",
+            "llm-agents",
+            "multi-agent",
+            "open-source"
+          ],
+          "technologies": [
+            "Node.js",
+            "TypeScript"
+          ],
+          "dependencies": [
+            "@types/chrome",
+            "@types/jsdom",
+            "@types/node",
+            "esbuild",
+            "jsdom",
+            "typescript",
+            "vitest"
+          ],
+          "stars": 3,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 1,
+          "workflowHealth": {
+            "sample": 10,
+            "completed": 10,
+            "successes": 8,
+            "failures": 2,
+            "successRate": 0.8,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-09-21T09:01:40Z",
+            "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+          },
+          "createdAt": "2026-08-29T16:31:53Z",
+          "pushedAt": "2026-09-21T03:03:11Z",
+          "physics": {
+            "mass": 2.94591,
+            "luminosity": 0.989702,
+            "orbitRadius": 0.476029,
+            "orbitPhase": 0.60238,
+            "spectralClass": "TypeScript",
+            "halo": 0.333333
+          }
+        },
+        {
+          "id": "vehicle-window-restoration",
+          "label": "vehicle-window-restoration",
+          "language": "Python",
+          "topics": [],
+          "technologies": [
+            "NumPy",
+            "PyTorch",
+            "Python"
+          ],
+          "dependencies": [
+            "backbone",
+            "loguru",
+            "numpy",
+            "pillow",
+            "pyyaml",
+            "timm",
+            "torch",
+            "torchvision"
+          ],
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0,
+          "workflowHealth": {
+            "sample": 0,
+            "completed": 0,
+            "successes": 0,
+            "failures": 0,
+            "successRate": null,
+            "latestStatus": "",
+            "latestConclusion": "",
+            "latestAt": "",
+            "latestUrl": ""
+          },
+          "createdAt": "2026-09-10T08:43:28Z",
+          "pushedAt": "2026-09-17T14:27:01Z",
+          "physics": {
+            "mass": 2.098612,
+            "luminosity": 0.961051,
+            "orbitRadius": 0.538274,
+            "orbitPhase": 0.24143,
+            "spectralClass": "Python",
+            "halo": 0.171573
+          }
+        },
+        {
+          "id": "C-ACT",
+          "label": "C-ACT",
+          "language": "Python",
+          "topics": [],
+          "technologies": [
+            "Python"
+          ],
+          "dependencies": [],
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0,
+          "workflowHealth": {
+            "sample": 10,
+            "completed": 10,
+            "successes": 10,
+            "failures": 0,
+            "successRate": 1,
+            "latestStatus": "completed",
+            "latestConclusion": "success",
+            "latestAt": "2026-07-10T05:33:21Z",
+            "latestUrl": "https://github.com/Xalzeroph/C-ACT/actions/runs/29071627954"
+          },
+          "createdAt": "2026-05-26T08:13:41Z",
+          "pushedAt": "2026-07-18T13:10:49Z",
+          "physics": {
+            "mass": 2.098612,
+            "luminosity": 0.577815,
+            "orbitRadius": 0.586036,
+            "orbitPhase": 0.96131,
+            "spectralClass": "Python",
+            "halo": 0.171573
+          }
+        },
+        {
+          "id": "math_modeling-agent",
+          "label": "math_modeling-agent",
+          "language": "Python",
+          "topics": [],
+          "technologies": [
+            "NumPy",
+            "Python"
+          ],
+          "dependencies": [
+            "computing",
+            "dependencies",
+            "domain-specific",
+            "models",
+            "needed",
+            "numpy",
+            "optimization",
+            "pandas",
+            "pdfplumber",
+            "processing",
+            "reading",
+            "requests",
+            "requirements.txt",
+            "scipy",
+            "seaborn",
+            "solver",
+            "tests"
+          ],
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0,
+          "workflowHealth": {
+            "sample": 0,
+            "completed": 0,
+            "successes": 0,
+            "failures": 0,
+            "successRate": null,
+            "latestStatus": "",
+            "latestConclusion": "",
+            "latestAt": "",
+            "latestUrl": ""
+          },
+          "createdAt": "2026-05-10T15:46:40Z",
+          "pushedAt": "2026-05-23T10:05:48Z",
+          "physics": {
+            "mass": 2.098612,
+            "luminosity": 0.361954,
+            "orbitRadius": 0.620112,
+            "orbitPhase": 0.84223,
+            "spectralClass": "Python",
+            "halo": 0.171573
+          }
+        }
+      ],
+      "edges": [
+        {
+          "source": "Noetrium",
+          "target": "C-ACT",
+          "weight": 0.32,
+          "signals": {
+            "topic": 0,
+            "technology": 1,
+            "dependency": 0,
+            "lexical": 0,
+            "language": 1
+          }
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "math_modeling-agent",
+          "weight": 0.249167,
+          "signals": {
+            "topic": 0,
+            "technology": 0.6667,
+            "dependency": 0.0417,
+            "lexical": 0,
+            "language": 1
+          }
+        },
+        {
+          "source": "C-ACT",
+          "target": "math_modeling-agent",
+          "weight": 0.2,
+          "signals": {
+            "topic": 0,
+            "technology": 0.5,
+            "dependency": 0,
+            "lexical": 0,
+            "language": 1
+          }
+        },
+        {
+          "source": "Noetrium",
+          "target": "math_modeling-agent",
+          "weight": 0.2,
+          "signals": {
+            "topic": 0,
+            "technology": 0.5,
+            "dependency": 0,
+            "lexical": 0,
+            "language": 1
+          }
+        },
+        {
+          "source": "Noetrium",
+          "target": "vehicle-window-restoration",
+          "weight": 0.16,
+          "signals": {
+            "topic": 0,
+            "technology": 0.3333,
+            "dependency": 0,
+            "lexical": 0,
+            "language": 1
+          }
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "C-ACT",
+          "weight": 0.16,
+          "signals": {
+            "topic": 0,
+            "technology": 0.3333,
+            "dependency": 0,
+            "lexical": 0,
+            "language": 1
+          }
+        }
+      ]
+    },
+    "changeGraph": {
+      "contract": "profile-change-graph-v1",
+      "domains": {
+        "identity": {
+          "hash": "9ba1fa881b3de8a3a4d1266a38d8baf82b76f62d6f424cf911d13c852144a807",
+          "previousHash": "911bd59c1c8aa31c685a0dbf6cdb6168d724409643dd0b9162ff8cc2405137ae",
+          "changed": true
+        },
+        "portfolio": {
+          "hash": "0efe9fb5f7565e3abe8f553dee0df62d6cccf6f794eaacbfb87c9b8d11c2946c",
+          "previousHash": "0efe9fb5f7565e3abe8f553dee0df62d6cccf6f794eaacbfb87c9b8d11c2946c",
+          "changed": false
+        },
+        "research": {
+          "hash": "d5f7630d488ecd97d7187ace8fa666f5563557de99fadf0cbd9b76574cb7b908",
+          "previousHash": "d5f7630d488ecd97d7187ace8fa666f5563557de99fadf0cbd9b76574cb7b908",
+          "changed": false
+        },
+        "openSource": {
+          "hash": "ed615bd4d44e720779f7a80440468d8c1d978715159185df4507e7f571d8d1a0",
+          "previousHash": "f9667c603656e66711cef65334811b75f1a9196fc8458d29aa2eb95d241626b4",
+          "changed": true
+        },
+        "activity": {
+          "hash": "82046b530ce1e7de6bcb6755d57f8ecc860f706314821a52857264ac6a1736c5",
+          "previousHash": "82046b530ce1e7de6bcb6755d57f8ecc860f706314821a52857264ac6a1736c5",
+          "changed": false
+        },
+        "adoption": {
+          "hash": "1013c2a8d6eb4ed495e400fc9cf50ef721a4d88cdc590dc3c66a83dfc17ceb40",
+          "previousHash": "1013c2a8d6eb4ed495e400fc9cf50ef721a4d88cdc590dc3c66a83dfc17ceb40",
+          "changed": false
+        },
+        "archive": {
+          "hash": "60a1336c3342640a70451e89c77bb62168049f27f4087b605cd5a249c363e468",
+          "previousHash": "60a1336c3342640a70451e89c77bb62168049f27f4087b605cd5a249c363e468",
+          "changed": false
+        },
+        "navigation": {
+          "hash": "2b72709f43f8611607256a345735af80b643fadd9dde3c278ec1ba788f53da1d",
+          "previousHash": "99bc91dba131667905f6df22103c4754895c2d0ffdbfed2a9898a8f1894d5059",
+          "changed": true
+        }
+      },
+      "changedDomains": [
+        "identity",
+        "openSource",
+        "navigation"
+      ]
+    },
+    "events": [],
+    "archiveSummary": {
+      "latestMonth": {
+        "period": "2026-09",
+        "first": {
+          "date": "2026-09-22",
+          "followers": 7,
+          "following": 5,
+          "publicRepos": 17,
+          "repos": 6,
+          "stars": 11,
+          "forks": 1,
+          "active30": 4,
+          "contributions365": 6468,
+          "activeDays365": 49,
+          "releases": 3,
+          "externalPullRequests": 544,
+          "achievementCount": 4,
+          "languageCount": 17,
+          "topicCount": 83,
+          "repositorySignals": {
+            "Noetrium": {
+              "stars": 2,
+              "forks": 1,
+              "subscribers": 0,
+              "openIssues": 2
+            },
+            "AnchorBell": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "Charterion": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "vehicle-window-restoration": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "C-ACT": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "math_modeling-agent": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            }
+          },
+          "languageShares": {
+            "Python": 73.800464,
+            "Rust": 7.698384,
+            "HTML": 5.839805,
+            "Java": 5.746154,
+            "TypeScript": 5.067056,
+            "JavaScript": 0.941448,
+            "TeX": 0.520036,
+            "Shell": 0.146796,
+            "PowerShell": 0.066675,
+            "C#": 0.036684,
+            "CSS": 0.036483,
+            "CMake": 0.034039,
+            "Dockerfile": 0.022731,
+            "Batchfile": 0.022024,
+            "Jinja": 0.009344,
+            "GLSL": 0.009139,
+            "Makefile": 0.002738
+          },
+          "researchSignals": {
+            "recovery": 3.75,
+            "open-source": 20.643856,
+            "ai-agents": 20.321928,
+            "llm-agents": 20.321928,
+            "multi-agent": 20.321928,
+            "reproducibility": 20.321928,
+            "observability": 11.25,
+            "agents": 2.5,
+            "evidence": 2.5,
+            "reproducible": 2.5,
+            "agent": 2.5,
+            "backtesting": 11.571928,
+            "binance": 11.571928,
+            "testnet": 11.571928,
+            "chatgpt": 11.571928,
+            "algorithmic-trading": 10.321928,
+            "binance-futures": 10.321928,
+            "event-driven": 10.321928,
+            "low-latency": 10.321928,
+            "maker-only": 10.321928,
+            "market-making": 10.321928,
+            "order-management": 10.321928,
+            "quantitative-trading": 10.321928,
+            "risk-management": 10.321928,
+            "trading-engine": 10.321928,
+            "agent-orchestration": 10.321928,
+            "browser-automation": 10.321928,
+            "chatgpt-web": 10.321928,
+            "control-plane": 10.321928,
+            "agent-evaluation": 10,
+            "agent-research": 10,
+            "agentic-ai": 10,
+            "ai-infrastructure": 10,
+            "artificial-intelligence": 10,
+            "benchmarking": 10,
+            "experiment-management": 10,
+            "fault-tolerance": 10,
+            "reproducible-research": 10,
+            "research-infrastructure": 10,
+            "scientific-computing": 10,
+            "anchorbell": 1.25,
+            "controlled": 1.25,
+            "controls": 1.25,
+            "equity": 1.25,
+            "execution": 1.25,
+            "first": 1.25,
+            "historical": 1.25,
+            "lifecycle": 1.25,
+            "maker": 1.25,
+            "management": 1.25,
+            "market": 1.25,
+            "only": 1.25,
+            "order": 1.25,
+            "perpetual": 1.25,
+            "replay": 1.25,
+            "risk": 1.25,
+            "trading": 1.25,
+            "browser": 1.25,
+            "charterion": 1.25,
+            "control": 1.25,
+            "dispatch": 1.25,
+            "durable": 1.25,
+            "hosting": 1.25,
+            "multi": 1.25,
+            "orchestration": 1.25,
+            "plane": 1.25,
+            "review": 1.25,
+            "self": 1.25,
+            "state": 1.25,
+            "task": 1.25,
+            "worktrees": 1.25,
+            "environments": 1.25,
+            "evaluation": 1.25,
+            "experiments": 1.25,
+            "infrastructure": 1.25,
+            "models": 1.25,
+            "noetrium": 1.25,
+            "verification": 1.25,
+            "restoration": 1.25,
+            "vehicle": 1.25,
+            "window": 1.25,
+            "math": 1.25,
+            "modeling": 1.25
+          }
+        },
+        "last": {
+          "date": "2026-09-22",
+          "followers": 7,
+          "following": 5,
+          "publicRepos": 17,
+          "repos": 6,
+          "stars": 11,
+          "forks": 1,
+          "active30": 4,
+          "contributions365": 6468,
+          "activeDays365": 49,
+          "releases": 3,
+          "externalPullRequests": 544,
+          "achievementCount": 4,
+          "languageCount": 17,
+          "topicCount": 83,
+          "repositorySignals": {
+            "Noetrium": {
+              "stars": 2,
+              "forks": 1,
+              "subscribers": 0,
+              "openIssues": 2
+            },
+            "AnchorBell": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "Charterion": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "vehicle-window-restoration": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "C-ACT": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "math_modeling-agent": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            }
+          },
+          "languageShares": {
+            "Python": 73.800464,
+            "Rust": 7.698384,
+            "HTML": 5.839805,
+            "Java": 5.746154,
+            "TypeScript": 5.067056,
+            "JavaScript": 0.941448,
+            "TeX": 0.520036,
+            "Shell": 0.146796,
+            "PowerShell": 0.066675,
+            "C#": 0.036684,
+            "CSS": 0.036483,
+            "CMake": 0.034039,
+            "Dockerfile": 0.022731,
+            "Batchfile": 0.022024,
+            "Jinja": 0.009344,
+            "GLSL": 0.009139,
+            "Makefile": 0.002738
+          },
+          "researchSignals": {
+            "recovery": 3.75,
+            "open-source": 20.643856,
+            "ai-agents": 20.321928,
+            "llm-agents": 20.321928,
+            "multi-agent": 20.321928,
+            "reproducibility": 20.321928,
+            "observability": 11.25,
+            "agents": 2.5,
+            "evidence": 2.5,
+            "reproducible": 2.5,
+            "agent": 2.5,
+            "backtesting": 11.571928,
+            "binance": 11.571928,
+            "testnet": 11.571928,
+            "chatgpt": 11.571928,
+            "algorithmic-trading": 10.321928,
+            "binance-futures": 10.321928,
+            "event-driven": 10.321928,
+            "low-latency": 10.321928,
+            "maker-only": 10.321928,
+            "market-making": 10.321928,
+            "order-management": 10.321928,
+            "quantitative-trading": 10.321928,
+            "risk-management": 10.321928,
+            "trading-engine": 10.321928,
+            "agent-orchestration": 10.321928,
+            "browser-automation": 10.321928,
+            "chatgpt-web": 10.321928,
+            "control-plane": 10.321928,
+            "agent-evaluation": 10,
+            "agent-research": 10,
+            "agentic-ai": 10,
+            "ai-infrastructure": 10,
+            "artificial-intelligence": 10,
+            "benchmarking": 10,
+            "experiment-management": 10,
+            "fault-tolerance": 10,
+            "reproducible-research": 10,
+            "research-infrastructure": 10,
+            "scientific-computing": 10,
+            "anchorbell": 1.25,
+            "controlled": 1.25,
+            "controls": 1.25,
+            "equity": 1.25,
+            "execution": 1.25,
+            "first": 1.25,
+            "historical": 1.25,
+            "lifecycle": 1.25,
+            "maker": 1.25,
+            "management": 1.25,
+            "market": 1.25,
+            "only": 1.25,
+            "order": 1.25,
+            "perpetual": 1.25,
+            "replay": 1.25,
+            "risk": 1.25,
+            "trading": 1.25,
+            "browser": 1.25,
+            "charterion": 1.25,
+            "control": 1.25,
+            "dispatch": 1.25,
+            "durable": 1.25,
+            "hosting": 1.25,
+            "multi": 1.25,
+            "orchestration": 1.25,
+            "plane": 1.25,
+            "review": 1.25,
+            "self": 1.25,
+            "state": 1.25,
+            "task": 1.25,
+            "worktrees": 1.25,
+            "environments": 1.25,
+            "evaluation": 1.25,
+            "experiments": 1.25,
+            "infrastructure": 1.25,
+            "models": 1.25,
+            "noetrium": 1.25,
+            "verification": 1.25,
+            "restoration": 1.25,
+            "vehicle": 1.25,
+            "window": 1.25,
+            "math": 1.25,
+            "modeling": 1.25
+          }
+        },
+        "starDelta": 0,
+        "followerDelta": 0,
+        "peakStars": 11,
+        "peakContributions365": 6468
+      },
+      "latestYear": {
+        "period": "2026",
+        "first": {
+          "date": "2026-09-22",
+          "followers": 7,
+          "following": 5,
+          "publicRepos": 17,
+          "repos": 6,
+          "stars": 11,
+          "forks": 1,
+          "active30": 4,
+          "contributions365": 6468,
+          "activeDays365": 49,
+          "releases": 3,
+          "externalPullRequests": 544,
+          "achievementCount": 4,
+          "languageCount": 17,
+          "topicCount": 83,
+          "repositorySignals": {
+            "Noetrium": {
+              "stars": 2,
+              "forks": 1,
+              "subscribers": 0,
+              "openIssues": 2
+            },
+            "AnchorBell": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "Charterion": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "vehicle-window-restoration": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "C-ACT": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "math_modeling-agent": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            }
+          },
+          "languageShares": {
+            "Python": 73.800464,
+            "Rust": 7.698384,
+            "HTML": 5.839805,
+            "Java": 5.746154,
+            "TypeScript": 5.067056,
+            "JavaScript": 0.941448,
+            "TeX": 0.520036,
+            "Shell": 0.146796,
+            "PowerShell": 0.066675,
+            "C#": 0.036684,
+            "CSS": 0.036483,
+            "CMake": 0.034039,
+            "Dockerfile": 0.022731,
+            "Batchfile": 0.022024,
+            "Jinja": 0.009344,
+            "GLSL": 0.009139,
+            "Makefile": 0.002738
+          },
+          "researchSignals": {
+            "recovery": 3.75,
+            "open-source": 20.643856,
+            "ai-agents": 20.321928,
+            "llm-agents": 20.321928,
+            "multi-agent": 20.321928,
+            "reproducibility": 20.321928,
+            "observability": 11.25,
+            "agents": 2.5,
+            "evidence": 2.5,
+            "reproducible": 2.5,
+            "agent": 2.5,
+            "backtesting": 11.571928,
+            "binance": 11.571928,
+            "testnet": 11.571928,
+            "chatgpt": 11.571928,
+            "algorithmic-trading": 10.321928,
+            "binance-futures": 10.321928,
+            "event-driven": 10.321928,
+            "low-latency": 10.321928,
+            "maker-only": 10.321928,
+            "market-making": 10.321928,
+            "order-management": 10.321928,
+            "quantitative-trading": 10.321928,
+            "risk-management": 10.321928,
+            "trading-engine": 10.321928,
+            "agent-orchestration": 10.321928,
+            "browser-automation": 10.321928,
+            "chatgpt-web": 10.321928,
+            "control-plane": 10.321928,
+            "agent-evaluation": 10,
+            "agent-research": 10,
+            "agentic-ai": 10,
+            "ai-infrastructure": 10,
+            "artificial-intelligence": 10,
+            "benchmarking": 10,
+            "experiment-management": 10,
+            "fault-tolerance": 10,
+            "reproducible-research": 10,
+            "research-infrastructure": 10,
+            "scientific-computing": 10,
+            "anchorbell": 1.25,
+            "controlled": 1.25,
+            "controls": 1.25,
+            "equity": 1.25,
+            "execution": 1.25,
+            "first": 1.25,
+            "historical": 1.25,
+            "lifecycle": 1.25,
+            "maker": 1.25,
+            "management": 1.25,
+            "market": 1.25,
+            "only": 1.25,
+            "order": 1.25,
+            "perpetual": 1.25,
+            "replay": 1.25,
+            "risk": 1.25,
+            "trading": 1.25,
+            "browser": 1.25,
+            "charterion": 1.25,
+            "control": 1.25,
+            "dispatch": 1.25,
+            "durable": 1.25,
+            "hosting": 1.25,
+            "multi": 1.25,
+            "orchestration": 1.25,
+            "plane": 1.25,
+            "review": 1.25,
+            "self": 1.25,
+            "state": 1.25,
+            "task": 1.25,
+            "worktrees": 1.25,
+            "environments": 1.25,
+            "evaluation": 1.25,
+            "experiments": 1.25,
+            "infrastructure": 1.25,
+            "models": 1.25,
+            "noetrium": 1.25,
+            "verification": 1.25,
+            "restoration": 1.25,
+            "vehicle": 1.25,
+            "window": 1.25,
+            "math": 1.25,
+            "modeling": 1.25
+          }
+        },
+        "last": {
+          "date": "2026-09-22",
+          "followers": 7,
+          "following": 5,
+          "publicRepos": 17,
+          "repos": 6,
+          "stars": 11,
+          "forks": 1,
+          "active30": 4,
+          "contributions365": 6468,
+          "activeDays365": 49,
+          "releases": 3,
+          "externalPullRequests": 544,
+          "achievementCount": 4,
+          "languageCount": 17,
+          "topicCount": 83,
+          "repositorySignals": {
+            "Noetrium": {
+              "stars": 2,
+              "forks": 1,
+              "subscribers": 0,
+              "openIssues": 2
+            },
+            "AnchorBell": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "Charterion": {
+              "stars": 3,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 1
+            },
+            "vehicle-window-restoration": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "C-ACT": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            },
+            "math_modeling-agent": {
+              "stars": 1,
+              "forks": 0,
+              "subscribers": 0,
+              "openIssues": 0
+            }
+          },
+          "languageShares": {
+            "Python": 73.800464,
+            "Rust": 7.698384,
+            "HTML": 5.839805,
+            "Java": 5.746154,
+            "TypeScript": 5.067056,
+            "JavaScript": 0.941448,
+            "TeX": 0.520036,
+            "Shell": 0.146796,
+            "PowerShell": 0.066675,
+            "C#": 0.036684,
+            "CSS": 0.036483,
+            "CMake": 0.034039,
+            "Dockerfile": 0.022731,
+            "Batchfile": 0.022024,
+            "Jinja": 0.009344,
+            "GLSL": 0.009139,
+            "Makefile": 0.002738
+          },
+          "researchSignals": {
+            "recovery": 3.75,
+            "open-source": 20.643856,
+            "ai-agents": 20.321928,
+            "llm-agents": 20.321928,
+            "multi-agent": 20.321928,
+            "reproducibility": 20.321928,
+            "observability": 11.25,
+            "agents": 2.5,
+            "evidence": 2.5,
+            "reproducible": 2.5,
+            "agent": 2.5,
+            "backtesting": 11.571928,
+            "binance": 11.571928,
+            "testnet": 11.571928,
+            "chatgpt": 11.571928,
+            "algorithmic-trading": 10.321928,
+            "binance-futures": 10.321928,
+            "event-driven": 10.321928,
+            "low-latency": 10.321928,
+            "maker-only": 10.321928,
+            "market-making": 10.321928,
+            "order-management": 10.321928,
+            "quantitative-trading": 10.321928,
+            "risk-management": 10.321928,
+            "trading-engine": 10.321928,
+            "agent-orchestration": 10.321928,
+            "browser-automation": 10.321928,
+            "chatgpt-web": 10.321928,
+            "control-plane": 10.321928,
+            "agent-evaluation": 10,
+            "agent-research": 10,
+            "agentic-ai": 10,
+            "ai-infrastructure": 10,
+            "artificial-intelligence": 10,
+            "benchmarking": 10,
+            "experiment-management": 10,
+            "fault-tolerance": 10,
+            "reproducible-research": 10,
+            "research-infrastructure": 10,
+            "scientific-computing": 10,
+            "anchorbell": 1.25,
+            "controlled": 1.25,
+            "controls": 1.25,
+            "equity": 1.25,
+            "execution": 1.25,
+            "first": 1.25,
+            "historical": 1.25,
+            "lifecycle": 1.25,
+            "maker": 1.25,
+            "management": 1.25,
+            "market": 1.25,
+            "only": 1.25,
+            "order": 1.25,
+            "perpetual": 1.25,
+            "replay": 1.25,
+            "risk": 1.25,
+            "trading": 1.25,
+            "browser": 1.25,
+            "charterion": 1.25,
+            "control": 1.25,
+            "dispatch": 1.25,
+            "durable": 1.25,
+            "hosting": 1.25,
+            "multi": 1.25,
+            "orchestration": 1.25,
+            "plane": 1.25,
+            "review": 1.25,
+            "self": 1.25,
+            "state": 1.25,
+            "task": 1.25,
+            "worktrees": 1.25,
+            "environments": 1.25,
+            "evaluation": 1.25,
+            "experiments": 1.25,
+            "infrastructure": 1.25,
+            "models": 1.25,
+            "noetrium": 1.25,
+            "verification": 1.25,
+            "restoration": 1.25,
+            "vehicle": 1.25,
+            "window": 1.25,
+            "math": 1.25,
+            "modeling": 1.25
+          }
+        },
+        "starDelta": 0,
+        "followerDelta": 0,
+        "peakStars": 11,
+        "peakContributions365": 6468
+      }
+    },
+    "technologies": {
+      "Noetrium": {
+        "technologies": [
+          "Python"
+        ],
+        "dependencies": [
+          "build",
+          "build-backend",
+          "citation",
+          "contributing",
+          "description",
+          "discussions",
+          "documentation",
+          "examples",
+          "homepage",
+          "include",
+          "issues",
+          "keywords",
+          "license",
+          "license-files",
+          "name",
+          "noetrium",
+          "noetrium-algorithm",
+          "noetrium-architecture-gate",
+          "noetrium-concurrency",
+          "noetrium-forensics",
+          "noetrium-manage",
+          "noetrium-performance",
+          "noetrium-repository-boundary",
+          "pytest",
+          "pythonpath",
+          "readme",
+          "release",
+          "repository",
+          "requires",
+          "requires-python",
+          "security",
+          "setuptools",
+          "test",
+          "testpaths",
+          "twine",
+          "version"
+        ],
+        "manifests": [
+          {
+            "path": "pyproject.toml",
+            "sha": "63231ed6a73e4bcfe87b88d33438892dd96c6d10",
+            "size": 2582
+          }
+        ],
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 7,
+          "failures": 0,
+          "successRate": 0.7,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-09-21T11:41:56Z",
+          "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35595383492"
+        }
+      },
+      "AnchorBell": {
+        "technologies": [
+          "Rust"
+        ],
+        "dependencies": [],
+        "manifests": [
+          {
+            "path": "Cargo.toml",
+            "sha": "e6f7613b4356dccb60f907ea078d1c764041b563",
+            "size": 387
+          }
+        ],
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 8,
+          "failures": 1,
+          "successRate": 0.8,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-09-21T03:11:32Z",
+          "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35556324635"
+        }
+      },
+      "Charterion": {
+        "technologies": [
+          "Node.js",
+          "TypeScript"
+        ],
+        "dependencies": [
+          "@types/chrome",
+          "@types/jsdom",
+          "@types/node",
+          "esbuild",
+          "jsdom",
+          "typescript",
+          "vitest"
+        ],
+        "manifests": [
+          {
+            "path": "package.json",
+            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
+            "size": 4468
+          }
+        ],
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 8,
+          "failures": 2,
+          "successRate": 0.8,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-09-21T09:01:40Z",
+          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+        }
+      },
+      "vehicle-window-restoration": {
+        "technologies": [
+          "NumPy",
+          "PyTorch",
+          "Python"
+        ],
+        "dependencies": [
+          "backbone",
+          "loguru",
+          "numpy",
+          "pillow",
+          "pyyaml",
+          "timm",
+          "torch",
+          "torchvision"
+        ],
+        "manifests": [
+          {
+            "path": "requirements.txt",
+            "sha": "99217256f2b1d206bbaee66dc466e2fd64bb7b5c",
+            "size": 123
+          }
+        ],
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      },
+      "C-ACT": {
+        "technologies": [
+          "Python"
+        ],
+        "dependencies": [],
+        "manifests": [],
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 10,
+          "failures": 0,
+          "successRate": 1,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-07-10T05:33:21Z",
+          "latestUrl": "https://github.com/Xalzeroph/C-ACT/actions/runs/29071627954"
+        }
+      },
+      "math_modeling-agent": {
+        "technologies": [
+          "NumPy",
+          "Python"
+        ],
+        "dependencies": [
+          "computing",
+          "dependencies",
+          "domain-specific",
+          "models",
+          "needed",
+          "numpy",
+          "optimization",
+          "pandas",
+          "pdfplumber",
+          "processing",
+          "reading",
+          "requests",
+          "requirements.txt",
+          "scipy",
+          "seaborn",
+          "solver",
+          "tests"
+        ],
+        "manifests": [
+          {
+            "path": "requirements.txt",
+            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
+            "size": 751
+          }
+        ],
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      }
+    },
+    "temporal": {
+      "date": "2026-09-22",
+      "dayOfYear": 265,
+      "quarter": 3,
+      "annualPhase": 0.722807
+    },
+    "budgets": {
+      "color": {
+        "neutral": 0.7,
+        "blue": 0.12,
+        "violet": 0.08,
+        "cyan": 0.05,
+        "warmAccent": 0.05
+      },
+      "motion": {
+        "hero": 1,
+        "galaxy": 0.9,
+        "research": 0.65,
+        "systems": 0.45,
+        "openSource": 0.55,
+        "activity": 0.6,
+        "observatory": 0.4,
+        "navigation": 0.25,
+        "archive": 0.3
+      }
+    },
+    "provenance": {
+      "sourceHash": "146e794542dd89bce90018d06a03ca562bc5bd38e15a2c264225426cf9fa530c",
+      "history": "data/profile/history.jsonl",
+      "events": "data/profile/events.json",
+      "graph": "data/profile/graph.json",
+      "analytics": "data/profile/analytics.json"
+    }
   }
 }

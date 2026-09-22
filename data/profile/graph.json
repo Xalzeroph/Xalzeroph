@@ -1,0 +1,410 @@
+{
+  "contract": "profile-project-graph-v1",
+  "nodes": [
+    {
+      "id": "Noetrium",
+      "label": "Noetrium",
+      "language": "Python",
+      "topics": [
+        "agent-evaluation",
+        "agent-research",
+        "agentic-ai",
+        "ai-agents",
+        "ai-infrastructure",
+        "artificial-intelligence",
+        "benchmarking",
+        "experiment-management",
+        "fault-tolerance",
+        "llm-agents",
+        "multi-agent",
+        "observability",
+        "reproducibility",
+        "reproducible-research",
+        "research-infrastructure",
+        "scientific-computing"
+      ],
+      "technologies": [
+        "Python"
+      ],
+      "dependencies": [
+        "build",
+        "build-backend",
+        "citation",
+        "contributing",
+        "description",
+        "discussions",
+        "documentation",
+        "examples",
+        "homepage",
+        "include",
+        "issues",
+        "keywords",
+        "license",
+        "license-files",
+        "name",
+        "noetrium",
+        "noetrium-algorithm",
+        "noetrium-architecture-gate",
+        "noetrium-concurrency",
+        "noetrium-forensics",
+        "noetrium-manage",
+        "noetrium-performance",
+        "noetrium-repository-boundary",
+        "pytest",
+        "pythonpath",
+        "readme",
+        "release",
+        "repository",
+        "requires",
+        "requires-python",
+        "security",
+        "setuptools",
+        "test",
+        "testpaths",
+        "twine",
+        "version"
+      ],
+      "stars": 2,
+      "forks": 1,
+      "subscribers": 0,
+      "openIssues": 2,
+      "workflowHealth": {
+        "sample": 10,
+        "completed": 10,
+        "successes": 7,
+        "failures": 0,
+        "successRate": 0.7,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-09-21T11:41:56Z",
+        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35595383492"
+      },
+      "createdAt": "2026-08-20T15:28:20Z",
+      "pushedAt": "2026-09-21T12:07:36Z",
+      "physics": {
+        "mass": 2.791759,
+        "luminosity": 0.992825,
+        "orbitRadius": 0.482402,
+        "orbitPhase": 0.46828,
+        "spectralClass": "Python",
+        "halo": 0.333333
+      }
+    },
+    {
+      "id": "AnchorBell",
+      "label": "AnchorBell",
+      "language": "Rust",
+      "topics": [
+        "algorithmic-trading",
+        "backtesting",
+        "binance",
+        "binance-futures",
+        "event-driven",
+        "low-latency",
+        "maker-only",
+        "market-making",
+        "open-source",
+        "order-management",
+        "quantitative-trading",
+        "reproducibility",
+        "risk-management",
+        "rust",
+        "testnet",
+        "trading-engine"
+      ],
+      "technologies": [
+        "Rust"
+      ],
+      "dependencies": [],
+      "stars": 3,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 1,
+      "workflowHealth": {
+        "sample": 10,
+        "completed": 10,
+        "successes": 8,
+        "failures": 1,
+        "successRate": 0.8,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-09-21T03:11:32Z",
+        "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35556324635"
+      },
+      "createdAt": "2026-09-01T04:51:02Z",
+      "pushedAt": "2026-09-21T03:05:43Z",
+      "physics": {
+        "mass": 2.94591,
+        "luminosity": 0.989716,
+        "orbitRadius": 0.476027,
+        "orbitPhase": 0.39077,
+        "spectralClass": "Rust",
+        "halo": 0.333333
+      }
+    },
+    {
+      "id": "Charterion",
+      "label": "Charterion",
+      "language": "TypeScript",
+      "topics": [
+        "agent-orchestration",
+        "ai-agents",
+        "browser-automation",
+        "chatgpt",
+        "chatgpt-web",
+        "control-plane",
+        "engineering",
+        "llm-agents",
+        "multi-agent",
+        "open-source"
+      ],
+      "technologies": [
+        "Node.js",
+        "TypeScript"
+      ],
+      "dependencies": [
+        "@types/chrome",
+        "@types/jsdom",
+        "@types/node",
+        "esbuild",
+        "jsdom",
+        "typescript",
+        "vitest"
+      ],
+      "stars": 3,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 1,
+      "workflowHealth": {
+        "sample": 10,
+        "completed": 10,
+        "successes": 8,
+        "failures": 2,
+        "successRate": 0.8,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-09-21T09:01:40Z",
+        "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+      },
+      "createdAt": "2026-08-29T16:31:53Z",
+      "pushedAt": "2026-09-21T03:03:11Z",
+      "physics": {
+        "mass": 2.94591,
+        "luminosity": 0.989702,
+        "orbitRadius": 0.476029,
+        "orbitPhase": 0.60238,
+        "spectralClass": "TypeScript",
+        "halo": 0.333333
+      }
+    },
+    {
+      "id": "vehicle-window-restoration",
+      "label": "vehicle-window-restoration",
+      "language": "Python",
+      "topics": [],
+      "technologies": [
+        "NumPy",
+        "PyTorch",
+        "Python"
+      ],
+      "dependencies": [
+        "backbone",
+        "loguru",
+        "numpy",
+        "pillow",
+        "pyyaml",
+        "timm",
+        "torch",
+        "torchvision"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 0,
+        "completed": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": null,
+        "latestStatus": "",
+        "latestConclusion": "",
+        "latestAt": "",
+        "latestUrl": ""
+      },
+      "createdAt": "2026-09-10T08:43:28Z",
+      "pushedAt": "2026-09-17T14:27:01Z",
+      "physics": {
+        "mass": 2.098612,
+        "luminosity": 0.961051,
+        "orbitRadius": 0.538274,
+        "orbitPhase": 0.24143,
+        "spectralClass": "Python",
+        "halo": 0.171573
+      }
+    },
+    {
+      "id": "C-ACT",
+      "label": "C-ACT",
+      "language": "Python",
+      "topics": [],
+      "technologies": [
+        "Python"
+      ],
+      "dependencies": [],
+      "stars": 1,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 10,
+        "completed": 10,
+        "successes": 10,
+        "failures": 0,
+        "successRate": 1,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-07-10T05:33:21Z",
+        "latestUrl": "https://github.com/Xalzeroph/C-ACT/actions/runs/29071627954"
+      },
+      "createdAt": "2026-05-26T08:13:41Z",
+      "pushedAt": "2026-07-18T13:10:49Z",
+      "physics": {
+        "mass": 2.098612,
+        "luminosity": 0.577815,
+        "orbitRadius": 0.586036,
+        "orbitPhase": 0.96131,
+        "spectralClass": "Python",
+        "halo": 0.171573
+      }
+    },
+    {
+      "id": "math_modeling-agent",
+      "label": "math_modeling-agent",
+      "language": "Python",
+      "topics": [],
+      "technologies": [
+        "NumPy",
+        "Python"
+      ],
+      "dependencies": [
+        "computing",
+        "dependencies",
+        "domain-specific",
+        "models",
+        "needed",
+        "numpy",
+        "optimization",
+        "pandas",
+        "pdfplumber",
+        "processing",
+        "reading",
+        "requests",
+        "requirements.txt",
+        "scipy",
+        "seaborn",
+        "solver",
+        "tests"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 0,
+        "completed": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": null,
+        "latestStatus": "",
+        "latestConclusion": "",
+        "latestAt": "",
+        "latestUrl": ""
+      },
+      "createdAt": "2026-05-10T15:46:40Z",
+      "pushedAt": "2026-05-23T10:05:48Z",
+      "physics": {
+        "mass": 2.098612,
+        "luminosity": 0.361954,
+        "orbitRadius": 0.620112,
+        "orbitPhase": 0.84223,
+        "spectralClass": "Python",
+        "halo": 0.171573
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "Noetrium",
+      "target": "C-ACT",
+      "weight": 0.32,
+      "signals": {
+        "topic": 0,
+        "technology": 1,
+        "dependency": 0,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "math_modeling-agent",
+      "weight": 0.249167,
+      "signals": {
+        "topic": 0,
+        "technology": 0.6667,
+        "dependency": 0.0417,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
+      "source": "C-ACT",
+      "target": "math_modeling-agent",
+      "weight": 0.2,
+      "signals": {
+        "topic": 0,
+        "technology": 0.5,
+        "dependency": 0,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
+      "source": "Noetrium",
+      "target": "math_modeling-agent",
+      "weight": 0.2,
+      "signals": {
+        "topic": 0,
+        "technology": 0.5,
+        "dependency": 0,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
+      "source": "Noetrium",
+      "target": "vehicle-window-restoration",
+      "weight": 0.16,
+      "signals": {
+        "topic": 0,
+        "technology": 0.3333,
+        "dependency": 0,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "C-ACT",
+      "weight": 0.16,
+      "signals": {
+        "topic": 0,
+        "technology": 0.3333,
+        "dependency": 0,
+        "lexical": 0,
+        "language": 1
+      }
+    }
+  ]
+}
