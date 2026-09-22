@@ -48,6 +48,28 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
   if (token) headers.Authorization='Bearer '+token;
   const results={};
 
+  const fetchWorkflowHealth = async repoName => {
+    const url=`https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repoName)}/actions/runs?per_page=10`;
+    let response; try { response=await fetch(url,{headers}); } catch { return null; }
+    if (!response.ok) return null;
+    const payload=await response.json(), runs=Array.isArray(payload?.workflow_runs)?payload.workflow_runs:[];
+    const completed=runs.filter(run=>run.status==='completed');
+    const successes=completed.filter(run=>run.conclusion==='success').length;
+    const failures=completed.filter(run=>['failure','timed_out','action_required','startup_failure'].includes(run.conclusion)).length;
+    const latest=runs[0]||null;
+    return {
+      sample:runs.length,
+      completed:completed.length,
+      successes,
+      failures,
+      successRate:completed.length?Number((successes/completed.length).toFixed(6)):null,
+      latestStatus:latest?.status||'',
+      latestConclusion:latest?.conclusion||'',
+      latestAt:latest?.updated_at||latest?.run_started_at||latest?.created_at||'',
+      latestUrl:latest?.html_url||''
+    };
+  };
+
   const githubFile = async url => {
     const previous=next.requests[url]; const h={...headers};
     if (previous?.etag) h['If-None-Match']=previous.etag;
@@ -70,7 +92,8 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
       const parsed=extractManifest(path,text); parsed.technologies.forEach(x=>technologies.add(x)); parsed.dependencies.forEach(x=>dependencies.add(x));
       manifests.push({path,sha:payload.sha||'',size:finite(payload.size)});
     }
-    const result={technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),manifests};
+    const workflowHealth=await fetchWorkflowHealth(repo.name);
+    const result={technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),manifests,workflowHealth};
     results[repo.name]=result; next.repositories[repo.name]={fingerprint,result};
   }
   for (const name of Object.keys(next.repositories)) if (!(repositories||[]).some(r=>r.name===name)) delete next.repositories[name];
