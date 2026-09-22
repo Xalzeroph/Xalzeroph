@@ -58,7 +58,7 @@
 
 <!-- current_signal starts -->
 <p align="left"><sub><b>实时工作指针</b></sub></p>
-<table data-profile-now-layout="readable-ledger" data-live-lane-count="3"><tbody><tr><td width="100%" valign="top"><sub><b>构建中</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>已发布</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h1697868f.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>协作中</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-haa3c95e4.svg" height="32"></a></td></tr></tbody></table>
+<table data-profile-now-layout="readable-ledger" data-live-lane-count="3"><tbody><tr><td width="100%" valign="top"><sub><b>构建中</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>已发布</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h1697868f.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>协作中</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-hd14820bc.svg" height="32"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -249,7 +249,7 @@
 
 <br>
 
-• <a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab #7893" src="./assets/links/pr-isaac-sim-isaaclab-7893-h6d051645.svg" height="32"></a> — Fix DelayBuffer state mutation on invalid lag <sub>· 2026-09-22 · 开放</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-h894dcdf1.svg" height="32"></a> — docs: add Secret rotation <sub>· 2026-09-21 · 已合并</sub><br>
+• <a href="https://github.com/isaac-sim/IsaacLab/pull/7898"><img alt="isaac-sim/IsaacLab #7898" src="./assets/links/pr-isaac-sim-isaaclab-7898-h85ef510f.svg" height="32"></a> — fix(camera): reject intrinsic matrix batch mismatches <sub>· 2026-09-22 · 已关闭</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-h894dcdf1.svg" height="32"></a> — docs: add Secret rotation <sub>· 2026-09-21 · 已合并</sub><br>
 
 </details>
 <!-- collaboration_stream ends -->
