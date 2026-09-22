@@ -86,6 +86,9 @@ jobs:
           FORCE_PROFILE_PLATFORM: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
         run: node scripts/update-profile-platform.mjs
 
+      - name: Connect platform data to visual surfaces
+        run: node scripts/apply-profile-platform-visuals.mjs
+
       - name: Validate structural visual budgets
         run: node scripts/profile-visual-qa.mjs
 
@@ -162,6 +165,7 @@ jobs:
 
           GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}"           PROFILE_USERNAME="${{ github.repository_owner }}"           FORCE_PROFILE_PLATFORM=true           node scripts/update-profile-platform.mjs
 
+          node scripts/apply-profile-platform-visuals.mjs
           node scripts/profile-visual-qa.mjs
           bash scripts/render-profile-fallbacks.sh
           node scripts/route-profile-mobile-fallbacks.mjs
