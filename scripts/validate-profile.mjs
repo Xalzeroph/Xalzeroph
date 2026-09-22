@@ -2409,6 +2409,45 @@ for (const theme of ['light','dark']) {
 }
 
 for (const theme of ['light','dark']) {
+  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  const galaxyMobile = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+  const strongNebula = source => source.match(
+    /data-volumetric-nebula="galaxy"[^>]*data-nebula-intensity="([\d.]+)"[^>]*data-nebula-motion-amplitude="([\d.]+)"[^>]*data-nebula-duration-scale="([\d.]+)"/
+  );
+  for (const [label, source, minIntensity, minAmplitude, maxDuration] of [
+    ['desktop Galaxy', galaxy, 1.14, 1.20, .76],
+    ['mobile Galaxy', galaxyMobile, 1.06, .98, .80]
+  ]) {
+    const match = strongNebula(source);
+    if (!match ||
+        Number(match[1]) < minIntensity ||
+        Number(match[2]) < minAmplitude ||
+        Number(match[3]) > maxDuration) {
+      fail(label + ' cosmic motion strength regressed in ' + theme);
+    }
+  }
+
+  const systems = read('assets/profile-systems-' + theme + '.svg');
+  if (!systems.includes('data-lifecycle-traveling-beacon=') ||
+      !systems.includes('<animateMotion')) {
+    fail('Systems lost traveling constellation lifecycle beacons in ' + theme);
+  }
+
+  const activity = read('assets/profile-activity-' + theme + '.svg');
+  if (!activity.includes('data-chronology-comet="work"') ||
+      !activity.includes('data-chronology-comet="release"') ||
+      !activity.includes('stroke-dashoffset')) {
+    fail('Activity lost meteor chronology current in ' + theme);
+  }
+
+  const nav = read('assets/profile-navigation-' + theme + '.svg');
+  if (!nav.includes('data-navigation-cosmic-field="filament-trace"') ||
+      (nav.match(/<animateMotion\b/g) || []).length < 2) {
+    fail('Navigation cosmic filament field became too static in ' + theme);
+  }
+}
+
+for (const theme of ['light','dark']) {
   assertAnimatedStarfield(read('assets/profile-header-' + theme + '.svg'), 'desktop Hero ' + theme, 200);
   assertAnimatedStarfield(read('assets/profile-header-mobile-' + theme + '.svg'), 'mobile Hero ' + theme, 100);
   assertAnimatedStarfield(read('assets/profile-galaxy-' + theme + '.svg'), 'desktop Galaxy ' + theme, 160);
