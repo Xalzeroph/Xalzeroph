@@ -42,15 +42,15 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
 const heroArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),cx=w*(mobile?.73:.82),cy=h*(mobile?.63:.48);
   source=appendStyle(source,
-    '[data-deep-field-object]{opacity:'+(mobile?'.14':'.20')+'}'+
-    '[data-galaxy-morphology]{opacity:'+(mobile?'.82':'.90')+'}'+
-    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.56':'.68')+'}'+
-    '[data-hero-secondary-population]{opacity:'+(mobile?'.30':'.42')+'}'+
-    '[data-hero-background-population]{opacity:'+(mobile?'.18':'.24')+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?(mobile?'.22':'.26'):(mobile?'.14':'.18'))+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?(mobile?'.29':'.34'):(mobile?'.19':'.24'))+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?(mobile?'.19':'.22'):(mobile?'.13':'.16'))+'}'+
-    '[data-cosmic-scale="galaxy"]{filter:saturate(.68)}'
+    '[data-deep-field-object]{opacity:'+(mobile?'.22':'.30')+'}'+
+    '[data-galaxy-morphology]{opacity:'+(mobile?'.92':'.96')+'}'+
+    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.70':'.80')+'}'+
+    '[data-hero-secondary-population]{opacity:'+(mobile?'.44':'.54')+'}'+
+    '[data-hero-background-population]{opacity:'+(mobile?'.26':'.32')+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?(mobile?'.34':'.44'):(mobile?'.22':'.30'))+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?(mobile?'.46':'.58'):(mobile?'.32':'.42'))+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?(mobile?'.30':'.40'):(mobile?'.20':'.28'))+'}'+
+    '[data-cosmic-scale="galaxy"]{filter:saturate(.76)}'
   );
   const arcs=[1,1.34,1.72].map((s,i)=>
     '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*.18*s).toFixed(1)+'" ry="'+(h*.09*s).toFixed(1)+'" fill="none" stroke="'+(i===1?p.violet:p.blue)+'" stroke-width="'+(i===0?'1.1':'.7')+'" opacity="'+(.09-i*.015).toFixed(3)+'" stroke-dasharray="'+(3+i*2)+' '+(18+i*7)+'" transform="rotate(-11 '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(70+i*30)+'" dur="'+(22+i*11)+'s" repeatCount="indefinite"/></ellipse>'
