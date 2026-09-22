@@ -13,7 +13,7 @@ const times = (timesArg || '500,1800,3100,4400,5700,7000,8300,9600')
   .map(Number)
   .filter(Number.isFinite);
 const concurrency = Math.max(1, Math.min(8, Number(concurrencyArg || 4) || 4));
-const manifest = JSON.parse(await fs.readFile(manifestPath, 'utf8'));
+const manifest = JSON.parse((await fs.readFile(manifestPath, 'utf8')).replace(/^\\uFEFF/, ''));
 
 if (!Array.isArray(manifest) || manifest.length === 0) {
   throw new Error('fallback capture manifest must contain at least one surface');
