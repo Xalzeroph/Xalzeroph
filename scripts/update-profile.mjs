@@ -4481,6 +4481,8 @@ const zhSvgReplacements = [
   ['NO HISTORY YET', '暂无 STAR 历史'],
   ['OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
   ['OBJECTIVE STAR / FORK SIGNALS ONLY · NO ACTIVITY OR PORTFOLIO-SIZE METRICS', '仅使用客观 STAR / FORK 信号 · 不混入活动或作品规模指标'],
+  ['Public adoption distribution by repository', '按仓库展示公共采用分布'],
+  ['Public adoption, one glance', '一屏观察公共采用'],
   ['Public adoption thresholds', '公共采用阈值'],
   ['CONTRIBUTIONS / 365D', '贡献数 / 365 天'],
   ['ACTIVE DAYS / 365D', '活跃天数 / 365 天'],
@@ -5356,7 +5358,7 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
     '<line x1="' + left + '" y1="' + (y + 1) + '" x2="' + right + '" y2="' + (y + 1) + '" stroke="' + t.line + '" stroke-width=".6" stroke-dasharray="2 12"/>' +
     '<circle r="4" fill="' + semanticColors.cyan + '"><animateMotion path="M ' + left + ' ' + y + ' L ' + right + ' ' + y + '" dur="' + Math.max(9, headings.length * 1.8).toFixed(1) + 's" repeatCount="indefinite"/></circle>' +
     nodes +
-    '<text x="600" y="304" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">STRUCTURE AS FIELD · NOT ORBIT</text>' +
+    '<text x="600" y="304" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">' + (locale === 'zh' ? '结构作为阅读场 · 非轨道导航' : 'STRUCTURE AS FIELD · NOT ORBIT') + '</text>' +
     sectionChrome(t, Math.max(1, headings.length), 330) +
     svgBrandMark(t, 1136, 310) +
   '</svg>';
