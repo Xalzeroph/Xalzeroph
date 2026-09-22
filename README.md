@@ -30,7 +30,7 @@
 
 <!-- current_signal starts -->
 <p align="left"><sub><b>LIVE WORK POINTERS</b></sub></p>
-<table data-profile-now-layout="live-data-grid" data-live-lane-count="4"><tbody><tr><td width="56%" rowspan="3" valign="top"><sub><b>BUILDING</b></sub><br><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td><td width="44%" valign="top"><sub><b>SHIPPING</b></sub><br><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="44%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab #7893" src="./assets/links/pr-isaac-sim-isaaclab-7893-6d051645.svg" height="32"></a><br><sub>2026-09-22</sub><br><sub>Fix DelayBuffer state mutation on invalid lag</sub></td></tr><tr><td width="44%" valign="top"><sub><b>SITE</b></sub><br><br><a href="https://xalzeroph.github.io/"><img alt="xalzeroph.github.io" src="./assets/links/website-xalzeroph-github-io-39f035d2.svg" height="32"></a></td></tr></tbody></table>
+<table data-profile-now-layout="readable-ledger" data-live-lane-count="4"><tbody><tr><td width="100%" valign="top"><sub><b>BUILDING</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a><br><sub>2026-09-21 · Python</sub></td></tr><tr><td width="100%" valign="top"><sub><b>SHIPPING</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · v0.5.0" src="./assets/links/release-charterion-v0-5-0-02487f6c.svg" height="32"></a><br><sub>2026-08-31</sub></td></tr><tr><td width="100%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab #7893" src="./assets/links/pr-isaac-sim-isaaclab-7893-6d051645.svg" height="32"></a><br><sub>2026-09-22</sub><br><sub>Fix DelayBuffer state mutation on invalid lag</sub></td></tr><tr><td width="100%" valign="top"><sub><b>SITE</b></sub><br><a href="https://xalzeroph.github.io/"><img alt="xalzeroph.github.io" src="./assets/links/website-xalzeroph-github-io-39f035d2.svg" height="32"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -140,29 +140,25 @@
 <br>
 
 <!-- selected_systems starts -->
-<table><tr><td width="33%" valign="top">
 <h3><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium ↗" src="./assets/links/github-noetrium-68f09314.svg" height="32"></a></h3>
-<sub>Apache-2.0</sub>
-<br><br>
-Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.
-</td><td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell ↗" src="./assets/links/github-anchorbell-f3cbdcda.svg" height="32"></a></h3>
-<sub>Apache-2.0</sub>
-<br><br>
-AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, o…
-</td><td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion ↗" src="./assets/links/github-charterion-d4373397.svg" height="32"></a></h3>
-<sub>Apache-2.0</sub>
-<br><br>
-Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-host…
-</td></tr></table>
-<table><tr><td width="33%" valign="top">
-<h3><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration ↗" src="./assets/links/github-vehicle-window-restoration-868afb57.svg" height="32"></a></h3>
+<p><sub>Python · Apache-2.0</sub></p>
+<p>Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.</p>
 
-</td><td width="33%" valign="top">
+<h3><a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell ↗" src="./assets/links/github-anchorbell-f3cbdcda.svg" height="32"></a></h3>
+<p><sub>Rust · Apache-2.0</sub></p>
+<p>AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.</p>
+
+<h3><a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion ↗" src="./assets/links/github-charterion-d4373397.svg" height="32"></a></h3>
+<p><sub>TypeScript · Apache-2.0</sub></p>
+<p>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.</p>
+
+<h3><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration ↗" src="./assets/links/github-vehicle-window-restoration-868afb57.svg" height="32"></a></h3>
+<p><sub>Python</sub></p>
+
 <h3><a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent ↗" src="./assets/links/github-math-modeling-agent-9357ebda.svg" height="32"></a></h3>
-a math_modeling-agent
-</td><td width="33%"></td></tr></table>
+<p><sub>Python</sub></p>
+<p>a math_modeling-agent</p>
+
 <!-- selected_systems ends -->
 
 </details>
@@ -245,9 +241,9 @@ a math_modeling-agent
 
 <br>
 
-<table><tr><td width="50%" valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 merged PR · ★ 8189 · ⑂ 3910 · last 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td><td width="50%"></td></tr></table>
+<table><tr><td valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 merged PR · ★ 8189 · ⑂ 3910 · last 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td></tr></table>
 
-<p align="center"><sub>Generated entirely from GitHub data: all-time merged PRs are aggregated by project; when public adoption signals exist, stars / forks prevent raw PR volume from dominating the portfolio.</sub></p>
+<p><sub>Merged PR evidence · grouped by project · automatically updated</sub></p>
 
 </details>
 <!-- contributor_projects ends -->

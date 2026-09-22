@@ -566,34 +566,20 @@ for (const [locale, source] of readmes) {
     continue;
   }
 
-  if (!block.includes('data-profile-now-layout="live-data-grid"')) {
-    fail(locale + ' Current Signal must use the canonical live-data-grid composition');
+  if (!block.includes('data-profile-now-layout="readable-ledger"')) {
+    fail(locale + ' Current Signal must use the canonical readable-ledger composition');
   }
   if (!block.includes('data-live-lane-count="' + expectedCount + '"')) {
     fail(locale + ' Current Signal lane count metadata does not match canonical now facts');
   }
 
   const cellCount = (block.match(/<td\b/g) || []).length;
-  if (cellCount !== expectedCount) {
-    fail(locale + ' Current Signal cell count does not match canonical now facts: ' + cellCount + ' != ' + expectedCount);
+  const rowCount = (block.match(/<tr>/g) || []).length;
+  if (cellCount !== expectedCount || rowCount !== expectedCount) {
+    fail(locale + ' Current Signal must have one label/content row per canonical lane');
   }
-
-  if (expectedCount === 1) {
-    if (!block.includes('width="100%"')) {
-      fail(locale + ' single-lane Current Signal must occupy the full width');
-    }
-  } else {
-    const primary = canonicalNow.building ? 'building' : expectedNowLanes[0].id;
-    const secondaryCount = expectedCount - 1;
-    if (!block.includes('width="56%"') ||
-        !block.includes('width="44%"') ||
-        !block.includes('rowspan="' + secondaryCount + '"')) {
-      fail(locale + ' multi-lane Current Signal geometry must derive from live lane cardinality');
-    }
-    const primaryLabel = nowLaneDefinitions.find(lane => lane.id === primary)?.labels?.[locale];
-    if (primaryLabel && block.indexOf(primaryLabel) < 0) {
-      fail(locale + ' Current Signal primary lane is missing: ' + primary);
-    }
+  if (/rowspan=/.test(block) || /<td[^>]*>\s*<\/td>/.test(block)) {
+    fail(locale + ' Current Signal must not contain spanning or empty placeholder cells');
   }
 
   const hrefs = [...block.matchAll(/href="([^"]+)"/g)]

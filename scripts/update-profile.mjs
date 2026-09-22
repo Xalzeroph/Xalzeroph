@@ -5153,33 +5153,13 @@ const currentSignalMarkdown = (locale = 'en') => {
       '<sub>—</sub>';
   }
 
-  const primaryIndex = Math.max(0, lanes.findIndex(lane => lane.id === 'building'));
-  const primary = lanes[primaryIndex];
-  const secondary = lanes.filter((_, index) => index !== primaryIndex);
-  const heading = value => '<sub><b>' + value + '</b></sub><br><br>';
-
-  if (!secondary.length) {
-    return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
-      '<table data-profile-now-layout="live-data-grid" data-live-lane-count="1"><tbody><tr>' +
-        '<td width="100%" valign="top">' + heading(labels[primary.id]) + primary.body + '</td>' +
-      '</tr></tbody></table>';
-  }
-
-  const sideWidth = 44;
-  const rows = secondary.map((lane, index) =>
-    '<tr>' +
-      (index === 0
-        ? '<td width="56%" rowspan="' + secondary.length + '" valign="top">' +
-            heading(labels[primary.id]) + primary.body + '</td>'
-        : '') +
-      '<td width="' + sideWidth + '%" valign="top">' +
-        heading(labels[lane.id]) + lane.body +
-      '</td>' +
-    '</tr>'
+  const rows = lanes.map(lane =>
+    '<tr><td width="100%" valign="top"><sub><b>' + labels[lane.id] + '</b></sub><br>' +
+      lane.body + '</td></tr>'
   ).join('');
 
   return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
-    '<table data-profile-now-layout="live-data-grid" data-live-lane-count="' + lanes.length + '">' +
+    '<table data-profile-now-layout="readable-ledger" data-live-lane-count="' + lanes.length + '">' +
       '<tbody>' + rows + '</tbody></table>';
 };
 
@@ -5188,39 +5168,15 @@ const selectedSystemsMarkdown = (locale = 'en') => {
     return locale === 'zh' ? '_暂无公共源码仓库。_' : '_No public source repositories available._';
   }
 
-  const rows = [];
-  for (let i = 0; i < selectedRepos.length; i += 3) {
-    const batch = selectedRepos.slice(i, i + 3);
-    while (batch.length < 3) batch.push(null);
-
-    const cells = batch.map(repo => {
-      if (!repo) return '<td width="33%"></td>';
-
-      const license = repo.license?.spdx_id || repo.license?.name || '';
-      const systemType = [license, repo.homepage ? (locale === 'zh' ? '含项目主页' : 'project homepage') : '']
-        .filter(Boolean)
-        .join(' · ');
-
-      const description = xml(
-        compactText(
-          String(repo.description || '')
-            .replace(/\s+/g, ' ')
-            .trim(),
-          190
-        )
-      );
-
-      return '<td width="33%" valign="top">\n' +
-        '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
-        (systemType ? '<sub>' + xml(systemType) + '</sub>\n<br><br>\n' : '') +
-        (description ? description : '') +
-        '\n</td>';
-    }).join('');
-
-    rows.push('<table><tr>' + cells + '</tr></table>');
-  }
-
-  return rows.join('\n');
+  // One reading column survives GitHub's HTML sanitizer at every viewport.
+  return selectedRepos.map(repo => {
+    const license = repo.license?.spdx_id || repo.license?.name || '';
+    const metadata = [repo.language || '', license].filter(Boolean).join(' · ');
+    const description = compactText(String(repo.description || '').replace(/\s+/g, ' ').trim(), 260);
+    return '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
+      (metadata ? '<p><sub>' + xml(metadata) + '</sub></p>\n' : '') +
+      (description ? '<p>' + xml(description) + '</p>\n' : '');
+  }).join('\n');
 };
 
 
@@ -5269,25 +5225,19 @@ const contributorProjectsMarkdown = (locale = 'en') => {
     ].filter(Boolean).join(' · ');
     const description = compactText(item.description || '', 180);
 
-    return '<td width="50%" valign="top">' +
+    return '<tr><td valign="top">' +
       '<h3>' + linkChip(item.repository, item.url, { strong: true }) + '</h3>' +
       '<sub>' + xml(metadata) + '</sub>' +
       (description ? '<br><br>' + xml(description) : '') +
-      '</td>';
+      '</td></tr>';
   });
 
-  const rows = [];
-  for (let i = 0; i < cards.length; i += 2) {
-    rows.push('<tr>' + cards.slice(i, i + 2).join('') +
-      (cards.slice(i, i + 2).length === 1 ? '<td width="50%"></td>' : '') + '</tr>');
-  }
-
   const note = locale === 'zh'
-    ? '<p align="center"><sub>完全由 GitHub 数据生成：从全历史 merged PR 聚合到项目；存在公开 adoption 信号时，用 stars / forks 抑制纯 PR 数量对展示排序的支配。</sub></p>'
-    : '<p align="center"><sub>Generated entirely from GitHub data: all-time merged PRs are aggregated by project; when public adoption signals exist, stars / forks prevent raw PR volume from dominating the portfolio.</sub></p>';
+    ? '<p><sub>以已合并 PR 为依据 · 按项目汇总 · 自动更新</sub></p>'
+    : '<p><sub>Merged PR evidence · grouped by project · automatically updated</sub></p>';
 
   return '<details open>\n' + summary + '\n\n<br>\n\n<table>' +
-    rows.join('') + '</table>\n\n' + note + '\n\n</details>';
+    cards.join('') + '</table>\n\n' + note + '\n\n</details>';
 };
 
 const collaborationStreamMarkdown = (locale = 'en') => {
