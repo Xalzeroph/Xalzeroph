@@ -32,7 +32,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 660,
+      "shapeCount": 662,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -43,7 +43,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 10.3,
-      "maxDuration": 119.5
+      "maxDuration": 119.4
     },
     "galaxy": {
       "surface": "profile-galaxy-dark",
@@ -127,7 +127,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 3.4,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     "observatory": {
       "surface": "profile-observatory-dark",
@@ -1305,7 +1305,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 3.4,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-footprint-light",
@@ -1326,7 +1326,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 3.4,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-footprint-mobile-dark",
@@ -1347,7 +1347,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 5.2,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-footprint-mobile-light",
@@ -1368,7 +1368,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 5.2,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-footprint-mobile-zh-dark",
@@ -1389,7 +1389,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 5.2,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-footprint-mobile-zh-light",
@@ -1410,7 +1410,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 5.2,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-footprint-zh-dark",
@@ -1431,7 +1431,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 3.4,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-footprint-zh-light",
@@ -1452,7 +1452,7 @@
       "artContract": 57,
       "artSurface": "open-source",
       "minDuration": 3.4,
-      "maxDuration": 106.3
+      "maxDuration": 106.1
     },
     {
       "surface": "profile-galaxy-dark",
@@ -1714,7 +1714,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 660,
+      "shapeCount": 662,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1725,7 +1725,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 10.3,
-      "maxDuration": 119.5
+      "maxDuration": 119.4
     },
     {
       "surface": "profile-header-light",
@@ -1735,7 +1735,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 660,
+      "shapeCount": 662,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1746,7 +1746,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 10.3,
-      "maxDuration": 119.5
+      "maxDuration": 119.4
     },
     {
       "surface": "profile-header-mobile-dark",
@@ -1756,7 +1756,7 @@
       "aspect": 1.0588,
       "animationCount": 80,
       "textCount": 8,
-      "shapeCount": 430,
+      "shapeCount": 432,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1767,7 +1767,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 11.5,
-      "maxDuration": 112.3
+      "maxDuration": 112.2
     },
     {
       "surface": "profile-header-mobile-light",
@@ -1777,7 +1777,7 @@
       "aspect": 1.0588,
       "animationCount": 80,
       "textCount": 8,
-      "shapeCount": 430,
+      "shapeCount": 432,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1788,7 +1788,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 11.5,
-      "maxDuration": 112.3
+      "maxDuration": 112.2
     },
     {
       "surface": "profile-header-mobile-zh-dark",
@@ -1798,7 +1798,7 @@
       "aspect": 1.0588,
       "animationCount": 80,
       "textCount": 8,
-      "shapeCount": 430,
+      "shapeCount": 432,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1809,7 +1809,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 11.5,
-      "maxDuration": 112.3
+      "maxDuration": 112.2
     },
     {
       "surface": "profile-header-mobile-zh-light",
@@ -1819,7 +1819,7 @@
       "aspect": 1.0588,
       "animationCount": 80,
       "textCount": 8,
-      "shapeCount": 430,
+      "shapeCount": 432,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1830,7 +1830,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 11.5,
-      "maxDuration": 112.3
+      "maxDuration": 112.2
     },
     {
       "surface": "profile-header-zh-dark",
@@ -1840,7 +1840,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 660,
+      "shapeCount": 662,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1851,7 +1851,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 10.3,
-      "maxDuration": 119.5
+      "maxDuration": 119.4
     },
     {
       "surface": "profile-header-zh-light",
@@ -1861,7 +1861,7 @@
       "aspect": 2.4,
       "animationCount": 116,
       "textCount": 12,
-      "shapeCount": 660,
+      "shapeCount": 662,
       "filters": 1,
       "turbulence": 1,
       "displacement": 1,
@@ -1872,7 +1872,7 @@
       "artContract": 57,
       "artSurface": "hero",
       "minDuration": 10.3,
-      "maxDuration": 119.5
+      "maxDuration": 119.4
     },
     {
       "surface": "profile-horizon-dark",
