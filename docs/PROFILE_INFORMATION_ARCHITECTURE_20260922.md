@@ -81,7 +81,7 @@ Owned surfaces:
 
 The module may reference repository names to explain research relationships, but repository lifecycle/adoption/activity facts remain elsewhere.
 
-### 3. Open Source
+### 3. Open Source Collaboration
 
 Question answered: **Where is there meaningful work in other projects?**
 
@@ -108,7 +108,7 @@ Owned surfaces:
 
 These are different projections of the same temporal/activity fact family, so keeping them together is intentional rather than duplicate information.
 
-### 5. Impact
+### 5. Public Adoption
 
 Question answered: **What public adoption/evidence has accumulated around the portfolio?**
 
@@ -135,10 +135,10 @@ The profile updater workflow badge is not Impact either. It is page infrastructu
 | Repository lifecycle | Portfolio | repository name only |
 | Research signals / topology / capabilities | Research & Technology | related repository names only |
 | Publications / writing | Research & Technology | nothing |
-| External project contribution evidence | Open Source | project name in Current Signal |
+| External project contribution evidence | Open Source Collaboration | project name in Current Signal |
 | Contribution calendar / cadence / trajectory | Activity | nothing |
 | Recent push/release chronology | Activity | Current Signal may expose only the single current pointer |
-| Stars / forks / adoption / milestones | Impact | no numeric repetition in Portfolio Galaxy |
+| Stars / forks / adoption / milestones | Public Adoption | no numeric repetition in Portfolio Galaxy |
 | Profile-generation health | Footer/meta | nothing |
 
 ## Consolidations
@@ -179,9 +179,9 @@ Existing latent dimensions already have owners:
 - achievements → Identity;
 - social links → Identity;
 - historical archive → Portfolio;
-- collaboration → Open Source;
+- collaboration → Open Source Collaboration;
 - activity → Activity;
-- adoption → Impact.
+- adoption → Public Adoption.
 
 A separate Writing, Publications, Tech Stack, Achievements, Stats, Now, Archive, or Contact top-level module would fragment an already-owned information family.
 
@@ -226,6 +226,6 @@ The architecture is not a prose convention.
 
 The intended reading narrative is:
 
-**Identity → Current state → Portfolio → Research & Technology → Open Source → Activity → Impact → Footer/meta**
+**Identity → Current state → Portfolio → Research & Technology → Open Source Collaboration → Activity → Public Adoption → Footer/meta**
 
 The page can remain visually rich because visual diversity is now contained inside coherent semantic owners rather than being expressed as more top-level modules.
