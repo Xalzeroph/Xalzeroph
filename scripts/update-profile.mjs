@@ -4549,6 +4549,101 @@ const eventHorizonSvg = (themeName, variant = 'hero') => {
 const horizonSvg = themeName => eventHorizonSvg(themeName, 'hero');
 const galaxyHorizonSvg = themeName => eventHorizonSvg(themeName, 'galaxy');
 
+const domainContinuumSvg = (themeName, variant = 'research') => {
+  const t = themes[themeName];
+  const domainByVariant = {
+    research: 'research',
+    open: 'open',
+    activity: 'activity',
+    adoption: 'observatory'
+  };
+  const domainId = domainByVariant[variant] || 'research';
+  const spec = domainVisualManifest[domainId] || domainVisualManifest.research;
+  const accent = signalColor(spec.accent || 0);
+  const accentB = signalColor((spec.accent || 0) + 3);
+  const height = 96;
+  const nebula = volumetricNebulaSvg(1200, height, 30 + (spec.accent || 0), 'continuum-' + variant, {
+    intensity: .60,
+    focusWeight: .72,
+    motionAmplitude: .72,
+    durationScale: 1.08,
+    centerX: variant === 'open' ? .56 : variant === 'activity' ? .66 : .60,
+    centerY: .52,
+    colorA: accent,
+    colorB: accentB,
+    colorC: semanticColors.deepBlue
+  });
+  let phenomenon = '';
+
+  if (variant === 'research') {
+    phenomenon = [0,1,2,3].map(i => {
+      const y = 30 + i * 11;
+      return '<path d="M 40 ' + y + ' C 280 ' + (y-12+i*3) + ', 520 ' + (y+15-i*2) + ', 760 ' + (y-5+i*4) +
+        ' S 1010 ' + (y+12-i*3) + ', 1160 ' + (y-4) + '" fill="none" stroke="' + (i%2?accentB:accent) +
+        '" stroke-width="' + (.55+i*.08).toFixed(2) + '" opacity=".16" stroke-dasharray="' + (2+i) + ' ' + (14+i*2) + '">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-120" dur="' + (18+i*3) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".07;.26;.07" dur="' + (13+i*2) + 's" repeatCount="indefinite"/>' +
+      '</path>';
+    }).join('');
+  } else if (variant === 'open') {
+    phenomenon = [0,1,2].map(i => {
+      const y = 26 + i * 21;
+      const path = 'M 50 ' + y + ' C 300 ' + (y-18) + ', 560 ' + (y+20) + ', 820 ' + (y-5) + ' S 1050 ' + (y+18) + ', 1160 ' + y;
+      return '<path id="continuum-open-' + i + '" d="' + path + '" fill="none" stroke="' + (i===1?accentB:accent) +
+        '" stroke-width="' + (1.0+i*.25).toFixed(2) + '" opacity=".15"/>' +
+        '<circle r="' + (1.5+i*.35).toFixed(1) + '" fill="' + (i===1?accentB:accent) + '" opacity=".72">' +
+          '<animateMotion path="' + path + '" dur="' + (10+i*3) + 's" begin="' + (-i*2.3).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="opacity" values=".18;.86;.18" dur="' + (5+i) + 's" repeatCount="indefinite"/>' +
+        '</circle>';
+    }).join('');
+  } else if (variant === 'activity') {
+    phenomenon = [0,1,2,3].map(i => {
+      const y = 18 + i * 18;
+      const x1 = 80 + i * 120;
+      return '<g opacity=".62">' +
+        '<line x1="' + x1 + '" y1="' + (y+8) + '" x2="' + (x1+180) + '" y2="' + (y-9) +
+          '" stroke="' + (i%2?accentB:accent) + '" stroke-width="' + (1.2+i*.15).toFixed(2) + '" opacity=".18"/>' +
+        '<circle cx="' + (x1+22) + '" cy="' + (y+6) + '" r="' + (1.8+i*.18).toFixed(1) + '" fill="' + (i%2?accentB:accent) + '">' +
+          '<animate attributeName="cx" values="' + x1 + ';' + (x1+880) + ';' + x1 + '" dur="' + (13+i*2.2).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="cy" values="' + (y+9) + ';' + (y-5) + ';' + (y+9) + '" dur="' + (13+i*2.2).toFixed(1) + 's" repeatCount="indefinite"/>' +
+          '<animate attributeName="opacity" values="0;.9;0" dur="' + (13+i*2.2).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '</circle>' +
+      '</g>';
+    }).join('');
+  } else {
+    phenomenon =
+      '<g transform="translate(600 48)">' +
+        [0,1,2].map(i =>
+          '<ellipse cx="0" cy="0" rx="' + (120+i*92) + '" ry="' + (16+i*9) + '" fill="none" stroke="' + (i===1?accentB:accent) +
+          '" stroke-width="' + (.7-i*.1).toFixed(2) + '" opacity="' + (.16-i*.03).toFixed(2) + '">' +
+            '<animate attributeName="rx" values="' + (105+i*88) + ';' + (145+i*102) + ';' + (105+i*88) + '" dur="' + (18+i*6) + 's" repeatCount="indefinite"/>' +
+            '<animate attributeName="opacity" values=".05;.22;.05" dur="' + (15+i*5) + 's" repeatCount="indefinite"/>' +
+          '</ellipse>'
+        ).join('') +
+      '</g>' +
+      '<rect x="0" y="14" width="86" height="68" fill="' + accent + '" opacity=".025">' +
+        '<animate attributeName="x" values="-86;1200;-86" dur="19s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".01;.09;.01" dur="19s" repeatCount="indefinite"/>' +
+      '</rect>';
+  }
+
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="' + height + '" viewBox="0 0 1200 ' + height + '" ' +
+    'data-visual-grammar="cosmic-domain-continuum" data-motion-grammar="' + (variant === 'research' ? 'spectral-residue-flow' :
+      variant === 'open' ? 'stellar-current-flow' :
+      variant === 'activity' ? 'meteor-crossing-flow' : 'observatory-lens-flow') + '" ' +
+    'data-cosmic-continuum="true" data-continuum-variant="' + variant + '" data-domain="' + domainId + '">' +
+      '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
+      nebula +
+      phenomenon +
+      '<line x1="64" y1="48" x2="1136" y2="48" stroke="' + t.line + '" stroke-width=".45" opacity=".16"/>' +
+    '</svg>';
+};
+
+const researchHorizonSvg = themeName => domainContinuumSvg(themeName, 'research');
+const openHorizonSvg = themeName => domainContinuumSvg(themeName, 'open');
+const activityHorizonSvg = themeName => domainContinuumSvg(themeName, 'activity');
+const adoptionHorizonSvg = themeName => domainContinuumSvg(themeName, 'adoption');
+
 const footerSvg = (themeName) => {
   const t = themes[themeName];
   const dots = Array.from({length:18},(_,i) => {
@@ -6145,7 +6240,11 @@ for (const name of obsoleteGeneratedAssets) {
 }
 const tonalSeparatorRendererRegistry = Object.freeze({
   horizon: horizonSvg,
-  'galaxy-horizon': galaxyHorizonSvg
+  'galaxy-horizon': galaxyHorizonSvg,
+  'research-horizon': researchHorizonSvg,
+  'open-horizon': openHorizonSvg,
+  'activity-horizon': activityHorizonSvg,
+  'adoption-horizon': adoptionHorizonSvg
 });
 
 const desktopRendererRegistry = Object.freeze({
