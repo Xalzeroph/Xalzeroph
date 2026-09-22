@@ -102,7 +102,7 @@
 </picture>
 
 <details>
-<summary><b>仓库详情</b> · <sub>实时元数据与主题</sub></summary>
+<summary><b>项目说明</b> · <sub>描述、许可证与源码链接</sub></summary>
 
 <br>
 
