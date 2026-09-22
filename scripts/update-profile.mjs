@@ -5190,11 +5190,8 @@ const contributorProjectsMarkdown = (locale = 'en') => {
       ? String(item.mergedPullRequests) + ' 个已合并 PR'
       : String(item.mergedPullRequests) + ' merged PR' + (item.mergedPullRequests === 1 ? '' : 's');
     const metadata = [
-      item.language || '',
       prLabel,
-      '★ ' + Number(item.stars || 0),
-      '⑂ ' + Number(item.forks || 0),
-      lastMerged ? (locale === 'zh' ? '最近 ' : 'last ') + lastMerged : ''
+      lastMerged ? (locale === 'zh' ? '最近合并 ' : 'last merged ') + lastMerged : ''
     ].filter(Boolean).join(' · ');
     const description = compactText(item.description || '', 180);
 
