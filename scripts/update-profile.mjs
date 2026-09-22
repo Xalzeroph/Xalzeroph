@@ -5638,13 +5638,18 @@ const profileNavigationSvg = (themeName, headings, locale = 'en') => {
     '</linearGradient></defs>' +
     '<rect width="1200" height="330" fill="' + t.bg + '"/>' +
     detailCosmicBackdropSvg(t, 1200, 330, 5, 'navigation') +
-    '<g data-navigation-cosmic-orbits="true" opacity=".42">' +
-      '<ellipse cx="600" cy="176" rx="488" ry="88" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".55" opacity=".24" stroke-dasharray="2 16">' +
-        '<animateTransform attributeName="transform" type="rotate" from="0 600 176" to="360 600 176" dur="88s" repeatCount="indefinite"/>' +
-      '</ellipse>' +
-      '<ellipse cx="600" cy="176" rx="362" ry="62" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".5" opacity=".18" stroke-dasharray="1 18">' +
-        '<animateTransform attributeName="transform" type="rotate" from="360 600 176" to="0 600 176" dur="116s" repeatCount="indefinite"/>' +
-      '</ellipse>' +
+    '<g data-navigation-cosmic-field="filament-trace" opacity=".52">' +
+      '<path d="M 64 226 C 268 150, 418 238, 602 176 S 930 128, 1136 212" fill="none" stroke="' + semanticColors.deepBlue + '" stroke-width=".7" opacity=".28" stroke-dasharray="2 17">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-124" dur="26s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".12;.36;.12" dur="18s" repeatCount="indefinite"/>' +
+      '</path>' +
+      '<path d="M 64 142 C 250 212, 438 126, 616 188 S 946 242, 1136 154" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".55" opacity=".22" stroke-dasharray="1 19">' +
+        '<animate attributeName="stroke-dashoffset" values="-96;0;-96" dur="34s" repeatCount="indefinite"/>' +
+      '</path>' +
+      '<circle r="2.4" fill="' + semanticColors.cyan + '" opacity=".72">' +
+        '<animateMotion path="M 64 226 C 268 150, 418 238, 602 176 S 930 128, 1136 212" dur="17s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".18;.86;.18" dur="6s" repeatCount="indefinite"/>' +
+      '</circle>' +
     '</g>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">' + title + '</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="27">' + subtitle + '</text>' +
@@ -6056,10 +6061,15 @@ const profileNavigationMobileSvg = (themeName, headings, locale = 'en') => {
     '" data-section-count="' + headings.length + '" data-mobile-surface="navigation" data-visual-grammar="field-index" data-motion-grammar="index-trace">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
     detailCosmicBackdropSvg(t, 720, height, 5, 'navigation-mobile') +
-    '<ellipse cx="430" cy="' + (height*.52).toFixed(1) + '" rx="230" ry="' + Math.max(82,height*.20).toFixed(1) + '" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".7" opacity=".16" stroke-dasharray="2 18">' +
-      '<animateTransform attributeName="transform" type="rotate" from="0 430 ' + (height*.52).toFixed(1) + '" to="360 430 ' + (height*.52).toFixed(1) + '" dur="96s" repeatCount="indefinite"/>' +
-      '<animate attributeName="opacity" values=".08;.26;.08" dur="18s" repeatCount="indefinite"/>' +
-    '</ellipse>' +
+    '<g data-navigation-cosmic-field="filament-trace-mobile">' +
+      '<path d="M 38 176 C 166 128, 300 214, 430 164 S 602 132, 686 190" fill="none" stroke="' + semanticColors.violet + '" stroke-width=".75" opacity=".20" stroke-dasharray="2 17">' +
+        '<animate attributeName="stroke-dashoffset" values="0;-104" dur="29s" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values=".08;.30;.08" dur="17s" repeatCount="indefinite"/>' +
+      '</path>' +
+      '<circle r="2.3" fill="' + semanticColors.cyan + '" opacity=".70">' +
+        '<animateMotion path="M 38 176 C 166 128, 300 214, 430 164 S 602 132, 686 190" dur="15s" repeatCount="indefinite"/>' +
+      '</circle>' +
+    '</g>' +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">' + (locale === 'zh' ? '深空索引' : 'DEEP FIELD INDEX') + '</text>' +
     '<text x="34" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">' + (locale === 'zh'
       ? items.length + ' 个信息域，一条连续阅读场'
