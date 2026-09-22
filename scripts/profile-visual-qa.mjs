@@ -32,8 +32,10 @@ const parseSurface=(file,source)=>{
   const gradients=(source.match(/<(?:linearGradient|radialGradient)\b/g)||[]).length;
   const reducedMotion=/prefers-reduced-motion:\s*reduce/.test(source);
   const contract=Number(source.match(/data-render-contract="(\d+)"/)?.[1]||0);
+  const artContract=Number(source.match(/data-art-v57="(\d+)"/)?.[1]||0);
+  const artSurface=source.match(/data-art-surface="([^"]+)"/)?.[1]||'';
   const surface=path.basename(file,'.svg');
-  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
+  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
 };
 
 const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!/\/archive\//.test(f));
@@ -61,13 +63,33 @@ const budgets={
   maxDistinctColors:28,
   maxTextPerCoreSurface:64,
   minCoreShapeCount:10,
-  requireAnimatedCore:true
+  requireAnimatedCore:true,
+  maxAnimationsByDomain:{hero:150,galaxy:145,research:105,systems:95,open:105,observatory:125,activity:110,long:85}
 };
 for (const [domain,item] of Object.entries(core)) {
   if (item.colorCount>budgets.maxDistinctColors) failures.push(`${domain}: color budget exceeded (${item.colorCount})`);
   if (item.textCount>budgets.maxTextPerCoreSurface) failures.push(`${domain}: text density exceeded (${item.textCount})`);
   if (item.shapeCount<budgets.minCoreShapeCount) failures.push(`${domain}: too little geometric structure (${item.shapeCount})`);
   if (budgets.requireAnimatedCore&&item.animationCount<2) failures.push(`${domain}: insufficient motion grammar (${item.animationCount})`);
+  const maxAnimations=budgets.maxAnimationsByDomain[domain];
+  if (maxAnimations&&item.animationCount>maxAnimations) failures.push(`${domain}: motion budget exceeded (${item.animationCount} > ${maxAnimations})`);
+}
+
+const artRequired={
+  hero:['data-v57-gravity-field="lensing-filaments"'],
+  galaxy:['data-v57-galaxy-field="gravitational-contours"'],
+  research:['data-v57-research-field="spectral-filaments"'],
+  open:['data-v57-collaboration-field="stellar-river"'],
+  activity:['data-v57-activity-field="temporal-meteors"'],
+  observatory:['data-v57-observatory-field="lensing-array"']
+};
+for (const [domain,markers] of Object.entries(artRequired)) {
+  const file=primaryFiles[domain];
+  const item=core[domain];
+  if (!file||!item) continue;
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (item.artContract!==PROFILE_RENDER_CONTRACT) failures.push(`${domain}: v57 art contract missing or stale`);
+  for (const marker of markers) if (!source.includes(marker)) failures.push(`${domain}: missing art-direction marker ${marker}`);
 }
 
 const report={contract:'profile-visual-qa-v1',renderContract:PROFILE_RENDER_CONTRACT,summary:{surfaces:surfaces.length,animated:surfaces.filter(x=>x.animationCount>0).length,totalAnimations:surfaces.reduce((s,x)=>s+x.animationCount,0),failures:failures.length},budgets,core,surfaces,failures};
