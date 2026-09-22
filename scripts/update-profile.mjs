@@ -5094,15 +5094,13 @@ const currentSignalMarkdown = (locale = 'en') => {
         title: '实时工作指针',
         building: '构建中',
         shipping: '已发布',
-        contributing: '协作中',
-        site: '主页'
+        contributing: '协作中'
       }
     : {
         title: 'LIVE WORK POINTERS',
         building: 'BUILDING',
         shipping: 'SHIPPING',
-        contributing: 'CONTRIBUTING',
-        site: 'SITE'
+        contributing: 'CONTRIBUTING'
       };
 
   const lanes = [];
@@ -5145,16 +5143,6 @@ const currentSignalMarkdown = (locale = 'en') => {
     });
   }
 
-  if (currentNow.site?.url) {
-    lanes.push({
-      id: 'site',
-      body: linkChip(
-        currentNow.site.host || currentNow.site.url,
-        currentNow.site.url,
-        { kind: 'website', strong: true }
-      )
-    });
-  }
 
   if (!lanes.length) {
     return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
