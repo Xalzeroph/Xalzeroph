@@ -496,8 +496,7 @@ const canonicalNow = data.now || {};
 const nowLaneDefinitions = Object.freeze([
   Object.freeze({ id: 'building', item: canonicalNow.building, labels: Object.freeze({ en: 'BUILDING', zh: '构建中' }), github: true }),
   Object.freeze({ id: 'shipping', item: canonicalNow.shipping, labels: Object.freeze({ en: 'SHIPPING', zh: '已发布' }), github: true }),
-  Object.freeze({ id: 'contributing', item: canonicalNow.contributing, labels: Object.freeze({ en: 'CONTRIBUTING', zh: '协作中' }), github: true }),
-  Object.freeze({ id: 'site', item: canonicalNow.site, labels: Object.freeze({ en: 'SITE', zh: '主页' }), github: false })
+  Object.freeze({ id: 'contributing', item: canonicalNow.contributing, labels: Object.freeze({ en: 'CONTRIBUTING', zh: '协作中' }), github: true })
 ]);
 const expectedNowLanes = nowLaneDefinitions.filter(lane => lane.item != null);
 
