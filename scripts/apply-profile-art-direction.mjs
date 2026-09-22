@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_ART_DIRECTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_ART_DIRECTION, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const ASSETS=path.join(ROOT,'assets');
@@ -32,6 +32,44 @@ const appendStyle=(source,css)=>{
   const i=source.indexOf('>');
   return source.slice(0,i+1)+tag+source.slice(i+1);
 };
+const appendPerceptualStyle=(source,css)=>{
+  const tag='<style data-perceptual-motion="v'+PROFILE_RENDER_CONTRACT+'">'+css+'</style>';
+  source=source.replace(/<style data-perceptual-motion="v\d+">[\s\S]*?<\/style>/g,'');
+  const i=source.indexOf('>');
+  return source.slice(0,i+1)+tag+source.slice(i+1);
+};
+const scaleSmilTimings=(source,factor)=>source.replace(/\b(dur|begin)="(-?)(\d+(?:\.\d+)?)s"/g,(_,attr,sign,value)=>{
+  const n=Number(value);
+  if(!Number.isFinite(n)) return _;
+  const scaled=Math.max(attr==='dur'?.72:0,n*factor);
+  return attr+'="'+sign+scaled.toFixed(scaled<10?2:1)+'s"';
+});
+const perceptualPass=(source,{dark=false,mobile=false,transition=false,surface='field'}={})=>{
+  const timeScale=transition
+    ? PROFILE_PERCEPTUAL_MOTION.transitionTimeScale
+    : (mobile?PROFILE_PERCEPTUAL_MOTION.mobileTimeScale:PROFILE_PERCEPTUAL_MOTION.desktopTimeScale);
+  source=scaleSmilTimings(source,timeScale);
+  source=source
+    .replace(/data-art-direction="[^"]+"/, 'data-art-direction="'+PROFILE_ART_DIRECTION+'"')
+    .replace(/data-render-contract="\d+"/, 'data-render-contract="'+PROFILE_RENDER_CONTRACT+'"')
+    .replace(/\sdata-perceptual-motion-contract="[^"]*"/g,'')
+    .replace(/\sdata-perceptual-time-scale="[^"]*"/g,'')
+    .replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs+
+      ' data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+
+      '" data-perceptual-time-scale="'+timeScale.toFixed(2)+'" data-perceptual-surface="'+surface+'">');
+  const contrast=dark?PROFILE_PERCEPTUAL_MOTION.darkContrast:PROFILE_PERCEPTUAL_MOTION.lightContrast;
+  const brightness=dark?PROFILE_PERCEPTUAL_MOTION.darkBrightness:PROFILE_PERCEPTUAL_MOTION.lightBrightness;
+  const saturation=Math.min(PROFILE_PERCEPTUAL_MOTION.saturationCeiling,dark?.86:.78);
+  const css=
+    (dark?'svg[data-perceptual-motion-contract] > rect:first-of-type{fill:#010309}':'')+
+    '[data-cosmic-atmosphere]{opacity:'+(dark?'.95':'.90')+'}'+
+    '[data-volumetric-nebula]{filter:saturate('+saturation+') contrast('+contrast+') brightness('+brightness+')}'+
+    '[data-animated-starfield]{filter:saturate('+Math.min(.9,saturation+.02)+') contrast('+(contrast+.06).toFixed(2)+') brightness('+(brightness+.03).toFixed(2)+')}'+
+    '[data-v57-gravity-field],[data-v57-galaxy-field],[data-v57-systems-field],[data-v57-research-field],[data-v57-collaboration-field],[data-v57-activity-field],[data-v57-observatory-field]{filter:contrast('+(contrast+.04).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
+    '[data-detail-cosmic-field]{filter:saturate('+Math.min(.84,saturation)+') contrast('+(contrast+.05).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
+    (transition?'[data-transition-particles]{opacity:'+(dark?'.62':'.54')+'}':'');
+  return appendPerceptualStyle(source,css);
+};
 const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>{
   const clean=attrs
     .replace(/\sdata-art-v57="[^"]*"/g,'')
@@ -42,30 +80,30 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
 const heroArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),cx=w*(mobile?.73:.82),cy=h*(mobile?.63:.48);
   source=appendStyle(source,
-    '[data-deep-field-object]{opacity:'+(mobile?'.22':'.30')+'}'+
+    '[data-deep-field-object]{opacity:'+(mobile?'.28':'.38')+'}'+
     '[data-galaxy-morphology]{opacity:'+(mobile?'.92':'.96')+'}'+
-    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.70':'.80')+'}'+
-    '[data-hero-secondary-population]{opacity:'+(mobile?'.44':'.54')+'}'+
-    '[data-hero-background-population]{opacity:'+(mobile?'.26':'.32')+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?(mobile?'.34':'.44'):(mobile?'.22':'.30'))+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?(mobile?'.46':'.58'):(mobile?'.32':'.42'))+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?(mobile?'.30':'.40'):(mobile?'.20':'.28'))+'}'+
-    '[data-cosmic-scale="galaxy"]{filter:saturate(.76)}'
+    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.78':'.87')+'}'+
+    '[data-hero-secondary-population]{opacity:'+(mobile?'.52':'.63')+'}'+
+    '[data-hero-background-population]{opacity:'+(mobile?'.31':'.39')+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?(mobile?'.42':'.52'):(mobile?'.26':'.34'))+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?(mobile?'.56':'.68'):(mobile?'.38':'.48'))+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?(mobile?'.38':'.49'):(mobile?'.25':'.34'))+'}'+
+    '[data-cosmic-scale="galaxy"]{filter:saturate(.82) contrast(1.12)}'
   );
   const arcs=[1,1.34,1.72].map((s,i)=>
-    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*.18*s).toFixed(1)+'" ry="'+(h*.09*s).toFixed(1)+'" fill="none" stroke="'+(i===1?p.violet:p.blue)+'" stroke-width="'+(i===0?'1.1':'.7')+'" opacity="'+(.09-i*.015).toFixed(3)+'" stroke-dasharray="'+(3+i*2)+' '+(18+i*7)+'" transform="rotate(-11 '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(70+i*30)+'" dur="'+(22+i*11)+'s" repeatCount="indefinite"/></ellipse>'
+    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*.18*s).toFixed(1)+'" ry="'+(h*.09*s).toFixed(1)+'" fill="none" stroke="'+(i===1?p.violet:p.blue)+'" stroke-width="'+(i===0?'1.1':'.7')+'" opacity="'+(.145-i*.016).toFixed(3)+'" stroke-dasharray="'+(3+i*2)+' '+(18+i*7)+'" transform="rotate(-11 '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(70+i*30)+'" dur="'+(22+i*11)+'s" repeatCount="indefinite"/></ellipse>'
   ).join('');
   const filaments=[
     ['M '+(w*.58).toFixed(1)+' '+(h*.25).toFixed(1)+' C '+(w*.70).toFixed(1)+' '+(h*.18).toFixed(1)+' '+(w*.82).toFixed(1)+' '+(h*.37).toFixed(1)+' '+(w*.98).toFixed(1)+' '+(h*.22).toFixed(1),p.cyan],
     ['M '+(w*.60).toFixed(1)+' '+(h*.69).toFixed(1)+' C '+(w*.73).toFixed(1)+' '+(h*.56).toFixed(1)+' '+(w*.84).toFixed(1)+' '+(h*.78).toFixed(1)+' '+(w*.99).toFixed(1)+' '+(h*.62).toFixed(1),p.violet],
     ['M '+(w*.66).toFixed(1)+' '+(h*.43).toFixed(1)+' C '+(w*.76).toFixed(1)+' '+(h*.29).toFixed(1)+' '+(w*.90).toFixed(1)+' '+(h*.52).toFixed(1)+' '+(w*.98).toFixed(1)+' '+(h*.44).toFixed(1),p.blue]
   ].map((row,i)=>
-    '<path d="'+row[0]+'" fill="none" stroke="'+row[1]+'" stroke-width="'+(mobile?.8:1.1)+'" opacity="'+(.08+i*.018).toFixed(3)+'" stroke-linecap="round" stroke-dasharray="'+(2+i)+' '+(18+i*8)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(58+i*22)+'" dur="'+(18+i*7)+'s" repeatCount="indefinite"/></path>'
+    '<path d="'+row[0]+'" fill="none" stroke="'+row[1]+'" stroke-width="'+(mobile?.8:1.1)+'" opacity="'+(.125+i*.022).toFixed(3)+'" stroke-linecap="round" stroke-dasharray="'+(2+i)+' '+(18+i*8)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(58+i*22)+'" dur="'+(18+i*7)+'s" repeatCount="indefinite"/></path>'
   ).join('');
   const beams=[0,1,2,3].map(i=>{
     const y=cy-h*.12+i*h*.075;
     const d='M '+(w*.67).toFixed(1)+' '+y.toFixed(1)+' C '+(w*.76).toFixed(1)+' '+(y-h*.055).toFixed(1)+' '+(w*.88).toFixed(1)+' '+(y+h*.055).toFixed(1)+' '+(w*.98).toFixed(1)+' '+(y-h*.02).toFixed(1);
-    return '<circle r="'+(mobile?1.1:1.4)+'" fill="'+(i%2?p.cyan:p.blue)+'" opacity=".42"><animateMotion path="'+d+'" dur="'+(12+i*2.8)+'s" repeatCount="indefinite" begin="-'+(i*2.3).toFixed(1)+'s"/></circle>';
+    return '<circle r="'+(mobile?1.1:1.4)+'" fill="'+(i%2?p.cyan:p.blue)+'" opacity=".56"><animateMotion path="'+d+'" dur="'+(12+i*2.8)+'s" repeatCount="indefinite" begin="-'+(i*2.3).toFixed(1)+'s"/></circle>';
   }).join('');
   return replaceMarker(source,'hero-deep-field','<g data-v57-gravity-field="lensing-filaments">'+arcs+filaments+beams+'</g>');
 };
@@ -73,13 +111,13 @@ const heroArt=(source,dark,mobile)=>{
 const galaxyArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),cx=w*.5,cy=h*(mobile?.52:.50);
   source=appendStyle(source,
-    '[data-galaxy-core]{opacity:'+(mobile?'.28':'.34')+'}'+
-    '[data-galaxy-core] ellipse:last-of-type{opacity:.34}'+
-    '[data-galaxy-rotation]{opacity:.84}'
+    '[data-galaxy-core]{opacity:'+(mobile?'.36':'.45')+'}'+
+    '[data-galaxy-core] ellipse:last-of-type{opacity:.42}'+
+    '[data-galaxy-rotation]{opacity:.92}'
   );
   source=source.replaceAll('ORBIT 01','FIELD 01').replaceAll('ORBIT 02','FIELD 02').replaceAll('ORBIT 03','FIELD 03').replaceAll('ORBIT 04','FIELD 04');
   const contours=[.21,.30,.40,.50].map((r,i)=>
-    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*.34).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width=".65" opacity="'+(.035+i*.012).toFixed(3)+'" stroke-dasharray="'+(2+i)+' '+(18+i*4)+'" transform="rotate('+(i%2?-10:9)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(44+i*18)+'" dur="'+(28+i*9)+'s" repeatCount="indefinite"/></ellipse>'
+    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*.34).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width=".65" opacity="'+(.070+i*.020).toFixed(3)+'" stroke-dasharray="'+(2+i)+' '+(18+i*4)+'" transform="rotate('+(i%2?-10:9)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(44+i*18)+'" dur="'+(28+i*9)+'s" repeatCount="indefinite"/></ellipse>'
   ).join('');
   return replaceMarker(source,'galaxy-field','<g data-v57-galaxy-field="gravitational-contours">'+contours+'</g>');
 };
@@ -90,9 +128,9 @@ const systemsArt=(source,dark,mobile)=>{
   const paths=repos.slice(0,mobile?3:4).map((repo,i)=>{
     const y=h*(.28+i*.15), bend=h*(.035+i*.01), color=i%2?p.violet:p.blue;
     const d='M '+(w*.06).toFixed(1)+' '+y.toFixed(1)+' C '+(w*.30).toFixed(1)+' '+(y-bend).toFixed(1)+' '+(w*.66).toFixed(1)+' '+(y+bend).toFixed(1)+' '+(w*.94).toFixed(1)+' '+(y-bend*.18).toFixed(1);
-    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(mobile?.5:.65)+'" opacity="'+(.035+i*.012).toFixed(3)+'" stroke-dasharray="'+(2+i)+' '+(19+i*5)+'" data-system-shear="'+esc(repo.name||repo.repository||i)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(52+i*15)+'" dur="'+(20+i*6)+'s" repeatCount="indefinite"/></path>';
+    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(mobile?.5:.65)+'" opacity="'+(.060+i*.022).toFixed(3)+'" stroke-dasharray="'+(2+i)+' '+(19+i*5)+'" data-system-shear="'+esc(repo.name||repo.repository||i)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(52+i*15)+'" dur="'+(20+i*6)+'s" repeatCount="indefinite"/></path>';
   }).join('');
-  const horizon='<line x1="'+(w*.06).toFixed(1)+'" y1="'+(h*.82).toFixed(1)+'" x2="'+(w*.94).toFixed(1)+'" y2="'+(h*.82).toFixed(1)+'" stroke="'+p.cyan+'" stroke-width=".55" opacity=".055" stroke-dasharray="1 13"><animate attributeName="stroke-dashoffset" values="0;-36" dur="24s" repeatCount="indefinite"/></line>';
+  const horizon='<line x1="'+(w*.06).toFixed(1)+'" y1="'+(h*.82).toFixed(1)+'" x2="'+(w*.94).toFixed(1)+'" y2="'+(h*.82).toFixed(1)+'" stroke="'+p.cyan+'" stroke-width=".55" opacity=".095" stroke-dasharray="1 13"><animate attributeName="stroke-dashoffset" values="0;-36" dur="24s" repeatCount="indefinite"/></line>';
   return replaceMarker(source,'systems-spacetime-shear','<g data-v57-systems-field="spacetime-shear">'+paths+horizon+'</g>');
 };
 
@@ -105,7 +143,7 @@ const researchArt=(source,dark,mobile)=>{
     const amp=h*(.035+.055*q), x0=w*(mobile?.17:.24),x1=w*.96;
     const d='M '+x0.toFixed(1)+' '+y.toFixed(1)+' C '+(w*.46).toFixed(1)+' '+(y-amp).toFixed(1)+' '+(w*.70).toFixed(1)+' '+(y+amp).toFixed(1)+' '+x1.toFixed(1)+' '+(y-amp*.28).toFixed(1);
     const color=i%3===0?p.cyan:i%3===1?p.blue:p.violet;
-    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(.55+q*.9).toFixed(2)+'" opacity="'+(.035+q*.05).toFixed(3)+'" stroke-dasharray="'+(2+i%3)+' '+(20+i*2)+'" data-spectral-signal="'+esc(signal.slug)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(50+i*8)+'" dur="'+(24+i*3)+'s" repeatCount="indefinite"/></path>';
+    return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+(.55+q*.9).toFixed(2)+'" opacity="'+(.055+q*.078).toFixed(3)+'" stroke-dasharray="'+(2+i%3)+' '+(20+i*2)+'" data-spectral-signal="'+esc(signal.slug)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(50+i*8)+'" dur="'+(24+i*3)+'s" repeatCount="indefinite"/></path>';
   }).join('');
   return replaceMarker(source,'research-filaments','<g data-v57-research-field="spectral-filaments">'+paths+'</g>');
 };
@@ -127,14 +165,14 @@ const footprintArt=(source,dark,mobile)=>{
   const river=sources.map((s,i)=>{
     const width=.8+5*clamp(s.v/maxType), y2=h*(.54+i*.035);
     const d='M '+(w*.20).toFixed(1)+' '+s.y.toFixed(1)+' C '+(w*.39).toFixed(1)+' '+(s.y-h*.08).toFixed(1)+' '+(w*.58).toFixed(1)+' '+(y2+h*.09).toFixed(1)+' '+(w*.76).toFixed(1)+' '+y2.toFixed(1);
-    return '<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="'+width.toFixed(2)+'" opacity="'+(.045+.07*clamp(s.v/maxType)).toFixed(3)+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width=".7" opacity=".26" stroke-dasharray="3 16"><animate attributeName="stroke-dashoffset" values="0;-76" dur="'+(14+i*4)+'s" repeatCount="indefinite"/></path><circle r="'+(mobile?1.1:1.4)+'" fill="'+s.c+'" opacity=".65"><animateMotion path="'+d+'" dur="'+(10+i*3)+'s" repeatCount="indefinite" begin="-'+(i*2.1)+'s"/></circle>';
+    return '<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="'+width.toFixed(2)+'" opacity="'+(.070+.105*clamp(s.v/maxType)).toFixed(3)+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width=".7" opacity=".38" stroke-dasharray="3 16"><animate attributeName="stroke-dashoffset" values="0;-76" dur="'+(14+i*4)+'s" repeatCount="indefinite"/></path><circle r="'+(mobile?1.1:1.4)+'" fill="'+s.c+'" opacity=".76"><animateMotion path="'+d+'" dur="'+(10+i*3)+'s" repeatCount="indefinite" begin="-'+(i*2.1)+'s"/></circle>';
   }).join('');
   const maxRepo=Math.max(1,...repos.map(r=>finite(r.total)));
   const nodes=repos.map((repo,i)=>{
     const a=(i/Math.max(1,repos.length))*Math.PI*2-.5, rx=w*(mobile?.105:.105),ry=h*(mobile?.10:.15);
     const cx=w*(mobile?.82:.86),cy=h*.64,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;
     const r=1.7+3.3*Math.sqrt(clamp(finite(repo.total)/maxRepo));
-    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+(i%3===0?p.cyan:i%3===1?p.violet:p.blue)+'" opacity=".32" data-collaboration-node="'+esc(repo.repository)+'"><animate attributeName="opacity" values=".16;.58;.16" dur="'+(8+i*1.7)+'s" repeatCount="indefinite"/></circle>';
+    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+(i%3===0?p.cyan:i%3===1?p.violet:p.blue)+'" opacity=".42" data-collaboration-node="'+esc(repo.repository)+'"><animate attributeName="opacity" values=".22;.72;.22" dur="'+(8+i*1.7)+'s" repeatCount="indefinite"/></circle>';
   }).join('');
   return replaceMarker(source,'collaboration-river','<g data-v57-collaboration-field="stellar-river">'+river+nodes+'</g>');
 };
@@ -151,7 +189,7 @@ const activityArt=(source,dark,mobile)=>{
     const len=w*(mobile?.035:.05)*(String(event.state||'').toUpperCase()==='MERGED'?1.15:.72);
     const color=String(event.state||'').toUpperCase()==='MERGED'?p.cyan:p.violet;
     const tick=(mobile?2.4:3.2);
-    return '<g data-activity-pulse="'+esc(event.repository||'')+'"><line x1="'+(x-len).toFixed(1)+'" y1="'+(y+len*.12).toFixed(1)+'" x2="'+(x+len*.22).toFixed(1)+'" y2="'+(y-len*.08).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.55:.72)+'" opacity=".11"><animate attributeName="opacity" values=".03;.26;.03" dur="'+(7+i%6*1.6)+'s" repeatCount="indefinite"/></line><line x1="'+(x-tick).toFixed(1)+'" y1="'+(y+tick*.45).toFixed(1)+'" x2="'+(x+tick).toFixed(1)+'" y2="'+(y-tick*.45).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.72:.88)+'" opacity=".34"/></g>';
+    return '<g data-activity-pulse="'+esc(event.repository||'')+'"><line x1="'+(x-len).toFixed(1)+'" y1="'+(y+len*.12).toFixed(1)+'" x2="'+(x+len*.22).toFixed(1)+'" y2="'+(y-len*.08).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.62:.82)+'" opacity=".18"><animate attributeName="opacity" values=".06;.42;.06" dur="'+(7+i%6*1.6)+'s" repeatCount="indefinite"/></line><line x1="'+(x-tick).toFixed(1)+'" y1="'+(y+tick*.45).toFixed(1)+'" x2="'+(x+tick).toFixed(1)+'" y2="'+(y-tick*.45).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.78:.96)+'" opacity=".47"/></g>';
   }).join('');
   return replaceMarker(source,'activity-meteor-field','<g data-v57-activity-field="temporal-meteors">'+trails+'</g>');
 };
@@ -159,20 +197,20 @@ const activityArt=(source,dark,mobile)=>{
 const observatoryArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),repos=(DATA.repositories?.source||[]).slice().sort((a,b)=>finite(b.stars)-finite(a.stars)).slice(0,6);
   source=appendStyle(source,
-    '[data-observatory-metric] line{opacity:.42}'+
-    '[data-repo-distribution]{opacity:.88}'+
-    '[data-repo-distribution] line{opacity:.58}'+
-    '[data-current-adoption-constellation]{opacity:.92}'
+    '[data-observatory-metric] line{opacity:.50}'+
+    '[data-repo-distribution]{opacity:.94}'+
+    '[data-repo-distribution] line{opacity:.65}'+
+    '[data-current-adoption-constellation]{opacity:.97}'
   );
   const cx=w*(mobile?.72:.82),cy=h*(mobile?.78:.74),max=Math.max(1,...repos.map(r=>finite(r.stars)+finite(r.forks)*.7));
   const rings=[.10,.16,.22,.31].map((r,i)=>
-    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*(i===3?.25:.42)).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width="'+(i===3?'.55':'.7')+'" opacity="'+(.045+i*.018).toFixed(3)+'" stroke-dasharray="'+(2+i*2)+' '+(15+i*7)+'" transform="rotate('+(i===3?-9:0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(48+i*20)+'" dur="'+(20+i*8)+'s" repeatCount="indefinite"/></ellipse>'
+    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*(i===3?.25:.42)).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width="'+(i===3?'.55':'.7')+'" opacity="'+(.065+i*.025).toFixed(3)+'" stroke-dasharray="'+(2+i*2)+' '+(15+i*7)+'" transform="rotate('+(i===3?-9:0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(48+i*20)+'" dur="'+(20+i*8)+'s" repeatCount="indefinite"/></ellipse>'
   ).join('');
   const nodes=repos.map((repo,i)=>{
     const a=(i/repos.length)*Math.PI*2-.4,x=cx+Math.cos(a)*w*.17,y=cy+Math.sin(a)*h*.095,q=clamp((finite(repo.stars)+finite(repo.forks)*.7)/max);
     return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1.7+4.2*Math.sqrt(q)).toFixed(2)+'" fill="'+(i%3===0?p.cyan:i%3===1?p.violet:p.blue)+'" opacity="'+(.20+.40*q).toFixed(3)+'" data-observation-node="'+esc(repo.name)+'"><animate attributeName="r" values="'+(1.3+3.2*Math.sqrt(q)).toFixed(2)+';'+(2.1+4.6*Math.sqrt(q)).toFixed(2)+';'+(1.3+3.2*Math.sqrt(q)).toFixed(2)+'" dur="'+(9+i*1.9)+'s" repeatCount="indefinite"/></circle>';
   }).join('');
-  const sweep='<line x1="'+(cx-w*.20).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(cx+w*.20).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+p.cyan+'" stroke-width=".7" opacity=".08"><animateTransform attributeName="transform" type="rotate" values="-12 '+cx.toFixed(1)+' '+cy.toFixed(1)+';12 '+cx.toFixed(1)+' '+cy.toFixed(1)+';-12 '+cx.toFixed(1)+' '+cy.toFixed(1)+'" dur="17s" repeatCount="indefinite"/></line>';
+  const sweep='<line x1="'+(cx-w*.20).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(cx+w*.20).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+p.cyan+'" stroke-width=".8" opacity=".14"><animateTransform attributeName="transform" type="rotate" values="-12 '+cx.toFixed(1)+' '+cy.toFixed(1)+';12 '+cx.toFixed(1)+' '+cy.toFixed(1)+';-12 '+cx.toFixed(1)+' '+cy.toFixed(1)+'" dur="17s" repeatCount="indefinite"/></line>';
   return replaceMarker(source,'observatory-lens','<g data-v57-observatory-field="lensing-array">'+rings+nodes+sweep+'</g>');
 };
 
@@ -197,13 +235,48 @@ for(const file of files){
   const mobile=/-mobile(?:-zh)?-(?:dark|light)\.svg$/.test(file);
   source=rootContract(source,spec.surface);
   source=spec.render(source,dark,mobile);
+  source=perceptualPass(source,{dark,mobile,surface:spec.surface});
   await fs.writeFile(full,source);
   changed++;
+}
+
+let transitions=0;
+for(const file of files){
+  if(!/^profile-(?:(?:open|galaxy|research|activity|adoption)-)?horizon(?:-zh)?-(?:dark|light)\.svg$/.test(file)) continue;
+  const full=path.join(ASSETS,file);
+  let source=await fs.readFile(full,'utf8');
+  const dark=/-dark\.svg$/.test(file);
+  source=perceptualPass(source,{dark,transition:true,surface:'transition'});
+  await fs.writeFile(full,source);
+  transitions++;
+}
+
+const detailStems=new Set([
+  'archive','capabilities','research-mosaic','topology','contrib','contrib3d','terrain',
+  'trajectory','metrics','stars','milestones','cadence','console','name','publications','ticker'
+]);
+let detailSurfaces=0;
+for(const file of files){
+  const match=file.match(/^profile-(.+?)(?:-mobile)?(?:-zh)?-(dark|light)\.svg$/);
+  if(!match) continue;
+  const stem=match[1];
+  if(!detailStems.has(stem)) continue;
+  const full=path.join(ASSETS,file);
+  let source=await fs.readFile(full,'utf8');
+  if(source.includes('data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+'"')) continue;
+  const dark=match[2]==='dark';
+  const mobile=/-mobile(?:-zh)?-(?:dark|light)\.svg$/.test(file);
+  source=perceptualPass(source,{dark,mobile,surface:stem==='archive'?'long':'detail'});
+  await fs.writeFile(full,source);
+  detailSurfaces++;
 }
 
 console.log(JSON.stringify({
   artDirection:PROFILE_ART_DIRECTION,
   renderContract:PROFILE_RENDER_CONTRACT,
   surfaces:changed,
-  policy:'asymmetric-depth-with-data-bearing-motion'
+  transitions,
+  detailSurfaces,
+  perceptualMotion:PROFILE_PERCEPTUAL_MOTION.policy,
+  policy:'high-contrast-visible-motion-with-restraint'
 }));

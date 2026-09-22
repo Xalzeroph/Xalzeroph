@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 58;
+export const PROFILE_RENDER_CONTRACT = 59;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
@@ -8,6 +8,20 @@ export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
   preserveExplicitBegin: true
 });
 
+export const PROFILE_PERCEPTUAL_MOTION = Object.freeze({
+  policy: 'visible-without-staring-v1',
+  desktopTimeScale: 0.68,
+  mobileTimeScale: 0.62,
+  transitionTimeScale: 0.58,
+  nebulaAmplitudeScale: 1.32,
+  starfieldAmplitudeScale: 2.15,
+  darkContrast: 1.18,
+  lightContrast: 1.12,
+  darkBrightness: 1.08,
+  lightBrightness: 1.02,
+  saturationCeiling: 0.88
+});
+
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   hero: Object.freeze({
     owner: 'identity',
@@ -15,8 +29,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     motion: 'nebula-meteor-parallax',
     composition: 'signal-derived-layout',
     intensity: 'high',
-    drifts: Object.freeze([[-1.8,.8],[2.6,-1.2],[-3.8,1.7]]),
-    durations: Object.freeze([136,98,72])
+    drifts: Object.freeze([[-4.0,1.8],[7.0,-3.0],[-11.0,4.8]]),
+    durations: Object.freeze([64,42,26])
   }),
   galaxy: Object.freeze({
     owner: 'portfolio',
@@ -28,8 +42,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     core: 'elliptical-bulge',
     dustLanes: 4,
     armAccent: 'restrained',
-    drifts: Object.freeze([[-1.2,.6],[2.1,-.8],[-2.9,1.3]]),
-    durations: Object.freeze([172,128,94])
+    drifts: Object.freeze([[-3.2,1.5],[5.8,-2.4],[-9.2,4.0]]),
+    durations: Object.freeze([78,54,34])
   }),
   research: Object.freeze({
     owner: 'research',
@@ -44,8 +58,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     stars: Object.freeze({ desktop: 40, mobile: 20 }),
     minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
-    drifts: Object.freeze([[-1.4,.6],[2.0,-.8],[-2.8,1.0]]),
-    durations: Object.freeze([132,101,76])
+    drifts: Object.freeze([[-3.4,1.6],[5.6,-2.4],[-8.8,3.8]]),
+    durations: Object.freeze([66,46,30])
   }),
   systems: Object.freeze({
     owner: 'portfolio',
@@ -60,8 +74,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     stars: Object.freeze({ desktop: 40, mobile: 20 }),
     minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
-    drifts: Object.freeze([[.7,-1.0],[-1.6,.7],[2.2,-.5]]),
-    durations: Object.freeze([146,109,82])
+    drifts: Object.freeze([[2.0,-2.6],[-4.8,2.0],[7.6,-1.8]]),
+    durations: Object.freeze([70,48,31])
   }),
   open: Object.freeze({
     owner: 'open',
@@ -76,8 +90,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     stars: Object.freeze({ desktop: 40, mobile: 20 }),
     minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
-    drifts: Object.freeze([[-2.0,0],[2.8,.4],[-3.6,-.5]]),
-    durations: Object.freeze([124,92,68])
+    drifts: Object.freeze([[-4.8,.6],[7.2,1.6],[-10.8,-2.0]]),
+    durations: Object.freeze([60,40,25])
   }),
   observatory: Object.freeze({
     owner: 'impact',
@@ -92,8 +106,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     stars: Object.freeze({ desktop: 40, mobile: 20 }),
     minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
-    drifts: Object.freeze([[.8,.5],[-1.2,-.9],[1.8,1.1]]),
-    durations: Object.freeze([154,118,89])
+    drifts: Object.freeze([[2.2,1.5],[-3.8,-2.8],[6.2,3.4]]),
+    durations: Object.freeze([74,52,34])
   }),
   activity: Object.freeze({
     owner: 'activity',
@@ -108,8 +122,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     stars: Object.freeze({ desktop: 40, mobile: 20 }),
     minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
-    drifts: Object.freeze([[-1.2,-.4],[2.4,.7],[-3.2,1.0]]),
-    durations: Object.freeze([138,97,71])
+    drifts: Object.freeze([[-3.4,-1.4],[6.4,2.2],[-9.6,3.8]]),
+    durations: Object.freeze([64,42,27])
   }),
   long: Object.freeze({
     owner: 'portfolio',
@@ -124,8 +138,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     stars: Object.freeze({ desktop: 40, mobile: 20 }),
     minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
-    drifts: Object.freeze([[.9,-.6],[-1.8,.4],[2.5,-.7]]),
-    durations: Object.freeze([162,121,93])
+    drifts: Object.freeze([[2.6,-1.8],[-5.0,1.4],[7.8,-2.2]]),
+    durations: Object.freeze([80,56,36])
   })
 });
 

@@ -2072,7 +2072,7 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-warm-accent-policy="minor-galaxy-populations"')) {
     fail('hero observational color authority missing in ' + theme);
   }
-  for (const required of ['#02040a', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff']) {
+  for (const required of ['#010309', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff']) {
     if (!headerLower.includes(required)) {
       fail('hero missing required observational deep-space color ' + required + ' in ' + theme);
     }

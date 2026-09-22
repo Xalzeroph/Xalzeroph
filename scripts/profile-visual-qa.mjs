@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { DOMAIN_VISUAL_MANIFEST } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
@@ -34,8 +34,10 @@ const parseSurface=(file,source)=>{
   const contract=Number(source.match(/data-render-contract="(\d+)"/)?.[1]||0);
   const artContract=Number(source.match(/data-art-v57="(\d+)"/)?.[1]||0);
   const artSurface=source.match(/data-art-surface="([^"]+)"/)?.[1]||'';
+  const perceptualContract=source.match(/data-perceptual-motion-contract="([^"]+)"/)?.[1]||'';
+  const perceptualTimeScale=Number(source.match(/data-perceptual-time-scale="([\d.]+)"/)?.[1]||0);
   const surface=path.basename(file,'.svg');
-  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
+  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,perceptualContract,perceptualTimeScale,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
 };
 
 const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!/\/archive\//.test(f));
@@ -70,7 +72,9 @@ for (const [domain,item] of Object.entries(core)) {
   if (item.colorCount>budgets.maxDistinctColors) failures.push(`${domain}: color budget exceeded (${item.colorCount})`);
   if (item.textCount>budgets.maxTextPerCoreSurface) failures.push(`${domain}: text density exceeded (${item.textCount})`);
   if (item.shapeCount<budgets.minCoreShapeCount) failures.push(`${domain}: too little geometric structure (${item.shapeCount})`);
-  if (budgets.requireAnimatedCore&&item.animationCount<2) failures.push(`${domain}: insufficient motion grammar (${item.animationCount})`);
+  if (budgets.requireAnimatedCore&&item.animationCount<2) failures.push(domain + ': insufficient motion grammar (' + item.animationCount + ')');
+  if (item.perceptualContract!==PROFILE_PERCEPTUAL_MOTION.policy) failures.push(domain + ': perceptual-motion contract missing or stale');
+  if (!(item.perceptualTimeScale>0&&item.perceptualTimeScale<=PROFILE_PERCEPTUAL_MOTION.desktopTimeScale)) failures.push(domain + ': perceptual time scale is not visibly accelerated (' + item.perceptualTimeScale + ')');
   const maxAnimations=budgets.maxAnimationsByDomain[domain];
   if (maxAnimations&&item.animationCount>maxAnimations) failures.push(`${domain}: motion budget exceeded (${item.animationCount} > ${maxAnimations})`);
 }
@@ -89,8 +93,13 @@ for (const [domain,markers] of Object.entries(artRequired)) {
   const item=core[domain];
   if (!file||!item) continue;
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
-  if (item.artContract!==PROFILE_RENDER_CONTRACT) failures.push(`${domain}: v57 art contract missing or stale`);
-  for (const marker of markers) if (!source.includes(marker)) failures.push(`${domain}: missing art-direction marker ${marker}`);
+  if (item.artContract!==PROFILE_RENDER_CONTRACT) failures.push(domain + ': v57 art contract missing or stale');
+  for (const marker of markers) if (!source.includes(marker)) failures.push(domain + ': missing art-direction marker ' + marker);
+}
+
+for (const item of surfaces.filter(x=>/-horizon(?:-zh)?-(?:dark|light)\.svg$/.test(x.file))) {
+  if (item.perceptualContract!==PROFILE_PERCEPTUAL_MOTION.policy) failures.push(item.file + ': transition perceptual-motion contract missing or stale');
+  if (!(item.perceptualTimeScale>0&&item.perceptualTimeScale<=PROFILE_PERCEPTUAL_MOTION.transitionTimeScale)) failures.push(item.file + ': transition time scale is not visibly accelerated (' + item.perceptualTimeScale + ')');
 }
 
 const report={contract:'profile-visual-qa-v1',renderContract:PROFILE_RENDER_CONTRACT,summary:{surfaces:surfaces.length,animated:surfaces.filter(x=>x.animationCount>0).length,totalAnimations:surfaces.reduce((s,x)=>s+x.animationCount,0),failures:failures.length},budgets,core,surfaces,failures};
