@@ -62,7 +62,19 @@ jobs:
         if: github.event_name == 'pull_request'
         run: bash scripts/render-profile-qa.sh baseline
 
+      - name: Acquire normalize and render public profile state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+        run: node scripts/update-profile.mjs
+
+      - name: Plan contribution snake refresh
+        id: snake-plan
+        run: node scripts/profile-snake-state.mjs plan >> "$GITHUB_OUTPUT"
+
       - name: Generate contribution snake
+        if: steps.snake-plan.outputs.needs_update == 'true'
         uses: Platane/snk/svg-only@v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -73,15 +85,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Grow snake one segment per eaten contribution cell
+        if: steps.snake-plan.outputs.needs_update == 'true'
         run: |
           node scripts/augment-snake-growth.mjs assets/github-contribution-grid-snake.svg assets/github-contribution-grid-snake-dark.svg
 
-      - name: Acquire normalize and render public profile state
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_USERNAME: ${{ github.repository_owner }}
-          FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
-        run: node scripts/update-profile.mjs
+      - name: Record contribution snake source
+        if: steps.snake-plan.outputs.needs_update == 'true'
+        run: node scripts/profile-snake-state.mjs record
+
+      - name: Validate contribution snake state
+        run: node scripts/profile-snake-state.mjs validate
 
       - name: Derive history events graph metrics and archive
         env:
