@@ -2,13 +2,13 @@
   "contract": "profile-change-graph-v1",
   "domains": {
     "identity": {
-      "hash": "9ba1fa881b3de8a3a4d1266a38d8baf82b76f62d6f424cf911d13c852144a807",
-      "previousHash": "9ba1fa881b3de8a3a4d1266a38d8baf82b76f62d6f424cf911d13c852144a807",
+      "hash": "3bfeeb670cd236a062a2daa1d66bc6fa792a53b14c1b9d8fbbc8208dd82601ff",
+      "previousHash": "3bfeeb670cd236a062a2daa1d66bc6fa792a53b14c1b9d8fbbc8208dd82601ff",
       "changed": false
     },
     "portfolio": {
-      "hash": "0efe9fb5f7565e3abe8f553dee0df62d6cccf6f794eaacbfb87c9b8d11c2946c",
-      "previousHash": "0efe9fb5f7565e3abe8f553dee0df62d6cccf6f794eaacbfb87c9b8d11c2946c",
+      "hash": "52a9736614d30513b52aa74ff0ac05a83e5e3c5e321d0eee0143773a1c0734b1",
+      "previousHash": "52a9736614d30513b52aa74ff0ac05a83e5e3c5e321d0eee0143773a1c0734b1",
       "changed": false
     },
     "research": {
@@ -17,13 +17,13 @@
       "changed": false
     },
     "openSource": {
-      "hash": "a30b83e285d5826f29a4423818070c0435972571c4232fbbbb9c6cbb8f5c9c6e",
-      "previousHash": "d26914c60215e3e2c12fab45805e24d1d1054acb536cccc2c84d22f88164bf82",
+      "hash": "0939ba8653508804b1810e68c9b35de5d581e157d578f3dd6c371d762f489d9e",
+      "previousHash": "b19ed7ae24592fb0802b7ff339d79b5608e0c76c62e0f922a0d50ebfb7a924e2",
       "changed": true
     },
     "activity": {
-      "hash": "08bdb005cf7de1942c85804274049d34aca5e2ee4f0dce758713782a22915fa9",
-      "previousHash": "08bdb005cf7de1942c85804274049d34aca5e2ee4f0dce758713782a22915fa9",
+      "hash": "c07869e414be3c1ed2f167cf592eddb81fcec650ea0e02e28f6f79e53b772e6f",
+      "previousHash": "c07869e414be3c1ed2f167cf592eddb81fcec650ea0e02e28f6f79e53b772e6f",
       "changed": false
     },
     "adoption": {
@@ -37,8 +37,8 @@
       "changed": false
     },
     "navigation": {
-      "hash": "fe67a9e9d3025cb611a616a36f96e50b7fe2b0e4bc88ad65d46bb51d53272bf2",
-      "previousHash": "374de42187d7c527fb3b7b09fa7d4ab02a28cb3750336c7118901bff69cb7d94",
+      "hash": "b7944d0a2bed945fc2321836bf0aa977844bfe330cc6734e213b5aa251b89e72",
+      "previousHash": "750b1b58b4ace5c587333c296a056459570361723965fcba6d0df360375ab916",
       "changed": true
     }
   },
