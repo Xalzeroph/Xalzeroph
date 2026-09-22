@@ -4833,7 +4833,7 @@ const linkChip = (label, href, options = {}) => {
       .update(key)
       .digest('hex')
       .slice(0, 8);
-    const filename = stem + '-' + identity + '.svg';
+    const filename = stem + '-h' + identity + '.svg';
 
     descriptor = {
       kind,
