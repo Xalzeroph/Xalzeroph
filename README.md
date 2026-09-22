@@ -120,6 +120,9 @@
 
 <!-- publication_stream ends -->
 
+<!-- writing_stream starts -->
+<!-- writing_stream ends -->
+
 ## Systems
 
 <picture>
