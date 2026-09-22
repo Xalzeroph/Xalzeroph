@@ -66,6 +66,7 @@ const perceptualPass=(source,{dark=false,mobile=false,transition=false,surface='
     '[data-volumetric-nebula]{filter:saturate('+saturation+') contrast('+contrast+') brightness('+brightness+')}'+
     '[data-animated-starfield]{filter:saturate('+Math.min(.9,saturation+.02)+') contrast('+(contrast+.06).toFixed(2)+') brightness('+(brightness+.03).toFixed(2)+')}'+
     '[data-v57-gravity-field],[data-v57-galaxy-field],[data-v57-systems-field],[data-v57-research-field],[data-v57-collaboration-field],[data-v57-activity-field],[data-v57-observatory-field]{filter:contrast('+(contrast+.04).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
+    '[data-detail-cosmic-field]{filter:saturate('+Math.min(.84,saturation)+') contrast('+(contrast+.05).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
     (transition?'[data-transition-particles]{opacity:'+(dark?'.62':'.54')+'}':'');
   return appendPerceptualStyle(source,css);
 };
@@ -250,11 +251,32 @@ for(const file of files){
   transitions++;
 }
 
+const detailStems=new Set([
+  'archive','capabilities','research-mosaic','topology','contrib','contrib3d','terrain',
+  'trajectory','metrics','stars','milestones','cadence','console','name','publications','ticker'
+]);
+let detailSurfaces=0;
+for(const file of files){
+  const match=file.match(/^profile-(.+?)(?:-mobile)?(?:-zh)?-(dark|light)\.svg$/);
+  if(!match) continue;
+  const stem=match[1];
+  if(!detailStems.has(stem)) continue;
+  const full=path.join(ASSETS,file);
+  let source=await fs.readFile(full,'utf8');
+  if(source.includes('data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+'"')) continue;
+  const dark=match[2]==='dark';
+  const mobile=/-mobile(?:-zh)?-(?:dark|light)\.svg$/.test(file);
+  source=perceptualPass(source,{dark,mobile,surface:stem==='archive'?'long':'detail'});
+  await fs.writeFile(full,source);
+  detailSurfaces++;
+}
+
 console.log(JSON.stringify({
   artDirection:PROFILE_ART_DIRECTION,
   renderContract:PROFILE_RENDER_CONTRACT,
   surfaces:changed,
   transitions,
+  detailSurfaces,
   perceptualMotion:PROFILE_PERCEPTUAL_MOTION.policy,
   policy:'high-contrast-visible-motion-with-restraint'
 }));
