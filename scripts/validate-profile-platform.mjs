@@ -28,6 +28,38 @@ if (!analytics.growth||!analytics.activity||!analytics.diversity||!analytics.por
 if (!Array.isArray(archive.months)||!Array.isArray(archive.years)) fail.push('archive summaries missing');
 if (qa.failures?.length) fail.push(`visual QA reports ${qa.failures.length} failures`);
 if (!exists('data/profile/source-cache.json')) fail.push('source cache missing');
+const platform=data.platform||{};
+if (!platform.budgets?.color||!platform.budgets?.motion) fail.push('platform visual budgets missing');
+else {
+  const colorTotal=Object.values(platform.budgets.color).reduce((sum,value)=>sum+Number(value||0),0);
+  if (Math.abs(colorTotal-1)>1e-9) fail.push('platform color budget must sum to 1');
+  for (const domain of ['hero','galaxy','research','systems','openSource','activity','observatory','navigation','archive']) {
+    if (!Number.isFinite(Number(platform.budgets.motion?.[domain]))) fail.push('missing motion budget for '+domain);
+  }
+}
+if (!Array.isArray(graph.nodes)||graph.nodes.some(node=>!node.physics||!Number.isFinite(Number(node.physics.orbitPhase))||!Number.isFinite(Number(node.physics.luminosity)))) {
+  fail.push('project graph physics model is incomplete');
+}
+if (!platform.temporal||!Number.isFinite(Number(platform.temporal.annualPhase))) fail.push('temporal visual model missing');
+const overlayContracts=[
+  ['assets/profile-galaxy-dark.svg','project-relations-v1'],
+  ['assets/profile-activity-dark.svg','event-meteor-field-v1'],
+  ['assets/profile-observatory-dark.svg','adoption-lightcurve-v1'],
+  ['assets/profile-capabilities-dark.svg','manifest-technology-orbit-v1'],
+  ['assets/profile-systems-dark.svg','workflow-health-pulse-v1'],
+  ['assets/profile-archive-dark.svg','time-machine-rings-v1']
+];
+for (const [file,overlay] of overlayContracts) {
+  if (!exists(file)) { fail.push('platform visual missing: '+file); continue; }
+  const source=fs.readFileSync(new URL('../'+file,import.meta.url),'utf8');
+  if (!source.includes('data-platform-contract="'+PROFILE_PLATFORM_CONTRACT+'"')) fail.push(file+' missing platform root contract');
+  if (!source.includes('data-platform-overlay="'+overlay+'"')) fail.push(file+' missing '+overlay);
+}
+const month=archive.months?.at(-1)?.period, year=archive.years?.at(-1)?.period;
+for (const [period,prefix] of [[month,'profile-month-'],[year,'profile-year-']]) {
+  if (!period) continue;
+  for (const theme of ['dark','light']) if (!exists('assets/archive/'+prefix+period+'-'+theme+'.svg')) fail.push('archive poster missing for '+period+' '+theme);
+}
 const readmes=['README.md','README.zh-CN.md'].map(file=>fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
 for (const [index,source] of readmes.entries()) {
   for (const stem of PROFILE_MOBILE_GIF_FALLBACK_STEMS) {
