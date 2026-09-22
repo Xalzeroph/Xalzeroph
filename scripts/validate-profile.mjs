@@ -1856,6 +1856,29 @@ for (const theme of ['light','dark']) {
   const mobileHeader = read('assets/profile-header-mobile-' + theme + '.svg');
   const archive = read('assets/profile-archive-' + theme + '.svg');
 
+  const selectedSystemNames = Array.isArray(data.visualModel?.selection?.systems)
+    ? data.visualModel.selection.systems
+    : [];
+  for (const name of selectedSystemNames) {
+    if (!systems.includes('>' + name + '</text>')) {
+      fail('desktop Systems must preserve full selected repository name in ' + theme + ': ' + name);
+    }
+  }
+  if (!systems.includes('data-footer-role="systems-note"') ||
+      !systems.includes('x="920"') ||
+      !systems.includes('data-text-fit=')) {
+    fail('desktop Systems lost geometry-fitted labels or footer clearance in ' + theme);
+  }
+
+  const longViewNames = Array.isArray(data.visualModel?.selection?.longView)
+    ? data.visualModel.selection.longView
+    : [];
+  for (const name of longViewNames) {
+    if (!archive.includes('>' + name + '</text>')) {
+      fail('Long View must preserve full repository name in ' + theme + ': ' + name);
+    }
+  }
+
   if (!systems.includes('data-layout="three-column-safe-grid"') ||
       (systems.match(/data-system-lifecycle=/g) || []).length < 3) {
     fail('desktop Systems lost bounded three-column safe grid in ' + theme);
@@ -1969,6 +1992,49 @@ for (const theme of ['light','dark']) {
       !mobileGalaxy.includes('data-galaxy-core="' + domainVisualManifest.galaxy.core + '"') ||
       (mobileGalaxy.match(/data-galaxy-dust-lane=/g) || []).length !== Number(domainVisualManifest.galaxy.dustLanes || 0)) {
     fail('mobile Galaxy Portfolio lost restrained physical spiral structure in ' + theme);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const activity = read('assets/profile-activity-' + theme + '.svg');
+  const releaseSelections = Array.isArray(data.visualModel?.selection?.releases)
+    ? data.visualModel.selection.releases
+    : [];
+  const releaseDetails = [...activity.matchAll(/data-release-detail="([^"]*)"/g)]
+    .map(match => match[1]);
+  if (releaseSelections.length !== releaseDetails.length) {
+    fail(
+      'Activity release stream detail count must match adaptive release selection in ' +
+      theme + ': ' + releaseDetails.length + ' != ' + releaseSelections.length
+    );
+  }
+  for (const selection of releaseSelections) {
+    const tag = Array.isArray(selection) ? String(selection[1] || '') : '';
+    if (tag && !releaseDetails.includes(tag.replaceAll('&', '&amp;'))) {
+      fail('Activity release stream missing release identity in ' + theme + ': ' + tag);
+    }
+  }
+  if (releaseSelections.length && !activity.includes('data-text-fit=')) {
+    fail('Activity release stream lost geometry-fitted labels in ' + theme);
+  }
+
+  const observatory = read('assets/profile-observatory-' + theme + '.svg');
+  const observatoryRepos = (Array.isArray(data.repositories?.source)
+    ? [...data.repositories.source]
+    : [])
+    .sort((a,b) =>
+      Number(b?.stars || 0) - Number(a?.stars || 0) ||
+      Number(b?.forks || 0) - Number(a?.forks || 0) ||
+      String(a?.name || '').localeCompare(String(b?.name || ''))
+    )
+    .slice(0,6);
+  for (const repo of observatoryRepos) {
+    if (!observatory.includes('>' + String(repo?.name || '') + '</text>')) {
+      fail('Observatory must preserve full repository name in ' + theme + ': ' + repo?.name);
+    }
+  }
+  if (observatoryRepos.length && !observatory.includes('data-text-fit=')) {
+    fail('Observatory lost geometry-fitted repository labels in ' + theme);
   }
 }
 
