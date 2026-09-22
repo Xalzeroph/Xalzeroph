@@ -107,7 +107,11 @@ export const PROFILE_EXPECTED_MOBILE_REFS = Object.freeze(
 
 export const PROFILE_TONAL_SEPARATOR_STEMS = Object.freeze([
   'horizon',
-  'galaxy-horizon'
+  'galaxy-horizon',
+  'research-horizon',
+  'open-horizon',
+  'activity-horizon',
+  'adoption-horizon'
 ]);
 
 export const PROFILE_STANDARD_GENERATED_STEMS = Object.freeze([
