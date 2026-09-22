@@ -156,10 +156,53 @@ export const deriveProfileSelections = ({
     { maxItems: capacities.collaborationRepositories }
   );
 
+  // Recent collaboration evidence is project-diverse by construction.
+  // One repository cannot flood the Profile with a burst of near-identical PRs.
+  const collaborationProjectScore = new Map();
+  for (const item of [...externalContributions, ...contributorProjects]) {
+    const repository = String(item?.repository || item?.nameWithOwner || '').trim();
+    if (!repository) continue;
+    const score = Math.max(
+      Number(item?.selectionScore || 0),
+      Number(item?.impactScore || 0),
+      Math.log2(Number(item?.adoptionSignal || item?.stars || 0) + 1)
+    );
+    collaborationProjectScore.set(
+      repository,
+      Math.max(Number(collaborationProjectScore.get(repository) || 0), score)
+    );
+  }
+
+  const prRepresentativeScore = item => {
+    const repository = String(item?.repository || item?.nameWithOwner || '').trim();
+    const projectScore = Math.max(0, Number(collaborationProjectScore.get(repository) || 0));
+    const recency = recencyWeight(item?.occurredAt ?? item?.updated_at, Date.now(), 90);
+    return recency * (1 + Math.log2(projectScore + 1));
+  };
+
+  const prSource = [...collaborationPullRequests]
+    .sort((a, b) =>
+      prRepresentativeScore(b) - prRepresentativeScore(a) ||
+      (Date.parse(b?.occurredAt ?? b?.updated_at ?? '') || 0) -
+        (Date.parse(a?.occurredAt ?? a?.updated_at ?? '') || 0) ||
+      Number(b?.number || 0) - Number(a?.number || 0)
+    );
+
+  const seenPullRequestRepositories = new Set();
+  const diversePullRequestSource = prSource.filter(item => {
+    const repository = String(item?.repository || item?.nameWithOwner || '').trim();
+    if (!repository || seenPullRequestRepositories.has(repository)) return false;
+    seenPullRequestRepositories.add(repository);
+    return true;
+  });
+
   const prs = selectAdaptiveCoverage(
-    collaborationPullRequests,
-    item => recencyWeight(item?.occurredAt ?? item?.updated_at, Date.now(), 90),
-    { maxItems: capacities.collaborationPullRequests }
+    diversePullRequestSource,
+    prRepresentativeScore,
+    {
+      maxItems: capacities.collaborationPullRequests,
+      minItems: Math.min(2, Math.max(1, diversePullRequestSource.length))
+    }
   );
 
   const release = selectAdaptiveCoverage(

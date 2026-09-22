@@ -22,11 +22,41 @@
 <p align="center"><sub>Chengdu Sichuan · 可合作</sub></p>
 <!-- profile_identity ends -->
 
+<!-- achievement_wall starts -->
+<details open>
+<summary><b>徽章墙</b> · <sub>GitHub 官方成就徽章 · 自动发现</sub></summary>
+
+<br>
+
+<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-bronze-a37accb528d1.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×2</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td></tr></table>
+
+<p align="center"><sub>徽章图像直接使用 GitHub 官方 Profile Achievement 资产；不重绘、不改色、不硬编码徽章列表。</sub></p>
+
+</details>
+<!-- achievement_wall ends -->
+
+<details>
+<summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
+
+<br>
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-ticker-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-ticker-zh-light.svg">
-  <img alt="Xalzeroph 身份与实时资料状态条。" src="./assets/profile-ticker-zh-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-name-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-name-zh-light.svg">
+  <img alt="解释 X、ZERO、ALEPH、aleph-zero 与无限关系的动态身份几何图。" src="./assets/profile-name-zh-light.svg" width="100%">
 </picture>
+
+<br>
+
+**Xalzeroph** *(zal-ZEH-roff)* 从代数中的未知数 **X** 开始。
+
+名字中完整保留了 `ZERO`，同时按顺序保留 `ALEPH`——`A–L–E–P–H`——两者共享同一个 `E`。这种重叠让人联想到 $\aleph_0$，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。
+
+这个名字也有一层文学回声。在 Borges 的作品中，Aleph 是一个包含所有其他点的单一点——无限被压缩进一个奇点。
+
+*从未知出发，穿过零，走向无限。*
+
+</details>
 
 <!-- current_signal starts -->
 <p align="left"><sub><b>实时工作指针</b></sub></p>
@@ -45,14 +75,14 @@
 <p align="center"><sub>档案索引</sub><br><a href="#银河作品集"><img alt="银河作品集" src="./assets/links/anchor-d5e11fd1.svg" height="32"></a> &nbsp;·&nbsp; <a href="#研究图谱"><img alt="研究图谱" src="./assets/links/anchor-6aef2cf2.svg" height="32"></a> &nbsp;·&nbsp; <a href="#系统"><img alt="系统" src="./assets/links/anchor-a713d4cb.svg" height="32"></a> &nbsp;·&nbsp; <a href="#开源"><img alt="开源" src="./assets/links/anchor-583ceaf0.svg" height="32"></a><br><a href="#观测台"><img alt="观测台" src="./assets/links/anchor-2ef72cf4.svg" height="32"></a> &nbsp;·&nbsp; <a href="#活动"><img alt="活动" src="./assets/links/anchor-c16c20c0.svg" height="32"></a> &nbsp;·&nbsp; <a href="#长期索引"><img alt="长期索引" src="./assets/links/anchor-6d1cd76f.svg" height="32"></a></p>
 <!-- profile_index ends -->
 
-## 银河作品集
+## 作品
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-mobile-zh-dark.svg">
   <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-galaxy-mobile-zh-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-galaxy-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-galaxy-zh-light.svg">
-  <img alt="把研究信号、系统、代码技术栈与开源影响映射为实时星系作品集。" src="./assets/profile-galaxy-zh-light.svg" width="100%">
+  <img alt="由自适应精选公开仓库生成的实时项目星系。" src="./assets/profile-galaxy-zh-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -61,7 +91,77 @@
   <img alt="动态银河到编辑页面的事件视界过渡。" src="./assets/profile-galaxy-horizon-zh-light.svg" width="100%">
 </picture>
 
-## 研究图谱
+### 系统图谱
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-systems-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-systems-mobile-zh-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-systems-zh-light.svg">
+  <img alt="由当前精选仓库生成的空间星座式系统索引。" src="./assets/profile-systems-zh-light.svg" width="100%">
+</picture>
+
+<details>
+<summary><b>项目说明</b> · <sub>描述、许可证与源码链接</sub></summary>
+
+<br>
+
+<!-- selected_systems starts -->
+<h3><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium ↗" src="./assets/links/github-noetrium-68f09314.svg" height="32"></a></h3>
+<p><sub>Python · Apache-2.0</sub></p>
+<p>Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.</p>
+
+<h3><a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell ↗" src="./assets/links/github-anchorbell-f3cbdcda.svg" height="32"></a></h3>
+<p><sub>Rust · Apache-2.0</sub></p>
+<p>AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.</p>
+
+<h3><a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion ↗" src="./assets/links/github-charterion-d4373397.svg" height="32"></a></h3>
+<p><sub>TypeScript · Apache-2.0</sub></p>
+<p>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.</p>
+
+<h3><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration ↗" src="./assets/links/github-vehicle-window-restoration-868afb57.svg" height="32"></a></h3>
+<p><sub>Python</sub></p>
+
+<h3><a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent ↗" src="./assets/links/github-math-modeling-agent-9357ebda.svg" height="32"></a></h3>
+<p><sub>Python</sub></p>
+<p>a math_modeling-agent</p>
+<!-- selected_systems ends -->
+
+</details>
+
+<details>
+<summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>
+
+<br>
+
+<!-- repository_catalog starts -->
+• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-733a79f1.svg" height="32"></a> <sub>— Apache-2.0 · AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtes…</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-a3a5c61b.svg" height="32"></a><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-365fa7d0.svg" height="32"></a> <sub>— Apache-2.0 · Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser cont…</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent" src="./assets/links/github-math-modeling-agent-baba03a9.svg" height="32"></a> <sub>— a math_modeling-agent</sub><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>— Apache-2.0 · Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery,…</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-2aee4d2b.svg" height="32"></a><br>
+<!-- repository_catalog ends -->
+
+</details>
+
+<details>
+<summary><b>作品时间轴</b> · <sub>从创建到现在的仓库生命周期</sub></summary>
+
+<br>
+
+### 作品时间轴
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-archive-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-archive-mobile-zh-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-archive-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-archive-zh-light.svg">
+  <img alt="按仓库创建时间与最近公开推送时间展示的项目演化时间场。" src="./assets/profile-archive-zh-light.svg" width="100%">
+</picture>
+
+<!-- long_view starts -->
+<p align="center"><a href="https://xalzeroph.github.io/archive.html"><img alt="打开完整档案 ↗" src="./assets/links/website-e140d753.svg" height="32"></a></p>
+<!-- long_view ends -->
+
+</details>
+
+## 研究与技术
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-research-mobile-zh-dark.svg">
@@ -124,56 +224,7 @@
 
 <!-- writing_stream ends -->
 
-## 系统
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-systems-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-systems-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-systems-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-systems-zh-light.svg">
-  <img alt="由当前精选仓库生成的空间星座式系统索引。" src="./assets/profile-systems-zh-light.svg" width="100%">
-</picture>
-
-<details open>
-<summary><b>仓库详情</b> · <sub>实时元数据与主题</sub></summary>
-
-<br>
-
-<!-- selected_systems starts -->
-<h3><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium ↗" src="./assets/links/github-noetrium-68f09314.svg" height="32"></a></h3>
-<p><sub>Python · Apache-2.0</sub></p>
-<p>Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.</p>
-
-<h3><a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell ↗" src="./assets/links/github-anchorbell-f3cbdcda.svg" height="32"></a></h3>
-<p><sub>Rust · Apache-2.0</sub></p>
-<p>AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.</p>
-
-<h3><a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion ↗" src="./assets/links/github-charterion-d4373397.svg" height="32"></a></h3>
-<p><sub>TypeScript · Apache-2.0</sub></p>
-<p>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.</p>
-
-<h3><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration ↗" src="./assets/links/github-vehicle-window-restoration-868afb57.svg" height="32"></a></h3>
-<p><sub>Python</sub></p>
-
-<h3><a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent ↗" src="./assets/links/github-math-modeling-agent-9357ebda.svg" height="32"></a></h3>
-<p><sub>Python</sub></p>
-<p>a math_modeling-agent</p>
-<!-- selected_systems ends -->
-
-</details>
-
-<details>
-<summary><b>全部公开源码仓库</b> · <sub>自动事实索引</sub></summary>
-
-<br>
-
-<!-- repository_catalog starts -->
-• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-733a79f1.svg" height="32"></a> <sub>— Apache-2.0 · AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtes…</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-a3a5c61b.svg" height="32"></a><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-365fa7d0.svg" height="32"></a> <sub>— Apache-2.0 · Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser cont…</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent" src="./assets/links/github-math-modeling-agent-baba03a9.svg" height="32"></a> <sub>— a math_modeling-agent</sub><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>— Apache-2.0 · Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery,…</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-2aee4d2b.svg" height="32"></a><br>
-<!-- repository_catalog ends -->
-
-</details>
-
-## 开源
+## 开源协作
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footprint-mobile-zh-dark.svg">
@@ -181,6 +232,40 @@
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footprint-zh-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-footprint-zh-light.svg">
   <img alt="由提交、PR 与评审生成的深空光谱公开协作线场。" src="./assets/profile-footprint-zh-light.svg" width="100%">
+</picture>
+
+<!-- contributor_projects starts -->
+<details open>
+<summary><b>外部项目贡献者作品集</b> · <sub>全历史已合并 PR · 项目级证据</sub></summary>
+
+<br>
+
+<table><tr><td valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 个已合并 PR · ★ 8189 · ⑂ 3910 · 最近 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td></tr></table>
+
+<p><sub>以已合并 PR 为依据 · 按项目汇总 · 自动更新</sub></p>
+
+</details>
+<!-- contributor_projects ends -->
+
+<!-- collaboration_stream starts -->
+<details>
+<summary><b>近期协作证据</b> · <sub>公开 Pull Request</sub></summary>
+
+<br>
+
+• <a href="https://github.com/OpenHands/OpenHands/pull/17544"><img alt="OpenHands/OpenHands #17544" src="./assets/links/pr-openhands-openhands-17544-0ba94a6e.svg" height="32"></a> — ci(docker): verify agent server version in image <sub>· 2026-09-22 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab #7893" src="./assets/links/pr-isaac-sim-isaaclab-7893-6d051645.svg" height="32"></a> — Fix DelayBuffer state mutation on invalid lag <sub>· 2026-09-22 · 开放</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-894dcdf1.svg" height="32"></a> — docs: add Secret rotation <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/99"><img alt="00zero-zero/pair-engineering-lab #99" src="./assets/links/pr-00zero-zero-pair-engineering-lab-99-bb1f6394.svg" height="32"></a> — docs: add Configuration rollout <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/98"><img alt="00zero-zero/pair-engineering-lab #98" src="./assets/links/pr-00zero-zero-pair-engineering-lab-98-5ba446c3.svg" height="32"></a> — docs: add Rollback strategy <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/97"><img alt="00zero-zero/pair-engineering-lab #97" src="./assets/links/pr-00zero-zero-pair-engineering-lab-97-cee0bd3a.svg" height="32"></a> — docs: add Feature flags <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/96"><img alt="00zero-zero/pair-engineering-lab #96" src="./assets/links/pr-00zero-zero-pair-engineering-lab-96-d9f8a8c3.svg" height="32"></a> — docs: add Canary release <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/95"><img alt="00zero-zero/pair-engineering-lab #95" src="./assets/links/pr-00zero-zero-pair-engineering-lab-95-f0b4a152.svg" height="32"></a> — docs: add Admission control <sub>· 2026-09-21 · 已合并</sub><br>
+
+</details>
+<!-- collaboration_stream ends -->
+
+## 活动
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-activity-mobile-zh-dark.svg">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-activity-mobile-zh-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
+  <img alt="由近期推送与发布生成的深空时间序列。" src="./assets/profile-activity-zh-light.svg" width="100%">
 </picture>
 
 ### 贡献贪吃蛇
@@ -234,31 +319,31 @@
 
 </details>
 
-<!-- contributor_projects starts -->
-<details open>
-<summary><b>外部项目贡献者作品集</b> · <sub>全历史已合并 PR · 项目级证据</sub></summary>
-
-<br>
-
-<table><tr><td valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-d4473861.svg" height="32"></a></h3><sub>Python · 1 个已合并 PR · ★ 8189 · ⑂ 3910 · 最近 2026-09-21</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td></tr></table>
-
-<p><sub>以已合并 PR 为依据 · 按项目汇总 · 自动更新</sub></p>
-
-</details>
-<!-- contributor_projects ends -->
-
-<!-- collaboration_stream starts -->
 <details>
-<summary><b>近期协作证据</b> · <sub>公开 Pull Request</sub></summary>
+<summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
 
 <br>
 
-• <a href="https://github.com/OpenHands/OpenHands/pull/17544"><img alt="OpenHands/OpenHands #17544" src="./assets/links/pr-openhands-openhands-17544-0ba94a6e.svg" height="32"></a> — ci(docker): verify agent server version in image <sub>· 2026-09-22 · 开放</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab #7893" src="./assets/links/pr-isaac-sim-isaaclab-7893-6d051645.svg" height="32"></a> — Fix DelayBuffer state mutation on invalid lag <sub>· 2026-09-22 · 开放</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><img alt="00zero-zero/pair-engineering-lab #100" src="./assets/links/pr-00zero-zero-pair-engineering-lab-100-894dcdf1.svg" height="32"></a> — docs: add Secret rotation <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/99"><img alt="00zero-zero/pair-engineering-lab #99" src="./assets/links/pr-00zero-zero-pair-engineering-lab-99-bb1f6394.svg" height="32"></a> — docs: add Configuration rollout <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/98"><img alt="00zero-zero/pair-engineering-lab #98" src="./assets/links/pr-00zero-zero-pair-engineering-lab-98-5ba446c3.svg" height="32"></a> — docs: add Rollback strategy <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/97"><img alt="00zero-zero/pair-engineering-lab #97" src="./assets/links/pr-00zero-zero-pair-engineering-lab-97-cee0bd3a.svg" height="32"></a> — docs: add Feature flags <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/96"><img alt="00zero-zero/pair-engineering-lab #96" src="./assets/links/pr-00zero-zero-pair-engineering-lab-96-d9f8a8c3.svg" height="32"></a> — docs: add Canary release <sub>· 2026-09-21 · 已合并</sub><br>• <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/95"><img alt="00zero-zero/pair-engineering-lab #95" src="./assets/links/pr-00zero-zero-pair-engineering-lab-95-f0b4a152.svg" height="32"></a> — docs: add Admission control <sub>· 2026-09-21 · 已合并</sub><br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-cadence-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-cadence-zh-light.svg">
+  <img alt="最近 180 天推送与发布事件的动态节奏栅格。" src="./assets/profile-cadence-zh-light.svg" width="100%">
+</picture>
 
 </details>
-<!-- collaboration_stream ends -->
 
-## 观测台
+<details>
+<summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
+
+<br>
+
+<!-- activity_stream starts -->
+<table><tr><td width="50%" valign="top"><b>推送时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-733a79f1.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-365fa7d0.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-2aee4d2b.svg" height="32"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-a3a5c61b.svg" height="32"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>发布时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-89a7dbb0.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-0824e27a.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-c2ce8771.svg" height="32"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
+<!-- activity_stream ends -->
+
+</details>
+
+## 公开采用
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-observatory-mobile-zh-dark.svg">
@@ -267,23 +352,6 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/profile-observatory-zh-light.svg">
   <img alt="以光谱排版呈现的仓库组合事实观测台。" src="./assets/profile-observatory-zh-light.svg" width="100%">
 </picture>
-
-<!-- workflow_status starts -->
-<p align="left"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img alt="Profile 自动更新状态" src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main"></a><br><sub>GitHub Actions 原生状态 · Profile 数据与视觉生成</sub></p>
-<!-- workflow_status ends -->
-
-<!-- achievement_wall starts -->
-<details open>
-<summary><b>徽章墙</b> · <sub>GitHub 官方成就徽章 · 自动发现</sub></summary>
-
-<br>
-
-<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-bronze-a37accb528d1.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×2</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td></tr></table>
-
-<p align="center"><sub>徽章图像直接使用 GitHub 官方 Profile Achievement 资产；不重绘、不改色、不硬编码徽章列表。</sub></p>
-
-</details>
-<!-- achievement_wall ends -->
 
 <details>
 <summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
@@ -316,89 +384,9 @@
 
 </details>
 
-## 活动
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-activity-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-activity-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-zh-light.svg">
-  <img alt="由近期推送与发布生成的深空时间序列。" src="./assets/profile-activity-zh-light.svg" width="100%">
-</picture>
-
-<details>
-<summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-cadence-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-cadence-zh-light.svg">
-  <img alt="最近 180 天推送与发布事件的动态节奏栅格。" src="./assets/profile-cadence-zh-light.svg" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-console-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-console-zh-light.svg">
-  <img alt="由 GitHub 原生实时数据生成的动态终端式资料摘要。" src="./assets/profile-console-zh-light.svg" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
-
-<br>
-
-<!-- activity_stream starts -->
-<table><tr><td width="50%" valign="top"><b>推送时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-1d6dba5b.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-733a79f1.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-365fa7d0.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-2aee4d2b.svg" height="32"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-a3a5c61b.svg" height="32"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>发布时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-89a7dbb0.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-0824e27a.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-c2ce8771.svg" height="32"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
-<!-- activity_stream ends -->
-
-</details>
-
-<details>
-<summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-name-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-name-zh-light.svg">
-  <img alt="解释 X、ZERO、ALEPH、aleph-zero 与无限关系的动态身份几何图。" src="./assets/profile-name-zh-light.svg" width="100%">
-</picture>
-
-<br>
-
-**Xalzeroph** *(zal-ZEH-roff)* 从代数中的未知数 **X** 开始。
-
-名字中完整保留了 `ZERO`，同时按顺序保留 `ALEPH`——`A–L–E–P–H`——两者共享同一个 `E`。这种重叠让人联想到 $\aleph_0$，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。
-
-这个名字也有一层文学回声。在 Borges 的作品中，Aleph 是一个包含所有其他点的单一点——无限被压缩进一个奇点。
-
-*从未知出发，穿过零，走向无限。*
-
-</details>
-
-## 长期索引
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-archive-mobile-zh-dark.svg">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-archive-mobile-zh-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-archive-zh-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-archive-zh-light.svg">
-  <img alt="按仓库创建时间与最近公开推送时间展示的项目演化时间场。" src="./assets/profile-archive-zh-light.svg" width="100%">
-</picture>
-
-<!-- long_view starts -->
-<p align="center"><a href="https://xalzeroph.github.io/archive.html"><img alt="打开完整档案 ↗" src="./assets/links/website-e140d753.svg" height="32"></a></p>
-<!-- long_view ends -->
+<!-- workflow_status starts -->
+<p align="left"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img alt="Profile 自动更新状态" src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main"></a><br><sub>GitHub Actions 原生状态 · Profile 数据与视觉生成</sub></p>
+<!-- workflow_status ends -->
 
 ---
 

@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
-import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
+import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
@@ -59,6 +59,43 @@ if (!motionProbeA.composition ||
   fail('profile composition DNA must remain bounded, deterministic, and directionally explicit');
 }
 
+const expectedDomainSurfaceOwners = Object.freeze({
+  research: 'research',
+  systems: 'portfolio',
+  open: 'open',
+  observatory: 'impact',
+  activity: 'activity',
+  long: 'portfolio'
+});
+for (const contract of domainVisualContracts) {
+  const expectedOwner = expectedDomainSurfaceOwners[contract.domain];
+  if (expectedOwner && contract.owner !== expectedOwner) {
+    fail('visual surface semantic owner drifted: ' + contract.domain + ' -> ' + String(contract.owner));
+  }
+}
+const expectedDetailSurfaceOwners = Object.freeze({
+  capabilities: 'research',
+  'research-mosaic': 'research',
+  topology: 'research',
+  contrib: 'activity',
+  contrib3d: 'activity',
+  terrain: 'activity',
+  trajectory: 'activity',
+  metrics: 'impact',
+  stars: 'impact',
+  milestones: 'impact',
+  cadence: 'activity',
+  console: 'activity',
+  name: 'identity',
+  publications: 'research'
+});
+for (const contract of detailVisualContracts) {
+  const expectedOwner = expectedDetailSurfaceOwners[contract.stem];
+  if (expectedOwner && contract.owner !== expectedOwner) {
+    fail('detail surface semantic owner drifted: ' + contract.stem + ' -> ' + String(contract.owner));
+  }
+}
+
 
 const readme = read('README.md');
 const readmeZh = read('README.zh-CN.md');
@@ -106,12 +143,37 @@ for (const [locale, source] of readmes) {
     }
   }
 
-  const observatoryHeading = locale === 'zh' ? '观测台' : 'Observatory';
-  const observatoryBlock = sectionBlock(source, observatoryHeading);
-  for (const forbidden of ['profile-contrib-', 'profile-terrain-', 'profile-trajectory-', 'profile-footprint-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->']) {
-    if (observatoryBlock.includes(forbidden)) {
-      fail(locale + ' Observatory repeats Open Source information: ' + forbidden);
+  const firstHeadingIndex = source.search(/^##\s+/m);
+  const introBlock = firstHeadingIndex >= 0 ? source.slice(0, firstHeadingIndex) : source;
+  for (const token of introRequired[locale] || []) {
+    if (!introBlock.includes(token)) fail(locale + ' intro lost owned identity surface: ' + token);
+  }
+  for (const forbidden of ['profile-ticker-', 'profile-console-']) {
+    if (source.includes(forbidden)) {
+      fail(locale + ' README exposes duplicate live-status surface: ' + forbidden);
     }
+  }
+
+  const portfolioBlock = sectionBlock(source, locale === 'zh' ? '作品' : 'Portfolio');
+  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与技术' : 'Research & Technology');
+  const openBlock = sectionBlock(source, locale === 'zh' ? '开源协作' : 'Open Source Collaboration');
+  const activityBlock = sectionBlock(source, locale === 'zh' ? '活动' : 'Activity');
+  const impactBlock = sectionBlock(source, locale === 'zh' ? '公开采用' : 'Public Adoption');
+
+  for (const forbidden of ['profile-research-', 'profile-footprint-', 'profile-contrib-', 'profile-observatory-']) {
+    if (portfolioBlock.includes(forbidden)) fail(locale + ' Portfolio crosses semantic ownership: ' + forbidden);
+  }
+  for (const forbidden of ['profile-systems-', 'profile-archive-', 'profile-footprint-', 'profile-contrib-', 'profile-observatory-']) {
+    if (researchBlock.includes(forbidden)) fail(locale + ' Research & Technology crosses semantic ownership: ' + forbidden);
+  }
+  for (const forbidden of ['github-contribution-grid-snake', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', 'profile-cadence-', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']) {
+    if (openBlock.includes(forbidden)) fail(locale + ' Open Source Collaboration crosses semantic ownership: ' + forbidden);
+  }
+  for (const forbidden of ['profile-footprint-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']) {
+    if (activityBlock.includes(forbidden)) fail(locale + ' Activity crosses semantic ownership: ' + forbidden);
+  }
+  for (const forbidden of ['profile-footprint-', 'github-contribution-grid-snake', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->', '<!-- achievement_wall starts -->']) {
+    if (impactBlock.includes(forbidden)) fail(locale + ' Public Adoption crosses semantic ownership: ' + forbidden);
   }
 }
 const defaultVisiblePictureCount = source => {
@@ -194,12 +256,6 @@ for (const [locale, source] of readmes) {
   }
 }
 
-if (!readme.includes('<summary><b>Live console</b> · <sub>GitHub-native runtime view</sub></summary>')) {
-  fail('English console disclosure label drifted');
-}
-if (!readmeZh.includes('<summary><b>实时终端</b> · <sub>GitHub 原生运行视图</sub></summary>')) {
-  fail('Chinese console disclosure label drifted');
-}
 if (!sectionBlock(readme, 'Activity').includes('profile-activity-light.svg')) {
   fail('English Activity domain must expose the activity flow by default');
 }
@@ -251,11 +307,8 @@ for (const name of linkAssets) {
 }
 
 for (const name of linkAssets) {
-  if (!/-[a-f0-9]{8}\.svg$/.test(name)) {
-    fail('link pill filename must end in a stable 8-char identity hash: ' + name);
-  }
-  if (/-\d+\.svg$/.test(name)) {
-    fail('link pill must not use order-dependent numeric collision suffixes: ' + name);
+  if (!/-h[a-f0-9]{8}\.svg$/.test(name)) {
+    fail('link pill filename must end in an explicit stable h+8-char identity hash: ' + name);
   }
 }
 
@@ -337,11 +390,11 @@ for (const snakeAsset of [
 }
 
 for (const [locale, source] of readmes) {
-  const heading = locale === 'zh' ? '开源' : 'Open Source';
+  const heading = locale === 'zh' ? '活动' : 'Activity';
   const block = sectionBlock(source, heading);
   if (!block.includes('srcset="./assets/github-contribution-grid-snake-dark.svg"') ||
       !block.includes('srcset="./assets/github-contribution-grid-snake.svg"')) {
-    fail(locale + ' Open Source must expose light/dark Platane/snk contribution snake');
+    fail(locale + ' Activity must expose light/dark Platane/snk contribution snake');
   }
 }
 
@@ -477,8 +530,7 @@ const canonicalNow = data.now || {};
 const nowLaneDefinitions = Object.freeze([
   Object.freeze({ id: 'building', item: canonicalNow.building, labels: Object.freeze({ en: 'BUILDING', zh: '构建中' }), github: true }),
   Object.freeze({ id: 'shipping', item: canonicalNow.shipping, labels: Object.freeze({ en: 'SHIPPING', zh: '已发布' }), github: true }),
-  Object.freeze({ id: 'contributing', item: canonicalNow.contributing, labels: Object.freeze({ en: 'CONTRIBUTING', zh: '协作中' }), github: true }),
-  Object.freeze({ id: 'site', item: canonicalNow.site, labels: Object.freeze({ en: 'SITE', zh: '主页' }), github: false })
+  Object.freeze({ id: 'contributing', item: canonicalNow.contributing, labels: Object.freeze({ en: 'CONTRIBUTING', zh: '协作中' }), github: true })
 ]);
 const expectedNowLanes = nowLaneDefinitions.filter(lane => lane.item != null);
 
@@ -589,6 +641,25 @@ for (const [locale, source] of readmes) {
       expectedUrls.some(url => !hrefs.includes(url))) {
     fail(locale + ' Current Signal hyperlinks do not exactly match canonical now URLs');
   }
+
+  const forbiddenNowDetails = [
+    String(canonicalNow.building?.pushedAt || '').slice(0, 10),
+    String(canonicalNow.building?.language || '').trim(),
+    String(canonicalNow.shipping?.publishedAt || '').slice(0, 10),
+    String(canonicalNow.shipping?.tag || '').trim(),
+    String(canonicalNow.shipping?.name || '').trim(),
+    canonicalNow.contributing?.number ? '#' + String(canonicalNow.contributing.number) : '',
+    String(canonicalNow.contributing?.occurredAt || '').slice(0, 10),
+    String(canonicalNow.contributing?.title || '').trim()
+  ].filter(value => value.length >= 2);
+  const visibleCurrentSignal = block
+    .replace(/href="[^"]*"/g, 'href=""')
+    .replace(/src="[^"]*"/g, 'src=""');
+  for (const detail of forbiddenNowDetails) {
+    if (visibleCurrentSignal.includes(detail)) {
+      fail(locale + ' Current Signal must remain a project pointer, not duplicate event detail: ' + detail);
+    }
+  }
 }
 
 if (hasCanonicalContribution) {
@@ -653,7 +724,7 @@ for (const [locale, source] of readmes) {
     fail(locale + ' README must not depend on Shields outside identity');
   }
 
-  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究图谱' : 'Research Atlas');
+  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与技术' : 'Research & Technology');
   if (!researchBlock.includes('profile-research-mosaic-')) {
     fail(locale + ' Research domain lost weighted signal mosaic detail');
   }
@@ -881,12 +952,12 @@ const assertNoOwnedFactLeak = (label, block, forbidden) => {
 
 for (const [locale, source] of readmes) {
   assertNoOwnedFactLeak(
-    locale + ' Systems selected evidence',
+    locale + ' Portfolio selected evidence',
     generatedMarkerBlock(source, 'selected_systems'),
     ['★', ' forks', ' fork</', 'pushed ', '更新 ']
   );
   assertNoOwnedFactLeak(
-    locale + ' Systems repository catalog',
+    locale + ' Portfolio repository catalog',
     generatedMarkerBlock(source, 'repository_catalog'),
     ['★', ' forks', ' fork</', 'pushed ', '更新 ']
   );
@@ -905,12 +976,31 @@ for (const theme of ['light', 'dark']) {
   const consoleAsset = read('assets/profile-console-' + theme + '.svg');
   const metricsAsset = read('assets/profile-metrics-' + theme + '.svg');
 
-  assertNoOwnedFactLeak('Systems ' + theme, systemsAsset, ['★', 'TOTAL STARS', 'TOTAL FORKS']);
+  assertNoOwnedFactLeak('Portfolio systems ' + theme, systemsAsset, ['★', 'TOTAL STARS', 'TOTAL FORKS']);
+  const galaxyAsset = read('assets/profile-galaxy-' + theme + '.svg');
+  assertNoOwnedFactLeak('Portfolio Galaxy ' + theme, galaxyAsset, ['★', ' STARS', ' FORKS', ' contributions', ' active days', ' collab repos', ' recent PRs', '% code']);
   assertNoOwnedFactLeak('Research ' + theme, researchAsset, ['★']);
   assertNoOwnedFactLeak('Open Source ' + theme, footprintAsset, ['★']);
   assertNoOwnedFactLeak('Hero ticker ' + theme, tickerAsset, ['SOURCE REPOS', ' STARS', 'ACTIVE DAYS']);
   assertNoOwnedFactLeak('Activity console ' + theme, consoleAsset, ['repos=', 'stars=', 'contributions=', 'activeDays=', 'streakDays=']);
   assertNoOwnedFactLeak('Observatory detail ' + theme, metricsAsset, ['LANGUAGE', 'RECENTLY PUSHED', 'ACTIVE / 30D', 'RELEASE']);
+
+  const observatoryAsset = read('assets/profile-observatory-' + theme + '.svg');
+  const mobileObservatoryAsset = read('assets/profile-observatory-mobile-' + theme + '.svg');
+  const milestoneAsset = read('assets/profile-milestones-' + theme + '.svg');
+  const impactForbiddenFacts = [
+    'SOURCE REPOS',
+    'RELEASES',
+    'CONTRIBUTIONS / 365D',
+    'ACTIVE DAYS / 365D',
+    'LANGUAGE MOSAIC',
+    'DAYS SINCE PUSH',
+    'RECENTLY PUSHED'
+  ];
+  assertNoOwnedFactLeak('Impact observatory ' + theme, observatoryAsset, impactForbiddenFacts);
+  assertNoOwnedFactLeak('Mobile Impact observatory ' + theme, mobileObservatoryAsset, impactForbiddenFacts);
+  assertNoOwnedFactLeak('Impact metrics ' + theme, metricsAsset, impactForbiddenFacts);
+  assertNoOwnedFactLeak('Impact milestones ' + theme, milestoneAsset, impactForbiddenFacts);
 }
 
 for (const [locale, source] of readmes) {
@@ -1211,6 +1301,15 @@ const forbiddenChineseUiFragments = [
   'Each lane spans creation → latest public push · color = primary language.',
   'CREATION → LATEST PUBLIC PUSH',
   'OPEN = CREATED · FILLED = LATEST PUBLIC PUSH',
+  'Two chronologies, no activity score',
+  'Two factual chronologies',
+  'Collaboration composition',
+  'STRUCTURE AS FIELD · NOT ORBIT',
+  'LIVE PUBLIC DATA',
+  'SAFE LAYOUT ENVELOPE',
+  'REPO RADIUS',
+  'SIGNAL RADIUS',
+  'DEEP UNIVERSE · NEBULAE · METEORS · STELLAR DUST · DEEP FIELD',
   'ACTIVITY FLOW / 14',
   'Work and release streams in motion',
   'WORK STREAM',
@@ -1241,9 +1340,9 @@ const forbiddenChineseUiFragments = [
   'Repository × signal matrix',
   'DOT AREA = RELATION STRENGTH',
   'Selected systems',
-  'OPEN SOURCE',
+  'OPEN-SOURCE COLLAB',
   'Collaboration flow',
-  'OBSERVATORY',
+  'PUBLIC ADOPTION',
   'Repository portfolio',
   '>ACTIVITY<',
   'Work → release timeline',
@@ -1260,12 +1359,12 @@ const forbiddenChineseUiFragments = [
   'NORMALIZED PER FIELD',
   'CODE LANGUAGE FIELD',
   'RESEARCH SIGNAL FIELD',
-  'OPEN-SOURCE FLOW / 09',
+  'OPEN-SOURCE COLLAB / 09',
   'Contribution types flow into public repositories',
   'ACTIVITY TYPE',
   'PUBLIC REPOSITORY',
   'FLOW WIDTH ∝ EVENT COUNT · DASH MOTION = DIRECTION',
-  'REPOSITORY OBSERVATORY / 12',
+  'PUBLIC ADOPTION / 12',
   'Repository health, one glance',
   'FACTS · NO CONTRIBUTION DUPLICATION',
   'REPOSITORY FRESHNESS / DAYS SINCE PUSH',
@@ -1286,7 +1385,7 @@ const forbiddenChineseUiFragments = [
   'Portfolio scale and propagation, one glance',
   'OWNED FACTS · REPOS / STARS / FORKS',
   'STAR DISTRIBUTION / REPOSITORY',
-  'PORTFOLIO SNAPSHOT',
+  'ADOPTION SNAPSHOT',
   'STARRED REPOS',
   'FORKED REPOS',
   'STAR SHARE / REPOSITORY',
@@ -1406,10 +1505,10 @@ for (const theme of ['light', 'dark']) {
     ['stars', 'STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
     ['milestones', 'OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
     ['topology', 'RESEARCH TOPOLOGY / 08', '研究拓扑 / 08'],
-    ['footprint', 'OPEN-SOURCE FLOW / 09', '开源流 / 09'],
+    ['footprint', 'OPEN-SOURCE COLLAB / 09', '开源协作 / 09'],
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
-    ['observatory', 'REPOSITORY OBSERVATORY / 12', '仓库观测台 / 12'],
+    ['observatory', 'PUBLIC ADOPTION / 12', '公开采用 / 12'],
     ['systems', 'SYSTEM LIFECYCLE / 13', '系统生命周期 / 13'],
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
@@ -1437,13 +1536,13 @@ for (const theme of ['light', 'dark']) {
 
   const footprint = read('assets/profile-footprint-' + theme + '.svg');
   const footprintZh = read('assets/profile-footprint-zh-' + theme + '.svg');
-  if (!footprint.includes('OPEN-SOURCE FLOW / 09') ||
+  if (!footprint.includes('OPEN-SOURCE COLLAB / 09') ||
       !footprint.includes('SELECTED HIGH-SIGNAL VIEW') ||
       !footprint.includes('FLOW WIDTH ∝ DISPLAYED EVENT COUNT') ||
       !/C\s+\d+(?:\.\d+)?\s+\d+(?:\.\d+)?/.test(footprint)) {
     fail('open-source alluvial grammar regressed in ' + theme + ' asset');
   }
-  if (!footprintZh.includes('开源流 / 09') ||
+  if (!footprintZh.includes('开源协作 / 09') ||
       !footprintZh.includes('精选高信号视图') ||
       !footprintZh.includes('流宽 ∝ 已展示事件数量')) {
     fail('Chinese open-source alluvial grammar missing in ' + theme + ' asset');
@@ -1470,7 +1569,7 @@ for (const theme of ['light', 'dark']) {
 
   const observatory = read('assets/profile-observatory-' + theme + '.svg');
   const observatoryZh = read('assets/profile-observatory-zh-' + theme + '.svg');
-  for (const token of ['STAR DISTRIBUTION / REPOSITORY', 'PORTFOLIO SNAPSHOT', 'STAR SHARE / REPOSITORY']) {
+  for (const token of ['STAR DISTRIBUTION / REPOSITORY', 'ADOPTION SNAPSHOT', 'STAR SHARE / REPOSITORY']) {
     if (!observatory.includes(token)) fail('repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
   const starHistoryLength = Array.isArray(data.stars?.history) ? data.stars.history.length : 0;
@@ -1482,7 +1581,7 @@ for (const theme of ['light', 'dark']) {
   for (const forbidden of ['LANGUAGE', 'DAYS SINCE PUSH', 'RELEASE', 'ACTIVE / 30D', 'CONTRIBUTION / 53 WEEKS', 'COLLAB PRS / 365D', 'TRAJECTORY / CURRENT']) {
     if (observatory.includes(forbidden)) fail('repository observatory crosses information-domain ownership: ' + forbidden + ' in ' + theme);
   }
-  for (const token of ['STAR 分布 / 仓库', '仓库组合快照', 'STAR 占比 / 仓库']) {
+  for (const token of ['STAR 分布 / 仓库', '采用信号快照', 'STAR 占比 / 仓库']) {
     if (!observatoryZh.includes(token)) fail('Chinese repository observatory lost owned panel: ' + token + ' in ' + theme);
   }
   if (!observatoryZh.includes(expectedStarPanelZh)) {
@@ -1490,24 +1589,30 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
-if (!readme.includes('<summary><b>Repository details</b>')) fail('English selected-system evidence must use progressive disclosure');
-if (!readmeZh.includes('<summary><b>仓库详情</b>')) fail('Chinese selected-system evidence must use progressive disclosure');
+if (!readme.includes('<summary><b>Portfolio timeline</b>')) fail('English Portfolio timeline must use progressive disclosure');
+if (!readmeZh.includes('<summary><b>作品时间轴</b>')) fail('Chinese Portfolio timeline must use progressive disclosure');
+if (/^##\s+(?:Galaxy Portfolio|Research Atlas|Systems|Observatory|Long View)\s*$/m.test(readme)) fail('legacy English top-level domain survived IA consolidation');
+if (/^##\s+(?:银河作品集|研究图谱|系统|观测台|长期索引|开源)\s*$/m.test(readmeZh)) fail('legacy Chinese top-level domain survived IA consolidation');
+if (!readme.includes('<summary><b>Project notes</b>')) fail('English project evidence must use progressive disclosure');
+if (!readmeZh.includes('<summary><b>项目说明</b>')) fail('Chinese project evidence must use progressive disclosure');
 if (!readme.includes('<summary><b>Activity evidence</b>')) fail('English activity evidence must use progressive disclosure');
 if (!readmeZh.includes('<summary><b>活动证据</b>')) fail('Chinese activity evidence must use progressive disclosure');
 if (!readme.includes('profile-systems-light.svg')) fail('English README system constellation missing');
 if (!readmeZh.includes('profile-systems-zh-light.svg')) fail('Chinese README system constellation missing');
 if (!readme.includes('profile-activity-light.svg')) fail('English README activity flow missing');
 if (!readmeZh.includes('profile-activity-zh-light.svg')) fail('Chinese README activity flow missing');
-if (!readme.includes('profile-name-light.svg')) fail('English README identity geometry missing');
-if (!readmeZh.includes('profile-name-zh-light.svg')) fail('Chinese README identity geometry missing');
+const introEn = readme.slice(0, Math.max(0, readme.search(/^##\s+/m)));
+const introZh = readmeZh.slice(0, Math.max(0, readmeZh.search(/^##\s+/m)));
+if (!introEn.includes('profile-name-light.svg')) fail('English intro identity geometry missing');
+if (!introZh.includes('profile-name-zh-light.svg')) fail('Chinese intro identity geometry missing');
 if (!readme.includes('profile-navigation-light.svg')) fail('English README visual navigation missing');
 if (!readmeZh.includes('profile-navigation-zh-light.svg')) fail('Chinese README visual navigation missing');
 if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
 if (!readme.includes('<summary><b>Repository analytics</b>')) fail('English repository analytics disclosure missing');
 if (!readmeZh.includes('<summary><b>仓库分析</b>')) fail('Chinese repository analytics disclosure missing');
-if (!readme.includes('<summary><b>Contribution analysis</b>')) fail('English Open Source contribution disclosure missing');
-if (!readmeZh.includes('<summary><b>贡献分析</b>')) fail('Chinese Open Source contribution disclosure missing');
+if (!readme.includes('<summary><b>Contribution analysis</b>')) fail('English Activity contribution disclosure missing');
+if (!readmeZh.includes('<summary><b>贡献分析</b>')) fail('Chinese Activity contribution disclosure missing');
 if (!readme.includes('<summary><b>Capability field</b>')) fail('English Research capability disclosure missing');
 if (!readmeZh.includes('<summary><b>能力场</b>')) fail('Chinese Research capability disclosure missing');
 if (/^##\s+Open-source pulse\s*$/m.test(readme)) fail('redundant English open-source pulse must not remain top-level');
@@ -1818,8 +1923,8 @@ for (const theme of ['light','dark']) {
   );
   const selectedCollaborationCount = selectedCollaborationRepositories.size;
   const expectedMobileFootprintHeight = Math.max(
-    330,
-    166 + Math.max(0, selectedCollaborationCount - 1) * 78 + 78
+    250,
+    166 + Math.max(0, selectedCollaborationCount - 1) * 78 + 58
   );
   if (!mobileFootprintRoot.includes('data-flow-scope="adaptive-selected"')) {
     fail('mobile open-source view lost adaptive-selected scope in ' + theme);
@@ -1862,18 +1967,71 @@ for (const theme of ['light','dark']) {
       (mobileHeader.match(/data-meteor=/g) || []).length < 3) {
     fail('mobile Hero lost visible layered cinematic deep-space motion in ' + theme);
   }
-  const heroContextLanes = [...header.matchAll(/data-hero-context-lane="([^"]+)"/g)]
-    .map(match => match[1]);
-  if (JSON.stringify(heroContextLanes) !== JSON.stringify(['identity','activity','code'])) {
-    fail(
-      'desktop Hero context ledger must expose identity/activity/code lanes in ' +
-      theme + ': ' + JSON.stringify(heroContextLanes)
-    );
+  for (const [heroSource, heroLabel] of [
+    [header, 'desktop Hero'],
+    [mobileHeader, 'mobile Hero']
+  ]) {
+    if (!heroSource.includes('data-hero-content="identity-only"') ||
+        !heroSource.includes('data-hero-fact-scope="identity-and-purpose"') ||
+        !heroSource.includes('data-hero-identity-vector="x-zero-aleph-infinity"')) {
+      fail(heroLabel + ' lost identity-only semantic contract in ' + theme);
+    }
+    if (heroSource.includes('data-hero-context-lane=')) {
+      fail(heroLabel + ' reintroduced cross-domain context lanes in ' + theme);
+    }
+    for (const forbidden of [
+      'SOURCE REPOS',
+      'ACTIVE / 30D',
+      'CONTRIBUTIONS / 365D',
+      'CODE MIX',
+      ' source repos',
+      ' languages',
+      ' active / 30d',
+      ' contributions / 365d'
+    ]) {
+      if (heroSource.includes(forbidden)) {
+        fail(heroLabel + ' leaks a cross-domain fact: ' + forbidden + ' in ' + theme);
+      }
+    }
   }
   const longViewContract = domainVisualContracts.find(contract => contract.domain === 'long');
   if (!archive.includes('data-visual-grammar="' + longViewContract.visual + '"') ||
       !archive.includes('data-motion-grammar="' + longViewContract.motion + '"')) {
     fail('Long View portfolio timefield missing in ' + theme);
+  }
+
+  const mobileArchive = read('assets/profile-archive-mobile-' + theme + '.svg');
+  const portfolioVisuals = [
+    [read('assets/profile-galaxy-' + theme + '.svg'), 'Portfolio Galaxy'],
+    [systems, 'Portfolio Systems'],
+    [mobileSystems, 'Mobile Portfolio Systems'],
+    [archive, 'Portfolio timeline'],
+    [mobileArchive, 'Mobile Portfolio timeline']
+  ];
+  const portfolioForbiddenFacts = [
+    'LATEST PUSH',
+    'LATEST PUBLIC PUSH',
+    'ACTIVE/30D',
+    'active / 30d',
+    'data-system-recent=',
+    'data-recent=',
+    'COLOR = PRIMARY LANGUAGE',
+    'LANGUAGES ·'
+  ];
+  const portfolioLanguages = [...new Set(
+    (Array.isArray(data.repositories?.source) ? data.repositories.source : [])
+      .map(repo => String(repo?.language || '').trim())
+      .filter(Boolean)
+  )];
+  for (const [asset, label] of portfolioVisuals) {
+    for (const forbidden of portfolioForbiddenFacts) {
+      if (asset.includes(forbidden)) fail(label + ' leaked Activity/Research fact: ' + forbidden + ' in ' + theme);
+    }
+    for (const language of portfolioLanguages) {
+      if (asset.includes('>' + language + '<')) {
+        fail(label + ' leaked Research technology label: ' + language + ' in ' + theme);
+      }
+    }
   }
 }
 
@@ -1927,34 +2085,42 @@ for (const theme of ['light','dark']) {
 
   if (!galaxy.includes('data-visual-grammar="live-galaxy-portfolio"') ||
       !galaxy.includes('data-motion-grammar="spiral-rotation-and-pulse"') ||
-      !galaxy.includes('data-data-authority="github-live"')) {
-    fail('Galaxy Portfolio authority metadata missing in ' + theme);
+      !galaxy.includes('data-data-authority="github-live"') ||
+      !galaxy.includes('data-galaxy-content="portfolio-only"') ||
+      !galaxy.includes('data-galaxy-fact-scope="repository-identity"')) {
+    fail('Portfolio Galaxy authority metadata missing in ' + theme);
   }
+  const canonicalRepoCount = Array.isArray(data.repositories?.source) ? data.repositories.source.length : 0;
+  const minimumProjectNodes = Math.min(4, Math.max(1, canonicalRepoCount));
   if ((galaxy.match(/data-galaxy-arm=/g) || []).length !== 4 ||
-      (galaxy.match(/data-galaxy-data-node=/g) || []).length < 8 ||
+      (galaxy.match(/data-galaxy-data-node=/g) || []).length < minimumProjectNodes ||
       !galaxy.includes('data-galaxy-rotation="slow-spiral"')) {
-    fail('Galaxy Portfolio must preserve four live spiral sectors with rotating dust in ' + theme);
+    fail('Portfolio Galaxy must preserve four project orbits with live repository nodes in ' + theme);
   }
   if (!galaxy.includes('data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '"') ||
       !galaxy.includes('data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '"') ||
       !galaxy.includes('data-galaxy-core="' + domainVisualManifest.galaxy.core + '"') ||
       (galaxy.match(/data-galaxy-dust-lane=/g) || []).length !== Number(domainVisualManifest.galaxy.dustLanes || 0)) {
-    fail('Galaxy Portfolio lost restrained physical spiral structure in ' + theme);
+    fail('Portfolio Galaxy lost restrained physical spiral structure in ' + theme);
   }
-  for (const sector of ['RESEARCH','SYSTEMS','STACK','IMPACT']) {
+  for (const sector of ['ORBIT 01','ORBIT 02','ORBIT 03','ORBIT 04']) {
     if (!galaxy.includes('>' + sector + '<')) {
-      fail('Galaxy Portfolio lost sector ' + sector + ' in ' + theme);
+      fail('Portfolio Galaxy lost project orbit ' + sector + ' in ' + theme);
     }
   }
+  for (const forbidden of ['>RESEARCH<','>SYSTEMS<','>STACK<','>IMPACT<',' contributions<',' stars<',' collab repos<',' recent PRs<','% code<']) {
+    if (galaxy.includes(forbidden)) fail('Portfolio Galaxy leaked cross-domain fact: ' + forbidden + ' in ' + theme);
+  }
   if (!mobileGalaxy.includes('data-mobile-surface="galaxy"') ||
+      !mobileGalaxy.includes('data-galaxy-content="portfolio-only"') ||
       (mobileGalaxy.match(/data-mobile-galaxy-arm=/g) || []).length !== 4) {
-    fail('mobile Galaxy Portfolio lost four-sector composition in ' + theme);
+    fail('mobile Portfolio Galaxy lost four-orbit project composition in ' + theme);
   }
   if (!mobileGalaxy.includes('data-galaxy-structure="' + domainVisualManifest.galaxy.structure + '"') ||
       !mobileGalaxy.includes('data-arm-accent-policy="' + domainVisualManifest.galaxy.armAccent + '"') ||
       !mobileGalaxy.includes('data-galaxy-core="' + domainVisualManifest.galaxy.core + '"') ||
       (mobileGalaxy.match(/data-galaxy-dust-lane=/g) || []).length !== Number(domainVisualManifest.galaxy.dustLanes || 0)) {
-    fail('mobile Galaxy Portfolio lost restrained physical spiral structure in ' + theme);
+    fail('mobile Portfolio Galaxy lost restrained physical spiral structure in ' + theme);
   }
 }
 
@@ -2067,8 +2233,8 @@ for (const [locale, source] of readmes) {
   }
 
   const hardTopLevelBreaks = locale === 'zh'
-    ? ['---\n\n## 银河作品集','---\n\n## 研究图谱','---\n\n## 系统','---\n\n## 开源','---\n\n## 观测台','---\n\n## 活动','---\n\n## 长期索引']
-    : ['---\n\n## Galaxy Portfolio','---\n\n## Research Atlas','---\n\n## Systems','---\n\n## Open Source','---\n\n## Observatory','---\n\n## Activity','---\n\n## Long View'];
+    ? ['---\n\n## 作品','---\n\n## 研究与技术','---\n\n## 开源协作','---\n\n## 活动','---\n\n## 公开采用']
+    : ['---\n\n## Portfolio','---\n\n## Research & Technology','---\n\n## Open Source Collaboration','---\n\n## Activity','---\n\n## Public Adoption'];
   for (const token of hardTopLevelBreaks) {
     if (source.includes(token)) {
       fail(locale + ' README retained a hard top-level thematic break: ' + token);
@@ -2158,6 +2324,13 @@ for (const [locale, source] of readmes) {
   }
 
 
+  const contributorEvidenceBlock = generatedMarkerBlock(source, 'contributor_projects');
+  for (const forbidden of ['★ ', '⑂ ', 'Python ·', 'Rust ·', 'TypeScript ·', 'JavaScript ·']) {
+    if (contributorEvidenceBlock.includes(forbidden)) {
+      fail(locale + ' external contributor evidence leaks non-collaboration project facts: ' + forbidden);
+    }
+  }
+
   const contributorMatch = source.match(
     /<!-- contributor_projects starts -->([\s\S]*?)<!-- contributor_projects ends -->/
   );
@@ -2192,6 +2365,26 @@ for (const [locale, source] of readmes) {
     }
   }
 
+  const selectedSystemsMatch = source.match(
+    /<!-- selected_systems starts -->([\s\S]*?)<!-- selected_systems ends -->/
+  );
+  if (selectedSystemsMatch) {
+    const metadataRows = [...selectedSystemsMatch[1].matchAll(/<p><sub>([^<]*)<\/sub><\/p>/g)]
+      .map(match => match[1]);
+    const repoLanguages = [...new Set(
+      (Array.isArray(data.repositories?.source) ? data.repositories.source : [])
+        .map(repo => String(repo?.language || '').trim())
+        .filter(Boolean)
+    )];
+    for (const row of metadataRows) {
+      for (const language of repoLanguages) {
+        if (row.split(' · ').includes(language)) {
+          fail(locale + ' Portfolio repository details leaked Research technology metadata: ' + language);
+        }
+      }
+    }
+  }
+
   const collaborationMatch = source.match(
     /<!-- collaboration_stream starts -->([\s\S]*?)<!-- collaboration_stream ends -->/
   );
@@ -2207,6 +2400,13 @@ for (const [locale, source] of readmes) {
     }
     if (Number(state.collaborationEvidenceCount || 0) !== links) {
       fail(locale + ' Collaboration evidence link count must match profile state');
+    }
+    const collaborationRepositories = hrefs.map(href => {
+      const match = href.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/\d+/);
+      return match?.[1] || '';
+    }).filter(Boolean);
+    if (new Set(collaborationRepositories).size !== collaborationRepositories.length) {
+      fail(locale + ' Collaboration evidence must contain at most one representative PR per repository');
     }
     const login = String(data.identity?.login || '');
     for (const href of hrefs) {
@@ -2382,8 +2582,8 @@ if (Array.isArray(data.achievements) && data.achievements.length > 0) {
 
 
 
-if (!readme.includes('profile-console-light.svg')) fail('English README live console missing');
-if (!readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README live console missing');
+if (readme.includes('profile-console-light.svg')) fail('English README must not expose duplicate live console');
+if (readmeZh.includes('profile-console-zh-light.svg')) fail('Chinese README must not expose duplicate live console');
 if (!readme.includes('## Activity')) fail('English Activity domain heading missing');
 if (!readmeZh.includes('## 活动')) fail('Chinese Activity domain heading missing');
 
