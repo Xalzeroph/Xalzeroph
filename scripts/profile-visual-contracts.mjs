@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 53;
+export const PROFILE_RENDER_CONTRACT = 54;
 export const PROFILE_ART_DIRECTION = `fully-animated-cosmic-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
@@ -34,15 +34,15 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   research: Object.freeze({
     owner: 'research',
     stem: 'research',
-    visual: 'relation-matrix',
+    visual: 'nebula-relation-matrix',
     atmosphere: 'signal-nebula',
-    motion: 'spectral-fan',
+    motion: 'spectral-nebula-drift',
     atmosphereMotion: 'spectral-parallax',
     handoff: 'spectral-residue',
     accent: 4,
-    intensity: 'low',
-    stars: Object.freeze({ desktop: 24, mobile: 12 }),
-    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    intensity: 'medium',
+    stars: Object.freeze({ desktop: 40, mobile: 20 }),
+    minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[-1.4,.6],[2.0,-.8],[-2.8,1.0]]),
     durations: Object.freeze([132,101,76])
@@ -50,15 +50,15 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   systems: Object.freeze({
     owner: 'portfolio',
     stem: 'systems',
-    visual: 'system-lifecycle-ledger',
+    visual: 'constellation-lifecycle-map',
     atmosphere: 'constellation-dust',
-    motion: 'lifecycle-scan',
+    motion: 'constellation-orbit-scan',
     atmosphereMotion: 'constellation-orbit',
     handoff: 'constellation-whisper',
     accent: 2,
-    intensity: 'low',
-    stars: Object.freeze({ desktop: 24, mobile: 12 }),
-    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    intensity: 'medium',
+    stars: Object.freeze({ desktop: 40, mobile: 20 }),
+    minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[.7,-1.0],[-1.6,.7],[2.2,-.5]]),
     durations: Object.freeze([146,109,82])
@@ -66,15 +66,15 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   open: Object.freeze({
     owner: 'open',
     stem: 'footprint',
-    visual: 'alluvial-flow',
+    visual: 'collaboration-star-river',
     atmosphere: 'collaboration-stream',
-    motion: 'alluvial-current',
+    motion: 'alluvial-stellar-current',
     atmosphereMotion: 'current-parallax',
     handoff: 'current-thread',
     accent: 5,
-    intensity: 'low',
-    stars: Object.freeze({ desktop: 24, mobile: 12 }),
-    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    intensity: 'medium',
+    stars: Object.freeze({ desktop: 40, mobile: 20 }),
+    minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[-2.0,0],[2.8,.4],[-3.6,-.5]]),
     durations: Object.freeze([124,92,68])
@@ -82,15 +82,15 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   observatory: Object.freeze({
     owner: 'impact',
     stem: 'observatory',
-    visual: 'spectral-type-grid',
+    visual: 'observatory-adoption-sky',
     atmosphere: 'stellar-observation',
-    motion: 'lens-parallax',
+    motion: 'observatory-lens-sweep',
     atmosphereMotion: 'lens-parallax',
     handoff: 'lens-echo',
     accent: 1,
-    intensity: 'low',
-    stars: Object.freeze({ desktop: 24, mobile: 12 }),
-    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    intensity: 'medium',
+    stars: Object.freeze({ desktop: 40, mobile: 20 }),
+    minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[.8,.5],[-1.2,-.9],[1.8,1.1]]),
     durations: Object.freeze([154,118,89])
@@ -98,15 +98,15 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   activity: Object.freeze({
     owner: 'activity',
     stem: 'activity',
-    visual: 'dual-timeline',
+    visual: 'meteor-chronology',
     atmosphere: 'chronology-comet',
-    motion: 'temporal-comet',
+    motion: 'meteor-tracer-current',
     atmosphereMotion: 'temporal-parallax',
     handoff: 'time-tick',
     accent: 0,
-    intensity: 'low',
-    stars: Object.freeze({ desktop: 24, mobile: 12 }),
-    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    intensity: 'medium',
+    stars: Object.freeze({ desktop: 40, mobile: 20 }),
+    minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[-1.2,-.4],[2.4,.7],[-3.2,1.0]]),
     durations: Object.freeze([138,97,71])
@@ -114,15 +114,15 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   long: Object.freeze({
     owner: 'portfolio',
     stem: 'archive',
-    visual: 'portfolio-timefield',
+    visual: 'stellar-portfolio-timefield',
     atmosphere: 'archive-horizon',
-    motion: 'temporal-redshift',
+    motion: 'redshift-horizon-flow',
     atmosphereMotion: 'redshift-parallax',
     handoff: 'redshift-trace',
     accent: 3,
-    intensity: 'low',
-    stars: Object.freeze({ desktop: 24, mobile: 12 }),
-    minimumStars: Object.freeze({ desktop: 18, mobile: 10 }),
+    intensity: 'medium',
+    stars: Object.freeze({ desktop: 40, mobile: 20 }),
+    minimumStars: Object.freeze({ desktop: 30, mobile: 16 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[.9,-.6],[-1.8,.4],[2.5,-.7]]),
     durations: Object.freeze([162,121,93])
@@ -159,23 +159,23 @@ export const DETAIL_VISUAL_CONTRACTS = Object.freeze(
 );
 
 export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
-  header: 64,
-  galaxy: 64,
-  research: 36,
-  systems: 28,
-  footprint: 24,
-  contrib3d: 8,
-  observatory: 22,
-  activity: 26,
-  archive: 22
+  header: 80,
+  galaxy: 80,
+  research: 52,
+  systems: 44,
+  footprint: 40,
+  contrib3d: 14,
+  observatory: 40,
+  activity: 44,
+  archive: 38
 });
 
 export const PROFILE_TRANSITION_POLICY = Object.freeze({
-  standalonePanels: 'event-horizon-only',
-  style: 'event-horizon-signal-contour-morph',
+  standalonePanels: 'cosmic-continuum',
+  style: 'event-horizon-plus-domain-cosmic-continuum',
   heroExit: 'hero-event-horizon',
   galaxyExit: 'galaxy-event-horizon',
-  domainBoundary: 'editorial-register'
+  domainBoundary: 'animated-cosmic-horizon'
 });
 
 export const EDITORIAL_DOMAIN_IDS = Object.freeze(

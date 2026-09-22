@@ -1149,30 +1149,34 @@ const compactRailAssets = new Set([
 ]);
 
 const animationCeilings = new Map([
-  ['header', 140],
-  ['galaxy', 170],
-  ['research', 78],
-  ['research-mosaic', 48],
-  ['systems', 92],
-  ['capabilities', 42],
+  ['header', 190],
+  ['galaxy', 220],
+  ['research', 120],
+  ['research-mosaic', 62],
+  ['systems', 130],
+  ['capabilities', 58],
   ['contrib', 72],
-  ['contrib3d', 18],
-  ['terrain', 48],
-  ['trajectory', 36],
-  ['observatory', 84],
-  ['stars', 42],
-  ['milestones', 56],
-  ['topology', 110],
-  ['footprint', 84],
-  ['console', 42],
-  ['activity', 94],
-  ['cadence', 36],
-  ['name', 60],
-  ['publications', 60],
-  ['archive', 64],
-  ['navigation', 48],
+  ['contrib3d', 30],
+  ['terrain', 62],
+  ['trajectory', 50],
+  ['observatory', 130],
+  ['stars', 58],
+  ['milestones', 72],
+  ['topology', 130],
+  ['footprint', 125],
+  ['console', 56],
+  ['activity', 135],
+  ['cadence', 52],
+  ['name', 74],
+  ['publications', 76],
+  ['archive', 105],
+  ['navigation', 64],
   ['ticker', 24],
-  ['footer', 32]
+  ['footer', 32],
+  ['research-horizon', 56],
+  ['open-horizon', 56],
+  ['activity-horizon', 64],
+  ['adoption-horizon', 56]
 ]);
 
 const animationFloors = new Map([
@@ -1199,7 +1203,11 @@ const animationFloors = new Map([
   ['archive', 6],
   ['navigation', 8],
   ['ticker', 3],
-  ['footer', 8]
+  ['footer', 8],
+  ['research-horizon', 8],
+  ['open-horizon', 8],
+  ['activity-horizon', 10],
+  ['adoption-horizon', 8]
 ]);
 
 for (const asset of expectedAssets) {
@@ -1240,10 +1248,15 @@ for (const asset of expectedAssets) {
   if (readableFontSizes.length && Math.min(...readableFontSizes) < 12) {
     fail('profile SVG contains text below the 12px readability floor: ' + asset + ' (' + Math.min(...readableFontSizes) + 'px)');
   }
-  const tonalSeparator = source.includes('data-visual-grammar="event-horizon-transition"');
+  const eventHorizonSeparator = source.includes('data-visual-grammar="event-horizon-transition"');
+  const cosmicDomainContinuum = source.includes('data-visual-grammar="cosmic-domain-continuum"');
+  const tonalSeparator = eventHorizonSeparator || cosmicDomainContinuum;
   if (tonalSeparator) {
-    if (height !== 118) {
+    if (eventHorizonSeparator && height !== 118) {
       fail('Event Horizon tonal separator must preserve historical 118px height: ' + asset + ' (' + height + ')');
+    }
+    if (cosmicDomainContinuum && height !== 96) {
+      fail('Cosmic domain continuum must preserve compact 96px height: ' + asset + ' (' + height + ')');
     }
   } else if (compactRailAssets.has(asset)) {
     if (height < 60 || height > 140) {
@@ -2250,11 +2263,36 @@ for (const theme of ['light','dark']) {
   }
 }
 
-if (transitionPolicy.standalonePanels !== 'event-horizon-only' ||
-    transitionPolicy.style !== 'event-horizon-signal-contour-morph' ||
+if (transitionPolicy.standalonePanels !== 'cosmic-continuum' ||
+    transitionPolicy.style !== 'event-horizon-plus-domain-cosmic-continuum' ||
     transitionPolicy.heroExit !== 'hero-event-horizon' ||
-    transitionPolicy.galaxyExit !== 'galaxy-event-horizon') {
-  fail('profile transition policy drifted from signal-shaped Event Horizon authority');
+    transitionPolicy.galaxyExit !== 'galaxy-event-horizon' ||
+    transitionPolicy.domainBoundary !== 'animated-cosmic-horizon') {
+  fail('profile transition policy drifted from v54 layered cosmic-continuum authority');
+}
+
+for (const theme of ['light','dark']) {
+  const continuumContracts = [
+    ['research-horizon','research','spectral-residue-flow'],
+    ['open-horizon','open','stellar-current-flow'],
+    ['activity-horizon','activity','meteor-crossing-flow'],
+    ['adoption-horizon','adoption','observatory-lens-flow']
+  ];
+  const seenMotions = new Set();
+  for (const [stem, variant, motion] of continuumContracts) {
+    const source = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (!source.includes('data-visual-grammar="cosmic-domain-continuum"') ||
+        !source.includes('data-motion-grammar="' + motion + '"') ||
+        !source.includes('data-cosmic-continuum="true"') ||
+        !source.includes('data-continuum-variant="' + variant + '"') ||
+        !source.includes('data-volumetric-nebula=')) {
+      fail(stem + ' lost its distinct v54 cosmic continuum contract in ' + theme);
+    }
+    seenMotions.add(motion);
+  }
+  if (seenMotions.size !== continuumContracts.length) {
+    fail('cosmic domain transitions collapsed onto repeated motion grammar in ' + theme);
+  }
 }
 
 for (const [locale, source] of readmes) {
@@ -2265,6 +2303,14 @@ for (const [locale, source] of readmes) {
 
   if (!source.includes(heroStem) || !source.includes(galaxyStem)) {
     fail(locale + ' README lost Event Horizon tonal separators');
+  }
+  for (const stem of ['research-horizon','open-horizon','activity-horizon','adoption-horizon']) {
+    const expected = locale === 'zh'
+      ? 'profile-' + stem + '-zh-'
+      : 'profile-' + stem + '-';
+    if (!source.includes(expected)) {
+      fail(locale + ' README lost cosmic domain transition: ' + stem);
+    }
   }
   if (source.includes('profile-transition-')) {
     fail(locale + ' README must not contain generic standalone transition surfaces');
@@ -2308,6 +2354,96 @@ for (const contract of domainVisualContracts) {
   const weight = Number(canonicalFocusWeights[contract.domain]);
   if (!Number.isFinite(weight) || weight < .52 || weight > 1) {
     fail('canonical focus weight invalid for ' + contract.domain);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const nav = read('assets/profile-navigation-' + theme + '.svg');
+  const navMobile = read('assets/profile-navigation-mobile-' + theme + '.svg');
+  if (!nav.includes('data-detail-cosmic-field="navigation"') ||
+      !nav.includes('data-navigation-cosmic-field="filament-trace"') ||
+      !nav.includes('<animateMotion')) {
+    fail('desktop navigation lost deep-field cosmic filament motion in ' + theme);
+  }
+  if (!navMobile.includes('data-detail-cosmic-field="navigation-mobile"') ||
+      !navMobile.includes('data-navigation-cosmic-field="filament-trace-mobile"') ||
+      !navMobile.includes('<animateMotion')) {
+    fail('mobile navigation lost deep-field cosmic filament motion in ' + theme);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const fullCosmicSurfaces = [
+    ['header', read('assets/profile-header-' + theme + '.svg')],
+    ['header-mobile', read('assets/profile-header-mobile-' + theme + '.svg')],
+    ['galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
+    ['galaxy-mobile', read('assets/profile-galaxy-mobile-' + theme + '.svg')],
+    ...domainVisualContracts.flatMap(contract => [
+      [contract.stem, read('assets/profile-' + contract.stem + '-' + theme + '.svg')],
+      [contract.stem + '-mobile', read('assets/profile-' + contract.stem + '-mobile-' + theme + '.svg')]
+    ])
+  ];
+  for (const [label, source] of fullCosmicSurfaces) {
+    if (!source.includes('data-volumetric-nebula=') ||
+        !source.includes('data-nebula-motion="turbulence-drift-breathe"') ||
+        !source.includes('<feTurbulence') ||
+        !source.includes('<feDisplacementMap')) {
+      fail(label + ' lost v54 animated volumetric nebula infrastructure in ' + theme);
+    }
+  }
+
+  for (const stem of [
+    'research-mosaic','cadence','metrics','capabilities','contrib3d','terrain',
+    'trajectory','stars','milestones','topology','console','name','publications'
+  ]) {
+    const detail = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (!detail.includes('data-detail-cosmic-field="' + stem + '"') ||
+        !detail.includes('data-cosmic-role="secondary"')) {
+      fail(stem + ' lost secondary cosmic field in ' + theme);
+    }
+  }
+  const mobileDepth = read('assets/profile-contrib3d-mobile-' + theme + '.svg');
+  if (!mobileDepth.includes('data-detail-cosmic-field="contrib3d-mobile"')) {
+    fail('mobile contrib3d lost secondary cosmic field in ' + theme);
+  }
+}
+
+for (const theme of ['light','dark']) {
+  const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  const galaxyMobile = read('assets/profile-galaxy-mobile-' + theme + '.svg');
+  const strongNebula = source => source.match(
+    /data-volumetric-nebula="galaxy"[^>]*data-nebula-intensity="([\d.]+)"[^>]*data-nebula-motion-amplitude="([\d.]+)"[^>]*data-nebula-duration-scale="([\d.]+)"/
+  );
+  for (const [label, source, minIntensity, minAmplitude, maxDuration] of [
+    ['desktop Galaxy', galaxy, 1.14, 1.20, .76],
+    ['mobile Galaxy', galaxyMobile, 1.06, .98, .80]
+  ]) {
+    const match = strongNebula(source);
+    if (!match ||
+        Number(match[1]) < minIntensity ||
+        Number(match[2]) < minAmplitude ||
+        Number(match[3]) > maxDuration) {
+      fail(label + ' cosmic motion strength regressed in ' + theme);
+    }
+  }
+
+  const systems = read('assets/profile-systems-' + theme + '.svg');
+  if (!systems.includes('data-lifecycle-traveling-beacon=') ||
+      !systems.includes('<animateMotion')) {
+    fail('Systems lost traveling constellation lifecycle beacons in ' + theme);
+  }
+
+  const activity = read('assets/profile-activity-' + theme + '.svg');
+  if (!activity.includes('data-chronology-comet="work"') ||
+      !activity.includes('data-chronology-comet="release"') ||
+      !activity.includes('stroke-dashoffset')) {
+    fail('Activity lost meteor chronology current in ' + theme);
+  }
+
+  const nav = read('assets/profile-navigation-' + theme + '.svg');
+  if (!nav.includes('data-navigation-cosmic-field="filament-trace"') ||
+      (nav.match(/<animateMotion\b/g) || []).length < 2) {
+    fail('Navigation cosmic filament field became too static in ' + theme);
   }
 }
 

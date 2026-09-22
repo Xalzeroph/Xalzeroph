@@ -1644,3 +1644,58 @@ Each domain also retains its distinct local phenomenon: spectral fan, constellat
 Desktop focal fields carry more stars; mobile fields use reduced populations and lower opacity while retaining all three parallax layers. Existing `prefers-reduced-motion` handling continues to suppress SVG animation for users who request reduced motion.
 
 CI now verifies star population, three depth layers, transform animation, and the distinct desktop/mobile ambient motion profiles.
+
+## v54 authority — full-site living cosmic visual system
+
+v54 supersedes the earlier rule that strong cosmic treatment belongs only to Hero and Galaxy. The profile now treats deep space as a shared visual substrate while preserving a different analytical grammar for each semantic domain.
+
+### Shared volumetric atmosphere
+
+Every primary domain surface, on desktop and mobile, now receives the same underlying three-depth nebula primitive. It is not a static gradient: the cloud volume uses animated SVG `feTurbulence`, `feDisplacementMap`, independent far/mid/near drift, changing cloud geometry, breathing opacity, and three-layer stellar parallax. Hero and Portfolio Galaxy use higher-intensity instances; analytical surfaces use a subordinate instance so data remains dominant.
+
+The authority rule is now: a primary domain cannot claim cosmic continuity from decorative stars alone. It must retain a moving volumetric nebula, a living starfield, and its domain-specific motion phenomenon.
+
+### Domain-specific cosmic grammars
+
+The five semantic domains remain information-architecture owners, but their visual/motion grammars are deliberately distinct:
+
+- Portfolio: living spiral galaxy, constellation lifecycle, stellar timefield.
+- Research & Technology: nebula relation matrix, spectral drift, filament topology.
+- Open Source Collaboration: collaboration star-river and directed stellar current.
+- Activity: meteor chronology, moving temporal tracers, contribution relief.
+- Public Adoption: observatory adoption sky, lens sweeps, stellar accumulation.
+
+Detail views do not duplicate the full atmosphere. They receive a lower-energy secondary cosmic field: sparse drifting starlight, a faint breathing cloud and a moving trajectory arc. This keeps the profile visually continuous without turning every chart into another galaxy.
+
+### Animated domain continua
+
+Hero and Galaxy retain the historical 118 px signal-shaped Event Horizon surfaces. The remaining semantic boundaries use compact 96 px cosmic continua, each with its own motion grammar:
+
+- Research: spectral residue flow.
+- Open Source: stellar-current flow.
+- Activity: meteor-crossing flow.
+- Public Adoption: observatory-lens flow.
+
+These continua are placed inside the destination semantic domain so visual transitions never violate fact ownership. They are not interchangeable separators; CI requires four unique motion grammars.
+
+### Navigation as part of the universe
+
+The generated index is no longer a neutral diagram sitting between cosmic surfaces. Desktop navigation now carries a secondary starfield plus animated deep-field filament traces and a moving signal point; mobile navigation carries the same secondary field with a lighter filament trace. The index deliberately remains a field rather than an orbital UI, so navigation stays information-neutral while visually belonging to the same universe.
+
+### Strength hierarchy
+
+Motion is intentionally hierarchical:
+
+1. Hero: strongest volumetric motion and meteor/parallax treatment.
+2. Portfolio Galaxy: strong spiral, dust, halo and nebula motion.
+3. Semantic-domain hero surfaces: medium volumetric atmosphere plus unique domain motion.
+4. Domain continua: compact, clearly visible transitional motion.
+5. Detail views and navigation: low-energy cosmic context.
+6. Text, badges and ordinary README controls: no decorative motion requirement.
+
+This hierarchy prevents the page from becoming a collection of equally noisy animated panels.
+
+### Regression authority
+
+Validation now fails if a primary cosmic surface loses animated turbulence/displacement, if domain transitions collapse to one repeated motion grammar, if navigation loses its cosmic field, or if a designated detail surface falls back to a visually isolated plain chart. Mobile motion still has explicit ceilings; v54 raises those ceilings only where the new volumetric system requires it.
+
