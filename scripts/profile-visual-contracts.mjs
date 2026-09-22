@@ -172,7 +172,7 @@ export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
 
 export const PROFILE_TRANSITION_POLICY = Object.freeze({
   standalonePanels: 'cosmic-continuum',
-  style: 'event-horizon-signal-contour-morph',
+  style: 'event-horizon-plus-domain-cosmic-continuum',
   heroExit: 'hero-event-horizon',
   galaxyExit: 'galaxy-event-horizon',
   domainBoundary: 'animated-cosmic-horizon'
