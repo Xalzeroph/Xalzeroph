@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
 import { spawn } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
@@ -139,7 +138,9 @@ async function closeBrowser(port, browserPath) {
   }
 }
 
-const profileDir = await fs.mkdtemp(path.join(os.tmpdir(), 'profile-fallback-batch-'));
+const profileDir = path.join(path.dirname(path.resolve(manifestPath)), 'batch-chrome-profile');
+await fs.rm(profileDir, { recursive: true, force: true });
+await fs.mkdir(profileDir, { recursive: true });
 
 const browser = spawn(
   chrome,
@@ -194,32 +195,23 @@ async function captureSurface(entry) {
       deviceScaleFactor: 1,
       mobile: false,
     });
+    await pageSocket.call('Emulation.setVirtualTimePolicy', { policy: 'pause' });
 
     const loaded = pageSocket.waitFor('Page.loadEventFired');
     await pageSocket.call('Page.navigate', { url: pathToFileURL(sourcePath).href });
     await Promise.race([loaded, delay(1500)]);
 
-    await pageSocket.call('Runtime.evaluate', {
-      expression: `(() => {
-        const root = document.documentElement;
-        if (typeof root.pauseAnimations === 'function') root.pauseAnimations();
-        return true;
-      })()`,
-    });
-
+    let previous = 0;
     for (let index = 0; index < times.length; index += 1) {
-      const milliseconds = times[index];
-      await pageSocket.call('Runtime.evaluate', {
-        expression: `(() => {
-          const root = document.documentElement;
-          if (typeof root.setCurrentTime !== 'function') {
-            throw new Error('SVG timeline seeking is unavailable');
-          }
-          root.setCurrentTime(${JSON.stringify(milliseconds)} / 1000);
-          root.getBoundingClientRect();
-          return typeof root.getCurrentTime === 'function' ? root.getCurrentTime() : null;
-        })()`,
+      const budget = times[index] - previous;
+      previous = times[index];
+      const expired = pageSocket.waitFor('Emulation.virtualTimeBudgetExpired');
+      await pageSocket.call('Emulation.setVirtualTimePolicy', {
+        policy: 'advance',
+        budget,
+        maxVirtualTimeTaskStarvationCount: 10000,
       });
+      await withTimeout(expired, 4000, 'virtual time advance');
 
       const screenshot = await pageSocket.call('Page.captureScreenshot', {
         format: 'png',
