@@ -3,12 +3,34 @@ import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRAC
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
+import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
 
 const read = (file) => fs.readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const exists = (file) => fs.existsSync(new URL('../' + file, import.meta.url));
 
 const failures = [];
 const fail = (message) => failures.push(message);
+const writingDiscoveryProbe = discoverSyndicationFeed(
+  '<html><head><link rel="alternate" type="application/atom+xml" href="/feed.xml"></head></html>',
+  'https://example.com/about'
+);
+if (writingDiscoveryProbe?.url !== 'https://example.com/feed.xml' ||
+    writingDiscoveryProbe?.type !== 'application/atom+xml') {
+  fail('writing feed discovery parser failed canonical alternate-link probe');
+}
+
+const rssWritingProbe = parseSyndicationFeed(
+  '<rss><channel><item><title>Alpha &amp; Beta</title><link>https://example.com/a</link><pubDate>Mon, 21 Sep 2026 10:00:00 GMT</pubDate></item></channel></rss>',
+  'https://example.com/feed.xml'
+);
+const atomWritingProbe = parseSyndicationFeed(
+  '<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Gamma</title><link rel="alternate" href="/g"/><updated>2026-09-20T08:00:00Z</updated></entry></feed>',
+  'https://example.com/feed.xml'
+);
+if (rssWritingProbe.length !== 1 || rssWritingProbe[0]?.title !== 'Alpha & Beta' ||
+    atomWritingProbe.length !== 1 || atomWritingProbe[0]?.url !== 'https://example.com/g') {
+  fail('RSS/Atom writing parser failed deterministic fixture probes');
+}
 
 if (logRatio(10, 100) <= 0 || logRatio(10, 100) >= 1 ||
     quantizeUnit(0, 4) !== 0 || quantizeUnit(1, 4) !== 4) {
