@@ -95,6 +95,7 @@ export const deriveProfileSelections = ({
   collaborationPullRequests = [],
   releases = [],
   publications = [],
+  writing = [],
   capacities = {}
 } = {}) => {
   const systems = selectAdaptiveCoverage(
@@ -177,6 +178,17 @@ export const deriveProfileSelections = ({
     { maxItems: capacities.publications }
   );
 
+  const writingSource = [...writing].sort((a, b) =>
+    (Date.parse(b?.publishedAt || b?.date || '') || 0) -
+      (Date.parse(a?.publishedAt || a?.date || '') || 0) ||
+    String(a?.title || '').localeCompare(String(b?.title || ''))
+  );
+  const writingSelection = selectAdaptiveCoverage(
+    writingSource,
+    item => recencyWeight(item?.publishedAt ?? item?.date, Date.now(), 730),
+    { maxItems: capacities.writing }
+  );
+
   const longView = selectTemporalRepresentatives(
     repositories,
     repo => repo?.created_at ?? repo?.createdAt,
@@ -193,6 +205,7 @@ export const deriveProfileSelections = ({
     collaborationPullRequests: Object.freeze({ count: prs.items.length, coverage: prs.coverage, entropy: prs.entropy, targetCoverage: prs.targetCoverage }),
     releases: Object.freeze({ count: release.items.length, coverage: release.coverage, entropy: release.entropy, targetCoverage: release.targetCoverage }),
     publications: Object.freeze({ count: publication.items.length, coverage: publication.coverage, entropy: publication.entropy, targetCoverage: publication.targetCoverage }),
+    writing: Object.freeze({ count: writingSelection.items.length, coverage: writingSelection.coverage, entropy: writingSelection.entropy, targetCoverage: writingSelection.targetCoverage }),
     longView: Object.freeze({ count: longView.length })
   });
 
@@ -206,6 +219,7 @@ export const deriveProfileSelections = ({
     collaborationPullRequests: prs.items,
     releases: release.items,
     publications: publication.items,
+    writing: writingSelection.items,
     longView,
     diagnostics
   });
