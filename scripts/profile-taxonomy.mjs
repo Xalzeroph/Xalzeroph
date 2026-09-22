@@ -120,9 +120,10 @@ export const deriveRepositoryFamilies = ({
         )
       }))
       .sort((a, b) =>
+        (a.kind === 'signal' ? 0 : 1) - (b.kind === 'signal' ? 0 : 1) ||
         b.repositories.length - a.repositories.length ||
-        b.confidence - a.confidence ||
         b.latest - a.latest ||
+        b.confidence - a.confidence ||
         a.key.localeCompare(b.key)
       )
   );
