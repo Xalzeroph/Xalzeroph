@@ -6,6 +6,7 @@ import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
 import { createProfileSourceClient } from './profile-source-client.mjs';
 import { deriveProfileSelections } from './profile-selection-policy.mjs';
+import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
 
 const ROOT = new URL('../', import.meta.url);
@@ -949,6 +950,16 @@ const compactText = (value, max = 118) => {
   return text.slice(0, Math.max(0, max - 1)).trimEnd() + '…';
 };
 
+const svgFitAttributes = (value, maxWidth, fontSize = 12, averageEm = .56) => {
+  const text = String(value || '').replace(/\s+/g, ' ').trim();
+  const estimatedWidth = [...text].length * Number(fontSize || 12) * Number(averageEm || .56);
+  if (!text || !Number.isFinite(estimatedWidth) || estimatedWidth <= Number(maxWidth || 0)) {
+    return ' data-text-fit="natural"';
+  }
+  return ' textLength="' + Number(maxWidth || 0).toFixed(1) +
+    '" lengthAdjust="spacingAndGlyphs" data-text-fit="geometry"';
+};
+
 const adaptiveFontSize = (value, base = 18, min = 12, softLimit = 18, decay = 0.32) => {
   const length = String(value || '').trim().length;
   return Math.max(min, base - Math.max(0, length - softLimit) * decay);
@@ -1858,6 +1869,13 @@ const recentReleases = [...profileSelections.releases];
 const displayOrcidWorks = [...profileSelections.publications];
 const displayWriting = [...profileSelections.writing];
 const longViewRepos = [...profileSelections.longView];
+
+const repositoryFamilies = deriveRepositoryFamilies({
+  repositories: sourceRepos,
+  researchSignals: allResearchSignals,
+  selectedSignalSlugs: researchSignals.map(signal => signal.slug),
+  minSignalScore: 2.5
+});
 
 const portfolioRepos = [
   ...new Map(
@@ -3387,7 +3405,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
     const createdDate = String(repo.created_at || '').slice(0, 10) || '—';
 
     return '<g data-system-lifecycle="' + i + '" data-system-tenure="creation-to-present">' +
-      '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic">' + xml(repo.name) + '</text>' +
+      '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic"' + svgFitAttributes(repo.name, 220, nameFontSize, .52) + '>' + xml(repo.name) + '</text>' +
       '<circle cx="' + (x + 306) + '" cy="' + (y + 12) + '" r="2.8" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + trackX + '" y1="' + (y + 54) + '" x2="' + (trackX + trackW) + '" y2="' + (y + 54) + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + presentX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".52"/>' +
@@ -3462,16 +3480,24 @@ const activityFlowSvg = (themeName) => {
     const entries = items.map((item,i)=>{
       const x=118+i*step;
       const label=kind==='work'?item.name:item.repo;
+      const releaseDetail=kind==='release'
+        ?String(item.tag||item.name||'').trim()
+        :'';
       const date=kind==='work'
         ?String(item.pushed_at||'').slice(0,10)
         :String(item.published_at||item.created_at||'').slice(0,10);
       const labelFontSize = adaptiveFontSize(label, 8.5, 6.2, 14, 0.20);
-      return '<g data-chronology-event="'+kind+'" data-full-label="'+xml(label)+'">' +
+      const labelY = y-(kind==='release'&&releaseDetail?36:27);
+      return '<g data-chronology-event="'+kind+'" data-full-label="'+xml(label)+'"' +
+        (kind==='release' ? ' data-release-detail="'+xml(releaseDetail)+'"' : '') + '>' +
         '<line x1="'+x.toFixed(1)+'" y1="'+(y-12)+'" x2="'+x.toFixed(1)+'" y2="'+(y+12)+'" stroke="'+color+'" stroke-width="1.2" opacity=".68"/>' +
         '<circle cx="'+x.toFixed(1)+'" cy="'+y+'" r="2.8" fill="'+color+'">' +
           '<animate attributeName="opacity" values=".38;1;.38" dur="'+(4.8+i*.42).toFixed(2)+'s" repeatCount="indefinite"/>' +
         '</circle>' +
-        '<text x="'+x.toFixed(1)+'" y="'+(y-27)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+labelFontSize.toFixed(1)+'" font-weight="700" text-anchor="middle">'+xml(label)+'</text>' +
+        '<text x="'+x.toFixed(1)+'" y="'+labelY+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+labelFontSize.toFixed(1)+'" font-weight="700" text-anchor="middle"' + svgFitAttributes(label, 164, labelFontSize, .56) + '>'+xml(label)+'</text>' +
+        (kind==='release'&&releaseDetail
+          ? '<text x="'+x.toFixed(1)+'" y="'+(y-20)+'" fill="'+color+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" text-anchor="middle"' + svgFitAttributes(releaseDetail, 164, 7.5, .56) + '>'+xml(releaseDetail)+'</text>'
+          : '') +
         '<text x="'+x.toFixed(1)+'" y="'+(y+31)+'" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" text-anchor="middle">'+xml(date)+'</text>' +
       '</g>';
     }).join('');
@@ -3849,7 +3875,7 @@ const profileObservatorySvg = (themeName) => {
     const color=signalColor(i);
     const nameFontSize = adaptiveFontSize(repo.name, 10, 8.2, 22, 0.16);
     return '<g data-repo-distribution="'+i+'" data-full-label="'+xml(repo.name)+'">' +
-      '<text x="'+x0+'" y="'+(y-9)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+nameFontSize.toFixed(1)+'" font-weight="650">'+xml(repo.name)+'</text>' +
+      '<text x="'+x0+'" y="'+(y-9)+'" fill="'+t.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="'+nameFontSize.toFixed(1)+'" font-weight="650"' + svgFitAttributes(repo.name, 224, nameFontSize, .56) + '>'+xml(repo.name)+'</text>' +
       '<line x1="'+x0+'" y1="'+y+'" x2="'+x1+'" y2="'+y+'" stroke="'+t.line+'" stroke-width=".8"/>' +
       '<line x1="'+x0+'" y1="'+y+'" x2="'+sx.toFixed(1)+'" y2="'+y+'" stroke="'+color+'" stroke-width="2.2" opacity=".38"/>' +
       '<circle cx="'+sx.toFixed(1)+'" cy="'+y+'" r="4.6" fill="'+color+'"><animate attributeName="r" values="3.8;5.6;3.8" dur="'+(5.4+i*.29).toFixed(1)+'s" repeatCount="indefinite"/></circle>' +
@@ -4532,7 +4558,7 @@ const longViewSvg = (themeName) => {
     const presentX = right;
     const color = signalColor(i);
     return '<g data-repo-lifecycle="' + i + '" data-repo="' + xml(repo.name) + '" data-repo-tenure="creation-to-present">' +
-      '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic">' + xml(repo.name) + '</text>' +
+      '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="' + nameFontSize.toFixed(1) + '" font-style="italic"' + svgFitAttributes(repo.name, 214, nameFontSize, .52) + '>' + xml(repo.name) + '</text>' +
       '<circle cx="286" cy="' + y + '" r="2.4" fill="' + color + '" opacity=".72"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width=".8"/>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + presentX.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="2.6" opacity=".48"/>' +
@@ -5552,6 +5578,29 @@ const selectedSystemsMarkdown = (locale = 'en') => {
 };
 
 
+const liveTopicDisplayLexicon = (() => {
+  const lexicon = new Map();
+  const corpus = sourceRepos.flatMap(repo => [
+    String(repo.name || ''),
+    String(repo.description || '')
+  ]);
+  for (const text of corpus) {
+    for (const token of text.match(/[A-Za-z][A-Za-z0-9+.#-]*/g) || []) {
+      const key = token.toLowerCase();
+      const mixedCaseSignal = /[A-Z].*[A-Z]|[a-z][A-Z]/.test(token);
+      if (mixedCaseSignal && !lexicon.has(key)) lexicon.set(key, token);
+    }
+  }
+  return lexicon;
+})();
+
+const semanticFamilyDisplayLabel = value =>
+  String(value || '')
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map(word => liveTopicDisplayLexicon.get(word.toLowerCase()) || titleCaseTopic(word))
+    .join(' ');
+
 const repositoryCatalogMarkdown = (locale = 'en') => {
   if (!sourceRepos.length) {
     return locale === 'zh'
@@ -5559,19 +5608,34 @@ const repositoryCatalogMarkdown = (locale = 'en') => {
       : '<sub>No public source repositories available.</sub>';
   }
 
-  const repos = [...sourceRepos].sort((a, b) =>
-    String(a.name || '').localeCompare(String(b.name || ''))
-  );
+  return repositoryFamilies.map(family => {
+    const familyLabel = family.kind === 'signal'
+      ? semanticFamilyDisplayLabel(family.value)
+      : (locale === 'zh' ? '主语言 · ' : 'Primary language · ') + family.value;
+    const derivation = family.kind === 'signal'
+      ? (locale === 'zh' ? '主研究信号' : 'dominant research signal')
+      : (locale === 'zh' ? '信号不足时按主语言回退' : 'primary-language fallback');
+    const countLabel = locale === 'zh'
+      ? family.repositories.length + ' 个仓库'
+      : family.repositories.length + ' repositor' + (family.repositories.length === 1 ? 'y' : 'ies');
 
-  return repos.map(repo => {
-    const license = repo.license?.spdx_id || repo.license?.name || '';
-    const description = compactText(String(repo.description || '').replace(/\s+/g, ' ').trim(), 118);
-    const meta = [license, description].filter(Boolean).join(' · ');
+    const rows = family.repositories.map(repo => {
+      const license = repo.license?.spdx_id || repo.license?.name || '';
+      const description = compactText(
+        String(repo.description || '').replace(/\s+/g, ' ').trim(),
+        118
+      );
+      const meta = [license, description].filter(Boolean).join(' · ');
+      return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
+        (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
+        '<br>';
+    }).join('');
 
-    return '• ' + linkChip(repo.name, repo.html_url, { strong: true }) +
-      (meta ? ' <sub>— ' + xml(meta) + '</sub>' : '') +
-      '<br>';
-  }).join('');
+    return '<!-- repository_family:' + encodeURIComponent(family.key) + ' -->\n' +
+      '<p><b>' + xml(familyLabel) + '</b> <sub>· ' +
+      xml(countLabel + ' · ' + derivation) + '</sub></p>\n' +
+      rows;
+  }).join('\n\n');
 };
 
 
