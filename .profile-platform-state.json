@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceHash": "7dbada9d348ffbb4c45c748bde8aedae03dc06c23df6bd1dd63eb455e054a4d7",
+  "sourceHash": "1b23730a1092e3914a6dde5b7e62b4387bcc36e8803af347c5dde7cedd48a5bb",
   "snapshot": {
     "date": "2026-09-22",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -14,8 +14,8 @@
         "forks": 1,
         "subscribers": 0,
         "openIssues": 2,
-        "pushedAt": "2026-09-22T15:35:43Z",
-        "updatedAt": "2026-09-22T15:36:02Z",
+        "pushedAt": "2026-09-22T15:57:47Z",
+        "updatedAt": "2026-09-22T15:57:51Z",
         "createdAt": "2026-08-20T15:28:20Z"
       },
       {
@@ -74,10 +74,10 @@
       "stars": 11,
       "forks": 1,
       "active30": 4,
-      "contributions365": 6558,
+      "contributions365": 6610,
       "activeDays365": 49,
       "releases": 3,
-      "externalPullRequests": 601
+      "externalPullRequests": 603
     },
     "achievements": [
       "galaxy-brain",
@@ -348,7 +348,6 @@
       "00zero-zero/agent-runtime-engineering-notes#72",
       "00zero-zero/agent-runtime-engineering-notes#73",
       "00zero-zero/pair-engineering-lab#100",
-      "00zero-zero/pair-engineering-lab#90",
       "00zero-zero/pair-engineering-lab#91",
       "00zero-zero/pair-engineering-lab#92",
       "00zero-zero/pair-engineering-lab#93",
@@ -358,6 +357,7 @@
       "00zero-zero/pair-engineering-lab#97",
       "00zero-zero/pair-engineering-lab#98",
       "00zero-zero/pair-engineering-lab#99",
+      "HKUDS/nanobot#5868",
       "isaac-sim/IsaacLab#7893"
     ]
   },
@@ -439,7 +439,7 @@
         "building": {
           "repository": "Noetrium",
           "url": "https://github.com/Xalzeroph/Noetrium",
-          "pushedAt": "2026-09-22T15:35:43Z",
+          "pushedAt": "2026-09-22T15:57:47Z",
           "language": "Python",
           "stars": 2
         },
@@ -452,12 +452,12 @@
           "prerelease": false
         },
         "contributing": {
-          "repository": "isaac-sim/IsaacLab",
-          "number": 7893,
-          "title": "Fix DelayBuffer state mutation on invalid lag",
-          "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
-          "occurredAt": "2026-09-22T07:44:12Z",
-          "state": "MERGED"
+          "repository": "HKUDS/nanobot",
+          "number": 5867,
+          "title": "fix(files): decode BOM-marked text correctly",
+          "url": "https://github.com/HKUDS/nanobot/pull/5867",
+          "occurredAt": "2026-09-22T16:06:03Z",
+          "state": "OPEN"
         },
         "site": {
           "url": "https://xalzeroph.github.io/",
@@ -503,8 +503,8 @@
             "hasDiscussions": true,
             "isTemplate": false,
             "createdAt": "2026-08-20T15:28:20Z",
-            "pushedAt": "2026-09-22T15:35:43Z",
-            "updatedAt": "2026-09-22T15:36:02Z",
+            "pushedAt": "2026-09-22T15:57:47Z",
+            "updatedAt": "2026-09-22T15:57:51Z",
             "homepage": "",
             "license": "Apache-2.0"
           },
@@ -789,7 +789,7 @@
           "score": 3.75,
           "repositoryCount": 3,
           "stars": 8,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "AnchorBell",
             "Charterion",
@@ -836,7 +836,7 @@
           "score": 20.321928,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -857,7 +857,7 @@
           "score": 20.321928,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -878,7 +878,7 @@
           "score": 20.321928,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -899,7 +899,7 @@
           "score": 20.321928,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "AnchorBell",
             "Noetrium"
@@ -920,7 +920,7 @@
           "score": 11.25,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "AnchorBell",
             "Noetrium"
@@ -941,7 +941,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -962,7 +962,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -983,7 +983,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 5,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "AnchorBell",
             "Noetrium"
@@ -1313,7 +1313,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1329,7 +1329,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1345,7 +1345,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1361,7 +1361,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1377,7 +1377,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1393,7 +1393,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1409,7 +1409,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1425,7 +1425,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1441,7 +1441,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1457,7 +1457,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1473,7 +1473,7 @@
           "score": 10,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -1985,7 +1985,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -2001,7 +2001,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -2017,7 +2017,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -2033,7 +2033,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -2049,7 +2049,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -2065,7 +2065,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -2081,7 +2081,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 2,
-          "latest": 1790091343000,
+          "latest": 1790092667000,
           "repositories": [
             "Noetrium"
           ],
@@ -2179,8 +2179,8 @@
       "collaboration": {
         "contributorPortfolio": {
           "query": "author:Xalzeroph is:pr is:merged",
-          "searchTotal": 601,
-          "indexedMergedPullRequests": 601,
+          "searchTotal": 603,
+          "indexedMergedPullRequests": 603,
           "truncated": false,
           "internalNamespaces": [
             "xalzeroph"
@@ -2189,6 +2189,48 @@
           "namespaceRoot": "xalzeroph",
           "selectionBasis": "merged-prs+public-adoption",
           "projects": [
+            {
+              "repository": "HKUDS/nanobot",
+              "owner": "HKUDS",
+              "name": "nanobot",
+              "url": "https://github.com/HKUDS/nanobot",
+              "description": "Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps",
+              "language": "Python",
+              "stars": 48487,
+              "forks": 8569,
+              "topics": [
+                "agent-framework",
+                "ai-agent",
+                "ai-agents",
+                "chatbot",
+                "chatops",
+                "discord-bot",
+                "llm-agents",
+                "llms",
+                "local-llm",
+                "mcp",
+                "model-context-protocol",
+                "multi-agent",
+                "openai-compatible",
+                "openclaw",
+                "personal-ai-assistant",
+                "python",
+                "self-hosted",
+                "telegram-bot-ai-assistant",
+                "webui",
+                "workflow-automation"
+              ],
+              "archived": false,
+              "pushedAt": "2026-09-22T16:06:45Z",
+              "mergedPullRequests": 1,
+              "firstMergedAt": "2026-09-22T16:04:20Z",
+              "lastMergedAt": "2026-09-22T16:04:20Z",
+              "lastPullRequestNumber": 5868,
+              "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5868",
+              "lastPullRequestTitle": "fix(exec): invoke quoted Windows executable without arguments",
+              "adoptionSignal": 57056,
+              "impactScore": 499.285024
+            },
             {
               "repository": "isaac-sim/IsaacLab",
               "owner": "isaac-sim",
@@ -2213,7 +2255,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12108,
-              "impactScore": 475.481697
+              "impactScore": 475.475958
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2234,7 +2276,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
               "lastPullRequestTitle": "docs: add Secret rotation",
               "adoptionSignal": 1,
-              "impactScore": 7.639653
+              "impactScore": 7.639561
             },
             {
               "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -2255,7 +2297,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
               "lastPullRequestTitle": "docs: add metric provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 6.882186
+              "impactScore": 6.882103
             },
             {
               "repository": "00zero-zero/github-collaboration-lab",
@@ -2276,7 +2318,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
               "lastPullRequestTitle": "chore: add markdownlint configuration",
               "adoptionSignal": 1,
-              "impactScore": 5.084558
+              "impactScore": 5.084497
             },
             {
               "repository": "00zero-zero/research-reproducibility-notes",
@@ -2297,7 +2339,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
               "lastPullRequestTitle": "docs: add hardware provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 4.456869
+              "impactScore": 4.456815
             }
           ]
         },
@@ -2362,7 +2404,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 27707,
+            "stars": 27708,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -2373,7 +2415,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 88817,
+            "stars": 88827,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -2406,7 +2448,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 18018,
+            "stars": 18019,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -2417,7 +2459,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 17690,
+            "stars": 17726,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -2428,7 +2470,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7484,
+            "stars": 7485,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -2436,6 +2478,30 @@
           }
         ],
         "recentPullRequests": [
+          {
+            "occurredAt": "2026-09-22T16:06:03Z",
+            "createdAt": "2026-09-22T13:50:58Z",
+            "url": "https://github.com/HKUDS/nanobot/pull/5867",
+            "title": "fix(files): decode BOM-marked text correctly",
+            "number": 5867,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "HKUDS/nanobot",
+            "repositoryUrl": "https://github.com/HKUDS/nanobot",
+            "owner": "HKUDS"
+          },
+          {
+            "occurredAt": "2026-09-22T16:04:20Z",
+            "createdAt": "2026-09-22T13:59:00Z",
+            "url": "https://github.com/HKUDS/nanobot/pull/5868",
+            "title": "fix(exec): invoke quoted Windows executable without arguments",
+            "number": 5868,
+            "state": "MERGED",
+            "mergedAt": "2026-09-22T16:04:20Z",
+            "repository": "HKUDS/nanobot",
+            "repositoryUrl": "https://github.com/HKUDS/nanobot",
+            "owner": "HKUDS"
+          },
           {
             "occurredAt": "2026-09-22T14:21:26Z",
             "createdAt": "2026-09-22T14:21:26Z",
@@ -2447,30 +2513,6 @@
             "repository": "zai-org/Open-AutoGLM",
             "repositoryUrl": "https://github.com/zai-org/Open-AutoGLM",
             "owner": "zai-org"
-          },
-          {
-            "occurredAt": "2026-09-22T14:11:02Z",
-            "createdAt": "2026-09-22T13:59:00Z",
-            "url": "https://github.com/HKUDS/nanobot/pull/5868",
-            "title": "fix(exec): invoke quoted Windows executable without arguments",
-            "number": 5868,
-            "state": "OPEN",
-            "mergedAt": "",
-            "repository": "HKUDS/nanobot",
-            "repositoryUrl": "https://github.com/HKUDS/nanobot",
-            "owner": "HKUDS"
-          },
-          {
-            "occurredAt": "2026-09-22T14:01:27Z",
-            "createdAt": "2026-09-22T13:50:58Z",
-            "url": "https://github.com/HKUDS/nanobot/pull/5867",
-            "title": "fix(files): decode BOM-marked text correctly",
-            "number": 5867,
-            "state": "OPEN",
-            "mergedAt": "",
-            "repository": "HKUDS/nanobot",
-            "repositoryUrl": "https://github.com/HKUDS/nanobot",
-            "owner": "HKUDS"
           },
           {
             "occurredAt": "2026-09-22T13:28:17Z",
@@ -3239,18 +3281,6 @@
             "repository": "00zero-zero/pair-engineering-lab",
             "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
             "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-21T16:32:45Z",
-            "createdAt": "2026-09-21T16:22:17Z",
-            "url": "https://github.com/00zero-zero/pair-engineering-lab/pull/90",
-            "title": "docs: add Timeout budgets",
-            "number": 90,
-            "state": "MERGED",
-            "mergedAt": "2026-09-21T16:32:44Z",
-            "repository": "00zero-zero/pair-engineering-lab",
-            "repositoryUrl": "https://github.com/00zero-zero/pair-engineering-lab",
-            "owner": "00zero-zero"
           }
         ]
       }
@@ -3260,9 +3290,9 @@
         "from": "2025-09-23T00:00:00.000Z",
         "to": "2026-09-22T23:59:59.000Z",
         "summary": {
-          "total": 6558,
+          "total": 6610,
           "activeDays": 49,
-          "maxDay": 1480,
+          "maxDay": 1516,
           "longestStreak": 16
         },
         "days": [
@@ -4720,11 +4750,11 @@
           ],
           [
             "2026-09-21",
-            1480
+            1516
           ],
           [
             "2026-09-22",
-            286
+            302
           ]
         ]
       },
@@ -6286,7 +6316,7 @@
         {
           "name": "Noetrium",
           "createdAt": "2026-08-20T15:28:20Z",
-          "pushedAt": "2026-09-22T15:35:43Z"
+          "pushedAt": "2026-09-22T15:57:47Z"
         },
         {
           "name": "AnchorBell",
@@ -6347,9 +6377,9 @@
         "diagnostics": {
           "systems": {
             "count": 5,
-            "coverage": 0.9276007642732148,
-            "entropy": 0.9187703673587488,
-            "targetCoverage": 0.9270032587773999
+            "coverage": 0.9276022660239674,
+            "entropy": 0.918767320546642,
+            "targetCoverage": 0.9270027712874628
           },
           "languages": {
             "count": 3,
@@ -6365,27 +6395,27 @@
           },
           "recentRepositories": {
             "count": 5,
-            "coverage": 0.9472416905608279,
-            "entropy": 0.9493061290434506,
-            "targetCoverage": 0.9318889806469521
+            "coverage": 0.9472437130946331,
+            "entropy": 0.9493024701834241,
+            "targetCoverage": 0.9318883952293479
           },
           "contributorProjects": {
-            "count": 1,
-            "coverage": 0.9518296293981449,
-            "entropy": 0.16077073118175533,
-            "targetCoverage": 0.8057233169890808
+            "count": 2,
+            "coverage": 0.9759086916094978,
+            "entropy": 0.4590768501503752,
+            "targetCoverage": 0.85345229602406
           },
           "collaborationRepositories": {
-            "count": 1,
-            "coverage": 0.9426236582695825,
-            "entropy": 0.18463086749132096,
-            "targetCoverage": 0.8095409387986113
+            "count": 2,
+            "coverage": 0.969793354800985,
+            "entropy": 0.47338153597431165,
+            "targetCoverage": 0.8557410457558899
           },
           "collaborationPullRequests": {
-            "count": 7,
-            "coverage": 0.9213368195883512,
-            "entropy": 0.7962300466318585,
-            "targetCoverage": 0.9073968074610974
+            "count": 6,
+            "coverage": 0.9132244166350175,
+            "entropy": 0.8053169260246545,
+            "targetCoverage": 0.9088507081639448
           },
           "releases": {
             "count": 3,
@@ -6449,15 +6479,21 @@
           "C-ACT"
         ],
         "contributorProjects": [
+          "HKUDS/nanobot",
           "isaac-sim/IsaacLab"
         ],
         "collaborationRepositories": [
-          "isaac-sim/IsaacLab"
+          "isaac-sim/IsaacLab",
+          "HKUDS/nanobot"
         ],
         "collaborationPullRequests": [
           [
             "isaac-sim/IsaacLab",
             7893
+          ],
+          [
+            "HKUDS/nanobot",
+            5867
           ],
           [
             "00zero-zero/pair-engineering-lab",
@@ -6472,16 +6508,8 @@
             425
           ],
           [
-            "HKUDS/nanobot",
-            5868
-          ],
-          [
             "browser-use/jev-ultrafast",
             121
-          ],
-          [
-            "browser-use/browser-harness",
-            832
           ]
         ],
         "releases": [
@@ -6511,5 +6539,5 @@
       }
     }
   },
-  "generatedAt": "2026-09-22T15:45:36.053Z"
+  "generatedAt": "2026-09-22T16:16:07.574Z"
 }
