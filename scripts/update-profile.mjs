@@ -3184,10 +3184,7 @@ const tickerSvg = (themeName) => {
 const selectedSystemsConstellationSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos;
-  const validTimes = sourceRepos.flatMap(repo => [
-    Date.parse(repo.created_at || ''),
-    Date.parse(repo.pushed_at || '')
-  ]).filter(Number.isFinite);
+  const validTimes = sourceRepos.map(repo => Date.parse(repo.created_at || '')).filter(Number.isFinite);
   const nowMs = Date.now();
   const startMs = validTimes.length ? Math.min(...validTimes) : nowMs - 365 * 86400000;
   const endMs = Math.max(nowMs, ...(validTimes.length ? validTimes : [nowMs]));
@@ -3204,29 +3201,26 @@ const selectedSystemsConstellationSvg = (themeName) => {
     const language = repo.language || 'Source';
     const color = languageColor(language, signalColor(i));
     const created = Date.parse(repo.created_at || '') || startMs;
-    const pushed = Date.parse(repo.pushed_at || '') || created;
-    const recent = nowMs - pushed <= 30 * 86400000;
     const trackX = x + 10;
     const trackW = 300;
     const createdX = trackX + ((created - startMs) / spanMs) * trackW;
-    const pushedX = trackX + ((pushed - startMs) / spanMs) * trackW;
-    const activeSpan = Math.max(1, pushed - created);
-    const lifetimeRatio = Math.max(0, Math.min(1, activeSpan / spanMs));
-    const markerR = 3.1 + lifetimeRatio * 2.4 + (recent ? .7 : 0);
+    const presentX = trackX + trackW;
+    const tenureSpan = Math.max(1, nowMs - created);
+    const tenureRatio = Math.max(0, Math.min(1, tenureSpan / spanMs));
+    const markerR = 3.4 + tenureRatio * 2.2;
     const createdDate = String(repo.created_at || '').slice(0, 10) || '—';
-    const pushedDate = String(repo.pushed_at || '').slice(0, 10) || '—';
 
-    return '<g data-system-lifecycle="' + i + '" data-system-recent="' + (recent ? 'true' : 'false') + '">' +
+    return '<g data-system-lifecycle="' + i + '" data-system-tenure="creation-to-present">' +
       '<text x="' + (x + 10) + '" y="' + (y + 18) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="18" font-style="italic">' + xml(compactText(repo.name, 22)) + '</text>' +
       '<text x="' + (x + 310) + '" y="' + (y + 18) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" text-anchor="end">' + xml(language) + '</text>' +
       '<line x1="' + trackX + '" y1="' + (y + 54) + '" x2="' + (trackX + trackW) + '" y2="' + (y + 54) + '" stroke="' + t.line + '" stroke-width="1"/>' +
-      '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + pushedX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".62"/>' +
+      '<line x1="' + createdX.toFixed(1) + '" y1="' + (y + 54) + '" x2="' + presentX.toFixed(1) + '" y2="' + (y + 54) + '" stroke="' + color + '" stroke-width="2.4" opacity=".52"/>' +
       '<circle cx="' + createdX.toFixed(1) + '" cy="' + (y + 54) + '" r="3.2" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
-      '<circle cx="' + pushedX.toFixed(1) + '" cy="' + (y + 54) + '" r="' + markerR.toFixed(1) + '" fill="' + color + '" opacity="' + (recent ? '.92' : '.60') + '">' +
-        (recent ? '<animate attributeName="r" values="' + Math.max(2.8, markerR * .78).toFixed(1) + ';' + Math.min(7.4, markerR * 1.18).toFixed(1) + ';' + Math.max(2.8, markerR * .78).toFixed(1) + '" dur="' + (6.2 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+      '<circle cx="' + presentX.toFixed(1) + '" cy="' + (y + 54) + '" r="' + markerR.toFixed(1) + '" fill="' + color + '" opacity=".68">' +
+        '<animate attributeName="opacity" values=".42;.82;.42" dur="' + (7.0 + i * .55).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<text x="' + trackX + '" y="' + (y + 82) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(createdDate) + '</text>' +
-      '<text x="' + (trackX + trackW) + '" y="' + (y + 82) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">' + xml(pushedDate) + '</text>' +
+      '<text x="' + (trackX + trackW) + '" y="' + (y + 82) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="end">NOW</text>' +
     '</g>';
   }).join('');
 
@@ -3234,13 +3228,13 @@ const selectedSystemsConstellationSvg = (themeName) => {
     '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 13, height, 'systems') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">SYSTEM LIFECYCLE / 13</text>' +
-    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → latest public push</text>' +
-    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Comparable repository lifetimes · color = primary language · beacon size = active lifetime · pulse = active / 30d.</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Comparable public project tenures · color = primary language · beacon size = portfolio age.</text>' +
     '<line x1="64" y1="122" x2="1136" y2="122" stroke="' + t.line + '"/>' +
     '<rect x="64" y="132" width="36" height="' + Math.max(120, height - 164) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="64;1100;64" dur="28s" repeatCount="indefinite"/></rect>' +
     nodes +
-    '<text x="64" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATED → LATEST PUSH</text>' +
-    '<text x="600" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">SAME TIME SCALE · LIVE REPOSITORY LIFECYCLES</text>' +
+    '<text x="64" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATED → PRESENT</text>' +
+    '<text x="600" y="' + (height - 22) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" text-anchor="middle">SAME TIME SCALE · PUBLIC PROJECT TENURE</text>' +
     sectionChrome(t, 13, height, 'systems') +
     svgBrandMark(t, 1136, height - 22) +
   '</svg>';
@@ -4217,10 +4211,7 @@ const longViewSvg = (themeName) => {
   const t = themes[themeName];
   const repos = longViewRepos;
   const nowMs = Date.now();
-  const timeValues = repos.flatMap(repo => [
-    Date.parse(repo.created_at || ''),
-    Date.parse(repo.pushed_at || '')
-  ]).filter(Number.isFinite);
+  const timeValues = repos.map(repo => Date.parse(repo.created_at || '')).filter(Number.isFinite);
   const startMs = timeValues.length ? Math.min(...timeValues) : nowMs - 365 * 86400000;
   const endMs = Math.max(nowMs, ...(timeValues.length ? timeValues : [nowMs]));
   const spanMs = Math.max(1, endMs - startMs);
@@ -4243,20 +4234,18 @@ const longViewSvg = (themeName) => {
   const rows = repos.map((repo, i) => {
     const y = 166 + i * 46;
     const created = Date.parse(repo.created_at || '') || startMs;
-    const pushed = Date.parse(repo.pushed_at || '') || created;
     const createdX = xFor(created);
-    const pushedX = xFor(pushed);
-    const recent = nowMs - pushed <= 30 * 86400000;
+    const presentX = right;
     const language = repo.language || 'Source';
     const color = languageColor(language, signalColor(i));
-    return '<g data-repo-lifecycle="' + i + '" data-repo="' + xml(repo.name) + '" data-recent="' + (recent ? 'true' : 'false') + '">' +
+    return '<g data-repo-lifecycle="' + i + '" data-repo="' + xml(repo.name) + '" data-repo-tenure="creation-to-present">' +
       '<text x="64" y="' + (y - 3) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="15" font-style="italic">' + xml(compactText(repo.name, 24)) + '</text>' +
       '<text x="64" y="' + (y + 14) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">' + xml(language) + '</text>' +
       '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width=".8"/>' +
-      '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + pushedX.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="2.6" opacity=".58"/>' +
+      '<line x1="' + createdX.toFixed(1) + '" y1="' + y + '" x2="' + presentX.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="2.6" opacity=".48"/>' +
       '<circle cx="' + createdX.toFixed(1) + '" cy="' + y + '" r="3" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
-      '<circle cx="' + pushedX.toFixed(1) + '" cy="' + y + '" r="3.8" fill="' + color + '" opacity="' + (recent ? '.92' : '.64') + '">' +
-        (recent ? '<animate attributeName="r" values="3;5.6;3" dur="' + (6 + i * .55).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+      '<circle cx="' + presentX.toFixed(1) + '" cy="' + y + '" r="3.8" fill="' + color + '" opacity=".64">' +
+        '<animate attributeName="opacity" values=".38;.76;.38" dur="' + (7.2 + i * .55).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
     '</g>';
   }).join('');
@@ -4267,15 +4256,15 @@ const longViewSvg = (themeName) => {
     '<rect width="1200" height="' + height + '" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 18, height, 'long') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PORTFOLIO EVOLUTION / 18</text>' +
-    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Repositories across their public lifetimes</text>' +
-    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Each lane spans creation → latest public push · color = primary language.</text>' +
+    '<text x="64" y="80" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Repositories across their public tenures</text>' +
+    '<text x="64" y="104" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">Each lane spans creation → present · color = primary language.</text>' +
     '<text x="1136" y="80" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" text-anchor="end">' +
-      repos.length + ' REPOS · ' + totals.active30 + ' ACTIVE/30D · ' + languageCount + ' LANGUAGES · SINCE ' + earliest +
+      repos.length + ' REPOS · ' + languageCount + ' LANGUAGES · SINCE ' + earliest +
     '</text>' +
     '<line x1="64" y1="116" x2="1136" y2="116" stroke="' + t.line + '"/>' +
     ticks + rows +
     '<rect x="' + left + '" y="136" width="22" height="' + Math.max(80, height - 202) + '" fill="' + semanticColors.redShift + '" opacity=".025"><animate attributeName="x" values="' + left + ';' + (right - 22) + ';' + left + '" dur="31s" repeatCount="indefinite"/></rect>' +
-    '<text x="64" y="' + (height - 28) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATION → LATEST PUBLIC PUSH · OPEN CIRCLE = ORIGIN · FILLED BEACON = CURRENT EDGE</text>' +
+    '<text x="64" y="' + (height - 28) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5">CREATION → PRESENT · OPEN CIRCLE = ORIGIN · FILLED BEACON = CURRENT HORIZON</text>' +
     sectionChrome(t, 18, height, 'long') +
     svgBrandMark(t, 1136, height - 18) +
   '</svg>';
@@ -4395,6 +4384,14 @@ const footerSvg = (themeName) => {
 };
 
 const zhSvgReplacements = [
+  ['Creation → present', '创建 → 当前'],
+  ['Comparable public project tenures · color = primary language · beacon size = portfolio age.', '可比较的公开项目存续期 · 颜色 = 主语言 · 信标大小 = 作品年龄。'],
+  ['CREATED → PRESENT', '创建 → 当前'],
+  ['SAME TIME SCALE · PUBLIC PROJECT TENURE', '统一时间尺度 · 公开项目存续期'],
+  ['Repositories across their public tenures', '公开仓库的存续时间场'],
+  ['Each lane spans creation → present · color = primary language.', '每条轨道表示创建 → 当前 · 颜色 = 主语言。'],
+  ['CREATION → PRESENT · OPEN CIRCLE = ORIGIN · FILLED BEACON = CURRENT HORIZON', '创建 → 当前 · 空心圆 = 起点 · 实心信标 = 当前边界'],
+  ['OPEN = CREATED · FILLED = CURRENT HORIZON', '空心 = 创建 · 实心 = 当前边界'],
   ['Questions become models. Models become code. Reality tests both.', '问题成为模型。模型成为代码。现实检验二者。'],
   ['Questions become models. Models become code.', '问题成为模型。模型成为代码。'],
   ['Reality tests both.', '现实检验二者。'],
@@ -4582,7 +4579,7 @@ const zhSvgReplacements = [
   ['SYSTEM LIFECYCLE / 13', '系统生命周期 / 13'],
   ['SYSTEM LIFECYCLE', '系统生命周期'],
   ['Creation → latest public push', '创建 → 最近公开推送'],
-  ['Creation → latest push', '创建 → 最近推送'],
+  ['Creation → present', '创建 → 最近推送'],
   ['Comparable repository lifetimes · color = primary language · beacon size = active lifetime · pulse = active / 30d.', '可比较的仓库生命周期 · 颜色 = 主语言 · 信标大小 = 活跃生命周期 · 脉冲 = 近 30 天活跃。'],
   ['CREATED → LATEST PUSH', '创建 → 最近推送'],
   ['SAME TIME SCALE · LIVE REPOSITORY LIFECYCLES', '统一时间尺度 · 实时仓库生命周期'],
@@ -4592,7 +4589,7 @@ const zhSvgReplacements = [
   ['Repositories across their public lifetimes', '公开生命周期中的仓库演化'],
   ['Each lane spans creation → latest public push · color = primary language.', '每条轨道表示创建 → 最近公开推送 · 颜色 = 主语言。'],
   ['CREATION → LATEST PUBLIC PUSH · OPEN CIRCLE = ORIGIN · FILLED BEACON = CURRENT EDGE', '创建 → 最近公开推送 · 空心圆 = 起点 · 实心信标 = 当前边界'],
-  ['OPEN = CREATED · FILLED = LATEST PUBLIC PUSH', '空心 = 创建 · 实心 = 最近公开推送'],
+  ['OPEN = CREATED · FILLED = CURRENT HORIZON', '空心 = 创建 · 实心 = 最近公开推送'],
   ['SYSTEM CONSTELLATION / 13', '系统星座 / 13'],
   ['Selected systems', '精选系统'],
   ['Selected systems in live orbit', '精选系统实时轨道'],
@@ -5537,7 +5534,7 @@ const mobileSystemsSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos;
   const nowMs = Date.now();
-  const validTimes = sourceRepos.flatMap(repo => [Date.parse(repo.created_at || ''), Date.parse(repo.pushed_at || '')]).filter(Number.isFinite);
+  const validTimes = sourceRepos.map(repo => Date.parse(repo.created_at || '')).filter(Number.isFinite);
   const startMs = validTimes.length ? Math.min(...validTimes) : nowMs - 365 * 86400000;
   const endMs = Math.max(nowMs, ...(validTimes.length ? validTimes : [nowMs]));
   const spanMs = Math.max(1, endMs - startMs);
@@ -5550,21 +5547,19 @@ const mobileSystemsSvg = (themeName) => {
     const language = repo.language || 'Source';
     const color = languageColor(language, signalColor(i));
     const created = Date.parse(repo.created_at || '') || startMs;
-    const pushed = Date.parse(repo.pushed_at || '') || created;
-    const recent = nowMs - pushed <= 30 * 86400000;
     const x0 = trackLeft + ((created - startMs) / spanMs) * trackW;
-    const x1 = trackLeft + ((pushed - startMs) / spanMs) * trackW;
-    return '<g data-mobile-system-lifecycle="' + i + '" data-system-recent="' + (recent ? 'true' : 'false') + '">' +
+    const x1 = trackRight;
+    return '<g data-mobile-system-lifecycle="' + i + '" data-system-tenure="creation-to-present">' +
       '<text x="34" y="' + (y - 12) + '" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="19" font-style="italic">' + xml(compactText(repo.name, 20)) + '</text>' +
       '<text x="34" y="' + (y + 15) + '" fill="' + color + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(language) + '</text>' +
       '<line x1="' + trackLeft + '" y1="' + y + '" x2="' + trackRight + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + x1.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3" opacity=".62"/>' +
       '<circle cx="' + x0.toFixed(1) + '" cy="' + y + '" r="3.4" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
-      '<circle cx="' + x1.toFixed(1) + '" cy="' + y + '" r="4.2" fill="' + color + '">' +
-        (recent ? '<animate attributeName="r" values="3.2;5.8;3.2" dur="' + (6.2 + i * .55).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+      '<circle cx="' + x1.toFixed(1) + '" cy="' + y + '" r="4.2" fill="' + color + '" opacity=".68">' +
+        '<animate attributeName="opacity" values=".42;.82;.42" dur="' + (7.0 + i * .55).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
       '<text x="' + trackLeft + '" y="' + (y + 30) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">' + xml(String(repo.created_at || '').slice(0, 10)) + '</text>' +
-      '<text x="' + trackRight + '" y="' + (y + 30) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="end">' + xml(String(repo.pushed_at || '').slice(0, 10)) + '</text>' +
+      '<text x="' + trackRight + '" y="' + (y + 30) + '" fill="' + t.soft + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="end">NOW</text>' +
     '</g>';
   }).join('');
 
@@ -5572,7 +5567,7 @@ const mobileSystemsSvg = (themeName) => {
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
     cosmicEditorialAtmosphereSvg(t, 13, height, 'systems', { width: 720, mobile: true }) +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEM LIFECYCLE</text>' +
-    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → latest push</text>' +
+    '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="' + t.line + '"/>' +
     '<rect x="' + trackLeft + '" y="128" width="18" height="' + Math.max(180, height - 182) + '" fill="' + semanticColors.cyan + '" opacity=".035"><animate attributeName="x" values="' + trackLeft + ';' + (trackRight - 18) + ';' + trackLeft + '" dur="27s" repeatCount="indefinite"/></rect>' +
     rows +
@@ -5694,7 +5689,7 @@ const mobileLongViewSvg = (themeName) => {
   const footerSpace = 78;
   const height = Math.max(580, firstRowY + Math.max(0,repos.length-1)*rowPitch + footerSpace);
   const nowMs = Date.now();
-  const timeValues = repos.flatMap(repo => [Date.parse(repo.created_at || ''), Date.parse(repo.pushed_at || '')]).filter(Number.isFinite);
+  const timeValues = repos.map(repo => Date.parse(repo.created_at || '')).filter(Number.isFinite);
   const startMs = timeValues.length ? Math.min(...timeValues) : nowMs - 365 * 86400000;
   const endMs = Math.max(nowMs, ...(timeValues.length ? timeValues : [nowMs]));
   const spanMs = Math.max(1, endMs - startMs);
@@ -5703,9 +5698,7 @@ const mobileLongViewSvg = (themeName) => {
   const rows = repos.map((repo,i) => {
     const y = firstRowY + i * rowPitch;
     const created = Date.parse(repo.created_at || '') || startMs;
-    const pushed = Date.parse(repo.pushed_at || '') || created;
-    const recent = nowMs - pushed <= 30 * 86400000;
-    const x0 = xFor(created), x1 = xFor(pushed);
+    const x0 = xFor(created), x1 = right;
     const language = repo.language || 'Source';
     const color = languageColor(language, signalColor(i));
     return '<g data-mobile-repo-lifecycle="' + i + '">' +
@@ -5714,8 +5707,8 @@ const mobileLongViewSvg = (themeName) => {
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + right + '" y2="' + y + '" stroke="' + t.line + '" stroke-width="1"/>' +
       '<line x1="' + x0.toFixed(1) + '" y1="' + y + '" x2="' + x1.toFixed(1) + '" y2="' + y + '" stroke="' + color + '" stroke-width="3" opacity=".60"/>' +
       '<circle cx="' + x0.toFixed(1) + '" cy="' + y + '" r="3.3" fill="' + t.bg + '" stroke="' + color + '" stroke-width="1.2"/>' +
-      '<circle cx="' + x1.toFixed(1) + '" cy="' + y + '" r="4" fill="' + color + '">' +
-        (recent ? '<animate attributeName="r" values="3;5.5;3" dur="' + (6.4 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/>' : '') +
+      '<circle cx="' + x1.toFixed(1) + '" cy="' + y + '" r="4" fill="' + color + '" opacity=".64">' +
+        '<animate attributeName="opacity" values=".38;.76;.38" dur="' + (7.2 + i * .5).toFixed(1) + 's" repeatCount="indefinite"/>' +
       '</circle>' +
     '</g>';
   }).join('');
