@@ -3278,8 +3278,7 @@ const activityFlowSvg = (themeName) => {
     cosmicEditorialAtmosphereSvg(t, 14, 390, 'activity') +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">ACTIVITY FLOW / 14</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Two chronologies, no activity score</text>' +
-    '<text x="64" y="98" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">OBJECTIVE STAR / FORK SIGNALS ONLY · NO ACTIVITY OR PORTFOLIO-SIZE METRICS</text>' +
-    '<line x1="64" y1="112" x2="1136" y2="112" stroke="' + t.line + '"/>' +
+    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
     '<text x="72" y="136" fill="' + semanticColors.blue + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">WORK STREAM</text>' +
     lane(work,190,semanticColors.blue,'work') +
     '<text x="72" y="252" fill="' + semanticColors.violet + '" font-family="Arial,Helvetica,sans-serif" font-size="9" font-weight="700" letter-spacing="1.4">RELEASE STREAM</text>' +
@@ -3800,7 +3799,8 @@ const milestonesSvg = (themeName) => {
     '<rect width="1200" height="390" fill="' + t.bg + '"/>' +
     '<text x="64" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">OBJECTIVE MILESTONES / 07</text>' +
     '<text x="64" y="78" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="28">Public adoption thresholds</text>' +
-    '<line x1="64" y1="98" x2="1136" y2="98" stroke="' + t.line + '"/>' +
+    '<text x="64" y="98" fill="' + t.muted + '" font-family="Arial,Helvetica,sans-serif" font-size="10">OBJECTIVE STAR / FORK SIGNALS ONLY · NO ACTIVITY OR PORTFOLIO-SIZE METRICS</text>' +
+    '<line x1="64" y1="112" x2="1136" y2="112" stroke="' + t.line + '"/>' +
     cells +
     kineticGlyph(t, 7, 1082, 58, .52) +
     svgBrandMark(t, 1136, 366) +
