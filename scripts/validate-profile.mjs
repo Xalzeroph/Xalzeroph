@@ -443,6 +443,8 @@ for (const forbidden of [
   'scripts/augment-snake-growth.mjs',
   'scripts/update-profile.mjs',
   'scripts/update-profile-platform.mjs',
+  'scripts/apply-profile-platform-visuals.mjs',
+  'scripts/apply-profile-art-direction.mjs',
   'scripts/render-profile-fallbacks.sh',
 ]) {
   if (integrityWorkflow.includes(forbidden)) {
@@ -458,6 +460,9 @@ for (const required of [
   if (!integrityWorkflow.includes(required)) {
     fail('profile integrity workflow is missing read-only validation: ' + required);
   }
+}
+if (!integrityWorkflow.includes('contents: read')) {
+  fail('profile integrity workflow must keep read-only contents permission');
 }
 
 const updaterSource = read('scripts/update-profile.mjs');
