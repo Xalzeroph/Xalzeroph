@@ -48,7 +48,7 @@
 
 **Xalzeroph** *(zal-ZEH-roff)* begins with **X**, the algebraic unknown.
 
-Within the name, `ZERO` remains intact; `ALEPH` is preserved in sequence — `A–L–E–P–H` — with both sharing the same `E`. Their overlap evokes $\aleph_0$, *aleph-zero*: the first infinite cardinal, the cardinality of the natural numbers.
+Within the name, `ZERO` remains intact; `ALEPH` is preserved in sequence — `A–L–E–P–H` — with both sharing the same `E`. Their overlap evokes ℵ₀, *aleph-zero*: the first infinite cardinal, the cardinality of the natural numbers.
 
 The name has a literary echo, too. In Borges, the Aleph is a single point containing every other point — the infinite held within the singular.
 
@@ -57,8 +57,8 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </details>
 
 <!-- current_signal starts -->
-<p align="left"><sub><b>LIVE WORK POINTERS</b></sub></p>
-<table data-profile-now-layout="readable-ledger" data-live-lane-count="3"><tbody><tr><td width="100%" valign="top"><sub><b>BUILDING</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>SHIPPING</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h1697868f.svg" height="32"></a></td></tr><tr><td width="100%" valign="top"><sub><b>CONTRIBUTING</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-haa3c95e4.svg" height="32"></a></td></tr></tbody></table>
+<p align="center"><sub><b>LIVE WORK POINTERS</b></sub></p>
+<table width="100%" data-profile-now-layout="full-width-signal-rail" data-live-lane-count="3"><tbody><tr><td width="33.333%" align="center" valign="middle"><sub><b>BUILDING</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>SHIPPING</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h1697868f.svg" height="32"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>CONTRIBUTING</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-haa3c95e4.svg" height="32"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->

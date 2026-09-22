@@ -268,6 +268,15 @@ if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social 
 if (!readme.includes('<sub><b>LIVE WORK POINTERS</b></sub>')) fail('English live work-pointer heading missing');
 if (!readmeZh.includes('<sub><b>实时工作指针</b></sub>')) fail('Chinese live work-pointer heading missing');
 
+for (const [locale, source] of readmes) {
+  if (source.includes('$\\aleph_0$')) {
+    fail(locale + ' name story must not expose raw TeX syntax for aleph-zero');
+  }
+  if (!source.includes('ℵ₀')) {
+    fail(locale + ' name story must render aleph-zero with the portable Unicode glyph ℵ₀');
+  }
+}
+
 if (!readme.includes('<summary><b>All public source repositories</b> · <sub>automatic fact index</sub></summary>')) {
   fail('English automatic repository catalog disclosure missing');
 }
@@ -618,8 +627,11 @@ for (const [locale, source] of readmes) {
     continue;
   }
 
-  if (!block.includes('data-profile-now-layout="readable-ledger"')) {
-    fail(locale + ' Current Signal must use the canonical readable-ledger composition');
+  if (!block.includes('data-profile-now-layout="full-width-signal-rail"')) {
+    fail(locale + ' Current Signal must use the canonical full-width signal-rail composition');
+  }
+  if (!block.includes('<table width="100%" data-profile-now-layout="full-width-signal-rail"')) {
+    fail(locale + ' Current Signal must explicitly span the README content width');
   }
   if (!block.includes('data-live-lane-count="' + expectedCount + '"')) {
     fail(locale + ' Current Signal lane count metadata does not match canonical now facts');
@@ -627,10 +639,13 @@ for (const [locale, source] of readmes) {
 
   const cellCount = (block.match(/<td\b/g) || []).length;
   const rowCount = (block.match(/<tr>/g) || []).length;
-  if (cellCount !== expectedCount || rowCount !== expectedCount) {
-    fail(locale + ' Current Signal must have one label/content row per canonical lane');
+  if (cellCount !== expectedCount || rowCount !== 1) {
+    fail(locale + ' Current Signal must render all canonical lanes in one full-width horizontal row');
   }
-  if (/rowspan=/.test(block) || /<td[^>]*>\s*<\/td>/.test(block)) {
+  if ((block.match(/align="center"/g) || []).length < expectedCount + 1) {
+    fail(locale + ' Current Signal lanes and heading must remain centered across the full-width rail');
+  }
+  if (/rowspan=|colspan=/.test(block) || /<td[^>]*>\s*<\/td>/.test(block)) {
     fail(locale + ' Current Signal must not contain spanning or empty placeholder cells');
   }
 

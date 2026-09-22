@@ -5433,18 +5433,20 @@ const currentSignalMarkdown = (locale = 'en') => {
 
 
   if (!lanes.length) {
-    return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
-      '<sub>—</sub>';
+    return '<p align="center"><sub><b>' + labels.title + '</b></sub></p>\n' +
+      '<p align="center"><sub>—</sub></p>';
   }
 
-  const rows = lanes.map(lane =>
-    '<tr><td width="100%" valign="top"><sub><b>' + labels[lane.id] + '</b></sub><br>' +
-      lane.body + '</td></tr>'
+  const laneWidth = (100 / lanes.length).toFixed(3);
+  const cells = lanes.map(lane =>
+    '<td width="' + laneWidth + '%" align="center" valign="middle">' +
+      '<sub><b>' + labels[lane.id] + '</b></sub><br>' +
+      lane.body + '</td>'
   ).join('');
 
-  return '<p align="left"><sub><b>' + labels.title + '</b></sub></p>\n' +
-    '<table data-profile-now-layout="readable-ledger" data-live-lane-count="' + lanes.length + '">' +
-      '<tbody>' + rows + '</tbody></table>';
+  return '<p align="center"><sub><b>' + labels.title + '</b></sub></p>\n' +
+    '<table width="100%" data-profile-now-layout="full-width-signal-rail" data-live-lane-count="' + lanes.length + '">' +
+      '<tbody><tr>' + cells + '</tr></tbody></table>';
 };
 
 const selectedSystemsMarkdown = (locale = 'en') => {
