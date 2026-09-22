@@ -212,10 +212,14 @@ async function captureSurface(entry) {
       });
       await withTimeout(expired, 4000, 'virtual time advance');
 
-      const screenshot = await pageSocket.call('Page.captureScreenshot', {
-        format: 'png',
-        fromSurface: true,
-      });
+      const screenshot = await withTimeout(
+        pageSocket.call('Page.captureScreenshot', {
+          format: 'png',
+          fromSurface: true,
+        }),
+        8000,
+        'screenshot capture',
+      );
       const frame = path.join(outputDir, 'frame-' + String(index).padStart(2, '0') + '.png');
       await fs.writeFile(frame, Buffer.from(screenshot.data, 'base64'));
     }
