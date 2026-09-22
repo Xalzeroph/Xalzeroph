@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
-import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_DISCLOSURE_BY_LOCALE, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_VIEW_CAPACITY } from './profile-composition-contracts.mjs';
 import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
@@ -1063,29 +1063,29 @@ const allLanguages = [...languageBytes.entries()]
 const themes = {
   light: {
     bg: '#f8fafc',
-    ink: '#101522',
-    muted: '#596579',
-    soft: '#7b879a',
-    line: '#d8dee8',
+    ink: '#0b101b',
+    muted: '#4f5c70',
+    soft: '#6d7889',
+    line: '#cbd3df',
     ghost: '#eef2f7'
   },
   dark: {
-    bg: '#050811',
-    ink: '#f1f5fb',
-    muted: '#9ba8bc',
-    soft: '#66758d',
-    line: '#1c2940',
-    ghost: '#0a111f'
+    bg: '#02050b',
+    ink: '#f4f7fb',
+    muted: '#a7b4c7',
+    soft: '#74839c',
+    line: '#243552',
+    ghost: '#07101d'
   }
 };
 
 const cosmicTheme = {
-  bg: '#02040a',
-  ink: '#f3f7ff',
-  muted: '#a7b5cc',
-  soft: '#70809b',
-  line: '#1a2940',
-  ghost: '#08111f'
+  bg: '#010309',
+  ink: '#f6f9ff',
+  muted: '#b0bdd0',
+  soft: '#7788a4',
+  line: '#213653',
+  ghost: '#06101d'
 };
 
 const semanticColors = {
@@ -1281,8 +1281,8 @@ const volumetricNebulaSvg = (width, height, index, domainId = 'field', options =
   const mobile = Boolean(options.mobile);
   const intensity = Math.max(.35, Math.min(1.25, Number(options.intensity ?? .78)));
   const focusWeight = Math.max(.35, Math.min(1, Number(options.focusWeight ?? .70)));
-  const motionAmplitude = Math.max(.6, Number(options.motionAmplitude ?? 1));
-  const durationScale = Math.max(.72, Number(options.durationScale ?? 1));
+  const motionAmplitude = Math.max(.85, Number(options.motionAmplitude ?? 1) * PROFILE_PERCEPTUAL_MOTION.nebulaAmplitudeScale);
+  const durationScale = Math.max(.50, Number(options.durationScale ?? 1) * PROFILE_PERCEPTUAL_MOTION.desktopTimeScale);
   const safeId = String(domainId).replace(/[^a-z0-9-]+/gi, '-').toLowerCase();
   const prefix = 'vol-nebula-' + safeId + '-' + index + (mobile ? '-m' : '-d');
   const colorA = options.colorA || signalColor(index);
@@ -1293,9 +1293,9 @@ const volumetricNebulaSvg = (width, height, index, domainId = 'field', options =
   const spreadX = width * (mobile ? .44 : .38);
   const spreadY = height * (mobile ? .26 : .24);
   const warpScale = (mobile ? 12 : 18) * intensity;
-  const farOpacity = (.088 + intensity * .094) * (.75 + focusWeight * .25);
-  const midOpacity = (.112 + intensity * .116) * (.76 + focusWeight * .24);
-  const nearOpacity = (.064 + intensity * .086) * (.74 + focusWeight * .26);
+  const farOpacity = (.102 + intensity * .108) * (.75 + focusWeight * .25);
+  const midOpacity = (.132 + intensity * .138) * (.76 + focusWeight * .24);
+  const nearOpacity = (.078 + intensity * .102) * (.74 + focusWeight * .26);
   const dur = seconds => (seconds * durationScale).toFixed(1);
 
   return '<g data-volumetric-nebula="' + safeId + '" data-nebula-motion="turbulence-drift-breathe" data-nebula-animated="true"' +
@@ -1311,18 +1311,18 @@ const volumetricNebulaSvg = (width, height, index, domainId = 'field', options =
         '</feDisplacementMap>' +
       '</filter>' +
       '<radialGradient id="' + prefix + '-far" cx=".5" cy=".5" r=".5">' +
-        '<stop offset="0" stop-color="' + colorC + '" stop-opacity=".82"/>' +
-        '<stop offset=".48" stop-color="' + colorA + '" stop-opacity=".34"/>' +
+        '<stop offset="0" stop-color="' + colorC + '" stop-opacity=".90"/>' +
+        '<stop offset=".48" stop-color="' + colorA + '" stop-opacity=".40"/>' +
         '<stop offset="1" stop-color="' + colorA + '" stop-opacity="0"/>' +
       '</radialGradient>' +
       '<radialGradient id="' + prefix + '-mid" cx=".5" cy=".5" r=".5">' +
-        '<stop offset="0" stop-color="' + colorB + '" stop-opacity=".62"/>' +
-        '<stop offset=".44" stop-color="' + colorA + '" stop-opacity=".30"/>' +
+        '<stop offset="0" stop-color="' + colorB + '" stop-opacity=".72"/>' +
+        '<stop offset=".44" stop-color="' + colorA + '" stop-opacity=".36"/>' +
         '<stop offset="1" stop-color="' + colorB + '" stop-opacity="0"/>' +
       '</radialGradient>' +
       '<radialGradient id="' + prefix + '-near" cx=".5" cy=".5" r=".5">' +
-        '<stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".46"/>' +
-        '<stop offset=".38" stop-color="' + colorB + '" stop-opacity=".22"/>' +
+        '<stop offset="0" stop-color="' + semanticColors.blueBright + '" stop-opacity=".56"/>' +
+        '<stop offset=".38" stop-color="' + colorB + '" stop-opacity=".28"/>' +
         '<stop offset="1" stop-color="' + colorB + '" stop-opacity="0"/>' +
       '</radialGradient>' +
     '</defs>' +
