@@ -101,7 +101,7 @@ render_one() {
   local safe tmp height out temp_out unique_frames gif_size
   safe="$(basename "${src%.svg}")"
   tmp="$(mktemp -d "$work_root/${safe}.XXXXXX")"
-  trap 'rm -rf "$tmp"' EXIT
+  trap "rm -rf -- '$tmp'" EXIT
 
   height="$(python3 - "$src" <<'PY'
 import re, sys
@@ -111,7 +111,17 @@ print(max(160, min(1000, round(float(match.group(2)) if match else 420))))
 PY
 )"
 
-  node "$CAPTURE" "$CHROME" "$src" "$tmp/frames" "$height" "$TIMES"
+  local attempt=1
+  while ! node "$CAPTURE" "$CHROME" "$src" "$tmp/frames" "$height" "$TIMES"; do
+    if (( attempt >= 3 )); then
+      echo "Fallback capture failed after $attempt attempts: $src" >&2
+      return 1
+    fi
+    echo "Retrying fallback capture ($attempt/3): $src" >&2
+    rm -rf "$tmp/frames"
+    sleep "$attempt"
+    attempt=$((attempt + 1))
+  done
 
   unique_frames="$(sha256sum "$tmp"/frames/frame-*.png | awk '{print $1}' | sort -u | wc -l)"
   if (( unique_frames < 2 )); then
