@@ -1248,7 +1248,9 @@ for (const asset of expectedAssets) {
   if (readableFontSizes.length && Math.min(...readableFontSizes) < 12) {
     fail('profile SVG contains text below the 12px readability floor: ' + asset + ' (' + Math.min(...readableFontSizes) + 'px)');
   }
-  const tonalSeparator = source.includes('data-visual-grammar="event-horizon-transition"');
+  const tonalSeparator =
+    source.includes('data-visual-grammar="event-horizon-transition"') ||
+    source.includes('data-visual-grammar="cosmic-domain-continuum"');
   if (tonalSeparator) {
     if (height !== 118) {
       fail('Event Horizon tonal separator must preserve historical 118px height: ' + asset + ' (' + height + ')');
