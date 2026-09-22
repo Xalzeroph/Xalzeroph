@@ -157,6 +157,12 @@
 
 </details>
 
+<picture data-cosmic-boundary="research">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-research-horizon-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-research-horizon-zh-light.svg">
+  <img alt="进入研究与技术域的动态光谱星云过渡。" src="./assets/profile-research-horizon-zh-light.svg" width="100%">
+</picture>
+
 ## 研究与技术
 
 <picture>
@@ -220,6 +226,12 @@
 
 <!-- writing_stream ends -->
 
+<picture data-cosmic-boundary="open">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-open-horizon-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-open-horizon-zh-light.svg">
+  <img alt="进入开源协作域的动态星流过渡。" src="./assets/profile-open-horizon-zh-light.svg" width="100%">
+</picture>
+
 ## 开源协作
 
 <picture>
@@ -253,6 +265,12 @@
 
 </details>
 <!-- collaboration_stream ends -->
+
+<picture data-cosmic-boundary="activity">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-activity-horizon-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-activity-horizon-zh-light.svg">
+  <img alt="进入活动域的动态流星过渡。" src="./assets/profile-activity-horizon-zh-light.svg" width="100%">
+</picture>
 
 ## 活动
 
@@ -338,6 +356,12 @@
 <!-- activity_stream ends -->
 
 </details>
+
+<picture data-cosmic-boundary="adoption">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-adoption-horizon-zh-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-adoption-horizon-zh-light.svg">
+  <img alt="进入公开采用域的动态观测透镜过渡。" src="./assets/profile-adoption-horizon-zh-light.svg" width="100%">
+</picture>
 
 ## 公开采用
 
