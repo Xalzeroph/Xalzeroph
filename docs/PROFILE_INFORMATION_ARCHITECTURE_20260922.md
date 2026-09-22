@@ -49,7 +49,7 @@ Question answered: **What has been built?**
 Owned surfaces:
 - portfolio-only Galaxy;
 - Systems map;
-- selected repository details;
+- selected project notes;
 - complete public-source repository index;
 - portfolio lifecycle timefield / archive bridge.
 
@@ -201,7 +201,7 @@ Default visible:
 
 Collapsed evidence:
 - name semantics;
-- selected repository details;
+- selected project notes;
 - full repository catalog;
 - portfolio timeline;
 - research mosaic/topology;
