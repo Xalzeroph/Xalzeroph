@@ -6058,29 +6058,20 @@ const githubHeadingAnchor = (heading) => String(heading || '')
 
 const profileIndexMarkdown = (source, locale = 'en') => {
   const headings = profileHeadings(source);
-
   if (!headings.length) return '';
-
   const links = headings.map(heading =>
     linkChip(heading, '#' + githubHeadingAnchor(heading))
   );
-
   const rows = [];
   for (let i = 0; i < links.length; i += 4) {
     rows.push(links.slice(i, i + 4).join(' &nbsp;·&nbsp; '));
   }
-
-  const visual = locale === 'zh'
-    ? '<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-zh-dark.svg">\n  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-zh-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">\n  <img alt="由当前 README 章节结构自动生成的深空阅读索引。" src="./assets/profile-navigation-zh-light.svg" width="100%">\n</picture>'
-    : '<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-dark.svg">\n  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-light.svg">\n  <img alt="Dynamic deep-field index generated from the current README section structure." src="./assets/profile-navigation-light.svg" width="100%">\n</picture>';
-
-  return visual + '\n\n<p align="center"><sub>' +
+  return '<p align="center" data-profile-index="compact-clickable-v1"><sub>' +
     (locale === 'zh' ? '档案索引' : 'PROFILE INDEX') +
     '</sub><br>' +
     rows.join('<br>') +
     '</p>';
 };
-
 
 const mobileHeaderSvg = (themeName) => {
   const t = cosmicTheme;

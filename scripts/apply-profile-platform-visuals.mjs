@@ -119,7 +119,7 @@ const technologyOverlay=(source,dark)=>{
     return '<g data-engineering-technology="'+esc(name)+'">'+
       '<circle cx="'+x.toFixed(1)+'" cy="'+(y-5).toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+color+'" opacity=".72"><animate attributeName="opacity" values=".42;.92;.42" dur="'+(7+i*.7).toFixed(1)+'s" repeatCount="indefinite"/></circle>'+
       '<text x="'+(x+16).toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+p.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700">'+esc(name)+'</text>'+
-      '<text x="'+(x+16).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" fill="'+p.muted+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">'+n+' repo'+(n===1?'':'s')+'</text>'+
+      '<text x="'+(x+16).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" fill="'+p.muted+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">'+(zh?(n+' 个仓库'):(n+' repo'+(n===1?'':'s')))+'</text>'+
     '</g>';
   }).join('');
   const heading='<text x="'+(w*.56).toFixed(1)+'" y="126" fill="'+p.violet+'" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="800" letter-spacing="1.4">'+esc(field)+'</text>';
