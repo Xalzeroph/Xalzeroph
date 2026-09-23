@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_ART_DIRECTION, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY } from './profile-visual-contracts.mjs';
+import { PROFILE_AESTHETIC_CONTRACT, PROFILE_ART_DIRECTION, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const ASSETS=path.join(ROOT,'assets');
@@ -63,8 +63,8 @@ const perceptualPass=(source,{dark=false,mobile=false,transition=false,surface='
   const css=
     (dark?'svg[data-perceptual-motion-contract] > rect:first-of-type{fill:#010309}':'')+
     '[data-cosmic-atmosphere]{opacity:'+(dark?'.95':'.90')+'}'+
-    '[data-volumetric-nebula]{filter:saturate('+saturation+') contrast('+contrast+') brightness('+brightness+')}'+
-    '[data-nebula-support-field]{filter:saturate('+Math.min(.86,saturation)+') contrast('+(contrast+.05).toFixed(2)+') brightness('+(brightness+.04).toFixed(2)+')}'+
+    '[data-volumetric-nebula]{filter:saturate('+Math.min(.78,saturation)+') contrast('+(contrast+.02).toFixed(2)+') brightness('+brightness+')}'+
+    '[data-nebula-support-field]{filter:saturate('+Math.min(.74,saturation)+') contrast('+(contrast+.03).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
     '[data-deep-field-object]{filter:saturate('+Math.min(.88,saturation+.02)+') contrast('+(contrast+.08).toFixed(2)+') brightness('+(brightness+.05).toFixed(2)+')}'+
     '[data-animated-starfield]{filter:saturate('+Math.min(.9,saturation+.02)+') contrast('+(contrast+.06).toFixed(2)+') brightness('+(brightness+.03).toFixed(2)+')}'+
     '[data-v57-gravity-field],[data-v57-galaxy-field],[data-v57-systems-field],[data-v57-research-field],[data-v57-collaboration-field],[data-v57-activity-field],[data-v57-observatory-field]{filter:contrast('+(contrast+.04).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
@@ -80,49 +80,70 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
 });
 
 const heroArt=(source,dark,mobile)=>{
-  const {w,h}=box(source),p=palette(dark),cx=w*(mobile?.73:.82),cy=h*(mobile?.63:.48);
+  const {w,h}=box(source),p=palette(dark);
+  const cx=w*(mobile?.54:.70),cy=h*(mobile?.72:.50);
+  const core=mobile?52:60,ring=core*(mobile?1.38:1.42);
+  const discRx=ring*(mobile?1.82:1.96),discRy=ring*(mobile?.34:.36);
   source=appendStyle(source,
-    '[data-deep-field-object]{opacity:'+(mobile?'.36':'.48')+'}'+
-    '[data-galaxy-morphology]{opacity:'+(mobile?'.94':'.98')+'}'+
-    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.80':'.89')+'}'+
-    '[data-hero-secondary-population]{opacity:'+(mobile?'.60':'.70')+'}'+
-    '[data-hero-background-population]{opacity:'+(mobile?'.38':'.47')+'}'+
-    '[data-nebula-support-field^="hero"]{opacity:'+(mobile?'.92':'.96')+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?(mobile?'.42':'.52'):(mobile?'.26':'.34'))+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?(mobile?'.56':'.68'):(mobile?'.38':'.48'))+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?(mobile?'.38':'.49'):(mobile?'.25':'.34'))+'}'+
-    '[data-cosmic-scale="galaxy"]{filter:saturate(.82) contrast(1.12)}'
+    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.18':'.22')+'}'+
+    '[data-hero-secondary-population]{opacity:'+(mobile?'.40':'.46')+'}'+
+    '[data-hero-background-population]{opacity:'+(mobile?'.30':'.36')+'}'+
+    '[data-nebula-support-field^="hero"]{opacity:'+(mobile?'.48':'.56')+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?'.32':'.20')+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?'.38':'.24')+'}'+
+    '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?'.23':'.14')+'}'+
+    '[data-cosmic-scale="galaxy"]{filter:saturate(.68) contrast(1.08)}'
   );
-  const arcs=[1,1.34,1.72].map((s,i)=>
-    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*.18*s).toFixed(1)+'" ry="'+(h*.09*s).toFixed(1)+'" fill="none" stroke="'+(i===1?p.violet:p.blue)+'" stroke-width="'+(i===0?'1.1':'.7')+'" opacity="'+(.145-i*.016).toFixed(3)+'" stroke-dasharray="'+(3+i*2)+' '+(18+i*7)+'" transform="rotate(-11 '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(70+i*30)+'" dur="'+(22+i*11)+'s" repeatCount="indefinite"/></ellipse>'
-  ).join('');
-  const filaments=[
-    ['M '+(w*.58).toFixed(1)+' '+(h*.25).toFixed(1)+' C '+(w*.70).toFixed(1)+' '+(h*.18).toFixed(1)+' '+(w*.82).toFixed(1)+' '+(h*.37).toFixed(1)+' '+(w*.98).toFixed(1)+' '+(h*.22).toFixed(1),p.cyan],
-    ['M '+(w*.60).toFixed(1)+' '+(h*.69).toFixed(1)+' C '+(w*.73).toFixed(1)+' '+(h*.56).toFixed(1)+' '+(w*.84).toFixed(1)+' '+(h*.78).toFixed(1)+' '+(w*.99).toFixed(1)+' '+(h*.62).toFixed(1),p.violet],
-    ['M '+(w*.66).toFixed(1)+' '+(h*.43).toFixed(1)+' C '+(w*.76).toFixed(1)+' '+(h*.29).toFixed(1)+' '+(w*.90).toFixed(1)+' '+(h*.52).toFixed(1)+' '+(w*.98).toFixed(1)+' '+(h*.44).toFixed(1),p.blue]
-  ].map((row,i)=>
-    '<path d="'+row[0]+'" fill="none" stroke="'+row[1]+'" stroke-width="'+(mobile?.8:1.1)+'" opacity="'+(.125+i*.022).toFixed(3)+'" stroke-linecap="round" stroke-dasharray="'+(2+i)+' '+(18+i*8)+'"><animate attributeName="stroke-dashoffset" values="0;-'+(58+i*22)+'" dur="'+(18+i*7)+'s" repeatCount="indefinite"/></path>'
-  ).join('');
-  const beams=[0,1,2,3].map(i=>{
-    const y=cy-h*.12+i*h*.075;
-    const d='M '+(w*.67).toFixed(1)+' '+y.toFixed(1)+' C '+(w*.76).toFixed(1)+' '+(y-h*.055).toFixed(1)+' '+(w*.88).toFixed(1)+' '+(y+h*.055).toFixed(1)+' '+(w*.98).toFixed(1)+' '+(y-h*.02).toFixed(1);
-    return '<circle r="'+(mobile?1.1:1.4)+'" fill="'+(i%2?p.cyan:p.blue)+'" opacity=".56"><animateMotion path="'+d+'" dur="'+(12+i*2.8)+'s" repeatCount="indefinite" begin="-'+(i*2.3).toFixed(1)+'s"/></circle>';
-  }).join('');
-  return replaceMarker(source,'hero-deep-field','<g data-v57-gravity-field="lensing-filaments">'+arcs+filaments+beams+'</g>');
+  const id='bh-'+(mobile?'m':'d')+'-'+(dark?'d':'l');
+  const defs='<defs>'+
+    '<radialGradient id="'+id+'-lens" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="'+p.cyan+'" stop-opacity=".28"/><stop offset=".34" stop-color="'+p.blue+'" stop-opacity=".12"/><stop offset="1" stop-color="'+p.violet+'" stop-opacity="0"/></radialGradient>'+
+    '<linearGradient id="'+id+'-disc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+p.violet+'" stop-opacity=".08"/><stop offset=".22" stop-color="'+p.blue+'" stop-opacity=".58"/><stop offset=".49" stop-color="#f7fbff" stop-opacity="1"/><stop offset=".72" stop-color="'+p.cyan+'" stop-opacity=".78"/><stop offset="1" stop-color="'+p.violet+'" stop-opacity=".06"/></linearGradient>'+
+    '<filter id="'+id+'-glow" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="'+(mobile?6.5:8.5)+'"/></filter>'+
+    '<filter id="'+id+'-soft" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="'+(mobile?2.8:4.0)+'"/></filter>'+
+  '</defs>';
+  const lens='<g data-gravitational-lens="clean-radial-v1">'+
+    '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(ring*2.24).toFixed(1)+'" fill="url(#'+id+'-lens)" opacity=".30"><animate attributeName="opacity" values=".18;.36;.22;.18" dur="8.6s" repeatCount="indefinite"/></circle>'+
+    [1.55,1.88,2.24].map((s,i)=>'<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(ring*s).toFixed(1)+'" ry="'+(ring*s*.45).toFixed(1)+'" fill="none" stroke="'+(i===0?'#f3f7ff':i===1?p.cyan:p.violet)+'" stroke-width="'+(i===0?'.85':'.52')+'" opacity="'+(.105-i*.014).toFixed(3)+'" stroke-dasharray="'+(4+i*2)+' '+(24+i*9)+'" transform="rotate(-9 '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(92+i*31)+'" dur="'+(14+i*5)+'s" repeatCount="indefinite"/></ellipse>').join('')+
+  '</g>';
+  const left=(cx-discRx).toFixed(1),right=(cx+discRx).toFixed(1),ccx=cx.toFixed(1),ccy=cy.toFixed(1);
+  const backPath='M '+left+' '+ccy+' A '+discRx.toFixed(1)+' '+discRy.toFixed(1)+' 0 0 1 '+right+' '+ccy;
+  const frontPath='M '+right+' '+ccy+' A '+discRx.toFixed(1)+' '+discRy.toFixed(1)+' 0 0 1 '+left+' '+ccy;
+  const back='<g data-disc-layer="rear">'+
+    '<path d="'+backPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?13:17)+'" opacity=".24" filter="url(#'+id+'-glow)" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
+    '<path d="'+backPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?3.0:4.0)+'" opacity=".54" stroke-linecap="round" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
+  '</g>';
+  const photon='<g data-photon-ring="breathing-v1">'+
+    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+(ring*1.04).toFixed(1)+'" fill="none" stroke="'+p.cyan+'" stroke-width="'+(mobile?5.0:6.6)+'" opacity=".18" filter="url(#'+id+'-glow)"/>'+
+    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+ring.toFixed(1)+'" fill="none" stroke="#f7fbff" stroke-width="'+(mobile?2.0:2.7)+'" opacity=".82" filter="url(#'+id+'-soft)"><animate attributeName="r" values="'+(ring*.97).toFixed(1)+';'+(ring*1.025).toFixed(1)+';'+(ring*.97).toFixed(1)+'" dur="4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".64;.98;.72;.64" dur="4.2s" repeatCount="indefinite"/></circle>'+
+    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+(ring*.91).toFixed(1)+'" fill="#000000" opacity=".998"/>'+
+    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+(core*.76).toFixed(1)+'" fill="#000000"/>'+
+  '</g>';
+  const front='<g data-disc-layer="front">'+
+    '<path d="'+frontPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?10:13)+'" opacity=".24" filter="url(#'+id+'-glow)" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
+    '<path d="'+frontPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?4.0:5.2)+'" opacity=".90" stroke-linecap="round" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
+    '<path d="'+frontPath+'" fill="none" stroke="#f7fbff" stroke-width="'+(mobile?.62:.82)+'" opacity=".34" stroke-linecap="round" stroke-dasharray="14 32" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-138" dur="3.0s" repeatCount="indefinite"/></path>'+
+  '</g>';
+  const orbitPath='M '+(cx-ring*1.72).toFixed(1)+' '+ccy+' A '+(ring*1.72).toFixed(1)+' '+(ring*.40).toFixed(1)+' 0 1 0 '+(cx+ring*1.72).toFixed(1)+' '+ccy+' A '+(ring*1.72).toFixed(1)+' '+(ring*.40).toFixed(1)+' 0 1 0 '+(cx-ring*1.72).toFixed(1)+' '+ccy;
+  const particles=[0,1,2,3,4,5,6].map(i=>'<circle r="'+(mobile?1.0+i*.055:1.12+i*.07).toFixed(2)+'" fill="'+(i%3===0?'#f7fbff':i%3===1?p.cyan:p.blue)+'" opacity="'+(.40+i*.055).toFixed(2)+'"><animateMotion path="'+orbitPath+'" dur="'+(6.0+i*.64).toFixed(1)+'s" begin="-'+(i*.92).toFixed(1)+'s" repeatCount="indefinite"/></circle>').join('');
+  const coreBody='<g data-black-hole-core="'+PROFILE_AESTHETIC_CONTRACT.heroCore+'" data-black-hole-motion="accretion-lensing-particle-orbits" data-aesthetic-contract="'+PROFILE_AESTHETIC_CONTRACT.policy+'">'+defs+lens+'<g data-accretion-disc="differential-rotation-v1">'+back+photon+front+'</g><g data-orbital-particles="true">'+particles+'</g></g>';
+  return replaceMarker(source,'hero-black-hole',coreBody);
 };
 
 const galaxyArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),cx=w*.5,cy=h*(mobile?.52:.50);
   source=appendStyle(source,
-    '[data-galaxy-core]{opacity:'+(mobile?'.36':'.45')+'}'+
-    '[data-galaxy-core] ellipse:last-of-type{opacity:.42}'+
-    '[data-galaxy-rotation]{opacity:.92}'
+    '[data-volumetric-nebula="galaxy"]{opacity:'+(dark?'.64':'.46')+'}'+
+    '[data-nebula-support-field="galaxy"]{opacity:'+(dark?'.52':'.40')+'}'+
+    '[data-galaxy-core]{opacity:'+(mobile?'.46':'.56')+'}'+
+    '[data-galaxy-rotation]{opacity:.88}'+
+    '[data-galaxy-dust-lane]{opacity:.82}'
   );
+  source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-galaxy-color-grade="[^"]*"/g,'')+' data-galaxy-color-grade="'+PROFILE_AESTHETIC_CONTRACT.galaxyGrade+'">');
   source=source.replaceAll('ORBIT 01','FIELD 01').replaceAll('ORBIT 02','FIELD 02').replaceAll('ORBIT 03','FIELD 03').replaceAll('ORBIT 04','FIELD 04');
-  const contours=[.21,.30,.40,.50].map((r,i)=>
-    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*.34).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width=".65" opacity="'+(.070+i*.020).toFixed(3)+'" stroke-dasharray="'+(2+i)+' '+(18+i*4)+'" transform="rotate('+(i%2?-10:9)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(44+i*18)+'" dur="'+(28+i*9)+'s" repeatCount="indefinite"/></ellipse>'
+  const contours=[.20,.29,.39,.50].map((r,i)=>
+    '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*.32).toFixed(1)+'" fill="none" stroke="'+(i===0?'#f3f7ff':i===1?p.cyan:i===2?p.blue:p.violet)+'" stroke-width="'+(i===0?'.85':'.58')+'" opacity="'+(.052+i*.017).toFixed(3)+'" stroke-dasharray="'+(3+i)+' '+(22+i*5)+'" transform="rotate('+(i%2?-9:8)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(56+i*20)+'" dur="'+(22+i*8)+'s" repeatCount="indefinite"/></ellipse>'
   ).join('');
-  return replaceMarker(source,'galaxy-field','<g data-v57-galaxy-field="gravitational-contours">'+contours+'</g>');
+  return replaceMarker(source,'galaxy-field','<g data-v57-galaxy-field="clean-gravitational-contours" data-galaxy-grade="'+PROFILE_AESTHETIC_CONTRACT.galaxyGrade+'">'+contours+'</g>');
 };
 
 const systemsArt=(source,dark,mobile)=>{

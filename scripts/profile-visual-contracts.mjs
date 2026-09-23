@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 63;
+export const PROFILE_RENDER_CONTRACT = 64;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
@@ -26,6 +26,15 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
   compactStems: Object.freeze(['ticker','footer'])
 });
 
+export const PROFILE_AESTHETIC_CONTRACT = Object.freeze({
+  policy: 'clean-cinematic-black-hole-v1',
+  heroCore: 'gravitational-singularity-v1',
+  nebula: 'clean-orbital-veil-v1',
+  supportField: 'dust-lane-arcs-v1',
+  galaxyGrade: 'cold-spectral-v1',
+  linkColor: 'chromatic-obsidian-v1'
+});
+
 export const PROFILE_SEMANTIC_EMPHASIS = Object.freeze({
   policy: 'live-keyword-hierarchy-v1',
   maxPerSurface: 12,
@@ -48,13 +57,13 @@ export const PROFILE_PERCEPTUAL_MOTION = Object.freeze({
   desktopTimeScale: 0.68,
   mobileTimeScale: 0.68,
   transitionTimeScale: 0.58,
-  nebulaAmplitudeScale: 1.32,
-  starfieldAmplitudeScale: 2.15,
+  nebulaAmplitudeScale: 0.96,
+  starfieldAmplitudeScale: 1.92,
   darkContrast: 1.18,
   lightContrast: 1.12,
   darkBrightness: 1.08,
   lightBrightness: 1.02,
-  saturationCeiling: 0.88
+  saturationCeiling: 0.82
 });
 
 export const PROFILE_COSMIC_DENSITY = Object.freeze({
@@ -85,7 +94,7 @@ export const PROFILE_COSMIC_DENSITY = Object.freeze({
     desktopSupportNebulae: 8,
     mobileSupportNebulae: 8
   }),
-  warmAccentFractionCeiling: 0.18
+  warmAccentFractionCeiling: 0.08
 });
 
 export const PROFILE_CROSS_DEVICE_PARITY = Object.freeze({
