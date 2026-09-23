@@ -350,8 +350,11 @@ for (const name of linkAssets) {
     fail('link surface file exceeds 8 KiB budget: ' + name + ' (' + stat.size + ' bytes)');
   }
   const source = fs.readFileSync(fileUrl, 'utf8');
-  if (!source.includes('data-link-surface="editorial-v1"')) {
-    fail('link surface lost editorial-v1 contract: ' + name);
+  if (!source.includes('data-link-surface="editorial-v2"')) {
+    fail('link surface lost editorial-v2 precision-surface contract: ' + name);
+  }
+  if (source.includes('data-link-surface="editorial-v1"')) {
+    fail('legacy editorial-v1 link surface must not return: ' + name);
   }
   const dims = source.match(/width="(\d+(?:\.\d+)?)" height="(\d+(?:\.\d+)?)"/);
   const width = Number(dims?.[1] || 0);
