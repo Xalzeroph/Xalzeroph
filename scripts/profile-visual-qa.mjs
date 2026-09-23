@@ -94,19 +94,19 @@ for (const [domain,item] of Object.entries(core)) {
 
 const artRequired={
   hero:[
-    'data-black-hole-core="shadow-classic-lensed-disc-v16"',
-    'data-black-hole-visibility="raster-verified-v10"',
-    'data-accretion-disc="classic-near-far-disc-v16"',
-    'data-photon-ring="embedded-near-band-photon-v16"',
-    'data-gravitational-lens="post-shadow-far-arch-v16"',
-    'data-shadow="brightness-depression-v16"',
-    'data-doppler-crescent="embedded-right-band-v16"',
-    'data-disc-flow="short-rear-stubs-v16"',
-    'data-disc-geometry="classic-lensed-disc-v16"',
-    'data-photon-geometry="embedded-near-band-v16"',
-    'data-lensed-crown="post-shadow-far-arch-v16"',
-    'data-near-side-band="balanced-foreground-band-v16"',
-    'data-lens-order="after-shadow-v16"'
+    'data-black-hole-core="shadow-flattened-lensed-disc-v17"',
+    'data-black-hole-visibility="raster-verified-v11"',
+    'data-accretion-disc="classic-near-far-disc-v17"',
+    'data-photon-ring="integrated-near-band-photon-v17"',
+    'data-gravitational-lens="flattened-far-arch-v17"',
+    'data-shadow="brightness-depression-v17"',
+    'data-doppler-crescent="integrated-right-band-v17"',
+    'data-disc-flow="short-rear-stubs-v17"',
+    'data-disc-geometry="classic-lensed-disc-v17"',
+    'data-photon-geometry="integrated-near-band-v17"',
+    'data-lensed-crown="flattened-post-shadow-arch-v17"',
+    'data-near-side-band="broad-foreground-band-v17"',
+    'data-lens-order="after-shadow-v17"'
   ],
   galaxy:['data-v57-galaxy-field="deep-field-spectral-shear-v2"','data-galaxy-color-grade="cold-deep-field-v2"'],
   systems:['data-v57-systems-field="spacetime-shear"'],
