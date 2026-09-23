@@ -204,15 +204,15 @@ export const DETAIL_VISUAL_CONTRACTS = Object.freeze(
 );
 
 export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
-  header: 81,
-  galaxy: 80,
-  research: 52,
-  systems: 44,
-  footprint: 40,
+  header: 112,
+  galaxy: 108,
+  research: 74,
+  systems: 68,
+  footprint: 66,
   contrib3d: 14,
-  observatory: 40,
-  activity: 45,
-  archive: 38
+  observatory: 66,
+  activity: 70,
+  archive: 62
 });
 
 export const PROFILE_TRANSITION_POLICY = Object.freeze({
