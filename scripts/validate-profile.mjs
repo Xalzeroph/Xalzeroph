@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems, PROFILE_MOBILE_NATIVE_SVG_STEMS as mobileNativeSvgStems } from './profile-platform-contracts.mjs';
-import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
-import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
+import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TYPOGRAPHY, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_RECOGNITION_REQUIRED as recognitionRequired, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
 import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
@@ -132,7 +132,9 @@ const sectionBlock = (source, heading) => {
   const index = headings.findIndex(match => match[1].trim() === heading);
   if (index < 0) return '';
   const start = headings[index].index;
-  const end = headings[index + 1]?.index ?? source.length;
+  const nextHeading = headings[index + 1]?.index ?? source.length;
+  const appendix = source.indexOf('<!-- recognition_appendix starts -->', start);
+  const end = appendix >= 0 && appendix < nextHeading ? appendix : nextHeading;
   return source.slice(start, end);
 };
 
@@ -166,6 +168,17 @@ for (const [locale, source] of readmes) {
   for (const token of introRequired[locale] || []) {
     if (!introBlock.includes(token)) fail(locale + ' intro lost owned identity surface: ' + token);
   }
+  const recognitionStart = source.indexOf('<!-- recognition_appendix starts -->');
+  const activityHeading = locale === 'zh' ? '## 活动' : '## Activity';
+  const activityStart = source.indexOf(activityHeading);
+  if (recognitionStart < 0 || recognitionStart <= activityStart) {
+    fail(locale + ' recognition appendix must follow all primary information domains');
+  } else {
+    const appendix = source.slice(recognitionStart);
+    for (const token of recognitionRequired[locale] || []) {
+      if (!appendix.includes(token)) fail(locale + ' recognition appendix lost owned surface: ' + token);
+    }
+  }
   for (const forbidden of ['profile-ticker-', 'profile-console-']) {
     if (source.includes(forbidden)) {
       fail(locale + ' README exposes duplicate live-status surface: ' + forbidden);
@@ -173,16 +186,16 @@ for (const [locale, source] of readmes) {
   }
 
   const portfolioBlock = sectionBlock(source, locale === 'zh' ? '作品' : 'Portfolio');
-  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与技术' : 'Research & Technology');
+  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与工程' : 'Research & Engineering');
   const openBlock = sectionBlock(source, locale === 'zh' ? '开源协作' : 'Open Source Collaboration');
   const activityBlock = sectionBlock(source, locale === 'zh' ? '活动' : 'Activity');
-  const impactBlock = sectionBlock(source, locale === 'zh' ? '公开采用' : 'Public Adoption');
+  const impactBlock = sectionBlock(source, locale === 'zh' ? '影响与采用' : 'Impact & Adoption');
 
   for (const forbidden of ['profile-research-', 'profile-footprint-', 'profile-contrib-', 'profile-observatory-']) {
     if (portfolioBlock.includes(forbidden)) fail(locale + ' Portfolio crosses semantic ownership: ' + forbidden);
   }
   for (const forbidden of ['profile-systems-', 'profile-archive-', 'profile-footprint-', 'profile-contrib-', 'profile-observatory-']) {
-    if (researchBlock.includes(forbidden)) fail(locale + ' Research & Technology crosses semantic ownership: ' + forbidden);
+    if (researchBlock.includes(forbidden)) fail(locale + ' Research & Engineering crosses semantic ownership: ' + forbidden);
   }
   for (const forbidden of ['github-contribution-grid-snake', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', 'profile-cadence-', 'profile-metrics-', 'profile-stars-', 'profile-milestones-']) {
     if (openBlock.includes(forbidden)) fail(locale + ' Open Source Collaboration crosses semantic ownership: ' + forbidden);
@@ -191,7 +204,7 @@ for (const [locale, source] of readmes) {
     if (activityBlock.includes(forbidden)) fail(locale + ' Activity crosses semantic ownership: ' + forbidden);
   }
   for (const forbidden of ['profile-footprint-', 'github-contribution-grid-snake', 'profile-contrib-', 'profile-terrain-', 'profile-trajectory-', '<!-- contributor_projects starts -->', '<!-- collaboration_stream starts -->', '<!-- achievement_wall starts -->']) {
-    if (impactBlock.includes(forbidden)) fail(locale + ' Public Adoption crosses semantic ownership: ' + forbidden);
+    if (impactBlock.includes(forbidden)) fail(locale + ' Impact & Adoption crosses semantic ownership: ' + forbidden);
   }
 }
 const defaultVisiblePictureCount = source => {
@@ -409,6 +422,9 @@ for (const snakeAsset of [
   if (!snakeSource.includes('data-growth-mode="one-eaten-cell-one-segment"') ||
       !snakeSource.includes('data-growth-source="Platane-snk-route"')) {
     fail('contribution snake lost one-cell-one-segment growth metadata: ' + snakeAsset);
+  }
+  if (!snakeSource.includes('data-snake-art-direction="cosmic-contribution-stream-v1"')) {
+    fail('contribution snake lost the profile cosmic art-direction contract: ' + snakeAsset);
   }
   if (!eatenCellAnimations || growthSegments !== eatenCellAnimations) {
     fail('contribution snake growth count must equal eaten contribution-cell count: ' +
@@ -876,7 +892,7 @@ for (const [locale, source] of readmes) {
     fail(locale + ' README must not depend on Shields outside identity');
   }
 
-  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与技术' : 'Research & Technology');
+  const researchBlock = sectionBlock(source, locale === 'zh' ? '研究与工程' : 'Research & Engineering');
   if (!researchBlock.includes('profile-research-mosaic-')) {
     fail(locale + ' Research domain lost weighted signal mosaic detail');
   }
@@ -1316,6 +1332,38 @@ for (const asset of expectedMobileAssets) {
   }
 }
 
+const typographyAssets = [...new Set([...expectedAssets, ...expectedMobileAssets])];
+for (const asset of typographyAssets) {
+  if (!exists(asset)) continue;
+  const source = read(asset);
+  const sizes = [...source.matchAll(/font-size="(\d+(?:\.\d+)?)"/g)]
+    .map(match => Number(match[1]))
+    .filter(Number.isFinite);
+  if (!sizes.length) continue;
+  const policy = source.match(/data-typography-contract="([^"]+)"/)?.[1] || '';
+  const klass = source.match(/data-typography-class="([^"]+)"/)?.[1] || '';
+  const device = source.match(/data-typography-device="([^"]+)"/)?.[1] || '';
+  const sourceFloor = Number(source.match(/data-typography-source-floor="([^"]+)"/)?.[1] || 0);
+  if (policy !== PROFILE_TYPOGRAPHY.policy || !klass || !['desktop','mobile'].includes(device)) {
+    fail('profile SVG lost effective typography metadata: ' + asset);
+    continue;
+  }
+  const viewBox = source.match(/viewBox="0 0 (\d+(?:\.\d+)?) (\d+(?:\.\d+)?)"/);
+  if (!viewBox) continue;
+  const width = Number(viewBox[1]);
+  const renderedWidth = Number(PROFILE_TYPOGRAPHY.renderedWidth?.[device] || width);
+  const expectedFloor = Number(PROFILE_TYPOGRAPHY.sourceFloor?.[klass]?.[device] || 12);
+  const effectiveFloor = Number(PROFILE_TYPOGRAPHY.minimumEffectivePx?.[klass]?.[device] || 0);
+  const minSource = Math.min(...sizes);
+  const minEffective = minSource * renderedWidth / Math.max(1, width);
+  if (Math.abs(sourceFloor - expectedFloor) > .001 || minSource + .001 < expectedFloor) {
+    fail('profile SVG source typography floor regressed: ' + asset + ' (' + minSource + ' < ' + expectedFloor + ')');
+  }
+  if (minEffective + .001 < effectiveFloor) {
+    fail('profile SVG effective typography floor regressed: ' + asset + ' (' + minEffective.toFixed(2) + ' < ' + effectiveFloor + ' CSS px)');
+  }
+}
+
 const compactRailAssets = new Set([
   'assets/profile-ticker-light.svg',
   'assets/profile-ticker-dark.svg',
@@ -1584,7 +1632,7 @@ const forbiddenChineseUiFragments = [
   'SHIPPING',
   'CONTRIBUTING',
   'SOURCE REPOS',
-  'CAPABILITY FIELD / 04',
+  'ENGINEERING STACK / 04',
   'Implementation × research, in polar form',
   'NORMALIZED PER FIELD',
   'CODE LANGUAGE FIELD',
@@ -1730,7 +1778,7 @@ for (const theme of ['light', 'dark']) {
   }
 
   for (const [stem, enToken, zhToken] of [
-    ['capabilities', 'CAPABILITY FIELD / 04', '能力场 / 04'],
+    ['capabilities', 'ENGINEERING STACK / 04', '工程技术栈 / 04'],
     ['terrain', 'CONTRIBUTION TERRAIN / 05', '贡献地形 / 05'],
     ['stars', 'STAR MOMENTUM / 06', 'STAR 趋势 / 06'],
     ['milestones', 'OBJECTIVE MILESTONES / 07', '客观里程碑 / 07'],
@@ -1738,7 +1786,7 @@ for (const theme of ['light', 'dark']) {
     ['footprint', 'OPEN-SOURCE COLLAB / 09', '开源协作 / 09'],
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
-    ['observatory', 'PUBLIC ADOPTION / 12', '公开采用 / 12'],
+    ['observatory', 'PUBLIC ADOPTION / 12', '影响与采用 / 12'],
     ['systems', 'SYSTEM LIFECYCLE / 13', '系统生命周期 / 13'],
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
@@ -1843,8 +1891,8 @@ if (!readme.includes('<summary><b>Repository analytics</b>')) fail('English repo
 if (!readmeZh.includes('<summary><b>仓库分析</b>')) fail('Chinese repository analytics disclosure missing');
 if (!readme.includes('<summary><b>Contribution analysis</b>')) fail('English Activity contribution disclosure missing');
 if (!readmeZh.includes('<summary><b>贡献分析</b>')) fail('Chinese Activity contribution disclosure missing');
-if (!readme.includes('<summary><b>Capability field</b>')) fail('English Research capability disclosure missing');
-if (!readmeZh.includes('<summary><b>能力场</b>')) fail('Chinese Research capability disclosure missing');
+if (!readme.includes('<summary><b>Engineering stack</b>')) fail('English Research capability disclosure missing');
+if (!readmeZh.includes('<summary><b>工程技术栈</b>')) fail('Chinese Research capability disclosure missing');
 if (/^##\s+Open-source pulse\s*$/m.test(readme)) fail('redundant English open-source pulse must not remain top-level');
 if (/^##\s+开源脉搏\s*$/m.test(readmeZh)) fail('redundant Chinese open-source pulse must not remain top-level');
 if (/^##\s+Research topology\s*$/m.test(readme)) fail('redundant English research topology must not remain top-level');
@@ -2606,8 +2654,8 @@ for (const [locale, source] of readmes) {
   }
 
   const hardTopLevelBreaks = locale === 'zh'
-    ? ['---\n\n## 作品','---\n\n## 研究与技术','---\n\n## 开源协作','---\n\n## 活动','---\n\n## 公开采用']
-    : ['---\n\n## Portfolio','---\n\n## Research & Technology','---\n\n## Open Source Collaboration','---\n\n## Activity','---\n\n## Public Adoption'];
+    ? ['---\n\n## 作品','---\n\n## 研究与工程','---\n\n## 开源协作','---\n\n## 活动','---\n\n## 影响与采用']
+    : ['---\n\n## Portfolio','---\n\n## Research & Engineering','---\n\n## Open Source Collaboration','---\n\n## Activity','---\n\n## Impact & Adoption'];
   for (const token of hardTopLevelBreaks) {
     if (source.includes(token)) {
       fail(locale + ' README retained a hard top-level thematic break: ' + token);

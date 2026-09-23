@@ -5534,6 +5534,31 @@ const identityMarkdown = (locale = 'en') => {
   return rows.join('\n\n');
 };
 
+const identityThesisMarkdown = (locale = 'en') => {
+  const bio = String(profileAuthority.bio || '').trim();
+  const signals = researchSignals.slice(0, 3)
+    .map(item => titleCaseTopic(item.slug))
+    .filter(Boolean);
+  const languageNames = languages.slice(0, 3)
+    .map(item => String(item?.[0] || ''))
+    .filter(Boolean);
+  const primary = bio || (locale === 'zh'
+    ? '研究问题，构建系统，以现实验证。'
+    : 'Research problems. Build systems. Test against reality.');
+  const signalLine = signals.length
+    ? (locale === 'zh' ? '当前研究信号 · ' : 'CURRENT RESEARCH SIGNALS · ') + signals.join(' · ')
+    : '';
+  const engineeringLine = languageNames.length
+    ? (locale === 'zh' ? '工程主语言 · ' : 'ENGINEERING LANGUAGES · ') + languageNames.join(' · ')
+    : '';
+  return '<div data-profile-thesis="live-research-engineering-v1">' +
+    '<p align="center"><b>' + xml(primary) + '</b></p>' +
+    (signalLine ? '<p align="center"><sub>' + xml(signalLine) + '</sub></p>' : '') +
+    (engineeringLine ? '<p align="center"><sub>' + xml(engineeringLine) + '</sub></p>' : '') +
+    '</div>';
+};
+
+
 const publicationsMarkdown = (locale = 'en') => {
   if (!orcidWorks.length) return '';
 
@@ -6753,6 +6778,7 @@ for (const themeName of Object.keys(themes)) {
 
 const markerRendererRegistry = Object.freeze({
   profile_identity: identityMarkdown,
+  identity_thesis: identityThesisMarkdown,
   publication_stream: publicationsMarkdown,
   writing_stream: writingMarkdown,
   current_signal: currentSignalMarkdown,
