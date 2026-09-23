@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceHash": "e0e508f676aa414a6c9ee2907dc3c098c324f4a7c32b5b90f916ca3466550883",
+  "sourceHash": "4979c3265e7996b256110a7fdd487039aa8b1ef6a73f0c709b900dd126ef9e1e",
   "snapshot": {
     "date": "2026-09-23",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -74,7 +74,7 @@
       "stars": 11,
       "forks": 1,
       "active30": 4,
-      "contributions365": 6980,
+      "contributions365": 6981,
       "activeDays365": 50,
       "releases": 3,
       "externalPullRequests": 620
@@ -2184,8 +2184,8 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps",
               "language": "Python",
-              "stars": 48511,
-              "forks": 8574,
+              "stars": 48514,
+              "forks": 8576,
               "topics": [
                 "agent-framework",
                 "ai-agent",
@@ -2209,15 +2209,15 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-09-23T10:29:53Z",
+              "pushedAt": "2026-09-23T19:44:27Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 57085,
-              "impactScore": 645.005812
+              "adoptionSignal": 57090,
+              "impactScore": 644.963844
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2235,7 +2235,7 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-09-23T16:11:27Z",
+              "pushedAt": "2026-09-23T19:11:03Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
@@ -2243,7 +2243,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12117,
-              "impactScore": 475.273362
+              "impactScore": 475.234855
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2264,7 +2264,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
               "lastPullRequestTitle": "docs: add Secret rotation",
               "adoptionSignal": 1,
-              "impactScore": 7.635103
+              "impactScore": 7.634485
             },
             {
               "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -2285,7 +2285,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
               "lastPullRequestTitle": "docs: add metric provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 6.878082
+              "impactScore": 6.877525
             },
             {
               "repository": "00zero-zero/github-collaboration-lab",
@@ -2306,7 +2306,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
               "lastPullRequestTitle": "chore: add markdownlint configuration",
               "adoptionSignal": 1,
-              "impactScore": 5.08153
+              "impactScore": 5.081118
             },
             {
               "repository": "00zero-zero/research-reproducibility-notes",
@@ -2327,7 +2327,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
               "lastPullRequestTitle": "docs: add hardware provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 4.454214
+              "impactScore": 4.453854
             }
           ]
         },
@@ -2392,7 +2392,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 48511,
+            "stars": 48514,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -2414,7 +2414,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 27733,
+            "stars": 27734,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -2425,7 +2425,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 18056,
+            "stars": 18061,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -2436,7 +2436,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 88978,
+            "stars": 88989,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -2447,7 +2447,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26290,
+            "stars": 26292,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -2458,7 +2458,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 18916,
+            "stars": 18984,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -2466,6 +2466,18 @@
           }
         ],
         "recentPullRequests": [
+          {
+            "occurredAt": "2026-09-23T17:34:33Z",
+            "createdAt": "2026-09-22T11:52:59Z",
+            "url": "https://github.com/browser-use/browser-harness/pull/832",
+            "title": "fix(paths): harden private directories on Windows",
+            "number": 832,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "browser-use/browser-harness",
+            "repositoryUrl": "https://github.com/browser-use/browser-harness",
+            "owner": "browser-use"
+          },
           {
             "occurredAt": "2026-09-23T07:12:52Z",
             "createdAt": "2026-09-23T07:08:52Z",
@@ -2645,18 +2657,6 @@
             "repository": "huggingface/lerobot",
             "repositoryUrl": "https://github.com/huggingface/lerobot",
             "owner": "huggingface"
-          },
-          {
-            "occurredAt": "2026-09-23T01:39:24Z",
-            "createdAt": "2026-09-22T11:52:59Z",
-            "url": "https://github.com/browser-use/browser-harness/pull/832",
-            "title": "fix(paths): harden private directories on Windows",
-            "number": 832,
-            "state": "OPEN",
-            "mergedAt": "",
-            "repository": "browser-use/browser-harness",
-            "repositoryUrl": "https://github.com/browser-use/browser-harness",
-            "owner": "browser-use"
           },
           {
             "occurredAt": "2026-09-22T16:29:53Z",
@@ -3266,7 +3266,7 @@
         "from": "2025-09-24T00:00:00.000Z",
         "to": "2026-09-23T23:59:59.000Z",
         "summary": {
-          "total": 6980,
+          "total": 6981,
           "activeDays": 50,
           "maxDay": 1516,
           "longestStreak": 16
@@ -4730,7 +4730,7 @@
           ],
           [
             "2026-09-23",
-            362
+            363
           ]
         ]
       },
@@ -6353,9 +6353,9 @@
         "diagnostics": {
           "systems": {
             "count": 5,
-            "coverage": 0.927681995148643,
-            "entropy": 0.9186037274682658,
-            "targetCoverage": 0.9269765963949226
+            "coverage": 0.9276891529602085,
+            "entropy": 0.9185898428842952,
+            "targetCoverage": 0.9269743748614873
           },
           "languages": {
             "count": 3,
@@ -6377,21 +6377,21 @@
           },
           "contributorProjects": {
             "count": 2,
-            "coverage": 0.9789842363069187,
-            "entropy": 0.4453232802234344,
-            "targetCoverage": 0.8512517248357495
+            "coverage": 0.9789844240626849,
+            "entropy": 0.445322156046492,
+            "targetCoverage": 0.8512515449674387
           },
           "collaborationRepositories": {
             "count": 2,
-            "coverage": 0.9749845490385668,
-            "entropy": 0.4545840539295147,
-            "targetCoverage": 0.8527334486287224
+            "coverage": 0.974984772662578,
+            "entropy": 0.45458284364461166,
+            "targetCoverage": 0.8527332549831379
           },
           "collaborationPullRequests": {
             "count": 6,
-            "coverage": 0.9043037526371493,
-            "entropy": 0.7601183238583857,
-            "targetCoverage": 0.9016189318173418
+            "coverage": 0.9043153263582436,
+            "entropy": 0.7602252432916125,
+            "targetCoverage": 0.901636038926658
           },
           "releases": {
             "count": 3,
@@ -6476,12 +6476,12 @@
             73
           ],
           [
-            "PrismarineJS/mineflayer",
-            4156
+            "browser-use/browser-harness",
+            832
           ],
           [
-            "browser-use/browser-harness",
-            835
+            "PrismarineJS/mineflayer",
+            4156
           ],
           [
             "OpenHands/OpenHands",
@@ -6515,5 +6515,5 @@
       }
     }
   },
-  "generatedAt": "2026-09-23T16:54:31.325Z"
+  "generatedAt": "2026-09-23T20:19:43.156Z"
 }
