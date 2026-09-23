@@ -22,39 +22,13 @@
 <p align="center"><sub>Chengdu Sichuan · Open to work</sub></p>
 <!-- profile_identity ends -->
 
-<!-- achievement_wall starts -->
-<details open>
-<summary><b>Achievement wall</b> · <sub>official GitHub achievement badges · auto-discovered</sub></summary>
+<!-- identity_thesis starts -->
+<div data-profile-thesis="live-research-engineering-v1"><p align="center"><b>Finding structure. Building systems.</b></p><p align="center"><sub>CURRENT RESEARCH SIGNALS · Open Source · AI Agents · LLM Agents</sub></p><p align="center"><sub>ENGINEERING LANGUAGES · Python · Rust · HTML</sub></p></div>
+<!-- identity_thesis ends -->
 
-<br>
 
-<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×3</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td></tr></table>
 
-</details>
-<!-- achievement_wall ends -->
 
-<details>
-<summary><b>On the name — X / ZERO / ALEPH</b></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=61">
-  <img alt="Animated identity geometry explaining X, ZERO, ALEPH, aleph-zero, and infinity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=61" width="100%">
-</picture>
-
-<br>
-
-**Xalzeroph** *(zal-ZEH-roff)* begins with **X**, the algebraic unknown.
-
-Within the name, `ZERO` remains intact; `ALEPH` is preserved in sequence — `A–L–E–P–H` — with both sharing the same `E`. Their overlap evokes ℵ₀, *aleph-zero*: the first infinite cardinal, the cardinality of the natural numbers.
-
-The name has a literary echo, too. In Borges, the Aleph is a single point containing every other point — the infinite held within the singular.
-
-*From the unknown, through zero, toward infinity.*
-
-</details>
 
 <!-- current_signal starts -->
 <p align="center"><sub><b>LIVE WORK POINTERS</b></sub></p>
@@ -62,15 +36,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-dark.svg?v=61">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-light.svg?v=61">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-light.svg?v=61">
-  <img alt="Dynamic deep-field index generated from the current README section structure." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-light.svg?v=61" width="100%">
-</picture>
-
-<p align="center"><sub>PROFILE INDEX</sub><br><a href="#portfolio"><img alt="Portfolio" src="./assets/links/anchor-portfolio-h4c17bb5f.svg" height="32"></a> &nbsp;·&nbsp; <a href="#research-technology"><img alt="Research &amp; Technology" src="./assets/links/anchor-research-technology-h5fabd6b1.svg" height="32"></a> &nbsp;·&nbsp; <a href="#open-source-collaboration"><img alt="Open Source Collaboration" src="./assets/links/anchor-open-source-collaboration-h709b5207.svg" height="32"></a> &nbsp;·&nbsp; <a href="#activity"><img alt="Activity" src="./assets/links/anchor-activity-h877002dd.svg" height="32"></a><br><a href="#public-adoption"><img alt="Public Adoption" src="./assets/links/anchor-public-adoption-h6ab67c22.svg" height="32"></a></p>
+<p align="center"><sub>PROFILE INDEX</sub><br><a href="#portfolio"><img alt="Portfolio" src="./assets/links/anchor-portfolio-h4c17bb5f.svg" height="32"></a> &nbsp;·&nbsp; <a href="#research--engineering"><img alt="Research &amp; Engineering" src="./assets/links/anchor-research-technology-h5fabd6b1.svg" height="32"></a> &nbsp;·&nbsp; <a href="#open-source-collaboration"><img alt="Open Source Collaboration" src="./assets/links/anchor-open-source-collaboration-h709b5207.svg" height="32"></a> &nbsp;·&nbsp; <a href="#activity"><img alt="Activity" src="./assets/links/anchor-activity-h877002dd.svg" height="32"></a><br><a href="#impact--adoption"><img alt="Impact &amp; Adoption" src="./assets/links/anchor-public-adoption-h6ab67c22.svg" height="32"></a></p>
 <!-- profile_index ends -->
 
 ## Portfolio
@@ -171,7 +137,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 </details>
 
-## Research & Technology
+## Research & Engineering
 
 <picture data-cosmic-boundary="research">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-dark.svg?v=61">
@@ -188,11 +154,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </picture>
 
 <details open>
-<summary><b>Capability field</b> · <sub>polar view of code and research signals</sub></summary>
+<summary><b>Engineering stack</b> · <sub>polar view of code and research signals</sub></summary>
 
 <br>
 
-### Capability field
+### Engineering stack
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-dark.svg?v=61">
@@ -203,7 +169,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </details>
 
 <details>
-<summary><b>Signal mosaic</b> · <sub>weighted treemap view</sub></summary>
+<summary><b>Research composition</b> · <sub>weighted treemap view</sub></summary>
 
 <br>
 
@@ -280,98 +246,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </details>
 <!-- collaboration_stream ends -->
 
-## Activity
-
-<picture data-cosmic-boundary="activity">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=61">
-  <img alt="Animated meteor-flow transition into activity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=61" width="100%">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-dark.svg?v=61">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-light.svg?v=61">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=61">
-  <img alt="Deep-field chronology generated from recent pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=61" width="100%">
-</picture>
-
-### Contribution snake
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/github-contribution-grid-snake.svg">
-  <img alt="Animated snake generated from the live GitHub contribution grid." src="./assets/github-contribution-grid-snake.svg" width="100%">
-</picture>
-
-<p align="center"><sub>LIVE GITHUB CONTRIBUTION GRAPH · LIGHT / DARK THEME · GENERATED AUTOMATICALLY</sub></p>
-
-<details>
-<summary><b>Contribution analysis</b> · <sub>telemetry, depth, terrain, and year-over-year trajectory</sub></summary>
-
-<br>
-
-### Contribution telemetry
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=61">
-  <img alt="365-day contribution telemetry with heatmap, totals, active days, streak, peak day, and previous-window comparison." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=61" width="100%">
-</picture>
-
-### Contribution depth field
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-dark.svg?v=61">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-light.svg?v=61">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-light.svg?v=61">
-  <img alt="Isometric 3D contribution field derived from the same live 365-day GitHub contribution calendar." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-light.svg?v=61" width="100%">
-</picture>
-
-### Contribution terrain
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=61">
-  <img alt="Animated contribution terrain derived from the GitHub contribution calendar." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=61" width="100%">
-</picture>
-
-### Activity trajectory
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-light.svg?v=61">
-  <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-light.svg?v=61" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>Cadence raster</b> · <sub>180-day push / release density</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=61">
-  <img alt="Animated 180-day cadence raster for repository pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=61" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>Activity evidence</b> · <sub>recent pushes and releases</sub></summary>
-
-<br>
-
-<!-- activity_stream starts -->
-<table><tr><td width="50%" valign="top"><b>Push timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a> <sub>— 2026-09-22</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-h733a79f1.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-h365fa7d0.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h2aee4d2b.svg" height="32"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha3a5c61b.svg" height="32"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>Release timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-h89a7dbb0.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-h0824e27a.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-hc2ce8771.svg" height="32"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
-<!-- activity_stream ends -->
-
-</details>
-
-## Public Adoption
+## Impact & Adoption
 
 <picture data-cosmic-boundary="adoption">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-dark.svg?v=61">
@@ -388,7 +263,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </picture>
 
 <details>
-<summary><b>Repository analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
+<summary><b>Impact analytics</b> · <sub>pulse, star history, and milestones</sub></summary>
 
 <br>
 
@@ -417,6 +292,117 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </picture>
 
 </details>
+
+## Activity
+
+<picture data-cosmic-boundary="activity">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=61">
+  <img alt="Animated meteor-flow transition into activity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=61" width="100%">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-dark.svg?v=61">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-light.svg?v=61">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=61">
+  <img alt="Deep-field chronology generated from recent pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=61" width="100%">
+</picture>
+
+### Contribution snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/github-contribution-grid-snake.svg">
+  <img alt="Animated snake generated from the live GitHub contribution grid." src="./assets/github-contribution-grid-snake.svg" width="100%">
+</picture>
+
+<p align="center"><sub>LIVE GITHUB CONTRIBUTION GRAPH · LIGHT / DARK THEME · GENERATED AUTOMATICALLY</sub></p>
+
+<details>
+<summary><b>Contribution history</b> · <sub>telemetry and long-view terrain</sub></summary>
+
+<br>
+
+### Contribution telemetry
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=61">
+  <img alt="365-day contribution telemetry with heatmap, totals, active days, streak, peak day, and previous-window comparison." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=61" width="100%">
+</picture>
+
+### Contribution terrain
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=61">
+  <img alt="Animated contribution terrain derived from the GitHub contribution calendar." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=61" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Cadence raster</b> · <sub>180-day push / release density</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=61">
+  <img alt="Animated 180-day cadence raster for repository pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=61" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Activity evidence</b> · <sub>recent pushes and releases</sub></summary>
+
+<br>
+
+<!-- activity_stream starts -->
+<table><tr><td width="50%" valign="top"><b>Push timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a> <sub>— 2026-09-22</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-h733a79f1.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-h365fa7d0.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h2aee4d2b.svg" height="32"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha3a5c61b.svg" height="32"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>Release timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-h89a7dbb0.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-h0824e27a.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-hc2ce8771.svg" height="32"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
+<!-- activity_stream ends -->
+
+</details>
+
+<!-- recognition_appendix starts -->
+<p align="center"><sub><b>RECOGNITION & IDENTITY</b></sub></p>
+
+<!-- achievement_wall starts -->
+<details open>
+<summary><b>Achievement wall</b> · <sub>official GitHub achievement badges · auto-discovered</sub></summary>
+
+<br>
+
+<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×3</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td></tr></table>
+
+</details>
+<!-- achievement_wall ends -->
+
+<details>
+<summary><b>On the name — X / ZERO / ALEPH</b></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=61">
+  <img alt="Animated identity geometry explaining X, ZERO, ALEPH, aleph-zero, and infinity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=61" width="100%">
+</picture>
+
+<br>
+
+**Xalzeroph** *(zal-ZEH-roff)* begins with **X**, the algebraic unknown.
+
+Within the name, `ZERO` remains intact; `ALEPH` is preserved in sequence — `A–L–E–P–H` — with both sharing the same `E`. Their overlap evokes ℵ₀, *aleph-zero*: the first infinite cardinal, the cardinality of the natural numbers.
+
+The name has a literary echo, too. In Borges, the Aleph is a single point containing every other point — the infinite held within the singular.
+
+*From the unknown, through zero, toward infinity.*
+
+</details>
+<!-- recognition_appendix ends -->
 
 <!-- workflow_status starts -->
 <p align="left"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img alt="Profile updater status" src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main"></a><br><sub>GitHub-native Actions status · profile data and visual generation</sub></p>
