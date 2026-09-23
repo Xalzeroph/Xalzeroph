@@ -2205,7 +2205,8 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-shadow="brightness-depression-v7"') ||
       !header.includes('data-doppler-crescent="crescent-only-v7"') ||
       !header.includes('data-disc-flow="rear-occluded-only-v7"') ||
-      !header.includes('data-disc-geometry="near-horizontal-occluded-band-v3"')) {
+      !header.includes('data-disc-geometry="near-horizontal-occluded-band-v3"') ||
+      !header.includes('data-shadow-lens-halo="true"')) {
     fail('hero lost raster-verified black-hole system in ' + theme);
   }
   const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
