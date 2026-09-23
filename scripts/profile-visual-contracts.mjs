@@ -1,5 +1,5 @@
-export const PROFILE_RENDER_CONTRACT = 63;
-export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
+export const PROFILE_RENDER_CONTRACT = 64;
+export const PROFILE_ART_DIRECTION = `gravitational-luxury-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
   policy: 'effective-readability-v1',
@@ -48,13 +48,13 @@ export const PROFILE_PERCEPTUAL_MOTION = Object.freeze({
   desktopTimeScale: 0.68,
   mobileTimeScale: 0.68,
   transitionTimeScale: 0.58,
-  nebulaAmplitudeScale: 1.32,
+  nebulaAmplitudeScale: 1.06,
   starfieldAmplitudeScale: 2.15,
   darkContrast: 1.18,
   lightContrast: 1.12,
   darkBrightness: 1.08,
   lightBrightness: 1.02,
-  saturationCeiling: 0.88
+  saturationCeiling: 0.82
 });
 
 export const PROFILE_COSMIC_DENSITY = Object.freeze({
@@ -123,8 +123,8 @@ export const PROFILE_CROSS_DEVICE_PARITY = Object.freeze({
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   hero: Object.freeze({
     owner: 'identity',
-    atmosphere: 'deep-cinematic-field',
-    motion: 'nebula-meteor-parallax',
+    atmosphere: 'black-hole-deep-field',
+    motion: 'black-hole-lensing-accretion',
     composition: 'signal-derived-layout',
     intensity: 'high',
     drifts: Object.freeze([[-4.0,1.8],[7.0,-3.0],[-11.0,4.8]]),
@@ -136,7 +136,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     motion: 'spiral-rotation-and-pulse',
     composition: 'signal-derived-layout',
     intensity: 'medium',
-    structure: 'elliptical-bulge-with-dust-lanes',
+    structure: 'cold-spiral-bulge-with-dust-lanes',
     core: 'elliptical-bulge',
     dustLanes: 4,
     armAccent: 'restrained',

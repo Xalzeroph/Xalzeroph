@@ -18,22 +18,22 @@ const providerKey = value => {
 
 export const resolveEditorialBrand = (kind, styleSeed='') => {
   const provider=kind==='social'?providerKey(styleSeed):kind;
-  const base={bg:'#0b101b',fg:'#f4f7fb',muted:'#aab6c8',stroke:'#2a3950',iconColor:'#f4f7fb'};
+  const base={bg:'#0a0f18',fg:'#f4f8ff',muted:'#a9b7cb',stroke:'#2b3d59',iconColor:'#f4f8ff'};
   const semantic={
-    website:{accent:'#78d7ff',iconKey:'globe'},
-    github:{accent:'#d8e1ef',iconKey:'github'},
-    orcid:{accent:'#a6ce39',iconKey:'orcid'},
-    patreon:{accent:'#ff6b6b',iconKey:'patreon'},
-    instagram:{accent:'#b695ff',iconKey:'instagram'},
-    x:{accent:'#f4f7fb',iconKey:'x'},
-    youtube:{accent:'#ff5c5c',iconKey:'youtube'},
-    pr:{accent:'#b695ff',mark:'PR'},
-    release:{accent:'#77d99b',mark:'R'},
-    anchor:{accent:'#8aa8ff',mark:'§'},
-    language:{accent:'#7f8ba7',mark:''},
-    social:{accent:'#8aa8ff',mark:'↗'},
-    link:{accent:'#8aa8ff',mark:'↗'}
-  }[provider]||{accent:'#8aa8ff',mark:'↗'};
+    website:{accent:'#77d9ff',bg:'#071421',stroke:'#28506a',iconKey:'globe'},
+    github:{accent:'#b9c8df',bg:'#0d131d',stroke:'#34445b',iconKey:'github'},
+    orcid:{accent:'#a6ce39',bg:'#0b1713',stroke:'#39553b',iconKey:'orcid'},
+    patreon:{accent:'#ff7f76',bg:'#171012',stroke:'#5a3437',iconKey:'patreon'},
+    instagram:{accent:'#b798ff',bg:'#120f1c',stroke:'#49385f',iconKey:'instagram'},
+    x:{accent:'#e9f1ff',bg:'#0d1118',stroke:'#394455',iconKey:'x'},
+    youtube:{accent:'#ff6d75',bg:'#180d12',stroke:'#5b3038',iconKey:'youtube'},
+    pr:{accent:'#a992ff',bg:'#100f1b',stroke:'#45385f',mark:'PR'},
+    release:{accent:'#74d9ad',bg:'#0b1716',stroke:'#31544c',mark:'R'},
+    anchor:{accent:'#78aaff',bg:'#0b1220',stroke:'#304c73',mark:'§'},
+    language:{accent:'#7c92b4',bg:'#0b111a',stroke:'#2c3b51',mark:''},
+    social:{accent:'#7ea7ff',bg:'#0b1220',stroke:'#314867',mark:'↗'},
+    link:{accent:'#7ea7ff',bg:'#0a1220',stroke:'#304a70',mark:'↗'}
+  }[provider]||{accent:'#7ea7ff',bg:'#0a1220',stroke:'#304a70',mark:'↗'};
   return {...base,...semantic,path:semantic.iconKey?ICONS[semantic.iconKey]||'':''};
 };
 
