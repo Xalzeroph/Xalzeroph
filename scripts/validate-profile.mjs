@@ -2199,13 +2199,18 @@ for (const theme of ['light', 'dark']) {
   }
   if (!header.includes('data-black-hole-core="' + PROFILE_AESTHETIC_CONTRACT.heroCore + '"') ||
       !header.includes('data-black-hole-visibility="' + PROFILE_AESTHETIC_CONTRACT.visibility + '"') ||
+      !header.includes('data-accretion-disc="rear-ellipse-occluded-v10"') ||
       !header.includes('data-photon-ring="' + PROFILE_AESTHETIC_CONTRACT.photonRing + '"') ||
+      !header.includes('data-photon-geometry="short-crescent-only-v10"') ||
       !header.includes('data-gravitational-lens="' + PROFILE_AESTHETIC_CONTRACT.lensing + '"') ||
-      !header.includes('data-shadow="brightness-depression-v9"') ||
-      !header.includes('data-doppler-crescent="diffuse-right-crescent-v9"') ||
-      !header.includes('data-disc-flow="plasma-ribbon-flow-v9"') ||
-      !header.includes('data-disc-geometry="filled-bent-ribbon-v5"')) {
-    fail('hero lost wrapped-lensing raster-verified black-hole system in ' + theme);
+      !header.includes('data-lensed-disk-image="upper-rear-v10"') ||
+      !header.includes('data-shadow="brightness-depression-v10"') ||
+      !header.includes('data-shadow-role="occluder-v1"') ||
+      !header.includes('data-shadow-order="after-disc-lensing-v1"') ||
+      !header.includes('data-doppler-crescent="short-right-crescent-v10"') ||
+      !header.includes('data-disc-flow="differential-rear-v10"') ||
+      !header.includes('data-disc-geometry="occluded-ellipse-v10"')) {
+    fail('hero lost luminous-disc occlusion black-hole system in ' + theme);
   }
   const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
   if (!blackHoleSection) {
@@ -2239,8 +2244,15 @@ for (const theme of ['light', 'dark']) {
   }
   if (blackHoleSection.includes('data-disc-layer="front"') ||
       blackHoleSection.includes('data-disc-geometry="near-horizontal-occluded-band-v3"') ||
-      blackHoleSection.includes('data-disc-flow="rear-occluded-only-v7"')) {
-    fail('hero accretion flow regressed to straight/foreground planetary-ring geometry in ' + theme);
+      blackHoleSection.includes('data-disc-flow="rear-occluded-only-v7"') ||
+      blackHoleSection.includes('data-disc-flow="curved-rear-flow-v8"') ||
+      blackHoleSection.includes('data-disc-flow="plasma-ribbon-flow-v9"')) {
+    fail('hero accretion flow regressed to foreground/outlined-sphere geometry in ' + theme);
+  }
+  const discIndex=blackHoleSection.indexOf('data-accretion-disc="rear-ellipse-occluded-v10"');
+  const shadowIndex=blackHoleSection.indexOf('data-shadow="brightness-depression-v10"');
+  if (discIndex<0 || shadowIndex<0 || shadowIndex<=discIndex) {
+    fail('hero shadow must occlude the luminous accretion disc instead of reading as a foreground sphere in ' + theme);
   }
   const coolCount = ['#355f9b','#6ea6ff','#8ed8ff','#635f98','#4a4c8b']
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
@@ -2261,9 +2273,10 @@ for (const theme of ['light', 'dark']) {
       mobileCenterX < 386 || mobileCenterX > 392 ||
       mobileCenterY < 486 || mobileCenterY > 493 ||
       mobileBlackHole.includes('data-black-hole-local-void="true"') ||
-      !mobileBlackHole.includes('data-disc-flow="curved-rear-flow-v8"') ||
-      !mobileBlackHole.includes('data-disc-geometry="bent-occluded-wings-v4"') ||
-      !mobileBlackHole.includes('data-doppler-crescent="wrapped-right-crescent-v8"')) {
+      !mobileBlackHole.includes('data-disc-flow="differential-rear-v10"') ||
+      !mobileBlackHole.includes('data-disc-geometry="occluded-ellipse-v10"') ||
+      !mobileBlackHole.includes('data-photon-geometry="short-crescent-only-v10"') ||
+      !mobileBlackHole.includes('data-doppler-crescent="short-right-crescent-v10"')) {
     fail('mobile hero black-hole raster composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
   }
   const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
