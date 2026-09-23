@@ -2263,9 +2263,9 @@ for (const theme of ['light', 'dark']) {
       mobileCenterX < 386 || mobileCenterX > 392 ||
       mobileCenterY < 486 || mobileCenterY > 493 ||
       mobileBlackHole.includes('data-black-hole-local-void="true"') ||
-      !mobileBlackHole.includes('data-disc-flow="curved-rear-flow-v8"') ||
+      !mobileBlackHole.includes('data-disc-flow="curved-plasma-wings-v11"') ||
       !mobileBlackHole.includes('data-disc-geometry="bent-occluded-wings-v11"') ||
-      !mobileBlackHole.includes('data-doppler-crescent="wrapped-right-crescent-v8"')) {
+      !mobileBlackHole.includes('data-doppler-crescent="short-lower-right-v11"')) {
     fail('mobile hero black-hole raster composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
   }
   const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
