@@ -117,17 +117,20 @@ const mobileResearchHeaderLayout=(source)=>{
 
 const desktopGalaxyLabelRails=(source)=>{
   const {w,h}=box(source);
-  const re=/(<circle cx="([\d.]+)" cy="([\d.]+)" r="4"[\s\S]*?<\/circle>)(<text data-project-name="([^"]+)"[^>]*>[^<]+<\/text>)/g;
-  const rows=[...source.matchAll(re)].map(match=>({
-    whole:match[0],circle:match[1],x:Number(match[2]),y:Number(match[3]),text:match[4],name:match[5]
-  }));
+  const groupRe=/<g data-galaxy-data-node="[^"]+" data-project-name="([^"]+)"([^>]*)>([\s\S]*?)<\/g>/g;
+  const rows=[...source.matchAll(groupRe)].map(match=>{
+    const body=match[3];
+    const circle=body.match(/<circle cx="([\d.]+)" cy="([\d.]+)" r="[\d.]+"/);
+    const side=match[2].match(/data-label-side="([^"]+)"/)?.[1]||((Number(circle?.[1]||0)<w*.5)?'left':'right');
+    return {whole:match[0],name:match[1],attrs:match[2],body,x:Number(circle?.[1]||0),y:Number(circle?.[2]||0),side};
+  }).filter(row=>row.x&&row.y);
   if(rows.length<2) return source;
   const sides={left:[],right:[]};
-  for(const row of rows) sides[row.x<w*.5?'left':'right'].push(row);
+  for(const row of rows) sides[row.side==='left'?'left':'right'].push(row);
   const layout={};
   for(const side of ['left','right']){
-    const list=sides[side].sort((x,y)=>x.y-y.y||x.name.localeCompare(y.name));
-    const y0=h*.30,y1=h*.68;
+    const list=sides[side].sort((a,b)=>a.y-b.y||a.name.localeCompare(b.name));
+    const y0=h*.29,y1=h*.67;
     list.forEach((row,i)=>{
       const y=list.length===1?(y0+y1)/2:y0+(y1-y0)*(i/(list.length-1));
       layout[row.name]={side,y};
@@ -135,18 +138,24 @@ const desktopGalaxyLabelRails=(source)=>{
   }
   let leaders='';
   for(const row of rows){
-    const target=layout[row.name];
-    if(!target) continue;
-    const left=target.side==='left';
-    const tx=left?w*.075:w*.925, elbow=left?w*.245:w*.755, anchor=left?'start':'end';
-    let text=row.text
-      .replace(/\sx="[^"]*"/g,'')
-      .replace(/\sy="[^"]*"/g,'')
-      .replace(/\stext-anchor="[^"]*"/g,'')
-      .replace(/\sdata-desktop-label-rail="[^"]*"/g,'');
-    text=text.replace(/^<text\b/,'<text x="'+tx.toFixed(1)+'" y="'+target.y.toFixed(1)+'" text-anchor="'+anchor+'" data-desktop-label-rail="'+target.side+'"');
-    leaders+='<path data-desktop-project-label-leader="'+esc(row.name)+'" d="M '+row.x.toFixed(1)+' '+row.y.toFixed(1)+' L '+elbow.toFixed(1)+' '+(target.y-6).toFixed(1)+' L '+(left?tx+9:tx-9).toFixed(1)+' '+(target.y-6).toFixed(1)+'" fill="none" stroke="'+(left?'#6ea6ff':'#8ed8ff')+'" stroke-width=".55" opacity=".16" stroke-linecap="round"/>';
-    source=source.replace(row.whole,row.circle+text);
+    const target=layout[row.name]; if(!target) continue;
+    const left=target.side==='left', tx=left?w*.075:w*.925, elbow=left?w*.245:w*.755, anchor=left?'start':'end';
+    let index=0;
+    const body=row.body.replace(/<text\b([^>]*)>([^<]+)<\/text>/g,(whole,attrs,bodyText)=>{
+      index++;
+      let next=attrs
+        .replace(/\sx="[^"]*"/g,'')
+        .replace(/\sy="[^"]*"/g,'')
+        .replace(/\stext-anchor="[^"]*"/g,'')
+        .replace(/\sdata-desktop-label-rail="[^"]*"/g,'');
+      const yy=target.y+(index===1?0:22);
+      const size=index===1?20:16;
+      next=next.replace(/\sfont-size="[^"]*"/g,'')+' font-size="'+size+'"';
+      return '<text x="'+tx.toFixed(1)+'" y="'+yy.toFixed(1)+'" text-anchor="'+anchor+'" data-desktop-label-rail="'+target.side+'"'+next+'>'+bodyText+'</text>';
+    });
+    const attrs=row.attrs.replace(/\sdata-desktop-label-rail-group="[^"]*"/g,'')+' data-desktop-label-rail-group="'+target.side+'"';
+    source=source.replace(row.whole,'<g data-galaxy-data-node="edge-'+esc(row.name)+'" data-project-name="'+esc(row.name)+'"'+attrs+'>'+body+'</g>');
+    leaders+='<path data-desktop-project-label-leader="'+esc(row.name)+'" d="M '+row.x.toFixed(1)+' '+row.y.toFixed(1)+' L '+elbow.toFixed(1)+' '+(target.y-6).toFixed(1)+' L '+(left?tx+10:tx-10).toFixed(1)+' '+(target.y-6).toFixed(1)+'" fill="none" stroke="'+(left?'#6ea6ff':'#8ed8ff')+'" stroke-width=".55" opacity=".16" stroke-linecap="round"/>';
   }
   source=source.replace('</svg>','<g data-desktop-project-label-layout="'+PROFILE_VISUAL_POLISH.desktopGalaxyLabels+'">'+leaders+'</g></svg>');
   return source;
