@@ -2309,6 +2309,26 @@ const largeStructuralCircles = (source, threshold = 12) =>
     .filter(radius => Number.isFinite(radius) && radius > threshold);
 
 for (const theme of ['light','dark']) {
+  const footprint = read('assets/profile-footprint-' + theme + '.svg');
+  const contrib = read('assets/profile-contrib-' + theme + '.svg');
+  if (!footprint.includes('data-footprint-target-layout="' + PROFILE_VISUAL_POLISH.openSourceTargets + '"')) {
+    fail('desktop open-source target column fit missing in ' + theme);
+  }
+  if ((footprint.match(/data-footprint-target-fit=/g) || []).length < 4) {
+    fail('desktop open-source target labels are not bounded in ' + theme);
+  }
+  if (!contrib.includes('data-contrib-layout="' + PROFILE_VISUAL_POLISH.contribLayout + '"')) {
+    fail('contribution telemetry clean metric grid missing in ' + theme);
+  }
+  for (const stem of ['research','systems','footprint','observatory','activity']) {
+    const surface = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (surface.includes('>X / 0 / ∞</text>')) {
+      fail('redundant identity footer returned for ' + stem + ' in ' + theme);
+    }
+  }
+}
+
+for (const theme of ['light','dark']) {
   const systems = read('assets/profile-systems-' + theme + '.svg');
   const footprint = read('assets/profile-footprint-' + theme + '.svg');
   const observatory = read('assets/profile-observatory-' + theme + '.svg');

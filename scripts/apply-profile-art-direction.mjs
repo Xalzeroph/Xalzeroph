@@ -176,30 +176,57 @@ const desktopResearchHeaderLayout=(source)=>{
   if(count) source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-desktop-research-header-layout="[^"]*"/g,'')+' data-desktop-research-header-layout="'+PROFILE_VISUAL_POLISH.desktopResearchHeaders+'">');
   return source;
 };
+
+const desktopFootprintTargetLayout=(source)=>{
+  let count=0;
+  source=source.replace(/<g data-flow-target="([^"]+)">([\s\S]*?)<\/g>/g,(whole,id,body)=>{
+    let textIndex=0;
+    const nextBody=body.replace(/<text\b([^>]*)>([^<]+)<\/text>/g,(textWhole,attrs,label)=>{
+      textIndex++;
+      let next=attrs
+        .replace(/\sx="[^"]*"/g,'')
+        .replace(/\stextLength="[^"]*"/g,'')
+        .replace(/\slengthAdjust="[^"]*"/g,'')
+        .replace(/\sdata-footprint-target-fit="[^"]*"/g,'');
+      const textLength=textIndex===1?(String(label).trim().length>18?238:0):246;
+      if(textLength) next+=' textLength="'+textLength+'" lengthAdjust="spacingAndGlyphs"';
+      return '<text x="900" data-footprint-target-fit="'+PROFILE_VISUAL_POLISH.openSourceTargets+'"'+next+'>'+label+'</text>';
+    });
+    count++;
+    return '<g data-flow-target="'+id+'" data-footprint-target-layout="'+PROFILE_VISUAL_POLISH.openSourceTargets+'">'+nextBody+'</g>';
+  });
+  if(count) source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-footprint-target-layout="[^"]*"/g,'')+' data-footprint-target-layout="'+PROFILE_VISUAL_POLISH.openSourceTargets+'">');
+  return source;
+};
 const detailLayoutPass=(source,{stem,dark=false,file=''}={})=>{
   const bg=dark?'#010309':'#f8fafc', ink=dark?'#f3f7ff':'#172033', muted=dark?'#95a4bb':'#506077', cyan=dark?'#8ed8ff':'#347f9d', violet=dark?'#8179c7':'#685d9d';
   if(stem==='contrib'){
-    const patch=(x,y,nx,ny,{compact=false,textLength=0}={})=>{
-      const re=new RegExp('<text x="'+x+'" y="'+y+'"([^>]*)>');
-      source=source.replace(re,(whole,attrs)=>{
-        let next=attrs.replace(/\sx="[^"]*"/g,'').replace(/\sy="[^"]*"/g,'').replace(/\stextLength="[^"]*"/g,'').replace(/\slengthAdjust="[^"]*"/g,'').replace(/\sdata-responsive-label="[^"]*"/g,'');
-        if(compact) next+=' data-responsive-label="compact"';
-        if(textLength) next+=' textLength="'+textLength+'" lengthAdjust="spacingAndGlyphs"';
-        return '<text x="'+nx+'" y="'+ny+'"'+next+'>';
-      });
-    };
-    patch(888,118,888,116,{textLength:134});
-    patch(1036,118,1042,116,{textLength:126});
-    patch(888,150,888,151);
-    patch(1036,150,1042,151);
-    patch(888,194,888,194,{textLength:128});
-    patch(1036,194,1042,194,{textLength:110});
-    patch(888,226,888,228);
-    patch(1036,226,1042,228);
-    patch(888,236,888,250,{textLength:148});
-    patch(888,263,888,278,{});
-    patch(958,263,962,278,{textLength:164});
-    source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-contrib-layout="[^"]*"/g,'')+' data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'">');
+    const zh=/-zh-/.test(file);
+    const cur=DATA.contributions?.current?.summary||{};
+    const prev=DATA.contributions?.previous?.summary||{};
+    const total=finite(cur.total), active=finite(cur.activeDays), streak=finite(cur.longestStreak), peak=finite(cur.maxDay);
+    const dTotal=total-finite(prev.total), dActive=active-finite(prev.activeDays);
+    const signed=n=>(n>0?'+':'')+String(n);
+    const labels=zh
+      ? {a:'贡献 / 365天',b:'活跃天数',c:'最长连续',d:'峰值日',delta:'Δ 贡献 '+signed(dTotal)+' · 活跃 '+signed(dActive)}
+      : {a:'CONTRIB / 365D',b:'ACTIVE DAYS',c:'LONGEST STREAK',d:'PEAK DAY',delta:'Δ TOTAL '+signed(dTotal)+' · ACTIVE '+signed(dActive)};
+    const serif='Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,Times New Roman,serif';
+    const sans='-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif';
+    const line=dark?'#243552':'#b8c4d2';
+    const labelColor=dark?'#95a4bb':'#506077';
+    const metric=(x,y,label,value,color)=>'<g data-contrib-metric="'+esc(label)+'"><text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="'+sans+'" font-size="17" font-weight="800" letter-spacing=".7">'+esc(label)+'</text><text x="'+x+'" y="'+(y+35)+'" fill="'+ink+'" font-family="'+serif+'" font-size="25" font-style="italic">'+esc(value)+'</text></g>';
+    const overlay='<g data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'">'+
+      '<rect x="862" y="90" width="304" height="202" rx="10" fill="'+bg+'" opacity=".995"/>'+
+      '<line x1="878" y1="166" x2="1150" y2="166" stroke="'+line+'" stroke-width=".7" opacity=".46"/>'+
+      '<line x1="1018" y1="104" x2="1018" y2="238" stroke="'+line+'" stroke-width=".7" opacity=".38"/>'+
+      metric(882,118,labels.a,total,cyan)+
+      metric(1034,118,labels.b,active,dark?'#6ea6ff':'#355f9b')+
+      metric(882,190,labels.c,streak+'d',violet)+
+      metric(1034,190,labels.d,peak,dark?'#5faec4':'#3e7e8d')+
+      '<line x1="878" y1="244" x2="1150" y2="244" stroke="'+line+'" stroke-width=".7" opacity=".42"/>'+
+      '<text x="882" y="274" fill="'+labelColor+'" font-family="'+sans+'" font-size="17" font-weight="700" letter-spacing=".6">'+esc(labels.delta)+'</text>'+
+    '</g>';
+    source=source.replace('</svg>',overlay+'</svg>').replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-contrib-layout="[^"]*"/g,'')+' data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'">');
   }
   if(stem==='stars' && /TRACKED SNAPSHOTS:\s*1\s*·\s*CURRENT STARS:\s*(\d+)/.test(source)){
     const stars=source.match(/TRACKED SNAPSHOTS:\s*1\s*·\s*CURRENT STARS:\s*(\d+)/)?.[1]||'0';
@@ -234,8 +261,13 @@ const visualPolishPass=(source,{dark=false,mobile=false,surface='field'}={})=>{
   }[surface]||'';
   source=appendVisualPolishStyle(source,common+surfaceCss);
   source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-visual-polish-contract="[^"]*"/g,'')+' data-visual-polish-contract="'+PROFILE_VISUAL_POLISH.policy+'">');
+  if(surface!=='hero'&&surface!=='name'){
+    source=source.replace(/<text\b[^>]*>\s*X\s*\/\s*0\s*\/\s*∞\s*<\/text>/g,'');
+    source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-identity-footer="[^"]*"/g,'')+' data-identity-footer="'+PROFILE_VISUAL_POLISH.identityFooter+'">');
+  }
   if(surface==='galaxy') source=mobile?mobileGalaxyLabelRails(source):desktopGalaxyLabelRails(source);
   if(surface==='research') source=mobile?mobileResearchHeaderLayout(source):desktopResearchHeaderLayout(source);
+  if(surface==='open-source'&&!mobile) source=desktopFootprintTargetLayout(source);
   return source;
 };
 const scaleSmilTimings=(source,factor)=>source.replace(/\b(dur|begin)="(-?)(\d+(?:\.\d+)?)s"/g,(_,attr,sign,value)=>{

@@ -127,6 +127,12 @@ for (const [domain,file] of Object.entries(primaryFiles)) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (!source.includes('data-visual-polish-contract="'+PROFILE_VISUAL_POLISH.policy+'"')) failures.push(domain + ': full-surface visual polish contract missing');
 }
+for (const [domain,file] of Object.entries(primaryFiles)) {
+  if (domain==='hero') continue;
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (source.includes('>X / 0 / ∞</text>')) failures.push(domain + ': redundant identity footer returned');
+  if (!source.includes('data-identity-footer="'+PROFILE_VISUAL_POLISH.identityFooter+'"')) failures.push(domain + ': identity footer deduplication contract missing');
+}
 for (const file of ['profile-galaxy-mobile-dark.svg','profile-galaxy-mobile-light.svg']) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (!source.includes('data-mobile-project-label-layout="'+PROFILE_VISUAL_POLISH.mobileGalaxyLabels+'"')) failures.push(file + ': collision-free mobile galaxy label rails missing');
@@ -150,6 +156,11 @@ for (const file of ['profile-research-mobile-dark.svg','profile-research-mobile-
 for (const file of ['profile-contrib-dark.svg','profile-contrib-light.svg']) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (!source.includes('data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'"')) failures.push(file + ': contribution metric grid layout missing');
+}
+for (const file of ['profile-footprint-dark.svg','profile-footprint-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-footprint-target-layout="'+PROFILE_VISUAL_POLISH.openSourceTargets+'"')) failures.push(file + ': desktop open-source target column fit missing');
+  if ((source.match(/data-footprint-target-fit=/g)||[]).length<4) failures.push(file + ': open-source target labels were not fit into the safe column');
 }
 for (const file of ['profile-stars-dark.svg','profile-stars-light.svg']) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
