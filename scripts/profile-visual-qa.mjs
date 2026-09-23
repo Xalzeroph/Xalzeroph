@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_COSMIC_DENSITY, PROFILE_CROSS_DEVICE_PARITY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_COSMIC_DENSITY, PROFILE_CROSS_DEVICE_PARITY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT, PROFILE_VISUAL_POLISH } from './profile-visual-contracts.mjs';
 import { DOMAIN_VISUAL_MANIFEST } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
@@ -112,7 +112,7 @@ const artRequired={
   systems:['data-v57-systems-field="spacetime-shear"'],
   research:['data-v57-research-field="spectral-filaments"'],
   open:['data-v57-collaboration-field="stellar-river"'],
-  activity:['data-v57-activity-field="temporal-meteors"'],
+  activity:['data-v57-activity-field="temporal-meteors"','data-activity-beacon-shape="diamond-v1"'],
   observatory:['data-v57-observatory-field="lensing-array"']
 };
 for (const [domain,markers] of Object.entries(artRequired)) {
@@ -122,6 +122,54 @@ for (const [domain,markers] of Object.entries(artRequired)) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (item.artContract!==PROFILE_RENDER_CONTRACT) failures.push(domain + ': v57 art contract missing or stale');
   for (const marker of markers) if (!source.includes(marker)) failures.push(domain + ': missing art-direction marker ' + marker);
+}
+for (const [domain,file] of Object.entries(primaryFiles)) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-visual-polish-contract="'+PROFILE_VISUAL_POLISH.policy+'"')) failures.push(domain + ': full-surface visual polish contract missing');
+}
+for (const [domain,file] of Object.entries(primaryFiles)) {
+  if (domain==='hero') continue;
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (source.includes('>X / 0 / ∞</text>')) failures.push(domain + ': redundant identity footer returned');
+  if (domain!=='galaxy' && />FIELD\s+\d+[A-Z]?<\/text>/.test(source)) failures.push(domain + ': redundant FIELD corner register returned');
+  if (!source.includes('data-identity-footer="'+PROFILE_VISUAL_POLISH.identityFooter+'"')) failures.push(domain + ': identity footer deduplication contract missing');
+}
+for (const file of ['profile-galaxy-mobile-dark.svg','profile-galaxy-mobile-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-mobile-project-label-layout="'+PROFILE_VISUAL_POLISH.mobileGalaxyLabels+'"')) failures.push(file + ': collision-free mobile galaxy label rails missing');
+  if ((source.match(/data-mobile-label-rail=/g)||[]).length<4) failures.push(file + ': too few mobile galaxy labels assigned to rails');
+}
+for (const file of ['profile-galaxy-dark.svg','profile-galaxy-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-desktop-project-label-layout="'+PROFILE_VISUAL_POLISH.desktopGalaxyLabels+'"')) failures.push(file + ': desktop galaxy edge-label rails missing');
+  if ((source.match(/data-desktop-label-rail=/g)||[]).length<4) failures.push(file + ': too few desktop galaxy labels assigned to edge rails');
+}
+for (const file of ['profile-research-dark.svg','profile-research-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-desktop-research-header-layout="'+PROFILE_VISUAL_POLISH.desktopResearchHeaders+'"')) failures.push(file + ': desktop research header layout missing');
+  if ((source.match(/data-desktop-matrix-header="angled-v1"/g)||[]).length<5) failures.push(file + ': desktop research headers were not collision-managed');
+}
+for (const file of ['profile-research-mobile-dark.svg','profile-research-mobile-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-mobile-research-header-layout="'+PROFILE_VISUAL_POLISH.mobileResearchHeaders+'"')) failures.push(file + ': compact mobile research header layout missing');
+  if ((source.match(/data-mobile-matrix-header="angled-v1"/g)||[]).length<4) failures.push(file + ': mobile research headers were not collision-managed');
+}
+for (const file of ['profile-contrib-dark.svg','profile-contrib-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'"')) failures.push(file + ': contribution metric grid layout missing');
+}
+for (const file of ['profile-footprint-dark.svg','profile-footprint-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-footprint-target-layout="'+PROFILE_VISUAL_POLISH.openSourceTargets+'"')) failures.push(file + ': desktop open-source target column fit missing');
+  if ((source.match(/data-footprint-target-fit=/g)||[]).length<4) failures.push(file + ': open-source target labels were not fit into the safe column');
+}
+for (const file of ['profile-stars-dark.svg','profile-stars-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (source.includes('TRACKED SNAPSHOTS: 1') && !source.includes('data-single-snapshot-star-beacon="'+PROFILE_VISUAL_POLISH.singleSnapshotStars+'"')) failures.push(file + ': single-snapshot stars layout missing');
+}
+for (const file of ['profile-activity-dark.svg','profile-activity-light.svg','profile-activity-mobile-dark.svg','profile-activity-mobile-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-activity-lane-rails="dual-chronology-v2"')) failures.push(file + ': activity chronology rails missing');
 }
 
 const mobilePrimaryFiles={hero:'profile-header-mobile-dark.svg',galaxy:'profile-galaxy-mobile-dark.svg',research:'profile-research-mobile-dark.svg',systems:'profile-systems-mobile-dark.svg',open:'profile-footprint-mobile-dark.svg',observatory:'profile-observatory-mobile-dark.svg',activity:'profile-activity-mobile-dark.svg',long:'profile-archive-mobile-dark.svg'};

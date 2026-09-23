@@ -13,14 +13,19 @@ cpu_count="$(getconf _NPROCESSORS_ONLN 2>/dev/null || nproc 2>/dev/null || echo 
 JOBS="${PROFILE_QA_JOBS:-$cpu_count}"
 [[ "$JOBS" =~ ^[1-9][0-9]*$ ]] || { echo "PROFILE_QA_JOBS must be a positive integer" >&2; exit 1; }
 (( JOBS > 8 )) && JOBS=8
-assets=(
-  profile-header-dark.svg profile-galaxy-dark.svg profile-research-dark.svg profile-systems-dark.svg
-  profile-footprint-dark.svg profile-activity-dark.svg profile-observatory-dark.svg profile-navigation-dark.svg
-  profile-header-light.svg profile-galaxy-light.svg profile-research-light.svg profile-systems-light.svg
-  profile-footprint-light.svg profile-activity-light.svg profile-observatory-light.svg profile-navigation-light.svg
-  profile-header-mobile-dark.svg profile-galaxy-mobile-dark.svg profile-research-mobile-dark.svg
-  profile-systems-mobile-dark.svg profile-footprint-mobile-dark.svg profile-activity-mobile-dark.svg profile-observatory-mobile-dark.svg
+mapfile -t assets < <(python3 - <<'PY'
+import pathlib,re
+readme=pathlib.Path('README.md').read_text(encoding='utf-8')
+seen=[]
+for match in re.finditer(r'assets/(profile-[^"?]+\.svg)',readme):
+    name=match.group(1)
+    if name not in seen and pathlib.Path('assets',name).is_file():
+        seen.append(name)
+for name in seen:
+    print(name)
+PY
 )
+(( ${#assets[@]} > 0 )) || { echo "no profile SVG assets discovered from README.md" >&2; exit 1; }
 render_asset() {
   local name="$1" src out
   src="assets/$name"
@@ -28,8 +33,14 @@ render_asset() {
   out="$OUT/${name%.svg}.png"
   rsvg-convert -w 1200 "$src" -o "$out"
   identify "$out" >/dev/null
-  [[ "$(stat -c%s "$out")" -gt 5000 ]] || {
-    echo "suspiciously empty raster: $out" >&2
+  local min_bytes=5000
+  if [[ "$name" == *-horizon-*.svg || "$name" == profile-horizon-*.svg || "$name" == profile-footer-*.svg ]]; then
+    min_bytes=700
+  fi
+  local bytes
+  bytes="$(stat -c%s "$out")"
+  [[ "$bytes" -gt "$min_bytes" ]] || {
+    echo "suspiciously empty raster: $out ($bytes bytes <= $min_bytes)" >&2
     return 1
   }
 }

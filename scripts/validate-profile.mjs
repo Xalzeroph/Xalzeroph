@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems, PROFILE_MOBILE_NATIVE_SVG_STEMS as mobileNativeSvgStems } from './profile-platform-contracts.mjs';
-import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_AESTHETIC_CONTRACT, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_AESTHETIC_CONTRACT, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY, PROFILE_VISUAL_POLISH, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_RECOGNITION_REQUIRED as recognitionRequired, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
@@ -2309,6 +2309,29 @@ const largeStructuralCircles = (source, threshold = 12) =>
     .filter(radius => Number.isFinite(radius) && radius > threshold);
 
 for (const theme of ['light','dark']) {
+  const footprint = read('assets/profile-footprint-' + theme + '.svg');
+  const contrib = read('assets/profile-contrib-' + theme + '.svg');
+  if (!footprint.includes('data-footprint-target-layout="' + PROFILE_VISUAL_POLISH.openSourceTargets + '"')) {
+    fail('desktop open-source target column fit missing in ' + theme);
+  }
+  if ((footprint.match(/data-footprint-target-fit=/g) || []).length < 4) {
+    fail('desktop open-source target labels are not bounded in ' + theme);
+  }
+  if (!contrib.includes('data-contrib-layout="' + PROFILE_VISUAL_POLISH.contribLayout + '"')) {
+    fail('contribution telemetry clean metric grid missing in ' + theme);
+  }
+  for (const stem of ['research','systems','footprint','observatory','activity']) {
+    const surface = read('assets/profile-' + stem + '-' + theme + '.svg');
+    if (surface.includes('>X / 0 / ∞</text>')) {
+      fail('redundant identity footer returned for ' + stem + ' in ' + theme);
+    }
+    if (/>FIELD\s+\d+[A-Z]?<\/text>/.test(surface)) {
+      fail('redundant FIELD corner register returned for ' + stem + ' in ' + theme);
+    }
+  }
+}
+
+for (const theme of ['light','dark']) {
   const systems = read('assets/profile-systems-' + theme + '.svg');
   const footprint = read('assets/profile-footprint-' + theme + '.svg');
   const observatory = read('assets/profile-observatory-' + theme + '.svg');
@@ -2322,8 +2345,11 @@ for (const theme of ['light','dark']) {
   if (/<rect\b[^>]*rx="10"/.test(footprint)) {
     fail('open-source flow regressed to dashboard cards in ' + theme);
   }
-  if ((structuralActivity.match(/<circle\b/g) || []).length > 24) {
+  if (largeStructuralCircles(structuralActivity, 5).length) {
     fail('activity regressed to halo-heavy event rendering in ' + theme);
+  }
+  if (!structuralActivity.includes('data-activity-beacon-shape="diamond-v1"')) {
+    fail('activity lost compact diamond event beacons in ' + theme);
   }
   if ((observatory.match(/<rect\b/g) || []).length > 14) {
     fail('observatory regressed to card-heavy dashboard rendering in ' + theme);
@@ -2361,8 +2387,11 @@ for (const theme of ['light','dark']) {
       theme + ': ' + mobileFootprintHeight + ' != ' + expectedMobileFootprintHeight
     );
   }
-  if ((structuralMobileActivity.match(/<circle\b/g) || []).length > 10) {
+  if (largeStructuralCircles(structuralMobileActivity, 4.5).length) {
     fail('mobile activity regressed to oversized event markers in ' + theme);
+  }
+  if (!structuralMobileActivity.includes('data-activity-beacon-shape="diamond-v1"')) {
+    fail('mobile activity lost compact diamond event beacons in ' + theme);
   }
 }
 

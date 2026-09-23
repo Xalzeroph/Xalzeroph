@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 78;
+export const PROFILE_RENDER_CONTRACT = 81;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
@@ -6,10 +6,10 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
   renderedWidth: Object.freeze({ desktop: 900, mobile: 390 }),
   sourceFloor: Object.freeze({
     hero: Object.freeze({ desktop: 16, mobile: 20 }),
-    primary: Object.freeze({ desktop: 18, mobile: 24 }),
+    primary: Object.freeze({ desktop: 20, mobile: 24 }),
     navigation: Object.freeze({ desktop: 18, mobile: 22 }),
-    detail: Object.freeze({ desktop: 16, mobile: 18 }),
-    compact: Object.freeze({ desktop: 13, mobile: 16 })
+    detail: Object.freeze({ desktop: 17, mobile: 19 }),
+    compact: Object.freeze({ desktop: 14, mobile: 17 })
   }),
   minimumEffectivePx: Object.freeze({
     hero: Object.freeze({ desktop: 12, mobile: 10.8 }),
@@ -50,6 +50,21 @@ export const PROFILE_SEMANTIC_EMPHASIS = Object.freeze({
   minKeywordLength: 3
 });
 
+export const PROFILE_VISUAL_POLISH = Object.freeze({
+  policy: 'full-surface-raster-audit-v4',
+  lightInk: 'contrast-restored-v1',
+  darkInk: 'microcontrast-restored-v1',
+  mobileGalaxyLabels: 'collision-free-label-rails-v1',
+  desktopGalaxyLabels: 'edge-label-rails-v1',
+  mobileResearchHeaders: 'angled-compact-headers-v1',
+  desktopResearchHeaders: 'angled-column-headers-v1',
+  contribLayout: 'telemetry-metric-grid-v4',
+  openSourceTargets: 'fit-right-column-v2',
+  identityFooter: 'deduplicated-corner-register-v2',
+  singleSnapshotStars: 'single-snapshot-observation-v1',
+  primaryStructure: 'high-legibility-data-geometry-v1'
+});
+
 export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
   policy: 'stable-negative-offset-v1',
   phaseMin: 0.17,
@@ -65,10 +80,10 @@ export const PROFILE_PERCEPTUAL_MOTION = Object.freeze({
   nebulaAmplitudeScale: 0.96,
   starfieldAmplitudeScale: 1.92,
   darkContrast: 1.18,
-  lightContrast: 1.12,
+  lightContrast: 1.24,
   darkBrightness: 1.08,
-  lightBrightness: 1.02,
-  saturationCeiling: 0.82
+  lightBrightness: 0.98,
+  saturationCeiling: 0.86
 });
 
 export const PROFILE_COSMIC_DENSITY = Object.freeze({
