@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_ART_DIRECTION, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT, PROFILE_TYPOGRAPHY } from './profile-visual-contracts.mjs';
+import { PROFILE_ART_DIRECTION, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const ASSETS=path.join(ROOT,'assets');
@@ -328,6 +328,108 @@ for(const file of files){
   typographySurfaces++;
 }
 
+
+const normalizeSemantic=value=>String(value??'')
+  .replace(/&amp;/g,'&')
+  .replace(/&lt;/g,'<')
+  .replace(/&gt;/g,'>')
+  .replace(/[-_/]+/g,' ')
+  .replace(/[^\p{L}\p{N}+#. ]+/gu,' ')
+  .replace(/\s+/g,' ')
+  .trim()
+  .toLowerCase();
+
+const semanticKeywords=(()=>{
+  const out=[];
+  const seen=new Set();
+  const push=(value,kind,priority)=>{
+    const label=String(value??'').trim();
+    const norm=normalizeSemantic(label);
+    if(!norm||norm.length<PROFILE_SEMANTIC_EMPHASIS.minKeywordLength||seen.has(kind+'|'+norm)) return;
+    seen.add(kind+'|'+norm);
+    out.push({label,norm,kind,priority});
+  };
+  for(const lane of ['building','shipping','contributing']){
+    const repo=DATA?.now?.[lane]?.repository;
+    if(repo) push(repo,'live',100);
+  }
+  for(const repo of (DATA?.repositories?.source||[]).slice(0,10)) push(repo?.name,'project',80);
+  for(const item of (DATA?.researchSignals||[]).slice(0,10)){
+    const slug=typeof item==='string'?item:item?.slug;
+    if(slug) push(String(slug).replace(/[-_]+/g,' '),'research',70);
+  }
+  const techCount=new Map();
+  for(const info of Object.values(DATA?.platform?.technologies||{})){
+    for(const tech of info?.technologies||[]) techCount.set(tech,(techCount.get(tech)||0)+1);
+  }
+  for(const [tech] of [...techCount.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12)){
+    push(tech,'technology',60);
+  }
+  return out.sort((a,b)=>b.priority-a.priority||b.norm.length-a.norm.length);
+})();
+
+const semanticWeight=kind=>({
+  live:PROFILE_SEMANTIC_EMPHASIS.liveWeight,
+  project:PROFILE_SEMANTIC_EMPHASIS.projectWeight,
+  research:PROFILE_SEMANTIC_EMPHASIS.researchWeight,
+  technology:PROFILE_SEMANTIC_EMPHASIS.technologyWeight
+}[kind]||720);
+
+const applySemanticEmphasis=(source,file)=>{
+  const dark=/-dark\.svg$/.test(file);
+  const p=palette(dark);
+  const emphasisColor=kind=>kind==='live'||kind==='project'
+    ? p.cyan
+    : kind==='research'
+      ? p.violet
+      : p.blue;
+  let count=0;
+  source=source.replace(/<text\b([^>]*)>([^<]+)<\/text>/g,(whole,attrs,body)=>{
+    if(count>=PROFILE_SEMANTIC_EMPHASIS.maxPerSurface) return whole;
+    const normalized=normalizeSemantic(body);
+    if(!normalized) return whole;
+    const hit=semanticKeywords.find(item=>
+      normalized===item.norm ||
+      (item.norm.length>=5 && (normalized.startsWith(item.norm+' ') || normalized.endsWith(' '+item.norm) || normalized.includes(' '+item.norm+' ')))
+    );
+    if(!hit) return whole;
+    count++;
+    const color=emphasisColor(hit.kind);
+    let next=attrs
+      .replace(/\sdata-semantic-emphasis="[^"]*"/g,'')
+      .replace(/\sfill="[^"]*"/g,'')
+      .replace(/\sfont-weight="[^"]*"/g,'')
+      .replace(/\sstroke="[^"]*"/g,'')
+      .replace(/\sstroke-opacity="[^"]*"/g,'')
+      .replace(/\sstroke-width="[^"]*"/g,'')
+      .replace(/\spaint-order="[^"]*"/g,'');
+    next+=' data-semantic-emphasis="'+hit.kind+'" fill="'+color+'" font-weight="'+semanticWeight(hit.kind)+'" paint-order="stroke" stroke="'+color+'" stroke-opacity=".10" stroke-width=".35"';
+    return '<text'+next+'>'+body+'</text>';
+  });
+  source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>{
+    const clean=attrs
+      .replace(/\sdata-semantic-emphasis-contract="[^"]*"/g,'')
+      .replace(/\sdata-semantic-emphasis-count="[^"]*"/g,'');
+    return '<svg'+clean+
+      ' data-semantic-emphasis-contract="'+PROFILE_SEMANTIC_EMPHASIS.policy+
+      '" data-semantic-emphasis-count="'+count+'">';
+  });
+  return {source,count};
+};
+
+let semanticSurfaces=0;
+let semanticHits=0;
+for(const file of files){
+  if(!/^profile-.+-(?:dark|light)\.svg$/.test(file)) continue;
+  const full=path.join(ASSETS,file);
+  let source=await fs.readFile(full,'utf8');
+  if(!/<text\b/.test(source)) continue;
+  const result=applySemanticEmphasis(source,file);
+  await fs.writeFile(full,result.source);
+  semanticSurfaces++;
+  semanticHits+=result.count;
+}
+
 console.log(JSON.stringify({
   artDirection:PROFILE_ART_DIRECTION,
   renderContract:PROFILE_RENDER_CONTRACT,
@@ -337,5 +439,8 @@ console.log(JSON.stringify({
   perceptualMotion:PROFILE_PERCEPTUAL_MOTION.policy,
   typography:PROFILE_TYPOGRAPHY.policy,
   typographySurfaces,
+  semanticEmphasis:PROFILE_SEMANTIC_EMPHASIS.policy,
+  semanticSurfaces,
+  semanticHits,
   policy:'high-contrast-visible-motion-with-restraint'
 }));

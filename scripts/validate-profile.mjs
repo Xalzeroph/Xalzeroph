@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems, PROFILE_MOBILE_NATIVE_SVG_STEMS as mobileNativeSvgStems } from './profile-platform-contracts.mjs';
-import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TYPOGRAPHY, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_RECOGNITION_REQUIRED as recognitionRequired, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
@@ -310,8 +310,12 @@ if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg'))
 
 if (!readme.includes('<sub>SOCIAL</sub><br>')) fail('English secondary social rail missing');
 if (!readmeZh.includes('<sub>社交</sub><br>')) fail('Chinese secondary social rail missing');
-if (!readme.includes('<sub><b>LIVE WORK POINTERS</b></sub>')) fail('English live work-pointer heading missing');
-if (!readmeZh.includes('<sub><b>实时工作指针</b></sub>')) fail('Chinese live work-pointer heading missing');
+if (!readme.includes('<sub><b>LIVE WORK</b></sub>')) fail('English live-work heading missing');
+if (!readmeZh.includes('<sub><b>实时工作</b></sub>')) fail('Chinese live-work heading missing');
+if (!readme.includes('data-profile-link-layout="editorial-rail-v1"')) fail('English editorial link layout missing');
+if (!readmeZh.includes('data-profile-link-layout="editorial-rail-v1"')) fail('Chinese editorial link layout missing');
+if (!readme.includes('data-profile-thesis="semantic-emphasis-v1"')) fail('English semantic thesis hierarchy missing');
+if (!readmeZh.includes('data-profile-thesis="semantic-emphasis-v1"')) fail('Chinese semantic thesis hierarchy missing');
 
 for (const [locale, source] of readmes) {
   if (source.includes('$\\aleph_0$')) {
@@ -330,77 +334,71 @@ if (!readmeZh.includes('<summary><b>全部公开源码仓库</b> · <sub>自动�
 }
 
 const linkAssetDir = new URL('../assets/links/', import.meta.url);
-if (!fs.existsSync(linkAssetDir)) fail('generated link-pill asset directory is missing');
+if (!fs.existsSync(linkAssetDir)) fail('generated link-surface asset directory is missing');
 const linkAssets = fs.existsSync(linkAssetDir)
   ? fs.readdirSync(linkAssetDir).filter(name => name.endsWith('.svg'))
   : [];
-if (linkAssets.length < 8) fail('generated link-pill asset set is unexpectedly small');
+if (linkAssets.length < 8) fail('generated link-surface asset set is unexpectedly small');
+
+let linkAssetBytes = 0;
+let brandedLinkAssets = 0;
 for (const name of linkAssets) {
-  const source = fs.readFileSync(new URL(name, linkAssetDir), 'utf8');
-  if (!source.includes('rx="15.5"')) {
-    fail('link label lost colorful rounded-pill geometry: ' + name);
+  const fileUrl = new URL(name, linkAssetDir);
+  const stat = fs.statSync(fileUrl);
+  linkAssetBytes += stat.size;
+  if (stat.size > 8192) {
+    fail('link surface file exceeds 8 KiB budget: ' + name + ' (' + stat.size + ' bytes)');
+  }
+  const source = fs.readFileSync(fileUrl, 'utf8');
+  if (!source.includes('data-link-surface="editorial-v1"')) {
+    fail('link surface lost editorial-v1 contract: ' + name);
+  }
+  const dims = source.match(/width="(\d+(?:\.\d+)?)" height="(\d+(?:\.\d+)?)"/);
+  const width = Number(dims?.[1] || 0);
+  const height = Number(dims?.[2] || 0);
+  if (!width || width < 56 || width > 420) {
+    fail('link surface width outside budget: ' + name + ' (' + width + ')');
+  }
+  if (![28,30,32,34,38].includes(height)) {
+    fail('link surface height outside editorial variants: ' + name + ' (' + height + ')');
+  }
+  if (!source.includes('fill="#0b101b"') || !source.includes('stroke="#2a3950"')) {
+    fail('link surface lost obsidian editorial card treatment: ' + name);
   }
   const languagePill = name.startsWith('language-');
-  if (!languagePill && !/<circle\b/.test(source)) {
-    fail('link label lost its colored provider-mark disc: ' + name);
-  }
   if (languagePill) {
-    if (/<circle\b/.test(source) || source.includes('>文<')) {
-      fail('language switch must remain text-only with no stray glyph disc: ' + name);
+    if (!source.includes('data-pill-kind="language"') || !source.includes('data-link-variant="language"') || !source.includes('text-anchor="middle"')) {
+      fail('language switch lost compact centered editorial geometry: ' + name);
     }
-    if (!source.includes('data-pill-kind="language"') || !source.includes('text-anchor="middle"')) {
-      fail('language switch lost centered text-only pill geometry: ' + name);
-    }
-  }
-  if (source.includes('stroke="#3a3d42"')) {
-    fail('link label regressed to monochrome editorial hairline styling: ' + name);
-  }
-  if (!source.includes('height="32"')) {
-    fail('link pill height contract drifted: ' + name);
+  } else if (/data-brand-icon=/.test(source)) {
+    brandedLinkAssets++;
   }
 }
 
 for (const name of linkAssets) {
   if (!/-h[a-f0-9]{8}\.svg$/.test(name)) {
-    fail('link pill filename must end in an explicit stable h+8-char identity hash: ' + name);
+    fail('link surface filename must end in an explicit stable h+8-char identity hash: ' + name);
   }
 }
-
-if (linkAssets.length > 96) {
-  fail('generated link-pill asset count exceeds budget: ' + linkAssets.length + ' > 96');
-}
-
-let linkAssetBytes = 0;
-for (const name of linkAssets) {
-  const fileUrl = new URL(name, linkAssetDir);
-  const stat = fs.statSync(fileUrl);
-  linkAssetBytes += stat.size;
-  if (stat.size > 4096) {
-    fail('link pill file exceeds 4 KiB budget: ' + name + ' (' + stat.size + ' bytes)');
-  }
-
-  const source = fs.readFileSync(fileUrl, 'utf8');
-  const width = Number(source.match(/width="(\d+(?:\.\d+)?)" height="32"/)?.[1] || 0);
-  if (!width || width < 56 || width > 420) {
-    fail('link pill width outside budget: ' + name + ' (' + width + ')');
-  }
-}
-
-if (linkAssetBytes > 196608) {
-  fail('combined link-pill payload exceeds 192 KiB budget: ' + linkAssetBytes + ' bytes');
-}
+if (brandedLinkAssets < 5) fail('editorial link system does not expose enough standard brand icons');
+if (linkAssets.length > 96) fail('generated link-surface asset count exceeds budget: ' + linkAssets.length + ' > 96');
+if (linkAssetBytes > 327680) fail('combined link-surface payload exceeds 320 KiB budget: ' + linkAssetBytes + ' bytes');
 
 for (const [locale, source] of readmes) {
-  const pillRefs = [...source.matchAll(/<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="32"><\/a>/g)];
-  if (pillRefs.length < 8) {
-    fail(locale + ' README does not expose enough generated link pills');
+  const refs = [...source.matchAll(/<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="(\d+)"><\/a>/g)];
+  if (refs.length < 8) fail(locale + ' README does not expose enough generated editorial link surfaces');
+  for (const match of refs) {
+    if (!linkAssets.includes(match[1])) fail(locale + ' README references missing editorial link asset: ' + match[1]);
   }
-  for (const match of pillRefs) {
-    if (!linkAssets.includes(match[1])) {
-      fail(locale + ' README references missing link pill asset: ' + match[1]);
-    }
+  const intro = source.slice(0, Math.max(0, source.search(/^##\s+/m)));
+  if (!intro.includes('data-link-rail="identity-primary"') || !intro.includes('data-link-rail="social"')) {
+    fail(locale + ' intro lost editorial identity/social rail separation');
+  }
+  if (!intro.includes('data-profile-index="editorial-nav-v2"')) {
+    fail(locale + ' intro lost compact editorial navigation layout');
   }
 }
+
 
 for (const [locale, source] of readmes) {
   const entries = [...source.matchAll(/<details(\s+open)?[^>]*>\s*<summary><b>([^<]+)<\/b>/g)]
@@ -495,6 +493,12 @@ if (!integrityWorkflow.includes('contents: read')) {
   fail('profile integrity workflow must keep read-only contents permission');
 }
 
+if (read('scripts/update-profile.mjs').includes('socialPillPalette')) {
+  fail('legacy hash-randomized social palette must not return');
+}
+if (!exists('scripts/profile-brand-icons.mjs') || !read('scripts/profile-brand-icons.mjs').includes('resolveEditorialBrand')) {
+  fail('editorial link system must keep a dedicated local brand-icon design module');
+}
 const updaterSource = read('scripts/update-profile.mjs');
 const state = JSON.parse(read('.profile-state.json'));
 if (!exists('profile-data.json')) fail('canonical profile-data.json is missing');
@@ -878,7 +882,7 @@ for (const [locale, source] of readmes) {
 for (const [locale, source] of readmes) {
   const identityBlock = generatedMarkerBlock(source, 'profile_identity');
   const identityPillRefs = [...identityBlock.matchAll(
-    /<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="32"><\/a>/g
+    /<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="(?:28|30|32|34|38)"><\/a>/g
   )];
 
   const expectedIdentityUrls = new Set([
@@ -1345,6 +1349,23 @@ for (const asset of expectedMobileAssets) {
     }
   }
 }
+
+const semanticAssets=[...new Set([...expectedAssets,...expectedMobileAssets])];
+let semanticContractAssets=0;
+let semanticMarkedText=0;
+for(const asset of semanticAssets){
+  if(!exists(asset)) continue;
+  const source=read(asset);
+  if(!/<text\b/.test(source)) continue;
+  if(source.includes('data-semantic-emphasis-contract="'+PROFILE_SEMANTIC_EMPHASIS.policy+'"')){
+    semanticContractAssets++;
+    semanticMarkedText+=(source.match(/data-semantic-emphasis="(?:live|project|research|technology)"/g)||[]).length;
+  }else{
+    fail('profile SVG lost semantic emphasis contract: '+asset);
+  }
+}
+if(semanticContractAssets<12) fail('semantic emphasis contract is not applied broadly enough: '+semanticContractAssets);
+if(semanticMarkedText<8) fail('semantic emphasis produced too few live keyword anchors: '+semanticMarkedText);
 
 const typographyAssets = [...new Set([...expectedAssets, ...expectedMobileAssets])];
 for (const asset of typographyAssets) {

@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 62;
+export const PROFILE_RENDER_CONTRACT = 63;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
@@ -24,6 +24,16 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
     'trajectory','metrics','stars','milestones','cadence','console','name','publications'
   ]),
   compactStems: Object.freeze(['ticker','footer'])
+});
+
+export const PROFILE_SEMANTIC_EMPHASIS = Object.freeze({
+  policy: 'live-keyword-hierarchy-v1',
+  maxPerSurface: 12,
+  projectWeight: 800,
+  researchWeight: 760,
+  technologyWeight: 740,
+  liveWeight: 850,
+  minKeywordLength: 3
 });
 
 export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({

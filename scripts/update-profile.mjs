@@ -8,6 +8,7 @@ import { createProfileSourceClient } from './profile-source-client.mjs';
 import { deriveProfileSelections } from './profile-selection-policy.mjs';
 import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
+import { editorialSocialLabel, resolveEditorialBrand } from './profile-brand-icons.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -5298,50 +5299,29 @@ const linkPillKind = (label, href, options = {}) => {
   return 'link';
 };
 
-const socialPillPalette = Object.freeze([
-  semanticColors.blue,
-  semanticColors.violet,
-  semanticColors.teal,
-  semanticColors.indigo,
-  semanticColors.magenta,
-  semanticColors.orange
-]);
+const linkPillTheme = (kind, styleSeed = '') => resolveEditorialBrand(kind, styleSeed);
 
-const stablePillHash = value => {
-  let hash = 2166136261;
-  for (const char of String(value || '')) {
-    hash ^= char.codePointAt(0);
-    hash = Math.imul(hash, 16777619);
+const linkVariantSpec = variant => ({
+  primary:{height:38,radius:9,font:13.4,pad:14,icon:17,gap:10},
+  social:{height:34,radius:8,font:12.6,pad:12,icon:16,gap:9},
+  nav:{height:30,radius:7,font:11.8,pad:11,icon:13,gap:7},
+  language:{height:28,radius:7,font:11.4,pad:12,icon:0,gap:0},
+  inline:{height:32,radius:8,font:12.2,pad:12,icon:14,gap:8}
+}[variant]||{height:32,radius:8,font:12.2,pad:12,icon:14,gap:8});
+
+const linkIconSvg=(theme,spec)=>{
+  if(!spec.icon) return '';
+  const x=spec.pad,y=(spec.height-spec.icon)/2,scale=spec.icon/24;
+  if(theme.iconKey==='globe'){
+    const cx=x+spec.icon/2,cy=spec.height/2,r=spec.icon*.43;
+    return '<g data-brand-icon="website" fill="none" stroke="'+theme.iconColor+'" stroke-width="1.15">'+
+      '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'"/>'+
+      '<path d="M '+(cx-r).toFixed(1)+' '+cy.toFixed(1)+' H '+(cx+r).toFixed(1)+' M '+cx.toFixed(1)+' '+(cy-r).toFixed(1)+' C '+(cx-r*.45).toFixed(1)+' '+(cy-r*.42).toFixed(1)+' '+(cx-r*.45).toFixed(1)+' '+(cy+r*.42).toFixed(1)+' '+cx.toFixed(1)+' '+(cy+r).toFixed(1)+' M '+cx.toFixed(1)+' '+(cy-r).toFixed(1)+' C '+(cx+r*.45).toFixed(1)+' '+(cy-r*.42).toFixed(1)+' '+(cx+r*.45).toFixed(1)+' '+(cy+r*.42).toFixed(1)+' '+cx.toFixed(1)+' '+(cy+r).toFixed(1)+'"/>'+
+    '</g>';
   }
-  return hash >>> 0;
-};
-
-const automaticPillMark = value => {
-  const clean = String(value || '')
-    .replace(/^https?:\/\//i, '')
-    .replace(/^www\./i, '')
-    .split(/[./:_\-\s]+/)
-    .filter(Boolean)[0] || 'link';
-  const letters = [...clean].filter(char => /[\p{L}\p{N}]/u.test(char));
-  return letters.slice(0, 2).join('').toUpperCase() || '↗';
-};
-
-const linkPillTheme = (kind, styleSeed = '') => {
-  if (kind === 'social') {
-    const bg = socialPillPalette[stablePillHash(styleSeed) % socialPillPalette.length];
-    return { bg, fg: '#ffffff', mark: automaticPillMark(styleSeed) };
-  }
-
-  return ({
-    website: { bg: '#245fa8', fg: '#ffffff', mark: '↗' },
-    github: { bg: '#455a9f', fg: '#ffffff', mark: 'GH' },
-    orcid: { bg: '#a6ce39', fg: '#17220a', mark: 'iD' },
-    pr: { bg: '#635f98', fg: '#ffffff', mark: 'PR' },
-    release: { bg: '#2e8658', fg: '#ffffff', mark: 'R' },
-    anchor: { bg: '#4a4c8b', fg: '#ffffff', mark: '§' },
-    language: { bg: '#337fa5', fg: '#ffffff', mark: '' },
-    link: { bg: '#355f9b', fg: '#ffffff', mark: '↗' }
-  }[kind] || { bg: '#355f9b', fg: '#ffffff', mark: '↗' });
+  const path=theme.path;
+  if(path) return '<path data-brand-icon="'+theme.iconKey+'" d="'+path+'" fill="'+theme.iconColor+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+scale.toFixed(4)+')"/>';
+  return '';
 };
 
 const pillVisualUnits = value =>
@@ -5356,59 +5336,53 @@ const pillSlug = value => String(value || '')
   .slice(0, 44) || 'link';
 
 const linkPillSvg = descriptor => {
-  const theme = linkPillTheme(descriptor.kind, descriptor.styleSeed || descriptor.label || descriptor.href);
-  const label = compactText(descriptor.label, 48);
-  const isLanguage = descriptor.kind === 'language';
-  const mark = isLanguage ? '' : theme.mark;
-  const labelUnits = pillVisualUnits(label);
-  const markWidth = isLanguage ? 0 : Math.max(24, 14 + pillVisualUnits(mark) * 7);
-  const width = isLanguage
-    ? Math.max(70, Math.min(180, Math.ceil(34 + labelUnits * 8.8)))
-    : Math.max(76, Math.min(420, Math.ceil(32 + markWidth + labelUnits * 8.5)));
-  const labelX = isLanguage ? width / 2 : 14 + markWidth;
-
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-pill-kind="' + descriptor.kind + '" width="' + width + '" height="32" viewBox="0 0 ' + width + ' 32" role="img" aria-label="' + xml(label) + '">' +
-    '<rect x=".5" y=".5" width="' + (width - 1) + '" height="31" rx="15.5" fill="' + theme.bg + '" stroke="' + theme.bg + '"/>' +
-    (isLanguage ? '' :
-      '<circle cx="' + (13 + markWidth / 2) + '" cy="16" r="' + Math.min(10.2, markWidth / 2 - 2) + '" fill="#ffffff" fill-opacity=".16"/>' +
-      '<text x="' + (13 + markWidth / 2) + '" y="19.6" fill="' + theme.fg + '" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="' + (mark.length > 1 ? 10.8 : 11.6) + '" font-weight="800" text-anchor="middle">' + xml(mark) + '</text>') +
-    '<text x="' + labelX + '" y="20.2" fill="' + theme.fg + '" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.2" font-weight="700"' + (isLanguage ? ' text-anchor="middle"' : '') + '>' + xml(label) + '</text>' +
+  const theme=linkPillTheme(descriptor.kind,descriptor.styleSeed||descriptor.label||descriptor.href);
+  const spec=linkVariantSpec(descriptor.variant);
+  const label=compactText(descriptor.label,48);
+  const labelUnits=pillVisualUnits(label);
+  const icon=linkIconSvg(theme,spec);
+  const hasIcon=Boolean(icon||theme.mark);
+  const iconSpace=hasIcon?(spec.icon||14)+spec.gap:0;
+  const width=Math.max(
+    descriptor.variant==='language'?62:72,
+    Math.min(420,Math.ceil(spec.pad*2+iconSpace+labelUnits*(spec.font*.62)))
+  );
+  const labelX=spec.pad+iconSpace;
+  const baseline=(spec.height/2+spec.font*.35).toFixed(1);
+  const mark=(!icon&&theme.mark)
+    ? '<text x="'+(spec.pad+(spec.icon||14)/2).toFixed(1)+'" y="'+baseline+'" fill="'+theme.iconColor+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="'+Math.max(10,spec.font-1).toFixed(1)+'" font-weight="800" text-anchor="middle">'+xml(theme.mark)+'</text>'
+    : '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-link-surface="editorial-v1" data-pill-kind="'+descriptor.kind+'" data-link-variant="'+descriptor.variant+'" width="'+width+'" height="'+spec.height+'" viewBox="0 0 '+width+' '+spec.height+'" role="img" aria-label="'+xml(label)+'">'+
+    '<rect x=".5" y=".5" width="'+(width-1)+'" height="'+(spec.height-1)+'" rx="'+spec.radius+'" fill="'+theme.bg+'" stroke="'+theme.stroke+'"/>'+
+    '<rect x=".5" y="'+Math.max(4,spec.height*.22).toFixed(1)+'" width="2.5" height="'+Math.max(12,spec.height*.56).toFixed(1)+'" rx="1.25" fill="'+theme.accent+'"/>'+
+    '<rect x="4" y="3" width="'+Math.max(18,width*.32).toFixed(1)+'" height="'+Math.max(2,spec.height*.16).toFixed(1)+'" rx="'+Math.max(1,spec.height*.08).toFixed(1)+'" fill="'+theme.accent+'" opacity=".055"/>'+
+    icon+mark+
+    '<text x="'+(descriptor.variant==='language'?width/2:labelX).toFixed(1)+'" y="'+baseline+'" fill="'+theme.fg+'" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="'+spec.font+'" font-weight="'+(descriptor.variant==='primary'?760:680)+'"'+(descriptor.variant==='language'?' text-anchor="middle"':'')+'>'+xml(label)+'</text>'+
   '</svg>';
 };
 
 const linkChip = (label, href, options = {}) => {
-  const url = String(href || '').trim();
-  if (!url) return xml(label);
-
-  const kind = linkPillKind(label, url, options);
-  const display = compactText(
-    String(label || '') + (options.arrow ? ' ↗' : ''),
-    48
-  );
-  const key = kind + '|' + display + '|' + url;
-  let descriptor = linkPillRegistry.get(key);
-
-  if (!descriptor) {
-    const stem = pillSlug(kind + '-' + display);
-    const identity = crypto
-      .createHash('sha256')
-      .update(key)
-      .digest('hex')
-      .slice(0, 8);
-    const filename = stem + '-h' + identity + '.svg';
-
-    descriptor = {
-      kind,
-      label: display,
-      href: url,
-      filename,
-      identity,
-      styleSeed: String(options.styleSeed || url || display)
-    };
-    linkPillRegistry.set(key, descriptor);
+  const url=String(href||'').trim();
+  if(!url) return xml(label);
+  const kind=linkPillKind(label,url,options);
+  const variant=String(options.variant||(
+    options.strong?'primary':
+    kind==='social'?'social':
+    kind==='anchor'?'nav':
+    kind==='language'?'language':'inline'
+  ));
+  const display=compactText(String(label||'')+(options.arrow?' ↗':''),48);
+  const key=kind+'|'+variant+'|'+display+'|'+url;
+  let descriptor=linkPillRegistry.get(key);
+  if(!descriptor){
+    const stem=pillSlug(kind+'-'+display);
+    const identity=crypto.createHash('sha256').update(key).digest('hex').slice(0,8);
+    const filename=stem+'-h'+identity+'.svg';
+    descriptor={kind,variant,label:display,href:url,filename,identity,styleSeed:String(options.styleSeed||url||display)};
+    linkPillRegistry.set(key,descriptor);
   }
-
-  return '<a href="' + xml(url) + '"><img alt="' + xml(display) + '" src="./assets/links/' + xml(descriptor.filename) + '" height="32"></a>';
+  const spec=linkVariantSpec(descriptor.variant);
+  return '<a href="'+xml(url)+'"><img alt="'+xml(display)+'" src="./assets/links/'+xml(descriptor.filename)+'" height="'+spec.height+'"></a>';
 };
 
 const writeLinkPillAssets = async () => {
@@ -5448,119 +5422,48 @@ const replaceLanguageSwitch = (source, locale = 'en') => {
 };
 
 const identityMarkdown = (locale = 'en') => {
-  const primary = [];
-  const secondary = [];
-  const seen = new Set();
-
-  const push = (target, label, url, options = {}) => {
-    const href = normalizedLink(url);
-    if (!href || seen.has(href)) return;
+  const primary=[],secondary=[],seen=new Set();
+  const push=(target,label,url,options={})=>{
+    const href=normalizedLink(url);
+    if(!href||seen.has(href)) return;
     seen.add(href);
-    target.push(linkChip(label, href, options));
+    target.push(linkChip(label,href,options));
   };
-
-  if (profileAuthority.blog) {
-    let host = '';
-    try {
-      host = new URL(normalizedLink(profileAuthority.blog)).hostname.replace(/^www\./, '');
-    } catch {}
-    push(
-      primary,
-      (locale === 'zh' ? '网站' : 'Website') + (host ? ' · ' + host : ''),
-      profileAuthority.blog,
-      { kind: 'website' }
-    );
+  if(profileAuthority.blog) push(primary,locale==='zh'?'网站':'Website',profileAuthority.blog,{kind:'website',variant:'primary'});
+  push(primary,'GitHub',profileAuthority.profileUrl,{kind:'github',variant:'primary'});
+  if(profileAuthority.orcid?.url) push(primary,'ORCID',profileAuthority.orcid.url,{kind:'orcid',variant:'primary'});
+  for(const item of profileAuthority.social||[]){
+    const href=normalizedLink(item.url);
+    if(!href||seen.has(href)) continue;
+    const label=editorialSocialLabel(item.provider,href);
+    const styleSeed=String(item.provider&&item.provider!=='generic'?item.provider:href);
+    push(secondary,label,href,{kind:'social',variant:'social',styleSeed});
   }
-
-  push(
-    primary,
-    'GitHub · ' + (profileAuthority.login || username),
-    profileAuthority.profileUrl,
-    { kind: 'github' }
-  );
-
-  if (profileAuthority.orcid?.url) {
-    const orcidId = String(profileAuthority.orcid.id || '')
-      || String(profileAuthority.orcid.url).split('/').pop();
-    push(primary, 'ORCID · ' + orcidId, profileAuthority.orcid.url, { kind: 'orcid' });
-  }
-
-  for (const item of profileAuthority.social || []) {
-    const href = normalizedLink(item.url);
-    if (!href || seen.has(href)) continue;
-
-    let label = '';
-    if (item.provider && item.provider !== 'generic') {
-      label = titleCaseTopic(item.provider);
-    }
-    let message = '';
-    try {
-      const parsed = new URL(href);
-      message = parsed.pathname.replace(/^\/+|\/+$/g, '') ||
-        parsed.hostname.replace(/^www\./, '');
-      if (!label) {
-        const host = parsed.hostname.replace(/^www\./, '');
-        const root = host.split('.')[0] || host;
-        label = titleCaseTopic(root);
-      }
-    } catch {
-      label = label || (locale === 'zh' ? '链接' : 'Link');
-    }
-
-    push(
-      secondary,
-      [label, compactText(message, 26)].filter(Boolean).join(' · '),
-      href,
-      {
-        kind: 'social',
-        styleSeed: String(item.provider || href)
-      }
-    );
-  }
-
-  const context = [
-    profileAuthority.company,
-    profileAuthority.location,
-    profileAuthority.hireable ? (locale === 'zh' ? '可合作' : 'Open to work') : ''
-  ].filter(Boolean).join(' · ');
-
-  const rows = [];
-  if (primary.length) rows.push('<p align="center">' + primary.join(' ') + '</p>');
-  if (secondary.length) {
-    rows.push(
-      '<p align="center"><sub>' +
-      (locale === 'zh' ? '社交' : 'SOCIAL') +
-      '</sub><br>' + secondary.join(' ') + '</p>'
-    );
-  }
-  if (context) rows.push('<p align="center"><sub>' + xml(context) + '</sub></p>');
-  return rows.join('\n\n');
+  const location=[profileAuthority.company,profileAuthority.location].filter(Boolean).join(' · ');
+  const status=profileAuthority.hireable?(locale==='zh'?'可合作':'Open to work'):'';
+  const rows=[
+    '<div data-profile-link-layout="editorial-rail-v1">',
+    primary.length?'<p align="center" data-link-rail="identity-primary">'+primary.join(' &nbsp; ')+'</p>':'',
+    secondary.length?'<p align="center" data-link-rail="social"><sub>'+(locale==='zh'?'社交':'SOCIAL')+'</sub><br>'+secondary.join(' &nbsp; ')+'</p>':'',
+    (location||status)?'<p align="center">'+(location?'<sub>'+xml(location)+'</sub>':'')+(location&&status?' &nbsp;·&nbsp; ':'')+(status?'<b>'+xml(status)+'</b>':'')+'</p>':'',
+    '</div>'
+  ].filter(Boolean);
+  return rows.join('\n');
 };
 
 const identityThesisMarkdown = (locale = 'en') => {
-  const bio = String(profileAuthority.bio || '').trim();
-  const signals = researchSignals.slice(0, 3)
-    .map(item => titleCaseTopic(item.slug))
-    .filter(Boolean);
-  const languageNames = languages.slice(0, 3)
-    .map(item => String(item?.[0] || ''))
-    .filter(Boolean);
-  const primary = bio || (locale === 'zh'
-    ? '研究问题，构建系统，以现实验证。'
-    : 'Research problems. Build systems. Test against reality.');
-  const signalLine = signals.length
-    ? (locale === 'zh' ? '当前研究信号 · ' : 'CURRENT RESEARCH SIGNALS · ') + signals.join(' · ')
-    : '';
-  const engineeringLine = languageNames.length
-    ? (locale === 'zh' ? '工程主语言 · ' : 'ENGINEERING LANGUAGES · ') + languageNames.join(' · ')
-    : '';
-  return '<div data-profile-thesis="live-research-engineering-v1">' +
-    '<p align="center"><b>' + xml(primary) + '</b></p>' +
-    (signalLine ? '<p align="center"><sub>' + xml(signalLine) + '</sub></p>' : '') +
-    (engineeringLine ? '<p align="center"><sub>' + xml(engineeringLine) + '</sub></p>' : '') +
+  const bio=String(profileAuthority.bio||'').trim();
+  const signals=researchSignals.slice(0,3).map(item=>titleCaseTopic(item.slug)).filter(Boolean);
+  const languageNames=languages.slice(0,3).map(item=>String(item?.[0]||'')).filter(Boolean);
+  const primary=bio||(locale==='zh'?'研究问题，构建系统，以现实验证。':'Research problems. Build systems. Test against reality.');
+  const emphasized=items=>items.map(item=>'<b>'+xml(item)+'</b>').join(' &nbsp;·&nbsp; ');
+  const technical=items=>items.map(item=>'<code>'+xml(item)+'</code>').join(' &nbsp; ');
+  return '<div data-profile-thesis="semantic-emphasis-v1">'+
+    '<p align="center"><strong>'+xml(primary)+'</strong></p>'+
+    (signals.length?'<p align="center"><sub>'+(locale==='zh'?'研究焦点':'RESEARCH FOCUS')+'</sub><br>'+emphasized(signals)+'</p>':'')+
+    (languageNames.length?'<p align="center"><sub>'+(locale==='zh'?'工程语言':'ENGINEERING')+'</sub><br>'+technical(languageNames)+'</p>':'')+
     '</div>';
 };
-
 
 const publicationsMarkdown = (locale = 'en') => {
   if (!orcidWorks.length) return '';
@@ -5672,62 +5575,20 @@ const achievementWallMarkdown = (locale = 'en') => {
     rows.join('') + '</table>\n\n</details>';
 };
 const currentSignalMarkdown = (locale = 'en') => {
-  const labels = locale === 'zh'
-    ? {
-        title: '实时工作指针',
-        building: '构建中',
-        shipping: '已发布',
-        contributing: '协作中'
-      }
-    : {
-        title: 'LIVE WORK POINTERS',
-        building: 'BUILDING',
-        shipping: 'SHIPPING',
-        contributing: 'CONTRIBUTING'
-      };
-
-  const lanes = [];
-
-  if (currentNow.building) {
-    const item = currentNow.building;
-    lanes.push({
-      id: 'building',
-      body: linkChip(item.repository, item.url, { strong: true })
-    });
-  }
-
-  if (currentNow.shipping) {
-    const item = currentNow.shipping;
-    lanes.push({
-      id: 'shipping',
-      body: linkChip(item.repository, item.url, { strong: true })
-    });
-  }
-
-  if (currentNow.contributing) {
-    const item = currentNow.contributing;
-    lanes.push({
-      id: 'contributing',
-      body: linkChip(item.repository, item.url, { strong: true })
-    });
-  }
-
-
-  if (!lanes.length) {
-    return '<p align="center"><sub><b>' + labels.title + '</b></sub></p>\n' +
-      '<p align="center"><sub>—</sub></p>';
-  }
-
-  const laneWidth = (100 / lanes.length).toFixed(3);
-  const cells = lanes.map(lane =>
-    '<td width="' + laneWidth + '%" align="center" valign="middle">' +
-      '<sub><b>' + labels[lane.id] + '</b></sub><br>' +
-      lane.body + '</td>'
+  const labels=locale==='zh'
+    ? {title:'实时工作',building:'构建中',shipping:'已发布',contributing:'协作中'}
+    : {title:'LIVE WORK',building:'BUILDING',shipping:'SHIPPING',contributing:'CONTRIBUTING'};
+  const lanes=[];
+  if(currentNow.building) lanes.push({id:'building',body:linkChip(currentNow.building.repository,currentNow.building.url,{strong:true})});
+  if(currentNow.shipping) lanes.push({id:'shipping',body:linkChip(currentNow.shipping.repository,currentNow.shipping.url,{kind:'release',strong:true})});
+  if(currentNow.contributing) lanes.push({id:'contributing',body:linkChip(currentNow.contributing.repository,currentNow.contributing.url,{kind:'pr',strong:true})});
+  if(!lanes.length) return '<p align="center"><sub><b>'+labels.title+'</b></sub></p><p align="center"><sub>—</sub></p>';
+  const laneWidth=(100/lanes.length).toFixed(3);
+  const cells=lanes.map(lane=>
+    '<td width="'+laneWidth+'%" align="center" valign="middle"><sub><b>'+labels[lane.id]+'</b></sub><br>'+lane.body+'</td>'
   ).join('');
-
-  return '<p align="center"><sub><b>' + labels.title + '</b></sub></p>\n' +
-    '<table width="100%" data-profile-now-layout="full-width-signal-rail" data-live-lane-count="' + lanes.length + '">' +
-      '<tbody><tr>' + cells + '</tr></tbody></table>';
+  return '<p align="center"><sub><b>'+labels.title+'</b></sub></p>'+
+    '<table width="100%" data-profile-now-layout="full-width-signal-rail" data-profile-now-style="editorial-v2" data-live-lane-count="'+lanes.length+'"><tbody><tr>'+cells+'</tr></tbody></table>';
 };
 
 const selectedSystemsMarkdown = (locale = 'en') => {
@@ -5740,7 +5601,7 @@ const selectedSystemsMarkdown = (locale = 'en') => {
     const license = repo.license?.spdx_id || repo.license?.name || '';
     const metadata = [license].filter(Boolean).join(' · ');
     const description = compactText(String(repo.description || '').replace(/\s+/g, ' ').trim(), 260);
-    return '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true }) + '</h3>\n' +
+    return '<h3>' + linkChip(repo.name, repo.html_url, { arrow: true, variant: 'inline' }) + '</h3>\n' +
       (metadata ? '<p><sub>' + xml(metadata) + '</sub></p>\n' : '') +
       (description ? '<p>' + xml(description) + '</p>\n' : '');
   }).join('\n');
@@ -6057,20 +5918,12 @@ const githubHeadingAnchor = (heading) => String(heading || '')
   .replace(/^-|-$/g, '');
 
 const profileIndexMarkdown = (source, locale = 'en') => {
-  const headings = profileHeadings(source);
-  if (!headings.length) return '';
-  const links = headings.map(heading =>
-    linkChip(heading, '#' + githubHeadingAnchor(heading))
-  );
-  const rows = [];
-  for (let i = 0; i < links.length; i += 4) {
-    rows.push(links.slice(i, i + 4).join(' &nbsp;·&nbsp; '));
-  }
-  return '<p align="center" data-profile-index="compact-clickable-v1"><sub>' +
-    (locale === 'zh' ? '档案索引' : 'PROFILE INDEX') +
-    '</sub><br>' +
-    rows.join('<br>') +
-    '</p>';
+  const headings=profileHeadings(source);
+  if(!headings.length) return '';
+  const links=headings.map(heading=>linkChip(heading,'#'+githubHeadingAnchor(heading),{kind:'anchor',variant:'nav'}));
+  const rows=[];
+  for(let i=0;i<links.length;i+=3) rows.push(links.slice(i,i+3).join(' &nbsp; '));
+  return '<p align="center" data-profile-index="editorial-nav-v2"><sub>'+(locale==='zh'?'档案索引':'PROFILE INDEX')+'</sub><br>'+rows.join('<br>')+'</p>';
 };
 
 const mobileHeaderSvg = (themeName) => {
