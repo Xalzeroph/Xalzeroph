@@ -2239,8 +2239,9 @@ for (const theme of ['light', 'dark']) {
   if (ringDiameter < 174 || ringDiameter > 178) {
     fail('hero photon-ring drifted from the raster-verified diameter in ' + theme + ': ' + ringDiameter);
   }
-  if (blackHoleSection.includes('data-disc-layer="front"')) {
-    fail('hero accretion disc regressed to a foreground planetary-ring layer in ' + theme);
+  if (blackHoleSection.includes('data-disc-layer="front"') ||
+      blackHoleSection.includes('data-disc-geometry="near-horizontal-occluded-band-v3"')) {
+    fail('hero accretion flow regressed to a planetary-ring geometry in ' + theme);
   }
   const coolCount = ['#355f9b','#6ea6ff','#8ed8ff','#635f98','#4a4c8b']
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
@@ -2261,7 +2262,8 @@ for (const theme of ['light', 'dark']) {
       mobileCenterX < 386 || mobileCenterX > 392 ||
       mobileCenterY < 486 || mobileCenterY > 493 ||
       mobileBlackHole.includes('data-black-hole-local-void="true"') ||
-      !mobileBlackHole.includes('data-disc-flow="rear-occluded-only-v7"')) {
+      !mobileBlackHole.includes('data-disc-flow="curved-rear-flow-v8"') ||
+      !mobileBlackHole.includes('data-doppler-crescent="wrapped-right-crescent-v8"')) {
     fail('mobile hero black-hole raster composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
   }
   const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
