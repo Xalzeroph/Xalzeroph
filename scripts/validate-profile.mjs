@@ -1634,6 +1634,7 @@ const forbiddenChineseUiFragments = [
   'Selected systems',
   'OPEN-SOURCE COLLAB',
   'Collaboration flow',
+  'IMPACT & ADOPTION',
   'PUBLIC ADOPTION',
   'Repository portfolio',
   '>ACTIVITY<',
@@ -1800,7 +1801,7 @@ for (const theme of ['light', 'dark']) {
     ['footprint', 'OPEN-SOURCE COLLAB / 09', '开源协作 / 09'],
     ['console', 'LIVE CONSOLE / 10', '实时终端 / 10'],
     ['trajectory', 'ACTIVITY TRAJECTORY / 11', '活动轨迹 / 11'],
-    ['observatory', 'PUBLIC ADOPTION / 12', '影响与采用 / 12'],
+    ['observatory', 'IMPACT & ADOPTION / 12', '影响与采用 / 12'],
     ['systems', 'SYSTEM LIFECYCLE / 13', '系统生命周期 / 13'],
     ['activity', 'ACTIVITY FLOW / 14', '活动流 / 14'],
     ['name', 'IDENTITY GEOMETRY / 15', '身份几何 / 15'],
@@ -1893,10 +1894,10 @@ if (!readme.includes('profile-systems-light.svg')) fail('English README system c
 if (!readmeZh.includes('profile-systems-zh-light.svg')) fail('Chinese README system constellation missing');
 if (!readme.includes('profile-activity-light.svg')) fail('English README activity flow missing');
 if (!readmeZh.includes('profile-activity-zh-light.svg')) fail('Chinese README activity flow missing');
-const introEn = readme.slice(0, Math.max(0, readme.search(/^##\s+/m)));
-const introZh = readmeZh.slice(0, Math.max(0, readmeZh.search(/^##\s+/m)));
-if (!introEn.includes('profile-name-light.svg')) fail('English intro identity geometry missing');
-if (!introZh.includes('profile-name-zh-light.svg')) fail('Chinese intro identity geometry missing');
+const recognitionEn = readme.slice(Math.max(0, readme.indexOf('<!-- recognition_appendix starts -->')));
+const recognitionZh = readmeZh.slice(Math.max(0, readmeZh.indexOf('<!-- recognition_appendix starts -->')));
+if (!recognitionEn.includes('profile-name-light.svg')) fail('English recognition appendix identity geometry missing');
+if (!recognitionZh.includes('profile-name-zh-light.svg')) fail('Chinese recognition appendix identity geometry missing');
 if (readme.includes('profile-navigation-light.svg')) fail('English README must use the compact clickable index instead of a duplicate visual navigation surface');
 if (readmeZh.includes('profile-navigation-zh-light.svg')) fail('Chinese README must use the compact clickable index instead of a duplicate visual navigation surface');
 if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');

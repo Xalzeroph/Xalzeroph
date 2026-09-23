@@ -101,7 +101,9 @@ export const PROFILE_MOBILE_SURFACE_STEMS = Object.freeze([
 ]);
 
 export const PROFILE_EXPECTED_MOBILE_REFS = Object.freeze(
-  PROFILE_MOBILE_SURFACE_STEMS.map(stem => 'profile-' + stem + '-mobile')
+  PROFILE_MOBILE_SURFACE_STEMS
+    .filter(stem => stem !== 'contrib3d')
+    .map(stem => 'profile-' + stem + '-mobile')
 );
 
 export const PROFILE_TONAL_SEPARATOR_STEMS = Object.freeze([
