@@ -102,10 +102,13 @@ const mobileResearchHeaderLayout=(source)=>{
       .replace(/\stext-anchor="[^"]*"/g,'')
       .replace(/\stransform="[^"]*"/g,'')
       .replace(/\sfont-size="[^"]*"/g,'')
+      .replace(/\stextLength="[^"]*"/g,'')
+      .replace(/\slengthAdjust="[^"]*"/g,'')
       .replace(/\sdata-responsive-label="[^"]*"/g,'')
       .replace(/\sdata-mobile-matrix-header="[^"]*"/g,'');
     const yy=168;
-    next+=' y="'+yy+'" text-anchor="start" transform="rotate(-48 '+x+' '+yy+')" font-size="19" data-responsive-label="compact" data-mobile-matrix-header="angled-v1"';
+    const fitted=String(body).trim().length>10?' textLength="84" lengthAdjust="spacingAndGlyphs"':'';
+    next+=' y="'+yy+'" text-anchor="start" transform="rotate(-48 '+x+' '+yy+')" font-size="24"'+fitted+' data-mobile-matrix-header="angled-v1"';
     return '<text'+next+'>'+body+'</text>';
   });
   if(count) source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-mobile-research-header-layout="[^"]*"/g,'')+' data-mobile-research-header-layout="'+PROFILE_VISUAL_POLISH.mobileResearchHeaders+'">');
