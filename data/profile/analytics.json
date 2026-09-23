@@ -6,21 +6,21 @@
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 19.09589,
+    "contributionDensity": 19.123288,
     "activeDayRatio": 0,
     "burstiness": 0,
     "activeRepositoryRatio": 0.666667,
-    "medianRepositoryInactivityDays": 4.248
+    "medianRepositoryInactivityDays": 4.34
   },
   "diversity": {
-    "languageEntropy": 0.348623,
+    "languageEntropy": 0.346442,
     "researchTopicEntropy": 0.897463,
     "technologyEntropy": 0.898244
   },
   "portfolio": {
     "starGini": 0.257576,
     "topRepositoryStarShare": 0.272727,
-    "weightedAgeDays": 52.547,
+    "weightedAgeDays": 52.639,
     "repositories": 6,
     "nextStarMilestone": 25,
     "epochs": [
@@ -41,27 +41,27 @@
     "releases365": 3
   },
   "collaboration": {
-    "externalityRatio": 0.081686,
+    "externalityRatio": 0.081579,
     "indexedExternalPullRequests": 620
   },
   "workflowHealth": {
     "repositoriesObserved": 4,
-    "completed": 38,
-    "successes": 26,
-    "failures": 10,
-    "successRate": 0.684211,
+    "completed": 40,
+    "successes": 28,
+    "failures": 4,
+    "successRate": 0.7,
     "byRepository": [
       {
         "repository": "Noetrium",
         "sample": 10,
-        "completed": 8,
-        "successes": 0,
-        "failures": 7,
-        "successRate": 0,
-        "latestStatus": "in_progress",
-        "latestConclusion": "",
-        "latestAt": "2026-09-23T14:42:30Z",
-        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35876152515"
+        "completed": 10,
+        "successes": 2,
+        "failures": 1,
+        "successRate": 0.2,
+        "latestStatus": "completed",
+        "latestConclusion": "failure",
+        "latestAt": "2026-09-23T15:52:42Z",
+        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35884505240"
       },
       {
         "repository": "AnchorBell",
@@ -130,27 +130,27 @@
   "repositoryMomentum": [
     {
       "repository": "Noetrium",
-      "score": 0.759139
+      "score": 0.758936
     },
     {
       "repository": "Charterion",
-      "score": 0.73762
+      "score": 0.73721
     },
     {
       "repository": "AnchorBell",
-      "score": 0.70821
+      "score": 0.707799
     },
     {
       "repository": "vehicle-window-restoration",
-      "score": 0.677061
+      "score": 0.676662
     },
     {
       "repository": "C-ACT",
-      "score": 0.42896
+      "score": 0.42872
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.351889
+      "score": 0.351738
     }
   ]
 }

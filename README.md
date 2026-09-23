@@ -18,7 +18,7 @@
 <div data-profile-link-layout="editorial-rail-v1">
 <p align="center" data-link-rail="identity-primary"><a href="https://xalzeroph.github.io/"><img alt="Website" src="./assets/links/website-website-hae2bc99e.svg" height="38"></a> &nbsp; <a href="https://github.com/Xalzeroph"><img alt="GitHub" src="./assets/links/github-github-hc4cbd0db.svg" height="38"></a> &nbsp; <a href="https://orcid.org/0009-0000-1782-2981"><img alt="ORCID" src="./assets/links/orcid-orcid-ha8103d1d.svg" height="38"></a></p>
 <p align="center" data-link-rail="social"><sub>SOCIAL</sub><br><a href="https://www.patreon.com/cw/Xalzeroph0"><img alt="Patreon" src="./assets/links/social-patreon-h1276bfdb.svg" height="34"></a> &nbsp; <a href="https://instagram.com/Xalzeroph"><img alt="Instagram" src="./assets/links/social-instagram-hb063c5eb.svg" height="34"></a> &nbsp; <a href="https://x.com/Xalzeroph"><img alt="X" src="./assets/links/social-x-h787cdcbd.svg" height="34"></a> &nbsp; <a href="https://youtube.com/@Xalzeroph"><img alt="YouTube" src="./assets/links/social-youtube-hbb85efe3.svg" height="34"></a></p>
-<p align="center"><sub>Chengdu Sichuan</sub> &nbsp;·&nbsp; <b>Open to work</b></p>
+<p align="center"><sub>UESTC · Chengdu Sichuan</sub> &nbsp;·&nbsp; <b>Open to work</b></p>
 </div>
 <!-- profile_identity ends -->
 
