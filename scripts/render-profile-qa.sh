@@ -17,7 +17,7 @@ mapfile -t assets < <(python3 - <<'PY'
 import pathlib,re
 readme=pathlib.Path('README.md').read_text(encoding='utf-8')
 seen=[]
-for match in re.finditer(r'assets/(profile-[^"?]+\\.svg)',readme):
+for match in re.finditer(r'assets/(profile-[^"?]+\.svg)',readme):
     name=match.group(1)
     if name not in seen and pathlib.Path('assets',name).is_file():
         seen.append(name)
