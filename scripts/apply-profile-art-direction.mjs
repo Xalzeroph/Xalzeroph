@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_ART_DIRECTION, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_ART_DIRECTION, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT, PROFILE_TYPOGRAPHY } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const ASSETS=path.join(ROOT,'assets');
@@ -274,6 +274,60 @@ for(const file of files){
   detailSurfaces++;
 }
 
+
+const typographyClassForFile=file=>{
+  let stem=String(file||'')
+    .replace(/^profile-/,'')
+    .replace(/-(?:dark|light)\.svg$/,'')
+    .replace(/-zh$/,'')
+    .replace(/-mobile$/,'');
+  if(stem==='header') return 'hero';
+  if(stem==='navigation') return 'navigation';
+  if(PROFILE_TYPOGRAPHY.primaryStems.includes(stem)) return 'primary';
+  if(PROFILE_TYPOGRAPHY.compactStems.includes(stem)) return 'compact';
+  if(PROFILE_TYPOGRAPHY.detailStems.includes(stem)) return 'detail';
+  return 'detail';
+};
+const applyTypographyContract=(source,file)=>{
+  const sizes=[...source.matchAll(/font-size="(\d+(?:\.\d+)?)"/g)]
+    .map(match=>Number(match[1]))
+    .filter(Number.isFinite);
+  if(!sizes.length) return source;
+  const mobile=/-mobile(?:-zh)?-(?:dark|light)\.svg$/.test(file);
+  const device=mobile?'mobile':'desktop';
+  const klass=typographyClassForFile(file);
+  const floor=Number(PROFILE_TYPOGRAPHY.sourceFloor?.[klass]?.[device]||12);
+  source=source.replace(/font-size="(\d+(?:\.\d+)?)"/g,(match,value)=>{
+    const n=Number(value);
+    const next=Math.max(floor,n);
+    return 'font-size="'+next.toFixed(Number.isInteger(next)?0:1)+'"';
+  });
+  source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>{
+    const clean=attrs
+      .replace(/\sdata-typography-contract="[^"]*"/g,'')
+      .replace(/\sdata-typography-class="[^"]*"/g,'')
+      .replace(/\sdata-typography-device="[^"]*"/g,'')
+      .replace(/\sdata-typography-source-floor="[^"]*"/g,'');
+    return '<svg'+clean+
+      ' data-typography-contract="'+PROFILE_TYPOGRAPHY.policy+
+      '" data-typography-class="'+klass+
+      '" data-typography-device="'+device+
+      '" data-typography-source-floor="'+floor+'">';
+  });
+  return source;
+};
+
+let typographySurfaces=0;
+for(const file of files){
+  if(!/^profile-.+-(?:dark|light)\.svg$/.test(file)) continue;
+  const full=path.join(ASSETS,file);
+  let source=await fs.readFile(full,'utf8');
+  if(!/font-size="\d/.test(source)) continue;
+  source=applyTypographyContract(source,file);
+  await fs.writeFile(full,source);
+  typographySurfaces++;
+}
+
 console.log(JSON.stringify({
   artDirection:PROFILE_ART_DIRECTION,
   renderContract:PROFILE_RENDER_CONTRACT,
@@ -281,5 +335,7 @@ console.log(JSON.stringify({
   transitions,
   detailSurfaces,
   perceptualMotion:PROFILE_PERCEPTUAL_MOTION.policy,
+  typography:PROFILE_TYPOGRAPHY.policy,
+  typographySurfaces,
   policy:'high-contrast-visible-motion-with-restraint'
 }));

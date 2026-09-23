@@ -70,6 +70,21 @@ for (const file of files) {
   svg = svg.replace('</style>', growthCss + '</style>');
   svg = svg.replace('</svg>', growthRects + '</svg>');
 
+  const dark = /-dark\.svg$/.test(file);
+  const palette = dark
+    ? '--cb:#24355222;--cs:#8ed8ff;--ce:#0b101b;--c0:#0b101b;--c1:#162a50;--c2:#355f9b;--c3:#5faec4;--c4:#8ed8ff'
+    : '--cb:#355f9b18;--cs:#685d9d;--ce:#eef2f7;--c0:#eef2f7;--c1:#d7e4ff;--c2:#9fc2ff;--c3:#6ea6ff;--c4:#685d9d';
+  svg = svg
+    .replace(/<svg\b([^>]*)>/, (_, attrs) =>
+      '<svg' + attrs +
+      ' data-snake-art-direction="cosmic-contribution-stream-v1"' +
+      ' data-snake-theme="' + (dark ? 'dark' : 'light') + '">'
+    )
+    .replace(/:root\{[^}]*\}/, ':root{' + palette + '}')
+    .replace('</style>',
+      '.s{filter:drop-shadow(0 0 1.4px var(--cs))}' +
+      '@media (prefers-reduced-motion:reduce){.s,.c,.u{animation-duration:0.001ms!important;animation-iteration-count:1!important}}' +
+      '</style>');
   fs.writeFileSync(file, svg);
   console.log(JSON.stringify({
     file,
