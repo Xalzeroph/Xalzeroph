@@ -4114,8 +4114,8 @@ const profileObservatorySvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="' + domainVisualManifest.observatory.visual + '" data-motion-grammar="' + domainVisualManifest.observatory.motion + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, height, 'observatory') +
-    '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">PUBLIC ADOPTION / 12</text>' +
-    '<text x="64" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Public adoption, one glance</text>' +
+    '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">IMPACT + ADOPTION / 12</text>' +
+    '<text x="64" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Impact + adoption, one glance</text>' +
     '<line x1="64" y1="102" x2="1136" y2="102" stroke="'+t.line+'"/>' +
     '<text x="68" y="130" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ADOPTION SNAPSHOT</text>' +
     headline +
@@ -5109,6 +5109,9 @@ const zhSvgReplacements = [
   ['CURRENT', '当前'],
   ['PREVIOUS', '前一周期'],
   ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
+  ['IMPACT + ADOPTION / 12', '影响与采用 / 12'],
+  ['IMPACT + ADOPTION', '影响与采用'],
+  ['Impact + adoption', '影响与采用'],
   ['PUBLIC ADOPTION / 12', '公开采用 / 12'],
   ['PUBLIC ADOPTION', '公开采用'],
   ['Public adoption', '公共采用'],
@@ -5533,6 +5536,31 @@ const identityMarkdown = (locale = 'en') => {
   if (context) rows.push('<p align="center"><sub>' + xml(context) + '</sub></p>');
   return rows.join('\n\n');
 };
+
+const identityThesisMarkdown = (locale = 'en') => {
+  const bio = String(profileAuthority.bio || '').trim();
+  const signals = researchSignals.slice(0, 3)
+    .map(item => titleCaseTopic(item.slug))
+    .filter(Boolean);
+  const languageNames = languages.slice(0, 3)
+    .map(item => String(item?.[0] || ''))
+    .filter(Boolean);
+  const primary = bio || (locale === 'zh'
+    ? '研究问题，构建系统，以现实验证。'
+    : 'Research problems. Build systems. Test against reality.');
+  const signalLine = signals.length
+    ? (locale === 'zh' ? '当前研究信号 · ' : 'CURRENT RESEARCH SIGNALS · ') + signals.join(' · ')
+    : '';
+  const engineeringLine = languageNames.length
+    ? (locale === 'zh' ? '工程主语言 · ' : 'ENGINEERING LANGUAGES · ') + languageNames.join(' · ')
+    : '';
+  return '<div data-profile-thesis="live-research-engineering-v1">' +
+    '<p align="center"><b>' + xml(primary) + '</b></p>' +
+    (signalLine ? '<p align="center"><sub>' + xml(signalLine) + '</sub></p>' : '') +
+    (engineeringLine ? '<p align="center"><sub>' + xml(engineeringLine) + '</sub></p>' : '') +
+    '</div>';
+};
+
 
 const publicationsMarkdown = (locale = 'en') => {
   if (!orcidWorks.length) return '';
@@ -6030,29 +6058,20 @@ const githubHeadingAnchor = (heading) => String(heading || '')
 
 const profileIndexMarkdown = (source, locale = 'en') => {
   const headings = profileHeadings(source);
-
   if (!headings.length) return '';
-
   const links = headings.map(heading =>
     linkChip(heading, '#' + githubHeadingAnchor(heading))
   );
-
   const rows = [];
   for (let i = 0; i < links.length; i += 4) {
     rows.push(links.slice(i, i + 4).join(' &nbsp;·&nbsp; '));
   }
-
-  const visual = locale === 'zh'
-    ? '<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-zh-dark.svg">\n  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-zh-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-zh-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-zh-light.svg">\n  <img alt="由当前 README 章节结构自动生成的深空阅读索引。" src="./assets/profile-navigation-zh-light.svg" width="100%">\n</picture>'
-    : '<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/profile-navigation-mobile-dark.svg">\n  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="./assets/profile-navigation-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-navigation-dark.svg">\n  <source media="(prefers-color-scheme: light)" srcset="./assets/profile-navigation-light.svg">\n  <img alt="Dynamic deep-field index generated from the current README section structure." src="./assets/profile-navigation-light.svg" width="100%">\n</picture>';
-
-  return visual + '\n\n<p align="center"><sub>' +
+  return '<p align="center" data-profile-index="compact-clickable-v1"><sub>' +
     (locale === 'zh' ? '档案索引' : 'PROFILE INDEX') +
     '</sub><br>' +
     rows.join('<br>') +
     '</p>';
 };
-
 
 const mobileHeaderSvg = (themeName) => {
   const t = cosmicTheme;
@@ -6341,11 +6360,11 @@ const mobileObservatorySvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory" data-visual-grammar="' + domainVisualManifest.observatory.visual + '" data-motion-grammar="' + domainVisualManifest.observatory.motion + '">' +
     '<rect width="720" height="500" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, 500, 'observatory', { width: 720, mobile: true }) +
-    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">PUBLIC ADOPTION</text>' +
-    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Public adoption</text>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">IMPACT + ADOPTION</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Impact + adoption</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
     metricSvg +
-    '<text x="34" y="466" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">STARS · FORKS · LIVE PUBLIC ADOPTION</text>' +
+    '<text x="34" y="466" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">STARS · FORKS · LIVE IMPACT / ADOPTION</text>' +
   '</svg>';
 };
 
@@ -6753,6 +6772,7 @@ for (const themeName of Object.keys(themes)) {
 
 const markerRendererRegistry = Object.freeze({
   profile_identity: identityMarkdown,
+  identity_thesis: identityThesisMarkdown,
   publication_stream: publicationsMarkdown,
   writing_stream: writingMarkdown,
   current_signal: currentSignalMarkdown,

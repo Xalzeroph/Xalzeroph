@@ -22,39 +22,13 @@
 <p align="center"><sub>Chengdu Sichuan · 可合作</sub></p>
 <!-- profile_identity ends -->
 
-<!-- achievement_wall starts -->
-<details open>
-<summary><b>徽章墙</b> · <sub>GitHub 官方成就徽章 · 自动发现</sub></summary>
+<!-- identity_thesis starts -->
+<div data-profile-thesis="live-research-engineering-v1"><p align="center"><b>Finding structure. Building systems.</b></p><p align="center"><sub>当前研究信号 · Open Source · AI Agents · LLM Agents</sub></p><p align="center"><sub>工程主语言 · Python · Rust · HTML</sub></p></div>
+<!-- identity_thesis ends -->
 
-<br>
 
-<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×3</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td></tr></table>
 
-</details>
-<!-- achievement_wall ends -->
 
-<details>
-<summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-light.svg?v=61">
-  <img alt="解释 X、ZERO、ALEPH、aleph-zero 与无限关系的动态身份几何图。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-light.svg?v=61" width="100%">
-</picture>
-
-<br>
-
-**Xalzeroph** *(zal-ZEH-roff)* 从代数中的未知数 **X** 开始。
-
-名字中完整保留了 `ZERO`，同时按顺序保留 `ALEPH`——`A–L–E–P–H`——两者共享同一个 `E`。这种重叠让人联想到 ℵ₀，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。
-
-这个名字也有一层文学回声。在 Borges 的作品中，Aleph 是一个包含所有其他点的单一点——无限被压缩进一个奇点。
-
-*从未知出发，穿过零，走向无限。*
-
-</details>
 
 <!-- current_signal starts -->
 <p align="center"><sub><b>实时工作指针</b></sub></p>
@@ -62,14 +36,6 @@
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-zh-dark.svg?v=61">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-zh-light.svg?v=61">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-zh-light.svg?v=61">
-  <img alt="由当前 README 章节结构自动生成的深空阅读索引。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-zh-light.svg?v=61" width="100%">
-</picture>
-
 <p align="center"><sub>档案索引</sub><br><a href="#作品"><img alt="作品" src="./assets/links/anchor-hba3fd90c.svg" height="32"></a> &nbsp;·&nbsp; <a href="#研究与技术"><img alt="研究与技术" src="./assets/links/anchor-h6e22dded.svg" height="32"></a> &nbsp;·&nbsp; <a href="#开源协作"><img alt="开源协作" src="./assets/links/anchor-h937a3bd5.svg" height="32"></a> &nbsp;·&nbsp; <a href="#活动"><img alt="活动" src="./assets/links/anchor-hc16c20c0.svg" height="32"></a><br><a href="#公开采用"><img alt="公开采用" src="./assets/links/anchor-hd1410143.svg" height="32"></a></p>
 <!-- profile_index ends -->
 
@@ -171,7 +137,7 @@
 
 </details>
 
-## 研究与技术
+## 研究与工程
 
 <picture data-cosmic-boundary="research">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-zh-dark.svg?v=61">
@@ -188,11 +154,11 @@
 </picture>
 
 <details open>
-<summary><b>能力场</b> · <sub>代码语言与研究信号的极坐标视图</sub></summary>
+<summary><b>工程技术栈</b> · <sub>代码语言与研究信号的极坐标视图</sub></summary>
 
 <br>
 
-### 能力场
+### 工程技术栈
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-zh-dark.svg?v=61">
@@ -203,7 +169,7 @@
 </details>
 
 <details>
-<summary><b>信号马赛克</b> · <sub>加权 treemap 视图</sub></summary>
+<summary><b>研究构成</b> · <sub>加权 treemap 视图</sub></summary>
 
 <br>
 
@@ -280,98 +246,7 @@
 </details>
 <!-- collaboration_stream ends -->
 
-## 活动
-
-<picture data-cosmic-boundary="activity">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-light.svg?v=61">
-  <img alt="进入活动域的动态流星过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-light.svg?v=61" width="100%">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-zh-dark.svg?v=61">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-zh-light.svg?v=61">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-light.svg?v=61">
-  <img alt="由近期推送与发布生成的深空时间序列。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-light.svg?v=61" width="100%">
-</picture>
-
-### 贡献贪吃蛇
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/github-contribution-grid-snake.svg">
-  <img alt="根据实时 GitHub 贡献图自动生成的动态贪吃蛇。" src="./assets/github-contribution-grid-snake.svg" width="100%">
-</picture>
-
-<p align="center"><sub>实时 GITHUB 贡献图 · 自动适配深色 / 浅色主题 · 自动生成</sub></p>
-
-<details>
-<summary><b>贡献分析</b> · <sub>遥测、深度、地形与同比轨迹</sub></summary>
-
-<br>
-
-### 贡献遥测
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-light.svg?v=61">
-  <img alt="包含 365 天热力图、贡献总量、活跃天数、连续贡献、峰值日与上一窗口对比的贡献遥测。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-light.svg?v=61" width="100%">
-</picture>
-
-### 贡献深度场
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-zh-dark.svg?v=61">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-zh-light.svg?v=61">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-zh-light.svg?v=61">
-  <img alt="由同一份实时 365 天 GitHub 贡献日历生成的等距三维贡献深度场。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-zh-light.svg?v=61" width="100%">
-</picture>
-
-### 贡献地形
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-light.svg?v=61">
-  <img alt="根据 GitHub 贡献日历生成的动态贡献地形。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-light.svg?v=61" width="100%">
-</picture>
-
-### 活动轨迹
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-zh-light.svg?v=61">
-  <img alt="当前 365 天与前一 365 天 GitHub 贡献窗口的描述性对比。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-zh-light.svg?v=61" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-dark.svg?v=61">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-light.svg?v=61">
-  <img alt="最近 180 天推送与发布事件的动态节奏栅格。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-light.svg?v=61" width="100%">
-</picture>
-
-</details>
-
-<details>
-<summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
-
-<br>
-
-<!-- activity_stream starts -->
-<table><tr><td width="50%" valign="top"><b>推送时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a> <sub>— 2026-09-22</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-h733a79f1.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-h365fa7d0.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h2aee4d2b.svg" height="32"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha3a5c61b.svg" height="32"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>发布时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-h89a7dbb0.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-h0824e27a.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-hc2ce8771.svg" height="32"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
-<!-- activity_stream ends -->
-
-</details>
-
-## 公开采用
+## 影响与采用
 
 <picture data-cosmic-boundary="adoption">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-zh-dark.svg?v=61">
@@ -388,7 +263,7 @@
 </picture>
 
 <details>
-<summary><b>仓库分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
+<summary><b>影响分析</b> · <sub>脉搏、Star 历史与里程碑</sub></summary>
 
 <br>
 
@@ -417,6 +292,117 @@
 </picture>
 
 </details>
+
+## 活动
+
+<picture data-cosmic-boundary="activity">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-light.svg?v=61">
+  <img alt="进入活动域的动态流星过渡。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-zh-light.svg?v=61" width="100%">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-zh-dark.svg?v=61">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-zh-light.svg?v=61">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-light.svg?v=61">
+  <img alt="由近期推送与发布生成的深空时间序列。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-zh-light.svg?v=61" width="100%">
+</picture>
+
+### 贡献贪吃蛇
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/github-contribution-grid-snake.svg">
+  <img alt="根据实时 GitHub 贡献图自动生成的动态贪吃蛇。" src="./assets/github-contribution-grid-snake.svg" width="100%">
+</picture>
+
+<p align="center"><sub>实时 GITHUB 贡献图 · 自动适配深色 / 浅色主题 · 自动生成</sub></p>
+
+<details>
+<summary><b>贡献历史</b> · <sub>遥测与长期地形</sub></summary>
+
+<br>
+
+### 贡献遥测
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-light.svg?v=61">
+  <img alt="包含 365 天热力图、贡献总量、活跃天数、连续贡献、峰值日与上一窗口对比的贡献遥测。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-zh-light.svg?v=61" width="100%">
+</picture>
+
+### 贡献地形
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-light.svg?v=61">
+  <img alt="根据 GitHub 贡献日历生成的动态贡献地形。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-zh-light.svg?v=61" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>活动节奏栅格</b> · <sub>180 天推送 / 发布密度</sub></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-light.svg?v=61">
+  <img alt="最近 180 天推送与发布事件的动态节奏栅格。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-zh-light.svg?v=61" width="100%">
+</picture>
+
+</details>
+
+<details>
+<summary><b>活动证据</b> · <sub>近期推送与发布</sub></summary>
+
+<br>
+
+<!-- activity_stream starts -->
+<table><tr><td width="50%" valign="top"><b>推送时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d6dba5b.svg" height="32"></a> <sub>— 2026-09-22</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-h733a79f1.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-h365fa7d0.svg" height="32"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h2aee4d2b.svg" height="32"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha3a5c61b.svg" height="32"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>发布时间线</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-h89a7dbb0.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-h0824e27a.svg" height="32"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-hc2ce8771.svg" height="32"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
+<!-- activity_stream ends -->
+
+</details>
+
+<!-- recognition_appendix starts -->
+<p align="center"><sub><b>认可与身份</b></sub></p>
+
+<!-- achievement_wall starts -->
+<details open>
+<summary><b>徽章墙</b> · <sub>GitHub 官方成就徽章 · 自动发现</sub></summary>
+
+<br>
+
+<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×3</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td></tr></table>
+
+</details>
+<!-- achievement_wall ends -->
+
+<details>
+<summary><b>关于名字 — X / ZERO / ALEPH</b></summary>
+
+<br>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-dark.svg?v=61">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-light.svg?v=61">
+  <img alt="解释 X、ZERO、ALEPH、aleph-zero 与无限关系的动态身份几何图。" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-zh-light.svg?v=61" width="100%">
+</picture>
+
+<br>
+
+**Xalzeroph** *(zal-ZEH-roff)* 从代数中的未知数 **X** 开始。
+
+名字中完整保留了 `ZERO`，同时按顺序保留 `ALEPH`——`A–L–E–P–H`——两者共享同一个 `E`。这种重叠让人联想到 ℵ₀，即 *aleph-zero*：第一个无限基数，也是自然数集合的基数。
+
+这个名字也有一层文学回声。在 Borges 的作品中，Aleph 是一个包含所有其他点的单一点——无限被压缩进一个奇点。
+
+*从未知出发，穿过零，走向无限。*
+
+</details>
+<!-- recognition_appendix ends -->
 
 <!-- workflow_status starts -->
 <p align="left"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img alt="Profile 自动更新状态" src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main"></a><br><sub>GitHub Actions 原生状态 · Profile 数据与视觉生成</sub></p>

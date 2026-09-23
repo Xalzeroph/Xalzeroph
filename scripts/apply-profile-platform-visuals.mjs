@@ -18,8 +18,8 @@ const vb=source=>{
   return {w:finite(m[2])||1200,h:finite(m[3])||600};
 };
 const colors=dark=>dark
-  ? {ink:'#eef4ff',muted:'#7f8ba7',blue:'#8aa8ff',violet:'#b695ff',cyan:'#78d7ff',warm:'#e8c89b'}
-  : {ink:'#111827',muted:'#6b7280',blue:'#4163b0',violet:'#7654a8',cyan:'#2c7d9c',warm:'#a66a35'};
+  ? {ink:'#eef4ff',muted:'#7f8ba7',blue:'#8aa8ff',violet:'#b695ff',cyan:'#78d7ff',warm:'#e8c89b',bg:'#02050b',line:'#243552'}
+  : {ink:'#111827',muted:'#6b7280',blue:'#4163b0',violet:'#7654a8',cyan:'#2c7d9c',warm:'#a66a35',bg:'#f8fafc',line:'#cbd3df'};
 
 const rootAttrs=(source,surface)=>{
   const attr=' data-platform-contract="'+PROFILE_PLATFORM_CONTRACT+'" data-platform-visual-model="deterministic-v1" data-platform-surface="'+surface+'"';
@@ -92,14 +92,39 @@ const historyOverlay=(source,dark,mobile)=>{
 
 const technologyOverlay=(source,dark)=>{
   const {w,h}=vb(source),p=colors(dark),count=new Map();
-  for (const info of Object.values(DATA.platform.technologies||{})) for (const tech of info.technologies||[]) count.set(tech,(count.get(tech)||0)+1);
-  const rows=[...count.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,14);
-  const cx=w*.84,cy=h*.21,rx=w*.095,ry=h*.075,max=Math.max(1,...rows.map(x=>x[1]));
-  const dots=rows.map(([name,n],i)=>{
-    const a=(i/Math.max(1,rows.length))*Math.PI*2, x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,r=1.1+2.1*n/max;
-    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+(i%3===0?p.cyan:i%3===1?p.blue:p.violet)+'" opacity="'+(.18+.30*n/max).toFixed(3)+'" data-technology-signal="'+esc(name)+'"><animate attributeName="opacity" values=".12;.52;.12" dur="'+(10+i%6*1.8).toFixed(1)+'s" repeatCount="indefinite"/></circle>';
+  const infos=Object.values(DATA.platform.technologies||{});
+  let manifests=0;
+  for(const info of infos){
+    manifests+=(info.manifests||[]).length;
+    for(const tech of info.technologies||[]) count.set(tech,(count.get(tech)||0)+1);
+  }
+  const rows=[...count.entries()]
+    .sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))
+    .slice(0,10);
+  const zh=/\blang="zh-CN"/.test(source);
+  const title=zh?'语言 × 清单解析技术栈':'Languages × manifest-derived technologies';
+  const eyebrow=zh?'工程技术栈 / 04':'ENGINEERING STACK / 04';
+  const field=zh?'技术字段':'TECHNOLOGY FIELD';
+  const footer=zh
+    ? rows.length+' 项技术 · '+manifests+' 个清单'
+    : rows.length+' technologies · '+manifests+' manifests';
+  const mask='<rect x="48" y="20" width="'+(w-96).toFixed(0)+'" height="84" rx="12" fill="'+p.bg+'" opacity=".985"/>'+
+    '<rect x="'+(w*.51).toFixed(1)+'" y="106" width="'+(w*.44).toFixed(1)+'" height="'+Math.max(250,h-132).toFixed(1)+'" rx="18" fill="'+p.bg+'" opacity=".975" stroke="'+p.line+'" stroke-width=".8"/>';
+  const header='<text x="64" y="48" fill="'+p.muted+'" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="800" letter-spacing="2">'+esc(eyebrow)+'</text>'+
+    '<text x="64" y="82" fill="'+p.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">'+esc(title)+'</text>';
+  const x0=w*.56,y0=150,colW=w*.185,rowH=47,max=Math.max(1,...rows.map(row=>row[1]));
+  const items=rows.map(([name,n],i)=>{
+    const col=i%2,row=Math.floor(i/2),x=x0+col*colW,y=y0+row*rowH,r=3.2+3.8*n/max;
+    const color=i%3===0?p.cyan:i%3===1?p.blue:p.violet;
+    return '<g data-engineering-technology="'+esc(name)+'">'+
+      '<circle cx="'+x.toFixed(1)+'" cy="'+(y-5).toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+color+'" opacity=".72"><animate attributeName="opacity" values=".42;.92;.42" dur="'+(7+i*.7).toFixed(1)+'s" repeatCount="indefinite"/></circle>'+
+      '<text x="'+(x+16).toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+p.ink+'" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="700">'+esc(name)+'</text>'+
+      '<text x="'+(x+16).toFixed(1)+'" y="'+(y+18).toFixed(1)+'" fill="'+p.muted+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">'+(zh?(n+' 个仓库'):(n+' repo'+(n===1?'':'s')))+'</text>'+
+    '</g>';
   }).join('');
-  return '<g data-platform-overlay="manifest-technology-orbit-v1">'+dots+'</g>';
+  const heading='<text x="'+(w*.56).toFixed(1)+'" y="126" fill="'+p.violet+'" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="800" letter-spacing="1.4">'+esc(field)+'</text>';
+  const meta='<text x="'+(w*.56).toFixed(1)+'" y="'+(h-24).toFixed(1)+'" fill="'+p.muted+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14">'+esc(footer)+'</text>';
+  return '<g data-platform-overlay="manifest-technology-orbit-v1" data-engineering-stack="manifest-derived-v1">'+mask+header+heading+items+meta+'</g>';
 };
 
 const healthOverlay=(source,dark,mobile)=>{
