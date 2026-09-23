@@ -496,8 +496,8 @@ if (!integrityWorkflow.includes('contents: read')) {
 if (read('scripts/update-profile.mjs').includes('socialPillPalette')) {
   fail('legacy hash-randomized social palette must not return');
 }
-if (!read('scripts/update-profile.mjs').includes('SIMPLE_ICON_PATHS')) {
-  fail('editorial link system must keep local standard brand-icon paths');
+if (!exists('scripts/profile-brand-icons.mjs') || !read('scripts/profile-brand-icons.mjs').includes('resolveEditorialBrand')) {
+  fail('editorial link system must keep a dedicated local brand-icon design module');
 }
 const updaterSource = read('scripts/update-profile.mjs');
 const state = JSON.parse(read('.profile-state.json'));
@@ -882,7 +882,7 @@ for (const [locale, source] of readmes) {
 for (const [locale, source] of readmes) {
   const identityBlock = generatedMarkerBlock(source, 'profile_identity');
   const identityPillRefs = [...identityBlock.matchAll(
-    /<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="32"><\/a>/g
+    /<a href="[^"]+"><img alt="[^"]*" src="\.\/assets\/links\/([^"]+\.svg)" height="(?:28|30|32|34|38)"><\/a>/g
   )];
 
   const expectedIdentityUrls = new Set([
