@@ -1,15 +1,15 @@
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-mobile-dark.gif?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-mobile-light.gif?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-light.svg?v=59">
-  <img alt="Live GitHub profile header." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-mobile-dark.gif?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-mobile-light.gif?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-light.svg?v=60">
+  <img alt="Live GitHub profile header." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-header-light.svg?v=60" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-light.svg?v=59">
-  <img alt="Animated deep-space event-horizon transition." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-light.svg?v=60">
+  <img alt="Animated deep-space event-horizon transition." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-horizon-light.svg?v=60" width="100%">
 </picture>
 
 <p align="right"><a href="./README.md"><img alt="English" src="./assets/links/language-english-hdf2d7441.svg" height="32"></a> &nbsp;<a href="./README.zh-CN.md"><img alt="中文" src="./assets/links/language-hfa8da8e8.svg" height="32"></a></p>
@@ -39,9 +39,9 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=59">
-  <img alt="Animated identity geometry explaining X, ZERO, ALEPH, aleph-zero, and infinity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=60">
+  <img alt="Animated identity geometry explaining X, ZERO, ALEPH, aleph-zero, and infinity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-name-light.svg?v=60" width="100%">
 </picture>
 
 <br>
@@ -63,11 +63,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 
 <!-- profile_index starts -->
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-dark.svg?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-light.svg?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-light.svg?v=59">
-  <img alt="Dynamic deep-field index generated from the current README section structure." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-dark.svg?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-mobile-light.svg?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-light.svg?v=60">
+  <img alt="Dynamic deep-field index generated from the current README section structure." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-navigation-light.svg?v=60" width="100%">
 </picture>
 
 <p align="center"><sub>PROFILE INDEX</sub><br><a href="#portfolio"><img alt="Portfolio" src="./assets/links/anchor-portfolio-h4c17bb5f.svg" height="32"></a> &nbsp;·&nbsp; <a href="#research-technology"><img alt="Research &amp; Technology" src="./assets/links/anchor-research-technology-h5fabd6b1.svg" height="32"></a> &nbsp;·&nbsp; <a href="#open-source-collaboration"><img alt="Open Source Collaboration" src="./assets/links/anchor-open-source-collaboration-h709b5207.svg" height="32"></a> &nbsp;·&nbsp; <a href="#activity"><img alt="Activity" src="./assets/links/anchor-activity-h877002dd.svg" height="32"></a><br><a href="#public-adoption"><img alt="Public Adoption" src="./assets/links/anchor-public-adoption-h6ab67c22.svg" height="32"></a></p>
@@ -76,27 +76,27 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ## Portfolio
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-mobile-dark.gif?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-mobile-light.gif?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-light.svg?v=59">
-  <img alt="Live project galaxy generated from adaptively selected public repositories." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-mobile-dark.gif?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-mobile-light.gif?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-light.svg?v=60">
+  <img alt="Live project galaxy generated from adaptively selected public repositories." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-light.svg?v=60" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-light.svg?v=59">
-  <img alt="Animated galaxy-to-editorial event-horizon transition." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-light.svg?v=60">
+  <img alt="Animated galaxy-to-editorial event-horizon transition." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-galaxy-horizon-light.svg?v=60" width="100%">
 </picture>
 
 ### Systems map
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-mobile-dark.svg?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-mobile-light.svg?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-light.svg?v=59">
-  <img alt="Spatial constellation ledger generated from the current selected repositories." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-mobile-dark.svg?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-mobile-light.svg?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-light.svg?v=60">
+  <img alt="Spatial constellation ledger generated from the current selected repositories." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-systems-light.svg?v=60" width="100%">
 </picture>
 
 <details>
@@ -158,11 +158,11 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ### Portfolio timeline
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-mobile-dark.svg?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-mobile-light.svg?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-light.svg?v=59">
-  <img alt="Long-view archive bridge from current public signals to the growing personal archive." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-mobile-dark.svg?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-mobile-light.svg?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-light.svg?v=60">
+  <img alt="Long-view archive bridge from current public signals to the growing personal archive." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-archive-light.svg?v=60" width="100%">
 </picture>
 
 <!-- long_view starts -->
@@ -174,17 +174,17 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ## Research & Technology
 
 <picture data-cosmic-boundary="research">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-light.svg?v=59">
-  <img alt="Animated spectral residue transition into the research domain." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-light.svg?v=60">
+  <img alt="Animated spectral residue transition into the research domain." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-horizon-light.svg?v=60" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mobile-dark.gif?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mobile-light.gif?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-light.svg?v=59">
-  <img alt="Deep-spectrum research signal field derived from live repository evidence." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mobile-dark.gif?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mobile-light.gif?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-light.svg?v=60">
+  <img alt="Deep-spectrum research signal field derived from live repository evidence." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-light.svg?v=60" width="100%">
 </picture>
 
 <details open>
@@ -195,9 +195,9 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ### Capability field
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-light.svg?v=59">
-  <img alt="Dual polar capability field for code languages and research signals." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-light.svg?v=60">
+  <img alt="Dual polar capability field for code languages and research signals." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-capabilities-light.svg?v=60" width="100%">
 </picture>
 
 </details>
@@ -210,9 +210,9 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ### Research composition
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-light.svg?v=59">
-  <img alt="Weighted research-signal mosaic generated from live research signals." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-light.svg?v=60">
+  <img alt="Weighted research-signal mosaic generated from live research signals." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-research-mosaic-light.svg?v=60" width="100%">
 </picture>
 
 </details>
@@ -225,9 +225,9 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ### Research topology
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-light.svg?v=59">
-  <img alt="Animated repository and research-topic topology generated from public GitHub metadata." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-light.svg?v=60">
+  <img alt="Animated repository and research-topic topology generated from public GitHub metadata." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-topology-light.svg?v=60" width="100%">
 </picture>
 
 </details>
@@ -243,17 +243,17 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ## Open Source Collaboration
 
 <picture data-cosmic-boundary="open">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-light.svg?v=59">
-  <img alt="Animated collaboration current transition into open source." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-light.svg?v=60">
+  <img alt="Animated collaboration current transition into open source." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-open-horizon-light.svg?v=60" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-mobile-dark.svg?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-mobile-light.svg?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-light.svg?v=59">
-  <img alt="Deep-spectrum public-collaboration thread field derived from commits, pull requests, and reviews." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-mobile-dark.svg?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-mobile-light.svg?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-light.svg?v=60">
+  <img alt="Deep-spectrum public-collaboration thread field derived from commits, pull requests, and reviews." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footprint-light.svg?v=60" width="100%">
 </picture>
 
 <!-- contributor_projects starts -->
@@ -283,17 +283,17 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ## Activity
 
 <picture data-cosmic-boundary="activity">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=59">
-  <img alt="Animated meteor-flow transition into activity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=60">
+  <img alt="Animated meteor-flow transition into activity." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-horizon-light.svg?v=60" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-dark.svg?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-light.svg?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=59">
-  <img alt="Deep-field chronology generated from recent pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-dark.svg?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-mobile-light.svg?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=60">
+  <img alt="Deep-field chronology generated from recent pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-activity-light.svg?v=60" width="100%">
 </picture>
 
 ### Contribution snake
@@ -314,35 +314,35 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ### Contribution telemetry
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=59">
-  <img alt="365-day contribution telemetry with heatmap, totals, active days, streak, peak day, and previous-window comparison." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=60">
+  <img alt="365-day contribution telemetry with heatmap, totals, active days, streak, peak day, and previous-window comparison." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib-light.svg?v=60" width="100%">
 </picture>
 
 ### Contribution depth field
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-dark.svg?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-light.svg?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-light.svg?v=59">
-  <img alt="Isometric 3D contribution field derived from the same live 365-day GitHub contribution calendar." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-dark.svg?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-mobile-light.svg?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-light.svg?v=60">
+  <img alt="Isometric 3D contribution field derived from the same live 365-day GitHub contribution calendar." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-contrib3d-light.svg?v=60" width="100%">
 </picture>
 
 ### Contribution terrain
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=59">
-  <img alt="Animated contribution terrain derived from the GitHub contribution calendar." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=60">
+  <img alt="Animated contribution terrain derived from the GitHub contribution calendar." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-terrain-light.svg?v=60" width="100%">
 </picture>
 
 ### Activity trajectory
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-light.svg?v=59">
-  <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-light.svg?v=60">
+  <img alt="Descriptive comparison of the current and previous 365-day GitHub contribution windows." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-trajectory-light.svg?v=60" width="100%">
 </picture>
 
 </details>
@@ -353,9 +353,9 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=59">
-  <img alt="Animated 180-day cadence raster for repository pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=60">
+  <img alt="Animated 180-day cadence raster for repository pushes and releases." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-cadence-light.svg?v=60" width="100%">
 </picture>
 
 </details>
@@ -374,17 +374,17 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ## Public Adoption
 
 <picture data-cosmic-boundary="adoption">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-light.svg?v=59">
-  <img alt="Animated observatory-lens transition into public adoption." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-light.svg?v=60">
+  <img alt="Animated observatory-lens transition into public adoption." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-adoption-horizon-light.svg?v=60" width="100%">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-mobile-dark.svg?v=59">
-  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-mobile-light.svg?v=59">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-light.svg?v=59">
-  <img alt="Spectral typographic observatory for measured repository-portfolio facts." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-light.svg?v=59" width="100%">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-mobile-dark.svg?v=60">
+  <source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-mobile-light.svg?v=60">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-light.svg?v=60">
+  <img alt="Spectral typographic observatory for measured repository-portfolio facts." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-observatory-light.svg?v=60" width="100%">
 </picture>
 
 <details>
@@ -395,25 +395,25 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 ### Open-source pulse
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-light.svg?v=59">
-  <img alt="Detailed repository pulse with source counts, stars, forks, language mix, and recent pushes." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-light.svg?v=60">
+  <img alt="Detailed repository pulse with source counts, stars, forks, language mix, and recent pushes." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-metrics-light.svg?v=60" width="100%">
 </picture>
 
 ### Star momentum
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-light.svg?v=59">
-  <img alt="Aggregate star history for public source repositories." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-light.svg?v=60">
+  <img alt="Aggregate star history for public source repositories." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-stars-light.svg?v=60" width="100%">
 </picture>
 
 ### Milestones
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-light.svg?v=59">
-  <img alt="Objective GitHub milestones derived from repository and contribution data." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-light.svg?v=60">
+  <img alt="Objective GitHub milestones derived from repository and contribution data." src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-milestones-light.svg?v=60" width="100%">
 </picture>
 
 </details>
@@ -429,7 +429,7 @@ The name has a literary echo, too. In Borges, the Aleph is a single point contai
 </p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-dark.svg?v=59">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-light.svg?v=59">
-  <img alt="" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-light.svg?v=59" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-dark.svg?v=60">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-light.svg?v=60">
+  <img alt="" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-footer-light.svg?v=60" width="100%">
 </picture>
