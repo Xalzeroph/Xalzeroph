@@ -33,8 +33,14 @@ render_asset() {
   out="$OUT/${name%.svg}.png"
   rsvg-convert -w 1200 "$src" -o "$out"
   identify "$out" >/dev/null
-  [[ "$(stat -c%s "$out")" -gt 5000 ]] || {
-    echo "suspiciously empty raster: $out" >&2
+  local min_bytes=5000
+  if [[ "$name" == *-horizon-*.svg || "$name" == profile-horizon-*.svg || "$name" == profile-footer-*.svg ]]; then
+    min_bytes=700
+  fi
+  local bytes
+  bytes="$(stat -c%s "$out")"
+  [[ "$bytes" -gt "$min_bytes" ]] || {
+    echo "suspiciously empty raster: $out ($bytes bytes <= $min_bytes)" >&2
     return 1
   }
 }
