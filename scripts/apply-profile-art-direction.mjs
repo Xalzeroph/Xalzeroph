@@ -188,17 +188,17 @@ const detailLayoutPass=(source,{stem,dark=false,file=''}={})=>{
         return '<text x="'+nx+'" y="'+ny+'"'+next+'>';
       });
     };
-    patch(888,118,888,116,{compact:true,textLength:134});
-    patch(1036,118,1042,116,{compact:true,textLength:126});
+    patch(888,118,888,116,{textLength:134});
+    patch(1036,118,1042,116,{textLength:126});
     patch(888,150,888,151);
     patch(1036,150,1042,151);
-    patch(888,194,888,194,{compact:true,textLength:128});
-    patch(1036,194,1042,194,{compact:true,textLength:110});
+    patch(888,194,888,194,{textLength:128});
+    patch(1036,194,1042,194,{textLength:110});
     patch(888,226,888,228);
     patch(1036,226,1042,228);
-    patch(888,236,888,250,{compact:true,textLength:148});
-    patch(888,263,888,278,{compact:true});
-    patch(958,263,962,278,{compact:true,textLength:164});
+    patch(888,236,888,250,{textLength:148});
+    patch(888,263,888,278,{});
+    patch(958,263,962,278,{textLength:164});
     source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-contrib-layout="[^"]*"/g,'')+' data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'">');
   }
   if(stem==='stars' && /TRACKED SNAPSHOTS:\s*1\s*·\s*CURRENT STARS:\s*(\d+)/.test(source)){
@@ -453,7 +453,9 @@ const activityArt=(source,dark,mobile)=>{
     const t=Date.parse(event.occurredAt||event.mergedAt||event.createdAt||'')||lo;
     const x=w*(.10+.82*((t-lo)/span)), lane=i%2, y=h*(lane?.69:.43);
     const color=String(event.state||'').toUpperCase()==='MERGED'?p.cyan:p.violet;
-    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(mobile?2.8:3.6)+'" fill="'+color+'" opacity=".30" data-activity-lane-beacon="'+i+'"><animate attributeName="r" values="'+(mobile?2.2:2.8)+';'+(mobile?4.0:5.2)+';'+(mobile?2.2:2.8)+'" dur="'+(6+i%5*1.2)+'s" repeatCount="indefinite"/></circle>';
+    const r=mobile?2.0:2.6;
+    const d='M '+x.toFixed(1)+' '+(y-r).toFixed(1)+' L '+(x+r).toFixed(1)+' '+y.toFixed(1)+' L '+x.toFixed(1)+' '+(y+r).toFixed(1)+' L '+(x-r).toFixed(1)+' '+y.toFixed(1)+' Z';
+    return '<path d="'+d+'" fill="'+color+'" opacity=".42" data-activity-lane-beacon="'+i+'"><animate attributeName="opacity" values=".22;.66;.22" dur="'+(6+i%5*1.2)+'s" repeatCount="indefinite"/></path>';
   }).join('');
   return replaceMarker(source,'activity-meteor-field','<g data-v57-activity-field="temporal-meteors">'+rails+trails+beacons+'</g>');
 };
