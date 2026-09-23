@@ -41,7 +41,7 @@ export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
   Object.freeze({ id: 'open-contributor-projects', defaultOpen: true, optional: true, title: Object.freeze({ en: 'External contributor portfolio', zh: '外部项目贡献者作品集' }) }),
   Object.freeze({ id: 'open-collaboration-evidence', defaultOpen: false, optional: true, title: Object.freeze({ en: 'Recent collaboration evidence', zh: '近期协作证据' }) }),
 
-  Object.freeze({ id: 'activity-contribution-analysis', defaultOpen: false, title: Object.freeze({ en: 'Contribution analysis', zh: '贡献分析' }) }),
+  Object.freeze({ id: 'activity-contribution-analysis', defaultOpen: false, title: Object.freeze({ en: 'Contribution history', zh: '贡献历史' }) }),
   Object.freeze({ id: 'activity-cadence', defaultOpen: false, title: Object.freeze({ en: 'Cadence raster', zh: '活动节奏栅格' }) }),
   Object.freeze({ id: 'activity-evidence', defaultOpen: false, title: Object.freeze({ en: 'Activity evidence', zh: '活动证据' }) }),
 

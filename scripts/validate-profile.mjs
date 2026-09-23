@@ -290,6 +290,20 @@ for (const [locale, source] of readmes) {
 if (!sectionBlock(readme, 'Activity').includes('profile-activity-light.svg')) {
   fail('English Activity domain must expose the activity flow by default');
 }
+if (!sectionBlock(readme, 'Activity').includes('github-contribution-grid-snake.svg')) {
+  fail('English Activity domain must preserve the contribution snake as a first-class visual');
+}
+if (!sectionBlock(readmeZh, '活动').includes('github-contribution-grid-snake.svg')) {
+  fail('Chinese Activity domain must preserve the contribution snake as a first-class visual');
+}
+if (sectionBlock(readme, 'Activity').includes('profile-contrib3d-light.svg') ||
+    sectionBlock(readme, 'Activity').includes('profile-trajectory-light.svg')) {
+  fail('English Activity domain reintroduced redundant contribution projections');
+}
+if (sectionBlock(readmeZh, '活动').includes('profile-contrib3d-zh-light.svg') ||
+    sectionBlock(readmeZh, '活动').includes('profile-trajectory-zh-light.svg')) {
+  fail('Chinese Activity domain reintroduced redundant contribution projections');
+}
 if (!sectionBlock(readmeZh, '活动').includes('profile-activity-zh-light.svg')) {
   fail('Chinese Activity domain must expose the activity flow by default');
 }
@@ -1883,14 +1897,14 @@ const introEn = readme.slice(0, Math.max(0, readme.search(/^##\s+/m)));
 const introZh = readmeZh.slice(0, Math.max(0, readmeZh.search(/^##\s+/m)));
 if (!introEn.includes('profile-name-light.svg')) fail('English intro identity geometry missing');
 if (!introZh.includes('profile-name-zh-light.svg')) fail('Chinese intro identity geometry missing');
-if (!readme.includes('profile-navigation-light.svg')) fail('English README visual navigation missing');
-if (!readmeZh.includes('profile-navigation-zh-light.svg')) fail('Chinese README visual navigation missing');
+if (readme.includes('profile-navigation-light.svg')) fail('English README must use the compact clickable index instead of a duplicate visual navigation surface');
+if (readmeZh.includes('profile-navigation-zh-light.svg')) fail('Chinese README must use the compact clickable index instead of a duplicate visual navigation surface');
 if (!readme.includes('profile-observatory-light.svg')) fail('English README profile observatory missing');
 if (!readmeZh.includes('profile-observatory-zh-light.svg')) fail('Chinese README profile observatory missing');
-if (!readme.includes('<summary><b>Repository analytics</b>')) fail('English repository analytics disclosure missing');
-if (!readmeZh.includes('<summary><b>仓库分析</b>')) fail('Chinese repository analytics disclosure missing');
-if (!readme.includes('<summary><b>Contribution analysis</b>')) fail('English Activity contribution disclosure missing');
-if (!readmeZh.includes('<summary><b>贡献分析</b>')) fail('Chinese Activity contribution disclosure missing');
+if (!readme.includes('<summary><b>Impact analytics</b>')) fail('English impact analytics disclosure missing');
+if (!readmeZh.includes('<summary><b>影响分析</b>')) fail('Chinese impact analytics disclosure missing');
+if (!readme.includes('<summary><b>Contribution history</b>')) fail('English Activity contribution-history disclosure missing');
+if (!readmeZh.includes('<summary><b>贡献历史</b>')) fail('Chinese Activity contribution-history disclosure missing');
 if (!readme.includes('<summary><b>Engineering stack</b>')) fail('English Research capability disclosure missing');
 if (!readmeZh.includes('<summary><b>工程技术栈</b>')) fail('Chinese Research capability disclosure missing');
 if (/^##\s+Open-source pulse\s*$/m.test(readme)) fail('redundant English open-source pulse must not remain top-level');
@@ -1905,8 +1919,6 @@ if (!readmeZh.includes('<summary><b>拓扑视图</b>')) fail('Chinese topology d
 if (!/^###\s+Open-source pulse\s*$/m.test(readme)) fail('English detailed open-source pulse missing');
 if (!/^###\s+开源脉搏\s*$/m.test(readmeZh)) fail('Chinese detailed open-source pulse missing');
 
-if (!readme.includes('profile-trajectory-light.svg')) fail('English README activity trajectory missing');
-if (!readmeZh.includes('profile-trajectory-zh-light.svg')) fail('Chinese README activity trajectory missing');
 for (const theme of ['light', 'dark']) {
   const trajectory = read('assets/profile-trajectory-' + theme + '.svg');
   const trajectoryZh = read('assets/profile-trajectory-zh-' + theme + '.svg');
