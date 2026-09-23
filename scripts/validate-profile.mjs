@@ -2187,7 +2187,7 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-warm-accent-policy="minor-galaxy-populations"')) {
     fail('hero observational color authority missing in ' + theme);
   }
-  for (const required of ['#010309', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff', '#000000', '#c8d2df', '#eef3f8', '#ffffff']) {
+  for (const required of ['#010309', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff', '#000000', '#dce8f6']) {
     if (!headerLower.includes(required)) {
       fail('hero missing required observational deep-space color ' + required + ' in ' + theme);
     }
@@ -2199,14 +2199,12 @@ for (const theme of ['light', 'dark']) {
   }
   if (!header.includes('data-black-hole-core="' + PROFILE_AESTHETIC_CONTRACT.heroCore + '"') ||
       !header.includes('data-black-hole-visibility="' + PROFILE_AESTHETIC_CONTRACT.visibility + '"') ||
-      !header.includes('data-black-hole-local-void="true"') ||
-      !header.includes('data-accretion-disc="inclined-lensed-differential-v3"') ||
+      !header.includes('data-accretion-disc="recognizable-inclined-disc-v4"') ||
       !header.includes('data-photon-ring="' + PROFILE_AESTHETIC_CONTRACT.photonRing + '"') ||
       !header.includes('data-gravitational-lens="' + PROFILE_AESTHETIC_CONTRACT.lensing + '"') ||
-      !header.includes('data-shadow="brightness-depression-v3"') ||
-      !header.includes('data-doppler-crescent="approaching-side-concentrated-v3"') ||
-      !header.includes('data-plasma-hotspots="' + PROFILE_AESTHETIC_CONTRACT.hotspots + '"')) {
-    fail('hero lost visible EHT-grounded black-hole system in ' + theme);
+      !header.includes('data-shadow="brightness-depression-v4"') ||
+      !header.includes('data-doppler-crescent="visible-asymmetry-v4"')) {
+    fail('hero lost recognizable observational black-hole system in ' + theme);
   }
   const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
   if (!blackHoleSection) {
@@ -2224,12 +2222,19 @@ for (const theme of ['light', 'dark']) {
     }
   }
   const shadowDiameter=Number(blackHoleSection.match(/data-shadow-diameter="([\d.]+)"/)?.[1]||0);
-  if (shadowDiameter < 160) {
-    fail('hero black-hole shadow is visually undersized in ' + theme + ': ' + shadowDiameter);
+  if (shadowDiameter < 150 || shadowDiameter > 160) {
+    fail('hero black-hole shadow drifted from the original readable diameter in ' + theme + ': ' + shadowDiameter);
   }
-  const plasmaHotspots=(blackHoleSection.match(/data-plasma-hotspot="/g)||[]).length;
-  if (plasmaHotspots<1 || plasmaHotspots>3) {
-    fail('hero sparse plasma hotspot budget violated in ' + theme + ': ' + plasmaHotspots);
+  if (blackHoleSection.includes('data-black-hole-local-void="true"')) {
+    fail('hero regressed to oversized local void masking the black-hole silhouette in ' + theme);
+  }
+  const centerX=Number(blackHoleSection.match(/data-black-hole-center-x="([\d.]+)"/)?.[1]||0);
+  const ringDiameter=Number(blackHoleSection.match(/data-photon-ring-diameter="([\d.]+)"/)?.[1]||0);
+  if (centerX < 835 || centerX > 845) {
+    fail('hero black-hole anchor drifted from the original readable composition in ' + theme + ': ' + centerX);
+  }
+  if (ringDiameter < 168 || ringDiameter > 174) {
+    fail('hero photon-ring drifted from the original readable diameter in ' + theme + ': ' + ringDiameter);
   }
   const coolCount = ['#355f9b','#6ea6ff','#8ed8ff','#635f98','#4a4c8b']
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
@@ -2242,8 +2247,15 @@ for (const theme of ['light', 'dark']) {
   const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
   const mobileBlackHole = mobileHero.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
   const mobileShadowDiameter=Number(mobileBlackHole.match(/data-shadow-diameter="([\d.]+)"/)?.[1]||0);
-  if (mobileShadowDiameter < 135 || !mobileBlackHole.includes('data-black-hole-local-void="true"')) {
-    fail('mobile hero black-hole visibility contract regressed in ' + theme + ': ' + mobileShadowDiameter);
+  const mobileRingDiameter=Number(mobileBlackHole.match(/data-photon-ring-diameter="([\d.]+)"/)?.[1]||0);
+  const mobileCenterX=Number(mobileBlackHole.match(/data-black-hole-center-x="([\d.]+)"/)?.[1]||0);
+  const mobileCenterY=Number(mobileBlackHole.match(/data-black-hole-center-y="([\d.]+)"/)?.[1]||0);
+  if (mobileShadowDiameter < 128 || mobileShadowDiameter > 134 ||
+      mobileRingDiameter < 142 || mobileRingDiameter > 146 ||
+      mobileCenterX < 386 || mobileCenterX > 392 ||
+      mobileCenterY < 486 || mobileCenterY > 493 ||
+      mobileBlackHole.includes('data-black-hole-local-void="true"')) {
+    fail('mobile hero black-hole original composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
   }
   const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
   const mobileProminentGalaxies = (mobileHero.match(/data-cosmic-scale="galaxy"/g) || []).length;
