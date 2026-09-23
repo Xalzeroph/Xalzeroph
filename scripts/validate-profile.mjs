@@ -2206,13 +2206,17 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-plasma-hotspots="' + PROFILE_AESTHETIC_CONTRACT.hotspots + '"')) {
     fail('hero lost EHT-grounded asymmetric black-hole system in ' + theme);
   }
-  if (header.includes('data-orbital-particles="true"') ||
-      header.includes('data-photon-ring="breathing-v1"') ||
-      header.includes('data-gravitational-lens="clean-radial-v1"') ||
-      /<animateTransform\b[^>]*\btype="rotate"/i.test(header)) {
-    fail('hero regressed to UI-like symmetric/rotating black-hole motion in ' + theme);
+  const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
+  if (!blackHoleSection) {
+    fail('hero black-hole art section missing in ' + theme);
   }
-  const plasmaHotspots=(header.match(/data-plasma-hotspot="/g)||[]).length;
+  if (blackHoleSection.includes('data-orbital-particles="true"') ||
+      blackHoleSection.includes('data-photon-ring="breathing-v1"') ||
+      blackHoleSection.includes('data-gravitational-lens="clean-radial-v1"') ||
+      /<animateTransform\b[^>]*\btype="rotate"/i.test(blackHoleSection)) {
+    fail('hero black-hole core regressed to UI-like symmetric/rotating motion in ' + theme);
+  }
+  const plasmaHotspots=(blackHoleSection.match(/data-plasma-hotspot="/g)||[]).length;
   if (plasmaHotspots<1 || plasmaHotspots>3) {
     fail('hero sparse plasma hotspot budget violated in ' + theme + ': ' + plasmaHotspots);
   }
