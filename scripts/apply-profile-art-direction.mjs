@@ -100,7 +100,8 @@ const heroArt=(source,dark,mobile)=>{
   const ccx=cx.toFixed(1),ccy=cy.toFixed(1);
   const defs='<defs>'+
     '<linearGradient id="'+id+'-disc" x1="0" y1=".5" x2="1" y2=".5"><stop offset="0" stop-color="'+p.violet+'" stop-opacity=".02"/><stop offset=".20" stop-color="'+emit.blue+'" stop-opacity=".34"/><stop offset=".48" stop-color="'+emit.silver+'" stop-opacity=".58"/><stop offset=".72" stop-color="'+emit.white+'" stop-opacity=".94"/><stop offset="1" stop-color="'+emit.cyan+'" stop-opacity=".10"/></linearGradient>'+
-    '<linearGradient id="'+id+'-lensline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+emit.dim+'" stop-opacity=".22"/><stop offset=".52" stop-color="'+emit.cyan+'" stop-opacity=".42"/><stop offset=".84" stop-color="'+emit.white+'" stop-opacity=".92"/><stop offset="1" stop-color="'+emit.silver+'" stop-opacity=".58"/></linearGradient>'+
+    '<linearGradient id="'+id+'-lensline" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+emit.dim+'" stop-opacity=".22"/><stop offset=".52" stop-color="'+emit.cyan+'" stop-opacity=".48"/><stop offset=".84" stop-color="'+emit.white+'" stop-opacity=".98"/><stop offset="1" stop-color="'+emit.silver+'" stop-opacity=".62"/></linearGradient>'+
+    '<radialGradient id="'+id+'-edgehalo" cx=".56" cy=".46" r=".58"><stop offset="0" stop-color="'+emit.cyan+'" stop-opacity=".15"/><stop offset=".52" stop-color="'+emit.blue+'" stop-opacity=".07"/><stop offset="1" stop-color="'+p.violet+'" stop-opacity="0"/></radialGradient>'+
     '<filter id="'+id+'-wide" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="'+(mobile?5.4:6.8)+'"/></filter>'+
     '<filter id="'+id+'-soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="'+(mobile?2.0:2.5)+'"/></filter>'+
     '<filter id="'+id+'-tight" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="'+(mobile?.75:.95)+'"/></filter>'+
@@ -109,15 +110,16 @@ const heroArt=(source,dark,mobile)=>{
   const upperLens='M '+(cx-shadow*.92).toFixed(1)+' '+(cy-shadow*.03).toFixed(1)+' C '+(cx-shadow*.66).toFixed(1)+' '+(cy-shadow*1.13).toFixed(1)+' '+(cx+shadow*.30).toFixed(1)+' '+(cy-shadow*1.27).toFixed(1)+' '+(cx+shadow*.93).toFixed(1)+' '+(cy-shadow*.10).toFixed(1);
   const lowerLens='M '+(cx-shadow*.85).toFixed(1)+' '+(cy+shadow*.11).toFixed(1)+' C '+(cx-shadow*.44).toFixed(1)+' '+(cy+shadow*1.03).toFixed(1)+' '+(cx+shadow*.44).toFixed(1)+' '+(cy+shadow*1.07).toFixed(1)+' '+(cx+shadow*.90).toFixed(1)+' '+(cy+shadow*.05).toFixed(1);
   const lens='<g data-gravitational-lens="'+PROFILE_AESTHETIC_CONTRACT.lensing+'">'+
-    '<path d="'+upperLens+'" fill="none" stroke="'+emit.cyan+'" stroke-width="'+(mobile?5.6:6.8)+'" opacity=".08" filter="url(#'+id+'-wide)" stroke-linecap="round"/>'+
-    '<path d="'+upperLens+'" fill="none" stroke="url(#'+id+'-lensline)" stroke-width="'+(mobile?1.25:1.5)+'" opacity=".58" filter="url(#'+id+'-soft)" stroke-linecap="round"/>'+
-    '<path d="'+lowerLens+'" fill="none" stroke="'+emit.dim+'" stroke-width="'+(mobile?.82:.98)+'" opacity=".16" filter="url(#'+id+'-soft)" stroke-linecap="round"/>'+
+    '<circle data-shadow-lens-halo="true" cx="'+ccx+'" cy="'+ccy+'" r="'+(shadow*1.48).toFixed(1)+'" fill="url(#'+id+'-edgehalo)" opacity="'+(dark?'.72':'.52')+'"/>'+
+    '<path d="'+upperLens+'" fill="none" stroke="'+emit.cyan+'" stroke-width="'+(mobile?6.0:7.2)+'" opacity=".10" filter="url(#'+id+'-wide)" stroke-linecap="round"/>'+
+    '<path d="'+upperLens+'" fill="none" stroke="url(#'+id+'-lensline)" stroke-width="'+(mobile?1.38:1.62)+'" opacity=".72" filter="url(#'+id+'-soft)" stroke-linecap="round"/>'+
+    '<path d="'+lowerLens+'" fill="none" stroke="'+emit.dim+'" stroke-width="'+(mobile?.84:1.0)+'" opacity=".18" filter="url(#'+id+'-soft)" stroke-linecap="round"/>'+
   '</g>';
 
   const discPath='M '+(cx-discRx).toFixed(1)+' '+(cy+4).toFixed(1)+' C '+(cx-discRx*.52).toFixed(1)+' '+(cy+1).toFixed(1)+' '+(cx+discRx*.46).toFixed(1)+' '+(cy-4).toFixed(1)+' '+(cx+discRx).toFixed(1)+' '+(cy-5).toFixed(1);
   const disc='<g data-disc-layer="rear" data-disc-flow="rear-occluded-only-v7" data-disc-geometry="near-horizontal-occluded-band-v3">'+
     '<path d="'+discPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?18:22)+'" opacity=".16" filter="url(#'+id+'-wide)" stroke-linecap="round"/>'+
-    '<path d="'+discPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?4.2:5.0)+'" opacity=".78" stroke-linecap="round"/>'+
+    '<path d="'+discPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?4.4:5.2)+'" opacity=".84" stroke-linecap="round"/>'+
     '<path d="'+discPath+'" fill="none" stroke="'+emit.white+'" stroke-width="'+(mobile?.58:.70)+'" opacity=".20" stroke-linecap="round" stroke-dasharray="13 31"><animate attributeName="stroke-dashoffset" values="0;-126" dur="4.2s" repeatCount="indefinite"/></path>'+
   '</g>';
 
