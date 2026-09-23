@@ -969,30 +969,32 @@ for (const theme of ['light', 'dark']) {
   }
 }
 
+for (const theme of ['light', 'dark']) {
   for (const [label, source] of [
-    ['desktop Hero', read('assets/profile-header-' + theme + '.svg')],
-    ['mobile Hero', read('assets/profile-header-mobile-' + theme + '.svg')]
-  ]) {
-    if (!source.includes('data-black-hole="event-horizon-v1"') ||
-        !source.includes('data-black-hole-core="event-horizon"') ||
-        !source.includes('data-black-hole-accretion="differential-rotation"') ||
-        !source.includes('data-black-hole-lensing="photon-arcs"') ||
-        !source.includes('data-black-hole-dynamics="photon-ring-accretion-lensing-parallax"')) {
-      fail(label + ' lost the v64 cinematic black-hole system in ' + theme);
+      ['desktop Hero', read('assets/profile-header-' + theme + '.svg')],
+      ['mobile Hero', read('assets/profile-header-mobile-' + theme + '.svg')]
+    ]) {
+      if (!source.includes('data-black-hole="event-horizon-v1"') ||
+          !source.includes('data-black-hole-core="event-horizon"') ||
+          !source.includes('data-black-hole-accretion="differential-rotation"') ||
+          !source.includes('data-black-hole-lensing="photon-arcs"') ||
+          !source.includes('data-black-hole-dynamics="photon-ring-accretion-lensing-parallax"')) {
+        fail(label + ' lost the v64 cinematic black-hole system in ' + theme);
+      }
+      if ((source.match(/<animateMotion\b/g) || []).length < 8) {
+        fail(label + ' black-hole orbital dynamics became too static in ' + theme);
+      }
     }
-    if ((source.match(/<animateMotion\b/g) || []).length < 8) {
-      fail(label + ' black-hole orbital dynamics became too static in ' + theme);
+  
+    for (const [label, source] of [
+      ['desktop Galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
+      ['mobile Galaxy', read('assets/profile-galaxy-mobile-' + theme + '.svg')]
+    ]) {
+      if (!source.includes('data-v64-galaxy-aesthetic="cold-luminous-spiral"')) {
+        fail(label + ' lost the v64 cold-luminous galaxy art direction in ' + theme);
+      }
     }
-  }
-
-  for (const [label, source] of [
-    ['desktop Galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
-    ['mobile Galaxy', read('assets/profile-galaxy-mobile-' + theme + '.svg')]
-  ]) {
-    if (!source.includes('data-v64-galaxy-aesthetic="cold-luminous-spiral"')) {
-      fail(label + ' lost the v64 cold-luminous galaxy art direction in ' + theme);
-    }
-  }
+}
 
 for (const theme of ['light', 'dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
