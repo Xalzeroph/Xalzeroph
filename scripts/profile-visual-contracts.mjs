@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 76;
+export const PROFILE_RENDER_CONTRACT = 77;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
@@ -27,12 +27,12 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
 });
 
 export const PROFILE_AESTHETIC_CONTRACT = Object.freeze({
-  policy: 'raster-verified-black-hole-v15',
-  heroCore: 'shadow-classic-disc-v15',
-  visibility: 'raster-verified-v9',
-  photonRing: 'embedded-near-band-photon-v15',
-  lensing: 'raised-far-side-band-v15',
-  hotspots: 'none-v15',
+  policy: 'raster-verified-black-hole-v16',
+  heroCore: 'shadow-classic-lensed-disc-v16',
+  visibility: 'raster-verified-v10',
+  photonRing: 'embedded-near-band-photon-v16',
+  lensing: 'post-shadow-far-arch-v16',
+  hotspots: 'none-v16',
   nebula: 'clean-orbital-veil-v1',
   supportField: 'dust-lane-arcs-v1',
   galaxyField: 'deep-field-spectral-shear-v2',
