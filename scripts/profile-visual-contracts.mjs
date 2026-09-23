@@ -26,7 +26,7 @@ export const PROFILE_COSMIC_DENSITY = Object.freeze({
   policy: 'dense-deep-field-v1',
   hero: Object.freeze({
     desktopStarScale: 1.34,
-    mobileStarScale: 1.34,
+    mobileStarScale: 2.15,
     desktopDeepFieldObjects: 88,
     mobileDeepFieldObjects: 80,
     desktopProminentGalaxies: 13,
@@ -36,7 +36,7 @@ export const PROFILE_COSMIC_DENSITY = Object.freeze({
   }),
   primaryDomains: Object.freeze({
     desktopStarScale: 1.48,
-    mobileStarScale: 1.48,
+    mobileStarScale: 1.82,
     desktopDeepFieldObjects: 28,
     mobileDeepFieldObjects: 26,
     desktopSupportNebulae: 6,
@@ -44,7 +44,7 @@ export const PROFILE_COSMIC_DENSITY = Object.freeze({
   }),
   galaxy: Object.freeze({
     desktopStarScale: 1.42,
-    mobileStarScale: 1.42,
+    mobileStarScale: 1.72,
     desktopDeepFieldObjects: 42,
     mobileDeepFieldObjects: 38,
     desktopSupportNebulae: 8,
