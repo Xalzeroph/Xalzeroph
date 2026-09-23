@@ -27,12 +27,12 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
 });
 
 export const PROFILE_AESTHETIC_CONTRACT = Object.freeze({
-  policy: 'raster-verified-black-hole-v5',
-  heroCore: 'shadow-lensed-disc-v5',
+  policy: 'raster-verified-black-hole-v6',
+  heroCore: 'shadow-lensed-disc-v6',
   visibility: 'raster-verified-v1',
-  photonRing: 'edge-hugging-photon-ring-v5',
-  lensing: 'split-lensed-arcs-v5',
-  hotspots: 'none-v5',
+  photonRing: 'crescent-photon-ring-v6',
+  lensing: 'split-lensed-arcs-v6',
+  hotspots: 'none-v6',
   nebula: 'clean-orbital-veil-v1',
   supportField: 'dust-lane-arcs-v1',
   galaxyField: 'deep-field-spectral-shear-v2',
