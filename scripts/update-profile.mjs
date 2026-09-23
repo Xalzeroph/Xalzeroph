@@ -5329,7 +5329,7 @@ const linkPillSvg = descriptor => {
   const mark=(!icon&&theme.mark)
     ? '<text x="'+(spec.pad+(spec.icon||14)/2).toFixed(1)+'" y="'+baseline+'" fill="'+theme.iconColor+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="'+Math.max(10,spec.font-1).toFixed(1)+'" font-weight="800" text-anchor="middle">'+xml(theme.mark)+'</text>'
     : '';
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-link-surface="editorial-v1" data-pill-kind="'+descriptor.kind+'" data-link-variant="'+descriptor.variant+'" width="'+width+'" height="'+spec.height+'" viewBox="0 0 '+width+' '+spec.height+'" role="img" aria-label="'+xml(label)+'">'+
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-link-surface="editorial-v1" data-link-chromatic="restrained-v1" data-pill-kind="'+descriptor.kind+'" data-link-variant="'+descriptor.variant+'" width="'+width+'" height="'+spec.height+'" viewBox="0 0 '+width+' '+spec.height+'" role="img" aria-label="'+xml(label)+'">'+
     '<rect x=".5" y=".5" width="'+(width-1)+'" height="'+(spec.height-1)+'" rx="'+spec.radius+'" fill="'+theme.bg+'" stroke="'+theme.stroke+'"/>'+
     '<rect x=".5" y="'+Math.max(4,spec.height*.22).toFixed(1)+'" width="2.5" height="'+Math.max(12,spec.height*.56).toFixed(1)+'" rx="1.25" fill="'+theme.accent+'"/>'+
     '<rect x="4" y="3" width="'+Math.max(18,width*.32).toFixed(1)+'" height="'+Math.max(2,spec.height*.16).toFixed(1)+'" rx="'+Math.max(1,spec.height*.08).toFixed(1)+'" fill="'+theme.accent+'" opacity=".055"/>'+

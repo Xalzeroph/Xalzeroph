@@ -342,6 +342,7 @@ if (linkAssets.length < 8) fail('generated link-surface asset set is unexpectedl
 
 let linkAssetBytes = 0;
 let brandedLinkAssets = 0;
+const linkBackgrounds = new Set();
 for (const name of linkAssets) {
   const fileUrl = new URL(name, linkAssetDir);
   const stat = fs.statSync(fileUrl);
@@ -350,6 +351,8 @@ for (const name of linkAssets) {
     fail('link surface file exceeds 8 KiB budget: ' + name + ' (' + stat.size + ' bytes)');
   }
   const source = fs.readFileSync(fileUrl, 'utf8');
+  const bg = source.match(/<rect x="\.5" y="\.5"[^>]+fill="(#[0-9a-fA-F]{6})"/)?.[1];
+  if (bg) linkBackgrounds.add(bg.toLowerCase());
   if (!source.includes('data-link-surface="editorial-v1"')) {
     fail('link surface lost editorial-v1 contract: ' + name);
   }
@@ -362,8 +365,8 @@ for (const name of linkAssets) {
   if (![28,30,32,34,38].includes(height)) {
     fail('link surface height outside editorial variants: ' + name + ' (' + height + ')');
   }
-  if (!source.includes('fill="#0b101b"') || !source.includes('stroke="#2a3950"')) {
-    fail('link surface lost obsidian editorial card treatment: ' + name);
+  if (!source.includes('data-link-chromatic="restrained-v1"')) {
+    fail('link surface lost restrained chromatic treatment: ' + name);
   }
   const languagePill = name.startsWith('language-');
   if (languagePill) {
@@ -381,6 +384,7 @@ for (const name of linkAssets) {
   }
 }
 if (brandedLinkAssets < 5) fail('editorial link system does not expose enough standard brand icons');
+if (linkBackgrounds.size < 4) fail('editorial links collapsed back to a monochrome black surface: ' + linkBackgrounds.size + ' backgrounds');
 if (linkAssets.length > 96) fail('generated link-surface asset count exceeds budget: ' + linkAssets.length + ' > 96');
 if (linkAssetBytes > 327680) fail('combined link-surface payload exceeds 320 KiB budget: ' + linkAssetBytes + ' bytes');
 
@@ -922,7 +926,7 @@ for (const [locale, source] of readmes) {
 }
 
 const motionGrammarContract = new Map([
-  ['header', 'nebula-meteor-parallax'],
+  ['header', domainVisualManifest.hero.motion],
   ['galaxy', 'spiral-rotation-and-pulse'],
   ['ticker', 'marquee-lane'],
   ...domainVisualContracts.map(({ stem, motion }) => [stem, motion]),
@@ -964,6 +968,31 @@ for (const theme of ['light', 'dark']) {
     }
   }
 }
+
+  for (const [label, source] of [
+    ['desktop Hero', read('assets/profile-header-' + theme + '.svg')],
+    ['mobile Hero', read('assets/profile-header-mobile-' + theme + '.svg')]
+  ]) {
+    if (!source.includes('data-black-hole="event-horizon-v1"') ||
+        !source.includes('data-black-hole-core="event-horizon"') ||
+        !source.includes('data-black-hole-accretion="differential-rotation"') ||
+        !source.includes('data-black-hole-lensing="photon-arcs"') ||
+        !source.includes('data-black-hole-dynamics="photon-ring-accretion-lensing-parallax"')) {
+      fail(label + ' lost the v64 cinematic black-hole system in ' + theme);
+    }
+    if ((source.match(/<animateMotion\b/g) || []).length < 8) {
+      fail(label + ' black-hole orbital dynamics became too static in ' + theme);
+    }
+  }
+
+  for (const [label, source] of [
+    ['desktop Galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
+    ['mobile Galaxy', read('assets/profile-galaxy-mobile-' + theme + '.svg')]
+  ]) {
+    if (!source.includes('data-v64-galaxy-aesthetic="cold-luminous-spiral"')) {
+      fail(label + ' lost the v64 cold-luminous galaxy art direction in ' + theme);
+    }
+  }
 
 for (const theme of ['light', 'dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
@@ -2774,10 +2803,13 @@ for (const theme of ['light','dark']) {
   ];
   for (const [label, source] of fullCosmicSurfaces) {
     if (!source.includes('data-volumetric-nebula=') ||
-        !source.includes('data-nebula-motion="turbulence-drift-breathe"') ||
-        !source.includes('<feTurbulence') ||
-        !source.includes('<feDisplacementMap')) {
-      fail(label + ' lost v56 animated volumetric nebula infrastructure in ' + theme);
+        !source.includes('data-nebula-motion="silk-veil-drift-breathe"') ||
+        !source.includes('data-nebula-aesthetic="clean-veil-v1"') ||
+        !source.includes('<feGaussianBlur')) {
+      fail(label + ' lost v64 clean volumetric veil infrastructure in ' + theme);
+    }
+    if (source.includes('<feTurbulence') || source.includes('<feDisplacementMap')) {
+      fail(label + ' reintroduced stain-like turbulence/displacement into a primary cosmic surface in ' + theme);
     }
   }
 
