@@ -2201,14 +2201,14 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-black-hole-visibility="' + PROFILE_AESTHETIC_CONTRACT.visibility + '"') ||
       !header.includes('data-photon-ring="' + PROFILE_AESTHETIC_CONTRACT.photonRing + '"') ||
       !header.includes('data-gravitational-lens="' + PROFILE_AESTHETIC_CONTRACT.lensing + '"') ||
-      !header.includes('data-shadow="brightness-depression-v14"') ||
-      !header.includes('data-doppler-crescent="embedded-right-boost-v14"') ||
-      !header.includes('data-disc-flow="far-side-compressed-v14"') ||
-      !header.includes('data-disc-geometry="classic-lensed-disc-v14"') ||
-      !header.includes('data-photon-geometry="embedded-near-side-boost-v14"') ||
-      !header.includes('data-lensed-crown="far-side-raised-arch-v14"') ||
-      !header.includes('data-accretion-disc="near-far-disc-v14"') ||
-      !header.includes('data-near-side-band="foreground-disc-band-v14"')) {
+      !header.includes('data-shadow="brightness-depression-v15"') ||
+      !header.includes('data-doppler-crescent="embedded-right-band-v15"') ||
+      !header.includes('data-disc-flow="short-far-side-flow-v15"') ||
+      !header.includes('data-disc-geometry="classic-lensed-disc-v15"') ||
+      !header.includes('data-photon-geometry="embedded-near-band-v15"') ||
+      !header.includes('data-lensed-crown="raised-far-side-band-v15"') ||
+      !header.includes('data-accretion-disc="classic-near-far-disc-v15"') ||
+      !header.includes('data-near-side-band="short-foreground-band-v15"')) {
     fail('hero lost wrapped-lensing raster-verified black-hole system in ' + theme);
   }
   const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
@@ -2268,11 +2268,11 @@ for (const theme of ['light', 'dark']) {
       mobileCenterX < 386 || mobileCenterX > 392 ||
       mobileCenterY < 486 || mobileCenterY > 493 ||
       mobileBlackHole.includes('data-black-hole-local-void="true"') ||
-      !mobileBlackHole.includes('data-disc-flow="far-side-compressed-v14"') ||
-      !mobileBlackHole.includes('data-disc-geometry="classic-lensed-disc-v14"') ||
-      !mobileBlackHole.includes('data-doppler-crescent="embedded-right-boost-v14"') ||
-      !mobileBlackHole.includes('data-near-side-band="foreground-disc-band-v14"') ||
-      !mobileBlackHole.includes('data-lensed-crown="far-side-raised-arch-v14"')) {
+      !mobileBlackHole.includes('data-disc-flow="short-far-side-flow-v15"') ||
+      !mobileBlackHole.includes('data-disc-geometry="classic-lensed-disc-v15"') ||
+      !mobileBlackHole.includes('data-doppler-crescent="embedded-right-band-v15"') ||
+      !mobileBlackHole.includes('data-near-side-band="short-foreground-band-v15"') ||
+      !mobileBlackHole.includes('data-lensed-crown="raised-far-side-band-v15"')) {
     fail('mobile hero black-hole raster composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
   }
   const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
