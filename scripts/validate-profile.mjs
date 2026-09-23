@@ -2199,13 +2199,13 @@ for (const theme of ['light', 'dark']) {
   }
   if (!header.includes('data-black-hole-core="' + PROFILE_AESTHETIC_CONTRACT.heroCore + '"') ||
       !header.includes('data-black-hole-visibility="' + PROFILE_AESTHETIC_CONTRACT.visibility + '"') ||
-      !header.includes('data-accretion-disc="split-lensed-accretion-v5"') ||
+      !header.includes('data-accretion-disc="occluded-lensed-accretion-v6"') ||
       !header.includes('data-photon-ring="' + PROFILE_AESTHETIC_CONTRACT.photonRing + '"') ||
       !header.includes('data-gravitational-lens="' + PROFILE_AESTHETIC_CONTRACT.lensing + '"') ||
-      !header.includes('data-shadow="brightness-depression-v5"') ||
-      !header.includes('data-doppler-crescent="edge-hugging-asymmetry-v5"') ||
-      !header.includes('data-disc-flow="split-foreground-v5"') ||
-      !header.includes('data-disc-geometry="lensed-band-v1"')) {
+      !header.includes('data-shadow="brightness-depression-v6"') ||
+      !header.includes('data-doppler-crescent="crescent-only-v6"') ||
+      !header.includes('data-disc-flow="approaching-side-only-v6"') ||
+      !header.includes('data-disc-geometry="occluded-lensed-band-v2"')) {
     fail('hero lost raster-verified black-hole system in ' + theme);
   }
   const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
@@ -2260,7 +2260,7 @@ for (const theme of ['light', 'dark']) {
       mobileCenterX < 386 || mobileCenterX > 392 ||
       mobileCenterY < 486 || mobileCenterY > 493 ||
       mobileBlackHole.includes('data-black-hole-local-void="true"') ||
-      !mobileBlackHole.includes('data-disc-flow="split-foreground-v5"')) {
+      !mobileBlackHole.includes('data-disc-flow="approaching-side-only-v6"')) {
     fail('mobile hero black-hole raster composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
   }
   const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
