@@ -134,8 +134,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     handoff: 'constellation-whisper',
     accent: 2,
     intensity: 'medium',
-    stars: Object.freeze({ desktop: 62, mobile: 30 }),
-    minimumStars: Object.freeze({ desktop: 46, mobile: 24 }),
+    stars: Object.freeze({ desktop: 62, mobile: 44 }),
+    minimumStars: Object.freeze({ desktop: 46, mobile: 34 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[2.0,-2.6],[-4.8,2.0],[7.6,-1.8]]),
     durations: Object.freeze([70,48,31])
@@ -182,8 +182,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     handoff: 'time-tick',
     accent: 0,
     intensity: 'medium',
-    stars: Object.freeze({ desktop: 62, mobile: 30 }),
-    minimumStars: Object.freeze({ desktop: 46, mobile: 24 }),
+    stars: Object.freeze({ desktop: 62, mobile: 44 }),
+    minimumStars: Object.freeze({ desktop: 46, mobile: 34 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[-3.4,-1.4],[6.4,2.2],[-9.6,3.8]]),
     durations: Object.freeze([64,42,27])
@@ -198,8 +198,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     handoff: 'redshift-trace',
     accent: 3,
     intensity: 'medium',
-    stars: Object.freeze({ desktop: 62, mobile: 30 }),
-    minimumStars: Object.freeze({ desktop: 46, mobile: 24 }),
+    stars: Object.freeze({ desktop: 62, mobile: 36 }),
+    minimumStars: Object.freeze({ desktop: 46, mobile: 28 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[2.6,-1.8],[-5.0,1.4],[7.8,-2.2]]),
     durations: Object.freeze([80,56,36])
