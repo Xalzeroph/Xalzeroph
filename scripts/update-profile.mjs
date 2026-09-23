@@ -5318,15 +5318,15 @@ const socialProviderKey = value => {
 
 const linkPillTheme = (kind, styleSeed = '') => {
   const provider=kind==='social'?socialProviderKey(styleSeed):kind;
-  const base={bg:'#0b101b',fg:'#f4f7fb',muted:'#aab6c8',stroke:'#2a3950',icon:'#f4f7fb'};
+  const base={bg:'#0b101b',fg:'#f4f7fb',muted:'#aab6c8',stroke:'#2a3950',iconColor:'#f4f7fb'};
   const semantic={
-    website:{accent:'#78d7ff',icon:'globe'},
-    github:{accent:'#d8e1ef',icon:'github'},
-    orcid:{accent:'#a6ce39',icon:'orcid'},
-    patreon:{accent:'#ff6b6b',icon:'patreon'},
-    instagram:{accent:'#b695ff',icon:'instagram'},
-    x:{accent:'#f4f7fb',icon:'x'},
-    youtube:{accent:'#ff5c5c',icon:'youtube'},
+    website:{accent:'#78d7ff',iconKey:'globe'},
+    github:{accent:'#d8e1ef',iconKey:'github'},
+    orcid:{accent:'#a6ce39',iconKey:'orcid'},
+    patreon:{accent:'#ff6b6b',iconKey:'patreon'},
+    instagram:{accent:'#b695ff',iconKey:'instagram'},
+    x:{accent:'#f4f7fb',iconKey:'x'},
+    youtube:{accent:'#ff5c5c',iconKey:'youtube'},
     pr:{accent:'#b695ff',mark:'PR'},
     release:{accent:'#77d99b',mark:'R'},
     anchor:{accent:'#8aa8ff',mark:'§'},
@@ -5348,14 +5348,14 @@ const linkVariantSpec = variant => ({
 const linkIconSvg=(theme,spec)=>{
   if(!spec.icon) return '';
   const x=spec.pad,y=(spec.height-spec.icon)/2,scale=spec.icon/24;
-  if(theme.icon==='globe'){
+  if(theme.iconKey==='globe'){
     const cx=x+spec.icon/2,cy=spec.height/2,r=spec.icon*.43;
-    return '<g data-brand-icon="website" fill="none" stroke="'+theme.icon+'" stroke-width="1.15">'+
+    return '<g data-brand-icon="website" fill="none" stroke="'+theme.iconColor+'" stroke-width="1.15">'+
       '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+r.toFixed(1)+'"/>'+
       '<path d="M '+(cx-r).toFixed(1)+' '+cy.toFixed(1)+' H '+(cx+r).toFixed(1)+' M '+cx.toFixed(1)+' '+(cy-r).toFixed(1)+' C '+(cx-r*.45).toFixed(1)+' '+(cy-r*.42).toFixed(1)+' '+(cx-r*.45).toFixed(1)+' '+(cy+r*.42).toFixed(1)+' '+cx.toFixed(1)+' '+(cy+r).toFixed(1)+' M '+cx.toFixed(1)+' '+(cy-r).toFixed(1)+' C '+(cx+r*.45).toFixed(1)+' '+(cy-r*.42).toFixed(1)+' '+(cx+r*.45).toFixed(1)+' '+(cy+r*.42).toFixed(1)+' '+cx.toFixed(1)+' '+(cy+r).toFixed(1)+'"/>'+
     '</g>';
   }
-  const path=SIMPLE_ICON_PATHS[theme.icon];
+  const path=SIMPLE_ICON_PATHS[theme.iconKey];
   if(path) return '<path data-brand-icon="'+theme.icon+'" d="'+path+'" fill="'+theme.icon+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+scale.toFixed(4)+')"/>';
   return '';
 };
@@ -5386,7 +5386,7 @@ const linkPillSvg = descriptor => {
   const labelX=spec.pad+iconSpace;
   const baseline=(spec.height/2+spec.font*.35).toFixed(1);
   const mark=(!icon&&theme.mark)
-    ? '<text x="'+(spec.pad+(spec.icon||14)/2).toFixed(1)+'" y="'+baseline+'" fill="'+theme.icon+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="'+Math.max(10,spec.font-1).toFixed(1)+'" font-weight="800" text-anchor="middle">'+xml(theme.mark)+'</text>'
+    ? '<text x="'+(spec.pad+(spec.icon||14)/2).toFixed(1)+'" y="'+baseline+'" fill="'+theme.iconColor+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="'+Math.max(10,spec.font-1).toFixed(1)+'" font-weight="800" text-anchor="middle">'+xml(theme.mark)+'</text>'
     : '';
   return '<svg xmlns="http://www.w3.org/2000/svg" data-link-surface="editorial-v1" data-pill-kind="'+descriptor.kind+'" data-link-variant="'+descriptor.variant+'" width="'+width+'" height="'+spec.height+'" viewBox="0 0 '+width+' '+spec.height+'" role="img" aria-label="'+xml(label)+'">'+
     '<rect x=".5" y=".5" width="'+(width-1)+'" height="'+(spec.height-1)+'" rx="'+spec.radius+'" fill="'+theme.bg+'" stroke="'+theme.stroke+'"/>'+
