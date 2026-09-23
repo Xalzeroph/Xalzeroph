@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems, PROFILE_MOBILE_NATIVE_SVG_STEMS as mobileNativeSvgStems } from './profile-platform-contracts.mjs';
-import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_AESTHETIC_CONTRACT, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_SEMANTIC_EMPHASIS, PROFILE_TYPOGRAPHY, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_RECOGNITION_REQUIRED as recognitionRequired, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
@@ -362,8 +362,8 @@ for (const name of linkAssets) {
   if (![28,30,32,34,38].includes(height)) {
     fail('link surface height outside editorial variants: ' + name + ' (' + height + ')');
   }
-  if (!source.includes('fill="#0b101b"') || !source.includes('stroke="#2a3950"')) {
-    fail('link surface lost obsidian editorial card treatment: ' + name);
+  if (!source.includes('data-link-color-system="' + PROFILE_AESTHETIC_CONTRACT.linkColor + '"')) {
+    fail('link surface lost chromatic obsidian color contract: ' + name);
   }
   const languagePill = name.startsWith('language-');
   if (languagePill) {
@@ -380,6 +380,13 @@ for (const name of linkAssets) {
     fail('link surface filename must end in an explicit stable h+8-char identity hash: ' + name);
   }
 }
+const linkBackgrounds = new Set();
+for (const name of linkAssets) {
+  const source = fs.readFileSync(new URL(name, linkAssetDir), 'utf8');
+  const firstFill = source.match(/<rect[^>]+fill="(#[0-9a-fA-F]{6})"/)?.[1];
+  if (firstFill) linkBackgrounds.add(firstFill.toLowerCase());
+}
+if (linkBackgrounds.size < 5) fail('chromatic obsidian links collapsed back to a monochrome card system');
 if (brandedLinkAssets < 5) fail('editorial link system does not expose enough standard brand icons');
 if (linkAssets.length > 96) fail('generated link-surface asset count exceeds budget: ' + linkAssets.length + ' > 96');
 if (linkAssetBytes > 327680) fail('combined link-surface payload exceeds 320 KiB budget: ' + linkAssetBytes + ' bytes');
@@ -967,6 +974,9 @@ for (const theme of ['light', 'dark']) {
 
 for (const theme of ['light', 'dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
+  if (!galaxy.includes('data-galaxy-color-grade="' + PROFILE_AESTHETIC_CONTRACT.galaxyGrade + '"')) {
+    fail('Portfolio Galaxy lost cold-spectral color grade in ' + theme);
+  }
   const galaxyMobile = read('assets/profile-galaxy-mobile-' + theme + '.svg');
   const research = read('assets/profile-research-' + theme + '.svg');
   const researchMobile = read('assets/profile-research-mobile-' + theme + '.svg');
@@ -2174,7 +2184,7 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-warm-accent-policy="minor-galaxy-populations"')) {
     fail('hero observational color authority missing in ' + theme);
   }
-  for (const required of ['#010309', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff']) {
+  for (const required of ['#010309', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff', '#000000']) {
     if (!headerLower.includes(required)) {
       fail('hero missing required observational deep-space color ' + required + ' in ' + theme);
     }
@@ -2184,8 +2194,12 @@ for (const theme of ['light', 'dark']) {
       fail('hero regressed to saturated v17 palette via ' + forbidden + ' in ' + theme);
     }
   }
-  if (/<animatetransform\\b[^>]*\\btype="rotate"/i.test(header)) {
-    fail('hero galaxy field must not use diagrammatic rotation animation in ' + theme);
+  if (!header.includes('data-black-hole-core="' + PROFILE_AESTHETIC_CONTRACT.heroCore + '"') ||
+      !header.includes('data-accretion-disc="differential-rotation-v1"') ||
+      !header.includes('data-photon-ring="breathing-v1"') ||
+      !header.includes('data-gravitational-lens="clean-radial-v1"') ||
+      !header.includes('data-orbital-particles="true"')) {
+    fail('hero lost cinematic black-hole singularity system in ' + theme);
   }
   const coolCount = ['#355f9b','#6ea6ff','#8ed8ff','#635f98','#4a4c8b']
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
@@ -2774,10 +2788,13 @@ for (const theme of ['light','dark']) {
   ];
   for (const [label, source] of fullCosmicSurfaces) {
     if (!source.includes('data-volumetric-nebula=') ||
-        !source.includes('data-nebula-motion="turbulence-drift-breathe"') ||
-        !source.includes('<feTurbulence') ||
-        !source.includes('<feDisplacementMap')) {
-      fail(label + ' lost v56 animated volumetric nebula infrastructure in ' + theme);
+        !source.includes('data-nebula-motion="clean-orbital-veil-breathe"') ||
+        !source.includes('data-nebula-primitive="' + PROFILE_AESTHETIC_CONTRACT.nebula + '"') ||
+        !source.includes('<feGaussianBlur')) {
+      fail(label + ' lost clean cinematic nebula infrastructure in ' + theme);
+    }
+    if (source.includes('data-nebula-motion="turbulence-drift-breathe"')) {
+      fail(label + ' regressed to stain-like turbulence nebula motion in ' + theme);
     }
   }
 
