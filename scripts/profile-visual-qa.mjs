@@ -131,6 +131,7 @@ for (const [domain,file] of Object.entries(primaryFiles)) {
   if (domain==='hero') continue;
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (source.includes('>X / 0 / ∞</text>')) failures.push(domain + ': redundant identity footer returned');
+  if (domain!=='galaxy' && />FIELD\s+\d+[A-Z]?<\/text>/.test(source)) failures.push(domain + ': redundant FIELD corner register returned');
   if (!source.includes('data-identity-footer="'+PROFILE_VISUAL_POLISH.identityFooter+'"')) failures.push(domain + ': identity footer deduplication contract missing');
 }
 for (const file of ['profile-galaxy-mobile-dark.svg','profile-galaxy-mobile-light.svg']) {

@@ -188,9 +188,17 @@ const desktopFootprintTargetLayout=(source)=>{
         .replace(/\stextLength="[^"]*"/g,'')
         .replace(/\slengthAdjust="[^"]*"/g,'')
         .replace(/\sdata-footprint-target-fit="[^"]*"/g,'');
-      const textLength=textIndex===1?(String(label).trim().length>18?238:0):246;
+      let display=String(label).trim();
+      if(textIndex===2){
+        const hit=display.match(/^(\d+)\s*C\s*·\s*(\d+)\s*PR\s*·\s*(\d+)\s*R\s*·\s*(\d+)\s*events$/i);
+        if(hit){
+          const [,commits,prs,reviews,events]=hit;
+          display=commits+'C · '+prs+'PR'+(Number(reviews)>0?' · '+reviews+'R':'')+' · '+events+' events';
+        }
+      }
+      const textLength=textIndex===1?(display.length>18?232:0):(display.length>20?238:0);
       if(textLength) next+=' textLength="'+textLength+'" lengthAdjust="spacingAndGlyphs"';
-      return '<text x="900" data-footprint-target-fit="'+PROFILE_VISUAL_POLISH.openSourceTargets+'"'+next+'>'+label+'</text>';
+      return '<text x="900" data-footprint-target-fit="'+PROFILE_VISUAL_POLISH.openSourceTargets+'"'+next+'>'+esc(display)+'</text>';
     });
     count++;
     return '<g data-flow-target="'+id+'" data-footprint-target-layout="'+PROFILE_VISUAL_POLISH.openSourceTargets+'">'+nextBody+'</g>';
@@ -208,15 +216,15 @@ const detailLayoutPass=(source,{stem,dark=false,file=''}={})=>{
     const dTotal=total-finite(prev.total), dActive=active-finite(prev.activeDays);
     const signed=n=>(n>0?'+':'')+String(n);
     const labels=zh
-      ? {a:'贡献 / 365天',b:'活跃天数',c:'最长连续',d:'峰值日',delta:'Δ 贡献 '+signed(dTotal)+' · 活跃 '+signed(dActive)}
-      : {a:'CONTRIB / 365D',b:'ACTIVE DAYS',c:'LONGEST STREAK',d:'PEAK DAY',delta:'Δ TOTAL '+signed(dTotal)+' · ACTIVE '+signed(dActive)};
+      ? {a:'贡献',b:'活跃天数',c:'最长连续',d:'峰值日',delta:'Δ 贡献 '+signed(dTotal)+' · 活跃 '+signed(dActive)}
+      : {a:'CONTRIB',b:'ACTIVE DAYS',c:'STREAK',d:'PEAK DAY',delta:'Δ TOTAL '+signed(dTotal)+' · ACTIVE '+signed(dActive)};
     const serif='Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,Times New Roman,serif';
     const sans='-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif';
     const line=dark?'#243552':'#b8c4d2';
     const labelColor=dark?'#95a4bb':'#506077';
     const metric=(x,y,label,value,color)=>'<g data-contrib-metric="'+esc(label)+'"><text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="'+sans+'" font-size="17" font-weight="800" letter-spacing=".7">'+esc(label)+'</text><text x="'+x+'" y="'+(y+35)+'" fill="'+ink+'" font-family="'+serif+'" font-size="25" font-style="italic">'+esc(value)+'</text></g>';
     const overlay='<g data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'">'+
-      '<rect x="862" y="90" width="304" height="202" rx="10" fill="'+bg+'" opacity=".995"/>'+
+      '<rect x="862" y="90" width="338" height="202" rx="10" fill="'+bg+'" opacity=".995"/>'+
       '<line x1="878" y1="166" x2="1150" y2="166" stroke="'+line+'" stroke-width=".7" opacity=".46"/>'+
       '<line x1="1018" y1="104" x2="1018" y2="238" stroke="'+line+'" stroke-width=".7" opacity=".38"/>'+
       metric(882,118,labels.a,total,cyan)+
@@ -263,6 +271,7 @@ const visualPolishPass=(source,{dark=false,mobile=false,surface='field'}={})=>{
   source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-visual-polish-contract="[^"]*"/g,'')+' data-visual-polish-contract="'+PROFILE_VISUAL_POLISH.policy+'">');
   if(surface!=='hero'&&surface!=='name'){
     source=source.replace(/<text\b[^>]*>\s*X\s*\/\s*0\s*\/\s*∞\s*<\/text>/g,'');
+    if(surface!=='galaxy') source=source.replace(/<text\b[^>]*>\s*FIELD\s+\d+[A-Z]?\s*<\/text>/g,'');
     source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-identity-footer="[^"]*"/g,'')+' data-identity-footer="'+PROFILE_VISUAL_POLISH.identityFooter+'">');
   }
   if(surface==='galaxy') source=mobile?mobileGalaxyLabelRails(source):desktopGalaxyLabelRails(source);

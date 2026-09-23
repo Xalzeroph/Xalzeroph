@@ -2325,6 +2325,9 @@ for (const theme of ['light','dark']) {
     if (surface.includes('>X / 0 / ∞</text>')) {
       fail('redundant identity footer returned for ' + stem + ' in ' + theme);
     }
+    if (/>FIELD\s+\d+[A-Z]?<\/text>/.test(surface)) {
+      fail('redundant FIELD corner register returned for ' + stem + ' in ' + theme);
+    }
   }
 }
 

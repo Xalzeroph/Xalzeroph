@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 80;
+export const PROFILE_RENDER_CONTRACT = 81;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
@@ -51,16 +51,16 @@ export const PROFILE_SEMANTIC_EMPHASIS = Object.freeze({
 });
 
 export const PROFILE_VISUAL_POLISH = Object.freeze({
-  policy: 'full-surface-raster-audit-v3',
+  policy: 'full-surface-raster-audit-v4',
   lightInk: 'contrast-restored-v1',
   darkInk: 'microcontrast-restored-v1',
   mobileGalaxyLabels: 'collision-free-label-rails-v1',
   desktopGalaxyLabels: 'edge-label-rails-v1',
   mobileResearchHeaders: 'angled-compact-headers-v1',
   desktopResearchHeaders: 'angled-column-headers-v1',
-  contribLayout: 'telemetry-metric-grid-v3',
-  openSourceTargets: 'fit-right-column-v1',
-  identityFooter: 'single-field-tag-v1',
+  contribLayout: 'telemetry-metric-grid-v4',
+  openSourceTargets: 'fit-right-column-v2',
+  identityFooter: 'deduplicated-corner-register-v2',
   singleSnapshotStars: 'single-snapshot-observation-v1',
   primaryStructure: 'high-legibility-data-geometry-v1'
 });
