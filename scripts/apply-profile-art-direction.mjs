@@ -81,7 +81,7 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
 
 const heroArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark);
-  const cx=w*(mobile?.54:.74),cy=h*(mobile?.72:.50);
+  const cx=w*(mobile?.54:.70),cy=h*(mobile?.72:.50);
   const core=mobile?52:60,ring=core*(mobile?1.38:1.42);
   const discRx=ring*(mobile?1.82:1.96),discRy=ring*(mobile?.34:.36);
   source=appendStyle(source,
@@ -110,7 +110,7 @@ const heroArt=(source,dark,mobile)=>{
   const frontPath='M '+right+' '+ccy+' A '+discRx.toFixed(1)+' '+discRy.toFixed(1)+' 0 0 1 '+left+' '+ccy;
   const back='<g data-disc-layer="rear">'+
     '<path d="'+backPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?13:17)+'" opacity=".24" filter="url(#'+id+'-glow)" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
-    '<path d="'+backPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?3.2:4.2)+'" opacity=".68" stroke-linecap="round" stroke-dasharray="31 10 7 16" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-128" dur="5.2s" repeatCount="indefinite"/></path>'+
+    '<path d="'+backPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?3.0:4.0)+'" opacity=".54" stroke-linecap="round" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
   '</g>';
   const photon='<g data-photon-ring="breathing-v1">'+
     '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+(ring*1.04).toFixed(1)+'" fill="none" stroke="'+p.cyan+'" stroke-width="'+(mobile?5.0:6.6)+'" opacity=".18" filter="url(#'+id+'-glow)"/>'+
@@ -120,8 +120,8 @@ const heroArt=(source,dark,mobile)=>{
   '</g>';
   const front='<g data-disc-layer="front">'+
     '<path d="'+frontPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?10:13)+'" opacity=".24" filter="url(#'+id+'-glow)" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
-    '<path d="'+frontPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?4.1:5.3)+'" opacity=".94" stroke-linecap="round" stroke-dasharray="42 8 11 13" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;148" dur="4.4s" repeatCount="indefinite"/></path>'+
-    '<path d="'+frontPath+'" fill="none" stroke="#f7fbff" stroke-width="'+(mobile?.75:1.0)+'" opacity=".48" stroke-linecap="round" stroke-dasharray="8 19" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-104" dur="3.3s" repeatCount="indefinite"/></path>'+
+    '<path d="'+frontPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?4.0:5.2)+'" opacity=".90" stroke-linecap="round" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
+    '<path d="'+frontPath+'" fill="none" stroke="#f7fbff" stroke-width="'+(mobile?.62:.82)+'" opacity=".34" stroke-linecap="round" stroke-dasharray="14 32" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-138" dur="3.0s" repeatCount="indefinite"/></path>'+
   '</g>';
   const orbitPath='M '+(cx-ring*1.72).toFixed(1)+' '+ccy+' A '+(ring*1.72).toFixed(1)+' '+(ring*.40).toFixed(1)+' 0 1 0 '+(cx+ring*1.72).toFixed(1)+' '+ccy+' A '+(ring*1.72).toFixed(1)+' '+(ring*.40).toFixed(1)+' 0 1 0 '+(cx-ring*1.72).toFixed(1)+' '+ccy;
   const particles=[0,1,2,3,4,5,6].map(i=>'<circle r="'+(mobile?1.0+i*.055:1.12+i*.07).toFixed(2)+'" fill="'+(i%3===0?'#f7fbff':i%3===1?p.cyan:p.blue)+'" opacity="'+(.40+i*.055).toFixed(2)+'"><animateMotion path="'+orbitPath+'" dur="'+(6.0+i*.64).toFixed(1)+'s" begin="-'+(i*.92).toFixed(1)+'s" repeatCount="indefinite"/></circle>').join('');
