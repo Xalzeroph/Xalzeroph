@@ -5320,7 +5320,7 @@ const linkIconSvg=(theme,spec)=>{
     '</g>';
   }
   const path=theme.path;
-  if(path) return '<path data-brand-icon="'+theme.icon+'" d="'+path+'" fill="'+theme.icon+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+scale.toFixed(4)+')"/>';
+  if(path) return '<path data-brand-icon="'+theme.iconKey+'" d="'+path+'" fill="'+theme.iconColor+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+scale.toFixed(4)+')"/>';
   return '';
 };
 
