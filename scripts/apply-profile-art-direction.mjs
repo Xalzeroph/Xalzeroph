@@ -440,6 +440,7 @@ const applySemanticEmphasis=(source,file)=>{
       .replace(/\sstroke="[^"]*"/g,'')
       .replace(/\sstroke-opacity="[^"]*"/g,'')
       .replace(/\sstroke-width="[^"]*"/g,'')
+      .replace(/\sletter-spacing="[^"]*"/g,'')
       .replace(/\spaint-order="[^"]*"/g,'');
     next+=' data-semantic-emphasis="'+hit.kind+'" data-semantic-tier="'+(hit.kind==='live'?'primary':hit.kind==='project'?'primary':'secondary')+'" fill="'+color+'" font-weight="'+semanticWeight(hit.kind)+'" letter-spacing="'+(hit.kind==='live'||hit.kind==='project'?'.16':'.08')+'" paint-order="stroke" stroke="'+color+'" stroke-opacity=".07" stroke-width=".30"';
     return '<text'+next+'>'+body+'</text>';
