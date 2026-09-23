@@ -455,7 +455,7 @@ const activityArt=(source,dark,mobile)=>{
     const color=String(event.state||'').toUpperCase()==='MERGED'?p.cyan:p.violet;
     const r=mobile?2.0:2.6;
     const d='M '+x.toFixed(1)+' '+(y-r).toFixed(1)+' L '+(x+r).toFixed(1)+' '+y.toFixed(1)+' L '+x.toFixed(1)+' '+(y+r).toFixed(1)+' L '+(x-r).toFixed(1)+' '+y.toFixed(1)+' Z';
-    return '<path d="'+d+'" fill="'+color+'" opacity=".42" data-activity-lane-beacon="'+i+'"><animate attributeName="opacity" values=".22;.66;.22" dur="'+(6+i%5*1.2)+'s" repeatCount="indefinite"/></path>';
+    return '<path d="'+d+'" fill="'+color+'" opacity=".42" data-activity-lane-beacon="'+i+'" data-activity-beacon-shape="diamond-v1"><animate attributeName="opacity" values=".22;.66;.22" dur="'+(6+i%5*1.2)+'s" repeatCount="indefinite"/></path>';
   }).join('');
   return replaceMarker(source,'activity-meteor-field','<g data-v57-activity-field="temporal-meteors">'+rails+trails+beacons+'</g>');
 };
@@ -568,7 +568,7 @@ const applyTypographyContract=(source,file)=>{
     const hit=attrs.match(/font-size="(\d+(?:\.\d+)?)"/);
     if(!hit) return whole;
     const n=Number(hit[1]);
-    const localFloor=attrs.includes('data-responsive-label="compact"')?(mobile?19:Math.min(floor,16)):floor;
+    const localFloor=floor;
     const next=Math.max(localFloor,n);
     return '<text'+attrs.replace(/font-size="\d+(?:\.\d+)?"/,'font-size="'+next.toFixed(Number.isInteger(next)?0:1)+'"')+'>';
   });
