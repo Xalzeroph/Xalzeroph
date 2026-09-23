@@ -81,9 +81,13 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
 
 const heroArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark);
-  const cx=w*(mobile?.56:.70),cy=h*(mobile?.70:.50);
-  const shadow=mobile?70:82,ring=shadow*(mobile?1.12:1.08);
-  const discRx=ring*(mobile?1.92:1.94),discRy=ring*(mobile?.36:.36);
+  const cx=w*(mobile?.54:.70),cy=h*(mobile?.72:.50);
+  const shadow=mobile?65.3:77.5;
+  const ring=mobile?71.8:85.2;
+  const glowRing=mobile?74.6:88.6;
+  const discRx=mobile?130.6:167.0;
+  const discRy=mobile?24.4:30.7;
+  const lensRadius=mobile?160.7:190.8;
   const emit={blue:p.blue,cyan:p.cyan,white:'#f7fbff',silver:'#dce8f6',dim:'#7a8ba3'};
   source=appendStyle(source,
     '[data-hero-primary-galaxy]{opacity:'+(mobile?'.12':'.15')+'}'+
@@ -105,9 +109,9 @@ const heroArt=(source,dark,mobile)=>{
     '<filter id="'+id+'-soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="'+(mobile?3.0:3.8)+'"/></filter>'+
   '</defs>';
   const lens='<g data-gravitational-lens="'+PROFILE_AESTHETIC_CONTRACT.lensing+'">'+
-    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+(ring*2.18).toFixed(1)+'" fill="url(#'+id+'-lens)" opacity="'+(dark?'.30':'.22')+'"/>'+
-    '<ellipse cx="'+ccx+'" cy="'+ccy+'" rx="'+(ring*1.50).toFixed(1)+'" ry="'+(ring*.67).toFixed(1)+'" fill="none" stroke="'+emit.white+'" stroke-width="'+(mobile?.70:.85)+'" opacity=".105" stroke-dasharray="4 24" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-92" dur="11.0s" repeatCount="indefinite"/></ellipse>'+
-    '<ellipse cx="'+ccx+'" cy="'+ccy+'" rx="'+(ring*1.82).toFixed(1)+'" ry="'+(ring*.82).toFixed(1)+'" fill="none" stroke="'+emit.cyan+'" stroke-width="'+(mobile?.48:.54)+'" opacity=".085" stroke-dasharray="6 33" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-123" dur="15.0s" repeatCount="indefinite"/></ellipse>'+
+    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+lensRadius.toFixed(1)+'" fill="url(#'+id+'-lens)" opacity="'+(dark?'.30':'.22')+'"/>'+
+    '<ellipse cx="'+ccx+'" cy="'+ccy+'" rx="'+(lensRadius*.692).toFixed(1)+'" ry="'+(lensRadius*.311).toFixed(1)+'" fill="none" stroke="'+emit.white+'" stroke-width="'+(mobile?.70:.85)+'" opacity=".105" stroke-dasharray="4 24" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-92" dur="11.0s" repeatCount="indefinite"/></ellipse>'+
+    '<ellipse cx="'+ccx+'" cy="'+ccy+'" rx="'+(lensRadius*.840).toFixed(1)+'" ry="'+(lensRadius*.378).toFixed(1)+'" fill="none" stroke="'+emit.cyan+'" stroke-width="'+(mobile?.48:.54)+'" opacity=".085" stroke-dasharray="6 33" transform="rotate(-9 '+ccx+' '+ccy+')"><animate attributeName="stroke-dashoffset" values="0;-123" dur="15.0s" repeatCount="indefinite"/></ellipse>'+
   '</g>';
   const left=(cx-discRx).toFixed(1),right=(cx+discRx).toFixed(1);
   const backPath='M '+left+' '+ccy+' A '+discRx.toFixed(1)+' '+discRy.toFixed(1)+' 0 0 1 '+right+' '+ccy;
@@ -117,7 +121,7 @@ const heroArt=(source,dark,mobile)=>{
     '<path d="'+backPath+'" fill="none" stroke="url(#'+id+'-disc)" stroke-width="'+(mobile?3.3:4.0)+'" opacity=".56" stroke-linecap="round" transform="rotate(-9 '+ccx+' '+ccy+')"/>'+
   '</g>';
   const photon='<g data-photon-ring="'+PROFILE_AESTHETIC_CONTRACT.photonRing+'" data-photon-ring-diameter="'+(ring*2).toFixed(1)+'" data-doppler-crescent="visible-asymmetry-v4">'+
-    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+(ring*1.03).toFixed(1)+'" fill="none" stroke="'+emit.cyan+'" stroke-width="'+(mobile?5.2:6.4)+'" opacity=".17" filter="url(#'+id+'-glow)"/>'+
+    '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+glowRing.toFixed(1)+'" fill="none" stroke="'+emit.cyan+'" stroke-width="'+(mobile?5.2:6.4)+'" opacity=".17" filter="url(#'+id+'-glow)"/>'+
     '<circle cx="'+ccx+'" cy="'+ccy+'" r="'+ring.toFixed(1)+'" fill="none" stroke="url(#'+id+'-ring)" stroke-width="'+(mobile?2.4:2.9)+'" opacity=".88" filter="url(#'+id+'-soft)"/>'+
     '<path d="M '+(cx-ring*.12).toFixed(1)+' '+(cy+ring*.985).toFixed(1)+' C '+(cx+ring*.45).toFixed(1)+' '+(cy+ring*.92).toFixed(1)+' '+(cx+ring*.88).toFixed(1)+' '+(cy+ring*.54).toFixed(1)+' '+(cx+ring*.99).toFixed(1)+' '+(cy+ring*.08).toFixed(1)+'" fill="none" stroke="'+emit.white+'" stroke-width="'+(mobile?2.9:3.7)+'" opacity=".96" stroke-linecap="round"/>'+
   '</g>';
