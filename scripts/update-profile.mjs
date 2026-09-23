@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
-import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_CROSS_DEVICE_PARITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_DISCLOSURE_BY_LOCALE, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_VIEW_CAPACITY } from './profile-composition-contracts.mjs';
 import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
@@ -1460,7 +1460,7 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
       xMax,
       yMin,
       yMax,
-      opacityScale: (mobile ? .52 : .62) + focusWeight * (mobile ? .10 : .14),
+      opacityScale: .62 + focusWeight * .14,
       twinkleEvery: mobile ? Number(spec.twinkleEvery?.mobile || 7) : Number(spec.twinkleEvery?.desktop || 6),
       drifts: profile.drifts,
       durations: profile.durations,
@@ -1495,7 +1495,7 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
       colorA,
       colorB,
       colorC: semanticColors.deepBlue,
-      opacityScale: .90 + focusWeight * .20,
+      opacityScale: 1.00 + focusWeight * .18,
       xMinRatio: mobile ? .30 : .40,
       xMaxRatio: .99,
       yMinRatio: .14,
@@ -2021,6 +2021,12 @@ const scaledMotionPath = (points, scale = 1) =>
     (Number(x) * Number(scale || 1)).toFixed(1) + ' ' +
     (Number(y) * Number(scale || 1)).toFixed(1)
   ).join(';');
+
+const viewportNormalizedDrifts = (drifts, parity) => {
+  const sx = Number(parity?.mobileWidth || 1) / Math.max(1, Number(parity?.desktopWidth || 1));
+  const sy = Number(parity?.mobileHeight || 1) / Math.max(1, Number(parity?.desktopHeight || 1));
+  return (drifts || []).map(([x, y]) => [Number(x) * sx, Number(y) * sy]);
+};
 
 const motionDnaAttributes = (domain, dna) =>
   'data-motion-dna="' + domain + '" ' +
@@ -2985,10 +2991,10 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
   }));
   const stars = animatedStarfieldSvg(720,730,mobileStarCount,517,{
     id:'galaxy-mobile',
-    opacityScale:.78,
+    opacityScale:.86,
     twinkleEvery:8,
-    drifts:(dna?.drifts || domainVisualManifest.galaxy.drifts).map(([x,y]) => [x*.72,y*.72]),
-    durations:(dna?.durations || domainVisualManifest.galaxy.durations).map(value => value*.96),
+    drifts:viewportNormalizedDrifts(dna?.drifts || domainVisualManifest.galaxy.drifts, PROFILE_CROSS_DEVICE_PARITY.galaxy),
+    durations:dna?.durations || domainVisualManifest.galaxy.durations,
     motion:'spiral-parallax-mobile'
   });
   const galaxyDeepField = deepFieldPopulationSvg(38, 102, 644, 540, PROFILE_COSMIC_DENSITY.galaxy.mobileDeepFieldObjects, 557);
@@ -2997,7 +3003,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     colorA: semanticColors.deepBlue,
     colorB: semanticColors.violet,
     colorC: semanticColors.blue,
-    opacityScale: 1.02,
+    opacityScale: 1.08,
     xMinRatio: .10,
     xMaxRatio: .98,
     yMinRatio: .14,
@@ -3066,8 +3072,8 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
       mobile: true,
       intensity: 1.10,
       focusWeight: .96,
-      motionAmplitude: motionAmplitude * 1.16,
-      durationScale: .76,
+      motionAmplitude: motionAmplitude * 1.22,
+      durationScale: .70,
       centerX: cx / 720,
       centerY: cy / 730,
       colorA: semanticColors.deepBlue,
@@ -6069,10 +6075,10 @@ const mobileHeaderSvg = (themeName) => {
   );
   const stars = animatedStarfieldSvg(720, 680, mobileStarCount, 619, {
     id: 'hero-mobile',
-    opacityScale: .90,
+    opacityScale: 1.00,
     twinkleEvery: 8,
-    drifts: (dna?.drifts || domainVisualManifest.hero.drifts).map(([x,y]) => [x * .66, y * .66]),
-    durations: (dna?.durations || domainVisualManifest.hero.durations).map(value => value * .94),
+    drifts: viewportNormalizedDrifts(dna?.drifts || domainVisualManifest.hero.drifts, PROFILE_CROSS_DEVICE_PARITY.hero),
+    durations: dna?.durations || domainVisualManifest.hero.durations,
     motion: 'cinematic-depth-drift-mobile'
   });
 
@@ -6082,7 +6088,7 @@ const mobileHeaderSvg = (themeName) => {
     colorA: semanticColors.violet,
     colorB: semanticColors.blueBright,
     colorC: semanticColors.deepBlue,
-    opacityScale: 1.08,
+    opacityScale: 1.14,
     xMinRatio: .32,
     xMaxRatio: .99,
     yMinRatio: .24,
@@ -6103,8 +6109,8 @@ const mobileHeaderSvg = (themeName) => {
       mobile: true,
       intensity: 1.20,
       focusWeight: 1,
-      motionAmplitude: motionAmplitude * 1.55,
-      durationScale: .60,
+      motionAmplitude: motionAmplitude * 1.72,
+      durationScale: .56,
       centerX: mobileGalaxyX / 720,
       centerY: mobileGalaxyY / 680,
       colorA: semanticColors.violet,
@@ -6150,6 +6156,9 @@ const mobileHeaderSvg = (themeName) => {
       spiralGalaxySvg(Math.min(680, mobileGalaxyX + 148), Math.max(392, mobileGalaxyY - 34), .12 + mobileGlow * .06, semanticColors.blue, semanticColors.starWhite, 1.54 + mobileFlatten * .18, mobileAngle + 10) +
       ellipticalGalaxySvg(Math.max(186, mobileGalaxyX - 284), Math.min(622, mobileGalaxyY + 152), .18 + mobileGlow * .05, mobileAngle - 24, false) +
       irregularGalaxySvg(Math.min(676, mobileGalaxyX + 128), Math.max(326, mobileGalaxyY - 138), .18 + mobileGlow * .05, semanticColors.violet, .68) +
+      edgeOnGalaxySvg(Math.max(166, mobileGalaxyX - 330), Math.max(344, mobileGalaxyY - 126), .16 + mobileFlatten * .04, mobileAngle + 36, false) +
+      ellipticalGalaxySvg(Math.min(680, mobileGalaxyX + 152), Math.max(304, mobileGalaxyY - 176), .15 + mobileGlow * .04, mobileAngle + 8, false) +
+      spiralGalaxySvg(Math.max(154, mobileGalaxyX - 344), Math.min(642, mobileGalaxyY + 194), .13 + mobileGlow * .04, semanticColors.indigo, semanticColors.blueBright, 1.16, mobileAngle - 20) +
     '</g>' +
     artisticWordmarkSvg(t, 36, 26, 632, true) +
     '<text x="42" y="156" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing="2.3">' + xml(name.toUpperCase()) + '</text>' +

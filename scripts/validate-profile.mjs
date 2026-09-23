@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems } from './profile-platform-contracts.mjs';
+import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems, PROFILE_MOBILE_NATIVE_SVG_STEMS as mobileNativeSvgStems } from './profile-platform-contracts.mjs';
 import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
@@ -787,9 +787,11 @@ for (const [locale, source] of readmes) {
     : '';
   const profileImageRefs = [...source.matchAll(/\b(?:src|srcset)="([^"]*profile-[^"]+\.(?:svg|gif)[^"]*)"/g)]
     .map(match => match[1].replaceAll('&amp;', '&'));
-  const mobileGifPattern = new RegExp(
-    '^profile-(?:' + mobileGifFallbackStems.join('|') + ')-mobile(?:-zh)?-(?:dark|light)\\.gif$'
-  );
+  const mobileGifPattern = mobileGifFallbackStems.length
+    ? new RegExp(
+        '^profile-(?:' + mobileGifFallbackStems.join('|') + ')-mobile(?:-zh)?-(?:dark|light)\\.gif$'
+      )
+    : null;
 
   if (!profileImageRefs.length) {
     fail(locale + ' README lost generated profile visual references');
@@ -811,7 +813,7 @@ for (const [locale, source] of readmes) {
     if (Number(match[3]) !== PROFILE_RENDER_CONTRACT) {
       fail(locale + ' raw profile visual cache-bust version drifted: ' + imageSource);
     }
-    if (match[2] === 'gif' && !mobileGifPattern.test(match[1])) {
+    if (match[2] === 'gif' && (!mobileGifPattern || !mobileGifPattern.test(match[1]))) {
       fail(locale + ' GIF transport fallback escaped the approved mobile high-motion surfaces: ' + match[1]);
     }
     if (!exists('assets/' + match[1])) {
@@ -825,6 +827,20 @@ for (const [locale, source] of readmes) {
     );
     if (!expected.test(source)) {
       fail(locale + ' high-motion mobile surface is not routed to its deterministic GIF transport fallback: ' + stem);
+    }
+  }
+  for (const stem of mobileNativeSvgStems) {
+    const expected = new RegExp(
+      'profile-' + stem + '-mobile(?:-zh)?-(?:dark|light)\\.svg\\?v=' + PROFILE_RENDER_CONTRACT
+    );
+    if (!expected.test(source)) {
+      fail(locale + ' native mobile motion surface is not routed to SVG: ' + stem);
+    }
+    const forbidden = new RegExp(
+      'profile-' + stem + '-mobile(?:-zh)?-(?:dark|light)\\.gif\\?v='
+    );
+    if (forbidden.test(source)) {
+      fail(locale + ' native mobile motion surface regressed to GIF transport: ' + stem);
     }
   }
 }

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_COSMIC_DENSITY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_COSMIC_DENSITY, PROFILE_CROSS_DEVICE_PARITY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { DOMAIN_VISUAL_MANIFEST } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
@@ -39,9 +39,10 @@ const parseSurface=(file,source)=>{
   const supportNebulaClusters=(source.match(/data-nebula-support-cluster=/g)||[]).length;
   const deepFieldObjects=(source.match(/data-deep-field-object=/g)||[]).length;
   const prominentGalaxies=(source.match(/data-cosmic-scale="galaxy"/g)||[]).length;
+  const animatedStars=(source.match(/data-animated-star="1"/g)||[]).length;
   const cosmicDensityPolicy=source.match(/data-cosmic-density-policy="([^"]+)"/)?.[1]||'';
   const surface=path.basename(file,'.svg');
-  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,perceptualContract,perceptualTimeScale,supportNebulaClusters,deepFieldObjects,prominentGalaxies,cosmicDensityPolicy,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
+  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,perceptualContract,perceptualTimeScale,supportNebulaClusters,deepFieldObjects,prominentGalaxies,animatedStars,cosmicDensityPolicy,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
 };
 
 const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!/\/archive\//.test(f));
@@ -110,17 +111,40 @@ for (const [domain,markers] of Object.entries(artRequired)) {
 }
 
 const mobilePrimaryFiles={hero:'profile-header-mobile-dark.svg',galaxy:'profile-galaxy-mobile-dark.svg',research:'profile-research-mobile-dark.svg',systems:'profile-systems-mobile-dark.svg',open:'profile-footprint-mobile-dark.svg',observatory:'profile-observatory-mobile-dark.svg',activity:'profile-activity-mobile-dark.svg',long:'profile-archive-mobile-dark.svg'};
+const normalizedDensityRatio=(mobile,desktop,key)=>{
+  const mobileArea=Math.max(1,mobile.width*mobile.height);
+  const desktopArea=Math.max(1,desktop.width*desktop.height);
+  const mobileValue=Number(mobile[key]||0);
+  const desktopValue=Number(desktop[key]||0);
+  if (!(mobileValue>0)||!(desktopValue>0)) return 0;
+  return (mobileValue/mobileArea)/(desktopValue/desktopArea);
+};
+
 for (const [domain,file] of Object.entries(mobilePrimaryFiles)) {
   const item=surfaces.find(x=>x.file.endsWith(file));
   if (!item) continue;
+  const desktop=core[domain];
   const densitySpec=domain==='hero'
     ? PROFILE_COSMIC_DENSITY.hero
     : domain==='galaxy'
       ? PROFILE_COSMIC_DENSITY.galaxy
       : PROFILE_COSMIC_DENSITY.primaryDomains;
+  const paritySpec=domain==='hero'
+    ? PROFILE_CROSS_DEVICE_PARITY.hero
+    : domain==='galaxy'
+      ? PROFILE_CROSS_DEVICE_PARITY.galaxy
+      : PROFILE_CROSS_DEVICE_PARITY.primaryDomains;
   if (item.supportNebulaClusters<Number(densitySpec.mobileSupportNebulae||0)) failures.push(domain + ' mobile: dense-cosmos support nebulae regressed (' + item.supportNebulaClusters + ')');
   if (item.deepFieldObjects<Number(densitySpec.mobileDeepFieldObjects||0)) failures.push(domain + ' mobile: deep-field galaxy population regressed (' + item.deepFieldObjects + ')');
   if (domain==='hero'&&item.prominentGalaxies<PROFILE_COSMIC_DENSITY.hero.mobileProminentGalaxies) failures.push(domain + ' mobile: prominent galaxy population regressed (' + item.prominentGalaxies + ')');
+  if (Math.abs(item.perceptualTimeScale-PROFILE_PERCEPTUAL_MOTION.desktopTimeScale)>.011) failures.push(domain + ' mobile: perceptual timing drifted from desktop parity (' + item.perceptualTimeScale + ')');
+  if (desktop) {
+    for (const key of ['animatedStars','deepFieldObjects','supportNebulaClusters']) {
+      if (Number(desktop[key]||0)<=0) continue;
+      const ratio=normalizedDensityRatio(item,desktop,key);
+      if (ratio<Number(paritySpec.densityFloor||.88)) failures.push(domain + ' mobile: viewport-normalized ' + key + ' density parity regressed (' + ratio.toFixed(3) + ')');
+    }
+  }
 }
 
 for (const item of surfaces.filter(x=>/-horizon(?:-zh)?-(?:dark|light)\.svg$/.test(x.file))) {

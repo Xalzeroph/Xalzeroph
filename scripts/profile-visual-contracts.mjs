@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 60;
+export const PROFILE_RENDER_CONTRACT = 61;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
@@ -11,7 +11,7 @@ export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
 export const PROFILE_PERCEPTUAL_MOTION = Object.freeze({
   policy: 'visible-without-staring-v1',
   desktopTimeScale: 0.68,
-  mobileTimeScale: 0.62,
+  mobileTimeScale: 0.68,
   transitionTimeScale: 0.58,
   nebulaAmplitudeScale: 1.32,
   starfieldAmplitudeScale: 2.15,
@@ -26,31 +26,63 @@ export const PROFILE_COSMIC_DENSITY = Object.freeze({
   policy: 'dense-deep-field-v1',
   hero: Object.freeze({
     desktopStarScale: 1.34,
-    mobileStarScale: 1.30,
+    mobileStarScale: 2.15,
     desktopDeepFieldObjects: 88,
-    mobileDeepFieldObjects: 48,
+    mobileDeepFieldObjects: 80,
     desktopProminentGalaxies: 13,
-    mobileProminentGalaxies: 9,
+    mobileProminentGalaxies: 12,
     desktopSupportNebulae: 8,
-    mobileSupportNebulae: 5
+    mobileSupportNebulae: 8
   }),
   primaryDomains: Object.freeze({
     desktopStarScale: 1.48,
-    mobileStarScale: 1.38,
+    mobileStarScale: 1.82,
     desktopDeepFieldObjects: 28,
-    mobileDeepFieldObjects: 14,
+    mobileDeepFieldObjects: 26,
     desktopSupportNebulae: 6,
-    mobileSupportNebulae: 4
+    mobileSupportNebulae: 6
   }),
   galaxy: Object.freeze({
     desktopStarScale: 1.42,
-    mobileStarScale: 1.34,
+    mobileStarScale: 1.72,
     desktopDeepFieldObjects: 42,
-    mobileDeepFieldObjects: 22,
+    mobileDeepFieldObjects: 38,
     desktopSupportNebulae: 8,
-    mobileSupportNebulae: 5
+    mobileSupportNebulae: 8
   }),
   warmAccentFractionCeiling: 0.18
+});
+
+export const PROFILE_CROSS_DEVICE_PARITY = Object.freeze({
+  policy: 'responsive-visual-parity-v1',
+  desktopReferenceWidth: 1200,
+  hero: Object.freeze({
+    desktopWidth: 1200,
+    desktopHeight: 500,
+    mobileWidth: 720,
+    mobileHeight: 680,
+    densityFloor: 0.88,
+    nebulaFloor: 1.0,
+    contrastParity: true,
+    motionParity: 'viewport-normalized'
+  }),
+  galaxy: Object.freeze({
+    desktopWidth: 1200,
+    desktopHeight: 640,
+    mobileWidth: 720,
+    mobileHeight: 730,
+    densityFloor: 0.88,
+    nebulaFloor: 1.0,
+    contrastParity: true,
+    motionParity: 'viewport-normalized'
+  }),
+  primaryDomains: Object.freeze({
+    densityFloor: 0.88,
+    nebulaFloor: 1.0,
+    contrastParity: true,
+    motionParity: 'viewport-normalized'
+  }),
+  fallbackPolicy: 'native-svg-first'
 });
 
 export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
@@ -102,8 +134,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     handoff: 'constellation-whisper',
     accent: 2,
     intensity: 'medium',
-    stars: Object.freeze({ desktop: 62, mobile: 30 }),
-    minimumStars: Object.freeze({ desktop: 46, mobile: 24 }),
+    stars: Object.freeze({ desktop: 62, mobile: 44 }),
+    minimumStars: Object.freeze({ desktop: 46, mobile: 34 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[2.0,-2.6],[-4.8,2.0],[7.6,-1.8]]),
     durations: Object.freeze([70,48,31])
@@ -150,8 +182,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     handoff: 'time-tick',
     accent: 0,
     intensity: 'medium',
-    stars: Object.freeze({ desktop: 62, mobile: 30 }),
-    minimumStars: Object.freeze({ desktop: 46, mobile: 24 }),
+    stars: Object.freeze({ desktop: 62, mobile: 44 }),
+    minimumStars: Object.freeze({ desktop: 46, mobile: 34 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[-3.4,-1.4],[6.4,2.2],[-9.6,3.8]]),
     durations: Object.freeze([64,42,27])
@@ -166,8 +198,8 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
     handoff: 'redshift-trace',
     accent: 3,
     intensity: 'medium',
-    stars: Object.freeze({ desktop: 62, mobile: 30 }),
-    minimumStars: Object.freeze({ desktop: 46, mobile: 24 }),
+    stars: Object.freeze({ desktop: 62, mobile: 36 }),
+    minimumStars: Object.freeze({ desktop: 46, mobile: 28 }),
     twinkleEvery: Object.freeze({ desktop: 6, mobile: 7 }),
     drifts: Object.freeze([[2.6,-1.8],[-5.0,1.4],[7.8,-2.2]]),
     durations: Object.freeze([80,56,36])
@@ -204,15 +236,15 @@ export const DETAIL_VISUAL_CONTRACTS = Object.freeze(
 );
 
 export const MOBILE_ANIMATION_CEILINGS = Object.freeze({
-  header: 112,
-  galaxy: 108,
-  research: 74,
-  systems: 68,
-  footprint: 66,
+  header: 138,
+  galaxy: 136,
+  research: 96,
+  systems: 90,
+  footprint: 88,
   contrib3d: 14,
-  observatory: 66,
-  activity: 70,
-  archive: 62
+  observatory: 88,
+  activity: 92,
+  archive: 84
 });
 
 export const PROFILE_TRANSITION_POLICY = Object.freeze({
