@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 64;
+export const PROFILE_RENDER_CONTRACT = 65;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
@@ -27,21 +27,25 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
 });
 
 export const PROFILE_AESTHETIC_CONTRACT = Object.freeze({
-  policy: 'clean-cinematic-black-hole-v1',
-  heroCore: 'gravitational-singularity-v1',
+  policy: 'eht-grounded-cinematic-black-hole-v2',
+  heroCore: 'shadow-crescent-v2',
+  photonRing: 'thin-asymmetric-emission-v2',
+  lensing: 'secondary-lensed-arcs-v2',
+  hotspots: 'sparse-plasma-hotspots-v2',
   nebula: 'clean-orbital-veil-v1',
   supportField: 'dust-lane-arcs-v1',
-  galaxyGrade: 'cold-spectral-v1',
-  linkColor: 'chromatic-obsidian-v1'
+  galaxyField: 'deep-field-spectral-shear-v2',
+  galaxyGrade: 'cold-deep-field-v2',
+  linkColor: 'chromatic-obsidian-v2'
 });
 
 export const PROFILE_SEMANTIC_EMPHASIS = Object.freeze({
-  policy: 'live-keyword-hierarchy-v1',
-  maxPerSurface: 12,
-  projectWeight: 800,
-  researchWeight: 760,
-  technologyWeight: 740,
-  liveWeight: 850,
+  policy: 'live-keyword-hierarchy-v2',
+  maxPerSurface: 10,
+  projectWeight: 830,
+  researchWeight: 790,
+  technologyWeight: 770,
+  liveWeight: 900,
   minKeywordLength: 3
 });
 

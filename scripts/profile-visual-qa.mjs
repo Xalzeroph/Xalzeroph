@@ -93,8 +93,14 @@ for (const [domain,item] of Object.entries(core)) {
 }
 
 const artRequired={
-  hero:['data-black-hole-core="gravitational-singularity-v1"','data-accretion-disc="differential-rotation-v1"','data-photon-ring="breathing-v1"'],
-  galaxy:['data-v57-galaxy-field="clean-gravitational-contours"','data-galaxy-color-grade="cold-spectral-v1"'],
+  hero:[
+    'data-black-hole-core="shadow-crescent-v2"',
+    'data-accretion-disc="inclined-lensed-differential-v2"',
+    'data-photon-ring="thin-asymmetric-emission-v2"',
+    'data-gravitational-lens="secondary-lensed-arcs-v2"',
+    'data-plasma-hotspots="sparse-plasma-hotspots-v2"'
+  ],
+  galaxy:['data-v57-galaxy-field="deep-field-spectral-shear-v2"','data-galaxy-color-grade="cold-deep-field-v2"'],
   systems:['data-v57-systems-field="spacetime-shear"'],
   research:['data-v57-research-field="spectral-filaments"'],
   open:['data-v57-collaboration-field="stellar-river"'],

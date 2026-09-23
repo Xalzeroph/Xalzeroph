@@ -5311,15 +5311,24 @@ const linkPillSvg = descriptor => {
   );
   const labelX=spec.pad+iconSpace;
   const baseline=(spec.height/2+spec.font*.35).toFixed(1);
+  const iconCx=(spec.pad+(spec.icon||14)/2).toFixed(1);
+  const iconCy=(spec.height/2).toFixed(1);
+  const iconR=Math.max(6,(spec.icon||14)*.66).toFixed(1);
   const mark=(!icon&&theme.mark)
-    ? '<text x="'+(spec.pad+(spec.icon||14)/2).toFixed(1)+'" y="'+baseline+'" fill="'+theme.iconColor+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="'+Math.max(10,spec.font-1).toFixed(1)+'" font-weight="800" text-anchor="middle">'+xml(theme.mark)+'</text>'
+    ? '<text x="'+iconCx+'" y="'+baseline+'" fill="'+theme.iconColor+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="'+Math.max(10,spec.font-1).toFixed(1)+'" font-weight="800" text-anchor="middle">'+xml(theme.mark)+'</text>'
     : '';
-  return '<svg xmlns="http://www.w3.org/2000/svg" data-link-surface="editorial-v1" data-link-color-system="chromatic-obsidian-v1" data-pill-kind="'+descriptor.kind+'" data-link-variant="'+descriptor.variant+'" width="'+width+'" height="'+spec.height+'" viewBox="0 0 '+width+' '+spec.height+'" role="img" aria-label="'+xml(label)+'">'+
+  const defs='<defs><linearGradient id="pill-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".050"/><stop offset=".46" stop-color="'+theme.accent+'" stop-opacity=".035"/><stop offset="1" stop-color="#000000" stop-opacity=".12"/></linearGradient><linearGradient id="pill-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+theme.accent+'" stop-opacity=".56"/><stop offset=".36" stop-color="'+theme.accent+'" stop-opacity=".18"/><stop offset="1" stop-color="'+theme.accent+'" stop-opacity="0"/></linearGradient></defs>';
+  const medallion=hasIcon&&descriptor.variant!=='language'
+    ? '<circle cx="'+iconCx+'" cy="'+iconCy+'" r="'+iconR+'" fill="'+theme.accent+'" opacity=".065" stroke="'+theme.accent+'" stroke-opacity=".20" stroke-width=".7"/>'
+    : '';
+  return '<svg xmlns="http://www.w3.org/2000/svg" data-link-surface="editorial-v2" data-link-color-system="chromatic-obsidian-v2" data-pill-kind="'+descriptor.kind+'" data-link-variant="'+descriptor.variant+'" width="'+width+'" height="'+spec.height+'" viewBox="0 0 '+width+' '+spec.height+'" role="img" aria-label="'+xml(label)+'">'+
+    defs+
     '<rect x=".5" y=".5" width="'+(width-1)+'" height="'+(spec.height-1)+'" rx="'+spec.radius+'" fill="'+theme.bg+'" stroke="'+theme.stroke+'"/>'+
-    '<rect x=".5" y="'+Math.max(4,spec.height*.22).toFixed(1)+'" width="2.5" height="'+Math.max(12,spec.height*.56).toFixed(1)+'" rx="1.25" fill="'+theme.accent+'"/>'+
-    '<rect x="4" y="3" width="'+Math.max(18,width*.32).toFixed(1)+'" height="'+Math.max(2,spec.height*.16).toFixed(1)+'" rx="'+Math.max(1,spec.height*.08).toFixed(1)+'" fill="'+theme.accent+'" opacity=".055"/>'+
-    icon+mark+
-    '<text x="'+(descriptor.variant==='language'?width/2:labelX).toFixed(1)+'" y="'+baseline+'" fill="'+theme.fg+'" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="'+spec.font+'" font-weight="'+(descriptor.variant==='primary'?760:680)+'"'+(descriptor.variant==='language'?' text-anchor="middle"':'')+'>'+xml(label)+'</text>'+
+    '<rect x="1" y="1" width="'+(width-2)+'" height="'+(spec.height-2)+'" rx="'+Math.max(1,spec.radius-1)+'" fill="url(#pill-sheen)"/>'+
+    '<path d="M '+spec.radius+' 1 H '+Math.max(spec.radius+8,width-spec.radius).toFixed(1)+'" stroke="url(#pill-edge)" stroke-width=".8" opacity=".62" stroke-linecap="round"/>'+
+    '<rect x=".5" y="'+Math.max(4,spec.height*.22).toFixed(1)+'" width="2.2" height="'+Math.max(12,spec.height*.56).toFixed(1)+'" rx="1.1" fill="'+theme.accent+'" opacity=".88"/>'+
+    medallion+icon+mark+
+    '<text x="'+(descriptor.variant==='language'?width/2:labelX).toFixed(1)+'" y="'+baseline+'" fill="'+theme.fg+'" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="'+spec.font+'" font-weight="'+(descriptor.variant==='primary'?780:700)+'"'+(descriptor.variant==='language'?' text-anchor="middle"':'')+'>'+xml(label)+'</text>'+
   '</svg>';
 };
 
