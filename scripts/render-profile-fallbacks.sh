@@ -38,7 +38,15 @@ fi
 [[ "$JOBS" =~ ^[1-9][0-9]*$ ]] || { echo "PROFILE_FALLBACK_JOBS must be a positive integer" >&2; exit 1; }
 (( JOBS > 8 )) && JOBS=8
 
-stems=(header galaxy research)
+mapfile -t stems < <(node --input-type=module -e "import('./scripts/profile-platform-contracts.mjs').then(m=>{for(const stem of m.PROFILE_MOBILE_GIF_FALLBACK_STEMS) console.log(stem)})")
+if (( ${#stems[@]} == 0 )); then
+  if [[ "$MODE" == "--needs-render" ]]; then
+    printf 'false\n'
+  else
+    echo "animated mobile GIF fallbacks disabled by platform policy"
+  fi
+  exit 0
+fi
 locales=("" "-zh")
 themes=(dark light)
 capture_hash="$(sha256sum "$CAPTURE" | awk '{print $1}')"
