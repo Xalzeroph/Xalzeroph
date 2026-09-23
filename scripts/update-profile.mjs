@@ -6156,6 +6156,9 @@ const mobileHeaderSvg = (themeName) => {
       spiralGalaxySvg(Math.min(680, mobileGalaxyX + 148), Math.max(392, mobileGalaxyY - 34), .12 + mobileGlow * .06, semanticColors.blue, semanticColors.starWhite, 1.54 + mobileFlatten * .18, mobileAngle + 10) +
       ellipticalGalaxySvg(Math.max(186, mobileGalaxyX - 284), Math.min(622, mobileGalaxyY + 152), .18 + mobileGlow * .05, mobileAngle - 24, false) +
       irregularGalaxySvg(Math.min(676, mobileGalaxyX + 128), Math.max(326, mobileGalaxyY - 138), .18 + mobileGlow * .05, semanticColors.violet, .68) +
+      edgeOnGalaxySvg(Math.max(166, mobileGalaxyX - 330), Math.max(344, mobileGalaxyY - 126), .16 + mobileFlatten * .04, mobileAngle + 36, false) +
+      ellipticalGalaxySvg(Math.min(680, mobileGalaxyX + 152), Math.max(304, mobileGalaxyY - 176), .15 + mobileGlow * .04, mobileAngle + 8, false) +
+      spiralGalaxySvg(Math.max(154, mobileGalaxyX - 344), Math.min(642, mobileGalaxyY + 194), .13 + mobileGlow * .04, semanticColors.indigo, semanticColors.blueBright, 1.16, mobileAngle - 20) +
     '</g>' +
     artisticWordmarkSvg(t, 36, 26, 632, true) +
     '<text x="42" y="156" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing="2.3">' + xml(name.toUpperCase()) + '</text>' +
