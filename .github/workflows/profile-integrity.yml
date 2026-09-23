@@ -2,31 +2,27 @@ name: Profile integrity
 
 on:
   workflow_dispatch:
-  push:
+  workflow_run:
+    workflows: ["Update profile"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "README.md"
-      - "README.zh-CN.md"
-      - "profile-data.json"
-      - "assets/**"
-      - "data/profile/**"
-      - ".profile-state.json"
-      - ".profile-platform-state.json"
-      - ".github/workflows/profile-integrity.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: profile-integrity-${{ github.ref }}
+  group: profile-integrity-${{ github.event.workflow_run.id || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   validate:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
 
       - uses: actions/setup-node@v7.0.0
         with:
