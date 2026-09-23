@@ -111,12 +111,12 @@ const heroArt=(source,dark,mobile)=>{
         '<stop offset="1" stop-color="'+p.blue+'" stop-opacity="0"/>'+
       '</radialGradient>'+
       '<linearGradient id="'+bhId+'-disk" x1="0" y1="0" x2="1" y2="0">'+
-        '<stop offset="0" stop-color="#5279c7" stop-opacity=".04"/>'+
-        '<stop offset=".22" stop-color="#79b8ff" stop-opacity=".72"/>'+
-        '<stop offset=".48" stop-color="#eff8ff" stop-opacity=".94"/>'+
-        '<stop offset=".64" stop-color="#8fdff4" stop-opacity=".74"/>'+
-        '<stop offset=".86" stop-color="#8d7ed0" stop-opacity=".42"/>'+
-        '<stop offset="1" stop-color="#4b568e" stop-opacity=".04"/>'+
+        '<stop offset="0" stop-color="'+p.blue+'" stop-opacity=".04"/>'+
+        '<stop offset=".22" stop-color="'+p.blue+'" stop-opacity=".72"/>'+
+        '<stop offset=".48" stop-color="'+p.ink+'" stop-opacity=".94"/>'+
+        '<stop offset=".64" stop-color="'+p.cyan+'" stop-opacity=".74"/>'+
+        '<stop offset=".86" stop-color="'+p.violet+'" stop-opacity=".42"/>'+
+        '<stop offset="1" stop-color="'+p.violet+'" stop-opacity=".04"/>'+
       '</linearGradient>'+
       '<filter id="'+bhId+'-glow" x="-80%" y="-180%" width="260%" height="460%"><feGaussianBlur stdDeviation="'+(mobile?5.8:7.2)+'"/></filter>'+
       '<filter id="'+bhId+'-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="'+(mobile?2.0:2.8)+'"/></filter>'+
@@ -152,12 +152,12 @@ const heroArt=(source,dark,mobile)=>{
 
   const eventHorizon=
     '<g data-black-hole-core="event-horizon">'+
-      '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(horizonR*1.26).toFixed(1)+'" fill="#000107" opacity=".98"/>'+
+      '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(horizonR*1.26).toFixed(1)+'" fill="#010309" opacity=".98"/>'+
       '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(horizonR*1.12).toFixed(1)+'" fill="none" stroke="'+p.cyan+'" stroke-width="'+(mobile?2.1:2.6)+'" opacity=".46" filter="url(#'+bhId+'-soft)">'+
         '<animate attributeName="r" values="'+(horizonR*1.08).toFixed(1)+';'+(horizonR*1.17).toFixed(1)+';'+(horizonR*1.08).toFixed(1)+'" dur="3.8s" repeatCount="indefinite"/>'+
         '<animate attributeName="opacity" values=".30;.66;.30" dur="3.8s" repeatCount="indefinite"/>'+
       '</circle>'+
-      '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+horizonR.toFixed(1)+'" fill="#000000" stroke="#07101d" stroke-width="1.2"/>'+
+      '<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+horizonR.toFixed(1)+'" fill="#010309" stroke="'+p.blue+'" stroke-width="1.2"/>'+
     '</g>';
 
   const orbitPath=(rx,ry)=>
