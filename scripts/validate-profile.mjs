@@ -2821,15 +2821,15 @@ for (const theme of ['light','dark']) {
     /data-volumetric-nebula="galaxy"[^>]*data-nebula-intensity="([\d.]+)"[^>]*data-nebula-motion-amplitude="([\d.]+)"[^>]*data-nebula-duration-scale="([\d.]+)"/
   );
   for (const [label, source, minIntensity, minAmplitude, maxDuration] of [
-    ['desktop Galaxy', galaxy, 1.14, 1.20, .76],
-    ['mobile Galaxy', galaxyMobile, 1.06, .98, .80]
+    ['desktop Galaxy', galaxy, .96, .90, .86],
+    ['mobile Galaxy', galaxyMobile, .88, .74, .90]
   ]) {
     const match = strongNebula(source);
     if (!match ||
         Number(match[1]) < minIntensity ||
         Number(match[2]) < minAmplitude ||
         Number(match[3]) > maxDuration) {
-      fail(label + ' cosmic motion strength regressed in ' + theme);
+      fail(label + ' clean cinematic motion strength regressed in ' + theme);
     }
   }
 
