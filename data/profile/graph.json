@@ -67,24 +67,24 @@
       "stars": 2,
       "forks": 1,
       "subscribers": 0,
-      "openIssues": 4,
+      "openIssues": 2,
       "workflowHealth": {
         "sample": 10,
-        "completed": 10,
-        "successes": 2,
-        "failures": 0,
-        "successRate": 0.2,
-        "latestStatus": "completed",
-        "latestConclusion": "success",
-        "latestAt": "2026-09-23T13:11:56Z",
-        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35864471197"
+        "completed": 8,
+        "successes": 0,
+        "failures": 7,
+        "successRate": 0,
+        "latestStatus": "in_progress",
+        "latestConclusion": "",
+        "latestAt": "2026-09-23T14:42:30Z",
+        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/35876152515"
       },
       "createdAt": "2026-08-20T15:28:20Z",
-      "pushedAt": "2026-09-23T13:03:24Z",
+      "pushedAt": "2026-09-23T14:42:24Z",
       "physics": {
         "mass": 2.791759,
-        "luminosity": 0.999855,
-        "orbitRadius": 0.48174,
+        "luminosity": 0.999998,
+        "orbitRadius": 0.481727,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.333333
@@ -135,8 +135,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.979934,
-        "orbitRadius": 0.476937,
+        "luminosity": 0.979512,
+        "orbitRadius": 0.476976,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -190,8 +190,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.979919,
-        "orbitRadius": 0.476938,
+        "luminosity": 0.979498,
+        "orbitRadius": 0.476977,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.333333
@@ -236,8 +236,8 @@
       "pushedAt": "2026-09-17T14:27:01Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.951552,
-        "orbitRadius": 0.53932,
+        "luminosity": 0.951143,
+        "orbitRadius": 0.539365,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -271,8 +271,8 @@
       "pushedAt": "2026-07-18T13:10:49Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.572103,
-        "orbitRadius": 0.586854,
+        "luminosity": 0.571857,
+        "orbitRadius": 0.586889,
         "orbitPhase": 0.96131,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -325,8 +325,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.358376,
-        "orbitRadius": 0.620743,
+        "luminosity": 0.358222,
+        "orbitRadius": 0.620771,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
