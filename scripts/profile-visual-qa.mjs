@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_COSMIC_DENSITY, PROFILE_CROSS_DEVICE_PARITY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_COSMIC_DENSITY, PROFILE_CROSS_DEVICE_PARITY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT, PROFILE_VISUAL_POLISH } from './profile-visual-contracts.mjs';
 import { DOMAIN_VISUAL_MANIFEST } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
@@ -122,6 +122,20 @@ for (const [domain,markers] of Object.entries(artRequired)) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (item.artContract!==PROFILE_RENDER_CONTRACT) failures.push(domain + ': v57 art contract missing or stale');
   for (const marker of markers) if (!source.includes(marker)) failures.push(domain + ': missing art-direction marker ' + marker);
+}
+for (const [domain,file] of Object.entries(primaryFiles)) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-visual-polish-contract="'+PROFILE_VISUAL_POLISH.policy+'"')) failures.push(domain + ': full-surface visual polish contract missing');
+}
+for (const file of ['profile-galaxy-mobile-dark.svg','profile-galaxy-mobile-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-mobile-project-label-layout="'+PROFILE_VISUAL_POLISH.mobileGalaxyLabels+'"')) failures.push(file + ': collision-free mobile galaxy label rails missing');
+  if ((source.match(/data-mobile-label-rail=/g)||[]).length<4) failures.push(file + ': too few mobile galaxy labels assigned to rails');
+}
+for (const file of ['profile-research-mobile-dark.svg','profile-research-mobile-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-mobile-research-header-layout="'+PROFILE_VISUAL_POLISH.mobileResearchHeaders+'"')) failures.push(file + ': compact mobile research header layout missing');
+  if ((source.match(/data-mobile-matrix-header="angled-v1"/g)||[]).length<4) failures.push(file + ': mobile research headers were not collision-managed');
 }
 
 const mobilePrimaryFiles={hero:'profile-header-mobile-dark.svg',galaxy:'profile-galaxy-mobile-dark.svg',research:'profile-research-mobile-dark.svg',systems:'profile-systems-mobile-dark.svg',open:'profile-footprint-mobile-dark.svg',observatory:'profile-observatory-mobile-dark.svg',activity:'profile-activity-mobile-dark.svg',long:'profile-archive-mobile-dark.svg'};
