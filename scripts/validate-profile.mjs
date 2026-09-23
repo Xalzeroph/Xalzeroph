@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import { PROFILE_MOBILE_GIF_FALLBACK_STEMS as mobileGifFallbackStems } from './profile-platform-contracts.mjs';
-import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_CONTRACTS as detailVisualContracts, DOMAIN_VISUAL_CONTRACTS as domainVisualContracts, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, MOBILE_ANIMATION_CEILINGS as mobileAnimationCeilings, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_RENDER_CONTRACT, PROFILE_TRANSITION_POLICY as transitionPolicy } from './profile-visual-contracts.mjs';
 import { PROFILE_CONTENT_SURFACE_BUDGET as contentSurfaceBudget, PROFILE_DATA_SCHEMA_VERSION, PROFILE_DISCLOSURE_BY_LOCALE as progressiveDisclosureContract, PROFILE_FIRST_PASS_SURFACE_BUDGET as firstPassSurfaceBudget, PROFILE_DOMAIN_OWNERSHIP as ownership, PROFILE_INTRO_REQUIRED as introRequired, PROFILE_EXPECTED_MOBILE_REFS as expectedMobileRefs, PROFILE_MARKER_ORDER, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_OPTIONAL_DISCLOSURES, PROFILE_STANDARD_GENERATED_STEMS as generatedStems, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_TOP_LEVEL_HEADINGS as expectedTopLevelHeadings, PROFILE_VIEW_CAPACITY as viewCapacity } from './profile-composition-contracts.mjs';
 import { logRatio, normalizedEntropy, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveDomainMotionDNA, stableUnit } from './profile-motion-dna.mjs';
@@ -2035,11 +2035,15 @@ for (const theme of ['light', 'dark']) {
   const headerLower = header.toLowerCase();
   const prominentGalaxies = (header.match(/data-cosmic-scale="galaxy"/g) || []).length;
   const deepFieldObjects = (header.match(/data-deep-field-object=/g) || []).length;
-  if (prominentGalaxies < 7) {
-    fail('hero must preserve at least 7 prominent multi-morphology galaxies in ' + theme);
+  const supportNebulae = (header.match(/data-nebula-support-cluster=/g) || []).length;
+  if (prominentGalaxies < PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies) {
+    fail('hero must preserve at least ' + PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies + ' prominent multi-morphology galaxies in ' + theme);
   }
-  if (deepFieldObjects < 48) {
-    fail('hero must preserve a populated deep field with at least 48 distant galaxies in ' + theme);
+  if (deepFieldObjects < PROFILE_COSMIC_DENSITY.hero.desktopDeepFieldObjects) {
+    fail('hero must preserve a populated deep field with at least ' + PROFILE_COSMIC_DENSITY.hero.desktopDeepFieldObjects + ' distant galaxies in ' + theme);
+  }
+  if (supportNebulae < PROFILE_COSMIC_DENSITY.hero.desktopSupportNebulae) {
+    fail('hero dense-cosmos nebula population regressed in ' + theme + ': ' + supportNebulae);
   }
   for (const morphology of ['spiral', 'edge-on', 'elliptical', 'irregular']) {
     if (!header.includes('data-galaxy-morphology="' + morphology + '"')) {
@@ -2062,7 +2066,7 @@ for (const theme of ['light', 'dark']) {
       !header.includes('NEBULAE') ||
       !header.includes('METEORS') ||
       !header.includes('STELLAR DUST') ||
-      (header.match(/data-galaxy-morphology=/g) || []).length < 7) {
+      (header.match(/data-galaxy-morphology=/g) || []).length < PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies) {
     fail('hero cinematic deep-field composition metadata missing in ' + theme);
   }
   if (header.includes('COSMIC WEB') || header.includes('data-cosmic-scale="web"')) {
@@ -2089,16 +2093,19 @@ for (const theme of ['light', 'dark']) {
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
   const warmCount = ['#d5b871','#fff1d6','#b78156','#a9655c','#c99564']
     .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
-  if (warmCount > Math.max(20, Math.floor(coolCount * .24))) {
+  if (warmCount > Math.max(20, Math.floor(coolCount * PROFILE_COSMIC_DENSITY.warmAccentFractionCeiling))) {
     fail('hero warm galaxy population exceeds observational minority budget in ' + theme);
   }
 
   const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
   const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
-  if ((mobileHero.match(/data-cosmic-scale="galaxy"/g) || []).length < 5 ||
-      mobileDeepField < 24 ||
+  const mobileProminentGalaxies = (mobileHero.match(/data-cosmic-scale="galaxy"/g) || []).length;
+  const mobileSupportNebulae = (mobileHero.match(/data-nebula-support-cluster=/g) || []).length;
+  if (mobileProminentGalaxies < PROFILE_COSMIC_DENSITY.hero.mobileProminentGalaxies ||
+      mobileDeepField < PROFILE_COSMIC_DENSITY.hero.mobileDeepFieldObjects ||
+      mobileSupportNebulae < PROFILE_COSMIC_DENSITY.hero.mobileSupportNebulae ||
       !mobileHero.includes('data-cosmic-palette="observational-deep-space"')) {
-    fail('mobile hero must preserve an independently composed mixed-morphology deep field in ' + theme);
+    fail('mobile hero must preserve an independently composed dense mixed-morphology deep field in ' + theme);
   }
 }
 
