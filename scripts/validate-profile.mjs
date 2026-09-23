@@ -788,7 +788,10 @@ for (const [locale, source] of readmes) {
   const profileImageRefs = [...source.matchAll(/\b(?:src|srcset)="([^"]*profile-[^"]+\.(?:svg|gif)[^"]*)"/g)]
     .map(match => match[1].replaceAll('&amp;', '&'));
   const mobileGifPattern = mobileGifFallbackStems.length
-    ? new RegExp('^profile-(?:' + mobileGifFallbackStems.join('|') + ')-mobile(?:-zh)?-(?:dark|light)\\.gif
+    ? new RegExp(
+        '^profile-(?:' + mobileGifFallbackStems.join('|') + ')-mobile(?:-zh)?-(?:dark|light)\\.gif$'
+      )
+    : null;
 
   if (!profileImageRefs.length) {
     fail(locale + ' README lost generated profile visual references');
