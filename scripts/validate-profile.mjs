@@ -2201,10 +2201,13 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-black-hole-visibility="' + PROFILE_AESTHETIC_CONTRACT.visibility + '"') ||
       !header.includes('data-photon-ring="' + PROFILE_AESTHETIC_CONTRACT.photonRing + '"') ||
       !header.includes('data-gravitational-lens="' + PROFILE_AESTHETIC_CONTRACT.lensing + '"') ||
-      !header.includes('data-shadow="brightness-depression-v11"') ||
-      !header.includes('data-doppler-crescent="short-lower-right-v11"') ||
-      !header.includes('data-disc-flow="curved-plasma-wings-v11"') ||
-      !header.includes('data-disc-geometry="bent-occluded-wings-v11"')) {
+      !header.includes('data-shadow="brightness-depression-v12"') ||
+      !header.includes('data-doppler-crescent="filled-lower-right-v12"') ||
+      !header.includes('data-disc-flow="curved-plasma-wings-v12"') ||
+      !header.includes('data-disc-geometry="bent-occluded-wings-v12"') ||
+      !header.includes('data-photon-geometry="filled-crescent-band-v12"') ||
+      !header.includes('data-lensed-crown="filled-upper-band-v12"') ||
+      !header.includes('data-photon-envelope="soft-annulus-v12"')) {
     fail('hero lost wrapped-lensing raster-verified black-hole system in ' + theme);
   }
   const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
@@ -2264,7 +2267,7 @@ for (const theme of ['light', 'dark']) {
       mobileCenterY < 486 || mobileCenterY > 493 ||
       mobileBlackHole.includes('data-black-hole-local-void="true"') ||
       !mobileBlackHole.includes('data-disc-flow="curved-plasma-wings-v11"') ||
-      !mobileBlackHole.includes('data-disc-geometry="bent-occluded-wings-v11"') ||
+      !mobileBlackHole.includes('data-disc-geometry="bent-occluded-wings-v12"') ||
       !mobileBlackHole.includes('data-doppler-crescent="short-lower-right-v11"')) {
     fail('mobile hero black-hole raster composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
   }
