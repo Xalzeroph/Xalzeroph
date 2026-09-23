@@ -112,7 +112,7 @@ const artRequired={
   systems:['data-v57-systems-field="spacetime-shear"'],
   research:['data-v57-research-field="spectral-filaments"'],
   open:['data-v57-collaboration-field="stellar-river"'],
-  activity:['data-v57-activity-field="temporal-meteors"'],
+  activity:['data-v57-activity-field="temporal-meteors"','data-activity-beacon-shape="diamond-v1"'],
   observatory:['data-v57-observatory-field="lensing-array"']
 };
 for (const [domain,markers] of Object.entries(artRequired)) {
