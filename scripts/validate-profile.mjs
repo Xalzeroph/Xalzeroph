@@ -2322,8 +2322,11 @@ for (const theme of ['light','dark']) {
   if (/<rect\b[^>]*rx="10"/.test(footprint)) {
     fail('open-source flow regressed to dashboard cards in ' + theme);
   }
-  if ((structuralActivity.match(/<circle\b/g) || []).length > 24) {
+  if (largeStructuralCircles(structuralActivity, 5).length) {
     fail('activity regressed to halo-heavy event rendering in ' + theme);
+  }
+  if (!structuralActivity.includes('data-activity-beacon-shape="diamond-v1"')) {
+    fail('activity lost compact diamond event beacons in ' + theme);
   }
   if ((observatory.match(/<rect\b/g) || []).length > 14) {
     fail('observatory regressed to card-heavy dashboard rendering in ' + theme);
@@ -2361,8 +2364,11 @@ for (const theme of ['light','dark']) {
       theme + ': ' + mobileFootprintHeight + ' != ' + expectedMobileFootprintHeight
     );
   }
-  if ((structuralMobileActivity.match(/<circle\b/g) || []).length > 10) {
+  if (largeStructuralCircles(structuralMobileActivity, 4.5).length) {
     fail('mobile activity regressed to oversized event markers in ' + theme);
+  }
+  if (!structuralMobileActivity.includes('data-activity-beacon-shape="diamond-v1"')) {
+    fail('mobile activity lost compact diamond event beacons in ' + theme);
   }
 }
 
