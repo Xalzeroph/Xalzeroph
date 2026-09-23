@@ -4114,8 +4114,8 @@ const profileObservatorySvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" data-visual-grammar="' + domainVisualManifest.observatory.visual + '" data-motion-grammar="' + domainVisualManifest.observatory.motion + '" width="1200" height="'+height+'" viewBox="0 0 1200 '+height+'">' +
     '<rect width="1200" height="'+height+'" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, height, 'observatory') +
-    '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">IMPACT &amp; ADOPTION / 12</text>' +
-    '<text x="64" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Impact &amp; adoption, one glance</text>' +
+    '<text x="64" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="700" letter-spacing="2.2">IMPACT + ADOPTION / 12</text>' +
+    '<text x="64" y="80" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Impact + adoption, one glance</text>' +
     '<line x1="64" y1="102" x2="1136" y2="102" stroke="'+t.line+'"/>' +
     '<text x="68" y="130" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ADOPTION SNAPSHOT</text>' +
     headline +
@@ -5109,9 +5109,9 @@ const zhSvgReplacements = [
   ['CURRENT', '当前'],
   ['PREVIOUS', '前一周期'],
   ['DESCRIPTIVE COMPARISON · NOT A PRODUCTIVITY SCORE', '描述性对比 · 不作为生产力评分'],
-  ['IMPACT & ADOPTION / 12', '影响与采用 / 12'],
-  ['IMPACT & ADOPTION', '影响与采用'],
-  ['Impact & adoption', '影响与采用'],
+  ['IMPACT + ADOPTION / 12', '影响与采用 / 12'],
+  ['IMPACT + ADOPTION', '影响与采用'],
+  ['Impact + adoption', '影响与采用'],
   ['PUBLIC ADOPTION / 12', '公开采用 / 12'],
   ['PUBLIC ADOPTION', '公开采用'],
   ['Public adoption', '公共采用'],
@@ -6360,8 +6360,8 @@ const mobileObservatorySvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="500" viewBox="0 0 720 500" data-mobile-surface="observatory" data-visual-grammar="' + domainVisualManifest.observatory.visual + '" data-motion-grammar="' + domainVisualManifest.observatory.motion + '">' +
     '<rect width="720" height="500" fill="'+t.bg+'"/>' +
     cosmicEditorialAtmosphereSvg(t, 12, 500, 'observatory', { width: 720, mobile: true }) +
-    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">IMPACT &amp; ADOPTION</text>' +
-    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Impact &amp; adoption</text>' +
+    '<text x="34" y="42" fill="'+t.soft+'" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">IMPACT + ADOPTION</text>' +
+    '<text x="34" y="82" fill="'+t.ink+'" font-family="Georgia,Times New Roman,serif" font-size="30">Impact + adoption</text>' +
     '<line x1="34" y1="108" x2="686" y2="108" stroke="'+t.line+'"/>' +
     metricSvg +
     '<text x="34" y="466" fill="'+t.soft+'" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">STARS · FORKS · LIVE IMPACT / ADOPTION</text>' +
