@@ -1,5 +1,30 @@
-export const PROFILE_RENDER_CONTRACT = 61;
+export const PROFILE_RENDER_CONTRACT = 62;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
+
+export const PROFILE_TYPOGRAPHY = Object.freeze({
+  policy: 'effective-readability-v1',
+  renderedWidth: Object.freeze({ desktop: 900, mobile: 390 }),
+  sourceFloor: Object.freeze({
+    hero: Object.freeze({ desktop: 16, mobile: 20 }),
+    primary: Object.freeze({ desktop: 18, mobile: 24 }),
+    navigation: Object.freeze({ desktop: 18, mobile: 22 }),
+    detail: Object.freeze({ desktop: 16, mobile: 18 }),
+    compact: Object.freeze({ desktop: 13, mobile: 16 })
+  }),
+  minimumEffectivePx: Object.freeze({
+    hero: Object.freeze({ desktop: 12, mobile: 10.8 }),
+    primary: Object.freeze({ desktop: 13.5, mobile: 13 }),
+    navigation: Object.freeze({ desktop: 13.5, mobile: 11.9 }),
+    detail: Object.freeze({ desktop: 12, mobile: 9.7 }),
+    compact: Object.freeze({ desktop: 9.75, mobile: 8.7 })
+  }),
+  primaryStems: Object.freeze(['galaxy','research','systems','footprint','activity','observatory']),
+  detailStems: Object.freeze([
+    'archive','capabilities','research-mosaic','topology','contrib','contrib3d','terrain',
+    'trajectory','metrics','stars','milestones','cadence','console','name','publications'
+  ]),
+  compactStems: Object.freeze(['ticker','footer'])
+});
 
 export const PROFILE_MOTION_CHOREOGRAPHY = Object.freeze({
   policy: 'stable-negative-offset-v1',

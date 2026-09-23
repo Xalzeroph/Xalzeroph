@@ -6,9 +6,9 @@
 // - several visual projections may coexist inside that owner;
 // - cross-domain references may carry identity/relationship labels only, not duplicate metrics.
 
-export const PROFILE_DATA_SCHEMA_VERSION = 13;
-export const PROFILE_CONTENT_SURFACE_BUDGET = 24;
-export const PROFILE_FIRST_PASS_SURFACE_BUDGET = 12;
+export const PROFILE_DATA_SCHEMA_VERSION = 14;
+export const PROFILE_CONTENT_SURFACE_BUDGET = 21;
+export const PROFILE_FIRST_PASS_SURFACE_BUDGET = 10;
 
 export const PROFILE_VIEW_CAPACITY = Object.freeze({
   systems: 6,
@@ -25,15 +25,15 @@ export const PROFILE_VIEW_CAPACITY = Object.freeze({
 });
 
 export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
-  Object.freeze({ id: 'identity-achievements', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Achievement wall', zh: '徽章墙' }) }),
+  Object.freeze({ id: 'identity-achievements', defaultOpen: false, optional: true, title: Object.freeze({ en: 'Achievement wall', zh: '徽章墙' }) }),
   Object.freeze({ id: 'identity-name', defaultOpen: false, title: Object.freeze({ en: 'On the name — X / ZERO / ALEPH', zh: '关于名字 — X / ZERO / ALEPH' }) }),
 
   Object.freeze({ id: 'portfolio-selected', defaultOpen: false, title: Object.freeze({ en: 'Project notes', zh: '项目说明' }) }),
   Object.freeze({ id: 'portfolio-catalog', defaultOpen: false, title: Object.freeze({ en: 'All public source repositories', zh: '全部公开源码仓库' }) }),
   Object.freeze({ id: 'portfolio-timeline', defaultOpen: false, title: Object.freeze({ en: 'Portfolio timeline', zh: '作品时间轴' }) }),
 
-  Object.freeze({ id: 'research-capability', defaultOpen: true, title: Object.freeze({ en: 'Capability field', zh: '能力场' }) }),
-  Object.freeze({ id: 'research-mosaic', defaultOpen: false, title: Object.freeze({ en: 'Signal mosaic', zh: '信号马赛克' }) }),
+  Object.freeze({ id: 'research-capability', defaultOpen: false, title: Object.freeze({ en: 'Engineering stack', zh: '工程技术栈' }) }),
+  Object.freeze({ id: 'research-mosaic', defaultOpen: false, title: Object.freeze({ en: 'Research composition', zh: '研究构成' }) }),
   Object.freeze({ id: 'research-topology', defaultOpen: false, title: Object.freeze({ en: 'Topology view', zh: '拓扑视图' }) }),
   Object.freeze({ id: 'research-outputs', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Research outputs', zh: '研究输出' }) }),
   Object.freeze({ id: 'research-writing', defaultOpen: true, optional: true, title: Object.freeze({ en: 'Recent writing', zh: '近期写作' }) }),
@@ -45,7 +45,7 @@ export const PROFILE_DISCLOSURE_POLICY = Object.freeze([
   Object.freeze({ id: 'activity-cadence', defaultOpen: false, title: Object.freeze({ en: 'Cadence raster', zh: '活动节奏栅格' }) }),
   Object.freeze({ id: 'activity-evidence', defaultOpen: false, title: Object.freeze({ en: 'Activity evidence', zh: '活动证据' }) }),
 
-  Object.freeze({ id: 'impact-analytics', defaultOpen: false, title: Object.freeze({ en: 'Repository analytics', zh: '仓库分析' }) })
+  Object.freeze({ id: 'impact-analytics', defaultOpen: false, title: Object.freeze({ en: 'Impact analytics', zh: '影响分析' }) })
 ]);
 
 export const PROFILE_DISCLOSURE_BY_LOCALE = Object.freeze({
@@ -91,7 +91,6 @@ export const PROFILE_DESKTOP_SURFACE_STEMS = Object.freeze([
 export const PROFILE_MOBILE_SURFACE_STEMS = Object.freeze([
   'header',
   'galaxy',
-  'navigation',
   'research',
   'systems',
   'footprint',
@@ -125,7 +124,7 @@ export const PROFILE_STANDARD_GENERATED_STEMS = Object.freeze([
 // Marker order follows semantic reading order, not implementation order.
 export const PROFILE_MARKER_ORDER = Object.freeze([
   'profile_identity',
-  'achievement_wall',
+  'identity_thesis',
   'current_signal',
   'selected_systems',
   'repository_catalog',
@@ -135,6 +134,7 @@ export const PROFILE_MARKER_ORDER = Object.freeze([
   'contributor_projects',
   'collaboration_stream',
   'activity_stream',
+  'achievement_wall',
   'workflow_status'
 ]);
 
@@ -143,17 +143,28 @@ export const PROFILE_NAVIGATION_MARKER = 'profile_index';
 export const PROFILE_INTRO_REQUIRED = Object.freeze({
   en: Object.freeze([
     '<!-- profile_identity starts -->',
-    '<!-- achievement_wall starts -->',
-    '<summary><b>On the name — X / ZERO / ALEPH</b>',
+    '<!-- identity_thesis starts -->',
     '<!-- current_signal starts -->',
     '<!-- profile_index starts -->'
   ]),
   zh: Object.freeze([
     '<!-- profile_identity starts -->',
-    '<!-- achievement_wall starts -->',
-    '<summary><b>关于名字 — X / ZERO / ALEPH</b>',
+    '<!-- identity_thesis starts -->',
     '<!-- current_signal starts -->',
     '<!-- profile_index starts -->'
+  ])
+});
+
+export const PROFILE_RECOGNITION_REQUIRED = Object.freeze({
+  en: Object.freeze([
+    '<!-- recognition_appendix starts -->',
+    '<!-- achievement_wall starts -->',
+    '<summary><b>On the name — X / ZERO / ALEPH</b>'
+  ]),
+  zh: Object.freeze([
+    '<!-- recognition_appendix starts -->',
+    '<!-- achievement_wall starts -->',
+    '<summary><b>关于名字 — X / ZERO / ALEPH</b>'
   ])
 });
 
@@ -182,7 +193,7 @@ export const PROFILE_INFORMATION_DOMAINS = Object.freeze([
   }),
   Object.freeze({
     id: 'research',
-    heading: Object.freeze({ en: 'Research & Technology', zh: '研究与技术' }),
+    heading: Object.freeze({ en: 'Research & Engineering', zh: '研究与工程' }),
     required: Object.freeze({
       en: Object.freeze([
         'profile-research-',
@@ -217,32 +228,8 @@ export const PROFILE_INFORMATION_DOMAINS = Object.freeze([
     })
   }),
   Object.freeze({
-    id: 'activity',
-    heading: Object.freeze({ en: 'Activity', zh: '活动' }),
-    required: Object.freeze({
-      en: Object.freeze([
-        'profile-activity-',
-        'github-contribution-grid-snake',
-        'profile-contrib3d-',
-        'profile-terrain-',
-        'profile-trajectory-',
-        'profile-cadence-',
-        '<!-- activity_stream starts -->'
-      ]),
-      zh: Object.freeze([
-        'profile-activity-zh-',
-        'github-contribution-grid-snake',
-        'profile-contrib3d-zh-',
-        'profile-terrain-zh-',
-        'profile-trajectory-zh-',
-        'profile-cadence-zh-',
-        '<!-- activity_stream starts -->'
-      ])
-    })
-  }),
-  Object.freeze({
     id: 'impact',
-    heading: Object.freeze({ en: 'Public Adoption', zh: '公开采用' }),
+    heading: Object.freeze({ en: 'Impact & Adoption', zh: '影响与采用' }),
     required: Object.freeze({
       en: Object.freeze([
         'profile-observatory-',
@@ -255,6 +242,24 @@ export const PROFILE_INFORMATION_DOMAINS = Object.freeze([
         'profile-metrics-zh-',
         'profile-stars-zh-',
         'profile-milestones-zh-'
+      ])
+    })
+  }),
+  Object.freeze({
+    id: 'activity',
+    heading: Object.freeze({ en: 'Activity', zh: '活动' }),
+    required: Object.freeze({
+      en: Object.freeze([
+        'profile-activity-',
+        'github-contribution-grid-snake',
+        'profile-cadence-',
+        '<!-- activity_stream starts -->'
+      ]),
+      zh: Object.freeze([
+        'profile-activity-zh-',
+        'github-contribution-grid-snake',
+        'profile-cadence-zh-',
+        '<!-- activity_stream starts -->'
       ])
     })
   })
