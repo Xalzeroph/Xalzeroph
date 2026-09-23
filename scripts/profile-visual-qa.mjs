@@ -94,15 +94,15 @@ for (const [domain,item] of Object.entries(core)) {
 
 const artRequired={
   hero:[
-    'data-black-hole-core="shadow-lensed-disc-v5"',
+    'data-black-hole-core="shadow-lensed-disc-v6"',
     'data-black-hole-visibility="raster-verified-v1"',
-    'data-accretion-disc="split-lensed-accretion-v5"',
-    'data-photon-ring="edge-hugging-photon-ring-v5"',
-    'data-gravitational-lens="split-lensed-arcs-v5"',
-    'data-shadow="brightness-depression-v5"',
-    'data-doppler-crescent="edge-hugging-asymmetry-v5"',
-    'data-disc-flow="split-foreground-v5"',
-    'data-disc-geometry="lensed-band-v1"'
+    'data-accretion-disc="occluded-lensed-accretion-v6"',
+    'data-photon-ring="crescent-photon-ring-v6"',
+    'data-gravitational-lens="split-lensed-arcs-v6"',
+    'data-shadow="brightness-depression-v6"',
+    'data-doppler-crescent="crescent-only-v6"',
+    'data-disc-flow="approaching-side-only-v6"',
+    'data-disc-geometry="occluded-lensed-band-v2"'
   ],
   galaxy:['data-v57-galaxy-field="deep-field-spectral-shear-v2"','data-galaxy-color-grade="cold-deep-field-v2"'],
   systems:['data-v57-systems-field="spacetime-shear"'],
