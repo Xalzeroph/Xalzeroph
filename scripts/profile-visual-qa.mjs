@@ -102,7 +102,8 @@ const artRequired={
     'data-shadow="brightness-depression-v7"',
     'data-doppler-crescent="crescent-only-v7"',
     'data-disc-flow="rear-occluded-only-v7"',
-    'data-disc-geometry="near-horizontal-occluded-band-v3"'
+    'data-disc-geometry="near-horizontal-occluded-band-v3"',
+    'data-shadow-lens-halo="true"'
   ],
   galaxy:['data-v57-galaxy-field="deep-field-spectral-shear-v2"','data-galaxy-color-grade="cold-deep-field-v2"'],
   systems:['data-v57-systems-field="spacetime-shear"'],
