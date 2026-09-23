@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { PROFILE_COSMIC_DENSITY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { DOMAIN_VISUAL_MANIFEST } from './profile-visual-contracts.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
@@ -36,8 +36,12 @@ const parseSurface=(file,source)=>{
   const artSurface=source.match(/data-art-surface="([^"]+)"/)?.[1]||'';
   const perceptualContract=source.match(/data-perceptual-motion-contract="([^"]+)"/)?.[1]||'';
   const perceptualTimeScale=Number(source.match(/data-perceptual-time-scale="([\d.]+)"/)?.[1]||0);
+  const supportNebulaClusters=(source.match(/data-nebula-support-cluster=/g)||[]).length;
+  const deepFieldObjects=(source.match(/data-deep-field-object=/g)||[]).length;
+  const prominentGalaxies=(source.match(/data-cosmic-scale="galaxy"/g)||[]).length;
+  const cosmicDensityPolicy=source.match(/data-cosmic-density-policy="([^"]+)"/)?.[1]||'';
   const surface=path.basename(file,'.svg');
-  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,perceptualContract,perceptualTimeScale,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
+  return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,perceptualContract,perceptualTimeScale,supportNebulaClusters,deepFieldObjects,prominentGalaxies,cosmicDensityPolicy,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
 };
 
 const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!/\/archive\//.test(f));
@@ -66,7 +70,7 @@ const budgets={
   maxTextPerCoreSurface:64,
   minCoreShapeCount:10,
   requireAnimatedCore:true,
-  maxAnimationsByDomain:{hero:150,galaxy:145,research:105,systems:95,open:105,observatory:125,activity:110,long:85}
+  maxAnimationsByDomain:{hero:205,galaxy:195,research:155,systems:145,open:155,observatory:170,activity:160,long:135}
 };
 for (const [domain,item] of Object.entries(core)) {
   if (item.colorCount>budgets.maxDistinctColors) failures.push(`${domain}: color budget exceeded (${item.colorCount})`);
@@ -75,6 +79,14 @@ for (const [domain,item] of Object.entries(core)) {
   if (budgets.requireAnimatedCore&&item.animationCount<2) failures.push(domain + ': insufficient motion grammar (' + item.animationCount + ')');
   if (item.perceptualContract!==PROFILE_PERCEPTUAL_MOTION.policy) failures.push(domain + ': perceptual-motion contract missing or stale');
   if (!(item.perceptualTimeScale>0&&item.perceptualTimeScale<=PROFILE_PERCEPTUAL_MOTION.desktopTimeScale)) failures.push(domain + ': perceptual time scale is not visibly accelerated (' + item.perceptualTimeScale + ')');
+  const densitySpec=domain==='hero'
+    ? PROFILE_COSMIC_DENSITY.hero
+    : domain==='galaxy'
+      ? PROFILE_COSMIC_DENSITY.galaxy
+      : PROFILE_COSMIC_DENSITY.primaryDomains;
+  if (item.supportNebulaClusters<Number(densitySpec.desktopSupportNebulae||0)) failures.push(domain + ': dense-cosmos support nebulae regressed (' + item.supportNebulaClusters + ')');
+  if (item.deepFieldObjects<Number(densitySpec.desktopDeepFieldObjects||0)) failures.push(domain + ': deep-field galaxy population regressed (' + item.deepFieldObjects + ')');
+  if (domain==='hero'&&item.prominentGalaxies<PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies) failures.push(domain + ': prominent galaxy population regressed (' + item.prominentGalaxies + ')');
   const maxAnimations=budgets.maxAnimationsByDomain[domain];
   if (maxAnimations&&item.animationCount>maxAnimations) failures.push(`${domain}: motion budget exceeded (${item.animationCount} > ${maxAnimations})`);
 }
@@ -95,6 +107,20 @@ for (const [domain,markers] of Object.entries(artRequired)) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (item.artContract!==PROFILE_RENDER_CONTRACT) failures.push(domain + ': v57 art contract missing or stale');
   for (const marker of markers) if (!source.includes(marker)) failures.push(domain + ': missing art-direction marker ' + marker);
+}
+
+const mobilePrimaryFiles={hero:'profile-header-mobile-dark.svg',galaxy:'profile-galaxy-mobile-dark.svg',research:'profile-research-mobile-dark.svg',systems:'profile-systems-mobile-dark.svg',open:'profile-footprint-mobile-dark.svg',observatory:'profile-observatory-mobile-dark.svg',activity:'profile-activity-mobile-dark.svg',long:'profile-archive-mobile-dark.svg'};
+for (const [domain,file] of Object.entries(mobilePrimaryFiles)) {
+  const item=surfaces.find(x=>x.file.endsWith(file));
+  if (!item) continue;
+  const densitySpec=domain==='hero'
+    ? PROFILE_COSMIC_DENSITY.hero
+    : domain==='galaxy'
+      ? PROFILE_COSMIC_DENSITY.galaxy
+      : PROFILE_COSMIC_DENSITY.primaryDomains;
+  if (item.supportNebulaClusters<Number(densitySpec.mobileSupportNebulae||0)) failures.push(domain + ' mobile: dense-cosmos support nebulae regressed (' + item.supportNebulaClusters + ')');
+  if (item.deepFieldObjects<Number(densitySpec.mobileDeepFieldObjects||0)) failures.push(domain + ' mobile: deep-field galaxy population regressed (' + item.deepFieldObjects + ')');
+  if (domain==='hero'&&item.prominentGalaxies<PROFILE_COSMIC_DENSITY.hero.mobileProminentGalaxies) failures.push(domain + ' mobile: prominent galaxy population regressed (' + item.prominentGalaxies + ')');
 }
 
 for (const item of surfaces.filter(x=>/-horizon(?:-zh)?-(?:dark|light)\.svg$/.test(x.file))) {
