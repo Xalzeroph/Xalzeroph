@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { PROFILE_PLATFORM_CONTRACT, PROFILE_MOBILE_GIF_FALLBACK_STEMS } from './profile-platform-contracts.mjs';
+import { PROFILE_PLATFORM_CONTRACT, PROFILE_MOBILE_GIF_FALLBACK_STEMS, PROFILE_MOBILE_NATIVE_SVG_STEMS } from './profile-platform-contracts.mjs';
 
 const read=file=>JSON.parse(fs.readFileSync(new URL('../'+file,import.meta.url),'utf8'));
 const exists=file=>fs.existsSync(new URL('../'+file,import.meta.url));
@@ -64,6 +64,10 @@ const readmes=['README.md','README.zh-CN.md'].map(file=>fs.readFileSync(new URL(
 for (const [index,source] of readmes.entries()) {
   for (const stem of PROFILE_MOBILE_GIF_FALLBACK_STEMS) {
     if (!new RegExp(`profile-${stem}-mobile(?:-zh)?-(?:dark|light)\\.gif\\?v=`).test(source)) fail.push(`${index?'Chinese':'English'} README missing animated mobile GIF fallback for ${stem}`);
+  }
+  for (const stem of PROFILE_MOBILE_NATIVE_SVG_STEMS) {
+    if (!new RegExp(`profile-${stem}-mobile(?:-zh)?-(?:dark|light)\\.svg\\?v=`).test(source)) fail.push(`${index?'Chinese':'English'} README missing native mobile SVG motion for ${stem}`);
+    if (new RegExp(`profile-${stem}-mobile(?:-zh)?-(?:dark|light)\\.gif\\?v=`).test(source)) fail.push(`${index?'Chinese':'English'} README regressed native mobile SVG surface to GIF for ${stem}`);
   }
 }
 if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
