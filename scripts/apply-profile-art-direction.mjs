@@ -114,6 +114,103 @@ const mobileResearchHeaderLayout=(source)=>{
   if(count) source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-mobile-research-header-layout="[^"]*"/g,'')+' data-mobile-research-header-layout="'+PROFILE_VISUAL_POLISH.mobileResearchHeaders+'">');
   return source;
 };
+
+const desktopGalaxyLabelRails=(source)=>{
+  const {w,h}=box(source);
+  const re=/(<circle cx="([\d.]+)" cy="([\d.]+)" r="4"[\s\S]*?<\/circle>)(<text data-project-name="([^"]+)"[^>]*>[^<]+<\/text>)/g;
+  const rows=[...source.matchAll(re)].map(match=>({
+    whole:match[0],circle:match[1],x:Number(match[2]),y:Number(match[3]),text:match[4],name:match[5]
+  }));
+  if(rows.length<2) return source;
+  const sides={left:[],right:[]};
+  for(const row of rows) sides[row.x<w*.5?'left':'right'].push(row);
+  const layout={};
+  for(const side of ['left','right']){
+    const list=sides[side].sort((x,y)=>x.y-y.y||x.name.localeCompare(y.name));
+    const y0=h*.30,y1=h*.68;
+    list.forEach((row,i)=>{
+      const y=list.length===1?(y0+y1)/2:y0+(y1-y0)*(i/(list.length-1));
+      layout[row.name]={side,y};
+    });
+  }
+  let leaders='';
+  for(const row of rows){
+    const target=layout[row.name];
+    if(!target) continue;
+    const left=target.side==='left';
+    const tx=left?w*.075:w*.925, elbow=left?w*.245:w*.755, anchor=left?'start':'end';
+    let text=row.text
+      .replace(/\sx="[^"]*"/g,'')
+      .replace(/\sy="[^"]*"/g,'')
+      .replace(/\stext-anchor="[^"]*"/g,'')
+      .replace(/\sdata-desktop-label-rail="[^"]*"/g,'');
+    text=text.replace(/^<text\b/,'<text x="'+tx.toFixed(1)+'" y="'+target.y.toFixed(1)+'" text-anchor="'+anchor+'" data-desktop-label-rail="'+target.side+'"');
+    leaders+='<path data-desktop-project-label-leader="'+esc(row.name)+'" d="M '+row.x.toFixed(1)+' '+row.y.toFixed(1)+' L '+elbow.toFixed(1)+' '+(target.y-6).toFixed(1)+' L '+(left?tx+9:tx-9).toFixed(1)+' '+(target.y-6).toFixed(1)+'" fill="none" stroke="'+(left?'#6ea6ff':'#8ed8ff')+'" stroke-width=".55" opacity=".16" stroke-linecap="round"/>';
+    source=source.replace(row.whole,row.circle+text);
+  }
+  source=source.replace('</svg>','<g data-desktop-project-label-layout="'+PROFILE_VISUAL_POLISH.desktopGalaxyLabels+'">'+leaders+'</g></svg>');
+  return source;
+};
+const desktopResearchHeaderLayout=(source)=>{
+  let count=0;
+  source=source.replace(/<text\s+transform="translate\(([\d.]+)\s+162\)\s+rotate\(-38\)"([\s\S]*?)>([^<]+)<\/text>/g,(whole,x,attrs,body)=>{
+    count++;
+    const xx=Number(x), yy=176;
+    let next=attrs
+      .replace(/\sfont-size="[^"]*"/g,'')
+      .replace(/\stextLength="[^"]*"/g,'')
+      .replace(/\slengthAdjust="[^"]*"/g,'')
+      .replace(/\sdata-desktop-matrix-header="[^"]*"/g,'');
+    const fitted=String(body).trim().length>10?' textLength="94" lengthAdjust="spacingAndGlyphs"':'';
+    return '<text transform="translate('+xx+' '+yy+') rotate(-52)"'+next+' font-size="20"'+fitted+' data-desktop-matrix-header="angled-v1">'+body+'</text>';
+  });
+  if(count) source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-desktop-research-header-layout="[^"]*"/g,'')+' data-desktop-research-header-layout="'+PROFILE_VISUAL_POLISH.desktopResearchHeaders+'">');
+  return source;
+};
+const detailLayoutPass=(source,{stem,dark=false,file=''}={})=>{
+  const bg=dark?'#010309':'#f8fafc', ink=dark?'#f3f7ff':'#172033', muted=dark?'#95a4bb':'#506077', cyan=dark?'#8ed8ff':'#347f9d', violet=dark?'#8179c7':'#685d9d';
+  if(stem==='contrib'){
+    const patch=(x,y,nx,ny,{compact=false,textLength=0}={})=>{
+      const re=new RegExp('<text x="'+x+'" y="'+y+'"([^>]*)>');
+      source=source.replace(re,(whole,attrs)=>{
+        let next=attrs.replace(/\sx="[^"]*"/g,'').replace(/\sy="[^"]*"/g,'').replace(/\stextLength="[^"]*"/g,'').replace(/\slengthAdjust="[^"]*"/g,'').replace(/\sdata-responsive-label="[^"]*"/g,'');
+        if(compact) next+=' data-responsive-label="compact"';
+        if(textLength) next+=' textLength="'+textLength+'" lengthAdjust="spacingAndGlyphs"';
+        return '<text x="'+nx+'" y="'+ny+'"'+next+'>';
+      });
+    };
+    patch(888,118,888,116,{compact:true,textLength:134});
+    patch(1036,118,1042,116,{compact:true,textLength:126});
+    patch(888,150,888,151);
+    patch(1036,150,1042,151);
+    patch(888,194,888,194,{compact:true,textLength:128});
+    patch(1036,194,1042,194,{compact:true,textLength:110});
+    patch(888,226,888,228);
+    patch(1036,226,1042,228);
+    patch(888,236,888,250,{compact:true,textLength:148});
+    patch(888,263,888,278,{compact:true});
+    patch(958,263,962,278,{compact:true,textLength:164});
+    source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-contrib-layout="[^"]*"/g,'')+' data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'">');
+  }
+  if(stem==='stars' && /TRACKED SNAPSHOTS:\s*1\s*·\s*CURRENT STARS:\s*(\d+)/.test(source)){
+    const stars=source.match(/TRACKED SNAPSHOTS:\s*1\s*·\s*CURRENT STARS:\s*(\d+)/)?.[1]||'0';
+    const date=source.match(/<text x="72" y="276"[^>]*>([^<]+)<\/text>/)?.[1]||'current';
+    const zh=/-zh-/.test(file);
+    const label=zh?'当前观测快照':'CURRENT OBSERVATION SNAPSHOT';
+    const sub=zh?date+' · '+stars+' 星标':date+' · '+stars+' STARS';
+    const overlay='<g data-single-snapshot-star-beacon="'+PROFILE_VISUAL_POLISH.singleSnapshotStars+'">'+
+      '<rect x="64" y="116" width="1072" height="166" rx="12" fill="'+bg+'" opacity=".985"/>'+
+      '<line x1="112" y1="202" x2="1088" y2="202" stroke="'+(dark?'#243552':'#b8c4d2')+'" stroke-width="1" opacity=".72"/>'+
+      '<circle cx="600" cy="202" r="54" fill="none" stroke="'+violet+'" stroke-width="1.2" opacity=".16"><animate attributeName="r" values="48;58;48" dur="8s" repeatCount="indefinite"/></circle>'+
+      '<circle cx="600" cy="202" r="24" fill="'+cyan+'" opacity=".08"/>'+
+      '<circle cx="600" cy="202" r="8" fill="'+cyan+'" opacity=".82"><animate attributeName="opacity" values=".48;1;.48" dur="3.6s" repeatCount="indefinite"/></circle>'+
+      '<text x="600" y="160" text-anchor="middle" fill="'+muted+'" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1.5">'+label+'</text>'+
+      '<text x="600" y="246" text-anchor="middle" fill="'+ink+'" font-family="Iowan Old Style,Palatino Linotype,Book Antiqua,Georgia,Times New Roman,serif" font-size="24">'+sub+'</text>'+
+    '</g>';
+    source=source.replace('</svg>',overlay+'</svg>').replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-stars-layout="[^"]*"/g,'')+' data-stars-layout="'+PROFILE_VISUAL_POLISH.singleSnapshotStars+'">');
+  }
+  return source;
+};
 const visualPolishPass=(source,{dark=false,mobile=false,surface='field'}={})=>{
   const common=dark
     ? '[fill="#74839c"]{fill:#95a4bb}[stroke="#243552"]{stroke:#344a6d}[data-chrome] line{opacity:.72}'
@@ -128,8 +225,8 @@ const visualPolishPass=(source,{dark=false,mobile=false,surface='field'}={})=>{
   }[surface]||'';
   source=appendVisualPolishStyle(source,common+surfaceCss);
   source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-visual-polish-contract="[^"]*"/g,'')+' data-visual-polish-contract="'+PROFILE_VISUAL_POLISH.policy+'">');
-  if(mobile&&surface==='galaxy') source=mobileGalaxyLabelRails(source);
-  if(mobile&&surface==='research') source=mobileResearchHeaderLayout(source);
+  if(surface==='galaxy') source=mobile?mobileGalaxyLabelRails(source):desktopGalaxyLabelRails(source);
+  if(surface==='research') source=mobile?mobileResearchHeaderLayout(source):desktopResearchHeaderLayout(source);
   return source;
 };
 const scaleSmilTimings=(source,factor)=>source.replace(/\b(dur|begin)="(-?)(\d+(?:\.\d+)?)s"/g,(_,attr,sign,value)=>{
@@ -306,19 +403,19 @@ const footprintArt=(source,dark,mobile)=>{
   };
   const maxType=Math.max(1,totals.commits,totals.prs,totals.reviews);
   const sources=[
-    {y:h*.46,v:totals.commits,c:p.blue},
-    {y:h*.58,v:totals.prs,c:p.violet},
-    {y:h*.70,v:totals.reviews,c:p.cyan}
+    {y:h*(mobile?.43:.46),v:totals.commits,c:p.blue},
+    {y:h*(mobile?.60:.58),v:totals.prs,c:p.violet},
+    {y:h*(mobile?.77:.70),v:totals.reviews,c:p.cyan}
   ];
   const river=sources.map((s,i)=>{
-    const width=1.15+6.2*clamp(s.v/maxType), y2=h*(.54+i*.035);
+    const width=(mobile?1.55:1.15)+(mobile?7.4:6.2)*clamp(s.v/maxType), y2=h*((mobile?.57:.54)+i*(mobile?.075:.035));
     const d='M '+(w*.20).toFixed(1)+' '+s.y.toFixed(1)+' C '+(w*.39).toFixed(1)+' '+(s.y-h*.08).toFixed(1)+' '+(w*.58).toFixed(1)+' '+(y2+h*.09).toFixed(1)+' '+(w*.76).toFixed(1)+' '+y2.toFixed(1);
     return '<path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width="'+width.toFixed(2)+'" opacity="'+(.110+.145*clamp(s.v/maxType)).toFixed(3)+'" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="'+s.c+'" stroke-width=".7" opacity=".38" stroke-dasharray="3 16"><animate attributeName="stroke-dashoffset" values="0;-76" dur="'+(14+i*4)+'s" repeatCount="indefinite"/></path><circle r="'+(mobile?1.1:1.4)+'" fill="'+s.c+'" opacity=".76"><animateMotion path="'+d+'" dur="'+(10+i*3)+'s" repeatCount="indefinite" begin="-'+(i*2.1)+'s"/></circle>';
   }).join('');
   const maxRepo=Math.max(1,...repos.map(r=>finite(r.total)));
   const nodes=repos.map((repo,i)=>{
-    const a=(i/Math.max(1,repos.length))*Math.PI*2-.5, rx=w*(mobile?.105:.105),ry=h*(mobile?.10:.15);
-    const cx=w*(mobile?.82:.86),cy=h*.64,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;
+    const a=(i/Math.max(1,repos.length))*Math.PI*2-.5, rx=w*(mobile?.18:.105),ry=h*(mobile?.15:.15);
+    const cx=w*(mobile?.76:.86),cy=h*(mobile?.70:.64),x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry;
     const r=1.7+3.3*Math.sqrt(clamp(finite(repo.total)/maxRepo));
     return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="'+(i%3===0?p.cyan:i%3===1?p.violet:p.blue)+'" opacity=".56" data-collaboration-node="'+esc(repo.repository)+'"><animate attributeName="opacity" values=".22;.72;.22" dur="'+(8+i*1.7)+'s" repeatCount="indefinite"/></circle>';
   }).join('');
@@ -339,7 +436,17 @@ const activityArt=(source,dark,mobile)=>{
     const tick=(mobile?2.4:3.2);
     return '<g data-activity-pulse="'+esc(event.repository||'')+'"><line x1="'+(x-len).toFixed(1)+'" y1="'+(y+len*.12).toFixed(1)+'" x2="'+(x+len*.22).toFixed(1)+'" y2="'+(y-len*.08).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.72:.92)+'" opacity=".26"><animate attributeName="opacity" values=".06;.42;.06" dur="'+(7+i%6*1.6)+'s" repeatCount="indefinite"/></line><line x1="'+(x-tick).toFixed(1)+'" y1="'+(y+tick*.45).toFixed(1)+'" x2="'+(x+tick).toFixed(1)+'" y2="'+(y-tick*.45).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(mobile?.88:1.08)+'" opacity=".60"/></g>';
   }).join('');
-  return replaceMarker(source,'activity-meteor-field','<g data-v57-activity-field="temporal-meteors">'+trails+'</g>');
+  const rails='<g data-activity-lane-rails="dual-chronology-v2">'+
+    '<line x1="'+(w*.08).toFixed(1)+'" y1="'+(h*.43).toFixed(1)+'" x2="'+(w*.95).toFixed(1)+'" y2="'+(h*.43).toFixed(1)+'" stroke="'+p.blue+'" stroke-width="'+(mobile?.9:1.1)+'" opacity=".16"/>'+
+    '<line x1="'+(w*.08).toFixed(1)+'" y1="'+(h*.69).toFixed(1)+'" x2="'+(w*.95).toFixed(1)+'" y2="'+(h*.69).toFixed(1)+'" stroke="'+p.violet+'" stroke-width="'+(mobile?.9:1.1)+'" opacity=".16"/>'+
+  '</g>';
+  const beacons=events.map((event,i)=>{
+    const t=Date.parse(event.occurredAt||event.mergedAt||event.createdAt||'')||lo;
+    const x=w*(.10+.82*((t-lo)/span)), lane=i%2, y=h*(lane?.69:.43);
+    const color=String(event.state||'').toUpperCase()==='MERGED'?p.cyan:p.violet;
+    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(mobile?2.8:3.6)+'" fill="'+color+'" opacity=".30" data-activity-lane-beacon="'+i+'"><animate attributeName="r" values="'+(mobile?2.2:2.8)+';'+(mobile?4.0:5.2)+';'+(mobile?2.2:2.8)+'" dur="'+(6+i%5*1.2)+'s" repeatCount="indefinite"/></circle>';
+  }).join('');
+  return replaceMarker(source,'activity-meteor-field','<g data-v57-activity-field="temporal-meteors">'+rails+trails+beacons+'</g>');
 };
 
 const observatoryArt=(source,dark,mobile)=>{
@@ -350,12 +457,12 @@ const observatoryArt=(source,dark,mobile)=>{
     '[data-repo-distribution] line{opacity:.65}'+
     '[data-current-adoption-constellation]{opacity:.97}'
   );
-  const cx=w*(mobile?.70:.82),cy=h*(mobile?.73:.74),max=Math.max(1,...repos.map(r=>finite(r.stars)+finite(r.forks)*.7));
+  const cx=w*(mobile?.68:.82),cy=h*(mobile?.76:.74),max=Math.max(1,...repos.map(r=>finite(r.stars)+finite(r.forks)*.7));
   const rings=[.10,.16,.22,.31].map((r,i)=>
     '<ellipse cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" rx="'+(w*r).toFixed(1)+'" ry="'+(h*r*(i===3?.25:.42)).toFixed(1)+'" fill="none" stroke="'+(i%2?p.violet:p.blue)+'" stroke-width="'+(i===3?'.55':'.7')+'" opacity="'+(.100+i*.035).toFixed(3)+'" stroke-dasharray="'+(2+i*2)+' '+(15+i*7)+'" transform="rotate('+(i===3?-9:0)+' '+cx.toFixed(1)+' '+cy.toFixed(1)+')"><animate attributeName="stroke-dashoffset" values="0;-'+(48+i*20)+'" dur="'+(20+i*8)+'s" repeatCount="indefinite"/></ellipse>'
   ).join('');
   const nodes=repos.map((repo,i)=>{
-    const a=(i/repos.length)*Math.PI*2-.4,x=cx+Math.cos(a)*w*.17,y=cy+Math.sin(a)*h*.095,q=clamp((finite(repo.stars)+finite(repo.forks)*.7)/max);
+    const a=(i/repos.length)*Math.PI*2-.4,x=cx+Math.cos(a)*w*(mobile?.23:.17),y=cy+Math.sin(a)*h*(mobile?.14:.095),q=clamp((finite(repo.stars)+finite(repo.forks)*.7)/max);
     return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1.7+4.2*Math.sqrt(q)).toFixed(2)+'" fill="'+(i%3===0?p.cyan:i%3===1?p.violet:p.blue)+'" opacity="'+(.32+.48*q).toFixed(3)+'" data-observation-node="'+esc(repo.name)+'"><animate attributeName="r" values="'+(1.3+3.2*Math.sqrt(q)).toFixed(2)+';'+(2.1+4.6*Math.sqrt(q)).toFixed(2)+';'+(1.3+3.2*Math.sqrt(q)).toFixed(2)+'" dur="'+(9+i*1.9)+'s" repeatCount="indefinite"/></circle>';
   }).join('');
   const sweep='<line x1="'+(cx-w*.20).toFixed(1)+'" y1="'+cy.toFixed(1)+'" x2="'+(cx+w*.20).toFixed(1)+'" y2="'+cy.toFixed(1)+'" stroke="'+p.cyan+'" stroke-width=".9" opacity=".20"><animateTransform attributeName="transform" type="rotate" values="-12 '+cx.toFixed(1)+' '+cy.toFixed(1)+';12 '+cx.toFixed(1)+' '+cy.toFixed(1)+';-12 '+cx.toFixed(1)+' '+cy.toFixed(1)+'" dur="17s" repeatCount="indefinite"/></line>';
@@ -417,7 +524,8 @@ for(const file of files){
   const dark=match[2]==='dark';
   const mobile=/-mobile(?:-zh)?-(?:dark|light)\.svg$/.test(file);
   source=perceptualPass(source,{dark,mobile,surface:stem==='archive'?'long':'detail'});
-  source=visualPolishPass(source,{dark,mobile,surface:stem==='archive'?'long':'detail'});
+  source=visualPolishPass(source,{dark,mobile,surface:stem});
+  source=detailLayoutPass(source,{stem,dark,mobile,file});
   await fs.writeFile(full,source);
   detailSurfaces++;
 }

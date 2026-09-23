@@ -132,10 +132,32 @@ for (const file of ['profile-galaxy-mobile-dark.svg','profile-galaxy-mobile-ligh
   if (!source.includes('data-mobile-project-label-layout="'+PROFILE_VISUAL_POLISH.mobileGalaxyLabels+'"')) failures.push(file + ': collision-free mobile galaxy label rails missing');
   if ((source.match(/data-mobile-label-rail=/g)||[]).length<4) failures.push(file + ': too few mobile galaxy labels assigned to rails');
 }
+for (const file of ['profile-galaxy-dark.svg','profile-galaxy-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-desktop-project-label-layout="'+PROFILE_VISUAL_POLISH.desktopGalaxyLabels+'"')) failures.push(file + ': desktop galaxy edge-label rails missing');
+  if ((source.match(/data-desktop-label-rail=/g)||[]).length<4) failures.push(file + ': too few desktop galaxy labels assigned to edge rails');
+}
+for (const file of ['profile-research-dark.svg','profile-research-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-desktop-research-header-layout="'+PROFILE_VISUAL_POLISH.desktopResearchHeaders+'"')) failures.push(file + ': desktop research header layout missing');
+  if ((source.match(/data-desktop-matrix-header="angled-v1"/g)||[]).length<5) failures.push(file + ': desktop research headers were not collision-managed');
+}
 for (const file of ['profile-research-mobile-dark.svg','profile-research-mobile-light.svg']) {
   const source=await fs.readFile(path.join(ASSETS,file),'utf8');
   if (!source.includes('data-mobile-research-header-layout="'+PROFILE_VISUAL_POLISH.mobileResearchHeaders+'"')) failures.push(file + ': compact mobile research header layout missing');
   if ((source.match(/data-mobile-matrix-header="angled-v1"/g)||[]).length<4) failures.push(file + ': mobile research headers were not collision-managed');
+}
+for (const file of ['profile-contrib-dark.svg','profile-contrib-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-contrib-layout="'+PROFILE_VISUAL_POLISH.contribLayout+'"')) failures.push(file + ': contribution metric grid layout missing');
+}
+for (const file of ['profile-stars-dark.svg','profile-stars-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (source.includes('TRACKED SNAPSHOTS: 1') && !source.includes('data-single-snapshot-star-beacon="'+PROFILE_VISUAL_POLISH.singleSnapshotStars+'"')) failures.push(file + ': single-snapshot stars layout missing');
+}
+for (const file of ['profile-activity-dark.svg','profile-activity-light.svg','profile-activity-mobile-dark.svg','profile-activity-mobile-light.svg']) {
+  const source=await fs.readFile(path.join(ASSETS,file),'utf8');
+  if (!source.includes('data-activity-lane-rails="dual-chronology-v2"')) failures.push(file + ': activity chronology rails missing');
 }
 
 const mobilePrimaryFiles={hero:'profile-header-mobile-dark.svg',galaxy:'profile-galaxy-mobile-dark.svg',research:'profile-research-mobile-dark.svg',systems:'profile-systems-mobile-dark.svg',open:'profile-footprint-mobile-dark.svg',observatory:'profile-observatory-mobile-dark.svg',activity:'profile-activity-mobile-dark.svg',long:'profile-archive-mobile-dark.svg'};

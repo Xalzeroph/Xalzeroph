@@ -51,11 +51,15 @@ export const PROFILE_SEMANTIC_EMPHASIS = Object.freeze({
 });
 
 export const PROFILE_VISUAL_POLISH = Object.freeze({
-  policy: 'full-surface-raster-audit-v1',
+  policy: 'full-surface-raster-audit-v2',
   lightInk: 'contrast-restored-v1',
   darkInk: 'microcontrast-restored-v1',
   mobileGalaxyLabels: 'collision-free-label-rails-v1',
+  desktopGalaxyLabels: 'edge-label-rails-v1',
   mobileResearchHeaders: 'angled-compact-headers-v1',
+  desktopResearchHeaders: 'angled-column-headers-v1',
+  contribLayout: 'telemetry-metric-grid-v2',
+  singleSnapshotStars: 'single-snapshot-observation-v1',
   primaryStructure: 'high-legibility-data-geometry-v1'
 });
 
