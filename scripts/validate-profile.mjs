@@ -2476,8 +2476,8 @@ for (const theme of ['light','dark']) {
   }
 
   if (!header.includes('data-visual-grammar="cinematic-deep-field-banner"') ||
-      !header.includes('data-motion-grammar="nebula-meteor-parallax"')) {
-    fail('Sweet Banner cinematic grammar missing in ' + theme);
+      !header.includes('data-motion-grammar="' + domainVisualManifest.hero.motion + '"')) {
+    fail('Hero cinematic grammar missing in ' + theme);
   }
   if ((header.match(/data-meteor=/g) || []).length < 1 ||
       !header.includes('data-cosmic-dust="foreground"') ||
