@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceHash": "4979c3265e7996b256110a7fdd487039aa8b1ef6a73f0c709b900dd126ef9e1e",
+  "sourceHash": "6d56e802963165306cc7d0e6e06827539008405c420596482e3e2bdd6380ee7b",
   "snapshot": {
     "date": "2026-09-23",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -74,7 +74,7 @@
       "stars": 11,
       "forks": 1,
       "active30": 4,
-      "contributions365": 6981,
+      "contributions365": 6982,
       "activeDays365": 50,
       "releases": 3,
       "externalPullRequests": 620
@@ -2184,7 +2184,7 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps",
               "language": "Python",
-              "stars": 48514,
+              "stars": 48517,
               "forks": 8576,
               "topics": [
                 "agent-framework",
@@ -2216,8 +2216,8 @@
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 57090,
-              "impactScore": 644.963844
+              "adoptionSignal": 57093,
+              "impactScore": 644.918987
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2226,7 +2226,7 @@
               "url": "https://github.com/isaac-sim/IsaacLab",
               "description": "Unified framework for robot learning with multi-physics/renderer support",
               "language": "Python",
-              "stars": 8207,
+              "stars": 8209,
               "forks": 3910,
               "topics": [
                 "isaac-sim",
@@ -2235,15 +2235,15 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-09-23T19:11:03Z",
+              "pushedAt": "2026-09-23T20:44:08Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
               "lastPullRequestNumber": 7893,
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-              "adoptionSignal": 12117,
-              "impactScore": 475.234855
+              "adoptionSignal": 12119,
+              "impactScore": 475.213943
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2264,7 +2264,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
               "lastPullRequestTitle": "docs: add Secret rotation",
               "adoptionSignal": 1,
-              "impactScore": 7.634485
+              "impactScore": 7.633882
             },
             {
               "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -2285,7 +2285,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
               "lastPullRequestTitle": "docs: add metric provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 6.877525
+              "impactScore": 6.876981
             },
             {
               "repository": "00zero-zero/github-collaboration-lab",
@@ -2306,7 +2306,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
               "lastPullRequestTitle": "chore: add markdownlint configuration",
               "adoptionSignal": 1,
-              "impactScore": 5.081118
+              "impactScore": 5.080717
             },
             {
               "repository": "00zero-zero/research-reproducibility-notes",
@@ -2327,7 +2327,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
               "lastPullRequestTitle": "docs: add hardware provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 4.453854
+              "impactScore": 4.453502
             }
           ]
         },
@@ -2392,7 +2392,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 48514,
+            "stars": 48517,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -2403,7 +2403,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8207,
+            "stars": 8209,
             "commits": 2,
             "pullRequests": 5,
             "reviews": 0,
@@ -2414,7 +2414,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 27734,
+            "stars": 27735,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -2425,7 +2425,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 18061,
+            "stars": 18066,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -2436,7 +2436,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 88989,
+            "stars": 88994,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -2447,7 +2447,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26292,
+            "stars": 26293,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -2458,7 +2458,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 18984,
+            "stars": 19043,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -3266,7 +3266,7 @@
         "from": "2025-09-24T00:00:00.000Z",
         "to": "2026-09-23T23:59:59.000Z",
         "summary": {
-          "total": 6981,
+          "total": 6982,
           "activeDays": 50,
           "maxDay": 1516,
           "longestStreak": 16
@@ -4730,7 +4730,7 @@
           ],
           [
             "2026-09-23",
-            363
+            364
           ]
         ]
       },
@@ -6353,9 +6353,9 @@
         "diagnostics": {
           "systems": {
             "count": 5,
-            "coverage": 0.9276891529602085,
-            "entropy": 0.9185898428842952,
-            "targetCoverage": 0.9269743748614873
+            "coverage": 0.9276961409099748,
+            "entropy": 0.9185762858249864,
+            "targetCoverage": 0.9269722057319978
           },
           "languages": {
             "count": 3,
@@ -6371,33 +6371,33 @@
           },
           "recentRepositories": {
             "count": 5,
-            "coverage": 0.9473754593554075,
-            "entropy": 0.9490577565002398,
-            "targetCoverage": 0.9318492410400384
+            "coverage": 0.9473754593569449,
+            "entropy": 0.9490577564973106,
+            "targetCoverage": 0.9318492410395698
           },
           "contributorProjects": {
             "count": 2,
-            "coverage": 0.9789844240626849,
-            "entropy": 0.445322156046492,
-            "targetCoverage": 0.8512515449674387
+            "coverage": 0.9789848417398183,
+            "entropy": 0.44532214299390194,
+            "targetCoverage": 0.8512515428790244
           },
           "collaborationRepositories": {
             "count": 2,
-            "coverage": 0.974984772662578,
-            "entropy": 0.45458284364461166,
-            "targetCoverage": 0.8527332549831379
+            "coverage": 0.9749852661392987,
+            "entropy": 0.4545827226698441,
+            "targetCoverage": 0.8527332356271751
           },
           "collaborationPullRequests": {
             "count": 6,
-            "coverage": 0.9043153263582436,
-            "entropy": 0.7602252432916125,
-            "targetCoverage": 0.901636038926658
+            "coverage": 0.904314510922596,
+            "entropy": 0.7602261917828063,
+            "targetCoverage": 0.901636190685249
           },
           "releases": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9647799759452605,
-            "targetCoverage": 0.9343647961512417
+            "entropy": 0.9647799759452608,
+            "targetCoverage": 0.9343647961512418
           },
           "publications": {
             "count": 0,
@@ -6515,5 +6515,5 @@
       }
     }
   },
-  "generatedAt": "2026-09-23T20:19:43.156Z"
+  "generatedAt": "2026-09-23T23:40:05.849Z"
 }
