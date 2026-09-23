@@ -8,7 +8,7 @@ import { createProfileSourceClient } from './profile-source-client.mjs';
 import { deriveProfileSelections } from './profile-selection-policy.mjs';
 import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
-import { resolveEditorialBrand } from './profile-brand-icons.mjs';
+import { editorialSocialLabel, resolveEditorialBrand } from './profile-brand-icons.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -5435,18 +5435,9 @@ const identityMarkdown = (locale = 'en') => {
   for(const item of profileAuthority.social||[]){
     const href=normalizedLink(item.url);
     if(!href||seen.has(href)) continue;
-    const provider=String(item.provider||'').toLowerCase();
-    let label='';
-    if(provider==='twitter') label='X';
-    else if(provider==='youtube') label='YouTube';
-    else if(provider&&provider!=='generic') label=titleCaseTopic(provider);
-    if(!label){
-      try{
-        const host=new URL(href).hostname.replace(/^www\./,'');
-        label=host.includes('patreon')?'Patreon':titleCaseTopic(host.split('.')[0]||'Link');
-      }catch{label=locale==='zh'?'链接':'Link';}
-    }
-    push(secondary,label,href,{kind:'social',variant:'social',styleSeed:String(item.provider||href)});
+    const label=editorialSocialLabel(item.provider,href);
+    const styleSeed=String(item.provider&&item.provider!=='generic'?item.provider:href);
+    push(secondary,label,href,{kind:'social',variant:'social',styleSeed});
   }
   const location=[profileAuthority.company,profileAuthority.location].filter(Boolean).join(' · ');
   const status=profileAuthority.hireable?(locale==='zh'?'可合作':'Open to work'):'';

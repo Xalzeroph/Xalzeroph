@@ -36,3 +36,22 @@ export const resolveEditorialBrand = (kind, styleSeed='') => {
   }[provider]||{accent:'#8aa8ff',mark:'↗'};
   return {...base,...semantic,path:semantic.iconKey?ICONS[semantic.iconKey]||'':''};
 };
+
+export const editorialSocialLabel = (provider='', href='') => {
+  const raw=String(provider||'').trim().toLowerCase();
+  const key=providerKey(raw && raw!=='generic' ? raw : href);
+  return ({
+    patreon:'Patreon',
+    instagram:'Instagram',
+    x:'X',
+    youtube:'YouTube'
+  }[key] || (
+    raw && raw!=='generic'
+      ? raw.split(/[-_]+/).filter(Boolean).map(word=>word.charAt(0).toUpperCase()+word.slice(1)).join(' ')
+      : (()=>{try{
+          const host=new URL(String(href||'')).hostname.replace(/^www\./,'');
+          const root=host.split('.')[0]||'Link';
+          return root.charAt(0).toUpperCase()+root.slice(1);
+        }catch{return 'Link';}})()
+  ));
+};
