@@ -37,12 +37,16 @@ export const PROFILE_COSMIC_DENSITY = Object.freeze({
   primaryDomains: Object.freeze({
     desktopStarScale: 1.48,
     mobileStarScale: 1.38,
+    desktopDeepFieldObjects: 28,
+    mobileDeepFieldObjects: 14,
     desktopSupportNebulae: 6,
     mobileSupportNebulae: 4
   }),
   galaxy: Object.freeze({
     desktopStarScale: 1.42,
     mobileStarScale: 1.34,
+    desktopDeepFieldObjects: 42,
+    mobileDeepFieldObjects: 22,
     desktopSupportNebulae: 8,
     mobileSupportNebulae: 5
   }),
