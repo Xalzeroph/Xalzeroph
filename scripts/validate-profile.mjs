@@ -2201,10 +2201,10 @@ for (const theme of ['light', 'dark']) {
       !header.includes('data-black-hole-visibility="' + PROFILE_AESTHETIC_CONTRACT.visibility + '"') ||
       !header.includes('data-photon-ring="' + PROFILE_AESTHETIC_CONTRACT.photonRing + '"') ||
       !header.includes('data-gravitational-lens="' + PROFILE_AESTHETIC_CONTRACT.lensing + '"') ||
-      !header.includes('data-shadow="brightness-depression-v8"') ||
-      !header.includes('data-doppler-crescent="wrapped-right-crescent-v8"') ||
-      !header.includes('data-disc-flow="curved-rear-flow-v8"') ||
-      !header.includes('data-disc-geometry="bent-occluded-wings-v4"')) {
+      !header.includes('data-shadow="brightness-depression-v9"') ||
+      !header.includes('data-doppler-crescent="diffuse-right-crescent-v9"') ||
+      !header.includes('data-disc-flow="plasma-ribbon-flow-v9"') ||
+      !header.includes('data-disc-geometry="filled-bent-ribbon-v5"')) {
     fail('hero lost wrapped-lensing raster-verified black-hole system in ' + theme);
   }
   const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
