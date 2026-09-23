@@ -64,6 +64,8 @@ const perceptualPass=(source,{dark=false,mobile=false,transition=false,surface='
     (dark?'svg[data-perceptual-motion-contract] > rect:first-of-type{fill:#010309}':'')+
     '[data-cosmic-atmosphere]{opacity:'+(dark?'.95':'.90')+'}'+
     '[data-volumetric-nebula]{filter:saturate('+saturation+') contrast('+contrast+') brightness('+brightness+')}'+
+    '[data-nebula-support-field]{filter:saturate('+Math.min(.86,saturation)+') contrast('+(contrast+.05).toFixed(2)+') brightness('+(brightness+.04).toFixed(2)+')}'+
+    '[data-deep-field-object]{filter:saturate('+Math.min(.88,saturation+.02)+') contrast('+(contrast+.08).toFixed(2)+') brightness('+(brightness+.05).toFixed(2)+')}'+
     '[data-animated-starfield]{filter:saturate('+Math.min(.9,saturation+.02)+') contrast('+(contrast+.06).toFixed(2)+') brightness('+(brightness+.03).toFixed(2)+')}'+
     '[data-v57-gravity-field],[data-v57-galaxy-field],[data-v57-systems-field],[data-v57-research-field],[data-v57-collaboration-field],[data-v57-activity-field],[data-v57-observatory-field]{filter:contrast('+(contrast+.04).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
     '[data-detail-cosmic-field]{filter:saturate('+Math.min(.84,saturation)+') contrast('+(contrast+.05).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
@@ -80,11 +82,12 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
 const heroArt=(source,dark,mobile)=>{
   const {w,h}=box(source),p=palette(dark),cx=w*(mobile?.73:.82),cy=h*(mobile?.63:.48);
   source=appendStyle(source,
-    '[data-deep-field-object]{opacity:'+(mobile?'.28':'.38')+'}'+
-    '[data-galaxy-morphology]{opacity:'+(mobile?'.92':'.96')+'}'+
-    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.78':'.87')+'}'+
-    '[data-hero-secondary-population]{opacity:'+(mobile?'.52':'.63')+'}'+
-    '[data-hero-background-population]{opacity:'+(mobile?'.31':'.39')+'}'+
+    '[data-deep-field-object]{opacity:'+(mobile?'.36':'.48')+'}'+
+    '[data-galaxy-morphology]{opacity:'+(mobile?'.94':'.98')+'}'+
+    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.80':'.89')+'}'+
+    '[data-hero-secondary-population]{opacity:'+(mobile?'.60':'.70')+'}'+
+    '[data-hero-background-population]{opacity:'+(mobile?'.38':'.47')+'}'+
+    '[data-nebula-support-field^="hero"]{opacity:'+(mobile?'.92':'.96')+'}'+
     '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?(mobile?'.42':'.52'):(mobile?'.26':'.34'))+'}'+
     '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?(mobile?'.56':'.68'):(mobile?'.38':'.48'))+'}'+
     '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?(mobile?'.38':'.49'):(mobile?'.25':'.34'))+'}'+

@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
-import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
+import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST as domainVisualManifest, PROFILE_ART_DIRECTION, PROFILE_COSMIC_DENSITY, PROFILE_MOTION_CHOREOGRAPHY, PROFILE_PERCEPTUAL_MOTION, PROFILE_RENDER_CONTRACT } from './profile-visual-contracts.mjs';
 import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_DISCLOSURE_BY_LOCALE, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_VIEW_CAPACITY } from './profile-composition-contracts.mjs';
 import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
@@ -1353,6 +1353,55 @@ const volumetricNebulaSvg = (width, height, index, domainId = 'field', options =
   '</g>';
 };
 
+
+const supportNebulaFieldSvg = (width, height, index, domainId = 'field', count = 5, options = {}) => {
+  const mobile = Boolean(options.mobile);
+  const safeId = String(domainId).replace(/[^a-z0-9-]+/gi, '-').toLowerCase();
+  const colorA = options.colorA || signalColor(index);
+  const colorB = options.colorB || signalColor(index + 2);
+  const colorC = options.colorC || semanticColors.deepBlue;
+  const opacityScale = Number(options.opacityScale ?? 1);
+  const xMinRatio = Number(options.xMinRatio ?? (mobile ? .30 : .42));
+  const xMaxRatio = Number(options.xMaxRatio ?? .98);
+  const yMinRatio = Number(options.yMinRatio ?? .10);
+  const yMaxRatio = Number(options.yMaxRatio ?? .90);
+  const spanX = Math.max(.08, xMaxRatio - xMinRatio);
+  const spanY = Math.max(.08, yMaxRatio - yMinRatio);
+  const palette = [colorA, colorB, colorC, semanticColors.blueBright, semanticColors.cyan, semanticColors.violet];
+
+  const clusters = Array.from({ length: Math.max(0, Math.round(count)) }, (_, i) => {
+    const seed = index * 211 + i * 83 + (mobile ? 29 : 11);
+    const n1 = galaxyNoise(seed + 1);
+    const n2 = galaxyNoise(seed + 7);
+    const n3 = galaxyNoise(seed + 13);
+    const n4 = galaxyNoise(seed + 19);
+    const n5 = galaxyNoise(seed + 23);
+    const cx = width * (xMinRatio + n1 * spanX);
+    const cy = height * (yMinRatio + n2 * spanY);
+    const rx = width * ((mobile ? .085 : .070) + n3 * (mobile ? .115 : .135));
+    const ry = height * (.030 + n4 * .075);
+    const angle = -38 + n5 * 76;
+    const baseOpacity = (.026 + n4 * .038) * opacityScale;
+    const peakOpacity = Math.min(.16, baseOpacity * (1.75 + n3 * .55));
+    const driftX = (8 + n3 * (mobile ? 12 : 20)) * (i % 2 ? 1 : -1);
+    const driftY = (4 + n5 * (mobile ? 8 : 12)) * (i % 3 === 0 ? -1 : 1);
+    const color = palette[(i + index) % palette.length];
+    return '<g data-nebula-support-cluster="' + i + '" data-nebula-support-depth="' + (i % 3 === 0 ? 'far' : i % 3 === 1 ? 'mid' : 'near') + '">' +
+      '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) +
+        '" fill="' + color + '" opacity="' + baseOpacity.toFixed(3) + '" transform="rotate(' + angle.toFixed(1) + ' ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ')">' +
+        '<animate attributeName="opacity" values="' + Math.max(.012, baseOpacity * .48).toFixed(3) + ';' + peakOpacity.toFixed(3) + ';' + Math.max(.014, baseOpacity * .62).toFixed(3) + ';' + Math.max(.012, baseOpacity * .48).toFixed(3) +
+          '" dur="' + (12.5 + n1 * 8.5).toFixed(1) + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="rx" values="' + (rx * .90).toFixed(1) + ';' + (rx * 1.14).toFixed(1) + ';' + (rx * .96).toFixed(1) + ';' + (rx * .90).toFixed(1) +
+          '" dur="' + (16 + n2 * 10).toFixed(1) + 's" repeatCount="indefinite"/>' +
+      '</ellipse>' +
+      '<animateTransform attributeName="transform" type="translate" values="0 0;' + driftX.toFixed(1) + ' ' + driftY.toFixed(1) + ';' + (-driftX * .55).toFixed(1) + ' ' + (-driftY * .70).toFixed(1) + ';0 0" dur="' +
+        (18 + n5 * 14).toFixed(1) + 's" repeatCount="indefinite"/>' +
+    '</g>';
+  }).join('');
+
+  return '<g data-nebula-support-field="' + safeId + '" data-nebula-support-count="' + Math.max(0, Math.round(count)) + '" data-cosmic-density-policy="' + PROFILE_COSMIC_DENSITY.policy + '">' + clusters + '</g>';
+};
+
 const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', options = {}) => {
   const width = Number(options.width || 1200);
   const mobile = Boolean(options.mobile);
@@ -1385,12 +1434,17 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
   const xMax = width - (mobile ? 18 : 36);
   const yMin = mobile ? 92 : 96;
   const yMax = Math.max(yMin + 40, height - (mobile ? 28 : 42));
-  const starMaximum = mobile
+  const domainDensityScale = mobile
+    ? PROFILE_COSMIC_DENSITY.primaryDomains.mobileStarScale
+    : PROFILE_COSMIC_DENSITY.primaryDomains.desktopStarScale;
+  const starMaximumBase = mobile
     ? Number(spec.stars?.mobile || 12)
     : Number(spec.stars?.desktop || 24);
-  const starMinimum = mobile
-    ? Number(spec.minimumStars?.mobile || Math.max(1, Math.floor(starMaximum * .72)))
-    : Number(spec.minimumStars?.desktop || Math.max(1, Math.floor(starMaximum * .72)));
+  const starMinimumBase = mobile
+    ? Number(spec.minimumStars?.mobile || Math.max(1, Math.floor(starMaximumBase * .72)))
+    : Number(spec.minimumStars?.desktop || Math.max(1, Math.floor(starMaximumBase * .72)));
+  const starMaximum = Math.max(1, Math.round(starMaximumBase * domainDensityScale));
+  const starMinimum = Math.max(1, Math.round(starMinimumBase * domainDensityScale));
   const focusStarCount = Math.max(
     starMinimum,
     Math.min(starMaximum, Math.round(starMinimum + (starMaximum - starMinimum) * focusWeight))
@@ -1430,6 +1484,32 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     centerX: mobile ? .62 : .60,
     centerY: .52
   });
+  const supportNebulae = supportNebulaFieldSvg(
+    width,
+    height,
+    index + 41,
+    domainId,
+    mobile ? PROFILE_COSMIC_DENSITY.primaryDomains.mobileSupportNebulae : PROFILE_COSMIC_DENSITY.primaryDomains.desktopSupportNebulae,
+    {
+      mobile,
+      colorA,
+      colorB,
+      colorC: semanticColors.deepBlue,
+      opacityScale: .90 + focusWeight * .20,
+      xMinRatio: mobile ? .30 : .40,
+      xMaxRatio: .99,
+      yMinRatio: .14,
+      yMaxRatio: .90
+    }
+  );
+  const deepGalaxyField = deepFieldPopulationSvg(
+    width * (mobile ? .34 : .46),
+    yMin,
+    width * (mobile ? .62 : .52),
+    Math.max(40, yMax - yMin),
+    mobile ? PROFILE_COSMIC_DENSITY.primaryDomains.mobileDeepFieldObjects : PROFILE_COSMIC_DENSITY.primaryDomains.desktopDeepFieldObjects,
+    index * 131 + (mobile ? 701 : 503)
+  );
 
   const sx = value => mobile ? value * .60 : value;
   const sy = value => mobile ? value * .94 : value;
@@ -1534,7 +1614,7 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
     '" data-motion-energy="' + Number(dna?.energy ?? .5).toFixed(3) +
     '" data-visual-focus-weight="' + focusWeight.toFixed(3) +
     '" data-composition-dna="live" opacity="' + (.62 + focusWeight * .28).toFixed(3) + '">' +
-    volumetricNebula + starfield + phenomenon +
+    volumetricNebula + supportNebulae + starfield + deepGalaxyField + phenomenon +
     '</g>' +
     '<!-- cosmic-atmosphere:end -->';
 };
@@ -2438,7 +2518,7 @@ const profileHeaderSvg = (themeName) => {
   const composition = dna?.composition || {};
   const motionAmplitude = Number(dna?.amplitudeScale || 1);
   const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
-  const heroStarCount = Math.round(226 + 92 * Number(composition.starDensity || .68));
+  const heroStarCount = Math.round((226 + 92 * Number(composition.starDensity || .68)) * PROFILE_COSMIC_DENSITY.hero.desktopStarScale);
   const heroDustCount = Math.round(30 + 28 * Number(composition.dustDensity || .68));
   const heroGlow = Math.max(.38, Math.min(.82, Number(composition.glow || .58)));
   const heroFlatten = Math.max(.46, Math.min(.70, Number(composition.eccentricity || .56)));
@@ -2461,7 +2541,17 @@ const profileHeaderSvg = (themeName) => {
     motion: 'cinematic-depth-drift'
   });
 
-  const deepField = deepFieldPopulationSvg(700, 28, 474, 420, 52, 19);
+  const deepField = deepFieldPopulationSvg(666, 20, 516, 438, PROFILE_COSMIC_DENSITY.hero.desktopDeepFieldObjects, 19);
+  const heroSupportNebulae = supportNebulaFieldSvg(1200, 500, 117, 'hero', PROFILE_COSMIC_DENSITY.hero.desktopSupportNebulae, {
+    colorA: semanticColors.violet,
+    colorB: semanticColors.blueBright,
+    colorC: semanticColors.deepBlue,
+    opacityScale: 1.12,
+    xMinRatio: .46,
+    xMaxRatio: .995,
+    yMinRatio: .06,
+    yMaxRatio: .94
+  });
   const meteorField = meteorShowerSvg(1200, 500, 4 + quantizeUnit(dna?.energy || .5, 3), 101);
   const foregroundDust = cosmicDustLayerSvg(1200, 500, heroDustCount, 211);
   const galaxyField =
@@ -2472,11 +2562,17 @@ const profileHeaderSvg = (themeName) => {
       edgeOnGalaxySvg(mainGalaxyX - 154, mainGalaxyY + 174, .54 + heroFlatten * .14, heroAngle - 24, false) +
       ellipticalGalaxySvg(mainGalaxyX + 102, mainGalaxyY + 182, .56 + heroGlow * .12, heroAngle + 18, true) +
       irregularGalaxySvg(mainGalaxyX - 242, mainGalaxyY + 66, .54 + heroGlow * .12, semanticColors.cyan, .68 + heroGlow * .20) +
+      spiralGalaxySvg(mainGalaxyX - 326, Math.min(438, mainGalaxyY + 118), .28 + heroGlow * .07, semanticColors.blue, semanticColors.cyan, .54 + heroFlatten * .12, heroAngle - 9) +
+      edgeOnGalaxySvg(mainGalaxyX - 342, Math.max(66, mainGalaxyY - 48), .29 + heroFlatten * .07, heroAngle + 22, false) +
     '</g>' +
-    '<g opacity=".50" data-hero-background-population="procedural">' +
+    '<g opacity=".54" data-hero-background-population="procedural">' +
       spiralGalaxySvg(mainGalaxyX + 112, Math.max(64, mainGalaxyY - 92), .20 + heroGlow * .08, semanticColors.indigo, semanticColors.blueBright, .30 + heroFlatten * .12, heroAngle + 13) +
       edgeOnGalaxySvg(mainGalaxyX - 18, Math.min(450, mainGalaxyY + 270), .20 + heroFlatten * .08, heroAngle + 31, true) +
       ellipticalGalaxySvg(mainGalaxyX - 180, Math.max(62, mainGalaxyY - 98), .22 + heroGlow * .08, heroAngle - 28, false) +
+      irregularGalaxySvg(mainGalaxyX + 12, Math.max(52, mainGalaxyY - 142), .24 + heroGlow * .06, semanticColors.blueBright, .92) +
+      spiralGalaxySvg(mainGalaxyX - 306, Math.max(52, mainGalaxyY - 126), .16 + heroGlow * .05, semanticColors.violet, semanticColors.starWhite, .78, heroAngle + 32) +
+      ellipticalGalaxySvg(Math.min(1172, mainGalaxyX + 176), Math.min(438, mainGalaxyY + 96), .18 + heroGlow * .05, heroAngle - 8, false) +
+      edgeOnGalaxySvg(mainGalaxyX - 92, Math.min(466, mainGalaxyY + 244), .16 + heroFlatten * .05, heroAngle - 36, false) +
     '</g>';
 
 
@@ -2521,6 +2617,7 @@ const profileHeaderSvg = (themeName) => {
       colorB: semanticColors.blueBright,
       colorC: semanticColors.deepBlue
     }) +
+    heroSupportNebulae +
     stars +
     foregroundDust +
     '<circle cx="' + mainGalaxyX.toFixed(1) + '" cy="' + mainGalaxyY.toFixed(1) + '" r="' + (78 + heroGlow * 30).toFixed(1) + '" fill="url(#heroCoreGlow)" opacity="' + (.28 + heroGlow * .28).toFixed(3) + '" data-hero-core-glow="procedural">' +
@@ -2591,7 +2688,7 @@ const galaxyPortfolioSvg = (themeName) => {
   const galaxyFlatten = Math.max(.46, Math.min(.66, Number(composition.eccentricity || .54)));
   const galaxyTurns = 1.56 + Math.max(.40, Math.min(.74, Number(composition.armTwist || .55))) * .56;
   const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
-  const starCount = Math.round(166 + 58 * Number(composition.starDensity || .68));
+  const starCount = Math.round((166 + 58 * Number(composition.starDensity || .68)) * PROFILE_COSMIC_DENSITY.galaxy.desktopStarScale);
   const dustCount = Math.round(24 + 22 * Number(composition.dustDensity || .68));
   const glowStrength = Math.max(.38, Math.min(.82, Number(composition.glow || .58)));
   const haloAngle = Number(composition.baseRotation || 0);
@@ -2624,6 +2721,17 @@ const galaxyPortfolioSvg = (themeName) => {
     drifts: dna?.drifts || domainVisualManifest.galaxy.drifts,
     durations: dna?.durations || domainVisualManifest.galaxy.durations,
     motion: 'spiral-parallax'
+  });
+  const galaxyDeepField = deepFieldPopulationSvg(74, 94, 1052, 470, PROFILE_COSMIC_DENSITY.galaxy.desktopDeepFieldObjects, 337);
+  const galaxySupportNebulae = supportNebulaFieldSvg(1200, 640, 223, 'galaxy', PROFILE_COSMIC_DENSITY.galaxy.desktopSupportNebulae, {
+    colorA: semanticColors.deepBlue,
+    colorB: semanticColors.violet,
+    colorC: semanticColors.blue,
+    opacityScale: 1.06,
+    xMinRatio: .08,
+    xMaxRatio: .96,
+    yMinRatio: .10,
+    yMaxRatio: .90
   });
 
   const armPaths = sectors.map((sector, armIndex) => {
@@ -2805,7 +2913,9 @@ const galaxyPortfolioSvg = (themeName) => {
       colorB: semanticColors.violet,
       colorC: semanticColors.blue
     }) +
+    galaxySupportNebulae +
     stars +
+    galaxyDeepField +
     '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible" data-composition-dna="live">' +
       '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (410 + glowStrength * 62).toFixed(1) +
         '" ry="' + (178 + galaxyFlatten * 78).toFixed(1) + '" fill="url(#portfolioNebula)" opacity="' +
@@ -2857,7 +2967,7 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
   const mobileFlatten = Math.max(.52,Math.min(.70,Number(composition.eccentricity || .58)+.05));
   const mobileTurns = 1.52 + Math.max(.40,Math.min(.74,Number(composition.armTwist || .55))) * .54;
   const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
-  const mobileStarCount = Math.round(88 + 42 * Number(composition.starDensity || .68));
+  const mobileStarCount = Math.round((88 + 42 * Number(composition.starDensity || .68)) * PROFILE_COSMIC_DENSITY.galaxy.mobileStarScale);
   const mobileDustCount = Math.round(14 + 14 * Number(composition.dustDensity || .68));
   const mobileGlow = Math.max(.38,Math.min(.82,Number(composition.glow || .58)));
   const armColors = [semanticColors.blueBright, semanticColors.cyan, semanticColors.violet, semanticColors.teal];
@@ -2880,6 +2990,18 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
     drifts:(dna?.drifts || domainVisualManifest.galaxy.drifts).map(([x,y]) => [x*.72,y*.72]),
     durations:(dna?.durations || domainVisualManifest.galaxy.durations).map(value => value*.96),
     motion:'spiral-parallax-mobile'
+  });
+  const galaxyDeepField = deepFieldPopulationSvg(38, 102, 644, 540, PROFILE_COSMIC_DENSITY.galaxy.mobileDeepFieldObjects, 557);
+  const galaxySupportNebulae = supportNebulaFieldSvg(720, 730, 523, 'galaxy-mobile', PROFILE_COSMIC_DENSITY.galaxy.mobileSupportNebulae, {
+    mobile: true,
+    colorA: semanticColors.deepBlue,
+    colorB: semanticColors.violet,
+    colorC: semanticColors.blue,
+    opacityScale: 1.02,
+    xMinRatio: .10,
+    xMaxRatio: .98,
+    yMinRatio: .14,
+    yMaxRatio: .92
   });
 
   const mobileProjectBodies = projects.map((project,i) => {
@@ -2952,7 +3074,9 @@ const mobileGalaxyPortfolioSvg = (themeName) => {
       colorB: semanticColors.violet,
       colorC: semanticColors.blue
     }) +
+    galaxySupportNebulae +
     stars +
+    galaxyDeepField +
     '<g data-nebula-layer="galaxy-halo" data-nebula-parallax="visible" data-composition-dna="live">' +
       '<ellipse cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" rx="' + (250+mobileGlow*48).toFixed(1) +
         '" ry="' + (118+mobileFlatten*62).toFixed(1) + '" fill="url(#mobilePortfolioNebula)" opacity="' +
@@ -5930,7 +6054,7 @@ const mobileHeaderSvg = (themeName) => {
   const composition = dna?.composition || {};
   const motionAmplitude = Number(dna?.amplitudeScale || 1);
   const rotationDirection = Number(composition.rotationDirection || 1) >= 0 ? 1 : -1;
-  const mobileStarCount = Math.round(112 + 54 * Number(composition.starDensity || .68));
+  const mobileStarCount = Math.round((112 + 54 * Number(composition.starDensity || .68)) * PROFILE_COSMIC_DENSITY.hero.mobileStarScale);
   const mobileDustCount = Math.round(18 + 16 * Number(composition.dustDensity || .68));
   const mobileGlow = Math.max(.38, Math.min(.82, Number(composition.glow || .58)));
   const mobileFlatten = Math.max(.50, Math.min(.72, Number(composition.eccentricity || .58) + .03));
@@ -5952,7 +6076,18 @@ const mobileHeaderSvg = (themeName) => {
     motion: 'cinematic-depth-drift-mobile'
   });
 
-  const deepField = deepFieldPopulationSvg(292, 324, 390, 294, 26, 43);
+  const deepField = deepFieldPopulationSvg(250, 298, 438, 326, PROFILE_COSMIC_DENSITY.hero.mobileDeepFieldObjects, 43);
+  const heroSupportNebulae = supportNebulaFieldSvg(720, 680, 317, 'hero-mobile', PROFILE_COSMIC_DENSITY.hero.mobileSupportNebulae, {
+    mobile: true,
+    colorA: semanticColors.violet,
+    colorB: semanticColors.blueBright,
+    colorC: semanticColors.deepBlue,
+    opacityScale: 1.08,
+    xMinRatio: .32,
+    xMaxRatio: .99,
+    yMinRatio: .24,
+    yMaxRatio: .92
+  });
   const meteorField = meteorShowerSvg(720, 680, 2 + quantizeUnit(dna?.energy || .5, 2), 331);
   const foregroundDust = cosmicDustLayerSvg(720, 680, mobileDustCount, 419);
 
@@ -5976,6 +6111,7 @@ const mobileHeaderSvg = (themeName) => {
       colorB: semanticColors.blueBright,
       colorC: semanticColors.deepBlue
     }) +
+    heroSupportNebulae +
     stars +
     foregroundDust +
     meteorField +
@@ -6007,9 +6143,13 @@ const mobileHeaderSvg = (themeName) => {
       edgeOnGalaxySvg(Math.max(170, mobileGalaxyX - 310), Math.min(574, mobileGalaxyY + 96), .44 + mobileFlatten * .12, mobileAngle - 18, false) +
       ellipticalGalaxySvg(Math.min(650, mobileGalaxyX + 108), Math.min(600, mobileGalaxyY + 126), .40 + mobileGlow * .12, mobileAngle + 21, true) +
       irregularGalaxySvg(Math.min(620, mobileGalaxyX + 68), Math.max(332, mobileGalaxyY - 96), .40 + mobileGlow * .10, semanticColors.cyan, .48 + mobileGlow * .18) +
+      spiralGalaxySvg(Math.max(196, mobileGalaxyX - 250), Math.max(350, mobileGalaxyY - 82), .22 + mobileGlow * .06, semanticColors.blue, semanticColors.cyan, .82, mobileAngle - 16) +
+      edgeOnGalaxySvg(Math.min(672, mobileGalaxyX + 126), Math.min(624, mobileGalaxyY + 166), .24 + mobileFlatten * .06, mobileAngle + 28, false) +
     '</g>' +
-    '<g opacity=".48">' +
+    '<g opacity=".52" data-hero-background-population="procedural">' +
       spiralGalaxySvg(Math.min(680, mobileGalaxyX + 148), Math.max(392, mobileGalaxyY - 34), .12 + mobileGlow * .06, semanticColors.blue, semanticColors.starWhite, 1.54 + mobileFlatten * .18, mobileAngle + 10) +
+      ellipticalGalaxySvg(Math.max(186, mobileGalaxyX - 284), Math.min(622, mobileGalaxyY + 152), .18 + mobileGlow * .05, mobileAngle - 24, false) +
+      irregularGalaxySvg(Math.min(676, mobileGalaxyX + 128), Math.max(326, mobileGalaxyY - 138), .18 + mobileGlow * .05, semanticColors.violet, .68) +
     '</g>' +
     artisticWordmarkSvg(t, 36, 26, 632, true) +
     '<text x="42" y="156" fill="' + t.ink + '" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="800" letter-spacing="2.3">' + xml(name.toUpperCase()) + '</text>' +
