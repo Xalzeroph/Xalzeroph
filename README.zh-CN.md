@@ -30,6 +30,8 @@
 
 
 
+<p align="right" data-profile-pet="maodie-pixel-v1"><img alt="像素耄耋桌宠" src="./assets/profile-maodie-pixel.svg" width="96"></p>
+
 <!-- current_signal starts -->
 <p align="center"><sub><b>实时工作</b></sub></p><table width="100%" data-profile-now-layout="full-width-signal-rail" data-profile-now-style="editorial-v2" data-live-lane-count="3"><tbody><tr><td width="33.333%" align="center" valign="middle"><sub><b>构建中</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d143b74.svg" height="38"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>已发布</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h29548b06.svg" height="38"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>协作中</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7901"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-h03f7afe6.svg" height="38"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
