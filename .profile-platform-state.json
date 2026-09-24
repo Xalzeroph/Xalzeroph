@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceHash": "591f5a73650ab89de896193b46a5fc6febddc012dde8621c6c841d7b5e31bb1f",
+  "sourceHash": "b3b78a801f04392333fee6b36573852b0322ffb0dbc47ca7821de32ae86d5e29",
   "snapshot": {
     "date": "2026-09-24",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -2217,7 +2217,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 57121,
-              "impactScore": 644.727264
+              "impactScore": 644.726885
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2243,7 +2243,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12127,
-              "impactScore": 475.096903
+              "impactScore": 475.096624
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2264,7 +2264,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
               "lastPullRequestTitle": "docs: add Secret rotation",
               "adoptionSignal": 1,
-              "impactScore": 7.630933
+              "impactScore": 7.630928
             },
             {
               "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -2285,7 +2285,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
               "lastPullRequestTitle": "docs: add metric provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 6.874321
+              "impactScore": 6.874317
             },
             {
               "repository": "00zero-zero/github-collaboration-lab",
@@ -2306,7 +2306,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
               "lastPullRequestTitle": "chore: add markdownlint configuration",
               "adoptionSignal": 1,
-              "impactScore": 5.078754
+              "impactScore": 5.078751
             },
             {
               "repository": "00zero-zero/research-reproducibility-notes",
@@ -2327,7 +2327,7 @@
               "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
               "lastPullRequestTitle": "docs: add hardware provenance guide",
               "adoptionSignal": 1,
-              "impactScore": 4.451782
+              "impactScore": 4.451779
             }
           ]
         },
@@ -2414,7 +2414,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 27755,
+            "stars": 27756,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -2458,7 +2458,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19648,
+            "stars": 19650,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -6357,9 +6357,9 @@
         "diagnostics": {
           "systems": {
             "count": 5,
-            "coverage": 0.9295782382966229,
-            "entropy": 0.9138041025014254,
-            "targetCoverage": 0.9262086564002281
+            "coverage": 0.9295782915488288,
+            "entropy": 0.9138039937636723,
+            "targetCoverage": 0.9262086390021875
           },
           "languages": {
             "count": 3,
@@ -6381,27 +6381,27 @@
           },
           "contributorProjects": {
             "count": 2,
-            "coverage": 0.9789871217600461,
-            "entropy": 0.44531846655755597,
-            "targetCoverage": 0.851250954649209
+            "coverage": 0.9789871225104293,
+            "entropy": 0.4453184646778767,
+            "targetCoverage": 0.8512509543484603
           },
           "collaborationRepositories": {
             "count": 2,
-            "coverage": 0.9749879657137949,
-            "entropy": 0.45457833592087615,
-            "targetCoverage": 0.8527325337473403
+            "coverage": 0.9749879666105883,
+            "entropy": 0.4545783337751385,
+            "targetCoverage": 0.8527325334040222
           },
           "collaborationPullRequests": {
             "count": 6,
-            "coverage": 0.9043105737831274,
-            "entropy": 0.7602306606105655,
-            "targetCoverage": 0.9016369056976905
+            "coverage": 0.9043105662818806,
+            "entropy": 0.7602306715643445,
+            "targetCoverage": 0.9016369074502951
           },
           "releases": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9647799759452605,
-            "targetCoverage": 0.9343647961512417
+            "entropy": 0.9647799759452608,
+            "targetCoverage": 0.9343647961512418
           },
           "publications": {
             "count": 0,
@@ -6519,5 +6519,5 @@
       }
     }
   },
-  "generatedAt": "2026-09-24T16:00:03.366Z"
+  "generatedAt": "2026-09-24T16:01:32.146Z"
 }
