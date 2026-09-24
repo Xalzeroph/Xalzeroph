@@ -46,7 +46,7 @@ RENDER_CONTRACT="$(
 # deliberately removes the shelf/background before the low-resolution pass.
 "${IM[@]}" "$TMP/source.png"   -crop 760x1330+155+245 +repage   "$TMP/crop.png"
 
-"${IM[@]}" -size 760x1330 xc:black   -fill white -stroke none   -draw "polygon 45,285 58,185 100,115 165,65 255,32 385,34 485,72 535,145 560,260 590,405 642,570 682,760 700,970 682,1110 635,1220 565,1285 485,1260 420,1320 335,1320 295,1265 285,1140 250,1010 188,990 150,915 154,790 128,685 112,570 82,470 48,385"   "$TMP/mask.png"
+"${IM[@]}" -size 760x1330 xc:black   -fill white -stroke none   -draw "polygon 50,285 60,190 105,115 170,65 255,32 385,34 485,72 530,145 545,260 560,405 590,570 620,760 635,930 625,1060 590,1160 545,1235 480,1220 420,1310 340,1315 300,1260 285,1140 250,1010 205,980 178,900 165,790 142,685 120,570 88,470 52,385"   -fill black -draw "polygon 205,760 252,795 288,980 278,1110 245,1160 215,1070 195,900"   "$TMP/mask.png"
 
 "${IM[@]}" "$TMP/crop.png" "$TMP/mask.png"   -alpha off -compose CopyOpacity -composite   "$TMP/cutout.png"
 
