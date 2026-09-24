@@ -171,7 +171,7 @@
         "stars": 12,
         "forks": 1,
         "active30": 4,
-        "contributions365": 7931,
+        "contributions365": 8017,
         "activeDays365": 51,
         "releases": 3,
         "externalPullRequests": 620,
@@ -182,7 +182,7 @@
           "Noetrium": {
             "stars": 3,
             "forks": 1,
-            "subscribers": 0,
+            "subscribers": 1,
             "openIssues": 2
           },
           "AnchorBell": {
@@ -217,23 +217,23 @@
           }
         },
         "languageShares": {
-          "Python": 75.507106,
-          "Rust": 7.183263,
-          "HTML": 5.448937,
-          "Java": 5.361554,
-          "TypeScript": 4.728245,
-          "JavaScript": 0.878435,
-          "TeX": 0.485229,
-          "Shell": 0.156954,
-          "PowerShell": 0.062212,
-          "Dockerfile": 0.047682,
-          "C#": 0.034229,
-          "CSS": 0.034042,
-          "CMake": 0.03176,
-          "Batchfile": 0.02055,
-          "Jinja": 0.008718,
-          "GLSL": 0.008527,
-          "Makefile": 0.002555
+          "Python": 75.7616,
+          "Rust": 7.102168,
+          "HTML": 5.387422,
+          "Java": 5.301025,
+          "TypeScript": 4.674866,
+          "JavaScript": 0.869078,
+          "TeX": 0.479752,
+          "Shell": 0.17664,
+          "PowerShell": 0.06151,
+          "Dockerfile": 0.047143,
+          "C#": 0.033843,
+          "CSS": 0.033657,
+          "CMake": 0.031402,
+          "Batchfile": 0.020318,
+          "Jinja": 0.00862,
+          "GLSL": 0.008431,
+          "Makefile": 0.002526
         },
         "researchSignals": {
           "recovery": 3.75,
@@ -324,7 +324,7 @@
       "starDelta": 1,
       "followerDelta": 1,
       "peakStars": 12,
-      "peakContributions365": 7931
+      "peakContributions365": 8017
     }
   ],
   "years": [
@@ -498,7 +498,7 @@
         "stars": 12,
         "forks": 1,
         "active30": 4,
-        "contributions365": 7931,
+        "contributions365": 8017,
         "activeDays365": 51,
         "releases": 3,
         "externalPullRequests": 620,
@@ -509,7 +509,7 @@
           "Noetrium": {
             "stars": 3,
             "forks": 1,
-            "subscribers": 0,
+            "subscribers": 1,
             "openIssues": 2
           },
           "AnchorBell": {
@@ -544,23 +544,23 @@
           }
         },
         "languageShares": {
-          "Python": 75.507106,
-          "Rust": 7.183263,
-          "HTML": 5.448937,
-          "Java": 5.361554,
-          "TypeScript": 4.728245,
-          "JavaScript": 0.878435,
-          "TeX": 0.485229,
-          "Shell": 0.156954,
-          "PowerShell": 0.062212,
-          "Dockerfile": 0.047682,
-          "C#": 0.034229,
-          "CSS": 0.034042,
-          "CMake": 0.03176,
-          "Batchfile": 0.02055,
-          "Jinja": 0.008718,
-          "GLSL": 0.008527,
-          "Makefile": 0.002555
+          "Python": 75.7616,
+          "Rust": 7.102168,
+          "HTML": 5.387422,
+          "Java": 5.301025,
+          "TypeScript": 4.674866,
+          "JavaScript": 0.869078,
+          "TeX": 0.479752,
+          "Shell": 0.17664,
+          "PowerShell": 0.06151,
+          "Dockerfile": 0.047143,
+          "C#": 0.033843,
+          "CSS": 0.033657,
+          "CMake": 0.031402,
+          "Batchfile": 0.020318,
+          "Jinja": 0.00862,
+          "GLSL": 0.008431,
+          "Makefile": 0.002526
         },
         "researchSignals": {
           "recovery": 3.75,
@@ -651,7 +651,7 @@
       "starDelta": 1,
       "followerDelta": 1,
       "peakStars": 12,
-      "peakContributions365": 7931
+      "peakContributions365": 8017
     }
   ]
 }
