@@ -68,7 +68,7 @@ cat > "$OUT" <<SVG
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 282" role="img"
      aria-label="Pixel maodie desk pet"
      data-render-contract="$RENDER_CONTRACT"
-     data-profile-pet="maodie-pixel-v3"
+     data-profile-pet="maodie-pixel-v4"
      data-source-repository="$SOURCE_REPO"
      data-source-commit="$SOURCE_COMMIT"
      data-source-blob="$SOURCE_BLOB">
@@ -82,16 +82,35 @@ cat > "$OUT" <<SVG
     <animateTransform attributeName="transform" type="translate"
       values="24 0;1026 0;1026 0;24 0;24 0"
       keyTimes="0;0.39;0.50;0.89;1"
-      dur="26s" repeatCount="indefinite"/>
-    <ellipse cx="75" cy="270" rx="45" ry="7" fill="#000" opacity="0.16"/>
-    <g>
-      <animateTransform attributeName="transform" type="translate"
-        values="0 6;0 1;0 5;0 0;0 6"
-        dur="0.72s" repeatCount="indefinite"/>
-      <image x="0" y="0" width="150" height="264"
-        preserveAspectRatio="xMidYMax meet"
-        image-rendering="pixelated"
-        href="data:image/png;base64,$PNG_B64"/>
+      dur="28s" repeatCount="indefinite"/>
+    <g transform="translate(75 0)">
+      <g>
+        <animateTransform attributeName="transform" type="scale"
+          values="1 1;1 1;-1 1;-1 1;1 1"
+          keyTimes="0;0.49;0.50;0.99;1"
+          dur="28s" repeatCount="indefinite"/>
+        <g transform="translate(-75 0)">
+          <ellipse cx="75" cy="270" rx="45" ry="7" fill="#000" opacity="0.16"/>
+          <g transform="translate(75 132)">
+            <g>
+              <animateTransform attributeName="transform" type="rotate"
+                values="-1.6;1.3;-1.0;1.5;-1.6"
+                dur="1.02s" repeatCount="indefinite"/>
+              <g transform="translate(-75 -132)">
+                <g>
+                  <animateTransform attributeName="transform" type="translate"
+                    values="0 6;0 1;0 5;0 0;0 6"
+                    dur="0.72s" repeatCount="indefinite"/>
+                  <image x="0" y="0" width="150" height="264"
+                    preserveAspectRatio="xMidYMax meet"
+                    image-rendering="pixelated"
+                    href="data:image/png;base64,$PNG_B64"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
     </g>
   </g>
   <g id="maodie-static" style="display:none">
