@@ -72,23 +72,23 @@ cat > "$OUT" <<SVG
   </style>
   <g id="maodie-motion">
     <animateTransform attributeName="transform" type="translate"
-      values="24 0;1064 0;1064 0;24 0;24 0"
+      values="24 0;1068 0;1068 0;24 0;24 0"
       keyTimes="0;0.39;0.50;0.89;1"
       dur="24s" repeatCount="indefinite"/>
-    <ellipse cx="56" cy="190" rx="34" ry="5" fill="#000" opacity="0.16"/>
+    <ellipse cx="54" cy="186" rx="33" ry="5" fill="#000" opacity="0.16"/>
     <g>
       <animateTransform attributeName="transform" type="translate"
         values="0 5;0 1;0 4;0 0;0 5"
         dur="0.82s" repeatCount="indefinite"/>
-      <image x="0" y="0" width="112" height="192"
+      <image x="0" y="0" width="108" height="186"
         preserveAspectRatio="xMidYMax meet"
         image-rendering="pixelated"
         href="data:image/png;base64,$PNG_B64"/>
     </g>
   </g>
   <g id="maodie-static" style="display:none">
-    <ellipse cx="600" cy="190" rx="34" ry="5" fill="#000" opacity="0.16"/>
-    <image x="544" y="0" width="112" height="192"
+    <ellipse cx="600" cy="186" rx="33" ry="5" fill="#000" opacity="0.16"/>
+    <image x="546" y="0" width="108" height="186"
       preserveAspectRatio="xMidYMax meet"
       image-rendering="pixelated"
       href="data:image/png;base64,$PNG_B64"/>
