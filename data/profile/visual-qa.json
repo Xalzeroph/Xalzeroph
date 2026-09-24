@@ -2,9 +2,9 @@
   "contract": "profile-visual-qa-v1",
   "renderContract": 81,
   "summary": {
-    "surfaces": 164,
-    "animated": 164,
-    "totalAnimations": 7648,
+    "surfaces": 165,
+    "animated": 165,
+    "totalAnimations": 7650,
     "failures": 0
   },
   "budgets": {
@@ -134,7 +134,7 @@
       "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     "open": {
       "surface": "profile-footprint-dark",
@@ -2603,6 +2603,34 @@
       "maxDuration": 23.6
     },
     {
+      "surface": "profile-maodie-pixel",
+      "file": "assets/profile-maodie-pixel.svg",
+      "width": 1200,
+      "height": 200,
+      "aspect": 6,
+      "animationCount": 2,
+      "textCount": 0,
+      "shapeCount": 2,
+      "filters": 0,
+      "turbulence": 0,
+      "displacement": 0,
+      "gradients": 0,
+      "colorCount": 0,
+      "reducedMotion": true,
+      "contract": 81,
+      "artContract": 0,
+      "artSurface": "",
+      "perceptualContract": "",
+      "perceptualTimeScale": 0,
+      "supportNebulaClusters": 0,
+      "deepFieldObjects": 0,
+      "prominentGalaxies": 0,
+      "animatedStars": 0,
+      "cosmicDensityPolicy": "",
+      "minDuration": 0.82,
+      "maxDuration": 24
+    },
+    {
       "surface": "profile-metrics-dark",
       "file": "assets/profile-metrics-dark.svg",
       "width": 1200,
@@ -4196,7 +4224,7 @@
       "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-systems-light",
@@ -4224,7 +4252,7 @@
       "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-systems-mobile-dark",
@@ -4252,7 +4280,7 @@
       "animatedStars": 73,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.94,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-systems-mobile-light",
@@ -4280,7 +4308,7 @@
       "animatedStars": 73,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.94,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-systems-mobile-zh-dark",
@@ -4308,7 +4336,7 @@
       "animatedStars": 73,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.94,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-systems-mobile-zh-light",
@@ -4336,7 +4364,7 @@
       "animatedStars": 73,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.94,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-systems-zh-dark",
@@ -4364,7 +4392,7 @@
       "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-systems-zh-light",
@@ -4392,7 +4420,7 @@
       "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 46.9
+      "maxDuration": 47
     },
     {
       "surface": "profile-terrain-dark",

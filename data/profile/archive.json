@@ -171,7 +171,7 @@
         "stars": 12,
         "forks": 1,
         "active30": 4,
-        "contributions365": 8017,
+        "contributions365": 8020,
         "activeDays365": 51,
         "releases": 3,
         "externalPullRequests": 620,
@@ -217,23 +217,23 @@
           }
         },
         "languageShares": {
-          "Python": 75.7616,
-          "Rust": 7.102168,
-          "HTML": 5.387422,
-          "Java": 5.301025,
-          "TypeScript": 4.674866,
-          "JavaScript": 0.869078,
-          "TeX": 0.479752,
-          "Shell": 0.17664,
-          "PowerShell": 0.06151,
-          "Dockerfile": 0.047143,
-          "C#": 0.033843,
-          "CSS": 0.033657,
-          "CMake": 0.031402,
-          "Batchfile": 0.020318,
-          "Jinja": 0.00862,
-          "GLSL": 0.008431,
-          "Makefile": 0.002526
+          "Python": 75.830851,
+          "Rust": 7.080727,
+          "HTML": 5.371158,
+          "Java": 5.285022,
+          "TypeScript": 4.660753,
+          "JavaScript": 0.866455,
+          "TeX": 0.478303,
+          "Shell": 0.18003,
+          "PowerShell": 0.061324,
+          "Dockerfile": 0.047001,
+          "C#": 0.03374,
+          "CSS": 0.033556,
+          "CMake": 0.031307,
+          "Batchfile": 0.020257,
+          "Jinja": 0.008594,
+          "GLSL": 0.008405,
+          "Makefile": 0.002518
         },
         "researchSignals": {
           "recovery": 3.75,
@@ -324,7 +324,7 @@
       "starDelta": 1,
       "followerDelta": 1,
       "peakStars": 12,
-      "peakContributions365": 8017
+      "peakContributions365": 8020
     }
   ],
   "years": [
@@ -498,7 +498,7 @@
         "stars": 12,
         "forks": 1,
         "active30": 4,
-        "contributions365": 8017,
+        "contributions365": 8020,
         "activeDays365": 51,
         "releases": 3,
         "externalPullRequests": 620,
@@ -544,23 +544,23 @@
           }
         },
         "languageShares": {
-          "Python": 75.7616,
-          "Rust": 7.102168,
-          "HTML": 5.387422,
-          "Java": 5.301025,
-          "TypeScript": 4.674866,
-          "JavaScript": 0.869078,
-          "TeX": 0.479752,
-          "Shell": 0.17664,
-          "PowerShell": 0.06151,
-          "Dockerfile": 0.047143,
-          "C#": 0.033843,
-          "CSS": 0.033657,
-          "CMake": 0.031402,
-          "Batchfile": 0.020318,
-          "Jinja": 0.00862,
-          "GLSL": 0.008431,
-          "Makefile": 0.002526
+          "Python": 75.830851,
+          "Rust": 7.080727,
+          "HTML": 5.371158,
+          "Java": 5.285022,
+          "TypeScript": 4.660753,
+          "JavaScript": 0.866455,
+          "TeX": 0.478303,
+          "Shell": 0.18003,
+          "PowerShell": 0.061324,
+          "Dockerfile": 0.047001,
+          "C#": 0.03374,
+          "CSS": 0.033556,
+          "CMake": 0.031307,
+          "Batchfile": 0.020257,
+          "Jinja": 0.008594,
+          "GLSL": 0.008405,
+          "Makefile": 0.002518
         },
         "researchSignals": {
           "recovery": 3.75,
@@ -651,7 +651,7 @@
       "starDelta": 1,
       "followerDelta": 1,
       "peakStars": 12,
-      "peakContributions365": 8017
+      "peakContributions365": 8020
     }
   ]
 }
