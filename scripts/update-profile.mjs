@@ -5546,9 +5546,10 @@ const achievementWallMarkdown = (locale = 'en') => {
     rows.join('') + '</table>\n\n</details>';
 };
 const profilePetMarkdown = (locale = 'en') =>
-  '<p align="center" data-profile-pet="maodie-pixel-v2">' +
+  '<p align="center" data-profile-pet="maodie-pixel-v3">' +
     '<img alt="' + (locale === 'zh' ? '像素耄耋桌宠' : 'Pixel maodie desk pet') +
-    '" src="./assets/profile-maodie-pixel.svg" width="100%">' +
+    '" src="https://raw.githubusercontent.com/' + encodeURIComponent(username) + '/' +
+      encodeURIComponent(username) + '/main/assets/profile-maodie-pixel.svg?pet=3" width="100%">' +
   '</p>';
 
 const currentSignalMarkdown = (locale = 'en') => {
