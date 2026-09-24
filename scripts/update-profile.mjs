@@ -5549,7 +5549,7 @@ const profilePetMarkdown = (locale = 'en') =>
   '<p align="center" data-profile-pet="maodie-pixel-v3">' +
     '<img alt="' + (locale === 'zh' ? '像素耄耋桌宠' : 'Pixel maodie desk pet') +
     '" src="https://raw.githubusercontent.com/' + encodeURIComponent(username) + '/' +
-      encodeURIComponent(username) + '/main/assets/profile-maodie-pixel.svg?pet=3" width="100%">' +
+      encodeURIComponent(username) + '/main/assets/profile-maodie-pixel.svg?v=' + PROFILE_RENDER_CONTRACT + '" width="100%">' +
   '</p>';
 
 const currentSignalMarkdown = (locale = 'en') => {
