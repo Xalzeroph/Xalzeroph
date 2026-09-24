@@ -59,6 +59,7 @@ RENDER_CONTRACT="$(
   -resize 50x88! \
   -colors 64 -dither None \
   -filter point -resize 150x264! \
+  -channel A -threshold 50% +channel \
   -strip "$TMP/pixel.png"
 
 PNG_B64="$(base64 -w0 "$TMP/pixel.png")"
