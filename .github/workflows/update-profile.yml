@@ -47,8 +47,8 @@ jobs:
       - name: Ensure deterministic rendering tools
         run: |
           missing=()
+          command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            command -v convert >/dev/null 2>&1 || command -v magick >/dev/null 2>&1 || missing+=(imagemagick)
             command -v rsvg-convert >/dev/null 2>&1 || missing+=(librsvg2-bin)
           fi
           if [ "${#missing[@]}" -gt 0 ]; then
@@ -61,6 +61,9 @@ jobs:
       - name: Capture committed visual baseline
         if: github.event_name == 'pull_request'
         run: bash scripts/render-profile-qa.sh baseline
+
+      - name: Render pixel maodie desk pet
+        run: bash scripts/render-maodie-pet.sh
 
       - name: Generate contribution snake
         uses: Platane/snk/svg-only@v3.5.0

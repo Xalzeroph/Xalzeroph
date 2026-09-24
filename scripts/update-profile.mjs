@@ -5545,20 +5545,28 @@ const achievementWallMarkdown = (locale = 'en') => {
   return '<details open>\n' + summary + '\n\n<br>\n\n<table>' +
     rows.join('') + '</table>\n\n</details>';
 };
+const profilePetMarkdown = (locale = 'en') =>
+  '<p align="center" data-profile-pet="maodie-pixel-v2">' +
+    '<img alt="' + (locale === 'zh' ? '像素耄耋桌宠' : 'Pixel maodie desk pet') +
+    '" src="./assets/profile-maodie-pixel.svg" width="100%">' +
+  '</p>';
+
 const currentSignalMarkdown = (locale = 'en') => {
   const labels=locale==='zh'
     ? {title:'实时工作',building:'构建中',shipping:'已发布',contributing:'协作中'}
     : {title:'LIVE WORK',building:'BUILDING',shipping:'SHIPPING',contributing:'CONTRIBUTING'};
+  const pet=profilePetMarkdown(locale);
   const lanes=[];
   if(currentNow.building) lanes.push({id:'building',body:linkChip(currentNow.building.repository,currentNow.building.url,{strong:true})});
   if(currentNow.shipping) lanes.push({id:'shipping',body:linkChip(currentNow.shipping.repository,currentNow.shipping.url,{kind:'release',strong:true})});
   if(currentNow.contributing) lanes.push({id:'contributing',body:linkChip(currentNow.contributing.repository,currentNow.contributing.url,{kind:'pr',strong:true})});
-  if(!lanes.length) return '<p align="center"><sub><b>'+labels.title+'</b></sub></p><p align="center"><sub>—</sub></p>';
+  if(!lanes.length) return pet+'<p align="center"><sub><b>'+labels.title+'</b></sub></p><p align="center"><sub>—</sub></p>';
   const laneWidth=(100/lanes.length).toFixed(3);
   const cells=lanes.map(lane=>
     '<td width="'+laneWidth+'%" align="center" valign="middle"><sub><b>'+labels[lane.id]+'</b></sub><br>'+lane.body+'</td>'
   ).join('');
-  return '<p align="center"><sub><b>'+labels.title+'</b></sub></p>'+
+  return pet+
+    '<p align="center"><sub><b>'+labels.title+'</b></sub></p>'+
     '<table width="100%" data-profile-now-layout="full-width-signal-rail" data-profile-now-style="editorial-v2" data-live-lane-count="'+lanes.length+'"><tbody><tr>'+cells+'</tr></tbody></table>';
 };
 
@@ -6655,6 +6663,7 @@ const applyDisclosurePolicy = (source, locale = 'en') => {
 
 const patchReadme = async (target, locale) => {
   let source = await fs.readFile(target, 'utf8');
+  source = source.replace(/\n?<p align="right" data-profile-pet="maodie-pixel-v1">[\s\S]*?<\/p>\s*/g, '\n');
   source = normalizeOptionalSurfaceShells(source);
   source = replaceLanguageSwitch(source, locale);
   for (const marker of markerOrder) {
