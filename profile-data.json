@@ -1,6 +1,6 @@
 {
   "schemaVersion": 14,
-  "snapshotHash": "b3b78a801f04392333fee6b36573852b0322ffb0dbc47ca7821de32ae86d5e29",
+  "snapshotHash": "f2660ba761e53706bfe6b078178c575051121ae651578ca089932390430e6c0d",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -43,7 +43,7 @@
     "building": {
       "repository": "Noetrium",
       "url": "https://github.com/Xalzeroph/Noetrium",
-      "pushedAt": "2026-09-24T15:56:25Z",
+      "pushedAt": "2026-09-24T16:05:38Z",
       "language": "Python",
       "stars": 3
     },
@@ -70,7 +70,7 @@
   },
   "visualModel": {
     "signals": {
-      "languageDiversity": 0.3354272506816532,
+      "languageDiversity": 0.3352390149664499,
       "repositoryConcentration": 0.2631578947368421,
       "repositoryActivity": 0.6666666666666666,
       "contributionBurstiness": 0.8345753086052935,
@@ -85,9 +85,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.842369,
-        "amplitudeScale": 1.159943,
-        "durationScale": 0.866898,
+        "energy": 0.842346,
+        "amplitudeScale": 1.159937,
+        "durationScale": 0.866904,
         "composition": {
           "centerX": 0.4967,
           "centerY": 0.4965,
@@ -102,9 +102,9 @@
       },
       "galaxy": {
         "seed": "6dd0bfb4",
-        "energy": 0.663374,
-        "amplitudeScale": 1.029551,
-        "durationScale": 0.957766,
+        "energy": 0.663336,
+        "amplitudeScale": 1.029541,
+        "durationScale": 0.957775,
         "composition": {
           "centerX": 0.5054,
           "centerY": 0.504,
@@ -112,16 +112,16 @@
           "baseRotation": 25.338,
           "eccentricity": 0.5611,
           "dustDensity": 0.7279,
-          "starDensity": 0.7406,
+          "starDensity": 0.7405,
           "glow": 0.6146,
           "armTwist": 0.6458
         }
       },
       "research": {
         "seed": "88e54e31",
-        "energy": 0.753752,
-        "amplitudeScale": 1.098131,
-        "durationScale": 0.910377,
+        "energy": 0.753714,
+        "amplitudeScale": 1.098121,
+        "durationScale": 0.910386,
         "composition": {
           "centerX": 0.4876,
           "centerY": 0.49,
@@ -136,14 +136,14 @@
       },
       "systems": {
         "seed": "bc327112",
-        "energy": 0.528724,
-        "amplitudeScale": 1.013842,
-        "durationScale": 0.980813,
+        "energy": 0.528634,
+        "amplitudeScale": 1.013819,
+        "durationScale": 0.980836,
         "composition": {
           "centerX": 0.4963,
           "centerY": 0.4962,
           "rotationDirection": -1,
-          "baseRotation": 19.339,
+          "baseRotation": 19.338,
           "eccentricity": 0.535,
           "dustDensity": 0.7412,
           "starDensity": 0.8058,
@@ -224,7 +224,7 @@
       "policy": "relative-domain-energy-v1",
       "weights": {
         "research": 0.8045,
-        "systems": 0.6043,
+        "systems": 0.6042,
         "open": 1,
         "observatory": 0.7423,
         "activity": 0.9592,
@@ -260,15 +260,15 @@
       "diagnostics": {
         "systems": {
           "count": 5,
-          "coverage": 0.9295782915488288,
-          "entropy": 0.9138039937636723,
-          "targetCoverage": 0.9262086390021875
+          "coverage": 0.9295786153288251,
+          "entropy": 0.9138031978724448,
+          "targetCoverage": 0.9262085116595912
         },
         "languages": {
           "count": 3,
-          "coverage": 0.8828273514377819,
-          "entropy": 0.3354272506816532,
-          "targetCoverage": 0.8336683601090645
+          "coverage": 0.8829200937120623,
+          "entropy": 0.33523901496644987,
+          "targetCoverage": 0.833638242394632
         },
         "researchSignals": {
           "count": 10,
@@ -278,33 +278,33 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9475092958123197,
-          "entropy": 0.948796352029935,
-          "targetCoverage": 0.9318074163247896
+          "coverage": 0.9475101516859169,
+          "entropy": 0.9487946390082319,
+          "targetCoverage": 0.9318071422413171
         },
         "contributorProjects": {
           "count": 2,
-          "coverage": 0.9789871225104293,
-          "entropy": 0.4453184646778767,
-          "targetCoverage": 0.8512509543484603
+          "coverage": 0.9789871208279931,
+          "entropy": 0.44531846892978955,
+          "targetCoverage": 0.8512509550287664
         },
         "collaborationRepositories": {
           "count": 2,
-          "coverage": 0.9749879666105883,
-          "entropy": 0.4545783337751385,
-          "targetCoverage": 0.8527325334040222
+          "coverage": 0.9749879646156897,
+          "entropy": 0.45457833860369806,
+          "targetCoverage": 0.8527325341765917
         },
         "collaborationPullRequests": {
           "count": 6,
-          "coverage": 0.9043105662818806,
-          "entropy": 0.7602306715643445,
-          "targetCoverage": 0.9016369074502951
+          "coverage": 0.9043105452612783,
+          "entropy": 0.7602307027874395,
+          "targetCoverage": 0.9016369124459903
         },
         "releases": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9647799759452608,
-          "targetCoverage": 0.9343647961512418
+          "entropy": 0.9647799759452605,
+          "targetCoverage": 0.9343647961512417
         },
         "publications": {
           "count": 0,
@@ -458,8 +458,8 @@
         "hasDiscussions": true,
         "isTemplate": false,
         "createdAt": "2026-08-20T15:28:20Z",
-        "pushedAt": "2026-09-24T15:56:25Z",
-        "updatedAt": "2026-09-24T15:56:29Z",
+        "pushedAt": "2026-09-24T16:05:38Z",
+        "updatedAt": "2026-09-24T16:05:42Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -3621,7 +3621,7 @@
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
             "adoptionSignal": 57121,
-            "impactScore": 644.726885
+            "impactScore": 644.725813
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -3647,7 +3647,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
             "adoptionSignal": 12127,
-            "impactScore": 475.096624
+            "impactScore": 475.095834
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3668,7 +3668,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
             "lastPullRequestTitle": "docs: add Secret rotation",
             "adoptionSignal": 1,
-            "impactScore": 7.630928
+            "impactScore": 7.630916
           },
           {
             "repository": "00zero-zero/agent-runtime-engineering-notes",
@@ -3689,7 +3689,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
             "lastPullRequestTitle": "docs: add metric provenance guide",
             "adoptionSignal": 1,
-            "impactScore": 6.874317
+            "impactScore": 6.874306
           },
           {
             "repository": "00zero-zero/github-collaboration-lab",
@@ -3710,7 +3710,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
             "lastPullRequestTitle": "chore: add markdownlint configuration",
             "adoptionSignal": 1,
-            "impactScore": 5.078751
+            "impactScore": 5.078743
           },
           {
             "repository": "00zero-zero/research-reproducibility-notes",
@@ -3731,7 +3731,7 @@
             "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
             "lastPullRequestTitle": "docs: add hardware provenance guide",
             "adoptionSignal": 1,
-            "impactScore": 4.451779
+            "impactScore": 4.451772
           }
         ]
       },
@@ -3862,7 +3862,7 @@
           "url": "https://github.com/browser-use/jev-ultrafast",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 19650,
+          "stars": 19651,
           "commits": 0,
           "pullRequests": 1,
           "reviews": 0,
@@ -4668,88 +4668,88 @@
   "languages": [
     {
       "name": "Python",
-      "bytes": 19694646,
-      "percent": 75.830851
+      "bytes": 19715219,
+      "percent": 75.849981
     },
     {
       "name": "Rust",
       "bytes": 1838993,
-      "percent": 7.080727
+      "percent": 7.075122
     },
     {
       "name": "HTML",
       "bytes": 1394987,
-      "percent": 5.371158
+      "percent": 5.366906
     },
     {
       "name": "Java",
       "bytes": 1372616,
-      "percent": 5.285022
+      "percent": 5.280839
     },
     {
       "name": "TypeScript",
       "bytes": 1210482,
-      "percent": 4.660753
+      "percent": 4.657064
     },
     {
       "name": "JavaScript",
       "bytes": 225034,
-      "percent": 0.866455
+      "percent": 0.865769
     },
     {
       "name": "TeX",
       "bytes": 124224,
-      "percent": 0.478303
+      "percent": 0.477925
     },
     {
       "name": "Shell",
       "bytes": 46757,
-      "percent": 0.18003
+      "percent": 0.179887
     },
     {
       "name": "PowerShell",
       "bytes": 15927,
-      "percent": 0.061324
+      "percent": 0.061276
     },
     {
       "name": "Dockerfile",
       "bytes": 12207,
-      "percent": 0.047001
+      "percent": 0.046964
     },
     {
       "name": "C#",
       "bytes": 8763,
-      "percent": 0.03374
+      "percent": 0.033714
     },
     {
       "name": "CSS",
       "bytes": 8715,
-      "percent": 0.033556
+      "percent": 0.033529
     },
     {
       "name": "CMake",
       "bytes": 8131,
-      "percent": 0.031307
+      "percent": 0.031282
     },
     {
       "name": "Batchfile",
       "bytes": 5261,
-      "percent": 0.020257
+      "percent": 0.020241
     },
     {
       "name": "Jinja",
       "bytes": 2232,
-      "percent": 0.008594
+      "percent": 0.008587
     },
     {
       "name": "GLSL",
       "bytes": 2183,
-      "percent": 0.008405
+      "percent": 0.008399
     },
     {
       "name": "Makefile",
       "bytes": 654,
-      "percent": 0.002518
+      "percent": 0.002516
     }
   ],
   "researchSignals": [
@@ -4758,7 +4758,7 @@
       "score": 3.75,
       "repositoryCount": 3,
       "stars": 9,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "AnchorBell",
         "Charterion",
@@ -4784,7 +4784,7 @@
       "score": 20.643856,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -4805,7 +4805,7 @@
       "score": 20.643856,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -4826,7 +4826,7 @@
       "score": 20.643856,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -4847,7 +4847,7 @@
       "score": 20.643856,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -4889,7 +4889,7 @@
       "score": 11.571928,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -4910,7 +4910,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -4931,7 +4931,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Charterion",
         "Noetrium"
@@ -4952,7 +4952,7 @@
       "score": 2.5,
       "repositoryCount": 2,
       "stars": 6,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "AnchorBell",
         "Noetrium"
@@ -5058,7 +5058,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5074,7 +5074,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5090,7 +5090,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5106,7 +5106,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5122,7 +5122,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5138,7 +5138,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5154,7 +5154,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5170,7 +5170,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5186,7 +5186,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5202,7 +5202,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5218,7 +5218,7 @@
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5458,7 +5458,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5474,7 +5474,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5490,7 +5490,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5506,7 +5506,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5522,7 +5522,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5538,7 +5538,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -5554,7 +5554,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
-      "latest": 1790265385000,
+      "latest": 1790265938000,
       "repositories": [
         "Noetrium"
       ],
@@ -6249,8 +6249,8 @@
           "forks": 1,
           "subscribers": 1,
           "openIssues": 2,
-          "pushedAt": "2026-09-24T15:56:25Z",
-          "updatedAt": "2026-09-24T15:56:29Z",
+          "pushedAt": "2026-09-24T16:05:38Z",
+          "updatedAt": "2026-09-24T16:05:42Z",
           "createdAt": "2026-08-20T15:28:20Z"
         },
         {
@@ -6345,23 +6345,23 @@
         "TypeScript"
       ],
       "languageShares": {
-        "Python": 75.830851,
-        "Rust": 7.080727,
-        "HTML": 5.371158,
-        "Java": 5.285022,
-        "TypeScript": 4.660753,
-        "JavaScript": 0.866455,
-        "TeX": 0.478303,
-        "Shell": 0.18003,
-        "PowerShell": 0.061324,
-        "Dockerfile": 0.047001,
-        "C#": 0.03374,
-        "CSS": 0.033556,
-        "CMake": 0.031307,
-        "Batchfile": 0.020257,
-        "Jinja": 0.008594,
-        "GLSL": 0.008405,
-        "Makefile": 0.002518
+        "Python": 75.849981,
+        "Rust": 7.075122,
+        "HTML": 5.366906,
+        "Java": 5.280839,
+        "TypeScript": 4.657064,
+        "JavaScript": 0.865769,
+        "TeX": 0.477925,
+        "Shell": 0.179887,
+        "PowerShell": 0.061276,
+        "Dockerfile": 0.046964,
+        "C#": 0.033714,
+        "CSS": 0.033529,
+        "CMake": 0.031282,
+        "Batchfile": 0.020241,
+        "Jinja": 0.008587,
+        "GLSL": 0.008399,
+        "Makefile": 0.002516
       },
       "topics": [
         "agent",
@@ -6596,17 +6596,17 @@
         "activeDayRatio": 0,
         "burstiness": 0,
         "activeRepositoryRatio": 0.666667,
-        "medianRepositoryInactivityDays": 5.303
+        "medianRepositoryInactivityDays": 5.306
       },
       "diversity": {
-        "languageEntropy": 0.335427,
+        "languageEntropy": 0.335239,
         "researchTopicEntropy": 0.896782,
         "technologyEntropy": 0.898244
       },
       "portfolio": {
         "starGini": 0.25,
         "topRepositoryStarShare": 0.25,
-        "weightedAgeDays": 53.194,
+        "weightedAgeDays": 53.197,
         "repositories": 6,
         "nextStarMilestone": 25,
         "epochs": [
@@ -6632,22 +6632,22 @@
       },
       "workflowHealth": {
         "repositoriesObserved": 4,
-        "completed": 39,
-        "successes": 28,
+        "completed": 37,
+        "successes": 26,
         "failures": 3,
-        "successRate": 0.717949,
+        "successRate": 0.702703,
         "byRepository": [
           {
             "repository": "Noetrium",
             "sample": 10,
-            "completed": 9,
-            "successes": 2,
+            "completed": 7,
+            "successes": 0,
             "failures": 0,
-            "successRate": 0.222222,
-            "latestStatus": "in_progress",
+            "successRate": 0,
+            "latestStatus": "pending",
             "latestConclusion": "",
-            "latestAt": "2026-09-24T15:54:51Z",
-            "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36023381874"
+            "latestAt": "2026-09-24T16:05:41Z",
+            "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36024925075"
           },
           {
             "repository": "AnchorBell",
@@ -6716,27 +6716,27 @@
       "repositoryMomentum": [
         {
           "repository": "Noetrium",
-          "score": 0.786084
+          "score": 0.786099
         },
         {
           "repository": "Charterion",
-          "score": 0.732906
+          "score": 0.732893
         },
         {
           "repository": "AnchorBell",
-          "score": 0.703496
+          "score": 0.703483
         },
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.672483
+          "score": 0.672471
         },
         {
           "repository": "C-ACT",
-          "score": 0.426208
+          "score": 0.4262
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.350164
+          "score": 0.35016
         }
       ]
     },
@@ -6812,21 +6812,21 @@
           "openIssues": 2,
           "workflowHealth": {
             "sample": 10,
-            "completed": 9,
-            "successes": 2,
+            "completed": 7,
+            "successes": 0,
             "failures": 0,
-            "successRate": 0.222222,
-            "latestStatus": "in_progress",
+            "successRate": 0,
+            "latestStatus": "pending",
             "latestConclusion": "",
-            "latestAt": "2026-09-24T15:54:51Z",
-            "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36023381874"
+            "latestAt": "2026-09-24T16:05:41Z",
+            "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36024925075"
           },
           "createdAt": "2026-08-20T15:28:20Z",
-          "pushedAt": "2026-09-24T15:56:25Z",
+          "pushedAt": "2026-09-24T16:05:38Z",
           "physics": {
             "mass": 3.079442,
-            "luminosity": 0.99997,
-            "orbitRadius": 0.46374,
+            "luminosity": 0.999999,
+            "orbitRadius": 0.463738,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.420204
@@ -6877,8 +6877,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.970941,
-            "orbitRadius": 0.477778,
+            "luminosity": 0.970917,
+            "orbitRadius": 0.47778,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -6932,8 +6932,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.970927,
-            "orbitRadius": 0.477779,
+            "luminosity": 0.970903,
+            "orbitRadius": 0.477781,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.333333
@@ -6978,8 +6978,8 @@
           "pushedAt": "2026-09-17T14:27:01Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.94282,
-            "orbitRadius": 0.540287,
+            "luminosity": 0.942796,
+            "orbitRadius": 0.540289,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7013,8 +7013,8 @@
           "pushedAt": "2026-07-18T13:10:49Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.566853,
-            "orbitRadius": 0.587608,
+            "luminosity": 0.566839,
+            "orbitRadius": 0.58761,
             "orbitPhase": 0.96131,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7067,8 +7067,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.355087,
-            "orbitRadius": 0.621326,
+            "luminosity": 0.355078,
+            "orbitRadius": 0.621328,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7154,23 +7154,23 @@
       "contract": "profile-change-graph-v1",
       "domains": {
         "identity": {
-          "hash": "c6fa4ed73c618a19c91d4a966c373c6f3f8968b346ec2d720bb58ebbbb7bcf62",
+          "hash": "7804736dcab27e2ffc4569d797933acbe4ec3cd3e1f7442a29fcd0514d9cabee",
           "previousHash": "c6fa4ed73c618a19c91d4a966c373c6f3f8968b346ec2d720bb58ebbbb7bcf62",
-          "changed": false
+          "changed": true
         },
         "portfolio": {
-          "hash": "0786ad702dfc1a6da9e069a079a4cc7942f7cd2627594e705c57a73429be2f24",
+          "hash": "e5f5f7c97d2516dc1860c6baeb3f873ef104c00f9532b6fb93ffa246f7c03e0b",
           "previousHash": "0786ad702dfc1a6da9e069a079a4cc7942f7cd2627594e705c57a73429be2f24",
-          "changed": false
+          "changed": true
         },
         "research": {
-          "hash": "bc16b97e4c45fa4d34eb040a2bd7409fa24afa4853b10d98cf762f3b97e3d1d0",
+          "hash": "66ba587775df33d6bee7e585b2fee349535684569c85d9c0fc85f78bce9dac1f",
           "previousHash": "bc16b97e4c45fa4d34eb040a2bd7409fa24afa4853b10d98cf762f3b97e3d1d0",
-          "changed": false
+          "changed": true
         },
         "openSource": {
-          "hash": "5523e9347cf773e3536d0f65f1c237d9b942d0bcdb9b8173282aa727bfb4a11e",
-          "previousHash": "0d0c7d83dae9fb8d49ec69076db07fadd535edaa3a19afa1f2761521ce7ed764",
+          "hash": "020b11bde91cd79ce639130ee3b68c1587d8bd0c597b7afd3006999a250ea3cc",
+          "previousHash": "5523e9347cf773e3536d0f65f1c237d9b942d0bcdb9b8173282aa727bfb4a11e",
           "changed": true
         },
         "activity": {
@@ -7184,18 +7184,22 @@
           "changed": false
         },
         "archive": {
-          "hash": "fd3a2e455febf45c8a2d89161c32289945d5284bc9aca04bb16509173cda5704",
+          "hash": "34c3aa67501968cdd46655c1b982e026fee9b956dd88dcd8b5085d883369022a",
           "previousHash": "fd3a2e455febf45c8a2d89161c32289945d5284bc9aca04bb16509173cda5704",
-          "changed": false
+          "changed": true
         },
         "navigation": {
-          "hash": "9ae085f8f0475f230a0a2603295fd8f07121ff3fb9c28569b7d70f6a3460ca4f",
-          "previousHash": "5ccb1d133952b335055c965dc9bdce15d207ef49e373a33ac598407d165888c9",
+          "hash": "d961a460a0a6fe7058fd267b6d0386e0725e5c2627082c70ca3e6b50aba4fbba",
+          "previousHash": "9ae085f8f0475f230a0a2603295fd8f07121ff3fb9c28569b7d70f6a3460ca4f",
           "changed": true
         }
       },
       "changedDomains": [
+        "identity",
+        "portfolio",
+        "research",
         "openSource",
+        "archive",
         "navigation"
       ]
     },
@@ -7777,23 +7781,23 @@
             }
           },
           "languageShares": {
-            "Python": 75.830851,
-            "Rust": 7.080727,
-            "HTML": 5.371158,
-            "Java": 5.285022,
-            "TypeScript": 4.660753,
-            "JavaScript": 0.866455,
-            "TeX": 0.478303,
-            "Shell": 0.18003,
-            "PowerShell": 0.061324,
-            "Dockerfile": 0.047001,
-            "C#": 0.03374,
-            "CSS": 0.033556,
-            "CMake": 0.031307,
-            "Batchfile": 0.020257,
-            "Jinja": 0.008594,
-            "GLSL": 0.008405,
-            "Makefile": 0.002518
+            "Python": 75.849981,
+            "Rust": 7.075122,
+            "HTML": 5.366906,
+            "Java": 5.280839,
+            "TypeScript": 4.657064,
+            "JavaScript": 0.865769,
+            "TeX": 0.477925,
+            "Shell": 0.179887,
+            "PowerShell": 0.061276,
+            "Dockerfile": 0.046964,
+            "C#": 0.033714,
+            "CSS": 0.033529,
+            "CMake": 0.031282,
+            "Batchfile": 0.020241,
+            "Jinja": 0.008587,
+            "GLSL": 0.008399,
+            "Makefile": 0.002516
           },
           "researchSignals": {
             "recovery": 3.75,
@@ -8102,23 +8106,23 @@
             }
           },
           "languageShares": {
-            "Python": 75.830851,
-            "Rust": 7.080727,
-            "HTML": 5.371158,
-            "Java": 5.285022,
-            "TypeScript": 4.660753,
-            "JavaScript": 0.866455,
-            "TeX": 0.478303,
-            "Shell": 0.18003,
-            "PowerShell": 0.061324,
-            "Dockerfile": 0.047001,
-            "C#": 0.03374,
-            "CSS": 0.033556,
-            "CMake": 0.031307,
-            "Batchfile": 0.020257,
-            "Jinja": 0.008594,
-            "GLSL": 0.008405,
-            "Makefile": 0.002518
+            "Python": 75.849981,
+            "Rust": 7.075122,
+            "HTML": 5.366906,
+            "Java": 5.280839,
+            "TypeScript": 4.657064,
+            "JavaScript": 0.865769,
+            "TeX": 0.477925,
+            "Shell": 0.179887,
+            "PowerShell": 0.061276,
+            "Dockerfile": 0.046964,
+            "C#": 0.033714,
+            "CSS": 0.033529,
+            "CMake": 0.031282,
+            "Batchfile": 0.020241,
+            "Jinja": 0.008587,
+            "GLSL": 0.008399,
+            "Makefile": 0.002516
           },
           "researchSignals": {
             "recovery": 3.75,
@@ -8264,14 +8268,14 @@
         ],
         "workflowHealth": {
           "sample": 10,
-          "completed": 9,
-          "successes": 2,
+          "completed": 7,
+          "successes": 0,
           "failures": 0,
-          "successRate": 0.222222,
-          "latestStatus": "in_progress",
+          "successRate": 0,
+          "latestStatus": "pending",
           "latestConclusion": "",
-          "latestAt": "2026-09-24T15:54:51Z",
-          "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36023381874"
+          "latestAt": "2026-09-24T16:05:41Z",
+          "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36024925075"
         }
       },
       "AnchorBell": {
@@ -8455,7 +8459,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "b3b78a801f04392333fee6b36573852b0322ffb0dbc47ca7821de32ae86d5e29",
+      "sourceHash": "f2660ba761e53706bfe6b078178c575051121ae651578ca089932390430e6c0d",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",
