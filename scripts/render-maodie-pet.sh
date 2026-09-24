@@ -37,6 +37,11 @@ fi
 
 mkdir -p "$ASSETS"
 
+RENDER_CONTRACT="$(
+  cd "$ROOT"
+  node --input-type=module -e "import { PROFILE_RENDER_CONTRACT } from './scripts/profile-visual-contracts.mjs'; process.stdout.write(String(PROFILE_RENDER_CONTRACT));"
+)"
+
 # Keep the whole sitting cat (head, torso, both forelegs and feet).  The mask
 # deliberately removes the shelf/background before the low-resolution pass.
 "${IM[@]}" "$TMP/source.png"   -crop 760x1330+155+245 +repage   "$TMP/crop.png"
@@ -54,11 +59,18 @@ PNG_B64="$(base64 -w0 "$TMP/pixel.png")"
 cat > "$OUT" <<SVG
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" role="img"
      aria-label="Pixel maodie desk pet"
+     data-render-contract="$RENDER_CONTRACT"
      data-profile-pet="maodie-pixel-v2"
      data-source-repository="$SOURCE_REPO"
      data-source-commit="$SOURCE_COMMIT"
      data-source-blob="$SOURCE_BLOB">
-  <g>
+  <style>
+    @media (prefers-reduced-motion: reduce) {
+      #maodie-motion { display: none; }
+      #maodie-static { display: inline; }
+    }
+  </style>
+  <g id="maodie-motion">
     <animateTransform attributeName="transform" type="translate"
       values="24 0;1064 0;1064 0;24 0;24 0"
       keyTimes="0;0.39;0.50;0.89;1"
@@ -73,6 +85,13 @@ cat > "$OUT" <<SVG
         image-rendering="pixelated"
         href="data:image/png;base64,$PNG_B64"/>
     </g>
+  </g>
+  <g id="maodie-static" style="display:none">
+    <ellipse cx="600" cy="190" rx="34" ry="5" fill="#000" opacity="0.16"/>
+    <image x="544" y="0" width="112" height="192"
+      preserveAspectRatio="xMidYMax meet"
+      image-rendering="pixelated"
+      href="data:image/png;base64,$PNG_B64"/>
   </g>
 </svg>
 SVG
