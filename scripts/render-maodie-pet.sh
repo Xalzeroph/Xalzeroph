@@ -52,7 +52,7 @@ RENDER_CONTRACT="$(
 
 # Pixelization is an actual raster transform: downsample -> color reduction ->
 # nearest-neighbour upscale.  No generative image model is involved.
-"${IM[@]}" "$TMP/cutout.png"   -resize 28x48!   -channel RGB -posterize 18 +channel   -filter point -resize 112x192!   -strip "$TMP/pixel.png"
+"${IM[@]}" "$TMP/cutout.png"   -resize 36x62!   -channel RGB -posterize 24 +channel   -filter point -resize 108x186!   -strip "$TMP/pixel.png"
 
 PNG_B64="$(base64 -w0 "$TMP/pixel.png")"
 
