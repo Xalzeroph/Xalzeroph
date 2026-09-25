@@ -4,7 +4,7 @@
   "summary": {
     "surfaces": 165,
     "animated": 165,
-    "totalAnimations": 7648,
+    "totalAnimations": 7652,
     "failures": 0
   },
   "budgets": {
@@ -30,9 +30,9 @@
       "width": 1200,
       "height": 500,
       "aspect": 2.4,
-      "animationCount": 133,
+      "animationCount": 134,
       "textCount": 12,
-      "shapeCount": 1060,
+      "shapeCount": 1061,
       "filters": 5,
       "turbulence": 0,
       "displacement": 0,
@@ -47,7 +47,7 @@
       "supportNebulaClusters": 8,
       "deepFieldObjects": 88,
       "prominentGalaxies": 14,
-      "animatedStars": 408,
+      "animatedStars": 409,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 6.46,
       "maxDuration": 50.3
@@ -116,7 +116,7 @@
       "aspect": 2.6667,
       "animationCount": 82,
       "textCount": 20,
-      "shapeCount": 218,
+      "shapeCount": 219,
       "filters": 2,
       "turbulence": 0,
       "displacement": 0,
@@ -131,7 +131,7 @@
       "supportNebulaClusters": 6,
       "deepFieldObjects": 28,
       "prominentGalaxies": 0,
-      "animatedStars": 82,
+      "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
       "maxDuration": 47
@@ -218,7 +218,7 @@
       "animatedStars": 91,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     "long": {
       "surface": "profile-archive-dark",
@@ -276,7 +276,7 @@
       "animatedStars": 91,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-activity-horizon-dark",
@@ -416,7 +416,7 @@
       "animatedStars": 91,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-activity-mobile-dark",
@@ -444,7 +444,7 @@
       "animatedStars": 79,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.4,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-activity-mobile-light",
@@ -472,7 +472,7 @@
       "animatedStars": 79,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.4,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-activity-mobile-zh-dark",
@@ -500,7 +500,7 @@
       "animatedStars": 79,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.4,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-activity-mobile-zh-light",
@@ -528,7 +528,7 @@
       "animatedStars": 79,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 3.4,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-activity-zh-dark",
@@ -556,7 +556,7 @@
       "animatedStars": 91,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-activity-zh-light",
@@ -584,7 +584,7 @@
       "animatedStars": 91,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
-      "maxDuration": 37.4
+      "maxDuration": 37.3
     },
     {
       "surface": "profile-adoption-horizon-dark",
@@ -1378,7 +1378,7 @@
       "aspect": 2.7907,
       "animationCount": 16,
       "textCount": 5,
-      "shapeCount": 550,
+      "shapeCount": 553,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -1406,7 +1406,7 @@
       "aspect": 2.7907,
       "animationCount": 16,
       "textCount": 5,
-      "shapeCount": 550,
+      "shapeCount": 553,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -1434,7 +1434,7 @@
       "aspect": 1.7143,
       "animationCount": 11,
       "textCount": 3,
-      "shapeCount": 434,
+      "shapeCount": 435,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -1462,7 +1462,7 @@
       "aspect": 1.7143,
       "animationCount": 11,
       "textCount": 3,
-      "shapeCount": 434,
+      "shapeCount": 435,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -1490,7 +1490,7 @@
       "aspect": 1.7143,
       "animationCount": 11,
       "textCount": 3,
-      "shapeCount": 434,
+      "shapeCount": 435,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -1518,7 +1518,7 @@
       "aspect": 1.7143,
       "animationCount": 11,
       "textCount": 3,
-      "shapeCount": 434,
+      "shapeCount": 435,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -1546,7 +1546,7 @@
       "aspect": 2.7907,
       "animationCount": 16,
       "textCount": 5,
-      "shapeCount": 550,
+      "shapeCount": 553,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -1574,7 +1574,7 @@
       "aspect": 2.7907,
       "animationCount": 16,
       "textCount": 5,
-      "shapeCount": 550,
+      "shapeCount": 553,
       "filters": 0,
       "turbulence": 0,
       "displacement": 0,
@@ -2272,9 +2272,9 @@
       "width": 1200,
       "height": 500,
       "aspect": 2.4,
-      "animationCount": 133,
+      "animationCount": 134,
       "textCount": 12,
-      "shapeCount": 1060,
+      "shapeCount": 1061,
       "filters": 5,
       "turbulence": 0,
       "displacement": 0,
@@ -2289,7 +2289,7 @@
       "supportNebulaClusters": 8,
       "deepFieldObjects": 88,
       "prominentGalaxies": 14,
-      "animatedStars": 408,
+      "animatedStars": 409,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 6.46,
       "maxDuration": 50.3
@@ -2300,9 +2300,9 @@
       "width": 1200,
       "height": 500,
       "aspect": 2.4,
-      "animationCount": 133,
+      "animationCount": 134,
       "textCount": 12,
-      "shapeCount": 1060,
+      "shapeCount": 1061,
       "filters": 5,
       "turbulence": 0,
       "displacement": 0,
@@ -2317,7 +2317,7 @@
       "supportNebulaClusters": 8,
       "deepFieldObjects": 88,
       "prominentGalaxies": 14,
-      "animatedStars": 408,
+      "animatedStars": 409,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 6.46,
       "maxDuration": 50.3
@@ -2440,9 +2440,9 @@
       "width": 1200,
       "height": 500,
       "aspect": 2.4,
-      "animationCount": 133,
+      "animationCount": 134,
       "textCount": 12,
-      "shapeCount": 1060,
+      "shapeCount": 1061,
       "filters": 5,
       "turbulence": 0,
       "displacement": 0,
@@ -2457,7 +2457,7 @@
       "supportNebulaClusters": 8,
       "deepFieldObjects": 88,
       "prominentGalaxies": 14,
-      "animatedStars": 408,
+      "animatedStars": 409,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 6.46,
       "maxDuration": 50.3
@@ -2468,9 +2468,9 @@
       "width": 1200,
       "height": 500,
       "aspect": 2.4,
-      "animationCount": 133,
+      "animationCount": 134,
       "textCount": 12,
-      "shapeCount": 1060,
+      "shapeCount": 1061,
       "filters": 5,
       "turbulence": 0,
       "displacement": 0,
@@ -2485,7 +2485,7 @@
       "supportNebulaClusters": 8,
       "deepFieldObjects": 88,
       "prominentGalaxies": 14,
-      "animatedStars": 408,
+      "animatedStars": 409,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 6.46,
       "maxDuration": 50.3
@@ -4206,7 +4206,7 @@
       "aspect": 2.6667,
       "animationCount": 82,
       "textCount": 20,
-      "shapeCount": 218,
+      "shapeCount": 219,
       "filters": 2,
       "turbulence": 0,
       "displacement": 0,
@@ -4221,7 +4221,7 @@
       "supportNebulaClusters": 6,
       "deepFieldObjects": 28,
       "prominentGalaxies": 0,
-      "animatedStars": 82,
+      "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
       "maxDuration": 47
@@ -4234,7 +4234,7 @@
       "aspect": 2.6667,
       "animationCount": 82,
       "textCount": 20,
-      "shapeCount": 218,
+      "shapeCount": 219,
       "filters": 2,
       "turbulence": 0,
       "displacement": 0,
@@ -4249,7 +4249,7 @@
       "supportNebulaClusters": 6,
       "deepFieldObjects": 28,
       "prominentGalaxies": 0,
-      "animatedStars": 82,
+      "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
       "maxDuration": 47
@@ -4374,7 +4374,7 @@
       "aspect": 2.6667,
       "animationCount": 82,
       "textCount": 20,
-      "shapeCount": 218,
+      "shapeCount": 219,
       "filters": 2,
       "turbulence": 0,
       "displacement": 0,
@@ -4389,7 +4389,7 @@
       "supportNebulaClusters": 6,
       "deepFieldObjects": 28,
       "prominentGalaxies": 0,
-      "animatedStars": 82,
+      "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
       "maxDuration": 47
@@ -4402,7 +4402,7 @@
       "aspect": 2.6667,
       "animationCount": 82,
       "textCount": 20,
-      "shapeCount": 218,
+      "shapeCount": 219,
       "filters": 2,
       "turbulence": 0,
       "displacement": 0,
@@ -4417,7 +4417,7 @@
       "supportNebulaClusters": 6,
       "deepFieldObjects": 28,
       "prominentGalaxies": 0,
-      "animatedStars": 82,
+      "animatedStars": 83,
       "cosmicDensityPolicy": "dense-deep-field-v1",
       "minDuration": 2.31,
       "maxDuration": 47
