@@ -23,7 +23,7 @@
 <!-- profile_identity ends -->
 
 <!-- identity_thesis starts -->
-<div data-profile-thesis="semantic-emphasis-v1"><p align="center"><strong>Finding structure. Building systems.</strong></p><p align="center"><sub>研究焦点</sub><br><b>AI Agents</b> &nbsp;·&nbsp; <b>LLM Agents</b> &nbsp;·&nbsp; <b>Multi Agent</b></p><p align="center"><sub>工程语言</sub><br><code>Python</code> &nbsp; <code>Rust</code> &nbsp; <code>HTML</code></p></div>
+<div data-profile-thesis="semantic-emphasis-v1"><p align="center"><strong>Finding structure. Building systems.</strong></p><p align="center"><sub>研究焦点</sub><br><b>AI Agents</b> &nbsp;·&nbsp; <b>LLM Agents</b> &nbsp;·&nbsp; <b>Multi Agent</b></p><p align="center"><sub>工程语言</sub><br><code>Python</code> &nbsp; <code>Rust</code></p></div>
 <!-- identity_thesis ends -->
 
 
