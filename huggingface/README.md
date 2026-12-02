@@ -1,5 +1,5 @@
 ---
-title: Xalzeroph · Research & Systems
+title: Xalzeroph
 emoji: 🌌
 colorFrom: blue
 colorTo: gray
