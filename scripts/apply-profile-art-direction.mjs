@@ -463,12 +463,40 @@ function footer(l,theme,mobile){
  b+=text(w/2,h-12,T(l,'From the unknown, through zero, toward infinity.','从未知，经零，走向无穷。'),ty.note,t.muted,{anchor:'middle',italic:true});
  return svg(w,h,T(l,'Identity coda','身份尾声'),b);
 }
-function liveWork(l){
+// Compose the complete activity row in one coordinate system; the whole row remains a native link.
+function liveRows(l){
  const n=D.now,t=(en,zh)=>T(l,en,zh),rows=[];
- if(n.building)rows.push(('<b>'+t('Building','正在构建')+'</b> &nbsp; '+actionLink(shortLabel(n.building.repository),n.building.url)+' &nbsp; <sub>'+date(n.building.pushedAt)+'</sub>'));
- if(n.shipping)rows.push(('<b>'+t('Shipping','最新发布')+'</b> &nbsp; '+actionLink(shortLabel(n.shipping.repository+' '+n.shipping.tag),n.shipping.url)+' &nbsp; <sub>'+date(n.shipping.publishedAt)+'</sub>'));
- if(n.contributing)rows.push(('<b>'+t('Contributing','开源贡献')+'</b> &nbsp; '+actionLink('#'+n.contributing.number,n.contributing.url)+' &nbsp; <sub>'+esc(n.contributing.repository.split('/').at(-1)+' · '+n.contributing.state)+'</sub>'));
- return rows.length?centered(rows.join('<br>')):'';
+ if(n.building)rows.push({id:'building',title:t('Building','正在构建'),label:n.building.repository,note:date(n.building.pushedAt),url:n.building.url});
+ if(n.shipping)rows.push({id:'shipping',title:t('Shipping','最新发布'),label:n.shipping.repository+' '+n.shipping.tag,note:date(n.shipping.publishedAt),url:n.shipping.url});
+ if(n.contributing)rows.push({id:'contributing',title:t('Contributing','开源贡献'),label:'#'+n.contributing.number,note:n.contributing.repository.split('/').at(-1)+' · '+n.contributing.state,url:n.contributing.url});
+ return rows;
+}
+const liveKey=(l,id)=>'live-'+l+'-'+id;
+function liveGeometry(rows){
+ const size=15,small=12,pad=12,gap=14;
+ const titleW=Math.ceil(Math.max(0,...rows.map(r=>units(r.title)*size)))+pad;
+ const badgeW=Math.ceil(Math.max(0,...rows.map(r=>units(r.label)*size)))+44;
+ const noteW=Math.ceil(Math.max(0,...rows.map(r=>units(r.note)*small)))+pad;
+ return {size,small,pad,gap,titleW,badgeW,noteW,w:2*pad+titleW+badgeW+noteW+2*gap,h:44};
+}
+function liveRowArt(row,rows,theme){
+ const t=themes[theme],{size,small,pad,gap,titleW,badgeW,noteW,w,h}=liveGeometry(rows);
+ const cx=pad+titleW+gap+badgeW/2,cy=h/2,actualW=Math.ceil(units(row.label)*size)+44,x=cx-actualW/2;
+ // Every text element has the same optical centre, with baseline offsets based on its own size.
+ const baseline=s=>cy+s*.34;
+ let b=text(pad+titleW/2,baseline(size),row.title,size,t.ink,{anchor:'middle',weight:600});
+ b+='<rect x="'+fmt(x)+'" y="'+fmt(cy-15)+'" width="'+actualW+'" height="30" rx="7" fill="'+t.quiet+'" fill-opacity="'+(theme==='dark'?'.24':'.38')+'" stroke="'+t.line+'" stroke-opacity=".32"/>';
+ b+=brandMark('github',row.url,x+10,cy-9,18,t.accent);
+ b+=text(x+35,baseline(size),row.label,size,t.ink,{weight:600});
+ b+=text(pad+titleW+gap+badgeW+gap+noteW/2,baseline(small),row.note,small,t.muted,{anchor:'middle'});
+ return svg(w,h,row.title+' · '+row.label+' · '+row.note,b);
+}
+function liveWork(l){
+ const rows=liveRows(l);
+ return rows.length?centered(rows.map(row=>{
+  const k=liveKey(l,row.id);
+  return '<a href="'+esc(row.url)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+k+'-dark.svg"><img src="./assets/atelier/'+k+'-light.svg" width="'+liveGeometry(rows).w+'" alt="'+esc(row.title+' · '+row.label+' · '+row.note)+'"></picture></a>';
+ }).join('<br>')):'';
 }
 const details=(name,body)=>'<details align="center">\n<summary><b>'+esc(name)+'</b></summary>\n\n'+body+'\n\n</details>';
 const bullet=items=>items.map(x=>'- '+x).join('\n');
@@ -707,6 +735,7 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
  }
 }
 for(const theme of Object.keys(themes)){
+ for(const l of ['en','zh']){const rows=liveRows(l);for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
  for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
  for(const l of ['en','zh'])for(const [i,id] of sectionIds.entries())await save(navKey(l,id)+'-'+theme+'.svg',navigationBadge(l,id,sectionNames[l][i],theme));
  await save(navKey('en','english')+'-'+theme+'.svg',navigationBadge('en','english','English',theme));
