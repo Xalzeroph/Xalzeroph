@@ -1,0 +1,45 @@
+name: Publish Hugging Face profile
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "huggingface/**"
+      - ".github/workflows/publish-huggingface.yml"
+      - "README.md"
+      - "README.zh-CN.md"
+      - "assets/**"
+  workflow_run:
+    workflows: ["Update profile"]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: huggingface-profile-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Hub client
+        run: python -m pip install huggingface_hub
+      - name: Publish generated profile
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          HF_SPACE_NAME: profile
+        run: python huggingface/publish.py
