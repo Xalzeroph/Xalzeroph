@@ -7,6 +7,10 @@
 
 <p align="center"><a href="./README.md">English</a> · <a href="./README.zh-CN.md">中文</a></p>
 
+<p align="center"><a href="#identity">Identity</a> &nbsp;·&nbsp; <a href="#knowledge">Knowledge</a> &nbsp;·&nbsp; <a href="#systems">Systems</a> &nbsp;·&nbsp; <a href="#relations">Relations</a> &nbsp;·&nbsp; <a href="#evolution">Evolution</a> &nbsp;·&nbsp; <a href="#impact">Impact</a></p>
+
+<a name="identity"></a>
+
 ## 01 · Identity
 
 <p align="center">Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.</p>
@@ -14,6 +18,10 @@
 <p align="center">Chengdu Sichuan · Open to work</p>
 
 <p align="center"><a href="https://xalzeroph.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-b2f8a6e7199b-dark.svg"><img src="./assets/atelier/link-b2f8a6e7199b-light.svg" height="34" alt="Website"></picture></a> &nbsp; <a href="https://github.com/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-b7b0a0b560b2-dark.svg"><img src="./assets/atelier/link-b7b0a0b560b2-light.svg" height="34" alt="GitHub"></picture></a> &nbsp; <a href="https://orcid.org/0009-0000-1782-2981"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-2b4d8e363780-dark.svg"><img src="./assets/atelier/link-2b4d8e363780-light.svg" height="34" alt="ORCID"></picture></a> &nbsp; <a href="https://huggingface.co/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-06a18552b814-dark.svg"><img src="./assets/atelier/link-06a18552b814-light.svg" height="34" alt="Hugging Face"></picture></a> &nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-49230b3c337b-dark.svg"><img src="./assets/atelier/link-49230b3c337b-light.svg" height="34" alt="Patreon"></picture></a> &nbsp; <a href="https://x.com/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-87176d075c96-dark.svg"><img src="./assets/atelier/link-87176d075c96-light.svg" height="34" alt="X"></picture></a></p>
+
+**Building** · [MCFig](https://github.com/Xalzeroph/MCFig) · 2026-12-02  
+**Shipping** · [Noetrium v1.0.0](https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0) · 2026-10-13  
+**Contributing** · [OpenHands/OpenHands #17542](https://github.com/OpenHands/OpenHands/pull/17542) · CLOSED
 
 <details>
 <summary><b>X / ZERO / ALEPH</b></summary>
@@ -23,6 +31,8 @@
 </details>
 
 <img src="./assets/profile-maodie-pixel.svg" width="100%" alt="Animated maodie desk pet">
+
+<a name="knowledge"></a>
 
 ## 02 · Knowledge
 
@@ -35,109 +45,125 @@
 
 Topics and repository membership are derived from public metadata; connections indicate observed associations.
 
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/research-weights-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/research-weights-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/research-weights-en-desktop-dark.svg">
+  <img src="./assets/atelier/research-weights-en-desktop-light.svg" width="100%" alt="Selected research signal scores">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/technology-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/technology-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/technology-en-desktop-dark.svg">
+  <img src="./assets/atelier/technology-en-desktop-light.svg" width="100%" alt="Engineering technology adoption">
+</picture>
+
 <details>
 <summary><b>Complete knowledge index</b></summary>
 
-- **recovery** — AnchorBell, Charterion, Noetrium
-- **open-source** — AnchorBell, Charterion
-- **ai-agents** — Charterion, Noetrium
-- **llm-agents** — Charterion, Noetrium
-- **multi-agent** — Charterion, Noetrium
-- **reproducibility** — AnchorBell, Noetrium
-- **observability** — AnchorBell, Noetrium
-- **agents** — Charterion, Noetrium
-- **evidence** — Charterion, Noetrium
-- **agent** — Charterion, math\_modeling-agent
-- **reproducible** — AnchorBell, Noetrium
-- **chatgpt** — Charterion
-- **backtesting** — AnchorBell
-- **binance** — AnchorBell
-- **testnet** — AnchorBell
-- **agent-orchestration** — Charterion
-- **browser-automation** — Charterion
-- **chatgpt-web** — Charterion
-- **control-plane** — Charterion
-- **algorithmic-trading** — AnchorBell
-- **binance-futures** — AnchorBell
-- **event-driven** — AnchorBell
-- **low-latency** — AnchorBell
-- **maker-only** — AnchorBell
-- **market-making** — AnchorBell
-- **order-management** — AnchorBell
-- **quantitative-trading** — AnchorBell
-- **risk-management** — AnchorBell
-- **trading-engine** — AnchorBell
-- **agent-evaluation** — Noetrium
-- **agent-research** — Noetrium
-- **agentic-ai** — Noetrium
-- **ai-infrastructure** — Noetrium
-- **ai-research** — Noetrium
-- **artificial-intelligence** — Noetrium
-- **benchmarking** — Noetrium
-- **experiment-management** — Noetrium
-- **experiment-tracking** — Noetrium
-- **fault-tolerance** — Noetrium
-- **reproducible-research** — Noetrium
-- **research-infrastructure** — Noetrium
-- **research-platform** — Noetrium
-- **scientific-computing** — Noetrium
-- **scientific-workflows** — Noetrium
-- **browser** — Charterion
-- **charterion** — Charterion
-- **control** — Charterion
-- **dispatch** — Charterion
-- **durable** — Charterion
-- **hosting** — Charterion
-- **multi** — Charterion
-- **orchestration** — Charterion
-- **plane** — Charterion
-- **review** — Charterion
-- **self** — Charterion
-- **state** — Charterion
-- **task** — Charterion
-- **worktrees** — Charterion
-- **anchorbell** — AnchorBell
-- **controlled** — AnchorBell
-- **controls** — AnchorBell
-- **equity** — AnchorBell
-- **execution** — AnchorBell
-- **first** — AnchorBell
-- **historical** — AnchorBell
-- **lifecycle** — AnchorBell
-- **maker** — AnchorBell
-- **management** — AnchorBell
-- **market** — AnchorBell
-- **only** — AnchorBell
-- **order** — AnchorBell
-- **perpetual** — AnchorBell
-- **replay** — AnchorBell
-- **risk** — AnchorBell
-- **trading** — AnchorBell
-- **blender** — MCFig
-- **figures** — MCFig
-- **graphics** — MCFig
-- **mcfig** — MCFig
-- **minecraft** — MCFig
-- **native** — MCFig
-- **optics** — MCFig
-- **programmatic** — MCFig
-- **publication** — MCFig
-- **scientific** — MCFig
-- **vector** — MCFig
-- **restoration** — vehicle-window-restoration
-- **vehicle** — vehicle-window-restoration
-- **window** — vehicle-window-restoration
-- **environments** — Noetrium
-- **evaluation** — Noetrium
-- **experiments** — Noetrium
-- **infrastructure** — Noetrium
-- **models** — Noetrium
-- **noetrium** — Noetrium
-- **verification** — Noetrium
-- **math** — math\_modeling-agent
-- **modeling** — math\_modeling-agent
+- **recovery** · 3.75 — AnchorBell, Charterion, Noetrium
+- **open-source** · 21.13 — AnchorBell, Charterion
+- **ai-agents** · 20.39 — Charterion, Noetrium
+- **llm-agents** · 20.39 — Charterion, Noetrium
+- **multi-agent** · 20.39 — Charterion, Noetrium
+- **reproducibility** · 19.91 — AnchorBell, Noetrium
+- **observability** · 10.83 — AnchorBell, Noetrium
+- **agents** · 2.50 — Charterion, Noetrium
+- **evidence** · 2.50 — Charterion, Noetrium
+- **agent** · 2.50 — Charterion, math\_modeling-agent
+- **reproducible** · 2.50 — AnchorBell, Noetrium
+- **chatgpt** · 12.06 — Charterion
+- **backtesting** · 11.57 — AnchorBell
+- **binance** · 11.57 — AnchorBell
+- **testnet** · 11.57 — AnchorBell
+- **agent-orchestration** · 10.81 — Charterion
+- **browser-automation** · 10.81 — Charterion
+- **chatgpt-web** · 10.81 — Charterion
+- **control-plane** · 10.81 — Charterion
+- **algorithmic-trading** · 10.32 — AnchorBell
+- **binance-futures** · 10.32 — AnchorBell
+- **event-driven** · 10.32 — AnchorBell
+- **low-latency** · 10.32 — AnchorBell
+- **maker-only** · 10.32 — AnchorBell
+- **market-making** · 10.32 — AnchorBell
+- **order-management** · 10.32 — AnchorBell
+- **quantitative-trading** · 10.32 — AnchorBell
+- **risk-management** · 10.32 — AnchorBell
+- **trading-engine** · 10.32 — AnchorBell
+- **agent-evaluation** · 9.58 — Noetrium
+- **agent-research** · 9.58 — Noetrium
+- **agentic-ai** · 9.58 — Noetrium
+- **ai-infrastructure** · 9.58 — Noetrium
+- **ai-research** · 9.58 — Noetrium
+- **artificial-intelligence** · 9.58 — Noetrium
+- **benchmarking** · 9.58 — Noetrium
+- **experiment-management** · 9.58 — Noetrium
+- **experiment-tracking** · 9.58 — Noetrium
+- **fault-tolerance** · 9.58 — Noetrium
+- **reproducible-research** · 9.58 — Noetrium
+- **research-infrastructure** · 9.58 — Noetrium
+- **research-platform** · 9.58 — Noetrium
+- **scientific-computing** · 9.58 — Noetrium
+- **scientific-workflows** · 9.58 — Noetrium
+- **browser** · 1.25 — Charterion
+- **charterion** · 1.25 — Charterion
+- **control** · 1.25 — Charterion
+- **dispatch** · 1.25 — Charterion
+- **durable** · 1.25 — Charterion
+- **hosting** · 1.25 — Charterion
+- **multi** · 1.25 — Charterion
+- **orchestration** · 1.25 — Charterion
+- **plane** · 1.25 — Charterion
+- **review** · 1.25 — Charterion
+- **self** · 1.25 — Charterion
+- **state** · 1.25 — Charterion
+- **task** · 1.25 — Charterion
+- **worktrees** · 1.25 — Charterion
+- **anchorbell** · 1.25 — AnchorBell
+- **controlled** · 1.25 — AnchorBell
+- **controls** · 1.25 — AnchorBell
+- **equity** · 1.25 — AnchorBell
+- **execution** · 1.25 — AnchorBell
+- **first** · 1.25 — AnchorBell
+- **historical** · 1.25 — AnchorBell
+- **lifecycle** · 1.25 — AnchorBell
+- **maker** · 1.25 — AnchorBell
+- **management** · 1.25 — AnchorBell
+- **market** · 1.25 — AnchorBell
+- **only** · 1.25 — AnchorBell
+- **order** · 1.25 — AnchorBell
+- **perpetual** · 1.25 — AnchorBell
+- **replay** · 1.25 — AnchorBell
+- **risk** · 1.25 — AnchorBell
+- **trading** · 1.25 — AnchorBell
+- **blender** · 1.25 — MCFig
+- **figures** · 1.25 — MCFig
+- **graphics** · 1.25 — MCFig
+- **mcfig** · 1.25 — MCFig
+- **minecraft** · 1.25 — MCFig
+- **native** · 1.25 — MCFig
+- **optics** · 1.25 — MCFig
+- **programmatic** · 1.25 — MCFig
+- **publication** · 1.25 — MCFig
+- **scientific** · 1.25 — MCFig
+- **vector** · 1.25 — MCFig
+- **restoration** · 1.25 — vehicle-window-restoration
+- **vehicle** · 1.25 — vehicle-window-restoration
+- **window** · 1.25 — vehicle-window-restoration
+- **environments** · 1.25 — Noetrium
+- **evaluation** · 1.25 — Noetrium
+- **experiments** · 1.25 — Noetrium
+- **infrastructure** · 1.25 — Noetrium
+- **models** · 1.25 — Noetrium
+- **noetrium** · 1.25 — Noetrium
+- **verification** · 1.25 — Noetrium
+- **math** · 1.25 — math\_modeling-agent
+- **modeling** · 1.25 — math\_modeling-agent
 
 </details>
+
+<a name="systems"></a>
 
 ## 03 · Systems
 
@@ -195,6 +221,55 @@ Topics and repository membership are derived from public metadata; connections i
 </picture>
 </a>
 
+<details>
+<summary><b>Complete source repository index</b></summary>
+
+- [MCFig](https://github.com/Xalzeroph/MCFig) · GPL-3.0 · Python — Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics
+- [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · License not specified · Python
+- [Noetrium](https://github.com/Xalzeroph/Noetrium) · Apache-2.0 · Python — Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.
+- [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · Apache-2.0 · Rust — AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.
+- [Charterion](https://github.com/Xalzeroph/Charterion) · Apache-2.0 · TypeScript — Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.
+- [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) · License not specified · Python — a math\_modeling-agent
+
+</details>
+
+<details>
+<summary><b>Technology and manifest index</b></summary>
+
+**[MCFig](https://github.com/Xalzeroph/MCFig)** · Python
+
+**[vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration)** · NumPy, PyTorch, Python
+
+- [requirements.txt](https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt)
+
+backbone, loguru, numpy, pillow, pyyaml, timm, torch, torchvision
+
+**[Noetrium](https://github.com/Xalzeroph/Noetrium)** · Python
+
+- [pyproject.toml](https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml)
+
+build, build-backend, canonaut, citation, contributing, dependencies, description, discussions, documentation, examples, homepage, httpx, huggingface\_hub, include, issues, jsonschema, keywords, license, license-files, name, noetrium, pytest, pythonpath, readme, release, repository, requires, requires-python, security, setuptools, test, testpaths, twine, version
+
+**[AnchorBell](https://github.com/Xalzeroph/AnchorBell)** · Rust
+
+- [Cargo.toml](https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml)
+
+**[Charterion](https://github.com/Xalzeroph/Charterion)** · Node.js, TypeScript
+
+- [package.json](https://github.com/Xalzeroph/Charterion/blob/main/package.json)
+
+@types/chrome, @types/jsdom, @types/node, esbuild, jsdom, typescript, vitest
+
+**[math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent)** · NumPy, Python
+
+- [requirements.txt](https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt)
+
+computing, dependencies, domain-specific, models, needed, numpy, optimization, pandas, pdfplumber, processing, reading, requests, requirements.txt, scipy, seaborn, solver, tests
+
+</details>
+
+<a name="relations"></a>
+
 ## 04 · Relations
 
 <picture>
@@ -207,91 +282,91 @@ Topics and repository membership are derived from public metadata; connections i
 <details>
 <summary><b>External projects and merged contributions</b></summary>
 
-- [HKUDS/nanobot](https://github.com/HKUDS/nanobot) · 2 merged PRs — Your lightweight open-source personal agent.
-- [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) · 1 merged PRs — 🙌 OpenHands: AI-Driven Development
-- [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) · 2 merged PRs — Unified framework for robot learning with multi-physics/renderer support
-- [00zero-zero/pair-engineering-lab](https://github.com/00zero-zero/pair-engineering-lab) · 99 merged PRs — Independent, reviewable engineering contributions for real pair-programming and collaboration practice.
-- [00zero-zero/agent-runtime-engineering-notes](https://github.com/00zero-zero/agent-runtime-engineering-notes) · 58 merged PRs — Engineering notes on agent runtimes, orchestration, observability, and experiment systems.
-- [00zero-zero/github-collaboration-lab](https://github.com/00zero-zero/github-collaboration-lab) · 16 merged PRs — Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.
-- [00zero-zero/research-reproducibility-notes](https://github.com/00zero-zero/research-reproducibility-notes) · 10 merged PRs — Practical notes on reproducible experiments, Git workflows, and research infrastructure.
+- [HKUDS/nanobot](https://github.com/HKUDS/nanobot) · 2 merged PRs · 2026-09-22 — Your lightweight open-source personal agent.
+- [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) · 1 merged PRs · 2026-10-20 — 🙌 OpenHands: AI-Driven Development
+- [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) · 2 merged PRs · 2026-09-22 — Unified framework for robot learning with multi-physics/renderer support
+- [00zero-zero/pair-engineering-lab](https://github.com/00zero-zero/pair-engineering-lab) · 99 merged PRs · 2026-09-21 — Independent, reviewable engineering contributions for real pair-programming and collaboration practice.
+- [00zero-zero/agent-runtime-engineering-notes](https://github.com/00zero-zero/agent-runtime-engineering-notes) · 58 merged PRs · 2026-09-22 — Engineering notes on agent runtimes, orchestration, observability, and experiment systems.
+- [00zero-zero/github-collaboration-lab](https://github.com/00zero-zero/github-collaboration-lab) · 16 merged PRs · 2026-09-21 — Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.
+- [00zero-zero/research-reproducibility-notes](https://github.com/00zero-zero/research-reproducibility-notes) · 10 merged PRs · 2026-09-21 — Practical notes on reproducible experiments, Git workflows, and research infrastructure.
 
 </details>
 
 <details>
 <summary><b>Pull request records</b></summary>
 
-- [browser-use/browser-harness #835](https://github.com/browser-use/browser-harness/pull/835) — fix(ipc): preserve live Unix daemon endpoints · CLOSED
-- [browser-use/browser-harness #834](https://github.com/browser-use/browser-harness/pull/834) — fix(recorder): use event activity for idle rollover · CLOSED
-- [browser-use/browser-harness #832](https://github.com/browser-use/browser-harness/pull/832) — fix(paths): harden private directories on Windows · CLOSED
-- [zai-org/Open-AutoGLM #427](https://github.com/zai-org/Open-AutoGLM/pull/427) — fix(hdc): isolate screenshot temp files · CLOSED
-- [zai-org/Open-AutoGLM #425](https://github.com/zai-org/Open-AutoGLM/pull/425) — fix(adb): report failed app launches · CLOSED
-- [OpenHands/OpenHands #17542](https://github.com/OpenHands/OpenHands/pull/17542) — fix(cloud): retry failed sandbox resumes · CLOSED
-- [00zero-zero/research-reproducibility-notes #25](https://github.com/00zero-zero/research-reproducibility-notes/pull/25) — docs: add artifact retention policy · CLOSED
-- [00zero-zero/research-reproducibility-notes #24](https://github.com/00zero-zero/research-reproducibility-notes/pull/24) — docs: add experiment failure taxonomy · CLOSED
-- [00zero-zero/research-reproducibility-notes #23](https://github.com/00zero-zero/research-reproducibility-notes/pull/23) — docs: add trial identity guide · CLOSED
-- [00zero-zero/research-reproducibility-notes #21](https://github.com/00zero-zero/research-reproducibility-notes/pull/21) — docs: add dataset snapshot contract · CLOSED
-- [00zero-zero/research-reproducibility-notes #22](https://github.com/00zero-zero/research-reproducibility-notes/pull/22) — docs: add evaluator determinism guide · CLOSED
-- [00zero-zero/github-collaboration-lab #32](https://github.com/00zero-zero/github-collaboration-lab/pull/32) — docs: add release tag integrity guide · CLOSED
-- [00zero-zero/github-collaboration-lab #39](https://github.com/00zero-zero/github-collaboration-lab/pull/39) — ci: validate Markdown · CLOSED
-- [00zero-zero/github-collaboration-lab #31](https://github.com/00zero-zero/github-collaboration-lab/pull/31) — docs: add fork remote hygiene guide · CLOSED
-- [00zero-zero/github-collaboration-lab #30](https://github.com/00zero-zero/github-collaboration-lab/pull/30) — docs: add review re-request guide · CLOSED
-- [00zero-zero/github-collaboration-lab #28](https://github.com/00zero-zero/github-collaboration-lab/pull/28) — docs: add CODEOWNERS scope guide · CLOSED
-- [00zero-zero/agent-runtime-engineering-notes #21](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21) — docs: add runtime backpressure guide · CLOSED
-- [PrismarineJS/mineflayer #4150](https://github.com/PrismarineJS/mineflayer/pull/4150) — fix: remove stale sleep listener after bed timeout · OPEN
-- [OpenHands/OpenHands #17544](https://github.com/OpenHands/OpenHands/pull/17544) — ci(docker): verify agent server version in image · MERGED
-- [isaac-sim/IsaacLab #7901](https://github.com/isaac-sim/IsaacLab/pull/7901) — fix(physx): handle collection deletion events safely · OPEN
-- [PrismarineJS/mineflayer #4156](https://github.com/PrismarineJS/mineflayer/pull/4156) — fix(bed): remove sleep listener after timeout · OPEN
-- [PrismarineJS/mineflayer #4153](https://github.com/PrismarineJS/mineflayer/pull/4153) — Fix empty title text components · OPEN
-- [PrismarineJS/mineflayer #4155](https://github.com/PrismarineJS/mineflayer/pull/4155) — Restore book state after write failures · OPEN
-- [PrismarineJS/mineflayer #4154](https://github.com/PrismarineJS/mineflayer/pull/4154) — Clear stale scoreboard display slots · OPEN
-- [PrismarineJS/mineflayer #4149](https://github.com/PrismarineJS/mineflayer/pull/4149) — Fix overlapping chat patterns after partial pattern sets · OPEN
-- [PrismarineJS/mineflayer #4148](https://github.com/PrismarineJS/mineflayer/pull/4148) — Fix entity placement wait after unrelated spawns · OPEN
-- [PrismarineJS/mineflayer #4151](https://github.com/PrismarineJS/mineflayer/pull/4151) — fix: keep waiting for the placed entity · OPEN
-- [PrismarineJS/mineflayer #4133](https://github.com/PrismarineJS/mineflayer/pull/4133) — Fix explosion damage calculations for non-player entity sizes · OPEN
-- [PrismarineJS/mineflayer #4152](https://github.com/PrismarineJS/mineflayer/pull/4152) — fix: handle rejected creative slot clears · OPEN
-- [huggingface/lerobot #4680](https://github.com/huggingface/lerobot/pull/4680) — Fix programmatic policy loading of checkpoint processors · OPEN
-- [isaac-sim/IsaacLab #7902](https://github.com/isaac-sim/IsaacLab/pull/7902) — fix(frame-transformer): keep duplicate implicit offsets distinct · MERGED
-- [huggingface/lerobot #4683](https://github.com/huggingface/lerobot/pull/4683) — fix(record): persist action returned by robot · OPEN
-- [HKUDS/nanobot #5867](https://github.com/HKUDS/nanobot/pull/5867) — fix(files): decode BOM-marked text correctly · MERGED
-- [HKUDS/nanobot #5868](https://github.com/HKUDS/nanobot/pull/5868) — fix(exec): invoke quoted Windows executable without arguments · MERGED
-- [browser-use/jev-ultrafast #121](https://github.com/browser-use/jev-ultrafast/pull/121) — fix(browser): close target when initialization fails · CLOSED
-- [00zero-zero/agent-runtime-engineering-notes #73](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73) — docs: add metric provenance guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #72](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72) — docs: add environment capability negotiation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #71](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/71) — docs: add resource garbage collection guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #70](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/70) — docs: add runtime image identity guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #69](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/69) — docs: add communication visibility guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #68](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/68) — docs: add warm pool isolation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #67](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/67) — docs: add configuration layering guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #66](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/66) — docs: add cache invalidation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #65](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/65) — docs: add effect reconciliation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #64](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/64) — docs: add duplicate suppression guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #63](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/63) — docs: add content addressed storage guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #62](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/62) — docs: add temporary file lifecycle guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #61](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/61) — docs: add accelerator allocation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #60](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/60) — docs: add executor isolation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #59](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/59) — docs: add shared state conflicts guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #58](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/58) — docs: add message ordering guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #57](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/57) — docs: add human intervention boundary guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #56](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/56) — docs: add nested runtime ownership guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #55](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/55) — docs: add benchmark binding guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #54](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/54) — docs: add trial identity guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #53](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/53) — docs: add scorer determinism guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #52](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/52) — docs: add evaluator isolation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #51](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/51) — docs: add dependency pinning guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #50](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/50) — docs: add plugin versioning guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #49](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/49) — docs: add tool schema evolution guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #48](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/48) — docs: add feature flag provenance guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #47](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/47) — docs: add config snapshot guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #46](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/46) — docs: add heartbeat liveness guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #45](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/45) — docs: add priority inversion guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #44](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/44) — docs: add batching boundaries guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #43](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/43) — docs: add workspace snapshot guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #42](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/42) — docs: add orphan reaping guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #41](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/41) — docs: add event ordering guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #40](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/40) — docs: add cache identity guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #39](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39) — docs: add fair scheduling guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #38](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38) — docs: add load shedding guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #37](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37) — docs: add circuit breaker policy guide · MERGED
+- [browser-use/browser-harness #835](https://github.com/browser-use/browser-harness/pull/835) — fix(ipc): preserve live Unix daemon endpoints · 2026-12-02 · CLOSED
+- [browser-use/browser-harness #834](https://github.com/browser-use/browser-harness/pull/834) — fix(recorder): use event activity for idle rollover · 2026-12-02 · CLOSED
+- [browser-use/browser-harness #832](https://github.com/browser-use/browser-harness/pull/832) — fix(paths): harden private directories on Windows · 2026-12-02 · CLOSED
+- [zai-org/Open-AutoGLM #427](https://github.com/zai-org/Open-AutoGLM/pull/427) — fix(hdc): isolate screenshot temp files · 2026-12-02 · CLOSED
+- [zai-org/Open-AutoGLM #425](https://github.com/zai-org/Open-AutoGLM/pull/425) — fix(adb): report failed app launches · 2026-12-02 · CLOSED
+- [OpenHands/OpenHands #17542](https://github.com/OpenHands/OpenHands/pull/17542) — fix(cloud): retry failed sandbox resumes · 2026-12-02 · CLOSED
+- [00zero-zero/research-reproducibility-notes #25](https://github.com/00zero-zero/research-reproducibility-notes/pull/25) — docs: add artifact retention policy · 2026-12-02 · CLOSED
+- [00zero-zero/research-reproducibility-notes #24](https://github.com/00zero-zero/research-reproducibility-notes/pull/24) — docs: add experiment failure taxonomy · 2026-12-02 · CLOSED
+- [00zero-zero/research-reproducibility-notes #23](https://github.com/00zero-zero/research-reproducibility-notes/pull/23) — docs: add trial identity guide · 2026-12-02 · CLOSED
+- [00zero-zero/research-reproducibility-notes #21](https://github.com/00zero-zero/research-reproducibility-notes/pull/21) — docs: add dataset snapshot contract · 2026-12-02 · CLOSED
+- [00zero-zero/research-reproducibility-notes #22](https://github.com/00zero-zero/research-reproducibility-notes/pull/22) — docs: add evaluator determinism guide · 2026-12-02 · CLOSED
+- [00zero-zero/github-collaboration-lab #32](https://github.com/00zero-zero/github-collaboration-lab/pull/32) — docs: add release tag integrity guide · 2026-12-02 · CLOSED
+- [00zero-zero/github-collaboration-lab #39](https://github.com/00zero-zero/github-collaboration-lab/pull/39) — ci: validate Markdown · 2026-12-02 · CLOSED
+- [00zero-zero/github-collaboration-lab #31](https://github.com/00zero-zero/github-collaboration-lab/pull/31) — docs: add fork remote hygiene guide · 2026-12-02 · CLOSED
+- [00zero-zero/github-collaboration-lab #30](https://github.com/00zero-zero/github-collaboration-lab/pull/30) — docs: add review re-request guide · 2026-12-02 · CLOSED
+- [00zero-zero/github-collaboration-lab #28](https://github.com/00zero-zero/github-collaboration-lab/pull/28) — docs: add CODEOWNERS scope guide · 2026-12-02 · CLOSED
+- [00zero-zero/agent-runtime-engineering-notes #21](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21) — docs: add runtime backpressure guide · 2026-12-02 · CLOSED
+- [PrismarineJS/mineflayer #4150](https://github.com/PrismarineJS/mineflayer/pull/4150) — fix: remove stale sleep listener after bed timeout · 2026-11-17 · OPEN
+- [OpenHands/OpenHands #17544](https://github.com/OpenHands/OpenHands/pull/17544) — ci(docker): verify agent server version in image · 2026-10-20 · MERGED
+- [isaac-sim/IsaacLab #7901](https://github.com/isaac-sim/IsaacLab/pull/7901) — fix(physx): handle collection deletion events safely · 2026-10-19 · OPEN
+- [PrismarineJS/mineflayer #4156](https://github.com/PrismarineJS/mineflayer/pull/4156) — fix(bed): remove sleep listener after timeout · 2026-10-10 · OPEN
+- [PrismarineJS/mineflayer #4153](https://github.com/PrismarineJS/mineflayer/pull/4153) — Fix empty title text components · 2026-10-10 · OPEN
+- [PrismarineJS/mineflayer #4155](https://github.com/PrismarineJS/mineflayer/pull/4155) — Restore book state after write failures · 2026-10-10 · OPEN
+- [PrismarineJS/mineflayer #4154](https://github.com/PrismarineJS/mineflayer/pull/4154) — Clear stale scoreboard display slots · 2026-10-10 · OPEN
+- [PrismarineJS/mineflayer #4149](https://github.com/PrismarineJS/mineflayer/pull/4149) — Fix overlapping chat patterns after partial pattern sets · 2026-10-10 · OPEN
+- [PrismarineJS/mineflayer #4148](https://github.com/PrismarineJS/mineflayer/pull/4148) — Fix entity placement wait after unrelated spawns · 2026-10-10 · OPEN
+- [PrismarineJS/mineflayer #4151](https://github.com/PrismarineJS/mineflayer/pull/4151) — fix: keep waiting for the placed entity · 2026-10-03 · OPEN
+- [PrismarineJS/mineflayer #4133](https://github.com/PrismarineJS/mineflayer/pull/4133) — Fix explosion damage calculations for non-player entity sizes · 2026-10-03 · OPEN
+- [PrismarineJS/mineflayer #4152](https://github.com/PrismarineJS/mineflayer/pull/4152) — fix: handle rejected creative slot clears · 2026-10-03 · OPEN
+- [huggingface/lerobot #4680](https://github.com/huggingface/lerobot/pull/4680) — Fix programmatic policy loading of checkpoint processors · 2026-10-02 · OPEN
+- [isaac-sim/IsaacLab #7902](https://github.com/isaac-sim/IsaacLab/pull/7902) — fix(frame-transformer): keep duplicate implicit offsets distinct · 2026-09-25 · MERGED
+- [huggingface/lerobot #4683](https://github.com/huggingface/lerobot/pull/4683) — fix(record): persist action returned by robot · 2026-09-23 · OPEN
+- [HKUDS/nanobot #5867](https://github.com/HKUDS/nanobot/pull/5867) — fix(files): decode BOM-marked text correctly · 2026-09-22 · MERGED
+- [HKUDS/nanobot #5868](https://github.com/HKUDS/nanobot/pull/5868) — fix(exec): invoke quoted Windows executable without arguments · 2026-09-22 · MERGED
+- [browser-use/jev-ultrafast #121](https://github.com/browser-use/jev-ultrafast/pull/121) — fix(browser): close target when initialization fails · 2026-09-22 · CLOSED
+- [00zero-zero/agent-runtime-engineering-notes #73](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73) — docs: add metric provenance guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #72](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72) — docs: add environment capability negotiation guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #71](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/71) — docs: add resource garbage collection guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #70](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/70) — docs: add runtime image identity guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #69](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/69) — docs: add communication visibility guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #68](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/68) — docs: add warm pool isolation guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #67](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/67) — docs: add configuration layering guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #66](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/66) — docs: add cache invalidation guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #65](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/65) — docs: add effect reconciliation guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #64](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/64) — docs: add duplicate suppression guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #63](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/63) — docs: add content addressed storage guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #62](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/62) — docs: add temporary file lifecycle guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #61](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/61) — docs: add accelerator allocation guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #60](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/60) — docs: add executor isolation guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #59](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/59) — docs: add shared state conflicts guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #58](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/58) — docs: add message ordering guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #57](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/57) — docs: add human intervention boundary guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #56](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/56) — docs: add nested runtime ownership guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #55](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/55) — docs: add benchmark binding guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #54](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/54) — docs: add trial identity guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #53](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/53) — docs: add scorer determinism guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #52](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/52) — docs: add evaluator isolation guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #51](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/51) — docs: add dependency pinning guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #50](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/50) — docs: add plugin versioning guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #49](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/49) — docs: add tool schema evolution guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #48](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/48) — docs: add feature flag provenance guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #47](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/47) — docs: add config snapshot guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #46](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/46) — docs: add heartbeat liveness guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #45](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/45) — docs: add priority inversion guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #44](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/44) — docs: add batching boundaries guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #43](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/43) — docs: add workspace snapshot guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #42](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/42) — docs: add orphan reaping guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #41](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/41) — docs: add event ordering guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #40](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/40) — docs: add cache identity guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #39](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39) — docs: add fair scheduling guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #38](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38) — docs: add load shedding guide · 2026-09-22 · MERGED
+- [00zero-zero/agent-runtime-engineering-notes #37](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37) — docs: add circuit breaker policy guide · 2026-09-22 · MERGED
 
 </details>
 
@@ -307,6 +382,8 @@ Topics and repository membership are derived from public metadata; connections i
 
 </details>
 
+<a name="evolution"></a>
+
 ## 05 · Evolution
 
 <picture>
@@ -314,6 +391,13 @@ Topics and repository membership are derived from public metadata; connections i
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-desktop-dark.svg">
   <img src="./assets/atelier/evolution-en-desktop-light.svg" width="100%" alt="Contribution landscape; height follows logarithmic daily counts.">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/calendar-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/calendar-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/calendar-en-desktop-dark.svg">
+  <img src="./assets/atelier/calendar-en-desktop-light.svg" width="100%" alt="Daily contributions and equal-length period comparison">
 </picture>
 
 <details>
@@ -325,6 +409,13 @@ Topics and repository membership are derived from public metadata; connections i
 </picture>
 
 </details>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/lifetimes-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/lifetimes-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/lifetimes-en-desktop-dark.svg">
+  <img src="./assets/atelier/lifetimes-en-desktop-light.svg" width="100%" alt="Repository lifetimes and releases">
+</picture>
 
 <details>
 <summary><b>Repository lifetimes and release history</b></summary>
@@ -413,15 +504,9 @@ Topics and repository membership are derived from public metadata; connections i
 
 </details>
 
-<details>
-<summary><b>Observed star history</b></summary>
-
-- 2026-09-20 · 11
-- 2026-09-24 · 12
-
-</details>
-
 [Full historical archive](https://xalzeroph.github.io/archive.html)
+
+<a name="impact"></a>
 
 ## 06 · Impact
 
@@ -431,6 +516,35 @@ Topics and repository membership are derived from public metadata; connections i
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-desktop-dark.svg">
   <img src="./assets/atelier/impact-en-desktop-light.svg" width="100%" alt="Current adoption and exact source language distribution.">
 </picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/star-history-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/star-history-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/star-history-en-desktop-dark.svg">
+  <img src="./assets/atelier/star-history-en-desktop-light.svg" width="100%" alt="Observed star history">
+</picture>
+
+<details>
+<summary><b>Star history records</b></summary>
+
+- 2026-09-20 · 11
+- 2026-09-24 · 12
+
+</details>
+
+<details>
+<summary><b>Portfolio activity and engineering health</b></summary>
+
+- Active source repositories in 30 days · 2
+- Public repositories · 12
+- Followers / following · 4 / 5
+- Releases in 365 days · 4
+- Indexed external PRs · 415
+- Noetrium · 3 / 6 successful completed workflows · [Latest run](https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422)
+- AnchorBell · 8 / 10 successful completed workflows · [Latest run](https://github.com/Xalzeroph/AnchorBell/actions/runs/35556324635)
+- Charterion · 8 / 10 successful completed workflows · [Latest run](https://github.com/Xalzeroph/Charterion/actions/runs/35580859757)
+
+</details>
 
 <details>
 <summary><b>Repository adoption</b></summary>
@@ -453,3 +567,10 @@ Topics and repository membership are derived from public metadata; connections i
 <p align="center"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>
 
 <p align="center"><sub>Generated from public GitHub data. · <a href="./profile-data.json">Source data</a></sub></p>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/footer-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/footer-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/footer-en-desktop-dark.svg">
+  <img src="./assets/atelier/footer-en-desktop-light.svg" width="100%" alt="From the unknown, through zero, toward infinity.">
+</picture>
