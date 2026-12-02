@@ -344,82 +344,83 @@ async function systems(l,theme,mobile){
  return svg(w,Math.ceil(y+g.fine),T(l,'Engineering systems portfolio','工程系统作品集'),b);
 }
 async function evolution(l,theme,mobile){
- const d=design(theme,mobile,'evolution'),{w,p,t,ty,inner}=d,cur=D.contributions.current,prev=D.contributions.previous;
+ const d=design(theme,mobile,'evolution'),{w,p,t,ty,g,inner}=d,cur=D.contributions.current,prev=D.contributions.previous;
  const days=cur.days,previous=prev.days,n=days.length,first=Date.parse(days[0]?.[0]||cur.from),last=Date.parse(days.at(-1)?.[0]||cur.to),span=Math.max(1,last-first),dayMs=86400000;
  const offset=(new Date(first).getUTCDay()+6)%7,prevOffset=(new Date(previous[0]?.[0]||prev.from).getUTCDay()+6)%7,weeks=Math.max(Math.ceil((n+offset)/7),Math.ceil((previous.length+prevOffset)/7)),left=p+ty.note*2.0,right=w-p,step=(right-left)/Math.max(1,weeks),cell=Math.max(1,step-1.6);
  const X=dt=>left+step*(offset+Math.max(0,Math.min(span,Date.parse(dt)-first))/dayMs)/7,max=Math.max(1,...days.map(v=>v[1]),...previous.map(v=>v[1]));
- let b='',y=ty.number+12;const metrics=[['total','Contributions','贡献次数'],['activeDays','Active days','活跃天数'],['longestStreak','Longest streak','最长连续'],['maxDay','Peak day','单日峰值']],cols=mobile?2:4;
- metrics.forEach(([k,en,zh],i)=>{const x=p+inner*(i%cols+.5)/cols,yy=y+Math.floor(i/cols)*(ty.number+ty.label+ty.note+28);b+=sectionMetric(d,x,yy,num(cur.summary[k]),T(l,en,zh),T(l,'Previous ','前期 ')+num(prev.summary[k]));});
- y+=Math.ceil(metrics.length/cols)*(ty.number+ty.label+ty.note+28)-ty.number+4;
+ let b='',y=ty.number+g.close;const metrics=[['total','Contributions','贡献次数'],['activeDays','Active days','活跃天数'],['longestStreak','Longest streak','最长连续'],['maxDay','Peak day','单日峰值']],cols=mobile?2:4;
+ const metricStep=ty.number+ty.label+g.close+g.noteLead+g.group;
+ metrics.forEach(([k,en,zh],i)=>{const x=p+inner*(i%cols+.5)/cols,yy=y+Math.floor(i/cols)*metricStep;b+=sectionMetric(d,x,yy,num(cur.summary[k]),T(l,en,zh),T(l,'Previous ','前期 ')+num(prev.summary[k]));});
+ y+=Math.ceil(metrics.length/cols)*metricStep-ty.number;
  const th=mobile?190:250;b+='<svg x="'+p+'" y="'+y+'" width="'+inner+'" height="'+th+'" viewBox="0 145 1000 390" preserveAspectRatio="xMidYMid meet">'+image(await png('evolution',theme),0,0,1000,680)+'</svg>';
- y+=th+ty.note;b+=text(w/2,y,T(l,'Perspective view · daily log-height','透视概览 · 日贡献对数高度'),ty.note,t.muted,{anchor:'middle'});y+=25;
- b+=seam(d,y);y+=ty.heading+24;
+ y+=th+ty.note+g.fine;b+=text(w/2,y,T(l,'Perspective view · daily log-height','透视概览 · 日贡献对数高度'),ty.note,t.muted,{anchor:'middle'});y+=g.group;
+ b+=seam(d,y);y+=ty.heading+g.group;
  const m=measureText(d,l,y,T(l,'A common time coordinate','统一时间坐标'),T(l,'Two equal-length windows share an intensity scale; each retains its actual weekdays.','两个等长周期共享强度尺度，并分别保留真实星期位置。'));b+=m.b;y=m.y;
- const heatH=7*step+ty.label+18;
+ const heatH=7*step+ty.note+g.inline;
  for(const [index,series] of [days,previous].entries()){
-  b+=text(w/2,y,T(l,index?'Previous window':'Current window',index?'上一周期':'当前周期'),ty.label,t.ink,{anchor:'middle',weight:600});y+=ty.label+8;
+  b+=text(w/2,y,T(l,index?'Previous window':'Current window',index?'上一周期':'当前周期'),ty.label,t.ink,{anchor:'middle',weight:600});y+=g.group;
   for(let i=0;i<series.length;i++){const pos=i+(index?prevOffset:offset),x=left+Math.floor(pos/7)*step,yy=y+(pos%7)*step,nv=series[i][1];b+='<rect x="'+fmt(x)+'" y="'+fmt(yy)+'" width="'+fmt(cell)+'" height="'+fmt(cell)+'" rx="'+fmt(cell*.13)+'" fill="'+(nv?t.accent:t.line)+'" opacity="'+fmt(nv?.23+.77*Math.log1p(nv)/Math.log1p(max):.13)+'"><title>'+esc(series[i][0]+' · '+num(nv))+'</title></rect>';}
   for(const i of [0,2,4,6])b+=text(p,y+i*step+cell*.72,(l==='zh'?['一','二','三','四','五','六','日']:['M','T','W','T','F','S','S'])[i],ty.small,t.muted);
-  y+=heatH;b+=text(left,y-ty.label,series[0]?.[0]||'',ty.note,t.muted)+text(right,y-ty.label,series.at(-1)?.[0]||'',ty.note,t.muted,{anchor:'end'});y+=15;
+  y+=heatH;b+=text(left,y,series[0]?.[0]||'',ty.note,t.muted)+text(right,y,series.at(-1)?.[0]||'',ty.note,t.muted,{anchor:'end'});y+=ty.label+g.group;
  }
  // All following event marks are projected onto the actual current calendar interval.
  const ticks=mobile?3:5;for(let i=0;i<ticks;i++){const v=first+span*i/(ticks-1),x=X(new Date(v).toISOString());b+=line(x,y,x,y+12,t.line,1,.6)+text(x,y+ty.note+17,new Date(v).toISOString().slice(0,10),ty.small,t.muted,{anchor:i===0?'start':i===ticks-1?'end':'middle'});}
- y+=ty.note+39;
+ y+=ty.note+g.section+g.close;
  const rows=R.slice().sort((a,b)=>a.createdAt.localeCompare(b.createdAt)),releases=new Map();
  for(const r of D.releases){if(!releases.has(r.repo))releases.set(r.repo,[]);releases.get(r.repo).push(r);}
- b+=text(w/2,y,T(l,'Repository lifetimes & releases','仓库生命周期与版本'),ty.heading,t.ink,{anchor:'middle',weight:650});y+=ty.heading+18;
- for(const r of rows){const names=split(r.name,inner/ty.label);b+=labelLines(names,w/2,y,ty.label,t.ink,ty.label+5,{anchor:'middle',weight:550});y+=names.length*(ty.label+5)+4;
+ b+=text(w/2,y,T(l,'Repository lifetimes & releases','仓库生命周期与版本'),ty.heading,t.ink,{anchor:'middle',weight:650});y+=ty.label+g.group;
+ for(const r of rows){const names=split(r.name,inner/ty.label);b+=labelLines(names,w/2,y,ty.label,t.ink,g.labelLead,{anchor:'middle',weight:550});y+=(names.length-1)*g.labelLead+g.group;
   b+=line(left,y,right,y,t.line,1,.25);
   if(Date.parse(r.pushedAt)>=first&&Date.parse(r.createdAt)<last+dayMs){const a=X(r.createdAt),z=X(r.pushedAt);b+=line(a,y,z,y,t.accent,3,.85)+dot(a,y,3.4,t.accent)+dot(z,y,3.4,t.accent);}
   for(const v of releases.get(r.name)||[]){const q=Date.parse(v.published_at);if(q<first||q>=last+dayMs)continue;const x=X(v.published_at);b+='<path d="M'+fmt(x)+' '+(y-7)+'l5 7 -5 7 -5 -7Z" fill="'+t.alt+'"><title>'+esc(v.tag+' · '+date(v.published_at))+'</title></path>';}
-  y+=ty.note+11;b+=text(left,y,date(r.createdAt),ty.note,t.muted)+text(right,y,date(r.pushedAt),ty.note,t.muted,{anchor:'end'});y+=ty.label+14;
+  y+=ty.note+g.close;b+=text(left,y,date(r.createdAt),ty.note,t.muted)+text(right,y,date(r.pushedAt),ty.note,t.muted,{anchor:'end'});y+=ty.label+g.group;
  }
  const validEvents=P.events.filter(e=>{const q=Date.parse(e.occurredAt);return q>=first&&q<last+dayMs;});
  const groups=new Map();for(const e of validEvents){const i=Math.min(weeks-1,Math.max(0,Math.floor(((Date.parse(e.occurredAt)-first)/dayMs+offset)/7)));groups.set(i,(groups.get(i)||0)+1);}
- b+=text(w/2,y,T(l,'Recorded event density','已记录事件密度'),ty.heading,t.ink,{anchor:'middle',weight:650});y+=ty.heading+40;
+ b+=text(w/2,y,T(l,'Recorded event density','已记录事件密度'),ty.heading,t.ink,{anchor:'middle',weight:650});y+=ty.heading+g.section;
  const maximum=Math.max(1,...groups.values());for(const [i,v] of groups)b+=rect(left+i*step,y-36*v/maximum,cell,36*v/maximum,t.accent,.83,1);
- b+=line(left,y,right,y,t.line,1,.5);y+=ty.note+14;b+=text(w/2,y,T(l,'Observed events only · not an inferred push history','仅统计已记录事件 · 不推断完整推送历史'),ty.note,t.muted,{anchor:'middle'});y+=18;
+ b+=line(left,y,right,y,t.line,1,.5);y+=ty.note+g.close;b+=text(w/2,y,T(l,'Observed events only · not an inferred push history','仅统计已记录事件 · 不推断完整推送历史'),ty.note,t.muted,{anchor:'middle'});y+=g.close;
  return svg(w,Math.ceil(y),T(l,'Temporal structure and contribution landscape','时间结构与贡献景观'),b);
 }
 async function impact(l,theme,mobile){
- const d=design(theme,mobile,'impact'),{w,p,t,ty,inner}=d,tot=D.repositories.totals,langs=D.languages,history=D.stars.history.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const d=design(theme,mobile,'impact'),{w,p,t,ty,g,inner}=d,tot=D.repositories.totals,langs=D.languages,history=D.stars.history.slice().sort((a,b)=>a.date.localeCompare(b.date));
  const metrics=[['Stars','星标',tot.stars],['Forks','派生',tot.forks],['Repositories','源码库',tot.repos]];
- let y=ty.number+12,b='';metrics.forEach(([en,zh,v],i)=>b+=sectionMetric(d,p+inner*(i+.5)/3,y,num(v),T(l,en,zh)));
- y+=ty.label+38;b+=seam(d,y);y+=ty.heading+27;
+ let y=ty.number+g.close,b='';metrics.forEach(([en,zh,v],i)=>b+=sectionMetric(d,p+inner*(i+.5)/3,y,num(v),T(l,en,zh)));
+ y+=ty.label+g.close+g.group;b+=seam(d,y);y+=ty.heading+g.group;
  // Exact counts, encoded by axonometric solid columns with distinct shapes.
- const head=measureText(d,l,y,T(l,'Adoption objects','项目采用结构'),T(l,'Height encodes count; exact values are directly labelled.','高度编码数量，同时直接标注精确值。'));b+=head.b;y=head.y+20;
- const groups=mobile?2:3,gap=18,cardW=(inner-(groups-1)*gap)/groups;
+ const head=measureText(d,l,y,T(l,'Adoption objects','项目采用结构'),T(l,'Height encodes count; exact values are directly labelled.','高度编码数量，同时直接标注精确值。'));b+=head.b;y=head.y;
+ const groups=mobile?2:3,gap=g.gutter,cardW=(inner-(groups-1)*gap)/groups;
  const measures=[['stars','Stars','星标'],['forks','Forks','派生'],['subscribers','Watch','订阅']];
  const maxCount=Math.max(1,...R.flatMap(r=>measures.map(([k])=>Number(r[k]||0)))),height=mobile?90:110;
  for(let i=0;i<R.length;i+=groups){
   const group=R.slice(i,i+groups),items=group.map((r,j)=>({r,x:w/2+(j-(group.length-1)/2)*(cardW+gap),names:split(r.name,(cardW-12)/ty.label)}));
-  const namesH=Math.max(...items.map(v=>v.names.length))*(ty.label+4),base=y+namesH+height+35;
+  const namesH=Math.max(...items.map(v=>v.names.length))*g.labelLead,base=y+namesH+height+g.group;
   for(const {r,x,names} of items){
-   b+=labelLines(names,x,y+ty.label,ty.label,t.ink,ty.label+4,{anchor:'middle',weight:600});
+   b+=labelLines(names,x,y+ty.label,ty.label,t.ink,g.labelLead,{anchor:'middle',weight:600});
    for(const [j,[k,en,zh]] of measures.entries()){
     const xx=x+(j-1)*cardW*.30,v=Number(r[k]||0),h=height*v/maxCount,yy=base-h;
     if(v&&j===0)b+=isometricCube(xx,yy,15,7,h,t);
     if(v&&j===1)b+='<g stroke="'+t.line+'" stroke-width=".75"><path d="M'+fmt(xx-14)+' '+fmt(yy)+'V'+fmt(base)+' A14 6 0 0 0 '+fmt(xx+14)+' '+fmt(base)+'V'+fmt(yy)+'Z" fill="'+t.accent+'"/><ellipse cx="'+fmt(xx)+'" cy="'+fmt(yy)+'" rx="14" ry="6" fill="'+t.strong+'"/></g>';
     if(v&&j===2)b+='<path d="M'+fmt(xx)+' '+fmt(yy)+'L'+fmt(xx+14)+' '+fmt(base)+'L'+fmt(xx)+' '+fmt(base+7)+'L'+fmt(xx-14)+' '+fmt(base)+'Z" fill="'+t.alt+'" stroke="'+t.line+'" stroke-width=".8"/>';
     if(!v)b+=line(xx-12,base,xx+12,base,t.line,.8,.5);
-    b+=text(xx,base+ty.label+25,num(v),ty.label,t.ink,{anchor:'middle',weight:600})+text(xx,base+ty.label+ty.small+32,T(l,en,zh),ty.small,t.muted,{anchor:'middle'});
+    b+=text(xx,base+ty.label+g.close,num(v),ty.label,t.ink,{anchor:'middle',weight:600})+text(xx,base+ty.label+g.close+g.noteLead,T(l,en,zh),ty.small,t.muted,{anchor:'middle'});
    }
   }
-  y=base+ty.label+ty.small+58;
+  y=base+ty.label+g.close+g.noteLead+g.group;
  }
  if(history.length){
-  y+=ty.heading+30;const h=measureText(d,l,y,T(l,'Observed star trajectory','观测星标轨迹'),T(l,'Individual recorded snapshots, without interpolated measurements','实际记录的观测点，不插补观测值'));b+=h.b;y=h.y+10;
+  y+=ty.heading+g.close;const h=measureText(d,l,y,T(l,'Observed star trajectory','观测星标轨迹'),T(l,'Individual recorded snapshots, without interpolated measurements','实际记录的观测点，不插补观测值'));b+=h.b;y=h.y+ty.note+g.close;
   const left=p+ty.note*2.8,right=w-p-8,top=y,bottom=y+(mobile?126:105),max=Math.max(1,...history.map(v=>v.total)),first=Date.parse(history[0].date),last=Date.parse(history.at(-1).date),X=v=>last===first?(left+right)/2:left+(right-left)*(Date.parse(v)-first)/(last-first),Y=v=>bottom-(bottom-top)*v/max;
   for(const v of [0,max])b+=line(left,Y(v),right,Y(v),t.line,.8,.36)+text(left-7,Y(v)+ty.note*.34,num(v),ty.note,t.muted,{anchor:'end'});
-  for(const v of history){b+='<circle cx="'+fmt(X(v.date))+'" cy="'+fmt(Y(v.total))+'" r="4.4" fill="'+t.accent+'"><title>'+esc(v.date+' · '+num(v.total))+'</title></circle>';b+=text(X(v.date),Y(v.total)-12,num(v.total),ty.note,t.ink,{anchor:'middle',weight:600});}
-  b+=text(left,bottom+ty.note+13,history[0].date,ty.note,t.muted);if(history.length>1)b+=text(right,bottom+ty.note+13,history.at(-1).date,ty.note,t.muted,{anchor:'end'});y=bottom+ty.note+34;
+  for(const v of history){b+='<circle cx="'+fmt(X(v.date))+'" cy="'+fmt(Y(v.total))+'" r="4.4" fill="'+t.accent+'"><title>'+esc(v.date+' · '+num(v.total))+'</title></circle>';b+=text(X(v.date),Y(v.total)-g.close,num(v.total),ty.note,t.ink,{anchor:'middle',weight:600});}
+  b+=text(left,bottom+ty.note+g.close,history[0].date,ty.note,t.muted);if(history.length>1)b+=text(right,bottom+ty.note+g.close,history.at(-1).date,ty.note,t.muted,{anchor:'end'});y=bottom+ty.note+g.close+g.group;
  }
- y+=ty.heading+16;const h=measureText(d,l,y,T(l,'Source composition','源码语言构成'),T(l,'Exact GitHub source bytes · percentage of the source portfolio','GitHub 源码字节 · 占全部源码比例'));b+=h.b;y=h.y;
- const iw=Math.min(inner, mobile?540:740),ih=iw*.68;b+=image(await png('composition',theme),(w-iw)/2,y,iw,ih);y+=ih+ty.note+10;
+ y+=ty.heading+g.close;const h=measureText(d,l,y,T(l,'Source composition','源码语言构成'),T(l,'Exact GitHub source bytes · percentage of the source portfolio','GitHub 源码字节 · 占全部源码比例'));b+=h.b;y=h.y;
+ const iw=Math.min(inner, mobile?540:740),ih=iw*.68;b+=image(await png('composition',theme),(w-iw)/2,y,iw,ih);y+=ih+ty.label+g.fine;
  
 
- const cols=mobile?2:3,cw=inner/cols;for(const [i,v] of langs.entries()){const xx=p+i%cols*cw,yy=y+Math.floor(i/cols)*(ty.label+18);b+=fitText(xx,yy,v.name,ty.label,t.ink,cw-ty.label*3.4)+text(xx+cw-9,yy,Number(v.percent).toFixed(2)+'%',ty.note,t.muted,{anchor:'end'});}
- y+=Math.ceil(langs.length/cols)*(ty.label+18)+10;
+ const cols=mobile?2:3,cw=inner/cols;for(const [i,v] of langs.entries()){const xx=p+i%cols*cw,yy=y+Math.floor(i/cols)*g.labelLead;b+=fitText(xx,yy,v.name,ty.label,t.ink,cw-ty.label*3.4)+text(xx+cw-9,yy,Number(v.percent).toFixed(2)+'%',ty.note,t.muted,{anchor:'end'});}
+ y+=Math.max(0,Math.ceil(langs.length/cols)-1)*g.labelLead+g.close;
  return svg(w,Math.ceil(y),T(l,'Portfolio adoption and source composition','项目采用与源码构成'),b);
 }
 
@@ -448,10 +449,11 @@ function actionLink(label,href,kind){
  return '<a href="'+esc(href)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" height="34" alt="'+esc(label)+'"></picture></a>';
 }
 const centered=body=>'<p align="center">'+body+'</p>';
-function actionRail(items){return items.length?centered(items.map(v=>actionLink(v.label,v.url,v.kind)).join(' &nbsp; ')):'';}
+function railMarkup(items,render,width=310){let row=[],rows=[],used=0;for(const v of items){const span=46+units(v.label)*15;if(row.length&&used+span+8>width){rows.push(row.join(' &nbsp; '));row=[];used=0;}row.push(render(v));used+=span+8;}if(row.length)rows.push(row.join(' &nbsp; '));return rows.length?centered(rows.join('<br>')):'';}
+function actionRail(items){return railMarkup(items,v=>actionLink(v.label,v.url,v.kind));}
 function shortLabel(label){const s=String(label);return s.length>29?s.slice(0,26)+'…':s;}
 function identityRail(){
- return '<p align="center">'+uniqueLinks.map(v=>'<a href="'+esc(v.url)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+linkKey(v)+'-dark.svg"><img src="./assets/atelier/'+linkKey(v)+'-light.svg" height="34" alt="'+esc(v.label)+'"></picture></a>').join(' &nbsp; ')+'</p>';
+ return railMarkup(uniqueLinks,v=>'<a href="'+esc(v.url)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+linkKey(v)+'-dark.svg"><img src="./assets/atelier/'+linkKey(v)+'-light.svg" height="34" alt="'+esc(v.label)+'"></picture></a>');
 }
 
 function footer(l,theme,mobile){
@@ -463,10 +465,10 @@ function footer(l,theme,mobile){
 }
 function liveWork(l){
  const n=D.now,t=(en,zh)=>T(l,en,zh),rows=[];
- if(n.building)rows.push(centered('<b>'+t('Building','正在构建')+'</b> &nbsp; '+actionLink(shortLabel(n.building.repository),n.building.url)+' &nbsp; <sub>'+date(n.building.pushedAt)+'</sub>'));
- if(n.shipping)rows.push(centered('<b>'+t('Shipping','最新发布')+'</b> &nbsp; '+actionLink(shortLabel(n.shipping.repository+' '+n.shipping.tag),n.shipping.url)+' &nbsp; <sub>'+date(n.shipping.publishedAt)+'</sub>'));
- if(n.contributing)rows.push(centered('<b>'+t('Contributing','开源贡献')+'</b> &nbsp; '+actionLink('#'+n.contributing.number,n.contributing.url)+' &nbsp; <sub>'+esc(n.contributing.repository.split('/').at(-1)+' · '+n.contributing.state)+'</sub>'));
- return rows.join('\n\n');
+ if(n.building)rows.push(('<b>'+t('Building','正在构建')+'</b> &nbsp; '+actionLink(shortLabel(n.building.repository),n.building.url)+' &nbsp; <sub>'+date(n.building.pushedAt)+'</sub>'));
+ if(n.shipping)rows.push(('<b>'+t('Shipping','最新发布')+'</b> &nbsp; '+actionLink(shortLabel(n.shipping.repository+' '+n.shipping.tag),n.shipping.url)+' &nbsp; <sub>'+date(n.shipping.publishedAt)+'</sub>'));
+ if(n.contributing)rows.push(('<b>'+t('Contributing','开源贡献')+'</b> &nbsp; '+actionLink('#'+n.contributing.number,n.contributing.url)+' &nbsp; <sub>'+esc(n.contributing.repository.split('/').at(-1)+' · '+n.contributing.state)+'</sub>'));
+ return rows.length?centered(rows.join('<br>')):'';
 }
 const details=(name,body)=>'<details align="center">\n<summary><b>'+esc(name)+'</b></summary>\n\n'+body+'\n\n</details>';
 const bullet=items=>items.map(x=>'- '+x).join('\n');
@@ -576,25 +578,25 @@ function contributorPanel(l){
  return details(T(l,'Contributor portfolio','开源贡献项目'),rows.map(v=>centered('<b>'+esc(v.name||v.repository.split('/').at(-1))+'</b> · '+num(v.mergedPullRequests)+' '+T(l,'merged PRs','已合并 PR')+' · '+date(v.lastMergedAt))+(v.description?'\n'+centered(esc(v.description)):'')).join('\n\n')+'\n\n'+actionRail(rows.map(v=>({label:shortLabel(v.name||v.repository.split('/').at(-1)),url:v.url}))));
 }
 function healthArt(l,theme,mobile){
- const d=design(theme,mobile,'health'),{w,p,t,ty,inner}=d,H=P.analytics.workflowHealth;
- const m=measureText(d,l,ty.heading+15,T(l,'Operational observatory','工程运行观测'),T(l,'Completed workflow samples · successes, failures and other results','已完成工作流样本 · 成功、失败及其他结果'));let y=m.y+8,b=m.b;
+ const d=design(theme,mobile,'health'),{w,p,t,ty,g,inner}=d,H=P.analytics.workflowHealth;
+ const m=measureText(d,l,ty.heading+15,T(l,'Operational observatory','工程运行观测'),T(l,'Completed workflow samples · successes, failures and other results','已完成工作流样本 · 成功、失败及其他结果'));let y=m.y,b=m.b;
  const rows=H.byRepository,cols=mobile?2:3,cw=inner/cols,rad=Math.min(cw*.30,75);
  for(let i=0;i<rows.length;i+=cols){
-  const band=rows.slice(i,i+cols),cy=y+rad+12;
+  const band=rows.slice(i,i+cols),cy=y+rad+g.close;
   for(const [j,v] of band.entries()){
    const x=w/2+(j-(band.length-1)/2)*cw,circ=2*Math.PI*rad,rate=v.completed?v.successes/v.completed:0,fail=v.completed?v.failures/v.completed:0;
    b+='<circle cx="'+fmt(x)+'" cy="'+fmt(cy)+'" r="'+rad+'" fill="none" stroke="'+t.line+'" stroke-opacity=".28" stroke-width="12"/>';
    for(const [fraction,offset,color] of [[rate,0,t.accent],[fail,rate,t.alt]])if(fraction>0)b+='<circle cx="'+fmt(x)+'" cy="'+fmt(cy)+'" r="'+rad+'" fill="none" stroke="'+color+'" stroke-width="12" stroke-dasharray="'+fmt(circ*fraction)+' '+fmt(circ*(1-fraction))+'" stroke-dashoffset="'+fmt(-circ*offset)+'" transform="rotate(-90 '+fmt(x)+' '+fmt(cy)+')"/>';
    b+=text(x,cy+ty.number*.34,num(v.successes)+'/'+num(v.completed),ty.title,t.ink,{anchor:'middle',weight:600});
-   b+=fitText(x,cy+rad+ty.label+17,v.repository,ty.label,t.ink,cw-12,{anchor:'middle',weight:550});
-   b+=text(x,cy+rad+ty.label+ty.note+25,T(l,'Failed ','失败 ')+num(v.failures),ty.note,t.muted,{anchor:'middle'});
-  }y+=rad*2+ty.label+ty.note+59;
+   b+=fitText(x,cy+rad+ty.label+g.close,v.repository,ty.label,t.ink,cw-12,{anchor:'middle',weight:550});
+   b+=text(x,cy+rad+ty.label+g.close+g.noteLead,T(l,'Failed ','失败 ')+num(v.failures),ty.note,t.muted,{anchor:'middle'});
+  }y+=rad*2+ty.label+2*g.close+g.noteLead+g.group;
  }
- b+=seam(d,y);y+=ty.number+20;
+ b+=seam(d,y);y+=ty.number+g.group;
  const values=[[D.repositories.totals.active30,'Active source repos · 30d','30天活跃源码库'],[I.publicRepos,'Public repositories','公开仓库'],[I.followers,'Followers','关注者'],[I.following,'Following','正在关注'],[P.analytics.shipping.releases365,'Releases · 365d','365天内发布'],[P.analytics.collaboration.indexedExternalPullRequests,'Indexed external PRs','已索引外部 PR']];
- const mc=mobile?2:3,step=ty.number+ty.label+40;
+ const mc=mobile?2:3,step=ty.number+ty.label+g.close+g.group;
  values.forEach(([v,en,zh],i)=>b+=sectionMetric(d,p+inner*(i%mc+.5)/mc,y+Math.floor(i/mc)*step,num(v),T(l,en,zh)));
- y+=Math.ceil(values.length/mc)*step-ty.number+12;
+ y+=Math.ceil(values.length/mc)*step-ty.number-g.group+g.close;
  return svg(w,Math.ceil(y),T(l,'Operational observatory','工程运行观测'),b);
 }
 
@@ -624,7 +626,7 @@ function navigationPicture(l,id,label,href){
  const k=navKey(l,id);return '<a href="'+esc(href)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+k+'-dark.svg"><img src="./assets/atelier/'+k+'-light.svg" height="29" alt="'+esc(label)+'"></picture></a>';
 }
 const languageRail=()=>'<p align="center">'+navigationPicture('en','english','English','./README.md')+' &nbsp; '+navigationPicture('zh','chinese','中文','./README.zh-CN.md')+'</p>';
-const navRail=(H,l)=>'<p align="center">'+H.map((h,i)=>navigationPicture(l,sectionIds[i],h,'#'+sectionIds[i])).join(' &nbsp; ')+'</p>';
+const navRail=(H,l)=>railMarkup(H.map((label,i)=>({label,id:sectionIds[i]})),v=>navigationPicture(l,v.id,v.label,'#'+v.id));
 const sectionAnchor=n=>'<a name="'+sectionIds[n-1]+'"></a>';
 function identityMeaning(l,theme,mobile){
  const d=design(theme,mobile,'identity'),{w,p,t,ty,inner}=d,h=mobile?250:205,cy=mobile?98:77,xs=[p+inner*.16,p+inner*.43,p+inner*.73],size=mobile?44:53;
@@ -651,14 +653,14 @@ function readme(l){
  navRail(H,l),
  sectionAnchor(1),heading(1,H[0]),
  '<p align="center">'+t('Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.','数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。')+'</p>',
- '<p align="center">'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</p>',
+ [I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).length?centered('<sub>'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</sub>'):'',
  rail,
  liveWork(l),
  details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),picture('identity-meaning-'+l,t('Animated identity geometry','动态身份几何'))+'\n\n'+centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'))),
  centered('<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">'),
  sectionAnchor(2),heading(2,H[1]),
  picture('knowledge-'+l,t('Repository-derived knowledge space with directly named topics and observed incidence edges.','仓库衍生知识空间：真实主题、项目名称及成员关系。')),
- centered(t('Topics and repository membership are derived from public metadata; connections indicate observed associations.','主题及成员关系来自公开元数据，连线表示实际观测关联。')),
+ 
  detailPanel('knowledge',l),
  sectionAnchor(3),heading(3,H[2]),
  picture('systems-'+l,t('Integrated engineering portfolio with native three-dimensional structures','融合原生三维结构的工程作品集')),
@@ -672,7 +674,7 @@ function readme(l){
  detailPanel('prs',l),
  sectionAnchor(5),heading(5,H[4]),
  picture('evolution-'+l,t('Contribution landscape, aligned calendar windows, project lifetimes and recorded events.','贡献景观、对齐的贡献日历、项目生命周期与历史事件。')),
- details(t('Animated contribution snake','动态贡献贪吃蛇'),'<picture>\n<source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">\n<img src="./assets/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake">\n</picture>'),
+ details(t('Animated contribution snake','动态贡献贪吃蛇'),centered('<picture>\n<source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">\n<img src="./assets/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake">\n</picture>')),
  releasePanel(l),
  detailPanel('events',l),
 
