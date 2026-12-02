@@ -58,14 +58,24 @@ def begin(dark):
     S.world.node_tree.nodes['Background'].inputs[0].default_value=(.23,.23,.23,1)
     S.world.node_tree.nodes['Background'].inputs[1].default_value=.65
     S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
-    # Achromatic base. Warm titanium is reserved for a small semantic highlight.
+    # Neutral optical foundations with localized spectral materials.
     M={'paper':mat('Ground','#171717' if dark else '#eeeeee',0,.78),
        'ink':mat('Engraved graphite','#dedede' if dark else '#272727',.04,.42),
        'silver':mat('Satin titanium','#dadada' if dark else '#a3a3a3',.54,.29),
        'white':mat('Porcelain','#f0f0f0' if dark else '#e4e4e4',.08,.32),
-       'highlight':mat('Champagne titanium','#c8bbaa' if dark else '#a39686',.35,.32),
+       'highlight':mat('Champagne titanium','#d9b17a' if dark else '#b28b5b',.30,.32),
        'accent':mat('Polished graphite','#b9b9b9' if dark else '#555555',.35,.31),
        'black':mat('Carbon','#656565' if dark else '#979797',.18,.38)}
+    # Each colored material has a neutral studio light response, never a tinted scene background.
+    spectral={
+        'jade':('Brushed jade','#8fbaaa','#4b8470'),
+        'copper':('Satin copper','#cda17d','#986747'),
+        'violet':('Amethyst alloy','#b9a1ce','#806393'),
+        'slate':('Mineral blue','#9ab4c9','#597e9b'),
+        'rose':('Rose quartz','#c9989e','#a36370'),
+        'olive':('Sage alloy','#b5bf91','#788852')}
+    for key,(name,night,day) in spectral.items():
+        M[key]=mat(name,night if dark else day,.22,.34)
 def finish(filename,view=(7,-10,8)):
     bpy.context.view_layer.update()
     points=[o.matrix_world@Vector(v) for o in S.objects if o.type in {'MESH','CURVE'} for v in o.bound_box]
@@ -108,7 +118,7 @@ def knowledge(data):
     for j,(_,i,s,members) in enumerate(order):
         weight=s['score']/maxscore
         p=(2.7,.68*(j-(len(order)-1)/2),.65+.48*sqrt(weight))
-        mtl=M['accent'] if len(members)>1 else M['silver']
+        mtl=M['jade'] if len(members)>1 else M['silver']
         radius=.10+.15*sqrt(weight)
         ball(s['slug'],p,radius,mtl);ring('Weighted topic orbit',p,radius+.09,M['silver'],.68)
         label('topic:'+s['slug'],p,.2,M['ink'])
@@ -124,6 +134,7 @@ def project(data):
     r,tech,mode=data
     names=tech or ([r['language']] if r['language'] else [])
     count=max(1,len(names))
+    M['accent']=M[('copper','violet','jade','rose','slate','olive')[mode]]
     if mode==0:
         # Radially articulated modules; one per detected technology.
         for i in range(count):
@@ -224,7 +235,7 @@ def affinity(data):
     for i,u in enumerate(ordered):
         a=2*pi*i/n+pi/2;p=(radius*cos(a),radius*sin(a),.18)
         anchors[u]=p
-        ball(u,p,.18,M['silver'] if adjacency[u] else M['accent'])
+        ball(u,p,.18,M['violet'] if adjacency[u] else M['silver'])
         ring('Repository coordinate',p,.28,M['silver'],.6)
         label('node:'+u,p,.18,M['ink'])
     maximum=max([e['weight'] for e in edges]+[1e-9])
@@ -235,19 +246,19 @@ def affinity(data):
         # Weight controls cross-sectional area and arch elevation.
         lift=.38+1.30*strength
         points=[a.lerp(b,t/80)+Vector((0,0,lift*sin(pi*t/80))) for t in range(81)]
-        curve('Weighted relation',points,.020+.046*sqrt(strength),M['highlight'] if strength>=.95 else M['silver'])
+        curve('Weighted relation',points,.020+.046*sqrt(strength),M['highlight'] if strength>=.95 else M['violet'])
         mid=points[40]
         label('edge:'+e['source']+'|'+e['target'],mid,.15,M['ink'])
         ball('Relation measurement',mid,.065,M['white'])
 def relations(data):
     n=max(1,len(data));origins=[(-2.3,-.8,.55),(-2.3,0,.86),(-2.3,.8,1.17)]
-    for origin,material,name in zip(origins,[M['silver'],M['accent'],M['highlight']],['Commits','Pull requests','Reviews']):
+    for origin,material,name in zip(origins,[M['silver'],M['violet'],M['copper']],['Commits','Pull requests','Reviews']):
         cube(name,origin,(.27,.46,.13),material,.035);label('type:'+name,origin,.2,M['ink'])
     for i,r in enumerate(data):
         p=(2.9,(i-(n-1)/2)*.53,.4+.20*log1p(r['total']))
         cube(r['repository'],p,(.14,.20,.13+.045*log1p(r['total'])),M['silver'],.025)
         label('external:'+r['repository'],p,.2,M['ink'])
-        for j,(key,m) in enumerate([('commits',M['silver']),('pullRequests',M['accent']),('reviews',M['highlight'])]):
+        for j,(key,m) in enumerate([('commits',M['silver']),('pullRequests',M['violet']),('reviews',M['copper'])]):
             value=r.get(key,0)
             if value:
                 a,b=Vector(origins[j]),Vector(p)
@@ -274,7 +285,7 @@ def evolution(data):
         vs.extend([(x+dx,y+dy,z) for z in (0,h) for dx,dy in [(-.12,-.255),(.12,-.255),(.12,.255),(-.12,.255)]])
         fs.extend(tuple(k+q for q in face) for face in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
     for key,(vs,fs) in buckets.items():
-        if vs:mesh('Daily contribution columns',vs,fs,[M['black'],M['silver'],M['highlight']][key])
+        if vs:mesh('Daily contribution columns',vs,fs,[M['black'],M['jade'],M['highlight']][key])
     # No opaque base: daily columns are themselves the calendar.
 def composition(data):
     # Angular extent encodes the exact observed source fraction. No artificial minimum slice.
@@ -291,7 +302,7 @@ def composition(data):
         for j in range(steps):
             faces.extend([(j,j+1,n+j+1,n+j),(2*n+j,3*n+j,3*n+j+1,2*n+j+1),(j,2*n+j,2*n+j+1,j+1),(n+j,n+j+1,3*n+j+1,3*n+j)])
         faces.extend([(0,n,3*n,2*n),(n-1,3*n-1,4*n-1,2*n-1)])
-        material=[M['silver'],M['accent'],M['white'],M['black'],M['highlight']][i%5]
+        material=[M['silver'],M['copper'],M['jade'],M['violet'],M['slate'],M['rose'],M['olive'],M['highlight']][i%8]
         mesh(r['name'],verts,faces,material)
         mid=theta+extent/2
         label('language:'+r['name'],(1.33*cos(mid),1.33*sin(mid),z),.15,M['ink'])
