@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceHash": "7fd834b76098732762f996622193bfd2961202ca25833f60e6e846fa68d5eab8",
+  "sourceHash": "2aed812f29ad228f9e546d1f905cfdf43fc9e2ebeddeb1c0dc93413c54e96f96",
   "snapshot": {
     "date": "2026-12-02",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -74,7 +74,7 @@
       "stars": 12,
       "forks": 2,
       "active30": 2,
-      "contributions365": 2150,
+      "contributions365": 2151,
       "activeDays365": 46,
       "releases": 4,
       "externalPullRequests": 415
@@ -2477,7 +2477,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59289,
-              "impactScore": 625.248548
+              "impactScore": 625.246763
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -2508,7 +2508,7 @@
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
               "adoptionSignal": 107478,
-              "impactScore": 545.527339
+              "impactScore": 545.52572
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2534,7 +2534,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12816,
-              "impactScore": 463.027616
+              "impactScore": 463.026294
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2716,7 +2716,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19347,
+            "stars": 19348,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3629,7 +3629,7 @@
         "from": "2025-12-03T00:00:00.000Z",
         "to": "2026-12-02T23:59:59.000Z",
         "summary": {
-          "total": 2150,
+          "total": 2151,
           "activeDays": 46,
           "maxDay": 657,
           "longestStreak": 15
@@ -5093,7 +5093,7 @@
           ],
           [
             "2026-12-02",
-            18
+            19
           ]
         ]
       },
@@ -6737,8 +6737,8 @@
           "systems": {
             "count": 6,
             "coverage": 1,
-            "entropy": 0.9267484124272843,
-            "targetCoverage": 0.9282797459883655
+            "entropy": 0.9267475806621612,
+            "targetCoverage": 0.9282796129059459
           },
           "languages": {
             "count": 1,
@@ -6761,20 +6761,20 @@
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.993238198683604,
-            "targetCoverage": 0.9389181117893767
+            "entropy": 0.9932381984757628,
+            "targetCoverage": 0.938918111756122
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915246853176068,
-            "targetCoverage": 0.9386439496508171
+            "entropy": 0.9915246828512992,
+            "targetCoverage": 0.938643949256208
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319185349700823,
-            "entropy": 0.7681973448280084,
-            "targetCoverage": 0.9029115751724813
+            "coverage": 0.9319185137449707,
+            "entropy": 0.768197411271809,
+            "targetCoverage": 0.9029115858034895
           },
           "releases": {
             "count": 4,
@@ -6911,5 +6911,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T17:23:20.104Z"
+  "generatedAt": "2026-12-02T17:31:16.937Z"
 }

@@ -53,108 +53,37 @@
 Topics and repository membership are derived from public metadata; connections indicate observed associations.
 
 <details>
-<summary><b>Complete knowledge index</b></summary>
+<summary><b>Complete knowledge index · 98</b></summary>
 
-| Topic | Weight | Repositories |
-| --- | ---: | --- |
-| recovery | 3.75 | AnchorBell, Charterion, Noetrium |
-| open-source | 21.13 | AnchorBell, Charterion |
-| ai-agents | 20.39 | Charterion, Noetrium |
-| llm-agents | 20.39 | Charterion, Noetrium |
-| multi-agent | 20.39 | Charterion, Noetrium |
-| reproducibility | 19.91 | AnchorBell, Noetrium |
-| observability | 10.83 | AnchorBell, Noetrium |
-| agents | 2.50 | Charterion, Noetrium |
-| evidence | 2.50 | Charterion, Noetrium |
-| agent | 2.50 | Charterion, math\_modeling-agent |
-| reproducible | 2.50 | AnchorBell, Noetrium |
-| chatgpt | 12.06 | Charterion |
-| backtesting | 11.57 | AnchorBell |
-| binance | 11.57 | AnchorBell |
-| testnet | 11.57 | AnchorBell |
-| agent-orchestration | 10.81 | Charterion |
-| browser-automation | 10.81 | Charterion |
-| chatgpt-web | 10.81 | Charterion |
-| control-plane | 10.81 | Charterion |
-| algorithmic-trading | 10.32 | AnchorBell |
-| binance-futures | 10.32 | AnchorBell |
-| event-driven | 10.32 | AnchorBell |
-| low-latency | 10.32 | AnchorBell |
-| maker-only | 10.32 | AnchorBell |
-| market-making | 10.32 | AnchorBell |
-| order-management | 10.32 | AnchorBell |
-| quantitative-trading | 10.32 | AnchorBell |
-| risk-management | 10.32 | AnchorBell |
-| trading-engine | 10.32 | AnchorBell |
-| agent-evaluation | 9.58 | Noetrium |
-| agent-research | 9.58 | Noetrium |
-| agentic-ai | 9.58 | Noetrium |
-| ai-infrastructure | 9.58 | Noetrium |
-| ai-research | 9.58 | Noetrium |
-| artificial-intelligence | 9.58 | Noetrium |
-| benchmarking | 9.58 | Noetrium |
-| experiment-management | 9.58 | Noetrium |
-| experiment-tracking | 9.58 | Noetrium |
-| fault-tolerance | 9.58 | Noetrium |
-| reproducible-research | 9.58 | Noetrium |
-| research-infrastructure | 9.58 | Noetrium |
-| research-platform | 9.58 | Noetrium |
-| scientific-computing | 9.58 | Noetrium |
-| scientific-workflows | 9.58 | Noetrium |
-| browser | 1.25 | Charterion |
-| charterion | 1.25 | Charterion |
-| control | 1.25 | Charterion |
-| dispatch | 1.25 | Charterion |
-| durable | 1.25 | Charterion |
-| hosting | 1.25 | Charterion |
-| multi | 1.25 | Charterion |
-| orchestration | 1.25 | Charterion |
-| plane | 1.25 | Charterion |
-| review | 1.25 | Charterion |
-| self | 1.25 | Charterion |
-| state | 1.25 | Charterion |
-| task | 1.25 | Charterion |
-| worktrees | 1.25 | Charterion |
-| anchorbell | 1.25 | AnchorBell |
-| controlled | 1.25 | AnchorBell |
-| controls | 1.25 | AnchorBell |
-| equity | 1.25 | AnchorBell |
-| execution | 1.25 | AnchorBell |
-| first | 1.25 | AnchorBell |
-| historical | 1.25 | AnchorBell |
-| lifecycle | 1.25 | AnchorBell |
-| maker | 1.25 | AnchorBell |
-| management | 1.25 | AnchorBell |
-| market | 1.25 | AnchorBell |
-| only | 1.25 | AnchorBell |
-| order | 1.25 | AnchorBell |
-| perpetual | 1.25 | AnchorBell |
-| replay | 1.25 | AnchorBell |
-| risk | 1.25 | AnchorBell |
-| trading | 1.25 | AnchorBell |
-| blender | 1.25 | MCFig |
-| figures | 1.25 | MCFig |
-| graphics | 1.25 | MCFig |
-| mcfig | 1.25 | MCFig |
-| minecraft | 1.25 | MCFig |
-| native | 1.25 | MCFig |
-| optics | 1.25 | MCFig |
-| programmatic | 1.25 | MCFig |
-| publication | 1.25 | MCFig |
-| scientific | 1.25 | MCFig |
-| vector | 1.25 | MCFig |
-| restoration | 1.25 | vehicle-window-restoration |
-| vehicle | 1.25 | vehicle-window-restoration |
-| window | 1.25 | vehicle-window-restoration |
-| environments | 1.25 | Noetrium |
-| evaluation | 1.25 | Noetrium |
-| experiments | 1.25 | Noetrium |
-| infrastructure | 1.25 | Noetrium |
-| models | 1.25 | Noetrium |
-| noetrium | 1.25 | Noetrium |
-| verification | 1.25 | Noetrium |
-| math | 1.25 | math\_modeling-agent |
-| modeling | 1.25 | math\_modeling-agent |
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-knowledge-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-knowledge-en-1-desktop-light.svg" width="100%" alt="Complete knowledge index 1 / 4">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-2-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-knowledge-en-2-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-2-desktop-dark.svg">
+  <img src="./assets/atelier/index-knowledge-en-2-desktop-light.svg" width="100%" alt="Complete knowledge index 2 / 4">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-3-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-knowledge-en-3-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-3-desktop-dark.svg">
+  <img src="./assets/atelier/index-knowledge-en-3-desktop-light.svg" width="100%" alt="Complete knowledge index 3 / 4">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-4-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-knowledge-en-4-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-knowledge-en-4-desktop-dark.svg">
+  <img src="./assets/atelier/index-knowledge-en-4-desktop-light.svg" width="100%" alt="Complete knowledge index 4 / 4">
+</picture>
+
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
@@ -172,51 +101,43 @@ Topics and repository membership are derived from public metadata; connections i
 <p align="center"><a href="https://github.com/Xalzeroph/MCFig">MCFig</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Noetrium">Noetrium</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion">Charterion</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent">math_modeling-agent</a></p>
 
 <details>
-<summary><b>Complete source repository index</b></summary>
+<summary><b>Complete source repository index · 6</b></summary>
 
-| Repository | Language | License | Description |
-| --- | --- | --- | --- |
-| [MCFig](https://github.com/Xalzeroph/MCFig) | Python | GPL-3.0 | Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics |
-| [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) | Python | — | — |
-| [Noetrium](https://github.com/Xalzeroph/Noetrium) | Python | Apache-2.0 | Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification. |
-| [AnchorBell](https://github.com/Xalzeroph/AnchorBell) | Rust | Apache-2.0 | AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability. |
-| [Charterion](https://github.com/Xalzeroph/Charterion) | TypeScript | Apache-2.0 | Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting. |
-| [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) | Python | — | a math\_modeling-agent |
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-projects-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-projects-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-projects-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-projects-en-1-desktop-light.svg" width="100%" alt="Complete source repository index 1 / 1">
+</picture>
+
+**Source links**
+
+[MCFig](https://github.com/Xalzeroph/MCFig) · [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · [Noetrium](https://github.com/Xalzeroph/Noetrium) · [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · [Charterion](https://github.com/Xalzeroph/Charterion) · [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent)
+
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
 <details>
-<summary><b>Technology and manifest index</b></summary>
+<summary><b>Technology and manifest index · 15</b></summary>
 
-**[MCFig](https://github.com/Xalzeroph/MCFig)** · Python
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-manifests-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-manifests-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-manifests-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-manifests-en-1-desktop-light.svg" width="100%" alt="Technology and manifest index 1 / 1">
+</picture>
 
-**[vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration)** · NumPy, PyTorch, Python
+**Source links**
 
-- [requirements.txt](https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt)
+**MCFig** · [MCFig](https://github.com/Xalzeroph/MCFig)  
+**vehicle-window-restoration** · [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · [requirements.txt](https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt)  
+**Noetrium** · [Noetrium](https://github.com/Xalzeroph/Noetrium) · [pyproject.toml](https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml)  
+**AnchorBell** · [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · [Cargo.toml](https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml)  
+**Charterion** · [Charterion](https://github.com/Xalzeroph/Charterion) · [package.json](https://github.com/Xalzeroph/Charterion/blob/main/package.json)  
+**math\_modeling-agent** · [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) · [requirements.txt](https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt)
 
-backbone, loguru, numpy, pillow, pyyaml, timm, torch, torchvision
-
-**[Noetrium](https://github.com/Xalzeroph/Noetrium)** · Python
-
-- [pyproject.toml](https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml)
-
-build, build-backend, canonaut, citation, contributing, dependencies, description, discussions, documentation, examples, homepage, httpx, huggingface\_hub, include, issues, jsonschema, keywords, license, license-files, name, noetrium, pytest, pythonpath, readme, release, repository, requires, requires-python, security, setuptools, test, testpaths, twine, version
-
-**[AnchorBell](https://github.com/Xalzeroph/AnchorBell)** · Rust
-
-- [Cargo.toml](https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml)
-
-**[Charterion](https://github.com/Xalzeroph/Charterion)** · Node.js, TypeScript
-
-- [package.json](https://github.com/Xalzeroph/Charterion/blob/main/package.json)
-
-@types/chrome, @types/jsdom, @types/node, esbuild, jsdom, typescript, vitest
-
-**[math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent)** · NumPy, Python
-
-- [requirements.txt](https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt)
-
-computing, dependencies, domain-specific, models, needed, numpy, optimization, pandas, pdfplumber, processing, reading, requests, requirements.txt, scipy, seaborn, solver, tests
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
@@ -232,107 +153,97 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
 </picture>
 
 <details>
-<summary><b>External projects and merged contributions</b></summary>
+<summary><b>External projects and merged contributions · 7</b></summary>
 
-- [HKUDS/nanobot](https://github.com/HKUDS/nanobot) · 2 merged PRs · 2026-09-22 — Your lightweight open-source personal agent.
-- [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) · 1 merged PRs · 2026-10-20 — 🙌 OpenHands: AI-Driven Development
-- [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) · 2 merged PRs · 2026-09-22 — Unified framework for robot learning with multi-physics/renderer support
-- [00zero-zero/pair-engineering-lab](https://github.com/00zero-zero/pair-engineering-lab) · 99 merged PRs · 2026-09-21 — Independent, reviewable engineering contributions for real pair-programming and collaboration practice.
-- [00zero-zero/agent-runtime-engineering-notes](https://github.com/00zero-zero/agent-runtime-engineering-notes) · 58 merged PRs · 2026-09-22 — Engineering notes on agent runtimes, orchestration, observability, and experiment systems.
-- [00zero-zero/github-collaboration-lab](https://github.com/00zero-zero/github-collaboration-lab) · 16 merged PRs · 2026-09-21 — Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.
-- [00zero-zero/research-reproducibility-notes](https://github.com/00zero-zero/research-reproducibility-notes) · 10 merged PRs · 2026-09-21 — Practical notes on reproducible experiments, Git workflows, and research infrastructure.
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-external-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-external-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-external-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-external-en-1-desktop-light.svg" width="100%" alt="External projects and merged contributions 1 / 1">
+</picture>
 
-</details>
+**Source links**
 
-<details>
-<summary><b>Pull request records</b></summary>
+[HKUDS/nanobot](https://github.com/HKUDS/nanobot) · [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) · [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) · [00zero-zero/pair-engineering-lab](https://github.com/00zero-zero/pair-engineering-lab) · [00zero-zero/agent-runtime-engineering-notes](https://github.com/00zero-zero/agent-runtime-engineering-notes) · [00zero-zero/github-collaboration-lab](https://github.com/00zero-zero/github-collaboration-lab) · [00zero-zero/research-reproducibility-notes](https://github.com/00zero-zero/research-reproducibility-notes)
 
-- [browser-use/browser-harness #835](https://github.com/browser-use/browser-harness/pull/835) — fix(ipc): preserve live Unix daemon endpoints · 2026-12-02 · CLOSED
-- [browser-use/browser-harness #834](https://github.com/browser-use/browser-harness/pull/834) — fix(recorder): use event activity for idle rollover · 2026-12-02 · CLOSED
-- [browser-use/browser-harness #832](https://github.com/browser-use/browser-harness/pull/832) — fix(paths): harden private directories on Windows · 2026-12-02 · CLOSED
-- [zai-org/Open-AutoGLM #427](https://github.com/zai-org/Open-AutoGLM/pull/427) — fix(hdc): isolate screenshot temp files · 2026-12-02 · CLOSED
-- [zai-org/Open-AutoGLM #425](https://github.com/zai-org/Open-AutoGLM/pull/425) — fix(adb): report failed app launches · 2026-12-02 · CLOSED
-- [OpenHands/OpenHands #17542](https://github.com/OpenHands/OpenHands/pull/17542) — fix(cloud): retry failed sandbox resumes · 2026-12-02 · CLOSED
-- [00zero-zero/research-reproducibility-notes #25](https://github.com/00zero-zero/research-reproducibility-notes/pull/25) — docs: add artifact retention policy · 2026-12-02 · CLOSED
-- [00zero-zero/research-reproducibility-notes #24](https://github.com/00zero-zero/research-reproducibility-notes/pull/24) — docs: add experiment failure taxonomy · 2026-12-02 · CLOSED
-- [00zero-zero/research-reproducibility-notes #23](https://github.com/00zero-zero/research-reproducibility-notes/pull/23) — docs: add trial identity guide · 2026-12-02 · CLOSED
-- [00zero-zero/research-reproducibility-notes #21](https://github.com/00zero-zero/research-reproducibility-notes/pull/21) — docs: add dataset snapshot contract · 2026-12-02 · CLOSED
-- [00zero-zero/research-reproducibility-notes #22](https://github.com/00zero-zero/research-reproducibility-notes/pull/22) — docs: add evaluator determinism guide · 2026-12-02 · CLOSED
-- [00zero-zero/github-collaboration-lab #32](https://github.com/00zero-zero/github-collaboration-lab/pull/32) — docs: add release tag integrity guide · 2026-12-02 · CLOSED
-- [00zero-zero/github-collaboration-lab #39](https://github.com/00zero-zero/github-collaboration-lab/pull/39) — ci: validate Markdown · 2026-12-02 · CLOSED
-- [00zero-zero/github-collaboration-lab #31](https://github.com/00zero-zero/github-collaboration-lab/pull/31) — docs: add fork remote hygiene guide · 2026-12-02 · CLOSED
-- [00zero-zero/github-collaboration-lab #30](https://github.com/00zero-zero/github-collaboration-lab/pull/30) — docs: add review re-request guide · 2026-12-02 · CLOSED
-- [00zero-zero/github-collaboration-lab #28](https://github.com/00zero-zero/github-collaboration-lab/pull/28) — docs: add CODEOWNERS scope guide · 2026-12-02 · CLOSED
-- [00zero-zero/agent-runtime-engineering-notes #21](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21) — docs: add runtime backpressure guide · 2026-12-02 · CLOSED
-- [PrismarineJS/mineflayer #4150](https://github.com/PrismarineJS/mineflayer/pull/4150) — fix: remove stale sleep listener after bed timeout · 2026-11-17 · OPEN
-- [OpenHands/OpenHands #17544](https://github.com/OpenHands/OpenHands/pull/17544) — ci(docker): verify agent server version in image · 2026-10-20 · MERGED
-- [isaac-sim/IsaacLab #7901](https://github.com/isaac-sim/IsaacLab/pull/7901) — fix(physx): handle collection deletion events safely · 2026-10-19 · OPEN
-- [PrismarineJS/mineflayer #4156](https://github.com/PrismarineJS/mineflayer/pull/4156) — fix(bed): remove sleep listener after timeout · 2026-10-10 · OPEN
-- [PrismarineJS/mineflayer #4153](https://github.com/PrismarineJS/mineflayer/pull/4153) — Fix empty title text components · 2026-10-10 · OPEN
-- [PrismarineJS/mineflayer #4155](https://github.com/PrismarineJS/mineflayer/pull/4155) — Restore book state after write failures · 2026-10-10 · OPEN
-- [PrismarineJS/mineflayer #4154](https://github.com/PrismarineJS/mineflayer/pull/4154) — Clear stale scoreboard display slots · 2026-10-10 · OPEN
-- [PrismarineJS/mineflayer #4149](https://github.com/PrismarineJS/mineflayer/pull/4149) — Fix overlapping chat patterns after partial pattern sets · 2026-10-10 · OPEN
-- [PrismarineJS/mineflayer #4148](https://github.com/PrismarineJS/mineflayer/pull/4148) — Fix entity placement wait after unrelated spawns · 2026-10-10 · OPEN
-- [PrismarineJS/mineflayer #4151](https://github.com/PrismarineJS/mineflayer/pull/4151) — fix: keep waiting for the placed entity · 2026-10-03 · OPEN
-- [PrismarineJS/mineflayer #4133](https://github.com/PrismarineJS/mineflayer/pull/4133) — Fix explosion damage calculations for non-player entity sizes · 2026-10-03 · OPEN
-- [PrismarineJS/mineflayer #4152](https://github.com/PrismarineJS/mineflayer/pull/4152) — fix: handle rejected creative slot clears · 2026-10-03 · OPEN
-- [huggingface/lerobot #4680](https://github.com/huggingface/lerobot/pull/4680) — Fix programmatic policy loading of checkpoint processors · 2026-10-02 · OPEN
-- [isaac-sim/IsaacLab #7902](https://github.com/isaac-sim/IsaacLab/pull/7902) — fix(frame-transformer): keep duplicate implicit offsets distinct · 2026-09-25 · MERGED
-- [huggingface/lerobot #4683](https://github.com/huggingface/lerobot/pull/4683) — fix(record): persist action returned by robot · 2026-09-23 · OPEN
-- [HKUDS/nanobot #5867](https://github.com/HKUDS/nanobot/pull/5867) — fix(files): decode BOM-marked text correctly · 2026-09-22 · MERGED
-- [HKUDS/nanobot #5868](https://github.com/HKUDS/nanobot/pull/5868) — fix(exec): invoke quoted Windows executable without arguments · 2026-09-22 · MERGED
-- [browser-use/jev-ultrafast #121](https://github.com/browser-use/jev-ultrafast/pull/121) — fix(browser): close target when initialization fails · 2026-09-22 · CLOSED
-- [00zero-zero/agent-runtime-engineering-notes #73](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73) — docs: add metric provenance guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #72](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72) — docs: add environment capability negotiation guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #71](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/71) — docs: add resource garbage collection guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #70](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/70) — docs: add runtime image identity guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #69](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/69) — docs: add communication visibility guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #68](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/68) — docs: add warm pool isolation guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #67](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/67) — docs: add configuration layering guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #66](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/66) — docs: add cache invalidation guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #65](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/65) — docs: add effect reconciliation guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #64](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/64) — docs: add duplicate suppression guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #63](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/63) — docs: add content addressed storage guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #62](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/62) — docs: add temporary file lifecycle guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #61](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/61) — docs: add accelerator allocation guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #60](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/60) — docs: add executor isolation guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #59](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/59) — docs: add shared state conflicts guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #58](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/58) — docs: add message ordering guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #57](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/57) — docs: add human intervention boundary guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #56](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/56) — docs: add nested runtime ownership guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #55](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/55) — docs: add benchmark binding guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #54](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/54) — docs: add trial identity guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #53](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/53) — docs: add scorer determinism guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #52](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/52) — docs: add evaluator isolation guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #51](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/51) — docs: add dependency pinning guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #50](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/50) — docs: add plugin versioning guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #49](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/49) — docs: add tool schema evolution guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #48](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/48) — docs: add feature flag provenance guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #47](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/47) — docs: add config snapshot guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #46](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/46) — docs: add heartbeat liveness guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #45](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/45) — docs: add priority inversion guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #44](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/44) — docs: add batching boundaries guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #43](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/43) — docs: add workspace snapshot guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #42](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/42) — docs: add orphan reaping guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #41](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/41) — docs: add event ordering guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #40](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/40) — docs: add cache identity guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #39](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39) — docs: add fair scheduling guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #38](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38) — docs: add load shedding guide · 2026-09-22 · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #37](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37) — docs: add circuit breaker policy guide · 2026-09-22 · MERGED
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
 <details>
-<summary><b>Internal repository affinities</b></summary>
+<summary><b>Pull request records · 72</b></summary>
 
-| Repository pair | Similarity | Shared signals |
-| --- | ---: | --- |
-| MCFig ↔ Noetrium | 0.325 | technology, lexical, language |
-| vehicle-window-restoration ↔ math\_modeling-agent | 0.249 | technology, dependency, language |
-| Noetrium ↔ math\_modeling-agent | 0.204 | technology, dependency, language |
-| MCFig ↔ math\_modeling-agent | 0.200 | technology, language |
-| MCFig ↔ vehicle-window-restoration | 0.160 | technology, language |
-| vehicle-window-restoration ↔ Noetrium | 0.160 | technology, language |
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-prs-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-prs-en-1-desktop-light.svg" width="100%" alt="Pull request records 1 / 6">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-2-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-prs-en-2-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-2-desktop-dark.svg">
+  <img src="./assets/atelier/index-prs-en-2-desktop-light.svg" width="100%" alt="Pull request records 2 / 6">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-3-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-prs-en-3-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-3-desktop-dark.svg">
+  <img src="./assets/atelier/index-prs-en-3-desktop-light.svg" width="100%" alt="Pull request records 3 / 6">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-4-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-prs-en-4-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-4-desktop-dark.svg">
+  <img src="./assets/atelier/index-prs-en-4-desktop-light.svg" width="100%" alt="Pull request records 4 / 6">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-5-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-prs-en-5-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-5-desktop-dark.svg">
+  <img src="./assets/atelier/index-prs-en-5-desktop-light.svg" width="100%" alt="Pull request records 5 / 6">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-6-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-prs-en-6-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-prs-en-6-desktop-dark.svg">
+  <img src="./assets/atelier/index-prs-en-6-desktop-light.svg" width="100%" alt="Pull request records 6 / 6">
+</picture>
+
+**Source links**
+
+**browser-use/browser-harness** · [#835](https://github.com/browser-use/browser-harness/pull/835) · [#834](https://github.com/browser-use/browser-harness/pull/834) · [#832](https://github.com/browser-use/browser-harness/pull/832)  
+**zai-org/Open-AutoGLM** · [#427](https://github.com/zai-org/Open-AutoGLM/pull/427) · [#425](https://github.com/zai-org/Open-AutoGLM/pull/425)  
+**OpenHands/OpenHands** · [#17542](https://github.com/OpenHands/OpenHands/pull/17542) · [#17544](https://github.com/OpenHands/OpenHands/pull/17544)  
+**00zero-zero/research-reproducibility-notes** · [#25](https://github.com/00zero-zero/research-reproducibility-notes/pull/25) · [#24](https://github.com/00zero-zero/research-reproducibility-notes/pull/24) · [#23](https://github.com/00zero-zero/research-reproducibility-notes/pull/23) · [#21](https://github.com/00zero-zero/research-reproducibility-notes/pull/21) · [#22](https://github.com/00zero-zero/research-reproducibility-notes/pull/22)  
+**00zero-zero/github-collaboration-lab** · [#32](https://github.com/00zero-zero/github-collaboration-lab/pull/32) · [#39](https://github.com/00zero-zero/github-collaboration-lab/pull/39) · [#31](https://github.com/00zero-zero/github-collaboration-lab/pull/31) · [#30](https://github.com/00zero-zero/github-collaboration-lab/pull/30) · [#28](https://github.com/00zero-zero/github-collaboration-lab/pull/28)  
+**00zero-zero/agent-runtime-engineering-notes** · [#21](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21) · [#73](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73) · [#72](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72) · [#71](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/71) · [#70](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/70) · [#69](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/69) · [#68](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/68) · [#67](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/67) · [#66](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/66) · [#65](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/65) · [#64](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/64) · [#63](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/63) · [#62](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/62) · [#61](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/61) · [#60](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/60) · [#59](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/59) · [#58](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/58) · [#57](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/57) · [#56](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/56) · [#55](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/55) · [#54](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/54) · [#53](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/53) · [#52](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/52) · [#51](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/51) · [#50](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/50) · [#49](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/49) · [#48](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/48) · [#47](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/47) · [#46](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/46) · [#45](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/45) · [#44](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/44) · [#43](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/43) · [#42](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/42) · [#41](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/41) · [#40](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/40) · [#39](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39) · [#38](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38) · [#37](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37)  
+**PrismarineJS/mineflayer** · [#4150](https://github.com/PrismarineJS/mineflayer/pull/4150) · [#4156](https://github.com/PrismarineJS/mineflayer/pull/4156) · [#4153](https://github.com/PrismarineJS/mineflayer/pull/4153) · [#4155](https://github.com/PrismarineJS/mineflayer/pull/4155) · [#4154](https://github.com/PrismarineJS/mineflayer/pull/4154) · [#4149](https://github.com/PrismarineJS/mineflayer/pull/4149) · [#4148](https://github.com/PrismarineJS/mineflayer/pull/4148) · [#4151](https://github.com/PrismarineJS/mineflayer/pull/4151) · [#4133](https://github.com/PrismarineJS/mineflayer/pull/4133) · [#4152](https://github.com/PrismarineJS/mineflayer/pull/4152)  
+**isaac-sim/IsaacLab** · [#7901](https://github.com/isaac-sim/IsaacLab/pull/7901) · [#7902](https://github.com/isaac-sim/IsaacLab/pull/7902)  
+**huggingface/lerobot** · [#4680](https://github.com/huggingface/lerobot/pull/4680) · [#4683](https://github.com/huggingface/lerobot/pull/4683)  
+**HKUDS/nanobot** · [#5867](https://github.com/HKUDS/nanobot/pull/5867) · [#5868](https://github.com/HKUDS/nanobot/pull/5868)  
+**browser-use/jev-ultrafast** · [#121](https://github.com/browser-use/jev-ultrafast/pull/121)
+
+[Complete machine-readable data](./profile-data.json)
+
+</details>
+
+<details>
+<summary><b>Internal repository affinities · 6</b></summary>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-affinities-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-affinities-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-affinities-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-affinities-en-1-desktop-light.svg" width="100%" alt="Internal repository affinities 1 / 1">
+</picture>
+
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
@@ -358,89 +269,49 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
 </details>
 
 <details>
-<summary><b>Repository lifetimes and release history</b></summary>
+<summary><b>Repository lifetimes and release history · 10</b></summary>
 
-- [MCFig](https://github.com/Xalzeroph/MCFig) · 2026-12-02 → 2026-12-02
-- [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · 2026-09-10 → 2026-11-26
-- [Noetrium](https://github.com/Xalzeroph/Noetrium) · 2026-10-13 → 2026-10-13
-- [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · 2026-09-01 → 2026-09-21
-- [Charterion](https://github.com/Xalzeroph/Charterion) · 2026-08-29 → 2026-09-21
-- [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) · 2026-05-10 → 2026-05-23
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-lifetimes-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-lifetimes-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-lifetimes-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-lifetimes-en-1-desktop-light.svg" width="100%" alt="Repository lifetimes and release history 1 / 1">
+</picture>
 
-- [Noetrium · v1.0.0](https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0) — 2026-10-13 · Noetrium v1.0.0
-- [Charterion · v0.5.0](https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0) — 2026-08-31 · Charterion v0.5.0
-- [Charterion · v0.4.1](https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1) — 2026-08-31 · Charterion v0.4.1
-- [math\_modeling-agent · v1.0](https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0) — 2026-05-11 · 论文库 v1.0 — 按模型类型六分类
+**Source links**
+
+**Lifetimes** · [MCFig](https://github.com/Xalzeroph/MCFig) · [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · [Noetrium](https://github.com/Xalzeroph/Noetrium) · [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · [Charterion](https://github.com/Xalzeroph/Charterion) · [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent)  
+**Releases** · [Noetrium v1.0.0](https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0) · [Charterion v0.5.0](https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0) · [Charterion v0.4.1](https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1) · [math\_modeling-agent v1.0](https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0)
+
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
 <details>
-<summary><b>Recorded events</b></summary>
+<summary><b>Recorded events · 64</b></summary>
 
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#34
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#30
-- 2026-12-02 · TopicEntered · native
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#32
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#44
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#49
-- 2026-12-02 · TopicEntered · research-platform
-- 2026-12-02 · TopicEntered · graphics
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#43
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#31
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#28
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#48
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#36
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#46
-- 2026-12-02 · TopicEntered · vector
-- 2026-12-02 · TopicEntered · blender
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#37
-- 2026-12-02 · TopicEntered · figures
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#26
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#27
-- 2026-12-02 · StarMilestone · Charterion:5
-- 2026-12-02 · StarMilestone · MCFig:1
-- 2026-12-02 · TopicEntered · minecraft
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#39
-- 2026-12-02 · ForkMilestone · Charterion:1
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#40
-- 2026-12-02 · TopicEntered · scientific-workflows
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#29
-- 2026-12-02 · ForkMilestone · Charterion:2
-- 2026-12-02 · TopicEntered · mcfig
-- 2026-12-02 · TopicEntered · scientific
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#35
-- 2026-12-02 · ExternalPRMerged · OpenHands/OpenHands#17544
-- 2026-12-02 · RepositoryCreated · MCFig
-- 2026-12-02 · TopicEntered · ai-research
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#38
-- 2026-12-02 · ReleasePublished · Noetrium@v1.0.0
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#51
-- 2026-12-02 · AchievementUnlocked · pair-extraordinaire
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#47
-- 2026-12-02 · TopicEntered · experiment-tracking
-- 2026-12-02 · ExternalPRMerged · isaac-sim/IsaacLab#7902
-- 2026-12-02 · TopicEntered · publication
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#33
-- 2026-12-02 · TopicEntered · programmatic
-- 2026-12-02 · TopicEntered · optics
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#45
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#41
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#50
-- 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#42
-- 2026-09-24 · SubscriberMilestone · Noetrium:1
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#43
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#46
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#67
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#33
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#30
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#55
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#52
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#44
-- 2026-09-22 · ExternalPRMerged · HKUDS/nanobot#5867
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#45
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#59
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#69
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#40
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-events-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-events-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-events-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-events-en-1-desktop-light.svg" width="100%" alt="Recorded events 1 / 3">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-events-en-2-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-events-en-2-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-events-en-2-desktop-dark.svg">
+  <img src="./assets/atelier/index-events-en-2-desktop-light.svg" width="100%" alt="Recorded events 2 / 3">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-events-en-3-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-events-en-3-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-events-en-3-desktop-dark.svg">
+  <img src="./assets/atelier/index-events-en-3-desktop-light.svg" width="100%" alt="Recorded events 3 / 3">
+</picture>
+
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
@@ -458,38 +329,54 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
 </picture>
 
 <details>
-<summary><b>Star history records</b></summary>
+<summary><b>Star history records · 2</b></summary>
 
-- 2026-09-20 · 11
-- 2026-09-24 · 12
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-stars-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-stars-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-stars-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-stars-en-1-desktop-light.svg" width="100%" alt="Star history records 1 / 1">
+</picture>
 
-</details>
-
-<details>
-<summary><b>Portfolio activity and engineering health</b></summary>
-
-- Active source repositories in 30 days · 2
-- Public repositories · 12
-- Followers / following · 4 / 5
-- Releases in 365 days · 4
-- Indexed external PRs · 415
-- Noetrium · 3 / 6 successful completed workflows · [Latest run](https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422)
-- AnchorBell · 8 / 10 successful completed workflows · [Latest run](https://github.com/Xalzeroph/AnchorBell/actions/runs/35556324635)
-- Charterion · 8 / 10 successful completed workflows · [Latest run](https://github.com/Xalzeroph/Charterion/actions/runs/35580859757)
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
 <details>
-<summary><b>Repository adoption</b></summary>
+<summary><b>Portfolio activity and engineering health · 8</b></summary>
 
-| Repository | Stars | Forks | Watch |
-| --- | ---: | ---: | ---: |
-| [MCFig](https://github.com/Xalzeroph/MCFig) | 1 | 0 | 0 |
-| [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) | 1 | 0 | 0 |
-| [Noetrium](https://github.com/Xalzeroph/Noetrium) | 1 | 0 | 0 |
-| [AnchorBell](https://github.com/Xalzeroph/AnchorBell) | 3 | 0 | 0 |
-| [Charterion](https://github.com/Xalzeroph/Charterion) | 5 | 2 | 0 |
-| [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) | 1 | 0 | 0 |
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-health-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-health-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-health-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-health-en-1-desktop-light.svg" width="100%" alt="Portfolio activity and engineering health 1 / 1">
+</picture>
+
+**Source links**
+
+**Noetrium** · [Latest run](https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422)  
+**AnchorBell** · [Latest run](https://github.com/Xalzeroph/AnchorBell/actions/runs/35556324635)  
+**Charterion** · [Latest run](https://github.com/Xalzeroph/Charterion/actions/runs/35580859757)
+
+[Complete machine-readable data](./profile-data.json)
+
+</details>
+
+<details>
+<summary><b>Repository adoption · 6</b></summary>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/index-adoption-en-1-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/index-adoption-en-1-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/index-adoption-en-1-desktop-dark.svg">
+  <img src="./assets/atelier/index-adoption-en-1-desktop-light.svg" width="100%" alt="Repository adoption 1 / 1">
+</picture>
+
+**Source links**
+
+[MCFig](https://github.com/Xalzeroph/MCFig) · [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · [Noetrium](https://github.com/Xalzeroph/Noetrium) · [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · [Charterion](https://github.com/Xalzeroph/Charterion) · [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent)
+
+[Complete machine-readable data](./profile-data.json)
 
 </details>
 
