@@ -23,6 +23,17 @@ const themes={
  dark:{ink:'#f1f1f1',muted:'#b8b8b8',line:'#818181',strong:'#e6e6e6',accent:'#c7c7c7',alt:'#c3b5a2',quiet:'#353535'},
  light:{ink:'#171717',muted:'#565656',line:'#888888',strong:'#303030',accent:'#525252',alt:'#847563',quiet:'#e7e7e7'}
 };
+// Neutral reading surface, with deliberately different semantic accent families.
+const domainColors={
+ identity:{dark:['#c5a9d2','#e1bb88'],light:['#866392','#986b36']},
+ knowledge:{dark:['#91b9ae','#d9bc8f'],light:['#487e70','#986c38']},
+ systems:{dark:['#c6ac93','#a7b9bb'],light:['#90694b','#637e80']},
+ relations:{dark:['#c7a6ce','#dfb98d'],light:['#805b91','#a2703f']},
+ evolution:{dark:['#99b7a2','#ddb886'],light:['#527e62','#986a38']},
+ impact:{dark:['#d5b88e','#a4b8d0'],light:['#987143','#567693']},
+ health:{dark:['#96bfa2','#d6a09c'],light:['#427d56','#a4514a']}
+};
+function domainTheme(theme,domain){const pair=domainColors[domain]?.[theme];return pair?{...themes[theme],accent:pair[0],alt:pair[1]}:themes[theme];}
 const face='-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, Arial, sans-serif';
 const serif=face;
 // Source units are derived from effective GitHub reading widths, not from each panel independently.
@@ -87,56 +98,66 @@ function growth(w,h,mobile){
   const rad=(8+95*Math.pow(t,1.35))*(.82+.30*nn)*scale;
   const x=l+Math.cos(theta)*rad,y=cy+Math.sin(theta)*rad*.48;
   const size=(.45+(1-t)*.7+nn*.55)*scale;
-  s+='<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+fmt(size)+'" fill="'+(i%9===0?'#C2E6FF':'#DBECFC')+'" opacity="'+fmt(.18+(1-t)*.36+nn*.25)+'"/>';
+  s+='<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+fmt(size)+'" fill="'+(i%9===0?'#efc794':'#e9e0d8')+'" opacity="'+fmt(.18+(1-t)*.36+nn*.25)+'"/>';
  }
  s+='<circle cx="'+fmt(l)+'" cy="'+fmt(cy)+'" r="'+fmt(23*scale)+'" fill="url(#atelierStar)" opacity=".96"/>';
  // True projected surface coordinates share the abstract torus embedding.
  for(let j=0;j<12;j++){
   const v=2*Math.PI*j/12,coords=Array.from({length:145},(_,i)=>torus(i*2*Math.PI/144,v));
-  for(let k=0;k<144;k+=4){const a=coords[k],b=coords[k+4];s+=line(a[0],a[1],b[0],b[1],'#B9DAF4',j%3===0?1.05:.63,a[2]>0?.48:.19)}
+  for(let k=0;k<144;k+=4){const a=coords[k],b=coords[k+4];s+=line(a[0],a[1],b[0],b[1],'#bdb2d4',j%3===0?1.05:.63,a[2]>0?.48:.19)}
  }
  for(let j=0;j<24;j++){
   const u=2*Math.PI*j/24,coords=Array.from({length:49},(_,i)=>torus(u,i*2*Math.PI/48));
-  for(let k=0;k<48;k+=3){const a=coords[k],b=coords[k+3];s+=line(a[0],a[1],b[0],b[1],'#E2EFFF',j%4===0?.92:.48,a[2]>0?.6:.18)}
+  for(let k=0;k<48;k+=3){const a=coords[k],b=coords[k+3];s+=line(a[0],a[1],b[0],b[1],'#e9e2ef',j%4===0?.92:.48,a[2]>0?.6:.18)}
  }
  // Incidence-preserving strands grow in both directions from the mathematical object.
  for(let i=0;i<pts.length;i++){
   const [a,b,c]=pts[i];
   s+='<path d="M'+fmt(a[0])+' '+fmt(a[1])+' C'+fmt((a[0]+b[0])*.5)+' '+fmt(a[1]-18*scale)+' '+fmt((a[0]+b[0])*.5)+' '+fmt(b[1]+14*scale)+' '+fmt(b[0])+' '+fmt(b[1])+' S'+fmt((b[0]+c[0])*.5)+' '+fmt(c[1])+' '+fmt(c[0])+' '+fmt(c[1])+'" fill="none" stroke="url(#atelierFlow)" stroke-width="'+(i%4===0?1.2:.55)+'" opacity="'+(i%4===0?.53:.20)+'"/>';
  }
- for(const [a,b] of edges)for(let j=0;j<3;j++)s+=line(...pts[a][j],...pts[b][j],['#9AC0E4','#D9E8F8','#8EBDD5'][j],j===1?.85:.65,j===1?.45:.48);
+ for(const [a,b] of edges)for(let j=0;j<3;j++)s+=line(...pts[a][j],...pts[b][j],['#d4ad83','#d7c9e5','#a1c6b8'][j],j===1?.85:.65,j===1?.45:.48);
  // An isometric engineered realization: projected modules grow from the same vertices.
  for(let i=0;i<pts.length;i++){
   const [x,y]=pts[i][2],a=7.5*scale,b=4.2*scale,d=(5+(i%3)*3)*scale;
-  s+='<path d="M'+fmt(x-a)+' '+fmt(y)+'l'+fmt(a)+' '+fmt(-b)+' '+fmt(a)+' '+fmt(b)+' '+fmt(-a)+' '+fmt(b)+'z" fill="#B3D3E9" fill-opacity=".42" stroke="#DAE8F5" stroke-width=".65"/><path d="M'+fmt(x-a)+' '+fmt(y)+'v'+fmt(d)+'l'+fmt(a)+' '+fmt(b)+'v'+fmt(-d)+'z" fill="#577D9A" fill-opacity=".85" stroke="#A9C8DC" stroke-width=".5"/><path d="M'+fmt(x)+' '+fmt(y+b)+'v'+fmt(d)+'l'+fmt(a)+' '+fmt(-b)+'v'+fmt(-d)+'z" fill="#263E55" stroke="#8EACC4" stroke-width=".5"/>';
+  s+='<path d="M'+fmt(x-a)+' '+fmt(y)+'l'+fmt(a)+' '+fmt(-b)+' '+fmt(a)+' '+fmt(b)+' '+fmt(-a)+' '+fmt(b)+'z" fill="#c2d2c7" fill-opacity=".42" stroke="#e4e8e2" stroke-width=".65"/><path d="M'+fmt(x-a)+' '+fmt(y)+'v'+fmt(d)+'l'+fmt(a)+' '+fmt(b)+'v'+fmt(-d)+'z" fill="#668d7b" fill-opacity=".85" stroke="#b8c9be" stroke-width=".5"/><path d="M'+fmt(x)+' '+fmt(y+b)+'v'+fmt(d)+'l'+fmt(a)+' '+fmt(-b)+'v'+fmt(-d)+'z" fill="#32483f" stroke="#8aa799" stroke-width=".5"/>';
  }
- for(let j=0;j<2;j++)for(let i=0;i<pts.length;i++){const [x,y]=pts[i][j];s+='<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(j===0?3.5:1.8)*scale+'" fill="'+(j===0?'url(#atelierStar)':'#D7E9F9')+'" opacity=".88"/>'}
- for(let i=0;i<6;i++){const p=pts[i*6];s+='<circle r="'+(2.2*scale)+'" fill="#E1F1FF" opacity=".9"><animateMotion path="M'+fmt(p[0][0])+' '+fmt(p[0][1])+' Q'+fmt((p[0][0]+p[1][0])/2)+' '+fmt(p[1][1])+' '+fmt(p[1][0])+' '+fmt(p[1][1])+' T'+fmt(p[2][0])+' '+fmt(p[2][1])+'" dur="'+(6+i*.65)+'s" begin="-'+(i*1.2)+'s" repeatCount="indefinite"/></circle>'}
+ for(let j=0;j<2;j++)for(let i=0;i<pts.length;i++){const [x,y]=pts[i][j];s+='<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(j===0?3.5:1.8)*scale+'" fill="'+(j===0?'url(#atelierStar)':'#d9cde9')+'" opacity=".88"/>'}
+ for(let i=0;i<6;i++){const p=pts[i*6];s+='<circle r="'+(2.2*scale)+'" fill="#f2d7aa" opacity=".9"><animateMotion path="M'+fmt(p[0][0])+' '+fmt(p[0][1])+' Q'+fmt((p[0][0]+p[1][0])/2)+' '+fmt(p[1][1])+' '+fmt(p[1][0])+' '+fmt(p[1][1])+' T'+fmt(p[2][0])+' '+fmt(p[2][1])+'" dur="'+(6+i*.65)+'s" begin="-'+(i*1.2)+'s" repeatCount="indefinite"/></circle>'}
  return s+'</g>';
 }
-// Preserve the mature astronomical shapes and motion while projecting their colors onto neutral luminance.
-const neutralCosmos=s=>s.replace(/#[0-9a-f]{6}\b/gi,c=>{const [r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const v=Math.round(.2126*r+.7152*g+.0722*b).toString(16).padStart(2,'0');return '#'+v+v+v;}).replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)([^)]*)\)/gi,(m,r,g,b,tail)=>{const v=Math.round(.2126*r+.7152*g+.0722*b);return (tail.trim()?'rgba':'rgb')+'('+v+','+v+','+v+tail+')';});
+// Keep astrophysical chroma. Only compress excess cool saturation in inherited layers;
+// warm stars and spectral hues retain their original color relationships.
+function balanceCosmos(s){
+ const tone=(r,g,b)=>{
+  const Y=.2126*r+.7152*g+.0722*b;
+  const cool=b>r+8&&b>g;
+  const k=cool?.58:.90;
+  return [r,g,b].map(v=>Math.round(Y+(v-Y)*k));
+ };
+ return s.replace(/#[0-9a-f]{6}\b/gi,c=>'#'+tone(...[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))).map(v=>v.toString(16).padStart(2,'0')).join(''))
+ .replace(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)([^)]*)\)/gi,(m,r,g,b,tail)=>(tail.trim()?'rgba':'rgb')+'('+tone(+r,+g,+b).join(',')+tail+')');
+}
 function hero(locale,mobile,theme){
- const w=mobile?680:1200,h=mobile?620:522,t=themes[theme],cy=mobile?448:330;
+ const w=mobile?680:1200,h=mobile?620:522,t=domainTheme(theme,'identity'),cy=mobile?448:330;
  // Clean, transparent wave silhouette; no vertical opacity gradient.
  const wave=(offset=0)=>'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(w*.49)+' '+fmt(h-27-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
- const mask='<defs><clipPath id="atelierMask"><path d="'+wave()+'"/></clipPath><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
- let b=cosmicDefs+mask+'<path d="'+wave(-9)+'" fill="'+t.accent+'" opacity=".13"/><path d="'+wave(-4)+'" fill="'+t.line+'" opacity=".22"/><g clip-path="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>';
+ const mask='<defs><clipPath id="atelierMask"><path d="'+wave()+'"/></clipPath><radialGradient id="atelierSky"><stop stop-color="#292333"/><stop offset=".66" stop-color="#14161c"/><stop offset="1" stop-color="#08090b"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#ead3b6"/><stop offset="1" stop-color="#9b779b" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#e2b57f"/><stop offset=".48" stop-color="#e6dfe8"/><stop offset="1" stop-color="#9bbfb2"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#f3e9dd"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#0b0c10" stop-opacity=".9"/><stop offset="1" stop-color="#0b0c10" stop-opacity="0"/></radialGradient></defs>';
+ let b=balanceCosmos(cosmicDefs)+mask+'<path d="'+wave(-9)+'" fill="'+t.accent+'" opacity=".13"/><path d="'+wave(-4)+'" fill="'+t.line+'" opacity=".22"/><g clip-path="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+balanceCosmos(cosmic)+'</svg>';
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
- b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
+ b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+balanceCosmos(hole)+'</g>';
  b+=growth(w,h,mobile);
  b+='<ellipse cx="'+w/2+'" cy="'+(mobile?158:118)+'" rx="'+(w*.48)+'" ry="'+(mobile?180:128)+'" fill="url(#atelierTypeVeil)"/>';
  const ty=typography(mobile),nameSize=mobile?100:128,nameY=mobile?160:145,nameWidth=mobile?568:786;
- b+=text(w/2,mobile?62:46,'STRUCTURAL ATELIER',ty.small,'#AFC2D8',{anchor:'middle',weight:500,spacing:3.8});
+ b+=text(w/2,mobile?62:46,'STRUCTURAL ATELIER',ty.small,'#c7b8cf',{anchor:'middle',weight:500,spacing:3.8});
  b+=text(w/2,nameY,I.login,nameSize,'url(#atelierTitle)',{anchor:'middle',family:script,italic:true,length:nameWidth,weight:500});
- b+='<path d="M'+fmt(w*.19)+' '+fmt(nameY+20)+' Q'+w/2+' '+fmt(nameY+50)+' '+fmt(w*.82)+' '+fmt(nameY+9)+'" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".62"/>';
- b+=text(w/2,nameY+(mobile?72:59),I.bio||'Finding structure. Building systems.',ty.body,'#E2EAF3',{anchor:'middle',family:serif});
- b+=text(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,'#91A8C1',{anchor:'middle',spacing:3});
+ b+='<path d="M'+fmt(w*.19)+' '+fmt(nameY+20)+' Q'+w/2+' '+fmt(nameY+50)+' '+fmt(w*.82)+' '+fmt(nameY+9)+'" fill="none" stroke="#d8be9b" stroke-width="1.2" opacity=".62"/>';
+ b+=text(w/2,nameY+(mobile?72:59),I.bio||'Finding structure. Building systems.',ty.body,'#e9e5e3',{anchor:'middle',family:serif});
+ b+=text(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,'#b8afbb',{anchor:'middle',spacing:3});
  const captions=[T(locale,'NATURE','自然'),T(locale,'STRUCTURE','结构'),T(locale,'ENGINEERING','工程')];
- for(let i=0;i<3;i++)b+=text(w*[.18,.5,.82][i],cy+(mobile?105:108),captions[i],ty.label,'#C0D2E5',{anchor:'middle',spacing:2});
+ for(let i=0;i<3;i++)b+=text(w*[.18,.5,.82][i],cy+(mobile?105:108),captions[i],ty.label,'#d4cbd5',{anchor:'middle',spacing:2});
  b+='</g>';
- return svg(w,h,'Mathematical structure, natural realization and engineered realization',neutralCosmos(b));
+ return svg(w,h,'Mathematical structure, natural realization and engineered realization',b);
 }
 function picture(stem,alt,href=''){
  const p='<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-mobile-dark.svg">\n  <source media="(max-width: 640px)" srcset="./assets/atelier/'+stem+'-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-desktop-dark.svg">\n  <img src="./assets/atelier/'+stem+'-desktop-light.svg" width="100%" alt="'+esc(alt)+'">\n</picture>';
@@ -163,8 +184,8 @@ function pack(rows,top,bottom,anchorY){
 }
 
 // One composition per domain. Geometry and annotation are rendered in a shared coordinate system.
-function design(theme,mobile){
- const w=mobile?680:1200,p=mobile?26:38,t=themes[theme],ty=typography(mobile);
+function design(theme,mobile,domain){
+ const w=mobile?680:1200,p=mobile?26:38,t=domainTheme(theme,domain),ty=typography(mobile);
  return {w,p,t,ty,inner:w-2*p};
 }
 const dot=(x,y,r,color,op=1)=>'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+fmt(r)+'" fill="'+color+'" opacity="'+op+'"/>';
@@ -188,7 +209,7 @@ function fitText(x,y,v,size,color,max,opt={}){
  return text(x,y,v,size,color,{...opt,length:units(v)*size>max?max:undefined});
 }
 async function network(key,l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d,knowledge=key==='knowledge';
+ const d=design(theme,mobile,key==='knowledge'?'knowledge':'relations'),{w,p,t,ty,inner}=d,knowledge=key==='knowledge';
  const positions=JSON.parse(await fs.readFile(path.join(A,key+'-anchors.json'),'utf8'));
  const topicMap=new Map(signals.map(v=>[v.slug,v])),external=new Map(C.repositories.map(v=>[v.repository,v]));
  const totals=knowledge?null:C.repositories.reduce((a,r)=>[a[0]+r.commits,a[1]+r.pullRequests,a[2]+r.reviews],[0,0,0]);
@@ -282,7 +303,7 @@ async function affinityArt(d,l,theme,mobile,top){
  return {b,y:y+12};
 }
 async function systems(l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d;
+ const d=design(theme,mobile,'systems'),{w,p,t,ty,inner}=d;
  const m=measureText(d,l,ty.heading+14,T(l,'Engineered systems','工程系统'),T(l,'Independent mathematical sculptures · one per source implementation.','独立数学雕塑 · 每个源码项目对应一种几何形态。'));
  let y=m.y+20,b=m.b;
  const cols=mobile?1:2,gap=mobile?0:30,cw=(inner-gap)/cols;
@@ -310,7 +331,7 @@ async function systems(l,theme,mobile){
  return svg(w,Math.ceil(y+8),T(l,'Engineering systems portfolio','工程系统作品集'),b);
 }
 async function evolution(l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d,cur=D.contributions.current,prev=D.contributions.previous;
+ const d=design(theme,mobile,'evolution'),{w,p,t,ty,inner}=d,cur=D.contributions.current,prev=D.contributions.previous;
  const days=cur.days,previous=prev.days,n=days.length,first=Date.parse(days[0]?.[0]||cur.from),last=Date.parse(days.at(-1)?.[0]||cur.to),span=Math.max(1,last-first),dayMs=86400000;
  const offset=(new Date(first).getUTCDay()+6)%7,prevOffset=(new Date(previous[0]?.[0]||prev.from).getUTCDay()+6)%7,weeks=Math.max(Math.ceil((n+offset)/7),Math.ceil((previous.length+prevOffset)/7)),left=p+ty.note*2.0,right=w-p,step=(right-left)/Math.max(1,weeks),cell=Math.max(1,step-1.6);
  const X=dt=>left+step*(offset+Math.max(0,Math.min(span,Date.parse(dt)-first))/dayMs)/7,max=Math.max(1,...days.map(v=>v[1]),...previous.map(v=>v[1]));
@@ -348,7 +369,7 @@ async function evolution(l,theme,mobile){
  return svg(w,Math.ceil(y),T(l,'Temporal structure and contribution landscape','时间结构与贡献景观'),b);
 }
 async function impact(l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d,tot=D.repositories.totals,langs=D.languages,history=D.stars.history.slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const d=design(theme,mobile,'impact'),{w,p,t,ty,inner}=d,tot=D.repositories.totals,langs=D.languages,history=D.stars.history.slice().sort((a,b)=>a.date.localeCompare(b.date));
  const metrics=[['Stars','星标',tot.stars],['Forks','派生',tot.forks],['Repositories','源码库',tot.repos]];
  let y=ty.number+12,b='';metrics.forEach(([en,zh,v],i)=>b+=sectionMetric(d,p+inner*(i+.5)/3,y,num(v),T(l,en,zh)));
  y+=ty.label+38;b+=seam(d,y);y+=ty.heading+27;
@@ -459,7 +480,7 @@ const detailTitles={knowledge:['Additional knowledge constellations','其余知�
 const detailStem=(id,l,i)=>'detail-'+id+'-'+l+'-'+(i+1);
 const detailLabel=(l,id)=>T(l,...detailTitles[id]);
 function topicAtlas(rows,l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d;
+ const d=design(theme,mobile,'knowledge'),{w,p,t,ty,inner}=d;
  const m=measureText(d,l,ty.heading+15,detailLabel(l,'knowledge'),T(l,'Clusters share the same observed repository membership; marker radius follows topic weight.','具有相同仓库归属的主题组成星群；标记半径随主题权重变化。'));
  let y=m.y,b=m.b;const max=Math.max(1,...D.researchSignals.map(v=>v.score));
  for(const [key,group] of grouped(rows,v=>v.repositories.slice().sort().join(' · '))){
@@ -481,7 +502,7 @@ function topicAtlas(rows,l,theme,mobile){
  return svg(w,Math.ceil(y),detailLabel(l,'knowledge'),b);
 }
 function dependencyMosaic(rows,l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d,{r,tokens,manifests}=rows[0];
+ const d=design(theme,mobile,'systems'),{w,p,t,ty,inner}=d,{r,tokens,manifests}=rows[0];
  const m=measureText(d,l,ty.heading+15,r.name,T(l,'Extracted manifest tokens, not verified runtime dependencies.','配置文件提取词项，不等同于已验证的运行时依赖。'));let y=m.y+14,b=m.b;
  const words=tokens.map(v=>({v,width:Math.min(inner,Math.max(ty.label*3,units(v)*ty.label+32))}));
  const bands=[];let band=[],used=0;
@@ -500,7 +521,7 @@ function dependencyMosaic(rows,l,theme,mobile){
  return svg(w,Math.ceil(y+20),r.name,b);
 }
 function chronicle(rows,l,theme,mobile,isPR){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d;
+ const d=design(theme,mobile,isPR?'relations':'evolution'),{w,p,t,ty,inner}=d;
  const m=measureText(d,l,ty.heading+15,detailLabel(l,isPR?'prs':'events'),T(l,'Observed records in reverse chronological order','实际记录按时间倒序排列'));
  let y=m.y+15,b=m.b;const spine=mobile?p+17:w/2,placed=[];
  for(const [i,v] of rows.entries()){
@@ -542,7 +563,7 @@ function contributorPanel(l){
  return details(T(l,'Contributor portfolio','开源贡献项目'),rows.map(v=>centered('<b>'+esc(v.name||v.repository.split('/').at(-1))+'</b> · '+num(v.mergedPullRequests)+' '+T(l,'merged PRs','已合并 PR')+' · '+date(v.lastMergedAt))+(v.description?'\n'+centered(esc(v.description)):'')).join('\n\n')+'\n\n'+actionRail(rows.map(v=>({label:shortLabel(v.name||v.repository.split('/').at(-1)),url:v.url}))));
 }
 function healthArt(l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d,H=P.analytics.workflowHealth;
+ const d=design(theme,mobile,'health'),{w,p,t,ty,inner}=d,H=P.analytics.workflowHealth;
  const m=measureText(d,l,ty.heading+15,T(l,'Operational observatory','工程运行观测'),T(l,'Completed workflow samples · successes, failures and other results','已完成工作流样本 · 成功、失败及其他结果'));let y=m.y+8,b=m.b;
  const rows=H.byRepository,cols=mobile?2:3,cw=inner/cols,rad=Math.min(cw*.30,75);
  for(let i=0;i<rows.length;i+=cols){
@@ -570,7 +591,7 @@ const sectionIds=['identity','knowledge','systems','relations','evolution','impa
 const sectionNames={en:['Identity','Knowledge','Systems','Relations','Evolution','Impact'],zh:['身份','知识','系统','关系','演化','影响']};
 const navKey=(l,id)=>'nav-'+l+'-'+id;
 function navigationBadge(l,id,label,theme){
- const t=themes[theme],w=Math.ceil(43+units(label)*15),h=29,x=14,y=14.5,c=t.accent;
+ const t=domainTheme(theme,id),w=Math.ceil(43+units(label)*15),h=29,x=14,y=14.5,c=t.accent;
  const paths={
   identity:'M7 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M3 22c0-8 16-8 16 0',
   knowledge:'M3 16L12 4L21 16L3 16 M12 4V22 M3 16L12 22L21 16',
@@ -593,7 +614,7 @@ const languageRail=()=>'<p align="center">'+navigationPicture('en','english','En
 const navRail=(H,l)=>'<p align="center">'+H.map((h,i)=>navigationPicture(l,sectionIds[i],h,'#'+sectionIds[i])).join(' &nbsp; ')+'</p>';
 const sectionAnchor=n=>'<a name="'+sectionIds[n-1]+'"></a>';
 function identityMeaning(l,theme,mobile){
- const d=design(theme,mobile),{w,p,t,ty,inner}=d,h=mobile?250:205,cy=mobile?98:77,xs=[p+inner*.16,p+inner*.43,p+inner*.73],size=mobile?44:53;
+ const d=design(theme,mobile,'identity'),{w,p,t,ty,inner}=d,h=mobile?250:205,cy=mobile?98:77,xs=[p+inner*.16,p+inner*.43,p+inner*.73],size=mobile?44:53;
  let b='',labels=['X','ZERO','ALEPH'],base=cy+size*.33;
  for(const [i,v] of labels.entries()){
   const xx=xs[i],rad=mobile?47:64;
