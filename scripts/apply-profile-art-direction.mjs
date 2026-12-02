@@ -171,7 +171,7 @@ const desktopResearchHeaderLayout=(source)=>{
       .replace(/\slengthAdjust="[^"]*"/g,'')
       .replace(/\sdata-desktop-matrix-header="[^"]*"/g,'');
     const fitted=String(body).trim().length>10?' textLength="94" lengthAdjust="spacingAndGlyphs"':'';
-    return '<text transform="translate('+xx+' '+yy+') rotate(-52)"'+next+' font-size="20"'+fitted+' data-desktop-matrix-header="angled-v1">'+body+'</text>';
+    return '<text transform="translate('+xx+' '+yy+') rotate(-30)"'+next+' font-size="20"'+fitted+' data-desktop-matrix-header="angled-v1">'+body+'</text>';
   });
   if(count) source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-desktop-research-header-layout="[^"]*"/g,'')+' data-desktop-research-header-layout="'+PROFILE_VISUAL_POLISH.desktopResearchHeaders+'">');
   return source;
@@ -289,12 +289,13 @@ const perceptualPass=(source,{dark=false,mobile=false,transition=false,surface='
   const timeScale=transition
     ? PROFILE_PERCEPTUAL_MOTION.transitionTimeScale
     : (mobile?PROFILE_PERCEPTUAL_MOTION.mobileTimeScale:PROFILE_PERCEPTUAL_MOTION.desktopTimeScale);
-  source=scaleSmilTimings(source,timeScale);
+  if(!source.includes('data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+'"')) source=scaleSmilTimings(source,timeScale);
   source=source
     .replace(/data-art-direction="[^"]+"/, 'data-art-direction="'+PROFILE_ART_DIRECTION+'"')
     .replace(/data-render-contract="\d+"/, 'data-render-contract="'+PROFILE_RENDER_CONTRACT+'"')
     .replace(/\sdata-perceptual-motion-contract="[^"]*"/g,'')
     .replace(/\sdata-perceptual-time-scale="[^"]*"/g,'')
+    .replace(/\sdata-perceptual-surface="[^"]*"/g,'')
     .replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs+
       ' data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+
       '" data-perceptual-time-scale="'+timeScale.toFixed(2)+'" data-perceptual-surface="'+surface+'">');
@@ -540,6 +541,7 @@ for(const file of files){
   let source=await fs.readFile(full,'utf8');
   const dark=/-dark\.svg$/.test(file);
   const mobile=/-mobile(?:-zh)?-(?:dark|light)\.svg$/.test(file);
+  if(source.includes('data-art-v57="'+PROFILE_RENDER_CONTRACT+'"')) continue;
   source=rootContract(source,spec.surface);
   source=spec.render(source,dark,mobile);
   source=perceptualPass(source,{dark,mobile,surface:spec.surface});
@@ -554,6 +556,7 @@ for(const file of files){
   const full=path.join(ASSETS,file);
   let source=await fs.readFile(full,'utf8');
   const dark=/-dark\.svg$/.test(file);
+  if(source.includes('data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+'"')) continue;
   source=perceptualPass(source,{dark,transition:true,surface:'transition'});
   source=visualPolishPass(source,{dark,mobile:false,surface:'transition'});
   await fs.writeFile(full,source);
@@ -735,11 +738,77 @@ for(const file of files){
   if(!/^profile-.+-(?:dark|light)\.svg$/.test(file)) continue;
   const full=path.join(ASSETS,file);
   let source=await fs.readFile(full,'utf8');
-  if(!/<text\b/.test(source)) continue;
+  if(!/<text\b/.test(source)||source.includes('data-semantic-emphasis-contract="'+PROFILE_SEMANTIC_EMPHASIS.policy+'"')) continue;
   const result=applySemanticEmphasis(source,file);
   await fs.writeFile(full,result.source);
   semanticSurfaces++;
   semanticHits+=result.count;
+}
+
+
+// One shared editorial treatment; live data geometry and all original cosmic layers are retained.
+const atelier = Object.fromEntries(await Promise.all(['structure','manifold','construction'].flatMap(name=>['dark','light'].map(async theme=>[
+  name+'-'+theme,(await fs.readFile(path.join(ASSETS,'art',name+'-'+theme+'.png'))).toString('base64')
+]))));
+const sans='-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Arial,sans-serif';
+const serif='Georgia,Times New Roman,Noto Serif,serif';
+const artImage=(name,theme,x,y,w,h)=>'<image x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,'+atelier[name+'-'+theme]+'"/>';
+const editorialAtelier=(source,file)=>{
+  if(!/^profile-.+-(?:dark|light)\.svg$/.test(file))return source;
+  const dark=/-dark\.svg$/.test(file),theme=dark?'dark':'light';
+  const p=dark?{bg:'#101012',ink:'#f5f3ef',muted:'#b7b7b4',line:'#b7b7b4',gold:'#c4a67b',teal:'#82a4ab'}:{bg:'#f6f5f2',ink:'#222224',muted:'#56565a',line:'#c6c4c0',gold:'#8a633a',teal:'#3f6b73'};
+  const hero=/^profile-header(?:-mobile)?(?:-zh)?-(?:dark|light)\.svg$/.test(file);
+  const zh=/-zh-/.test(file),mobile=/-mobile-/.test(file);
+  // Apply the theme only to decorative fields; never recolor actual quantitative encodings.
+  const css='<style data-atelier-grade="true">'+
+    (hero?'svg > rect:first-of-type{fill:#101012 !important}':'svg > rect:first-of-type{fill:'+p.bg+' !important}')+
+    '[data-cosmic-atmosphere]{opacity:'+(hero?'.72':'.34')+' !important}'+
+    '[data-volumetric-nebula],[data-nebula-support-field],[data-deep-field-object],[data-animated-starfield],[data-detail-cosmic-field]{filter:saturate('+(hero?'.38':'.25')+') !important}'+
+    '[data-chrome] line{opacity:.60 !important}'+
+    '</style>';
+  source=source.replace(/<style data-atelier-grade="true">[\s\S]*?<\/style>/g,'');
+  source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-atelier="[^"]*"/g,'')+' data-atelier="mathematical-structure-v1">'+css);
+  if(/^profile-research(?:-zh)?-(?:dark|light)\.svg$/.test(file)) source=source.replace(/(translate\([\d.]+ 176\) rotate\()-52(\))/g,'$1-30$2');
+  // Keep the original hero's dimensions and dense cosmic animation intact. Extend the canvas once
+  // with a second, integrated editorial register: abstract structure -> nature -> construction.
+  if(hero&&!source.includes('data-atelier-register="structure"')){
+    const {w,h}=box(source),band=Math.round(h*.66),total=h+band;
+    const title=zh?'数学结构':'Mathematical structure';
+    const subtitle=zh?'发现自然中的结构，构造人工系统。':'Discover structure in nature. Construct systems.';
+    const label=zh?'对象 · 关系 · 变换':'OBJECTS  /  RELATIONS  /  TRANSFORMATIONS';
+    const note=zh?'三叶结 · 轨道 · 空间格点':'TREFOIL  /  ORBITS  /  LATTICE';
+    const tx=mobile?34:60,ty=h+(mobile?62:74);
+    const imageW=mobile?w*.43:w*.48,imageH=band*.92,imageX=w-imageW-tx,imageY=h+band*.04;
+    const tw=imageX-tx-18;
+    const titleSize=mobile?31:37, subSize=mobile?22:23;
+    const text=(x,y,v,fill,size,font,extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" font-family="'+font+'" '+extra+'>'+esc(v)+'</text>';
+    let body='<g data-atelier-register="structure"><rect x="0" y="'+h+'" width="'+w+'" height="'+band+'" fill="'+p.bg+'"/>';
+    body+='<line x1="'+tx+'" y1="'+(h+25)+'" x2="'+(w-tx)+'" y2="'+(h+25)+'" stroke="'+p.line+'"/>';
+    body+=text(tx,ty,zh?'结构 / 01':'STRUCTURE / 01',p.muted,mobile?20:17,sans,'font-weight="650" letter-spacing="1.4"');
+    body+=text(tx,ty+46,title,p.ink,titleSize,serif,'font-weight="600"'+(!mobile?'':' textLength="'+Math.min(tw,title.length*19)+'" lengthAdjust="spacingAndGlyphs"'));
+    const lines=zh?['发现自然中的结构，','构造人工系统。']:['Discover structure in nature.','Construct systems.'];
+    lines.forEach((v,i)=>body+=text(tx,ty+85+i*29,v,p.ink,subSize,sans,mobile?'textLength="'+Math.min(tw,v.length*12)+'" lengthAdjust="spacingAndGlyphs"':''));
+    body+=text(tx,ty+160,'S = (X, R, F)',p.ink,mobile?29:32,serif,'font-style="italic"');
+    if(!mobile)body+=text(tx,ty+195,label,p.muted,17,sans,'letter-spacing="1.0"');
+    body+=artImage('structure',theme,imageX.toFixed(1),imageY.toFixed(1),imageW.toFixed(1),imageH.toFixed(1));
+    body+=text(w-tx,h+band-15,note,p.muted,mobile?20:16,sans,'text-anchor="end"');
+    body+='<circle cx="'+tx+'" cy="'+(h+25)+'" r="3.5" fill="'+p.gold+'"><animate attributeName="opacity" values=".45;1;.45" dur="14s" begin="-5s" repeatCount="indefinite"/></circle></g>';
+    source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sheight="[^"]*"/,' height="'+total+'"').replace(/\sviewBox="[^"]*"/,' viewBox="0 0 '+w+' '+total+'"')+(attrs.includes('xmlns:xlink=')?'':' xmlns:xlink="http://www.w3.org/1999/xlink"')+'>');
+    source=source.replace('</svg>',body+'</svg>');
+  }
+  const section=file.match(/^profile-(research|open)-horizon(?:-zh)?-(dark|light)\.svg$/);
+  if(section&&!source.includes('data-atelier-section=')){
+    const {w,h}=box(source),name=section[1]==='research'?'manifold':'construction';
+    source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs+(attrs.includes('xmlns:xlink=')?'':' xmlns:xlink="http://www.w3.org/1999/xlink"')+'>');
+    source=source.replace('</svg>','<g data-atelier-section="'+name+'">'+artImage(name,theme,w-h*1.66-56,h*.05,h*1.66,h*.9)+'</g></svg>');
+  }
+  return source;
+};
+for(const file of files){
+  if(!/^profile-.+-(?:dark|light)\.svg$/.test(file))continue;
+  const full=path.join(ASSETS,file),source=await fs.readFile(full,'utf8');
+  const next=editorialAtelier(source,file);
+  if(next!==source)await fs.writeFile(full,next);
 }
 
 console.log(JSON.stringify({

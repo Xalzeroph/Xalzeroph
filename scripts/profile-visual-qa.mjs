@@ -45,7 +45,7 @@ const parseSurface=(file,source)=>{
   return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,perceptualContract,perceptualTimeScale,supportNebulaClusters,deepFieldObjects,prominentGalaxies,animatedStars,cosmicDensityPolicy,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
 };
 
-const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!/\/archive\//.test(f));
+const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!f.split(path.sep).includes('archive'));
 const surfaces=[];
 for (const file of files) surfaces.push(parseSurface(file,await fs.readFile(file,'utf8')));
 surfaces.sort((a,b)=>a.file.localeCompare(b.file));

@@ -61,8 +61,8 @@ while (( running > 0 )); do
 done
 (( failed == 0 )) || { echo "profile QA rasterization failed" >&2; exit 1; }
 if [[ -n "$MONTAGE" ]]; then
-  montage "$OUT"/profile-*-dark.png -thumbnail 600x -tile 2x -geometry +12+12 -background '#0b0d12' "profile-qa/contact-sheet-$MODE-dark.png"
-  montage "$OUT"/profile-*-light.png -thumbnail 600x -tile 2x -geometry +12+12 -background '#f5f7fa' "profile-qa/contact-sheet-$MODE-light.png"
+  montage -font DejaVu-Sans "$OUT"/profile-*-dark.png -thumbnail 600x -tile 2x -geometry +12+12 -background '#0b0d12' "profile-qa/contact-sheet-$MODE-dark.png"
+  montage -font DejaVu-Sans "$OUT"/profile-*-light.png -thumbnail 600x -tile 2x -geometry +12+12 -background '#f5f7fa' "profile-qa/contact-sheet-$MODE-light.png"
 fi
 if [[ "$MODE" == "current" && -d "profile-qa/baseline/raster" && -n "$COMPARE" ]]; then
   report="profile-qa/visual-regression.tsv"
