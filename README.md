@@ -17,13 +17,13 @@
 <!-- profile_identity starts -->
 <div data-profile-link-layout="editorial-rail-v1">
 <p align="center" data-link-rail="identity-primary"><a href="https://xalzeroph.github.io/"><img alt="Website" src="./assets/links/website-website-hae2bc99e.svg" height="38"></a> &nbsp; <a href="https://github.com/Xalzeroph"><img alt="GitHub" src="./assets/links/github-github-hc4cbd0db.svg" height="38"></a> &nbsp; <a href="https://orcid.org/0009-0000-1782-2981"><img alt="ORCID" src="./assets/links/orcid-orcid-ha8103d1d.svg" height="38"></a></p>
-<p align="center" data-link-rail="social"><sub>SOCIAL</sub><br><a href="https://www.patreon.com/cw/Xalzeroph0"><img alt="Patreon" src="./assets/links/social-patreon-h1276bfdb.svg" height="34"></a> &nbsp; <a href="https://instagram.com/Xalzeroph"><img alt="Instagram" src="./assets/links/social-instagram-hb063c5eb.svg" height="34"></a> &nbsp; <a href="https://x.com/Xalzeroph"><img alt="X" src="./assets/links/social-x-h787cdcbd.svg" height="34"></a> &nbsp; <a href="https://youtube.com/@Xalzeroph"><img alt="YouTube" src="./assets/links/social-youtube-hbb85efe3.svg" height="34"></a></p>
-<p align="center"><sub>UESTC · Chengdu Sichuan</sub> &nbsp;·&nbsp; <b>Open to work</b></p>
+<p align="center" data-link-rail="social"><sub>SOCIAL</sub><br><a href="https://huggingface.co/Xalzeroph"><img alt="Hugging Face" src="./assets/links/social-hugging-face-h1ee926b9.svg" height="34"></a> &nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0"><img alt="Patreon" src="./assets/links/social-patreon-h1276bfdb.svg" height="34"></a> &nbsp; <a href="https://x.com/Xalzeroph"><img alt="X" src="./assets/links/social-x-h787cdcbd.svg" height="34"></a></p>
+<p align="center"><sub>Chengdu Sichuan</sub> &nbsp;·&nbsp; <b>Open to work</b></p>
 </div>
 <!-- profile_identity ends -->
 
 <!-- identity_thesis starts -->
-<div data-profile-thesis="semantic-emphasis-v1"><p align="center"><strong>Finding structure. Building systems.</strong></p><p align="center"><sub>RESEARCH FOCUS</sub><br><b>AI Agents</b> &nbsp;·&nbsp; <b>LLM Agents</b> &nbsp;·&nbsp; <b>Multi Agent</b></p><p align="center"><sub>ENGINEERING</sub><br><code>Python</code> &nbsp; <code>Rust</code></p></div>
+<div data-profile-thesis="semantic-emphasis-v1"><p align="center"><strong>Finding structure. Building systems.</strong></p><p align="center"><sub>RESEARCH FOCUS</sub><br><b>Open Source</b> &nbsp;·&nbsp; <b>AI Agents</b> &nbsp;·&nbsp; <b>LLM Agents</b></p><p align="center"><sub>ENGINEERING</sub><br><code>Python</code> &nbsp; <code>Rust</code> &nbsp; <code>HTML</code></p></div>
 <!-- identity_thesis ends -->
 
 
@@ -31,7 +31,7 @@
 
 
 <!-- current_signal starts -->
-<p align="center" data-profile-pet="maodie-pixel-v4"><img alt="Pixel maodie desk pet" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-maodie-pixel.svg?v=84" width="100%"></p><p align="center"><sub><b>LIVE WORK</b></sub></p><table width="100%" data-profile-now-layout="full-width-signal-rail" data-profile-now-style="editorial-v2" data-live-lane-count="3"><tbody><tr><td width="33.333%" align="center" valign="middle"><sub><b>BUILDING</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d143b74.svg" height="38"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>SHIPPING</b></sub><br><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion" src="./assets/links/release-charterion-h29548b06.svg" height="38"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>CONTRIBUTING</b></sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7901"><img alt="isaac-sim/IsaacLab" src="./assets/links/pr-isaac-sim-isaaclab-h03f7afe6.svg" height="38"></a></td></tr></tbody></table>
+<p align="center" data-profile-pet="maodie-pixel-v4"><img alt="Pixel maodie desk pet" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/profile-maodie-pixel.svg?v=84" width="100%"></p><p align="center"><sub><b>LIVE WORK</b></sub></p><table width="100%" data-profile-now-layout="full-width-signal-rail" data-profile-now-style="editorial-v2" data-live-lane-count="3"><tbody><tr><td width="33.333%" align="center" valign="middle"><sub><b>BUILDING</b></sub><br><a href="https://github.com/Xalzeroph/MCFig"><img alt="MCFig" src="./assets/links/github-mcfig-h42670413.svg" height="38"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>SHIPPING</b></sub><br><a href="https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0"><img alt="Noetrium" src="./assets/links/release-noetrium-h5a2a2965.svg" height="38"></a></td><td width="33.333%" align="center" valign="middle"><sub><b>CONTRIBUTING</b></sub><br><a href="https://github.com/OpenHands/OpenHands/pull/17544"><img alt="OpenHands/OpenHands" src="./assets/links/pr-openhands-openhands-h352fac0b.svg" height="38"></a></td></tr></tbody></table>
 <!-- current_signal ends -->
 
 <!-- profile_index starts -->
@@ -70,22 +70,24 @@
 <br>
 
 <!-- selected_systems starts -->
-<h3><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium ↗" src="./assets/links/github-noetrium-hda2389cd.svg" height="32"></a></h3>
+<h3><a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion ↗" src="./assets/links/github-charterion-h6e92beeb.svg" height="32"></a></h3>
 <p><sub>Apache-2.0</sub></p>
-<p>Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery, evaluation, and verification.</p>
+<p>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.</p>
 
 <h3><a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell ↗" src="./assets/links/github-anchorbell-h01de5801.svg" height="32"></a></h3>
 <p><sub>Apache-2.0</sub></p>
 <p>AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.</p>
 
-<h3><a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion ↗" src="./assets/links/github-charterion-h6e92beeb.svg" height="32"></a></h3>
+<h3><a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium ↗" src="./assets/links/github-noetrium-hda2389cd.svg" height="32"></a></h3>
 <p><sub>Apache-2.0</sub></p>
-<p>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.</p>
+<p>Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.</p>
 
 <h3><a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration ↗" src="./assets/links/github-vehicle-window-restoration-hacb21417.svg" height="32"></a></h3>
 
 <h3><a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent ↗" src="./assets/links/github-math-modeling-agent-h554ee3bc.svg" height="32"></a></h3>
 <p>a math_modeling-agent</p>
+
+<h3><a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT ↗" src="./assets/links/github-c-act-h1bbdc8c5.svg" height="32"></a></h3>
 <!-- selected_systems ends -->
 
 </details>
@@ -98,7 +100,7 @@
 <!-- repository_catalog starts -->
 <!-- repository_family:signal%3Aai-agents -->
 <p><b>AI Agents</b> <sub>· 1 repository · dominant research signal</sub></p>
-• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d143b74.svg" height="38"></a> <sub>— Apache-2.0 · Noetrium: Reproducible Research Infrastructure for AI Agents - experiments, models, environments, evidence, recovery,…</sub><br>
+• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d143b74.svg" height="38"></a> <sub>— Apache-2.0 · Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery,…</sub><br>
 
 <!-- repository_family:signal%3Abacktesting -->
 <p><b>Backtesting</b> <sub>· 1 repository · dominant research signal</sub></p>
@@ -109,8 +111,8 @@
 • <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-h054f4c03.svg" height="38"></a> <sub>— Apache-2.0 · Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser cont…</sub><br>
 
 <!-- repository_family:language%3APython -->
-<p><b>Primary language · Python</b> <sub>· 3 repositories · primary-language fallback</sub></p>
-• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h36806f9c.svg" height="38"></a><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha98ef190.svg" height="38"></a><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent" src="./assets/links/github-math-modeling-agent-hc705c9ff.svg" height="38"></a> <sub>— a math_modeling-agent</sub><br>
+<p><b>Primary language · Python</b> <sub>· 4 repositories · primary-language fallback</sub></p>
+• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h36806f9c.svg" height="38"></a><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha98ef190.svg" height="38"></a><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent"><img alt="math_modeling-agent" src="./assets/links/github-math-modeling-agent-hc705c9ff.svg" height="38"></a> <sub>— a math_modeling-agent</sub><br>• <a href="https://github.com/Xalzeroph/MCFig"><img alt="MCFig" src="./assets/links/github-mcfig-h42670413.svg" height="38"></a> <sub>— GPL-3.0 · Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics</sub><br>
 <!-- repository_catalog ends -->
 
 </details>
@@ -227,7 +229,7 @@
 
 <br>
 
-<table><tr><td valign="top"><h3><a href="https://github.com/HKUDS/nanobot"><img alt="HKUDS/nanobot" src="./assets/links/github-hkuds-nanobot-hf9637cd5.svg" height="38"></a></h3><sub>2 merged PRs · last merged 2026-09-22</sub><br><br>Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps</td></tr><tr><td valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-h61a689bc.svg" height="38"></a></h3><sub>2 merged PRs · last merged 2026-09-22</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td></tr></table>
+<table><tr><td valign="top"><h3><a href="https://github.com/HKUDS/nanobot"><img alt="HKUDS/nanobot" src="./assets/links/github-hkuds-nanobot-hf9637cd5.svg" height="38"></a></h3><sub>2 merged PRs · last merged 2026-09-22</sub><br><br>Your lightweight open-source personal agent.</td></tr><tr><td valign="top"><h3><a href="https://github.com/OpenHands/OpenHands"><img alt="OpenHands/OpenHands" src="./assets/links/github-openhands-openhands-hfc6c46ad.svg" height="38"></a></h3><sub>1 merged PR · last merged 2026-10-20</sub><br><br>🙌 OpenHands: AI-Driven Development</td></tr><tr><td valign="top"><h3><a href="https://github.com/isaac-sim/IsaacLab"><img alt="isaac-sim/IsaacLab" src="./assets/links/github-isaac-sim-isaaclab-h61a689bc.svg" height="38"></a></h3><sub>2 merged PRs · last merged 2026-09-22</sub><br><br>Unified framework for robot learning with multi-physics/renderer support</td></tr></table>
 
 <p><sub>Merged PR evidence · grouped by project · automatically updated</sub></p>
 
@@ -240,7 +242,7 @@
 
 <br>
 
-• <a href="https://github.com/HKUDS/nanobot/pull/5867"><img alt="HKUDS/nanobot #5867" src="./assets/links/pr-hkuds-nanobot-5867-h40979908.svg" height="38"></a> — fix(files): decode BOM-marked text correctly <sub>· 2026-09-22 · MERGED</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7901"><img alt="isaac-sim/IsaacLab #7901" src="./assets/links/pr-isaac-sim-isaaclab-7901-h737bce50.svg" height="38"></a> — fix(physx): handle collection deletion events safely <sub>· 2026-09-23 · OPEN</sub><br>• <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73"><img alt="00zero-zero/agent-runtime-engineering-notes #73" src="./assets/links/pr-00zero-zero-agent-runtime-engineering-not-hc4c5a973.svg" height="38"></a> — docs: add metric provenance guide <sub>· 2026-09-22 · MERGED</sub><br>• <a href="https://github.com/browser-use/browser-harness/pull/832"><img alt="browser-use/browser-harness #832" src="./assets/links/pr-browser-use-browser-harness-832-ha395dbd2.svg" height="38"></a> — fix(paths): harden private directories on Windows <sub>· 2026-09-23 · OPEN</sub><br>• <a href="https://github.com/PrismarineJS/mineflayer/pull/4156"><img alt="PrismarineJS/mineflayer #4156" src="./assets/links/pr-prismarinejs-mineflayer-4156-hfea71ef5.svg" height="38"></a> — fix(bed): remove sleep listener after timeout <sub>· 2026-09-23 · OPEN</sub><br>• <a href="https://github.com/OpenHands/OpenHands/pull/17542"><img alt="OpenHands/OpenHands #17542" src="./assets/links/pr-openhands-openhands-17542-hd194db42.svg" height="38"></a> — fix(cloud): retry failed sandbox resumes <sub>· 2026-09-23 · OPEN</sub><br>
+• <a href="https://github.com/OpenHands/OpenHands/pull/17544"><img alt="OpenHands/OpenHands #17544" src="./assets/links/pr-openhands-openhands-17544-h27e339e7.svg" height="38"></a> — ci(docker): verify agent server version in image <sub>· 2026-10-20 · MERGED</sub><br>• <a href="https://github.com/isaac-sim/IsaacLab/pull/7901"><img alt="isaac-sim/IsaacLab #7901" src="./assets/links/pr-isaac-sim-isaaclab-7901-h737bce50.svg" height="38"></a> — fix(physx): handle collection deletion events safely <sub>· 2026-10-19 · OPEN</sub><br>• <a href="https://github.com/HKUDS/nanobot/pull/5867"><img alt="HKUDS/nanobot #5867" src="./assets/links/pr-hkuds-nanobot-5867-h40979908.svg" height="38"></a> — fix(files): decode BOM-marked text correctly <sub>· 2026-09-22 · MERGED</sub><br>• <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73"><img alt="00zero-zero/agent-runtime-engineering-notes #73" src="./assets/links/pr-00zero-zero-agent-runtime-engineering-not-hc4c5a973.svg" height="38"></a> — docs: add metric provenance guide <sub>· 2026-09-22 · MERGED</sub><br>• <a href="https://github.com/PrismarineJS/mineflayer/pull/4150"><img alt="PrismarineJS/mineflayer #4150" src="./assets/links/pr-prismarinejs-mineflayer-4150-h0694837d.svg" height="38"></a> — fix: remove stale sleep listener after bed timeout <sub>· 2026-11-17 · OPEN</sub><br>
 
 </details>
 <!-- collaboration_stream ends -->
@@ -360,7 +362,7 @@
 <br>
 
 <!-- activity_stream starts -->
-<table><tr><td width="50%" valign="top"><b>Push timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d143b74.svg" height="38"></a> <sub>— 2026-09-25</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-h94b4edc4.svg" height="38"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-h054f4c03.svg" height="38"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h36806f9c.svg" height="38"></a> <sub>— 2026-09-17</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha98ef190.svg" height="38"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>Release timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-h4eb9a738.svg" height="38"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-h7a5b7b3a.svg" height="38"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-h1e640666.svg" height="38"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
+<table><tr><td width="50%" valign="top"><b>Push timeline</b><br><br>• <a href="https://github.com/Xalzeroph/MCFig"><img alt="MCFig" src="./assets/links/github-mcfig-h42670413.svg" height="38"></a> <sub>— 2026-12-02</sub><br>• <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><img alt="vehicle-window-restoration" src="./assets/links/github-vehicle-window-restoration-h36806f9c.svg" height="38"></a> <sub>— 2026-11-26</sub><br>• <a href="https://github.com/Xalzeroph/Noetrium"><img alt="Noetrium" src="./assets/links/github-noetrium-h1d143b74.svg" height="38"></a> <sub>— 2026-10-13</sub><br>• <a href="https://github.com/Xalzeroph/AnchorBell"><img alt="AnchorBell" src="./assets/links/github-anchorbell-h94b4edc4.svg" height="38"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/Charterion"><img alt="Charterion" src="./assets/links/github-charterion-h054f4c03.svg" height="38"></a> <sub>— 2026-09-21</sub><br>• <a href="https://github.com/Xalzeroph/C-ACT"><img alt="C-ACT" src="./assets/links/github-c-act-ha98ef190.svg" height="38"></a> <sub>— 2026-07-18</sub><br></td><td width="50%" valign="top"><b>Release timeline</b><br><br>• <a href="https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0"><img alt="Noetrium · Noetrium v1.0.0" src="./assets/links/release-noetrium-noetrium-v1-0-0-h4aa31cce.svg" height="38"></a> <sub>— 2026-10-13</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0"><img alt="Charterion · Charterion v0.5.0" src="./assets/links/release-charterion-charterion-v0-5-0-h4eb9a738.svg" height="38"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1"><img alt="Charterion · Charterion v0.4.1" src="./assets/links/release-charterion-charterion-v0-4-1-h7a5b7b3a.svg" height="38"></a> <sub>— 2026-08-31</sub><br>• <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0"><img alt="math_modeling-agent · 论文库 v1.0 — 按模型类型六分类" src="./assets/links/release-math-modeling-agent-v1-0-h1e640666.svg" height="38"></a> <sub>— 2026-05-11</sub><br></td></tr></table>
 <!-- activity_stream ends -->
 
 </details>
@@ -374,7 +376,7 @@
 
 <br>
 
-<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×3</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td></tr></table>
+<table><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Achievement: Galaxy Brain"></a><br><sub><b>Galaxy Brain</b> ×4</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="64" height="64" alt="Achievement: Pair Extraordinaire"></a><br><sub><b>Pair Extraordinaire</b></sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="64" height="64" alt="Achievement: Pull Shark"></a><br><sub><b>Pull Shark</b> ×3</sub></td><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Achievement: Quickdraw"></a><br><sub><b>Quickdraw</b></sub></td></tr><tr><td width="25%" align="center" valign="top"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="Achievement: YOLO"></a><br><sub><b>YOLO</b></sub></td><td width="25%"></td><td width="25%"></td><td width="25%"></td></tr></table>
 
 </details>
 <!-- achievement_wall ends -->

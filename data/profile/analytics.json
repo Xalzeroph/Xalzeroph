@@ -2,66 +2,66 @@
   "contract": "deterministic-profile-analytics-v1",
   "growth": {
     "starsPerDay": 0,
-    "followersPerDay": 0,
-    "forksPerDay": 0
+    "followersPerDay": -0.058824,
+    "forksPerDay": 0.014706
   },
   "activity": {
-    "contributionDensity": 23.50411,
+    "contributionDensity": 5.980822,
     "activeDayRatio": 0,
     "burstiness": 0,
-    "activeRepositoryRatio": 0.666667,
-    "medianRepositoryInactivityDays": 5.958
+    "activeRepositoryRatio": 0.285714,
+    "medianRepositoryInactivityDays": 72.487
   },
   "diversity": {
-    "languageEntropy": 0.328848,
-    "researchTopicEntropy": 0.896782,
-    "technologyEntropy": 0.898244
+    "languageEntropy": 0.331696,
+    "researchTopicEntropy": 0.897698,
+    "technologyEntropy": 0.859661
   },
   "portfolio": {
-    "starGini": 0.25,
-    "topRepositoryStarShare": 0.25,
-    "weightedAgeDays": 53.849,
-    "repositories": 6,
+    "starGini": 0.452381,
+    "topRepositoryStarShare": 0.416667,
+    "weightedAgeDays": 105.564,
+    "repositories": 7,
     "nextStarMilestone": 25,
     "epochs": [
       {
         "year": "2026",
-        "count": 6
+        "count": 7
       }
     ]
   },
   "adoption": {
     "stars": 12,
-    "subscribers": 1,
-    "openIssues": 5,
-    "starsPerRepositoryYear": 2
+    "subscribers": 0,
+    "openIssues": 2,
+    "starsPerRepositoryYear": 1.714286
   },
   "shipping": {
-    "releasesPerMonth": 0.25,
-    "releases365": 3
+    "releasesPerMonth": 0.333333,
+    "releases365": 4
   },
   "collaboration": {
-    "externalityRatio": 0.069725,
-    "indexedExternalPullRequests": 643
+    "externalityRatio": 0.159738,
+    "indexedExternalPullRequests": 415
   },
   "workflowHealth": {
     "repositoriesObserved": 4,
-    "completed": 40,
-    "successes": 27,
-    "failures": 4,
-    "successRate": 0.675,
+    "completed": 36,
+    "successes": 29,
+    "failures": 6,
+    "successRate": 0.805556,
     "byRepository": [
       {
         "repository": "Noetrium",
-        "sample": 10,
-        "completed": 10,
-        "successes": 1,
-        "failures": 1,
-        "successRate": 0.1,
+        "sample": 6,
+        "completed": 6,
+        "successes": 3,
+        "failures": 3,
+        "successRate": 0.5,
         "latestStatus": "completed",
-        "latestConclusion": "cancelled",
-        "latestAt": "2026-09-25T06:02:57Z",
-        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36099108833"
+        "latestConclusion": "success",
+        "latestAt": "2026-10-13T18:02:14Z",
+        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
       },
       {
         "repository": "AnchorBell",
@@ -104,7 +104,7 @@
   "technologies": [
     {
       "name": "Python",
-      "count": 4
+      "count": 5
     },
     {
       "name": "NumPy",
@@ -129,28 +129,32 @@
   ],
   "repositoryMomentum": [
     {
-      "repository": "Noetrium",
-      "score": 0.78569
+      "repository": "vehicle-window-restoration",
+      "score": 0.676101
+    },
+    {
+      "repository": "MCFig",
+      "score": 0.583918
     },
     {
       "repository": "Charterion",
-      "score": 0.729998
+      "score": 0.533814
+    },
+    {
+      "repository": "Noetrium",
+      "score": 0.525081
     },
     {
       "repository": "AnchorBell",
-      "score": 0.700588
-    },
-    {
-      "repository": "vehicle-window-restoration",
-      "score": 0.669659
+      "score": 0.470103
     },
     {
       "repository": "C-ACT",
-      "score": 0.42451
+      "score": 0.289949
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.349101
+      "score": 0.264809
     }
   ]
 }

@@ -2,6 +2,87 @@
   "contract": "profile-project-graph-v1",
   "nodes": [
     {
+      "id": "MCFig",
+      "label": "MCFig",
+      "language": "Python",
+      "topics": [],
+      "technologies": [
+        "Python"
+      ],
+      "dependencies": [],
+      "stars": 0,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 0,
+        "completed": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": null,
+        "latestStatus": "",
+        "latestConclusion": "",
+        "latestAt": "",
+        "latestUrl": ""
+      },
+      "createdAt": "2026-12-02T14:03:09Z",
+      "pushedAt": "2026-12-02T14:03:54Z",
+      "physics": {
+        "mass": 1,
+        "luminosity": 0.999753,
+        "orbitRadius": 0.613778,
+        "orbitPhase": 0.10905,
+        "spectralClass": "Python",
+        "halo": 0
+      }
+    },
+    {
+      "id": "vehicle-window-restoration",
+      "label": "vehicle-window-restoration",
+      "language": "Python",
+      "topics": [],
+      "technologies": [
+        "NumPy",
+        "PyTorch",
+        "Python"
+      ],
+      "dependencies": [
+        "backbone",
+        "loguru",
+        "numpy",
+        "pillow",
+        "pyyaml",
+        "timm",
+        "torch",
+        "torchvision"
+      ],
+      "stars": 1,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 0,
+        "completed": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": null,
+        "latestStatus": "",
+        "latestConclusion": "",
+        "latestAt": "",
+        "latestUrl": ""
+      },
+      "createdAt": "2026-09-10T08:43:28Z",
+      "pushedAt": "2026-11-26T09:13:25Z",
+      "physics": {
+        "mass": 2.098612,
+        "luminosity": 0.949397,
+        "orbitRadius": 0.539558,
+        "orbitPhase": 0.24143,
+        "spectralClass": "Python",
+        "halo": 0.171573
+      }
+    },
+    {
       "id": "Noetrium",
       "label": "Noetrium",
       "language": "Python",
@@ -11,9 +92,11 @@
         "agentic-ai",
         "ai-agents",
         "ai-infrastructure",
+        "ai-research",
         "artificial-intelligence",
         "benchmarking",
         "experiment-management",
+        "experiment-tracking",
         "fault-tolerance",
         "llm-agents",
         "multi-agent",
@@ -21,7 +104,9 @@
         "reproducibility",
         "reproducible-research",
         "research-infrastructure",
-        "scientific-computing"
+        "research-platform",
+        "scientific-computing",
+        "scientific-workflows"
       ],
       "technologies": [
         "Python"
@@ -29,27 +114,25 @@
       "dependencies": [
         "build",
         "build-backend",
+        "canonaut",
         "citation",
         "contributing",
+        "dependencies",
         "description",
         "discussions",
         "documentation",
         "examples",
         "homepage",
+        "httpx",
+        "huggingface_hub",
         "include",
         "issues",
+        "jsonschema",
         "keywords",
         "license",
         "license-files",
         "name",
         "noetrium",
-        "noetrium-algorithm",
-        "noetrium-architecture-gate",
-        "noetrium-concurrency",
-        "noetrium-forensics",
-        "noetrium-manage",
-        "noetrium-performance",
-        "noetrium-repository-boundary",
         "pytest",
         "pythonpath",
         "readme",
@@ -64,30 +147,30 @@
         "twine",
         "version"
       ],
-      "stars": 3,
-      "forks": 1,
-      "subscribers": 1,
-      "openIssues": 3,
+      "stars": 1,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
       "workflowHealth": {
-        "sample": 10,
-        "completed": 10,
-        "successes": 1,
-        "failures": 1,
-        "successRate": 0.1,
+        "sample": 6,
+        "completed": 6,
+        "successes": 3,
+        "failures": 3,
+        "successRate": 0.5,
         "latestStatus": "completed",
-        "latestConclusion": "cancelled",
-        "latestAt": "2026-09-25T06:02:57Z",
-        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/36099108833"
+        "latestConclusion": "success",
+        "latestAt": "2026-10-13T18:02:14Z",
+        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
       },
-      "createdAt": "2026-08-20T15:28:20Z",
-      "pushedAt": "2026-09-25T05:36:31Z",
+      "createdAt": "2026-10-13T17:13:41Z",
+      "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
-        "mass": 3.079442,
-        "luminosity": 0.999256,
-        "orbitRadius": 0.463804,
+        "mass": 2.098612,
+        "luminosity": 0.659976,
+        "orbitRadius": 0.574684,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
-        "halo": 0.420204
+        "halo": 0.171573
       }
     },
     {
@@ -135,8 +218,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.965653,
-        "orbitRadius": 0.478274,
+        "luminosity": 0.54659,
+        "orbitRadius": 0.524058,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -171,8 +254,8 @@
         "typescript",
         "vitest"
       ],
-      "stars": 3,
-      "forks": 0,
+      "stars": 5,
+      "forks": 2,
       "subscribers": 0,
       "openIssues": 1,
       "workflowHealth": {
@@ -189,58 +272,12 @@
       "createdAt": "2026-08-29T16:31:53Z",
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
-        "mass": 2.94591,
-        "luminosity": 0.965639,
-        "orbitRadius": 0.478276,
+        "mass": 3.564949,
+        "luminosity": 0.546582,
+        "orbitRadius": 0.47621,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
-        "halo": 0.333333
-      }
-    },
-    {
-      "id": "vehicle-window-restoration",
-      "label": "vehicle-window-restoration",
-      "language": "Python",
-      "topics": [],
-      "technologies": [
-        "NumPy",
-        "PyTorch",
-        "Python"
-      ],
-      "dependencies": [
-        "backbone",
-        "loguru",
-        "numpy",
-        "pillow",
-        "pyyaml",
-        "timm",
-        "torch",
-        "torchvision"
-      ],
-      "stars": 1,
-      "forks": 0,
-      "subscribers": 0,
-      "openIssues": 0,
-      "workflowHealth": {
-        "sample": 0,
-        "completed": 0,
-        "successes": 0,
-        "failures": 0,
-        "successRate": null,
-        "latestStatus": "",
-        "latestConclusion": "",
-        "latestAt": "",
-        "latestUrl": ""
-      },
-      "createdAt": "2026-09-10T08:43:28Z",
-      "pushedAt": "2026-09-17T14:27:01Z",
-      "physics": {
-        "mass": 2.098612,
-        "luminosity": 0.937685,
-        "orbitRadius": 0.540857,
-        "orbitPhase": 0.24143,
-        "spectralClass": "Python",
-        "halo": 0.171573
+        "halo": 0.477592
       }
     },
     {
@@ -271,8 +308,8 @@
       "pushedAt": "2026-07-18T13:10:49Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.563766,
-        "orbitRadius": 0.588053,
+        "luminosity": 0.31911,
+        "orbitRadius": 0.627858,
         "orbitPhase": 0.96131,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -325,8 +362,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.353153,
-        "orbitRadius": 0.62167,
+        "luminosity": 0.199896,
+        "orbitRadius": 0.652062,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -334,6 +371,30 @@
     }
   ],
   "edges": [
+    {
+      "source": "MCFig",
+      "target": "Noetrium",
+      "weight": 0.3248,
+      "signals": {
+        "topic": 0,
+        "technology": 1,
+        "dependency": 0,
+        "lexical": 0.04,
+        "language": 1
+      }
+    },
+    {
+      "source": "MCFig",
+      "target": "C-ACT",
+      "weight": 0.32,
+      "signals": {
+        "topic": 0,
+        "technology": 1,
+        "dependency": 0,
+        "lexical": 0,
+        "language": 1
+      }
+    },
     {
       "source": "Noetrium",
       "target": "C-ACT",
@@ -359,6 +420,18 @@
       }
     },
     {
+      "source": "Noetrium",
+      "target": "math_modeling-agent",
+      "weight": 0.2044,
+      "signals": {
+        "topic": 0,
+        "technology": 0.5,
+        "dependency": 0.02,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
       "source": "C-ACT",
       "target": "math_modeling-agent",
       "weight": 0.2,
@@ -371,7 +444,7 @@
       }
     },
     {
-      "source": "Noetrium",
+      "source": "MCFig",
       "target": "math_modeling-agent",
       "weight": 0.2,
       "signals": {
@@ -383,7 +456,7 @@
       }
     },
     {
-      "source": "Noetrium",
+      "source": "MCFig",
       "target": "vehicle-window-restoration",
       "weight": 0.16,
       "signals": {
@@ -397,6 +470,18 @@
     {
       "source": "vehicle-window-restoration",
       "target": "C-ACT",
+      "weight": 0.16,
+      "signals": {
+        "topic": 0,
+        "technology": 0.3333,
+        "dependency": 0,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "Noetrium",
       "weight": 0.16,
       "signals": {
         "topic": 0,
