@@ -171,7 +171,7 @@ const desktopResearchHeaderLayout=(source)=>{
       .replace(/\slengthAdjust="[^"]*"/g,'')
       .replace(/\sdata-desktop-matrix-header="[^"]*"/g,'');
     const fitted=String(body).trim().length>10?' textLength="94" lengthAdjust="spacingAndGlyphs"':'';
-    return '<text transform="translate('+xx+' '+yy+') rotate(-52)"'+next+' font-size="20"'+fitted+' data-desktop-matrix-header="angled-v1">'+body+'</text>';
+    return '<text transform="translate('+xx+' '+yy+') rotate(-30)"'+next+' font-size="20"'+fitted+' data-desktop-matrix-header="angled-v1">'+body+'</text>';
   });
   if(count) source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-desktop-research-header-layout="[^"]*"/g,'')+' data-desktop-research-header-layout="'+PROFILE_VISUAL_POLISH.desktopResearchHeaders+'">');
   return source;
@@ -289,12 +289,13 @@ const perceptualPass=(source,{dark=false,mobile=false,transition=false,surface='
   const timeScale=transition
     ? PROFILE_PERCEPTUAL_MOTION.transitionTimeScale
     : (mobile?PROFILE_PERCEPTUAL_MOTION.mobileTimeScale:PROFILE_PERCEPTUAL_MOTION.desktopTimeScale);
-  source=scaleSmilTimings(source,timeScale);
+  if(!source.includes('data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+'"')) source=scaleSmilTimings(source,timeScale);
   source=source
     .replace(/data-art-direction="[^"]+"/, 'data-art-direction="'+PROFILE_ART_DIRECTION+'"')
     .replace(/data-render-contract="\d+"/, 'data-render-contract="'+PROFILE_RENDER_CONTRACT+'"')
     .replace(/\sdata-perceptual-motion-contract="[^"]*"/g,'')
     .replace(/\sdata-perceptual-time-scale="[^"]*"/g,'')
+    .replace(/\sdata-perceptual-surface="[^"]*"/g,'')
     .replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs+
       ' data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+
       '" data-perceptual-time-scale="'+timeScale.toFixed(2)+'" data-perceptual-surface="'+surface+'">');
@@ -302,7 +303,7 @@ const perceptualPass=(source,{dark=false,mobile=false,transition=false,surface='
   const brightness=dark?PROFILE_PERCEPTUAL_MOTION.darkBrightness:PROFILE_PERCEPTUAL_MOTION.lightBrightness;
   const saturation=Math.min(PROFILE_PERCEPTUAL_MOTION.saturationCeiling,dark?.86:.78);
   const css=
-    (dark?'svg[data-perceptual-motion-contract] > rect:first-of-type{fill:#010309}':'')+
+    (dark?'svg[data-perceptual-motion-contract] > rect:first-of-type{fill:#101012}':'')+
     '[data-cosmic-atmosphere]{opacity:'+(dark?'.95':'.90')+'}'+
     '[data-volumetric-nebula]{filter:saturate('+Math.min(.78,saturation)+') contrast('+(contrast+.02).toFixed(2)+') brightness('+brightness+')}'+
     '[data-nebula-support-field]{filter:saturate('+Math.min(.74,saturation)+') contrast('+(contrast+.03).toFixed(2)+') brightness('+(brightness+.02).toFixed(2)+')}'+
@@ -320,81 +321,80 @@ const rootContract=(source,surface)=>source.replace(/<svg\b([^>]*)>/,(_,attrs)=>
   return '<svg'+clean+' data-art-v57="'+PROFILE_RENDER_CONTRACT+'" data-art-surface="'+surface+'">';
 });
 
+// Single art-direction authority for the identity surface.
+// The sculpture is a pre-rendered mathematical model, not a physical simulation.
+// Public identity comes from the canonical snapshot; theme artwork is static.
+const structuralArt = Object.fromEntries(await Promise.all(['dark','light'].map(async theme => [
+  theme, (await fs.readFile(path.join(ASSETS,'art','structure-'+theme+'.jpg'))).toString('base64')
+])));
 const heroArt=(source,dark,mobile)=>{
-  const {w,h}=box(source),p=palette(dark);
-  const cx=w*(mobile?.54:.70),cy=h*(mobile?.72:.50);
-  const shadow=mobile?66:80;
-  const photonR=shadow*(mobile?1.12:1.11);
-  const diskRx=mobile?122:150;
-  const emit={blue:p.blue,cyan:p.cyan,white:'#f7fbff',silver:'#d9e6f4',dim:'#7890ad',violet:p.violet};
-  source=appendStyle(source,
-    '[data-hero-primary-galaxy]{opacity:'+(mobile?'.10':'.13')+'}'+
-    '[data-hero-secondary-population]{opacity:'+(mobile?'.27':'.31')+'}'+
-    '[data-hero-background-population]{opacity:'+(mobile?'.22':'.25')+'}'+
-    '[data-nebula-support-field^="hero"]{opacity:'+(mobile?'.30':'.34')+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="far"]{opacity:'+(dark?'.20':'.13')+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="mid"]{opacity:'+(dark?'.22':'.14')+'}'+
-    '[data-volumetric-nebula="hero"] [data-nebula-depth="near"]{opacity:'+(dark?'.11':'.07')+'}'+
-    '[data-cosmic-scale="galaxy"]{filter:saturate(.56) contrast(1.08)}'
-  );
-  const id='bh-'+(mobile?'m':'d')+'-'+(dark?'d':'l');
-  const ccx=cx.toFixed(1),ccy=cy.toFixed(1);
-  const defs='<defs>'+
-    '<linearGradient id="'+id+'-rear" x1="0" y1=".6" x2="1" y2=".4"><stop offset="0" stop-color="'+emit.blue+'" stop-opacity=".08"/><stop offset=".5" stop-color="'+emit.silver+'" stop-opacity=".34"/><stop offset=".82" stop-color="'+emit.white+'" stop-opacity=".54"/><stop offset="1" stop-color="'+emit.cyan+'" stop-opacity=".10"/></linearGradient>'+
-    '<linearGradient id="'+id+'-lens" x1="0" y1=".72" x2="1" y2=".18"><stop offset="0" stop-color="'+emit.dim+'" stop-opacity=".12"/><stop offset=".38" stop-color="'+emit.cyan+'" stop-opacity=".34"/><stop offset=".70" stop-color="'+emit.silver+'" stop-opacity=".66"/><stop offset=".90" stop-color="'+emit.white+'" stop-opacity=".76"/><stop offset="1" stop-color="'+emit.cyan+'" stop-opacity=".24"/></linearGradient>'+
-    '<linearGradient id="'+id+'-near" x1="0" y1=".64" x2="1" y2=".30"><stop offset="0" stop-color="'+emit.blue+'" stop-opacity=".06"/><stop offset=".22" stop-color="'+emit.cyan+'" stop-opacity=".28"/><stop offset=".55" stop-color="'+emit.silver+'" stop-opacity=".66"/><stop offset=".78" stop-color="'+emit.white+'" stop-opacity=".92"/><stop offset="1" stop-color="'+emit.cyan+'" stop-opacity=".26"/></linearGradient>'+
-    '<linearGradient id="'+id+'-boost" x1="0" y1=".5" x2="1" y2=".5"><stop offset="0" stop-color="'+emit.cyan+'" stop-opacity=".08"/><stop offset=".54" stop-color="'+emit.silver+'" stop-opacity=".48"/><stop offset=".82" stop-color="'+emit.white+'" stop-opacity=".74"/><stop offset="1" stop-color="'+emit.cyan+'" stop-opacity=".24"/></linearGradient>'+
-    '<filter id="'+id+'-wide" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="'+(mobile?5.8:7.0)+'"/></filter>'+
-    '<filter id="'+id+'-soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="'+(mobile?2.4:2.9)+'"/></filter>'+
-    '<filter id="'+id+'-tight" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="'+(mobile?.8:1.0)+'"/></filter>'+
-  '</defs>';
-
-  const leftRear='M '+(cx-diskRx).toFixed(1)+' '+(cy+shadow*.16).toFixed(1)+' C '+(cx-diskRx*.58).toFixed(1)+' '+(cy+shadow*.10).toFixed(1)+' '+(cx-shadow*1.16).toFixed(1)+' '+(cy-shadow*.06).toFixed(1)+' '+(cx-shadow*.88).toFixed(1)+' '+(cy-shadow*.18).toFixed(1);
-  const rightRear='M '+(cx+shadow*.88).toFixed(1)+' '+(cy-shadow*.20).toFixed(1)+' C '+(cx+shadow*1.16).toFixed(1)+' '+(cy-shadow*.08).toFixed(1)+' '+(cx+diskRx*.60).toFixed(1)+' '+(cy-shadow*.08).toFixed(1)+' '+(cx+diskRx).toFixed(1)+' '+(cy-shadow*.16).toFixed(1);
-  const rear='<g data-accretion-disc="classic-near-far-disc-v17" data-disc-layer="rear" data-disc-flow="short-rear-stubs-v17" data-disc-geometry="classic-lensed-disc-v17">'+
-    '<path d="'+leftRear+'" fill="none" stroke="url(#'+id+'-rear)" stroke-width="'+(mobile?15:18)+'" opacity=".10" filter="url(#'+id+'-wide)" stroke-linecap="round"/>'+
-    '<path d="'+rightRear+'" fill="none" stroke="url(#'+id+'-rear)" stroke-width="'+(mobile?15:18)+'" opacity=".12" filter="url(#'+id+'-wide)" stroke-linecap="round"/>'+
-    '<path d="'+leftRear+'" fill="none" stroke="url(#'+id+'-rear)" stroke-width="'+(mobile?4.4:5.2)+'" opacity=".34" filter="url(#'+id+'-soft)" stroke-linecap="round"/>'+
-    '<path d="'+rightRear+'" fill="none" stroke="url(#'+id+'-rear)" stroke-width="'+(mobile?4.4:5.2)+'" opacity=".40" filter="url(#'+id+'-soft)" stroke-linecap="round"/>'+
-  '</g>';
-
-  const shadowBody='<g data-shadow="brightness-depression-v17" data-shadow-diameter="'+(shadow*2).toFixed(1)+'">'+
-    '<ellipse cx="'+(cx-1.3).toFixed(1)+'" cy="'+(cy-.8).toFixed(1)+'" rx="'+shadow.toFixed(1)+'" ry="'+(shadow*.94).toFixed(1)+'" fill="#000000" opacity="1"/>'+
-  '</g>';
-
-  const crownOuter='M '+(cx-shadow*.96).toFixed(1)+' '+(cy-shadow*.08).toFixed(1)+
-    ' C '+(cx-shadow*.72).toFixed(1)+' '+(cy-shadow*.86).toFixed(1)+' '+(cx+shadow*.12).toFixed(1)+' '+(cy-shadow*1.02).toFixed(1)+' '+(cx+shadow*.90).toFixed(1)+' '+(cy-shadow*.16).toFixed(1)+
-    ' C '+(cx+shadow*.96).toFixed(1)+' '+(cy-shadow*.10).toFixed(1)+' '+(cx+shadow*.99).toFixed(1)+' '+(cy-shadow*.06).toFixed(1)+' '+(cx+shadow*.98).toFixed(1)+' '+(cy-shadow*.02).toFixed(1);
-  const crownInner='L '+(cx+shadow*.82).toFixed(1)+' '+(cy-shadow*.05).toFixed(1)+
-    ' C '+(cx+shadow*.76).toFixed(1)+' '+(cy-shadow*.16).toFixed(1)+' '+(cx+shadow*.66).toFixed(1)+' '+(cy-shadow*.28).toFixed(1)+' '+(cx+shadow*.54).toFixed(1)+' '+(cy-shadow*.38).toFixed(1)+
-    ' C '+(cx+shadow*.06).toFixed(1)+' '+(cy-shadow*.76).toFixed(1)+' '+(cx-shadow*.52).toFixed(1)+' '+(cy-shadow*.70).toFixed(1)+' '+(cx-shadow*.78).toFixed(1)+' '+(cy-shadow*.07).toFixed(1)+' Z';
-  const crownPath=crownOuter+crownInner;
-  const crown='<g data-gravitational-lens="'+PROFILE_AESTHETIC_CONTRACT.lensing+'" data-lensed-crown="flattened-post-shadow-arch-v17" data-lens-order="after-shadow-v17">'+
-    '<path d="'+crownPath+'" fill="url(#'+id+'-lens)" opacity=".16" filter="url(#'+id+'-wide)"/>'+
-    '<path d="'+crownPath+'" fill="url(#'+id+'-lens)" opacity=".50" filter="url(#'+id+'-soft)"/>'+
-  '</g>';
-
-  const nearOuter='M '+(cx-diskRx).toFixed(1)+' '+(cy+shadow*.34).toFixed(1)+
-    ' C '+(cx-diskRx*.58).toFixed(1)+' '+(cy+shadow*.34).toFixed(1)+' '+(cx-shadow*1.08).toFixed(1)+' '+(cy+shadow*.40).toFixed(1)+' '+(cx-shadow*.70).toFixed(1)+' '+(cy+shadow*.50).toFixed(1)+
-    ' C '+(cx-shadow*.16).toFixed(1)+' '+(cy+shadow*.62).toFixed(1)+' '+(cx+shadow*.34).toFixed(1)+' '+(cy+shadow*.58).toFixed(1)+' '+(cx+shadow*.78).toFixed(1)+' '+(cy+shadow*.42).toFixed(1)+
-    ' C '+(cx+shadow*1.10).toFixed(1)+' '+(cy+shadow*.30).toFixed(1)+' '+(cx+diskRx*.60).toFixed(1)+' '+(cy+shadow*.20).toFixed(1)+' '+(cx+diskRx).toFixed(1)+' '+(cy+shadow*.14).toFixed(1);
-  const nearInner='L '+(cx+diskRx).toFixed(1)+' '+(cy+shadow*.30).toFixed(1)+
-    ' C '+(cx+diskRx*.58).toFixed(1)+' '+(cy+shadow*.30).toFixed(1)+' '+(cx+shadow*1.06).toFixed(1)+' '+(cy+shadow*.38).toFixed(1)+' '+(cx+shadow*.74).toFixed(1)+' '+(cy+shadow*.50).toFixed(1)+
-    ' C '+(cx+shadow*.30).toFixed(1)+' '+(cy+shadow*.66).toFixed(1)+' '+(cx-shadow*.20).toFixed(1)+' '+(cy+shadow*.72).toFixed(1)+' '+(cx-shadow*.72).toFixed(1)+' '+(cy+shadow*.62).toFixed(1)+
-    ' C '+(cx-shadow*1.10).toFixed(1)+' '+(cy+shadow*.54).toFixed(1)+' '+(cx-diskRx*.58).toFixed(1)+' '+(cy+shadow*.52).toFixed(1)+' '+(cx-diskRx).toFixed(1)+' '+(cy+shadow*.52).toFixed(1)+' Z';
-  const nearPath=nearOuter+nearInner;
-  const near='<g data-disc-layer="near" data-near-side-band="broad-foreground-band-v17">'+
-    '<path d="'+nearPath+'" fill="url(#'+id+'-near)" opacity=".22" filter="url(#'+id+'-wide)"/>'+
-    '<path d="'+nearPath+'" fill="url(#'+id+'-near)" opacity=".82" filter="url(#'+id+'-soft)"/>'+
-  '</g>';
-
-  const boostPath='M '+(cx+shadow*.18).toFixed(1)+' '+(cy+shadow*.60).toFixed(1)+' C '+(cx+shadow*.44).toFixed(1)+' '+(cy+shadow*.58).toFixed(1)+' '+(cx+shadow*.72).toFixed(1)+' '+(cy+shadow*.48).toFixed(1)+' '+(cx+diskRx*.64).toFixed(1)+' '+(cy+shadow*.24).toFixed(1);
-  const photon='<g data-photon-ring="'+PROFILE_AESTHETIC_CONTRACT.photonRing+'" data-photon-ring-diameter="'+(photonR*2).toFixed(1)+'" data-doppler-crescent="integrated-right-band-v17" data-photon-geometry="integrated-near-band-v17">'+
-    '<path d="'+boostPath+'" fill="none" stroke="url(#'+id+'-boost)" stroke-width="'+(mobile?5.2:6.4)+'" opacity=".38" filter="url(#'+id+'-soft)" stroke-linecap="round"/>'+
-  '</g>';
-
-  const coreBody='<g data-black-hole-core="'+PROFILE_AESTHETIC_CONTRACT.heroCore+'" data-black-hole-visibility="'+PROFILE_AESTHETIC_CONTRACT.visibility+'" data-black-hole-center-x="'+ccx+'" data-black-hole-center-y="'+ccy+'" data-black-hole-motion="flattened-lensed-disc-flow-v17" data-aesthetic-contract="'+PROFILE_AESTHETIC_CONTRACT.policy+'">'+defs+rear+shadowBody+crown+near+photon+'</g>';
-  return replaceMarker(source,'hero-black-hole',coreBody);
+  const {w,h}=box(source);
+  const lang=source.includes('lang="zh-CN"')?'zh':'en';
+  const p=dark?{bg:'#101012',ink:'#f5f3ef',muted:'#b2b2b0',line:'#48484a',accent:'#c4a67b',secondary:'#82a4ab'}:
+    {bg:'#f6f5f2',ink:'#222224',muted:'#545457',line:'#c4c2bf',accent:'#8a633a',secondary:'#3f6b73'};
+  const id=DATA.identity||{};
+  const login=String(id.login||'');
+  const name=String(id.name||id.login||'').toUpperCase();
+  const bio=String(id.bio||'');
+  const text=lang==='zh'?{label:'数学 · 自然 · 工程',vector:'从未知到无限',mark:'结构 / 01',art:'三叶结 · 轨道 · 离散网络'}:
+    {label:'MATHEMATICS  /  NATURE  /  ENGINEERING',vector:'UNKNOWN TO INFINITY',mark:'STRUCTURE / 01',art:'TREFOIL  ·  ORBIT  ·  LATTICE'};
+  let lines=lang==='zh'&&bio==='Finding structure. Building systems.'?['发现结构。','构造系统。']:bio.split(/(?<=[.!?。！？])\s+/).filter(Boolean);
+  const maxChars=mobile?36:33;
+  lines=lines.flatMap(line=>{
+    const words=line.split(' '),rows=[];let row='';
+    for(const word of words){if(row&&(row+' '+word).length>maxChars){rows.push(row);row=word;}else row+=(row?' ':'')+word;}
+    if(row)rows.push(row);return rows;
+  });
+  const original=source.match(/<svg\b[^>]*>/)?.[0]||'';
+  let root=original.replace(/\s(?:data-cosmic-palette|data-warm-accent-policy|data-tonal-transition|data-visual-grammar|data-motion-grammar|data-structural-art|data-perceptual-motion-contract|data-perceptual-time-scale|data-perceptual-surface|data-semantic-emphasis-contract|data-semantic-emphasis-count|xmlns:xlink|role|aria-label)="[^"]*"/g,'');
+  root=root.slice(0,-1)+' xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="'+esc(login+' — '+bio)+'" data-visual-grammar="mathematical-structure-banner" data-motion-grammar="structural-resonance" data-structural-art="monochrome-atelier-v1">';
+  const sans='-apple-system,BlinkMacSystemFont,Segoe UI,Noto Sans,Arial,sans-serif';
+  const serif='Georgia,Times New Roman,Noto Serif,serif';
+  const tx=mobile?42:58;
+  const ax=mobile?120:598, ay=mobile?258:62, aw=mobile?480:540, ah=aw*623/850;
+  const endX=mobile?w-42:548;
+  const nameY=mobile?145:176;
+  const bioY=mobile?181:230;
+  const bioSize=mobile?26:29;
+  const titleSize=Math.min(mobile?66:86,(endX-tx)/Math.max(1,login.length*.58));
+  const footerY=mobile?664:477;
+  const vectorY=mobile?639:372;
+  const energy=clamp(DATA.visualModel?.motionDna?.hero?.energy||.5);
+  const pulse=12+energy*8;
+  const phase=-pulse*(.23+.36*energy);
+  const t=(x,y,body,fill,size,extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-family="'+sans+'" font-size="'+size+'" '+extra+'>'+esc(body)+'</text>';
+  const micro=(x,y,body,extra='')=>t(x,y,body,p.muted,mobile?20:16,'letter-spacing="1.2" font-weight="600" '+extra);
+  const img='<image data-structural-sculpture="trefoil-orbit-lattice" x="'+ax+'" y="'+ay+'" width="'+aw+'" height="'+ah.toFixed(2)+'" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/jpeg;base64,'+structuralArt[dark?'dark':'light']+'"/>';
+  const line=(x1,y1,x2,y2,col=p.line,op=1)=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="1" opacity="'+op+'"/>';
+  const labelY=mobile?30:38;
+  const r=mobile?3:3.8;
+  let body='<title>'+esc(login+' — '+bio)+'</title><desc>'+esc(lang==='zh'?'数学结构、自然轨道与人工网络的概念雕塑。':'Concept sculpture uniting a mathematical knot, orbital geometry and a constructed lattice.')+'</desc>';
+  body+='<style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>';
+  body+='<rect width="'+w+'" height="'+h+'" fill="'+p.bg+'"/>';
+  body+=img;
+  body+=micro(tx,labelY,text.mark);
+  body+=micro(w-tx,labelY,'X / 0 / ℵ₀ / ∞','text-anchor="end"');
+  body+=line(tx,mobile?51:55,w-tx,mobile?51:55);
+  body+=t(tx,mobile?83:101,name,p.muted,mobile?23:18,'font-weight="600" letter-spacing="2.1"');
+  body+=t(tx,nameY,login,p.ink,titleSize,'font-weight="680" letter-spacing="-2.3"');
+  body+=lines.map((s,i)=>'<text x="'+tx+'" y="'+(bioY+i*(mobile?30:35))+'" fill="'+p.ink+'" font-family="'+serif+'" font-size="'+bioSize+'" '+(i?'font-style="italic"':'')+'>'+esc(s)+'</text>').join('');
+  if(!mobile){
+    body+=micro(tx,317,text.label);
+    body+=line(tx,335,endX,335);
+    body+='<g data-hero-identity-vector="x-zero-aleph-infinity">';
+    body+='<text x="'+tx+'" y="'+vectorY+'" fill="'+p.ink+'" font-family="'+serif+'" font-size="31" letter-spacing="2.1">X  →  0  →  ℵ₀  →  ∞</text>';
+    body+=micro(tx,404,text.vector)+'</g>';
+    body+=micro(w-tx,footerY,text.art,'text-anchor="end"');
+  }else{
+    body+=micro(tx,243,text.label);
+    body+='<g data-hero-identity-vector="x-zero-aleph-infinity"><text x="'+tx+'" y="'+vectorY+'" fill="'+p.ink+'" font-family="'+serif+'" font-size="30">X  →  0  →  ℵ₀  →  ∞</text></g>';
+    body+=micro(w-tx,vectorY,text.vector,'text-anchor="end"');
+  }
+  body+=line(tx,footerY+8,w-tx,footerY+8);
+  // Two restrained, data-dependent pulses in the register, never over the artwork.
+  const railY=mobile?51:55;
+  body+='<g data-structural-motion="register" data-composition-dna="live"><circle cx="'+tx+'" cy="'+railY+'" r="'+r+'" fill="'+p.accent+'"><animate attributeName="opacity" values=".48;1;.48" dur="'+pulse.toFixed(2)+'s" begin="'+phase.toFixed(2)+'s" repeatCount="indefinite"/></circle><circle cx="'+(w-tx)+'" cy="'+railY+'" r="'+r+'" fill="'+p.secondary+'"><animate attributeName="opacity" values="1;.45;1" dur="'+(pulse*1.21).toFixed(2)+'s" begin="'+(phase*1.21).toFixed(2)+'s" repeatCount="indefinite"/></circle></g>';
+  return root+body+'</svg>';
 };
 
 const galaxyArt=(source,dark,mobile)=>{
@@ -540,6 +540,7 @@ for(const file of files){
   let source=await fs.readFile(full,'utf8');
   const dark=/-dark\.svg$/.test(file);
   const mobile=/-mobile(?:-zh)?-(?:dark|light)\.svg$/.test(file);
+  if(spec.surface!=='hero' && source.includes('data-art-v57="'+PROFILE_RENDER_CONTRACT+'"')) continue;
   source=rootContract(source,spec.surface);
   source=spec.render(source,dark,mobile);
   source=perceptualPass(source,{dark,mobile,surface:spec.surface});
@@ -554,6 +555,7 @@ for(const file of files){
   const full=path.join(ASSETS,file);
   let source=await fs.readFile(full,'utf8');
   const dark=/-dark\.svg$/.test(file);
+  if(source.includes('data-perceptual-motion-contract="'+PROFILE_PERCEPTUAL_MOTION.policy+'"')) continue;
   source=perceptualPass(source,{dark,transition:true,surface:'transition'});
   source=visualPolishPass(source,{dark,mobile:false,surface:'transition'});
   await fs.writeFile(full,source);
@@ -735,11 +737,54 @@ for(const file of files){
   if(!/^profile-.+-(?:dark|light)\.svg$/.test(file)) continue;
   const full=path.join(ASSETS,file);
   let source=await fs.readFile(full,'utf8');
-  if(!/<text\b/.test(source)) continue;
+  if(!/<text\b/.test(source)||source.includes('data-semantic-emphasis-contract="'+PROFILE_SEMANTIC_EMPHASIS.policy+'"')) continue;
   const result=applySemanticEmphasis(source,file);
   await fs.writeFile(full,result.source);
   semanticSurfaces++;
   semanticHits+=result.count;
+}
+
+
+
+const sectionArt = Object.fromEntries(await Promise.all(['manifold','construction'].flatMap(name=>['dark','light'].map(async theme=>[
+  name+'-'+theme,(await fs.readFile(path.join(ASSETS,'art',name+'-'+theme+'.png'))).toString('base64')
+]))));
+
+const structuralGrade=(source,file)=>{
+  if(!/^profile-.+-(?:dark|light)\.svg$/.test(file))return source;
+  if(/^profile-header(?:-mobile)?(?:-zh)?-(?:dark|light)\.svg$/.test(file))return source;
+  if(/^profile-research(?:-zh)?-(?:dark|light)\.svg$/.test(file))source=source.replace(/(transform="translate\([\d.]+ 176\) rotate\()-52(\)")/g,'$1-30$2');
+  const neutral={ '#02050b':'#101012','#010309':'#101012','#07101d':'#19191b','#06101d':'#19191b','#f8fafc':'#f6f5f2','#eef2f7':'#e9e8e4','#cbd3df':'#c4c2bf','#243552':'#48484a'};
+  // Only exact neutral fills on shape geometry. Do not transform language/metric color encodings.
+  const rootBg=source.match(/<rect\b[^>]*\bwidth="(?:100%|[0-9.]+)"[^>]*\bheight="(?:100%|[0-9.]+)"[^>]*\bfill="(#[0-9a-fA-F]{6})"/)?.[1]?.toLowerCase();
+  const base=neutral[rootBg];
+  const style='<style data-structural-grade="monochrome-atelier-v1">'+
+    (base?'svg[data-structural-art] > rect:first-of-type{fill:'+base+' !important}':'')+
+    '[data-cosmic-atmosphere]{opacity:.30 !important}'+
+    '[data-volumetric-nebula],[data-nebula-support-field],[data-deep-field-object],[data-animated-starfield],[data-detail-cosmic-field]{filter:saturate(.22) !important}'+
+    '[data-nebula-support-field],[data-detail-cosmic-field]{opacity:.38 !important}'+
+    '[data-chrome] line{opacity:.58 !important}'+
+    '</style>';
+  source=source.replace(/<style data-structural-grade="[^"]*">[\s\S]*?<\/style>/g,'');
+  source=source.replace(/<svg\b([^>]*)>/,(_,attrs)=>'<svg'+attrs.replace(/\sdata-structural-art="[^"]*"/g,'')+' data-structural-art="monochrome-atelier-v1">'+style);
+  const section=file.match(/^profile-(research|open)-horizon(?:-zh)?-(dark|light)\.svg$/);
+  if(section){
+    const {w,h}=box(source);
+    const name=section[1]==='research'?'manifold':'construction';
+    const theme=section[2];
+    const iw=h*1.56,ih=h*.88;
+    source=source.replace(/<g data-section-sculpture="[^"]*">[\s\S]*?<\/g>/g,'');
+    const image='<g data-section-sculpture="'+name+'"><image x="'+(w-iw-56).toFixed(1)+'" y="'+(h*.06).toFixed(1)+'" width="'+iw.toFixed(1)+'" height="'+ih.toFixed(1)+'" preserveAspectRatio="xMidYMid meet" href="data:image/png;base64,'+sectionArt[name+'-'+theme]+'"/></g>';
+    source=source.replace('</svg>',image+'</svg>');
+  }
+  return source;
+};
+for(const file of files){
+  if(!/^profile-.+-(?:dark|light)\.svg$/.test(file)) continue;
+  const full=path.join(ASSETS,file);
+  const source=await fs.readFile(full,'utf8');
+  const next=structuralGrade(source,file);
+  if(next!==source) await fs.writeFile(full,next);
 }
 
 console.log(JSON.stringify({

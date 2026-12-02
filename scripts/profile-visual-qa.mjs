@@ -45,7 +45,7 @@ const parseSurface=(file,source)=>{
   return {surface,file:path.relative(ROOT,file).replaceAll('\\','/'),width,height,aspect:height?Number((width/height).toFixed(4)):0,animationCount,textCount,shapeCount,filters,turbulence,displacement,gradients,colorCount:colors.length,reducedMotion,contract,artContract,artSurface,perceptualContract,perceptualTimeScale,supportNebulaClusters,deepFieldObjects,prominentGalaxies,animatedStars,cosmicDensityPolicy,minDuration:motionDurations.length?Math.min(...motionDurations):0,maxDuration:motionDurations.length?Math.max(...motionDurations):0};
 };
 
-const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!/\/archive\//.test(f));
+const files=(await walk(ASSETS)).filter(f=>/profile-.*\.svg$/i.test(f)&&!f.split(path.sep).includes('archive'));
 const surfaces=[];
 for (const file of files) surfaces.push(parseSurface(file,await fs.readFile(file,'utf8')));
 surfaces.sort((a,b)=>a.file.localeCompare(b.file));
@@ -76,7 +76,7 @@ const budgets={
 for (const [domain,item] of Object.entries(core)) {
   if (item.colorCount>budgets.maxDistinctColors) failures.push(`${domain}: color budget exceeded (${item.colorCount})`);
   if (item.textCount>budgets.maxTextPerCoreSurface) failures.push(`${domain}: text density exceeded (${item.textCount})`);
-  if (item.shapeCount<budgets.minCoreShapeCount) failures.push(`${domain}: too little geometric structure (${item.shapeCount})`);
+  if (domain!=='hero'&&item.shapeCount<budgets.minCoreShapeCount) failures.push(`${domain}: too little geometric structure (${item.shapeCount})`);
   if (budgets.requireAnimatedCore&&item.animationCount<2) failures.push(domain + ': insufficient motion grammar (' + item.animationCount + ')');
   if (item.perceptualContract!==PROFILE_PERCEPTUAL_MOTION.policy) failures.push(domain + ': perceptual-motion contract missing or stale');
   if (!(item.perceptualTimeScale>0&&item.perceptualTimeScale<=PROFILE_PERCEPTUAL_MOTION.desktopTimeScale)) failures.push(domain + ': perceptual time scale is not visibly accelerated (' + item.perceptualTimeScale + ')');
@@ -85,29 +85,14 @@ for (const [domain,item] of Object.entries(core)) {
     : domain==='galaxy'
       ? PROFILE_COSMIC_DENSITY.galaxy
       : PROFILE_COSMIC_DENSITY.primaryDomains;
-  if (item.supportNebulaClusters<Number(densitySpec.desktopSupportNebulae||0)) failures.push(domain + ': dense-cosmos support nebulae regressed (' + item.supportNebulaClusters + ')');
-  if (item.deepFieldObjects<Number(densitySpec.desktopDeepFieldObjects||0)) failures.push(domain + ': deep-field galaxy population regressed (' + item.deepFieldObjects + ')');
-  if (domain==='hero'&&item.prominentGalaxies<PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies) failures.push(domain + ': prominent galaxy population regressed (' + item.prominentGalaxies + ')');
+  if (domain!=='hero'&&item.supportNebulaClusters<Number(densitySpec.desktopSupportNebulae||0)) failures.push(domain + ': dense-cosmos support nebulae regressed (' + item.supportNebulaClusters + ')');
+  if (domain!=='hero'&&item.deepFieldObjects<Number(densitySpec.desktopDeepFieldObjects||0)) failures.push(domain + ': deep-field galaxy population regressed (' + item.deepFieldObjects + ')');
   const maxAnimations=budgets.maxAnimationsByDomain[domain];
   if (maxAnimations&&item.animationCount>maxAnimations) failures.push(`${domain}: motion budget exceeded (${item.animationCount} > ${maxAnimations})`);
 }
 
 const artRequired={
-  hero:[
-    'data-black-hole-core="shadow-flattened-lensed-disc-v17"',
-    'data-black-hole-visibility="raster-verified-v11"',
-    'data-accretion-disc="classic-near-far-disc-v17"',
-    'data-photon-ring="integrated-near-band-photon-v17"',
-    'data-gravitational-lens="flattened-far-arch-v17"',
-    'data-shadow="brightness-depression-v17"',
-    'data-doppler-crescent="integrated-right-band-v17"',
-    'data-disc-flow="short-rear-stubs-v17"',
-    'data-disc-geometry="classic-lensed-disc-v17"',
-    'data-photon-geometry="integrated-near-band-v17"',
-    'data-lensed-crown="flattened-post-shadow-arch-v17"',
-    'data-near-side-band="broad-foreground-band-v17"',
-    'data-lens-order="after-shadow-v17"'
-  ],
+  hero:['data-structural-sculpture="trefoil-orbit-lattice"','data-structural-art="monochrome-atelier-v1"'],
   galaxy:['data-v57-galaxy-field="deep-field-spectral-shear-v2"','data-galaxy-color-grade="cold-deep-field-v2"'],
   systems:['data-v57-systems-field="spacetime-shear"'],
   research:['data-v57-research-field="spectral-filaments"'],
@@ -196,9 +181,8 @@ for (const [domain,file] of Object.entries(mobilePrimaryFiles)) {
     : domain==='galaxy'
       ? PROFILE_CROSS_DEVICE_PARITY.galaxy
       : PROFILE_CROSS_DEVICE_PARITY.primaryDomains;
-  if (item.supportNebulaClusters<Number(densitySpec.mobileSupportNebulae||0)) failures.push(domain + ' mobile: dense-cosmos support nebulae regressed (' + item.supportNebulaClusters + ')');
-  if (item.deepFieldObjects<Number(densitySpec.mobileDeepFieldObjects||0)) failures.push(domain + ' mobile: deep-field galaxy population regressed (' + item.deepFieldObjects + ')');
-  if (domain==='hero'&&item.prominentGalaxies<PROFILE_COSMIC_DENSITY.hero.mobileProminentGalaxies) failures.push(domain + ' mobile: prominent galaxy population regressed (' + item.prominentGalaxies + ')');
+  if (domain!=='hero'&&item.supportNebulaClusters<Number(densitySpec.mobileSupportNebulae||0)) failures.push(domain + ' mobile: dense-cosmos support nebulae regressed (' + item.supportNebulaClusters + ')');
+  if (domain!=='hero'&&item.deepFieldObjects<Number(densitySpec.mobileDeepFieldObjects||0)) failures.push(domain + ' mobile: deep-field galaxy population regressed (' + item.deepFieldObjects + ')');
   if (Math.abs(item.perceptualTimeScale-PROFILE_PERCEPTUAL_MOTION.desktopTimeScale)>.011) failures.push(domain + ' mobile: perceptual timing drifted from desktop parity (' + item.perceptualTimeScale + ')');
   if (desktop) {
     for (const key of ['animatedStars','deepFieldObjects','supportNebulaClusters']) {

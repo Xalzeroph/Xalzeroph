@@ -932,7 +932,7 @@ for (const [locale, source] of readmes) {
 }
 
 const motionGrammarContract = new Map([
-  ['header', 'nebula-meteor-parallax'],
+  ['header', 'structural-resonance'],
   ['galaxy', 'spiral-rotation-and-pulse'],
   ['ticker', 'marquee-lane'],
   ...domainVisualContracts.map(({ stem, motion }) => [stem, motion]),
@@ -958,8 +958,6 @@ for (const theme of ['light', 'dark']) {
 
 for (const theme of ['light', 'dark']) {
   const proceduralSurfaces = [
-    ['header', read('assets/profile-header-' + theme + '.svg')],
-    ['header-mobile', read('assets/profile-header-mobile-' + theme + '.svg')],
     ['galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
     ['galaxy-mobile', read('assets/profile-galaxy-mobile-' + theme + '.svg')]
   ];
@@ -1455,7 +1453,7 @@ const animationCeilings = new Map([
 ]);
 
 const animationFloors = new Map([
-  ['header', 20],
+  ['header', 2],
   ['galaxy', 14],
   ['research', 4],
   ['research-mosaic', 8],
@@ -2137,154 +2135,20 @@ for (const theme of ['light', 'dark']) {
       fail('art-direction metadata missing for ' + stem + ' in ' + theme + ': expected ' + PROFILE_ART_DIRECTION);
     }
     const accentCount = premiumSpectrum.filter(color => source.includes(color)).length;
-    if (accentCount < 2) {
+    if (stem !== 'header' && accentCount < 2) {
       fail('default surface regressed to monochrome-only rendering: ' + stem + ' in ' + theme);
     }
   }
 
-  const header = read('assets/profile-header-' + theme + '.svg');
-  const headerLower = header.toLowerCase();
-  const prominentGalaxies = (header.match(/data-cosmic-scale="galaxy"/g) || []).length;
-  const deepFieldObjects = (header.match(/data-deep-field-object=/g) || []).length;
-  const supportNebulae = (header.match(/data-nebula-support-cluster=/g) || []).length;
-  if (prominentGalaxies < PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies) {
-    fail('hero must preserve at least ' + PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies + ' prominent multi-morphology galaxies in ' + theme);
-  }
-  if (deepFieldObjects < PROFILE_COSMIC_DENSITY.hero.desktopDeepFieldObjects) {
-    fail('hero must preserve a populated deep field with at least ' + PROFILE_COSMIC_DENSITY.hero.desktopDeepFieldObjects + ' distant galaxies in ' + theme);
-  }
-  if (supportNebulae < PROFILE_COSMIC_DENSITY.hero.desktopSupportNebulae) {
-    fail('hero dense-cosmos nebula population regressed in ' + theme + ': ' + supportNebulae);
-  }
-  for (const morphology of ['spiral', 'edge-on', 'elliptical', 'irregular']) {
-    if (!header.includes('data-galaxy-morphology="' + morphology + '"')) {
-      fail('hero lost galaxy morphology ' + morphology + ' in ' + theme);
+  for (const stem of ['header','header-mobile','header-zh','header-mobile-zh']) {
+    const hero=read('assets/profile-'+stem+'-'+theme+'.svg');
+    if (!hero.includes('data-structural-sculpture="trefoil-orbit-lattice"') ||
+        !hero.includes('data-structural-art="monochrome-atelier-v1"') ||
+        !hero.includes('data-visual-grammar="mathematical-structure-banner"') ||
+        !hero.includes('data:image/jpeg;base64,') ||
+        !hero.includes('data-hero-identity-vector="x-zero-aleph-infinity"')) {
+      fail(stem+' missing structural identity artwork in '+theme);
     }
-  }
-  for (const morphology of ['compact', 'edge-on', 'elliptical', 'irregular']) {
-    if (!header.includes('data-deep-field-object="' + morphology + '"')) {
-      fail('hero deep field lost distant morphology ' + morphology + ' in ' + theme);
-    }
-  }
-  if ((header.match(/data-galaxy-render="asymmetric-stellar-dust"/g) || []).length < 2) {
-    fail('hero must retain asymmetric stellar-dust spiral structure in ' + theme);
-  }
-  if (!header.includes('Snell Roundhand') || !header.includes('Segoe Script')) {
-    fail('preferred artistic script wordmark stack regressed in ' + theme);
-  }
-  if (!header.includes('DEEP UNIVERSE') ||
-      !header.includes('DEEP FIELD') ||
-      !header.includes('NEBULAE') ||
-      !header.includes('METEORS') ||
-      !header.includes('STELLAR DUST') ||
-      (header.match(/data-galaxy-morphology=/g) || []).length < PROFILE_COSMIC_DENSITY.hero.desktopProminentGalaxies) {
-    fail('hero cinematic deep-field composition metadata missing in ' + theme);
-  }
-  if (header.includes('COSMIC WEB') || header.includes('data-cosmic-scale="web"')) {
-    fail('hero regressed to diagrammatic cosmic-web lines in ' + theme);
-  }
-  if (!header.includes('data-cosmic-palette="observational-deep-space"') ||
-      !header.includes('data-warm-accent-policy="minor-galaxy-populations"')) {
-    fail('hero observational color authority missing in ' + theme);
-  }
-  for (const required of ['#010309', '#355f9b', '#6ea6ff', '#8ed8ff', '#f3f7ff', '#000000', '#d9e6f4']) {
-    if (!headerLower.includes(required)) {
-      fail('hero missing required observational deep-space color ' + required + ' in ' + theme);
-    }
-  }
-  for (const forbidden of ['#d96df2', '#f39a70', '#e8c56f']) {
-    if (headerLower.includes(forbidden)) {
-      fail('hero regressed to saturated v17 palette via ' + forbidden + ' in ' + theme);
-    }
-  }
-  if (!header.includes('data-black-hole-core="' + PROFILE_AESTHETIC_CONTRACT.heroCore + '"') ||
-      !header.includes('data-black-hole-visibility="' + PROFILE_AESTHETIC_CONTRACT.visibility + '"') ||
-      !header.includes('data-photon-ring="' + PROFILE_AESTHETIC_CONTRACT.photonRing + '"') ||
-      !header.includes('data-gravitational-lens="' + PROFILE_AESTHETIC_CONTRACT.lensing + '"') ||
-      !header.includes('data-shadow="brightness-depression-v17"') ||
-      !header.includes('data-doppler-crescent="integrated-right-band-v17"') ||
-      !header.includes('data-disc-flow="short-rear-stubs-v17"') ||
-      !header.includes('data-disc-geometry="classic-lensed-disc-v17"') ||
-      !header.includes('data-photon-geometry="integrated-near-band-v17"') ||
-      !header.includes('data-lensed-crown="flattened-post-shadow-arch-v17"') ||
-      !header.includes('data-accretion-disc="classic-near-far-disc-v17"') ||
-      !header.includes('data-near-side-band="broad-foreground-band-v17"') ||
-      !header.includes('data-lens-order="after-shadow-v17"')) {
-    fail('hero lost wrapped-lensing raster-verified black-hole system in ' + theme);
-  }
-  const blackHoleSection = header.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
-  if (!blackHoleSection) {
-    fail('hero black-hole art section missing in ' + theme);
-  }
-  if (blackHoleSection.includes('data-orbital-particles="true"') ||
-      blackHoleSection.includes('data-photon-ring="breathing-v1"') ||
-      blackHoleSection.includes('data-gravitational-lens="clean-radial-v1"') ||
-      /<animateTransform\b[^>]*\btype="rotate"/i.test(blackHoleSection)) {
-    fail('hero black-hole core regressed to UI-like symmetric/rotating motion in ' + theme);
-  }
-  for (const fakeEdge of ['#7d3020','#c76631','#e0a05c']) {
-    if (blackHoleSection.toLowerCase().includes(fakeEdge)) {
-      fail('hero black-hole core regressed to artificial orange edge ' + fakeEdge + ' in ' + theme);
-    }
-  }
-  const shadowDiameter=Number(blackHoleSection.match(/data-shadow-diameter="([\d.]+)"/)?.[1]||0);
-  if (shadowDiameter < 158 || shadowDiameter > 162) {
-    fail('hero black-hole shadow drifted from the raster-verified diameter in ' + theme + ': ' + shadowDiameter);
-  }
-  if (blackHoleSection.includes('data-black-hole-local-void="true"')) {
-    fail('hero regressed to oversized local void masking the black-hole silhouette in ' + theme);
-  }
-  const centerX=Number(blackHoleSection.match(/data-black-hole-center-x="([\d.]+)"/)?.[1]||0);
-  const ringDiameter=Number(blackHoleSection.match(/data-photon-ring-diameter="([\d.]+)"/)?.[1]||0);
-  if (centerX < 835 || centerX > 845) {
-    fail('hero black-hole anchor drifted from the original readable composition in ' + theme + ': ' + centerX);
-  }
-  if (ringDiameter < 174 || ringDiameter > 178) {
-    fail('hero photon-ring drifted from the raster-verified diameter in ' + theme + ': ' + ringDiameter);
-  }
-  if (blackHoleSection.includes('data-disc-layer="front"') ||
-      blackHoleSection.includes('data-disc-geometry="near-horizontal-occluded-band-v3"') ||
-      blackHoleSection.includes('data-disc-flow="rear-occluded-only-v7"') ||
-      blackHoleSection.includes('data-disc-geometry="occluded-ellipse-v10"') ||
-      blackHoleSection.includes('data-accretion-disc="rear-ellipse-occluded-v10"') ||
-      blackHoleSection.includes('data-photon-envelope="soft-annulus-v12"')) {
-    fail('hero accretion flow regressed to straight/foreground planetary-ring geometry in ' + theme);
-  }
-  const coolCount = ['#355f9b','#6ea6ff','#8ed8ff','#635f98','#4a4c8b']
-    .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
-  const warmCount = ['#d8c9b0','#d7b58a','#9a6940']
-    .reduce((sum, token) => sum + (headerLower.split(token).length - 1), 0);
-  if (warmCount > Math.max(20, Math.floor(coolCount * PROFILE_COSMIC_DENSITY.warmAccentFractionCeiling))) {
-    fail('hero warm galaxy population exceeds observational minority budget in ' + theme);
-  }
-
-  const mobileHero = read('assets/profile-header-mobile-' + theme + '.svg');
-  const mobileBlackHole = mobileHero.match(/<!-- art-v57:hero-black-hole:start -->([\s\S]*?)<!-- art-v57:hero-black-hole:end -->/)?.[1] || '';
-  const mobileShadowDiameter=Number(mobileBlackHole.match(/data-shadow-diameter="([\d.]+)"/)?.[1]||0);
-  const mobileRingDiameter=Number(mobileBlackHole.match(/data-photon-ring-diameter="([\d.]+)"/)?.[1]||0);
-  const mobileCenterX=Number(mobileBlackHole.match(/data-black-hole-center-x="([\d.]+)"/)?.[1]||0);
-  const mobileCenterY=Number(mobileBlackHole.match(/data-black-hole-center-y="([\d.]+)"/)?.[1]||0);
-  if (mobileShadowDiameter < 130 || mobileShadowDiameter > 134 ||
-      mobileRingDiameter < 144 || mobileRingDiameter > 148 ||
-      mobileCenterX < 386 || mobileCenterX > 392 ||
-      mobileCenterY < 486 || mobileCenterY > 493 ||
-      mobileBlackHole.includes('data-black-hole-local-void="true"') ||
-      !mobileBlackHole.includes('data-disc-flow="short-rear-stubs-v17"') ||
-      !mobileBlackHole.includes('data-disc-geometry="classic-lensed-disc-v17"') ||
-      !mobileBlackHole.includes('data-doppler-crescent="integrated-right-band-v17"') ||
-      !mobileBlackHole.includes('data-near-side-band="broad-foreground-band-v17"') ||
-      !mobileBlackHole.includes('data-lensed-crown="flattened-post-shadow-arch-v17"') ||
-      !mobileBlackHole.includes('data-lens-order="after-shadow-v17"')) {
-    fail('mobile hero black-hole raster composition regressed in ' + theme + ': shadow=' + mobileShadowDiameter + ', ring=' + mobileRingDiameter + ', center=' + mobileCenterX + ',' + mobileCenterY);
-  }
-  const mobileDeepField = (mobileHero.match(/data-deep-field-object=/g) || []).length;
-  const mobileProminentGalaxies = (mobileHero.match(/data-cosmic-scale="galaxy"/g) || []).length;
-  const mobileSupportNebulae = (mobileHero.match(/data-nebula-support-cluster=/g) || []).length;
-  if (mobileProminentGalaxies < PROFILE_COSMIC_DENSITY.hero.mobileProminentGalaxies ||
-      mobileDeepField < PROFILE_COSMIC_DENSITY.hero.mobileDeepFieldObjects ||
-      mobileSupportNebulae < PROFILE_COSMIC_DENSITY.hero.mobileSupportNebulae ||
-      !mobileHero.includes('data-cosmic-palette="observational-deep-space"')) {
-    fail('mobile hero must preserve an independently composed dense mixed-morphology deep field in ' + theme);
   }
 }
 
@@ -2443,19 +2307,6 @@ for (const theme of ['light','dark']) {
       !mobileSystems.includes('<animateMotion')) {
     fail('mobile Systems lost perceptible lifecycle relay spine in ' + theme);
   }
-  if ((header.match(/data-nebula-parallax="visible"/g) || []).length < 2 ||
-      (header.match(/<animateTransform\b/g) || []).length < 6 ||
-      !header.includes('data-deep-field-motion="parallax-drift"') ||
-      !header.includes('data-prominent-field-motion="slow-drift"') ||
-      (header.match(/data-meteor=/g) || []).length < 5) {
-    fail('desktop Hero lost visible layered cinematic deep-space motion in ' + theme);
-  }
-  if ((mobileHeader.match(/data-nebula-parallax="visible"/g) || []).length < 2 ||
-      (mobileHeader.match(/<animateTransform\b/g) || []).length < 5 ||
-      !mobileHeader.includes('data-deep-field-motion="parallax-drift"') ||
-      (mobileHeader.match(/data-meteor=/g) || []).length < 3) {
-    fail('mobile Hero lost visible layered cinematic deep-space motion in ' + theme);
-  }
   for (const [heroSource, heroLabel] of [
     [header, 'desktop Hero'],
     [mobileHeader, 'mobile Hero']
@@ -2554,22 +2405,6 @@ for (const theme of ['light','dark']) {
   if ((archive.match(/data-repo-lifecycle=/g) || []).length < Math.min(3, Number(state.repositoriesChecked || 0)) ||
       (archiveMobile.match(/data-mobile-repo-lifecycle=/g) || []).length < Math.min(3, Number(state.repositoriesChecked || 0))) {
     fail('Long View portfolio lifecycle encoding missing or under-populated in ' + theme);
-  }
-
-  if (!header.includes('data-visual-grammar="cinematic-deep-field-banner"') ||
-      !header.includes('data-motion-grammar="nebula-meteor-parallax"')) {
-    fail('Sweet Banner cinematic grammar missing in ' + theme);
-  }
-  if ((header.match(/data-meteor=/g) || []).length < 1 ||
-      !header.includes('data-cosmic-dust="foreground"') ||
-      !header.includes('data-hero-core-glow="procedural"') ||
-      !header.includes('data-composition-dna="live"')) {
-    fail('Sweet Banner lost procedural meteor / dust / composition layers in ' + theme);
-  }
-  if ((mobileHeader.match(/data-meteor=/g) || []).length < 1 ||
-      !mobileHeader.includes('data-cosmic-dust="foreground"') ||
-      !mobileHeader.includes('data-composition-dna="live"')) {
-    fail('mobile Sweet Banner lost procedural cinematic layers in ' + theme);
   }
 
   if (!galaxy.includes('data-visual-grammar="live-galaxy-portfolio"') ||
@@ -2710,8 +2545,6 @@ for (const theme of ['light','dark']) {
   const galaxy = read('assets/profile-galaxy-' + theme + '.svg');
   const mobileGalaxy = read('assets/profile-galaxy-mobile-' + theme + '.svg');
   for (const [source, name, minLayers] of [
-    [hero, 'desktop Hero', 2],
-    [mobileHero, 'mobile Hero', 2],
     [galaxy, 'desktop Galaxy', 1],
     [mobileGalaxy, 'mobile Galaxy', 1]
   ]) {
@@ -2873,8 +2706,6 @@ for (const theme of ['light','dark']) {
 
 for (const theme of ['light','dark']) {
   const fullCosmicSurfaces = [
-    ['header', read('assets/profile-header-' + theme + '.svg')],
-    ['header-mobile', read('assets/profile-header-mobile-' + theme + '.svg')],
     ['galaxy', read('assets/profile-galaxy-' + theme + '.svg')],
     ['galaxy-mobile', read('assets/profile-galaxy-mobile-' + theme + '.svg')],
     ...domainVisualContracts.flatMap(contract => [
@@ -2950,8 +2781,6 @@ for (const theme of ['light','dark']) {
 }
 
 for (const theme of ['light','dark']) {
-  assertAnimatedStarfield(read('assets/profile-header-' + theme + '.svg'), 'desktop Hero ' + theme, 200);
-  assertAnimatedStarfield(read('assets/profile-header-mobile-' + theme + '.svg'), 'mobile Hero ' + theme, 100);
   assertAnimatedStarfield(read('assets/profile-galaxy-' + theme + '.svg'), 'desktop Galaxy ' + theme, 160);
   assertAnimatedStarfield(read('assets/profile-galaxy-mobile-' + theme + '.svg'), 'mobile Galaxy ' + theme, 90);
 

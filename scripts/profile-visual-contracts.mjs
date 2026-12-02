@@ -153,7 +153,7 @@ export const DOMAIN_VISUAL_MANIFEST = Object.freeze({
   hero: Object.freeze({
     owner: 'identity',
     atmosphere: 'deep-cinematic-field',
-    motion: 'nebula-meteor-parallax',
+    motion: 'structural-resonance',
     composition: 'signal-derived-layout',
     intensity: 'high',
     drifts: Object.freeze([[-4.0,1.8],[7.0,-3.0],[-11.0,4.8]]),
