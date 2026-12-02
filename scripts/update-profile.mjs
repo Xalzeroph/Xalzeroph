@@ -8,7 +8,7 @@ import { createProfileSourceClient } from './profile-source-client.mjs';
 import { deriveProfileSelections } from './profile-selection-policy.mjs';
 import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
-import { editorialSocialLabel, resolveEditorialBrand } from './profile-brand-icons.mjs';
+import { socialBrand, resolveEditorialBrand } from './profile-brand-icons.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const README = new URL('../README.md', import.meta.url);
@@ -110,12 +110,11 @@ const extractOrcidId = value =>
     ?.toUpperCase() || '';
 
 const orcidId = [
-  process.env.PROFILE_ORCID,
   ...(Array.isArray(githubSocialAccounts)
     ? githubSocialAccounts.map(item => item?.url)
     : []),
   githubProfile.blog,
-  previousProfileData.identity?.orcid?.id,
+  process.env.PROFILE_ORCID,
   previousProfileData.identity?.orcid?.url
 ].map(extractOrcidId).find(Boolean) || '';
 
@@ -144,7 +143,8 @@ const profileAuthority = {
   social: (Array.isArray(githubSocialAccounts) ? githubSocialAccounts : [])
     .map(item => ({
       provider: String(item.provider || 'generic'),
-      url: String(item.url || '')
+      url: String(item.url || ''),
+      ...socialBrand(item.provider, item.url)
     }))
     .filter(item => item.url)
     .sort((a, b) => a.provider.localeCompare(b.provider) || a.url.localeCompare(b.url)),
@@ -5406,8 +5406,8 @@ const identityMarkdown = (locale = 'en') => {
   for(const item of profileAuthority.social||[]){
     const href=normalizedLink(item.url);
     if(!href||seen.has(href)) continue;
-    const label=editorialSocialLabel(item.provider,href);
-    const styleSeed=String(item.provider&&item.provider!=='generic'?item.provider:href);
+    const label=item.label;
+    const styleSeed=item.brand;
     push(secondary,label,href,{kind:'social',variant:'social',styleSeed});
   }
   const location=[profileAuthority.company,profileAuthority.location].filter(Boolean).join(' · ');
