@@ -10,7 +10,7 @@
         "Python"
       ],
       "dependencies": [],
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "subscribers": 0,
       "openIssues": 0,
@@ -26,14 +26,14 @@
         "latestUrl": ""
       },
       "createdAt": "2026-12-02T14:03:09Z",
-      "pushedAt": "2026-12-02T14:03:54Z",
+      "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
-        "mass": 1,
-        "luminosity": 0.999753,
-        "orbitRadius": 0.613778,
+        "mass": 2.098612,
+        "luminosity": 0.999462,
+        "orbitRadius": 0.534104,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
-        "halo": 0
+        "halo": 0.171573
       }
     },
     {
@@ -75,8 +75,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.949397,
-        "orbitRadius": 0.539558,
+        "luminosity": 0.948734,
+        "orbitRadius": 0.539631,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -166,8 +166,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.659976,
-        "orbitRadius": 0.574684,
+        "luminosity": 0.659515,
+        "orbitRadius": 0.574745,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -218,8 +218,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.54659,
-        "orbitRadius": 0.524058,
+        "luminosity": 0.546209,
+        "orbitRadius": 0.524107,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -273,46 +273,11 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.564949,
-        "luminosity": 0.546582,
-        "orbitRadius": 0.47621,
+        "luminosity": 0.546201,
+        "orbitRadius": 0.476253,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.477592
-      }
-    },
-    {
-      "id": "C-ACT",
-      "label": "C-ACT",
-      "language": "Python",
-      "topics": [],
-      "technologies": [
-        "Python"
-      ],
-      "dependencies": [],
-      "stars": 1,
-      "forks": 0,
-      "subscribers": 0,
-      "openIssues": 0,
-      "workflowHealth": {
-        "sample": 10,
-        "completed": 10,
-        "successes": 10,
-        "failures": 0,
-        "successRate": 1,
-        "latestStatus": "completed",
-        "latestConclusion": "success",
-        "latestAt": "2026-07-10T05:33:21Z",
-        "latestUrl": "https://github.com/Xalzeroph/C-ACT/actions/runs/29071627954"
-      },
-      "createdAt": "2026-05-26T08:13:41Z",
-      "pushedAt": "2026-07-18T13:10:49Z",
-      "physics": {
-        "mass": 2.098612,
-        "luminosity": 0.31911,
-        "orbitRadius": 0.627858,
-        "orbitPhase": 0.96131,
-        "spectralClass": "Python",
-        "halo": 0.171573
       }
     },
     {
@@ -362,8 +327,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.199896,
-        "orbitRadius": 0.652062,
+        "luminosity": 0.199756,
+        "orbitRadius": 0.652093,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -380,30 +345,6 @@
         "technology": 1,
         "dependency": 0,
         "lexical": 0.04,
-        "language": 1
-      }
-    },
-    {
-      "source": "MCFig",
-      "target": "C-ACT",
-      "weight": 0.32,
-      "signals": {
-        "topic": 0,
-        "technology": 1,
-        "dependency": 0,
-        "lexical": 0,
-        "language": 1
-      }
-    },
-    {
-      "source": "Noetrium",
-      "target": "C-ACT",
-      "weight": 0.32,
-      "signals": {
-        "topic": 0,
-        "technology": 1,
-        "dependency": 0,
-        "lexical": 0,
         "language": 1
       }
     },
@@ -432,18 +373,6 @@
       }
     },
     {
-      "source": "C-ACT",
-      "target": "math_modeling-agent",
-      "weight": 0.2,
-      "signals": {
-        "topic": 0,
-        "technology": 0.5,
-        "dependency": 0,
-        "lexical": 0,
-        "language": 1
-      }
-    },
-    {
       "source": "MCFig",
       "target": "math_modeling-agent",
       "weight": 0.2,
@@ -458,18 +387,6 @@
     {
       "source": "MCFig",
       "target": "vehicle-window-restoration",
-      "weight": 0.16,
-      "signals": {
-        "topic": 0,
-        "technology": 0.3333,
-        "dependency": 0,
-        "lexical": 0,
-        "language": 1
-      }
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "C-ACT",
       "weight": 0.16,
       "signals": {
         "topic": 0,

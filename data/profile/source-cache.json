@@ -164,27 +164,6 @@
         }
       }
     },
-    "C-ACT": {
-      "fingerprint": "2026-07-18T13:10:49Z",
-      "result": {
-        "technologies": [
-          "Python"
-        ],
-        "dependencies": [],
-        "manifests": [],
-        "workflowHealth": {
-          "sample": 10,
-          "completed": 10,
-          "successes": 10,
-          "failures": 0,
-          "successRate": 1,
-          "latestStatus": "completed",
-          "latestConclusion": "success",
-          "latestAt": "2026-07-10T05:33:21Z",
-          "latestUrl": "https://github.com/Xalzeroph/C-ACT/actions/runs/29071627954"
-        }
-      }
-    },
     "math_modeling-agent": {
       "fingerprint": "2026-05-23T10:05:48Z",
       "result": {
@@ -232,7 +211,7 @@
       }
     },
     "MCFig": {
-      "fingerprint": "2026-12-02T14:03:54Z",
+      "fingerprint": "2026-12-02T15:14:16Z",
       "result": {
         "technologies": [
           "Python"

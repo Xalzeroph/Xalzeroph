@@ -113,6 +113,17 @@ Topics and repository membership are derived from public metadata; connections i
 - **replay** — AnchorBell
 - **risk** — AnchorBell
 - **trading** — AnchorBell
+- **blender** — MCFig
+- **figures** — MCFig
+- **graphics** — MCFig
+- **mcfig** — MCFig
+- **minecraft** — MCFig
+- **native** — MCFig
+- **optics** — MCFig
+- **programmatic** — MCFig
+- **publication** — MCFig
+- **scientific** — MCFig
+- **vector** — MCFig
 - **restoration** — vehicle-window-restoration
 - **vehicle** — vehicle-window-restoration
 - **window** — vehicle-window-restoration
@@ -125,17 +136,6 @@ Topics and repository membership are derived from public metadata; connections i
 - **verification** — Noetrium
 - **math** — math\_modeling-agent
 - **modeling** — math\_modeling-agent
-- **blender** — MCFig
-- **figures** — MCFig
-- **graphics** — MCFig
-- **mcfig** — MCFig
-- **minecraft** — MCFig
-- **native** — MCFig
-- **optics** — MCFig
-- **programmatic** — MCFig
-- **publication** — MCFig
-- **scientific** — MCFig
-- **vector** — MCFig
 
 </details>
 
@@ -186,15 +186,6 @@ Topics and repository membership are derived from public metadata; connections i
 </picture>
 </a>
 
-<a href="https://github.com/Xalzeroph/C-ACT">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-79bc2cde32373462-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/project-79bc2cde32373462-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/project-79bc2cde32373462-desktop-dark.svg">
-  <img src="./assets/atelier/project-79bc2cde32373462-desktop-light.svg" width="100%" alt="C-ACT —  — Python">
-</picture>
-</a>
-
 <a href="https://github.com/Xalzeroph/math_modeling-agent">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-4df7e1dcab4e6f58-mobile-dark.svg">
@@ -229,6 +220,23 @@ Topics and repository membership are derived from public metadata; connections i
 <details>
 <summary><b>Pull request records</b></summary>
 
+- [browser-use/browser-harness #835](https://github.com/browser-use/browser-harness/pull/835) — fix(ipc): preserve live Unix daemon endpoints · CLOSED
+- [browser-use/browser-harness #834](https://github.com/browser-use/browser-harness/pull/834) — fix(recorder): use event activity for idle rollover · CLOSED
+- [browser-use/browser-harness #832](https://github.com/browser-use/browser-harness/pull/832) — fix(paths): harden private directories on Windows · CLOSED
+- [zai-org/Open-AutoGLM #427](https://github.com/zai-org/Open-AutoGLM/pull/427) — fix(hdc): isolate screenshot temp files · CLOSED
+- [zai-org/Open-AutoGLM #425](https://github.com/zai-org/Open-AutoGLM/pull/425) — fix(adb): report failed app launches · CLOSED
+- [OpenHands/OpenHands #17542](https://github.com/OpenHands/OpenHands/pull/17542) — fix(cloud): retry failed sandbox resumes · CLOSED
+- [00zero-zero/research-reproducibility-notes #25](https://github.com/00zero-zero/research-reproducibility-notes/pull/25) — docs: add artifact retention policy · CLOSED
+- [00zero-zero/research-reproducibility-notes #24](https://github.com/00zero-zero/research-reproducibility-notes/pull/24) — docs: add experiment failure taxonomy · CLOSED
+- [00zero-zero/research-reproducibility-notes #23](https://github.com/00zero-zero/research-reproducibility-notes/pull/23) — docs: add trial identity guide · CLOSED
+- [00zero-zero/research-reproducibility-notes #21](https://github.com/00zero-zero/research-reproducibility-notes/pull/21) — docs: add dataset snapshot contract · CLOSED
+- [00zero-zero/research-reproducibility-notes #22](https://github.com/00zero-zero/research-reproducibility-notes/pull/22) — docs: add evaluator determinism guide · CLOSED
+- [00zero-zero/github-collaboration-lab #32](https://github.com/00zero-zero/github-collaboration-lab/pull/32) — docs: add release tag integrity guide · CLOSED
+- [00zero-zero/github-collaboration-lab #39](https://github.com/00zero-zero/github-collaboration-lab/pull/39) — ci: validate Markdown · CLOSED
+- [00zero-zero/github-collaboration-lab #31](https://github.com/00zero-zero/github-collaboration-lab/pull/31) — docs: add fork remote hygiene guide · CLOSED
+- [00zero-zero/github-collaboration-lab #30](https://github.com/00zero-zero/github-collaboration-lab/pull/30) — docs: add review re-request guide · CLOSED
+- [00zero-zero/github-collaboration-lab #28](https://github.com/00zero-zero/github-collaboration-lab/pull/28) — docs: add CODEOWNERS scope guide · CLOSED
+- [00zero-zero/agent-runtime-engineering-notes #21](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21) — docs: add runtime backpressure guide · CLOSED
 - [PrismarineJS/mineflayer #4150](https://github.com/PrismarineJS/mineflayer/pull/4150) — fix: remove stale sleep listener after bed timeout · OPEN
 - [OpenHands/OpenHands #17544](https://github.com/OpenHands/OpenHands/pull/17544) — ci(docker): verify agent server version in image · MERGED
 - [isaac-sim/IsaacLab #7901](https://github.com/isaac-sim/IsaacLab/pull/7901) — fix(physx): handle collection deletion events safely · OPEN
@@ -238,20 +246,14 @@ Topics and repository membership are derived from public metadata; connections i
 - [PrismarineJS/mineflayer #4154](https://github.com/PrismarineJS/mineflayer/pull/4154) — Clear stale scoreboard display slots · OPEN
 - [PrismarineJS/mineflayer #4149](https://github.com/PrismarineJS/mineflayer/pull/4149) — Fix overlapping chat patterns after partial pattern sets · OPEN
 - [PrismarineJS/mineflayer #4148](https://github.com/PrismarineJS/mineflayer/pull/4148) — Fix entity placement wait after unrelated spawns · OPEN
-- [OpenHands/OpenHands #17542](https://github.com/OpenHands/OpenHands/pull/17542) — fix(cloud): retry failed sandbox resumes · OPEN
 - [PrismarineJS/mineflayer #4151](https://github.com/PrismarineJS/mineflayer/pull/4151) — fix: keep waiting for the placed entity · OPEN
 - [PrismarineJS/mineflayer #4133](https://github.com/PrismarineJS/mineflayer/pull/4133) — Fix explosion damage calculations for non-player entity sizes · OPEN
 - [PrismarineJS/mineflayer #4152](https://github.com/PrismarineJS/mineflayer/pull/4152) — fix: handle rejected creative slot clears · OPEN
 - [huggingface/lerobot #4680](https://github.com/huggingface/lerobot/pull/4680) — Fix programmatic policy loading of checkpoint processors · OPEN
 - [isaac-sim/IsaacLab #7902](https://github.com/isaac-sim/IsaacLab/pull/7902) — fix(frame-transformer): keep duplicate implicit offsets distinct · MERGED
-- [browser-use/browser-harness #832](https://github.com/browser-use/browser-harness/pull/832) — fix(paths): harden private directories on Windows · OPEN
-- [browser-use/browser-harness #835](https://github.com/browser-use/browser-harness/pull/835) — fix(ipc): preserve live Unix daemon endpoints · OPEN
-- [browser-use/browser-harness #834](https://github.com/browser-use/browser-harness/pull/834) — fix(recorder): use event activity for idle rollover · OPEN
-- [zai-org/Open-AutoGLM #427](https://github.com/zai-org/Open-AutoGLM/pull/427) — fix(hdc): isolate screenshot temp files · OPEN
 - [huggingface/lerobot #4683](https://github.com/huggingface/lerobot/pull/4683) — fix(record): persist action returned by robot · OPEN
 - [HKUDS/nanobot #5867](https://github.com/HKUDS/nanobot/pull/5867) — fix(files): decode BOM-marked text correctly · MERGED
 - [HKUDS/nanobot #5868](https://github.com/HKUDS/nanobot/pull/5868) — fix(exec): invoke quoted Windows executable without arguments · MERGED
-- [zai-org/Open-AutoGLM #425](https://github.com/zai-org/Open-AutoGLM/pull/425) — fix(adb): report failed app launches · OPEN
 - [browser-use/jev-ultrafast #121](https://github.com/browser-use/jev-ultrafast/pull/121) — fix(browser): close target when initialization fails · CLOSED
 - [00zero-zero/agent-runtime-engineering-notes #73](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73) — docs: add metric provenance guide · MERGED
 - [00zero-zero/agent-runtime-engineering-notes #72](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72) — docs: add environment capability negotiation guide · MERGED
@@ -290,17 +292,6 @@ Topics and repository membership are derived from public metadata; connections i
 - [00zero-zero/agent-runtime-engineering-notes #39](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39) — docs: add fair scheduling guide · MERGED
 - [00zero-zero/agent-runtime-engineering-notes #38](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38) — docs: add load shedding guide · MERGED
 - [00zero-zero/agent-runtime-engineering-notes #37](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37) — docs: add circuit breaker policy guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #36](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/36) — docs: add model call accounting guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #35](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/35) — docs: add environment reset contract guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #34](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34) — docs: add deterministic randomness guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #33](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/33) — docs: add trace correlation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #32](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/32) — docs: add secret boundaries guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #31](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/31) — docs: add rate limit coordination guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #30](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/30) — docs: add context budgeting guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #29](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/29) — docs: add artifact lifecycle guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #28](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/28) — docs: add sandbox boundaries guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #27](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/27) — docs: add capability mediation guide · MERGED
-- [00zero-zero/agent-runtime-engineering-notes #26](https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/26) — docs: add deadline budgeting guide · MERGED
 
 </details>
 
@@ -308,14 +299,10 @@ Topics and repository membership are derived from public metadata; connections i
 <summary><b>Internal repository affinities</b></summary>
 
 - MCFig ↔ Noetrium · 0.325 · technology, lexical, language
-- MCFig ↔ C-ACT · 0.320 · technology, language
-- Noetrium ↔ C-ACT · 0.320 · technology, language
 - vehicle-window-restoration ↔ math\_modeling-agent · 0.249 · technology, dependency, language
 - Noetrium ↔ math\_modeling-agent · 0.204 · technology, dependency, language
-- C-ACT ↔ math\_modeling-agent · 0.200 · technology, language
 - MCFig ↔ math\_modeling-agent · 0.200 · technology, language
 - MCFig ↔ vehicle-window-restoration · 0.160 · technology, language
-- vehicle-window-restoration ↔ C-ACT · 0.160 · technology, language
 - vehicle-window-restoration ↔ Noetrium · 0.160 · technology, language
 
 </details>
@@ -347,7 +334,6 @@ Topics and repository membership are derived from public metadata; connections i
 - [Noetrium](https://github.com/Xalzeroph/Noetrium) · 2026-10-13 → 2026-10-13
 - [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · 2026-09-01 → 2026-09-21
 - [Charterion](https://github.com/Xalzeroph/Charterion) · 2026-08-29 → 2026-09-21
-- [C-ACT](https://github.com/Xalzeroph/C-ACT) · 2026-05-26 → 2026-07-18
 - [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) · 2026-05-10 → 2026-05-23
 
 - [Noetrium · v1.0.0](https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0) — 2026-10-13 · Noetrium v1.0.0
@@ -381,6 +367,7 @@ Topics and repository membership are derived from public metadata; connections i
 - 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#26
 - 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#27
 - 2026-12-02 · StarMilestone · Charterion:5
+- 2026-12-02 · StarMilestone · MCFig:1
 - 2026-12-02 · TopicEntered · minecraft
 - 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#39
 - 2026-12-02 · ForkMilestone · Charterion:1
@@ -410,7 +397,6 @@ Topics and repository membership are derived from public metadata; connections i
 - 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#50
 - 2026-12-02 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#42
 - 2026-09-24 · SubscriberMilestone · Noetrium:1
-- 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#38
 - 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#43
 - 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#46
 - 2026-09-22 · ExternalPRMerged · 00zero-zero/agent-runtime-engineering-notes#67
@@ -449,12 +435,11 @@ Topics and repository membership are derived from public metadata; connections i
 <details>
 <summary><b>Repository adoption</b></summary>
 
-- [MCFig](https://github.com/Xalzeroph/MCFig) · ★ 0 · Forks 0 · Subscribers 0
+- [MCFig](https://github.com/Xalzeroph/MCFig) · ★ 1 · Forks 0 · Subscribers 0
 - [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · ★ 1 · Forks 0 · Subscribers 0
 - [Noetrium](https://github.com/Xalzeroph/Noetrium) · ★ 1 · Forks 0 · Subscribers 0
 - [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · ★ 3 · Forks 0 · Subscribers 0
 - [Charterion](https://github.com/Xalzeroph/Charterion) · ★ 5 · Forks 2 · Subscribers 0
-- [C-ACT](https://github.com/Xalzeroph/C-ACT) · ★ 1 · Forks 0 · Subscribers 0
 - [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) · ★ 1 · Forks 0 · Subscribers 0
 
 </details>

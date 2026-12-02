@@ -510,6 +510,15 @@
       "stars": 5
     },
     {
+      "id": "8514cc3b5ace8a3e7a9c",
+      "type": "StarMilestone",
+      "key": "MCFig:1",
+      "occurredAt": "2026-12-02",
+      "repository": "MCFig",
+      "milestone": 1,
+      "stars": 1
+    },
+    {
       "id": "86375218243f9bd35ede",
       "type": "TopicEntered",
       "key": "minecraft",

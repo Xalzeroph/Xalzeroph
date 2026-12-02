@@ -6,27 +6,27 @@
     "forksPerDay": 0.014706
   },
   "activity": {
-    "contributionDensity": 5.980822,
+    "contributionDensity": 5.882192,
     "activeDayRatio": 0,
     "burstiness": 0,
-    "activeRepositoryRatio": 0.285714,
-    "medianRepositoryInactivityDays": 72.487
+    "activeRepositoryRatio": 0.333333,
+    "medianRepositoryInactivityDays": 61.26
   },
   "diversity": {
-    "languageEntropy": 0.331696,
+    "languageEntropy": 0.251514,
     "researchTopicEntropy": 0.897698,
-    "technologyEntropy": 0.859661
+    "technologyEntropy": 0.898244
   },
   "portfolio": {
-    "starGini": 0.452381,
+    "starGini": 0.361111,
     "topRepositoryStarShare": 0.416667,
-    "weightedAgeDays": 105.564,
-    "repositories": 7,
+    "weightedAgeDays": 89.083,
+    "repositories": 6,
     "nextStarMilestone": 25,
     "epochs": [
       {
         "year": "2026",
-        "count": 7
+        "count": 6
       }
     ]
   },
@@ -34,22 +34,22 @@
     "stars": 12,
     "subscribers": 0,
     "openIssues": 2,
-    "starsPerRepositoryYear": 1.714286
+    "starsPerRepositoryYear": 2
   },
   "shipping": {
     "releasesPerMonth": 0.333333,
     "releases365": 4
   },
   "collaboration": {
-    "externalityRatio": 0.159738,
+    "externalityRatio": 0.161983,
     "indexedExternalPullRequests": 415
   },
   "workflowHealth": {
-    "repositoriesObserved": 4,
-    "completed": 36,
-    "successes": 29,
+    "repositoriesObserved": 3,
+    "completed": 26,
+    "successes": 19,
     "failures": 6,
-    "successRate": 0.805556,
+    "successRate": 0.730769,
     "byRepository": [
       {
         "repository": "Noetrium",
@@ -86,25 +86,13 @@
         "latestConclusion": "success",
         "latestAt": "2026-09-21T09:01:40Z",
         "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
-      },
-      {
-        "repository": "C-ACT",
-        "sample": 10,
-        "completed": 10,
-        "successes": 10,
-        "failures": 0,
-        "successRate": 1,
-        "latestStatus": "completed",
-        "latestConclusion": "success",
-        "latestAt": "2026-07-10T05:33:21Z",
-        "latestUrl": "https://github.com/Xalzeroph/C-ACT/actions/runs/29071627954"
       }
     ]
   },
   "technologies": [
     {
       "name": "Python",
-      "count": 5
+      "count": 4
     },
     {
       "name": "NumPy",
@@ -130,31 +118,27 @@
   "repositoryMomentum": [
     {
       "repository": "vehicle-window-restoration",
-      "score": 0.676101
+      "score": 0.675736
     },
     {
       "repository": "MCFig",
-      "score": 0.583918
+      "score": 0.664142
     },
     {
       "repository": "Charterion",
-      "score": 0.533814
+      "score": 0.533604
     },
     {
       "repository": "Noetrium",
-      "score": 0.525081
+      "score": 0.524828
     },
     {
       "repository": "AnchorBell",
-      "score": 0.470103
-    },
-    {
-      "repository": "C-ACT",
-      "score": 0.289949
+      "score": 0.469893
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.264809
+      "score": 0.264733
     }
   ]
 }
