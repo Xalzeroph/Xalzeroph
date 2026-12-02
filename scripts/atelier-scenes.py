@@ -198,20 +198,68 @@ def project(data):
             for v in (-1.25,1.25):
                 p=saddle(u,v);curve('Support',[p,(u,v,-.3)],.016,M['black'])
     # Metadata lives in the editorial vector layer, not burned into the scene.
+def affinity(data):
+    # A weighted, undirected graph embedded into an orbital sculpture.
+    # Components remain separate; no unobserved relation is introduced.
+    names,edges=data
+    from collections import defaultdict
+    adjacency=defaultdict(set)
+    for e in edges:
+        if e['weight']>0:
+            adjacency[e['source']].add(e['target']);adjacency[e['target']].add(e['source'])
+    remaining=set(names);components=[]
+    while remaining:
+        root=min(remaining);stack=[root];remaining.remove(root);component=[]
+        while stack:
+            u=stack.pop();component.append(u)
+            for v in sorted(adjacency[u]):
+                if v in remaining:remaining.remove(v);stack.append(v)
+        components.append(sorted(component))
+    components.sort(key=lambda c:(-len(c),c))
+    ordered=[u for c in components for u in c];n=max(1,len(ordered));anchors={}
+    # A common circular coordinate frame is not a graph edge.
+    radius=2.25
+    ring('Reference orbital coordinate',(0,0,0),radius,M['black'])
+    ring('Inner orbital coordinate',(0,0,-.08),radius*.84,M['silver'])
+    for i,u in enumerate(ordered):
+        a=2*pi*i/n+pi/2;p=(radius*cos(a),radius*sin(a),.18)
+        anchors[u]=p
+        ball(u,p,.18,M['silver'] if adjacency[u] else M['accent'])
+        ring('Repository coordinate',p,.28,M['silver'],.6)
+        label('node:'+u,p,.18,M['ink'])
+    maximum=max([e['weight'] for e in edges]+[1e-9])
+    for i,e in enumerate(edges):
+        if e['weight']<=0:continue
+        a,b=Vector(anchors[e['source']]),Vector(anchors[e['target']])
+        strength=e['weight']/maximum
+        # Weight controls cross-sectional area and arch elevation.
+        lift=.38+1.30*strength
+        points=[a.lerp(b,t/80)+Vector((0,0,lift*sin(pi*t/80))) for t in range(81)]
+        curve('Weighted relation',points,.020+.046*sqrt(strength),M['highlight'] if strength>=.95 else M['silver'])
+        mid=points[40]
+        label('edge:'+e['source']+'|'+e['target'],mid,.15,M['ink'])
+        ball('Relation measurement',mid,.065,M['white'])
 def relations(data):
     n=max(1,len(data));origins=[(-2.3,-.8,.55),(-2.3,0,.86),(-2.3,.8,1.17)]
     for origin,material,name in zip(origins,[M['silver'],M['accent'],M['highlight']],['Commits','Pull requests','Reviews']):
-        ball(name,origin,.18,material);label('type:'+name,origin,.2,M['ink'])
+        cube(name,origin,(.27,.46,.13),material,.035);label('type:'+name,origin,.2,M['ink'])
     for i,r in enumerate(data):
         p=(2.9,(i-(n-1)/2)*.53,.4+.20*log1p(r['total']))
-        ball(r['repository'],p,.105+.035*sqrt(log1p(r['total'])),M['silver']);ring('Observed endpoint orbit',p,.18+.035*sqrt(log1p(r['total'])),M['silver'],.65)
+        cube(r['repository'],p,(.14,.20,.13+.045*log1p(r['total'])),M['silver'],.025)
         label('external:'+r['repository'],p,.2,M['ink'])
         for j,(key,m) in enumerate([('commits',M['silver']),('pullRequests',M['accent']),('reviews',M['highlight'])]):
             value=r.get(key,0)
             if value:
                 a,b=Vector(origins[j]),Vector(p)
                 pts=[a.lerp(b,t/64)+Vector((0,.28*sin(pi*t/64),(.42+j*.18)*sin(pi*t/64))) for t in range(65)]
-                curve(key,pts,.012*sqrt(value),m)
+                # A flat, variable-width ribbon rather than a repeated tubular network.
+                width=.027*sqrt(value)
+                verts=[]
+                for q in pts:
+                    verts.extend([(q.x,q.y,q.z-width/2),(q.x,q.y,q.z+width/2)])
+                faces=[(2*k,2*k+1,2*k+3,2*k+2) for k in range(len(pts)-1)]
+                o=mesh(key+' ribbon',verts,faces,m,True)
+                solid=o.modifiers.new('Ribbon thickness','SOLIDIFY');solid.thickness=.018
 def evolution(data):
     if not data:return
     # All dates retain calendar order. Height is log(1 + observed daily count).
@@ -256,6 +304,7 @@ collab=[{k:r[k] for k in ('repository','commits','pullRequests','reviews','total
 projects=[{'name':r['name'],'language':r['language']} for r in repos]
 jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
       'relations':(relations,collab,(1,-4,10)),
+      'affinity':(affinity,[[r['name'] for r in repos],D['platform']['projectGraph']['edges']],(3,-6,10)),
       'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
 for mode,r in enumerate(sorted(projects,key=lambda r:hashlib.sha256(r['name'].encode()).digest())):
