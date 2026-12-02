@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {resolveEditorialBrand,socialBrand} from './profile-brand-icons.mjs';
 const ROOT=process.argv[2]||fileURLToPath(new URL('../',import.meta.url));
 const A=path.join(ROOT,'assets','atelier');
 const D=JSON.parse(await fs.readFile(path.join(ROOT,'profile-data.json'),'utf8'));
@@ -22,10 +23,12 @@ const themes={
  dark:{ink:'#E4EAF1',muted:'#A8B6C5',line:'#718497',strong:'#D8E8F7',accent:'#8ABDE0',alt:'#A7A5D6',quiet:'#344656'},
  light:{ink:'#172433',muted:'#4B5D70',line:'#8699AD',strong:'#243C53',accent:'#366F9B',alt:'#625F9B',quiet:'#DDE5ED'}
 };
-const face='Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, Microsoft YaHei, Arial, sans-serif';
-const serif='Georgia, Noto Serif CJK SC, Times New Roman, serif';
+const face='-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, Arial, sans-serif';
+const serif=face;
+// Source units are derived from effective GitHub reading widths, not from each panel independently.
+const typography=mobile=>{const ratio=(mobile?680:1200)/(mobile?360:760);const scale=x=>Math.round(x*ratio);return {body:scale(16),label:scale(14),note:scale(13),title:scale(23),number:scale(30),heading:scale(16),small:scale(12)};};
 const script='Snell Roundhand, Segoe Script, URW Chancery L, Apple Chancery, Brush Script MT, cursive';
-const text=(x,y,s,size,fill,opt={})=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" font-family="'+(opt.family||face)+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+(opt.weight||400)+'" text-anchor="'+(opt.anchor||'start')+'"'+(opt.spacing?' letter-spacing="'+opt.spacing+'"':'')+(opt.length?' textLength="'+fmt(opt.length)+'" lengthAdjust="spacingAndGlyphs"':'')+(opt.italic?' font-style="italic"':'')+'>'+esc(s)+'</text>';
+const text=(x,y,s,size,fill,opt={})=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" font-family="'+(opt.family||face)+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+(opt.weight||400)+'" font-variant-numeric="tabular-nums" text-anchor="'+(opt.anchor||'start')+'"'+(opt.spacing?' letter-spacing="'+opt.spacing+'"':'')+(opt.length?' textLength="'+fmt(opt.length)+'" lengthAdjust="spacingAndGlyphs"':'')+(opt.italic?' font-style="italic"':'')+'>'+esc(s)+'</text>';
 const line=(x,y,X,Y,color,w=1,op=1)=>'<path d="M'+fmt(x)+' '+fmt(y)+'L'+fmt(X)+' '+fmt(Y)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" opacity="'+op+'"/>';
 const svg=(w,h,title,body)=>'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'" text-rendering="geometricPrecision"><title>'+esc(title)+'</title><style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>'+body+'</svg>\n';
 const units=s=>Array.from(String(s)).reduce((a,c)=>a+(/[^\x00-\x7F]/.test(c)?1:/[ilI.,' ]/.test(c)?.32:/[MW@%]/.test(c)?.9:.61),0);
@@ -112,22 +115,24 @@ function growth(w,h,mobile){
  return s+'</g>';
 }
 function hero(locale,mobile,theme){
- const w=mobile?680:1200,h=mobile?620:510,t=themes[theme],cy=mobile?448:330;
- const mask='<defs><linearGradient id="atelierEdge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="white" stop-opacity=".1"/><stop offset=".08" stop-color="white"/><stop offset=".85" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="atelierMask"><rect width="'+w+'" height="'+h+'" fill="url(#atelierEdge)"/></mask><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
- let b=cosmicDefs+mask+'<g mask="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>';
+ const w=mobile?680:1200,h=mobile?620:522,t=themes[theme],cy=mobile?448:330;
+ // Clean, transparent wave silhouette; no vertical opacity gradient.
+ const wave=(offset=0)=>'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(w*.49)+' '+fmt(h-27-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
+ const mask='<defs><clipPath id="atelierMask"><path d="'+wave()+'"/></clipPath><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
+ let b=cosmicDefs+mask+'<path d="'+wave(-9)+'" fill="'+t.accent+'" opacity=".13"/><path d="'+wave(-4)+'" fill="'+t.line+'" opacity=".22"/><g clip-path="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>';
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
  b+=growth(w,h,mobile);
  b+='<ellipse cx="'+w/2+'" cy="'+(mobile?158:118)+'" rx="'+(w*.48)+'" ry="'+(mobile?180:128)+'" fill="url(#atelierTypeVeil)"/>';
- const nameSize=mobile?99:130,nameY=mobile?163:145,nameWidth=mobile?570:800;
- b+=text(w/2,mobile?65:42,'STRUCTURAL ATELIER',mobile?19:18,'#AFC2D8',{anchor:'middle',weight:500,spacing:3.8});
+ const ty=typography(mobile),nameSize=mobile?100:128,nameY=mobile?160:145,nameWidth=mobile?568:786;
+ b+=text(w/2,mobile?62:46,'STRUCTURAL ATELIER',ty.small,'#AFC2D8',{anchor:'middle',weight:500,spacing:3.8});
  b+=text(w/2,nameY,I.login,nameSize,'url(#atelierTitle)',{anchor:'middle',family:script,italic:true,length:nameWidth,weight:500});
  b+='<path d="M'+fmt(w*.19)+' '+fmt(nameY+20)+' Q'+w/2+' '+fmt(nameY+50)+' '+fmt(w*.82)+' '+fmt(nameY+9)+'" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".62"/>';
- b+=text(w/2,nameY+(mobile?76:59),I.bio||'Finding structure. Building systems.',mobile?24:25,'#E2EAF3',{anchor:'middle',family:serif});
- b+=text(w/2,nameY+(mobile?112:89),String(I.name||'').toUpperCase(),mobile?17:14,'#91A8C1',{anchor:'middle',spacing:3});
+ b+=text(w/2,nameY+(mobile?72:59),I.bio||'Finding structure. Building systems.',ty.body,'#E2EAF3',{anchor:'middle',family:serif});
+ b+=text(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,'#91A8C1',{anchor:'middle',spacing:3});
  const captions=[T(locale,'NATURE','自然'),T(locale,'STRUCTURE','结构'),T(locale,'ENGINEERING','工程')];
- for(let i=0;i<3;i++)b+=text(w*[.18,.5,.82][i],cy+(mobile?105:108),captions[i],mobile?18:17,'#C0D2E5',{anchor:'middle',spacing:2});
+ for(let i=0;i<3;i++)b+=text(w*[.18,.5,.82][i],cy+(mobile?105:108),captions[i],ty.label,'#C0D2E5',{anchor:'middle',spacing:2});
  b+='</g>';
  return svg(w,h,'Mathematical structure, natural realization and engineered realization',b);
 }
@@ -167,7 +172,7 @@ async function network(key,locale,theme,mobile){
   if(type==='external'){const d=C.repositories.find(x=>x.repository===name);const k=name.indexOf('/');row.name=k>=0?name.slice(k+1):name;row.owner=k>=0?name.slice(0,k):'';row.note=d?[d.commits,d.pullRequests,d.reviews].map(num).join(' / '):''}
   (isLeft?left:right).push(row);
  }
- const fsiz=mobile?23:24,noteSize=mobile?18:18,rail=mobile?186:276;
+ const ty=typography(mobile),fsiz=ty.label,noteSize=ty.note,rail=mobile?207:298;
  for(const rows of [left,right])for(const row of rows){row.lines=split(row.name,(rail-22)/fsiz);row.noteLines=split([row.owner,row.note].filter(Boolean).join(' · '),(rail-22)/noteSize);row.height=row.lines.length*(fsiz+3)+row.noteLines.length*(noteSize+3)+13}
  const minH=Math.max(...[left,right].map(rows=>rows.reduce((a,x)=>a+x.height,0)),310);
  const all=[...left,...right].map(row=>row.p);
@@ -177,7 +182,7 @@ async function network(key,locale,theme,mobile){
  const h=Math.ceil(Math.max(mobile?540:490,minH+100,imgH+95)),imgY=(h-imgH)*.5;
  let b='<svg x="'+imgX+'" y="'+fmt(imgY)+'" width="'+imgW+'" height="'+fmt(imgH)+'" viewBox="'+fmt(bounds[0]*1000)+' '+fmt(bounds[1]*680)+' '+fmt(cropW)+' '+fmt(cropH)+'">'+image(await png(key,theme),0,0,1000,680)+'</svg>';
  const header=key==='knowledge'?[T(locale,'Source repositories','源码仓库'),T(locale,'Observed topics','观测主题')]:[T(locale,'Contribution type','贡献类型'),T(locale,'External repositories','外部仓库')];
- b+=text(pad,35,header[0],mobile?19:21,t.muted,{weight:600})+text(w-pad,35,header[1],mobile?19:21,t.muted,{weight:600,anchor:'end'});
+ b+=text(pad,35,header[0],ty.label,t.muted,{weight:600})+text(w-pad,35,header[1],ty.label,t.muted,{weight:600,anchor:'end'});
  if(key==='relations')b+=text(w-pad,60,T(locale,'Commit / PR / Review','提交 / PR / 审查'),noteSize,t.muted,{anchor:'end'});
  for(const [side,rows] of [[0,left],[1,right]]){
   rows.sort((a,b)=>a.p[1]-b.p[1]||a.name.localeCompare(b.name));
@@ -197,65 +202,102 @@ async function network(key,locale,theme,mobile){
  return svg(w,h,key==='knowledge'?'Research topics and repository incidence':'External contribution flows',b);
 }
 async function projectArt(r,theme,mobile){
- const key=projectKey(r),t=themes[theme],w=mobile?540:1020,p=mobile?18:26;
- const fsiz=mobile?24:24,title=mobile?37:43,sub=mobile?20:20;
- const textW=mobile?w-2*p:610,visualW=mobile?360:385;
+ const key=projectKey(r),t=themes[theme],w=mobile?680:1200,p=mobile?28:32;
+ const ty=typography(mobile),fsiz=ty.body,title=ty.title,sub=ty.note;
+ const textW=mobile?w-2*p:690,visualW=mobile?432:445;
  const tech=graph.get(r.name)?.technologies||[],facts=[r.language,r.license,...tech.filter(x=>x!==r.language)].filter(Boolean);
  const desc=split(r.description||'',textW/fsiz);
  const tags=split(facts.join('  ·  '),textW/sub);
- const textH=title+27+desc.length*(fsiz+6)+15+tags.length*(sub+6)+32;
+ const textH=title+37+desc.length*(fsiz+9)+16+tags.length*(sub+7)+42;
  const h=mobile?Math.ceil(textH+visualW*.68+12):Math.max(245,textH+15);
  const picX=mobile?(w-visualW)/2:w-visualW-10,picY=mobile?textH+4:(h-visualW*.68)/2;
  let b=image(await png(key,theme),picX,picY,visualW,visualW*.68);
  b+=line(p,13,w-p,13,t.line,.75,.48);
- b+=text(p,61,r.name,title,t.ink,{weight:600,family:serif,length:r.name.length*title*.6>textW?textW:undefined});
- let y=99;
- for(const d of desc){b+=text(p,y,d,fsiz,t.ink);y+=fsiz+6}
+ b+=text(p,title+24,r.name,title,t.ink,{weight:650,family:face,length:r.name.length*title*.6>textW?textW:undefined});
+ let y=title+62;
+ for(const d of desc){b+=text(p,y,d,fsiz,t.ink);y+=fsiz+9}
  y+=12;
- for(const tag of tags){b+=text(p,y,tag,sub,t.muted);y+=sub+6}
- b+=text(p,y+10,'↗  GitHub',sub,t.accent,{weight:600});
+ for(const tag of tags){b+=text(p,y,tag,sub,t.muted);y+=sub+7}
+ b+=brandMark('github','',p,y+10-sub*.82,sub*.94,t.accent)+text(p+sub*1.33,y+10,'GitHub  ↗',sub,t.accent,{weight:600});
  return svg(w,h,r.name+' — '+(r.description||'')+' — '+facts.join(', '),b);
 }
 async function evolution(locale,theme,mobile){
- const w=mobile?680:1200,t=themes[theme],h=mobile?450:410,p=mobile?18:30;
+ const w=mobile?680:1200,t=themes[theme],ty=typography(mobile),h=mobile?490:430,p=mobile?28:32;
  const d=D.contributions.current,s=d.summary;
  const cells=[[num(s.total),T(locale,'Contributions','贡献')],[num(s.activeDays),T(locale,'Active days','活跃天')],[num(s.longestStreak),T(locale,'Longest streak','最长连续')],[num(s.maxDay),T(locale,'Peak day','单日峰值')]];
- const ncol=mobile?2:4,top=mobile?155:85;
+ const ncol=mobile?2:4,top=mobile?196:104;
  let b='';
- cells.forEach(([v,label],i)=>{const x=p+(i%ncol)*(w-2*p)/ncol,y=42+Math.floor(i/ncol)*70;b+=text(x,y,v,mobile?36:43,t.ink,{family:serif,weight:600})+text(x,y+26,label,mobile?21:20,t.muted)});
+ cells.forEach(([v,label],i)=>{const x=p+(i%ncol)*(w-2*p)/ncol,y=ty.number+5+Math.floor(i/ncol)*90;b+=text(x+(w-2*p)/ncol/2,y,v,ty.number,t.ink,{weight:650,anchor:'middle'})+text(x+(w-2*p)/ncol/2,y+ty.label+7,label,ty.label,t.muted,{anchor:'middle'})});
  const iw=w-2*p,ih=h-top-40;
  b+='<svg x="'+p+'" y="'+top+'" width="'+iw+'" height="'+ih+'" viewBox="0 145 1000 390" preserveAspectRatio="xMidYMid meet">'+image(await png('evolution',theme),0,0,1000,680)+'</svg>';
- b+=text(p,h-11,date(d.from),mobile?20:19,t.muted)+text(w-p,h-11,date(d.to),mobile?20:19,t.muted,{anchor:'end'});
+ b+=text(p,h-11,date(d.from),ty.note,t.muted)+text(w-p,h-11,date(d.to),ty.note,t.muted,{anchor:'end'});
  return svg(w,h,T(locale,'Contribution time landscape','贡献时间景观'),b);
 }
 function impact(locale,theme,mobile){
- const t=themes[theme],w=mobile?680:1200,p=mobile?24:32,tot=D.repositories.totals,langs=D.languages;
+ const t=themes[theme],w=mobile?680:1200,p=mobile?28:32,ty=typography(mobile),tot=D.repositories.totals,langs=D.languages;
  const metrics=[['Stars','星标',tot.stars],['Forks','派生',tot.forks],['Repositories','源码库',tot.repos]];
- const h=150+langs.length*46+34;let b='';
- for(let i=0;i<metrics.length;i++){const [en,zh,v]=metrics[i],x=p+(w-2*p)*i/3;b+=text(x,57,num(v),mobile?46:56,t.ink,{family:serif,weight:600})+text(x,87,T(locale,en,zh),mobile?24:25,t.muted)}
- b+=line(p,112,w-p,112,t.line,1,.55);
- const barX=mobile?220:260,end=w-p-93;
- langs.forEach((l,i)=>{const y=145+i*46,per=Number(l.percent),sz=mobile?22:24;const length=l.name.length*sz*.61>barX-p-12?barX-p-12:undefined;b+=text(p,y,l.name,sz,t.ink,{length})+'<rect x="'+barX+'" y="'+(y-15)+'" width="'+(end-barX)+'" height="11" rx="5.5" fill="'+t.quiet+'" opacity=".55"/><rect x="'+barX+'" y="'+(y-15)+'" width="'+fmt((end-barX)*per/100)+'" height="11" rx="5.5" fill="'+(i===0?t.accent:i===1?t.alt:t.line)+'"/>'+text(w-p,y,per.toFixed(2)+'%',sz,t.ink,{anchor:'end'})});
- b+=text(p,h-7,T(locale,'Language distribution · GitHub source bytes','语言构成 · GitHub 源码字节'),mobile?19:20,t.muted);
+ const rowH=ty.body+23,top=ty.number+ty.label+49,h=top+langs.length*rowH+ty.note+35;let b='';
+ for(let i=0;i<metrics.length;i++){const [en,zh,v]=metrics[i],x=p+(w-2*p)*(i+.5)/3;b+=text(x,ty.number+7,num(v),ty.number,t.ink,{weight:650,anchor:'middle'})+text(x,ty.number+ty.label+14,T(locale,en,zh),ty.label,t.muted,{anchor:'middle'})}
+ b+=line(p,top-12,w-p,top-12,t.line,1,.55);
+ const barX=mobile?235:300,end=w-p-ty.body*4.5;
+ langs.forEach((l,i)=>{const y=top+ty.body+i*rowH,per=Number(l.percent),sz=ty.body;const length=l.name.length*sz*.61>barX-p-12?barX-p-12:undefined;b+=text(p,y,l.name,sz,t.ink,{length})+'<rect x="'+barX+'" y="'+(y-15)+'" width="'+(end-barX)+'" height="11" rx="5.5" fill="'+t.quiet+'" opacity=".55"/><rect x="'+barX+'" y="'+(y-15)+'" width="'+fmt((end-barX)*per/100)+'" height="11" rx="5.5" fill="'+(i===0?t.accent:i===1?t.alt:t.line)+'"/>'+text(w-p,y,per.toFixed(2)+'%',sz,t.ink,{anchor:'end'})});
+ b+=text(p,h-7,T(locale,'Language distribution · GitHub source bytes','语言构成 · GitHub 源码字节'),ty.note,t.muted);
  return svg(w,h,T(locale,'Adoption and language composition','采用情况与语言构成'),b);
+}
+// The existing catalog is the only brand-icon authority. The globe is the generic website mark.
+function brandMark(kind,href,x,y,size,color){
+ const brand=resolveEditorialBrand(kind,href);
+ if(brand.path)return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/24)+')"><path d="'+esc(brand.path)+'" fill="'+color+'"/></g>';
+ return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/24)+')" fill="none" stroke="'+color+'" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4.5 6.5h15M4.5 17.5h15"/></g>';
+}
+const identityLinks=[{label:'Website',url:I.blog,kind:'website'},{label:'GitHub',url:I.profileUrl,kind:'github'},{label:'ORCID',url:I.orcid?.url,kind:'orcid'},...(I.social||[]).map(v=>({...v,kind:'social',label:v.label||socialBrand(v.provider,v.url).label}))].filter(v=>v.url);
+const uniqueLinks=[...new Map(identityLinks.map(v=>[v.url,v])).values()];
+const linkKey=v=>'link-'+crypto.createHash('sha256').update(v.url).digest('hex').slice(0,12);
+function linkBadge(v,theme){
+ const t=themes[theme],w=Math.ceil(46+units(v.label)*15),h=34;
+ const icon=resolveEditorialBrand(v.kind,v.url);
+ const accent=v.kind==='orcid'?(theme==='dark'?'#B6D65D':'#547C12'):v.brand==='huggingface'?(theme==='dark'?'#F5CA66':'#916612'):t.accent;
+ let b='<rect x=".7" y=".7" width="'+(w-1.4)+'" height="32.6" rx="7" fill="'+t.quiet+'" fill-opacity="'+(theme==='dark'?'.24':'.38')+'" stroke="'+t.line+'" stroke-opacity=".32"/>';
+ b+=brandMark(v.kind,v.url,10,8,18,accent);
+ b+=text(36,22.5,v.label,15,t.ink,{weight:600});
+ return svg(w,h,v.label,b);
+}
+function identityRail(){
+ return '<p align="center">'+uniqueLinks.map(v=>'<a href="'+esc(v.url)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+linkKey(v)+'-dark.svg"><img src="./assets/atelier/'+linkKey(v)+'-light.svg" height="34" alt="'+esc(v.label)+'"></picture></a>').join(' &nbsp; ')+'</p>';
+}
+function adoptionTable(locale,theme,mobile){
+ const t=themes[theme],ty=typography(mobile),w=mobile?680:1200,p=mobile?26:32;
+ const widths=[.49,.17,.17,.17],col=widths.map((_,i)=>p+(w-2*p)*widths.slice(0,i+1).reduce((a,b)=>a+b,0));
+ const names=[T(locale,'Repository','源码仓库'),T(locale,'Stars','星标'),T(locale,'Forks','派生'),T(locale,'Watch','订阅')];
+ let b='',y=ty.label+15;
+ for(let i=0;i<4;i++)b+=text(i===0?p:col[i]-10,y,names[i],ty.label,t.muted,{anchor:i===0?'start':'end',weight:650});
+ y+=20;b+=line(p,y,w-p,y,t.accent,1.5,.75);
+ for(const [i,r] of R.entries()){
+  const lines=split(r.name,(col[0]-p-24)/ty.label);
+  const rowH=Math.max(ty.body+24,lines.length*(ty.label+6)+22);
+  if(i%2===0)b+='<rect x="'+p+'" y="'+fmt(y+1)+'" width="'+(w-2*p)+'" height="'+fmt(rowH-2)+'" rx="5" fill="'+t.quiet+'" opacity=".21"/>';
+  lines.forEach((v,j)=>b+=text(p+10,y+ty.label+13+j*(ty.label+6),v,ty.label,t.ink,{weight:550}));
+  [r.stars,r.forks,r.subscribers].forEach((v,j)=>b+=text(col[j+1]-10,y+(rowH+ty.body*.7)/2,num(v),ty.body,t.ink,{anchor:'end',weight:500}));
+  y+=rowH;b+=line(p,y,w-p,y,t.line,.7,.28);
+ }
+ return svg(w,Math.ceil(y+14),T(locale,'Repository adoption table','项目采用情况'),b);
 }
 const details=(name,body)=>'<details>\n<summary><b>'+esc(name)+'</b></summary>\n\n'+body+'\n\n</details>';
 const bullet=items=>items.map(x=>'- '+x).join('\n');
 const heading=(n,x)=>'## '+String(n).padStart(2,'0')+' · '+x;
 function readme(l){
  const t=(a,b)=>T(l,a,b),H=l==='zh'?['身份','知识','系统','关系','演化','影响']:['Identity','Knowledge','Systems','Relations','Evolution','Impact'];
- const social=[['Website',I.blog],['GitHub',I.profileUrl],['ORCID',I.orcid?.url],...(I.social||[]).map(s=>[s.label,s.url])].filter(x=>x[1]);
- const rail=[...new Map(social.map(x=>[x[1],x])).values()].map(([n,u])=>link(n,u)).join(' · ');
+ const rail=identityRail();
  const records=C.recentPullRequests.map(r=>link(r.repository+' #'+r.number,r.url)+' — '+md(r.title)+' · '+md(r.state));
  const releases=D.releases.map(r=>link(r.repo+' · '+r.tag,r.url)+' — '+date(r.published_at)+' · '+md(r.name||''));
- const achievements=D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="64" height="64" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'"></a>').join(' &nbsp; ');
+ const achievements=D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="76" height="76" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'"></a>').join(' &nbsp; ');
  const nameMeaning=t('**X** is the algebraic unknown. **ZERO** and **ALEPH** overlap at E, evoking ℵ₀, the cardinality of the natural numbers. Borges’ Aleph is a point containing all other points. From the unknown, through zero, toward infinity.','**X** 是代数未知量，**ZERO** 与 **ALEPH** 在 E 处重合，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。');
  return [
  picture('hero-'+l,I.login+' — '+I.bio),
  '<p align="center"><a href="./README.md">English</a> · <a href="./README.zh-CN.md">中文</a></p>',
  heading(1,H[0]),
- t('Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.','数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。'),
- [I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(md).join(' · '),
+ '<p align="center">'+t('Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.','数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。')+'</p>',
+ '<p align="center">'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</p>',
  rail,
  details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),nameMeaning),
  '<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">',
@@ -281,10 +323,12 @@ function readme(l){
  I.blog?link(t('Full historical archive','完整历史档案'),new URL('archive.html',I.blog).href):'',
  heading(6,H[5]),
  picture('impact-'+l,t('Current adoption and exact source language distribution.','当前采用规模及源码语言构成。')),
- details(t('Repository adoption','项目采用情况'),bullet(R.map(r=>link(r.name,r.url)+' · ★ '+num(r.stars)+' · Forks '+num(r.forks)+' · '+t('Subscribers','订阅者')+' '+num(r.subscribers)))),
+ details(t('Repository adoption','项目采用情况'),picture('adoption-'+l,t('Repository adoption: stars, forks and subscribers','项目采用：星标、派生与订阅'))),
+ achievements?'### '+t('Achievements','官方成就'):'',
  achievements?'<p align="center">'+achievements+'</p>':'',
- '[![Profile updater]('+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main)]('+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml)',
- '<sub>'+t('Generated from public GitHub data.','根据 GitHub 公开数据自动生成。')+'</sub> · '+link(t('Source data','原始数据'),'./profile-data.json')
+ achievements?'<p align="center"><sub>'+D.achievements.map(a=>esc(a.name)+(a.multiplier>1?' ×'+a.multiplier:'')).join(' · ')+'</sub></p>':'',
+ '<p align="center"><a href="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml"><img src="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',
+ '<p align="center"><sub>'+t('Generated from public GitHub data.','根据 GitHub 公开数据自动生成。')+' · <a href="./profile-data.json">'+t('Source data','原始数据')+'</a></sub></p>'
  ].filter(Boolean).join('\n\n')+'\n';
 }
 for(const theme of Object.keys(themes))for(const mobile of [false,true]){
@@ -295,9 +339,11 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
   await save('relations-'+locale+suffix,await network('relations',locale,theme,mobile));
   await save('evolution-'+locale+suffix,await evolution(locale,theme,mobile));
   await save('impact-'+locale+suffix,impact(locale,theme,mobile));
+  await save('adoption-'+locale+suffix,adoptionTable(locale,theme,mobile));
  }
  for(const r of R)await save(projectKey(r)+suffix,await projectArt(r,theme,mobile));
 }
+for(const theme of Object.keys(themes))for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
 for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README.md':'README.zh-CN.md'),readme(locale));
 for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));
 console.log(JSON.stringify({snapshot:D.snapshotHash,chapters:6,projects:R.length,signals:signals.length,collaborations:C.repositories.length,generated:generated.size}));
