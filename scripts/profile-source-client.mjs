@@ -3,15 +3,18 @@ const DEFAULT_RETRYABLE_STATUS = Object.freeze([429, 500, 502, 503, 504]);
 const sleep = milliseconds =>
   new Promise(resolve => setTimeout(resolve, Math.max(0, Number(milliseconds) || 0)));
 
-const retryDelayMs = (response, attempt, baseDelayMs) => {
+const retryDelayMs = (response, attempt, baseDelayMs, limited = false) => {
   const retryAfter = response?.headers?.get?.('retry-after');
   if (retryAfter) {
     const seconds = Number(retryAfter);
-    if (Number.isFinite(seconds) && seconds >= 0) return Math.min(15_000, seconds * 1000);
+    if (Number.isFinite(seconds) && seconds >= 0) return seconds * 1000;
     const date = Date.parse(retryAfter);
-    if (Number.isFinite(date)) return Math.min(15_000, Math.max(0, date - Date.now()));
+    if (Number.isFinite(date)) return Math.max(0, date - Date.now());
   }
-  return Math.min(8_000, baseDelayMs * (2 ** attempt));
+  const reset = Number(response?.headers?.get?.('x-ratelimit-reset'));
+  if (response?.headers?.get?.('x-ratelimit-remaining') === '0' && reset > 0)
+    return Math.max(0, reset * 1000 - Date.now()) + 1000;
+  return limited ? 60_000 * (2 ** attempt) : Math.min(8_000, baseDelayMs * (2 ** attempt));
 };
 
 export const createProfileSourceClient = ({
@@ -29,15 +32,44 @@ export const createProfileSourceClient = ({
   };
   if (token) githubHeaders.Authorization = 'Bearer ' + token;
 
+  // Search starts are serialized and spaced using the server-advertised resource limit.
+  // All GitHub requests honor the same secondary-rate-limit cooldown.
+  let cooldownUntil = 0;
+  let searchTail = Promise.resolve();
+  let lastSearchStart = 0;
+  let searchInterval = 2000;
+  const acquire = async (search) => {
+    const wait = async () => {
+      while (true) {
+        const ready = Math.max(cooldownUntil, search ? lastSearchStart + searchInterval : 0);
+        const delay = ready - Date.now();
+        if (delay <= 0) break;
+        await sleep(delay);
+      }
+      if (search) lastSearchStart = Date.now();
+    };
+    if (!search) return wait();
+    const turn = searchTail.then(wait);
+    searchTail = turn.catch(() => {});
+    return turn;
+  };
   const request = async (url, init = {}, options = {}) => {
     const retryableStatus = new Set(options.retryableStatus || DEFAULT_RETRYABLE_STATUS);
     const attempts = Math.max(1, Number(options.maxAttempts || maxAttempts) || 1);
     let lastError = null;
+    const endpoint = new URL(url);
+    const github = endpoint.hostname === "api.github.com";
+    const search = github && endpoint.pathname.startsWith("/search/");
 
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       let response;
       try {
+        if (github) await acquire(search);
         response = await fetch(url, init);
+        if (search) {
+          const limit = Number(response.headers.get("x-ratelimit-limit"));
+          if (limit > 0) searchInterval = Math.ceil(60_000 / limit);
+        }
       } catch (error) {
         lastError = error;
         if (attempt >= attempts - 1) throw error;
@@ -47,16 +79,20 @@ export const createProfileSourceClient = ({
 
       if (response.ok) return response;
 
-      const shouldRetry =
-        retryableStatus.has(response.status) ||
-        (response.status === 403 && Boolean(response.headers.get('retry-after')));
-
-      if (shouldRetry && attempt < attempts - 1) {
-        await sleep(retryDelayMs(response, attempt, baseDelayMs));
+      const body = await response.text().catch(() => '');
+      const limited = response.status === 429 || (response.status === 403 &&
+        (Boolean(response.headers.get('retry-after')) ||
+         response.headers.get('x-ratelimit-remaining') === '0' ||
+         /(?:secondary rate limit|rate limit exceeded|abuse detection)/i.test(body)));
+      if ((retryableStatus.has(response.status) || limited) && attempt < attempts - 1) {
+        const delay = retryDelayMs(response, attempt, baseDelayMs, limited);
+        if (github && limited) {
+          cooldownUntil = Math.max(cooldownUntil, Date.now() + delay);
+          console.warn('GitHub rate limit; respecting cooldown of ' + Math.ceil(delay / 1000) + 's.');
+        } else await sleep(delay);
         continue;
       }
 
-      const body = await response.text().catch(() => '');
       const label = options.label || 'Source request';
       throw new Error(label + ' failed: ' + response.status + (body ? ' ' + body : ''));
     }

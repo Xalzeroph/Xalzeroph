@@ -52,19 +52,19 @@ def begin(dark):
     global S,M,labels
     bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;labels=[]
     S.render.engine='CYCLES';S.cycles.samples=16;S.cycles.use_denoising=True
-    S.render.resolution_x=1200;S.render.resolution_y=690;S.render.resolution_percentage=100
-    S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGB'
+    S.render.resolution_x=1000;S.render.resolution_y=680;S.render.resolution_percentage=100
+    S.render.image_settings.file_format='PNG';S.render.image_settings.color_mode='RGBA';S.render.film_transparent=True
     S.world=bpy.data.worlds.new('Studio world');S.world.use_nodes=True
     S.world.node_tree.nodes['Background'].inputs[0].default_value=(.23,.23,.23,1)
     S.world.node_tree.nodes['Background'].inputs[1].default_value=.45
-    S.view_settings.view_transform='AgX'
-    M={'paper':mat('Ground','#17191d' if dark else '#e9e7e1',0,.78),
+    S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
+    M={'paper':mat('Ground','#11161c' if dark else '#e6eaf0',0,.78),
        'ink':mat('Engraved graphite','#dce0e4' if dark else '#25282b',.04,.42),
-       'silver':mat('Satin titanium','#c5cbd0' if dark else '#808c96',.6,.28),
-       'white':mat('Porcelain','#dadcda',.08,.31),
-       'gold':mat('Champagne metal','#c2a276',.5,.29),
-       'blue':mat('Oxidized titanium','#6d9ba9',.36,.31),
-       'black':mat('Carbon','#394047',.3,.35)}
+       'silver':mat('Satin titanium','#e1e7ef' if dark else '#63798e',.56,.26),
+       'white':mat('Porcelain','#e7edf5' if dark else '#b0beca',.08,.28),
+       'gold':mat('Spectral violet','#a7a9e2' if dark else '#6873a1',.32,.3),
+       'blue':mat('Anodized titanium','#83c4df' if dark else '#326d8c',.38,.28),
+       'black':mat('Carbon','#4d5968' if dark else '#667583',.18,.38)}
 def finish(filename,view=(7,-10,8)):
     bpy.context.view_layer.update()
     points=[o.matrix_world@Vector(v) for o in S.objects if o.type in {'MESH','CURVE'} for v in o.bound_box]
@@ -75,115 +75,148 @@ def finish(filename,view=(7,-10,8)):
     q=cam.rotation_euler.to_quaternion();inv=q.inverted()
     projected=[inv@(p-center) for p in points];aspect=S.render.resolution_x/S.render.resolution_y
     cam.data.ortho_scale=max(max(p.x for p in projected)-min(p.x for p in projected),(max(p.y for p in projected)-min(p.y for p in projected))*aspect)*1.21
-    # Project the true 3-D anchors onto a camera-facing annotation plane.
-    # Number labels have independent luminance, so physical shadows cannot erase them.
-    if labels:
-        front=max(p.z for p in projected)+.5
-        ink=bpy.data.materials.new('Annotation ink');ink.use_nodes=True
-        paper=bpy.data.materials.new('Annotation paper');paper.use_nodes=True
-        for m,c in [(ink,(.055,.065,.075)),(paper,(.93,.93,.91))]:
-            nodes=m.node_tree.nodes;nodes.clear();out=nodes.new('ShaderNodeOutputMaterial')
-            em=nodes.new('ShaderNodeEmission');em.inputs['Color'].default_value=(*c,1)
-            m.node_tree.links.new(em.outputs[0],out.inputs['Surface'])
-        # Scale glyphs with the real camera span rather than a fixed world-space size.
-        size=cam.data.ortho_scale*.024
-        for o in labels:
-            p=inv@(o.location-center);p.z=front
-            o.location=center+q@p;o.rotation_euler=cam.rotation_euler;o.data.size=size
-            o.data.materials.clear();o.data.materials.append(ink)
-            bpy.context.view_layer.update()
-            radius=max(o.dimensions)*.5+size*.32
-            radius=max(radius,size*.65)
-            verts=[center+q@Vector((p.x+radius*cos(2*pi*i/32),p.y+radius*sin(2*pi*i/32),front-.006)) for i in range(32)]
-            mesh('Annotation disc',verts,[tuple(range(32))],paper)
-
+    bpy.context.view_layer.update()
+    from bpy_extras.object_utils import world_to_camera_view
+    # The composition uses the same physical camera projection as the render.
+    coordinates={}
+    for o in labels:
+        v=world_to_camera_view(S,cam,o.location)
+        coordinates[o.data.body]=[round(v.x,6),round(1-v.y,6)]
+        bpy.data.objects.remove(o,do_unlink=True)
+    return_data=coordinates
     for name,p,energy,size in [('Key',(-5,-4,10),1800,6),('Fill',(7,-2,5),950,5),('Rim',(1,7,8),2300,4)]:
         bpy.ops.object.light_add(type='AREA',location=center+Vector(p));l=bpy.context.object;l.name=name;l.data.energy=energy;l.data.shape='DISK';l.data.size=size;aim(l,center)
-    bpy.ops.mesh.primitive_plane_add(size=max(100,cam.data.ortho_scale*10),location=(center.x,center.y,low.z-.22))
-    bpy.context.object.data.materials.append(M['paper'])
     S.render.filepath=str(filename);bpy.ops.render.render(write_still=True)
-def identity(_):
-    N=240;K=28;v=[];f=[]
-    def knot(t):return Vector(((2+.68*cos(3*t))*cos(2*t),(2+.68*cos(3*t))*sin(2*t),.68*sin(3*t)+1.5))
-    for i in range(N):
-        t=2*pi*i/N;p=knot(t);tangent=(knot(t+.001)-knot(t-.001)).normalized();n=tangent.cross(Vector((0,0,1))).normalized();b=tangent.cross(n)
-        for j in range(K):
-            a=2*pi*j/K;v.append(p+(.21+.045*cos(6*t))*(cos(a)*n+sin(a)*b))
-    for i in range(N):
-        for j in range(K):f.append((i*K+j,((i+1)%N)*K+j,((i+1)%N)*K+(j+1)%K,i*K+(j+1)%K))
-    mesh('Trefoil tubular surface',v,f,M['silver'],True)
-    for j in range(0,K,4):curve('Surface coordinate',[v[i*K+j] for i in range(N)],.009,M['white'],True)
-    for k in range(3):
-        curve('Reference orbit',[(3.15*cos(t*pi/100),3.15*sin(t*pi/100),.24+k*.035) for t in range(200)],.012,M['gold'] if k==1 else M['black'],True)
-    cube('Plinth',(0,0,-.05),(6.8,6.8,.16),M['black'],.06)
+    return return_data
 def knowledge(data):
-    signals,repos=data; n=max(1,len(repos));anchors={}
+    signals,repos=data;n=max(len(repos),1);m=max(len(signals),1)
+    anchors={}
     for i,r in enumerate(repos):
-        a=2*pi*i/n; p=(2.6*cos(a),2.6*sin(a),.42);anchors[r]=p
-        ball(r,p,.15,M['silver']);label('R'+str(i+1),(p[0],p[1],.1),.21,M['ink'])
+        a=2*pi*i/n
+        p=(-2.7,.8*(i-(n-1)/2),.25+.12*cos(a));anchors[r]=p
+        ball(r,p,.17,M['silver']);label('repo:'+r,p,.2,M['ink'])
+    order=[]
     for i,s in enumerate(signals):
         members=[anchors[r] for r in s['repositories'] if r in anchors]
-        if not members:continue
-        center=sum((Vector(p) for p in members),Vector())/len(members)
-        a=i*2.399963; radius=.35+.24*sqrt(i+1);p=(center.x*.56+radius*cos(a),center.y*.56+radius*sin(a),1.0+.32*log1p(s['score']))
-        ball(s['slug'],p,.12+.035*sqrt(len(members)),M['gold'] if len(members)>1 else M['blue'])
-        label('K'+str(i+1),(p[0],p[1],p[2]+.23),.17,M['ink'])
-        for r in members:curve('Observed membership',arc(r,p,.12),.014,M['silver'])
-    for r in (1.0,2.6,3.3):curve('Reference circle',[(r*cos(i*pi/90),r*sin(i*pi/90),0) for i in range(180)],.009,M['black'],True)
-def systems(data):
-    repos,nodes=data; by={x['id']:x for x in nodes};cols=max(1,math.ceil(sqrt(len(repos)*1.65)));rows=math.ceil(len(repos)/cols)
-    languages=sorted({r.get('language','') for r in repos});colors=[M['silver'],M['blue'],M['gold'],M['white']]
-    for i,r in enumerate(repos):
-        x=(i%cols-(cols-1)/2)*2.0;y=((rows-1)/2-i//cols)*2.0
-        cube('Foundation '+r['name'],(x,y,.06),(1.65,1.65,.12),M['black'],.045)
-        tech=by.get(r['name'],{}).get('technologies',[]);n=max(1,len(tech));m=colors[languages.index(r.get('language',''))%len(colors)]
-        for j in range(n):
-            z=.24+j*.23;cube('Technology '+(tech[j] if tech else r['name']),(x,y,z),(1.36-j*.32/max(n,1),1.32-j*.22/max(n,1),.19),m,.025)
-        cube('Core',(x,y,.37+n*.23),(.52,.52,.22),M['white'])
-        label('R'+str(i+1),(x,y-.87,.25),.3,M['ink'])
+        if members:order.append((sum(p[1] for p in members)/len(members),i,s,members))
+    order.sort(key=lambda v:(v[0],v[1]))
+    for j,(_,i,s,members) in enumerate(order):
+        p=(2.7,.68*(j-(len(order)-1)/2),.7+.36*log1p(s['score']))
+        mtl=M['blue'] if len(members)>1 else M['silver']
+        ball(s['slug'],p,.13+.032*sqrt(len(members)),mtl)
+        label('topic:'+s['slug'],p,.2,M['ink'])
+        for r in members:
+            a,b=Vector(r),Vector(p)
+            pts=[a.lerp(b,t/48)+Vector((0,.18*sin(pi*t/48),.62*sin(pi*t/48))) for t in range(49)]
+            curve('Observed incidence',pts,.019,mtl)
+    # Coordinate frames follow the two entity types, never pretend to be dependencies.
+    for x,extent in [(-2.7,max(1,n*.8)),(2.7,max(1,len(order)*.68))]:
+        curve('Entity axis',[(x,-extent/2,0),(x,extent/2,0)],.012,M['black'])
+def project(data):
+    # A generative technology sculpture, not an invented software architecture.
+    r,tech=data
+    names=tech or ([r['language']] if r['language'] else [])
+    count=max(1,len(names))
+    signature=int(hashlib.sha256((r['language']+'|'+r['name']).encode()).hexdigest()[:8],16)
+    mode=signature%3
+    if mode==0:
+        # Radially articulated modules; one per detected technology.
+        for i in range(count):
+            a=2*pi*i/count;radius=1.23+.13*sqrt(count)
+            p=(radius*cos(a),radius*sin(a),.45+.30*cos(2*a))
+            o=cube('Technology module '+str(i),p,(.52,.34,.18),M['silver'],.055);o.rotation_euler.z=a
+            curve('Radial guide',[(0,0,.45),p],.026,M['blue'])
+            ball('Terminal',p,.075,M['white'])
+        for z,rr in [(.05,1.9),(.18,1.25),(.45,.42)]:
+            curve('Geometric reference',[(rr*cos(i*pi/96),rr*sin(i*pi/96),z) for i in range(192)],.017,M['silver'],True)
+        ball('Core',(0,0,.45),.32,M['blue'])
+    elif mode==1:
+        # Torus embedding of the technology set, with a wireframe coordinate family.
+        for j in range(7):
+            v=j*2*pi/7
+            curve('Torus coordinate',[((1.4+.47*cos(v))*cos(i*pi/120),(1.4+.47*cos(v))*sin(i*pi/120),.7+.47*sin(v)) for i in range(240)],.017,M['silver'],True)
+        for i in range(count):
+            u=i*2*pi/count
+            pts=[((1.4+.47*cos(v*pi/36))*cos(u),(1.4+.47*cos(v*pi/36))*sin(u),.7+.47*sin(v*pi/36)) for v in range(72)]
+            curve('Meridian',pts,.026,M['blue'],True)
+            ball('Technology marker '+str(i),pts[18],.115,M['white'])
+    else:
+        # Layered assembly with structured routing and no surrounding display plinth.
+        for j in range(count):
+            z=.24+j*.26
+            cube('Module '+str(j),(0,0,z),(2.7-j*.7/count,1.8-j*.35/count,.12),M['silver'],.045)
+            for k in range(5):
+                x=-1.0+k*.5
+                cube('Contact',(x,-.72,z+.08),(.1,.12,.045),M['blue'],.01)
+                curve('Trace',[(x,-.7,z+.08),(x,-.14,z+.08),(x*.6,.16,z+.08)],.009,M['white'])
+        top=.24+(count-1)*.26
+        cube('Core',(0,0,top+.18),(.55,.55,.19),M['blue'],.035)
+        for x in (-1.14,1.14):
+            for y in (-.74,.74):
+                curve('Assembly axis',[(x,y,-.03),(x,y,top+.26)],.018,M['silver'])
+    # Metadata lives in the editorial vector layer, not burned into the scene.
 def relations(data):
-    n=max(1,len(data));center=(0,0,.55);ball('Contributor',center,.36,M['gold'])
+    n=max(1,len(data));origins=[(-2.3,-.8,.55),(-2.3,0,.86),(-2.3,.8,1.17)]
+    for origin,material,name in zip(origins,[M['silver'],M['blue'],M['gold']],['Commits','Pull requests','Reviews']):
+        ball(name,origin,.18,material);label('type:'+name,origin,.2,M['ink'])
     for i,r in enumerate(data):
-        a=i*2*pi/n;p=(3.1*cos(a),3.1*sin(a),.4+.16*log1p(r['total']))
-        ball(r['repository'],p,.16,M['silver']);label(i+1,(p[0],p[1],p[2]+.35),.22,M['ink'])
+        p=(2.9,(i-(n-1)/2)*.53,.4+.20*log1p(r['total']))
+        ball(r['repository'],p,.105+.025*sqrt(log1p(r['total'])),M['silver'])
+        label('external:'+r['repository'],p,.2,M['ink'])
         for j,(key,m) in enumerate([('commits',M['silver']),('pullRequests',M['blue']),('reviews',M['gold'])]):
-            v=r.get(key,0)
-            if v:curve(key,arc(center,p,.5+j*.28),.018*sqrt(v),m)
-    curve('Connection boundary',[(3.55*cos(i*pi/100),3.55*sin(i*pi/100),0) for i in range(200)],.012,M['black'],True)
+            value=r.get(key,0)
+            if value:
+                a,b=Vector(origins[j]),Vector(p)
+                pts=[a.lerp(b,t/64)+Vector((0,.28*sin(pi*t/64),(.42+j*.18)*sin(pi*t/64))) for t in range(65)]
+                curve(key,pts,.016*sqrt(value),m)
 def evolution(data):
     if not data:return
     # All dates retain calendar order. Height is log(1 + observed daily count).
-    maxn=max(int(v) for _,v in data);scale=2.25/max(log1p(maxn),1)
+    maxn=max(int(v) for _,v in data);scale=2.6/max(log1p(maxn),1)
     import datetime
     start=datetime.date.fromisoformat(data[0][0]);offset=(start.weekday()+1)%7
     # One mesh per material; avoid creating hundreds of Blender objects.
     buckets={0:([],[]),1:([],[]),2:([],[])}
     for i,(date,n) in enumerate(data):
-        index=i+offset;x=index//7*.28;y=(6-index%7)*.36;h=.035+scale*log1p(n)
+        index=i+offset;x=index//7*.28;y=(6-index%7)*.58;h=.025+scale*log1p(n)
         key=0 if not n else (2 if n==maxn else 1);vs,fs=buckets[key];k=len(vs)
-        vs.extend([(x+dx,y+dy,z) for z in (0,h) for dx,dy in [(-.12,-.15),(.12,-.15),(.12,.15),(-.12,.15)]])
+        vs.extend([(x+dx,y+dy,z) for z in (0,h) for dx,dy in [(-.12,-.255),(.12,-.255),(.12,.255),(-.12,.255)]])
         fs.extend(tuple(k+q for q in face) for face in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
     for key,(vs,fs) in buckets.items():
         if vs:mesh('Daily contribution columns',vs,fs,[M['black'],M['silver'],M['gold']][key])
-    cube('Calendar base',((len(data)+offset)//7*.14,1.08,-.1),((len(data)+offset)//7*.28+.4,2.6,.12),M['black'],.035)
+    # No opaque base: daily columns are themselves the calendar.
 repos=D['repositories']['source'];nodes=D['platform']['projectGraph']['nodes']
 selected=set(D['visualModel']['selection']['researchSignals']);signals=[{k:s[k] for k in ('slug','score','repositories')} for s in D['researchSignals'] if s['slug'] in selected]
 collab=[{k:r[k] for k in ('repository','commits','pullRequests','reviews','total')} for r in D['contributions']['collaboration']['repositories']]
 projects=[{'name':r['name'],'language':r['language']} for r in repos]
-jobs={'identity':(identity,{},(8,-10,7)), 'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(7,-10,9)),
-      'systems':(systems,[projects,[{'id':n['id'],'technologies':n['technologies']} for n in nodes]],(8,-12,9)),
-      'relations':(relations,collab,(6,-9,10)), 'evolution':(evolution,D['contributions']['current']['days'],(2,-12,8))}
+jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
+      'relations':(relations,collab,(1,-4,10)),
+      'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11))}
+for r in projects:
+    key='project-'+hashlib.sha256(r['name'].encode()).hexdigest()[:16]
+    tech=next((n['technologies'] for n in nodes if n['id']==r['name']),[])
+    jobs[key]=(project,[r,tech],(6,-9,7))
+def outputs(key):
+    return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
+def anchorfile(key):
+    return OUT/f'{key}-anchors.json'
 if PLAN:
-    changed=any(previous.get(k)!=digest(d) or any(not (OUT/f'{k}-{t}.png').is_file() for t in ('light','dark')) for k,(_,d,_) in jobs.items())
+    changed=any(previous.get(k)!=digest(d) or any(not p.is_file() for p in outputs(k)) or not anchorfile(k).is_file() for k,(_,d,_) in jobs.items())
     print(str(changed).lower())
     sys.exit(0)
 import bpy
 from mathutils import Vector
 for key,(fn,data,view) in jobs.items():
     h=digest(data);result[key]=h
-    files=[OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
-    if previous.get(key)==h and all(p.exists() for p in files):continue
+    files=outputs(key)
+    if previous.get(key)==h and all(p.exists() for p in files) and anchorfile(key).exists():continue
     for theme,file in zip(('light','dark'),files):
-        begin(theme=='dark');fn(data);finish(file,view)
+        begin(theme=='dark');fn(data);anchors=finish(file,view)
+        if theme=='light':anchorfile(key).write_text(json.dumps(anchors,ensure_ascii=False,sort_keys=True)+'\n',encoding='utf-8')
     print('ATELIER',key,h,flush=True)
 CACHE.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+# Reclaim only generated obsolete assets owned by this scene writer.
+for file in OUT.glob('*.png'):
+    if file.stem.rsplit('-',1)[0] not in jobs:file.unlink()
+for file in OUT.glob('*-anchors.json'):
+    if file.name[:-13] not in jobs:file.unlink()
