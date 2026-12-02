@@ -348,6 +348,9 @@ async function impact(l,theme,mobile){
  }
  y+=ty.heading+16;const h=measureText(d,l,y,T(l,'Source composition','源码语言构成'),T(l,'Exact GitHub source bytes · percentage of the source portfolio','GitHub 源码字节 · 占全部源码比例'));b+=h.b;y=h.y;
  const iw=Math.min(inner, mobile?540:740),ih=iw*.68;b+=image(await png('composition',theme),(w-iw)/2,y,iw,ih);y+=ih+ty.note+10;
+ const leading=langs.reduce((a,v)=>!a||Number(v.percent)>Number(a.percent)?v:a,null);
+ if(leading){b+=text(w/2,y,leading.name+' · '+Number(leading.percent).toFixed(2)+'%',ty.title,t.ink,{anchor:'middle',weight:650});y+=ty.title+18;}
+
  const cols=mobile?2:3,cw=inner/cols;for(const [i,v] of langs.entries()){const xx=p+i%cols*cw,yy=y+Math.floor(i/cols)*(ty.label+18);b+=fitText(xx,yy,v.name,ty.label,t.ink,cw-ty.label*3.4)+text(xx+cw-9,yy,Number(v.percent).toFixed(2)+'%',ty.note,t.muted,{anchor:'end'});}
  y+=Math.ceil(langs.length/cols)*(ty.label+18)+10;
  return svg(w,Math.ceil(y),T(l,'Portfolio adoption and source composition','项目采用与源码构成'),b);
@@ -431,6 +434,8 @@ function indexCatalog(l){
   adoption:idx(t('Repository adoption','项目采用情况'),t('Stars · forks · subscribers, in that order','依次为星标 · 派生 · 订阅'),t('★ / Fork / Watch','星标 / 派生 / 订阅'),R.map(v=>row(v.name,'',[v.stars,v.forks,v.subscribers].map(num).join(' / '),v.url)))
  };
 }
+const catalogs=new Map();
+function catalogFor(l){if(!catalogs.has(l))catalogs.set(l,indexCatalog(l));return catalogs.get(l);}
 function indexRowsGeometry(entry,mobile){
  const d=design('light',mobile),{ty,inner}=d,cols=!mobile&&entry.layout==='double'?2:1,gutter=cols===2?24:0,cw=(inner-gutter)/cols;
  const metricWidth=entry.metric?Math.min(cw*.40,Math.max(ty.label*4.5,units(entry.metric)*ty.note+20,...entry.rows.map(v=>units(v.value)*ty.label+19))):0;
@@ -463,7 +468,9 @@ function indexArt(entry,rows,page,count,l,theme,mobile){
    if(i%2===0)b+=rect(x,yy+1,cw,m.h-2,t.quiet,.23,4);
    b+=labelLines(m.title,x+(cw-metricWidth)/2,yy+ty.label+10,ty.label,t.ink,ty.label+4,{anchor:'middle',weight:550});
    b+=labelLines(m.note,x+(cw-metricWidth)/2,yy+m.title.length*(ty.label+4)+ty.note+10,ty.note,t.muted,ty.note+5,{anchor:'middle'});
-   if(r.value)b+=labelLines(m.value,right,yy+(m.h-(m.value.length-1)*(ty.label+3))/2+ty.label*.34,ty.label,t.ink,ty.label+3,{anchor:'end',weight:600});
+   if(r.value){const boxW=Math.min(metricWidth-10,Math.max(...m.value.map(v=>units(v)*ty.label),0)+18),boxH=Math.max(ty.label+11,m.value.length*(ty.label+3)+10),bx=right-boxW,by=yy+(m.h-boxH)/2;
+     b+=rect(bx+2,by+2,boxW,boxH,t.line,.25,4)+rect(bx,by,boxW,boxH,t.quiet,.7,4)+line(bx+5,by+1,bx+boxW-5,by+1,t.line,.65,.45);
+     b+=labelLines(m.value,right-boxW/2,yy+(m.h-(m.value.length-1)*(ty.label+3))/2+ty.label*.34,ty.label,t.ink,ty.label+3,{anchor:'middle',weight:600});}
    yy+=m.h;b+=line(x,yy,x+cw,yy,t.line,.65,.24);
   }
   maxY=Math.max(maxY,yy);
@@ -473,7 +480,7 @@ function indexArt(entry,rows,page,count,l,theme,mobile){
 }
 const indexStem=(id,l,i)=>'index-'+id+'-'+l+'-'+(i+1);
 function indexDetail(id,l){
- const entry=indexCatalog(l)[id],pages=indexPages(entry);if(!pages.length)return '';
+ const entry=catalogFor(l)[id],pages=indexPages(entry);if(!pages.length)return '';
  const body=pages.map((rows,i)=>{
   const groups=new Map();
   for(const r of rows)if(r.href){const key=r.group||'';if(!groups.has(key))groups.set(key,[]);groups.get(key).push({label:shortLabel(r.source||r.title),url:r.href});}
@@ -538,8 +545,8 @@ function readme(l){
  '<p align="center">'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</p>',
  rail,
  liveWork(l),
- details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),picture('identity-meaning-'+l,t('Animated identity geometry','动态身份几何'))+'\n\n'+nameMeaning),
- '<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">',
+ details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),picture('identity-meaning-'+l,t('Animated identity geometry','动态身份几何'))+'\n\n'+centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'))),
+ centered('<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">'),
  sectionAnchor(2),heading(2,H[1]),
  picture('knowledge-'+l,t('Repository-derived knowledge space with directly named topics and observed incidence edges.','仓库衍生知识空间：真实主题、项目名称及成员关系。')),
  centered(t('Topics and repository membership are derived from public metadata; connections indicate observed associations.','主题及成员关系来自公开元数据，连线表示实际观测关联。')),
@@ -549,8 +556,8 @@ function readme(l){
  actionRail(R.map(r=>({label:shortLabel(r.name),url:r.url}))),
  indexDetail('projects',l),
  indexDetail('manifests',l),
- ...(D.publications.length?['### '+t('Publications','学术成果'),bullet(D.publications.map(p=>link(p.title,p.url||p.doi&&('https://doi.org/'+p.doi))))]:[]),
- ...(D.writing.items.length?['### '+t('Writing','写作'),bullet(D.writing.items.map(p=>link(p.title,p.url)))]:[]),
+ ...(D.publications.length?['<h3 align="center">'+t('Publications','学术成果')+'</h3>',...D.publications.map(p=>centered(esc(p.title))+'\n'+actionRail([{label:t('Publication','学术成果'),url:p.url||p.doi&&('https://doi.org/'+p.doi)}]))]:[]),
+ ...(D.writing.items.length?['<h3 align="center">'+t('Writing','写作')+'</h3>',...D.writing.items.map(p=>centered(esc(p.title))+'\n'+actionRail([{label:t('Read','阅读'),url:p.url}]))]:[]),
  sectionAnchor(4),heading(4,H[3]),
  picture('relations-'+l,t('External contribution flows and internal weighted affinity matrix.','外部贡献流场与内部加权关系矩阵。')),
  indexDetail('external',l),
@@ -587,7 +594,7 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
   await save('impact-'+locale+suffix,await impact(locale,theme,mobile));
   await save('systems-'+locale+suffix,await systems(locale,theme,mobile));
   await save('footer-'+locale+suffix,footer(locale,theme,mobile));
-  for(const [id,entry] of Object.entries(indexCatalog(locale))){const pages=indexPages(entry);for(const [i,rows] of pages.entries())await save(indexStem(id,locale,i)+suffix,indexArt(entry,rows,i,pages.length,locale,theme,mobile));}
+  for(const [id,entry] of Object.entries(catalogFor(locale))){const pages=indexPages(entry);for(const [i,rows] of pages.entries())await save(indexStem(id,locale,i)+suffix,indexArt(entry,rows,i,pages.length,locale,theme,mobile));}
  }
 }
 for(const theme of Object.keys(themes)){
