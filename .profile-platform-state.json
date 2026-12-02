@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "sourceHash": "94a19f52242ea141419d8a34146273bebccea8a8cbe9661f2d730a771f34f8e8",
+  "sourceHash": "fa81fa9f6c2416a2c364f2242d65dbde21539c7d2489c38684d180c2dd9e637c",
   "snapshot": {
     "date": "2026-12-02",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -74,7 +74,7 @@
       "stars": 12,
       "forks": 2,
       "active30": 2,
-      "contributions365": 2153,
+      "contributions365": 2154,
       "activeDays365": 46,
       "releases": 4,
       "externalPullRequests": 415
@@ -2477,7 +2477,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59289,
-              "impactScore": 625.244418
+              "impactScore": 625.242203
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -2508,7 +2508,7 @@
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
               "adoptionSignal": 107480,
-              "impactScore": 545.525347
+              "impactScore": 545.523339
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2534,7 +2534,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12816,
-              "impactScore": 463.024559
+              "impactScore": 463.022919
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -3629,7 +3629,7 @@
         "from": "2025-12-03T00:00:00.000Z",
         "to": "2026-12-02T23:59:59.000Z",
         "summary": {
-          "total": 2153,
+          "total": 2154,
           "activeDays": 46,
           "maxDay": 657,
           "longestStreak": 15
@@ -5093,7 +5093,7 @@
           ],
           [
             "2026-12-02",
-            21
+            22
           ]
         ]
       },
@@ -6737,8 +6737,8 @@
           "systems": {
             "count": 6,
             "coverage": 1,
-            "entropy": 0.9267464882527049,
-            "targetCoverage": 0.9282794381204328
+            "entropy": 0.926745456533106,
+            "targetCoverage": 0.928279273045297
           },
           "languages": {
             "count": 1,
@@ -6754,27 +6754,27 @@
           },
           "recentRepositories": {
             "count": 5,
-            "coverage": 0.9690330309856754,
+            "coverage": 0.9690330309856753,
             "entropy": 0.911910568371434,
             "targetCoverage": 0.9259056909394294
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932382039653981,
-            "targetCoverage": 0.9389181126344637
+            "entropy": 0.9932382037547777,
+            "targetCoverage": 0.9389181126007644
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.99152474970494,
-            "targetCoverage": 0.9386439599527905
+            "entropy": 0.9915247467236892,
+            "targetCoverage": 0.9386439594757903
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319184961178728,
-            "entropy": 0.7681974517986964,
-            "targetCoverage": 0.9029115922877915
+            "coverage": 0.9319184697877224,
+            "entropy": 0.768197534216531,
+            "targetCoverage": 0.902911605474645
           },
           "releases": {
             "count": 4,
@@ -6911,5 +6911,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T17:41:43.193Z"
+  "generatedAt": "2026-12-02T17:51:34.665Z"
 }
