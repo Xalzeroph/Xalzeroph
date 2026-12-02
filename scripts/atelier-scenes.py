@@ -58,13 +58,14 @@ def begin(dark):
     S.world.node_tree.nodes['Background'].inputs[0].default_value=(.23,.23,.23,1)
     S.world.node_tree.nodes['Background'].inputs[1].default_value=.65
     S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast'
-    M={'paper':mat('Ground','#11161c' if dark else '#e6eaf0',0,.78),
-       'ink':mat('Engraved graphite','#dce0e4' if dark else '#25282b',.04,.42),
-       'silver':mat('Satin titanium','#e2e4e7' if dark else '#959ca3',.56,.26),
-       'white':mat('Porcelain','#e7edf5' if dark else '#e0e1e2',.08,.28),
-       'gold':mat('Spectral violet','#a7a9e2' if dark else '#6873a1',.32,.3),
-       'blue':mat('Anodized titanium','#a9c5db' if dark else '#326d8c',.38,.28),
-       'black':mat('Carbon','#646970' if dark else '#9ca2a8',.18,.38)}
+    # Achromatic base. Warm titanium is reserved for a small semantic highlight.
+    M={'paper':mat('Ground','#171717' if dark else '#eeeeee',0,.78),
+       'ink':mat('Engraved graphite','#dedede' if dark else '#272727',.04,.42),
+       'silver':mat('Satin titanium','#dadada' if dark else '#a3a3a3',.54,.29),
+       'white':mat('Porcelain','#f0f0f0' if dark else '#e4e4e4',.08,.32),
+       'highlight':mat('Champagne titanium','#c8bbaa' if dark else '#a39686',.35,.32),
+       'accent':mat('Polished graphite','#b9b9b9' if dark else '#555555',.35,.31),
+       'black':mat('Carbon','#656565' if dark else '#979797',.18,.38)}
 def finish(filename,view=(7,-10,8)):
     bpy.context.view_layer.update()
     points=[o.matrix_world@Vector(v) for o in S.objects if o.type in {'MESH','CURVE'} for v in o.bound_box]
@@ -107,7 +108,7 @@ def knowledge(data):
     for j,(_,i,s,members) in enumerate(order):
         weight=s['score']/maxscore
         p=(2.7,.68*(j-(len(order)-1)/2),.65+.48*sqrt(weight))
-        mtl=M['blue'] if len(members)>1 else M['silver']
+        mtl=M['accent'] if len(members)>1 else M['silver']
         radius=.10+.15*sqrt(weight)
         ball(s['slug'],p,radius,mtl);ring('Weighted topic orbit',p,radius+.09,M['silver'],.68)
         label('topic:'+s['slug'],p,.2,M['ink'])
@@ -120,23 +121,21 @@ def knowledge(data):
         curve('Entity axis',[(x,-extent/2,0),(x,extent/2,0)],.012,M['black'])
 def project(data):
     # A generative technology sculpture, not an invented software architecture.
-    r,tech=data
+    r,tech,mode=data
     names=tech or ([r['language']] if r['language'] else [])
     count=max(1,len(names))
-    signature=int(hashlib.sha256((r['language']+'|'+r['name']).encode()).hexdigest()[:8],16)
-    mode=signature%3
     if mode==0:
         # Radially articulated modules; one per detected technology.
         for i in range(count):
             a=2*pi*i/count;radius=1.23+.13*sqrt(count)
             p=(radius*cos(a),radius*sin(a),.45+.30*cos(2*a))
             o=cube('Technology module '+str(i),p,(.52,.34,.18),M['silver'],.055);o.rotation_euler.z=a
-            curve('Radial guide',[(0,0,.45),p],.026,M['blue'])
+            curve('Radial guide',[(0,0,.45),p],.026,M['accent'])
             ball('Terminal',p,.075,M['white']);ring('Module coordinate',p,.32,M['silver'],.7)
-            cap=cube('Precision contact',(p[0],p[1],p[2]+.15),(.22,.15,.05),M['blue'],.015);cap.rotation_euler.z=a
+            cap=cube('Precision contact',(p[0],p[1],p[2]+.15),(.22,.15,.05),M['accent'],.015);cap.rotation_euler.z=a
         for z,rr in [(.05,1.9),(.18,1.25),(.45,.42)]:
             curve('Geometric reference',[(rr*cos(i*pi/96),rr*sin(i*pi/96),z) for i in range(192)],.017,M['silver'],True)
-        ball('Core',(0,0,.45),.32,M['blue'])
+        ball('Core',(0,0,.45),.32,M['accent'])
     elif mode==1:
         # Torus embedding of the technology set, with a wireframe coordinate family.
         for j in range(7):
@@ -145,34 +144,69 @@ def project(data):
         for i in range(count):
             u=i*2*pi/count
             pts=[((1.4+.47*cos(v*pi/36))*cos(u),(1.4+.47*cos(v*pi/36))*sin(u),.7+.47*sin(v*pi/36)) for v in range(72)]
-            curve('Meridian',pts,.026,M['blue'],True)
+            curve('Meridian',pts,.026,M['accent'],True)
             ball('Technology marker '+str(i),pts[18],.115,M['white']);ring('Meridian joint',pts[18],.19,M['silver'],.65)
-    else:
+    elif mode==2:
         # Layered assembly with structured routing and no surrounding display plinth.
         for j in range(count):
             z=.24+j*.26
             cube('Module '+str(j),(0,0,z),(2.7-j*.7/count,1.8-j*.35/count,.12),M['silver'],.045)
             for side in (-1,1):
-                curve('Layer edge',[(side*1.22,-.70,z+.07),(side*1.22,.70,z+.07)],.016,M['blue'])
+                curve('Layer edge',[(side*1.22,-.70,z+.07),(side*1.22,.70,z+.07)],.016,M['accent'])
             for k in range(5):
                 x=-1.0+k*.5
-                cube('Contact',(x,-.72,z+.08),(.1,.12,.045),M['blue'],.01)
+                cube('Contact',(x,-.72,z+.08),(.1,.12,.045),M['accent'],.01)
                 curve('Trace',[(x,-.7,z+.08),(x,-.14,z+.08),(x*.6,.16,z+.08)],.009,M['white'])
         top=.24+(count-1)*.26
-        cube('Core',(0,0,top+.18),(.55,.55,.19),M['blue'],.035)
+        cube('Core',(0,0,top+.18),(.55,.55,.19),M['accent'],.035)
         for x in (-1.14,1.14):
             for y in (-.74,.74):
                 curve('Assembly axis',[(x,y,-.03),(x,y,top+.26)],.018,M['silver'])
+    elif mode==3:
+        # Helical scaffold; technology markers occupy measured phase positions.
+        pitch=.42+count*.035
+        for k in range(3):
+            phase=k*2*pi/3
+            curve('Helical strand',[(1.03*cos(t*pi/48+phase),1.03*sin(t*pi/48+phase),.05+pitch*t/48) for t in range(193)],.030,M['silver'])
+        for j in range(count):
+            q=(j+.5)/count*4*pi;z=.05+pitch*q/pi
+            ball('Technology joint',(1.03*cos(q),1.03*sin(q),z),.16,M['accent'])
+            ring('Joint coordinate',(0,0,z),1.03,M['black'])
+        ring('Lower ring',(0,0,0),1.28,M['silver']);ring('Upper ring',(0,0,.05+4*pitch),1.28,M['silver'])
+    elif mode==4:
+        # Polyhedral enclosure, with data-bound vertices and a suspended solid core.
+        vertices=[(0,0,1.65),(0,0,-1.05)]+[(1.30*cos(i*pi/3),1.30*sin(i*pi/3),.30) for i in range(6)]
+        for i in range(6):
+            p=vertices[i+2];q=vertices[(i+1)%6+2]
+            for a,b in [(p,q),(p,vertices[0]),(p,vertices[1])]:
+                curve('Polyhedral edge',[a,b],.022,M['silver'])
+            ball('Vertex',p,.066,M['white'])
+        ball('Suspended core',(0,0,.30),.36,M['accent'])
+        for j in range(count):
+            q=2*pi*j/count;p=(.83*cos(q),.83*sin(q),.30)
+            ball('Technology marker',p,.13,M['highlight']);curve('Radial axis',[(0,0,.30),p],.012,M['black'])
+    else:
+        # Saddle surface: curved orthogonal coordinate families and technology markers.
+        def saddle(u,v):return (u,v,.65+.33*(u*u-v*v))
+        for j in range(11):
+            u=-1.25+j*.25
+            curve('U coordinate',[saddle(u,-1.25+i*.05) for i in range(51)],.012,M['silver'])
+            curve('V coordinate',[saddle(-1.25+i*.05,u) for i in range(51)],.012,M['accent'])
+        for j in range(count):
+            q=2*pi*j/count;ball('Technology marker',saddle(.85*cos(q),.85*sin(q)),.135,M['highlight'])
+        for u in (-1.25,1.25):
+            for v in (-1.25,1.25):
+                p=saddle(u,v);curve('Support',[p,(u,v,-.3)],.016,M['black'])
     # Metadata lives in the editorial vector layer, not burned into the scene.
 def relations(data):
     n=max(1,len(data));origins=[(-2.3,-.8,.55),(-2.3,0,.86),(-2.3,.8,1.17)]
-    for origin,material,name in zip(origins,[M['silver'],M['blue'],M['gold']],['Commits','Pull requests','Reviews']):
+    for origin,material,name in zip(origins,[M['silver'],M['accent'],M['highlight']],['Commits','Pull requests','Reviews']):
         ball(name,origin,.18,material);label('type:'+name,origin,.2,M['ink'])
     for i,r in enumerate(data):
         p=(2.9,(i-(n-1)/2)*.53,.4+.20*log1p(r['total']))
         ball(r['repository'],p,.105+.035*sqrt(log1p(r['total'])),M['silver']);ring('Observed endpoint orbit',p,.18+.035*sqrt(log1p(r['total'])),M['silver'],.65)
         label('external:'+r['repository'],p,.2,M['ink'])
-        for j,(key,m) in enumerate([('commits',M['silver']),('pullRequests',M['blue']),('reviews',M['gold'])]):
+        for j,(key,m) in enumerate([('commits',M['silver']),('pullRequests',M['accent']),('reviews',M['highlight'])]):
             value=r.get(key,0)
             if value:
                 a,b=Vector(origins[j]),Vector(p)
@@ -192,19 +226,42 @@ def evolution(data):
         vs.extend([(x+dx,y+dy,z) for z in (0,h) for dx,dy in [(-.12,-.255),(.12,-.255),(.12,.255),(-.12,.255)]])
         fs.extend(tuple(k+q for q in face) for face in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
     for key,(vs,fs) in buckets.items():
-        if vs:mesh('Daily contribution columns',vs,fs,[M['black'],M['silver'],M['gold']][key])
+        if vs:mesh('Daily contribution columns',vs,fs,[M['black'],M['silver'],M['highlight']][key])
     # No opaque base: daily columns are themselves the calendar.
+def composition(data):
+    # Angular extent encodes the exact observed source fraction. No artificial minimum slice.
+    total=sum(float(r['percent']) for r in data)
+    if not total:return
+    theta=0
+    for i,r in enumerate(data):
+        extent=2*pi*float(r['percent'])/total
+        if extent<=0:continue
+        steps=max(2,math.ceil(extent*40));outer=1.68;inner=.93;z=.25
+        angles=[theta+extent*j/steps for j in range(steps+1)]
+        verts=[(radius*cos(a),radius*sin(a),h) for h in (0,z) for radius in (inner,outer) for a in angles]
+        n=steps+1;faces=[]
+        for j in range(steps):
+            faces.extend([(j,j+1,n+j+1,n+j),(2*n+j,3*n+j,3*n+j+1,2*n+j+1),(j,2*n+j,2*n+j+1,j+1),(n+j,n+j+1,3*n+j+1,3*n+j)])
+        faces.extend([(0,n,3*n,2*n),(n-1,3*n-1,4*n-1,2*n-1)])
+        material=[M['silver'],M['accent'],M['white'],M['black'],M['highlight']][i%5]
+        mesh(r['name'],verts,faces,material)
+        mid=theta+extent/2
+        label('language:'+r['name'],(1.33*cos(mid),1.33*sin(mid),z),.15,M['ink'])
+        theta+=extent
+    ring('Inner reference',(0,0,.28),.88,M['silver'])
+    ring('Outer reference',(0,0,.02),1.78,M['black'])
 repos=D['repositories']['source'];nodes=D['platform']['projectGraph']['nodes']
 selected=set(D['visualModel']['selection']['researchSignals']);signals=[{k:s[k] for k in ('slug','score','repositories')} for s in D['researchSignals'] if s['slug'] in selected]
 collab=[{k:r[k] for k in ('repository','commits','pullRequests','reviews','total')} for r in D['contributions']['collaboration']['repositories']]
 projects=[{'name':r['name'],'language':r['language']} for r in repos]
 jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
       'relations':(relations,collab,(1,-4,10)),
-      'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11))}
-for r in projects:
+      'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11)),
+      'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
+for mode,r in enumerate(sorted(projects,key=lambda r:hashlib.sha256(r['name'].encode()).digest())):
     key='project-'+hashlib.sha256(r['name'].encode()).hexdigest()[:16]
     tech=next((n['technologies'] for n in nodes if n['id']==r['name']),[])
-    jobs[key]=(project,[r,tech],(6,-9,7))
+    jobs[key]=(project,[r,tech,mode%6],(6,-9,7))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
 def anchorfile(key):
