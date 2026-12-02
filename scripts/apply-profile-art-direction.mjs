@@ -38,6 +38,8 @@ const face='-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJ
 const serif=face;
 // Source units are derived from effective GitHub reading widths, not from each panel independently.
 const typography=mobile=>{const ratio=(mobile?680:1200)/(mobile?360:760);const scale=x=>Math.round(x*ratio);return {body:scale(16),label:scale(14),note:scale(13),title:scale(23),number:scale(30),heading:scale(16),small:scale(12)};};
+// Optical spacing is expressed in effective reading pixels, then projected into SVG units.
+const rhythm=mobile=>{const scale=v=>Math.round(v*(mobile?680/360:1200/760));return {edge:scale(20),fine:scale(3),inline:scale(5),close:scale(7),group:scale(12),section:scale(20),gutter:scale(18),bodyLead:scale(23),labelLead:scale(19),noteLead:scale(17),titleLead:scale(29),headingLead:scale(21)};};
 const script='Snell Roundhand, Segoe Script, URW Chancery L, Apple Chancery, Brush Script MT, cursive';
 const text=(x,y,s,size,fill,opt={})=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" font-family="'+(opt.family||face)+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+(opt.weight||400)+'" font-variant-numeric="tabular-nums" text-anchor="'+(opt.anchor||'start')+'"'+(opt.spacing?' letter-spacing="'+opt.spacing+'"':'')+(opt.length?' textLength="'+fmt(opt.length)+'" lengthAdjust="spacingAndGlyphs"':'')+(opt.italic?' font-style="italic"':'')+'>'+esc(s)+'</text>';
 const line=(x,y,X,Y,color,w=1,op=1)=>'<path d="M'+fmt(x)+' '+fmt(y)+'L'+fmt(X)+' '+fmt(Y)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" opacity="'+op+'"/>';
@@ -185,8 +187,8 @@ function pack(rows,top,bottom,anchorY){
 
 // One composition per domain. Geometry and annotation are rendered in a shared coordinate system.
 function design(theme,mobile,domain){
- const w=mobile?680:1200,p=mobile?26:38,t=domainTheme(theme,domain),ty=typography(mobile);
- return {w,p,t,ty,inner:w-2*p};
+ const w=mobile?680:1200,g=rhythm(mobile),p=g.edge,t=domainTheme(theme,domain),ty=typography(mobile);
+ return {w,p,t,ty,g,inner:w-2*p};
 }
 const dot=(x,y,r,color,op=1)=>'<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+fmt(r)+'" fill="'+color+'" opacity="'+op+'"/>';
 const rect=(x,y,w,h,color,op=1,r=0)=>'<rect x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(Math.max(0,w))+'" height="'+fmt(Math.max(0,h))+'" rx="'+fmt(r)+'" fill="'+color+'" opacity="'+op+'"/>';
@@ -196,20 +198,27 @@ function seam(d,y){
  return '<path d="M'+p+' '+y+' Q'+fmt(mid*.65)+' '+(y-13)+' '+mid+' '+y+' T'+(w-p)+' '+y+'" fill="none" stroke="'+t.line+'" stroke-width=".85" opacity=".55"/>'+dot(mid,y,2.6,t.accent,.75);
 }
 function measureText(d,l,y,title,note){
- const {w,t,ty,inner}=d;let b=text(w/2,y,title,ty.heading,t.ink,{anchor:'middle',weight:650});let lines=split(note,inner/ty.note);b+=labelLines(lines,w/2,y+ty.note+9,ty.note,t.muted,ty.note+5,{anchor:'middle'});return {b,y:y+ty.note+9+lines.length*(ty.note+5)+12};
+ const {w,t,ty,inner,g}=d;
+ const titles=split(title,inner/ty.heading),notes=split(note,inner/ty.note);
+ let b=labelLines(titles,w/2,y,ty.heading,t.ink,g.headingLead,{anchor:'middle',weight:650});
+ const titleBottom=y+(titles.length-1)*g.headingLead;
+ if(!notes.length)return {b,y:titleBottom+g.group};
+ const noteY=titleBottom+ty.note+g.close;
+ b+=labelLines(notes,w/2,noteY,ty.note,t.muted,g.noteLead,{anchor:'middle'});
+ return {b,y:noteY+(notes.length-1)*g.noteLead+g.group};
 }
 function isometricCube(x,y,a,b,h,t){
  const A=fmt(x-a),B=fmt(x+a),X=fmt(x),Y=fmt(y),U=fmt(y-b),D=fmt(y+b),H=fmt(y+h),DH=fmt(y+b+h);
  return '<g stroke="'+t.line+'" stroke-width=".7" stroke-linejoin="round"><path d="M'+A+' '+Y+'L'+X+' '+U+'L'+B+' '+Y+'L'+X+' '+D+'Z" fill="'+t.strong+'"/><path d="M'+A+' '+Y+'L'+X+' '+D+'V'+DH+'L'+A+' '+H+'Z" fill="'+t.muted+'"/><path d="M'+X+' '+D+'L'+B+' '+Y+'V'+H+'L'+X+' '+DH+'Z" fill="'+t.accent+'"/></g>';
 }
 function sectionMetric(d,x,y,v,label,sub=''){
- const {t,ty}=d;let b=text(x,y,String(v),ty.number,t.ink,{anchor:'middle',weight:620})+text(x,y+ty.label+9,label,ty.label,t.muted,{anchor:'middle'});if(sub)b+=text(x,y+ty.label+ty.note+14,sub,ty.note,t.muted,{anchor:'middle'});return b;
+ const {t,ty,g}=d;let b=text(x,y,String(v),ty.number,t.ink,{anchor:'middle',weight:620})+text(x,y+ty.label+g.close,label,ty.label,t.muted,{anchor:'middle'});if(sub)b+=text(x,y+ty.label+g.close+g.noteLead,sub,ty.note,t.muted,{anchor:'middle'});return b;
 }
 function fitText(x,y,v,size,color,max,opt={}){
  return text(x,y,v,size,color,{...opt,length:units(v)*size>max?max:undefined});
 }
 async function network(key,l,theme,mobile){
- const d=design(theme,mobile,key==='knowledge'?'knowledge':'relations'),{w,p,t,ty,inner}=d,knowledge=key==='knowledge';
+ const d=design(theme,mobile,key==='knowledge'?'knowledge':'relations'),{w,p,t,ty,g,inner}=d,knowledge=key==='knowledge';
  const positions=JSON.parse(await fs.readFile(path.join(A,key+'-anchors.json'),'utf8'));
  const topicMap=new Map(signals.map(v=>[v.slug,v])),external=new Map(C.repositories.map(v=>[v.repository,v]));
  const totals=knowledge?null:C.repositories.reduce((a,r)=>[a[0]+r.commits,a[1]+r.pullRequests,a[2]+r.reviews],[0,0,0]);
@@ -223,17 +232,17 @@ async function network(key,l,theme,mobile){
   if(kind==='topic'){const v=topicMap.get(name);r.name=name.replace(/-/g,' ');r.weight=v?.score||0;r.notes=[T(l,'Weight ','权重 ')+r.weight.toFixed(2)];}
   if(kind==='type'){const names=['Commits','Pull requests','Reviews'],i=names.indexOf(name);r.name=T(l,name,['提交','合并请求','审查'][i]||name);r.notes=[num(totals[i])];}
   if(kind==='external'){const v=external.get(name),i=name.indexOf('/');r.name=name.slice(i+1);r.notes=[name.slice(0,i),[v?.commits,v?.pullRequests,v?.reviews].map(num).join(' / ')];r.weight=v?.total||0;}
-  const rw=(left?railL:railR)-13;
+  const rw=(left?railL:railR)-g.gutter;
   r.lines=split(r.name,rw/ty.label);r.noteLines=split(r.notes.join(' · '),rw/ty.note);
-  r.height=r.lines.length*(ty.label+4)+r.noteLines.length*(ty.note+4)+13;
+  r.height=r.lines.length*g.labelLead+r.noteLines.length*g.noteLead+g.close;
   rails[left?0:1].push(r);
  }
- let y=ty.heading+13,b='';
- const h=measureText(d,l,y,head,knowledge?T(l,'Topic weight and observed technologies are attached to their own objects.','主题权重与观测技术直接附着于对应对象。'):T(l,'Three observed contribution types · counts are shown at their endpoints.','三类观测贡献 · 数值直接标注于对应端点。'));b+=h.b;y=h.y+15;
- const top=y+ty.label+17,all=rails.flat(),coords=all.map(r=>r.a);
+ let y=ty.heading+g.close,b='';
+ const h=measureText(d,l,y,head,knowledge?T(l,'Topic weight and observed technologies are attached to their own objects.','主题权重与观测技术直接附着于对应对象。'):T(l,'Three observed contribution types · counts are shown at their endpoints.','三类观测贡献 · 数值直接标注于对应端点。'));b+=h.b;y=h.y+ty.label;
+ const top=y+g.group,all=rails.flat(),coords=all.map(r=>r.a);
  const bounds=[Math.max(0,Math.min(...coords.map(v=>v[0]))-.10),Math.max(0,Math.min(...coords.map(v=>v[1]))-.13),Math.min(1,Math.max(...coords.map(v=>v[0]))+.10),Math.min(1,Math.max(...coords.map(v=>v[1]))+.13)];
  const imgW=inner-railL-railR,imgX=p+railL,cropW=(bounds[2]-bounds[0])*1000,cropH=(bounds[3]-bounds[1])*680,imgH=imgW*cropH/cropW;
- const bodyH=Math.max(imgH+20,...rails.map(a=>a.reduce((sum,r)=>sum+r.height,0)))+16,imgY=top+(bodyH-imgH)/2;
+ const bodyH=Math.max(imgH,...rails.map(a=>a.reduce((sum,r)=>sum+r.height,0)))+g.close,imgY=top+(bodyH-imgH)/2;
  b+=text(p+railL/2,y,knowledge?T(l,'Source repositories','源码仓库'):T(l,'Contribution type','贡献类型'),ty.label,t.muted,{anchor:'middle',weight:600})+text(w-p-railR/2,y,knowledge?T(l,'Research signals','研究信号'):T(l,'External repositories','外部仓库'),ty.label,t.muted,{anchor:'middle',weight:600});
  b+='<svg x="'+imgX+'" y="'+fmt(imgY)+'" width="'+fmt(imgW)+'" height="'+fmt(imgH)+'" viewBox="'+fmt(bounds[0]*1000)+' '+fmt(bounds[1]*680)+' '+fmt(cropW)+' '+fmt(cropH)+'">'+image(await png(key,theme),0,0,1000,680)+'</svg>';
  const project=(a)=>[imgX+(a[0]-bounds[0])/(bounds[2]-bounds[0])*imgW,imgY+(a[1]-bounds[1])/(bounds[3]-bounds[1])*imgH];
@@ -244,36 +253,36 @@ async function network(key,l,theme,mobile){
   for(const r of rows){
    const [ax,ay]=project(r.a),yy=r.y+ty.label*.6,edge=side?w-p-railR+8:p+railL-8,x=side?w-p-railR/2:p+railL/2,anchor='middle';
    b+='<path d="M'+fmt(ax)+' '+fmt(ay)+' Q'+fmt(edge)+' '+fmt(ay)+' '+fmt(edge)+' '+fmt(yy)+'" fill="none" stroke="'+t.line+'" stroke-width="1" opacity=".73"/>'+dot(ax,ay,2.7,t.accent);
-   b+=labelLines(r.lines,x,r.y+ty.label,ty.label,t.ink,ty.label+4,{anchor,weight:550});
-   b+=labelLines(r.noteLines,x,r.y+r.lines.length*(ty.label+4)+ty.note,ty.note,t.muted,ty.note+4,{anchor});
+   b+=labelLines(r.lines,x,r.y+ty.label,ty.label,t.ink,g.labelLead,{anchor,weight:550});
+   b+=labelLines(r.noteLines,x,r.y+(r.lines.length-1)*g.labelLead+ty.label+g.noteLead,ty.note,t.muted,g.noteLead,{anchor});
    if(side&&r.weight>0){const length=(railR-24)*r.weight/maxWeight,base=r.y+r.height-4;b+=line(w-p-railR/2-length/2,base,w-p-railR/2+length/2,base,t.accent,2,.75);}
   }
  }
  // Animate real endpoints, not fictional connecting paths; the static Blender incidence remains readable.
  for(const r of rails[1])if(r.weight>0){const [x,yy]=project(r.a);b+='<circle cx="'+fmt(x)+'" cy="'+fmt(yy)+'" r="5" fill="none" stroke="'+t.accent+'" opacity=".4"><animate attributeName="r" values="4;8;4" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;0;.4" dur="5s" repeatCount="indefinite"/></circle>';}
- y=top+bodyH+20;b+=seam(d,y);y+=ty.heading+21;
+ y=top+bodyH+g.group;b+=seam(d,y);y+=ty.heading+g.group;
  if(knowledge){
   const m=measureText(d,l,y,T(l,'Engineering vocabulary','工程技术词汇'),T(l,'Repository counts · the same source set as the incidence field above','仓库数量 · 与上方关联空间共享同一源码集合'));b+=m.b;y=m.y;
-  const max=Math.max(1,...tech.map(v=>v.count)),cols=mobile?2:3,cw=inner/cols,step=ty.label+16,towerH=max*12+step*2;
-  for(const [i,v] of tech.entries()){const cx=p+(i%cols+.5)*cw,base=y+max*12+Math.floor(i/cols)*towerH;
-   for(let k=0;k<v.count;k++)b+=isometricCube(cx,base-k*12,18,9,11,t);
-   b+=text(cx,base+ty.label+24,v.name,ty.label,t.ink,{anchor:'middle',weight:550})+text(cx,base+ty.label+ty.note+29,num(v.count),ty.note,t.muted,{anchor:'middle'});
-  }y+=Math.ceil(tech.length/cols)*towerH+ty.label+ty.note+18;
+  const max=Math.max(1,...tech.map(v=>v.count)),cols=mobile?2:3,cw=inner/cols,step=g.labelLead,towerH=max*g.close+g.labelLead+g.noteLead+g.group;
+  for(const [i,v] of tech.entries()){const cx=p+(i%cols+.5)*cw,base=y+max*g.close+Math.floor(i/cols)*towerH;
+   for(let k=0;k<v.count;k++)b+=isometricCube(cx,base-k*g.close,g.close*1.5,g.close*.75,g.close*.9,t);
+   b+=text(cx,base+ty.label+g.group,v.name,ty.label,t.ink,{anchor:'middle',weight:550})+text(cx,base+ty.label+g.group+g.noteLead,num(v.count),ty.note,t.muted,{anchor:'middle'});
+  }y+=Math.ceil(tech.length/cols)*towerH+g.close;
  }else{
-  const m=measureText(d,l,y,T(l,'Weighted project orbits','项目加权轨道'),T(l,'One bridge per observed relation; elevation and thickness encode similarity. Rings are reference coordinates.','每座桥对应实际关系，桥高与粗细编码相似度；圆环仅为参考坐标。'));b+=m.b;y=m.y+15;
+  const m=measureText(d,l,y,T(l,'Weighted project orbits','项目加权轨道'),T(l,'One bridge per observed relation; elevation and thickness encode similarity. Rings are reference coordinates.','每座桥对应实际关系，桥高与粗细编码相似度；圆环仅为参考坐标。'));b+=m.b;y=m.y;
   const a=await affinityArt(d,l,theme,mobile,y);b+=a.b;y=a.y;
  }
- return svg(w,Math.ceil(y+12),head,b);
+ return svg(w,Math.ceil(y+g.close),head,b);
 }
 async function affinityArt(d,l,theme,mobile,top){
- const {w,p,t,ty,inner}=d,positions=JSON.parse(await fs.readFile(path.join(A,'affinity-anchors.json'),'utf8'));
- const iw=inner*(mobile?.57:.68),ih=iw*.68,ix=(w-iw)/2,iy=top+ty.label+20;
+ const {w,p,t,ty,g,inner}=d,positions=JSON.parse(await fs.readFile(path.join(A,'affinity-anchors.json'),'utf8'));
+ const iw=inner*(mobile?.57:.68),ih=iw*.68,ix=(w-iw)/2,iy=top+g.close;
  let b=image(await png('affinity',theme),ix,iy,iw,ih),rows=[[],[]];
  const project=a=>[ix+a[0]*iw,iy+a[1]*ih],railW=(w-iw)/2+p*.4;
  for(const r of R){
   const a=positions['node:'+r.name];if(!a)continue;
   const [ax,ay]=project(a),side=ax<w/2?0:1,lines=split(r.name,(railW-12)/ty.label);
-  rows[side].push({ax,ay,lines,height:lines.length*(ty.label+4)+12});
+  rows[side].push({ax,ay,lines,height:lines.length*g.labelLead+g.close});
  }
  for(const [side,labels] of rows.entries()){
   labels.sort((a,b)=>a.ay-b.ay);
@@ -281,7 +290,7 @@ async function affinityArt(d,l,theme,mobile,top){
   for(const r of labels){
    const x=side?w-railW/2:railW/2,edge=side?ix+iw:ix,yy=r.y+ty.label/2+4;
    b+='<path d="M'+fmt(r.ax)+' '+fmt(r.ay)+' Q'+fmt(edge)+' '+fmt(r.ay)+' '+fmt(edge)+' '+fmt(yy)+' L'+fmt(side?x-railW*.36:x+railW*.36)+' '+fmt(yy)+'" fill="none" stroke="'+t.line+'" stroke-width=".85" opacity=".7"/>';
-   b+=labelLines(r.lines,x,r.y+ty.label,ty.label,t.ink,ty.label+4,{anchor:'middle',weight:550});
+   b+=labelLines(r.lines,x,r.y+ty.label,ty.label,t.ink,g.labelLead,{anchor:'middle',weight:550});
   }
  }
  const occupied=[],edges=P.projectGraph.edges.slice().sort((a,b)=>b.weight-a.weight);
@@ -297,38 +306,42 @@ async function affinityArt(d,l,theme,mobile,top){
   occupied.push({x,y,w:bw});
   b+=line(ax,ay,x,y+bh/2,t.line,.9,.8)+rect(x-bw/2,y,bw,bh,t.quiet,.98,4)+text(x,y+ty.note,v,ty.note,t.ink,{anchor:'middle',weight:650});
  }
- let y=iy+Math.max(ih,...rows.map(a=>a.reduce((n,r)=>n+r.height,0)))+ty.note+24;
+ let y=iy+Math.max(ih,...rows.map(a=>a.reduce((n,r)=>n+r.height,0)))+ty.note+g.close;
  const types=[...new Set(edges.flatMap(e=>Object.entries(e.signals).filter(([,v])=>v>0).map(([k])=>k)))];
- if(types.length){const lines=split(T(l,'Similarity signals: ','相似度信号：')+types.join(' · '),inner/ty.note);b+=labelLines(lines,w/2,y,ty.note,t.muted,ty.note+5,{anchor:'middle'});y+=lines.length*(ty.note+5);}
- return {b,y:y+12};
+ if(types.length){const lines=split(T(l,'Similarity signals: ','相似度信号：')+types.join(' · '),inner/ty.note);b+=labelLines(lines,w/2,y,ty.note,t.muted,g.noteLead,{anchor:'middle'});y+=(lines.length-1)*g.noteLead+g.close;}
+ return {b,y:y+g.close};
 }
 async function systems(l,theme,mobile){
- const d=design(theme,mobile,'systems'),{w,p,t,ty,inner}=d;
- const m=measureText(d,l,ty.heading+14,T(l,'Engineered systems','工程系统'),T(l,'Independent mathematical sculptures · one per source implementation.','独立数学雕塑 · 每个源码项目对应一种几何形态。'));
- let y=m.y+20,b=m.b;
- const cols=mobile?1:2,gap=mobile?0:30,cw=(inner-gap)/cols;
+ const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d;
+ const m=measureText(d,l,ty.heading+g.close,T(l,'Engineered systems','工程系统'),T(l,'Independent mathematical sculptures · one per source implementation.','独立数学雕塑 · 每个源码项目对应一种几何形态。'));
+ let y=m.y,b=m.b;
+ const cols=mobile?1:2,gap=mobile?0:g.gutter,cw=(inner-gap)/cols;
  for(let i=0;i<R.length;i+=cols){
-  const rows=R.slice(i,i+cols),placed=[];let maxH=0;
+  const rows=R.slice(i,i+cols),placed=[];
   for(const [j,r] of rows.entries()){
-   const cx=w/2+(j-(rows.length-1)/2)*(cw+gap),tw=cw-26;
+   const cx=w/2+(j-(rows.length-1)/2)*(cw+gap),tw=cw-2*g.close;
    const name=split(r.name,tw/ty.title),desc=split(r.description||'',tw/ty.body),tags=split([...(graph.get(r.name)?.technologies||[]),r.license].filter(Boolean).join(' · '),tw/ty.note);
    const iw=Math.min(tw,mobile?540:480),ih=iw*.68;
-   const height=name.length*(ty.title+7)+ih+desc.length*(ty.body+8)+tags.length*(ty.note+6)+68;
-   placed.push({r,cx,name,desc,tags,iw,ih});maxH=Math.max(maxH,height);
+   placed.push({r,cx,name,desc,tags,iw,ih});
   }
+  const titleY=y+ty.title,titleBottom=titleY+(Math.max(...placed.map(v=>v.name.length))-1)*g.titleLead;
+  // The source camera already fits geometry, so do not add a second optical margin.
+  const imageY=titleBottom+g.inline;
+  const imageBottom=imageY+Math.max(...placed.map(v=>v.ih));
+  const bodyY=imageBottom+ty.body+g.fine;
+  const bodyBottom=bodyY+Math.max(0,Math.max(...placed.map(v=>v.desc.length))-1)*g.bodyLead;
+  const tagY=bodyBottom+ty.note+g.close;
+  const tagBottom=tagY+Math.max(0,Math.max(...placed.map(v=>v.tags.length))-1)*g.noteLead;
   for(const a of placed){
-   let yy=y+ty.title;
-   b+=labelLines(a.name,a.cx,yy,ty.title,t.ink,ty.title+7,{anchor:'middle',weight:650});
-   yy+=a.name.length*(ty.title+7)+5;
-   b+=image(await png(projectKey(a.r),theme),a.cx-a.iw/2,yy,a.iw,a.ih);
-   yy+=a.ih+ty.body;
-   b+=labelLines(a.desc,a.cx,yy,ty.body,t.ink,ty.body+8,{anchor:'middle'});
-   yy+=a.desc.length*(ty.body+8)+10;
-   b+=labelLines(a.tags,a.cx,yy,ty.note,t.muted,ty.note+6,{anchor:'middle'});
+   b+=labelLines(a.name,a.cx,titleY,ty.title,t.ink,g.titleLead,{anchor:'middle',weight:650});
+   b+=image(await png(projectKey(a.r),theme),a.cx-a.iw/2,imageY,a.iw,a.ih);
+   b+=labelLines(a.desc,a.cx,bodyY,ty.body,t.ink,g.bodyLead,{anchor:'middle'});
+   b+=labelLines(a.tags,a.cx,tagY,ty.note,t.muted,g.noteLead,{anchor:'middle'});
   }
-  y+=maxH;b+=seam(d,y);y+=20;
+  y=tagBottom+g.group;
+  if(i+cols<R.length){b+=seam(d,y);y+=g.group;}
  }
- return svg(w,Math.ceil(y+8),T(l,'Engineering systems portfolio','工程系统作品集'),b);
+ return svg(w,Math.ceil(y+g.fine),T(l,'Engineering systems portfolio','工程系统作品集'),b);
 }
 async function evolution(l,theme,mobile){
  const d=design(theme,mobile,'evolution'),{w,p,t,ty,inner}=d,cur=D.contributions.current,prev=D.contributions.previous;
@@ -480,63 +493,63 @@ const detailTitles={knowledge:['Additional knowledge constellations','其余知�
 const detailStem=(id,l,i)=>'detail-'+id+'-'+l+'-'+(i+1);
 const detailLabel=(l,id)=>T(l,...detailTitles[id]);
 function topicAtlas(rows,l,theme,mobile){
- const d=design(theme,mobile,'knowledge'),{w,p,t,ty,inner}=d;
- const m=measureText(d,l,ty.heading+15,detailLabel(l,'knowledge'),T(l,'Clusters share the same observed repository membership; marker radius follows topic weight.','具有相同仓库归属的主题组成星群；标记半径随主题权重变化。'));
+ const d=design(theme,mobile,'knowledge'),{w,p,t,ty,g,inner}=d;
+ const m=measureText(d,l,ty.heading+g.close,detailLabel(l,'knowledge'),T(l,'Clusters share the same observed repository membership; marker radius follows topic weight.','具有相同仓库归属的主题组成星群；标记半径随主题权重变化。'));
  let y=m.y,b=m.b;const max=Math.max(1,...D.researchSignals.map(v=>v.score));
  for(const [key,group] of grouped(rows,v=>v.repositories.slice().sort().join(' · '))){
-  const names=split(key,inner/ty.note);b+=labelLines(names,w/2,y+ty.note,ty.note,t.muted,ty.note+4,{anchor:'middle',weight:600});y+=names.length*(ty.note+4)+20;
+  const names=split(key,inner/ty.note);b+=labelLines(names,w/2,y+ty.note,ty.note,t.muted,ty.note+4,{anchor:'middle',weight:600});y+=names.length*g.noteLead+g.close;
   const cols=mobile?2:3,cw=inner/cols;
   for(let i=0;i<group.length;i+=cols){
-   const band=group.slice(i,i+cols),labels=band.map(v=>split(v.slug.replace(/-/g,' '),(cw-14)/ty.label)),height=Math.max(...labels.map(v=>v.length))*(ty.label+4)+ty.note+62;
+   const band=group.slice(i,i+cols),labels=band.map(v=>split(v.slug.replace(/-/g,' '),(cw-14)/ty.label)),height=Math.max(...labels.map(v=>v.length))*g.labelLead+g.noteLead+2*g.group+28;
    for(const [j,v] of band.entries()){
     const x=w/2+(j-(band.length-1)/2)*cw,r=8+19*Math.sqrt(v.score/max);
     b+='<ellipse cx="'+fmt(x)+'" cy="'+fmt(y+27)+'" rx="'+fmt(r+12)+'" ry="'+fmt((r+12)*.40)+'" fill="none" stroke="'+t.line+'" stroke-width=".8" transform="rotate(-17 '+fmt(x)+' '+fmt(y+27)+')"/>';
     b+=dot(x+2,y+29,r,t.line,.32)+dot(x,y+26,r,t.accent,.85)+dot(x-r*.28,y+26-r*.30,r*.30,t.strong,.65);
-    b+=labelLines(labels[j],x,y+63,ty.label,t.ink,ty.label+4,{anchor:'middle',weight:550});
-    b+=text(x,y+63+labels[j].length*(ty.label+4),Number(v.score).toFixed(2),ty.note,t.muted,{anchor:'middle'});
+    b+=labelLines(labels[j],x,y+63,ty.label,t.ink,g.labelLead,{anchor:'middle',weight:550});
+    b+=text(x,y+63+labels[j].length*g.labelLead,Number(v.score).toFixed(2),ty.note,t.muted,{anchor:'middle'});
    }
-   y+=height+10;
+   y+=height+g.fine;
   }
-  y+=10;b+=seam(d,y);y+=20;
+  y+=g.close;b+=seam(d,y);y+=g.group;
  }
  return svg(w,Math.ceil(y),detailLabel(l,'knowledge'),b);
 }
 function dependencyMosaic(rows,l,theme,mobile){
- const d=design(theme,mobile,'systems'),{w,p,t,ty,inner}=d,{r,tokens,manifests}=rows[0];
- const m=measureText(d,l,ty.heading+15,r.name,T(l,'Extracted manifest tokens, not verified runtime dependencies.','配置文件提取词项，不等同于已验证的运行时依赖。'));let y=m.y+14,b=m.b;
- const words=tokens.map(v=>({v,width:Math.min(inner,Math.max(ty.label*3,units(v)*ty.label+32))}));
+ const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d,{r,tokens,manifests}=rows[0];
+ const m=measureText(d,l,ty.heading+15,r.name,T(l,'Extracted manifest tokens, not verified runtime dependencies.','配置文件提取词项，不等同于已验证的运行时依赖。'));let y=m.y,b=m.b;
+ const words=tokens.map(v=>({v,width:Math.min(inner,Math.max(ty.label*3,units(v)*ty.label+2*g.close))}));
  const bands=[];let band=[],used=0;
- for(const v of words){if(band.length&&used+v.width+12>inner){bands.push(band);band=[];used=0;}band.push(v);used+=v.width+12;}if(band.length)bands.push(band);
+ for(const v of words){if(band.length&&used+v.width+g.inline>inner){bands.push(band);band=[];used=0;}band.push(v);used+=v.width+g.inline;}if(band.length)bands.push(band);
  for(const row of bands){
-  const total=row.reduce((a,v)=>a+v.width,0)+(row.length-1)*12;let x=(w-total)/2;
+  const total=row.reduce((a,v)=>a+v.width,0)+(row.length-1)*g.inline;let x=(w-total)/2;
   for(const v of row){
-   const h=ty.label+28;
+   const h=ty.label+2*g.close;
    b+='<path d="M'+fmt(x)+' '+fmt(y+7)+'l8 -7 H'+fmt(x+v.width-8)+'l8 7 V'+fmt(y+h-7)+'l-8 7 H'+fmt(x+8)+'l-8 -7Z" fill="'+t.quiet+'" stroke="'+t.line+'" stroke-width=".7" opacity=".8"/>';
-   b+=fitText(x+v.width/2,y+h*.67,v.v,ty.label,t.ink,v.width-16,{anchor:'middle'});x+=v.width+12;
+   b+=fitText(x+v.width/2,y+h*.67,v.v,ty.label,t.ink,v.width-16,{anchor:'middle'});x+=v.width+g.inline;
   }
-  y+=ty.label+40;
+  y+=ty.label+2*g.close+g.inline;
  }
  if(!tokens.length){b+=text(w/2,y+ty.note,T(l,'No dependency tokens were extracted','未提取依赖词项'),ty.note,t.muted,{anchor:'middle'});y+=ty.note+30;}
  if(manifests.length){y+=ty.note+12;const labels=split(manifests.map(v=>v.path).join(' · '),inner/ty.note);b+=labelLines(labels,w/2,y,ty.note,t.muted,ty.note+5,{anchor:'middle'});y+=labels.length*(ty.note+5);}
- return svg(w,Math.ceil(y+20),r.name,b);
+ return svg(w,Math.ceil(y+g.close),r.name,b);
 }
 function chronicle(rows,l,theme,mobile,isPR){
- const d=design(theme,mobile,isPR?'relations':'evolution'),{w,p,t,ty,inner}=d;
- const m=measureText(d,l,ty.heading+15,detailLabel(l,isPR?'prs':'events'),T(l,'Observed records in reverse chronological order','实际记录按时间倒序排列'));
- let y=m.y+15,b=m.b;const spine=mobile?p+17:w/2,placed=[];
+ const d=design(theme,mobile,isPR?'relations':'evolution'),{w,p,t,ty,g,inner}=d;
+ const m=measureText(d,l,ty.heading+g.close,detailLabel(l,isPR?'prs':'events'),T(l,'Observed records in reverse chronological order','实际记录按时间倒序排列'));
+ let y=m.y,b=m.b;const spine=mobile?p+g.close:w/2,placed=[];
  for(const [i,v] of rows.entries()){
   const title=isPR?v.title:v.key,meta=isPR?v.repository+' #'+v.number+' · '+v.state:v.type;
   const tw=mobile?inner-54:inner*.43,side=mobile||i%2===0?1:-1,x=mobile?(spine+22+w-p)/2:w/2+side*(inner*.265);
   const lines=split(title,tw/ty.label),notes=split(meta,tw/ty.note);
-  const h=ty.small+lines.length*(ty.label+5)+notes.length*(ty.note+4)+46,cy=y+h*.30;
+  const h=ty.small+lines.length*g.labelLead+notes.length*g.noteLead+g.group+g.close,cy=y+h*.30;
   placed.push(cy);b+=line(spine,cy,mobile?spine+18:w/2+side*inner*.045,cy,t.line,1,.6)+dot(spine,cy,4,t.accent);
   b+=text(x,y+ty.small,date(v.occurredAt),ty.small,t.muted,{anchor:'middle'});
-  b+=labelLines(lines,x,y+ty.small+ty.label+8,ty.label,t.ink,ty.label+5,{anchor:'middle',weight:550});
-  b+=labelLines(notes,x,y+ty.small+lines.length*(ty.label+5)+ty.note+10,ty.note,t.muted,ty.note+4,{anchor:'middle'});
+  b+=labelLines(lines,x,y+ty.small+ty.label+g.inline,ty.label,t.ink,g.labelLead,{anchor:'middle',weight:550});
+  b+=labelLines(notes,x,y+ty.small+lines.length*g.labelLead+ty.note+g.inline,ty.note,t.muted,g.noteLead,{anchor:'middle'});
   y+=h;
  }
  if(placed.length>1)b=line(spine,placed[0],spine,placed.at(-1),t.line,1,.45)+b;
- return svg(w,Math.ceil(y+12),detailLabel(l,isPR?'prs':'events'),b);
+ return svg(w,Math.ceil(y+g.close),detailLabel(l,isPR?'prs':'events'),b);
 }
 function detailArt(id,rows,l,theme,mobile){
  if(id==='knowledge')return topicAtlas(rows,l,theme,mobile);
