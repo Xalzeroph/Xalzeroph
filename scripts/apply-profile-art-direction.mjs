@@ -231,13 +231,13 @@ async function network(key,l,theme,mobile){
   for(const [i,v] of tech.entries()){const x=p+i%cols*cw,yy=y+Math.floor(i/cols)*(ty.label+27);b+=fitText(x,yy,v.name,ty.label,t.ink,cw-ty.label*2.7,{weight:500})+text(x+cw-12,yy,num(v.count),ty.label,t.ink,{anchor:'end',weight:600});b+=line(x,yy+10,x+cw-12,yy+10,t.line,1,.25)+line(x,yy+10,x+(cw-12)*v.count/max,yy+10,t.accent,2,.8);}
   y+=Math.ceil(tech.length/cols)*(ty.label+27);
  }else{
-  const m=measureText(d,l,y,T(l,'Internal affinity geometry','内部项目关系几何'),T(l,'Edge width follows observed similarity; names identify the same source repositories.','边宽表示观测相似度；节点对应相同的源码仓库。'));b+=m.b;y=m.y;
-  const nodes=R.map(v=>v.name),n=nodes.length,nh=ty.label+14,left=p+Math.min(inner*.48,Math.max(...nodes.map(v=>units(v)*ty.label),ty.label*5)+14),cw=(w-p-left)/Math.max(1,n),matrixY=y+ty.note*2;
+  const m=measureText(d,l,y,T(l,'Internal affinity geometry','内部项目关系几何'),T(l,'Marker area follows observed similarity; names identify the same source repositories.','标记面积表示观测相似度；行列对应相同的源码仓库。'));b+=m.b;y=m.y;
+  const nodes=R.map(v=>v.name),n=nodes.length,nh=ty.label+14,left=p+Math.min(inner*.48,Math.max(...nodes.map(v=>units(v)*ty.label),ty.label*5)+14),cw=(w-p-left)/Math.max(1,n),matrixY=y+Math.max(ty.note*2,...nodes.map(v=>units(v)*ty.small))+15;
   const edges=new Map(P.projectGraph.edges.flatMap(e=>[[e.source+'\0'+e.target,e.weight],[e.target+'\0'+e.source,e.weight]]));
   // Direct names label both axes; a mirror-symmetric matrix is the exact weighted graph.
   for(const [i,name] of nodes.entries()){
    const yy=matrixY+i*nh+nh*.7;b+=fitText(p,yy,name,ty.label,t.ink,left-p-12);
-   const x=left+(i+.5)*cw;b+='<text transform="translate('+fmt(x)+' '+fmt(matrixY-6)+') rotate(-42)" font-family="'+face+'" font-size="'+ty.small+'" fill="'+t.muted+'" text-anchor="start">'+esc(name)+'</text>';
+   const x=left+(i+.5)*cw;b+='<text transform="translate('+fmt(x)+' '+fmt(matrixY-6)+') rotate(-90)" font-family="'+face+'" font-size="'+ty.small+'" fill="'+t.muted+'" text-anchor="start">'+esc(name)+'</text>';
    for(const [j,other] of nodes.entries()){
     const v=edges.get(name+'\0'+other)||0,xx=left+(j+.5)*cw;
     if(i===j){b+=line(xx-4,yy-6,xx+4,yy-6,t.line,1,.4);continue}
@@ -256,7 +256,7 @@ async function systems(l,theme,mobile){
  // Alternating visual masses share a continuous assembly spine, rather than separate cards.
  const cx=mobile?p+15:w*.5,placed=[];
  for(const [i,r] of rows.entries()){
-  const visualW=mobile?Math.round(inner*.44):Math.round(inner*.38),textW=mobile?inner-visualW-45:inner*.52;
+  const visualW=mobile?Math.round(inner*.44):Math.round(inner*.43),textW=mobile?inner-visualW-45:inner*.44;
   const desc=split(r.description||T(l,'No description supplied by repository','仓库未提供描述'),textW/ty.body);
   const tags=split([...(graph.get(r.name)?.technologies||[]),r.license].filter(Boolean).join(' · '),textW/ty.note);
   const name=split(r.name,textW/ty.title),blockH=Math.max(visualW*.68+16,name.length*(ty.title+7)+desc.length*(ty.body+8)+tags.length*(ty.note+6)+59);
@@ -283,36 +283,36 @@ async function systems(l,theme,mobile){
 async function evolution(l,theme,mobile){
  const d=design(theme,mobile),{w,p,t,ty,inner}=d,cur=D.contributions.current,prev=D.contributions.previous;
  const days=cur.days,previous=prev.days,n=days.length,first=Date.parse(days[0]?.[0]||cur.from),last=Date.parse(days.at(-1)?.[0]||cur.to),span=Math.max(1,last-first),dayMs=86400000;
- const offset=(new Date(first).getUTCDay()+6)%7,weeks=Math.ceil((n+offset)/7),left=p+ty.note*2.0,right=w-p,step=(right-left)/Math.max(1,weeks),cell=Math.max(1,step-1.6);
- const X=dt=>left+(right-left)*Math.max(0,Math.min(1,(Date.parse(dt)-first)/span)),max=Math.max(1,...days.map(v=>v[1]),...previous.map(v=>v[1]));
+ const offset=(new Date(first).getUTCDay()+6)%7,prevOffset=(new Date(previous[0]?.[0]||prev.from).getUTCDay()+6)%7,weeks=Math.max(Math.ceil((n+offset)/7),Math.ceil((previous.length+prevOffset)/7)),left=p+ty.note*2.0,right=w-p,step=(right-left)/Math.max(1,weeks),cell=Math.max(1,step-1.6);
+ const X=dt=>left+step*(offset+Math.max(0,Math.min(span,Date.parse(dt)-first))/dayMs)/7,max=Math.max(1,...days.map(v=>v[1]),...previous.map(v=>v[1]));
  let b='',y=ty.number+12;const metrics=[['total','Contributions','贡献次数'],['activeDays','Active days','活跃天数'],['longestStreak','Longest streak','最长连续'],['maxDay','Peak day','单日峰值']],cols=mobile?2:4;
  metrics.forEach(([k,en,zh],i)=>{const x=p+inner*(i%cols+.5)/cols,yy=y+Math.floor(i/cols)*(ty.number+ty.label+ty.note+28);b+=sectionMetric(d,x,yy,num(cur.summary[k]),T(l,en,zh),T(l,'Previous ','前期 ')+num(prev.summary[k]));});
  y+=Math.ceil(metrics.length/cols)*(ty.number+ty.label+ty.note+28)-ty.number+4;
  const th=mobile?190:250;b+='<svg x="'+p+'" y="'+y+'" width="'+inner+'" height="'+th+'" viewBox="0 145 1000 390" preserveAspectRatio="xMidYMid meet">'+image(await png('evolution',theme),0,0,1000,680)+'</svg>';
  y+=th+ty.note;b+=text(w/2,y,T(l,'Perspective view · daily log-height','透视概览 · 日贡献对数高度'),ty.note,t.muted,{anchor:'middle'});y+=25;
  b+=seam(d,y);y+=ty.heading+24;
- const m=measureText(d,l,y,T(l,'A common time coordinate','统一时间坐标'),T(l,'Two equal-length windows use the same week offset and intensity scale.','两个等长周期采用相同周位置及强度尺度。'));b+=m.b;y=m.y;
+ const m=measureText(d,l,y,T(l,'A common time coordinate','统一时间坐标'),T(l,'Two equal-length windows share an intensity scale; each retains its actual weekdays.','两个等长周期共享强度尺度，并分别保留真实星期位置。'));b+=m.b;y=m.y;
  const heatH=7*step+ty.label+18;
  for(const [index,series] of [days,previous].entries()){
   b+=text(p,y,T(l,index?'Previous window':'Current window',index?'上一周期':'当前周期'),ty.label,t.ink,{weight:600});y+=ty.label+8;
-  for(let i=0;i<Math.min(n,series.length);i++){const pos=i+offset,x=left+Math.floor(pos/7)*step,yy=y+(pos%7)*step,nv=series[i][1];b+='<rect x="'+fmt(x)+'" y="'+fmt(yy)+'" width="'+fmt(cell)+'" height="'+fmt(cell)+'" rx="'+fmt(cell*.13)+'" fill="'+(nv?t.accent:t.line)+'" opacity="'+fmt(nv?.23+.77*Math.log1p(nv)/Math.log1p(max):.13)+'"><title>'+esc(series[i][0]+' · '+num(nv))+'</title></rect>';}
+  for(let i=0;i<series.length;i++){const pos=i+(index?prevOffset:offset),x=left+Math.floor(pos/7)*step,yy=y+(pos%7)*step,nv=series[i][1];b+='<rect x="'+fmt(x)+'" y="'+fmt(yy)+'" width="'+fmt(cell)+'" height="'+fmt(cell)+'" rx="'+fmt(cell*.13)+'" fill="'+(nv?t.accent:t.line)+'" opacity="'+fmt(nv?.23+.77*Math.log1p(nv)/Math.log1p(max):.13)+'"><title>'+esc(series[i][0]+' · '+num(nv))+'</title></rect>';}
   for(const i of [0,2,4,6])b+=text(p,y+i*step+cell*.72,(l==='zh'?['一','二','三','四','五','六','日']:['M','T','W','T','F','S','S'])[i],ty.small,t.muted);
   y+=heatH;b+=text(left,y-ty.label,series[0]?.[0]||'',ty.note,t.muted)+text(right,y-ty.label,series.at(-1)?.[0]||'',ty.note,t.muted,{anchor:'end'});y+=15;
  }
  // All following event marks are projected onto the actual current calendar interval.
- const ticks=mobile?3:5;for(let i=0;i<ticks;i++){const v=first+span*i/(ticks-1),x=left+(right-left)*i/(ticks-1);b+=line(x,y,x,y+12,t.line,1,.6)+text(x,y+ty.note+17,new Date(v).toISOString().slice(0,10),ty.small,t.muted,{anchor:i===0?'start':i===ticks-1?'end':'middle'});}
+ const ticks=mobile?3:5;for(let i=0;i<ticks;i++){const v=first+span*i/(ticks-1),x=X(new Date(v).toISOString());b+=line(x,y,x,y+12,t.line,1,.6)+text(x,y+ty.note+17,new Date(v).toISOString().slice(0,10),ty.small,t.muted,{anchor:i===0?'start':i===ticks-1?'end':'middle'});}
  y+=ty.note+39;
  const rows=R.slice().sort((a,b)=>a.createdAt.localeCompare(b.createdAt)),releases=new Map();
  for(const r of D.releases){if(!releases.has(r.repo))releases.set(r.repo,[]);releases.get(r.repo).push(r);}
  b+=text(p,y,T(l,'Repository lifetimes & releases','仓库生命周期与版本'),ty.heading,t.ink,{weight:650});y+=ty.heading+18;
  for(const r of rows){const names=split(r.name,inner/ty.label);b+=labelLines(names,p,y,ty.label,t.ink,ty.label+5,{weight:550});y+=names.length*(ty.label+5)+4;
   b+=line(left,y,right,y,t.line,1,.25);
-  if(Date.parse(r.pushedAt)>=first&&Date.parse(r.createdAt)<=last){const a=X(r.createdAt),z=X(r.pushedAt);b+=line(a,y,z,y,t.accent,3,.85)+dot(a,y,3.4,t.accent)+dot(z,y,3.4,t.accent);}
-  for(const v of releases.get(r.name)||[]){const q=Date.parse(v.published_at);if(q<first||q>last)continue;const x=X(v.published_at);b+='<path d="M'+fmt(x)+' '+(y-7)+'l5 7 -5 7 -5 -7Z" fill="'+t.alt+'"><title>'+esc(v.tag+' · '+date(v.published_at))+'</title></path>';}
+  if(Date.parse(r.pushedAt)>=first&&Date.parse(r.createdAt)<last+dayMs){const a=X(r.createdAt),z=X(r.pushedAt);b+=line(a,y,z,y,t.accent,3,.85)+dot(a,y,3.4,t.accent)+dot(z,y,3.4,t.accent);}
+  for(const v of releases.get(r.name)||[]){const q=Date.parse(v.published_at);if(q<first||q>=last+dayMs)continue;const x=X(v.published_at);b+='<path d="M'+fmt(x)+' '+(y-7)+'l5 7 -5 7 -5 -7Z" fill="'+t.alt+'"><title>'+esc(v.tag+' · '+date(v.published_at))+'</title></path>';}
   y+=ty.note+11;b+=text(left,y,date(r.createdAt),ty.note,t.muted)+text(right,y,date(r.pushedAt),ty.note,t.muted,{anchor:'end'});y+=ty.label+14;
  }
- const validEvents=P.events.filter(e=>{const q=Date.parse(e.occurredAt);return q>=first&&q<=last;});
- const groups=new Map();for(const e of validEvents){const i=Math.min(weeks-1,Math.max(0,Math.floor((Date.parse(e.occurredAt)-first)/dayMs/7)));groups.set(i,(groups.get(i)||0)+1);}
+ const validEvents=P.events.filter(e=>{const q=Date.parse(e.occurredAt);return q>=first&&q<last+dayMs;});
+ const groups=new Map();for(const e of validEvents){const i=Math.min(weeks-1,Math.max(0,Math.floor(((Date.parse(e.occurredAt)-first)/dayMs+offset)/7)));groups.set(i,(groups.get(i)||0)+1);}
  b+=text(p,y,T(l,'Recorded event density','已记录事件密度'),ty.heading,t.ink,{weight:650});y+=ty.heading+40;
  const maximum=Math.max(1,...groups.values());for(const [i,v] of groups)b+=rect(left+i*step,y-36*v/maximum,cell,36*v/maximum,t.accent,.83,1);
  b+=line(left,y,right,y,t.line,1,.5);y+=ty.note+14;b+=text(p,y,T(l,'Observed events only · not an inferred push history','仅统计已记录事件 · 不推断完整推送历史'),ty.note,t.muted);y+=18;
@@ -389,11 +389,50 @@ const details=(name,body)=>'<details>\n<summary><b>'+esc(name)+'</b></summary>\n
 const bullet=items=>items.map(x=>'- '+x).join('\n');
 const nativeTable=(headers,rows,align=[])=>'| '+headers.map(md).join(' | ')+' |\n| '+headers.map((_,i)=>align.includes(i)?'---:':'---').join(' | ')+' |\n'+rows.map(r=>'| '+r.join(' | ')+' |').join('\n');
 const heading=(n,x)=>'## '+String(n).padStart(2,'0')+' · '+x;
+
 const sectionIds=['identity','knowledge','systems','relations','evolution','impact'];
+const sectionNames={en:['Identity','Knowledge','Systems','Relations','Evolution','Impact'],zh:['身份','知识','系统','关系','演化','影响']};
+const navKey=(l,id)=>'nav-'+l+'-'+id;
+function navigationBadge(l,id,label,theme){
+ const t=themes[theme],w=Math.ceil(43+units(label)*15),h=29,x=14,y=14.5,c=t.accent;
+ const paths={
+  identity:'M7 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M3 22c0-8 16-8 16 0',
+  knowledge:'M3 16L12 4L21 16L3 16 M12 4V22 M3 16L12 22L21 16',
+  systems:'M2 8L12 2L22 8L12 14Z M2 8V18L12 24L22 18V8 M12 14V24',
+  relations:'M4 5L20 19M4 19L20 5M4 5V19M20 5V19',
+  evolution:'M3 21H22M3 21V3M4 17L10 12L15 15L22 5',
+  impact:'M3 21V14H7V21M10 21V8H14V21M17 21V3H21V21',
+  english:'M5 3V21M5 3H20M5 12H16M5 21H20',
+  chinese:'M3 5H21V17H3ZM12 1V23'
+ };
+ let b='<g transform="translate(6 5) scale(.78)" fill="none" stroke="'+c+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></g>';
+ b+=text(30,20,label,15,t.ink,{weight:550});
+ b+=line(4,h-1,w-4,h-1,t.line,.6,.45);
+ return svg(w,h,label,b);
+}
+function navigationPicture(l,id,label,href){
+ const k=navKey(l,id);return '<a href="'+esc(href)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+k+'-dark.svg"><img src="./assets/atelier/'+k+'-light.svg" height="29" alt="'+esc(label)+'"></picture></a>';
+}
+const languageRail=()=>'<p align="center">'+navigationPicture('en','english','English','./README.md')+' &nbsp; '+navigationPicture('zh','chinese','中文','./README.zh-CN.md')+'</p>';
+const navRail=(H,l)=>'<p align="center">'+H.map((h,i)=>navigationPicture(l,sectionIds[i],h,'#'+sectionIds[i])).join(' &nbsp; ')+'</p>';
 const sectionAnchor=n=>'<a name="'+sectionIds[n-1]+'"></a>';
-const navRail=H=>'<p align="center">'+H.map((h,i)=>'<a href="#'+sectionIds[i]+'">'+esc(h)+'</a>').join(' &nbsp;·&nbsp; ')+'</p>';
+function identityMeaning(l,theme,mobile){
+ const d=design(theme,mobile),{w,p,t,ty,inner}=d,h=mobile?250:205,cy=mobile?98:77,xs=[p+inner*.16,p+inner*.43,p+inner*.73],size=mobile?44:53;
+ let b='',labels=['X','ZERO','ALEPH'],base=cy+size*.33;
+ for(const [i,v] of labels.entries()){
+  const xx=xs[i],rad=mobile?47:64;
+  b+='<ellipse cx="'+fmt(xx)+'" cy="'+cy+'" rx="'+rad+'" ry="'+fmt(rad*.55)+'" fill="none" stroke="'+t.line+'" opacity=".45" transform="rotate(-12 '+fmt(xx)+' '+cy+')"/>';
+  b+=text(xx,base,v,size,t.ink,{anchor:'middle',weight:500,length:i===2?rad*2.1:undefined});
+ }
+ const y=cy+size*.78, a=xs[1],z=xs[2];
+ b+='<path d="M'+fmt(xs[0])+' '+y+' Q'+fmt((xs[0]+a)/2)+' '+(y+28)+' '+fmt(a)+' '+y+' T'+fmt(z)+' '+y+'" fill="none" stroke="'+t.accent+'" stroke-width="1.3" opacity=".7"/>';
+ b+='<circle r="3" fill="'+t.accent+'"><animateMotion path="M'+fmt(xs[0])+' '+y+' Q'+fmt((xs[0]+a)/2)+' '+(y+28)+' '+fmt(a)+' '+y+' T'+fmt(z)+' '+y+'" dur="7s" repeatCount="indefinite"/></circle>';
+ b+=text(w-p,h-ty.note-8,'ℵ₀  ·  ∞',ty.title,t.accent,{anchor:'end',weight:500});
+ b+=text(p,h-ty.note-8,T(l,'Unknown · zero · infinity','未知 · 零 · 无穷'),ty.note,t.muted);
+ return svg(w,h,T(l,'Identity geometry','身份几何'),b);
+}
 function readme(l){
- const t=(a,b)=>T(l,a,b),H=l==='zh'?['身份','知识','系统','关系','演化','影响']:['Identity','Knowledge','Systems','Relations','Evolution','Impact'];
+ const t=(a,b)=>T(l,a,b),H=sectionNames[l];
  const rail=identityRail();
  const records=C.recentPullRequests.map(r=>link(r.repository+' #'+r.number,r.url)+' — '+md(r.title)+' · '+date(r.occurredAt)+' · '+md(r.state));
  const releases=D.releases.map(r=>link(r.repo+' · '+r.tag,r.url)+' — '+date(r.published_at)+' · '+md(r.name||''));
@@ -401,14 +440,14 @@ function readme(l){
  const nameMeaning=t('**X** is the algebraic unknown. **ZERO** and **ALEPH** overlap at E, evoking ℵ₀, the cardinality of the natural numbers. Borges’ Aleph is a point containing all other points. From the unknown, through zero, toward infinity.','**X** 是代数未知量，**ZERO** 与 **ALEPH** 在 E 处重合，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。');
  return [
  picture('hero-'+l,I.login+' — '+I.bio),
- '<p align="center"><a href="./README.md">English</a> · <a href="./README.zh-CN.md">中文</a></p>',
- navRail(H),
+ languageRail(),
+ navRail(H,l),
  sectionAnchor(1),heading(1,H[0]),
  '<p align="center">'+t('Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.','数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。')+'</p>',
  '<p align="center">'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</p>',
  rail,
  liveWork(l),
- details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),nameMeaning),
+ details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),picture('identity-meaning-'+l,t('Animated identity geometry','动态身份几何'))+'\n\n'+nameMeaning),
  '<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">',
  sectionAnchor(2),heading(2,H[1]),
  picture('knowledge-'+l,t('Repository-derived knowledge space with directly named topics and observed incidence edges.','仓库衍生知识空间：真实主题、项目名称及成员关系。')),
@@ -457,6 +496,7 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
  const suffix='-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg';
  for(const locale of ['en','zh']){
   await save('hero-'+locale+suffix,hero(locale,mobile,theme));
+  await save('identity-meaning-'+locale+suffix,identityMeaning(locale,theme,mobile));
   await save('knowledge-'+locale+suffix,await network('knowledge',locale,theme,mobile));
   await save('relations-'+locale+suffix,await network('relations',locale,theme,mobile));
   await save('evolution-'+locale+suffix,await evolution(locale,theme,mobile));
@@ -465,7 +505,12 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
   await save('footer-'+locale+suffix,footer(locale,theme,mobile));
  }
 }
-for(const theme of Object.keys(themes))for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
+for(const theme of Object.keys(themes)){
+ for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
+ for(const l of ['en','zh'])for(const [i,id] of sectionIds.entries())await save(navKey(l,id)+'-'+theme+'.svg',navigationBadge(l,id,sectionNames[l][i],theme));
+ await save(navKey('en','english')+'-'+theme+'.svg',navigationBadge('en','english','English',theme));
+ await save(navKey('zh','chinese')+'-'+theme+'.svg',navigationBadge('zh','chinese','中文',theme));
+}
 for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README.md':'README.zh-CN.md'),readme(locale));
 for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));
 console.log(JSON.stringify({snapshot:D.snapshotHash,chapters:6,projects:R.length,signals:signals.length,collaborations:C.repositories.length,generated:generated.size}));
