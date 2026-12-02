@@ -1397,21 +1397,20 @@ const cosmicEditorialAtmosphereSvg = (t, index, height, domainId = 'research', o
   const xMax = width - (mobile ? 18 : 36);
   const yMin = mobile ? 92 : 96;
   const yMax = Math.max(yMin + 40, height - (mobile ? 28 : 42));
-  const domainDensityScale = mobile
-    ? PROFILE_COSMIC_DENSITY.primaryDomains.mobileStarScale
-    : PROFILE_COSMIC_DENSITY.primaryDomains.desktopStarScale;
-  const starMaximumBase = mobile
-    ? Number(spec.stars?.mobile || 12)
-    : Number(spec.stars?.desktop || 24);
-  const starMinimumBase = mobile
-    ? Number(spec.minimumStars?.mobile || Math.max(1, Math.floor(starMaximumBase * .72)))
-    : Number(spec.minimumStars?.desktop || Math.max(1, Math.floor(starMaximumBase * .72)));
-  const starMaximum = Math.max(1, Math.round(starMaximumBase * domainDensityScale));
-  const starMinimum = Math.max(1, Math.round(starMinimumBase * domainDensityScale));
-  const focusStarCount = Math.max(
-    starMinimum,
-    Math.min(starMaximum, Math.round(starMinimum + (starMaximum - starMinimum) * focusWeight))
-  );
+  const starsForDevice = isMobile => {
+    const scale = isMobile
+      ? PROFILE_COSMIC_DENSITY.primaryDomains.mobileStarScale
+      : PROFILE_COSMIC_DENSITY.primaryDomains.desktopStarScale;
+    const device = isMobile ? 'mobile' : 'desktop';
+    const baseMax = Number(spec.stars?.[device] || (isMobile ? 12 : 24));
+    const baseMin = Number(spec.minimumStars?.[device] || Math.max(1, Math.floor(baseMax * .72)));
+    const max = Math.max(1, Math.round(baseMax * scale));
+    const min = Math.max(1, Math.round(baseMin * scale));
+    return Math.max(min, Math.min(max, Math.round(min + (max - min) * focusWeight)));
+  };
+  const focusStarCount = mobile && options.desktopHeight
+    ? Math.max(starsForDevice(true), Math.ceil(starsForDevice(false) * width * height / (1200 * options.desktopHeight)))
+    : starsForDevice(mobile);
   const starfield = animatedStarfieldSvg(
     width,
     height,
@@ -3479,6 +3478,8 @@ const tickerSvg = (themeName) => {
   '</svg>';
 };
 
+const systemsDesktopHeight = count => Math.max(1, Math.ceil(count / 3)) === 1 ? 330 : 450;
+
 const selectedSystemsConstellationSvg = (themeName) => {
   const t = themes[themeName];
   const systems = selectedRepos;
@@ -3487,8 +3488,7 @@ const selectedSystemsConstellationSvg = (themeName) => {
   const startMs = validTimes.length ? Math.min(...validTimes) : nowMs - 365 * 86400000;
   const endMs = Math.max(nowMs, ...(validTimes.length ? validTimes : [nowMs]));
   const spanMs = Math.max(1, endMs - startMs);
-  const rowCount = Math.max(1, Math.ceil(systems.length / 3));
-  const height = rowCount === 1 ? 330 : 450;
+  const height = systemsDesktopHeight(systems.length);
   const cells = [
     [70, 154], [414, 154], [758, 154],
     [70, 294], [414, 294], [758, 294]
@@ -6120,7 +6120,7 @@ const mobileSystemsSvg = (themeName) => {
   return '<svg xmlns="http://www.w3.org/2000/svg" width="720" height="' + height + '" viewBox="0 0 720 ' + height + '" data-mobile-surface="systems" data-layout="adaptive-safe-rows" data-visual-grammar="' + domainVisualManifest.systems.visual + '" data-motion-grammar="' + domainVisualManifest.systems.motion + '">' +
     '<rect width="720" height="' + height + '" fill="' + t.bg + '"/>' +
 
-    cosmicEditorialAtmosphereSvg(t, 13, height, 'systems', { width: 720, mobile: true }) +
+    cosmicEditorialAtmosphereSvg(t, 13, height, 'systems', { width: 720, mobile: true, desktopHeight: systemsDesktopHeight(systems.length) }) +
     mobileConstellationNetwork +
     '<text x="34" y="42" fill="' + t.soft + '" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="800" letter-spacing="2">SYSTEM LIFECYCLE</text>' +
     '<text x="34" y="82" fill="' + t.ink + '" font-family="Georgia,Times New Roman,serif" font-size="30">Creation → present</text>' +
