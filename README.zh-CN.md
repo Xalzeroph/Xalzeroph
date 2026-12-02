@@ -5,9 +5,9 @@
   <img src="./assets/atelier/hero-zh-desktop-light.svg" width="100%" alt="Xalzeroph — Finding structure. Building systems.">
 </picture>
 
-<p align="center"><a href="./README.md">English</a> · <a href="./README.zh-CN.md">中文</a></p>
+<p align="center"><a href="./README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-english-dark.svg"><img src="./assets/atelier/nav-en-english-light.svg" height="29" alt="English"></picture></a> &nbsp; <a href="./README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-chinese-dark.svg"><img src="./assets/atelier/nav-zh-chinese-light.svg" height="29" alt="中文"></picture></a></p>
 
-<p align="center"><a href="#identity">身份</a> &nbsp;·&nbsp; <a href="#knowledge">知识</a> &nbsp;·&nbsp; <a href="#systems">系统</a> &nbsp;·&nbsp; <a href="#relations">关系</a> &nbsp;·&nbsp; <a href="#evolution">演化</a> &nbsp;·&nbsp; <a href="#impact">影响</a></p>
+<p align="center"><a href="#identity"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-identity-dark.svg"><img src="./assets/atelier/nav-zh-identity-light.svg" height="29" alt="身份"></picture></a> &nbsp; <a href="#knowledge"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-knowledge-dark.svg"><img src="./assets/atelier/nav-zh-knowledge-light.svg" height="29" alt="知识"></picture></a> &nbsp; <a href="#systems"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-systems-dark.svg"><img src="./assets/atelier/nav-zh-systems-light.svg" height="29" alt="系统"></picture></a> &nbsp; <a href="#relations"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-relations-dark.svg"><img src="./assets/atelier/nav-zh-relations-light.svg" height="29" alt="关系"></picture></a> &nbsp; <a href="#evolution"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-evolution-dark.svg"><img src="./assets/atelier/nav-zh-evolution-light.svg" height="29" alt="演化"></picture></a> &nbsp; <a href="#impact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-impact-dark.svg"><img src="./assets/atelier/nav-zh-impact-light.svg" height="29" alt="影响"></picture></a></p>
 
 <a name="identity"></a>
 
@@ -25,6 +25,13 @@
 
 <details>
 <summary><b>X / ZERO / ALEPH</b></summary>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/identity-meaning-zh-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/identity-meaning-zh-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/identity-meaning-zh-desktop-dark.svg">
+  <img src="./assets/atelier/identity-meaning-zh-desktop-light.svg" width="100%" alt="动态身份几何">
+</picture>
 
 **X** 是代数未知量，**ZERO** 与 **ALEPH** 在 E 处重合，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。
 
@@ -45,121 +52,109 @@
 
 主题及成员关系来自公开元数据，连线表示实际观测关联。
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/research-weights-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/research-weights-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/research-weights-zh-desktop-dark.svg">
-  <img src="./assets/atelier/research-weights-zh-desktop-light.svg" width="100%" alt="代表研究信号权重">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/technology-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/technology-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/technology-zh-desktop-dark.svg">
-  <img src="./assets/atelier/technology-zh-desktop-light.svg" width="100%" alt="工程技术构成">
-</picture>
-
 <details>
 <summary><b>完整知识索引</b></summary>
 
-- **recovery** · 3.75 — AnchorBell, Charterion, Noetrium
-- **open-source** · 21.13 — AnchorBell, Charterion
-- **ai-agents** · 20.39 — Charterion, Noetrium
-- **llm-agents** · 20.39 — Charterion, Noetrium
-- **multi-agent** · 20.39 — Charterion, Noetrium
-- **reproducibility** · 19.91 — AnchorBell, Noetrium
-- **observability** · 10.83 — AnchorBell, Noetrium
-- **agents** · 2.50 — Charterion, Noetrium
-- **evidence** · 2.50 — Charterion, Noetrium
-- **agent** · 2.50 — Charterion, math\_modeling-agent
-- **reproducible** · 2.50 — AnchorBell, Noetrium
-- **chatgpt** · 12.06 — Charterion
-- **backtesting** · 11.57 — AnchorBell
-- **binance** · 11.57 — AnchorBell
-- **testnet** · 11.57 — AnchorBell
-- **agent-orchestration** · 10.81 — Charterion
-- **browser-automation** · 10.81 — Charterion
-- **chatgpt-web** · 10.81 — Charterion
-- **control-plane** · 10.81 — Charterion
-- **algorithmic-trading** · 10.32 — AnchorBell
-- **binance-futures** · 10.32 — AnchorBell
-- **event-driven** · 10.32 — AnchorBell
-- **low-latency** · 10.32 — AnchorBell
-- **maker-only** · 10.32 — AnchorBell
-- **market-making** · 10.32 — AnchorBell
-- **order-management** · 10.32 — AnchorBell
-- **quantitative-trading** · 10.32 — AnchorBell
-- **risk-management** · 10.32 — AnchorBell
-- **trading-engine** · 10.32 — AnchorBell
-- **agent-evaluation** · 9.58 — Noetrium
-- **agent-research** · 9.58 — Noetrium
-- **agentic-ai** · 9.58 — Noetrium
-- **ai-infrastructure** · 9.58 — Noetrium
-- **ai-research** · 9.58 — Noetrium
-- **artificial-intelligence** · 9.58 — Noetrium
-- **benchmarking** · 9.58 — Noetrium
-- **experiment-management** · 9.58 — Noetrium
-- **experiment-tracking** · 9.58 — Noetrium
-- **fault-tolerance** · 9.58 — Noetrium
-- **reproducible-research** · 9.58 — Noetrium
-- **research-infrastructure** · 9.58 — Noetrium
-- **research-platform** · 9.58 — Noetrium
-- **scientific-computing** · 9.58 — Noetrium
-- **scientific-workflows** · 9.58 — Noetrium
-- **browser** · 1.25 — Charterion
-- **charterion** · 1.25 — Charterion
-- **control** · 1.25 — Charterion
-- **dispatch** · 1.25 — Charterion
-- **durable** · 1.25 — Charterion
-- **hosting** · 1.25 — Charterion
-- **multi** · 1.25 — Charterion
-- **orchestration** · 1.25 — Charterion
-- **plane** · 1.25 — Charterion
-- **review** · 1.25 — Charterion
-- **self** · 1.25 — Charterion
-- **state** · 1.25 — Charterion
-- **task** · 1.25 — Charterion
-- **worktrees** · 1.25 — Charterion
-- **anchorbell** · 1.25 — AnchorBell
-- **controlled** · 1.25 — AnchorBell
-- **controls** · 1.25 — AnchorBell
-- **equity** · 1.25 — AnchorBell
-- **execution** · 1.25 — AnchorBell
-- **first** · 1.25 — AnchorBell
-- **historical** · 1.25 — AnchorBell
-- **lifecycle** · 1.25 — AnchorBell
-- **maker** · 1.25 — AnchorBell
-- **management** · 1.25 — AnchorBell
-- **market** · 1.25 — AnchorBell
-- **only** · 1.25 — AnchorBell
-- **order** · 1.25 — AnchorBell
-- **perpetual** · 1.25 — AnchorBell
-- **replay** · 1.25 — AnchorBell
-- **risk** · 1.25 — AnchorBell
-- **trading** · 1.25 — AnchorBell
-- **blender** · 1.25 — MCFig
-- **figures** · 1.25 — MCFig
-- **graphics** · 1.25 — MCFig
-- **mcfig** · 1.25 — MCFig
-- **minecraft** · 1.25 — MCFig
-- **native** · 1.25 — MCFig
-- **optics** · 1.25 — MCFig
-- **programmatic** · 1.25 — MCFig
-- **publication** · 1.25 — MCFig
-- **scientific** · 1.25 — MCFig
-- **vector** · 1.25 — MCFig
-- **restoration** · 1.25 — vehicle-window-restoration
-- **vehicle** · 1.25 — vehicle-window-restoration
-- **window** · 1.25 — vehicle-window-restoration
-- **environments** · 1.25 — Noetrium
-- **evaluation** · 1.25 — Noetrium
-- **experiments** · 1.25 — Noetrium
-- **infrastructure** · 1.25 — Noetrium
-- **models** · 1.25 — Noetrium
-- **noetrium** · 1.25 — Noetrium
-- **verification** · 1.25 — Noetrium
-- **math** · 1.25 — math\_modeling-agent
-- **modeling** · 1.25 — math\_modeling-agent
+| 主题 | 权重 | 仓库 |
+| --- | ---: | --- |
+| recovery | 3.75 | AnchorBell, Charterion, Noetrium |
+| open-source | 21.13 | AnchorBell, Charterion |
+| ai-agents | 20.39 | Charterion, Noetrium |
+| llm-agents | 20.39 | Charterion, Noetrium |
+| multi-agent | 20.39 | Charterion, Noetrium |
+| reproducibility | 19.91 | AnchorBell, Noetrium |
+| observability | 10.83 | AnchorBell, Noetrium |
+| agents | 2.50 | Charterion, Noetrium |
+| evidence | 2.50 | Charterion, Noetrium |
+| agent | 2.50 | Charterion, math\_modeling-agent |
+| reproducible | 2.50 | AnchorBell, Noetrium |
+| chatgpt | 12.06 | Charterion |
+| backtesting | 11.57 | AnchorBell |
+| binance | 11.57 | AnchorBell |
+| testnet | 11.57 | AnchorBell |
+| agent-orchestration | 10.81 | Charterion |
+| browser-automation | 10.81 | Charterion |
+| chatgpt-web | 10.81 | Charterion |
+| control-plane | 10.81 | Charterion |
+| algorithmic-trading | 10.32 | AnchorBell |
+| binance-futures | 10.32 | AnchorBell |
+| event-driven | 10.32 | AnchorBell |
+| low-latency | 10.32 | AnchorBell |
+| maker-only | 10.32 | AnchorBell |
+| market-making | 10.32 | AnchorBell |
+| order-management | 10.32 | AnchorBell |
+| quantitative-trading | 10.32 | AnchorBell |
+| risk-management | 10.32 | AnchorBell |
+| trading-engine | 10.32 | AnchorBell |
+| agent-evaluation | 9.58 | Noetrium |
+| agent-research | 9.58 | Noetrium |
+| agentic-ai | 9.58 | Noetrium |
+| ai-infrastructure | 9.58 | Noetrium |
+| ai-research | 9.58 | Noetrium |
+| artificial-intelligence | 9.58 | Noetrium |
+| benchmarking | 9.58 | Noetrium |
+| experiment-management | 9.58 | Noetrium |
+| experiment-tracking | 9.58 | Noetrium |
+| fault-tolerance | 9.58 | Noetrium |
+| reproducible-research | 9.58 | Noetrium |
+| research-infrastructure | 9.58 | Noetrium |
+| research-platform | 9.58 | Noetrium |
+| scientific-computing | 9.58 | Noetrium |
+| scientific-workflows | 9.58 | Noetrium |
+| browser | 1.25 | Charterion |
+| charterion | 1.25 | Charterion |
+| control | 1.25 | Charterion |
+| dispatch | 1.25 | Charterion |
+| durable | 1.25 | Charterion |
+| hosting | 1.25 | Charterion |
+| multi | 1.25 | Charterion |
+| orchestration | 1.25 | Charterion |
+| plane | 1.25 | Charterion |
+| review | 1.25 | Charterion |
+| self | 1.25 | Charterion |
+| state | 1.25 | Charterion |
+| task | 1.25 | Charterion |
+| worktrees | 1.25 | Charterion |
+| anchorbell | 1.25 | AnchorBell |
+| controlled | 1.25 | AnchorBell |
+| controls | 1.25 | AnchorBell |
+| equity | 1.25 | AnchorBell |
+| execution | 1.25 | AnchorBell |
+| first | 1.25 | AnchorBell |
+| historical | 1.25 | AnchorBell |
+| lifecycle | 1.25 | AnchorBell |
+| maker | 1.25 | AnchorBell |
+| management | 1.25 | AnchorBell |
+| market | 1.25 | AnchorBell |
+| only | 1.25 | AnchorBell |
+| order | 1.25 | AnchorBell |
+| perpetual | 1.25 | AnchorBell |
+| replay | 1.25 | AnchorBell |
+| risk | 1.25 | AnchorBell |
+| trading | 1.25 | AnchorBell |
+| blender | 1.25 | MCFig |
+| figures | 1.25 | MCFig |
+| graphics | 1.25 | MCFig |
+| mcfig | 1.25 | MCFig |
+| minecraft | 1.25 | MCFig |
+| native | 1.25 | MCFig |
+| optics | 1.25 | MCFig |
+| programmatic | 1.25 | MCFig |
+| publication | 1.25 | MCFig |
+| scientific | 1.25 | MCFig |
+| vector | 1.25 | MCFig |
+| restoration | 1.25 | vehicle-window-restoration |
+| vehicle | 1.25 | vehicle-window-restoration |
+| window | 1.25 | vehicle-window-restoration |
+| environments | 1.25 | Noetrium |
+| evaluation | 1.25 | Noetrium |
+| experiments | 1.25 | Noetrium |
+| infrastructure | 1.25 | Noetrium |
+| models | 1.25 | Noetrium |
+| noetrium | 1.25 | Noetrium |
+| verification | 1.25 | Noetrium |
+| math | 1.25 | math\_modeling-agent |
+| modeling | 1.25 | math\_modeling-agent |
 
 </details>
 
@@ -167,69 +162,26 @@
 
 ## 03 · 系统
 
-<a href="https://github.com/Xalzeroph/MCFig">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-761ee0098fc96ef8-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/project-761ee0098fc96ef8-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/project-761ee0098fc96ef8-desktop-dark.svg">
-  <img src="./assets/atelier/project-761ee0098fc96ef8-desktop-light.svg" width="100%" alt="MCFig — Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics — Python">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/systems-zh-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/systems-zh-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/systems-zh-desktop-dark.svg">
+  <img src="./assets/atelier/systems-zh-desktop-light.svg" width="100%" alt="融合原生三维结构的工程作品集">
 </picture>
-</a>
 
-<a href="https://github.com/Xalzeroph/vehicle-window-restoration">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-8315931e6b7773f5-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/project-8315931e6b7773f5-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/project-8315931e6b7773f5-desktop-dark.svg">
-  <img src="./assets/atelier/project-8315931e6b7773f5-desktop-light.svg" width="100%" alt="vehicle-window-restoration —  — NumPy, PyTorch, Python">
-</picture>
-</a>
-
-<a href="https://github.com/Xalzeroph/Noetrium">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-6c71c97beeef6f71-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/project-6c71c97beeef6f71-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/project-6c71c97beeef6f71-desktop-dark.svg">
-  <img src="./assets/atelier/project-6c71c97beeef6f71-desktop-light.svg" width="100%" alt="Noetrium — Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification. — Python">
-</picture>
-</a>
-
-<a href="https://github.com/Xalzeroph/AnchorBell">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-2f167a73b35050bd-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/project-2f167a73b35050bd-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/project-2f167a73b35050bd-desktop-dark.svg">
-  <img src="./assets/atelier/project-2f167a73b35050bd-desktop-light.svg" width="100%" alt="AnchorBell — AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability. — Rust">
-</picture>
-</a>
-
-<a href="https://github.com/Xalzeroph/Charterion">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-0b22d808c1c53600-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/project-0b22d808c1c53600-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/project-0b22d808c1c53600-desktop-dark.svg">
-  <img src="./assets/atelier/project-0b22d808c1c53600-desktop-light.svg" width="100%" alt="Charterion — Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting. — Node.js, TypeScript">
-</picture>
-</a>
-
-<a href="https://github.com/Xalzeroph/math_modeling-agent">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/project-4df7e1dcab4e6f58-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/project-4df7e1dcab4e6f58-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/project-4df7e1dcab4e6f58-desktop-dark.svg">
-  <img src="./assets/atelier/project-4df7e1dcab4e6f58-desktop-light.svg" width="100%" alt="math_modeling-agent — a math_modeling-agent — NumPy, Python">
-</picture>
-</a>
+<p align="center"><a href="https://github.com/Xalzeroph/MCFig">MCFig</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Noetrium">Noetrium</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/Charterion">Charterion</a> &nbsp;·&nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent">math_modeling-agent</a></p>
 
 <details>
 <summary><b>完整源码仓库索引</b></summary>
 
-- [MCFig](https://github.com/Xalzeroph/MCFig) · GPL-3.0 · Python — Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics
-- [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · 未标注许可证 · Python
-- [Noetrium](https://github.com/Xalzeroph/Noetrium) · Apache-2.0 · Python — Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.
-- [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · Apache-2.0 · Rust — AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.
-- [Charterion](https://github.com/Xalzeroph/Charterion) · Apache-2.0 · TypeScript — Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.
-- [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) · 未标注许可证 · Python — a math\_modeling-agent
+| 仓库 | 语言 | 许可证 | 描述 |
+| --- | --- | --- | --- |
+| [MCFig](https://github.com/Xalzeroph/MCFig) | Python | GPL-3.0 | Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics |
+| [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) | Python | — | — |
+| [Noetrium](https://github.com/Xalzeroph/Noetrium) | Python | Apache-2.0 | Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification. |
+| [AnchorBell](https://github.com/Xalzeroph/AnchorBell) | Rust | Apache-2.0 | AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability. |
+| [Charterion](https://github.com/Xalzeroph/Charterion) | TypeScript | Apache-2.0 | Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting. |
+| [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) | Python | — | a math\_modeling-agent |
 
 </details>
 
@@ -276,7 +228,7 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/relations-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-desktop-dark.svg">
-  <img src="./assets/atelier/relations-zh-desktop-light.svg" width="100%" alt="三维贡献流场：外部项目名称及提交、PR、审查数量。">
+  <img src="./assets/atelier/relations-zh-desktop-light.svg" width="100%" alt="外部贡献流场与内部加权关系矩阵。">
 </picture>
 
 <details>
@@ -373,12 +325,14 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
 <details>
 <summary><b>内部项目相似关系</b></summary>
 
-- MCFig ↔ Noetrium · 0.325 · technology, lexical, language
-- vehicle-window-restoration ↔ math\_modeling-agent · 0.249 · technology, dependency, language
-- Noetrium ↔ math\_modeling-agent · 0.204 · technology, dependency, language
-- MCFig ↔ math\_modeling-agent · 0.200 · technology, language
-- MCFig ↔ vehicle-window-restoration · 0.160 · technology, language
-- vehicle-window-restoration ↔ Noetrium · 0.160 · technology, language
+| 仓库对 | 相似度 | 共同信号 |
+| --- | ---: | --- |
+| MCFig ↔ Noetrium | 0.325 | technology, lexical, language |
+| vehicle-window-restoration ↔ math\_modeling-agent | 0.249 | technology, dependency, language |
+| Noetrium ↔ math\_modeling-agent | 0.204 | technology, dependency, language |
+| MCFig ↔ math\_modeling-agent | 0.200 | technology, language |
+| MCFig ↔ vehicle-window-restoration | 0.160 | technology, language |
+| vehicle-window-restoration ↔ Noetrium | 0.160 | technology, language |
 
 </details>
 
@@ -390,14 +344,7 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="贡献时间景观，柱高为日贡献数量的对数映射。">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/calendar-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/calendar-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/calendar-zh-desktop-dark.svg">
-  <img src="./assets/atelier/calendar-zh-desktop-light.svg" width="100%" alt="每日贡献与等长周期对比">
+  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="贡献景观、对齐的贡献日历、项目生命周期与历史事件。">
 </picture>
 
 <details>
@@ -409,13 +356,6 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
 </picture>
 
 </details>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/lifetimes-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/lifetimes-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/lifetimes-zh-desktop-dark.svg">
-  <img src="./assets/atelier/lifetimes-zh-desktop-light.svg" width="100%" alt="项目生命周期及发布">
-</picture>
 
 <details>
 <summary><b>项目生命周期与版本历史</b></summary>
@@ -514,14 +454,7 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/impact-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-desktop-dark.svg">
-  <img src="./assets/atelier/impact-zh-desktop-light.svg" width="100%" alt="当前采用规模及源码语言构成。">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/star-history-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/star-history-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/star-history-zh-desktop-dark.svg">
-  <img src="./assets/atelier/star-history-zh-desktop-light.svg" width="100%" alt="观测星标历史">
+  <img src="./assets/atelier/impact-zh-desktop-light.svg" width="100%" alt="采用规模、观测星标历史及源码构成的一体化定量视图。">
 </picture>
 
 <details>
@@ -549,12 +482,14 @@ computing, dependencies, domain-specific, models, needed, numpy, optimization, p
 <details>
 <summary><b>项目采用情况</b></summary>
 
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/adoption-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/adoption-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/adoption-zh-desktop-dark.svg">
-  <img src="./assets/atelier/adoption-zh-desktop-light.svg" width="100%" alt="项目采用：星标、派生与订阅">
-</picture>
+| 仓库 | 星标 | 派生 | 订阅 |
+| --- | ---: | ---: | ---: |
+| [MCFig](https://github.com/Xalzeroph/MCFig) | 1 | 0 | 0 |
+| [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) | 1 | 0 | 0 |
+| [Noetrium](https://github.com/Xalzeroph/Noetrium) | 1 | 0 | 0 |
+| [AnchorBell](https://github.com/Xalzeroph/AnchorBell) | 3 | 0 | 0 |
+| [Charterion](https://github.com/Xalzeroph/Charterion) | 5 | 2 | 0 |
+| [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) | 1 | 0 | 0 |
 
 </details>
 
