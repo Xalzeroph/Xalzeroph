@@ -65,49 +65,16 @@ function renderSource(html,rev){
 function create(tag,txt,cls){
   const el=document.createElement(tag);if(txt!==undefined)el.textContent=txt;if(cls)el.className=cls;return el;
 }
-const kinds=["models","datasets","spaces"];
-let hubData;
-async function getHub(){
-  if(!hubData)hubData=fetch("./hub.json").then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(data=>kinds.map(kind=>({status:"fulfilled",value:data[kind]}))).catch(()=>kinds.map(()=>({status:"rejected"})));
-  return hubData;
-}
-async function appendHub(token){
-  const l=labels[lang];const section=create("section",undefined,"hub");section.id="hub";
-  section.append(create("h3",l.hub),create("p",l.intro,"intro"));
-  const grid=create("div",undefined,"hub-grid");section.append(grid);
-  const systems=profile.querySelector("#systems");
-  const relations=profile.querySelector("#relations");
-  if(relations)relations.before(section);else if(systems)systems.after(section);else profile.prepend(section);
-  const data=await getHub();if(token!==generation)return;
-  data.forEach((result,i)=>{
-    const group=create("div",undefined,"hub-group");const list=create("ul");
-    const rows=result.status==="fulfilled"?result.value:[];
-    group.append(create("h4",l.groups[i]+(result.status==="fulfilled"?" · "+rows.length:"")),list);
-    if(result.status!=="fulfilled")list.append(create("li",l.failed));
-    else if(!rows.length)list.append(create("li",l.empty));
-    for(const item of rows){
-      const id=item.id||item.modelId;if(!id)continue;
-      const li=create("li"),a=create("a",id.split("/").at(-1));
-      const prefix=i===0?"":kinds[i]+"/";
-      a.href="https://huggingface.co/"+prefix+id;a.target="_blank";a.rel="noopener";li.append(a);
-      const metrics=[];if(typeof item.downloads==="number")metrics.push(item.downloads.toLocaleString()+" "+l.downloads);
-      if(typeof item.likes==="number")metrics.push(item.likes.toLocaleString()+" "+l.likes);
-      if(metrics.length)li.append(create("small",metrics.join(" · ")));list.append(li);
-    }
-    grid.append(group);
-  });
-  const all=create("a",l.all);all.href="https://huggingface.co/"+owner;all.target="_blank";all.rel="noopener";section.append(all);
-}
 async function render(){
   const token=++generation;document.documentElement.lang=lang==="zh"?"zh-CN":"en";langButton.textContent=lang==="en"?"中文":"English";
-  document.querySelector("#hub-nav").textContent=labels[lang].hub;
+  document.querySelector("#hub-nav").textContent=lang==="zh"?"资源":"Resources";
   profile.setAttribute("aria-busy","true");
   try{
     const data=await getSource(lang);if(token!==generation)return;
     renderSource(data.html,data.rev);applyTheme();
-    document.querySelector("#revision").textContent=data.rev.slice(0,8)+(data.live?"":" · snapshot");
-    document.querySelector("#source").href=github+"/tree/"+data.rev;
-    appendHub(token);
+
+    document.querySelector("#source").textContent=lang==="zh"?"Hugging Face 公开数据":"Public Hugging Face data";
+
   }catch(e){if(token===generation)profile.replaceChildren(create("p",lang==="zh"?"无法读取主页："+e.message:"Unable to load profile: "+e.message,"status"))}
   finally{if(token===generation)profile.setAttribute("aria-busy","false")}
 }

@@ -10,4 +10,4 @@ fullWidth: true
 ---
 # Xalzeroph
 
-A Hugging Face presentation of the canonical [GitHub profile](https://github.com/Xalzeroph/Xalzeroph), with a native Hub resource index. The original design assets, project records and generated profile remain sourced from GitHub.
+A Hub-native research portfolio generated from public Hugging Face models, datasets and Spaces. Shared identity artwork is maintained in the canonical profile design system.
