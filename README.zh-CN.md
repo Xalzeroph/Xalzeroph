@@ -9,11 +9,11 @@
 
 ## 01 · 身份
 
-数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。
+<p align="center">数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。</p>
 
-Chengdu Sichuan · 开放合作
+<p align="center">Chengdu Sichuan · 开放合作</p>
 
-[Website](https://xalzeroph.github.io/) · [GitHub](https://github.com/Xalzeroph) · [ORCID](https://orcid.org/0009-0000-1782-2981) · [Hugging Face](https://huggingface.co/Xalzeroph) · [Patreon](https://www.patreon.com/cw/Xalzeroph0) · [X](https://x.com/Xalzeroph)
+<p align="center"><a href="https://xalzeroph.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-b2f8a6e7199b-dark.svg"><img src="./assets/atelier/link-b2f8a6e7199b-light.svg" height="34" alt="Website"></picture></a> &nbsp; <a href="https://github.com/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-b7b0a0b560b2-dark.svg"><img src="./assets/atelier/link-b7b0a0b560b2-light.svg" height="34" alt="GitHub"></picture></a> &nbsp; <a href="https://orcid.org/0009-0000-1782-2981"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-2b4d8e363780-dark.svg"><img src="./assets/atelier/link-2b4d8e363780-light.svg" height="34" alt="ORCID"></picture></a> &nbsp; <a href="https://huggingface.co/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-06a18552b814-dark.svg"><img src="./assets/atelier/link-06a18552b814-light.svg" height="34" alt="Hugging Face"></picture></a> &nbsp; <a href="https://www.patreon.com/cw/Xalzeroph0"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-49230b3c337b-dark.svg"><img src="./assets/atelier/link-49230b3c337b-light.svg" height="34" alt="Patreon"></picture></a> &nbsp; <a href="https://x.com/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-87176d075c96-dark.svg"><img src="./assets/atelier/link-87176d075c96-light.svg" height="34" alt="X"></picture></a></p>
 
 <details>
 <summary><b>X / ZERO / ALEPH</b></summary>
@@ -435,17 +435,21 @@ Chengdu Sichuan · 开放合作
 <details>
 <summary><b>项目采用情况</b></summary>
 
-- [MCFig](https://github.com/Xalzeroph/MCFig) · ★ 1 · Forks 0 · 订阅者 0
-- [vehicle-window-restoration](https://github.com/Xalzeroph/vehicle-window-restoration) · ★ 1 · Forks 0 · 订阅者 0
-- [Noetrium](https://github.com/Xalzeroph/Noetrium) · ★ 1 · Forks 0 · 订阅者 0
-- [AnchorBell](https://github.com/Xalzeroph/AnchorBell) · ★ 3 · Forks 0 · 订阅者 0
-- [Charterion](https://github.com/Xalzeroph/Charterion) · ★ 5 · Forks 2 · 订阅者 0
-- [math\_modeling-agent](https://github.com/Xalzeroph/math_modeling-agent) · ★ 1 · Forks 0 · 订阅者 0
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/adoption-zh-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/adoption-zh-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/adoption-zh-desktop-dark.svg">
+  <img src="./assets/atelier/adoption-zh-desktop-light.svg" width="100%" alt="项目采用：星标、派生与订阅">
+</picture>
 
 </details>
 
-<p align="center"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="64" height="64" alt="Galaxy Brain ×4"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="64" height="64" alt="Pair Extraordinaire ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="64" height="64" alt="Pull Shark ×3"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="64" height="64" alt="Quickdraw ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="64" height="64" alt="YOLO ×1"></a></p>
+### 官方成就
 
-[![Profile updater](https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main)](https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml)
+<p align="center"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="76" height="76" alt="Galaxy Brain ×4"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="76" height="76" alt="Pair Extraordinaire ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="76" height="76" alt="Pull Shark ×3"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="76" height="76" alt="Quickdraw ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="76" height="76" alt="YOLO ×1"></a></p>
 
-<sub>根据 GitHub 公开数据自动生成。</sub> · [原始数据](./profile-data.json)
+<p align="center"><sub>Galaxy Brain ×4 · Pair Extraordinaire · Pull Shark ×3 · Quickdraw · YOLO</sub></p>
+
+<p align="center"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>
+
+<p align="center"><sub>根据 GitHub 公开数据自动生成。 · <a href="./profile-data.json">原始数据</a></sub></p>
