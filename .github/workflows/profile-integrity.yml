@@ -31,9 +31,6 @@ jobs:
       - name: Verify committed snapshot consistency
         run: node scripts/validate-profile-snapshot.mjs
 
-      - name: Validate committed visual structure
-        run: node scripts/profile-visual-qa.mjs
-
       - name: Validate committed profile contracts
         run: |
           node scripts/validate-profile.mjs

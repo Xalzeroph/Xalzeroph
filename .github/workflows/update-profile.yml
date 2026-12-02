@@ -29,7 +29,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -57,10 +57,6 @@ jobs:
               sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "${missing[@]}"
             fi
           fi
-
-      - name: Capture committed visual baseline
-        if: github.event_name == 'pull_request'
-        run: bash scripts/render-profile-qa.sh baseline
 
       - name: Render pixel maodie desk pet
         run: bash scripts/render-maodie-pet.sh
@@ -93,35 +89,30 @@ jobs:
           FORCE_PROFILE_PLATFORM: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
         run: node scripts/update-profile-platform.mjs
 
-      - name: Connect platform data to visual surfaces
-        run: node scripts/apply-profile-platform-visuals.mjs
+      - name: Plan changed three-dimensional scenes
+        id: atelier-plan
+        run: echo "render=$(python scripts/atelier-scenes.py --plan .)" >> "$GITHUB_OUTPUT"
 
-      - name: Apply kinetic editorial art direction
-        run: node scripts/apply-profile-art-direction.mjs
+      - name: Cache the Blender LTS renderer
+        if: steps.atelier-plan.outputs.render == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender-4.5.15-linux-x64
+          key: blender-4.5.15-linux-x64
 
-      - name: Validate structural visual budgets
-        run: node scripts/profile-visual-qa.mjs
-
-      - name: Plan animated mobile fallbacks
-        id: fallback-plan
-        run: echo "needs_render=$(bash scripts/render-profile-fallbacks.sh --needs-render)" >> "$GITHUB_OUTPUT"
-
-      - name: Ensure GIF encoder
-        if: steps.fallback-plan.outputs.needs_render == 'true'
+      - name: Install the pinned Blender renderer
+        if: steps.atelier-plan.outputs.render == 'true'
         run: |
-          if ! command -v convert >/dev/null 2>&1 && ! command -v magick >/dev/null 2>&1; then
-            if ! sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends imagemagick; then
-              sudo apt-get update -qq
-              sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends imagemagick
-            fi
+          if [ ! -x "$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" ]; then
+            curl --fail --location --retry 2 https://mirror.blender.org/release/Blender4.5/blender-4.5.15-linux-x64.tar.xz | tar -xJ -C "$RUNNER_TEMP"
           fi
 
-      - name: Generate animated mobile fallbacks
-        if: steps.fallback-plan.outputs.needs_render == 'true'
-        run: bash scripts/render-profile-fallbacks.sh
+      - name: Generate changed native 3D scenes
+        if: steps.atelier-plan.outputs.render == 'true'
+        run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python scripts/atelier-scenes.py -- "$PWD"'
 
-      - name: Route mobile cosmic surfaces to GIF fallbacks
-        run: node scripts/route-profile-mobile-fallbacks.mjs
+      - name: Compose bilingual structural atelier
+        run: node scripts/apply-profile-art-direction.mjs
 
       - name: Verify generated snapshot consistency
         run: node scripts/validate-profile-snapshot.mjs
@@ -130,10 +121,6 @@ jobs:
         run: |
           node scripts/validate-profile.mjs
           node scripts/validate-profile-platform.mjs
-
-      - name: Rasterize visual QA surfaces
-        if: github.event_name == 'pull_request'
-        run: bash scripts/render-profile-qa.sh current
 
       - name: Upload generated profile preview
         if: github.event_name == 'pull_request'
@@ -148,7 +135,6 @@ jobs:
             .profile-platform-state.json
             data/profile/
             assets/
-            profile-qa/
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 7
