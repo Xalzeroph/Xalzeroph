@@ -223,7 +223,7 @@ async function network(key,l,theme,mobile){
  const topicMap=new Map(signals.map(v=>[v.slug,v])),external=new Map(C.repositories.map(v=>[v.repository,v]));
  const totals=knowledge?null:C.repositories.reduce((a,r)=>[a[0]+r.commits,a[1]+r.pullRequests,a[2]+r.reviews],[0,0,0]);
  const tech=P.analytics.technologies;
- const railL=Math.round(inner*(mobile?.32:.25)),railR=railL;
+ const railL=Math.round(inner*(mobile?.35:.25)),railR=railL;
  const rails=[[],[]],head=knowledge?T(l,'Repository × research incidence','仓库 × 研究主题关联'):T(l,'External collaboration flow','外部协作流场');
  for(const [id,a] of Object.entries(positions)){
   const colon=id.indexOf(':'),kind=id.slice(0,colon),name=id.slice(colon+1),left=kind==='repo'||kind==='type';
@@ -232,14 +232,14 @@ async function network(key,l,theme,mobile){
   if(kind==='topic'){const v=topicMap.get(name);r.name=name.replace(/-/g,' ');r.weight=v?.score||0;r.notes=[T(l,'Weight ','权重 ')+r.weight.toFixed(2)];}
   if(kind==='type'){const names=['Commits','Pull requests','Reviews'],i=names.indexOf(name);r.name=T(l,name,['提交','合并请求','审查'][i]||name);r.notes=[num(totals[i])];}
   if(kind==='external'){const v=external.get(name),i=name.indexOf('/');r.name=name.slice(i+1);r.notes=[name.slice(0,i),[v?.commits,v?.pullRequests,v?.reviews].map(num).join(' / ')];r.weight=v?.total||0;}
-  const rw=(left?railL:railR)-g.gutter;
+  const rw=(left?railL:railR)-2*g.fine;
   r.lines=split(r.name,rw/ty.label);r.noteLines=split(r.notes.join(' · '),rw/ty.note);
-  r.height=r.lines.length*g.labelLead+r.noteLines.length*g.noteLead+g.close;
+  r.height=ty.label+Math.max(0,r.lines.length-1)*g.labelLead+(r.noteLines.length?r.noteLines.length*g.noteLead:0)+g.close;
   rails[left?0:1].push(r);
  }
  let y=ty.heading+g.close,b='';
  const h=measureText(d,l,y,head,knowledge?T(l,'Topic weight and observed technologies are attached to their own objects.','主题权重与观测技术直接附着于对应对象。'):T(l,'Three observed contribution types · counts are shown at their endpoints.','三类观测贡献 · 数值直接标注于对应端点。'));b+=h.b;y=h.y+ty.label;
- const top=y+g.group,all=rails.flat(),coords=all.map(r=>r.a);
+ const top=y+g.close,all=rails.flat(),coords=all.map(r=>r.a);
  const bounds=[Math.max(0,Math.min(...coords.map(v=>v[0]))-.10),Math.max(0,Math.min(...coords.map(v=>v[1]))-.13),Math.min(1,Math.max(...coords.map(v=>v[0]))+.10),Math.min(1,Math.max(...coords.map(v=>v[1]))+.13)];
  const imgW=inner-railL-railR,imgX=p+railL,cropW=(bounds[2]-bounds[0])*1000,cropH=(bounds[3]-bounds[1])*680,imgH=imgW*cropH/cropW;
  const bodyH=Math.max(imgH,...rails.map(a=>a.reduce((sum,r)=>sum+r.height,0)))+g.close,imgY=top+(bodyH-imgH)/2;
@@ -254,7 +254,7 @@ async function network(key,l,theme,mobile){
    const [ax,ay]=project(r.a),yy=r.y+ty.label*.6,edge=side?w-p-railR+8:p+railL-8,x=side?w-p-railR/2:p+railL/2,anchor='middle';
    b+='<path d="M'+fmt(ax)+' '+fmt(ay)+' Q'+fmt(edge)+' '+fmt(ay)+' '+fmt(edge)+' '+fmt(yy)+'" fill="none" stroke="'+t.line+'" stroke-width="1" opacity=".73"/>'+dot(ax,ay,2.7,t.accent);
    b+=labelLines(r.lines,x,r.y+ty.label,ty.label,t.ink,g.labelLead,{anchor,weight:550});
-   b+=labelLines(r.noteLines,x,r.y+(r.lines.length-1)*g.labelLead+ty.label+g.noteLead,ty.note,t.muted,g.noteLead,{anchor});
+   b+=labelLines(r.noteLines,x,r.y+(r.lines.length-1)*g.labelLead+ty.label+ty.note+g.fine,ty.note,t.muted,g.noteLead,{anchor});
    if(side&&r.weight>0){const length=(railR-24)*r.weight/maxWeight,base=r.y+r.height-4;b+=line(w-p-railR/2-length/2,base,w-p-railR/2+length/2,base,t.accent,2,.75);}
   }
  }
@@ -449,7 +449,7 @@ function actionLink(label,href,kind){
  return '<a href="'+esc(href)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" height="34" alt="'+esc(label)+'"></picture></a>';
 }
 const centered=body=>'<p align="center">'+body+'</p>';
-function railMarkup(items,render,width=310){let row=[],rows=[],used=0;for(const v of items){const span=46+units(v.label)*15;if(row.length&&used+span+8>width){rows.push(row.join(' &nbsp; '));row=[];used=0;}row.push(render(v));used+=span+8;}if(row.length)rows.push(row.join(' &nbsp; '));return rows.length?centered(rows.join('<br>')):'';}
+function railMarkup(items,render){return items.length?centered(items.map(render).join(' &#8194; ')):'';}
 function actionRail(items){return railMarkup(items,v=>actionLink(v.label,v.url,v.kind));}
 function shortLabel(label){const s=String(label);return s.length>29?s.slice(0,26)+'…':s;}
 function identityRail(){
