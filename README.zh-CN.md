@@ -527,13 +527,17 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-evolution-desktop-light.svg" width="100%" alt="04 · 发展演化"></picture></h2>
 
 <p align="center">
+<a href="https://xalzeroph.github.io/arcade.html#spatial">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="三维贡献景观与生长蛇体">
+  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="三维贡献景观与生长蛇体 · 打开交互视图">
 </picture>
+</a>
 </p>
+
+<p align="center"><a href="https://xalzeroph.github.io/arcade.html#spatial">探索交互式三维景观</a></p>
 
 <details>
 <summary><b>已记录结构演化</b></summary>

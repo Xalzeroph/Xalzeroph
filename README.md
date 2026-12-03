@@ -527,13 +527,17 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-en-evolution-desktop-light.svg" width="100%" alt="04 · Evolution"></picture></h2>
 
 <p align="center">
+<a href="https://xalzeroph.github.io/arcade.html#spatial">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-en-desktop-light.svg" width="100%" alt="Three-dimensional contribution landscape and growing serpent">
+  <img src="./assets/atelier/evolution-en-desktop-light.svg" width="100%" alt="Three-dimensional contribution landscape and growing serpent · open interactive view">
 </picture>
+</a>
 </p>
+
+<p align="center"><a href="https://xalzeroph.github.io/arcade.html#spatial">Explore the interactive 3D landscape</a></p>
 
 <details>
 <summary><b>Recorded structural evolution</b></summary>
