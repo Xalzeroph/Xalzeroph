@@ -1,49 +1,72 @@
 import { finite } from './profile-platform-utils.mjs';
+import { execFileSync } from 'node:child_process';
+import { posix } from 'node:path';
 
-const extractManifest = (path, text) => {
-  const technologies=new Set(), dependencies=new Set();
-  const lower=path.toLowerCase();
-  try {
-    if (lower.endsWith('package.json')) {
-      const json=JSON.parse(text); technologies.add('Node.js');
-      for (const section of ['dependencies','devDependencies','peerDependencies','optionalDependencies']) for (const name of Object.keys(json?.[section]||{})) dependencies.add(name);
-      for (const [dep,label] of [['react','React'],['next','Next.js'],['vue','Vue'],['svelte','Svelte'],['typescript','TypeScript'],['vite','Vite'],['express','Express']]) if (dependencies.has(dep)) technologies.add(label);
-    } else if (lower.endsWith('pyproject.toml') || lower.endsWith('requirements.txt')) {
-      technologies.add('Python');
-      for (const match of text.matchAll(/(?:^|[\s"'])(([A-Za-z0-9_.-]{2,})(?:\[[^\]]+\])?)(?:\s*(?:[<>=!~]=?|@)|\s*$)/gm)) dependencies.add(match[2].toLowerCase());
-      for (const [dep,label] of [['torch','PyTorch'],['tensorflow','TensorFlow'],['jax','JAX'],['fastapi','FastAPI'],['django','Django'],['flask','Flask'],['numpy','NumPy']]) if (dependencies.has(dep)) technologies.add(label);
-    } else if (lower.endsWith('cargo.toml')) {
-      technologies.add('Rust'); let inDeps=false;
-      for (const line of text.split(/\r?\n/)) {
-        const section=line.match(/^\s*\[([^\]]+)\]/)?.[1]||''; if (section) inDeps=/dependencies/i.test(section);
-        if (inDeps) { const m=line.match(/^\s*([A-Za-z0-9_-]+)\s*=/); if (m) dependencies.add(m[1]); }
-      }
-    } else if (lower.endsWith('go.mod')) {
-      technologies.add('Go'); for (const m of text.matchAll(/^\s*([\w./-]+)\s+v\d/gm)) dependencies.add(m[1]);
-    } else if (lower.endsWith('pom.xml')) {
-      technologies.add('Java'); technologies.add('Maven'); for (const m of text.matchAll(/<artifactId>([^<]+)<\/artifactId>/g)) dependencies.add(m[1]);
-    } else if (lower.endsWith('build.gradle') || lower.endsWith('build.gradle.kts')) {
-      technologies.add('Gradle'); technologies.add('JVM'); for (const m of text.matchAll(/["']([\w.-]+):([\w.-]+):[^"']+["']/g)) dependencies.add(m[1]+':'+m[2]);
-    } else if (lower.endsWith('cmakelists.txt')) {
-      technologies.add('CMake'); for (const m of text.matchAll(/find_package\s*\(\s*([A-Za-z0-9_+-]+)/gi)) dependencies.add(m[1]);
-    } else if (lower.endsWith('dockerfile')) {
-      technologies.add('Docker'); for (const m of text.matchAll(/^FROM\s+([^\s:@]+(?:\/[^\s:@]+)?)/gmi)) dependencies.add('image:'+m[1]);
-    } else if (/docker-compose\.(ya?ml)$|compose\.(ya?ml)$/.test(lower)) {
-      technologies.add('Docker Compose'); for (const m of text.matchAll(/^\s*image:\s*([^\s#]+)/gmi)) dependencies.add('image:'+m[1]);
-    }
-  } catch {}
-  return { technologies:[...technologies].sort(), dependencies:[...dependencies].sort() };
-};
-
-const decodeGithubContent = payload => {
-  if (!payload || payload.type !== 'file' || !payload.content) return '';
-  if (payload.encoding === 'base64') return Buffer.from(String(payload.content).replace(/\s/g,''),'base64').toString('utf8');
-  return String(payload.content||'');
+const manifestNames=new Set(['package.json','pyproject.toml','requirements.txt','cargo.toml','go.mod','pom.xml','build.gradle','build.gradle.kts','cmakelists.txt','dockerfile','docker-compose.yml','docker-compose.yaml','compose.yml','compose.yaml']);
+const manifestKind=path=>{const name=posix.basename(path).toLowerCase();return /^requirements(?:[-_.][\w.-]+)?\.txt$/.test(name)?'requirements.txt':manifestNames.has(name)?name:null;};
+const pythonName=s=>String(s).match(/^\s*([a-zA-Z0-9][a-zA-Z0-9_.-]*)(?=\s*(?:\[|[<>=!~;@]|$))/)?.[1]?.toLowerCase().replace(/[-_.]+/g,'-');
+const tomlProgram=[
+ 'import json,sys,tomllib',
+ 'from collections.abc import Mapping',
+ 'd=tomllib.loads(sys.stdin.read());kind=sys.argv[1]',
+ 'out=[];package=""',
+ 'if kind=="pyproject.toml":',
+ ' p=d.get("project",{});package=p.get("name","");out.extend(p.get("dependencies",[]))',
+ ' for group in p.get("optional-dependencies",{}).values(): out.extend(group)',
+ ' for group in d.get("dependency-groups",{}).values(): out.extend(x for x in group if isinstance(x,str))',
+ ' q=d.get("tool",{}).get("poetry",{});package=package or q.get("name","")',
+ ' for table in [q.get("dependencies",{}),q.get("dev-dependencies",{}),*[g.get("dependencies",{}) for g in q.get("group",{}).values()]]: out.extend(k for k in table if k.lower()!="python")',
+ 'else:',
+ ' package=d.get("package",{}).get("name","")',
+ ' sections=[d,d.get("workspace",{}),*d.get("target",{}).values()]',
+ ' for section in sections:',
+ '  for key in ("dependencies","dev-dependencies","build-dependencies"):',
+ '   for name,value in section.get(key,{}).items(): out.append(value.get("package",name) if isinstance(value,Mapping) else name)',
+ 'print(json.dumps({"package":package,"dependencies":out}))'
+].join('\n');
+const extractManifest=(path,text)=>{
+ const technologies=new Set(),dependencies=new Set();const kind=manifestKind(path);let pkg='',ecosystem='';
+ const add=v=>{if(typeof v==='string'&&v.trim())dependencies.add(v.trim());};
+ try{
+  if(kind==='package.json'){
+   const j=JSON.parse(text);pkg=j.name||'';ecosystem='npm';technologies.add('Node.js');
+   for(const s of ['dependencies','devDependencies','peerDependencies','optionalDependencies'])for(const name of Object.keys(j[s]||{}))add(name);
+   for(const [dep,label] of [['react','React'],['next','Next.js'],['vue','Vue'],['svelte','Svelte'],['typescript','TypeScript'],['vite','Vite'],['express','Express']])if(dependencies.has(dep))technologies.add(label);
+  }else if(kind==='pyproject.toml'||kind==='cargo.toml'){
+   const python=kind==='pyproject.toml';ecosystem=python?'pypi':'cargo';technologies.add(python?'Python':'Rust');
+   const parsed=JSON.parse(execFileSync(process.env.PROFILE_PYTHON||'python',['-c',tomlProgram,kind],{input:text,encoding:'utf8'}));
+   pkg=python?(pythonName(parsed.package)||''):parsed.package;
+   for(const v of parsed.dependencies)add(python?pythonName(v):v);
+  }else if(kind==='requirements.txt'){
+   technologies.add('Python');ecosystem='pypi';
+   for(const line of text.replace(/\\\r?\n/g,' ').split(/\r?\n/)){
+    const value=line.replace(/(?:^|\s)#.*$/,'').trim();
+    if(!value||/^[-./]/.test(value))continue;add(pythonName(value));
+   }
+  }else if(kind==='go.mod'){
+   technologies.add('Go');ecosystem='go';pkg=text.match(/^module\s+(\S+)/m)?.[1]||'';
+   for(const m of text.matchAll(/^\s*(?:require\s+)?([\w./-]+)\s+v\d/gm))add(m[1]);
+  }else if(kind==='pom.xml'){
+   technologies.add('Java');technologies.add('Maven');ecosystem='maven';
+   for(const m of text.matchAll(/<dependency(?:\s[^>]*)?>([\s\S]*?)<\/dependency>/g)){const g=m[1].match(/<groupId>([^<]+)<\/groupId>/)?.[1],a=m[1].match(/<artifactId>([^<]+)<\/artifactId>/)?.[1];if(g&&a)add(g+':'+a);}
+  }else if(kind==='build.gradle'||kind==='build.gradle.kts'){
+   technologies.add('Gradle');technologies.add('JVM');ecosystem='maven';
+   for(const m of text.matchAll(/(?:implementation|api|compileOnly|runtimeOnly|testImplementation|testRuntimeOnly|classpath)\s*\(?\s*["']([\w.-]+):([\w.-]+):[^"']+["']/g))add(m[1]+':'+m[2]);
+  }else if(kind==='cmakelists.txt'){
+   technologies.add('CMake');ecosystem='cmake';for(const m of text.matchAll(/find_package\s*\(\s*([A-Za-z0-9_+-]+)/gi))add(m[1]);
+  }else if(kind==='dockerfile'){
+   technologies.add('Docker');ecosystem='oci';for(const m of text.matchAll(/^FROM\s+(?:--platform=\S+\s+)?(\S+)/gmi))if(!m[1].startsWith('$'))add(m[1]);
+  }else if(kind){
+   technologies.add('Docker Compose');ecosystem='oci';for(const m of text.matchAll(/^\s*image:\s*([^\s#]+)/gmi))add(m[1].replace(/^["']|["']$/g,''));
+  }
+  if(ecosystem==='pypi')for(const [dep,label] of [['torch','PyTorch'],['tensorflow','TensorFlow'],['jax','JAX'],['fastapi','FastAPI'],['django','Django'],['flask','Flask'],['numpy','NumPy']])if(dependencies.has(dep))technologies.add(label);
+ }catch(e){console.warn('Manifest parse unavailable:',path,e.message.split('\n')[0]);return {technologies:[...technologies].sort(),dependencies:[],package:'',ecosystem,parsed:false};}
+ return {technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),package:pkg,ecosystem,parsed:true};
 };
 
 export const fetchRepositoryManifests = async ({username,repositories,cache,token=''}) => {
-  const manifestPaths=['package.json','pyproject.toml','requirements.txt','Cargo.toml','go.mod','pom.xml','build.gradle','build.gradle.kts','CMakeLists.txt','Dockerfile','docker-compose.yml','docker-compose.yaml','compose.yml','compose.yaml'];
-  const next={version:1,repositories:{...(cache?.repositories||{})},requests:{...(cache?.requests||{})}};
+  const previousCache=cache?.version===2?cache:{};
+  const next={version:2,repositories:{...(previousCache.repositories||{})},requests:{...(previousCache.requests||{})}};
   const headers={Accept:'application/vnd.github+json','User-Agent':username+'-profile-platform'};
   if (token) headers.Authorization='Bearer '+token;
   const results={};
@@ -73,29 +96,44 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
   const githubFile = async url => {
     const previous=next.requests[url]; const h={...headers};
     if (previous?.etag) h['If-None-Match']=previous.etag;
-    let response; try { response=await fetch(url,{headers:h}); } catch { return previous?.payload||null; }
+    let response; try { response=await fetch(url,{headers:h}); } catch { return null; }
     if (response.status===304 && previous?.payload) return previous.payload;
     if (response.status===404) { next.requests[url]={status:404}; return null; }
-    if (!response.ok) return previous?.payload||null;
+    if (!response.ok) return null;
     const payload=await response.json(); next.requests[url]={etag:response.headers.get('etag')||'',payload}; return payload;
   };
 
-  for (const repo of repositories||[]) {
-    const fingerprint=String(repo.pushedAt||repo.updatedAt||'');
+  await Promise.all((repositories||[]).map(async repo=>{
+    const fingerprint=String(repo.pushedAt||repo.updatedAt||'')+'|'+repo.defaultBranch;
     const previous=next.repositories[repo.name];
-    if (previous?.fingerprint===fingerprint && previous?.result) { results[repo.name]=previous.result; continue; }
-    const technologies=new Set(repo.language?[repo.language]:[]), dependencies=new Set(), manifests=[];
-    for (const path of manifestPaths) {
-      const url=`https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`;
-      const payload=await githubFile(url); if (!payload) continue;
-      const text=decodeGithubContent(payload); if (!text) continue;
-      const parsed=extractManifest(path,text); parsed.technologies.forEach(x=>technologies.add(x)); parsed.dependencies.forEach(x=>dependencies.add(x));
-      manifests.push({path,sha:payload.sha||'',size:finite(payload.size)});
-    }
+    const base='https://api.github.com/repos/'+encodeURIComponent(username)+'/'+encodeURIComponent(repo.name);
     const workflowHealth=await fetchWorkflowHealth(repo.name);
-    const result={technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),manifests,workflowHealth};
-    results[repo.name]=result; next.repositories[repo.name]={fingerprint,result};
-  }
-  for (const name of Object.keys(next.repositories)) if (!(repositories||[]).some(r=>r.name===name)) delete next.repositories[name];
+    if(previous?.fingerprint===fingerprint&&previous.result?.sourceTree){
+      const result={...previous.result,workflowHealth};results[repo.name]=result;next.repositories[repo.name]={fingerprint,result};return;
+    }
+    const tree=await githubFile(base+'/git/trees/'+encodeURIComponent(repo.defaultBranch)+'?recursive=1');
+    const complete=Array.isArray(tree?.tree)&&!tree.truncated;
+    const blobs=complete?tree.tree.filter(v=>v.type==='blob'):[];
+    const groups=new Map();
+    for(const v of blobs){const key=v.path.includes('/')?v.path.split('/')[0]:'.';const g=groups.get(key)||{path:key,files:0,bytes:0};g.files++;g.bytes+=finite(v.size);groups.set(key,g);}
+    const sourceTree=complete?{sha:tree.sha,files:blobs.length,bytes:[...groups.values()].reduce((s,g)=>s+g.bytes,0),groups:[...groups.values()].sort((a,b)=>b.files-a.files||a.path.localeCompare(b.path))}:null;
+    const technologies=new Set(repo.language?[repo.language]:[]),dependencies=new Set(),manifests=[],declarations=[];
+    const bySha=new Map();
+    await Promise.all(blobs.filter(v=>manifestKind(v.path)).map(async v=>{
+      if(!bySha.has(v.sha))bySha.set(v.sha,githubFile(base+'/git/blobs/'+v.sha));
+      const payload=await bySha.get(v.sha);
+      const content=payload?.encoding==='base64'?Buffer.from(payload.content.replace(/\s/g,''),'base64').toString('utf8'):'';
+      if(!content)return;
+      const parsed=extractManifest(v.path,content);
+      parsed.technologies.forEach(x=>technologies.add(x));parsed.dependencies.forEach(x=>dependencies.add(x));
+      manifests.push({path:v.path,sha:v.sha,size:finite(v.size),ecosystem:parsed.ecosystem,package:parsed.package,parsed:parsed.parsed});
+      for(const name of parsed.dependencies)declarations.push({ecosystem:parsed.ecosystem,name,path:v.path});
+    }));
+    manifests.sort((a,b)=>a.path.localeCompare(b.path));
+    declarations.sort((a,b)=>a.path.localeCompare(b.path)||a.name.localeCompare(b.name));
+    const result={technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),manifests,declarations,sourceTree,workflowHealth};
+    results[repo.name]=result;next.repositories[repo.name]={fingerprint,result};
+  }));
+  for(const name of Object.keys(next.repositories))if(!(repositories||[]).some(r=>r.name===name))delete next.repositories[name];
   return {results,cache:next};
 };

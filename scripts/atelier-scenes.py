@@ -130,85 +130,18 @@ def knowledge(data):
     for x,extent in [(-2.7,max(1,n*.8)),(2.7,max(1,len(order)*.68))]:
         curve('Entity axis',[(x,-extent/2,0),(x,extent/2,0)],.012,M['black'])
 def project(data):
-    # A generative technology sculpture, not an invented software architecture.
-    r,tech,mode=data
-    names=tech or ([r['language']] if r['language'] else [])
-    count=max(1,len(names))
-    M['accent']=M[('copper','violet','jade','rose','slate','olive')[mode]]
-    if mode==0:
-        # Radially articulated modules; one per detected technology.
-        for i in range(count):
-            a=2*pi*i/count;radius=1.23+.13*sqrt(count)
-            p=(radius*cos(a),radius*sin(a),.45+.30*cos(2*a))
-            o=cube('Technology module '+str(i),p,(.52,.34,.18),M['silver'],.055);o.rotation_euler.z=a
-            curve('Radial guide',[(0,0,.45),p],.026,M['accent'])
-            ball('Terminal',p,.075,M['white']);ring('Module coordinate',p,.32,M['silver'],.7)
-            cap=cube('Precision contact',(p[0],p[1],p[2]+.15),(.22,.15,.05),M['accent'],.015);cap.rotation_euler.z=a
-        for z,rr in [(.05,1.9),(.18,1.25),(.45,.42)]:
-            curve('Geometric reference',[(rr*cos(i*pi/96),rr*sin(i*pi/96),z) for i in range(192)],.017,M['silver'],True)
-        ball('Core',(0,0,.45),.32,M['accent'])
-    elif mode==1:
-        # Torus embedding of the technology set, with a wireframe coordinate family.
-        for j in range(7):
-            v=j*2*pi/7
-            curve('Torus coordinate',[((1.4+.47*cos(v))*cos(i*pi/120),(1.4+.47*cos(v))*sin(i*pi/120),.7+.47*sin(v)) for i in range(240)],.017,M['silver'],True)
-        for i in range(count):
-            u=i*2*pi/count
-            pts=[((1.4+.47*cos(v*pi/36))*cos(u),(1.4+.47*cos(v*pi/36))*sin(u),.7+.47*sin(v*pi/36)) for v in range(72)]
-            curve('Meridian',pts,.026,M['accent'],True)
-            ball('Technology marker '+str(i),pts[18],.115,M['white']);ring('Meridian joint',pts[18],.19,M['silver'],.65)
-    elif mode==2:
-        # Layered assembly with structured routing and no surrounding display plinth.
-        for j in range(count):
-            z=.24+j*.26
-            cube('Module '+str(j),(0,0,z),(2.7-j*.7/count,1.8-j*.35/count,.12),M['silver'],.045)
-            for side in (-1,1):
-                curve('Layer edge',[(side*1.22,-.70,z+.07),(side*1.22,.70,z+.07)],.016,M['accent'])
-            for k in range(5):
-                x=-1.0+k*.5
-                cube('Contact',(x,-.72,z+.08),(.1,.12,.045),M['accent'],.01)
-                curve('Trace',[(x,-.7,z+.08),(x,-.14,z+.08),(x*.6,.16,z+.08)],.009,M['white'])
-        top=.24+(count-1)*.26
-        cube('Core',(0,0,top+.18),(.55,.55,.19),M['accent'],.035)
-        for x in (-1.14,1.14):
-            for y in (-.74,.74):
-                curve('Assembly axis',[(x,y,-.03),(x,y,top+.26)],.018,M['silver'])
-    elif mode==3:
-        # Helical scaffold; technology markers occupy measured phase positions.
-        pitch=.42+count*.035
-        for k in range(3):
-            phase=k*2*pi/3
-            curve('Helical strand',[(1.03*cos(t*pi/48+phase),1.03*sin(t*pi/48+phase),.05+pitch*t/48) for t in range(193)],.030,M['silver'])
-        for j in range(count):
-            q=(j+.5)/count*4*pi;z=.05+pitch*q/pi
-            ball('Technology joint',(1.03*cos(q),1.03*sin(q),z),.16,M['accent'])
-            ring('Joint coordinate',(0,0,z),1.03,M['black'])
-        ring('Lower ring',(0,0,0),1.28,M['silver']);ring('Upper ring',(0,0,.05+4*pitch),1.28,M['silver'])
-    elif mode==4:
-        # Polyhedral enclosure, with data-bound vertices and a suspended solid core.
-        vertices=[(0,0,1.65),(0,0,-1.05)]+[(1.30*cos(i*pi/3),1.30*sin(i*pi/3),.30) for i in range(6)]
-        for i in range(6):
-            p=vertices[i+2];q=vertices[(i+1)%6+2]
-            for a,b in [(p,q),(p,vertices[0]),(p,vertices[1])]:
-                curve('Polyhedral edge',[a,b],.022,M['silver'])
-            ball('Vertex',p,.066,M['white'])
-        ball('Suspended core',(0,0,.30),.36,M['accent'])
-        for j in range(count):
-            q=2*pi*j/count;p=(.83*cos(q),.83*sin(q),.30)
-            ball('Technology marker',p,.13,M['highlight']);curve('Radial axis',[(0,0,.30),p],.012,M['black'])
-    else:
-        # Saddle surface: curved orthogonal coordinate families and technology markers.
-        def saddle(u,v):return (u,v,.65+.33*(u*u-v*v))
-        for j in range(11):
-            u=-1.25+j*.25
-            curve('U coordinate',[saddle(u,-1.25+i*.05) for i in range(51)],.012,M['silver'])
-            curve('V coordinate',[saddle(-1.25+i*.05,u) for i in range(51)],.012,M['accent'])
-        for j in range(count):
-            q=2*pi*j/count;ball('Technology marker',saddle(.85*cos(q),.85*sin(q)),.135,M['highlight'])
-        for u in (-1.25,1.25):
-            for v in (-1.25,1.25):
-                p=saddle(u,v);curve('Support',[p,(u,v,-.3)],.016,M['black'])
-    # Metadata lives in the editorial vector layer, not burned into the scene.
+    # The geometry is the observed partition of the tracked Git tree.
+    groups=data
+    if not groups:return
+    columns=math.ceil(sqrt(len(groups)));rows=math.ceil(len(groups)/columns)
+    peak=max(v['files'] for v in groups)
+    for i,g in enumerate(groups):
+        row,col=divmod(i,columns);x=(col-(columns-1)/2)*.85;y=(row-(rows-1)/2)*.85
+        height=1.8*sqrt(g['files']/peak)
+        material=M['slate'] if g['path']=='.' else M['jade']
+        cube(g['path'],(x,y,height/2),(.68,.68,height),material,.024)
+        cube('Partition surface',(x,y,height+.025),(.64,.64,.05),M['silver'],.012)
+        label('group:'+g['path'],(x,y,height+.08),.12,M['ink'])
 def affinity(data):
     # A weighted, undirected graph embedded into an orbital sculpture.
     # Components remain separate; no unobserved relation is introduced.
@@ -318,10 +251,11 @@ jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
       'affinity':(affinity,[[r['name'] for r in repos],D['platform']['projectGraph']['edges']],(3,-6,10)),
       'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
-for mode,r in enumerate(sorted(projects,key=lambda r:hashlib.sha256(r['name'].encode()).digest())):
+node_by_id={n['id']:n for n in nodes}
+for r in projects:
     key='project-'+hashlib.sha256(r['name'].encode()).hexdigest()[:16]
-    tech=next((n['technologies'] for n in nodes if n['id']==r['name']),[])
-    jobs[key]=(project,[r,tech,mode%6],(6,-9,7))
+    groups=(node_by_id[r['name']].get('sourceTree') or {}).get('groups',[])
+    jobs[key]=(project,groups,(6,-9,7))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
 def anchorfile(key):
