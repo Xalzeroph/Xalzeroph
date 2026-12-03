@@ -1,5 +1,5 @@
 """Structural Atelier: native 3D scenes from the public profile snapshot."""
-import math, json, hashlib, sys
+import math, json, hashlib, sys, ast
 from pathlib import Path
 from math import sin, cos, pi, sqrt, log1p
 PLAN='--plan' in sys.argv
@@ -9,9 +9,18 @@ OUT=ROOT/'assets'/'atelier'; OUT.mkdir(parents=True,exist_ok=True)
 CACHE=OUT/'scene-hashes.json'
 previous=json.loads(CACHE.read_text()) if CACHE.exists() else {}
 result={}
-recipe=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-def digest(data):
-    return hashlib.sha256(json.dumps([recipe,data],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+module=ast.parse(Path(__file__).read_text(encoding='utf-8'))
+definitions={n.name:n for n in module.body if isinstance(n,ast.FunctionDef)}
+def digest(fn,data,view):
+    pending=[fn.__name__,'begin','finish']
+    used={}
+    while pending:
+        name=pending.pop()
+        if name in used:continue
+        node=definitions[name]
+        used[name]=ast.dump(node,include_attributes=False)
+        pending.extend(n.id for n in ast.walk(node) if isinstance(n,ast.Name) and n.id in definitions and n.id not in used)
+    return hashlib.sha256(json.dumps([used,data,view],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def linear(v): return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
 def color(h): return tuple(linear(int(h[i:i+2],16)/255) for i in (1,3,5))
 def mat(name,h,metal=0,rough=.35):
@@ -106,10 +115,10 @@ def works(data):
     """A single articulated portfolio atlas, category sectors and measured modules."""
     from collections import defaultdict
     groups=defaultdict(list)
-    for item in data:groups[item['kind']].append(item)
+    for item in data['items']:groups[item['kind']].append(item)
     palette={'publication':'violet','original':'jade','forked':'slate','infrastructure':'olive','project':'jade','model':'slate','dataset':'copper','space':'rose','writing':'olive'}
     ordered=[(k,sorted(v,key=lambda x:x['title'])) for k,v in sorted(groups.items())]
-    count=max(1,len(data))
+    count=max(1,len(data['items']));positions={}
     # Arc-length parameterization guarantees room for every module; no repository-specific recipes.
     radius=max(2.7,.72*count/(2*pi))
     theta=0
@@ -135,6 +144,7 @@ def works(data):
             a=theta+span*(j+.5)/len(items);u=(cos(a),sin(a));v=(-sin(a),cos(a))
             x,y=radius*u[0],radius*u[1]
             z=.24
+            positions[item['title']]=(x,y,z+.34)
             # Category-specific geometry on a common coordinate frame.
             o=cube(item['title'],(x,y,z),(.64,.48,.16),M['silver'],.035);o.rotation_euler.z=a
             if k=='dataset':
@@ -171,6 +181,13 @@ def works(data):
         for r in (radius*.70,radius*.77):
             curve(k+' sector guide',[(r*cos(a),r*sin(a),.22) for a in arcpts],.014,mat)
         theta+=span
+    # Similarity edges are measured by the public graph; they are undirected,
+    # not claims about software dependencies. Curves are lifted above the coordinate plane.
+    for edge in data['edges']:
+        a,b=positions.get(edge['source']),positions.get(edge['target'])
+        if a is None or b is None:continue
+        weight=float(edge['weight'])
+        curve('Observed similarity',arc(a,b,.25+.9*weight),.018+.050*weight,M['jade'])
     # The common mathematical origin is a coordinate frame, not a fabricated dependency.
     for i in range(8):
         a=2*pi*i/8
@@ -292,38 +309,51 @@ def theory(data):
                 for a in (-.48,.48):wire('Interface',[ (a,-.37,.23),(a,-.37,.82)],.018)
         label('theory:'+tier+':'+str(j),p(0,-.83,-.25),.1,M['ink'])
     tiers=('mathematics','science','engineering')
-    step=2.4
+    step=2.50
+    # An expanding coordinate fan: algebra, analysis, geometry and probability
+    # share a common abstract space, not four asserted one-to-one causal chains.
+    widths=(1.86,2.13,2.38)
     for i,tier in enumerate(tiers):
         z=i*step
-        cube('Layer substrate '+tier,(0,0,z-.12),(9.2,1.65,.14),M['silver'],.045)
+        width=widths[i]
         for j,k in enumerate(orders[tier]):
-            x=(j-1.5)*2.25
+            x=(j-1.5)*width
             glyph(tier,j,x,z,M[palette[k]])
-            for a in (-.90,.90):
-                curve('Layer edge guide',[(x+a,-.82,z-.04),(x+a,.82,z-.04)],.013,M['black'])
-        # A common spatial axis and side rails connect levels, not individual empirical dependencies.
+            # Local coordinate halo, not a pedestal. Leave front labels unobstructed.
+            ring('Local conceptual domain',(x,0,z-.07),.81,M['black'])
+            ball('Domain coordinate',(x,.83,z-.07),.045,M['highlight'])
+        points=[(width*(q/50*3.7-1.85),.87+.14*sin(q*pi/50),z-.07) for q in range(51)]
+        curve('Common level coordinate',points,.022,M['silver'])
         if i<len(tiers)-1:
-            for x in (-4.38,4.38):
-                curve('Conceptual level transition',[(x,.72,z),(x,.72,z+step)],.030,M['highlight'])
-                ball('Level junction',(x,.72,z+step*.5),.065,M['highlight'])
-    for x in (-4.38,4.38):
-        for i in range(3):ball('Layer joint',(x,.72,i*step),.073,M['silver'])
+            # A smooth manifold joins entire levels. No individual discipline
+            # is asserted to exclusively determine the next one.
+            for k in range(7):
+                a=(k-3)/3
+                pts=[]
+                for q in range(65):
+                    u=q/64;v=u*u*(3-2*u)
+                    spread=(1-v)*width+v*widths[i+1]
+                    pts.append((1.64*a*spread,.96+.56*sin(pi*u)*(1-a*a),z+step*u-.07))
+                curve('Conceptual abstraction trajectory',pts,.012 if k%2 else .021,M['slate'] if k%2 else M['highlight'])
+            for k in range(3):
+                u=(k+1)/4;v=u*u*(3-2*u);spread=(1-v)*width+v*widths[i+1]
+                curve('Manifold coordinate',[(1.64*(q/32-1)*spread,.96+.56*sin(pi*u)*(1-(q/32-1)**2),z+step*u-.07) for q in range(65)],.009,M['silver'])
 
-jobs={'works':(works,[{'kind':v.get('repositoryClass',v['kind']) if v['kind']=='project' else v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(3,-8,10)),
+jobs={'works':(works,{'items':[{'kind':v.get('repositoryClass',v['kind']) if v['kind']=='project' else v['kind'],'title':v['title']} for v in D['platform']['works']['items']], 'edges':D['platform']['projectGraph']['edges']},(3,-8,10)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
-jobs['theory']=(theory,{'tiers':['mathematics','science','engineering']},(0,-10,2.4))
+jobs['theory']=(theory,{'tiers':['mathematics','science','engineering']},(0,-10,2.8))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
 def anchorfile(key):
     return OUT/f'{key}-anchors.json'
 if PLAN:
-    changed=any(previous.get(k)!=digest(d) or any(not p.is_file() for p in outputs(k)) or not anchorfile(k).is_file() for k,(_,d,_) in jobs.items())
+    changed=any(previous.get(k)!=digest(fn,d,view) or any(not p.is_file() for p in outputs(k)) or not anchorfile(k).is_file() for k,(fn,d,view) in jobs.items())
     print(str(changed).lower())
     sys.exit(0)
 import bpy
 from mathutils import Vector
 for key,(fn,data,view) in jobs.items():
-    h=digest(data);result[key]=h
+    h=digest(fn,data,view);result[key]=h
     files=outputs(key)
     if previous.get(key)==h and all(p.exists() for p in files) and anchorfile(key).exists():continue
     for theme,file in zip(('light','dark'),files):

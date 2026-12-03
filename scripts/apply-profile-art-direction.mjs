@@ -1,3 +1,4 @@
+import {contributionScene} from './profile-contribution-scene.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -197,12 +198,14 @@ function fitText(x,y,v,size,color,max,opt={}){
 }
 async function worksArt(l,theme,mobile){
  const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d,groups=workGroups(l).flatMap(group=>group.kind==='project'?grouped(group.items,v=>v.repositoryClass).map(([kind,items])=>({kind,label:({original:T(l,'Original','原创'),forked:T(l,'Forked','派生'),infrastructure:T(l,'Infrastructure','基础设施')})[kind],items})): [group]);
- const m=measureText(d,l,ty.heading+g.close,T(l,'Atlas of public resources','公开资源图谱'),T(l,'One module per public resource · shared category coordinates.','每项公开资源对应一个几何模块 · 同类资源共享空间坐标。'));
+ const m=measureText(d,l,ty.heading+g.close,T(l,'Atlas of public resources','公开资源图谱'),T(l,'One module per public resource · arcs show measured repository similarity.','每项公开资源对应一个几何模块 · 连线表示实测仓库相似度。'));
  let y=m.y,b=m.b;
  if(!groups.length)return svg(w,Math.ceil(y+g.close),T(l,'Portfolio structure','作品整体结构'),b);
  const iw=inner,ih=iw*.68;
  b+=image(await png('works',theme),p,y,iw,ih);
  y+=ih+g.close;
+ b+=fitText(w/2,y+ty.note,T(l,'Similarity arcs are not software dependencies','相似度连线不代表软件依赖'),ty.note,t.muted,inner,{anchor:'middle'});
+ y+=ty.note+g.group;
  const colors={publication:'#987bb9',original:'#689785',forked:'#7796b2',infrastructure:'#919f70',project:'#689785',model:'#7796b2',dataset:'#b49368',space:'#b58191',writing:'#919f70'};
  const cols=mobile?2:Math.min(3,groups.length),cw=inner/cols,step=ty.number+g.labelLead+g.group;
  groups.forEach((v,i)=>{
@@ -556,7 +559,7 @@ async function theoryAtlas(l,theme,mobile){
   {key:'science',name:T(l,'Scientific abstractions','科学抽象'),terms:[T(l,'Dynamics','动力学'),T(l,'Information','信息'),T(l,'Computation','计算'),T(l,'Control','控制')]},
   {key:'mathematics',name:T(l,'Mathematical foundations','数学基础'),terms:[T(l,'Algebra','代数'),T(l,'Analysis','分析'),T(l,'Geometry','几何'),T(l,'Probability','概率')]}
  ];
- const m=measureText(d,l,ty.heading+g.close,T(l,'A structural view of knowledge','知识的结构化视角'),T(l,'A conceptual spatial progression from mathematical structures to engineering','从数学结构到工程实现的概念空间演化'));
+ const m=measureText(d,l,ty.heading+g.close,T(l,'A structural view of knowledge','知识的结构化视角'),T(l,'An expanding conceptual manifold: structure → abstraction → realization','扩展的概念流形：数学结构 → 科学抽象 → 工程实现'));
  let y=m.y,b=m.b;
  const anchors=JSON.parse(await fs.readFile(path.join(A,'theory-anchors.json'),'utf8')),iw=inner,ih=iw*.86;
  b+=image(await png('theory',theme),p,y,iw,ih);
@@ -941,6 +944,7 @@ for(const theme of Object.keys(themes)){
  await save(navKey('en','english')+'-'+theme+'.svg',navigationBadge('en','english','English',theme));
  await save(navKey('zh','chinese')+'-'+theme+'.svg',navigationBadge('zh','chinese','中文',theme));
 }
+await write(path.join(ROOT,'data','profile','contribution-scene.json'),JSON.stringify({snapshotHash:D.snapshotHash,...contributionScene(D.contributions.current.days,D.contributions.current.from,false)},null,2)+'\n');
 const brands=Object.fromEntries(['en','zh'].map(l=>[l,sharedBrand(l)]));
 await write(path.join(ROOT,'data','profile','brand.json'),JSON.stringify(brands,null,2)+'\n');
 for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README.md':'README.zh-CN.md'),readme(locale,brands[locale]));
