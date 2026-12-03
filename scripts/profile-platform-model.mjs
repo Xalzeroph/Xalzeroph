@@ -44,8 +44,8 @@ export const buildWorkPortfolio=(profile,hub)=>{
  const items=new Map();
  const add=(kind,v)=>{if(!v.title)return;const key=v.url||kind+':'+v.title; if(!items.has(key))items.set(key,{kind,...v});};
  for(const p of profile.publications||[])add('publication',{title:p.title,description:p.subtitle||'',url:p.url||(p.doi?'https://doi.org/'+p.doi:''),date:p.date||'',metadata:[p.journal,p.type,p.year].filter(Boolean)});
- for(const p of [...(profile.repositories?.source||[]),...(profile.repositories?.archived||[])])add('project',{title:p.name,url:p.url,description:p.description||'',date:p.createdAt||'',homepage:p.homepage||'',archived:!!p.archived,metadata:[p.language,p.license].filter(Boolean)});
- for(const p of hub.items||[])add(p.kind,{title:p.id.split('/').at(-1),url:p.url,description:'',date:p.createdAt||'',metadata:[p.task,p.library,p.sdk].filter(Boolean)});
+ for(const p of [...(profile.repositories?.source||[]),...(profile.repositories?.archived||[])])add('project',{title:p.name,url:p.url,description:p.description||'',date:p.createdAt||'',homepage:p.homepage||'',archived:!!p.archived,language:p.language||'',license:p.license||'',stars:p.stars??null,forks:p.forks??null,metadata:[]});
+ for(const p of hub.items||[])add(p.kind,{title:p.id.split('/').at(-1),url:p.url,description:p.description||'',date:p.createdAt||'',downloads:p.downloads??null,likes:p.likes??null,license:p.license||'',metadata:[p.task,p.library,p.sdk].filter(Boolean)});
  for(const p of profile.writing?.items||[])add('writing',{title:p.title,url:p.url,date:p.publishedAt||'',description:'',metadata:[]});
  return {items:[...items.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.title.localeCompare(b.title)),hub:{author:hub.author||'',status:hub.status,unavailable:hub.unavailable||[]}};
 };

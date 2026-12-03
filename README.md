@@ -17,27 +17,41 @@
 
 <h2 align="center">01 · Works</h2>
 
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/catalog-en-1-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/catalog-en-1-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/catalog-en-1-desktop-dark.svg">
-  <img src="./assets/atelier/catalog-en-1-desktop-light.svg" width="100%" alt="Projects — MCFig — Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics; Noetrium — Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.; vehicle-window-restoration; AnchorBell — AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.; Charterion — Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.; math_modeling-agent — a math_modeling-agent">
-</picture>
-</p>
+<h3 align="center">Projects</h3>
 
-<p align="center"><a href="https://github.com/Xalzeroph/MCFig"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-7faff614ce4f3ade-dark.svg"><img src="./assets/atelier/link-7faff614ce4f3ade-light.svg" height="34" alt="MCFig"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/Noetrium"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-3239c29f0296a121-dark.svg"><img src="./assets/atelier/link-3239c29f0296a121-light.svg" height="34" alt="Noetrium"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-a2d9b4025f9188b0-dark.svg"><img src="./assets/atelier/link-a2d9b4025f9188b0-light.svg" height="34" alt="vehicle-window-restoration"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/AnchorBell"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-cc121d0138152107-dark.svg"><img src="./assets/atelier/link-cc121d0138152107-light.svg" height="34" alt="AnchorBell"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/Charterion"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-26a3c270f0f91cea-dark.svg"><img src="./assets/atelier/link-26a3c270f0f91cea-light.svg" height="34" alt="Charterion"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/math_modeling-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-fe1d3c18414d1c72-dark.svg"><img src="./assets/atelier/link-fe1d3c18414d1c72-light.svg" height="34" alt="math_modeling-agent"></picture></a></p>
+<p align="center"><a href="https://github.com/Xalzeroph/MCFig"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-en-95ce40cb7f04a885-dark.svg"><img src="./assets/atelier/work-card-en-95ce40cb7f04a885-light.svg" width="350" alt="MCFig · Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics · Python · 1 stars · 0 forks · GPL-3.0"></picture></a>
+<a href="https://github.com/Xalzeroph/Noetrium"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-en-8f3ffc728efbebca-dark.svg"><img src="./assets/atelier/work-card-en-8f3ffc728efbebca-light.svg" width="350" alt="Noetrium · Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification. · Python · 1 stars · 0 forks · Apache-2.0"></picture></a>
+<a href="https://github.com/Xalzeroph/vehicle-window-restoration"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-en-c778fa92569395de-dark.svg"><img src="./assets/atelier/work-card-en-c778fa92569395de-light.svg" width="350" alt="vehicle-window-restoration · Python · 1 stars · 0 forks"></picture></a>
+<a href="https://github.com/Xalzeroph/AnchorBell"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-en-ee2885bcab9e8ef6-dark.svg"><img src="./assets/atelier/work-card-en-ee2885bcab9e8ef6-light.svg" width="350" alt="AnchorBell · AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability. · Rust · 3 stars · 0 forks · Apache-2.0"></picture></a>
+<a href="https://github.com/Xalzeroph/Charterion"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-en-f45ac5919e89fa09-dark.svg"><img src="./assets/atelier/work-card-en-f45ac5919e89fa09-light.svg" width="350" alt="Charterion · Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting. · TypeScript · 5 stars · 2 forks · Apache-2.0"></picture></a>
+<a href="https://github.com/Xalzeroph/math_modeling-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-en-ae829692f1cc073e-dark.svg"><img src="./assets/atelier/work-card-en-ae829692f1cc073e-light.svg" width="350" alt="math_modeling-agent · a math_modeling-agent · Python · 1 stars · 0 forks"></picture></a></p>
 
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/catalog-en-2-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/catalog-en-2-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/catalog-en-2-desktop-dark.svg">
-  <img src="./assets/atelier/catalog-en-2-desktop-light.svg" width="100%" alt="Datasets — vehicle-window-restoration-dataset">
-</picture>
-</p>
+<h3 align="center">Datasets</h3>
 
-<p align="center"><a href="https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-6c927c0ee01786e8-dark.svg"><img src="./assets/atelier/link-6c927c0ee01786e8-light.svg" height="34" alt="vehicle-window-restoration-dataset"></picture></a></p>
+<p align="center"><a href="https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-en-6d54968a785f0749-dark.svg"><img src="./assets/atelier/work-card-en-6d54968a785f0749-light.svg" width="350" alt="vehicle-window-restoration-dataset · 
+	
+		
+	
+	
+		Vehicle Window Restoration Dataset
+	
+
+Research data for vehicle-window and windshield image restoration, focused on two degradation factors:
+
+reflection contamination caused by glass surfaces;
+low-light exposure and sensor degradation.
+
+The project has two evaluation lines:
+
+Single-frame restoration: recover the transmitted scene from one degraded image.
+Multi-frame/video restoration: use neighboring frames while preserving layer-aware temporal consistency.
+
+
+	
+		
+	
+	
+		Current… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset. · 38 downloads · 0 likes"></picture></a></p>
 
 <p align="center">
 <picture>

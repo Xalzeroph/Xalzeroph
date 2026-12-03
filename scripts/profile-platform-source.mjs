@@ -160,7 +160,7 @@ export async function fetchHubPortfolio(profile,spaceName){
     for(const item of await res.json()){
      const id=item.id||item.modelId;
      if(!id||item.private||(kind==='space'&&id.toLowerCase()===(author+'/'+spaceName).toLowerCase()))continue;
-     rows.push({kind,id,url:'https://huggingface.co/'+(kind==='model'?'':endpoint+'/')+id.split('/').map(encodeURIComponent).join('/'),createdAt:item.createdAt||'',task:item.pipeline_tag||'',library:item.library_name||'',sdk:item.sdk||''});
+     rows.push({kind,id,url:'https://huggingface.co/'+(kind==='model'?'':endpoint+'/')+id.split('/').map(encodeURIComponent).join('/'),createdAt:item.createdAt||'',description:item.description||item.cardData?.description||'',task:item.pipeline_tag||'',library:item.library_name||'',sdk:item.sdk||'',downloads:item.downloads??null,likes:item.likes??null,license:item.cardData?.license||(item.tags||[]).find(t=>t.startsWith('license:'))?.slice(8)||''});
     }
     const link=res.headers.get('link')||'',m=link.match(/<([^>]+)>\s*;\s*rel="?next"?/i);
     next=m?new URL(m[1],next):null;

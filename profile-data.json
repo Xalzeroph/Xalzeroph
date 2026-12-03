@@ -6602,10 +6602,11 @@
           "date": "2026-12-02T14:03:09Z",
           "homepage": "",
           "archived": false,
-          "metadata": [
-            "Python",
-            "GPL-3.0"
-          ]
+          "language": "Python",
+          "license": "GPL-3.0",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
         },
         {
           "kind": "project",
@@ -6615,17 +6616,21 @@
           "date": "2026-10-13T17:13:41Z",
           "homepage": "",
           "archived": false,
-          "metadata": [
-            "Python",
-            "Apache-2.0"
-          ]
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
         },
         {
           "kind": "dataset",
           "title": "vehicle-window-restoration-dataset",
           "url": "https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset",
-          "description": "",
+          "description": "\n\t\n\t\t\n\t\n\t\n\t\tVehicle Window Restoration Dataset\n\t\n\nResearch data for vehicle-window and windshield image restoration, focused on two degradation factors:\n\nreflection contamination caused by glass surfaces;\nlow-light exposure and sensor degradation.\n\nThe project has two evaluation lines:\n\nSingle-frame restoration: recover the transmitted scene from one degraded image.\nMulti-frame/video restoration: use neighboring frames while preserving layer-aware temporal consistency.\n\n\n\t\n\t\t\n\t\n\t\n\t\tCurrent… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset.",
           "date": "2026-09-10T08:47:44.000Z",
+          "downloads": 38,
+          "likes": 0,
+          "license": "",
           "metadata": []
         },
         {
@@ -6636,9 +6641,11 @@
           "date": "2026-09-10T08:43:28Z",
           "homepage": "",
           "archived": false,
-          "metadata": [
-            "Python"
-          ]
+          "language": "Python",
+          "license": "",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
         },
         {
           "kind": "project",
@@ -6648,10 +6655,11 @@
           "date": "2026-09-01T04:51:02Z",
           "homepage": "",
           "archived": false,
-          "metadata": [
-            "Rust",
-            "Apache-2.0"
-          ]
+          "language": "Rust",
+          "license": "Apache-2.0",
+          "stars": 3,
+          "forks": 0,
+          "metadata": []
         },
         {
           "kind": "project",
@@ -6661,10 +6669,11 @@
           "date": "2026-08-29T16:31:53Z",
           "homepage": "",
           "archived": false,
-          "metadata": [
-            "TypeScript",
-            "Apache-2.0"
-          ]
+          "language": "TypeScript",
+          "license": "Apache-2.0",
+          "stars": 5,
+          "forks": 2,
+          "metadata": []
         },
         {
           "kind": "project",
@@ -6674,9 +6683,11 @@
           "date": "2026-05-10T15:46:40Z",
           "homepage": "",
           "archived": false,
-          "metadata": [
-            "Python"
-          ]
+          "language": "Python",
+          "license": "",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
         }
       ],
       "hub": {

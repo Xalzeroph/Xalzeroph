@@ -247,6 +247,96 @@ def composition(data):
         theta+=extent
     ring('Inner reference',(0,0,.28),.88,M['silver'])
     ring('Outer reference',(0,0,.02),1.78,M['black'])
+
+def theory(data):
+    # Orthographic catalogue of four distinct geometric concepts in a shared optical studio.
+    S.render.resolution_y=240
+    tier=data['tier']
+    palette=['violet','slate','jade','copper']
+    order={'mathematics':(0,1,2,3),'science':(2,3,0,1),'engineering':(1,2,3,0)}[tier]
+    colors=[M[palette[k]] for k in order]
+    def path(name,points,m,r=.023,closed=False):
+        curve(name,points,r,m,closed)
+    def glyph(j,x,m):
+        def p(a,b,c):return (x+a,b,c)
+        def wire(name,points,r=.023,closed=False):path(name,[p(*v) for v in points],m,r,closed)
+        def dot(name,a,b,c,r=.075):ball(name,p(a,b,c),r,m)
+        def block(name,a,b,c,dim,mat=None):cube(name,p(a,b,c),dim,mat or m,.025)
+        def orbit(name,rx,ry,z,shift=0):wire(name,[(rx*cos(t*pi/48),ry*sin(t*pi/48),z+shift*sin(t*pi/48)) for t in range(96)],.018,True)
+        if tier=='mathematics':
+            if j==0:
+                vs=[(.70*cos(k*pi/3),.70*sin(k*pi/3),.48) for k in range(6)]
+                for k,v in enumerate(vs):
+                    dot('Group element',*v)
+                    wire('Generator',[v,vs[(k+1)%6]])
+                    if k<3:wire('Involution',[v,vs[k+3]],.014)
+            elif j==1:
+                n=22;vs=[p(a/11-.95,b/11-.95,.18+.54*sin((a/11-.95)*2.5)*cos((b/11-.95)*2.5)+.55) for a in range(n) for b in range(n)]
+                fs=[(a*n+b,(a+1)*n+b,(a+1)*n+b+1,a*n+b+1) for a in range(n-1) for b in range(n-1)]
+                mesh('Continuous scalar field',vs,fs,m,True)
+                for k in range(0,n,4):
+                    path('Coordinate line',[vs[k*n+b] for b in range(n)],M['silver'],.012)
+                    path('Coordinate line',[vs[a*n+k] for a in range(n)],M['silver'],.012)
+            elif j==2:
+                n=48;q=20
+                vs=[p((.58+.22*cos(2*pi*b/q))*cos(2*pi*a/n),(.58+.22*cos(2*pi*b/q))*sin(2*pi*a/n),.48+.22*sin(2*pi*b/q)) for a in range(n) for b in range(q)]
+                fs=[(a*q+b,((a+1)%n)*q+b,((a+1)%n)*q+(b+1)%q,a*q+(b+1)%q) for a in range(n) for b in range(q)]
+                mesh('Embedded torus',vs,fs,m,True)
+                for b in (0,5,10,15):path('Coordinate circle',[vs[a*q+b] for a in range(n)],M['silver'],.012,True)
+            else:
+                for k in range(-4,5):
+                    a=k*.19;h=.92*math.exp(-a*a/.28)
+                    block('Probability mass',a,0,h/2,(.15,.42,h))
+                wire('Density',[(a/50-.95,-.30,.92*math.exp(-(a/50-.95)**2/.28)) for a in range(96)],.033)
+        elif tier=='science':
+            if j==0:
+                for sign in (-1,1):
+                    wire('Phase trajectory',[(.75*sin(t*.075),.52*sin(t*.15),.58+.42*cos(t*.075)+sign*.06) for t in range(170)],.024)
+                dot('State',0,0,1,.10)
+            elif j==1:
+                for k in range(7):
+                    a=(k-3)*.23
+                    block('Symbol',a,.15,.20+(.23 if k%3 else .0),(.15,.32,.34))
+                wire('Signal',[(a/65-.75,-.45,.50+.26*sin(a*.27)) for a in range(100)],.025)
+            elif j==2:
+                vs=[(-.72,-.25,.25),(-.72,.24,.7),(0,0,.45),(0,.36,.95),(.72,-.20,.28),(.72,.25,.72)]
+                for a,b in [(0,2),(1,2),(1,3),(2,4),(2,5),(3,5)]:wire('Computation edge',[vs[a],vs[b]])
+                for v in vs:dot('Compute node',*v,.09)
+            else:
+                for a,b in [(-.58,-.36),(.58,-.36),(.58,.36),(-.58,.36)]:block('Control stage',a,b,.42,(.30,.26,.24))
+                wire('Closed feedback',[(-.58,-.36,.42),(.58,-.36,.42),(.58,.36,.42),(-.58,.36,.42)],.033,True)
+                wire('Reference',[(-.9,-.36,.42),(-.58,-.36,.42)],.022)
+        else:
+            if j==0:
+                block('Agent body',0,0,.42,(.64,.54,.65))
+                block('Sensor head',0,0,.83,(.48,.44,.28),M['silver'])
+                for sign in (-1,1):
+                    dot('Sensor',sign*.17,-.24,.85,.09)
+                    wire('Observation ray',[(sign*.17,-.24,.85),(sign*.64,-.70,.98)],.015)
+                    block('Actuator',sign*.42,0,.25,(.15,.47,.22))
+                orbit('Embodied action envelope',.79,.65,.13)
+            elif j==1:
+                block('Antenna base',0,0,.10,(.55,.55,.14),M['silver'])
+                for k in range(4):
+                    a=(k-1.5)*.25;block('Radiating element',a,0,.46,(.09,.12,.70))
+                for k in range(1,4):
+                    wire('Wavefront',[(k*.23*cos(t*pi/48),-.04,k*.23*sin(t*pi/48)+.72) for t in range(49)],.018)
+            elif j==2:
+                block('Circuit substrate',0,0,.13,(1.62,1.05,.16),M['silver'])
+                block('Integrated circuit',0,0,.29,(.52,.46,.17))
+                for k in range(4):
+                    a=(k-1.5)*.11
+                    for sign in (-1,1):
+                        wire('Copper trace',[(sign*.26,a,.23),(sign*.51,a,.23),(sign*.66,a*1.7,.23)],.018)
+                        block('Terminal',sign*.68,a*1.7,.25,(.09,.08,.035),M['highlight'])
+            else:
+                for k in range(3):
+                    block('Software layer',0,0,.23+k*.28,(1.24,.76,.13),m if k==1 else M['silver'])
+                    for a in (-.36,0,.36):block('Module',a,-.11,.33+k*.28,(.21,.28,.06),m)
+                for a in (-.48,.48):wire('Interface',[ (a,-.37,.23),(a,-.37,.82)],.018)
+        label('theory:'+str(j),p(0,0,.35),.1,M['ink'])
+    for j,m in enumerate(colors):glyph(j,(j-1.5)*2.35,m)
+
 repos=D['repositories']['source'];nodes=D['platform']['projectGraph']['nodes']
 selected=set(D['visualModel']['selection']['researchSignals']);signals=[{k:s[k] for k in ('slug','score','repositories')} for s in D['researchSignals'] if s['slug'] in selected]
 collab=[{k:r[k] for k in ('repository','commits','pullRequests','reviews','total')} for r in D['contributions']['collaboration']['repositories']]
@@ -255,6 +345,8 @@ jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
       'works':(works,[{'kind':v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(3,-8,10)),
       'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
+for tier in ('mathematics','science','engineering'):
+    jobs['theory-'+tier]=(theory,{'tier':tier},(0,-10,5))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
 def anchorfile(key):
