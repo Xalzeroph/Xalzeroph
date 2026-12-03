@@ -9,7 +9,8 @@ OUT=ROOT/'assets'/'atelier'; OUT.mkdir(parents=True,exist_ok=True)
 CACHE=OUT/'scene-hashes.json'
 previous=json.loads(CACHE.read_text()) if CACHE.exists() else {}
 result={}
-module=ast.parse(Path(__file__).read_text(encoding='utf-8'))
+source=Path(__file__).read_text(encoding='utf-8')
+module=ast.parse(source)
 definitions={n.name:n for n in module.body if isinstance(n,ast.FunctionDef)}
 def digest(fn,data,view):
     pending=[fn.__name__,'begin','finish']
@@ -18,7 +19,7 @@ def digest(fn,data,view):
         name=pending.pop()
         if name in used:continue
         node=definitions[name]
-        used[name]=ast.dump(node,include_attributes=False)
+        used[name]=ast.get_source_segment(source,node)
         pending.extend(n.id for n in ast.walk(node) if isinstance(n,ast.Name) and n.id in definitions and n.id not in used)
     return hashlib.sha256(json.dumps([used,data,view],sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 def linear(v): return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4

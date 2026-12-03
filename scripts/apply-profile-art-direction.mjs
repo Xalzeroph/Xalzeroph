@@ -944,7 +944,8 @@ for(const theme of Object.keys(themes)){
  await save(navKey('en','english')+'-'+theme+'.svg',navigationBadge('en','english','English',theme));
  await save(navKey('zh','chinese')+'-'+theme+'.svg',navigationBadge('zh','chinese','中文',theme));
 }
-await write(path.join(ROOT,'data','profile','contribution-scene.json'),JSON.stringify({snapshotHash:D.snapshotHash,...contributionScene(D.contributions.current.days,D.contributions.current.from,false)},null,2)+'\n');
+const spatial=contributionScene(D.contributions.current.days,D.contributions.current.from,false);
+await write(path.join(ROOT,'data','profile','contribution-scene.json'),JSON.stringify({snapshotHash:D.snapshotHash,...spatial,route:spatial.route.map(v=>({index:v.index,pathIndex:v.pathIndex}))})+'\n');
 const brands=Object.fromEntries(['en','zh'].map(l=>[l,sharedBrand(l)]));
 await write(path.join(ROOT,'data','profile','brand.json'),JSON.stringify(brands,null,2)+'\n');
 for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README.md':'README.zh-CN.md'),readme(locale,brands[locale]));

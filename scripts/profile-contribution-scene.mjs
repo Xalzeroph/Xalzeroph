@@ -17,5 +17,10 @@ export function contributionScene(days,from,mobile=false){
   }
   route.push({index,v,world,pathIndex:worldPath.length});worldPath.push(world);
  }
- return {cells,route,worldPath,weeks,maximum,offset,bands,bandWeeks};
+ const weighted=[0],dist=[0];
+ for(let i=1;i<worldPath.length;i++){const a=worldPath[i-1],b=worldPath[i];dist.push(dist.at(-1)+Math.hypot(...b.map((v,k)=>v-a[k])));}
+ for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i];weighted.push(weighted.at(-1)+(dist[b.pathIndex]-dist[a.pathIndex])*(a.v?.count||b.v?.count?1:.18));}
+ const travel=.94,active=cells.filter(v=>v.count>0).length,duration=Math.max(10,route.length*.04+active*.14),total=weighted.at(-1)||1;
+ const phases=weighted.map(v=>travel*v/total);
+ return {cells,route,worldPath,weeks,maximum,offset,bands,bandWeeks,phases,travel,duration};
 }

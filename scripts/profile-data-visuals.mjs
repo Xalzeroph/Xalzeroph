@@ -45,20 +45,14 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
  const metrics=[['total','Contributions','贡献次数'],['activeDays','Active days','活跃天数'],['longestStreak','Longest streak','最长连续'],['maxDay','Peak day','单日峰值']],cols=mobile?2:4,metricStep=ty.number+ty.label+g.close+g.noteLead+g.group;
  metrics.forEach(([k,en,zh],i)=>b+=sectionMetric(d,p+inner*(i%cols+.5)/cols,y+Math.floor(i/cols)*metricStep,num(cur.summary[k]),tr(en,zh),tr('Previous ','前期 ')+num(prev.summary[k])));y+=Math.ceil(metrics.length/cols)*metricStep-ty.number+g.group;
  const dayMs=86400000,first=Date.parse(days[0]?.[0]||cur.from),last=Date.parse(days.at(-1)?.[0]||cur.to),span=Math.max(1,last-first),offset=(new Date(first).getUTCDay()+6)%7,previousOffset=(new Date(previous[0]?.[0]||prev.from).getUTCDay()+6)%7;
- const {cells,route,worldPath,weeks,maximum,bands,bandWeeks}=contributionScene(days,cur.from,mobile),maxBoth=Math.max(maximum,...previous.map(v=>n(v[1])));
+ const {cells,route,worldPath,weeks,maximum,bands,bandWeeks,phases,travel,duration}=contributionScene(days,cur.from,mobile),maxBoth=Math.max(maximum,...previous.map(v=>n(v[1])));
  const az=mobile?12*Math.PI/180:10*Math.PI/180,el=42*Math.PI/180,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  const project=([x,z,h])=>[ca*x+sa*z,-sa*se*x+ca*se*z-ce*h];
  const vertices=cells.flatMap(v=>[0,v.h].flatMap(h=>[-.46,.46].flatMap(a=>[-.52,.52].map(c=>project([v.x+a,v.z+c,h]))))),bounds=[...vertices,...worldPath.map(project)],minX=Math.min(...bounds.map(v=>v[0]))-.9,maxX=Math.max(...bounds.map(v=>v[0]))+.9,minY=Math.min(...bounds.map(v=>v[1]))-.9,maxY=Math.max(...bounds.map(v=>v[1]))+.9;
  const scale=inner/(maxX-minX),sceneTop=y,sceneH=(maxY-minY)*scale,screen=pt=>{const q=project(pt);return [p+(q[0]-minX)*scale,sceneTop+(q[1]-minY)*scale];};
  const pathPts=worldPath.map(screen),dist=[0];for(let i=1;i<pathPts.length;i++)dist.push(dist.at(-1)+Math.hypot(pathPts[i][0]-pathPts[i-1][0],pathPts[i][1]-pathPts[i-1][1]));
- const totalDistance=dist.at(-1)||1,travel=.94,active=route.filter(v=>v.v?.count>0);
- const weighted=[0];
- for(let i=1;i<route.length;i++){
-  const u=route[i-1],v=route[i],d=dist[v.pathIndex]-dist[u.pathIndex];
-  weighted.push(weighted.at(-1)+d*(u.v?.count||v.v?.count?1:.18));
- }
- const weightedTotal=weighted.at(-1)||1,duration=Math.max(10,route.length*.04+active.length*.14);
- const routeTimes=new Map(route.map((v,i)=>[v.index,travel*weighted[i]/weightedTotal])),activeTimes=active.map(v=>routeTimes.get(v.index)),motionPath='M'+pathPts.map(v=>v.map(fmt).join(' ')).join(' L');
+ const totalDistance=dist.at(-1)||1,active=route.filter(v=>v.v?.count>0);
+ const routeTimes=new Map(route.map((v,i)=>[v.index,phases[i]])),activeTimes=active.map(v=>routeTimes.get(v.index)),motionPath='M'+pathPts.map(v=>v.map(fmt).join(' ')).join(' L');
  const pal=theme==='dark'?{zero:'#3b4348',lo:'#4c716e',hi:'#9dd1b6',shade:'#203e3a',side:'#41685f',gold:'#ffdf9d',border:'#c5d5d2'}:{zero:'#e6ebeb',lo:'#c4ddd5',hi:'#4e8e78',shade:'#36695f',side:'#87b9a7',gold:'#9a6825',border:'#57766c'};
  const mix=(a,c,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(c.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join(''),q=v=>Math.max(0,Math.min(1,v)).toFixed(6);
  const opacity=(start,end)=>{if(start>=end)return '';if(start<=0)return '<animate attributeName="opacity" values="1;0;0" keyTimes="0;'+q(end)+';1" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';return '<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;'+q(start)+';'+q(end)+';1" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';};
