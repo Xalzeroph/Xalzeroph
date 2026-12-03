@@ -474,7 +474,7 @@ function healthArt(l,theme,mobile){
  return svg(w,Math.ceil(y),T(l,'Operational observatory','工程运行观测'),b);
 }
 
-const heading=(n,x,l,id)=>'<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-'+id+'-dark.svg"><img src="./assets/atelier/chapter-mark-'+id+'-light.svg" width="32" height="32" alt=""></picture> &nbsp;'+String(n).padStart(2,'0')+' · '+esc(x)+'</h2>\n\n'+picture('chapter-'+l+'-'+id,x);
+const heading=(n,x,l,id)=>'<h2 align="center">'+picture('chapter-'+l+'-'+id,String(n).padStart(2,'0')+' · '+x).replace(/^<p align="center">\n/,'').replace(/\n<\/p>$/,'').replace(/\n\s*/g,'')+'</h2>';
 
 const navKey=(l,id)=>'nav-'+l+'-'+id;
 function navigationBadge(l,id,label,theme){
@@ -562,15 +562,11 @@ async function theoryAtlas(l,theme,mobile){
  b+=image(await png('theory',theme),p,y,iw,ih);
  for(const layer of layers){
   const positions=layer.terms.map((term,j)=>({term,pos:anchors['theory:'+layer.key+':'+j]}));
-  for(const {term,pos} of positions){const x=p+iw*pos[0],yy=y+ih*pos[1];b+=fitText(x,yy,term,ty.small,t.ink,iw*.225,{anchor:'middle',weight:600});}
+  for(const {term,pos} of positions){const x=p+iw*pos[0],yy=y+ih*pos[1]+ty.note*.92;b+=fitText(x,yy,term,ty.small,t.ink,iw*.225,{anchor:'middle',weight:550});}
+  const ly=y+ih*Math.max(...positions.map(v=>v.pos[1]))+ty.note*2.05;
+  b+=fitText(w/2,ly,layer.name,ty.note,t.accent,inner,{anchor:'middle',weight:650});
  }
  y+=ih+g.close;
- const cols=mobile?1:3,cw=inner/cols;
- for(const [idx,layer] of [...layers].reverse().entries()){
-  const xx=p+cw*(idx%cols+.5),yy=y+ty.note+Math.floor(idx/cols)*(ty.label+g.group);
-  b+=fitText(xx,yy,layer.name,ty.note,t.ink,cw-g.close,{anchor:'middle',weight:600});
- }
- y+=Math.ceil(3/cols)*(ty.label+g.group);
  return svg(w,Math.ceil(y+g.close),T(l,'Conceptual knowledge strata','概念知识层级'),b);
 }
 
@@ -895,14 +891,14 @@ function chapterGlyph(id,t,x,y,r){
  }
  return b;
 }
-function chapterMark(theme,section){return svg(48,48,section.en,chapterGlyph(section.id,domainTheme(theme,section.domain),24,24,20));}
 function chapterArt(l,theme,mobile,section,index){
- const {w,p,t,ty,g}=design(theme,mobile,section.domain),h=mobile?76:78,cy=h/2,rad=mobile?24:25,x=p+rad;
+ const {w,p,t,ty,g}=design(theme,mobile,section.domain),h=mobile?126:120,cy=h/2,rad=mobile?34:36,x=p+rad;
  const captions={works:['Research artifacts · repositories · Hub resources','研究成果 · 代码仓库 · Hub 资源'],contributions:['Open-source collaboration · contributions','开源协作 · 贡献记录'],impact:['Adoption · recognition · operations','采用情况 · 认可 · 工程运行'],evolution:['Time · activity · structural growth','时间 · 活跃度 · 结构演化'],about:['Identity · mathematics · systems','身份 · 数学 · 系统']};
  let b='<defs><linearGradient id="chapter" x1="0" x2="1"><stop stop-color="'+t.accent+'" stop-opacity=".14"/><stop offset=".6" stop-color="'+t.quiet+'" stop-opacity=".09"/><stop offset="1" stop-color="'+t.accent+'" stop-opacity=".025"/></linearGradient></defs><rect x="1.5" y="1.5" width="'+(w-3)+'" height="'+(h-3)+'" rx="12" fill="url(#chapter)" stroke="'+t.line+'" stroke-opacity=".48" stroke-width="1.5"/>';
  b+=chapterGlyph(section.id,t,x,cy,rad)+line(x+rad+g.close,cy-19,x+rad+g.close,cy+19,t.line,1,.42);
  const left=x+rad+g.group;
- b+=fitText(left,cy+ty.label*.33,T(l,...captions[section.id]),ty.label,t.ink,w-left-p-10,{weight:550});
+ b+=fitText(left,cy-7,String(index+1).padStart(2,'0')+' · '+section[l],ty.title,t.ink,w-left-p-10,{weight:650});
+ b+=fitText(left,cy+ty.note+g.fine,T(l,...captions[section.id]),ty.note,t.muted,w-left-p-10,{weight:500});
  b+=line(p,h-3,w-p,h-3,t.accent,2.5,.78);
  return svg(w,h,section[l],b);
 }
@@ -938,7 +934,7 @@ for(const theme of Object.keys(themes)){
  for(const l of ['en','zh'])for(const v of contributorRows)for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){const item=contributorWork(v,l),suffix='-'+device+'-'+theme+'.svg';await save(contributorKey(l,v)+suffix,workCardArt(item,l,theme,workCardLayout(item,l,w).h,{framed:false,w,width}));}
  for(const name of Object.keys(octicons))await save(nativeIconName(name,theme),nativeIconArt(name,theme));
  for(const r of R){const tree=graph.get(r.name)?.sourceTree;if(tree)for(const v of tree.groups)await save(partitionShareKey(r,v,theme),partitionShareArt(r,tree,v,theme));}
- for(const section of PROFILE_SECTIONS)await save('chapter-mark-'+section.id+'-'+theme+'.svg',chapterMark(theme,section));
+
  for(const l of ['en','zh']){const rows=liveRows(l).filter(v=>v.id==='contributing');for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
  for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
  for(const l of ['en','zh'])for(const s of PROFILE_SECTIONS)await save(navKey(l,s.id)+'-'+theme+'.svg',navigationBadge(l,s.id,s[l],theme));

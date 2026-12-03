@@ -53,7 +53,14 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
  const vertices=cells.flatMap(v=>[0,v.h].flatMap(h=>[-.46,.46].flatMap(a=>[-.52,.52].map(c=>project([v.x+a,v.z+c,h]))))),bounds=[...vertices,...worldPath.map(project)],minX=Math.min(...bounds.map(v=>v[0]))-.9,maxX=Math.max(...bounds.map(v=>v[0]))+.9,minY=Math.min(...bounds.map(v=>v[1]))-.9,maxY=Math.max(...bounds.map(v=>v[1]))+.9;
  const scale=inner/(maxX-minX),sceneTop=y,sceneH=(maxY-minY)*scale,screen=pt=>{const q=project(pt);return [p+(q[0]-minX)*scale,sceneTop+(q[1]-minY)*scale];};
  const pathPts=worldPath.map(screen),dist=[0];for(let i=1;i<pathPts.length;i++)dist.push(dist.at(-1)+Math.hypot(pathPts[i][0]-pathPts[i-1][0],pathPts[i][1]-pathPts[i-1][1]));
- const totalDistance=dist.at(-1)||1,travel=.94,duration=Math.max(12,route.length/11),routeTimes=new Map(route.map(v=>[v.index,travel*dist[v.pathIndex]/totalDistance])),active=route.filter(v=>v.v?.count>0),activeTimes=active.map(v=>routeTimes.get(v.index)),motionPath='M'+pathPts.map(v=>v.map(fmt).join(' ')).join(' L');
+ const totalDistance=dist.at(-1)||1,travel=.94,active=route.filter(v=>v.v?.count>0);
+ const weighted=[0];
+ for(let i=1;i<route.length;i++){
+  const u=route[i-1],v=route[i],d=dist[v.pathIndex]-dist[u.pathIndex];
+  weighted.push(weighted.at(-1)+d*(u.v?.count||v.v?.count?1:.18));
+ }
+ const weightedTotal=weighted.at(-1)||1,duration=Math.max(10,route.length*.04+active.length*.14);
+ const routeTimes=new Map(route.map((v,i)=>[v.index,travel*weighted[i]/weightedTotal])),activeTimes=active.map(v=>routeTimes.get(v.index)),motionPath='M'+pathPts.map(v=>v.map(fmt).join(' ')).join(' L');
  const pal=theme==='dark'?{zero:'#3b4348',lo:'#4c716e',hi:'#9dd1b6',shade:'#203e3a',side:'#41685f',gold:'#ffdf9d',border:'#c5d5d2'}:{zero:'#e6ebeb',lo:'#c4ddd5',hi:'#4e8e78',shade:'#36695f',side:'#87b9a7',gold:'#9a6825',border:'#57766c'};
  const mix=(a,c,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(c.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join(''),q=v=>Math.max(0,Math.min(1,v)).toFixed(6);
  const opacity=(start,end)=>{if(start>=end)return '';if(start<=0)return '<animate attributeName="opacity" values="1;0;0" keyTimes="0;'+q(end)+';1" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';return '<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;'+q(start)+';'+q(end)+';1" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';};
@@ -62,24 +69,22 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
  for(const v of cells){const f=Math.log1p(v.count)/Math.log1p(maximum),a=v.x-.46,c=v.x+.46,z=v.z-.52,k=v.z+.52,h=v.h,A=screen([a,z,h]),B=screen([c,z,h]),C=screen([c,k,h]),E=screen([a,k,h]),a0=screen([a,z,0]),c0=screen([c,k,0]),e0=screen([a,k,0]);
   const top=v.count?mix(pal.lo,pal.hi,f):pal.zero,side=v.count?mix(top,pal.side,.50):mix(top,pal.shade,.12),shadow=v.count?mix(top,pal.shade,.66):mix(top,pal.shade,.22);
   b+='<g stroke="'+pal.border+'" stroke-opacity="'+(v.count?.24:.10)+'" stroke-width=".45" stroke-linejoin="round"><title>'+esc(v.dt+' · '+num(v.count))+'</title>'+poly([A,E,e0,a0],shadow)+poly([E,C,c0,e0],side)+poly([A,B,C,E],top);
-  if(v.count){const start=routeTimes.get(v.index);b+='<g class="moving-scan" opacity="'+(start===0?1:0)+'">'+poly([A,B,C,E],pal.gold,'fill-opacity=".47"')+opacity(start,.98)+'</g>';}b+='</g>';
+  if(v.count){const start=routeTimes.get(v.index);b+='<g class="moving-scan" opacity="'+(start===0?1:0)+'">'+poly([A,B,C,E],pal.gold,'fill-opacity=".47"')+opacity(start,.999)+'</g>';const end=Math.min(.999,start+.022);if(end>start)b+='<g class="moving-scan" opacity="'+(start===0?1:0)+'">'+poly([A,B,C,E],'#fff1bc','fill-opacity=".80"')+opacity(start,end)+'</g>';}b+='</g>';
  }
  const segmentLength=totalDistance/Math.max(1,route.length)*.82;
  // A continuous projected tube follows the shared lifted path. At each observed
  // cell its target length increases by one unit. Head, tube, absorption and
  // counters use the same phase, with no per-segment delayed loops.
- const L=totalDistance,steps=[{t:0,head:0,count:activeTimes[0]===0?1:0}];
- for(let i=0;i<activeTimes.length;i++){
-  const t=activeTimes[i];if(t<=0)continue;
-  const head=L*t/travel,prior=i;
-  // Grow over the interval to the next active sample, never jump backwards.
-  const last=steps.at(-1);if(t-last.t>1e-6)steps.push({t,head,count:prior});
-  const end=Math.min(travel,t+Math.min(.008,(activeTimes[i+1]??travel)-t)*.8);
-  if(end>t+1e-6)steps.push({t:end,head:L*end/travel,count:i+1});
-  else steps.at(-1).count=i+1;
+ const L=totalDistance,steps=[],headSteps=[];
+ let count=0;
+ for(let i=0;i<route.length;i++){
+  const v=route[i],t=routeTimes.get(v.index),head=dist[v.pathIndex],isActive=Boolean(v.v?.count);
+  headSteps.push({t,head});
+  if(i&&isActive){const prev=headSteps[i-1],growStart=t-(t-prev.t)*.24;steps.push({t:growStart,head:prev.head+(head-prev.head)*.76,count});}
+  if(isActive)count++;
+  steps.push({t,head,count});
  }
- if(steps.at(-1).t<travel)steps.push({t:travel,head:L,count:active.length});
- steps.push({t:1,head:L,count:active.length});
+ steps.push({t:1,head:L,count});headSteps.push({t:1,head:L});
  const dash=(v)=>{const len=Math.min(v.head,segmentLength*(v.count+1));return fmt(len)+' '+fmt(L*2);};
  const dashAnimation='<animate attributeName="stroke-dasharray" dur="'+duration+'s" repeatCount="indefinite" keyTimes="'+steps.map(v=>q(v.t)).join(';')+'" values="'+steps.map(dash).join(';')+'"/>';
  const dashOffset=v=>fmt(-Math.max(0,v.head-Math.min(v.head,segmentLength*(v.count+1))));
@@ -87,14 +92,14 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
  const tube=(width,color,offset=0,opacity=1)=>'<use href="#scanRoute" xlink:href="#scanRoute" transform="translate(0 '+fmt(offset)+')" fill="none" stroke="'+color+'" stroke-width="'+fmt(width)+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+opacity+'" stroke-dasharray="'+dash(steps[0])+'" stroke-dashoffset="'+dashOffset(steps[0])+'">'+dashAnimation+offsetAnimation+'</use>';
  const radius=scale*.50;
  b+='<g class="moving-scan">'+tube(radius*2.15,'#142019',radius*.40,.20)+tube(radius*1.85,theme==='dark'?'#6b4a27':'#82633d')+tube(radius*1.52,'#c29b59',-radius*.06)+tube(radius*.93,'#f0d69c',-radius*.17)+tube(radius*.30,'#fff5da',-radius*.42,.68)+'</g>';
- const motion='<animateMotion begin="0s" dur="'+duration+'s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" rotate="auto"><mpath href="#scanRoute" xlink:href="#scanRoute"/></animateMotion>';
+ const motion='<animateMotion begin="0s" dur="'+duration+'s" repeatCount="indefinite" calcMode="linear" keyPoints="'+headSteps.map(v=>q(v.head/L)).join(';')+'" keyTimes="'+headSteps.map(v=>q(v.t)).join(';')+'" rotate="auto"><mpath href="#scanRoute" xlink:href="#scanRoute"/></animateMotion>';
  b+='<g class="moving-scan"><ellipse rx="'+fmt(radius*1.32)+'" ry="'+fmt(radius*.94)+'" fill="url(#snakeHead)" stroke="'+pal.border+'" stroke-opacity=".5" stroke-width=".6"/><ellipse cx="'+fmt(radius*.54)+'" cy="'+fmt(-radius*.45)+'" rx="'+fmt(radius*.15)+'" ry="'+fmt(radius*.14)+'" fill="#14251d"/><ellipse cx="'+fmt(radius*.54)+'" cy="'+fmt(radius*.45)+'" rx="'+fmt(radius*.15)+'" ry="'+fmt(radius*.14)+'" fill="#14251d"/>'+motion+'</g>';
  // Final static representation remains informative under reduced-motion settings.
  const final=steps.at(-1);b+='<g class="static-scan"><use href="#scanRoute" xlink:href="#scanRoute" fill="none" stroke="#c9a66c" stroke-width="'+fmt(radius*1.75)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash(final)+'" stroke-dashoffset="'+dashOffset(final)+'"/><circle cx="'+fmt(pathPts.at(-1)[0])+'" cy="'+fmt(pathPts.at(-1)[1])+'" r="'+fmt(radius)+'" fill="url(#snakeHead)"/></g>';
  y=sceneTop+sceneH+ty.note+g.fine;b+=text(p,y,days[0]?.[0]||'',ty.note,t.muted)+text(w-p,y,days.at(-1)?.[0]||'',ty.note,t.muted,{anchor:'end'});y+=ty.label+g.group;
  const statusY=y;let cumulative=0;const counter=(count,sum)=>tr('Scanned ','已扫描 ')+num(count)+' / '+num(active.length)+tr(' active days · ',' 个活跃日 · ')+num(sum)+tr(' contributions absorbed',' 次贡献已吸收');
  let states=[{start:0,count:0,sum:0}];active.forEach((v,i)=>{cumulative+=v.v.count;const state={start:activeTimes[i],count:i+1,sum:cumulative};if(state.start===0)states[0]=state;else states.push(state);});states.forEach((v,i)=>{const end=states[i+1]?.start??.999;if(v.start>=end)return;b+='<g class="moving-scan" opacity="'+(v.start===0?1:0)+'">'+fitText(w/2,statusY,counter(v.count,v.sum),ty.label,t.ink,inner,{anchor:'middle',weight:600})+opacity(v.start,end)+'</g>';});b+='<g class="static-scan">'+fitText(w/2,statusY,counter(active.length,cumulative),ty.label,t.ink,inner,{anchor:'middle',weight:600})+'</g>';
- y+=g.noteLead+g.close;b+=fitText(w/2,y,tr('Height ∝ log(1 + daily count) · each active cell adds one length unit','高度 ∝ log(1 + 日贡献量) · 每个活跃格增加一个长度单位'),ty.note,t.muted,inner,{anchor:'middle'});y+=g.noteLead;b+=fitText(w/2,y,tr('Spatial scan, not chronological playback · absorbed columns remain visible','蛇形空间扫描，并非按时间回放 · 已吸收柱体保留'),ty.note,t.muted,inner,{anchor:'middle'});y+=ty.heading+g.section;
+ y+=g.noteLead+g.close;b+=fitText(w/2,y,tr('Height ∝ log(1 + daily count) · each active cell adds one length unit','高度 ∝ log(1 + 日贡献量) · 每个活跃格增加一个长度单位'),ty.note,t.muted,inner,{anchor:'middle'});y+=g.noteLead;b+=fitText(w/2,y,tr('Spatial scan · inactive periods traversed faster · absorbed columns remain visible','空间扫描 · 加速跨越空白日期 · 已吸收柱体保留'),ty.note,t.muted,inner,{anchor:'middle'});y+=ty.heading+g.section;
  m=measureText(d,l,y,tr('Comparable calendar windows','可比较的日历周期'),tr('Both periods retain their actual weekdays and share one intensity scale','两个周期保留真实星期位置，并共享强度尺度'));b+=m.b;y=m.y+ty.label;
  const columns=Math.max(weeks,Math.ceil((previous.length+previousOffset)/7)),left=p+ty.note*2.1,right=w-p,step=(right-left)/Math.max(1,columns),size=Math.max(1,step-1.4);
  for(const [i,series] of [days,previous].entries()){b+=text(p,y,tr(i?'Previous window':'Current window',i?'上一周期':'当前周期'),ty.label,t.ink,{weight:600});y+=g.group;

@@ -6,7 +6,7 @@ const exists=rel=>fs.existsSync(new URL(rel,root));
 for(const [file,lang] of [['README.md','en'],['README.zh-CN.md','zh']]){
  const names=PROFILE_SECTIONS.map(s=>s[lang]);
  const s=fs.readFileSync(new URL(file,root),'utf8');
- const actual=[...s.matchAll(/^<h2 align="center">(?:<picture>[^\n]+<\/picture> &nbsp;)?\d{2} · (.+)<\/h2>$/gm)].map(m=>m[1]);
+ const actual=[...s.matchAll(/^<h2 align="center"><picture>.*?<img[^>]+alt="\d{2} · ([^"]+)"[^>]*><\/picture><\/h2>$/gm)].map(m=>m[1]);
  if(JSON.stringify(actual)!==JSON.stringify(names))throw Error(file+': incorrect section ownership');
  for(const m of s.matchAll(/(?:src|srcset)="\.\/(assets\/[^"]+)"/g))if(!exists(m[1]))throw Error(file+': missing '+m[1]);
  for(const r of data.repositories.source)if(!s.includes(r.url))throw Error(file+': missing repository '+r.name);
