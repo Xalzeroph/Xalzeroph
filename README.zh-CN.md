@@ -13,15 +13,28 @@
 
 <p align="center"><a href="#works"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-works-dark.svg"><img src="./assets/atelier/nav-zh-works-light.svg" height="29" alt="研究与工程成果"></picture></a> &#8194; <a href="#contributions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-contributions-dark.svg"><img src="./assets/atelier/nav-zh-contributions-light.svg" height="29" alt="开源贡献"></picture></a> &#8194; <a href="#impact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-impact-dark.svg"><img src="./assets/atelier/nav-zh-impact-light.svg" height="29" alt="影响与认可"></picture></a> &#8194; <a href="#evolution"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-evolution-dark.svg"><img src="./assets/atelier/nav-zh-evolution-light.svg" height="29" alt="发展演化"></picture></a> &#8194; <a href="#about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-about-dark.svg"><img src="./assets/atelier/nav-zh-about-light.svg" height="29" alt="关于我"></picture></a></p>
 
+<hr>
+
 <a name="works"></a>
 
 <h2 align="center">01 · 研究与工程成果</h2>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark.svg">
+  <img src="./assets/atelier/chapter-zh-works-desktop-light.svg" width="100%" alt="研究与工程成果 · 章节边界">
+</picture>
+</p>
 
 <h3 align="center">论文与研究成果</h3>
 
 <table align="center"><tbody><tr><td align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture> <strong>公开研究成果</strong><br><sub>ORCID 与 Crossref 当前没有公开成果记录。</sub><br><a href="https://orcid.org/0009-0000-1782-2981">查看 ORCID 记录</a></td></tr></tbody></table>
 
-<h3 align="center">工程项目</h3>
+<h3 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" alt=""></picture> &nbsp;代码仓库 <sub>· 12</sub></h3>
+
+<h4 align="center">原创仓库 <sub>· 6</sub></h4>
 
 <p align="center"><a href="https://github.com/Xalzeroph/MCFig"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-95ce40cb7f04a885-dark.svg"><img src="./assets/atelier/work-card-zh-95ce40cb7f04a885-light.svg" width="350" alt="MCFig · Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics · Python · 1 stars · 0 forks · GPL-3.0"></picture></a>
 <a href="https://github.com/Xalzeroph/Noetrium"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-8f3ffc728efbebca-dark.svg"><img src="./assets/atelier/work-card-zh-8f3ffc728efbebca-light.svg" width="350" alt="Noetrium · Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification. · Python · 1 stars · 0 forks · Apache-2.0"></picture></a>
@@ -30,7 +43,26 @@
 <a href="https://github.com/Xalzeroph/Charterion"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-f45ac5919e89fa09-dark.svg"><img src="./assets/atelier/work-card-zh-f45ac5919e89fa09-light.svg" width="350" alt="Charterion · Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting. · TypeScript · 5 stars · 2 forks · Apache-2.0"></picture></a>
 <a href="https://github.com/Xalzeroph/math_modeling-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-ae829692f1cc073e-dark.svg"><img src="./assets/atelier/work-card-zh-ae829692f1cc073e-light.svg" width="350" alt="math_modeling-agent · a math_modeling-agent · Python · 1 stars · 0 forks"></picture></a></p>
 
-<h3 align="center">数据集</h3>
+<h4 align="center">派生仓库 <sub>· 4</sub></h4>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/Xalzeroph/nanobot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-81dad6b907d6ca1b-dark.svg"><img src="./assets/atelier/work-card-zh-81dad6b907d6ca1b-light.svg" width="350" alt="nanobot · Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps · 0 stars · 0 forks · MIT"></picture></a></td></tr><tr><td align="left"><sub><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture> 派生自 <a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></sub></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/Xalzeroph/IsaacLab"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-86c9dfe81f214d14-dark.svg"><img src="./assets/atelier/work-card-zh-86c9dfe81f214d14-light.svg" width="350" alt="IsaacLab · Unified framework for robot learning with multi-physics/renderer support · 1 stars · 0 forks · BSD-3-Clause"></picture></a></td></tr><tr><td align="left"><sub><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture> 派生自 <a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a></sub></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/Xalzeroph/lerobot"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-697c60d2490b7326-dark.svg"><img src="./assets/atelier/work-card-zh-697c60d2490b7326-light.svg" width="350" alt="lerobot · 🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning · Python · 1 stars · 0 forks · Apache-2.0"></picture></a></td></tr><tr><td align="left"><sub><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture> 派生自 <a href="https://github.com/huggingface/lerobot">huggingface/lerobot</a></sub></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/Xalzeroph/mineflayer"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-f030370e2bdd14cf-dark.svg"><img src="./assets/atelier/work-card-zh-f030370e2bdd14cf-light.svg" width="350" alt="mineflayer · Create Minecraft bots with a powerful, stable, and high level JavaScript API. · JavaScript · 1 stars · 0 forks · MIT"></picture></a></td></tr><tr><td align="left"><sub><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture> 派生自 <a href="https://github.com/PrismarineJS/mineflayer">PrismarineJS/mineflayer</a></sub></td></tr></tbody></table>
+
+<h4 align="center">主页与基础设施 <sub>· 2</sub></h4>
+
+<p align="center"><a href="https://github.com/Xalzeroph/Xalzeroph.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-90cd0b4a9c884d09-dark.svg"><img src="./assets/atelier/work-card-zh-90cd0b4a9c884d09-light.svg" width="350" alt="Xalzeroph.github.io · JavaScript · 1 stars · 0 forks"></picture></a>
+<a href="https://github.com/Xalzeroph/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-c4a3d111e68290f0-dark.svg"><img src="./assets/atelier/work-card-zh-c4a3d111e68290f0-light.svg" width="350" alt="Xalzeroph · JavaScript · 1 stars · 0 forks"></picture></a></p>
+
+<h3 align="center"><a href="https://huggingface.co/Xalzeroph">Hugging Face</a></h3>
+
+<p align="center"><strong><a href="https://huggingface.co/models?author=Xalzeroph">模型 · 0</a></strong> &nbsp; · &nbsp; <strong><a href="https://huggingface.co/datasets?author=Xalzeroph">数据集 · 1</a></strong> &nbsp; · &nbsp; <strong><a href="https://huggingface.co/spaces?author=Xalzeroph">交互空间 · 0</a></strong></p>
+
+<h4 align="center"><a href="https://huggingface.co/datasets?author=Xalzeroph">数据集</a> <sub>· 1</sub></h4>
 
 <p align="center"><a href="https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-6d54968a785f0749-dark.svg"><img src="./assets/atelier/work-card-zh-6d54968a785f0749-light.svg" width="350" alt="vehicle-window-restoration-dataset · 
 	
@@ -62,7 +94,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/works-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-desktop-dark.svg">
-  <img src="./assets/atelier/works-zh-desktop-light.svg" width="100%" alt="全部公开成果的整体几何">
+  <img src="./assets/atelier/works-zh-desktop-light.svg" width="100%" alt="全部公开资源的整体几何">
 </picture>
 </p>
 
@@ -74,23 +106,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <details>
 <summary><b>完整源码分区</b></summary>
 
-<h4><a href="https://github.com/Xalzeroph/MCFig/tree/main">MCFig</a> · main</h4>
-
-<table><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>源码分区</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/tree/main/mcfig">mcfig</a></strong><br>
-<sub>34 受跟踪文件 · 340,921 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/tree/main">根目录文件</a></strong><br>
-<sub>5 受跟踪文件 · 40,987 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/tree/main/tools">tools</a></strong><br>
-<sub>5 受跟踪文件 · 13,097 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/tree/main/recipes">recipes</a></strong><br>
-<sub>4 受跟踪文件 · 5,853 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/tree/main/assets">assets</a></strong><br>
-<sub>2 受跟踪文件 · 94,730 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/tree/main/docs">docs</a></strong><br>
-<sub>1 受跟踪文件 · 23,332 B</sub></td></tr>
-</tbody></table>
+<table align="center" width="100%"><thead><tr><th align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main">MCFig</a> · main</th><th align="right">文件数</th><th align="right">占比</th></tr></thead><tbody><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main/mcfig">mcfig</a><br><sub>340,921 B</sub></td><td align="right">34</td><td align="right">66.7%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main">根目录文件</a><br><sub>40,987 B</sub></td><td align="right">5</td><td align="right">9.8%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main/tools">tools</a><br><sub>13,097 B</sub></td><td align="right">5</td><td align="right">9.8%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main/recipes">recipes</a><br><sub>5,853 B</sub></td><td align="right">4</td><td align="right">7.8%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main/assets">assets</a><br><sub>94,730 B</sub></td><td align="right">2</td><td align="right">3.9%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main/docs">docs</a><br><sub>23,332 B</sub></td><td align="right">1</td><td align="right">2.0%</td></tr><tr><td><strong>合计</strong></td><td align="right"><strong>51</strong></td><td align="right">100%</td></tr></tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/MCFig/tree/main">
@@ -103,17 +119,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<h4><a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">vehicle-window-restoration</a> · main</h4>
-
-<table><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>源码分区</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main/src">src</a></strong><br>
-<sub>8 受跟踪文件 · 26,150 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">根目录文件</a></strong><br>
-<sub>6 受跟踪文件 · 69,730 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main/models">models</a></strong><br>
-<sub>2 受跟踪文件 · 57,430 B</sub></td></tr>
-</tbody></table>
+<table align="center" width="100%"><thead><tr><th align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">vehicle-window-restoration</a> · main</th><th align="right">文件数</th><th align="right">占比</th></tr></thead><tbody><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main/src">src</a><br><sub>26,150 B</sub></td><td align="right">8</td><td align="right">50.0%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">根目录文件</a><br><sub>69,730 B</sub></td><td align="right">6</td><td align="right">37.5%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main/models">models</a><br><sub>57,430 B</sub></td><td align="right">2</td><td align="right">12.5%</td></tr><tr><td><strong>合计</strong></td><td align="right"><strong>16</strong></td><td align="right">100%</td></tr></tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">
@@ -126,41 +132,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<h4><a href="https://github.com/Xalzeroph/Noetrium/tree/main">Noetrium</a> · main</h4>
-
-<table><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>源码分区</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/noetrium_platform">noetrium_platform</a></strong><br>
-<sub>1,934 受跟踪文件 · 12,703,521 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/research">research</a></strong><br>
-<sub>1,016 受跟踪文件 · 4,858,618 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/tests">tests</a></strong><br>
-<sub>809 受跟踪文件 · 4,652,159 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/scripts">scripts</a></strong><br>
-<sub>88 受跟踪文件 · 841,154 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/noetrium">noetrium</a></strong><br>
-<sub>42 受跟踪文件 · 379,913 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/deploy">deploy</a></strong><br>
-<sub>33 受跟踪文件 · 137,047 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/docs">docs</a></strong><br>
-<sub>23 受跟踪文件 · 10,137,019 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/components">components</a></strong><br>
-<sub>19 受跟踪文件 · 94,479 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main">根目录文件</a></strong><br>
-<sub>17 受跟踪文件 · 262,871 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/orchestration">orchestration</a></strong><br>
-<sub>9 受跟踪文件 · 57,378 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/.github">.github</a></strong><br>
-<sub>8 受跟踪文件 · 13,751 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/tests_runtime_harness">tests_runtime_harness</a></strong><br>
-<sub>8 受跟踪文件 · 94,778 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/examples">examples</a></strong><br>
-<sub>7 受跟踪文件 · 9,226 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/configs">configs</a></strong><br>
-<sub>5 受跟踪文件 · 4,235 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/tree/main/sdk">sdk</a></strong><br>
-<sub>4 受跟踪文件 · 7,958 B</sub></td></tr>
-</tbody></table>
+<table align="center" width="100%"><thead><tr><th align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main">Noetrium</a> · main</th><th align="right">文件数</th><th align="right">占比</th></tr></thead><tbody><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/noetrium_platform">noetrium_platform</a><br><sub>12,703,521 B</sub></td><td align="right">1,934</td><td align="right">48.1%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/research">research</a><br><sub>4,858,618 B</sub></td><td align="right">1,016</td><td align="right">25.3%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/tests">tests</a><br><sub>4,652,159 B</sub></td><td align="right">809</td><td align="right">20.1%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/scripts">scripts</a><br><sub>841,154 B</sub></td><td align="right">88</td><td align="right">2.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/noetrium">noetrium</a><br><sub>379,913 B</sub></td><td align="right">42</td><td align="right">1.0%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/deploy">deploy</a><br><sub>137,047 B</sub></td><td align="right">33</td><td align="right">0.8%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/docs">docs</a><br><sub>10,137,019 B</sub></td><td align="right">23</td><td align="right">0.6%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/components">components</a><br><sub>94,479 B</sub></td><td align="right">19</td><td align="right">0.5%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main">根目录文件</a><br><sub>262,871 B</sub></td><td align="right">17</td><td align="right">0.4%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/orchestration">orchestration</a><br><sub>57,378 B</sub></td><td align="right">9</td><td align="right">0.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/.github">.github</a><br><sub>13,751 B</sub></td><td align="right">8</td><td align="right">0.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/tests_runtime_harness">tests_runtime_harness</a><br><sub>94,778 B</sub></td><td align="right">8</td><td align="right">0.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/examples">examples</a><br><sub>9,226 B</sub></td><td align="right">7</td><td align="right">0.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/configs">configs</a><br><sub>4,235 B</sub></td><td align="right">5</td><td align="right">0.1%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Noetrium/tree/main/sdk">sdk</a><br><sub>7,958 B</sub></td><td align="right">4</td><td align="right">0.1%</td></tr><tr><td><strong>合计</strong></td><td align="right"><strong>4,022</strong></td><td align="right">100%</td></tr></tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Noetrium/tree/main">
@@ -173,29 +145,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<h4><a href="https://github.com/Xalzeroph/AnchorBell/tree/main">AnchorBell</a> · main</h4>
-
-<table><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>源码分区</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/engine">engine</a></strong><br>
-<sub>149 受跟踪文件 · 1,880,071 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/.github">.github</a></strong><br>
-<sub>46 受跟踪文件 · 387,785 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/docs">docs</a></strong><br>
-<sub>31 受跟踪文件 · 469,891 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main">根目录文件</a></strong><br>
-<sub>13 受跟踪文件 · 73,329 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/research">research</a></strong><br>
-<sub>9 受跟踪文件 · 5,719 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/config">config</a></strong><br>
-<sub>6 受跟踪文件 · 13,626 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/scripts">scripts</a></strong><br>
-<sub>6 受跟踪文件 · 21,922 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/deploy">deploy</a></strong><br>
-<sub>4 受跟踪文件 · 1,929 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/tree/main/data">data</a></strong><br>
-<sub>3 受跟踪文件 · 946 B</sub></td></tr>
-</tbody></table>
+<table align="center" width="100%"><thead><tr><th align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main">AnchorBell</a> · main</th><th align="right">文件数</th><th align="right">占比</th></tr></thead><tbody><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/engine">engine</a><br><sub>1,880,071 B</sub></td><td align="right">149</td><td align="right">55.8%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/.github">.github</a><br><sub>387,785 B</sub></td><td align="right">46</td><td align="right">17.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/docs">docs</a><br><sub>469,891 B</sub></td><td align="right">31</td><td align="right">11.6%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main">根目录文件</a><br><sub>73,329 B</sub></td><td align="right">13</td><td align="right">4.9%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/research">research</a><br><sub>5,719 B</sub></td><td align="right">9</td><td align="right">3.4%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/config">config</a><br><sub>13,626 B</sub></td><td align="right">6</td><td align="right">2.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/scripts">scripts</a><br><sub>21,922 B</sub></td><td align="right">6</td><td align="right">2.2%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/deploy">deploy</a><br><sub>1,929 B</sub></td><td align="right">4</td><td align="right">1.5%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/AnchorBell/tree/main/data">data</a><br><sub>946 B</sub></td><td align="right">3</td><td align="right">1.1%</td></tr><tr><td><strong>合计</strong></td><td align="right"><strong>267</strong></td><td align="right">100%</td></tr></tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/AnchorBell/tree/main">
@@ -208,29 +158,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<h4><a href="https://github.com/Xalzeroph/Charterion/tree/main">Charterion</a> · main</h4>
-
-<table><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>源码分区</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/control">control</a></strong><br>
-<sub>71 受跟踪文件 · 702,696 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/src">src</a></strong><br>
-<sub>62 受跟踪文件 · 339,748 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/tests">tests</a></strong><br>
-<sub>55 受跟踪文件 · 174,638 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/scripts">scripts</a></strong><br>
-<sub>32 受跟踪文件 · 130,892 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main">根目录文件</a></strong><br>
-<sub>30 受跟踪文件 · 227,900 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/docs">docs</a></strong><br>
-<sub>13 受跟踪文件 · 124,088 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/.github">.github</a></strong><br>
-<sub>8 受跟踪文件 · 7,514 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/native-host">native-host</a></strong><br>
-<sub>6 受跟踪文件 · 13,165 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/tree/main/shared">shared</a></strong><br>
-<sub>4 受跟踪文件 · 12,142 B</sub></td></tr>
-</tbody></table>
+<table align="center" width="100%"><thead><tr><th align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main">Charterion</a> · main</th><th align="right">文件数</th><th align="right">占比</th></tr></thead><tbody><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/control">control</a><br><sub>702,696 B</sub></td><td align="right">71</td><td align="right">25.3%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/src">src</a><br><sub>339,748 B</sub></td><td align="right">62</td><td align="right">22.1%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/tests">tests</a><br><sub>174,638 B</sub></td><td align="right">55</td><td align="right">19.6%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/scripts">scripts</a><br><sub>130,892 B</sub></td><td align="right">32</td><td align="right">11.4%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main">根目录文件</a><br><sub>227,900 B</sub></td><td align="right">30</td><td align="right">10.7%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/docs">docs</a><br><sub>124,088 B</sub></td><td align="right">13</td><td align="right">4.6%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/.github">.github</a><br><sub>7,514 B</sub></td><td align="right">8</td><td align="right">2.8%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/native-host">native-host</a><br><sub>13,165 B</sub></td><td align="right">6</td><td align="right">2.1%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/Charterion/tree/main/shared">shared</a><br><sub>12,142 B</sub></td><td align="right">4</td><td align="right">1.4%</td></tr><tr><td><strong>合计</strong></td><td align="right"><strong>281</strong></td><td align="right">100%</td></tr></tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Charterion/tree/main">
@@ -243,27 +171,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<h4><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">math_modeling-agent</a> · master</h4>
-
-<table><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>源码分区</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/references">references</a></strong><br>
-<sub>1,359 受跟踪文件 · 2,227,739,323 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/skills">skills</a></strong><br>
-<sub>15 受跟踪文件 · 54,230 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/tools">tools</a></strong><br>
-<sub>15 受跟踪文件 · 116,190 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/templates">templates</a></strong><br>
-<sub>10 受跟踪文件 · 798,587 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/algorithms">algorithms</a></strong><br>
-<sub>9 受跟踪文件 · 421,737 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/sessions">sessions</a></strong><br>
-<sub>8 受跟踪文件 · 1,870,667 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">根目录文件</a></strong><br>
-<sub>5 受跟踪文件 · 65,130 B</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/roles">roles</a></strong><br>
-<sub>5 受跟踪文件 · 229,911 B</sub></td></tr>
-</tbody></table>
+<table align="center" width="100%"><thead><tr><th align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">math_modeling-agent</a> · master</th><th align="right">文件数</th><th align="right">占比</th></tr></thead><tbody><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/references">references</a><br><sub>2,227,739,323 B</sub></td><td align="right">1,359</td><td align="right">95.3%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/skills">skills</a><br><sub>54,230 B</sub></td><td align="right">15</td><td align="right">1.1%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/tools">tools</a><br><sub>116,190 B</sub></td><td align="right">15</td><td align="right">1.1%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/templates">templates</a><br><sub>798,587 B</sub></td><td align="right">10</td><td align="right">0.7%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/algorithms">algorithms</a><br><sub>421,737 B</sub></td><td align="right">9</td><td align="right">0.6%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/sessions">sessions</a><br><sub>1,870,667 B</sub></td><td align="right">8</td><td align="right">0.6%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">根目录文件</a><br><sub>65,130 B</sub></td><td align="right">5</td><td align="right">0.4%</td></tr><tr><td align="left"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" alt=""></picture> &nbsp;<a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master/roles">roles</a><br><sub>229,911 B</sub></td><td align="right">5</td><td align="right">0.4%</td></tr><tr><td><strong>合计</strong></td><td align="right"><strong>1,426</strong></td><td align="right">100%</td></tr></tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">
@@ -292,7 +200,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>vehicle-window-restoration · 依赖清单</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt">requirements.txt</a></strong><br>
 <sub>pypi · 123 B</sub></td></tr>
@@ -309,7 +217,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>Noetrium · 依赖清单</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/bootstrap/Dockerfile">deploy/bootstrap/Dockerfile</a></strong><br>
 <sub>oci · 1,733 B</sub></td></tr>
@@ -366,7 +274,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>AnchorBell · 依赖清单</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml">Cargo.toml</a></strong><br>
 <sub>cargo · 387 B</sub></td></tr>
@@ -385,7 +293,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>Charterion · 依赖清单</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/blob/main/package.json">package.json</a></strong><br>
 <sub>npm · charterion · 4,468 B</sub></td></tr>
@@ -402,7 +310,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>math_modeling-agent · 依赖清单</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt">requirements.txt</a></strong><br>
 <sub>pypi · 751 B</sub></td></tr>
@@ -424,13 +332,13 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <details>
 <summary><b>版本发布记录</b></summary>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>Noetrium</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0">Noetrium v1.0.0</a></strong><br>
 <sub>v1.0.0 · 2026-10-13 · 正式发布</sub></td></tr>
 </tbody></table>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>Charterion</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0">Charterion v0.5.0</a></strong><br>
 <sub>v0.5.0 · 2026-08-31 · 正式发布</sub></td></tr>
@@ -438,7 +346,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <sub>v0.4.1 · 2026-08-31 · 正式发布</sub></td></tr>
 </tbody></table>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>math_modeling-agent</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0">论文库 v1.0 — 按模型类型六分类</a></strong><br>
 <sub>v1.0 · 2026-05-11 · 正式发布</sub></td></tr>
@@ -446,15 +354,26 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 </details>
 
+<hr>
+
 <a name="contributions"></a>
 
 <h2 align="center">02 · 开源贡献</h2>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark.svg">
+  <img src="./assets/atelier/chapter-zh-contributions-desktop-light.svg" width="100%" alt="开源贡献 · 章节边界">
+</picture>
+</p>
 
 <h3 align="center">开源贡献作品集</h3>
 
 <table align="center"><tbody><tr><td align="center"><a href="https://github.com/HKUDS/nanobot"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-b5367ac7da29de98-desktop-light.svg" alt="HKUDS/nanobot · Your lightweight open-source personal agent. · Python · 50,529 stars · 8,797 forks · 2 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #5867 · 2026-09-22</sub><br><strong><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></strong></td></tr></tbody></table>
 
-<table align="center"><tbody><tr><td align="center"><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-light.svg" alt="OpenHands/OpenHands · 🙌 OpenHands: AI-Driven Development · TypeScript · 94,824 stars · 12,728 forks · 1 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #17544 · 2026-10-20</sub><br><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong></td></tr></tbody></table>
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-light.svg" alt="OpenHands/OpenHands · 🙌 OpenHands: AI-Driven Development · TypeScript · 94,826 stars · 12,728 forks · 1 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #17544 · 2026-10-20</sub><br><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong></td></tr></tbody></table>
 
 <table align="center"><tbody><tr><td align="center"><a href="https://github.com/isaac-sim/IsaacLab"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-96152a5a95b39a94-desktop-light.svg" alt="isaac-sim/IsaacLab · Unified framework for robot learning with multi-physics/renderer support · Python · 8,790 stars · 4,043 forks · 2 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #7893 · 2026-09-22</sub><br><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7893">Fix DelayBuffer state mutation on invalid lag</a></strong></td></tr></tbody></table>
 
@@ -478,7 +397,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <details>
 <summary><b>PR 编年记录</b></summary>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/browser-harness/pull/835">fix(ipc): preserve live Unix daemon endpoints</a></strong><br>
 <sub>browser-use/browser-harness #835 · 已关闭 · 2026-12-02</sub></td></tr>
@@ -628,9 +547,20 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 </details>
 
+<hr>
+
 <a name="impact"></a>
 
 <h2 align="center">03 · 影响与认可</h2>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-impact-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-desktop-dark.svg">
+  <img src="./assets/atelier/chapter-zh-impact-desktop-light.svg" width="100%" alt="影响与认可 · 章节边界">
+</picture>
+</p>
 
 <p align="center">
 <picture>
@@ -670,7 +600,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <h3 align="center">工作流样本</h3>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>各仓库最近工作流运行</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-check-circle-fill-dark.svg"><img src="./assets/atelier/native-check-circle-fill-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422">Noetrium</a></strong><br>
 <sub>成功 · 2026-10-13 · 样本：3/6 成功 · 3 失败</sub></td></tr>
@@ -680,9 +610,20 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <sub>成功 · 2026-09-21 · 样本：8/10 成功 · 2 失败</sub></td></tr>
 </tbody></table>
 
+<hr>
+
 <a name="evolution"></a>
 
 <h2 align="center">04 · 发展演化</h2>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-evolution-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-desktop-dark.svg">
+  <img src="./assets/atelier/chapter-zh-evolution-desktop-light.svg" width="100%" alt="发展演化 · 章节边界">
+</picture>
+</p>
 
 <p align="center">
 <picture>
@@ -712,7 +653,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <details>
 <summary><b>其他历史里程碑</b></summary>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>2026-12</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34">00zero-zero/agent-runtime-engineering-notes#34</a></strong><br>
 <sub>2026-12-02 · 已合并 PR</sub></td></tr>
@@ -782,7 +723,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <sub>2026-12-02 · 新增研究主题</sub></td></tr>
 </tbody></table>
 
-<table><tbody>
+<table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>2026-09</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/watchers">Noetrium · 1 订阅</a></strong><br>
 <sub>2026-09-24 · 订阅里程碑</sub></td></tr>
@@ -814,9 +755,20 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 </details>
 
+<hr>
+
 <a name="about"></a>
 
 <h2 align="center">05 · 关于我</h2>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-about-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-desktop-dark.svg">
+  <img src="./assets/atelier/chapter-zh-about-desktop-light.svg" width="100%" alt="关于我 · 章节边界">
+</picture>
+</p>
 
 <p align="center">数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。</p>
 

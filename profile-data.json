@@ -1,6 +1,6 @@
 {
   "schemaVersion": 14,
-  "snapshotHash": "4e35597f6895484d8402c7ca71588336d0def11ae4523e4b6c69890a6c01ade1",
+  "snapshotHash": "02667206422942d9f73d43dca95c5cd155c6d02f4e088302016495bf207b6060",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -75,9 +75,9 @@
       "languageDiversity": 0.2515138284111905,
       "repositoryConcentration": 0.4,
       "repositoryActivity": 0.3333333333333333,
-      "contributionBurstiness": 0.8265382208058609,
-      "contributionMomentum": 0.9996665150954456,
-      "activityIntensity": 0.7059157208325708,
+      "contributionBurstiness": 0.8264734849196442,
+      "contributionMomentum": 0.9996666878783153,
+      "activityIntensity": 0.7060790556126906,
       "continuity": 0.12876712328767123,
       "collaborationBreadth": 0.950212931632136,
       "collaborationIntensity": 0.9999999997210532,
@@ -87,9 +87,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.686539,
-        "amplitudeScale": 1.119427,
-        "durationScale": 0.905856,
+        "energy": 0.686585,
+        "amplitudeScale": 1.119439,
+        "durationScale": 0.905844,
         "composition": {
           "centerX": 0.4966,
           "centerY": 0.4964,
@@ -155,14 +155,14 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.911404,
-        "amplitudeScale": 1.124333,
-        "durationScale": 0.879097,
+        "energy": 0.91144,
+        "amplitudeScale": 1.124342,
+        "durationScale": 0.879088,
         "composition": {
           "centerX": 0.5886,
           "centerY": 0.5766,
           "rotationDirection": 1,
-          "baseRotation": -10.691,
+          "baseRotation": -10.69,
           "eccentricity": 0.6992,
           "dustDensity": 0.9099,
           "starDensity": 0.7912,
@@ -172,26 +172,26 @@
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.509868,
-        "amplitudeScale": 1.028496,
-        "durationScale": 0.974772,
+        "energy": 0.509909,
+        "amplitudeScale": 1.028506,
+        "durationScale": 0.974761,
         "composition": {
           "centerX": 0.4008,
           "centerY": 0.4147,
           "rotationDirection": 1,
-          "baseRotation": 21.545,
+          "baseRotation": 21.546,
           "eccentricity": 0.5944,
-          "dustDensity": 0.7639,
+          "dustDensity": 0.764,
           "starDensity": 0.7206,
-          "glow": 0.5458,
-          "armTwist": 0.6296
+          "glow": 0.5459,
+          "armTwist": 0.6297
         }
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.856452,
-        "amplitudeScale": 1.124321,
-        "durationScale": 0.884983,
+        "energy": 0.856465,
+        "amplitudeScale": 1.124324,
+        "durationScale": 0.88498,
         "composition": {
           "centerX": 0.4115,
           "centerY": 0.4238,
@@ -206,9 +206,9 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.33483,
-        "amplitudeScale": 0.982308,
-        "durationScale": 1.018903,
+        "energy": 0.3349,
+        "amplitudeScale": 0.982327,
+        "durationScale": 1.018886,
         "composition": {
           "centerX": 0.6077,
           "centerY": 0.5903,
@@ -217,7 +217,7 @@
           "eccentricity": 0.5063,
           "dustDensity": 0.7077,
           "starDensity": 0.6532,
-          "glow": 0.5224,
+          "glow": 0.5225,
           "armTwist": 0.5534
         }
       }
@@ -226,10 +226,10 @@
       "policy": "relative-domain-energy-v1",
       "weights": {
         "research": 0.7604,
-        "systems": 0.5527,
+        "systems": 0.5526,
         "open": 1,
         "observatory": 0.6657,
-        "activity": 0.9543,
+        "activity": 0.9542,
         "long": 0.52
       }
     },
@@ -259,8 +259,8 @@
         "systems": {
           "count": 6,
           "coverage": 1,
-          "entropy": 0.9265770012376814,
-          "targetCoverage": 0.9282523201980291
+          "entropy": 0.9265750054184637,
+          "targetCoverage": 0.9282520008669543
         },
         "languages": {
           "count": 1,
@@ -276,27 +276,27 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9690330309868703,
-          "entropy": 0.9119105683630094,
-          "targetCoverage": 0.9259056909380815
+          "coverage": 0.9690330309856754,
+          "entropy": 0.911910568371434,
+          "targetCoverage": 0.9259056909394294
         },
         "contributorProjects": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9932454768197059,
-          "targetCoverage": 0.9389192762911529
+          "entropy": 0.9932454821396055,
+          "targetCoverage": 0.9389192771423369
         },
         "collaborationRepositories": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9915307109086414,
-          "targetCoverage": 0.9386449137453827
+          "entropy": 0.9915307751029654,
+          "targetCoverage": 0.9386449240164745
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.9319153887398047,
-          "entropy": 0.7682074524525511,
-          "targetCoverage": 0.9029131923924082
+          "coverage": 0.931915348094889,
+          "entropy": 0.7682075650403415,
+          "targetCoverage": 0.9029132104064547
         },
         "releases": {
           "count": 4,
@@ -433,7 +433,125 @@
     }
   },
   "repositories": {
-    "checked": 10,
+    "checked": 12,
+    "forked": [
+      {
+        "name": "IsaacLab",
+        "fullName": "Xalzeroph/IsaacLab",
+        "url": "https://github.com/Xalzeroph/IsaacLab",
+        "description": "Unified framework for robot learning with multi-physics/renderer support",
+        "language": "",
+        "license": "BSD-3-Clause",
+        "homepage": "https://isaac-sim.github.io/IsaacLab",
+        "createdAt": "2026-09-19T01:41:11Z",
+        "pushedAt": "2026-09-23T01:44:43Z",
+        "stars": 1,
+        "forks": 0,
+        "archived": false,
+        "defaultBranch": "develop",
+        "repositoryClass": "forked",
+        "upstream": {
+          "name": "isaac-sim/IsaacLab",
+          "url": "https://github.com/isaac-sim/IsaacLab"
+        }
+      },
+      {
+        "name": "lerobot",
+        "fullName": "Xalzeroph/lerobot",
+        "url": "https://github.com/Xalzeroph/lerobot",
+        "description": "🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning",
+        "language": "Python",
+        "license": "Apache-2.0",
+        "homepage": "https://huggingface.co/docs/lerobot",
+        "createdAt": "2026-09-19T00:54:44Z",
+        "pushedAt": "2026-09-23T07:04:17Z",
+        "stars": 1,
+        "forks": 0,
+        "archived": false,
+        "defaultBranch": "main",
+        "repositoryClass": "forked",
+        "upstream": {
+          "name": "huggingface/lerobot",
+          "url": "https://github.com/huggingface/lerobot"
+        }
+      },
+      {
+        "name": "mineflayer",
+        "fullName": "Xalzeroph/mineflayer",
+        "url": "https://github.com/Xalzeroph/mineflayer",
+        "description": "Create Minecraft bots with a powerful, stable, and high level JavaScript API.",
+        "language": "JavaScript",
+        "license": "MIT",
+        "homepage": "https://prismarinejs.github.io/mineflayer/",
+        "createdAt": "2026-09-18T10:40:07Z",
+        "pushedAt": "2026-10-10T16:21:57Z",
+        "stars": 1,
+        "forks": 0,
+        "archived": false,
+        "defaultBranch": "master",
+        "repositoryClass": "forked",
+        "upstream": {
+          "name": "PrismarineJS/mineflayer",
+          "url": "https://github.com/PrismarineJS/mineflayer"
+        }
+      },
+      {
+        "name": "nanobot",
+        "fullName": "Xalzeroph/nanobot",
+        "url": "https://github.com/Xalzeroph/nanobot",
+        "description": "Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps",
+        "language": "",
+        "license": "MIT",
+        "homepage": "https://nanobot.wiki",
+        "createdAt": "2026-09-22T13:42:54Z",
+        "pushedAt": "2026-09-22T16:05:24Z",
+        "stars": 0,
+        "forks": 0,
+        "archived": false,
+        "defaultBranch": "main",
+        "repositoryClass": "forked",
+        "upstream": {
+          "name": "HKUDS/nanobot",
+          "url": "https://github.com/HKUDS/nanobot"
+        }
+      }
+    ],
+    "infrastructure": [
+      {
+        "name": "Xalzeroph",
+        "fullName": "Xalzeroph/Xalzeroph",
+        "url": "https://github.com/Xalzeroph/Xalzeroph",
+        "description": "",
+        "language": "JavaScript",
+        "license": "",
+        "homepage": "",
+        "createdAt": "2026-09-02T01:04:59Z",
+        "pushedAt": "2026-12-03T20:59:57Z",
+        "stars": 1,
+        "forks": 0,
+        "archived": false,
+        "defaultBranch": "main",
+        "repositoryClass": "infrastructure",
+        "upstream": null
+      },
+      {
+        "name": "Xalzeroph.github.io",
+        "fullName": "Xalzeroph/Xalzeroph.github.io",
+        "url": "https://github.com/Xalzeroph/Xalzeroph.github.io",
+        "description": "",
+        "language": "JavaScript",
+        "license": "",
+        "homepage": "",
+        "createdAt": "2026-09-19T17:17:16Z",
+        "pushedAt": "2026-12-02T14:47:20Z",
+        "stars": 1,
+        "forks": 0,
+        "archived": false,
+        "defaultBranch": "main",
+        "repositoryClass": "infrastructure",
+        "upstream": null
+      }
+    ],
     "source": [
       {
         "name": "MCFig",
@@ -645,7 +763,7 @@
       "from": "2025-12-04T00:00:00.000Z",
       "to": "2026-12-03T23:59:59.000Z",
       "summary": {
-        "total": 2203,
+        "total": 2204,
         "activeDays": 47,
         "maxDay": 657,
         "longestStreak": 15
@@ -2109,7 +2227,7 @@
         ],
         [
           "2026-12-03",
-          46
+          47
         ]
       ]
     },
@@ -3638,7 +3756,7 @@
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
             "adoptionSignal": 59326,
-            "impactScore": 624.951785
+            "impactScore": 624.947507
           },
           {
             "repository": "OpenHands/OpenHands",
@@ -3647,7 +3765,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "description": "🙌 OpenHands: AI-Driven Development",
             "language": "TypeScript",
-            "stars": 94824,
+            "stars": 94826,
             "forks": 12728,
             "topics": [
               "agent",
@@ -3668,8 +3786,8 @@
             "lastPullRequestNumber": 17544,
             "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
             "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-            "adoptionSignal": 107552,
-            "impactScore": 545.258759
+            "adoptionSignal": 107554,
+            "impactScore": 545.256631
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -3695,7 +3813,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
             "adoptionSignal": 12833,
-            "impactScore": 462.885154
+            "impactScore": 462.881987
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3888,7 +4006,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 94824,
+          "stars": 94826,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -3910,7 +4028,7 @@
           "url": "https://github.com/browser-use/jev-ultrafast",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 24845,
+          "stars": 24846,
           "commits": 0,
           "pullRequests": 1,
           "reviews": 0,
@@ -6605,6 +6723,8 @@
       "items": [
         {
           "kind": "project",
+          "repositoryClass": "original",
+          "upstream": null,
           "title": "MCFig",
           "url": "https://github.com/Xalzeroph/MCFig",
           "description": "Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics",
@@ -6619,6 +6739,8 @@
         },
         {
           "kind": "project",
+          "repositoryClass": "original",
+          "upstream": null,
           "title": "Noetrium",
           "url": "https://github.com/Xalzeroph/Noetrium",
           "description": "Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.",
@@ -6632,7 +6754,103 @@
           "metadata": []
         },
         {
+          "kind": "project",
+          "repositoryClass": "forked",
+          "upstream": {
+            "name": "HKUDS/nanobot",
+            "url": "https://github.com/HKUDS/nanobot"
+          },
+          "title": "nanobot",
+          "url": "https://github.com/Xalzeroph/nanobot",
+          "description": "Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps",
+          "date": "2026-09-22T13:42:54Z",
+          "homepage": "https://nanobot.wiki",
+          "archived": false,
+          "language": "",
+          "license": "MIT",
+          "stars": 0,
+          "forks": 0,
+          "metadata": []
+        },
+        {
+          "kind": "project",
+          "repositoryClass": "infrastructure",
+          "upstream": null,
+          "title": "Xalzeroph.github.io",
+          "url": "https://github.com/Xalzeroph/Xalzeroph.github.io",
+          "description": "",
+          "date": "2026-09-19T17:17:16Z",
+          "homepage": "",
+          "archived": false,
+          "language": "JavaScript",
+          "license": "",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
+        },
+        {
+          "kind": "project",
+          "repositoryClass": "forked",
+          "upstream": {
+            "name": "isaac-sim/IsaacLab",
+            "url": "https://github.com/isaac-sim/IsaacLab"
+          },
+          "title": "IsaacLab",
+          "url": "https://github.com/Xalzeroph/IsaacLab",
+          "description": "Unified framework for robot learning with multi-physics/renderer support",
+          "date": "2026-09-19T01:41:11Z",
+          "homepage": "https://isaac-sim.github.io/IsaacLab",
+          "archived": false,
+          "language": "",
+          "license": "BSD-3-Clause",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
+        },
+        {
+          "kind": "project",
+          "repositoryClass": "forked",
+          "upstream": {
+            "name": "huggingface/lerobot",
+            "url": "https://github.com/huggingface/lerobot"
+          },
+          "title": "lerobot",
+          "url": "https://github.com/Xalzeroph/lerobot",
+          "description": "🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning",
+          "date": "2026-09-19T00:54:44Z",
+          "homepage": "https://huggingface.co/docs/lerobot",
+          "archived": false,
+          "language": "Python",
+          "license": "Apache-2.0",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
+        },
+        {
+          "kind": "project",
+          "repositoryClass": "forked",
+          "upstream": {
+            "name": "PrismarineJS/mineflayer",
+            "url": "https://github.com/PrismarineJS/mineflayer"
+          },
+          "title": "mineflayer",
+          "url": "https://github.com/Xalzeroph/mineflayer",
+          "description": "Create Minecraft bots with a powerful, stable, and high level JavaScript API.",
+          "date": "2026-09-18T10:40:07Z",
+          "homepage": "https://prismarinejs.github.io/mineflayer/",
+          "archived": false,
+          "language": "JavaScript",
+          "license": "MIT",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
+        },
+        {
           "kind": "dataset",
+          "owner": "Xalzeroph",
+          "task": "",
+          "library": "",
+          "sdk": "",
           "title": "vehicle-window-restoration-dataset",
           "url": "https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset",
           "description": "\n\t\n\t\t\n\t\n\t\n\t\tVehicle Window Restoration Dataset\n\t\n\nResearch data for vehicle-window and windshield image restoration, focused on two degradation factors:\n\nreflection contamination caused by glass surfaces;\nlow-light exposure and sensor degradation.\n\nThe project has two evaluation lines:\n\nSingle-frame restoration: recover the transmitted scene from one degraded image.\nMulti-frame/video restoration: use neighboring frames while preserving layer-aware temporal consistency.\n\n\n\t\n\t\t\n\t\n\t\n\t\tCurrent… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset.",
@@ -6644,6 +6862,8 @@
         },
         {
           "kind": "project",
+          "repositoryClass": "original",
+          "upstream": null,
           "title": "vehicle-window-restoration",
           "url": "https://github.com/Xalzeroph/vehicle-window-restoration",
           "description": "",
@@ -6658,6 +6878,24 @@
         },
         {
           "kind": "project",
+          "repositoryClass": "infrastructure",
+          "upstream": null,
+          "title": "Xalzeroph",
+          "url": "https://github.com/Xalzeroph/Xalzeroph",
+          "description": "",
+          "date": "2026-09-02T01:04:59Z",
+          "homepage": "",
+          "archived": false,
+          "language": "JavaScript",
+          "license": "",
+          "stars": 1,
+          "forks": 0,
+          "metadata": []
+        },
+        {
+          "kind": "project",
+          "repositoryClass": "original",
+          "upstream": null,
           "title": "AnchorBell",
           "url": "https://github.com/Xalzeroph/AnchorBell",
           "description": "AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.",
@@ -6672,6 +6910,8 @@
         },
         {
           "kind": "project",
+          "repositoryClass": "original",
+          "upstream": null,
           "title": "Charterion",
           "url": "https://github.com/Xalzeroph/Charterion",
           "description": "Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.",
@@ -6686,6 +6926,8 @@
         },
         {
           "kind": "project",
+          "repositoryClass": "original",
+          "upstream": null,
           "title": "math_modeling-agent",
           "url": "https://github.com/Xalzeroph/math_modeling-agent",
           "description": "a math_modeling-agent",
@@ -6778,7 +7020,7 @@
         "stars": 12,
         "forks": 2,
         "active30": 2,
-        "contributions365": 2203,
+        "contributions365": 2204,
         "activeDays365": 47,
         "releases": 4,
         "externalPullRequests": 415
@@ -7077,11 +7319,11 @@
         "forksPerDay": 0
       },
       "activity": {
-        "contributionDensity": 6.035616,
+        "contributionDensity": 6.038356,
         "activeDayRatio": 0,
         "burstiness": 0,
         "activeRepositoryRatio": 0.333333,
-        "medianRepositoryInactivityDays": 62.423
+        "medianRepositoryInactivityDays": 62.437
       },
       "diversity": {
         "languageEntropy": 0.251514,
@@ -7091,7 +7333,7 @@
       "portfolio": {
         "starGini": 0.361111,
         "topRepositoryStarShare": 0.416667,
-        "weightedAgeDays": 90.246,
+        "weightedAgeDays": 90.259,
         "repositories": 6,
         "nextStarMilestone": 25,
         "epochs": [
@@ -7112,7 +7354,7 @@
         "releases365": 4
       },
       "collaboration": {
-        "externalityRatio": 0.158518,
+        "externalityRatio": 0.158457,
         "indexedExternalPullRequests": 415
       },
       "workflowHealth": {
@@ -7197,27 +7439,27 @@
       "repositoryMomentum": [
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.669738
+          "score": 0.669681
         },
         {
           "repository": "MCFig",
-          "score": 0.658841
+          "score": 0.658781
         },
         {
           "repository": "Noetrium",
-          "score": 0.533719
+          "score": 0.53368
         },
         {
           "repository": "Charterion",
-          "score": 0.530707
+          "score": 0.530674
         },
         {
           "repository": "AnchorBell",
-          "score": 0.496414
+          "score": 0.496381
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.25974
+          "score": 0.259728
         }
       ]
     },
@@ -7291,8 +7533,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.989823,
-            "orbitRadius": 0.535141,
+            "luminosity": 0.989713,
+            "orbitRadius": 0.535153,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7369,8 +7611,8 @@
           "pushedAt": "2026-11-26T09:13:25Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.939584,
-            "orbitRadius": 0.540646,
+            "luminosity": 0.93948,
+            "orbitRadius": 0.540658,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7708,8 +7950,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.653154,
-            "orbitRadius": 0.575599,
+            "luminosity": 0.653082,
+            "orbitRadius": 0.575609,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7847,8 +8089,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.540941,
-            "orbitRadius": 0.524784,
+            "luminosity": 0.540881,
+            "orbitRadius": 0.524792,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -7965,8 +8207,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 3.564949,
-            "luminosity": 0.540933,
-            "orbitRadius": 0.47685,
+            "luminosity": 0.540873,
+            "orbitRadius": 0.476857,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.477592
@@ -8073,8 +8315,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.19783,
-            "orbitRadius": 0.652526,
+            "luminosity": 0.197808,
+            "orbitRadius": 0.65253,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -9043,9 +9285,9 @@
           "changed": false
         },
         "portfolio": {
-          "hash": "f0eed982708c8454e792c53122990c5c7bd912b4061ac701024f4da45a9e785f",
+          "hash": "a025ce682e7523e4be81126903301799260a1544d441ee8669262650bcdc3586",
           "previousHash": "f0eed982708c8454e792c53122990c5c7bd912b4061ac701024f4da45a9e785f",
-          "changed": false
+          "changed": true
         },
         "research": {
           "hash": "f2368240acf5c9df64c76ff6a2a77d99f1cbd2c570b988e8d9d886df3afd54c7",
@@ -9053,13 +9295,13 @@
           "changed": false
         },
         "openSource": {
-          "hash": "c772f7bc244b9eb0da7a459f19be195a58206f5ba04f8209ff8d3f6e89bc36ed",
-          "previousHash": "6a0e61044207105efdc1828f294cae9366ffbdf40e974fc1ffc6fcadd26f7b1f",
+          "hash": "e1ab80109e52a13d9a353d6850588ec5e1b8d19699686a95cf4ce3c8385741bb",
+          "previousHash": "c772f7bc244b9eb0da7a459f19be195a58206f5ba04f8209ff8d3f6e89bc36ed",
           "changed": true
         },
         "activity": {
-          "hash": "36be0c0b87437edf64e672e385d5e38ec08d7b23ebead3785ff8e9efd8533090",
-          "previousHash": "a7f2993696a2e6ff7074f05b499ec9f4ff7d0f25475cf10692a02bc831ef197c",
+          "hash": "2bbd8375d6ee38fb23f5791e0cf30af3f956b1b4b9581e90dba157de85d4050b",
+          "previousHash": "36be0c0b87437edf64e672e385d5e38ec08d7b23ebead3785ff8e9efd8533090",
           "changed": true
         },
         "adoption": {
@@ -9073,12 +9315,13 @@
           "changed": false
         },
         "navigation": {
-          "hash": "9405c7ee0ab9c4eeee8480b1603e6dcb8d3b8ff5110962ba16d002a13dfd25d4",
-          "previousHash": "affd0b427290e655eda08184353a0b9ccb00db2836f75a0669de3a87ea02ad14",
+          "hash": "dd26cb33a6d63c00000be78719febf963260d3c62ed09e8d9ec03b4ce763a1ec",
+          "previousHash": "9405c7ee0ab9c4eeee8480b1603e6dcb8d3b8ff5110962ba16d002a13dfd25d4",
           "changed": true
         }
       },
       "changedDomains": [
+        "portfolio",
         "openSource",
         "activity",
         "navigation"
@@ -9985,7 +10228,7 @@
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2203,
+          "contributions365": 2204,
           "activeDays365": 47,
           "releases": 4,
           "externalPullRequests": 415,
@@ -10149,7 +10392,7 @@
         "starDelta": 0,
         "followerDelta": 0,
         "peakStars": 12,
-        "peakContributions365": 2203
+        "peakContributions365": 2204
       },
       "latestYear": {
         "period": "2026",
@@ -10321,7 +10564,7 @@
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2203,
+          "contributions365": 2204,
           "activeDays365": 47,
           "releases": 4,
           "externalPullRequests": 415,
@@ -10627,6 +10870,163 @@
               "path": "models",
               "files": 2,
               "bytes": 57430
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      },
+      "math_modeling-agent": {
+        "technologies": [
+          "NumPy",
+          "Python"
+        ],
+        "dependencies": [
+          "matplotlib",
+          "networkx",
+          "numpy",
+          "openpyxl",
+          "ortools",
+          "pandas",
+          "pdfplumber",
+          "pulp",
+          "requests",
+          "scikit-learn",
+          "scipy",
+          "seaborn",
+          "statsmodels"
+        ],
+        "manifests": [
+          {
+            "path": "requirements.txt",
+            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
+            "size": 751,
+            "ecosystem": "pypi",
+            "package": "",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "matplotlib",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "networkx",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "numpy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "openpyxl",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "ortools",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pandas",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pdfplumber",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pulp",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "requests",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scikit-learn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scipy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "seaborn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "statsmodels",
+            "path": "requirements.txt"
+          }
+        ],
+        "sourceTree": {
+          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
+          "files": 1426,
+          "bytes": 2231295775,
+          "groups": [
+            {
+              "path": "references",
+              "files": 1359,
+              "bytes": 2227739323
+            },
+            {
+              "path": "skills",
+              "files": 15,
+              "bytes": 54230
+            },
+            {
+              "path": "tools",
+              "files": 15,
+              "bytes": 116190
+            },
+            {
+              "path": "templates",
+              "files": 10,
+              "bytes": 798587
+            },
+            {
+              "path": "algorithms",
+              "files": 9,
+              "bytes": 421737
+            },
+            {
+              "path": "sessions",
+              "files": 8,
+              "bytes": 1870667
+            },
+            {
+              "path": ".",
+              "files": 5,
+              "bytes": 65130
+            },
+            {
+              "path": "roles",
+              "files": 5,
+              "bytes": 229911
             }
           ]
         },
@@ -11376,163 +11776,6 @@
           "latestAt": "2026-09-23T15:44:19Z",
           "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
         }
-      },
-      "math_modeling-agent": {
-        "technologies": [
-          "NumPy",
-          "Python"
-        ],
-        "dependencies": [
-          "matplotlib",
-          "networkx",
-          "numpy",
-          "openpyxl",
-          "ortools",
-          "pandas",
-          "pdfplumber",
-          "pulp",
-          "requests",
-          "scikit-learn",
-          "scipy",
-          "seaborn",
-          "statsmodels"
-        ],
-        "manifests": [
-          {
-            "path": "requirements.txt",
-            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
-            "size": 751,
-            "ecosystem": "pypi",
-            "package": "",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "pypi",
-            "name": "matplotlib",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "networkx",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "numpy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "openpyxl",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "ortools",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pandas",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pdfplumber",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pulp",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "requests",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scikit-learn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scipy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "seaborn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "statsmodels",
-            "path": "requirements.txt"
-          }
-        ],
-        "sourceTree": {
-          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
-          "files": 1426,
-          "bytes": 2231295775,
-          "groups": [
-            {
-              "path": "references",
-              "files": 1359,
-              "bytes": 2227739323
-            },
-            {
-              "path": "skills",
-              "files": 15,
-              "bytes": 54230
-            },
-            {
-              "path": "tools",
-              "files": 15,
-              "bytes": 116190
-            },
-            {
-              "path": "templates",
-              "files": 10,
-              "bytes": 798587
-            },
-            {
-              "path": "algorithms",
-              "files": 9,
-              "bytes": 421737
-            },
-            {
-              "path": "sessions",
-              "files": 8,
-              "bytes": 1870667
-            },
-            {
-              "path": ".",
-              "files": 5,
-              "bytes": 65130
-            },
-            {
-              "path": "roles",
-              "files": 5,
-              "bytes": 229911
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 0,
-          "completed": 0,
-          "successes": 0,
-          "failures": 0,
-          "successRate": null,
-          "latestStatus": "",
-          "latestConclusion": "",
-          "latestAt": "",
-          "latestUrl": ""
-        }
       }
     },
     "temporal": {
@@ -11562,7 +11805,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "4e35597f6895484d8402c7ca71588336d0def11ae4523e4b6c69890a6c01ade1",
+      "sourceHash": "02667206422942d9f73d43dca95c5cd155c6d02f4e088302016495bf207b6060",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",
