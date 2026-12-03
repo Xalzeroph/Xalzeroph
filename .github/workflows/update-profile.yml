@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "huggingface/**"
+      - ".github/workflows/publish-huggingface.yml"
       - ".github/workflows/update-profile.yml"
       - ".github/workflows/profile-integrity.yml"
   pull_request:

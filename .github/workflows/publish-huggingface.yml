@@ -2,16 +2,6 @@ name: Publish Hugging Face profile
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "43 * * * *"
-  push:
-    branches: [main]
-    paths:
-      - "huggingface/**"
-      - ".github/workflows/publish-huggingface.yml"
-      - "README.md"
-      - "README.zh-CN.md"
-      - "assets/**"
   workflow_run:
     workflows: ["Update profile"]
     branches: [main]
