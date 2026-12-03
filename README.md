@@ -17,16 +17,7 @@
 
 <a name="works"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-works-dark.svg"><img src="./assets/atelier/chapter-mark-works-light.svg" width="32" height="32" alt=""></picture> &nbsp;01 · Works</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-works-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-en-works-desktop-light.svg" width="100%" alt="Works">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-desktop-dark.svg"><img src="./assets/atelier/chapter-en-works-desktop-light.svg" width="100%" alt="01 · Works"></picture></h2>
 
 <h3 align="center">Publications</h3>
 
@@ -293,16 +284,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="contributions"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-contributions-dark.svg"><img src="./assets/atelier/chapter-mark-contributions-light.svg" width="32" height="32" alt=""></picture> &nbsp;02 · Contributions</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-contributions-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-en-contributions-desktop-light.svg" width="100%" alt="Contributions">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-en-contributions-desktop-light.svg" width="100%" alt="02 · Contributions"></picture></h2>
 
 <h3 align="center">Contributor portfolio</h3>
 
@@ -488,16 +470,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="impact"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-impact-dark.svg"><img src="./assets/atelier/chapter-mark-impact-light.svg" width="32" height="32" alt=""></picture> &nbsp;03 · Impact</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-impact-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-en-impact-desktop-light.svg" width="100%" alt="Impact">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-en-impact-desktop-light.svg" width="100%" alt="03 · Impact"></picture></h2>
 
 <p align="center">
 <picture>
@@ -551,16 +524,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="evolution"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-evolution-dark.svg"><img src="./assets/atelier/chapter-mark-evolution-light.svg" width="32" height="32" alt=""></picture> &nbsp;04 · Evolution</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-evolution-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-en-evolution-desktop-light.svg" width="100%" alt="Evolution">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-en-evolution-desktop-light.svg" width="100%" alt="04 · Evolution"></picture></h2>
 
 <p align="center">
 <picture>
@@ -696,16 +660,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="about"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-about-dark.svg"><img src="./assets/atelier/chapter-mark-about-light.svg" width="32" height="32" alt=""></picture> &nbsp;05 · About</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-about-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-en-about-desktop-light.svg" width="100%" alt="About">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-about-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-desktop-dark.svg"><img src="./assets/atelier/chapter-en-about-desktop-light.svg" width="100%" alt="05 · About"></picture></h2>
 
 <p align="center">Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.</p>
 

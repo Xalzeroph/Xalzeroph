@@ -17,16 +17,7 @@
 
 <a name="works"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-works-dark.svg"><img src="./assets/atelier/chapter-mark-works-light.svg" width="32" height="32" alt=""></picture> &nbsp;01 · 研究与工程成果</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-zh-works-desktop-light.svg" width="100%" alt="研究与工程成果">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-works-desktop-light.svg" width="100%" alt="01 · 研究与工程成果"></picture></h2>
 
 <h3 align="center">论文与研究成果</h3>
 
@@ -293,16 +284,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="contributions"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-contributions-dark.svg"><img src="./assets/atelier/chapter-mark-contributions-light.svg" width="32" height="32" alt=""></picture> &nbsp;02 · 开源贡献</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-zh-contributions-desktop-light.svg" width="100%" alt="开源贡献">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-contributions-desktop-light.svg" width="100%" alt="02 · 开源贡献"></picture></h2>
 
 <h3 align="center">开源贡献作品集</h3>
 
@@ -488,16 +470,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="impact"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-impact-dark.svg"><img src="./assets/atelier/chapter-mark-impact-light.svg" width="32" height="32" alt=""></picture> &nbsp;03 · 影响与认可</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-impact-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-zh-impact-desktop-light.svg" width="100%" alt="影响与认可">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-impact-desktop-light.svg" width="100%" alt="03 · 影响与认可"></picture></h2>
 
 <p align="center">
 <picture>
@@ -551,16 +524,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="evolution"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-evolution-dark.svg"><img src="./assets/atelier/chapter-mark-evolution-light.svg" width="32" height="32" alt=""></picture> &nbsp;04 · 发展演化</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-evolution-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-zh-evolution-desktop-light.svg" width="100%" alt="发展演化">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-evolution-desktop-light.svg" width="100%" alt="04 · 发展演化"></picture></h2>
 
 <p align="center">
 <picture>
@@ -696,16 +660,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <a name="about"></a>
 
-<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-about-dark.svg"><img src="./assets/atelier/chapter-mark-about-light.svg" width="32" height="32" alt=""></picture> &nbsp;05 · 关于我</h2>
-
-<p align="center">
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-about-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-desktop-dark.svg">
-  <img src="./assets/atelier/chapter-zh-about-desktop-light.svg" width="100%" alt="关于我">
-</picture>
-</p>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-about-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-about-desktop-light.svg" width="100%" alt="05 · 关于我"></picture></h2>
 
 <p align="center">数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。</p>
 
