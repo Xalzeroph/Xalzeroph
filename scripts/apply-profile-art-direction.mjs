@@ -746,7 +746,7 @@ function workCatalog(l){
  for(const v of items){if(!byKind.has(v.kind))byKind.set(v.kind,[]);byKind.get(v.kind).push(v);}
  const card=v=>{
   const key=workCardStem(l,v),alt=[v.title,v.description,v.language,v.stars==null?'':num(v.stars)+' stars',v.forks==null?'':num(v.forks)+' forks',v.downloads==null?'':num(v.downloads)+' downloads',v.likes==null?'':num(v.likes)+' likes',v.license,...(v.metadata||[])].filter(Boolean).join(' · ');
-  return cardPicture(key,alt,v.url);
+  return v.repositoryClass==='forked'?responsiveCardPicture(key,alt,v.url):cardPicture(key,alt,v.url);
  };
  const label=(name,count,href='')=>'<h4 align="center">'+(href?anchor(name,href):esc(name))+' <sub>· '+num(count)+'</sub></h4>';
  const rows=[];
@@ -783,7 +783,7 @@ const healthPanel=l=>healthRows.length?recordList(healthRows.map(v=>workflowReco
 const contributorRows=C.contributorPortfolio.projects;
 const contributorWork=(v,l)=>({kind:'contribution',title:v.repository,url:v.url,description:v.description||'',language:v.language,stars:v.stars,forks:v.forks,archived:v.archived,metadata:[num(v.mergedPullRequests)+' '+T(l,v.mergedPullRequests===1?'merged PR':'merged PRs','已合并 PR')]});
 const contributorKey=(l,v)=>workCardStem(l,contributorWork(v,l));
-function contributorPicture(key,alt,href){
+function responsiveCardPicture(key,alt,href){
  const asset=(device,theme)=>'./assets/atelier/'+key+'-'+device+'-'+theme+'.svg';
  const pic='<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="'+asset('mobile','dark')+'"><source media="(max-width: 640px)" srcset="'+asset('mobile','light')+'"><source media="(prefers-color-scheme: dark)" srcset="'+asset('desktop','dark')+'"><img src="'+asset('desktop','light')+'" alt="'+esc(alt)+'"></picture>';
  return href?'<a href="'+esc(href)+'">'+pic+'</a>':pic;
@@ -792,7 +792,7 @@ function contributorPanel(l){
  const title=T(l,'Contributor portfolio','开源贡献作品集');
  const cards=contributorRows.map(v=>{
   const w=contributorWork(v,l),alt=[w.title,w.description,w.language,w.stars==null?'':num(w.stars)+' stars',w.forks==null?'':num(w.forks)+' forks',...w.metadata].filter(Boolean).join(' · ');
-  const header=contributorPicture(contributorKey(l,v),alt,v.url);
+  const header=responsiveCardPicture(contributorKey(l,v),alt,v.url);
   const evidence=v.lastPullRequestUrl?'<tr><td>'+nativeIcon('git-merge')+' &nbsp;<sub>'+esc(T(l,'Latest merged contribution','最近合并贡献'))+' · #'+esc(v.lastPullRequestNumber)+' · '+esc(date(v.lastMergedAt))+'</sub><br><strong>'+anchor(v.lastPullRequestTitle,v.lastPullRequestUrl)+'</strong></td></tr>':'';
   return '<table align="center"><tbody><tr><td align="center">'+header+'</td></tr>'+evidence+'</tbody></table>';
  });
@@ -901,7 +901,10 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
  }
 }
 for(const theme of Object.keys(themes)){
- for(const l of ['en','zh'])for(const group of workGroups(l)){const h=Math.max(...group.items.map(v=>workCardLayout(v,l).h));for(const v of group.items)await save(workCardStem(l,v)+'-'+theme+'.svg',workCardArt(v,l,theme,h));}
+ for(const l of ['en','zh'])for(const group of workGroups(l)){
+  for(const [,items] of grouped(group.items.filter(v=>v.repositoryClass!=='forked'),v=>v.repositoryClass||v.kind)){const h=Math.max(...items.map(v=>workCardLayout(v,l).h));for(const v of items)await save(workCardStem(l,v)+'-'+theme+'.svg',workCardArt(v,l,theme,h));}
+  for(const v of group.items.filter(v=>v.repositoryClass==='forked'))for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){await save(workCardStem(l,v)+'-'+device+'-'+theme+'.svg',workCardArt(v,l,theme,workCardLayout(v,l,w).h,{framed:false,w,width}));}
+ }
  for(const l of ['en','zh'])for(const v of contributorRows)for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){const item=contributorWork(v,l),suffix='-'+device+'-'+theme+'.svg';await save(contributorKey(l,v)+suffix,workCardArt(item,l,theme,workCardLayout(item,l,w).h,{framed:false,w,width}));}
  for(const name of Object.keys(octicons))await save(nativeIconName(name,theme),nativeIconArt(name,theme));
  for(const l of ['en','zh']){const rows=liveRows(l);for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
