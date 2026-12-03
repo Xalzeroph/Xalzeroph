@@ -4,7 +4,7 @@ import { DETAIL_VISUAL_MANIFEST as detailVisualManifest, DOMAIN_VISUAL_MANIFEST 
 import { PROFILE_DATA_SCHEMA_VERSION, PROFILE_DESKTOP_SURFACE_STEMS as desktopSurfaceStems, PROFILE_DISCLOSURE_BY_LOCALE, PROFILE_MARKER_ORDER as markerOrder, PROFILE_MOBILE_SURFACE_STEMS as mobileSurfaceStems, PROFILE_NAVIGATION_MARKER, PROFILE_TONAL_SEPARATOR_STEMS as tonalSeparatorStems, PROFILE_VIEW_CAPACITY } from './profile-composition-contracts.mjs';
 import { logRatio, quantizeUnit } from './profile-scale-contracts.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from './profile-motion-dna.mjs';
-import { createProfileSourceClient } from './profile-source-client.mjs';
+import { createProfileSourceClient, fetchSupplementalRepositories } from './profile-source-client.mjs';
 import { deriveProfileSelections } from './profile-selection-policy.mjs';
 import { deriveRepositoryFamilies } from './profile-taxonomy.mjs';
 import { discoverSyndicationFeed, parseSyndicationFeed } from './profile-writing-source.mjs';
@@ -778,6 +778,8 @@ const contributorProjectSnapshot = externalContributorProjects.map(item => [
 const repos = await fetchRepositoryIndex();
 const exclude = new Set([username, `${username}.github.io`]);
 
+const supplementalRepositories = await fetchSupplementalRepositories(repos,username,fetchJson);
+
 const snapshotRows = repos
   .filter(repo => !repo.private && !exclude.has(repo.name))
   .map(repo => ({
@@ -838,6 +840,7 @@ const snapshotJson = JSON.stringify({
   publicationSource,
   writing: writingAuthority,
   repositories: snapshotRows,
+  supplementalRepositories,
   contributions: contributionSnapshot,
   previousContributions: previousContributionSnapshot,
   externalContributions: externalContributionSnapshot,
@@ -2142,7 +2145,8 @@ const profileData = {
     }
   },
   repositories: {
-    checked: snapshotRows.length,
+    checked: repos.filter(repo=>!repo.private).length,
+    ...supplementalRepositories,
     source: sourceRepos.map(repo => ({
       name: repo.name,
       fullName: repo.full_name,

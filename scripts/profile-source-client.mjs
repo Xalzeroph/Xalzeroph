@@ -164,3 +164,14 @@ export const createProfileSourceClient = ({
     fetchRepositoryIndex
   });
 };
+
+// Public inventory supplements original research statistics without conflating
+// the ownership of a fork with authorship of its upstream project.
+export async function fetchSupplementalRepositories(repos,username,fetchJson){
+ const infrastructureNames=new Set([username.toLowerCase(),(username+'.github.io').toLowerCase()]);
+ const entries=await Promise.all(repos.filter(r=>!r.private&&(r.fork||infrastructureNames.has(r.name.toLowerCase()))).map(async r=>{
+  const detail=r.fork?await fetchJson(r.url||'https://api.github.com/repos/'+r.full_name).catch(()=>r):r;
+  return {name:r.name,fullName:r.full_name,url:r.html_url,description:r.description||'',language:r.language||'',license:r.license?.spdx_id||'',homepage:r.homepage||'',createdAt:r.created_at||'',pushedAt:r.pushed_at||'',stars:Number(r.stargazers_count||0),forks:Number(r.forks_count||0),archived:Boolean(r.archived),defaultBranch:r.default_branch||'',repositoryClass:r.fork?'forked':'infrastructure',upstream:detail.parent?{name:detail.parent.full_name,url:detail.parent.html_url}:null};
+ }));
+ return {forked:entries.filter(r=>r.repositoryClass==='forked'),infrastructure:entries.filter(r=>r.repositoryClass==='infrastructure')};
+}

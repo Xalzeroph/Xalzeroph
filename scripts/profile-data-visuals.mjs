@@ -10,14 +10,18 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
   fields.forEach(([k,en,zh],i)=>{const x=p+inner*(i+.5)/3;b+=sectionMetric(d,x,y,num(totals[i]),tr(en,zh));b+=rect(x-ty.note*.35,y-ty.number*.85-7,ty.note*.7,4,colors[i],1,2);});y+=ty.label+g.close+g.section;
   const labelW=mobile?inner:inner*.35,countW=mobile?0:inner*.27,barW=mobile?inner-ty.number*2.5:inner-labelW-countW-2*g.gutter,barX=mobile?p:p+labelW+g.gutter,countsX=w-p-countW,barH=ty.label*.53;
   if(!mobile){b+=text(p,y,tr('Repository','仓库'),ty.note,t.muted,{weight:600});fields.forEach((f,i)=>b+=text(countsX+(i+.5)*countW/4,y,tr(['C','PR','R'][i],['提交','PR','审查'][i]),ty.note,colors[i],{anchor:'middle',weight:600}));b+=text(w-p,y,tr('Total','合计'),ty.note,t.muted,{anchor:'end',weight:600});y+=g.group;}
+  b+='<defs>'+colors.map((c,i)=>'<linearGradient id="collab-fill-'+i+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')+'</defs>';
   for(const r of rows){
    const ls=split(r.repository,labelW/ty.label),base=y+ty.label;b+=labelLines(ls,p,base,ty.label,t.ink,g.labelLead,{weight:550});
-   const by=mobile?base+(ls.length-1)*g.labelLead+g.close:base-barH*.8;b+=rect(barX,by,barW,barH,t.line,.13,barH/2);let x=barX;
-   fields.forEach(([k],i)=>{const v=n(r[k]),bw=barW*v/max;if(v)b+=rect(x,by,bw,barH,colors[i],.96,Math.min(bw/2,barH/2));x+=bw;});
+   const by=mobile?base+(ls.length-1)*g.labelLead+g.close:base-barH*.8;b+=rect(barX,by,barW,barH,t.line,.10,barH/2);for(let j=1;j<4;j++)b+=line(barX+barW*j/4,by-3,barX+barW*j/4,by+barH+3,t.line,.75,.22);let x=barX;
+   fields.forEach(([k],i)=>{const v=n(r[k]),bw=barW*v/max;if(v)b+=rect(x,by,bw,barH,'url(#collab-fill-'+i+')',.97,Math.min(bw/2,2));x+=bw;});
    if(mobile){b+=text(w-p,by+barH*.82,num(r.total),ty.label,t.ink,{anchor:'end',weight:650});const yy=by+barH+ty.note+g.close;fields.forEach(([k,en,zh],i)=>{const xx=p+inner*i/3;b+=dot(xx+4,yy-ty.note*.27,3.5,colors[i])+fitText(xx+13,yy,tr(['Commits','PRs','Reviews'][i],zh)+' '+num(r[k]),ty.note,t.muted,inner/3-16);});y=yy+g.group;}
    else{fields.forEach(([k],i)=>b+=text(countsX+(i+.5)*countW/4,base,num(r[k]),ty.note,colors[i],{anchor:'middle',weight:550}));b+=text(w-p,base,num(r.total),ty.label,t.ink,{anchor:'end',weight:650});y=base+(ls.length-1)*g.labelLead+g.group;}
    b+=line(p,y,w-p,y,t.line,.65,.25);y+=g.close;
-  }return finish(title,y,b);
+  }
+  y+=ty.note+g.close;
+  for(let j=0;j<=4;j++)b+=text(barX+barW*j/4,y,num(Math.round(max*j/4)),ty.small,t.muted,{anchor:j===0?'start':j===4?'end':'middle'});
+  return finish(title,y,b);
  }
  if(kind==='knowledge'){
   const title=tr('Research incidence matrix','研究主题关联矩阵'),repos=D.repositories.source,selected=new Set(D.visualModel.selection.researchSignals),topics=D.researchSignals.filter(v=>selected.has(v.slug)),nodes=new Map(D.platform.projectGraph.nodes.map(v=>[v.id,v]));
@@ -28,7 +32,7 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
   y+=g.group;const labelW=inner*(mobile?.36:.40),scoreW=ty.note*4.5,cellW=(inner-labelW-scoreW)/Math.max(1,repos.length),left=p+labelW;
   b+=text(p,y+ty.note,tr('Research topic','研究主题'),ty.note,t.muted,{weight:600});repos.forEach((r,i)=>b+=text(left+cellW*(i+.5),y+ty.note,String(i+1),ty.note,t.muted,{anchor:'middle',weight:650}));b+=text(w-p,y+ty.note,tr('Weight','权重'),ty.note,t.muted,{anchor:'end',weight:600});y+=ty.note+g.close;
   for(const [i,v] of topics.entries()){const ls=split(v.slug.replace(/-/g,' '),(labelW-g.close)/ty.label),rh=Math.max(g.labelLead*ls.length,ty.label+g.group),cy=y+rh/2;if(i%2===0)b+=rect(p,y,inner,rh,t.line,.055,4);b+=labelLines(ls,p+3,cy-(ls.length-1)*g.labelLead/2+ty.label*.33,ty.label,t.ink,g.labelLead,{weight:550});const memberships=new Set(v.repositories||[]);
-   repos.forEach((r,j)=>{const cx=left+cellW*(j+.5),radius=Math.min(cellW*.25,ty.label*.25);b+=memberships.has(r.name)?dot(cx,cy,radius,t.accent):'<circle cx="'+fmt(cx)+'" cy="'+fmt(cy)+'" r="'+fmt(radius*.6)+'" fill="none" stroke="'+t.line+'" stroke-opacity=".4" stroke-width="1"/>';});b+=text(w-p,cy+ty.note*.34,n(v.score).toFixed(2),ty.note,t.ink,{anchor:'end',weight:600});y+=rh;
+   repos.forEach((r,j)=>{const cx=left+cellW*(j+.5),radius=Math.min(cellW*.28,ty.label*.33);b+=memberships.has(r.name)?rect(cx-radius,cy-radius,2*radius,2*radius,t.accent,.92,Math.min(4,radius*.3)):rect(cx-radius,cy-radius,2*radius,2*radius,t.line,.085,Math.min(4,radius*.3));});b+=text(w-p,cy+ty.note*.34,n(v.score).toFixed(2),ty.note,t.ink,{anchor:'end',weight:600});y+=rh;
   }
   y+=ty.heading+g.section;m=measureText(d,l,y,tr('Engineering vocabulary','工程技术词汇'),tr('Number of source repositories using each observed technology','采用各项观测技术的源码仓库数量'));b+=m.b;y=m.y+g.close;
   const tech=D.platform.analytics.technologies,max=Math.max(1,...tech.map(v=>v.count)),cols=mobile?1:2,cw=inner/cols,rh=ty.label+g.group;
