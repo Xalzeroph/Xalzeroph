@@ -118,12 +118,25 @@ const orcidId = [
   previousProfileData.identity?.orcid?.url
 ].map(extractOrcidId).find(Boolean) || '';
 
-const orcidWorksPayload = orcidId
-  ? await fetchPublicJson(
-      `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,
-      { Accept: 'application/json' }
-    ).catch(() => null)
-  : { group: [] };
+const crossrefWorksUrl = orcidId ? 'https://api.crossref.org/works?filter=orcid:'+encodeURIComponent(orcidId) : '';
+async function fetchCrossrefWorks(){
+  if(!orcidId)return [];
+  const rows=1000,items=[];
+  let cursor='*';
+  while(cursor){
+    const payload=await fetchPublicJson(crossrefWorksUrl+'&rows='+rows+'&cursor='+encodeURIComponent(cursor));
+    const page=payload?.message?.items;
+    if(!Array.isArray(page))throw Error('Invalid Crossref works response');
+    items.push(...page);
+    if(page.length<rows)break;
+    cursor=payload.message['next-cursor'];
+  }
+  return items;
+}
+const [orcidWorksPayload,crossrefWorksPayload]=orcidId?await Promise.all([
+  fetchPublicJson(`https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,{Accept:'application/json'}).catch(()=>null),
+  fetchCrossrefWorks().catch(()=>null)
+]):[{group:[]},[]];
 
 const profileAuthority = {
   login: githubProfile.login || username,
@@ -313,6 +326,11 @@ const githubAchievements = (() => {
 
   return found.sort((a, b) => a.name.localeCompare(b.name));
 })();
+const publicationSource = {
+  status: !orcidId?'not-configured':Array.isArray(orcidWorksPayload?.group)&&Array.isArray(crossrefWorksPayload)?'available':!Array.isArray(orcidWorksPayload?.group)&&!Array.isArray(crossrefWorksPayload)?'unavailable':'partial',
+  url: orcidId?`https://orcid.org/${orcidId}`:null,
+  sources: {orcid:Array.isArray(orcidWorksPayload?.group)?'available':'unavailable',crossref:Array.isArray(crossrefWorksPayload)?'available':'unavailable'}
+};
 const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayload.group : [])
   .map(group => (Array.isArray(group?.['work-summary']) ? group['work-summary'][0] : null))
   .filter(Boolean)
@@ -335,13 +353,15 @@ const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayl
         : '');
 
     return {
+      sources:['orcid'],
+      putCode: work?.['put-code'] ?? null,
       title: work?.title?.title?.value || '',
       subtitle: work?.title?.subtitle?.value || '',
       journal: work?.['journal-title']?.value || '',
       type: work?.type || '',
       date,
       year: year ? Number(year) : null,
-      url: externalUrl,
+      url: externalUrl || (work?.['put-code'] != null ? `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/work/${work['put-code']}` : ''),
       doi: doi?.['external-id-value'] || ''
     };
   })
@@ -351,11 +371,25 @@ const liveOrcidWorks = (Array.isArray(orcidWorksPayload?.group) ? orcidWorksPayl
     a.title.localeCompare(b.title)
   );
 
-const orcidWorks = orcidWorksPayload === null
-  ? (Array.isArray(previousProfileData.publications)
-      ? previousProfileData.publications
-      : [])
-  : liveOrcidWorks;
+// An exact ORCID association is required; name matches never establish authorship.
+const liveCrossrefWorks=(crossrefWorksPayload||[]).filter(v=>(v.author||[]).some(a=>extractOrcidId(a.ORCID)===orcidId)).map(v=>{
+  const parts=(v.published||v['published-online']||v['published-print']||{})['date-parts']?.[0]||[];
+  const doi=String(v.DOI||'').trim();
+  return {sources:['crossref'],putCode:null,title:v.title?.[0]||'',subtitle:v.subtitle?.[0]||'',journal:v['container-title']?.[0]||'',type:v.type||'',date:parts.map((n,i)=>String(n).padStart(i?2:4,'0')).join('-'),year:parts[0]||null,url:doi?'https://doi.org/'+doi:v.URL||'',doi};
+}).filter(v=>v.title);
+const previousWorks=Array.isArray(previousProfileData.publications)?previousProfileData.publications:[];
+const publicationMap=new Map(),titleKeys=new Map();
+const normalizedTitle=v=>v.title.normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
+for(const v of [...liveOrcidWorks,...liveCrossrefWorks,...previousWorks.flatMap(v=>{
+  const sources=(v.sources||['orcid']).filter(k=>publicationSource.sources[k]==='unavailable');
+  return sources.length?[{...v,sources}]:[];
+})]){
+  const title=normalizedTitle(v),doi=v.doi?.trim().toLowerCase(),existingKey=titleKeys.get(title),key=doi||existingKey||title,prior=publicationMap.get(key)||(!doi||!publicationMap.get(existingKey)?.doi?publicationMap.get(existingKey):null);
+  if(prior&&existingKey&&existingKey!==key)publicationMap.delete(existingKey);
+  const merged=prior?{...Object.fromEntries(Object.entries(v).filter(([,x])=>x!=null&&x!=='')),...Object.fromEntries(Object.entries(prior).filter(([,x])=>x!=null&&x!=='')),sources:[...new Set([...prior.sources,...v.sources])]}:v;
+  publicationMap.set(key,merged);titleKeys.set(title,key);
+}
+const publicWorks=[...publicationMap.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.title.localeCompare(b.title));
 
 const today = new Date();
 const contributionTo = new Date(Date.UTC(
@@ -800,7 +834,8 @@ const allReleases = releaseSnapshot;
 
 const snapshotJson = JSON.stringify({
   profile: profileAuthority,
-  publications: orcidWorks,
+  publications: publicWorks,
+  publicationSource,
   writing: writingAuthority,
   repositories: snapshotRows,
   contributions: contributionSnapshot,
@@ -1895,7 +1930,8 @@ const profileSelections = deriveProfileSelections({
   contributorProjects: contributorPortfolioCandidates,
   collaborationPullRequests: recentCollaborationPullRequests,
   releases: allReleases,
-  publications: orcidWorks,
+  publications: publicWorks,
+  publicationSource,
   writing: writingItems,
   capacities: PROFILE_VIEW_CAPACITY
 });
@@ -2214,7 +2250,8 @@ const profileData = {
         score: Number(score.toFixed(6))
       }))
   })),
-  publications: orcidWorks,
+  publications: publicWorks,
+  publicationSource,
   writing: writingAuthority,
   achievements: githubAchievements,
   releases: allReleases,
@@ -2231,6 +2268,7 @@ const profileData = {
     profileWebsite: canonicalProfileWebsite || null,
     writingFeed: writingAuthority.feedUrl || null,
     githubLanguageColors: LANGUAGE_COLOR_CATALOG_URL,
+    crossrefWorks: crossrefWorksUrl || null,
     orcidWorks: orcidId
       ? `https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`
       : null,

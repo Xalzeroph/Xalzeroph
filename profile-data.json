@@ -6588,7 +6588,8 @@
     "writingFeed": null,
     "githubLanguageColors": "https://raw.githubusercontent.com/ozh/github-colors/master/colors.json",
     "orcidWorks": "https://pub.orcid.org/v3.0/0009-0000-1782-2981/works",
-    "generatedBy": "scripts/update-profile.mjs"
+    "generatedBy": "scripts/update-profile.mjs",
+    "crossrefWorks": "https://api.crossref.org/works?filter=orcid:0009-0000-1782-2981"
   },
   "platform": {
     "contract": 4,
@@ -11558,6 +11559,14 @@
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",
       "analytics": "data/profile/analytics.json"
+    }
+  },
+  "publicationSource": {
+    "status": "available",
+    "url": "https://orcid.org/0009-0000-1782-2981",
+    "sources": {
+      "orcid": "available",
+      "crossref": "available"
     }
   }
 }
