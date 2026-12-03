@@ -102,33 +102,6 @@ def finish(filename,view=(7,-10,8)):
 def ring(name,p,r,material,tilt=0):
     x,y,z=p
     curve(name,[(x+r*cos(i*pi/48),y+r*sin(i*pi/48)*cos(tilt),z+r*sin(i*pi/48)*sin(tilt)) for i in range(96)],.012,material,True)
-def knowledge(data):
-    signals,repos=data;n=max(len(repos),1);m=max(len(signals),1)
-    anchors={}
-    for i,r in enumerate(repos):
-        a=2*pi*i/n
-        p=(-2.7,.8*(i-(n-1)/2),.25+.12*cos(a));anchors[r]=p
-        ball(r,p,.15,M['silver']);ring('Repository orbit',p,.25,M['silver'],.65);label('repo:'+r,p,.2,M['ink'])
-    order=[]
-    for i,s in enumerate(signals):
-        members=[anchors[r] for r in s['repositories'] if r in anchors]
-        if members:order.append((sum(p[1] for p in members)/len(members),i,s,members))
-    order.sort(key=lambda v:(v[0],v[1]))
-    maxscore=max([s['score'] for _,_,s,_ in order]+[1])
-    for j,(_,i,s,members) in enumerate(order):
-        weight=s['score']/maxscore
-        p=(2.7,.68*(j-(len(order)-1)/2),.65+.48*sqrt(weight))
-        mtl=M['jade'] if len(members)>1 else M['silver']
-        radius=.10+.15*sqrt(weight)
-        ball(s['slug'],p,radius,mtl);ring('Weighted topic orbit',p,radius+.09,M['silver'],.68)
-        label('topic:'+s['slug'],p,.2,M['ink'])
-        for r in members:
-            a,b=Vector(r),Vector(p)
-            pts=[a.lerp(b,t/48)+Vector((0,.18*sin(pi*t/48),.62*sin(pi*t/48))) for t in range(49)]
-            curve('Observed incidence',pts,.010+.014*sqrt(weight),mtl)
-    # Coordinate frames follow the two entity types, never pretend to be dependencies.
-    for x,extent in [(-2.7,max(1,n*.8)),(2.7,max(1,len(order)*.68))]:
-        curve('Entity axis',[(x,-extent/2,0),(x,extent/2,0)],.012,M['black'])
 def works(data):
     """A single articulated portfolio atlas, category sectors and measured modules."""
     from collections import defaultdict
@@ -188,43 +161,6 @@ def works(data):
         a=2*pi*i/3
         curve('Reference axis',[(0,0,.38),(radius*.5*cos(a),radius*.5*sin(a),.38)],.016,M['silver'])
 
-def relations(data):
-    n=max(1,len(data));origins=[(-2.3,-.8,.55),(-2.3,0,.86),(-2.3,.8,1.17)]
-    for origin,material,name in zip(origins,[M['silver'],M['violet'],M['copper']],['Commits','Pull requests','Reviews']):
-        cube(name,origin,(.27,.46,.13),material,.035);label('type:'+name,origin,.2,M['ink'])
-    for i,r in enumerate(data):
-        p=(2.9,(i-(n-1)/2)*.53,.4+.20*log1p(r['total']))
-        cube(r['repository'],p,(.14,.20,.13+.045*log1p(r['total'])),M['silver'],.025)
-        label('external:'+r['repository'],p,.2,M['ink'])
-        for j,(key,m) in enumerate([('commits',M['silver']),('pullRequests',M['violet']),('reviews',M['copper'])]):
-            value=r.get(key,0)
-            if value:
-                a,b=Vector(origins[j]),Vector(p)
-                pts=[a.lerp(b,t/64)+Vector((0,.28*sin(pi*t/64),(.42+j*.18)*sin(pi*t/64))) for t in range(65)]
-                # A flat, variable-width ribbon rather than a repeated tubular network.
-                width=.027*sqrt(value)
-                verts=[]
-                for q in pts:
-                    verts.extend([(q.x,q.y,q.z-width/2),(q.x,q.y,q.z+width/2)])
-                faces=[(2*k,2*k+1,2*k+3,2*k+2) for k in range(len(pts)-1)]
-                o=mesh(key+' ribbon',verts,faces,m,True)
-                solid=o.modifiers.new('Ribbon thickness','SOLIDIFY');solid.thickness=.018
-def evolution(data):
-    if not data:return
-    # All dates retain calendar order. Height is log(1 + observed daily count).
-    maxn=max(int(v) for _,v in data);scale=2.6/max(log1p(maxn),1)
-    import datetime
-    start=datetime.date.fromisoformat(data[0][0]);offset=start.weekday()
-    # One mesh per material; avoid creating hundreds of Blender objects.
-    buckets={0:([],[]),1:([],[]),2:([],[])}
-    for i,(date,n) in enumerate(data):
-        index=i+offset;x=index//7*.28;y=(6-index%7)*.58;h=.018+scale*log1p(n)
-        key=0 if not n else (2 if n==maxn else 1);vs,fs=buckets[key];k=len(vs)
-        vs.extend([(x+dx,y+dy,z) for z in (0,h) for dx,dy in [(-.12,-.255),(.12,-.255),(.12,.255),(-.12,.255)]])
-        fs.extend(tuple(k+q for q in face) for face in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)])
-    for key,(vs,fs) in buckets.items():
-        if vs:mesh('Daily contribution columns',vs,fs,[M['black'],M['jade'],M['highlight']][key])
-    # No opaque base: daily columns are themselves the calendar.
 def composition(data):
     # Angular extent encodes the exact observed source fraction. No artificial minimum slice.
     total=sum(float(r['percent']) for r in data)
@@ -337,13 +273,7 @@ def theory(data):
         label('theory:'+str(j),p(0,0,.35),.1,M['ink'])
     for j,m in enumerate(colors):glyph(j,(j-1.5)*2.35,m)
 
-repos=D['repositories']['source'];nodes=D['platform']['projectGraph']['nodes']
-selected=set(D['visualModel']['selection']['researchSignals']);signals=[{k:s[k] for k in ('slug','score','repositories')} for s in D['researchSignals'] if s['slug'] in selected]
-collab=[{k:r[k] for k in ('repository','commits','pullRequests','reviews','total')} for r in D['contributions']['collaboration']['repositories']]
-jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
-      'relations':(relations,collab,(1,-4,10)),
-      'works':(works,[{'kind':v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(3,-8,10)),
-      'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11)),
+jobs={'works':(works,[{'kind':v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(3,-8,10)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
 for tier in ('mathematics','science','engineering'):
     jobs['theory-'+tier]=(theory,{'tier':tier},(0,-10,5))

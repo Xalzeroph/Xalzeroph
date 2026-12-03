@@ -61,20 +61,6 @@ jobs:
       - name: Render pixel maodie desk pet
         run: bash scripts/render-maodie-pet.sh
 
-      - name: Generate contribution snake
-        uses: Platane/snk/svg-only@v3.5.0
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/github-contribution-grid-snake.svg
-            assets/github-contribution-grid-snake-dark.svg?palette=github-dark
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Grow snake one segment per eaten contribution cell
-        run: |
-          node scripts/augment-snake-growth.mjs assets/github-contribution-grid-snake.svg assets/github-contribution-grid-snake-dark.svg
-
       - name: Acquire normalize and render public profile state
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

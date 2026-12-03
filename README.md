@@ -328,7 +328,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-en-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/relations-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-en-desktop-dark.svg">
-  <img src="./assets/atelier/relations-en-desktop-light.svg" width="100%" alt="Observed external contribution flow">
+  <img src="./assets/atelier/relations-en-desktop-light.svg" width="100%" alt="External collaboration portfolio">
 </picture>
 </p>
 
@@ -539,7 +539,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-en-desktop-light.svg" width="100%" alt="Contribution landscape and recorded events">
+  <img src="./assets/atelier/evolution-en-desktop-light.svg" width="100%" alt="Three-dimensional contribution landscape and growing serpent">
 </picture>
 </p>
 
@@ -558,11 +558,6 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </p>
 
 </details>
-
-<p align="center"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">
-<img src="./assets/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake">
-</picture></p>
 
 <details>
 <summary><b>Other recorded milestones</b></summary>
@@ -704,7 +699,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-desktop-dark.svg">
-  <img src="./assets/atelier/knowledge-en-desktop-light.svg" width="100%" alt="Repository-derived knowledge and observed incidence">
+  <img src="./assets/atelier/knowledge-en-desktop-light.svg" width="100%" alt="Research incidence matrix">
 </picture>
 </p>
 

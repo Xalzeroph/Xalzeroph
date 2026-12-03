@@ -328,7 +328,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/relations-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-desktop-dark.svg">
-  <img src="./assets/atelier/relations-zh-desktop-light.svg" width="100%" alt="真实外部贡献流场">
+  <img src="./assets/atelier/relations-zh-desktop-light.svg" width="100%" alt="外部协作贡献分布">
 </picture>
 </p>
 
@@ -539,7 +539,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="贡献景观与历史记录">
+  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="三维贡献景观与生长蛇体">
 </picture>
 </p>
 
@@ -558,11 +558,6 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </p>
 
 </details>
-
-<p align="center"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">
-<img src="./assets/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake">
-</picture></p>
 
 <details>
 <summary><b>其他历史里程碑</b></summary>
@@ -704,7 +699,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-desktop-dark.svg">
-  <img src="./assets/atelier/knowledge-zh-desktop-light.svg" width="100%" alt="仓库衍生知识及观测关联">
+  <img src="./assets/atelier/knowledge-zh-desktop-light.svg" width="100%" alt="研究主题关联矩阵">
 </picture>
 </p>
 
