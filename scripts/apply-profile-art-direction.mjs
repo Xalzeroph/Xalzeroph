@@ -824,7 +824,7 @@ function readme(l,brand){
   works:[
    publicationIntro(l),workCatalog(l),
    P.works.hub.status==='partial'?'<p><sub>'+t('Some Hub resource types could not be retrieved in this snapshot.','本次快照中部分 Hub 资源类型暂未获取。')+' '+esc(P.works.hub.unavailable.join(', '))+'</sub></p>':'',
-   picture('works-'+l,t('One collective geometry of public resources','全部公开资源的整体几何')),
+   picture('works-'+l,t('One collective geometry of public resources · open interactive view','全部公开资源的整体几何 · 打开交互视图'),I.blog?new URL('arcade.html?scene=works#spatial',I.blog).href:''),
    details(t('Engineering structure and dependencies','工程结构与依赖'),[
     ...topologyNodes.map((node,i)=>picture('source-topology-'+l+'-'+(i+1),node.id+' · '+t('Resolved static module-reference topology','静态模块引用拓扑'),sourceTreeUrl(repoByName.get(node.id)))),
     structuralDetails(l),detailPanel('manifests',l),
@@ -854,7 +854,7 @@ function readme(l,brand){
   ],
   about:[
    brand.about,
-   picture('theory-'+l,t('Conceptual knowledge strata','概念知识层级')),
+   picture('theory-'+l,t('Conceptual knowledge strata · open interactive view','概念知识层级 · 打开交互视图'),I.blog?new URL('arcade.html?scene=theory#spatial',I.blog).href:''),
    picture('knowledge-'+l,t('Research incidence matrix','研究主题关联矩阵')),
    detailPanel('knowledge',l)
   ]
