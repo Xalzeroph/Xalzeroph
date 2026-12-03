@@ -7,8 +7,8 @@
       "changed": false
     },
     "portfolio": {
-      "hash": "d8e35f8de8a2ea33010c15df1b8e90c093455fa123d68535174cb7a5a3d7ec36",
-      "previousHash": "05e4268407b68b8cf12871bd335b197fce72c809c656519862f6b5a21ae93781",
+      "hash": "b37e933b708c2939cacc453fd12711335e3695f9f517ce1fa51989c5a273aa1d",
+      "previousHash": "d8e35f8de8a2ea33010c15df1b8e90c093455fa123d68535174cb7a5a3d7ec36",
       "changed": true
     },
     "research": {
@@ -17,14 +17,14 @@
       "changed": false
     },
     "openSource": {
-      "hash": "03dc86e7fe0826dae099addb8eca24b9680ee04bfa7facf8ffc444b8449d80fc",
-      "previousHash": "9bb1eda24910ebd0daf854756ce005ba89f2e57ea44464dcb4f2d84992c28d07",
+      "hash": "013c8461c5e9c2137d7e0930adab5cfe0a4e59d45f2588b06fa6a976b5040f44",
+      "previousHash": "03dc86e7fe0826dae099addb8eca24b9680ee04bfa7facf8ffc444b8449d80fc",
       "changed": true
     },
     "activity": {
       "hash": "fd347724f9bab2c303e75b1356d154e49c09f791aea5d50183618a4acb0b9082",
-      "previousHash": "4cc2863e420ef2c442894af2a7edde69a68c540bb61ab1a1d88c54bc6ddc9646",
-      "changed": true
+      "previousHash": "fd347724f9bab2c303e75b1356d154e49c09f791aea5d50183618a4acb0b9082",
+      "changed": false
     },
     "adoption": {
       "hash": "f9b692949716d261ef5a1fa4ea09fdce7934f5a88ae088043e4fd1f4b5a83c9c",
@@ -37,15 +37,14 @@
       "changed": false
     },
     "navigation": {
-      "hash": "c33e685fbbc0d077289e6edf13705dfc346aa4946d71053acfbebe0b7ca7b890",
-      "previousHash": "313a5c2dab0baba72353560dafa3e366954d769213c565a2d494e1d53b4bb9ab",
+      "hash": "297f20dd760f042fdf7a7f9eceb7fde2f4792504f8e9ac2aa1f116f8290fff0b",
+      "previousHash": "c33e685fbbc0d077289e6edf13705dfc346aa4946d71053acfbebe0b7ca7b890",
       "changed": true
     }
   },
   "changedDomains": [
     "portfolio",
     "openSource",
-    "activity",
     "navigation"
   ]
 }
