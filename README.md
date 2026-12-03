@@ -7,30 +7,31 @@
 </picture>
 </p>
 
-<p align="center"><a href="./README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-english-dark.svg"><img src="./assets/atelier/nav-en-english-light.svg" height="29" alt="English"></picture></a> &nbsp; <a href="./README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-chinese-dark.svg"><img src="./assets/atelier/nav-zh-chinese-light.svg" height="29" alt="中文"></picture></a></p>
-
 <p align="center"><a href="https://xalzeroph.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-cefaf27bdae80dba-dark.svg"><img src="./assets/atelier/link-cefaf27bdae80dba-light.svg" height="34" alt="Website"></picture></a> &#8194; <a href="https://github.com/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-ef9ac476a34c2e38-dark.svg"><img src="./assets/atelier/link-ef9ac476a34c2e38-light.svg" height="34" alt="GitHub"></picture></a> &#8194; <a href="https://orcid.org/0009-0000-1782-2981"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-47d4a5f115a3dcac-dark.svg"><img src="./assets/atelier/link-47d4a5f115a3dcac-light.svg" height="34" alt="ORCID"></picture></a> &#8194; <a href="https://huggingface.co/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-57bc7217c2be1af2-dark.svg"><img src="./assets/atelier/link-57bc7217c2be1af2-light.svg" height="34" alt="Hugging Face"></picture></a> &#8194; <a href="https://www.patreon.com/cw/Xalzeroph0"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-27c851bf81873756-dark.svg"><img src="./assets/atelier/link-27c851bf81873756-light.svg" height="34" alt="Patreon"></picture></a> &#8194; <a href="https://x.com/Xalzeroph"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-cecaac1ad65ec2a0-dark.svg"><img src="./assets/atelier/link-cecaac1ad65ec2a0-light.svg" height="34" alt="X"></picture></a></p>
 
-<p align="center"><a href="#works"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-works-dark.svg"><img src="./assets/atelier/nav-en-works-light.svg" height="29" alt="Works"></picture></a> &#8194; <a href="#contributions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-contributions-dark.svg"><img src="./assets/atelier/nav-en-contributions-light.svg" height="29" alt="Contributions"></picture></a> &#8194; <a href="#impact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-impact-dark.svg"><img src="./assets/atelier/nav-en-impact-light.svg" height="29" alt="Impact"></picture></a> &#8194; <a href="#evolution"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-evolution-dark.svg"><img src="./assets/atelier/nav-en-evolution-light.svg" height="29" alt="Evolution"></picture></a> &#8194; <a href="#about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-about-dark.svg"><img src="./assets/atelier/nav-en-about-light.svg" height="29" alt="About"></picture></a></p>
+<p align="center"><a href="./README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-english-dark.svg"><img src="./assets/atelier/nav-en-english-light.svg" height="29" alt="English"></picture></a> &nbsp; <a href="./README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-chinese-dark.svg"><img src="./assets/atelier/nav-zh-chinese-light.svg" height="29" alt="中文"></picture></a> &#8194; <a href="#works"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-works-dark.svg"><img src="./assets/atelier/nav-en-works-light.svg" height="29" alt="Works"></picture></a> &#8194; <a href="#contributions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-contributions-dark.svg"><img src="./assets/atelier/nav-en-contributions-light.svg" height="29" alt="Contributions"></picture></a> &#8194; <a href="#impact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-impact-dark.svg"><img src="./assets/atelier/nav-en-impact-light.svg" height="29" alt="Impact"></picture></a> &#8194; <a href="#evolution"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-evolution-dark.svg"><img src="./assets/atelier/nav-en-evolution-light.svg" height="29" alt="Evolution"></picture></a> &#8194; <a href="#about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-about-dark.svg"><img src="./assets/atelier/nav-en-about-light.svg" height="29" alt="About"></picture></a></p>
 
 <a name="works"></a>
 
 <h2 align="center">01 · Works</h2>
 
-<h3>Projects <sub>· 6</sub></h3>
-<ul>
-<li><b><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></b> <sub>· Python · GPL-3.0 · 2026-12-02</sub><br>Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics</li>
-<li><b><a href="https://github.com/Xalzeroph/Noetrium">Noetrium</a></b> <sub>· Python · Apache-2.0 · 2026-10-13</sub><br>Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.</li>
-<li><b><a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration</a></b> <sub>· Python · 2026-09-10</sub></li>
-<li><b><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell</a></b> <sub>· Rust · Apache-2.0 · 2026-09-01</sub><br>AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.</li>
-<li><b><a href="https://github.com/Xalzeroph/Charterion">Charterion</a></b> <sub>· TypeScript · Apache-2.0 · 2026-08-29</sub><br>Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.</li>
-<li><b><a href="https://github.com/Xalzeroph/math_modeling-agent">math_modeling-agent</a></b> <sub>· Python · 2026-05-10</sub><br>a math_modeling-agent</li>
-</ul>
+<h3>Projects · 6</h3>
 
-<h3>Datasets <sub>· 1</sub></h3>
-<ul>
-<li><b><a href="https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset">vehicle-window-restoration-dataset</a></b> <sub>· 2026-09-10</sub></li>
-</ul>
+<p align="left"><b><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></b><br>Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics<br><sub>Python &nbsp;·&nbsp; GPL-3.0 &nbsp;·&nbsp; 2026&#8209;12&#8209;02</sub></p>
+
+<p align="left"><b><a href="https://github.com/Xalzeroph/Noetrium">Noetrium</a></b><br>reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.<br><sub>Python &nbsp;·&nbsp; Apache-2.0 &nbsp;·&nbsp; 2026&#8209;10&#8209;13</sub></p>
+
+<p align="left"><b><a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration</a></b><br><sub>Python &nbsp;·&nbsp; 2026&#8209;09&#8209;10</sub></p>
+
+<p align="left"><b><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell</a></b><br>Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.<br><sub>Rust &nbsp;·&nbsp; Apache-2.0 &nbsp;·&nbsp; 2026&#8209;09&#8209;01</sub></p>
+
+<p align="left"><b><a href="https://github.com/Xalzeroph/Charterion">Charterion</a></b><br>Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.<br><sub>TypeScript &nbsp;·&nbsp; Apache-2.0 &nbsp;·&nbsp; 2026&#8209;08&#8209;29</sub></p>
+
+<p align="left"><b><a href="https://github.com/Xalzeroph/math_modeling-agent">math_modeling-agent</a></b><br>a math_modeling-agent<br><sub>Python &nbsp;·&nbsp; 2026&#8209;05&#8209;10</sub></p>
+
+<h3>Datasets · 1</h3>
+
+<p align="left"><b><a href="https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset">vehicle-window-restoration-dataset</a></b><br><sub>2026&#8209;09&#8209;10</sub></p>
 
 <p align="center">
 <picture>
@@ -127,13 +128,19 @@
 
 <h2 align="center">02 · Contributions</h2>
 
-<ul><li><b><a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></b> · 2 merged PRs<br><sub>Your lightweight open-source personal agent.</sub><br><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a> · 2026-09-22</li>
-<li><b><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></b> · 1 merged PRs<br><sub>🙌 OpenHands: AI-Driven Development</sub><br><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20</li>
-<li><b><a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a></b> · 2 merged PRs<br><sub>Unified framework for robot learning with multi-physics/renderer support</sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893">Fix DelayBuffer state mutation on invalid lag</a> · 2026-09-22</li>
-<li><b><a href="https://github.com/00zero-zero/pair-engineering-lab">00zero-zero/pair-engineering-lab</a></b> · 99 merged PRs<br><sub>Independent, reviewable engineering contributions for real pair-programming and collaboration practice.</sub><br><a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100">docs: add Secret rotation</a> · 2026-09-21</li>
-<li><b><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes">00zero-zero/agent-runtime-engineering-notes</a></b> · 58 merged PRs<br><sub>Engineering notes on agent runtimes, orchestration, observability, and experiment systems.</sub><br><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a> · 2026-09-22</li>
-<li><b><a href="https://github.com/00zero-zero/github-collaboration-lab">00zero-zero/github-collaboration-lab</a></b> · 16 merged PRs<br><sub>Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.</sub><br><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38">chore: add markdownlint configuration</a> · 2026-09-21</li>
-<li><b><a href="https://github.com/00zero-zero/research-reproducibility-notes">00zero-zero/research-reproducibility-notes</a></b> · 10 merged PRs<br><sub>Practical notes on reproducible experiments, Git workflows, and research infrastructure.</sub><br><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20">docs: add hardware provenance guide</a> · 2026-09-21</li></ul>
+<p align="left"><b><a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></b><br>Your lightweight open-source personal agent.<br><sub>2 merged PRs &nbsp;·&nbsp; 2026&#8209;09&#8209;22</sub><br><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></p>
+
+<p align="left"><b><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></b><br>🙌 OpenHands: AI-Driven Development<br><sub>1 merged PR &nbsp;·&nbsp; 2026&#8209;10&#8209;20</sub><br><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></p>
+
+<p align="left"><b><a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a></b><br>Unified framework for robot learning with multi-physics/renderer support<br><sub>2 merged PRs &nbsp;·&nbsp; 2026&#8209;09&#8209;22</sub><br><a href="https://github.com/isaac-sim/IsaacLab/pull/7893">Fix DelayBuffer state mutation on invalid lag</a></p>
+
+<p align="left"><b><a href="https://github.com/00zero-zero/pair-engineering-lab">00zero-zero/pair-engineering-lab</a></b><br>Independent, reviewable engineering contributions for real pair-programming and collaboration practice.<br><sub>99 merged PRs &nbsp;·&nbsp; 2026&#8209;09&#8209;21</sub><br><a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100">docs: add Secret rotation</a></p>
+
+<p align="left"><b><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes">00zero-zero/agent-runtime-engineering-notes</a></b><br>Engineering notes on agent runtimes, orchestration, observability, and experiment systems.<br><sub>58 merged PRs &nbsp;·&nbsp; 2026&#8209;09&#8209;22</sub><br><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a></p>
+
+<p align="left"><b><a href="https://github.com/00zero-zero/github-collaboration-lab">00zero-zero/github-collaboration-lab</a></b><br>Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.<br><sub>16 merged PRs &nbsp;·&nbsp; 2026&#8209;09&#8209;21</sub><br><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38">chore: add markdownlint configuration</a></p>
+
+<p align="left"><b><a href="https://github.com/00zero-zero/research-reproducibility-notes">00zero-zero/research-reproducibility-notes</a></b><br>Practical notes on reproducible experiments, Git workflows, and research infrastructure.<br><sub>10 merged PRs &nbsp;·&nbsp; 2026&#8209;09&#8209;21</sub><br><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20">docs: add hardware provenance guide</a></p>
 
 <p align="center">
 <picture>
@@ -252,7 +259,7 @@
 
 <h3 align="center">Achievements</h3>
 
-<p align="center"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="76" height="76" alt="Galaxy Brain ×4"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="76" height="76" alt="Pair Extraordinaire ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="76" height="76" alt="Pull Shark ×3"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="76" height="76" alt="Quickdraw ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="76" height="76" alt="YOLO ×1"></a></p>
+<p align="center"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="56" height="56" alt="Galaxy Brain ×4"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="56" height="56" alt="Pair Extraordinaire ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="56" height="56" alt="Pull Shark ×3"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="56" height="56" alt="Quickdraw ×1"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="56" height="56" alt="YOLO ×1"></a></p>
 
 <p align="center"><sub>Galaxy Brain ×4 · Pair Extraordinaire · Pull Shark ×3 · Quickdraw · YOLO</sub></p>
 
@@ -381,7 +388,12 @@
 
 </details>
 
-<p align="center"><img src="./assets/profile-maodie-pixel.svg" width="100%" alt="Animated maodie desk pet"></p>
+<details align="center">
+<summary><b>Desk companion</b></summary>
+
+<p align="center"><img src="./assets/profile-maodie-pixel.svg" width="85%" alt="Animated maodie desk pet"></p>
+
+</details>
 
 <p align="center">
 <picture>
