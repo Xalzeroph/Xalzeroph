@@ -1,6 +1,6 @@
 {
   "schemaVersion": 14,
-  "snapshotHash": "980b10f04dabd64e05794372931ca3f8acf9cba535ba64f8f538bfb5e0e0ad80",
+  "snapshotHash": "4e35597f6895484d8402c7ca71588336d0def11ae4523e4b6c69890a6c01ade1",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -75,9 +75,9 @@
       "languageDiversity": 0.2515138284111905,
       "repositoryConcentration": 0.4,
       "repositoryActivity": 0.3333333333333333,
-      "contributionBurstiness": 0.8266030347789423,
-      "contributionMomentum": 0.9996663421445643,
-      "activityIntensity": 0.7057522952856959,
+      "contributionBurstiness": 0.8265382208058609,
+      "contributionMomentum": 0.9996665150954456,
+      "activityIntensity": 0.7059157208325708,
       "continuity": 0.12876712328767123,
       "collaborationBreadth": 0.950212931632136,
       "collaborationIntensity": 0.9999999997210532,
@@ -87,19 +87,19 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.686493,
-        "amplitudeScale": 1.119415,
-        "durationScale": 0.905867,
+        "energy": 0.686539,
+        "amplitudeScale": 1.119427,
+        "durationScale": 0.905856,
         "composition": {
           "centerX": 0.4966,
           "centerY": 0.4964,
           "rotationDirection": -1,
-          "baseRotation": 5.425,
+          "baseRotation": 5.426,
           "eccentricity": 0.6639,
-          "dustDensity": 0.7453,
+          "dustDensity": 0.7454,
           "starDensity": 0.8104,
           "glow": 0.6648,
-          "armTwist": 0.5693
+          "armTwist": 0.5694
         }
       },
       "galaxy": {
@@ -155,9 +155,9 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.911368,
-        "amplitudeScale": 1.124323,
-        "durationScale": 0.879106,
+        "energy": 0.911404,
+        "amplitudeScale": 1.124333,
+        "durationScale": 0.879097,
         "composition": {
           "centerX": 0.5886,
           "centerY": 0.5766,
@@ -167,14 +167,14 @@
           "dustDensity": 0.9099,
           "starDensity": 0.7912,
           "glow": 0.6923,
-          "armTwist": 0.6314
+          "armTwist": 0.6315
         }
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.509827,
-        "amplitudeScale": 1.028485,
-        "durationScale": 0.974782,
+        "energy": 0.509868,
+        "amplitudeScale": 1.028496,
+        "durationScale": 0.974772,
         "composition": {
           "centerX": 0.4008,
           "centerY": 0.4147,
@@ -189,9 +189,9 @@
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.85644,
-        "amplitudeScale": 1.124318,
-        "durationScale": 0.884986,
+        "energy": 0.856452,
+        "amplitudeScale": 1.124321,
+        "durationScale": 0.884983,
         "composition": {
           "centerX": 0.4115,
           "centerY": 0.4238,
@@ -206,26 +206,26 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.334761,
-        "amplitudeScale": 0.98229,
-        "durationScale": 1.018921,
+        "energy": 0.33483,
+        "amplitudeScale": 0.982308,
+        "durationScale": 1.018903,
         "composition": {
           "centerX": 0.6077,
           "centerY": 0.5903,
           "rotationDirection": -1,
-          "baseRotation": 2.849,
+          "baseRotation": 2.85,
           "eccentricity": 0.5063,
-          "dustDensity": 0.7076,
-          "starDensity": 0.6531,
+          "dustDensity": 0.7077,
+          "starDensity": 0.6532,
           "glow": 0.5224,
-          "armTwist": 0.5533
+          "armTwist": 0.5534
         }
       }
     },
     "focus": {
       "policy": "relative-domain-energy-v1",
       "weights": {
-        "research": 0.7605,
+        "research": 0.7604,
         "systems": 0.5527,
         "open": 1,
         "observatory": 0.6657,
@@ -259,8 +259,8 @@
         "systems": {
           "count": 6,
           "coverage": 1,
-          "entropy": 0.926579109241271,
-          "targetCoverage": 0.9282526574786034
+          "entropy": 0.9265770012376814,
+          "targetCoverage": 0.9282523201980291
         },
         "languages": {
           "count": 1,
@@ -276,27 +276,27 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9690330309856753,
-          "entropy": 0.911910568371434,
-          "targetCoverage": 0.9259056909394294
+          "coverage": 0.9690330309868703,
+          "entropy": 0.9119105683630094,
+          "targetCoverage": 0.9259056909380815
         },
         "contributorProjects": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9932456167449671,
-          "targetCoverage": 0.9389192986791948
+          "entropy": 0.9932454768197059,
+          "targetCoverage": 0.9389192762911529
         },
         "collaborationRepositories": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.991530901418621,
-          "targetCoverage": 0.9386449442269794
+          "entropy": 0.9915307109086414,
+          "targetCoverage": 0.9386449137453827
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.9319154368482384,
-          "entropy": 0.7682072921621376,
-          "targetCoverage": 0.902913166745942
+          "coverage": 0.9319153887398047,
+          "entropy": 0.7682074524525511,
+          "targetCoverage": 0.9029131923924082
         },
         "releases": {
           "count": 4,
@@ -645,7 +645,7 @@
       "from": "2025-12-04T00:00:00.000Z",
       "to": "2026-12-03T23:59:59.000Z",
       "summary": {
-        "total": 2202,
+        "total": 2203,
         "activeDays": 47,
         "maxDay": 657,
         "longestStreak": 15
@@ -2109,7 +2109,7 @@
         ],
         [
           "2026-12-03",
-          45
+          46
         ]
       ]
     },
@@ -3606,7 +3606,7 @@
             "description": "Your lightweight open-source personal agent.",
             "language": "Python",
             "stars": 50529,
-            "forks": 8796,
+            "forks": 8797,
             "topics": [
               "agent-framework",
               "ai-agent",
@@ -3637,8 +3637,8 @@
             "lastPullRequestNumber": 5867,
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-            "adoptionSignal": 59325,
-            "impactScore": 624.954389
+            "adoptionSignal": 59326,
+            "impactScore": 624.951785
           },
           {
             "repository": "OpenHands/OpenHands",
@@ -3669,7 +3669,7 @@
             "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
             "lastPullRequestTitle": "ci(docker): verify agent server version in image",
             "adoptionSignal": 107552,
-            "impactScore": 545.262858
+            "impactScore": 545.258759
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -3695,7 +3695,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
             "adoptionSignal": 12833,
-            "impactScore": 462.888501
+            "impactScore": 462.885154
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3877,7 +3877,7 @@
           "url": "https://github.com/browser-use/browser-harness",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 19364,
+          "stars": 19365,
           "commits": 0,
           "pullRequests": 3,
           "reviews": 0,
@@ -6778,7 +6778,7 @@
         "stars": 12,
         "forks": 2,
         "active30": 2,
-        "contributions365": 2202,
+        "contributions365": 2203,
         "activeDays365": 47,
         "releases": 4,
         "externalPullRequests": 415
@@ -7077,11 +7077,11 @@
         "forksPerDay": 0
       },
       "activity": {
-        "contributionDensity": 6.032877,
+        "contributionDensity": 6.035616,
         "activeDayRatio": 0,
         "burstiness": 0,
         "activeRepositoryRatio": 0.333333,
-        "medianRepositoryInactivityDays": 62.409
+        "medianRepositoryInactivityDays": 62.423
       },
       "diversity": {
         "languageEntropy": 0.251514,
@@ -7091,7 +7091,7 @@
       "portfolio": {
         "starGini": 0.361111,
         "topRepositoryStarShare": 0.416667,
-        "weightedAgeDays": 90.232,
+        "weightedAgeDays": 90.246,
         "repositories": 6,
         "nextStarMilestone": 25,
         "epochs": [
@@ -7112,7 +7112,7 @@
         "releases365": 4
       },
       "collaboration": {
-        "externalityRatio": 0.158579,
+        "externalityRatio": 0.158518,
         "indexedExternalPullRequests": 415
       },
       "workflowHealth": {
@@ -7197,27 +7197,27 @@
       "repositoryMomentum": [
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.669798
+          "score": 0.669738
         },
         {
           "repository": "MCFig",
-          "score": 0.658904
+          "score": 0.658841
         },
         {
           "repository": "Noetrium",
-          "score": 0.533761
+          "score": 0.533719
         },
         {
           "repository": "Charterion",
-          "score": 0.530742
+          "score": 0.530707
         },
         {
           "repository": "AnchorBell",
-          "score": 0.496448
+          "score": 0.496414
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.259753
+          "score": 0.25974
         }
       ]
     },
@@ -7291,8 +7291,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.989938,
-            "orbitRadius": 0.535129,
+            "luminosity": 0.989823,
+            "orbitRadius": 0.535141,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7369,8 +7369,8 @@
           "pushedAt": "2026-11-26T09:13:25Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.939694,
-            "orbitRadius": 0.540634,
+            "luminosity": 0.939584,
+            "orbitRadius": 0.540646,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7708,8 +7708,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.65323,
-            "orbitRadius": 0.575589,
+            "luminosity": 0.653154,
+            "orbitRadius": 0.575599,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7847,8 +7847,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.541004,
-            "orbitRadius": 0.524776,
+            "luminosity": 0.540941,
+            "orbitRadius": 0.524784,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -7965,8 +7965,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 3.564949,
-            "luminosity": 0.540996,
-            "orbitRadius": 0.476843,
+            "luminosity": 0.540933,
+            "orbitRadius": 0.47685,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.477592
@@ -8073,8 +8073,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.197853,
-            "orbitRadius": 0.65252,
+            "luminosity": 0.19783,
+            "orbitRadius": 0.652526,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -9053,13 +9053,13 @@
           "changed": false
         },
         "openSource": {
-          "hash": "6a0e61044207105efdc1828f294cae9366ffbdf40e974fc1ffc6fcadd26f7b1f",
-          "previousHash": "23fc6f790ef9ecfb17b3db18bc268370aecc5bf930a2284bda9b1cf4a79e15d9",
+          "hash": "c772f7bc244b9eb0da7a459f19be195a58206f5ba04f8209ff8d3f6e89bc36ed",
+          "previousHash": "6a0e61044207105efdc1828f294cae9366ffbdf40e974fc1ffc6fcadd26f7b1f",
           "changed": true
         },
         "activity": {
-          "hash": "a7f2993696a2e6ff7074f05b499ec9f4ff7d0f25475cf10692a02bc831ef197c",
-          "previousHash": "c4718f14c9794af476f503c8f07dfad2386adf167c8857c6a95e65f1d9430a15",
+          "hash": "36be0c0b87437edf64e672e385d5e38ec08d7b23ebead3785ff8e9efd8533090",
+          "previousHash": "a7f2993696a2e6ff7074f05b499ec9f4ff7d0f25475cf10692a02bc831ef197c",
           "changed": true
         },
         "adoption": {
@@ -9073,8 +9073,8 @@
           "changed": false
         },
         "navigation": {
-          "hash": "affd0b427290e655eda08184353a0b9ccb00db2836f75a0669de3a87ea02ad14",
-          "previousHash": "710f6a3b3806cb6ea5aa9d1ec3cadd6cdfc48907b5c3f4e9a2905a1bcb0aa14c",
+          "hash": "9405c7ee0ab9c4eeee8480b1603e6dcb8d3b8ff5110962ba16d002a13dfd25d4",
+          "previousHash": "affd0b427290e655eda08184353a0b9ccb00db2836f75a0669de3a87ea02ad14",
           "changed": true
         }
       },
@@ -9985,7 +9985,7 @@
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2202,
+          "contributions365": 2203,
           "activeDays365": 47,
           "releases": 4,
           "externalPullRequests": 415,
@@ -10149,7 +10149,7 @@
         "starDelta": 0,
         "followerDelta": 0,
         "peakStars": 12,
-        "peakContributions365": 2202
+        "peakContributions365": 2203
       },
       "latestYear": {
         "period": "2026",
@@ -10321,7 +10321,7 @@
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2202,
+          "contributions365": 2203,
           "activeDays365": 47,
           "releases": 4,
           "externalPullRequests": 415,
@@ -10641,132 +10641,6 @@
           "latestConclusion": "",
           "latestAt": "",
           "latestUrl": ""
-        }
-      },
-      "Charterion": {
-        "technologies": [
-          "Node.js",
-          "TypeScript"
-        ],
-        "dependencies": [
-          "@types/chrome",
-          "@types/jsdom",
-          "@types/node",
-          "esbuild",
-          "jsdom",
-          "typescript",
-          "vitest"
-        ],
-        "manifests": [
-          {
-            "path": "package.json",
-            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
-            "size": 4468,
-            "ecosystem": "npm",
-            "package": "charterion",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "npm",
-            "name": "@types/chrome",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "@types/jsdom",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "@types/node",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "esbuild",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "jsdom",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "typescript",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "vitest",
-            "path": "package.json"
-          }
-        ],
-        "sourceTree": {
-          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
-          "files": 281,
-          "bytes": 1732783,
-          "groups": [
-            {
-              "path": "control",
-              "files": 71,
-              "bytes": 702696
-            },
-            {
-              "path": "src",
-              "files": 62,
-              "bytes": 339748
-            },
-            {
-              "path": "tests",
-              "files": 55,
-              "bytes": 174638
-            },
-            {
-              "path": "scripts",
-              "files": 32,
-              "bytes": 130892
-            },
-            {
-              "path": ".",
-              "files": 30,
-              "bytes": 227900
-            },
-            {
-              "path": "docs",
-              "files": 13,
-              "bytes": 124088
-            },
-            {
-              "path": ".github",
-              "files": 8,
-              "bytes": 7514
-            },
-            {
-              "path": "native-host",
-              "files": 6,
-              "bytes": 13165
-            },
-            {
-              "path": "shared",
-              "files": 4,
-              "bytes": 12142
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 10,
-          "completed": 10,
-          "successes": 8,
-          "failures": 2,
-          "successRate": 0.8,
-          "latestStatus": "completed",
-          "latestConclusion": "success",
-          "latestAt": "2026-09-21T09:01:40Z",
-          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
         }
       },
       "Noetrium": {
@@ -11196,6 +11070,132 @@
           "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
         }
       },
+      "Charterion": {
+        "technologies": [
+          "Node.js",
+          "TypeScript"
+        ],
+        "dependencies": [
+          "@types/chrome",
+          "@types/jsdom",
+          "@types/node",
+          "esbuild",
+          "jsdom",
+          "typescript",
+          "vitest"
+        ],
+        "manifests": [
+          {
+            "path": "package.json",
+            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
+            "size": 4468,
+            "ecosystem": "npm",
+            "package": "charterion",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "npm",
+            "name": "@types/chrome",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/jsdom",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/node",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "esbuild",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "jsdom",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "typescript",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "vitest",
+            "path": "package.json"
+          }
+        ],
+        "sourceTree": {
+          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
+          "files": 281,
+          "bytes": 1732783,
+          "groups": [
+            {
+              "path": "control",
+              "files": 71,
+              "bytes": 702696
+            },
+            {
+              "path": "src",
+              "files": 62,
+              "bytes": 339748
+            },
+            {
+              "path": "tests",
+              "files": 55,
+              "bytes": 174638
+            },
+            {
+              "path": "scripts",
+              "files": 32,
+              "bytes": 130892
+            },
+            {
+              "path": ".",
+              "files": 30,
+              "bytes": 227900
+            },
+            {
+              "path": "docs",
+              "files": 13,
+              "bytes": 124088
+            },
+            {
+              "path": ".github",
+              "files": 8,
+              "bytes": 7514
+            },
+            {
+              "path": "native-host",
+              "files": 6,
+              "bytes": 13165
+            },
+            {
+              "path": "shared",
+              "files": 4,
+              "bytes": 12142
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 8,
+          "failures": 2,
+          "successRate": 0.8,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-09-21T09:01:40Z",
+          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+        }
+      },
       "AnchorBell": {
         "technologies": [
           "Rust"
@@ -11562,7 +11562,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "980b10f04dabd64e05794372931ca3f8acf9cba535ba64f8f538bfb5e0e0ad80",
+      "sourceHash": "4e35597f6895484d8402c7ca71588336d0def11ae4523e4b6c69890a6c01ade1",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",
