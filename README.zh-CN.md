@@ -278,7 +278,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 Your lightweight open-source personal agent.<br>
 <a href="https://github.com/HKUDS/nanobot/pull/5867">#5867 · fix(files): decode BOM-marked text correctly</a> <sub>2026-09-22</sub></p></li>
 <li><p><strong><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></strong><br>
-<sub>1 已合并 PR · TypeScript · 94,810 stars · 12,724 forks</sub><br>
+<sub>1 已合并 PR · TypeScript · 94,811 stars · 12,724 forks</sub><br>
 🙌 OpenHands: AI-Driven Development<br>
 <a href="https://github.com/OpenHands/OpenHands/pull/17544">#17544 · ci(docker): verify agent server version in image</a> <sub>2026-10-20</sub></p></li>
 <li><p><strong><a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a></strong><br>
