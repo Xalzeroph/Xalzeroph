@@ -8,7 +8,6 @@ import os
 import shutil
 import subprocess
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -38,23 +37,23 @@ KINDS = ("models", "datasets", "spaces")
 SECTIONS = {"en": ("Identity", "Knowledge", "Resources", "Relations", "Evolution", "Impact"),
             "zh": ("身份", "知识", "资源", "关系", "演化", "影响")}
 KEYS = ("identity", "knowledge", "systems", "relations", "evolution", "impact")
-FIELDS = {"models": ("pipeline_tag", "library_name", "downloads", "likes", "tags", "created_at", "last_modified"),
-          "datasets": ("downloads", "likes", "tags", "created_at", "last_modified"),
-          "spaces": ("sdk", "models", "datasets", "likes", "tags", "created_at", "last_modified")}
 SEMANTIC = {"task_categories", "task_ids", "language", "modality", "format", "library", "license", "size_categories"}
 
-def collect(public, kind):
-    rows = []
-    for info in getattr(public, "list_" + kind)(author=OWNER, full=True):
-        if getattr(info, "private", False) or (kind == "spaces" and info.id.casefold() == SPACE.casefold()):
+def canonical_resources(snapshot):
+    portfolio = snapshot["platform"]["works"]
+    resources = {kind: [] for kind in KINDS}
+    for item in portfolio["items"]:
+        kind = item["kind"] + "s"
+        if kind not in resources:
             continue
-        row = {"id": info.id, "kind": kind}
-        for field in FIELDS[kind]:
-            value = getattr(info, field, None)
-            if value is not None:
-                row[field] = value.isoformat() if hasattr(value, "isoformat") else value
-        rows.append(row)
-    return sorted(rows, key=lambda row: row["id"].casefold())
+        row = {"id": item["hubId"], "kind": kind, "description": item["description"],
+               "pipeline_tag": item["task"], "library_name": item["library"],
+               "sdk": item["sdk"], "downloads": item["downloads"], "likes": item["likes"],
+               "tags": item["tags"], "models": item["models"], "datasets": item["datasets"],
+               "license": item["license"], "created_at": item["date"],
+               "last_modified": item["lastModified"]}
+        resources[kind].append(row)
+    return resources, portfolio["hub"]
 
 def link(kind, id, label=None):
     url = "https://huggingface.co/" + ("" if kind == "models" else kind + "/") + quote(id, safe="/")
@@ -88,7 +87,7 @@ def relationships(rows):
                     edges.add((row["kind"],row["id"],"models",target))
     return sorted(edges)
 
-def render(source, resources, lang):
+def render(source, resources, hub, lang):
     t = lambda en,zh: zh if lang == "zh" else en
     names = t(("Models","Datasets","Spaces"),("模型","数据集","Spaces"))
     hero,identity,footer = shared(source)
@@ -110,9 +109,17 @@ def render(source, resources, lang):
             for field,label in (("downloads",t("downloads","下载")),("likes",t("likes","点赞"))):
                 if isinstance(row.get(field),int):
                     metadata.append(f'{row[field]:,} {label}')
-            entries.append(f'<li>{link(kind,row["id"],row["id"].split("/")[-1])}<small>{esc(" · ".join(metadata))}</small></li>')
-        empty = f'<li class="muted">{t("No public resources","暂无公开资源")}</li>'
-        cards.append(f'<div class="hub-group"><h3>{name} <span class="count">{len(entries)}</span></h3><ul>{"".join(entries) or empty}</ul></div>')
+            tags = sorted(facts(row))
+            tokens = "".join(f'<span class="resource-tag">{esc(value)}</span>' for _,value in tags)
+            if row.get("license") and ("license",row["license"]) not in tags:
+                tokens += f'<span class="resource-tag">{esc(row["license"])}</span>'
+            description = " ".join(row.get("description","").split())
+            entries.append(f'<li class="resource-card"><span class="resource-owner">{esc(row["id"].split("/")[0])}</span>{link(kind,row["id"],row["id"].split("/")[-1])}<p class="resource-description">{esc(description)}</p><div class="resource-tags">{tokens}</div><small>{esc(" · ".join(metadata))}</small></li>')
+        missing = kind[:-1] in hub["unavailable"]
+        empty = f'<li class="muted">{t("Data unavailable","数据暂不可用") if missing else t("No public resources","暂无公开资源")}</li>'
+        count = "—" if missing else str(len(entries))
+        url = "https://huggingface.co/" + kind + "?author=" + quote(hub["author"])
+        cards.append(f'<div class="hub-group" data-kind="{kind}"><h3><a href="{esc(url,quote=True)}">{name}</a> <span class="count">{count}</span></h3><ul>{"".join(entries) or empty}</ul></div>')
     sections.append(("systems",f'<p class="lead">{t("Public models, datasets and interactive applications.","公开模型、数据集与交互应用。")}</p><div class="hub-grid panel">{"".join(cards)}</div>'))
     edges = relationships(rows)
     if edges:
@@ -152,9 +159,8 @@ def main():
     if account.casefold() != OWNER.casefold():
         raise SystemExit("HF_TOKEN is not owned by the intended publishing account")
     api.create_repo(SPACE, repo_type="space", space_sdk="static", exist_ok=True, private=False)
-    public = HfApi(token=False)
-    with ThreadPoolExecutor(max_workers=len(KINDS)) as pool:
-        resources = dict(zip(KINDS,pool.map(lambda kind: collect(public,kind),KINDS)))
+    snapshot = json.loads((ROOT / "profile-data.json").read_text(encoding="utf-8"))
+    resources, hub = canonical_resources(snapshot)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     parser = References()
     with tempfile.TemporaryDirectory(prefix="hf-profile-") as tmp:
@@ -163,7 +169,7 @@ def main():
             shutil.copyfile(ADAPTER / name, out / name)
         brands = json.loads((ROOT / "data/profile/brand.json").read_text(encoding="utf-8"))
         for lang in ("en", "zh"):
-            html = render(brands[lang], resources, lang)
+            html = render(brands[lang], resources, hub, lang)
             parser.feed(html)
             (out / f"profile.{lang}.html").write_text(html, encoding="utf-8")
         for path in sorted(parser.paths):
