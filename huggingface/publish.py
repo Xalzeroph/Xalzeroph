@@ -42,8 +42,6 @@ FIELDS = {"models": ("pipeline_tag", "library_name", "downloads", "likes", "tags
           "datasets": ("downloads", "likes", "tags", "created_at", "last_modified"),
           "spaces": ("sdk", "models", "datasets", "likes", "tags", "created_at", "last_modified")}
 SEMANTIC = {"task_categories", "task_ids", "language", "modality", "format", "library", "license", "size_categories"}
-PARAGRAPHS = re.compile(r"<p(?:\s[^>]*)?>.*?</p>", re.S)
-DETAILS = re.compile(r"<details(?:\s[^>]*)?>.*?</details>", re.S)
 
 def collect(public, kind):
     rows = []
@@ -62,16 +60,8 @@ def link(kind, id, label=None):
     url = "https://huggingface.co/" + ("" if kind == "models" else kind + "/") + quote(id, safe="/")
     return f'<a href="{esc(url,quote=True)}">{esc(label or id)}</a>'
 
-def shared(source):
-    paragraphs = PARAGRAPHS.findall(source)
-    identity = source.split('<a name="identity"></a>',1)[1].split('<a name="knowledge"></a>',1)[0]
-    blocks = PARAGRAPHS.findall(DETAILS.sub("",identity))
-    hero = next(p for p in paragraphs if "/hero-" in p)
-    footer = next(p for p in paragraphs if "/footer-" in p)
-    social = next(p for p in blocks if "/link-" in p)
-    meaning = next(p for p in DETAILS.findall(identity) if "/identity-meaning-" in p)
-    pet = next(p for p in blocks if "profile-maodie-pixel.svg" in p)
-    return hero, "\n".join([*(p for p in blocks if "<img" not in p),social,meaning,pet]), footer
+def shared(brand):
+    return brand['hero'] + '\n' + brand['links'], brand['about'], brand['footer']
 
 def facts(row):
     tags = {(field,row[field]) for field in ("pipeline_tag","library_name","sdk") if row.get(field)}
@@ -103,7 +93,7 @@ def render(source, resources, lang):
     names = t(("Models","Datasets","Spaces"),("模型","数据集","Spaces"))
     hero,identity,footer = shared(source)
     rows = [row for kind in KINDS for row in resources[kind]]
-    sections = [("identity",identity)]
+    sections = []
     topics = Counter(fact for row in rows for fact in facts(row))
     if topics:
         groups = {}
@@ -149,6 +139,9 @@ def render(source, resources, lang):
             metrics.append(f'<div class="metric-group"><h3>{name}</h3><div class="metrics">{"".join(fields)}</div></div>')
     if metrics:
         sections.append(("impact",f'<p class="lead">{t("Current Hub counters, separately by resource type.","按资源类型分别聚合的 Hub 当前统计。")}</p><div class="impact panel">{"".join(metrics)}</div>'))
+    sections.append(("identity",identity))
+    order = {"systems":0,"impact":1,"evolution":2,"knowledge":3,"relations":4,"identity":5}
+    sections.sort(key=lambda s: order[s[0]])
     nav = '<nav class="chapters" aria-label="Sections">'+ "".join(f'<a href="#{key}">{SECTIONS[lang][KEYS.index(key)]}</a>' for key,_ in sections)+'</nav>'
     chapters = [f'<section class="chapter" id="{key}"><h2 align="center">{i+1:02d} · {SECTIONS[lang][KEYS.index(key)]}</h2>{body}</section>' for i,(key,body) in enumerate(sections)]
     return "\n".join([hero,nav,*chapters,footer])
@@ -168,8 +161,9 @@ def main():
         out = Path(tmp)
         for name in ("README.md", "index.html", "profile.css", "profile.js"):
             shutil.copyfile(ADAPTER / name, out / name)
-        for lang, source in (("en", "README.md"), ("zh", "README.zh-CN.md")):
-            html = render((ROOT / source).read_text(encoding="utf-8"), resources, lang)
+        brands = json.loads((ROOT / "data/profile/brand.json").read_text(encoding="utf-8"))
+        for lang in ("en", "zh"):
+            html = render(brands[lang], resources, lang)
             parser.feed(html)
             (out / f"profile.{lang}.html").write_text(html, encoding="utf-8")
         for path in sorted(parser.paths):

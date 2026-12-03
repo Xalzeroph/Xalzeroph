@@ -129,60 +129,36 @@ def knowledge(data):
     # Coordinate frames follow the two entity types, never pretend to be dependencies.
     for x,extent in [(-2.7,max(1,n*.8)),(2.7,max(1,len(order)*.68))]:
         curve('Entity axis',[(x,-extent/2,0),(x,extent/2,0)],.012,M['black'])
-def project(data):
-    # The geometry is the observed partition of the tracked Git tree.
-    groups=data
-    if not groups:return
-    columns=math.ceil(sqrt(len(groups)));rows=math.ceil(len(groups)/columns)
-    peak=max(v['files'] for v in groups)
-    for i,g in enumerate(groups):
-        row,col=divmod(i,columns);x=(col-(columns-1)/2)*.85;y=(row-(rows-1)/2)*.85
-        height=1.8*sqrt(g['files']/peak)
-        material=M['slate'] if g['path']=='.' else M['jade']
-        cube(g['path'],(x,y,height/2),(.68,.68,height),material,.024)
-        cube('Partition surface',(x,y,height+.025),(.64,.64,.05),M['silver'],.012)
-        label('group:'+g['path'],(x,y,height+.08),.12,M['ink'])
-def affinity(data):
-    # A weighted, undirected graph embedded into an orbital sculpture.
-    # Components remain separate; no unobserved relation is introduced.
-    names,edges=data
+def works(data):
+    # One portfolio composition: each observed public work contributes exactly one equal-sized node.
     from collections import defaultdict
-    adjacency=defaultdict(set)
-    for e in edges:
-        if e['weight']>0:
-            adjacency[e['source']].add(e['target']);adjacency[e['target']].add(e['source'])
-    remaining=set(names);components=[]
-    while remaining:
-        root=min(remaining);stack=[root];remaining.remove(root);component=[]
-        while stack:
-            u=stack.pop();component.append(u)
-            for v in sorted(adjacency[u]):
-                if v in remaining:remaining.remove(v);stack.append(v)
-        components.append(sorted(component))
-    components.sort(key=lambda c:(-len(c),c))
-    ordered=[u for c in components for u in c];n=max(1,len(ordered));anchors={}
-    # A common circular coordinate frame is not a graph edge.
-    radius=2.25
-    ring('Reference orbital coordinate',(0,0,0),radius,M['black'])
-    ring('Inner orbital coordinate',(0,0,-.08),radius*.84,M['silver'])
-    for i,u in enumerate(ordered):
-        a=2*pi*i/n+pi/2;p=(radius*cos(a),radius*sin(a),.18)
-        anchors[u]=p
-        ball(u,p,.18,M['violet'] if adjacency[u] else M['silver'])
-        ring('Repository coordinate',p,.28,M['silver'],.6)
-        label('node:'+u,p,.18,M['ink'])
-    maximum=max([e['weight'] for e in edges]+[1e-9])
-    for i,e in enumerate(edges):
-        if e['weight']<=0:continue
-        a,b=Vector(anchors[e['source']]),Vector(anchors[e['target']])
-        strength=e['weight']/maximum
-        # Weight controls cross-sectional area and arch elevation.
-        lift=.38+1.30*strength
-        points=[a.lerp(b,t/80)+Vector((0,0,lift*sin(pi*t/80))) for t in range(81)]
-        curve('Weighted relation',points,.020+.046*sqrt(strength),M['highlight'] if strength>=.95 else M['violet'])
-        mid=points[40]
-        label('edge:'+e['source']+'|'+e['target'],mid,.15,M['ink'])
-        ball('Relation measurement',mid,.065,M['white'])
+    groups=defaultdict(list)
+    for item in data:
+        groups[item['kind']].append(item)
+    palette=('violet','jade','slate','copper','rose','olive')
+    categories=sorted(groups)
+    total=max(1,len(data))
+    theta=0
+    for i,kind in enumerate(categories):
+        items=sorted(groups[kind],key=lambda v:v['title'])
+        count=len(items)
+        span=2*pi*count/total
+        material=M[palette[i%len(palette)]]
+        # Arc length reflects group cardinality; rings represent category membership, not fictional dependencies.
+        radius=max(1.65,.19*total/pi)
+        for j,item in enumerate(items):
+            a=theta+span*(j+.5)/count
+            p=(radius*cos(a),radius*sin(a),.22)
+            ball(item['title'],p,.18,material)
+            ring('Work coordinate',p,.25,M['silver'],.4)
+        steps=max(4,math.ceil(span*28))
+        curve(kind+' group',[(radius*cos(theta+span*j/steps),radius*sin(theta+span*j/steps),.07) for j in range(steps+1)],.022,material)
+        theta+=span
+    if data:
+        radius=max(1.65,.19*total/pi)
+        ring('Portfolio coordinate',(0,0,0),radius*.7,M['silver'])
+        ball('Portfolio origin',(0,0,.15),.3,M['highlight'])
+
 def relations(data):
     n=max(1,len(data));origins=[(-2.3,-.8,.55),(-2.3,0,.86),(-2.3,.8,1.17)]
     for origin,material,name in zip(origins,[M['silver'],M['violet'],M['copper']],['Commits','Pull requests','Reviews']):
@@ -245,17 +221,11 @@ def composition(data):
 repos=D['repositories']['source'];nodes=D['platform']['projectGraph']['nodes']
 selected=set(D['visualModel']['selection']['researchSignals']);signals=[{k:s[k] for k in ('slug','score','repositories')} for s in D['researchSignals'] if s['slug'] in selected]
 collab=[{k:r[k] for k in ('repository','commits','pullRequests','reviews','total')} for r in D['contributions']['collaboration']['repositories']]
-projects=[{'name':r['name'],'language':r['language']} for r in repos]
 jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
       'relations':(relations,collab,(1,-4,10)),
-      'affinity':(affinity,[[r['name'] for r in repos],D['platform']['projectGraph']['edges']],(3,-6,10)),
+      'works':(works,[{'kind':v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(2,-5,10)),
       'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
-node_by_id={n['id']:n for n in nodes}
-for r in projects:
-    key='project-'+hashlib.sha256(r['name'].encode()).hexdigest()[:16]
-    groups=(node_by_id[r['name']].get('sourceTree') or {}).get('groups',[])
-    jobs[key]=(project,groups,(6,-9,7))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
 def anchorfile(key):

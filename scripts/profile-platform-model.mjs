@@ -39,3 +39,13 @@ export const buildProjectGraph = (profile,manifestInfo) => {
 
 export const domainSlices = profile => ({identity:{identity:profile.identity,achievements:profile.achievements,now:profile.now},portfolio:{repositories:profile.repositories,releases:profile.releases},research:{languages:profile.languages,researchSignals:profile.researchSignals,publications:profile.publications},openSource:{collaboration:profile?.contributions?.collaboration},activity:{current:profile?.contributions?.current,previous:profile?.contributions?.previous,releases:profile.releases},adoption:{stars:profile.stars,repositories:(profile?.repositories?.source||[]).map(r=>({name:r.name,stars:r.stars,forks:r.forks,subscribers:r.subscribers,openIssues:r.openIssues}))},archive:{repositories:(profile?.repositories?.source||[]).map(r=>({name:r.name,createdAt:r.createdAt,pushedAt:r.pushedAt})),releases:profile.releases},navigation:{selection:profile?.visualModel?.selection}});
 export const buildChangeGraph = (profile,previousSlices={}) => {const current=domainSlices(profile),domains={}; for (const [name,slice] of Object.entries(current)){const currentHash=hash(slice),previousHash=hash(previousSlices?.[name]);domains[name]={hash:currentHash,previousHash,changed:currentHash!==previousHash};} return {contract:'profile-change-graph-v1',domains,changedDomains:Object.entries(domains).filter(([,v])=>v.changed).map(([k])=>k)};};
+
+export const buildWorkPortfolio=(profile,hub)=>{
+ const items=new Map();
+ const add=(kind,v)=>{if(!v.title)return;const key=v.url||kind+':'+v.title; if(!items.has(key))items.set(key,{kind,...v});};
+ for(const p of profile.publications||[])add('publication',{title:p.title,description:p.subtitle||'',url:p.url||(p.doi?'https://doi.org/'+p.doi:''),date:p.date||'',metadata:[p.journal,p.type,p.year].filter(Boolean)});
+ for(const p of [...(profile.repositories?.source||[]),...(profile.repositories?.archived||[])])add('project',{title:p.name,url:p.url,description:p.description||'',date:p.createdAt||'',homepage:p.homepage||'',archived:!!p.archived,metadata:[p.language,p.license].filter(Boolean)});
+ for(const p of hub.items||[])add(p.kind,{title:p.id.split('/').at(-1),url:p.url,description:'',date:p.createdAt||'',metadata:[p.task,p.library,p.sdk].filter(Boolean)});
+ for(const p of profile.writing?.items||[])add('writing',{title:p.title,url:p.url,date:p.publishedAt||'',description:'',metadata:[]});
+ return {items:[...items.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.title.localeCompare(b.title)),hub:{author:hub.author||'',status:hub.status,unavailable:hub.unavailable||[]}};
+};

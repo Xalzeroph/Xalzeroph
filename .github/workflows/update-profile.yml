@@ -89,6 +89,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
+          HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
           FORCE_PROFILE_PLATFORM: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
         run: node scripts/update-profile-platform.mjs
 

@@ -144,3 +144,29 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
   for(const name of Object.keys(next.repositories))if(!(repositories||[]).some(r=>r.name===name))delete next.repositories[name];
   return {results,cache:next};
 };
+
+export async function fetchHubPortfolio(profile,spaceName){
+ const social=(profile.identity?.social||[]).find(x=>{try{return new URL(x.url).hostname==='huggingface.co'}catch{return false}});
+ const author=social?new URL(social.url).pathname.split('/').filter(Boolean)[0]:'';
+ if(!author)return {author:'',status:'not-configured',items:[],unavailable:[]};
+ const categories=[['models','model'],['datasets','dataset'],['spaces','space']];
+ const results=await Promise.all(categories.map(async ([endpoint,kind])=>{
+  const rows=[];let next=new URL('https://huggingface.co/api/'+endpoint);
+  next.searchParams.set('author',author);next.searchParams.set('full','true');
+  try{
+   while(next){
+    const res=await fetch(next,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(20000)});
+    if(!res.ok)throw Error('HTTP '+res.status);
+    for(const item of await res.json()){
+     const id=item.id||item.modelId;
+     if(!id||item.private||(kind==='space'&&id.toLowerCase()===(author+'/'+spaceName).toLowerCase()))continue;
+     rows.push({kind,id,url:'https://huggingface.co/'+(kind==='model'?'':endpoint+'/')+id.split('/').map(encodeURIComponent).join('/'),createdAt:item.createdAt||'',task:item.pipeline_tag||'',library:item.library_name||'',sdk:item.sdk||''});
+    }
+    const link=res.headers.get('link')||'',m=link.match(/<([^>]+)>\s*;\s*rel="?next"?/i);
+    next=m?new URL(m[1],next):null;
+   }
+   return {kind,rows};
+  }catch(e){console.warn('Hub portfolio unavailable:',kind,e.message);return {kind,rows:[],unavailable:true};}
+ }));
+ return {author,status:results.some(r=>r.unavailable)?'partial':'available',items:results.flatMap(r=>r.rows),unavailable:results.filter(r=>r.unavailable).map(r=>r.kind)};
+}

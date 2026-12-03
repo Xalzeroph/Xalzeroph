@@ -2129,6 +2129,7 @@ const profileData = {
       homepage: repo.homepage || '',
       license: repo.license?.spdx_id || ''
     })),
+    archived: repos.filter(repo => !repo.private && !repo.fork && repo.archived && !exclude.has(repo.name)).map(repo => ({name:repo.name,url:repo.html_url,description:repo.description||'',language:repo.language||'',license:repo.license?.spdx_id||'',homepage:repo.homepage||'',createdAt:repo.created_at||'',archived:true})),
     selected: selectedRepos.map(repo => repo.name),
     recent: recent.map(repo => repo.name),
     totals

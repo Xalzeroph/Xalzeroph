@@ -43,5 +43,5 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
-          HF_SPACE_NAME: profile
+          HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
         run: python huggingface/publish.py

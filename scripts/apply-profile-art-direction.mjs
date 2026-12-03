@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolveEditorialBrand,socialBrand} from './profile-brand-icons.mjs';
+import {PROFILE_SECTIONS} from './profile-sections.mjs';
 const ROOT=process.argv[2]||fileURLToPath(new URL('../',import.meta.url));
 const A=path.join(ROOT,'assets','atelier');
 const D=JSON.parse(await fs.readFile(path.join(ROOT,'profile-data.json'),'utf8'));
@@ -18,7 +19,6 @@ const link=(n,u)=>u?'['+md(n)+']('+url(u)+')':md(n);
 const num=n=>Number(n??0).toLocaleString('en-US');
 const date=s=>String(s??'').slice(0,10);
 const T=(l,en,zh)=>l==='zh'?zh:en;
-const projectKey=r=>'project-'+crypto.createHash('sha256').update(r.name).digest('hex').slice(0,16);
 const fmt=x=>Number(x.toFixed(2));
 const themes={
  dark:{ink:'#f1f1f1',muted:'#b8b8b8',line:'#818181',strong:'#e6e6e6',accent:'#c7c7c7',alt:'#c3b5a2',quiet:'#353535'},
@@ -264,81 +264,25 @@ async function network(key,l,theme,mobile){
    for(let k=0;k<v.count;k++)b+=isometricCube(cx,base-k*g.close,g.close*1.5,g.close*.75,g.close*.9,t);
    b+=text(cx,base+ty.label+g.group,v.name,ty.label,t.ink,{anchor:'middle',weight:550})+text(cx,base+ty.label+g.group+g.noteLead,num(v.count),ty.note,t.muted,{anchor:'middle'});
   }y+=Math.ceil(tech.length/cols)*towerH+g.close;
- }else{
-  const m=measureText(d,l,y,T(l,'Weighted project orbits','项目加权轨道'),T(l,'One bridge per observed relation; elevation and thickness encode similarity. Rings are reference coordinates.','每座桥对应实际关系，桥高与粗细编码相似度；圆环仅为参考坐标。'));b+=m.b;y=m.y;
-  const a=await affinityArt(d,l,theme,mobile,y);b+=a.b;y=a.y;
  }
  return svg(w,Math.ceil(y+g.close),head,b);
 }
-async function affinityArt(d,l,theme,mobile,top){
- const {w,p,t,ty,g,inner}=d,positions=JSON.parse(await fs.readFile(path.join(A,'affinity-anchors.json'),'utf8'));
- const iw=inner*(mobile?.57:.68),ih=iw*.68,ix=(w-iw)/2,iy=top+g.close;
- let b=image(await png('affinity',theme),ix,iy,iw,ih),rows=[[],[]];
- const project=a=>[ix+a[0]*iw,iy+a[1]*ih],railW=(w-iw)/2+p*.4;
- for(const r of R){
-  const a=positions['node:'+r.name];if(!a)continue;
-  const [ax,ay]=project(a),side=ax<w/2?0:1,lines=split(r.name,(railW-12)/ty.label);
-  rows[side].push({ax,ay,lines,height:lines.length*g.labelLead+g.close});
- }
- for(const [side,labels] of rows.entries()){
-  labels.sort((a,b)=>a.ay-b.ay);
-  pack(labels,iy,iy+Math.max(ih,labels.reduce((a,v)=>a+v.height,0)),v=>v.ay);
-  for(const r of labels){
-   const x=side?w-railW/2:railW/2,edge=side?ix+iw:ix,yy=r.y+ty.label/2+4;
-   b+='<path d="M'+fmt(r.ax)+' '+fmt(r.ay)+' Q'+fmt(edge)+' '+fmt(r.ay)+' '+fmt(edge)+' '+fmt(yy)+' L'+fmt(side?x-railW*.36:x+railW*.36)+' '+fmt(yy)+'" fill="none" stroke="'+t.line+'" stroke-width=".85" opacity=".7"/>';
-   b+=labelLines(r.lines,x,r.y+ty.label,ty.label,t.ink,g.labelLead,{anchor:'middle',weight:550});
-  }
- }
- const occupied=[],edges=P.projectGraph.edges.slice().sort((a,b)=>b.weight-a.weight);
- for(const e of edges){
-  const a=positions['edge:'+e.source+'|'+e.target];if(!a)continue;
-  const [ax,ay]=project(a),v=Number(e.weight).toFixed(3),bw=units(v)*ty.note+14,bh=ty.note+9;
-  let x=ax,y=ay-bh/2;
-  for(let k=0;k<60;k++){
-   const q=k===0?0:Math.ceil(k/8)*(bh*.75),angle=k*Math.PI/4;
-   const xx=Math.max(ix+bw/2,Math.min(ix+iw-bw/2,ax+q*Math.cos(angle))),yy=Math.max(iy,Math.min(iy+ih-bh,ay-bh/2+q*Math.sin(angle)));
-   if(occupied.every(o=>Math.abs(o.x-xx)>(o.w+bw)/2+3||Math.abs(o.y-yy)>bh+3)){x=xx;y=yy;break}
-  }
-  occupied.push({x,y,w:bw});
-  b+=line(ax,ay,x,y+bh/2,t.line,.9,.8)+rect(x-bw/2,y,bw,bh,t.quiet,.98,4)+text(x,y+ty.note,v,ty.note,t.ink,{anchor:'middle',weight:650});
- }
- let y=iy+Math.max(ih,...rows.map(a=>a.reduce((n,r)=>n+r.height,0)))+ty.note+g.close;
- const types=[...new Set(edges.flatMap(e=>Object.entries(e.signals).filter(([,v])=>v>0).map(([k])=>k)))];
- if(types.length){const lines=split(T(l,'Similarity signals: ','相似度信号：')+types.join(' · '),inner/ty.note);b+=labelLines(lines,w/2,y,ty.note,t.muted,g.noteLead,{anchor:'middle'});y+=(lines.length-1)*g.noteLead+g.close;}
- return {b,y:y+g.close};
-}
-async function systems(l,theme,mobile){
+async function worksArt(l,theme,mobile){
  const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d;
- const m=measureText(d,l,ty.heading+g.close,T(l,'Source structures','源码结构'),T(l,'Each solid is a tracked root partition · height follows square root of file count.','每个实体对应源码根分区 · 高度与文件数平方根成正比。'));
- let y=m.y,b=m.b;
- const cols=mobile?1:2,gap=mobile?0:g.gutter,cw=(inner-gap)/cols;
- for(let i=0;i<R.length;i+=cols){
-  const rows=R.slice(i,i+cols),placed=[];
-  for(const [j,r] of rows.entries()){
-   const cx=w/2+(j-(rows.length-1)/2)*(cw+gap),tw=cw-2*g.close;
-   const node=graph.get(r.name),tree=node.sourceTree;const name=split(r.name,tw/ty.title),desc=split(r.description||'',tw/ty.body),tags=split([tree?num(tree.files)+' '+T(l,'files','文件')+' / '+num(tree.groups.length)+' '+T(l,'partitions','分区'):T(l,'Source tree unavailable','源码树未获取'),...(node.technologies||[]),r.license].filter(Boolean).join(' · '),tw/ty.note);
-   const iw=Math.min(tw,mobile?540:480),ih=iw*.68;
-   placed.push({r,cx,name,desc,tags,iw,ih,tree});
-  }
-  const titleY=y+ty.title,titleBottom=titleY+(Math.max(...placed.map(v=>v.name.length))-1)*g.titleLead;
-  // The source camera already fits geometry, so do not add a second optical margin.
-  const imageY=titleBottom+g.inline;
-  const imageBottom=imageY+Math.max(...placed.map(v=>v.ih));
-  const bodyY=imageBottom+ty.body+g.fine;
-  const bodyBottom=bodyY+Math.max(0,Math.max(...placed.map(v=>v.desc.length))-1)*g.bodyLead;
-  const tagY=bodyBottom+ty.note+g.close;
-  const tagBottom=tagY+Math.max(0,Math.max(...placed.map(v=>v.tags.length))-1)*g.noteLead;
-  for(const a of placed){
-   b+=labelLines(a.name,a.cx,titleY,ty.title,t.ink,g.titleLead,{anchor:'middle',weight:650});
-   if(a.tree?.groups.length)b+=image(await png(projectKey(a.r),theme),a.cx-a.iw/2,imageY,a.iw,a.ih);else b+=text(a.cx,imageY+a.ih/2,T(l,'No observed source partition','暂无可观测源码分区'),ty.note,t.muted,{anchor:'middle'});
-   b+=labelLines(a.desc,a.cx,bodyY,ty.body,t.ink,g.bodyLead,{anchor:'middle'});
-   b+=labelLines(a.tags,a.cx,tagY,ty.note,t.muted,g.noteLead,{anchor:'middle'});
-  }
-  y=tagBottom+g.group;
-  if(i+cols<R.length){b+=seam(d,y);y+=g.group;}
+ const groups=workGroups(l);
+ const head=measureText(d,l,ty.heading+g.close,T(l,'A growing portfolio','持续生长的作品体系'),T(l,'One shared composition · one node per public work, grouped by type.','统一整体构图 · 每项公开成果对应一个节点，按类型组织。'));
+ let b=head.b,y=head.y;
+ if(groups.length){
+  const iw=Math.min(inner,mobile?560:820),ih=iw*.68;
+  b+=image(await png('works',theme),(w-iw)/2,y,iw,ih);y+=ih+g.close;
+  const cols=mobile?2:Math.min(4,groups.length),cw=inner/cols,step=ty.number+ty.label+g.group+g.close;
+  y+=ty.number;
+  for(const [i,group] of groups.entries())b+=sectionMetric(d,p+cw*(i%cols+.5),y+Math.floor(i/cols)*step,num(group.items.length),group.label);
+  y+=Math.ceil(groups.length/cols)*step-ty.number;
  }
- return svg(w,Math.ceil(y+g.fine),T(l,'Engineering systems portfolio','工程系统作品集'),b);
+ return svg(w,Math.ceil(y+g.close),T(l,'Portfolio structure','作品整体结构'),b);
 }
+
 async function evolution(l,theme,mobile){
  const d=design(theme,mobile,'evolution'),{w,p,t,ty,g,inner}=d,cur=D.contributions.current,prev=D.contributions.previous;
  const days=cur.days,previous=prev.days,n=days.length,first=Date.parse(days[0]?.[0]||cur.from),last=Date.parse(days.at(-1)?.[0]||cur.to),span=Math.max(1,last-first),dayMs=86400000;
@@ -443,12 +387,7 @@ function linkBadge(v,theme){
  b+=text(36,22.5,v.label,15,t.ink,{weight:600});
  return svg(w,h,v.label,b);
 }
-const actions=new Map();
-function actionLink(label,href,kind){
- if(!href)return esc(label);
- const v={label,url:href,kind:kind||(href.startsWith('https://github.com/')?'github':'website')},key=linkKey(v);actions.set(key,v);
- return '<a href="'+esc(href)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" height="34" alt="'+esc(label)+'"></picture></a>';
-}
+function actionLink(label,href){return href?'<a href="'+esc(href)+'">'+esc(label)+'</a>':esc(label);}
 const centered=body=>'<p align="center">'+body+'</p>';
 function railMarkup(items,render){return items.length?centered(items.map(render).join(' &#8194; ')):'';}
 function actionRail(items){return railMarkup(items,v=>actionLink(v.label,v.url,v.kind));}
@@ -515,7 +454,6 @@ const grouped=(rows,key)=>{const m=new Map();for(const v of rows){const k=key(v)
 const paginate=(rows,size)=>Array.from({length:Math.ceil(rows.length/size)},(_,i)=>rows.slice(i*size,(i+1)*size));
 function detailPages(id){
  if(id==='knowledge')return paginate(remainingTopics,24);
- if(id==='manifests')return manifestRows.map(v=>[v]);
  if(id==='prs')return paginate(prs,10);
  if(id==='events')return paginate(uniqueEvents,16);
  return [];
@@ -545,25 +483,7 @@ function topicAtlas(rows,l,theme,mobile){
  }
  return svg(w,Math.ceil(y),detailLabel(l,'knowledge'),b);
 }
-function dependencyMosaic(rows,l,theme,mobile){
- const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d,{r,tokens,manifests}=rows[0];
- const m=measureText(d,l,ty.heading+15,r.name,T(l,'Declared manifest dependencies · not measured runtime calls.','清单声明依赖 · 不等同于实际运行时调用。'));let y=m.y,b=m.b;
- const words=tokens.map(v=>({v,width:Math.min(inner,Math.max(ty.label*3,units(v)*ty.label+2*g.close))}));
- const bands=[];let band=[],used=0;
- for(const v of words){if(band.length&&used+v.width+g.inline>inner){bands.push(band);band=[];used=0;}band.push(v);used+=v.width+g.inline;}if(band.length)bands.push(band);
- for(const row of bands){
-  const total=row.reduce((a,v)=>a+v.width,0)+(row.length-1)*g.inline;let x=(w-total)/2;
-  for(const v of row){
-   const h=ty.label+2*g.close;
-   b+='<path d="M'+fmt(x)+' '+fmt(y+7)+'l8 -7 H'+fmt(x+v.width-8)+'l8 7 V'+fmt(y+h-7)+'l-8 7 H'+fmt(x+8)+'l-8 -7Z" fill="'+t.quiet+'" stroke="'+t.line+'" stroke-width=".7" opacity=".8"/>';
-   b+=fitText(x+v.width/2,y+h*.67,v.v,ty.label,t.ink,v.width-16,{anchor:'middle'});x+=v.width+g.inline;
-  }
-  y+=ty.label+2*g.close+g.inline;
- }
- if(!tokens.length){b+=text(w/2,y+ty.note,T(l,'No package dependencies declared','未发现包依赖声明'),ty.note,t.muted,{anchor:'middle'});y+=ty.note+30;}
- if(manifests.length){y+=ty.note+12;const labels=split(manifests.map(v=>v.path).join(' · '),inner/ty.note);b+=labelLines(labels,w/2,y,ty.note,t.muted,ty.note+5,{anchor:'middle'});y+=labels.length*(ty.note+5);}
- return svg(w,Math.ceil(y+g.close),r.name,b);
-}
+
 function chronicle(rows,l,theme,mobile,isPR){
  const d=design(theme,mobile,isPR?'relations':'evolution'),{w,p,t,ty,g,inner}=d;
  const m=measureText(d,l,ty.heading+g.close,detailLabel(l,isPR?'prs':'events'),T(l,'Observed records in reverse chronological order','实际记录按时间倒序排列'));
@@ -584,16 +504,14 @@ function chronicle(rows,l,theme,mobile,isPR){
 }
 function detailArt(id,rows,l,theme,mobile){
  if(id==='knowledge')return topicAtlas(rows,l,theme,mobile);
- if(id==='manifests')return dependencyMosaic(rows,l,theme,mobile);
  return chronicle(rows,l,theme,mobile,id==='prs');
 }
-const detailIds=['knowledge','manifests','prs','events'];
+const detailIds=['knowledge','prs','events'];
 function detailPanel(id,l){
  const pages=detailPages(id);if(!pages.length)return '';
  const body=pages.map((rows,i)=>{
   let links=[];
   if(id==='prs')links=rows.map(v=>({label:'#'+v.number,url:v.url}));
-  if(id==='manifests'){const {r,manifests}=rows[0];links=manifests.map(v=>({label:shortLabel(v.path),url:r.url+'/blob/'+encodeURIComponent(r.defaultBranch)+'/'+v.path}));}
   return picture(detailStem(id,l,i),detailLabel(l,id)+' '+(i+1)+' / '+pages.length)+(links.length?'\n\n'+actionRail(links):'');
  }).join('\n\n');
  return details(detailLabel(l,id),body);
@@ -603,9 +521,11 @@ function releasePanel(l){
  return details(T(l,'Release records','版本发布记录'),D.releases.map(v=>centered(esc(v.name||v.repo+' '+v.tag)+' · '+esc(date(v.published_at)))+'\n'+actionRail([{label:shortLabel(v.repo+' '+v.tag),url:v.url}])).join('\n\n'));
 }
 function contributorPanel(l){
- const rows=C.contributorPortfolio.projects;if(!rows.length)return '';
- return details(T(l,'Contributor portfolio','开源贡献项目'),rows.map(v=>centered('<b>'+esc(v.name||v.repository.split('/').at(-1))+'</b> · '+num(v.mergedPullRequests)+' '+T(l,'merged PRs','已合并 PR')+' · '+date(v.lastMergedAt))+(v.description?'\n'+centered(esc(v.description)):'')).join('\n\n')+'\n\n'+actionRail(rows.map(v=>({label:shortLabel(v.name||v.repository.split('/').at(-1)),url:v.url}))));
+ const rows=C.contributorPortfolio.projects;
+ if(!rows.length)return '';
+ return '<ul>'+rows.map(v=>'<li><b><a href="'+esc(v.url)+'">'+esc(v.repository)+'</a></b> · '+num(v.mergedPullRequests)+' '+T(l,'merged PRs','已合并 PR')+(v.description?'<br><sub>'+esc(v.description)+'</sub>':'')+(v.lastPullRequestUrl?'<br><a href="'+esc(v.lastPullRequestUrl)+'">'+esc(v.lastPullRequestTitle||('#'+v.lastPullRequestNumber))+'</a> · '+esc(date(v.lastMergedAt)):'')+'</li>').join('\n')+'</ul>';
 }
+
 function healthArt(l,theme,mobile){
  const d=design(theme,mobile,'health'),{w,p,t,ty,g,inner}=d,H=P.analytics.workflowHealth;
  const m=measureText(d,l,ty.heading+g.close,T(l,'Operational observatory','工程运行观测'),T(l,'Completed workflow samples · successes, failures and other results','已完成工作流样本 · 成功、失败及其他结果'));let y=m.y,b=m.b;
@@ -631,16 +551,14 @@ function healthArt(l,theme,mobile){
 
 const heading=(n,x)=>'<h2 align="center">'+String(n).padStart(2,'0')+' · '+esc(x)+'</h2>';
 
-const sectionIds=['identity','knowledge','systems','relations','evolution','impact'];
-const sectionNames={en:['Identity','Knowledge','Systems','Relations','Evolution','Impact'],zh:['身份','知识','系统','关系','演化','影响']};
 const navKey=(l,id)=>'nav-'+l+'-'+id;
 function navigationBadge(l,id,label,theme){
- const t=domainTheme(theme,id),w=Math.ceil(43+units(label)*15),h=29,x=14,y=14.5,c=t.accent;
+ const t=domainTheme(theme,PROFILE_SECTIONS.find(v=>v.id===id)?.domain||id),w=Math.ceil(43+units(label)*15),h=29,x=14,y=14.5,c=t.accent;
  const paths={
-  identity:'M7 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M3 22c0-8 16-8 16 0',
+  about:'M7 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M3 22c0-8 16-8 16 0',
   knowledge:'M3 16L12 4L21 16L3 16 M12 4V22 M3 16L12 22L21 16',
-  systems:'M2 8L12 2L22 8L12 14Z M2 8V18L12 24L22 18V8 M12 14V24',
-  relations:'M4 5L20 19M4 19L20 5M4 5V19M20 5V19',
+  works:'M2 8L12 2L22 8L12 14Z M2 8V18L12 24L22 18V8 M12 14V24',
+  contributions:'M4 5L20 19M4 19L20 5M4 5V19M20 5V19',
   evolution:'M3 21H22M3 21V3M4 17L10 12L15 15L22 5',
   impact:'M3 21V14H7V21M10 21V8H14V21M17 21V3H21V21',
   english:'M5 3V21M5 3H20M5 12H16M5 21H20',
@@ -655,8 +573,8 @@ function navigationPicture(l,id,label,href){
  const k=navKey(l,id);return '<a href="'+esc(href)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+k+'-dark.svg"><img src="./assets/atelier/'+k+'-light.svg" height="29" alt="'+esc(label)+'"></picture></a>';
 }
 const languageRail=()=>'<p align="center">'+navigationPicture('en','english','English','./README.md')+' &nbsp; '+navigationPicture('zh','chinese','中文','./README.zh-CN.md')+'</p>';
-const navRail=(H,l)=>railMarkup(H.map((label,i)=>({label,id:sectionIds[i]})),v=>navigationPicture(l,v.id,v.label,'#'+v.id));
-const sectionAnchor=n=>'<a name="'+sectionIds[n-1]+'"></a>';
+const navRail=l=>railMarkup(PROFILE_SECTIONS,v=>navigationPicture(l,v.id,v[l],'#'+v.id));
+const sectionAnchor=id=>'<a name="'+id+'"></a>';
 function identityMeaning(l,theme,mobile){
  const d=design(theme,mobile,'identity'),{w,p,t,ty,inner}=d,h=mobile?250:205,cy=mobile?98:77,xs=[p+inner*.16,p+inner*.43,p+inner*.73],size=mobile?44:53;
  let b='',labels=['X','ZERO','ALEPH'],base=cy+size*.33;
@@ -670,17 +588,6 @@ function identityMeaning(l,theme,mobile){
  b+='<circle r="3" fill="'+t.accent+'"><animateMotion path="M'+fmt(xs[0])+' '+y+' Q'+fmt((xs[0]+a)/2)+' '+(y+28)+' '+fmt(a)+' '+y+' T'+fmt(z)+' '+y+'" dur="7s" repeatCount="indefinite"/></circle>';
  b+=text(w/2,h-ty.note-8,'ℵ₀  ·  ∞',ty.title,t.accent,{anchor:'middle',weight:500});
  return svg(w,h,T(l,'Identity geometry','身份几何'),b);
-}
-function structuralOverview(l,theme,mobile){
- const d=design(theme,mobile,'identity'),{w,p,t,ty,g,inner}=d;
- const values=[[R.length,'Source systems','源码系统'],[new Set(P.projectGraph.topicIncidence.map(v=>v.target)).size,'Research signals','研究信号'],[C.repositories.length,'Collaboration targets','协作对象'],[D.releases.length,'Published releases','公开版本']];
- const cols=mobile?2:4,cw=inner/cols,step=ty.number+ty.label+g.group+g.close;
- let b='',y=ty.number+g.close;
- for(const [i,[v,en,zh]] of values.entries())b+=sectionMetric(d,p+cw*(i%cols+.5),y+Math.floor(i/cols)*step,num(v),T(l,en,zh));
- y+=Math.ceil(values.length/cols)*step-ty.number;b+=seam(d,y);y+=ty.note+g.group;
- const labels=split(T(l,'Observed public portfolio · knowledge, implementations, collaboration and delivery','公开作品体系 · 知识、实现、协作与交付'),inner/ty.note);
- b+=labelLines(labels,w/2,y,ty.note,t.muted,g.noteLead,{anchor:'middle'});y+=(labels.length-1)*g.noteLead+g.close;
- return svg(w,Math.ceil(y),T(l,'Portfolio at a glance','作品体系概览'),b);
 }
 function structuralDetails(l){
  const entries=R.map(r=>{
@@ -810,67 +717,96 @@ function impactOverview(l,theme,mobile){
  return svg(w,Math.ceil(y),T(l,'Independent impact dimensions','独立影响维度'),b);
 }
 
-function readme(l){
- const t=(a,b)=>T(l,a,b),H=sectionNames[l];
- const rail=identityRail();
- const achievements=D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="76" height="76" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'"></a>').join(' &nbsp; ');
+const workTypes=[
+ ['publication','Publications','论文与研究成果'],
+ ['project','Projects','工程项目'],
+ ['model','Models','模型'],
+ ['dataset','Datasets','数据集'],
+ ['space','Applications','交互应用'],
+ ['writing','Writing','技术与学术写作']
+];
+function workGroups(l){
+ const byType=new Map();
+ for(const v of P.works.items){if(!byType.has(v.kind))byType.set(v.kind,[]);byType.get(v.kind).push(v);}
+ return workTypes.filter(([kind])=>byType.has(kind)).map(([kind,en,zh])=>({kind,label:T(l,en,zh),items:byType.get(kind)}));
+}
+function workCatalog(l){
+ const groups=workGroups(l);
+ return groups.map(g=>'<h3>'+esc(g.label)+' <sub>· '+num(g.items.length)+'</sub></h3>\n<ul>\n'+g.items.map(v=>{
+  const meta=[...(v.metadata||[]),v.date?date(v.date):'',v.archived?T(l,'Archived','已归档'):''].filter(Boolean);
+  return '<li><b>'+actionLink(v.title,v.url)+'</b>'+(meta.length?' <sub>· '+esc(meta.join(' · '))+'</sub>':'')+(v.description?'<br>'+esc(v.description):'')+(v.homepage&&v.homepage!==v.url?'<br>'+actionLink(T(l,'Project website','项目网站'),v.homepage):'')+'</li>';
+ }).join('\n')+'\n</ul>').join('\n\n');
+}
+function manifestDetails(l){
+ if(!manifestRows.length)return '';
+ return details(T(l,'Declared dependencies','声明依赖'),manifestRows.map(({r,tokens,manifests})=>'<p><b>'+esc(r.name)+'</b>'+(tokens.length?'<br>'+tokens.map(esc).join(' · '):'')+(manifests.length?'<br><sub>'+manifests.map(v=>actionLink(v.path,r.url+'/blob/'+encodeURIComponent(r.defaultBranch)+'/'+v.path.split('/').map(encodeURIComponent).join('/'))).join(' · ')+'</sub>':'')+'</p>').join('\n'));
+}
+function sharedBrand(l){
+ const t=(a,b)=>T(l,a,b);
  const nameMeaning=t('**X** is the algebraic unknown. **ZERO** and **ALEPH** overlap at E, evoking ℵ₀, the cardinality of the natural numbers. Borges’ Aleph is a point containing all other points. From the unknown, through zero, toward infinity.','**X** 是代数未知量，**ZERO** 与 **ALEPH** 在 E 处重合，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。');
- return [
- picture('hero-'+l,I.login+' — '+I.bio),
- languageRail(),
- navRail(H,l),
- sectionAnchor(1),heading(1,H[0]),
- '<p align="center">'+t('Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.','数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。')+'</p>',
+ return {hero:picture('hero-'+l,I.login+' — '+I.bio),links:identityRail(),
+ about:[
+ centered(t('Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.','数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。')),
  [I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).length?centered('<sub>'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</sub>'):'',
- rail,
- picture('overview-'+l,t('Public portfolio at a glance','公开作品体系概览')),
- liveWork(l),
  details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),picture('identity-meaning-'+l,t('Animated identity geometry','动态身份几何'))+'\n\n'+centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'))),
- centered('<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">'),
- sectionAnchor(2),heading(2,H[1]),
- picture('theory-'+l,t('Conceptual knowledge strata','概念知识层级')),
- picture('knowledge-'+l,t('Repository-derived knowledge space with directly named topics and observed incidence edges.','仓库衍生知识空间：真实主题、项目名称及成员关系。')),
- 
- detailPanel('knowledge',l),
- sectionAnchor(3),heading(3,H[2]),
- picture('systems-'+l,t('Tracked source partitions rendered as native three-dimensional structures','基于真实源码分区的原生三维结构')),
- actionRail(R.map(r=>({label:shortLabel(r.name),url:r.url}))),
- picture('source-topology-'+l,t('Resolved static module-reference topology','静态模块引用拓扑')),
- structuralDetails(l),
- detailPanel('manifests',l),
- ...(D.publications.length?['<h3 align="center">'+t('Publications','学术成果')+'</h3>',...D.publications.map(p=>centered(esc(p.title))+'\n'+actionRail([{label:t('Publication','学术成果'),url:p.url||p.doi&&('https://doi.org/'+p.doi)}]))]:[]),
- ...(D.writing.items.length?['<h3 align="center">'+t('Writing','写作')+'</h3>',...D.writing.items.map(p=>centered(esc(p.title))+'\n'+actionRail([{label:t('Read','阅读'),url:p.url}]))]:[]),
- sectionAnchor(4),heading(4,H[3]),
- picture('relations-'+l,t('External contribution ribbons and weighted orbital bridges.','外部贡献流带与内部加权轨道。')),
- picture('typed-relations-'+l,t('Shared declared package dependencies','共同声明包依赖')),
- contributorPanel(l),
- detailPanel('prs',l),
- sectionAnchor(5),heading(5,H[4]),
- picture('history-overview-'+l,t('Observed structural evolution','观测结构演化')),
- picture('evolution-'+l,t('Contribution landscape, aligned calendar windows, project lifetimes and recorded events.','贡献景观、对齐的贡献日历、项目生命周期与历史事件。')),
- details(t('Animated contribution snake','动态贡献贪吃蛇'),centered('<picture>\n<source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">\n<img src="./assets/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake">\n</picture>')),
- releasePanel(l),
- detailPanel('events',l),
-
- I.blog?actionRail([{label:t('Historical archive','历史档案'),url:new URL('archive.html',I.blog).href}]):'',
- sectionAnchor(6),heading(6,H[5]),
- picture('impact-overview-'+l,t('Independent impact dimensions','独立影响维度')),
- details(t('Adoption and source composition','采用及源码构成'),picture('impact-'+l,t('Adoption, observed star history and exact source composition in one quantitative view.','采用规模、观测星标历史及源码构成的一体化定量视图。'))),
- details(t('Operational observatory','工程运行观测'),picture('health-'+l,t('Operational observatory','工程运行观测'))+'\n\n'+actionRail(P.analytics.workflowHealth.byRepository.filter(v=>v.latestUrl).map(v=>({label:shortLabel(v.repository),url:v.latestUrl})))),
- achievements?'<h3 align="center">'+t('Achievements','官方成就')+'</h3>':'',
- achievements?'<p align="center">'+achievements+'</p>':'',
- achievements?'<p align="center"><sub>'+D.achievements.map(a=>esc(a.name)+(a.multiplier>1?' ×'+a.multiplier:'')).join(' · ')+'</sub></p>':'',
- '<p align="center"><a href="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml"><img src="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',
- centered('<sub>'+t('Generated from public GitHub data.','根据 GitHub 公开数据自动生成。')+'</sub>')+'\n\n'+actionRail([{label:t('Source data','原始数据'),url:'./profile-data.json'}]),
- picture('footer-'+l,t('From the unknown, through zero, toward infinity.','从未知，经零，走向无穷。'))
+ centered('<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">')
+ ].filter(Boolean).join('\n\n'),footer:picture('footer-'+l,t('From the unknown, through zero, toward infinity.','从未知，经零，走向无穷。'))};
+}
+function readme(l,brand){
+ const t=(a,b)=>T(l,a,b);
+ const achievements=D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="76" height="76" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'"></a>').join(' &nbsp; ');
+ const sections={
+  works:[
+   workCatalog(l),
+   P.works.hub.status==='partial'?'<p><sub>'+t('Some Hub resource types could not be retrieved in this snapshot.','本次快照中部分 Hub 资源类型暂未获取。')+' '+esc(P.works.hub.unavailable.join(', '))+'</sub></p>':'',
+   picture('works-'+l,t('One collective geometry of public works','全部公开成果的整体几何')),
+   liveWork(l),
+   details(t('Engineering structure and dependencies','工程结构与依赖'),[
+    picture('source-topology-'+l,t('Resolved static module-reference topology','静态模块引用拓扑')),
+    structuralDetails(l),manifestDetails(l),
+    picture('typed-relations-'+l,t('Shared package declarations','共同声明包依赖'))
+   ].filter(Boolean).join('\n\n')),
+   releasePanel(l)
+  ],
+  contributions:[
+   contributorPanel(l),
+   picture('relations-'+l,t('Observed external contribution flow','真实外部贡献流场')),
+   detailPanel('prs',l)
+  ],
+  impact:[
+   picture('impact-overview-'+l,t('Independent impact dimensions','独立影响维度')),
+   achievements?'<h3 align="center">'+t('Achievements','官方成就')+'</h3>':'',
+   achievements?centered(achievements):'',
+   achievements?centered('<sub>'+D.achievements.map(a=>esc(a.name)+(a.multiplier>1?' ×'+a.multiplier:'')).join(' · ')+'</sub>'):'',
+   details(t('Adoption and source composition','采用及源码构成'),picture('impact-'+l,t('Adoption, observed star history and exact source composition','采用规模、观测星标历史及源码构成'))),
+   details(t('Operational observatory','工程运行观测'),picture('health-'+l,t('Operational observatory','工程运行观测'))+'\n\n'+actionRail(P.analytics.workflowHealth.byRepository.filter(v=>v.latestUrl).map(v=>({label:v.repository,url:v.latestUrl}))))
+  ],
+  evolution:[
+   picture('history-overview-'+l,t('Observed structural evolution','观测结构演化')),
+   details(t('Contribution landscape and timeline','贡献景观与时间线'),picture('evolution-'+l,t('Contribution landscape and recorded events','贡献景观与历史记录'))),
+   details(t('Animated contribution snake','动态贡献贪吃蛇'),centered('<picture>\n<source media="(prefers-color-scheme: dark)" srcset="./assets/github-contribution-grid-snake-dark.svg">\n<img src="./assets/github-contribution-grid-snake.svg" width="100%" alt="Contribution snake">\n</picture>')),
+   detailPanel('events',l),I.blog?actionRail([{label:t('Historical archive','历史档案'),url:new URL('archive.html',I.blog).href}]):''
+  ],
+  about:[
+   brand.about,
+   picture('theory-'+l,t('Conceptual knowledge strata','概念知识层级')),
+   picture('knowledge-'+l,t('Repository-derived knowledge and observed incidence','仓库衍生知识及观测关联')),
+   detailPanel('knowledge',l)
+  ]
+ };
+ return [
+  brand.hero,languageRail(),brand.links,navRail(l),
+  ...PROFILE_SECTIONS.flatMap((s,i)=>[sectionAnchor(s.id),heading(i+1,s[l]),...sections[s.id]]),
+  '<p align="center"><a href="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml"><img src="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',
+  centered('<sub>'+t('Generated from public source data.','根据公开数据自动生成。')+'</sub>')+'\n\n'+actionRail([{label:t('Source data','原始数据'),url:'./profile-data.json'}]),brand.footer
  ].filter(Boolean).join('\n\n')+'\n';
 }
+
 for(const theme of Object.keys(themes))for(const mobile of [false,true]){
  const suffix='-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg';
  for(const locale of ['en','zh']){
   await save('hero-'+locale+suffix,hero(locale,mobile,theme));
   await save('identity-meaning-'+locale+suffix,identityMeaning(locale,theme,mobile));
-  await save('overview-'+locale+suffix,structuralOverview(locale,theme,mobile));
   await save('theory-'+locale+suffix,theoryAtlas(locale,theme,mobile));
   await save('source-topology-'+locale+suffix,sourceReferencePanel(locale,theme,mobile));
   await save('history-overview-'+locale+suffix,historyOverview(locale,theme,mobile));
@@ -880,7 +816,7 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
   await save('relations-'+locale+suffix,await network('relations',locale,theme,mobile));
   await save('evolution-'+locale+suffix,await evolution(locale,theme,mobile));
   await save('impact-'+locale+suffix,await impact(locale,theme,mobile));
-  await save('systems-'+locale+suffix,await systems(locale,theme,mobile));
+  await save('works-'+locale+suffix,await worksArt(locale,theme,mobile));
   await save('footer-'+locale+suffix,footer(locale,theme,mobile));
   await save('health-'+locale+suffix,healthArt(locale,theme,mobile));
   for(const id of detailIds){const pages=detailPages(id);for(const [i,rows] of pages.entries())await save(detailStem(id,locale,i)+suffix,detailArt(id,rows,locale,theme,mobile));}
@@ -889,11 +825,12 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
 for(const theme of Object.keys(themes)){
  for(const l of ['en','zh']){const rows=liveRows(l);for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
  for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
- for(const l of ['en','zh'])for(const [i,id] of sectionIds.entries())await save(navKey(l,id)+'-'+theme+'.svg',navigationBadge(l,id,sectionNames[l][i],theme));
+ for(const l of ['en','zh'])for(const s of PROFILE_SECTIONS)await save(navKey(l,s.id)+'-'+theme+'.svg',navigationBadge(l,s.id,s[l],theme));
  await save(navKey('en','english')+'-'+theme+'.svg',navigationBadge('en','english','English',theme));
  await save(navKey('zh','chinese')+'-'+theme+'.svg',navigationBadge('zh','chinese','中文',theme));
 }
-for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README.md':'README.zh-CN.md'),readme(locale));
-for(const theme of Object.keys(themes))for(const [key,v] of actions)await save(key+'-'+theme+'.svg',linkBadge(v,theme));
+const brands=Object.fromEntries(['en','zh'].map(l=>[l,sharedBrand(l)]));
+await write(path.join(ROOT,'data','profile','brand.json'),JSON.stringify(brands,null,2)+'\n');
+for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README.md':'README.zh-CN.md'),readme(locale,brands[locale]));
 for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));
-console.log(JSON.stringify({snapshot:D.snapshotHash,chapters:6,projects:R.length,signals:signals.length,collaborations:C.repositories.length,generated:generated.size}));
+console.log(JSON.stringify({snapshot:D.snapshotHash,chapters:PROFILE_SECTIONS.length,projects:R.length,signals:signals.length,collaborations:C.repositories.length,generated:generated.size}));
