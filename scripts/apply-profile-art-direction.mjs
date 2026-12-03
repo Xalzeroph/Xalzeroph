@@ -522,12 +522,12 @@ const sourceTreeUrl=r=>r.url+'/tree/'+encodeURIComponent(r.defaultBranch);
 const sourceFileUrl=(r,file)=>r.url+'/blob/'+encodeURIComponent(r.defaultBranch)+'/'+file.split('/').map(encodeURIComponent).join('/');
 const record=(title,href,meta=[],description='',related=[])=>({title,href,meta:meta.filter(v=>v!=null&&v!==''),description,related});
 function recordMarkup(v){
- const title='<strong>'+anchor(v.title,v.href)+'</strong>',meta=v.meta.length?'<sub>'+v.meta.map(esc).join(' · ')+'</sub>':'';
- if(!v.description&&!v.related.length)return '<li>'+title+(meta?' · '+meta:'')+'</li>';
- const lines=[title,meta,v.description?esc(v.description):'',...v.related.map(r=>anchor(r.title,r.href)+(r.meta?.length?' <sub>'+r.meta.map(esc).join(' · ')+'</sub>':''))].filter(Boolean);
- return '<li><p>'+lines.join('<br>\n')+'</p></li>';
+ const title='<strong>'+anchor(v.title,v.href)+'</strong>';
+ const metadata=v.meta.length?'<sub>'+v.meta.map(esc).join(' · ')+'</sub>':'';
+ const related=v.related.map(r=>anchor(r.title,r.href)+(r.meta?.length?' <sub>'+r.meta.map(esc).join(' · ')+'</sub>':''));
+ return '<tr><td>'+[title,metadata,v.description?esc(v.description):'',...related].filter(Boolean).join('<br>\n')+'</td></tr>';
 }
-const recordList=rows=>rows.length?'<ul>\n'+rows.map(recordMarkup).join('\n')+'\n</ul>':'';
+const recordList=rows=>rows.length?'<table><tbody>\n'+rows.map(recordMarkup).join('\n')+'\n</tbody></table>':'';
 const repoByName=new Map([...R,...(D.repositories.archived||[])].map(r=>[r.name,r]));
 const releasesByKey=new Map(D.releases.map(v=>[v.repo+'@'+v.tag,v]));
 const achievementBySlug=new Map(D.achievements.map(v=>[v.slug,v]));
@@ -792,11 +792,12 @@ const workIcon=(kind,x,y,size,color)=>{
  const paths={project:'M2 2h16v18H2z M5 2v18 M8 15h7',publication:'M4 2h10l5 5v15H4z M14 2v5h5 M7 11h9 M7 15h9',dataset:'M2 5C2 0 22 0 22 5V19C22 24 2 24 2 19Z M2 5C2 10 22 10 22 5 M2 12C2 17 22 17 22 12',model:'M12 2L22 8V16L12 22 2 16V8Z M2 8L12 14 22 8 M12 14V22',space:'M2 3h20v18H2z M2 8h20 M7 5.5h1',writing:'M4 20l4-1 13-13-4-4L4 15z M15 4l4 4',star:'M12 2l3.1 6.6 7.2 1-5.2 5.2 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2L1.7 9.6l7.2-1z',fork:'M6 8v4q0 4 6 4v3 M18 8v4q0 4-6 4 M6 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M12 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6',download:'M12 2v13 M6 9l6 6 6-6 M3 17v5h18v-5',like:'M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6Z',license:'M12 2v19 M3 5h18 M3 5l-2 8h8z M21 5l-4 8h8z M7 22h10',language:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'};
  return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/24)+')" stroke="'+color+'" fill="'+(kind==='language'?color:'none')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[kind]||paths.writing)+'"/></g>';
 };
-function workCardLayout(v,l){
- const title=split(v.title,(v.kind==='project'?420:510)/28);
+function workCardLayout(v,l,w=600){
+ const available=w-50;
+ const title=split(v.title,(w-(v.kind==='project'?180:90))/28);
  let desc=String(v.description||'');
  if(desc.toLowerCase().startsWith(v.title.toLowerCase()))desc=desc.slice(v.title.length).replace(/^\s*[:—–-]\s*/,'').trim()||desc;
- let description=split(desc,550/23);
+ let description=split(desc,available/23);
  if(v.kind!=='publication'&&description.length>3){description=description.slice(0,3);description[2]=description[2].replace(/[.,;: ]+$/,'')+'…';}
  const fields=[];
  const field=(icon,value)=>{if(value!==null&&value!==undefined&&value!=='')fields.push({icon,value:String(value)});};
@@ -805,21 +806,21 @@ function workCardLayout(v,l){
  field('license',v.license);for(const m of v.metadata||[])field('',m);
  if(v.archived)field('',T(l,'Archived','已归档'));
  const rows=[];let row=[],x=0;
- for(const f of fields){const width=Math.min(550,Math.ceil(units(f.value)*20)+(f.icon?30:0)+22);if(row.length&&x+width>550){rows.push(row);row=[];x=0;}row.push({...f,x,width});x+=width;}
+ for(const f of fields){const width=Math.min(available,Math.ceil(units(f.value)*20)+(f.icon?30:0)+22);if(row.length&&x+width>available){rows.push(row);row=[];x=0;}row.push({...f,x,width});x+=width;}
  if(row.length)rows.push(row);
  return {title,description,rows,h:Math.max(170,26+title.length*35+12+description.length*31+12+rows.length*30+26)};
 }
-function workCardArt(v,l,theme,height){
- const t=themes[theme],w=600,p=24,linkColor=theme==='dark'?'#4493f8':'#0969da',border=theme==='dark'?'#30363d':'#d1d9e0',muted=theme==='dark'?'#9198a1':'#59636e',ink=theme==='dark'?'#e6edf3':'#1f2328';
- const a=workCardLayout(v,l);let b='<rect x="7" y="7" width="586" height="'+(height-14)+'" rx="10" fill="none" stroke="'+border+'" stroke-width="2"/>';
- b+=workIcon(v.kind,p,23,26,muted);
+function workCardArt(v,l,theme,height,{framed=true,width=350,w=600}={}){
+ const t=themes[theme],p=24,linkColor=theme==='dark'?'#4493f8':'#0969da',border=theme==='dark'?'#30363d':'#d1d9e0',muted=theme==='dark'?'#9198a1':'#59636e',ink=theme==='dark'?'#e6edf3':'#1f2328';
+ const a=workCardLayout(v,l,w);let b=framed?'<rect x="7" y="7" width="'+(w-14)+'" height="'+(height-14)+'" rx="10" fill="none" stroke="'+border+'" stroke-width="2"/>':'';
+ b+=workIcon(v.kind==='contribution'?'project':v.kind,p,23,26,muted);
  if(v.kind==='project'){const label=T(l,'Public','公开'),bw=Math.ceil(units(label)*17+26);b+='<rect x="'+(w-p-bw)+'" y="22" width="'+bw+'" height="27" rx="13.5" stroke="'+border+'" stroke-width="1.5" fill="none"/>';b+=text(w-p-bw/2,41,label,17,muted,{anchor:'middle',weight:550});}
  b+=labelLines(a.title,p+38,45,28,linkColor,35,{weight:650});
  let y=45+(a.title.length-1)*35+35;
  b+=labelLines(a.description,p,y,23,ink,31);
  const metaY=height-30-(a.rows.length-1)*30;
  for(const [i,row] of a.rows.entries())for(const f of row){const x=p+f.x,yy=metaY+i*30;if(f.icon)b+=workIcon(f.icon,x,yy-19,20,f.icon==='language'?(D.visualModel.languageColorAuthority?.colors?.[v.language]||muted):muted);b+=fitText(x+(f.icon?27:0),yy,f.value,20,muted,f.width-(f.icon?32:8));}
- return svg(w,height,v.title,b).replace('width="600" height="'+height+'"','width="350" height="'+Math.round(height*350/w)+'"');
+ return svg(w,height,v.title,b).replace('width="'+w+'" height="'+height+'"','width="'+width+'" height="'+Math.round(height*width/w)+'"');
 }
 function publicationIntro(l){
  const count=P.works.items.filter(v=>v.kind==='publication').length,source=D.publicationSource||{status:'unknown',url:I.orcid?.url};
@@ -856,9 +857,39 @@ function healthCardArt(v,l,theme){
  return svg(w,h,v.repository+' · '+T(l,'Workflow samples','工作流样本'),b);
 }
 const healthPanel=l=>healthRows.length?centered(healthRows.map(v=>cardPicture(healthKey(l,v),v.repository+' · '+v.successes+'/'+v.completed+' · '+(v.latestConclusion||v.latestStatus),v.latestUrl)).join('\n')):'';
+// GitHub renders SVG images as non-interactive replaced elements. A native one-cell
+// table is the shared boundary for a card with multiple independent destinations.
+// Both the repository and PR are real anchors; no SVG-internal links or detached rails.
+const contributorRows=C.contributorPortfolio.projects;
+const contributorWork=(v,l)=>({kind:'contribution',title:v.repository,url:v.url,description:v.description||'',language:v.language,stars:v.stars,forks:v.forks,archived:v.archived,metadata:[num(v.mergedPullRequests)+' '+T(l,v.mergedPullRequests===1?'merged PR':'merged PRs','已合并 PR')]});
+const contributorKey=(l,v)=>workCardStem(l,contributorWork(v,l));
+const evidenceKey=(l,v)=>workCardStem(l,{kind:'contribution-evidence',url:v.lastPullRequestUrl,title:v.repository});
+function contributorEvidenceArt(v,l,theme,w,width){
+ const t=themes[theme],p=24,linkColor=theme==='dark'?'#4493f8':'#0969da',muted=theme==='dark'?'#9198a1':'#59636e',green=theme==='dark'?'#3fb950':'#1a7f37';
+ const label=T(l,'Latest merged contribution','最近合并贡献')+' · #'+v.lastPullRequestNumber;
+ const lines=split(v.lastPullRequestTitle||'',(w-2*p-34)/23);
+ const h=44+lines.length*31+34;
+ let b=line(p,1,w-p,1,t.line,1,.42);
+ b+='<g transform="translate(25 18)" fill="none" stroke="'+green+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3" r="3"/><circle cx="5" cy="22" r="3"/><circle cx="18" cy="3" r="3"/><path d="M5 6V19 M18 6V9Q18 15 5 15"/></g>';
+ b+=text(59,32,label,20,muted,{weight:550});
+ b+=labelLines(lines,59,63,23,linkColor,31,{weight:600});
+ b+=text(59,63+lines.length*31,date(v.lastMergedAt),19,muted);
+ return svg(w,h,label,b).replace('width="'+w+'" height="'+h+'"','width="'+width+'" height="'+Math.round(h*width/w)+'"');
+}
+function contributorPicture(key,alt,href){
+ const asset=(device,theme)=>'./assets/atelier/'+key+'-'+device+'-'+theme+'.svg';
+ const pic='<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="'+asset('mobile','dark')+'"><source media="(max-width: 640px)" srcset="'+asset('mobile','light')+'"><source media="(prefers-color-scheme: dark)" srcset="'+asset('desktop','dark')+'"><img src="'+asset('desktop','light')+'" alt="'+esc(alt)+'"></picture>';
+ return href?'<a href="'+esc(href)+'">'+pic+'</a>':pic;
+}
 function contributorPanel(l){
- const t=(a,b)=>T(l,a,b),rows=C.contributorPortfolio.projects.map(v=>record(v.repository,v.url,[num(v.mergedPullRequests)+' '+t('merged PRs','已合并 PR'),v.language,v.stars==null?'':num(v.stars)+' stars',v.forks==null?'':num(v.forks)+' forks'],v.description||'',v.lastPullRequestUrl?[{title:'#'+v.lastPullRequestNumber+' · '+v.lastPullRequestTitle,href:v.lastPullRequestUrl,meta:[date(v.lastMergedAt)]}]:[]));
- return rows.length?'<h3 align="center">'+t('Contributor portfolio','开源贡献作品集')+'</h3>\n\n'+recordList(rows):'';
+ const title=T(l,'Contributor portfolio','开源贡献作品集');
+ const cards=contributorRows.map(v=>{
+  const w=contributorWork(v,l),alt=[w.title,w.description,w.language,w.stars==null?'':num(w.stars)+' stars',w.forks==null?'':num(w.forks)+' forks',...w.metadata].filter(Boolean).join(' · ');
+  const header=contributorPicture(contributorKey(l,v),alt,v.url);
+  const evidence=v.lastPullRequestUrl?contributorPicture(evidenceKey(l,v),T(l,'Latest merged contribution','最近合并贡献')+' #'+v.lastPullRequestNumber+' · '+v.lastPullRequestTitle+' · '+date(v.lastMergedAt),v.lastPullRequestUrl):'';
+  return '<table align="center"><tbody><tr><td align="center">'+header+(evidence?'<br>\n'+evidence:'')+'</td></tr></tbody></table>';
+ });
+ return cards.length?'<h3 align="center">'+title+'</h3>\n\n'+cards.join('\n\n'):'';
 }
 
 function sharedBrand(l){
@@ -946,6 +977,7 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
 }
 for(const theme of Object.keys(themes)){
  for(const l of ['en','zh'])for(const group of workGroups(l)){const h=Math.max(...group.items.map(v=>workCardLayout(v,l).h));for(const v of group.items)await save(workCardStem(l,v)+'-'+theme+'.svg',workCardArt(v,l,theme,h));}
+ for(const l of ['en','zh'])for(const v of contributorRows)for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){const item=contributorWork(v,l),suffix='-'+device+'-'+theme+'.svg';await save(contributorKey(l,v)+suffix,workCardArt(item,l,theme,workCardLayout(item,l,w).h,{framed:false,w,width}));if(v.lastPullRequestUrl)await save(evidenceKey(l,v)+suffix,contributorEvidenceArt(v,l,theme,w,width));}
  for(const l of ['en','zh'])for(const v of healthRows)await save(healthKey(l,v)+'-'+theme+'.svg',healthCardArt(v,l,theme));
  for(const l of ['en','zh']){const rows=liveRows(l);for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
  for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));

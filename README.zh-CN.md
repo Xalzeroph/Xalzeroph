@@ -156,9 +156,10 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<ul>
-<li><strong><a href="https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt">requirements.txt</a></strong> · <sub>pypi · 123 B</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt">requirements.txt</a></strong><br>
+<sub>pypi · 123 B</sub></td></tr>
+</tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Noetrium/tree/main">
@@ -171,29 +172,50 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<ul>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/bootstrap/Dockerfile">deploy/bootstrap/Dockerfile</a></strong> · <sub>oci · 1,733 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/compose.yaml">deploy/compose.yaml</a></strong> · <sub>oci · 1,270 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/Dockerfile">deploy/Dockerfile</a></strong> · <sub>oci · 3,047 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/compose.yaml">deploy/environments/base/compose.yaml</a></strong> · <sub>oci · 937 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/Dockerfile">deploy/environments/base/Dockerfile</a></strong> · <sub>oci · 1,074 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/compose.yaml">deploy/environments/embodied/compose.yaml</a></strong> · <sub>oci · 981 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/Dockerfile">deploy/environments/embodied/Dockerfile</a></strong> · <sub>oci · 1,252 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/compose.yaml">deploy/environments/gui/compose.yaml</a></strong> · <sub>oci · 956 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/Dockerfile">deploy/environments/gui/Dockerfile</a></strong> · <sub>oci · 1,181 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/compose.yaml">deploy/environments/minecraft/compose.yaml</a></strong> · <sub>oci · 1,390 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/Dockerfile">deploy/environments/minecraft/Dockerfile</a></strong> · <sub>oci · 3,095 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/compose.yaml">deploy/environments/software/compose.yaml</a></strong> · <sub>oci · 981 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/Dockerfile">deploy/environments/software/Dockerfile</a></strong> · <sub>oci · 1,218 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/compose.yaml">deploy/environments/web/compose.yaml</a></strong> · <sub>oci · 956 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/Dockerfile">deploy/environments/web/Dockerfile</a></strong> · <sub>oci · 1,165 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/test/Dockerfile">deploy/test/Dockerfile</a></strong> · <sub>oci · 215 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json">noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json</a></strong> · <sub>npm · noetrium-minecraft-mineflayer-bridge · 403 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml">pyproject.toml</a></strong> · <sub>pypi · noetrium · 2,194 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/research/benchmarks/alfworld/runtime/Dockerfile">research/benchmarks/alfworld/runtime/Dockerfile</a></strong> · <sub>oci · 2,515 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/rust/Cargo.toml">sdk/rust/Cargo.toml</a></strong> · <sub>cargo · noetrium-machine-sdk · 194 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/typescript/package.json">sdk/typescript/package.json</a></strong> · <sub>npm · @noetrium/machine-sdk · 152 B</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/bootstrap/Dockerfile">deploy/bootstrap/Dockerfile</a></strong><br>
+<sub>oci · 1,733 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/compose.yaml">deploy/compose.yaml</a></strong><br>
+<sub>oci · 1,270 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/Dockerfile">deploy/Dockerfile</a></strong><br>
+<sub>oci · 3,047 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/compose.yaml">deploy/environments/base/compose.yaml</a></strong><br>
+<sub>oci · 937 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/Dockerfile">deploy/environments/base/Dockerfile</a></strong><br>
+<sub>oci · 1,074 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/compose.yaml">deploy/environments/embodied/compose.yaml</a></strong><br>
+<sub>oci · 981 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/Dockerfile">deploy/environments/embodied/Dockerfile</a></strong><br>
+<sub>oci · 1,252 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/compose.yaml">deploy/environments/gui/compose.yaml</a></strong><br>
+<sub>oci · 956 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/Dockerfile">deploy/environments/gui/Dockerfile</a></strong><br>
+<sub>oci · 1,181 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/compose.yaml">deploy/environments/minecraft/compose.yaml</a></strong><br>
+<sub>oci · 1,390 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/Dockerfile">deploy/environments/minecraft/Dockerfile</a></strong><br>
+<sub>oci · 3,095 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/compose.yaml">deploy/environments/software/compose.yaml</a></strong><br>
+<sub>oci · 981 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/Dockerfile">deploy/environments/software/Dockerfile</a></strong><br>
+<sub>oci · 1,218 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/compose.yaml">deploy/environments/web/compose.yaml</a></strong><br>
+<sub>oci · 956 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/Dockerfile">deploy/environments/web/Dockerfile</a></strong><br>
+<sub>oci · 1,165 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/test/Dockerfile">deploy/test/Dockerfile</a></strong><br>
+<sub>oci · 215 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json">noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json</a></strong><br>
+<sub>npm · noetrium-minecraft-mineflayer-bridge · 403 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml">pyproject.toml</a></strong><br>
+<sub>pypi · noetrium · 2,194 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/research/benchmarks/alfworld/runtime/Dockerfile">research/benchmarks/alfworld/runtime/Dockerfile</a></strong><br>
+<sub>oci · 2,515 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/rust/Cargo.toml">sdk/rust/Cargo.toml</a></strong><br>
+<sub>cargo · noetrium-machine-sdk · 194 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/typescript/package.json">sdk/typescript/package.json</a></strong><br>
+<sub>npm · @noetrium/machine-sdk · 152 B</sub></td></tr>
+</tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/AnchorBell/tree/main">
@@ -206,10 +228,12 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<ul>
-<li><strong><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml">Cargo.toml</a></strong> · <sub>cargo · 387 B</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/engine/Cargo.toml">engine/Cargo.toml</a></strong> · <sub>cargo · anchorbell-engine · 951 B</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml">Cargo.toml</a></strong><br>
+<sub>cargo · 387 B</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/engine/Cargo.toml">engine/Cargo.toml</a></strong><br>
+<sub>cargo · anchorbell-engine · 951 B</sub></td></tr>
+</tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Charterion/tree/main">
@@ -222,9 +246,10 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<ul>
-<li><strong><a href="https://github.com/Xalzeroph/Charterion/blob/main/package.json">package.json</a></strong> · <sub>npm · charterion · 4,468 B</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Charterion/blob/main/package.json">package.json</a></strong><br>
+<sub>npm · charterion · 4,468 B</sub></td></tr>
+</tbody></table>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">
@@ -237,9 +262,10 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 </a>
 </p>
 
-<ul>
-<li><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt">requirements.txt</a></strong> · <sub>pypi · 751 B</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt">requirements.txt</a></strong><br>
+<sub>pypi · 751 B</sub></td></tr>
+</tbody></table>
 
 </details>
 
@@ -257,12 +283,16 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <details>
 <summary><b>版本发布记录</b></summary>
 
-<ul>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0">Noetrium v1.0.0</a></strong> · <sub>Noetrium · v1.0.0 · 2026-10-13</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0">Charterion v0.5.0</a></strong> · <sub>Charterion · v0.5.0 · 2026-08-31</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1">Charterion v0.4.1</a></strong> · <sub>Charterion · v0.4.1 · 2026-08-31</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0">论文库 v1.0 — 按模型类型六分类</a></strong> · <sub>math_modeling-agent · v1.0 · 2026-05-11</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0">Noetrium v1.0.0</a></strong><br>
+<sub>Noetrium · v1.0.0 · 2026-10-13</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0">Charterion v0.5.0</a></strong><br>
+<sub>Charterion · v0.5.0 · 2026-08-31</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1">Charterion v0.4.1</a></strong><br>
+<sub>Charterion · v0.4.1 · 2026-08-31</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0">论文库 v1.0 — 按模型类型六分类</a></strong><br>
+<sub>math_modeling-agent · v1.0 · 2026-05-11</sub></td></tr>
+</tbody></table>
 
 </details>
 
@@ -272,36 +302,26 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <h3 align="center">开源贡献作品集</h3>
 
-<ul>
-<li><p><strong><a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></strong><br>
-<sub>2 已合并 PR · Python · 50,523 stars · 8,795 forks</sub><br>
-Your lightweight open-source personal agent.<br>
-<a href="https://github.com/HKUDS/nanobot/pull/5867">#5867 · fix(files): decode BOM-marked text correctly</a> <sub>2026-09-22</sub></p></li>
-<li><p><strong><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></strong><br>
-<sub>1 已合并 PR · TypeScript · 94,811 stars · 12,724 forks</sub><br>
-🙌 OpenHands: AI-Driven Development<br>
-<a href="https://github.com/OpenHands/OpenHands/pull/17544">#17544 · ci(docker): verify agent server version in image</a> <sub>2026-10-20</sub></p></li>
-<li><p><strong><a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a></strong><br>
-<sub>2 已合并 PR · Python · 8,785 stars · 4,041 forks</sub><br>
-Unified framework for robot learning with multi-physics/renderer support<br>
-<a href="https://github.com/isaac-sim/IsaacLab/pull/7893">#7893 · Fix DelayBuffer state mutation on invalid lag</a> <sub>2026-09-22</sub></p></li>
-<li><p><strong><a href="https://github.com/00zero-zero/pair-engineering-lab">00zero-zero/pair-engineering-lab</a></strong><br>
-<sub>99 已合并 PR · 0 stars · 0 forks</sub><br>
-Independent, reviewable engineering contributions for real pair-programming and collaboration practice.<br>
-<a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100">#100 · docs: add Secret rotation</a> <sub>2026-09-21</sub></p></li>
-<li><p><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes">00zero-zero/agent-runtime-engineering-notes</a></strong><br>
-<sub>58 已合并 PR · 0 stars · 0 forks</sub><br>
-Engineering notes on agent runtimes, orchestration, observability, and experiment systems.<br>
-<a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">#73 · docs: add metric provenance guide</a> <sub>2026-09-22</sub></p></li>
-<li><p><strong><a href="https://github.com/00zero-zero/github-collaboration-lab">00zero-zero/github-collaboration-lab</a></strong><br>
-<sub>16 已合并 PR · PowerShell · 0 stars · 0 forks</sub><br>
-Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.<br>
-<a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38">#38 · chore: add markdownlint configuration</a> <sub>2026-09-21</sub></p></li>
-<li><p><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes">00zero-zero/research-reproducibility-notes</a></strong><br>
-<sub>10 已合并 PR · 0 stars · 0 forks</sub><br>
-Practical notes on reproducible experiments, Git workflows, and research infrastructure.<br>
-<a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20">#20 · docs: add hardware provenance guide</a> <sub>2026-09-21</sub></p></li>
-</ul>
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/HKUDS/nanobot"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-b5367ac7da29de98-desktop-light.svg" alt="HKUDS/nanobot · Your lightweight open-source personal agent. · Python · 50,523 stars · 8,795 forks · 2 已合并 PR"></picture></a><br>
+<a href="https://github.com/HKUDS/nanobot/pull/5867"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-f14c3c7d35714bbb-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-f14c3c7d35714bbb-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-f14c3c7d35714bbb-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-f14c3c7d35714bbb-desktop-light.svg" alt="最近合并贡献 #5867 · fix(files): decode BOM-marked text correctly · 2026-09-22"></picture></a></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-light.svg" alt="OpenHands/OpenHands · 🙌 OpenHands: AI-Driven Development · TypeScript · 94,811 stars · 12,724 forks · 1 已合并 PR"></picture></a><br>
+<a href="https://github.com/OpenHands/OpenHands/pull/17544"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-295a1b62da75971f-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-295a1b62da75971f-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-295a1b62da75971f-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-295a1b62da75971f-desktop-light.svg" alt="最近合并贡献 #17544 · ci(docker): verify agent server version in image · 2026-10-20"></picture></a></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/isaac-sim/IsaacLab"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-96152a5a95b39a94-desktop-light.svg" alt="isaac-sim/IsaacLab · Unified framework for robot learning with multi-physics/renderer support · Python · 8,785 stars · 4,041 forks · 2 已合并 PR"></picture></a><br>
+<a href="https://github.com/isaac-sim/IsaacLab/pull/7893"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-8535b365aa8aa5b9-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-8535b365aa8aa5b9-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-8535b365aa8aa5b9-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-8535b365aa8aa5b9-desktop-light.svg" alt="最近合并贡献 #7893 · Fix DelayBuffer state mutation on invalid lag · 2026-09-22"></picture></a></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/00zero-zero/pair-engineering-lab"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-a5bfebb5725fbb8c-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-a5bfebb5725fbb8c-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-a5bfebb5725fbb8c-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-a5bfebb5725fbb8c-desktop-light.svg" alt="00zero-zero/pair-engineering-lab · Independent, reviewable engineering contributions for real pair-programming and collaboration practice. · 0 stars · 0 forks · 99 已合并 PR"></picture></a><br>
+<a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-52d4df5c791d9e1d-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-52d4df5c791d9e1d-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-52d4df5c791d9e1d-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-52d4df5c791d9e1d-desktop-light.svg" alt="最近合并贡献 #100 · docs: add Secret rotation · 2026-09-21"></picture></a></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-d2df05f8d3802995-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-d2df05f8d3802995-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-d2df05f8d3802995-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-d2df05f8d3802995-desktop-light.svg" alt="00zero-zero/agent-runtime-engineering-notes · Engineering notes on agent runtimes, orchestration, observability, and experiment systems. · 0 stars · 0 forks · 58 已合并 PR"></picture></a><br>
+<a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-59a1fa474d5cced9-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-59a1fa474d5cced9-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-59a1fa474d5cced9-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-59a1fa474d5cced9-desktop-light.svg" alt="最近合并贡献 #73 · docs: add metric provenance guide · 2026-09-22"></picture></a></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/00zero-zero/github-collaboration-lab"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-41c3f11fa06f37b9-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-41c3f11fa06f37b9-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-41c3f11fa06f37b9-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-41c3f11fa06f37b9-desktop-light.svg" alt="00zero-zero/github-collaboration-lab · Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples. · PowerShell · 0 stars · 0 forks · 16 已合并 PR"></picture></a><br>
+<a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-de46980e0096671e-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-de46980e0096671e-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-de46980e0096671e-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-de46980e0096671e-desktop-light.svg" alt="最近合并贡献 #38 · chore: add markdownlint configuration · 2026-09-21"></picture></a></td></tr></tbody></table>
+
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/00zero-zero/research-reproducibility-notes"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-8318203308c1a965-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-8318203308c1a965-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-8318203308c1a965-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-8318203308c1a965-desktop-light.svg" alt="00zero-zero/research-reproducibility-notes · Practical notes on reproducible experiments, Git workflows, and research infrastructure. · 0 stars · 0 forks · 10 已合并 PR"></picture></a><br>
+<a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-29d768d83eee443e-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-29d768d83eee443e-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-29d768d83eee443e-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-29d768d83eee443e-desktop-light.svg" alt="最近合并贡献 #20 · docs: add hardware provenance guide · 2026-09-21"></picture></a></td></tr></tbody></table>
 
 <p align="center">
 <picture>
@@ -315,80 +335,152 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 <details>
 <summary><b>PR 编年记录</b></summary>
 
-<ul>
-<li><strong><a href="https://github.com/browser-use/browser-harness/pull/835">fix(ipc): preserve live Unix daemon endpoints</a></strong> · <sub>browser-use/browser-harness #835 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/browser-use/browser-harness/pull/834">fix(recorder): use event activity for idle rollover</a></strong> · <sub>browser-use/browser-harness #834 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/browser-use/browser-harness/pull/832">fix(paths): harden private directories on Windows</a></strong> · <sub>browser-use/browser-harness #832 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/427">fix(hdc): isolate screenshot temp files</a></strong> · <sub>zai-org/Open-AutoGLM #427 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/425">fix(adb): report failed app launches</a></strong> · <sub>zai-org/Open-AutoGLM #425 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a></strong> · <sub>OpenHands/OpenHands #17542 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/25">docs: add artifact retention policy</a></strong> · <sub>00zero-zero/research-reproducibility-notes #25 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/24">docs: add experiment failure taxonomy</a></strong> · <sub>00zero-zero/research-reproducibility-notes #24 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/23">docs: add trial identity guide</a></strong> · <sub>00zero-zero/research-reproducibility-notes #23 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/21">docs: add dataset snapshot contract</a></strong> · <sub>00zero-zero/research-reproducibility-notes #21 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/22">docs: add evaluator determinism guide</a></strong> · <sub>00zero-zero/research-reproducibility-notes #22 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/32">docs: add release tag integrity guide</a></strong> · <sub>00zero-zero/github-collaboration-lab #32 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/39">ci: validate Markdown</a></strong> · <sub>00zero-zero/github-collaboration-lab #39 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/31">docs: add fork remote hygiene guide</a></strong> · <sub>00zero-zero/github-collaboration-lab #31 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/30">docs: add review re-request guide</a></strong> · <sub>00zero-zero/github-collaboration-lab #30 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/29">docs: add merge queue safety guide</a></strong> · <sub>00zero-zero/github-collaboration-lab #29 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/28">docs: add CODEOWNERS scope guide</a></strong> · <sub>00zero-zero/github-collaboration-lab #28 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21">docs: add runtime backpressure guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #21 · CLOSED · 2026-12-02</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4150">fix: remove stale sleep listener after bed timeout</a></strong> · <sub>PrismarineJS/mineflayer #4150 · OPEN · 2026-11-17</sub></li>
-<li><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong> · <sub>OpenHands/OpenHands #17544 · MERGED · 2026-10-20</sub></li>
-<li><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7901">fix(physx): handle collection deletion events safely</a></strong> · <sub>isaac-sim/IsaacLab #7901 · OPEN · 2026-10-19</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4156">fix(bed): remove sleep listener after timeout</a></strong> · <sub>PrismarineJS/mineflayer #4156 · OPEN · 2026-10-10</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4153">Fix empty title text components</a></strong> · <sub>PrismarineJS/mineflayer #4153 · OPEN · 2026-10-10</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4155">Restore book state after write failures</a></strong> · <sub>PrismarineJS/mineflayer #4155 · OPEN · 2026-10-10</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4154">Clear stale scoreboard display slots</a></strong> · <sub>PrismarineJS/mineflayer #4154 · OPEN · 2026-10-10</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4149">Fix overlapping chat patterns after partial pattern sets</a></strong> · <sub>PrismarineJS/mineflayer #4149 · OPEN · 2026-10-10</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4148">Fix entity placement wait after unrelated spawns</a></strong> · <sub>PrismarineJS/mineflayer #4148 · OPEN · 2026-10-10</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4151">fix: keep waiting for the placed entity</a></strong> · <sub>PrismarineJS/mineflayer #4151 · OPEN · 2026-10-03</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4133">Fix explosion damage calculations for non-player entity sizes</a></strong> · <sub>PrismarineJS/mineflayer #4133 · OPEN · 2026-10-03</sub></li>
-<li><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4152">fix: handle rejected creative slot clears</a></strong> · <sub>PrismarineJS/mineflayer #4152 · OPEN · 2026-10-03</sub></li>
-<li><strong><a href="https://github.com/huggingface/lerobot/pull/4680">Fix programmatic policy loading of checkpoint processors</a></strong> · <sub>huggingface/lerobot #4680 · OPEN · 2026-10-02</sub></li>
-<li><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7902">fix(frame-transformer): keep duplicate implicit offsets distinct</a></strong> · <sub>isaac-sim/IsaacLab #7902 · MERGED · 2026-09-25</sub></li>
-<li><strong><a href="https://github.com/huggingface/lerobot/pull/4683">fix(record): persist action returned by robot</a></strong> · <sub>huggingface/lerobot #4683 · OPEN · 2026-09-23</sub></li>
-<li><strong><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></strong> · <sub>HKUDS/nanobot #5867 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/HKUDS/nanobot/pull/5868">fix(exec): invoke quoted Windows executable without arguments</a></strong> · <sub>HKUDS/nanobot #5868 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/browser-use/jev-ultrafast/pull/121">fix(browser): close target when initialization fails</a></strong> · <sub>browser-use/jev-ultrafast #121 · CLOSED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #73 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72">docs: add environment capability negotiation guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #72 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/71">docs: add resource garbage collection guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #71 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/70">docs: add runtime image identity guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #70 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/69">docs: add communication visibility guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #69 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/68">docs: add warm pool isolation guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #68 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/67">docs: add configuration layering guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #67 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/66">docs: add cache invalidation guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #66 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/65">docs: add effect reconciliation guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #65 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/64">docs: add duplicate suppression guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #64 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/63">docs: add content addressed storage guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #63 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/62">docs: add temporary file lifecycle guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #62 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/61">docs: add accelerator allocation guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #61 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/60">docs: add executor isolation guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #60 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/59">docs: add shared state conflicts guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #59 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/58">docs: add message ordering guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #58 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/57">docs: add human intervention boundary guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #57 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/56">docs: add nested runtime ownership guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #56 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/55">docs: add benchmark binding guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #55 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/54">docs: add trial identity guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #54 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/53">docs: add scorer determinism guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #53 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/52">docs: add evaluator isolation guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #52 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/51">docs: add dependency pinning guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #51 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/50">docs: add plugin versioning guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #50 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/49">docs: add tool schema evolution guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #49 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/48">docs: add feature flag provenance guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #48 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/47">docs: add config snapshot guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #47 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/46">docs: add heartbeat liveness guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #46 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/45">docs: add priority inversion guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #45 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/44">docs: add batching boundaries guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #44 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/43">docs: add workspace snapshot guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #43 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/42">docs: add orphan reaping guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #42 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/41">docs: add event ordering guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #41 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/40">docs: add cache identity guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #40 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39">docs: add fair scheduling guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #39 · MERGED · 2026-09-22</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38">docs: add load shedding guide</a></strong> · <sub>00zero-zero/agent-runtime-engineering-notes #38 · MERGED · 2026-09-22</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/browser-use/browser-harness/pull/835">fix(ipc): preserve live Unix daemon endpoints</a></strong><br>
+<sub>browser-use/browser-harness #835 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/browser-use/browser-harness/pull/834">fix(recorder): use event activity for idle rollover</a></strong><br>
+<sub>browser-use/browser-harness #834 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/browser-use/browser-harness/pull/832">fix(paths): harden private directories on Windows</a></strong><br>
+<sub>browser-use/browser-harness #832 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/427">fix(hdc): isolate screenshot temp files</a></strong><br>
+<sub>zai-org/Open-AutoGLM #427 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/425">fix(adb): report failed app launches</a></strong><br>
+<sub>zai-org/Open-AutoGLM #425 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a></strong><br>
+<sub>OpenHands/OpenHands #17542 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/25">docs: add artifact retention policy</a></strong><br>
+<sub>00zero-zero/research-reproducibility-notes #25 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/24">docs: add experiment failure taxonomy</a></strong><br>
+<sub>00zero-zero/research-reproducibility-notes #24 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/23">docs: add trial identity guide</a></strong><br>
+<sub>00zero-zero/research-reproducibility-notes #23 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/21">docs: add dataset snapshot contract</a></strong><br>
+<sub>00zero-zero/research-reproducibility-notes #21 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/22">docs: add evaluator determinism guide</a></strong><br>
+<sub>00zero-zero/research-reproducibility-notes #22 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/32">docs: add release tag integrity guide</a></strong><br>
+<sub>00zero-zero/github-collaboration-lab #32 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/39">ci: validate Markdown</a></strong><br>
+<sub>00zero-zero/github-collaboration-lab #39 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/31">docs: add fork remote hygiene guide</a></strong><br>
+<sub>00zero-zero/github-collaboration-lab #31 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/30">docs: add review re-request guide</a></strong><br>
+<sub>00zero-zero/github-collaboration-lab #30 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/29">docs: add merge queue safety guide</a></strong><br>
+<sub>00zero-zero/github-collaboration-lab #29 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/28">docs: add CODEOWNERS scope guide</a></strong><br>
+<sub>00zero-zero/github-collaboration-lab #28 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21">docs: add runtime backpressure guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #21 · CLOSED · 2026-12-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4150">fix: remove stale sleep listener after bed timeout</a></strong><br>
+<sub>PrismarineJS/mineflayer #4150 · OPEN · 2026-11-17</sub></td></tr>
+<tr><td><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong><br>
+<sub>OpenHands/OpenHands #17544 · MERGED · 2026-10-20</sub></td></tr>
+<tr><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7901">fix(physx): handle collection deletion events safely</a></strong><br>
+<sub>isaac-sim/IsaacLab #7901 · OPEN · 2026-10-19</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4156">fix(bed): remove sleep listener after timeout</a></strong><br>
+<sub>PrismarineJS/mineflayer #4156 · OPEN · 2026-10-10</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4153">Fix empty title text components</a></strong><br>
+<sub>PrismarineJS/mineflayer #4153 · OPEN · 2026-10-10</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4155">Restore book state after write failures</a></strong><br>
+<sub>PrismarineJS/mineflayer #4155 · OPEN · 2026-10-10</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4154">Clear stale scoreboard display slots</a></strong><br>
+<sub>PrismarineJS/mineflayer #4154 · OPEN · 2026-10-10</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4149">Fix overlapping chat patterns after partial pattern sets</a></strong><br>
+<sub>PrismarineJS/mineflayer #4149 · OPEN · 2026-10-10</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4148">Fix entity placement wait after unrelated spawns</a></strong><br>
+<sub>PrismarineJS/mineflayer #4148 · OPEN · 2026-10-10</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4151">fix: keep waiting for the placed entity</a></strong><br>
+<sub>PrismarineJS/mineflayer #4151 · OPEN · 2026-10-03</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4133">Fix explosion damage calculations for non-player entity sizes</a></strong><br>
+<sub>PrismarineJS/mineflayer #4133 · OPEN · 2026-10-03</sub></td></tr>
+<tr><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4152">fix: handle rejected creative slot clears</a></strong><br>
+<sub>PrismarineJS/mineflayer #4152 · OPEN · 2026-10-03</sub></td></tr>
+<tr><td><strong><a href="https://github.com/huggingface/lerobot/pull/4680">Fix programmatic policy loading of checkpoint processors</a></strong><br>
+<sub>huggingface/lerobot #4680 · OPEN · 2026-10-02</sub></td></tr>
+<tr><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7902">fix(frame-transformer): keep duplicate implicit offsets distinct</a></strong><br>
+<sub>isaac-sim/IsaacLab #7902 · MERGED · 2026-09-25</sub></td></tr>
+<tr><td><strong><a href="https://github.com/huggingface/lerobot/pull/4683">fix(record): persist action returned by robot</a></strong><br>
+<sub>huggingface/lerobot #4683 · OPEN · 2026-09-23</sub></td></tr>
+<tr><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></strong><br>
+<sub>HKUDS/nanobot #5867 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5868">fix(exec): invoke quoted Windows executable without arguments</a></strong><br>
+<sub>HKUDS/nanobot #5868 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/browser-use/jev-ultrafast/pull/121">fix(browser): close target when initialization fails</a></strong><br>
+<sub>browser-use/jev-ultrafast #121 · CLOSED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #73 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72">docs: add environment capability negotiation guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #72 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/71">docs: add resource garbage collection guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #71 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/70">docs: add runtime image identity guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #70 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/69">docs: add communication visibility guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #69 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/68">docs: add warm pool isolation guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #68 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/67">docs: add configuration layering guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #67 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/66">docs: add cache invalidation guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #66 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/65">docs: add effect reconciliation guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #65 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/64">docs: add duplicate suppression guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #64 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/63">docs: add content addressed storage guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #63 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/62">docs: add temporary file lifecycle guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #62 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/61">docs: add accelerator allocation guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #61 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/60">docs: add executor isolation guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #60 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/59">docs: add shared state conflicts guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #59 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/58">docs: add message ordering guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #58 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/57">docs: add human intervention boundary guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #57 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/56">docs: add nested runtime ownership guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #56 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/55">docs: add benchmark binding guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #55 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/54">docs: add trial identity guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #54 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/53">docs: add scorer determinism guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #53 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/52">docs: add evaluator isolation guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #52 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/51">docs: add dependency pinning guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #51 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/50">docs: add plugin versioning guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #50 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/49">docs: add tool schema evolution guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #49 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/48">docs: add feature flag provenance guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #48 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/47">docs: add config snapshot guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #47 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/46">docs: add heartbeat liveness guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #46 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/45">docs: add priority inversion guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #45 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/44">docs: add batching boundaries guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #44 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/43">docs: add workspace snapshot guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #43 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/42">docs: add orphan reaping guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #42 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/41">docs: add event ordering guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #41 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/40">docs: add cache identity guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #40 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39">docs: add fair scheduling guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #39 · MERGED · 2026-09-22</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38">docs: add load shedding guide</a></strong><br>
+<sub>00zero-zero/agent-runtime-engineering-notes #38 · MERGED · 2026-09-22</sub></td></tr>
+</tbody></table>
 
 </details>
 
@@ -475,54 +567,100 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 <details>
 <summary><b>其他历史里程碑</b></summary>
 
-<ul>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34">00zero-zero/agent-runtime-engineering-notes#34</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/30">00zero-zero/agent-runtime-engineering-notes#30</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong>native</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/32">00zero-zero/agent-runtime-engineering-notes#32</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong>research-platform</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong>graphics</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/31">00zero-zero/agent-runtime-engineering-notes#31</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/28">00zero-zero/agent-runtime-engineering-notes#28</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/36">00zero-zero/agent-runtime-engineering-notes#36</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong>vector</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong>blender</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37">00zero-zero/agent-runtime-engineering-notes#37</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong>figures</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/26">00zero-zero/agent-runtime-engineering-notes#26</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/27">00zero-zero/agent-runtime-engineering-notes#27</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Charterion/stargazers">Charterion · 5 星标</a></strong> · <sub>2026-12-02 · 星标里程碑</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/MCFig/stargazers">MCFig · 1 星标</a></strong> · <sub>2026-12-02 · 星标里程碑</sub></li>
-<li><strong>minecraft</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 1 派生</a></strong> · <sub>2026-12-02 · 派生里程碑</sub></li>
-<li><strong>scientific-workflows</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/29">00zero-zero/agent-runtime-engineering-notes#29</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 2 派生</a></strong> · <sub>2026-12-02 · 派生里程碑</sub></li>
-<li><strong>mcfig</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong>scientific</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/35">00zero-zero/agent-runtime-engineering-notes#35</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></strong> · <sub>2026-12-02 · 创建仓库</sub></li>
-<li><strong>ai-research</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements">Pair Extraordinaire</a></strong> · <sub>2026-12-02 · 成就</sub></li>
-<li><strong>experiment-tracking</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong>publication</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/33">00zero-zero/agent-runtime-engineering-notes#33</a></strong> · <sub>2026-12-02 · 已合并 PR</sub></li>
-<li><strong>programmatic</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong>optics</strong> · <sub>2026-12-02 · 新增研究主题</sub></li>
-<li><strong><a href="https://github.com/Xalzeroph/Noetrium/watchers">Noetrium · 1 订阅</a></strong> · <sub>2026-09-24 · 订阅里程碑</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37">00zero-zero/agent-runtime-engineering-notes#37</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/26">00zero-zero/agent-runtime-engineering-notes#26</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/31">00zero-zero/agent-runtime-engineering-notes#31</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34">00zero-zero/agent-runtime-engineering-notes#34</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/35">00zero-zero/agent-runtime-engineering-notes#35</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/29">00zero-zero/agent-runtime-engineering-notes#29</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/27">00zero-zero/agent-runtime-engineering-notes#27</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/32">00zero-zero/agent-runtime-engineering-notes#32</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/36">00zero-zero/agent-runtime-engineering-notes#36</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/28">00zero-zero/agent-runtime-engineering-notes#28</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/33">00zero-zero/agent-runtime-engineering-notes#33</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-<li><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/30">00zero-zero/agent-runtime-engineering-notes#30</a></strong> · <sub>2026-09-22 · 已合并 PR</sub></li>
-</ul>
+<table><tbody>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34">00zero-zero/agent-runtime-engineering-notes#34</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/30">00zero-zero/agent-runtime-engineering-notes#30</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong>native</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/32">00zero-zero/agent-runtime-engineering-notes#32</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong>research-platform</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong>graphics</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/31">00zero-zero/agent-runtime-engineering-notes#31</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/28">00zero-zero/agent-runtime-engineering-notes#28</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/36">00zero-zero/agent-runtime-engineering-notes#36</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong>vector</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong>blender</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37">00zero-zero/agent-runtime-engineering-notes#37</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong>figures</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/26">00zero-zero/agent-runtime-engineering-notes#26</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/27">00zero-zero/agent-runtime-engineering-notes#27</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Charterion/stargazers">Charterion · 5 星标</a></strong><br>
+<sub>2026-12-02 · 星标里程碑</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/MCFig/stargazers">MCFig · 1 星标</a></strong><br>
+<sub>2026-12-02 · 星标里程碑</sub></td></tr>
+<tr><td><strong>minecraft</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 1 派生</a></strong><br>
+<sub>2026-12-02 · 派生里程碑</sub></td></tr>
+<tr><td><strong>scientific-workflows</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/29">00zero-zero/agent-runtime-engineering-notes#29</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 2 派生</a></strong><br>
+<sub>2026-12-02 · 派生里程碑</sub></td></tr>
+<tr><td><strong>mcfig</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong>scientific</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/35">00zero-zero/agent-runtime-engineering-notes#35</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></strong><br>
+<sub>2026-12-02 · 创建仓库</sub></td></tr>
+<tr><td><strong>ai-research</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements">Pair Extraordinaire</a></strong><br>
+<sub>2026-12-02 · 成就</sub></td></tr>
+<tr><td><strong>experiment-tracking</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong>publication</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/33">00zero-zero/agent-runtime-engineering-notes#33</a></strong><br>
+<sub>2026-12-02 · 已合并 PR</sub></td></tr>
+<tr><td><strong>programmatic</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong>optics</strong><br>
+<sub>2026-12-02 · 新增研究主题</sub></td></tr>
+<tr><td><strong><a href="https://github.com/Xalzeroph/Noetrium/watchers">Noetrium · 1 订阅</a></strong><br>
+<sub>2026-09-24 · 订阅里程碑</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37">00zero-zero/agent-runtime-engineering-notes#37</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/26">00zero-zero/agent-runtime-engineering-notes#26</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/31">00zero-zero/agent-runtime-engineering-notes#31</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34">00zero-zero/agent-runtime-engineering-notes#34</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/35">00zero-zero/agent-runtime-engineering-notes#35</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/29">00zero-zero/agent-runtime-engineering-notes#29</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/27">00zero-zero/agent-runtime-engineering-notes#27</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/32">00zero-zero/agent-runtime-engineering-notes#32</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/36">00zero-zero/agent-runtime-engineering-notes#36</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/28">00zero-zero/agent-runtime-engineering-notes#28</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/33">00zero-zero/agent-runtime-engineering-notes#33</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+<tr><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/30">00zero-zero/agent-runtime-engineering-notes#30</a></strong><br>
+<sub>2026-09-22 · 已合并 PR</sub></td></tr>
+</tbody></table>
 
 </details>
 
