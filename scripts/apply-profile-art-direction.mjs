@@ -45,7 +45,7 @@ const typography=mobile=>{const ratio=(mobile?680:1200)/(mobile?360:760);const s
 // Optical spacing is expressed in effective reading pixels, then projected into SVG units.
 const rhythm=mobile=>{const scale=v=>Math.round(v*(mobile?680/360:1200/760));return {edge:scale(20),fine:scale(3),inline:scale(5),close:scale(7),group:scale(12),section:scale(20),gutter:scale(18),bodyLead:scale(23),labelLead:scale(19),noteLead:scale(17),titleLead:scale(29),headingLead:scale(21)};};
 const script='Snell Roundhand, Segoe Script, URW Chancery L, Apple Chancery, Brush Script MT, cursive';
-const text=(x,y,s,size,fill,opt={})=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" font-family="'+(opt.family||face)+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+(opt.weight||400)+'" font-variant-numeric="tabular-nums" text-anchor="'+(opt.anchor||'start')+'"'+(opt.spacing?' letter-spacing="'+opt.spacing+'"':'')+(opt.length?' textLength="'+fmt(opt.length)+'" lengthAdjust="spacingAndGlyphs"':'')+(opt.italic?' font-style="italic"':'')+'>'+esc(s)+'</text>';
+const text=(x,y,s,size,fill,opt={})=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" font-family="'+(opt.family||face)+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+(opt.weight||400)+'" font-variant-numeric="tabular-nums" text-anchor="'+(opt.anchor||'start')+'"'+(opt.spacing?' letter-spacing="'+opt.spacing+'"':'')+(opt.length?' textLength="'+fmt(opt.length)+'" lengthAdjust="spacingAndGlyphs"':'')+(opt.italic?' font-style="italic"':'')+(opt.halo?' paint-order="stroke fill" stroke="'+opt.halo+'" stroke-width="3.4" stroke-linejoin="round"':'')+'>'+esc(s)+'</text>';
 const line=(x,y,X,Y,color,w=1,op=1)=>'<path d="M'+fmt(x)+' '+fmt(y)+'L'+fmt(X)+' '+fmt(Y)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" opacity="'+op+'"/>';
 const svg=(w,h,title,body)=>'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'" text-rendering="geometricPrecision"><title>'+esc(title)+'</title><style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>'+body+'</svg>\n';
 const units=s=>Array.from(String(s)).reduce((a,c)=>a+(/[^\x00-\x7F]/.test(c)?1:/[ilI.,' ]/.test(c)?.32:/[MW@%]/.test(c)?.9:.61),0);
@@ -565,9 +565,9 @@ async function theoryAtlas(l,theme,mobile){
  b+=image(await png('theory',theme),p,y,iw,ih);
  for(const layer of layers){
   const positions=layer.terms.map((term,j)=>({term,pos:anchors['theory:'+layer.key+':'+j]}));
-  for(const {term,pos} of positions){const x=p+iw*pos[0],yy=y+ih*pos[1]+ty.note*.92;b+=fitText(x,yy,term,ty.small,t.ink,iw*.225,{anchor:'middle',weight:550});}
+  for(const {term,pos} of positions){const x=p+iw*pos[0],yy=y+ih*pos[1]+ty.note*.92;b+=fitText(x,yy,term,ty.small,t.ink,iw*.225,{anchor:'middle',weight:550,halo:theme==='dark'?'#0d1117':'#ffffff'});}
   const ly=y+ih*Math.max(...positions.map(v=>v.pos[1]))+ty.note*2.05;
-  b+=fitText(w/2,ly,layer.name,ty.note,t.accent,inner,{anchor:'middle',weight:650});
+  b+=fitText(w/2,ly,layer.name,ty.note,t.accent,inner,{anchor:'middle',weight:650,halo:theme==='dark'?'#0d1117':'#ffffff'});
  }
  y+=ih+g.close;
  return svg(w,Math.ceil(y+g.close),T(l,'Conceptual knowledge strata','概念知识层级'),b);
@@ -844,7 +844,8 @@ function readme(l,brand){
    healthRows.length?'<h3 align="center">'+t('Workflow samples','工作流样本')+'</h3>':'',healthPanel(l)
   ],
   evolution:[
-   picture('evolution-'+l,t('Three-dimensional contribution landscape and growing serpent','三维贡献景观与生长蛇体')),
+   picture('evolution-'+l,t('Three-dimensional contribution landscape and growing serpent · open interactive view','三维贡献景观与生长蛇体 · 打开交互视图'),I.blog?new URL('arcade.html#spatial',I.blog).href:''),
+   I.blog?centered(anchor(t('Explore the interactive 3D landscape','探索交互式三维景观'),new URL('arcade.html#spatial',I.blog).href)):'',
    details(t('Recorded structural evolution','已记录结构演化'),picture('history-overview-'+l,t('Observed structural evolution','观测结构演化'),I.blog?new URL('archive.html',I.blog).href:'')),
    detailPanel('events',l)
   ],

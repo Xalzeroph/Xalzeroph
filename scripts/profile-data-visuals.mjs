@@ -7,7 +7,7 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
  const poly=(pts,fill,attrs='')=>'<polygon points="'+pts.map(v=>v.map(fmt).join(',')).join(' ')+'" fill="'+fill+'" '+attrs+'/>';
  if(kind==='collaboration'){
   const title=tr('External collaboration portfolio','外部协作贡献分布'),rows=[...D.contributions.collaboration.repositories].sort((a,b)=>b.total-a.total||a.repository.localeCompare(b.repository)),fields=[['commits','Commits','提交'],['pullRequests','Pull requests','PR'],['reviews','Reviews','审查']];
-  const totals=fields.map(([k])=>rows.reduce((sum,r)=>sum+n(r[k]),0)),max=Math.max(1,...rows.map(r=>r.total));let m=header(title,tr('Observed contribution counts · exact values by repository and type','真实观测贡献 · 按仓库与类型精确统计')),b=m.b,y=m.y+ty.number;
+  const totals=fields.map(([k])=>rows.reduce((sum,r)=>sum+n(r[k]),0)),peakCount=Math.max(1,...rows.map(r=>r.total)),rough=peakCount/4,magnitude=10**Math.floor(Math.log10(rough)),step=[1,2,2.5,5,10].map(v=>v*magnitude).find(v=>v>=rough),max=4*step;let m=header(title,tr('Observed contribution counts · exact values by repository and type','真实观测贡献 · 按仓库与类型精确统计')),b=m.b,y=m.y+ty.number;
   fields.forEach(([k,en,zh],i)=>{const x=p+inner*(i+.5)/3;b+=sectionMetric(d,x,y,num(totals[i]),tr(en,zh));b+=rect(x-ty.note*.35,y-ty.number*.85-7,ty.note*.7,4,colors[i],1,2);});y+=ty.label+g.close+g.section;
   const labelW=mobile?inner:inner*.35,countW=mobile?0:inner*.27,barW=mobile?inner-ty.number*2.5:inner-labelW-countW-2*g.gutter,barX=mobile?p:p+labelW+g.gutter,countsX=w-p-countW,barH=ty.label*.53;
   if(!mobile){b+=text(p,y,tr('Repository','仓库'),ty.note,t.muted,{weight:600});fields.forEach((f,i)=>b+=text(countsX+(i+.5)*countW/4,y,tr(['C','PR','R'][i],['提交','PR','审查'][i]),ty.note,colors[i],{anchor:'middle',weight:600}));b+=text(w-p,y,tr('Total','合计'),ty.note,t.muted,{anchor:'end',weight:600});y+=g.group;}
@@ -21,7 +21,7 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
    b+=line(p,y,w-p,y,t.line,.65,.25);y+=g.close;
   }
   y+=ty.note+g.close;
-  for(let j=0;j<=4;j++)b+=text(barX+barW*j/4,y,num(Math.round(max*j/4)),ty.small,t.muted,{anchor:j===0?'start':j===4?'end':'middle'});
+  for(let j=0;j<=4;j++)b+=text(barX+barW*j/4,y,num(j*step),ty.small,t.muted,{anchor:j===0?'start':j===4?'end':'middle'});
   return finish(title,y,b);
  }
  if(kind==='knowledge'){
