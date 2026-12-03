@@ -290,7 +290,7 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 
 <table align="center"><tbody><tr><td align="center"><a href="https://github.com/HKUDS/nanobot"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-b5367ac7da29de98-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-b5367ac7da29de98-desktop-light.svg" alt="HKUDS/nanobot · Your lightweight open-source personal agent. · Python · 50,530 stars · 8,797 forks · 2 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #5867 · 2026-09-22</sub><br><strong><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></strong></td></tr></tbody></table>
 
-<table align="center"><tbody><tr><td align="center"><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-light.svg" alt="OpenHands/OpenHands · 🙌 OpenHands: AI-Driven Development · TypeScript · 94,828 stars · 12,728 forks · 1 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #17544 · 2026-10-20</sub><br><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong></td></tr></tbody></table>
+<table align="center"><tbody><tr><td align="center"><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-9a52ad3981472d7d-desktop-light.svg" alt="OpenHands/OpenHands · 🙌 OpenHands: AI-Driven Development · TypeScript · 94,828 stars · 12,727 forks · 1 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #17544 · 2026-10-20</sub><br><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong></td></tr></tbody></table>
 
 <table align="center"><tbody><tr><td align="center"><a href="https://github.com/isaac-sim/IsaacLab"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/work-card-zh-96152a5a95b39a94-desktop-dark.svg"><img src="./assets/atelier/work-card-zh-96152a5a95b39a94-desktop-light.svg" alt="isaac-sim/IsaacLab · Unified framework for robot learning with multi-physics/renderer support · Python · 8,790 stars · 4,043 forks · 2 已合并 PR"></picture></a></td></tr><tr><td><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture> &nbsp;<sub>最近合并贡献 · #7893 · 2026-09-22</sub><br><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7893">Fix DelayBuffer state mutation on invalid lag</a></strong></td></tr></tbody></table>
 
@@ -316,6 +316,9 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <details>
 <summary><b>PR 编年记录</b></summary>
 
+<details>
+<summary><b>browser-use/browser-harness · 3</b></summary>
+
 <table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/browser-harness/pull/835">fix(ipc): preserve live Unix daemon endpoints</a></strong><br>
@@ -324,12 +327,41 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <sub>browser-use/browser-harness #834 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/browser-harness/pull/832">fix(paths): harden private directories on Windows</a></strong><br>
 <sub>browser-use/browser-harness #832 · 已关闭 · 2026-12-02</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>zai-org/Open-AutoGLM · 2</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/427">fix(hdc): isolate screenshot temp files</a></strong><br>
 <sub>zai-org/Open-AutoGLM #427 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/425">fix(adb): report failed app launches</a></strong><br>
 <sub>zai-org/Open-AutoGLM #425 · 已关闭 · 2026-12-02</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>OpenHands/OpenHands · 2</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a></strong><br>
 <sub>OpenHands/OpenHands #17542 · 已关闭 · 2026-12-02</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong><br>
+<sub>OpenHands/OpenHands #17544 · 已合并 · 2026-10-20</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>00zero-zero/research-reproducibility-notes · 5</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/25">docs: add artifact retention policy</a></strong><br>
 <sub>00zero-zero/research-reproducibility-notes #25 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/24">docs: add experiment failure taxonomy</a></strong><br>
@@ -340,6 +372,15 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <sub>00zero-zero/research-reproducibility-notes #21 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/22">docs: add evaluator determinism guide</a></strong><br>
 <sub>00zero-zero/research-reproducibility-notes #22 · 已关闭 · 2026-12-02</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>00zero-zero/github-collaboration-lab · 6</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/32">docs: add release tag integrity guide</a></strong><br>
 <sub>00zero-zero/github-collaboration-lab #32 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/39">ci: validate Markdown</a></strong><br>
@@ -352,44 +393,17 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <sub>00zero-zero/github-collaboration-lab #29 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/28">docs: add CODEOWNERS scope guide</a></strong><br>
 <sub>00zero-zero/github-collaboration-lab #28 · 已关闭 · 2026-12-02</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>00zero-zero/agent-runtime-engineering-notes · 37</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21">docs: add runtime backpressure guide</a></strong><br>
 <sub>00zero-zero/agent-runtime-engineering-notes #21 · 已关闭 · 2026-12-02</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4150">fix: remove stale sleep listener after bed timeout</a></strong><br>
-<sub>PrismarineJS/mineflayer #4150 · 开放中 · 2026-11-17</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong><br>
-<sub>OpenHands/OpenHands #17544 · 已合并 · 2026-10-20</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7901">fix(physx): handle collection deletion events safely</a></strong><br>
-<sub>isaac-sim/IsaacLab #7901 · 开放中 · 2026-10-19</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4156">fix(bed): remove sleep listener after timeout</a></strong><br>
-<sub>PrismarineJS/mineflayer #4156 · 开放中 · 2026-10-10</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4153">Fix empty title text components</a></strong><br>
-<sub>PrismarineJS/mineflayer #4153 · 开放中 · 2026-10-10</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4155">Restore book state after write failures</a></strong><br>
-<sub>PrismarineJS/mineflayer #4155 · 开放中 · 2026-10-10</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4154">Clear stale scoreboard display slots</a></strong><br>
-<sub>PrismarineJS/mineflayer #4154 · 开放中 · 2026-10-10</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4149">Fix overlapping chat patterns after partial pattern sets</a></strong><br>
-<sub>PrismarineJS/mineflayer #4149 · 开放中 · 2026-10-10</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4148">Fix entity placement wait after unrelated spawns</a></strong><br>
-<sub>PrismarineJS/mineflayer #4148 · 开放中 · 2026-10-10</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4151">fix: keep waiting for the placed entity</a></strong><br>
-<sub>PrismarineJS/mineflayer #4151 · 开放中 · 2026-10-03</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4133">Fix explosion damage calculations for non-player entity sizes</a></strong><br>
-<sub>PrismarineJS/mineflayer #4133 · 开放中 · 2026-10-03</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4152">fix: handle rejected creative slot clears</a></strong><br>
-<sub>PrismarineJS/mineflayer #4152 · 开放中 · 2026-10-03</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/huggingface/lerobot/pull/4680">Fix programmatic policy loading of checkpoint processors</a></strong><br>
-<sub>huggingface/lerobot #4680 · 开放中 · 2026-10-02</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7902">fix(frame-transformer): keep duplicate implicit offsets distinct</a></strong><br>
-<sub>isaac-sim/IsaacLab #7902 · 已合并 · 2026-09-21</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/huggingface/lerobot/pull/4683">fix(record): persist action returned by robot</a></strong><br>
-<sub>huggingface/lerobot #4683 · 开放中 · 2026-09-23</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></strong><br>
-<sub>HKUDS/nanobot #5867 · 已合并 · 2026-09-22</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5868">fix(exec): invoke quoted Windows executable without arguments</a></strong><br>
-<sub>HKUDS/nanobot #5868 · 已合并 · 2026-09-22</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/jev-ultrafast/pull/121">fix(browser): close target when initialization fails</a></strong><br>
-<sub>browser-use/jev-ultrafast #121 · 已关闭 · 2026-09-22</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a></strong><br>
 <sub>00zero-zero/agent-runtime-engineering-notes #73 · 已合并 · 2026-09-22</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72">docs: add environment capability negotiation guide</a></strong><br>
@@ -463,6 +477,87 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38">docs: add load shedding guide</a></strong><br>
 <sub>00zero-zero/agent-runtime-engineering-notes #38 · 已合并 · 2026-09-22</sub></td></tr>
 </tbody></table>
+
+</details>
+
+<details>
+<summary><b>PrismarineJS/mineflayer · 10</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4150">fix: remove stale sleep listener after bed timeout</a></strong><br>
+<sub>PrismarineJS/mineflayer #4150 · 开放中 · 2026-11-17</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4156">fix(bed): remove sleep listener after timeout</a></strong><br>
+<sub>PrismarineJS/mineflayer #4156 · 开放中 · 2026-10-10</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4153">Fix empty title text components</a></strong><br>
+<sub>PrismarineJS/mineflayer #4153 · 开放中 · 2026-10-10</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4155">Restore book state after write failures</a></strong><br>
+<sub>PrismarineJS/mineflayer #4155 · 开放中 · 2026-10-10</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4154">Clear stale scoreboard display slots</a></strong><br>
+<sub>PrismarineJS/mineflayer #4154 · 开放中 · 2026-10-10</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4149">Fix overlapping chat patterns after partial pattern sets</a></strong><br>
+<sub>PrismarineJS/mineflayer #4149 · 开放中 · 2026-10-10</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4148">Fix entity placement wait after unrelated spawns</a></strong><br>
+<sub>PrismarineJS/mineflayer #4148 · 开放中 · 2026-10-10</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4151">fix: keep waiting for the placed entity</a></strong><br>
+<sub>PrismarineJS/mineflayer #4151 · 开放中 · 2026-10-03</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4133">Fix explosion damage calculations for non-player entity sizes</a></strong><br>
+<sub>PrismarineJS/mineflayer #4133 · 开放中 · 2026-10-03</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4152">fix: handle rejected creative slot clears</a></strong><br>
+<sub>PrismarineJS/mineflayer #4152 · 开放中 · 2026-10-03</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>isaac-sim/IsaacLab · 2</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7901">fix(physx): handle collection deletion events safely</a></strong><br>
+<sub>isaac-sim/IsaacLab #7901 · 开放中 · 2026-10-19</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7902">fix(frame-transformer): keep duplicate implicit offsets distinct</a></strong><br>
+<sub>isaac-sim/IsaacLab #7902 · 已合并 · 2026-09-21</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>huggingface/lerobot · 2</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/huggingface/lerobot/pull/4680">Fix programmatic policy loading of checkpoint processors</a></strong><br>
+<sub>huggingface/lerobot #4680 · 开放中 · 2026-10-02</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/huggingface/lerobot/pull/4683">fix(record): persist action returned by robot</a></strong><br>
+<sub>huggingface/lerobot #4683 · 开放中 · 2026-09-23</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>HKUDS/nanobot · 2</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></strong><br>
+<sub>HKUDS/nanobot #5867 · 已合并 · 2026-09-22</sub></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5868">fix(exec): invoke quoted Windows executable without arguments</a></strong><br>
+<sub>HKUDS/nanobot #5868 · 已合并 · 2026-09-22</sub></td></tr>
+</tbody></table>
+
+</details>
+
+<details>
+<summary><b>browser-use/jev-ultrafast · 1</b></summary>
+
+<table align="center" width="100%"><tbody>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/jev-ultrafast/pull/121">fix(browser): close target when initialization fails</a></strong><br>
+<sub>browser-use/jev-ultrafast #121 · 已关闭 · 2026-09-22</sub></td></tr>
+</tbody></table>
+
+</details>
 
 </details>
 
