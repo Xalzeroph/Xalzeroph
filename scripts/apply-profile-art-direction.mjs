@@ -6,6 +6,7 @@ import {resolveEditorialBrand,socialBrand} from './profile-brand-icons.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
 import {renderDataPanel} from './profile-data-visuals.mjs';
 const ROOT=process.argv[2]||fileURLToPath(new URL('../',import.meta.url));
+const octicons=JSON.parse(await fs.readFile(new URL('./profile-octicons.json',import.meta.url),'utf8'));
 const A=path.join(ROOT,'assets','atelier');
 const D=JSON.parse(await fs.readFile(path.join(ROOT,'profile-data.json'),'utf8'));
 const observedHistory=(await fs.readFile(path.join(ROOT,'data','profile','history.jsonl'),'utf8')).trim().split(/\r?\n/).filter(Boolean).map(JSON.parse).sort((a,b)=>a.date.localeCompare(b.date));
@@ -399,14 +400,30 @@ function dependencyMosaic(rows,l,theme,mobile){
 const anchor=(label,href)=>href?'<a href="'+esc(href)+'">'+esc(label)+'</a>':esc(label);
 const sourceTreeUrl=r=>r.url+'/tree/'+encodeURIComponent(r.defaultBranch);
 const sourceFileUrl=(r,file)=>r.url+'/blob/'+encodeURIComponent(r.defaultBranch)+'/'+file.split('/').map(encodeURIComponent).join('/');
-const record=(title,href,meta=[],description='',related=[])=>({title,href,meta:meta.filter(v=>v!=null&&v!==''),description,related});
+const nativePalette={light:{ink:'#1f2328',muted:'#59636e',border:'#d1d9e0',link:'#0969da',success:'#1a7f37',merged:'#8250df',danger:'#cf222e',pending:'#9a6700'},dark:{ink:'#e6edf3',muted:'#9198a1',border:'#3d444d',link:'#4493f8',success:'#3fb950',merged:'#ab7df8',danger:'#f85149',pending:'#d29922'}};
+const iconTone={'git-pull-request':'success','git-merge':'merged','git-pull-request-closed':'danger','check-circle-fill':'success','x-circle-fill':'danger','clock':'pending'};
+const octicon=(name,x,y,size,color)=>'<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/16)+')" fill="'+color+'">'+octicons[name]+'</g>';
+const nativeIconName=(name,theme)=>'native-'+name+'-'+theme+'.svg';
+const nativeIconArt=(name,theme)=>svg(16,16,name,octicon(name,0,0,16,nativePalette[theme][iconTone[name]||'muted']));
+const nativeIcon=name=>'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+nativeIconName(name,'dark')+'"><img src="./assets/atelier/'+nativeIconName(name,'light')+'" width="16" height="16" alt=""></picture>';
+const record=(title,href,meta=[],description='',related=[],icon='file')=>({title,href,meta:meta.filter(v=>v!=null&&v!==''),description,related,icon});
 function recordMarkup(v){
  const title='<strong>'+anchor(v.title,v.href)+'</strong>';
  const metadata=v.meta.length?'<sub>'+v.meta.map(esc).join(' · ')+'</sub>':'';
  const related=v.related.map(r=>anchor(r.title,r.href)+(r.meta?.length?' <sub>'+r.meta.map(esc).join(' · ')+'</sub>':''));
- return '<tr><td>'+[title,metadata,v.description?esc(v.description):'',...related].filter(Boolean).join('<br>\n')+'</td></tr>';
+ return '<tr><td width="24" valign="top" align="center">'+nativeIcon(v.icon)+'</td><td>'+[title,metadata,v.description?esc(v.description):'',...related].filter(Boolean).join('<br>\n')+'</td></tr>';
 }
-const recordList=rows=>rows.length?'<table><tbody>\n'+rows.map(recordMarkup).join('\n')+'\n</tbody></table>':'';
+const recordList=(rows,heading='',icon='file')=>rows.length?'<table><tbody>\n'+(heading?'<tr><td colspan="2">'+nativeIcon(icon)+' &nbsp;<strong>'+esc(heading)+'</strong></td></tr>\n':'')+rows.map(recordMarkup).join('\n')+'\n</tbody></table>':'';
+function prRecord(v,l){
+ const state=v.mergedAt||v.state==='MERGED'?'MERGED':v.state;
+ const info=state==='MERGED'?['git-merge','Merged','已合并']:state==='OPEN'?['git-pull-request','Open','开放中']:state==='CLOSED'?['git-pull-request-closed','Closed','已关闭']:['clock',state||'Unknown','未知'];
+ return record(v.title,v.url,[v.repository+' #'+v.number,T(l,info[1],info[2]),date(v.mergedAt||v.occurredAt)],'',[],info[0]);
+}
+function workflowRecord(v,l){
+ const state=v.latestConclusion||v.latestStatus||'unknown';
+ const info=state==='success'?['check-circle-fill','Success','成功']:['failure','timed_out','action_required','startup_failure'].includes(state)?['x-circle-fill',state==='failure'?'Failure':state,state==='failure'?'失败':state]:['clock',state,state];
+ return record(v.repository,v.latestUrl,[T(l,info[1],info[2]),date(v.latestAt),T(l,'Sample: ','样本：')+num(v.successes)+'/'+num(v.completed)+' '+T(l,'successful','成功')+' · '+num(v.failures)+' '+T(l,'failed','失败')],'',[],info[0]);
+}
 const repoByName=new Map([...R,...(D.repositories.archived||[])].map(r=>[r.name,r]));
 const releasesByKey=new Map(D.releases.map(v=>[v.repo+'@'+v.tag,v]));
 const achievementBySlug=new Map(D.achievements.map(v=>[v.slug,v]));
@@ -429,21 +446,24 @@ function detailArt(id,rows,l,theme,mobile){
 }
 const detailIds=['knowledge','manifests'];
 function detailPanel(id,l){
- if(id==='prs')return prs.length?details(detailLabel(l,id),recordList(prs.map(v=>record(v.title,v.url,[v.repository+' #'+v.number,v.state,date(v.occurredAt)])))):'';
- if(id==='events')return uniqueEvents.length?details(detailLabel(l,id),recordList(uniqueEvents.map(v=>eventRecord(v,l)))):'';
+ if(id==='prs')return prs.length?details(detailLabel(l,id),recordList(prs.map(v=>prRecord(v,l)),T(l,'Pull requests','合并请求'),'git-pull-request')):'';
+ if(id==='events')return uniqueEvents.length?details(detailLabel(l,id),eventTimeline(l)):'';
  const pages=detailPages(id);if(!pages.length)return '';
  const body=pages.map((rows,i)=>{
   if(id==='knowledge')return picture(detailStem(id,l,i),detailLabel(l,id)+' '+(i+1)+' / '+pages.length);
   const {r,manifests}=rows[0];
-  const files=recordList(manifests.map(v=>record(v.path,sourceFileUrl(r,v.path),[v.ecosystem,v.package,num(v.size)+' B'])));
+  const files=recordList(manifests.map(v=>record(v.path,sourceFileUrl(r,v.path),[v.ecosystem,v.package,num(v.size)+' B'])),r.name+' · '+T(l,'Dependency manifests','依赖清单'),'package');
   return picture(detailStem(id,l,i),r.name+' · '+T(l,'Declared dependencies','声明依赖'),sourceTreeUrl(r))+(files?'\n\n'+files:'');
  }).join('\n\n');
  return details(detailLabel(l,id),body);
 }
 function releasePanel(l){
- return D.releases.length?details(T(l,'Release records','版本发布记录'),recordList(D.releases.map(v=>record(v.name||v.repo+' '+v.tag,v.url,[v.repo,v.tag,date(v.published_at),v.prerelease?T(l,'Pre-release','预发布'):''])))):'';
+ return D.releases.length?details(T(l,'Release records','版本发布记录'),grouped(D.releases.slice().sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at))),v=>v.repo).map(([repo,rows])=>recordList(rows.map(v=>record(v.name||repo+' '+v.tag,v.url,[v.tag,date(v.published_at),v.prerelease?T(l,'Pre-release','预发布'):T(l,'Release','正式发布')],'',[],'tag')),repo,'tag')).join('\n\n')):'';
 }
-
+function eventTimeline(l){
+ const icons={ExternalPRMerged:'git-merge',ReleasePublished:'tag',RepositoryCreated:'repo',StarMilestone:'star',ForkMilestone:'repo-forked',SubscriberMilestone:'repo',AchievementUnlocked:'star',TopicEntered:'package'};
+ return grouped(uniqueEvents,v=>date(v.occurredAt).slice(0,7)).map(([month,rows])=>recordList(rows.map(v=>({...eventRecord(v,l),icon:icons[v.type]||'clock'})),month,'clock')).join('\n\n');
+}
 function healthArt(l,theme,mobile){
  const d=design(theme,mobile,'health'),{w,p,t,ty,g,inner}=d;
  const m=measureText(d,l,ty.heading+g.close,T(l,'Operational observatory','工程运行观测'),T(l,'Portfolio activity and recorded engineering output','项目活跃度与记录的工程交付'));let y=m.y+ty.number,b=m.b;
@@ -511,10 +531,12 @@ function partitionArt(r,l,theme,mobile){
  return svg(w,Math.ceil(y+g.close),r.name+' · '+T(l,'Tracked source partitions','源码分区'),b);
 }
 function structuralDetails(l){
- const entries=R.filter(r=>graph.get(r.name)?.sourceTree).map((r,i)=>picture('partitions-'+l+'-'+(i+1),r.name+' · '+T(l,'Source partitions','源码分区'),sourceTreeUrl(r)));
+ const entries=R.filter(r=>graph.get(r.name)?.sourceTree).map((r,i)=>{
+  const tree=graph.get(r.name).sourceTree,groups=tree.groups.map(v=>record(v.path==='.'?T(l,'Root files','根目录文件'):v.path,v.path==='.'?sourceTreeUrl(r):sourceTreeUrl(r)+'/'+v.path.split('/').map(encodeURIComponent).join('/'),[num(v.files)+' '+T(l,'tracked files','受跟踪文件'),num(v.bytes)+' B'],'',[],v.path==='.'?'file':'file-directory'));
+  return '<h4>'+anchor(r.name,sourceTreeUrl(r))+' · '+esc(r.defaultBranch)+'</h4>\n\n'+recordList(groups,T(l,'Tracked source partitions','源码分区'),'file-directory')+'\n\n'+picture('partitions-'+l+'-'+(i+1),r.name+' · '+T(l,'Source partitions','源码分区'),sourceTreeUrl(r));
+ });
  return entries.length?details(T(l,'Complete tracked-file partitions','完整源码分区'),entries.join('\n\n')):'';
 }
-
 function typedRelations(l,theme,mobile){
  const d=design(theme,mobile,'relations'),{w,p,t,ty,g,inner}=d;
  const counts=new Map();
@@ -668,6 +690,9 @@ function workGroups(l){
 }
 const workCardStem=(l,v)=>'work-card-'+l+'-'+crypto.createHash('sha256').update(v.kind+'\0'+(v.url||v.title)).digest('hex').slice(0,16);
 const workIcon=(kind,x,y,size,color)=>{
+ const official={project:'repo',publication:'file',model:'package',star:'star',fork:'repo-forked'};
+ if(official[kind])return octicon(official[kind],x,y,size,color);
+ if(kind==='language')return dot(x+size/2,y+size/2,size*.32,color);
  const paths={project:'M2 2h16v18H2z M5 2v18 M8 15h7',publication:'M4 2h10l5 5v15H4z M14 2v5h5 M7 11h9 M7 15h9',dataset:'M2 5C2 0 22 0 22 5V19C22 24 2 24 2 19Z M2 5C2 10 22 10 22 5 M2 12C2 17 22 17 22 12',model:'M12 2L22 8V16L12 22 2 16V8Z M2 8L12 14 22 8 M12 14V22',space:'M2 3h20v18H2z M2 8h20 M7 5.5h1',writing:'M4 20l4-1 13-13-4-4L4 15z M15 4l4 4',star:'M12 2l3.1 6.6 7.2 1-5.2 5.2 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2L1.7 9.6l7.2-1z',fork:'M6 8v4q0 4 6 4v3 M18 8v4q0 4-6 4 M6 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M12 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6',download:'M12 2v13 M6 9l6 6 6-6 M3 17v5h18v-5',like:'M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6Z',license:'M12 2v19 M3 5h18 M3 5l-2 8h8z M21 5l-4 8h8z M7 22h10',language:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'};
  return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/24)+')" stroke="'+color+'" fill="'+(kind==='language'?color:'none')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[kind]||paths.writing)+'"/></g>';
 };
@@ -690,13 +715,13 @@ function workCardLayout(v,l,w=600){
  return {title,description,rows,h:Math.max(170,26+title.length*35+12+description.length*31+12+rows.length*30+26)};
 }
 function workCardArt(v,l,theme,height,{framed=true,width=350,w=600}={}){
- const t=themes[theme],p=24,linkColor=theme==='dark'?'#4493f8':'#0969da',border=theme==='dark'?'#30363d':'#d1d9e0',muted=theme==='dark'?'#9198a1':'#59636e',ink=theme==='dark'?'#e6edf3':'#1f2328';
+ const t=themes[theme],p=24,{link:linkColor,border,muted,ink}=nativePalette[theme];
  const a=workCardLayout(v,l,w);let b=framed?'<rect x="7" y="7" width="'+(w-14)+'" height="'+(height-14)+'" rx="10" fill="none" stroke="'+border+'" stroke-width="2"/>':'';
  b+=workIcon(v.kind==='contribution'?'project':v.kind,p,23,26,muted);
  if(v.kind==='project'){const label=T(l,'Public','公开'),bw=Math.ceil(units(label)*17+26);b+='<rect x="'+(w-p-bw)+'" y="22" width="'+bw+'" height="27" rx="13.5" stroke="'+border+'" stroke-width="1.5" fill="none"/>';b+=text(w-p-bw/2,41,label,17,muted,{anchor:'middle',weight:550});}
  b+=labelLines(a.title,p+38,45,28,linkColor,35,{weight:650});
  let y=45+(a.title.length-1)*35+35;
- b+=labelLines(a.description,p,y,23,ink,31);
+ b+=labelLines(a.description,p,y,23,muted,31);
  const metaY=height-30-(a.rows.length-1)*30;
  for(const [i,row] of a.rows.entries())for(const f of row){const x=p+f.x,yy=metaY+i*30;if(f.icon)b+=workIcon(f.icon,x,yy-19,20,f.icon==='language'?(D.visualModel.languageColorAuthority?.colors?.[v.language]||muted):muted);b+=fitText(x+(f.icon?27:0),yy,f.value,20,muted,f.width-(f.icon?32:8));}
  return svg(w,height,v.title,b).replace('width="'+w+'" height="'+height+'"','width="'+width+'" height="'+Math.round(height*width/w)+'"');
@@ -707,7 +732,7 @@ function publicationIntro(l){
  if(!source.url)return '';
  const msg=source.status==='unavailable'||source.status==='partial'?T(l,'Some publication sources could not be refreshed; previously observed records are retained.','部分论文数据源暂未刷新，保留上次公开记录。'):source.status==='available'?T(l,'No public works are currently listed in ORCID or Crossref.','ORCID 与 Crossref 当前没有公开成果记录。'):T(l,'Publications are synchronized from public scholarly records.','论文成果由公开学术记录同步。');
  const label=T(l,'View ORCID record','查看 ORCID 记录');
- return (count?'':'<h3 align="center">'+T(l,'Publications','论文与研究成果')+'</h3>\n\n')+centered('<sub>'+esc(msg)+' '+anchor(label,source.url)+'</sub>');
+ return (count?'':'<h3 align="center">'+T(l,'Publications','论文与研究成果')+'</h3>\n\n')+'<table align="center"><tbody><tr><td align="center">'+nativeIcon('file')+' <strong>'+esc(T(l,'Public research records','公开研究成果'))+'</strong><br><sub>'+esc(msg)+'</sub><br>'+anchor(label,source.url)+'</td></tr></tbody></table>';
 }
 function workCatalog(l){
  return workGroups(l).map(group=>{
@@ -721,40 +746,13 @@ function workCatalog(l){
 const topologyNodes=P.projectGraph.nodes.filter(node=>node.references&&repoByName.has(node.id));
 const cardPicture=(key,alt,href)=>{const pic='<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" width="350" alt="'+esc(alt)+'"></picture>';return href?'<a href="'+esc(href)+'">'+pic+'</a>':pic;};
 const healthRows=P.analytics.workflowHealth.byRepository;
-const healthKey=(l,v)=>workCardStem(l,{kind:'workflow',url:v.latestUrl,title:v.repository});
-function healthCardArt(v,l,theme){
- const t=domainTheme(theme,'health'),w=600,h=190,rad=54,x=86,y=95,circ=2*Math.PI*rad,rate=v.completed?v.successes/v.completed:0,fail=v.completed?v.failures/v.completed:0;
- let b='<rect x="7" y="7" width="586" height="176" rx="10" fill="none" stroke="'+t.line+'" stroke-opacity=".55" stroke-width="1.5"/>';
- b+='<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="none" stroke="'+t.line+'" stroke-opacity=".22" stroke-width="10"/>';
- for(const [fraction,offset,color] of [[rate,0,t.accent],[fail,rate,t.alt]])if(fraction>0)b+='<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="none" stroke="'+color+'" stroke-width="10" stroke-dasharray="'+fmt(circ*fraction)+' '+fmt(circ*(1-fraction))+'" stroke-dashoffset="'+fmt(-circ*offset)+'" transform="rotate(-90 '+x+' '+y+')"/>';
- b+=text(x,y+7,num(v.successes)+'/'+num(v.completed),23,t.ink,{anchor:'middle',weight:650});
- b+=fitText(169,48,v.repository,28,v.latestUrl?(theme==='dark'?'#4493f8':'#0969da'):t.ink,403,{weight:650});
- b+=text(169,82,T(l,'Completed','已完成')+' '+num(v.completed)+'  ·  '+T(l,'Failed','失败')+' '+num(v.failures),22,t.muted);
- const result=v.latestConclusion||v.latestStatus;
- b+=fitText(169,115,T(l,'Latest run','最近一次运行')+(result?' · '+result:''),22,t.ink,400);
- b+=text(169,147,date(v.latestAt),20,t.muted);
- return svg(w,h,v.repository+' · '+T(l,'Workflow samples','工作流样本'),b);
-}
-const healthPanel=l=>healthRows.length?centered(healthRows.map(v=>cardPicture(healthKey(l,v),v.repository+' · '+v.successes+'/'+v.completed+' · '+(v.latestConclusion||v.latestStatus),v.latestUrl)).join('\n')):'';
+const healthPanel=l=>healthRows.length?recordList(healthRows.map(v=>workflowRecord(v,l)),T(l,'Latest workflow runs by repository','各仓库最近工作流运行'),'clock'):'';
 // GitHub renders SVG images as non-interactive replaced elements. A native one-cell
 // table is the shared boundary for a card with multiple independent destinations.
 // Both the repository and PR are real anchors; no SVG-internal links or detached rails.
 const contributorRows=C.contributorPortfolio.projects;
 const contributorWork=(v,l)=>({kind:'contribution',title:v.repository,url:v.url,description:v.description||'',language:v.language,stars:v.stars,forks:v.forks,archived:v.archived,metadata:[num(v.mergedPullRequests)+' '+T(l,v.mergedPullRequests===1?'merged PR':'merged PRs','已合并 PR')]});
 const contributorKey=(l,v)=>workCardStem(l,contributorWork(v,l));
-const evidenceKey=(l,v)=>workCardStem(l,{kind:'contribution-evidence',url:v.lastPullRequestUrl,title:v.repository});
-function contributorEvidenceArt(v,l,theme,w,width){
- const t=themes[theme],p=24,linkColor=theme==='dark'?'#4493f8':'#0969da',muted=theme==='dark'?'#9198a1':'#59636e',green=theme==='dark'?'#3fb950':'#1a7f37';
- const label=T(l,'Latest merged contribution','最近合并贡献')+' · #'+v.lastPullRequestNumber;
- const lines=split(v.lastPullRequestTitle||'',(w-2*p-34)/23);
- const h=44+lines.length*31+34;
- let b=line(p,1,w-p,1,t.line,1,.42);
- b+='<g transform="translate(25 18)" fill="none" stroke="'+green+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="3" r="3"/><circle cx="5" cy="22" r="3"/><circle cx="18" cy="3" r="3"/><path d="M5 6V19 M18 6V9Q18 15 5 15"/></g>';
- b+=text(59,32,label,20,muted,{weight:550});
- b+=labelLines(lines,59,63,23,linkColor,31,{weight:600});
- b+=text(59,63+lines.length*31,date(v.lastMergedAt),19,muted);
- return svg(w,h,label,b).replace('width="'+w+'" height="'+h+'"','width="'+width+'" height="'+Math.round(h*width/w)+'"');
-}
 function contributorPicture(key,alt,href){
  const asset=(device,theme)=>'./assets/atelier/'+key+'-'+device+'-'+theme+'.svg';
  const pic='<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="'+asset('mobile','dark')+'"><source media="(max-width: 640px)" srcset="'+asset('mobile','light')+'"><source media="(prefers-color-scheme: dark)" srcset="'+asset('desktop','dark')+'"><img src="'+asset('desktop','light')+'" alt="'+esc(alt)+'"></picture>';
@@ -765,8 +763,8 @@ function contributorPanel(l){
  const cards=contributorRows.map(v=>{
   const w=contributorWork(v,l),alt=[w.title,w.description,w.language,w.stars==null?'':num(w.stars)+' stars',w.forks==null?'':num(w.forks)+' forks',...w.metadata].filter(Boolean).join(' · ');
   const header=contributorPicture(contributorKey(l,v),alt,v.url);
-  const evidence=v.lastPullRequestUrl?contributorPicture(evidenceKey(l,v),T(l,'Latest merged contribution','最近合并贡献')+' #'+v.lastPullRequestNumber+' · '+v.lastPullRequestTitle+' · '+date(v.lastMergedAt),v.lastPullRequestUrl):'';
-  return '<table align="center"><tbody><tr><td align="center">'+header+(evidence?'<br>\n'+evidence:'')+'</td></tr></tbody></table>';
+  const evidence=v.lastPullRequestUrl?'<tr><td>'+nativeIcon('git-merge')+' &nbsp;<sub>'+esc(T(l,'Latest merged contribution','最近合并贡献'))+' · #'+esc(v.lastPullRequestNumber)+' · '+esc(date(v.lastMergedAt))+'</sub><br><strong>'+anchor(v.lastPullRequestTitle,v.lastPullRequestUrl)+'</strong></td></tr>':'';
+  return '<table align="center"><tbody><tr><td align="center">'+header+'</td></tr>'+evidence+'</tbody></table>';
  });
  return cards.length?'<h3 align="center">'+title+'</h3>\n\n'+cards.join('\n\n'):'';
 }
@@ -856,8 +854,8 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
 }
 for(const theme of Object.keys(themes)){
  for(const l of ['en','zh'])for(const group of workGroups(l)){const h=Math.max(...group.items.map(v=>workCardLayout(v,l).h));for(const v of group.items)await save(workCardStem(l,v)+'-'+theme+'.svg',workCardArt(v,l,theme,h));}
- for(const l of ['en','zh'])for(const v of contributorRows)for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){const item=contributorWork(v,l),suffix='-'+device+'-'+theme+'.svg';await save(contributorKey(l,v)+suffix,workCardArt(item,l,theme,workCardLayout(item,l,w).h,{framed:false,w,width}));if(v.lastPullRequestUrl)await save(evidenceKey(l,v)+suffix,contributorEvidenceArt(v,l,theme,w,width));}
- for(const l of ['en','zh'])for(const v of healthRows)await save(healthKey(l,v)+'-'+theme+'.svg',healthCardArt(v,l,theme));
+ for(const l of ['en','zh'])for(const v of contributorRows)for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){const item=contributorWork(v,l),suffix='-'+device+'-'+theme+'.svg';await save(contributorKey(l,v)+suffix,workCardArt(item,l,theme,workCardLayout(item,l,w).h,{framed:false,w,width}));}
+ for(const name of Object.keys(octicons))await save(nativeIconName(name,theme),nativeIconArt(name,theme));
  for(const l of ['en','zh']){const rows=liveRows(l);for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
  for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
  for(const l of ['en','zh'])for(const s of PROFILE_SECTIONS)await save(navKey(l,s.id)+'-'+theme+'.svg',navigationBadge(l,s.id,s[l],theme));
