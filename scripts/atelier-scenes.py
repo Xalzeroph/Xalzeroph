@@ -107,7 +107,7 @@ def works(data):
     from collections import defaultdict
     groups=defaultdict(list)
     for item in data:groups[item['kind']].append(item)
-    palette={'publication':'violet','project':'jade','model':'slate','dataset':'copper','space':'rose','writing':'olive'}
+    palette={'publication':'violet','original':'jade','forked':'slate','infrastructure':'olive','project':'jade','model':'slate','dataset':'copper','space':'rose','writing':'olive'}
     ordered=[(k,sorted(v,key=lambda x:x['title'])) for k,v in sorted(groups.items())]
     count=max(1,len(data))
     # Arc-length parameterization guarantees room for every module; no repository-specific recipes.
@@ -135,10 +135,32 @@ def works(data):
             a=theta+span*(j+.5)/len(items);u=(cos(a),sin(a));v=(-sin(a),cos(a))
             x,y=radius*u[0],radius*u[1]
             z=.24
-            # A uniform node vocabulary, with category material and shared radial coordinates.
-            o=cube(item['title'],(x,y,z),(.64,.48,.18),M['silver'],.045);o.rotation_euler.z=a
-            cap=cube('Colored work surface',(x,y,z+.13),(.50,.37,.08),mat,.026);cap.rotation_euler.z=a
-            ball('Work contact',(x,y,z+.24),.08,M['white'])
+            # Category-specific geometry on a common coordinate frame.
+            o=cube(item['title'],(x,y,z),(.64,.48,.16),M['silver'],.035);o.rotation_euler.z=a
+            if k=='dataset':
+                for layer in range(3):
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=.22,depth=.055,location=(x,y,z+.13+.085*layer))
+                    bpy.context.object.data.materials.append(mat)
+            elif k=='model':
+                vs=[(x+.21*cos(q*pi/3),y+.21*sin(q*pi/3),z+.28) for q in range(6)]
+                for q,pt in enumerate(vs):
+                    ball('Model node',pt,.065,mat)
+                    curve('Model edge',[pt,vs[(q+1)%6]],.016,M['white'])
+                ball('Model core',(x,y,z+.28),.09,mat)
+            elif k=='publication' or k=='writing':
+                for layer in range(3):
+                    o=cube('Paper folio',(x,y,z+.12+layer*.035),(.40,.30,.025),mat if layer==2 else M['white'],.009);o.rotation_euler.z=a+.08*layer
+            elif k=='forked':
+                for sign in (-1,1):
+                    pt=(x+sign*.17*v[0],y+sign*.17*v[1],z+.25)
+                    ball('Fork branch',pt,.07,mat);curve('Fork edge',[(x,y,z+.12),pt],.025,mat)
+            else:
+                cap=cube('Colored work surface',(x,y,z+.13),(.50,.37,.08),mat,.026);cap.rotation_euler.z=a
+                if k=='infrastructure':
+                    for j2 in range(3):
+                        q=(j2-1)*.13;ball('Infrastructure node',(x+q*v[0],y+q*v[1],z+.23),.055,mat)
+                else:
+                    ball('Work contact',(x,y,z+.24),.08,M['white'])
             ring('Work coordinate',(x,y,z+.20),.30,mat,.25)
             inner=(radius*.62*u[0],radius*.62*u[1],.12)
             curve('Category radial coordinate',[(inner[0],inner[1],.12),(x*.84,y*.84,.12),(x,y,z-.08)],.018,mat)
@@ -185,16 +207,14 @@ def composition(data):
     ring('Outer reference',(0,0,.02),1.78,M['black'])
 
 def theory(data):
-    # Orthographic catalogue of four distinct geometric concepts in a shared optical studio.
-    S.render.resolution_y=240
-    tier=data['tier']
+    # All concepts inhabit one spatial structure with an explicit conceptual progression.
+    S.render.resolution_y=860
     palette=['violet','slate','jade','copper']
-    order={'mathematics':(0,1,2,3),'science':(2,3,0,1),'engineering':(1,2,3,0)}[tier]
-    colors=[M[palette[k]] for k in order]
+    orders={'mathematics':(0,1,2,3),'science':(2,3,0,1),'engineering':(1,2,3,0)}
     def path(name,points,m,r=.023,closed=False):
         curve(name,points,r,m,closed)
-    def glyph(j,x,m):
-        def p(a,b,c):return (x+a,b,c)
+    def glyph(tier,j,x,z,m):
+        def p(a,b,c):return (x+a,b,z+c)
         def wire(name,points,r=.023,closed=False):path(name,[p(*v) for v in points],m,r,closed)
         def dot(name,a,b,c,r=.075):ball(name,p(a,b,c),r,m)
         def block(name,a,b,c,dim,mat=None):cube(name,p(a,b,c),dim,mat or m,.025)
@@ -270,13 +290,28 @@ def theory(data):
                     block('Software layer',0,0,.23+k*.28,(1.24,.76,.13),m if k==1 else M['silver'])
                     for a in (-.36,0,.36):block('Module',a,-.11,.33+k*.28,(.21,.28,.06),m)
                 for a in (-.48,.48):wire('Interface',[ (a,-.37,.23),(a,-.37,.82)],.018)
-        label('theory:'+str(j),p(0,0,.35),.1,M['ink'])
-    for j,m in enumerate(colors):glyph(j,(j-1.5)*2.35,m)
+        label('theory:'+tier+':'+str(j),p(0,-.83,-.25),.1,M['ink'])
+    tiers=('mathematics','science','engineering')
+    step=2.4
+    for i,tier in enumerate(tiers):
+        z=i*step
+        cube('Layer substrate '+tier,(0,0,z-.12),(9.2,1.65,.14),M['silver'],.045)
+        for j,k in enumerate(orders[tier]):
+            x=(j-1.5)*2.25
+            glyph(tier,j,x,z,M[palette[k]])
+            for a in (-.90,.90):
+                curve('Layer edge guide',[(x+a,-.82,z-.04),(x+a,.82,z-.04)],.013,M['black'])
+        # A common spatial axis and side rails connect levels, not individual empirical dependencies.
+        if i<len(tiers)-1:
+            for x in (-4.38,4.38):
+                curve('Conceptual level transition',[(x,.72,z),(x,.72,z+step)],.030,M['highlight'])
+                ball('Level junction',(x,.72,z+step*.5),.065,M['highlight'])
+    for x in (-4.38,4.38):
+        for i in range(3):ball('Layer joint',(x,.72,i*step),.073,M['silver'])
 
-jobs={'works':(works,[{'kind':v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(3,-8,10)),
+jobs={'works':(works,[{'kind':v.get('repositoryClass',v['kind']) if v['kind']=='project' else v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(3,-8,10)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
-for tier in ('mathematics','science','engineering'):
-    jobs['theory-'+tier]=(theory,{'tier':tier},(0,-10,5))
+jobs['theory']=(theory,{'tiers':['mathematics','science','engineering']},(0,-10,2.4))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
 def anchorfile(key):

@@ -24,7 +24,7 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
   return finish(title,y,b);
  }
  if(kind==='knowledge'){
-  const title=tr('Research incidence matrix','研究主题关联矩阵'),repos=D.repositories.source,selected=new Set(D.visualModel.selection.researchSignals),topics=D.researchSignals.filter(v=>selected.has(v.slug)),nodes=new Map(D.platform.projectGraph.nodes.map(v=>[v.id,v]));
+  const title=tr('Research incidence matrix','研究主题关联矩阵'),repos=D.repositories.source,selected=new Set(D.visualModel.selection.researchSignals),topics=D.researchSignals.filter(v=>selected.has(v.slug)).sort((a,b)=>{const signature=v=>repos.map(r=>(v.repositories||[]).includes(r.name)?'1':'0').join('');return signature(b).localeCompare(signature(a))||b.score-a.score||a.slug.localeCompare(b.slug)}),nodes=new Map(D.platform.projectGraph.nodes.map(v=>[v.id,v]));
   let m=header(title,tr('Observed repository–topic membership · filled cells denote actual associations','真实仓库—主题关联 · 实心格表示已观测关联')),b=m.b,y=m.y+g.group;const legendCols=mobile?1:2,legendW=inner/legendCols;
   for(let i=0;i<repos.length;i+=legendCols){const batch=repos.slice(i,i+legendCols),rows=batch.map(r=>({r,tech:split((nodes.get(r.name)?.technologies||[]).join(' · '),(legendW-ty.note*2)/ty.note)}));
    rows.forEach(({r,tech},j)=>{const x=p+j*legendW;b+=dot(x+ty.note*.58,y+ty.note*.5,ty.note*.58,t.accent,.2)+text(x+ty.note*.58,y+ty.note*.83,String(i+j+1),ty.note,t.ink,{anchor:'middle',weight:650})+fitText(x+ty.note*1.65,y+ty.note,r.name,ty.label,t.ink,legendW-ty.note*2,{weight:600});b+=labelLines(tech,x+ty.note*1.65,y+ty.note+g.noteLead,ty.note,t.muted,g.noteLead);});y+=ty.note+Math.max(1,...rows.map(v=>v.tech.length))*g.noteLead+g.close;
@@ -64,16 +64,37 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
   b+='<g stroke="'+pal.border+'" stroke-opacity="'+(v.count?.24:.10)+'" stroke-width=".45" stroke-linejoin="round"><title>'+esc(v.dt+' · '+num(v.count))+'</title>'+poly([A,E,e0,a0],shadow)+poly([E,C,c0,e0],side)+poly([A,B,C,E],top);
   if(v.count){const start=routeTimes.get(v.index);b+='<g class="moving-scan" opacity="'+(start===0?1:0)+'">'+poly([A,B,C,E],pal.gold,'fill-opacity=".47"')+opacity(start,.98)+'</g>';}b+='</g>';
  }
- const lag=duration*travel/Math.max(1,route.length)*.78,segmentCount=active.length+1;
- for(let i=segmentCount-1;i>=0;i--){const delay=i*lag,start=i?Math.max(activeTimes[i-1],delay/duration):0,end=.985;if(start>=end)continue;const radius=scale*(i===0?.61:.49-.17*i/Math.max(1,segmentCount-1));
-  b+='<g class="moving-scan" opacity="'+(i?0:1)+'"><ellipse cx="0" cy="'+fmt(radius*.52)+'" rx="'+fmt(radius*.90)+'" ry="'+fmt(radius*.34)+'" fill="#000" opacity=".15"/><ellipse rx="'+fmt(radius*(i?1:1.12))+'" ry="'+fmt(radius*(i?.88:.94))+'" fill="url(#'+(i?'snakeBody':'snakeHead')+')" stroke="'+pal.border+'" stroke-opacity=".3" stroke-width=".55"/>';
-  if(i===0)b+='<ellipse cx="'+fmt(-radius*.30)+'" cy="'+fmt(-radius*.28)+'" rx="'+fmt(radius*.12)+'" ry="'+fmt(radius*.16)+'" fill="#17251f"/><ellipse cx="'+fmt(radius*.30)+'" cy="'+fmt(-radius*.28)+'" rx="'+fmt(radius*.12)+'" ry="'+fmt(radius*.16)+'" fill="#17251f"/>';
-  b+='<animateMotion begin="'+delay+'s" dur="'+duration+'s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1"><mpath href="#scanRoute" xlink:href="#scanRoute"/></animateMotion>'+opacity(start,end)+'</g>';
+ const segmentLength=totalDistance/Math.max(1,route.length)*.82;
+ // A continuous projected tube follows the shared lifted path. At each observed
+ // cell its target length increases by one unit. Head, tube, absorption and
+ // counters use the same phase, with no per-segment delayed loops.
+ const L=totalDistance,steps=[{t:0,head:0,count:activeTimes[0]===0?1:0}];
+ for(let i=0;i<activeTimes.length;i++){
+  const t=activeTimes[i];if(t<=0)continue;
+  const head=L*t/travel,prior=i;
+  // Grow over the interval to the next active sample, never jump backwards.
+  const last=steps.at(-1);if(t-last.t>1e-6)steps.push({t,head,count:prior});
+  const end=Math.min(travel,t+Math.min(.008,(activeTimes[i+1]??travel)-t)*.8);
+  if(end>t+1e-6)steps.push({t:end,head:L*end/travel,count:i+1});
+  else steps.at(-1).count=i+1;
  }
+ if(steps.at(-1).t<travel)steps.push({t:travel,head:L,count:active.length});
+ steps.push({t:1,head:L,count:active.length});
+ const dash=(v)=>{const len=Math.min(v.head,segmentLength*(v.count+1));return fmt(len)+' '+fmt(L*2);};
+ const dashAnimation='<animate attributeName="stroke-dasharray" dur="'+duration+'s" repeatCount="indefinite" keyTimes="'+steps.map(v=>q(v.t)).join(';')+'" values="'+steps.map(dash).join(';')+'"/>';
+ const dashOffset=v=>fmt(-Math.max(0,v.head-Math.min(v.head,segmentLength*(v.count+1))));
+ const offsetAnimation='<animate attributeName="stroke-dashoffset" dur="'+duration+'s" repeatCount="indefinite" keyTimes="'+steps.map(v=>q(v.t)).join(';')+'" values="'+steps.map(dashOffset).join(';')+'"/>';
+ const tube=(width,color,offset=0,opacity=1)=>'<use href="#scanRoute" xlink:href="#scanRoute" transform="translate(0 '+fmt(offset)+')" fill="none" stroke="'+color+'" stroke-width="'+fmt(width)+'" stroke-linejoin="round" stroke-linecap="round" opacity="'+opacity+'" stroke-dasharray="'+dash(steps[0])+'" stroke-dashoffset="'+dashOffset(steps[0])+'">'+dashAnimation+offsetAnimation+'</use>';
+ const radius=scale*.50;
+ b+='<g class="moving-scan">'+tube(radius*2.15,'#142019',radius*.40,.20)+tube(radius*1.85,theme==='dark'?'#6b4a27':'#82633d')+tube(radius*1.52,'#c29b59',-radius*.06)+tube(radius*.93,'#f0d69c',-radius*.17)+tube(radius*.30,'#fff5da',-radius*.42,.68)+'</g>';
+ const motion='<animateMotion begin="0s" dur="'+duration+'s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;'+travel+';1" rotate="auto"><mpath href="#scanRoute" xlink:href="#scanRoute"/></animateMotion>';
+ b+='<g class="moving-scan"><ellipse rx="'+fmt(radius*1.32)+'" ry="'+fmt(radius*.94)+'" fill="url(#snakeHead)" stroke="'+pal.border+'" stroke-opacity=".5" stroke-width=".6"/><ellipse cx="'+fmt(radius*.54)+'" cy="'+fmt(-radius*.45)+'" rx="'+fmt(radius*.15)+'" ry="'+fmt(radius*.14)+'" fill="#14251d"/><ellipse cx="'+fmt(radius*.54)+'" cy="'+fmt(radius*.45)+'" rx="'+fmt(radius*.15)+'" ry="'+fmt(radius*.14)+'" fill="#14251d"/>'+motion+'</g>';
+ // Final static representation remains informative under reduced-motion settings.
+ const final=steps.at(-1);b+='<g class="static-scan"><use href="#scanRoute" xlink:href="#scanRoute" fill="none" stroke="#c9a66c" stroke-width="'+fmt(radius*1.75)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash(final)+'" stroke-dashoffset="'+dashOffset(final)+'"/><circle cx="'+fmt(pathPts.at(-1)[0])+'" cy="'+fmt(pathPts.at(-1)[1])+'" r="'+fmt(radius)+'" fill="url(#snakeHead)"/></g>';
  y=sceneTop+sceneH+ty.note+g.fine;b+=text(p,y,days[0]?.[0]||'',ty.note,t.muted)+text(w-p,y,days.at(-1)?.[0]||'',ty.note,t.muted,{anchor:'end'});y+=ty.label+g.group;
  const statusY=y;let cumulative=0;const counter=(count,sum)=>tr('Scanned ','已扫描 ')+num(count)+' / '+num(active.length)+tr(' active days · ',' 个活跃日 · ')+num(sum)+tr(' contributions absorbed',' 次贡献已吸收');
  let states=[{start:0,count:0,sum:0}];active.forEach((v,i)=>{cumulative+=v.v.count;const state={start:activeTimes[i],count:i+1,sum:cumulative};if(state.start===0)states[0]=state;else states.push(state);});states.forEach((v,i)=>{const end=states[i+1]?.start??.999;if(v.start>=end)return;b+='<g class="moving-scan" opacity="'+(v.start===0?1:0)+'">'+fitText(w/2,statusY,counter(v.count,v.sum),ty.label,t.ink,inner,{anchor:'middle',weight:600})+opacity(v.start,end)+'</g>';});b+='<g class="static-scan">'+fitText(w/2,statusY,counter(active.length,cumulative),ty.label,t.ink,inner,{anchor:'middle',weight:600})+'</g>';
- y+=g.noteLead+g.close;b+=fitText(w/2,y,tr('Height = log(1 + daily count) · each active cell grows the serpent by one segment','高度 = log(1 + 日贡献量) · 每个活跃格增加一节蛇体'),ty.note,t.muted,inner,{anchor:'middle'});y+=g.noteLead;b+=fitText(w/2,y,tr('Spatial scan, not chronological playback · absorbed columns remain visible','蛇形空间扫描，并非按时间回放 · 已吸收柱体保留'),ty.note,t.muted,inner,{anchor:'middle'});y+=ty.heading+g.section;
+ y+=g.noteLead+g.close;b+=fitText(w/2,y,tr('Height ∝ log(1 + daily count) · each active cell adds one length unit','高度 ∝ log(1 + 日贡献量) · 每个活跃格增加一个长度单位'),ty.note,t.muted,inner,{anchor:'middle'});y+=g.noteLead;b+=fitText(w/2,y,tr('Spatial scan, not chronological playback · absorbed columns remain visible','蛇形空间扫描，并非按时间回放 · 已吸收柱体保留'),ty.note,t.muted,inner,{anchor:'middle'});y+=ty.heading+g.section;
  m=measureText(d,l,y,tr('Comparable calendar windows','可比较的日历周期'),tr('Both periods retain their actual weekdays and share one intensity scale','两个周期保留真实星期位置，并共享强度尺度'));b+=m.b;y=m.y+ty.label;
  const columns=Math.max(weeks,Math.ceil((previous.length+previousOffset)/7)),left=p+ty.note*2.1,right=w-p,step=(right-left)/Math.max(1,columns),size=Math.max(1,step-1.4);
  for(const [i,series] of [days,previous].entries()){b+=text(p,y,tr(i?'Previous window':'Current window',i?'上一周期':'当前周期'),ty.label,t.ink,{weight:600});y+=g.group;

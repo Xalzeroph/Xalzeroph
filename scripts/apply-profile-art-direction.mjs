@@ -196,14 +196,14 @@ function fitText(x,y,v,size,color,max,opt={}){
  return text(x,y,v,size,color,{...opt,length:units(v)*size>max?max:undefined});
 }
 async function worksArt(l,theme,mobile){
- const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d,groups=workGroups(l);
+ const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d,groups=workGroups(l).flatMap(group=>group.kind==='project'?grouped(group.items,v=>v.repositoryClass).map(([kind,items])=>({kind,label:({original:T(l,'Original','原创'),forked:T(l,'Forked','派生'),infrastructure:T(l,'Infrastructure','基础设施')})[kind],items})): [group]);
  const m=measureText(d,l,ty.heading+g.close,T(l,'Atlas of public resources','公开资源图谱'),T(l,'One module per public resource · shared category coordinates.','每项公开资源对应一个几何模块 · 同类资源共享空间坐标。'));
  let y=m.y,b=m.b;
  if(!groups.length)return svg(w,Math.ceil(y+g.close),T(l,'Portfolio structure','作品整体结构'),b);
  const iw=inner,ih=iw*.68;
  b+=image(await png('works',theme),p,y,iw,ih);
  y+=ih+g.close;
- const colors={publication:'#987bb9',project:'#689785',model:'#7796b2',dataset:'#b49368',space:'#b58191',writing:'#919f70'};
+ const colors={publication:'#987bb9',original:'#689785',forked:'#7796b2',infrastructure:'#919f70',project:'#689785',model:'#7796b2',dataset:'#b49368',space:'#b58191',writing:'#919f70'};
  const cols=mobile?2:Math.min(3,groups.length),cw=inner/cols,step=ty.number+g.labelLead+g.group;
  groups.forEach((v,i)=>{
   const cx=p+cw*(i%cols+.5),yy=y+ty.number+Math.floor(i/cols)*step;
@@ -316,8 +316,8 @@ function liveRowArt(row,rows,theme){
  b+=text(pad+titleW+gap+badgeW+gap+noteW/2,baseline(small),row.note,small,t.muted,{anchor:'middle'});
  return svg(w,h,row.title+' · '+row.label+' · '+row.note,b);
 }
-function liveWork(l){
- const rows=liveRows(l);
+function liveWork(l,kind){
+ const rows=liveRows(l).filter(v=>v.id===kind);
  return rows.length?centered(rows.map(row=>{
   const k=liveKey(l,row.id);
   return '<a href="'+esc(row.url)+'"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+k+'-dark.svg"><img src="./assets/atelier/'+k+'-light.svg" width="'+liveGeometry(rows).w+'" alt="'+esc(row.title+' · '+row.label+' · '+row.note)+'"></picture></a>';
@@ -474,7 +474,7 @@ function healthArt(l,theme,mobile){
  return svg(w,Math.ceil(y),T(l,'Operational observatory','工程运行观测'),b);
 }
 
-const heading=(n,x)=>'<h2 align="center">'+String(n).padStart(2,'0')+' · '+esc(x)+'</h2>';
+const heading=(n,x,l,id)=>'<h2 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-mark-'+id+'-dark.svg"><img src="./assets/atelier/chapter-mark-'+id+'-light.svg" width="32" height="32" alt=""></picture> &nbsp;'+String(n).padStart(2,'0')+' · '+esc(x)+'</h2>\n\n'+picture('chapter-'+l+'-'+id,x);
 
 const navKey=(l,id)=>'nav-'+l+'-'+id;
 function navigationBadge(l,id,label,theme){
@@ -514,31 +514,21 @@ function identityMeaning(l,theme,mobile){
  b+=text(w/2,h-ty.note-8,'ℵ₀  ·  ∞',ty.title,t.accent,{anchor:'middle',weight:500});
  return svg(w,h,T(l,'Identity geometry','身份几何'),b);
 }
-function partitionArt(r,l,theme,mobile){
- const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d,tree=graph.get(r.name).sourceTree;
- const m=measureText(d,l,ty.heading+g.close,r.name,num(tree.files)+' '+T(l,'tracked files','受跟踪文件'));
- let y=m.y,b=m.b;const peak=Math.max(1,...tree.groups.map(v=>v.files));
- const label=inner*(mobile?.44:.35),numW=ty.note*6,bar=inner-label-numW;
- for(const v of tree.groups){
-  const names=split(v.path==='.'?T(l,'Root files','根目录文件'):v.path,(label-g.close)/ty.label);
-  const h=Math.max(names.length*g.labelLead,ty.note*2+g.close);
-  b+=labelLines(names,p,y+ty.label,ty.label,t.ink,g.labelLead,{weight:550});
-  b+=rect(p+label,y+ty.label*.25,bar-g.close,ty.note*.36,t.line,.15,3)+rect(p+label,y+ty.label*.25,(bar-g.close)*v.files/peak,ty.note*.36,t.accent,.8,3);
-  b+=text(w-p,y+ty.label,num(v.files),ty.label,t.ink,{anchor:'end',weight:600});
-  b+=fitText(w-p,y+ty.label+g.noteLead,num(v.bytes)+' B',ty.note,t.muted,numW,{anchor:'end'});
-  y+=h+g.close;
- }
- return svg(w,Math.ceil(y+g.close),r.name+' · '+T(l,'Tracked source partitions','源码分区'),b);
+const partitionShareKey=(r,v,theme)=>'partition-share-'+crypto.createHash('sha256').update(r.name+'\0'+v.path).digest('hex').slice(0,16)+'-'+theme+'.svg';
+function partitionShareArt(r,tree,v,theme){
+ const t=domainTheme(theme,'systems'),f=tree.files?v.files/tree.files:0,w=96,h=12;
+ return svg(w,h,num(v.files)+' / '+num(tree.files),rect(1,3,w-2,6,t.line,.15,3)+rect(1,3,(w-2)*f,6,t.accent,.88,3));
 }
 function sourcePartitionTable(r,tree,l){
  const t=(a,b)=>T(l,a,b),rows=tree.groups.map(v=>{
   const name=v.path==='.'?t('Root files','根目录文件'):v.path,href=v.path==='.'?sourceTreeUrl(r):sourceTreeUrl(r)+'/'+v.path.split('/').map(encodeURIComponent).join('/');
-  return '<tr><td align="left">'+nativeIcon(v.path==='.'?'file':'file-directory')+' &nbsp;'+anchor(name,href)+'<br><sub>'+num(v.bytes)+' B</sub></td><td align="right">'+num(v.files)+'</td><td align="right">'+(tree.files?100*v.files/tree.files:0).toFixed(1)+'%</td></tr>';
+  const share='<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+partitionShareKey(r,v,'dark')+'"><img src="./assets/atelier/'+partitionShareKey(r,v,'light')+'" width="72" alt=""></picture> <sub>'+(tree.files?100*v.files/tree.files:0).toFixed(1)+'%</sub>';
+  return '<tr><td align="left">'+nativeIcon(v.path==='.'?'file':'file-directory')+' &nbsp;'+anchor(name,href)+'<br><sub>'+num(v.bytes)+' B</sub></td><td align="right">'+num(v.files)+'</td><td align="right">'+share+'</td></tr>';
  });
- return '<table align="center" width="100%"><thead><tr><th align="left">'+nativeIcon('file-directory')+' &nbsp;'+anchor(r.name,sourceTreeUrl(r))+' · '+esc(r.defaultBranch)+'</th><th align="right">'+t('Files','文件数')+'</th><th align="right">'+t('Share','占比')+'</th></tr></thead><tbody>'+rows.join('')+'<tr><td><strong>'+t('Total','合计')+'</strong></td><td align="right"><strong>'+num(tree.files)+'</strong></td><td align="right">'+(tree.files?'100%':'0%')+'</td></tr></tbody></table>';
+ return '<table align="center" width="100%"><thead><tr><th align="left" width="430">'+nativeIcon('file-directory')+' &nbsp;'+anchor(r.name,sourceTreeUrl(r))+' · '+esc(r.defaultBranch)+'</th><th align="right">'+t('Files','文件数')+'</th><th align="right">'+t('Share','占比')+'</th></tr></thead><tbody>'+rows.join('')+'<tr><td><strong>'+t('Total','合计')+'</strong></td><td align="right"><strong>'+num(tree.files)+'</strong></td><td align="right">'+(tree.files?'100%':'0%')+'</td></tr></tbody></table>';
 }
 function structuralDetails(l){
- const entries=R.filter(r=>graph.get(r.name)?.sourceTree).map((r,i)=>sourcePartitionTable(r,graph.get(r.name).sourceTree,l)+'\n\n'+picture('partitions-'+l+'-'+(i+1),r.name+' · '+T(l,'Source partitions','源码分区'),sourceTreeUrl(r)));
+ const entries=R.filter(r=>graph.get(r.name)?.sourceTree).map(r=>sourcePartitionTable(r,graph.get(r.name).sourceTree,l));
  return entries.length?details(T(l,'Complete tracked-file partitions','完整源码分区'),entries.join('\n\n')):'';
 }
 function typedRelations(l,theme,mobile){
@@ -566,25 +556,21 @@ async function theoryAtlas(l,theme,mobile){
   {key:'science',name:T(l,'Scientific abstractions','科学抽象'),terms:[T(l,'Dynamics','动力学'),T(l,'Information','信息'),T(l,'Computation','计算'),T(l,'Control','控制')]},
   {key:'mathematics',name:T(l,'Mathematical foundations','数学基础'),terms:[T(l,'Algebra','代数'),T(l,'Analysis','分析'),T(l,'Geometry','几何'),T(l,'Probability','概率')]}
  ];
- const m=measureText(d,l,ty.heading+g.close,T(l,'A structural view of knowledge','知识的结构化视角'),T(l,'From mathematical structures through scientific models to engineered systems','从数学结构出发，经科学模型走向工程系统'));
+ const m=measureText(d,l,ty.heading+g.close,T(l,'A structural view of knowledge','知识的结构化视角'),T(l,'A conceptual spatial progression from mathematical structures to engineering','从数学结构到工程实现的概念空间演化'));
  let y=m.y,b=m.b;
- for(const [i,layer] of layers.entries()){
-  const key='theory-'+layer.key,iw=inner,ih=iw*.24;
-  const anchors=JSON.parse(await fs.readFile(path.join(A,key+'-anchors.json'),'utf8'));
-  y+=ty.heading;b+=text(p,y,layer.name,ty.heading,t.ink,{weight:650});
-  y+=g.close;b+=image(await png(key,theme),p,y,iw,ih);y+=ih+ty.note;
-  const labels=layer.terms.map((term,j)=>({x:p+iw*anchors['theory:'+j][0],lines:split(term,inner/4/ty.note*.90)}));
-  for(const v of labels)b+=labelLines(v.lines,v.x,y,ty.note,t.ink,g.noteLead,{anchor:'middle',weight:550});
-  y+=(Math.max(...labels.map(v=>v.lines.length))-1)*g.noteLead+g.close;
-  if(i<layers.length-1){
-   const mid=w/2,top=y+g.fine,bottom=top+g.group+g.close;
-   b+=line(labels[0].x,top,labels.at(-1).x,top,t.line,.9,.42);
-   for(const v of labels)b+=line(v.x,top-g.fine,v.x,top,t.line,1,.55);
-   b+='<path d="M'+mid+' '+bottom+'V'+top+'m-6 7 6-7 6 7" stroke="'+t.accent+'" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
-   b+=text(mid+g.group,bottom-g.fine,i===0?T(l,'Realization','实现'):T(l,'Abstraction','抽象'),ty.note,t.muted);
-   y=bottom+g.group;
-  }
+ const anchors=JSON.parse(await fs.readFile(path.join(A,'theory-anchors.json'),'utf8')),iw=inner,ih=iw*.86;
+ b+=image(await png('theory',theme),p,y,iw,ih);
+ for(const layer of layers){
+  const positions=layer.terms.map((term,j)=>({term,pos:anchors['theory:'+layer.key+':'+j]}));
+  for(const {term,pos} of positions){const x=p+iw*pos[0],yy=y+ih*pos[1];b+=fitText(x,yy,term,ty.small,t.ink,iw*.225,{anchor:'middle',weight:600});}
  }
+ y+=ih+g.close;
+ const cols=mobile?1:3,cw=inner/cols;
+ for(const [idx,layer] of [...layers].reverse().entries()){
+  const xx=p+cw*(idx%cols+.5),yy=y+ty.note+Math.floor(idx/cols)*(ty.label+g.group);
+  b+=fitText(xx,yy,layer.name,ty.note,t.ink,cw-g.close,{anchor:'middle',weight:600});
+ }
+ y+=Math.ceil(3/cols)*(ty.label+g.group);
  return svg(w,Math.ceil(y+g.close),T(l,'Conceptual knowledge strata','概念知识层级'),b);
 }
 
@@ -608,7 +594,7 @@ function sourceReferencePanel(l,theme,mobile,node){
    const mx=Math.max(1,...byPair.values());
    const rail=Math.min(inner*.38,Math.max(...names.map(s=>units(s)*ty.note))+g.close);
    const size=Math.min((inner-rail)/names.length,ty.label*1.2);
-   const left=p+rail,top=y;
+   const left=p+Math.max(rail,(inner-names.length*size+rail)/2),top=y;
    for(const [i,a] of names.entries()){
     b+=fitText(left-g.fine,top+(i+.73)*size,a,Math.min(ty.note,size*.7),t.muted,rail-g.fine,{anchor:'end'});
     for(const [j,z] of names.entries()){
@@ -700,6 +686,21 @@ const workIcon=(kind,x,y,size,color)=>{
  const paths={project:'M2 2h16v18H2z M5 2v18 M8 15h7',publication:'M4 2h10l5 5v15H4z M14 2v5h5 M7 11h9 M7 15h9',dataset:'M2 5C2 0 22 0 22 5V19C22 24 2 24 2 19Z M2 5C2 10 22 10 22 5 M2 12C2 17 22 17 22 12',model:'M12 2L22 8V16L12 22 2 16V8Z M2 8L12 14 22 8 M12 14V22',space:'M2 3h20v18H2z M2 8h20 M7 5.5h1',writing:'M4 20l4-1 13-13-4-4L4 15z M15 4l4 4',star:'M12 2l3.1 6.6 7.2 1-5.2 5.2 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2L1.7 9.6l7.2-1z',fork:'M6 8v4q0 4 6 4v3 M18 8v4q0 4-6 4 M6 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M12 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6',download:'M12 2v13 M6 9l6 6 6-6 M3 17v5h18v-5',like:'M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6Z',license:'M12 2v19 M3 5h18 M3 5l-2 8h8z M21 5l-4 8h8z M7 22h10',language:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'};
  return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/24)+')" stroke="'+color+'" fill="'+(kind==='language'?color:'none')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[kind]||paths.writing)+'"/></g>';
 };
+const latestReleaseByRepo=new Map();
+for(const v of D.releases){const old=latestReleaseByRepo.get(v.repo);if(!old||String(v.published_at)>String(old.published_at))latestReleaseByRepo.set(v.repo,v);}
+const contributorByRepo=new Map(C.contributorPortfolio.projects.map(v=>[v.repository.toLowerCase(),v]));
+const now=D.now;
+const relatedWorkLinks=(v,l)=>{
+ const t=(a,b)=>T(l,a,b),links=[];
+ if(v.upstream){links.push({icon:'repo-forked',label:t('Forked from','派生自'),title:v.upstream.name,url:v.upstream.url});const c=contributorByRepo.get(v.upstream.name.toLowerCase());if(c?.lastPullRequestUrl)links.push({icon:'git-merge',label:t('Latest merged contribution','最近合并贡献'),title:'#'+c.lastPullRequestNumber+' · '+c.lastPullRequestTitle,url:c.lastPullRequestUrl});}
+ if(v.kind==='project'){
+  const release=latestReleaseByRepo.get(v.title);
+  if(release)links.push({icon:'tag',label:t('Latest release','最新版本'),title:release.tag,url:release.url,meta:date(release.published_at)});
+  if(v.homepage&&v.homepage!==v.url)links.push({icon:'file',label:t('Website / documentation','网站／文档'),title:v.homepage,url:v.homepage});
+ }
+ return links;
+};
+const wideWork=v=>v.repositoryClass==='forked'||relatedWorkLinks(v,'en').length>0;
 const isHubWork=v=>['model','dataset','space'].includes(v.kind);
 function workCardLayout(v,l,w=600){
  const available=w-50,hub=isHubWork(v),offset=hub?26:0;
@@ -714,6 +715,7 @@ function workCardLayout(v,l,w=600){
  field('language',v.language);field('star',v.stars==null?null:num(v.stars));field('fork',v.forks==null?null:num(v.forks));
  field('download',v.downloads==null?null:num(v.downloads));field('like',v.likes==null?null:num(v.likes));
  field('license',v.license);for(const m of v.metadata||[])field('',m);
+ if(v.kind==='project'&&now.building?.repository===v.title)field('',T(l,'Recently pushed','最近推送')+' · '+date(now.building.pushedAt));
  if(v.archived)field('',T(l,'Archived','已归档'));
  const rows=[];let row=[],x=0;
  for(const f of fields){const width=Math.min(available,Math.ceil(units(f.value)*20)+(f.icon?30:0)+22);if(row.length&&x+width>available){rows.push(row);row=[];x=0;}row.push({...f,x,width});x+=width;}
@@ -746,7 +748,9 @@ function workCatalog(l){
  for(const v of items){if(!byKind.has(v.kind))byKind.set(v.kind,[]);byKind.get(v.kind).push(v);}
  const card=v=>{
   const key=workCardStem(l,v),alt=[v.title,v.description,v.language,v.stars==null?'':num(v.stars)+' stars',v.forks==null?'':num(v.forks)+' forks',v.downloads==null?'':num(v.downloads)+' downloads',v.likes==null?'':num(v.likes)+' likes',v.license,...(v.metadata||[])].filter(Boolean).join(' · ');
-  return v.repositoryClass==='forked'?responsiveCardPicture(key,alt,v.url):cardPicture(key,alt,v.url);
+  if(!wideWork(v))return cardPicture(key,alt,v.url);
+  const links=relatedWorkLinks(v,l),body=responsiveCardPicture(key,alt,v.url);
+  return '<table align="center"><tbody><tr><td align="center">'+body+'</td></tr>'+links.map(x=>'<tr><td align="left">'+nativeIcon(x.icon)+' &nbsp;<sub>'+esc(x.label)+'</sub> &nbsp; '+anchor(x.title,x.url)+(x.meta?' &nbsp; <sub>'+esc(x.meta)+'</sub>':'')+'</td></tr>').join('')+'</tbody></table>';
  };
  const label=(name,count,href='')=>'<h4 align="center">'+(href?anchor(name,href):esc(name))+' <sub>· '+num(count)+'</sub></h4>';
  const rows=[];
@@ -759,8 +763,9 @@ function workCatalog(l){
   for(const [cls,en,zh] of [['original','Original repositories','原创仓库'],['forked','Forked repositories','派生仓库'],['infrastructure','Infrastructure','主页与基础设施']]){
    const group=repos.filter(v=>v.repositoryClass===cls);if(!group.length)continue;
    rows.push(label(t(en,zh),group.length));
-   if(cls==='forked')rows.push(group.map(v=>'<table align="center"><tbody><tr><td align="center">'+card(v)+'</td></tr>'+(v.upstream?'<tr><td align="left"><sub>'+nativeIcon('repo-forked')+' '+t('Forked from','派生自')+' '+anchor(v.upstream.name,v.upstream.url)+'</sub></td></tr>':'')+'</tbody></table>').join('\n\n'));
-   else rows.push(centered(group.map(card).join('\n')));
+   const compact=group.filter(v=>!wideWork(v)),wide=group.filter(wideWork);
+   if(compact.length)rows.push(centered(compact.map(card).join('\n')));
+   if(wide.length)rows.push(wide.map(card).join('\n\n'));
   }
  }
  if(P.works.hub.author){
@@ -818,7 +823,6 @@ function readme(l,brand){
    publicationIntro(l),workCatalog(l),
    P.works.hub.status==='partial'?'<p><sub>'+t('Some Hub resource types could not be retrieved in this snapshot.','本次快照中部分 Hub 资源类型暂未获取。')+' '+esc(P.works.hub.unavailable.join(', '))+'</sub></p>':'',
    picture('works-'+l,t('One collective geometry of public resources','全部公开资源的整体几何')),
-   liveWork(l),
    details(t('Engineering structure and dependencies','工程结构与依赖'),[
     ...topologyNodes.map((node,i)=>picture('source-topology-'+l+'-'+(i+1),node.id+' · '+t('Resolved static module-reference topology','静态模块引用拓扑'),sourceTreeUrl(repoByName.get(node.id)))),
     structuralDetails(l),detailPanel('manifests',l),
@@ -828,6 +832,7 @@ function readme(l,brand){
   ],
   contributions:[
    contributorPanel(l),
+   liveWork(l,'contributing'),
    picture('relations-'+l,t('External collaboration portfolio','外部协作贡献分布')),
    detailPanel('prs',l)
   ],
@@ -853,7 +858,7 @@ function readme(l,brand){
  };
  return [
   brand.hero,languageRail(),brand.links,navRail(l),
-  ...PROFILE_SECTIONS.flatMap((s,i)=>['<hr>',sectionAnchor(s.id),heading(i+1,s[l]),picture('chapter-'+l+'-'+s.id,s[l]+' · '+t('Section boundary','章节边界')),...sections[s.id]]),
+  ...PROFILE_SECTIONS.flatMap((s,i)=>['<hr>',sectionAnchor(s.id),heading(i+1,s[l],l,s.id),...sections[s.id]]),
   '<p align="center"><a href="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml"><img src="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',
   centered('<sub>'+anchor(t('Generated from public source data.','根据公开数据自动生成。'),'./profile-data.json')+'</sub>'),brand.footer
  ].filter(Boolean).join('\n\n')+'\n';
@@ -865,15 +870,40 @@ function panelFrame(content,theme,domain){
  return content.replace('</style>','</style>'+frame);
 }
 const savePanel=(name,content,theme,domain)=>save(name,panelFrame(content,theme,domain));
+function chapterGlyph(id,t,x,y,r){
+ const p=(a,b)=>[x+a*r,y+b*r],L=(a,b,c,d,op=.85)=>line(...p(a,b),...p(c,d),t.accent,1.6,op),C=(a,b,rad,op=1)=>dot(...p(a,b),rad*r,t.accent,op);
+ let b='';
+ if(id==='works'){
+  for(const [a,z] of [[-.48,.1],[.48,.1],[0,-.50]]){
+   const pts=[[a,z-.34],[a+.43,z-.10],[a,z+.15],[a-.43,z-.10],[a-.43,z+.41],[a,z+.66],[a+.43,z+.41]];
+   for(const [u,v] of [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[6,1],[2,5]])b+=L(...pts[u],...pts[v]);
+  }
+ }else if(id==='contributions'){
+  const pts=Array.from({length:6},(_,i)=>[.84*Math.cos(i*Math.PI/3),.84*Math.sin(i*Math.PI/3)]);
+  for(const [i,v] of pts.entries()){b+=L(0,0,...v,.62)+L(...v,...pts[(i+1)%6],.30)+C(...v,.10);}
+  b+=C(0,0,.15);
+ }else if(id==='impact'){
+  for(const radius of [.30,.58,.86])b+='<circle cx="'+x+'" cy="'+y+'" r="'+fmt(radius*r)+'" fill="none" stroke="'+t.accent+'" stroke-width="1.5" opacity="'+fmt(1-radius*.65)+'"/>';
+  b+=L(-.70,.70,.70,-.70)+C(0,0,.13)+C(.57,-.57,.09);
+ }else if(id==='evolution'){
+  const pts=Array.from({length:48},(_,i)=>{const a=i/47*2*Math.PI;return [-.90+i/47*1.80,.42*Math.cos(a)-.20*i/47]});
+  b+='<path d="M'+pts.map(v=>p(...v).map(fmt).join(' ')).join(' L')+'" fill="none" stroke="'+t.accent+'" stroke-width="2" stroke-linecap="round"/>';
+  for(const i of [0,12,24,36,47])b+=C(...pts[i],.085);
+ }else{
+  for(const a of [0,60,120])b+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+fmt(r*.92)+'" ry="'+fmt(r*.37)+'" transform="rotate('+a+' '+x+' '+y+')" fill="none" stroke="'+t.accent+'" stroke-width="1.5"/>';
+  b+=C(0,0,.13);
+ }
+ return b;
+}
+function chapterMark(theme,section){return svg(48,48,section.en,chapterGlyph(section.id,domainTheme(theme,section.domain),24,24,20));}
 function chapterArt(l,theme,mobile,section,index){
- const d=design(theme,mobile,section.domain),{w,p,t,ty}=d,h=mobile?92:100,cy=h/2,rad=mobile?20:25,x=p+rad+6;
+ const {w,p,t,ty,g}=design(theme,mobile,section.domain),h=mobile?76:78,cy=h/2,rad=mobile?24:25,x=p+rad;
  const captions={works:['Research artifacts · repositories · Hub resources','研究成果 · 代码仓库 · Hub 资源'],contributions:['Open-source collaboration · contributions','开源协作 · 贡献记录'],impact:['Adoption · recognition · operations','采用情况 · 认可 · 工程运行'],evolution:['Time · activity · structural growth','时间 · 活跃度 · 结构演化'],about:['Identity · mathematics · systems','身份 · 数学 · 系统']};
- let b='<rect x="1.5" y="1.5" width="'+(w-3)+'" height="'+(h-3)+'" rx="13" fill="'+t.quiet+'" fill-opacity=".16" stroke="'+t.line+'" stroke-opacity=".42" stroke-width="1.5"/>';
- for(let j=0;j<3;j++){const a=index*17+j*60;b+='<ellipse cx="'+x+'" cy="'+cy+'" rx="'+rad+'" ry="'+fmt(rad*.43)+'" transform="rotate('+a+' '+x+' '+cy+')" fill="none" stroke="'+t.accent+'" stroke-opacity=".85" stroke-width="1.5"/>';}
- b+=dot(x,cy,3.8,t.accent)+line(x+rad+15,cy-20,x+rad+15,cy+20,t.line,1,.4);
- const left=x+rad+33;
+ let b='<defs><linearGradient id="chapter" x1="0" x2="1"><stop stop-color="'+t.accent+'" stop-opacity=".14"/><stop offset=".6" stop-color="'+t.quiet+'" stop-opacity=".09"/><stop offset="1" stop-color="'+t.accent+'" stop-opacity=".025"/></linearGradient></defs><rect x="1.5" y="1.5" width="'+(w-3)+'" height="'+(h-3)+'" rx="12" fill="url(#chapter)" stroke="'+t.line+'" stroke-opacity=".48" stroke-width="1.5"/>';
+ b+=chapterGlyph(section.id,t,x,cy,rad)+line(x+rad+g.close,cy-19,x+rad+g.close,cy+19,t.line,1,.42);
+ const left=x+rad+g.group;
  b+=fitText(left,cy+ty.label*.33,T(l,...captions[section.id]),ty.label,t.ink,w-left-p-10,{weight:550});
- b+=line(p,h-3,w-p,h-3,t.accent,2.5,.75);
+ b+=line(p,h-3,w-p,h-3,t.accent,2.5,.78);
  return svg(w,h,section[l],b);
 }
 const dataVisualPrimitives={svg,text,line,rect,dot,fitText,split,labelLines,measureText,sectionMetric,fmt,esc,num,T};
@@ -883,7 +913,7 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
   await save('hero-'+locale+suffix,hero(locale,mobile,theme));
   for(const [i,section] of PROFILE_SECTIONS.entries())await save('chapter-'+locale+'-'+section.id+suffix,chapterArt(locale,theme,mobile,section,i));
   await save('identity-meaning-'+locale+suffix,identityMeaning(locale,theme,mobile));
-  await save('theory-'+locale+suffix,await theoryAtlas(locale,theme,mobile));
+  await savePanel('theory-'+locale+suffix,await theoryAtlas(locale,theme,mobile),theme,'knowledge');
   for(const [i,node] of topologyNodes.entries())await savePanel('source-topology-'+locale+'-'+(i+1)+suffix,sourceReferencePanel(locale,theme,mobile,node),theme,'systems');
   await savePanel('history-overview-'+locale+suffix,historyOverview(locale,theme,mobile),theme,'evolution');
   await savePanel('impact-overview-'+locale+suffix,impactOverview(locale,theme,mobile),theme,'impact');
@@ -891,10 +921,10 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
   await savePanel('knowledge-'+locale+suffix,renderDataPanel('knowledge',D,locale,theme,mobile,design(theme,mobile,'knowledge'),dataVisualPrimitives),theme,'knowledge');
   await savePanel('relations-'+locale+suffix,renderDataPanel('collaboration',D,locale,theme,mobile,design(theme,mobile,'relations'),dataVisualPrimitives),theme,'relations');
   await savePanel('evolution-'+locale+suffix,renderDataPanel('evolution',D,locale,theme,mobile,design(theme,mobile,'evolution'),dataVisualPrimitives),theme,'evolution');
-  await save('impact-'+locale+suffix,await impact(locale,theme,mobile));
-  await save('works-'+locale+suffix,await worksArt(locale,theme,mobile));
+  await savePanel('impact-'+locale+suffix,await impact(locale,theme,mobile),theme,'impact');
+  await savePanel('works-'+locale+suffix,await worksArt(locale,theme,mobile),theme,'systems');
 
-  for(const [i,r] of R.filter(r=>graph.get(r.name)?.sourceTree).entries())await savePanel('partitions-'+locale+'-'+(i+1)+suffix,partitionArt(r,locale,theme,mobile),theme,'systems');
+
   await save('footer-'+locale+suffix,footer(locale,theme,mobile));
   await savePanel('health-'+locale+suffix,healthArt(locale,theme,mobile),theme,'health');
   for(const id of detailIds){const pages=detailPages(id);for(const [i,rows] of pages.entries())await savePanel(detailStem(id,locale,i)+suffix,detailArt(id,rows,locale,theme,mobile),theme,id==='knowledge'?'knowledge':'systems');}
@@ -902,12 +932,14 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
 }
 for(const theme of Object.keys(themes)){
  for(const l of ['en','zh'])for(const group of workGroups(l)){
-  for(const [,items] of grouped(group.items.filter(v=>v.repositoryClass!=='forked'),v=>v.repositoryClass||v.kind)){const h=Math.max(...items.map(v=>workCardLayout(v,l).h));for(const v of items)await save(workCardStem(l,v)+'-'+theme+'.svg',workCardArt(v,l,theme,h));}
-  for(const v of group.items.filter(v=>v.repositoryClass==='forked'))for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){await save(workCardStem(l,v)+'-'+device+'-'+theme+'.svg',workCardArt(v,l,theme,workCardLayout(v,l,w).h,{framed:false,w,width}));}
+  for(const [,items] of grouped(group.items.filter(v=>!wideWork(v)),v=>v.repositoryClass||v.kind)){const h=Math.max(...items.map(v=>workCardLayout(v,l).h));for(const v of items)await save(workCardStem(l,v)+'-'+theme+'.svg',workCardArt(v,l,theme,h));}
+  for(const v of group.items.filter(wideWork))for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){await save(workCardStem(l,v)+'-'+device+'-'+theme+'.svg',workCardArt(v,l,theme,workCardLayout(v,l,w).h,{framed:false,w,width}));}
  }
  for(const l of ['en','zh'])for(const v of contributorRows)for(const [device,w,width] of [['desktop',1080,660],['mobile',600,320]]){const item=contributorWork(v,l),suffix='-'+device+'-'+theme+'.svg';await save(contributorKey(l,v)+suffix,workCardArt(item,l,theme,workCardLayout(item,l,w).h,{framed:false,w,width}));}
  for(const name of Object.keys(octicons))await save(nativeIconName(name,theme),nativeIconArt(name,theme));
- for(const l of ['en','zh']){const rows=liveRows(l);for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
+ for(const r of R){const tree=graph.get(r.name)?.sourceTree;if(tree)for(const v of tree.groups)await save(partitionShareKey(r,v,theme),partitionShareArt(r,tree,v,theme));}
+ for(const section of PROFILE_SECTIONS)await save('chapter-mark-'+section.id+'-'+theme+'.svg',chapterMark(theme,section));
+ for(const l of ['en','zh']){const rows=liveRows(l).filter(v=>v.id==='contributing');for(const r of rows)await save(liveKey(l,r.id)+'-'+theme+'.svg',liveRowArt(r,rows,theme));}
  for(const v of uniqueLinks)await save(linkKey(v)+'-'+theme+'.svg',linkBadge(v,theme));
  for(const l of ['en','zh'])for(const s of PROFILE_SECTIONS)await save(navKey(l,s.id)+'-'+theme+'.svg',navigationBadge(l,s.id,s[l],theme));
  await save(navKey('en','english')+'-'+theme+'.svg',navigationBadge('en','english','English',theme));
