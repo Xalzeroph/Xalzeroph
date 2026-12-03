@@ -84,12 +84,14 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 		Current… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset. · 38 downloads · 0 likes"></picture></a></p>
 
 <p align="center">
+<a href="https://xalzeroph.github.io/arcade.html?scene=works#spatial">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/works-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-desktop-dark.svg">
-  <img src="./assets/atelier/works-zh-desktop-light.svg" width="100%" alt="全部公开资源的整体几何">
+  <img src="./assets/atelier/works-zh-desktop-light.svg" width="100%" alt="全部公开资源的整体几何 · 打开交互视图">
 </picture>
+</a>
 </p>
 
 <details>
@@ -784,12 +786,14 @@ Multi-frame/video restoration: use neighboring frames while preserving layer-awa
 <p align="center"><img src="./assets/profile-maodie-pixel.svg" width="100%" alt="动态耄耋桌宠"></p>
 
 <p align="center">
+<a href="https://xalzeroph.github.io/arcade.html?scene=theory#spatial">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/theory-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-desktop-dark.svg">
-  <img src="./assets/atelier/theory-zh-desktop-light.svg" width="100%" alt="概念知识层级">
+  <img src="./assets/atelier/theory-zh-desktop-light.svg" width="100%" alt="概念知识层级 · 打开交互视图">
 </picture>
+</a>
 </p>
 
 <p align="center">
