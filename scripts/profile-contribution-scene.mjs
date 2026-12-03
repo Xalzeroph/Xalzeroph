@@ -7,13 +7,17 @@ export function contributionScene(days,from,mobile=false){
  const cellHeight=v=>.075+3.45*Math.log1p(v)/Math.log1p(maximum);
  const xy=(week,day)=>{const band=Math.floor(week/bandWeeks),local=week%bandWeeks;return [(band%2?bandWeeks-1-local:local)*dx,band*(7*dy+gap)+day*dy];};
  const cells=slots.map(v=>{const [x,z]=xy(Math.floor(v.index/7),v.index%7);return {...v,x,z,h:cellHeight(v.count)};});
+ const monthCells=new Map();for(const v of cells){const month=v.dt.slice(0,7);if(!monthCells.has(month))monthCells.set(month,v);}
+ const monthMarkers=[...monthCells.entries()].map(([month,v])=>({month,world:[v.x,Math.floor(Math.floor(v.index/7)/bandWeeks)*(7*dy+gap)+6*dy+1.05,0]}));
  const cellMap=new Map(cells.map(v=>[v.index,v])),route=[],worldPath=[];
  for(let week=0;week<weeks;week++)for(let i=0;i<7;i++){
   const day=week%2?6-i:i,index=week*7+day,v=cellMap.get(index),[x,z]=xy(week,day),world=[x,z,cellHeight(v?.count||0)+.60];
   if(route.length){
    const a=route.at(-1).world,transition=Math.floor(week/bandWeeks)!==Math.floor(Math.floor(route.at(-1).index/7)/bandWeeks);
    const lift=transition?Math.max(a[2],world[2],4.1):Math.max(a[2],world[2])+.10;
-   for(let j=1;j<5;j++){const u=j/5,blend=u*u*(3-2*u);worldPath.push([a[0]+(world[0]-a[0])*u,a[1]+(world[1]-a[1])*u,(1-blend)*a[2]+blend*world[2]+Math.max(0,lift-Math.max(a[2],world[2]))*4*u*(1-u)]);}
+   if(lift-a[2]>.15)worldPath.push([a[0],a[1],lift]);
+   worldPath.push([(a[0]+world[0])/2,(a[1]+world[1])/2,lift]);
+   if(lift-world[2]>.15)worldPath.push([world[0],world[1],lift]);
   }
   route.push({index,v,world,pathIndex:worldPath.length});worldPath.push(world);
  }
@@ -22,5 +26,5 @@ export function contributionScene(days,from,mobile=false){
  for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i];weighted.push(weighted.at(-1)+(dist[b.pathIndex]-dist[a.pathIndex])*(a.v?.count||b.v?.count?1:.18));}
  const travel=.94,active=cells.filter(v=>v.count>0).length,duration=Math.max(10,route.length*.04+active*.14),total=weighted.at(-1)||1;
  const phases=weighted.map(v=>travel*v/total);
- return {cells,route,worldPath,weeks,maximum,offset,bands,bandWeeks,phases,travel,duration};
+ return {cells,route,worldPath,weeks,maximum,offset,bands,bandWeeks,monthMarkers,phases,travel,duration};
 }

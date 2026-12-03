@@ -108,14 +108,16 @@ function growth(w,h,mobile){
  }
  s+='<circle cx="'+fmt(l)+'" cy="'+fmt(cy)+'" r="'+fmt(23*scale)+'" fill="url(#atelierStar)" opacity=".96"/>';
  // True projected surface coordinates share the abstract torus embedding.
+ const grid=new Map();const segment=(a,b,color,width,opacity)=>{const k=[color,width,opacity].join('|');if(!grid.has(k))grid.set(k,[]);grid.get(k).push('M'+fmt(a[0])+' '+fmt(a[1])+'L'+fmt(b[0])+' '+fmt(b[1]));};
  for(let j=0;j<12;j++){
   const v=2*Math.PI*j/12,coords=Array.from({length:145},(_,i)=>torus(i*2*Math.PI/144,v));
-  for(let k=0;k<144;k+=4){const a=coords[k],b=coords[k+4];s+=line(a[0],a[1],b[0],b[1],'#B9DAF4',j%3===0?1.05:.63,a[2]>0?.48:.19)}
+  for(let k=0;k<144;k+=4){const a=coords[k],b=coords[k+4];segment(a,b,'#B9DAF4',j%3===0?1.05:.63,a[2]>0?.48:.19)}
  }
  for(let j=0;j<24;j++){
   const u=2*Math.PI*j/24,coords=Array.from({length:49},(_,i)=>torus(u,i*2*Math.PI/48));
-  for(let k=0;k<48;k+=3){const a=coords[k],b=coords[k+3];s+=line(a[0],a[1],b[0],b[1],'#E2EFFF',j%4===0?.92:.48,a[2]>0?.6:.18)}
+  for(let k=0;k<48;k+=3){const a=coords[k],b=coords[k+3];segment(a,b,'#E2EFFF',j%4===0?.92:.48,a[2]>0?.6:.18)}
  }
+ for(const [k,segments] of grid){const [color,width,opacity]=k.split('|');s+='<path d="'+segments.join('')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'"/>';}
  // Incidence-preserving strands grow in both directions from the mathematical object.
  for(let i=0;i<pts.length;i++){
   const [a,b,c]=pts[i];
@@ -253,9 +255,10 @@ async function impact(l,theme,mobile){
   b+=text(left,bottom+ty.note+g.close,history[0].date,ty.note,t.muted);if(history.length>1)b+=text(right,bottom+ty.note+g.close,history.at(-1).date,ty.note,t.muted,{anchor:'end'});y=bottom+ty.note+g.close+g.group;
  }
  y=nextHeading(d,y-g.group,ty.note);const h=measureText(d,l,y,T(l,'Source composition','源码语言构成'),T(l,'Exact GitHub source bytes · percentage of the source portfolio','GitHub 源码字节 · 占全部源码比例'));b+=h.b;y=h.y;
- const iw=Math.min(inner, mobile?540:740),ih=iw*.68;b+=image(await png('composition',theme),(w-iw)/2,y,iw,ih);y+=ih+ty.label+g.fine;
- 
-
+ const iw=Math.min(inner, mobile?540:740),ih=iw*.68;b+=image(await png('composition',theme),(w-iw)/2,y,iw,ih);y+=ih+g.close;
+ const barHeight=Math.max(9,ty.note*.55),palette=D.visualModel.languageColorAuthority?.colors||{};
+ let cursor=p;for(const v of langs){const bw=inner*Number(v.percent)/100;b+=rect(cursor,y,bw,barHeight,palette[v.name]||t.accent,.95,0);cursor+=bw;}
+ y+=barHeight+ty.label+g.close;
  const cols=mobile?2:3,cw=inner/cols;for(const [i,v] of langs.entries()){const xx=p+i%cols*cw,yy=y+Math.floor(i/cols)*g.labelLead;b+=fitText(xx,yy,v.name,ty.label,t.ink,cw-ty.label*3.4)+text(xx+cw-9,yy,Number(v.percent).toFixed(2)+'%',ty.note,t.muted,{anchor:'end'});}
  y+=Math.max(0,Math.ceil(langs.length/cols)-1)*g.labelLead+g.close;
  return svg(w,Math.ceil(y),T(l,'Portfolio adoption and source composition','项目采用与源码构成'),b);
@@ -449,7 +452,7 @@ function detailArt(id,rows,l,theme,mobile){
 }
 const detailIds=['knowledge','manifests'];
 function detailPanel(id,l){
- if(id==='prs')return prs.length?details(detailLabel(l,id),recordList(prs.map(v=>prRecord(v,l)),T(l,'Pull requests','合并请求'),'git-pull-request')):'';
+ if(id==='prs')return prs.length?details(detailLabel(l,id),grouped(prs,v=>v.repository).map(([repo,items])=>details(repo+' · '+num(items.length),recordList(items.map(v=>prRecord(v,l)),T(l,'Pull requests','合并请求'),'git-pull-request'))).join('\n\n')):'';
  if(id==='events')return uniqueEvents.length?details(detailLabel(l,id),eventTimeline(l)):'';
  const pages=detailPages(id);if(!pages.length)return '';
  const body=pages.map((rows,i)=>{

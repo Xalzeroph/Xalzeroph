@@ -45,10 +45,10 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
  const metrics=[['total','Contributions','贡献次数'],['activeDays','Active days','活跃天数'],['longestStreak','Longest streak','最长连续'],['maxDay','Peak day','单日峰值']],cols=mobile?2:4,metricStep=ty.number+ty.label+g.close+g.noteLead+g.group;
  metrics.forEach(([k,en,zh],i)=>b+=sectionMetric(d,p+inner*(i%cols+.5)/cols,y+Math.floor(i/cols)*metricStep,num(cur.summary[k]),tr(en,zh),tr('Previous ','前期 ')+num(prev.summary[k])));y+=Math.ceil(metrics.length/cols)*metricStep-ty.number+g.group;
  const dayMs=86400000,first=Date.parse(days[0]?.[0]||cur.from),last=Date.parse(days.at(-1)?.[0]||cur.to),span=Math.max(1,last-first),offset=(new Date(first).getUTCDay()+6)%7,previousOffset=(new Date(previous[0]?.[0]||prev.from).getUTCDay()+6)%7;
- const {cells,route,worldPath,weeks,maximum,bands,bandWeeks,phases,travel,duration}=contributionScene(days,cur.from,mobile),maxBoth=Math.max(maximum,...previous.map(v=>n(v[1])));
+ const {cells,route,worldPath,weeks,maximum,bands,bandWeeks,monthMarkers,phases,travel,duration}=contributionScene(days,cur.from,mobile),maxBoth=Math.max(maximum,...previous.map(v=>n(v[1])));
  const az=mobile?12*Math.PI/180:10*Math.PI/180,el=42*Math.PI/180,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
  const project=([x,z,h])=>[ca*x+sa*z,-sa*se*x+ca*se*z-ce*h];
- const vertices=cells.flatMap(v=>[0,v.h].flatMap(h=>[-.46,.46].flatMap(a=>[-.52,.52].map(c=>project([v.x+a,v.z+c,h]))))),bounds=[...vertices,...worldPath.map(project)],minX=Math.min(...bounds.map(v=>v[0]))-.9,maxX=Math.max(...bounds.map(v=>v[0]))+.9,minY=Math.min(...bounds.map(v=>v[1]))-.9,maxY=Math.max(...bounds.map(v=>v[1]))+.9;
+ const vertices=cells.flatMap(v=>[0,v.h].flatMap(h=>[-.46,.46].flatMap(a=>[-.52,.52].map(c=>project([v.x+a,v.z+c,h]))))),bounds=[...vertices,...worldPath.map(project),...monthMarkers.map(v=>project(v.world))],minX=Math.min(...bounds.map(v=>v[0]))-.9,maxX=Math.max(...bounds.map(v=>v[0]))+.9,minY=Math.min(...bounds.map(v=>v[1]))-.9,maxY=Math.max(...bounds.map(v=>v[1]))+.9;
  const scale=inner/(maxX-minX),sceneTop=y,sceneH=(maxY-minY)*scale,screen=pt=>{const q=project(pt);return [p+(q[0]-minX)*scale,sceneTop+(q[1]-minY)*scale];};
  const pathPts=worldPath.map(screen),dist=[0];for(let i=1;i<pathPts.length;i++)dist.push(dist.at(-1)+Math.hypot(pathPts[i][0]-pathPts[i-1][0],pathPts[i][1]-pathPts[i-1][1]));
  const totalDistance=dist.at(-1)||1,active=route.filter(v=>v.v?.count>0);
@@ -63,6 +63,7 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
   b+='<g stroke="'+pal.border+'" stroke-opacity="'+(v.count?.24:.10)+'" stroke-width=".45" stroke-linejoin="round"><title>'+esc(v.dt+' · '+num(v.count))+'</title>'+poly([A,E,e0,a0],shadow)+poly([E,C,c0,e0],side)+poly([A,B,C,E],top);
   if(v.count){const start=routeTimes.get(v.index);b+='<g class="moving-scan" opacity="'+(start===0?1:0)+'">'+poly([A,B,C,E],pal.gold,'fill-opacity=".47"')+opacity(start,.999)+'</g>';const end=Math.min(.999,start+.022);if(end>start)b+='<g class="moving-scan" opacity="'+(start===0?1:0)+'">'+poly([A,B,C,E],'#fff1bc','fill-opacity=".80"')+opacity(start,end)+'</g>';}b+='</g>';
  }
+ for(const v of monthMarkers){const [x,yy]=screen(v.world);const label=l==='zh'?Number(v.month.slice(5))+'月':new Intl.DateTimeFormat('en',{month:'short',timeZone:'UTC'}).format(new Date(v.month+'-01T00:00:00Z'));b+=text(x,yy+ty.small*.40,label,Math.min(ty.small,scale*1.05),t.muted,{anchor:'middle',weight:550});}
  const segmentLength=totalDistance/Math.max(1,route.length)*.82;
  // A continuous projected tube follows the shared lifted path. At each observed
  // cell its target length increases by one unit. Head, tube, absorption and

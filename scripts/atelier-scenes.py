@@ -13,7 +13,7 @@ source=Path(__file__).read_text(encoding='utf-8')
 module=ast.parse(source)
 definitions={n.name:n for n in module.body if isinstance(n,ast.FunctionDef)}
 def digest(fn,data,view):
-    pending=[fn.__name__,'begin','finish']
+    pending=[fn.__name__,'begin','finish','export_spatial']
     used={}
     while pending:
         name=pending.pop()
@@ -86,6 +86,47 @@ def begin(dark):
         'olive':('Sage alloy','#b5bf91','#788852')}
     for key,(name,night,day) in spectral.items():
         M[key]=mat(name,night if dark else day,.22,.34)
+def export_spatial(filename,anchors,low,high):
+    # Export the exact evaluated scene, including modifier geometry, for the browser.
+    import gzip,struct
+    import numpy as np
+    if filename.stem.rsplit('-',1)[0] not in {'works','theory'}:return
+    meta={'anchors':anchors,'low':[float(low.x),float(low.z),float(low.y)],'high':[float(high.x),float(high.z),float(high.y)]}
+    header=json.dumps(meta,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+    deps=bpy.context.evaluated_depsgraph_get()
+    def srgb(v):return 12.92*v if v<=.0031308 else 1.055*v**(1/2.4)-.055
+    with filename.with_suffix('.mesh.gz').open('wb') as raw, gzip.GzipFile(filename='',fileobj=raw,mode='wb',compresslevel=6,mtime=0) as out:
+        out.write(struct.pack('<I',len(header)));out.write(header)
+        for obj in S.objects:
+            if obj.type not in {'MESH','CURVE'}:continue
+            evaluated=obj.evaluated_get(deps)
+            geo=evaluated.to_mesh()
+            try:
+                geo.calc_loop_triangles()
+                n=len(geo.loop_triangles)
+                if not n:continue
+                verts=np.empty(len(geo.vertices)*3,dtype=np.float32);geo.vertices.foreach_get('co',verts)
+                normals=np.empty(len(geo.corner_normals)*3,dtype=np.float32);geo.corner_normals.foreach_get('vector',normals)
+                indices=np.empty(n*3,dtype=np.int32);geo.loop_triangles.foreach_get('vertices',indices)
+                loops=np.empty(n*3,dtype=np.int32);geo.loop_triangles.foreach_get('loops',loops)
+                materials=np.empty(n,dtype=np.int32);geo.loop_triangles.foreach_get('material_index',materials)
+                matrix=np.array(evaluated.matrix_world,dtype=np.float32)
+                pos=verts.reshape(-1,3)[indices]@matrix[:3,:3].T+matrix[:3,3]
+                norm=normals.reshape(-1,3)[loops]@np.linalg.inv(matrix[:3,:3])
+                norm/=np.maximum(np.linalg.norm(norm,axis=1,keepdims=True),1e-12)
+                palette=[]
+                for material in geo.materials:
+                    node=material.node_tree.nodes.get('Principled BSDF') if material and material.use_nodes else None
+                    rgba=node.inputs['Base Color'].default_value if node else (.5,.5,.5,1)
+                    palette.append([srgb(float(v)) for v in rgba[:3]])
+                if not palette:palette=[(.6,.6,.6)]
+                colors=np.array(palette,dtype=np.float32)[np.repeat(materials,3)]
+                result=np.empty((n*3,9),dtype='<f4')
+                result[:,:3]=pos[:,[0,2,1]]
+                result[:,3:6]=norm[:,[0,2,1]]
+                result[:,6:]=colors
+                out.write(result.tobytes())
+            finally:evaluated.to_mesh_clear()
 def finish(filename,view=(7,-10,8)):
     bpy.context.view_layer.update()
     points=[o.matrix_world@Vector(v) for o in S.objects if o.type in {'MESH','CURVE'} for v in o.bound_box]
@@ -99,12 +140,14 @@ def finish(filename,view=(7,-10,8)):
     bpy.context.view_layer.update()
     from bpy_extras.object_utils import world_to_camera_view
     # The composition uses the same physical camera projection as the render.
-    coordinates={}
+    coordinates={};spatial_anchors={}
     for o in labels:
         v=world_to_camera_view(S,cam,o.location)
         coordinates[o.data.body]=[round(v.x,6),round(1-v.y,6)]
+        spatial_anchors[o.data.body]=[float(o.location.x),float(o.location.z),float(o.location.y)]
         bpy.data.objects.remove(o,do_unlink=True)
     return_data=coordinates
+    export_spatial(filename,spatial_anchors,low,high)
     for name,p,energy,size in [('Key',(-5,-4,10),2100,5),('Fill',(7,-2,5),1250,7),('Rim',(1,7,8),2800,4)]:
         bpy.ops.object.light_add(type='AREA',location=center+Vector(p));l=bpy.context.object;l.name=name;l.data.energy=energy;l.data.shape='DISK';l.data.size=size;aim(l,center)
     S.render.filepath=str(filename);bpy.ops.render.render(write_still=True)
@@ -118,7 +161,23 @@ def works(data):
     groups=defaultdict(list)
     for item in data['items']:groups[item['kind']].append(item)
     palette={'publication':'violet','original':'jade','forked':'slate','infrastructure':'olive','project':'jade','model':'slate','dataset':'copper','space':'rose','writing':'olive'}
-    ordered=[(k,sorted(v,key=lambda x:x['title'])) for k,v in sorted(groups.items())]
+    adjacency=defaultdict(list)
+    strength=defaultdict(float)
+    for edge in data['edges']:
+        a,b,w=edge['source'],edge['target'],float(edge['weight'])
+        adjacency[a].append((w,b));adjacency[b].append((w,a))
+        strength[a]+=w;strength[b]+=w
+    def ordered_group(items):
+        lookup={v['title']:v for v in items};seen=set();result=[]
+        for root in sorted(lookup,key=lambda n:(-strength[n],n)):
+            stack=[root]
+            while stack:
+                n=stack.pop()
+                if n in seen or n not in lookup:continue
+                seen.add(n);result.append(lookup[n])
+                stack.extend(b for _,b in sorted(adjacency[n],key=lambda v:(v[0],v[1])) if b not in seen)
+        return result
+    ordered=[(k,ordered_group(v)) for k,v in sorted(groups.items())]
     count=max(1,len(data['items']));positions={}
     # Arc-length parameterization guarantees room for every module; no repository-specific recipes.
     radius=max(2.7,.72*count/(2*pi))
@@ -345,10 +404,12 @@ jobs={'works':(works,{'items':[{'kind':v.get('repositoryClass',v['kind']) if v['
 jobs['theory']=(theory,{'tiers':['mathematics','science','engineering']},(0,-10,2.8))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
+def spatial_outputs(key):
+    return [p.with_suffix('.mesh.gz') for p in outputs(key)] if key in {'works','theory'} else []
 def anchorfile(key):
     return OUT/f'{key}-anchors.json'
 if PLAN:
-    changed=any(previous.get(k)!=digest(fn,d,view) or any(not p.is_file() for p in outputs(k)) or not anchorfile(k).is_file() for k,(fn,d,view) in jobs.items())
+    changed=any(previous.get(k)!=digest(fn,d,view) or any(not p.is_file() for p in outputs(k)+spatial_outputs(k)) or not anchorfile(k).is_file() for k,(fn,d,view) in jobs.items())
     print(str(changed).lower())
     sys.exit(0)
 import bpy
@@ -356,7 +417,7 @@ from mathutils import Vector
 for key,(fn,data,view) in jobs.items():
     h=digest(fn,data,view);result[key]=h
     files=outputs(key)
-    if previous.get(key)==h and all(p.exists() for p in files) and anchorfile(key).exists():continue
+    if previous.get(key)==h and all(p.exists() for p in files+spatial_outputs(key)) and anchorfile(key).exists():continue
     for theme,file in zip(('light','dark'),files):
         begin(theme=='dark');fn(data);anchors=finish(file,view)
         if theme=='light':anchorfile(key).write_text(json.dumps(anchors,ensure_ascii=False,sort_keys=True)+'\n',encoding='utf-8')
