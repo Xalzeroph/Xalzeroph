@@ -130,34 +130,63 @@ def knowledge(data):
     for x,extent in [(-2.7,max(1,n*.8)),(2.7,max(1,len(order)*.68))]:
         curve('Entity axis',[(x,-extent/2,0),(x,extent/2,0)],.012,M['black'])
 def works(data):
-    # One portfolio composition: each observed public work contributes exactly one equal-sized node.
+    """A single articulated portfolio atlas, category sectors and measured modules."""
     from collections import defaultdict
     groups=defaultdict(list)
-    for item in data:
-        groups[item['kind']].append(item)
-    palette=('violet','jade','slate','copper','rose','olive')
-    categories=sorted(groups)
-    total=max(1,len(data))
+    for item in data:groups[item['kind']].append(item)
+    palette={'publication':'violet','project':'jade','model':'slate','dataset':'copper','space':'rose','writing':'olive'}
+    ordered=[(k,sorted(v,key=lambda x:x['title'])) for k,v in sorted(groups.items())]
+    count=max(1,len(data))
+    # Arc-length parameterization guarantees room for every module; no repository-specific recipes.
+    radius=max(2.7,.72*count/(2*pi))
     theta=0
-    for i,kind in enumerate(categories):
-        items=sorted(groups[kind],key=lambda v:v['title'])
-        count=len(items)
-        span=2*pi*count/total
-        material=M[palette[i%len(palette)]]
-        # Arc length reflects group cardinality; rings represent category membership, not fictional dependencies.
-        radius=max(1.65,.19*total/pi)
+    rings=(radius*.39,radius*.62,radius*.87,radius*1.14)
+    for j,r in enumerate(rings):
+        ring('Shared coordinate family '+str(j),(0,0,.04+j*.035),r,M['silver' if j%2==0 else 'black'])
+        for q in range(4):
+            a=pi*q/2
+            curve('Coordinate tick',[(r*cos(a),r*sin(a),.09),((r+.075)*cos(a),(r+.075)*sin(a),.09)],.012,M['white'])
+    for k,items in ordered:
+        mat=M[palette.get(k,'silver')]
+        span=2*pi*len(items)/count
+        steps=max(8,math.ceil(span*28))
+        # Broad satin sector ribbon with precision-machined top and bottom rail.
+        arcpts=[(theta+span*j/steps) for j in range(steps+1)]
+        verts=[(r*cos(a),r*sin(a),z) for z in (.04,.14) for r in (radius*.91,radius*1.05) for a in arcpts]
+        n=len(arcpts);faces=[]
+        for j in range(n-1):
+            faces.extend([(j,j+1,n+j+1,n+j),(2*n+j,3*n+j,3*n+j+1,2*n+j+1),(j,2*n+j,2*n+j+1,j+1),(n+j,n+j+1,3*n+j+1,3*n+j)])
+        faces.extend([(0,n,3*n,2*n),(n-1,2*n-1,4*n-1,3*n-1)])
+        mesh(k+' category sector',verts,faces,mat)
         for j,item in enumerate(items):
-            a=theta+span*(j+.5)/count
-            p=(radius*cos(a),radius*sin(a),.22)
-            ball(item['title'],p,.18,material)
-            ring('Work coordinate',p,.25,M['silver'],.4)
-        steps=max(4,math.ceil(span*28))
-        curve(kind+' group',[(radius*cos(theta+span*j/steps),radius*sin(theta+span*j/steps),.07) for j in range(steps+1)],.022,material)
+            a=theta+span*(j+.5)/len(items);u=(cos(a),sin(a));v=(-sin(a),cos(a))
+            x,y=radius*u[0],radius*u[1]
+            z=.24
+            # A uniform node vocabulary, with category material and shared radial coordinates.
+            o=cube(item['title'],(x,y,z),(.64,.48,.18),M['silver'],.045);o.rotation_euler.z=a
+            cap=cube('Colored work surface',(x,y,z+.13),(.50,.37,.08),mat,.026);cap.rotation_euler.z=a
+            ball('Work contact',(x,y,z+.24),.08,M['white'])
+            ring('Work coordinate',(x,y,z+.20),.30,mat,.25)
+            inner=(radius*.62*u[0],radius*.62*u[1],.12)
+            curve('Category radial coordinate',[(inner[0],inner[1],.12),(x*.84,y*.84,.12),(x,y,z-.08)],.018,mat)
+            for sign in (-1,1):
+                p=(x+sign*.25*v[0],y+sign*.25*v[1],z+.035)
+                cube('Precision terminal',p,(.085,.085,.065),M['highlight'],.012)
+            label('work:'+item['title'],(x,y,z+.32),.12,M['ink'])
+        for r in (radius*.70,radius*.77):
+            curve(k+' sector guide',[(r*cos(a),r*sin(a),.22) for a in arcpts],.014,mat)
         theta+=span
-    if data:
-        radius=max(1.65,.19*total/pi)
-        ring('Portfolio coordinate',(0,0,0),radius*.7,M['silver'])
-        ball('Portfolio origin',(0,0,.15),.3,M['highlight'])
+    # The common mathematical origin is a coordinate frame, not a fabricated dependency.
+    for i in range(8):
+        a=2*pi*i/8
+        curve('Reference meridian',[(radius*.36*cos(t*pi/48)*cos(a),radius*.36*cos(t*pi/48)*sin(a),.38+radius*.36*sin(t*pi/48)) for t in range(96)],.013,M['silver'],True)
+    for i in range(5):
+        v=(i-2)*.27;rr=radius*.36*sqrt(1-v*v)
+        ring('Reference latitude',(0,0,.38+radius*.36*v),rr,M['black'])
+    ball('Common origin',(0,0,.38),radius*.115,M['highlight'])
+    for i in range(3):
+        a=2*pi*i/3
+        curve('Reference axis',[(0,0,.38),(radius*.5*cos(a),radius*.5*sin(a),.38)],.016,M['silver'])
 
 def relations(data):
     n=max(1,len(data));origins=[(-2.3,-.8,.55),(-2.3,0,.86),(-2.3,.8,1.17)]
@@ -223,7 +252,7 @@ selected=set(D['visualModel']['selection']['researchSignals']);signals=[{k:s[k] 
 collab=[{k:r[k] for k in ('repository','commits','pullRequests','reviews','total')} for r in D['contributions']['collaboration']['repositories']]
 jobs={'knowledge':(knowledge,[signals,[r['name'] for r in repos]],(1,-4,9)),
       'relations':(relations,collab,(1,-4,10)),
-      'works':(works,[{'kind':v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(2,-5,10)),
+      'works':(works,[{'kind':v['kind'],'title':v['title']} for v in D['platform']['works']['items']],(3,-8,10)),
       'evolution':(evolution,D['contributions']['current']['days'],(1,-9,11)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
 def outputs(key):
