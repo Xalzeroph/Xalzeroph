@@ -213,13 +213,43 @@ function sectionMetric(d,x,y,v,label,sub=''){
 function fitText(x,y,v,size,color,max,opt={}){
  return text(x,y,v,size,color,{...opt,length:units(v)*size>max?max:undefined});
 }
+// Mobile projection preserves all observed endpoints with explicit counts, avoiding narrow label rails.
+function mobileIncidence(key,l,theme){
+ const knowledge=key==='knowledge',d=design(theme,true,knowledge?'knowledge':'relations'),{w,p,t,ty,g,inner}=d;
+ const h=measureText(d,l,ty.heading+g.close,knowledge?T(l,'Repository × research incidence','仓库 × 研究主题关联'):T(l,'External contribution flow','外部协作流场'),knowledge?T(l,'Observed research signals by repository','各仓库的实际研究主题关联'):T(l,'Commits / PRs / reviews','提交 / 合并请求 / 审查'));
+ let y=h.y,b=h.b;
+ const rows=knowledge?signals.map(v=>({title:v.slug.replace(/-/g,' '),value:v.score,note:v.repositories.join(' · '),weight:v.score})):C.repositories.map(v=>({title:v.repository,value:v.total,note:[v.commits,v.pullRequests,v.reviews].map(num).join(' / '),weight:v.total}));
+ const max=Math.max(1,...rows.map(v=>v.weight));
+ for(const r of rows){
+  const lines=split(r.title,(inner-ty.title*2.7)/ty.label),note=split(r.note,inner/ty.note);
+  b+=labelLines(lines,p,y+ty.label,ty.label,t.ink,g.labelLead,{weight:600});
+  b+=text(w-p,y+ty.label,knowledge?Number(r.value).toFixed(2):num(r.value),ty.label,t.accent,{anchor:'end',weight:600});
+  y+=lines.length*g.labelLead+g.fine;
+  b+=rect(p,y,inner,4,t.line,.17,2)+rect(p,y,inner*r.weight/max,4,t.accent,.8,2);
+  y+=g.close;
+  b+=labelLines(note,p,y+ty.note,ty.note,t.muted,g.noteLead);
+  y+=note.length*g.noteLead+g.group;
+ }
+ if(knowledge){
+  const m=measureText(d,l,y+ty.heading,T(l,'Engineering vocabulary','工程技术词汇'),T(l,'Observed repository counts','实际关联仓库数量'));b+=m.b;y=m.y;
+  const values=P.analytics.technologies,cols=2,cw=inner/cols;
+  for(const [i,v] of values.entries()){
+   const x=p+i%cols*cw,yy=y+Math.floor(i/cols)*g.labelLead;
+   b+=fitText(x,yy+ty.label,v.name,ty.label,t.ink,cw-ty.label*2.5)+text(x+cw-g.close,yy+ty.label,num(v.count),ty.label,t.muted,{anchor:'end'});
+  }
+  y+=Math.ceil(values.length/cols)*g.labelLead+g.close;
+ }
+ return svg(w,Math.ceil(y+g.close),knowledge?T(l,'Knowledge incidence','知识关联'):T(l,'Contribution evidence','协作证据'),b);
+}
+
 async function network(key,l,theme,mobile){
+ if(mobile)return mobileIncidence(key,l,theme);
  const d=design(theme,mobile,key==='knowledge'?'knowledge':'relations'),{w,p,t,ty,g,inner}=d,knowledge=key==='knowledge';
  const positions=JSON.parse(await fs.readFile(path.join(A,key+'-anchors.json'),'utf8'));
  const topicMap=new Map(signals.map(v=>[v.slug,v])),external=new Map(C.repositories.map(v=>[v.repository,v]));
  const totals=knowledge?null:C.repositories.reduce((a,r)=>[a[0]+r.commits,a[1]+r.pullRequests,a[2]+r.reviews],[0,0,0]);
  const tech=P.analytics.technologies;
- const railL=Math.round(inner*(mobile?.35:.25)),railR=railL;
+ const railL=Math.round(inner*.25),railR=railL;
  const rails=[[],[]],head=knowledge?T(l,'Repository × research incidence','仓库 × 研究主题关联'):T(l,'External collaboration flow','外部协作流场');
  for(const [id,a] of Object.entries(positions)){
   const colon=id.indexOf(':'),kind=id.slice(0,colon),name=id.slice(colon+1),left=kind==='repo'||kind==='type';
@@ -268,17 +298,24 @@ async function network(key,l,theme,mobile){
  return svg(w,Math.ceil(y+g.close),head,b);
 }
 async function worksArt(l,theme,mobile){
- const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d;
- const groups=workGroups(l);
- const head=measureText(d,l,ty.heading+g.close,T(l,'A growing portfolio','持续生长的作品体系'),T(l,'One shared composition · one node per public work, grouped by type.','统一整体构图 · 每项公开成果对应一个节点，按类型组织。'));
+ const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d,groups=workGroups(l);
+ const head=measureText(d,l,ty.heading+g.close,T(l,'Portfolio constellation','成果星系'),T(l,'One node per public work; arc length represents its category count.','每个节点代表一项公开成果，圆弧长度对应类别数量。'));
  let b=head.b,y=head.y;
  if(groups.length){
-  const iw=Math.min(inner,mobile?560:820),ih=iw*.68;
-  b+=image(await png('works',theme),(w-iw)/2,y,iw,ih);y+=ih+g.close;
-  const cols=mobile?2:Math.min(4,groups.length),cw=inner/cols,step=ty.number+ty.label+g.group+g.close;
-  y+=ty.number;
-  for(const [i,group] of groups.entries())b+=sectionMetric(d,p+cw*(i%cols+.5),y+Math.floor(i/cols)*step,num(group.items.length),group.label);
-  y+=Math.ceil(groups.length/cols)*step-ty.number;
+  const iw=mobile?Math.min(inner,500):inner*.55,ih=iw*560/740;
+  const x=mobile?(w-iw)/2:p;
+  b+='<svg x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(iw)+'" height="'+fmt(ih)+'" viewBox="130 60 740 560">'+image(await png('works',theme),0,0,1000,680)+'</svg>';
+  const palette=['#9075b5','#6d9e8d','#8493a5','#b18c61','#b88294','#929b68'],categories=groups.map(v=>v.kind).sort();
+  const cols=mobile?Math.min(2,groups.length):1,rail=mobile?inner:inner-iw-g.gutter,start=mobile?p:p+iw+g.gutter;
+  const step=ty.number+ty.label+g.close+g.group;
+  const base=mobile?y+ih+ty.number:y+Math.max(ty.number,(ih-groups.length*step)/2+ty.number);
+  groups.forEach((v,i)=>{
+   const cx=start+rail*((i%cols)+.5)/cols,yy=base+Math.floor(i/cols)*step;
+   b+=dot(cx,yy-ty.number-g.fine,4,palette[categories.indexOf(v.kind)%palette.length]);
+   b+=text(cx,yy,num(v.items.length),ty.number,t.ink,{anchor:'middle',weight:620});
+   b+=fitText(cx,yy+ty.label+g.close,v.label,ty.label,t.muted,rail/cols-g.close,{anchor:'middle'});
+  });
+  y=mobile?base+Math.ceil(groups.length/cols)*step-ty.number:Math.max(y+ih,base+groups.length*step-ty.number);
  }
  return svg(w,Math.ceil(y+g.close),T(l,'Portfolio structure','作品整体结构'),b);
 }
@@ -520,10 +557,14 @@ function releasePanel(l){
  if(!D.releases.length)return '';
  return details(T(l,'Release records','版本发布记录'),D.releases.map(v=>centered(esc(v.name||v.repo+' '+v.tag)+' · '+esc(date(v.published_at)))+'\n'+actionRail([{label:shortLabel(v.repo+' '+v.tag),url:v.url}])).join('\n\n'));
 }
+function editorialEntry({title,href,description='',metadata=[],evidence='',evidenceUrl='',website='',websiteLabel=''}){
+ const meta=metadata.filter(Boolean).map(v=>esc(v).replace(/(\d{4})-(\d{2})-(\d{2})/g,'$1&#8209;$2&#8209;$3')).join(' &nbsp;·&nbsp; ');
+ const lines=['<b>'+actionLink(title,href)+'</b>',description?esc(description):'',meta?'<sub>'+meta+'</sub>':'',evidenceUrl?actionLink(evidence,evidenceUrl):'',website?actionLink(websiteLabel,website):''].filter(Boolean);
+ return '<p align="left">'+lines.join('<br>')+'</p>';
+}
 function contributorPanel(l){
  const rows=C.contributorPortfolio.projects;
- if(!rows.length)return '';
- return '<ul>'+rows.map(v=>'<li><b><a href="'+esc(v.url)+'">'+esc(v.repository)+'</a></b> · '+num(v.mergedPullRequests)+' '+T(l,'merged PRs','已合并 PR')+(v.description?'<br><sub>'+esc(v.description)+'</sub>':'')+(v.lastPullRequestUrl?'<br><a href="'+esc(v.lastPullRequestUrl)+'">'+esc(v.lastPullRequestTitle||('#'+v.lastPullRequestNumber))+'</a> · '+esc(date(v.lastMergedAt)):'')+'</li>').join('\n')+'</ul>';
+ return rows.map(v=>editorialEntry({title:v.repository,href:v.url,description:v.description||'',metadata:[num(v.mergedPullRequests)+' '+T(l,v.mergedPullRequests===1?'merged PR':'merged PRs','已合并 PR'),date(v.lastMergedAt)],evidence:v.lastPullRequestTitle||('#'+v.lastPullRequestNumber),evidenceUrl:v.lastPullRequestUrl})).join('\n\n');
 }
 
 function healthArt(l,theme,mobile){
@@ -619,22 +660,27 @@ function typedRelations(l,theme,mobile){
 function theoryAtlas(l,theme,mobile){
  const d=design(theme,mobile,'knowledge'),{w,p,t,ty,g,inner}=d;
  const strata=[
- [T(l,'Mathematical foundations','数学基础'),T(l,'Algebra · Analysis · Geometry · Probability','代数 · 分析 · 几何 · 概率')],
- [T(l,'Scientific abstractions','科学抽象'),T(l,'Dynamics · Information · Computation · Control','动力学 · 信息 · 计算 · 控制')],
- [T(l,'Engineering realizations','工程实现'),T(l,'Intelligent agents · Communications · Electronic systems · Software','智能体 · 通信 · 电子系统 · 软件工程')]
+ [T(l,'Mathematical foundations','数学基础'),[T(l,'Algebra','代数'),T(l,'Analysis','分析'),T(l,'Geometry','几何'),T(l,'Probability','概率')]],
+ [T(l,'Scientific abstractions','科学抽象'),[T(l,'Dynamics','动力学'),T(l,'Information','信息'),T(l,'Computation','计算'),T(l,'Control','控制')]],
+ [T(l,'Engineering realizations','工程实现'),[T(l,'Intelligent agents','智能体'),T(l,'Communications','通信'),T(l,'Electronic systems','电子系统'),T(l,'Software','软件工程')]]
  ];
- const m=measureText(d,l,ty.heading+g.close,T(l,'A structural view of knowledge','知识的结构化视角'),T(l,'Conceptual organization · distinct from observed project evidence below.','概念组织框架 · 与下方实际项目证据相区分。'));
+ const m=measureText(d,l,ty.heading+g.close,T(l,'A structural view of knowledge','知识的结构化视角'),T(l,'Conceptual framework, distinct from observed repository evidence.','概念组织框架，与实际仓库证据相区分。'));
  let y=m.y,b=m.b;
- for(const [i,[name,copy]] of strata.entries()){
-  const ls=split(copy,inner/ty.note);
+ for(const [i,[name,terms]] of strata.entries()){
+  const cols=mobile?2:4,cw=inner/cols,rh=ty.label+2*g.close,rows=Math.ceil(terms.length/cols);
   b+=text(w/2,y+ty.label,name,ty.label,t.ink,{anchor:'middle',weight:650});
   y+=ty.label+g.close;
-  b+=labelLines(ls,w/2,y+ty.note,ty.note,t.muted,g.noteLead,{anchor:'middle'});
-  y+=ls.length*g.noteLead+g.close;
-  if(i<strata.length-1){b+=line(w/2,y,w/2,y+g.group,t.accent,1.5,.9)+dot(w/2,y+g.group,2.8,t.accent);y+=g.group+g.close;}
+  for(const [j,term] of terms.entries()){
+   const x=p+(j%cols)*cw,yy=y+Math.floor(j/cols)*rh;
+   b+=rect(x+g.fine,yy,cw-2*g.fine,rh-g.fine,i===0?t.accent:i===1?t.line:t.alt,.11,4);
+   b+=fitText(x+cw/2,yy+(rh+ty.note)/2-g.fine,term,ty.note,t.ink,cw-2*g.close,{anchor:'middle'});
+  }
+  y+=rows*rh+g.close;
+  if(i<strata.length-1){b+=line(w/2,y,w/2,y+g.group,t.accent,1.5,.8)+dot(w/2,y+g.group,2.8,t.accent);y+=g.group+g.close;}
  }
  return svg(w,Math.ceil(y+g.close),T(l,'Conceptual knowledge strata','概念知识层级'),b);
 }
+
 function sourceReferencePanel(l,theme,mobile){
  const d=design(theme,mobile,'systems'),{w,p,t,ty,g,inner}=d;
  const m=measureText(d,l,ty.heading+g.close,T(l,'Static source topology','静态源码拓扑'),T(l,'Directed resolved module references between tracked root partitions · not runtime calls.','已解析的源码根分区间有向模块引用 · 不等同于运行时调用。'));
@@ -677,28 +723,38 @@ function sourceReferencePanel(l,theme,mobile){
 }
 function historyOverview(l,theme,mobile){
  const d=design(theme,mobile,'evolution'),{w,p,t,ty,g,inner}=d;
- const m=measureText(d,l,ty.heading+g.close,T(l,'Recorded structural evolution','已记录的结构演化'),T(l,'Independent observed snapshots · gaps remain gaps.','独立历史观测快照 · 不填补缺失时间段。'));
+ const m=measureText(d,l,ty.heading+g.close,T(l,'Recorded structural evolution','已记录的结构演化'),T(l,'Actual snapshots on a common time axis; no interpolation.','共享时间轴上的真实观测点，不进行插值。'));
  let y=m.y,b=m.b;
  const fields=[['repos','Source systems','源码系统'],['topicCount','Research signals','研究信号'],['releases','Releases','版本发布'],['externalPullRequests','Indexed external PRs','已索引外部 PR']];
+ const history=observedHistory.filter(v=>Number.isFinite(Date.parse(v.date)));
+ if(!history.length)return svg(w,Math.ceil(y+g.close),T(l,'Observed structural change','观测结构变化'),b);
+ const first=Date.parse(history[0].date),last=Date.parse(history.at(-1).date),span=Math.max(1,last-first);
+ const left=p+ty.note*3.0,right=w-p-ty.note*2.8,height=ty.title*1.25;
+ const X=v=>first===last?(left+right)/2:left+(right-left)*(Date.parse(v)-first)/span;
  for(const [key,en,zh] of fields){
-  const samples=observedHistory.filter(v=>Number.isFinite(v[key])&&Number.isFinite(Date.parse(v.date)));
-  if(!samples.length)continue;
-  const left=p+ty.note*2.5,right=w-p-ty.note,first=Date.parse(samples[0].date),last=Date.parse(samples.at(-1).date),max=Math.max(1,...samples.map(v=>v[key])),span=Math.max(1,last-first),height=ty.title*2;
+  const samples=history.filter(v=>Number.isFinite(v[key]));if(!samples.length)continue;
+  const max=Math.max(1,...samples.map(v=>v[key])),latest=samples.at(-1)[key];
   b+=text(p,y+ty.label,T(l,en,zh),ty.label,t.ink,{weight:600});
-  y+=ty.label+g.close;const top=y,bottom=y+height;
-  b+=line(left,top,right,top,t.line,1,.25)+line(left,bottom,right,bottom,t.line,1,.4);
-  b+=text(left-g.fine,top+ty.small*.35,num(max),ty.small,t.muted,{anchor:'end'});
-  b+=text(left-g.fine,bottom,num(0),ty.small,t.muted,{anchor:'end'});
+  b+=text(w-p,y+ty.label,num(latest),ty.title,t.accent,{anchor:'end',weight:650});
+  y+=ty.label+g.close+g.fine;
+  const top=y,bottom=y+height;
+  b+=line(left,top,right,top,t.line,1,.25)+line(left,bottom,right,bottom,t.line,1,.35);
+  b+=text(left-g.close,top+ty.small*.3,num(max),ty.small,t.muted,{anchor:'end'});
+  b+=text(left-g.close,bottom,num(0),ty.small,t.muted,{anchor:'end'});
   for(const v of samples){
-   const x=first===last?(left+right)/2:left+(right-left)*(Date.parse(v.date)-first)/span,yy=bottom-height*v[key]/max;
-   b+='<circle cx="'+fmt(x)+'" cy="'+fmt(yy)+'" r="4" fill="'+t.accent+'"><title>'+esc(v.date+' · '+num(v[key]))+'</title></circle>';
+   const x=X(v.date),yy=bottom-height*v[key]/max;
+   b+='<circle cx="'+fmt(x)+'" cy="'+fmt(yy)+'" r="3.5" fill="'+t.accent+'"><title>'+esc(v.date+' · '+num(v[key]))+'</title></circle>';
   }
-  y=bottom+ty.note+g.close;
-  b+=text(left,y,samples[0].date,ty.note,t.muted)+text(right,y,samples.at(-1).date,ty.note,t.muted,{anchor:'end'});
-  y+=g.section+g.close;
+  y=bottom+g.group+g.close;
  }
+ const axis=y-g.fine;
+ b+=line(left,axis,right,axis,t.line,.85,.6);
+ b+=text(left,axis+ty.note+g.close,history[0].date,ty.note,t.muted);
+ if(history.length>1)b+=text(right,axis+ty.note+g.close,history.at(-1).date,ty.note,t.muted,{anchor:'end'});
+ y=axis+ty.note+g.group+g.close;
  return svg(w,Math.ceil(y),T(l,'Observed structural change','观测结构变化'),b);
 }
+
 function impactOverview(l,theme,mobile){
  const d=design(theme,mobile,'impact'),{w,p,t,ty,g,inner}=d,A=P.analytics;
  const rows=[
@@ -712,9 +768,9 @@ function impactOverview(l,theme,mobile){
  for(const [name,items] of rows){
   b+=text(p,y,name,ty.heading,t.ink,{weight:650});y+=ty.number+g.group;
   for(const [i,[v,en,zh]] of items.entries())b+=sectionMetric(d,p+inner*(i+.5)/items.length,y,num(v),T(l,en,zh));
-  y+=ty.label+g.close+g.group;b+=seam(d,y);y+=ty.heading+g.group;
+  y+=ty.label+g.close+g.close;b+=seam(d,y);y+=ty.heading+g.close;
  }
- return svg(w,Math.ceil(y),T(l,'Independent impact dimensions','独立影响维度'),b);
+ return svg(w,Math.ceil(y-g.headingLead+g.close),T(l,'Independent impact dimensions','独立影响维度'),b);
 }
 
 const workTypes=[
@@ -731,12 +787,13 @@ function workGroups(l){
  return workTypes.filter(([kind])=>byType.has(kind)).map(([kind,en,zh])=>({kind,label:T(l,en,zh),items:byType.get(kind)}));
 }
 function workCatalog(l){
- const groups=workGroups(l);
- return groups.map(g=>'<h3>'+esc(g.label)+' <sub>· '+num(g.items.length)+'</sub></h3>\n<ul>\n'+g.items.map(v=>{
-  const meta=[...(v.metadata||[]),v.date?date(v.date):'',v.archived?T(l,'Archived','已归档'):''].filter(Boolean);
-  return '<li><b>'+actionLink(v.title,v.url)+'</b>'+(meta.length?' <sub>· '+esc(meta.join(' · '))+'</sub>':'')+(v.description?'<br>'+esc(v.description):'')+(v.homepage&&v.homepage!==v.url?'<br>'+actionLink(T(l,'Project website','项目网站'),v.homepage):'')+'</li>';
- }).join('\n')+'\n</ul>').join('\n\n');
+ return workGroups(l).map(g=>'<h3>'+esc(g.label)+' · '+num(g.items.length)+'</h3>\n\n'+g.items.map(v=>{
+  let desc=String(v.description||'');
+  if(desc.toLowerCase().startsWith(v.title.toLowerCase()))desc=desc.slice(v.title.length).replace(/^\s*[:—–-]\s*/,'').trim()||desc;
+  return editorialEntry({title:v.title,href:v.url,description:desc,metadata:[...(v.metadata||[]),v.date?date(v.date):'',v.archived?T(l,'Archived','已归档'):''],website:v.homepage&&v.homepage!==v.url?v.homepage:'',websiteLabel:T(l,'Project website','项目网站')});
+ }).join('\n\n')).join('\n\n');
 }
+
 function manifestDetails(l){
  if(!manifestRows.length)return '';
  return details(T(l,'Declared dependencies','声明依赖'),manifestRows.map(({r,tokens,manifests})=>'<p><b>'+esc(r.name)+'</b>'+(tokens.length?'<br>'+tokens.map(esc).join(' · '):'')+(manifests.length?'<br><sub>'+manifests.map(v=>actionLink(v.path,r.url+'/blob/'+encodeURIComponent(r.defaultBranch)+'/'+v.path.split('/').map(encodeURIComponent).join('/'))).join(' · ')+'</sub>':'')+'</p>').join('\n'));
@@ -749,12 +806,12 @@ function sharedBrand(l){
  centered(t('Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.','数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。')),
  [I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).length?centered('<sub>'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</sub>'):'',
  details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),picture('identity-meaning-'+l,t('Animated identity geometry','动态身份几何'))+'\n\n'+centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'))),
- centered('<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">')
+ details(t('Desk companion','桌面伙伴'),centered('<img src="./assets/profile-maodie-pixel.svg" width="85%" alt="'+t('Animated maodie desk pet','动态耄耋桌宠')+'">'))
  ].filter(Boolean).join('\n\n'),footer:picture('footer-'+l,t('From the unknown, through zero, toward infinity.','从未知，经零，走向无穷。'))};
 }
 function readme(l,brand){
  const t=(a,b)=>T(l,a,b);
- const achievements=D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="76" height="76" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'"></a>').join(' &nbsp; ');
+ const achievements=D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="56" height="56" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'"></a>').join(' &nbsp; ');
  const sections={
   works:[
    workCatalog(l),
@@ -795,7 +852,7 @@ function readme(l,brand){
   ]
  };
  return [
-  brand.hero,languageRail(),brand.links,navRail(l),
+  brand.hero,brand.links,centered(languageRail().replace(/^<p align="center">|<\/p>$/g,'')+' &#8194; '+navRail(l).replace(/^<p align="center">|<\/p>$/g,'')),
   ...PROFILE_SECTIONS.flatMap((s,i)=>[sectionAnchor(s.id),heading(i+1,s[l]),...sections[s.id]]),
   '<p align="center"><a href="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml"><img src="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',
   centered('<sub>'+t('Generated from public source data.','根据公开数据自动生成。')+'</sub>')+'\n\n'+actionRail([{label:t('Source data','原始数据'),url:'./profile-data.json'}]),brand.footer
