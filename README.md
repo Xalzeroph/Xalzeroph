@@ -56,6 +56,15 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/theory-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/theory-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/theory-en-desktop-dark.svg">
+  <img src="./assets/atelier/theory-en-desktop-light.svg" width="100%" alt="Conceptual knowledge strata">
+</picture>
+</p>
+
+<p align="center">
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-desktop-dark.svg">
@@ -118,6 +127,15 @@
 </p>
 
 <p align="center"><a href="https://github.com/Xalzeroph/MCFig"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-7faff614ce4f3ade-dark.svg"><img src="./assets/atelier/link-7faff614ce4f3ade-light.svg" height="34" alt="MCFig"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/vehicle-window-restoration"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-a2d9b4025f9188b0-dark.svg"><img src="./assets/atelier/link-a2d9b4025f9188b0-light.svg" height="34" alt="vehicle-window-restoration"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/Noetrium"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-3239c29f0296a121-dark.svg"><img src="./assets/atelier/link-3239c29f0296a121-light.svg" height="34" alt="Noetrium"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/AnchorBell"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-cc121d0138152107-dark.svg"><img src="./assets/atelier/link-cc121d0138152107-light.svg" height="34" alt="AnchorBell"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/Charterion"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-26a3c270f0f91cea-dark.svg"><img src="./assets/atelier/link-26a3c270f0f91cea-light.svg" height="34" alt="Charterion"></picture></a> &#8194; <a href="https://github.com/Xalzeroph/math_modeling-agent"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/link-fe1d3c18414d1c72-dark.svg"><img src="./assets/atelier/link-fe1d3c18414d1c72-light.svg" height="34" alt="math_modeling-agent"></picture></a></p>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/source-topology-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/source-topology-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/source-topology-en-desktop-dark.svg">
+  <img src="./assets/atelier/source-topology-en-desktop-light.svg" width="100%" alt="Resolved static module-reference topology">
+</picture>
+</p>
 
 <details align="center">
 <summary><b>Complete tracked-file partitions</b></summary>
@@ -357,6 +375,15 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/history-overview-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/history-overview-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/history-overview-en-desktop-dark.svg">
+  <img src="./assets/atelier/history-overview-en-desktop-light.svg" width="100%" alt="Observed structural evolution">
+</picture>
+</p>
+
+<p align="center">
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-desktop-dark.svg">
@@ -431,12 +458,26 @@
 
 <p align="center">
 <picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-overview-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/impact-overview-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-overview-en-desktop-dark.svg">
+  <img src="./assets/atelier/impact-overview-en-desktop-light.svg" width="100%" alt="Independent impact dimensions">
+</picture>
+</p>
+
+<details align="center">
+<summary><b>Adoption and source composition</b></summary>
+
+<p align="center">
+<picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/impact-en-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-desktop-dark.svg">
   <img src="./assets/atelier/impact-en-desktop-light.svg" width="100%" alt="Adoption, observed star history and exact source composition in one quantitative view.">
 </picture>
 </p>
+
+</details>
 
 <details align="center">
 <summary><b>Operational observatory</b></summary>

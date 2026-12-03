@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "sourceHash": "78b1bfa22b9a982c8dfade56c6fc2d805131099ad0cce7e8ae1c60c5718142cf",
+  "version": 3,
+  "sourceHash": "95b48082da9f5e2969b16a0501523038e9fcfd34d81daa551229926c28ccdd3e",
   "snapshot": {
     "date": "2026-12-03",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -74,7 +74,7 @@
       "stars": 12,
       "forks": 2,
       "active30": 2,
-      "contributions365": 2186,
+      "contributions365": 2188,
       "activeDays365": 47,
       "releases": 4,
       "externalPullRequests": 415
@@ -2476,7 +2476,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59314,
-              "impactScore": 625.051601
+              "impactScore": 625.050023
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -2507,7 +2507,7 @@
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
               "adoptionSignal": 107526,
-              "impactScore": 545.34735
+              "impactScore": 545.34592
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2533,7 +2533,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12825,
-              "impactScore": 462.91505
+              "impactScore": 462.913883
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2682,7 +2682,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50520,
+            "stars": 50519,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -2748,7 +2748,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24841,
+            "stars": 24842,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -3628,7 +3628,7 @@
         "from": "2025-12-04T00:00:00.000Z",
         "to": "2026-12-03T23:59:59.000Z",
         "summary": {
-          "total": 2186,
+          "total": 2188,
           "activeDays": 47,
           "maxDay": 657,
           "longestStreak": 15
@@ -5092,7 +5092,7 @@
           ],
           [
             "2026-12-03",
-            29
+            31
           ]
         ]
       },
@@ -6736,8 +6736,8 @@
           "systems": {
             "count": 6,
             "coverage": 1,
-            "entropy": 0.9266342741381297,
-            "targetCoverage": 0.9282614838621008
+            "entropy": 0.926633538838357,
+            "targetCoverage": 0.9282613662141371
           },
           "languages": {
             "count": 1,
@@ -6760,20 +6760,20 @@
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932413196566219,
-            "targetCoverage": 0.9389186111450596
+            "entropy": 0.993241319643903,
+            "targetCoverage": 0.9389186111430246
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915271204347846,
-            "targetCoverage": 0.9386443392695656
+            "entropy": 0.991527118449418,
+            "targetCoverage": 0.9386443389519069
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319163483832861,
-            "entropy": 0.7682043145677122,
-            "targetCoverage": 0.902912690330834
+            "coverage": 0.9319163296283844,
+            "entropy": 0.768204373273385,
+            "targetCoverage": 0.9029126997237417
           },
           "releases": {
             "count": 4,
@@ -6910,5 +6910,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-03T11:34:13.101Z"
+  "generatedAt": "2026-12-03T11:41:14.893Z"
 }

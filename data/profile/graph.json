@@ -1,5 +1,5 @@
 {
-  "contract": "profile-project-graph-v2",
+  "contract": "profile-project-graph-v3",
   "nodes": [
     {
       "id": "MCFig",
@@ -47,6 +47,7 @@
           }
         ]
       },
+      "references": null,
       "manifests": [],
       "stars": 1,
       "forks": 0,
@@ -67,8 +68,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.992965,
-        "orbitRadius": 0.534803,
+        "luminosity": 0.992924,
+        "orbitRadius": 0.534807,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -115,6 +116,7 @@
           }
         ]
       },
+      "references": null,
       "manifests": [
         {
           "path": "requirements.txt",
@@ -144,8 +146,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.942567,
-        "orbitRadius": 0.540315,
+        "luminosity": 0.942528,
+        "orbitRadius": 0.540319,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -293,6 +295,7 @@
           }
         ]
       },
+      "references": null,
       "manifests": [
         {
           "path": "deploy/bootstrap/Dockerfile",
@@ -482,8 +485,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.655228,
-        "orbitRadius": 0.57532,
+        "luminosity": 0.655201,
+        "orbitRadius": 0.575324,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -583,6 +586,7 @@
           }
         ]
       },
+      "references": null,
       "manifests": [
         {
           "path": "Cargo.toml",
@@ -620,8 +624,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.542658,
-        "orbitRadius": 0.524563,
+        "luminosity": 0.542636,
+        "orbitRadius": 0.524566,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -708,6 +712,7 @@
           }
         ]
       },
+      "references": null,
       "manifests": [
         {
           "path": "package.json",
@@ -737,8 +742,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.564949,
-        "luminosity": 0.54265,
-        "orbitRadius": 0.476655,
+        "luminosity": 0.542628,
+        "orbitRadius": 0.476657,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.477592
@@ -815,6 +820,7 @@
           }
         ]
       },
+      "references": null,
       "manifests": [
         {
           "path": "requirements.txt",
@@ -844,8 +850,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.198458,
-        "orbitRadius": 0.652384,
+        "luminosity": 0.19845,
+        "orbitRadius": 0.652386,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -1802,5 +1808,6 @@
       "target": "pypi:statsmodels",
       "manifest": "requirements.txt"
     }
-  ]
+  ],
+  "repositoryDependencies": []
 }
