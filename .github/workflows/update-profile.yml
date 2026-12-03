@@ -82,6 +82,9 @@ jobs:
           FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
         run: node scripts/update-profile.mjs
 
+      - name: Install static source grammars
+        run: python -m pip install tree-sitter tree-sitter-javascript tree-sitter-typescript tree-sitter-rust
+
       - name: Derive history events graph metrics and archive
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -37,7 +37,7 @@ export const buildProfileEvents = (previous,current,previousEvents=[],limit=512)
   if (previous) {
     const beforeRepos=new Map((previous.repositories||[]).map(x=>[x.name,x])), afterRepos=new Map((current.repositories||[]).map(x=>[x.name,x]));
     for (const [name,repo] of afterRepos) {
-      if (!beforeRepos.has(name)) push('RepositoryCreated',name,{repository:name});
+      if (!beforeRepos.has(name)) push('RepositoryCreated',name,{repository:name},String(repo.createdAt||current.date).slice(0,10));
       const prior=beforeRepos.get(name);
       if (prior) {
         for (const milestone of crossedMilestones(prior.stars,repo.stars)) push('StarMilestone',name+':'+milestone,{repository:name,milestone,stars:repo.stars});

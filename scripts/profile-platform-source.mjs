@@ -1,5 +1,9 @@
 import { finite } from './profile-platform-utils.mjs';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+const run=promisify(execFile);
+const referenceAnalyzer=fileURLToPath(new URL('./profile-source-references.py',import.meta.url));
 import { posix } from 'node:path';
 
 const manifestNames=new Set(['package.json','pyproject.toml','requirements.txt','cargo.toml','go.mod','pom.xml','build.gradle','build.gradle.kts','cmakelists.txt','dockerfile','docker-compose.yml','docker-compose.yaml','compose.yml','compose.yaml']);
@@ -65,8 +69,8 @@ const extractManifest=(path,text)=>{
 };
 
 export const fetchRepositoryManifests = async ({username,repositories,cache,token=''}) => {
-  const previousCache=cache?.version===2?cache:{};
-  const next={version:2,repositories:{...(previousCache.repositories||{})},requests:{...(previousCache.requests||{})}};
+  const previousCache=cache?.version===3?cache:{};
+  const next={version:3,repositories:{...(previousCache.repositories||{})},requests:{...(previousCache.requests||{})}};
   const headers={Accept:'application/vnd.github+json','User-Agent':username+'-profile-platform'};
   if (token) headers.Authorization='Bearer '+token;
   const results={};
@@ -108,7 +112,7 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
     const previous=next.repositories[repo.name];
     const base='https://api.github.com/repos/'+encodeURIComponent(username)+'/'+encodeURIComponent(repo.name);
     const workflowHealth=await fetchWorkflowHealth(repo.name);
-    if(previous?.fingerprint===fingerprint&&previous.result?.sourceTree){
+    if(previous?.fingerprint===fingerprint&&previous.result?.sourceTree&&previous.result?.references){
       const result={...previous.result,workflowHealth};results[repo.name]=result;next.repositories[repo.name]={fingerprint,result};return;
     }
     const tree=await githubFile(base+'/git/trees/'+encodeURIComponent(repo.defaultBranch)+'?recursive=1');
@@ -117,6 +121,7 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
     const groups=new Map();
     for(const v of blobs){const key=v.path.includes('/')?v.path.split('/')[0]:'.';const g=groups.get(key)||{path:key,files:0,bytes:0};g.files++;g.bytes+=finite(v.size);groups.set(key,g);}
     const sourceTree=complete?{sha:tree.sha,files:blobs.length,bytes:[...groups.values()].reduce((s,g)=>s+g.bytes,0),groups:[...groups.values()].sort((a,b)=>b.files-a.files||a.path.localeCompare(b.path))}:null;
+    const referenceTask=sourceTree?run(process.env.PROFILE_PYTHON||'python',[referenceAnalyzer,repo.url+'.git',repo.defaultBranch,sourceTree.sha],{encoding:'utf8',maxBuffer:64*1024*1024}).then(r=>JSON.parse(r.stdout)).catch(e=>{console.warn('Static reference scan unavailable:',repo.name,e.message.split('\n')[0]);return null;}):Promise.resolve(null);
     const technologies=new Set(repo.language?[repo.language]:[]),dependencies=new Set(),manifests=[],declarations=[];
     const bySha=new Map();
     await Promise.all(blobs.filter(v=>manifestKind(v.path)).map(async v=>{
@@ -131,7 +136,9 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
     }));
     manifests.sort((a,b)=>a.path.localeCompare(b.path));
     declarations.sort((a,b)=>a.path.localeCompare(b.path)||a.name.localeCompare(b.name));
-    const result={technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),manifests,declarations,sourceTree,workflowHealth};
+    const references=await referenceTask;
+    if(references)console.log('Static references:',repo.name,references.edges.length,JSON.stringify(references.languages));
+    const result={technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),manifests,declarations,sourceTree,references,workflowHealth};
     results[repo.name]=result;next.repositories[repo.name]={fingerprint,result};
   }));
   for(const name of Object.keys(next.repositories))if(!(repositories||[]).some(r=>r.name===name))delete next.repositories[name];
