@@ -1,8 +1,8 @@
 {
-  "version": 1,
-  "sourceHash": "4c8b5f31472e9ed2903fc2954dc023b520a08517ff4c6215b14198c97d472ae8",
+  "version": 2,
+  "sourceHash": "78b1bfa22b9a982c8dfade56c6fc2d805131099ad0cce7e8ae1c60c5718142cf",
   "snapshot": {
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 4,
     "following": 5,
@@ -74,8 +74,8 @@
       "stars": 12,
       "forks": 2,
       "active30": 2,
-      "contributions365": 2156,
-      "activeDays365": 46,
+      "contributions365": 2186,
+      "activeDays365": 47,
       "releases": 4,
       "externalPullRequests": 415
     },
@@ -323,7 +323,6 @@
       "modeling": 1.25
     },
     "recentMergedPullRequests": [
-      "00zero-zero/agent-runtime-engineering-notes#37",
       "00zero-zero/agent-runtime-engineering-notes#38",
       "00zero-zero/agent-runtime-engineering-notes#39",
       "00zero-zero/agent-runtime-engineering-notes#40",
@@ -382,7 +381,7 @@
         "following": 5,
         "publicRepos": 12,
         "createdAt": "2025-03-13T09:21:31Z",
-        "updatedAt": "2026-12-02T14:35:14Z",
+        "updatedAt": "2026-12-03T08:50:36Z",
         "social": [
           {
             "provider": "generic",
@@ -2444,8 +2443,8 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50497,
-              "forks": 8792,
+              "stars": 50519,
+              "forks": 8795,
               "topics": [
                 "agent-framework",
                 "ai-agent",
@@ -2469,15 +2468,15 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-12-02T16:27:12Z",
+              "pushedAt": "2026-12-03T11:19:26Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59289,
-              "impactScore": 625.23825
+              "adoptionSignal": 59314,
+              "impactScore": 625.051601
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -2486,7 +2485,7 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 94760,
+              "stars": 94805,
               "forks": 12721,
               "topics": [
                 "agent",
@@ -2500,15 +2499,15 @@
                 "openai"
               ],
               "archived": false,
-              "pushedAt": "2026-12-02T18:04:11Z",
+              "pushedAt": "2026-12-03T11:24:00Z",
               "mergedPullRequests": 1,
               "firstMergedAt": "2026-10-20T15:19:54Z",
               "lastMergedAt": "2026-10-20T15:19:54Z",
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107481,
-              "impactScore": 545.520631
+              "adoptionSignal": 107526,
+              "impactScore": 545.34735
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2517,8 +2516,8 @@
               "url": "https://github.com/isaac-sim/IsaacLab",
               "description": "Unified framework for robot learning with multi-physics/renderer support",
               "language": "Python",
-              "stars": 8777,
-              "forks": 4039,
+              "stars": 8785,
+              "forks": 4040,
               "topics": [
                 "isaac-sim",
                 "omniverse-kit-extension",
@@ -2526,15 +2525,15 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-02T08:54:13Z",
+              "pushedAt": "2026-12-03T11:01:46Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
               "lastPullRequestNumber": 7893,
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-              "adoptionSignal": 12816,
-              "impactScore": 463.019993
+              "adoptionSignal": 12825,
+              "impactScore": 462.91505
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2672,7 +2671,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7827,
+            "stars": 7831,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -2683,7 +2682,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50497,
+            "stars": 50520,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -2694,7 +2693,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8777,
+            "stars": 8785,
             "commits": 2,
             "pullRequests": 5,
             "reviews": 0,
@@ -2705,7 +2704,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29209,
+            "stars": 29221,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -2716,7 +2715,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19348,
+            "stars": 19360,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -2727,7 +2726,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 94760,
+            "stars": 94805,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -2738,7 +2737,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26711,
+            "stars": 26714,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -2749,7 +2748,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24829,
+            "stars": 24841,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -2931,6 +2930,18 @@
             "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/30",
             "title": "docs: add review re-request guide",
             "number": 30,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "00zero-zero/github-collaboration-lab",
+            "repositoryUrl": "https://github.com/00zero-zero/github-collaboration-lab",
+            "owner": "00zero-zero"
+          },
+          {
+            "occurredAt": "2026-12-02T16:12:09Z",
+            "createdAt": "2026-09-21T15:37:32Z",
+            "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/29",
+            "title": "docs: add merge queue safety guide",
+            "number": 29,
             "state": "CLOSED",
             "mergedAt": "",
             "repository": "00zero-zero/github-collaboration-lab",
@@ -3608,37 +3619,21 @@
             "repository": "00zero-zero/agent-runtime-engineering-notes",
             "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
             "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:54:57Z",
-            "createdAt": "2026-09-22T12:48:48Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37",
-            "title": "docs: add circuit breaker policy guide",
-            "number": 37,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:54:57Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
           }
         ]
       }
     },
     "activity": {
       "current": {
-        "from": "2025-12-03T00:00:00.000Z",
-        "to": "2026-12-02T23:59:59.000Z",
+        "from": "2025-12-04T00:00:00.000Z",
+        "to": "2026-12-03T23:59:59.000Z",
         "summary": {
-          "total": 2156,
-          "activeDays": 46,
+          "total": 2186,
+          "activeDays": 47,
           "maxDay": 657,
           "longestStreak": 15
         },
         "days": [
-          [
-            "2025-12-03",
-            0
-          ],
           [
             "2025-12-04",
             0
@@ -5093,13 +5088,17 @@
           ],
           [
             "2026-12-02",
-            24
+            25
+          ],
+          [
+            "2026-12-03",
+            29
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-03T00:00:00.000Z",
-        "to": "2025-12-02T23:59:59.999Z",
+        "from": "2024-12-04T00:00:00.000Z",
+        "to": "2025-12-03T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -5107,10 +5106,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-03",
-            0
-          ],
           [
             "2024-12-04",
             0
@@ -6566,6 +6561,10 @@
           [
             "2025-12-02",
             0
+          ],
+          [
+            "2025-12-03",
+            0
           ]
         ]
       },
@@ -6737,8 +6736,8 @@
           "systems": {
             "count": 6,
             "coverage": 1,
-            "entropy": 0.9267436141658218,
-            "targetCoverage": 0.9282789782665315
+            "entropy": 0.9266342741381297,
+            "targetCoverage": 0.9282614838621008
           },
           "languages": {
             "count": 1,
@@ -6754,27 +6753,27 @@
           },
           "recentRepositories": {
             "count": 5,
-            "coverage": 0.9690330309856754,
+            "coverage": 0.9690330309856753,
             "entropy": 0.911910568371434,
             "targetCoverage": 0.9259056909394294
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932382062507932,
-            "targetCoverage": 0.938918113000127
+            "entropy": 0.9932413196566219,
+            "targetCoverage": 0.9389186111450596
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915247763906477,
-            "targetCoverage": 0.9386439642225037
+            "entropy": 0.9915271204347846,
+            "targetCoverage": 0.9386443392695656
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319184279175622,
-            "entropy": 0.7681976579604051,
-            "targetCoverage": 0.9029116252736649
+            "coverage": 0.9319163483832861,
+            "entropy": 0.7682043145677122,
+            "targetCoverage": 0.902912690330834
           },
           "releases": {
             "count": 4,
@@ -6911,5 +6910,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-02T18:09:10.875Z"
+  "generatedAt": "2026-12-03T11:34:13.101Z"
 }
