@@ -7,7 +7,7 @@ import {PROFILE_FRAME_STYLE,PROFILE_TYPOGRAPHY,PROFILE_NATIVE_LAYOUT} from './pr
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
-const policy={readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,bodySpeed:1.65,turnTime:.55,restTime:1.5,blendTime:0};
+const policy={readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,bodySpeed:1.65,turnTime:.55,restTime:1.5,blendTime:0,readingHabitatSpacing:3};
 const precision=x=>Number(x.toFixed(8));
 const pose=(x,y,angle,face)=>({x,y,angle,face});
 const reversePose=p=>({...p,face:-p.face});
@@ -51,14 +51,14 @@ function visibleSurfaces(markup,byName,seed){
   }
   // A native table owns its boundary; its 1px width anchors and tiny
   // metadata glyphs cannot become independent physical surfaces.
-  if(tables.length)continue;
   const variants=pictureVariants(tag),img=tag.match(/<img\b[^>]*>/)?.[0]||'';
   if(!variants||variants.some(v=>!byName.has(v.name))||!(/\balt="[^"]+"/.test(img)))continue;
   const wide=/\bwidth="100%"/.test(img)&&!(/\bheight="/.test(img))&&new Set(variants.map(v=>v.name)).size===variants.length;
-  if(wide&&!depth){full.push({at,end,variants,depth,transport:'full',primary:true,markup:tag});band++;continue;}
+  if(wide&&!depth&&!tables.length){full.push({at,end,variants,depth,transport:'full',primary:true,markup:tag});band++;continue;}
   collect({at,end,variants,depth,transport:wide?'full':'inline',markup:tag});
  }
- const eligible=full.length+[...groups.values()].reduce((n,v)=>n+v.length,0);
+ const candidates=[...full,...[...groups.values()].flat()].sort((a,b)=>a.at-b.at);
+ const eligible=candidates.length;
  const random=randomStream(seed),selected=[];
  const pools=[...groups.values()].map(items=>shuffle(items,random));
  const visible=shuffle(pools.filter(items=>!items[0].depth),random);
@@ -71,21 +71,26 @@ function visibleSurfaces(markup,byName,seed){
  for(const pool of folded.slice(0,Math.min(reserve,quota-selected.length)))selected.push(pool.pop());
  const remaining=shuffle([...visible.flat(),...folded.flat()],random);
  selected.push(...remaining.slice(0,Math.max(0,quota-selected.length)));
- return {entries:[...full,...selected].sort((a,b)=>a.at-b.at),eligible};
+ return {entries:[...full,...selected].sort((a,b)=>a.at-b.at),candidates,eligible};
 }
 function projectedName(entry,file,viewport,theme){
  return 'surface-'+hash(file+'|'+entry.at+'|'+(entry.sourceAt??entry.markup)).slice(0,20)+'-'+viewport+'-'+theme+'.svg';
 }
 function projectSurface(entry,svg,viewport,clips,unit){
  const d=svg?dimension(svg):null;
- if(entry.transport==='full')return {svg,...d,size:d.w*policy.readingPixels[viewport]/policy.readingWidth[viewport]};
- const r=radiusOf(clips,unit),line=PROFILE_NATIVE_LAYOUT.lineBox;
- const size=Math.min(policy.readingPixels[viewport],d?Math.min(d.h,d.w/(2*r)):2*line);
- const height=Math.ceil(Math.max(...Object.values(clips).map(c=>-c.y))*size/unit);
- const w=d?d.w:Math.ceil(4*r*size);
- const h=height+(d?.h??0);
- const body=svg?svg.trim().replace('<svg ','<svg x="0" y="'+height+'" '):'';
- return {svg:makeSvg(w,h,'',body),w,h,size,ledge:height};
+ const pixels=policy.readingPixels[viewport];
+ if(entry.transport==='full')return {svg,...d,size:d.w*pixels/policy.readingWidth[viewport]};
+ // Body dimensions live in display coordinates, not in the component's
+ // intrinsic height. Expand the projection envelope around its artwork.
+ const size=pixels,scale=size/unit;
+ const bodyHeight=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.y,c.y+c.h)))*scale);
+ const halfWidth=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.x,c.x+c.w)))*scale);
+ const radius=(radiusOf(clips,unit)+.04)*size;
+ const w=Math.max(d?.w??0,Math.ceil(2*radius+2*halfWidth));
+ const h=bodyHeight+Math.max(d?.h??0,PROFILE_NATIVE_LAYOUT.lineBox);
+ const x=d?Math.round((w-d.w)/2):0;
+ const body=svg?svg.trim().replace('<svg ','<svg x="'+x+'" y="'+bodyHeight+'" '):'';
+ return {svg:makeSvg(w,h,'',body),w,h,size,ledge:bodyHeight};
 }
 function surfaceMarkup(entry,variants){
  const names=Object.fromEntries(variants.map(v=>[v.viewport+'|'+v.theme,v.name]));
@@ -99,15 +104,15 @@ function surfaceMarkup(entry,variants){
 }
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
-function habitatGeometry(svg,w,h,size,clips,unit){
+function habitatGeometry(svg,w,h,size,clips,unit,ledge){
  const frame=PROFILE_FRAME_STYLE[svg.match(/data-frame-role="([^"]+)"/)?.[1]];
  const inset=frame?.inset??0,cut=frame?Math.min(frame.cut,h*.12,w*.045):0;
- const floor=h-inset,scale=size/unit;
+ const floor=ledge??h-inset,scale=size/unit;
  const halfWidth=Math.max(...Object.values(clips).map(c=>Math.max(-c.x,c.x+c.w)))*scale;
  const height=Math.max(...Object.values(clips).map(c=>-c.y))*scale;
  const radius=(radiusOf(clips,unit)+.04)*size;
  const occupied=[];
- for(const m of svg.matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)){
+ for(const m of (ledge===undefined?svg:'').matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)){
   const attr=k=>m[1].match(new RegExp('\\b'+k+'="([^"]+)"'))?.[1];
   const x=Number(attr('x')),y=Number(attr('y')),font=Number(attr('font-size'));
   if(!Number.isFinite(x)||!Number.isFinite(y)||!font||y+font*.25<floor-height||y-font>floor)continue;
@@ -116,7 +121,7 @@ function habitatGeometry(svg,w,h,size,clips,unit){
   occupied.push([left-halfWidth,left+width+halfWidth]);
  }
  const lo=inset+cut,hi=w-inset-cut;
- return {inset,cut,floor,halfWidth,height,radius,lo,hi,
+ return {inset,cut,floor,halfWidth,height,radius,lo,hi,ledge,
   left:Math.min(hi,...occupied.map(v=>v[0])),
   right:Math.max(lo,...occupied.map(v=>v[1])),
   empty:occupied.length===0};
@@ -139,36 +144,28 @@ function floorRange(s,side,random){
 function gapDuration(markup,previous,next){
  // Native HTML is not a controllable surface. Keep a hidden traversal interval
  // proportional to intervening native content rather than inventing its geometry.
- const between=markup.slice(previous.end,next.at);
- return .35+Math.sqrt((between.match(/<(?:tr|p|h[1-6]|table|blockquote)\b/g)||[]).length)*.6;
+ const lo=Math.min(previous.end,next.end),hi=Math.max(previous.at,next.at);
+ const between=markup.slice(lo,hi);
+ // A portal is a hidden, continuous locomotion interval; long jumps are
+ // sublinear in document distance rather than teleporting a visible body.
+ return policy.turnTime+Math.sqrt((between.match(/<(?:tr|p|h[1-6]|table|blockquote)\b/g)||[]).length)*policy.turnTime;
 }
+// A single edge-walking operator: the physical contour supplies its
+// side, ledge, and exit. Projected labels have an upper ledge; authored
+// frames expose their lower edge. Both use native turns and rest actions.
 function directedRoute(surface,descending,random){
- const {w,h,size,geometry:g}=surface,inset=g.inset;
- if(surface.ledge!==undefined){
-  const face=descending?-1:1,edge=g.radius,y=surface.ledge;
-  const start=pose(descending?w+edge:-edge,y,0,face);
-  const end=pose(descending?-edge:w+edge,y,0,face);
-  const lo=g.halfWidth,hi=w-g.halfWidth;
-  const offset=Math.max(0,Math.min((hi-lo)/2,g.radius*(1.08+.12*random())));
-  const perch=pose(w/2+(descending?offset:-offset),y,0,face);
-  return {start,end,nodes:[{kind:'move',from:start,to:perch},{kind:'perch',from:perch,to:perch},{kind:'move',from:perch,to:end}]};
- }
- const side=descending?'right':'left',x=descending?w-inset:inset;
+ const {w,h,geometry:g}=surface;
+ const side=descending?'right':'left',x=descending?w-g.inset:g.inset;
  const wallAngle=descending?-90:90,wallFace=-1,floorFace=descending?-1:1;
  const edge=g.radius,top=-edge,bottom=h+edge;
  const start=pose(x,descending?top:bottom,wallAngle,wallFace);
  let current=start;const nodes=[];
  const step=(kind,to)=>{nodes.push({kind,from:current,to});current=to;};
- const floor=h>g.height+g.cut?floorRange(surface,side,random):null;
+ const floor=g.floor>=g.height?floorRange(surface,side,random):null;
  if(floor){
   const fx=descending?g.hi:g.lo,wy=g.floor-g.cut;
-  if(g.cut){
-   step('move',pose(x,wy,wallAngle,wallFace));
-   step('corner',pose(fx,g.floor,0,floorFace));
-  }else{
-   step('move',pose(x,g.floor,wallAngle,wallFace));
-   step('corner',pose(x,g.floor,0,floorFace));
-  }
+  step('move',pose(x,wy,wallAngle,wallFace));
+  step('corner',pose(fx,g.floor,0,floorFace));
   step('move',pose(floor.perch,g.floor,0,floorFace));
   step('perch',reversePose(current));
   step('move',pose(fx,g.floor,0,-floorFace));
@@ -176,12 +173,6 @@ function directedRoute(surface,descending,random){
  }
  step('move',pose(x,descending?bottom:top,wallAngle,wallFace));
  return {nodes,start,end:current};
-}
-function outsideTurn(surface,from,to,edge){
- if(from.x===to.x&&from.y===to.y)return [{kind:'corner',from,to}];
- const y=edge==='bottom'?surface.h+surface.geometry.radius:-surface.geometry.radius;
- const a=pose(from.x,y,0,Math.sign(to.x-from.x)),b=pose(to.x,y,0,a.face);
- return [{kind:'corner',from,to:a},{kind:'move',from:a,to:b},{kind:'corner',from:b,to}];
 }
 const moodCycle=[
  ['idle_belly','idle_special'],
@@ -200,9 +191,10 @@ function shuffle(items,random){
  const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;
 }
 function population(surfaces,random){
- const capacity=Math.max(1,Math.floor(surfaces.length/2));
- const nominal=Math.sqrt(surfaces.reduce((a,s)=>a+Math.max(1,s.h/s.size),0)/5);
- return Math.min(capacity,Math.max(1,Math.round(nominal*(.8+.4*random()))));
+ const visible=surfaces.filter(s=>!s.entry.depth);
+ const capacity=visible.reduce((sum,s)=>sum+Math.max(1,Math.floor((s.w+s.h)/(2*s.geometry.radius))),0);
+ const nominal=visible.length/policy.readingHabitatSpacing;
+ return Math.min(capacity,Math.max(2,Math.round(nominal+(random()-.5))));
 }
 // Semi-Markov actions with a continuous, event-updated internal state.
 // Durations come from the actual action clips; no frame polling.
@@ -215,13 +207,13 @@ function behavior(random){
   state.arousal+=((moving?.45:.18)-state.arousal)*recovery;
   state.curiosity+=(1-state.curiosity)*recovery*.6;
  };
- const choose=(palette,coverage)=>{
+ const choose=()=>{
   const w=[.35+state.energy, .15+state.arousal*2, .25+(1-state.energy)*2,
     .1+state.arousal*1.5, .2+(1-state.energy)*2, .3+state.curiosity+state.social];
-  for(let i=0;i<w.length;i++)w[i]*=palette.includes(i)?(coverage.has(i)?1:24)*(seen.has(i)?1:4)*(previous===i?.12:1):0;
+  for(let i=0;i<w.length;i++)w[i]*=(seen.has(i)?1:4)*(previous===i?.12:1);
   let x=random()*w.reduce((a,b)=>a+b,0),k=w.findIndex(v=>(x-=v)<=0);
   if(k<0)k=w.length-1;
-  seen.add(k);coverage.add(k);previous=k;
+  seen.add(k);previous=k;
   if(k===1||k===3)state.arousal=Math.min(1,state.arousal+.35);
   if(k===5)state.curiosity*=.35;
   return moodCycle[k];
@@ -233,30 +225,11 @@ function behavior(random){
  };
  return {state,update,choose,wantsRest};
 }
-function habitatPalette(surfaces,random,clips){
- const available=surfaces.filter(s=>s.region||s.ledge!==undefined||[true,false].some(d=>directedRoute(s,d,()=>.5).nodes.some(n=>n.kind==='perch')));
- const repertoire=shuffle(moodCycle.map((_,i)=>i),random);
- const capacity=s=>(s.w*s.h)/(s.size*s.size);
- const ordered=shuffle(available,random).sort((a,b)=>capacity(b)-capacity(a));
- const palettes=new Map(ordered.map(s=>[s.name,[]]));
- // Preserve complete behavioral diversity globally. Repeated assignments
- // favor existing low-cost footage, never a reduced-quality texture.
- const costs=moodCycle.map(group=>{
-  const files=new Map(group.map(v=>{const c=clips[typeof v==='string'?v:v.clip];return [c.file,c.deliveryBytes]}));
-  return [...files.values()].reduce((a,b)=>a+b,0);
- });
- const weights=costs.map(c=>1/c),mass=weights.reduce((a,b)=>a+b,0);
- for(let i=0;i<repertoire.length&&ordered.length;i++)palettes.get(ordered[i%ordered.length].name).push(repertoire[i]);
- for(const p of palettes.values())if(!p.length){
-  let x=random()*mass;let k=weights.findIndex(w=>(x-=w)<=0);p.push(k<0?weights.length-1:k);
- }
- return palettes;
-}
 // Route topology is the only difference between bounded and page-wide habitats.
 // Both produce the same move/corner/perch nodes for the same behavior engine.
 function circuit(plan,markup,entries,random){
  const stages=[];
- const add=(s,nodes,gap=0)=>stages.push({s,nodes,gap});
+ const add=(s,nodes,gap=0,portal=null)=>stages.push({s,nodes,gap,portal});
  if(plan.length===1&&plan[0].region){
   const s=plan[0],{spawn,lo,hi}=s.region;
   const nodes=[];
@@ -272,23 +245,18 @@ function circuit(plan,markup,entries,random){
   add(s,nodes);
   return stages;
  }
- const routes=plan.map(s=>({s,down:directedRoute(s,true,random),up:directedRoute(s,false,random)}));
+ // The route is a closed ordered walk over the globally reachable graph.
+ // Each individual picks its own orientation and exits completely before
+ // the next projection appears. No component owns the actor.
+ const routes=plan.map(s=>({s,...directedRoute(s,random()<.5,random)}));
  for(let i=0;i<routes.length;i++){
-  const {s,down}=routes[i];
-  add(s,down.nodes,i+1<routes.length?gapDuration(markup,entries[i],entries[i+1]):0);
+  const a=routes[i],b=routes[(i+1)%routes.length];
+  add(a.s,a.nodes,gapDuration(markup,a.s.entry,b.s.entry),{from:a.s.name,to:b.s.name,exit:a.end,entry:b.start});
  }
- const last=routes.at(-1);
- add(last.s,outsideTurn(last.s,last.down.end,last.up.start,'bottom'));
- for(let i=routes.length-1;i>=0;i--){
-  const {s,up}=routes[i];
-  add(s,up.nodes,i>0?gapDuration(markup,entries[i-1],entries[i]):0);
- }
- const first=routes[0];
- add(first.s,outsideTurn(first.s,first.up.end,first.down.start,'top'));
  return stages;
 }
-function buildTimeline(surfaces,markup,entries,clips,random,palettes,coverage,hub,{startPhase,minDuration=0}={}){
- let clock=0,perches=0;
+function buildTimeline(surfaces,markup,entries,clips,random,hub,{startPhase,minDuration=0}={}){
+ let clock=0,perches=0;const portals=[];
  const speed=policy.bodySpeed*(.94+.12*random()),rest=policy.restTime*(.85+.35*random());
  const plan=surfaces.map(s=>({...s,segments:[]}));
  const agent=behavior(random);
@@ -334,7 +302,7 @@ function buildTimeline(surfaces,markup,entries,clips,random,palettes,coverage,hu
     if(n.from.face===n.to.face&&!hub.has(s.name)&&!agent.wantsRest(s))continue;
     play(s,'crawl_up',p);perches++;
     if(hub.has(s.name))add(s,'idle_belly',p,p,2*clips.idle_special.duration+policy.restTime,true);
-    for(const v of agent.choose(palettes.get(s.name),coverage.get(s.name))){
+    for(const v of agent.choose()){
      const clip=typeof v==='string'?v:v.clip;
      play(s,clip,p,['idle_belly','idle_relax','squat'].includes(clip),typeof v==='object'&&v.reverse);
     }
@@ -345,11 +313,13 @@ function buildTimeline(surfaces,markup,entries,clips,random,palettes,coverage,hu
   }
  };
  do{
-  for(const {s,nodes,gap} of circuit(plan,markup,entries,random)){
-   visit(s,nodes);clock+=gap;
+  for(const {s,nodes,gap,portal} of circuit(plan,markup,entries,random)){
+   visit(s,nodes);
+   if(portal){portals.push({...portal,at:clock,duration:gap});agent.update(gap,true);}
+   clock+=gap;
   }
  }while(clock<minDuration);
- return {plan,duration:clock,perches,speed,rest,startPhase};
+ return {plan,duration:clock,perches,speed,rest,startPhase,portals};
 }
 // One set of motion channels per surface, one texture group per used clip.
 // SMIL remains script-free in GitHub's SVG image sandbox.
@@ -557,7 +527,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
   const c=manifest.clips.idle_belly,p=anchored.segments[0].from,i=c.sequence[0];
   still='<g class="naiwa-still" transform="translate('+fmt(p.x)+' '+fmt(p.y)+') scale('+scale+')" clip-path="url(#naiwa-cell-idle_belly)"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+(c.x-(i%c.columns)*c.w)+'" y="'+(c.y-Math.floor(i/c.columns)*c.h)+'"/></g>';
  }
- return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="9" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+body+'</g>'+still+'</svg>\n');
+ return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+body+'</g>'+still+'</svg>\n');
 }
 export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,naiwaSignature){
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/naiwa/manifest.json'),'utf8'));
@@ -574,9 +544,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  }
  // A native frame occupies one complete sample interval, including the final
  // frame. Use the same duration authority for planning and playback.
- const textureFiles=[...new Set(Object.values(manifest.clips).map(c=>c.file))];
- const textureBytes=new Map(await Promise.all(textureFiles.map(async file=>[file,(await fs.stat(path.join(ROOT,'assets/naiwa',file))).size])));
- for(const c of Object.values(manifest.clips)){c.duration=c.sequence.length/c.fps;c.deliveryBytes=textureBytes.get(c.file);}
+ for(const c of Object.values(manifest.clips))c.duration=c.sequence.length/c.fps;
  const motionHash=await assets.sourceHash('assets/naiwa/motion.json');
  // Only cache misses request encoded texture data, with shared in-flight reads.
  const atlasReads=new Map();
@@ -596,7 +564,11 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  const snapshot=JSON.parse(await fs.readFile(path.join(ROOT,'profile-data.json'),'utf8'));
  for(const [file,markup] of pages){
   const day=snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash;
-  const {entries,eligible}=visibleSurfaces(markup,byName,JSON.stringify([day,file])),replacements=new Map();
+  const {entries,candidates,eligible}=visibleSurfaces(markup,byName,JSON.stringify([day,file])),replacements=new Map();
+  const nodeId=e=>hash(file+'|'+e.at+'|'+(e.sourceAt??e.markup)).slice(0,20);
+  // Document adjacency connects every candidate, including dormant
+  // projections. The portal relation is complete and implicit (O(V)).
+  const graph={nodes:candidates.map(e=>({id:nodeId(e),depth:e.depth,transport:e.transport,label:e.label??e.markup?.match(/\balt="([^"]+)"/)?.[1]??null,active:entries.includes(e)})),adjacency:candidates.slice(1).map((e,i)=>[nodeId(candidates[i]),nodeId(e)]),portalRelation:'any-to-any'};
   for(const viewport of viewports)for(const theme of appearance){
    const surfaces=await Promise.all(entries.map(async entry=>{
     const v=entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme);
@@ -605,57 +577,53 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const name=entry.transport==='full'&&entry.variants.every(x=>entry.variants.filter(y=>y.name===x.name).length===1)?v.name:projectedName(entry,file,viewport,theme);
     const anchor=svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
     const home=anchor?pose(Number(anchor[1]),Number(anchor[2]),0,1):null;
-    return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,manifest.clips,manifest.unit)};
+    return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,manifest.clips,manifest.unit,ledge)};
    }));
    const seed=JSON.stringify([snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash,viewport,file,surfaces.map(s=>[s.w,s.h])]);
    const random=randomStream(seed),target=population(surfaces,random),home=surfaces.find(s=>s.home);
-   const palettes=habitatPalette(surfaces,random,manifest.clips),coverage=new Map([...palettes].map(([k])=>[k,new Set()]));
-   const hubs=surfaces.map(s=>{const d=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),u=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');return {s,d,u};}).filter(v=>v.d&&v.u).map(v=>({...v,distance:Math.abs(v.d.from.x-v.u.from.x)/v.s.size})).filter(v=>v.distance>=2*v.s.geometry.radius/v.s.size&&v.distance<=3.5*v.s.geometry.radius/v.s.size).sort((a,b)=>a.distance-b.distance);
-   const social=new Set(hubs.map(v=>v.s.name)),hub=new Set();
-   // Contiguous, workload-balanced subgraphs keep the population dispersed
-   // and make every surface recurrently visible without every actor visiting
-   // every location. Neighboring routes overlap at one economical boundary.
-   const count=Math.max(0,target-(home?1:0));
-   const cost=surface=>{
-    let seconds=0;
-    const palette=palettes.get(surface.name)||[];
-    const mood=palette.length?palette.reduce((sum,i)=>sum+moodCycle[i].reduce((t,v)=>t+manifest.clips[typeof v==='string'?v:v.clip].duration,0),0)/palette.length:0;
-    for(const descending of [true,false])for(const n of directedRoute(surface,descending,()=>.5).nodes){
-     if(n.kind==='move')seconds+=Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/(surface.size*policy.bodySpeed);
-     else if(n.kind==='perch')seconds+=manifest.clips.crawl_up.duration+manifest.clips.crawl_down.duration+mood;
-     else seconds+=policy.turnTime;
-    }
-    return seconds;
+   const hubCandidates=surfaces.filter(s=>{
+    const a=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),b=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');
+    if(!a||!b)return false;
+    const distance=Math.hypot(a.from.x-b.from.x,a.from.y-b.from.y);
+    return distance>=2*s.geometry.radius&&distance<=3.5*s.geometry.radius;
+   });
+   const hub=new Set(),count=Math.max(0,target-(home?1:0));
+   // Balance work in global randomized order, not in fixed geographical
+   // partitions. Each route can cross any portal. One coverage assignment
+   // plus a sampled shared visit gives O(V+N) route incidences.
+   const cost=s=>{
+    const nodes=directedRoute(s,true,()=>.5).nodes;
+    return nodes.reduce((sum,n)=>sum+(n.kind==='move'?Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/(s.size*policy.bodySpeed):n.kind==='perch'?manifest.clips.crawl_up.duration+manifest.clips.crawl_down.duration+manifest.clips.idle_special.duration:policy.turnTime),0);
    };
-   const work=surfaces.map(cost),routesets=[];
-   let cursor=0,remaining=work.reduce((a,b)=>a+b,0);
-   for(let i=0;i<count;i++){
-    const from=cursor,goal=remaining/(count-i);
-    let load=0;
-    while(cursor<surfaces.length-(count-i-1)){
-     if(cursor>from&&Math.abs(load-goal)<=Math.abs(load+work[cursor]-goal))break;
-     load+=work[cursor++];
+   const work=new Map(surfaces.map(s=>[s,cost(s)]));
+   const loads=Array(count).fill(0),sets=Array.from({length:count},()=>new Set());
+   if(count){
+    for(const surface of shuffle(surfaces,random).sort((a,b)=>work.get(b)-work.get(a))){
+     let best=0;for(let i=1;i<count;i++)if(loads[i]<loads[best])best=i;
+     sets[best].add(surface);loads[best]+=work.get(surface);
     }
-    routesets.push({from,end:cursor});remaining-=load;
+    const social=shuffle(hubCandidates,random);
+    const q=1/Math.sqrt(Math.max(2,surfaces.length));
+    for(let i=0;i<count;i++){
+     if(count<2)break;
+     const peer=(i+1)%count;
+     const candidate=social.find(s=>sets[peer].has(s)&&!sets[i].has(s))??[...sets[peer]].find(s=>!sets[i].has(s));
+     if(candidate&&(random()<q||i===0)){
+      sets[i].add(candidate);
+      if(social.includes(candidate))hub.add(candidate.name);
+     }
+    }
    }
-   if(routesets.length)routesets.at(-1).end=surfaces.length;
-   for(let i=1;i<routesets.length;i++){
-    const boundary=routesets[i].from;
-    const left=surfaces[boundary-1],right=surfaces[boundary];
-    const useLeft=social.has(left.name)!==social.has(right.name)?social.has(left.name):work[boundary-1]<=work[boundary];
-    if(useLeft){routesets[i].from--;if(social.has(left.name))hub.add(left.name);}
-    else{routesets[i-1].end++;if(social.has(right.name))hub.add(right.name);}
-   }
-   const routes=routesets.map(({from,end},id)=>{
-    const route=surfaces.slice(from,end);
-    return buildTimeline(route,markup,route.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id),palettes,coverage,hub);
+   const routes=sets.map((set,id)=>{
+    const stream=randomStream(seed+'|'+id);
+    const route=shuffle([...set],stream);
+    return buildTimeline(route,markup,route.map(s=>s.entry),manifest.clips,stream,hub);
    });
    if(home){
     const {geometry:g,home:spawn,w}=home;
     const region={spawn,lo:Math.min(spawn.x,Math.max(g.halfWidth,2*g.radius)),hi:Math.max(spawn.x,Math.min(w-g.halfWidth,w-2*g.radius))};
     const habitat=[{...home,region}],stream=randomStream(seed+'|anchor');
-    const localPalettes=habitatPalette(habitat,stream,manifest.clips),localCoverage=new Map([...localPalettes].map(([k])=>[k,new Set()]));
-    routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,localPalettes,localCoverage,hub,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration))}));
+    routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,hub,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration))}));
    }
    const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,policy,surfaces);
    const all=[];
@@ -669,7 +637,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const used=actorClips(actors);
     jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
    }
-   worlds.push({file,viewport,theme,eligible,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],ledge:s.ledge})),target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   worlds.push({file,viewport,theme,eligible,graph,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],ledge:s.ledge})),target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   let cursor=0;const parts=[];
@@ -681,5 +649,5 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   parts.push(markup.slice(cursor));
   newPages.push([file,parts.join('')]);
  }
- return {pages:newPages,world:{schema:10,clock:'independent-image-nominal',policy,worlds}};
+ return {pages:newPages,world:{schema:11,clock:'independent-image-nominal',policy,worlds}};
 }

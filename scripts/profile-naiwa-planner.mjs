@@ -117,6 +117,13 @@ function closeRoute(route,total,clips,policy){
   }
  }
  for(const s of route.plan)s.segments.sort((a,b)=>a.at-b.at);
+ // Derive portal times from the adjusted segment boundaries. Each walk
+ // visits a surface once; idle padding must not desynchronize the portal.
+ for(const portal of route.portals??[]){
+  const surface=route.plan.find(s=>s.name===portal.from);
+  const last=surface.segments.at(-1);
+  portal.at=last.at+last.duration;
+ }
  route.duration=total;
 }
 export function scheduleColony(routes,clips,unit,random,policy,surfaces){
@@ -162,7 +169,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
     initialCrowding+=distance===0?2:1/(1+distance);
    }
    const benefit=seeksCompany?Math.log1p(exchange/clips.idle_special.duration)+Math.log1p(social/policy.restTime):0;
-   const score=(initial?repulsion:-repulsion)-repulsion*(2*shared/meanVisit+initialCrowding)+benefit;
+   const score=(initial?repulsion:-repulsion)-repulsion*(shared/meanVisit+initialCrowding)+benefit;
    // Gumbel-max samples the normalized exponential weights without storing
    // all candidate trajectories. It is not a maximum-encounter optimizer.
    const u=Math.max(Number.EPSILON,Math.min(1-Number.EPSILON,random()));
