@@ -461,7 +461,7 @@ function runTrack(run,coordinate,total,phase,id){
  return '<animateTransform id="'+id+'" attributeName="transform" type="translate" calcMode="discrete"'+cycleValues(run.sequence,coordinate)+
   ' dur="'+clockValue(cycle)+'s" repeatCount="'+(run.count/run.sequence.length)+'" begin="'+clockValue(begin)+'s;'+id+'.end+'+clockValue(clock-span)+'s"/>';
 }
-function clipTracks(runs,indices,name,facing,c,total,motion,actor){
+function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
  const coordinate=i=>(c.x-(i%c.columns)*c.w)+' '+(c.y-Math.floor(i/c.columns)*c.h);
  const seq=c.sequence,actions=[],visible=[];
  for(const j of indices){
@@ -491,8 +491,11 @@ function clipTracks(runs,indices,name,facing,c,total,motion,actor){
  for(const v of actions)for(let i=0;i<v.count;i++)entries.push([v.at+v.duration*i/v.count,coordinate(v.sequence[i%v.sequence.length])]);
  const expanded=track('animateTransform','transform',entries,total,{type:'translate',discrete:true});
  const texture=expanded.length<=compact.length?expanded:compact;
- return '<g display="'+(initial?'inline':'none')+'" transform="scale('+facing+' 1)">'+
-  track('animate','display',visible,total,{discrete:true})+
+ const initialDisplay=initial?'inline':'none',display=track('animate','display',visible,total,{discrete:true});
+ // Identical actor/clip schedules share the ancestor's effective display.
+ const shared=initialDisplay===actorMotion.initial&&display===actorMotion.display;
+ return '<g'+(shared?'':' display="'+initialDisplay+'"')+' transform="scale('+facing+' 1)">'+
+  (shared?'':display)+
   '<g clip-path="url(#naiwa-cell-'+name+')"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" transform="translate('+coordinate(index)+')">'+texture+'</use></g></g>';
 }
 
@@ -516,7 +519,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
    '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="'+(theme==='dark'?'.23':'.12')+'"/>'+
-   [...used.values()].map(({name,facing,indices})=>clipTracks(runs,indices,name,facing,manifest.clips[name],duration,motion,a)).join('')+
+   [...used.values()].map(({name,facing,indices})=>clipTracks(runs,indices,name,facing,manifest.clips[name],duration,motion,a,m)).join('')+
    '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
  }).join('');
