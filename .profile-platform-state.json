@@ -1,7 +1,7 @@
 {
   "version": 5,
   "hubHash": "e35cbc5aeefb414d191af14ed06c00d64bb3e2eec46d32df204cd69ea4f2944a",
-  "sourceHash": "5d898146089b11ca680b29a09fccdf17ff26104e791883e2055688438a1af7d1",
+  "sourceHash": "59cbc64c6811e738e255ead5a543b4267b10b82068c8184eee0aa403a7622525",
   "snapshot": {
     "date": "2026-12-04",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -15,7 +15,7 @@
         "forks": 0,
         "subscribers": 0,
         "openIssues": 0,
-        "pushedAt": "2026-12-04T15:56:08Z",
+        "pushedAt": "2026-12-04T17:11:05Z",
         "updatedAt": "2026-12-04T04:15:18Z",
         "createdAt": "2026-12-04T00:33:53Z"
       },
@@ -85,7 +85,7 @@
       "stars": 13,
       "forks": 2,
       "active30": 3,
-      "contributions365": 2030,
+      "contributions365": 2034,
       "activeDays365": 48,
       "releases": 4,
       "externalPullRequests": 232
@@ -590,7 +590,7 @@
         "building": {
           "repository": "Structologics",
           "url": "https://github.com/Xalzeroph/Structologics",
-          "pushedAt": "2026-12-04T15:56:08Z",
+          "pushedAt": "2026-12-04T17:11:05Z",
           "language": "Python",
           "stars": 1
         },
@@ -711,7 +711,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-02T01:04:59Z",
-            "pushedAt": "2026-12-04T16:45:16Z",
+            "pushedAt": "2026-12-04T17:18:27Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -764,7 +764,7 @@
             "hasDiscussions": false,
             "isTemplate": false,
             "createdAt": "2026-12-04T00:33:53Z",
-            "pushedAt": "2026-12-04T15:56:08Z",
+            "pushedAt": "2026-12-04T17:11:05Z",
             "updatedAt": "2026-12-04T04:15:18Z",
             "homepage": "",
             "license": ""
@@ -1238,7 +1238,7 @@
           "score": 19.169925,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Noetrium",
             "Structologics"
@@ -1259,7 +1259,7 @@
           "score": 19.169925,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1364,7 +1364,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1385,7 +1385,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1763,7 +1763,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -1779,7 +1779,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -1795,7 +1795,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -1811,7 +1811,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -1827,7 +1827,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2675,7 +2675,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2691,7 +2691,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2707,7 +2707,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2723,7 +2723,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2739,7 +2739,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2755,7 +2755,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2771,7 +2771,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2787,7 +2787,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2803,7 +2803,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -2819,7 +2819,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796399768000,
+          "latest": 1796404265000,
           "repositories": [
             "Structologics"
           ],
@@ -3478,7 +3478,7 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50550,
+              "stars": 50549,
               "forks": 8802,
               "topics": [
                 "agent-framework",
@@ -3510,8 +3510,8 @@
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59352,
-              "impactScore": 624.731923
+              "adoptionSignal": 59351,
+              "impactScore": 624.722582
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3520,7 +3520,7 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 94884,
+              "stars": 94883,
               "forks": 12734,
               "topics": [
                 "agent",
@@ -3541,8 +3541,8 @@
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107618,
-              "impactScore": 545.071994
+              "adoptionSignal": 107617,
+              "impactScore": 545.064388
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3560,7 +3560,7 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-04T15:52:00Z",
+              "pushedAt": "2026-12-04T17:15:48Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
@@ -3568,7 +3568,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12840,
-              "impactScore": 462.738859
+              "impactScore": 462.733361
             }
           ]
         },
@@ -3578,7 +3578,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7838,
+            "stars": 7839,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -3589,7 +3589,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50550,
+            "stars": 50549,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -3622,7 +3622,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19382,
+            "stars": 19381,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3633,7 +3633,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 94884,
+            "stars": 94883,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3655,7 +3655,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24854,
+            "stars": 24855,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -3983,7 +3983,7 @@
         "from": "2025-12-05T00:00:00.000Z",
         "to": "2026-12-04T23:59:59.000Z",
         "summary": {
-          "total": 2030,
+          "total": 2034,
           "activeDays": 48,
           "maxDay": 491,
           "longestStreak": 15
@@ -5447,7 +5447,7 @@
           ],
           [
             "2026-12-04",
-            131
+            135
           ]
         ]
       },
@@ -7032,7 +7032,7 @@
         {
           "name": "Structologics",
           "createdAt": "2026-12-04T00:33:53Z",
-          "pushedAt": "2026-12-04T15:56:08Z"
+          "pushedAt": "2026-12-04T17:11:05Z"
         },
         {
           "name": "MCFig",
@@ -7106,9 +7106,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8977646356204999,
-            "entropy": 0.9858720074641372,
-            "targetCoverage": 0.937739521194262
+            "coverage": 0.8977647358073083,
+            "entropy": 0.9858719609921289,
+            "targetCoverage": 0.9377395137587407
           },
           "languages": {
             "count": 1,
@@ -7124,27 +7124,27 @@
           },
           "recentRepositories": {
             "count": 6,
-            "coverage": 0.9760953732868168,
-            "entropy": 0.9240986613239646,
-            "targetCoverage": 0.9278557858118344
+            "coverage": 0.9760986518713963,
+            "entropy": 0.9240760857119159,
+            "targetCoverage": 0.9278521737139066
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932470577707098,
-            "targetCoverage": 0.9389195292433136
+            "entropy": 0.9932471938373804,
+            "targetCoverage": 0.938919551013981
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.991532285312941,
-            "targetCoverage": 0.9386451656500706
+            "entropy": 0.9915324248374687,
+            "targetCoverage": 0.938645187973995
           },
           "collaborationPullRequests": {
             "count": 5,
-            "coverage": 0.9245552514366309,
-            "entropy": 0.7541911728914784,
-            "targetCoverage": 0.9006705876626366
+            "coverage": 0.924555129729408,
+            "entropy": 0.7541914334962615,
+            "targetCoverage": 0.9006706293594019
           },
           "releases": {
             "count": 4,
@@ -7271,5 +7271,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-04T16:45:37.911Z"
+  "generatedAt": "2026-12-04T17:18:48.237Z"
 }
