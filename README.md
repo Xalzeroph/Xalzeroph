@@ -13,8 +13,6 @@
 
 <p align="center"><a href="#works"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-works-dark.svg"><img src="./assets/atelier/nav-en-works-light.svg" height="29" align="absmiddle" alt="Works"></picture></a> &#8194; <a href="#contributions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-contributions-dark.svg"><img src="./assets/atelier/nav-en-contributions-light.svg" height="29" align="absmiddle" alt="Collaboration"></picture></a> &#8194; <a href="#impact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-impact-dark.svg"><img src="./assets/atelier/nav-en-impact-light.svg" height="29" align="absmiddle" alt="Impact"></picture></a> &#8194; <a href="#evolution"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-evolution-dark.svg"><img src="./assets/atelier/nav-en-evolution-light.svg" height="29" align="absmiddle" alt="Evolution"></picture></a> &#8194; <a href="#about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-en-about-dark.svg"><img src="./assets/atelier/nav-en-about-light.svg" height="29" align="absmiddle" alt="Identity"></picture></a></p>
 
-<hr>
-
 <a name="works"></a>
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-desktop-dark.svg"><img src="./assets/atelier/chapter-en-works-desktop-light.svg" width="100%" alt="01 · Works"></picture></h2>
@@ -412,8 +410,6 @@
 </blockquote>
 </blockquote>
 
-<hr>
-
 <a name="contributions"></a>
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-en-contributions-desktop-light.svg" width="100%" alt="02 · Collaboration"></picture></h2>
@@ -435,7 +431,7 @@
 <tbody>
 <tr><td align="left" valign="top" width="100%"><div><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-a201ed416fe62294-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/resource-title-a201ed416fe62294-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-a201ed416fe62294-desktop-dark.svg"><img src="./assets/atelier/resource-title-a201ed416fe62294-desktop-light.svg" align="absmiddle" alt="OpenHands/OpenHands · Public"></picture></a></div>
 <div>🙌 OpenHands: AI-Driven Development</div>
-<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,840</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 merged PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
+<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,842</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 merged PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
 <div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Latest merged PR · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Latest recorded PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · Closed</div>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-width-dark.svg"><img src="./assets/atelier/resource-width-light.svg" width="100%" height="1" align="right" alt=""></picture></td></tr>
@@ -611,8 +607,6 @@
 </blockquote>
 </blockquote>
 
-<hr>
-
 <a name="impact"></a>
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-en-impact-desktop-light.svg" width="100%" alt="03 · Impact"></picture></h2>
@@ -670,8 +664,6 @@
 </tbody></table>
 </blockquote>
 </blockquote>
-
-<hr>
 
 <a name="evolution"></a>
 
@@ -821,8 +813,6 @@
 </details>
 </blockquote>
 </blockquote>
-
-<hr>
 
 <a name="about"></a>
 

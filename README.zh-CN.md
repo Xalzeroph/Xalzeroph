@@ -13,8 +13,6 @@
 
 <p align="center"><a href="#works"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-works-dark.svg"><img src="./assets/atelier/nav-zh-works-light.svg" height="29" align="absmiddle" alt="研究与工程成果"></picture></a> &#8194; <a href="#contributions"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-contributions-dark.svg"><img src="./assets/atelier/nav-zh-contributions-light.svg" height="29" align="absmiddle" alt="开源协作"></picture></a> &#8194; <a href="#impact"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-impact-dark.svg"><img src="./assets/atelier/nav-zh-impact-light.svg" height="29" align="absmiddle" alt="影响与认可"></picture></a> &#8194; <a href="#evolution"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-evolution-dark.svg"><img src="./assets/atelier/nav-zh-evolution-light.svg" height="29" align="absmiddle" alt="发展演化"></picture></a> &#8194; <a href="#about"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/nav-zh-about-dark.svg"><img src="./assets/atelier/nav-zh-about-light.svg" height="29" align="absmiddle" alt="身份与思想"></picture></a></p>
 
-<hr>
-
 <a name="works"></a>
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-works-desktop-light.svg" width="100%" alt="01 · 研究与工程成果"></picture></h2>
@@ -412,8 +410,6 @@
 </blockquote>
 </blockquote>
 
-<hr>
-
 <a name="contributions"></a>
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-contributions-desktop-light.svg" width="100%" alt="02 · 开源协作"></picture></h2>
@@ -435,7 +431,7 @@
 <tbody>
 <tr><td align="left" valign="top" width="100%"><div><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-c61e242100889364-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/resource-title-c61e242100889364-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-c61e242100889364-desktop-dark.svg"><img src="./assets/atelier/resource-title-c61e242100889364-desktop-light.svg" align="absmiddle" alt="OpenHands/OpenHands · 公开"></picture></a></div>
 <div>🙌 OpenHands: AI-Driven Development</div>
-<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,840</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
+<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,842</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
 <div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近记录的 PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · 已关闭</div>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-width-dark.svg"><img src="./assets/atelier/resource-width-light.svg" width="100%" height="1" align="right" alt=""></picture></td></tr>
@@ -611,8 +607,6 @@
 </blockquote>
 </blockquote>
 
-<hr>
-
 <a name="impact"></a>
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-impact-desktop-light.svg" width="100%" alt="03 · 影响与认可"></picture></h2>
@@ -670,8 +664,6 @@
 </tbody></table>
 </blockquote>
 </blockquote>
-
-<hr>
 
 <a name="evolution"></a>
 
@@ -821,8 +813,6 @@
 </details>
 </blockquote>
 </blockquote>
-
-<hr>
 
 <a name="about"></a>
 
