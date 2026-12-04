@@ -386,7 +386,7 @@ const nativePalette={light:{ink:'#1f2328',muted:'#59636e',border:'#d1d9e0',link:
 const iconTone={'git-pull-request':'success','git-merge':'merged','git-pull-request-closed':'danger','check-circle-fill':'success','x-circle-fill':'danger','clock':'pending'};
 const octicon=(name,x,y,size,color)=>'<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/16)+')" fill="'+color+'">'+octicons[name]+'</g>';
 const nativeIconName=(name,theme)=>'native-'+name+'-'+theme+'.svg';
-const nativeIconArt=(name,theme)=>{const {iconSize}=PROFILE_NATIVE_LAYOUT;return svg(iconSize,iconSize,name,octicon(name,0,0,iconSize,nativePalette[theme][iconTone[name]||'muted']));};
+const nativeIconArt=(name,theme)=>{const {iconSize,inlineGlyphInset,inlineGlyphLift}=PROFILE_NATIVE_LAYOUT;return svg(iconSize,iconSize,name,octicon(name,inlineGlyphInset,inlineGlyphInset-inlineGlyphLift,iconSize-2*inlineGlyphInset,nativePalette[theme][iconTone[name]||'muted']));};
 const nativeIcon=(name,size=PROFILE_NATIVE_LAYOUT.iconSize)=>nativeArt('native-'+name,'',size,size);
 const record=(title,href,meta=[],description='',related=[],icon='file')=>({title,href,meta:meta.filter(v=>v!=null&&v!==''),description,related,icon});
 // Native boundaries express actual grouping. Chapter artwork already supplies the
@@ -729,10 +729,31 @@ const resourceLanguages=[...new Set([...P.works.items,...C.contributorPortfolio.
 const inlineIconLink=(icon,label,href)=>'<a href="'+esc(href)+'">'+nativeIcon(icon)+'&nbsp;'+esc(label)+'</a>';
 const isRepo=v=>v.kind==='project'||v.kind==='contribution';
 const isHubWork=v=>['model','dataset','space'].includes(v.kind);
-// Resource names are display headings within independent cards, with a native
-// clickable link. Descriptions retain the global reading size; compact tables
-// use their own inline record typography rather than the resource-card heading.
-const resourceHeading=(glyph,label,href,state)=>'<h3 align="left">'+nativeIcon(glyph,PROFILE_NATIVE_LAYOUT.resourceTitleIconSize)+'&nbsp;'+anchor(label,href)+(state?' &nbsp;<sub>'+statusBadge(state)+'</sub>':'')+'</h3>';
+// Resource headings share a single optical coordinate system. GitHub's native
+// heading wrapper imposes 24px/16px margins; linked inline artwork avoids those
+// margins while keeping the original destination and accessible resource name.
+const resourceTitles=new Map();
+function resourceTitleArt(v,theme,mobile){
+ const p=nativePalette[theme],{resourceTitleIconSize:icon,resourceTitleSize:size,resourceTitleLead:lead,resourceTitleGap:gap,resourceTitleBadgeSize:badgeSize,resourceTitleWidth:widths}=PROFILE_NATIVE_LAYOUT;
+ const max=mobile?widths.mobile:widths.desktop,x=icon+gap,available=max-x;
+ const lines=split(v.label,available/size),lineWidth=line=>Math.ceil(units(line)*size),badgeWidth=v.state?Math.ceil(units(v.state)*badgeSize)+2*gap:0;
+ const last=lines.at(-1)||'',lastWidth=lineWidth(last),inlineBadge=badgeWidth>0&&lastWidth+gap+badgeWidth<=available;
+ const extraBadge=badgeWidth>0&&!inlineBadge,rows=lines.length+(extraBadge?1:0),height=Math.ceil(rows*lead);
+ const contentWidth=Math.max(...lines.map(lineWidth),inlineBadge?lastWidth+gap+badgeWidth:0,extraBadge?badgeWidth:0);
+ const width=Math.min(max,Math.ceil(x+contentWidth+gap));
+ const baseline=lead*.74,center=baseline-size*.35;
+ let body=octicon(v.glyph,0,center-icon/2,icon,p[iconTone[v.glyph]||'muted']);
+ body+=lines.map((line,i)=>fitText(x,baseline+i*lead,line,size,p.link,width-x,{weight:600})).join('');
+ if(badgeWidth){const bx=x+(inlineBadge?lastWidth+gap:0),by=(inlineBadge?lines.length-1:lines.length)*lead,cy=by+center,bh=badgeSize+4;body+='<rect x="'+fmt(bx+.5)+'" y="'+fmt(cy-bh/2+.5)+'" width="'+fmt(badgeWidth-1)+'" height="'+fmt(bh-1)+'" rx="'+fmt(bh/2)+'" fill="none" stroke="'+p.border+'"/>'+text(bx+badgeWidth/2,cy+badgeSize*.35,v.state,badgeSize,p.muted,{weight:500,anchor:'middle'});}
+ return svg(width,height,v.label+(v.state?' · '+v.state:''),body);
+}
+function resourceHeading(glyph,label,href,state){
+ const key='resource-title-'+crypto.createHash('sha256').update(JSON.stringify([glyph,label,state])).digest('hex').slice(0,16);
+ resourceTitles.set(key,{glyph,label,state});
+ const alt=esc(label+(state?' · '+state:''));
+ const art='<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/'+key+'-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-desktop-dark.svg"><img src="./assets/atelier/'+key+'-desktop-light.svg" align="absmiddle" alt="'+alt+'"></picture>';
+ return '<div>'+(href?'<a href="'+esc(href)+'">'+art+'</a>':art)+'</div>';
+}
 // Keep the description directly below its heading, even when disclosed.
 function resourceMarkup(v,l,links){
  const t=(en,zh)=>T(l,en,zh),repo=isRepo(v),hub=isHubWork(v);
@@ -762,7 +783,7 @@ function resourceMarkup(v,l,links){
  const metadataBlock=metadata?'<div>'+metadata+'</div>':'';
  const relatedBlock=related.length?'<div>'+related.join('<br>\n')+'</div>':'';
  // Float the transparent intrinsic-width anchor so it does not create a
- // trailing text line. Keep the native card heading and all content intact.
+ // trailing text line. All content remains in its original card.
  return [title,descriptionBlock,metadataBlock,relatedBlock,surfaceWidth('right')].filter(Boolean).join('\n');
 }
 function resourceCollection(items,l,links){
@@ -985,7 +1006,7 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
 for(const theme of Object.keys(themes)){
  for(const language of resourceLanguages){
   const color=D.visualModel.languageColorAuthority?.colors?.[language]||nativePalette[theme].muted;
-  await save(languageKey(language)+'-'+theme+'.svg',svg(PROFILE_NATIVE_LAYOUT.iconSize,PROFILE_NATIVE_LAYOUT.iconSize,language,dot(PROFILE_NATIVE_LAYOUT.iconSize/2,PROFILE_NATIVE_LAYOUT.iconSize/2,PROFILE_NATIVE_LAYOUT.languageDotRadius,color)));
+  await save(languageKey(language)+'-'+theme+'.svg',svg(PROFILE_NATIVE_LAYOUT.iconSize,PROFILE_NATIVE_LAYOUT.iconSize,language,dot(PROFILE_NATIVE_LAYOUT.iconSize/2,PROFILE_NATIVE_LAYOUT.iconSize/2-PROFILE_NATIVE_LAYOUT.inlineGlyphLift,PROFILE_NATIVE_LAYOUT.languageDotRadius,color)));
  }
  for(const name of Object.keys(octicons))await save(nativeIconName(name,theme),nativeIconArt(name,theme));
 
@@ -1002,6 +1023,7 @@ for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README
 // Materialize precisely the semantic assets referenced by both locales.
 for(const theme of Object.keys(themes)){
  for(const [key,v] of barAssets)await save(key+'-'+theme+'.svg',dataBarArt(v,theme));
+ for(const [key,v] of resourceTitles)for(const mobile of [false,true])await save(key+'-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg',resourceTitleArt(v,theme,mobile));
  const w=PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth;
  await save('resource-width-'+theme+'.svg',svg(w,1,'',''));
 }
