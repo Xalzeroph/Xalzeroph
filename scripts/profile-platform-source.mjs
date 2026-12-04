@@ -1,5 +1,5 @@
 import { finite } from './profile-platform-utils.mjs';
-import { execFile, execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 const run=promisify(execFile);
@@ -12,23 +12,37 @@ const pythonName=s=>String(s).match(/^\s*([a-zA-Z0-9][a-zA-Z0-9_.-]*)(?=\s*(?:\[
 const tomlProgram=[
  'import json,sys,tomllib',
  'from collections.abc import Mapping',
- 'd=tomllib.loads(sys.stdin.read());kind=sys.argv[1]',
- 'out=[];package=""',
- 'if kind=="pyproject.toml":',
- ' p=d.get("project",{});package=p.get("name","");out.extend(p.get("dependencies",[]))',
- ' for group in p.get("optional-dependencies",{}).values(): out.extend(group)',
- ' for group in d.get("dependency-groups",{}).values(): out.extend(x for x in group if isinstance(x,str))',
- ' q=d.get("tool",{}).get("poetry",{});package=package or q.get("name","")',
- ' for table in [q.get("dependencies",{}),q.get("dev-dependencies",{}),*[g.get("dependencies",{}) for g in q.get("group",{}).values()]]: out.extend(k for k in table if k.lower()!="python")',
- 'else:',
- ' package=d.get("package",{}).get("name","")',
- ' sections=[d,d.get("workspace",{}),*d.get("target",{}).values()]',
- ' for section in sections:',
- '  for key in ("dependencies","dev-dependencies","build-dependencies"):',
- '   for name,value in section.get(key,{}).items(): out.append(value.get("package",name) if isinstance(value,Mapping) else name)',
- 'print(json.dumps({"package":package,"dependencies":out}))'
+ 'def parse(kind,text):',
+ ' d=tomllib.loads(text);out=[];package=""',
+ ' if kind=="pyproject.toml":',
+ '  p=d.get("project",{});package=p.get("name","");out.extend(p.get("dependencies",[]))',
+ '  for group in p.get("optional-dependencies",{}).values(): out.extend(group)',
+ '  for group in d.get("dependency-groups",{}).values(): out.extend(x for x in group if isinstance(x,str))',
+ '  q=d.get("tool",{}).get("poetry",{});package=package or q.get("name","")',
+ '  for table in [q.get("dependencies",{}),q.get("dev-dependencies",{}),*[g.get("dependencies",{}) for g in q.get("group",{}).values()]]: out.extend(k for k in table if k.lower()!="python")',
+ ' else:',
+ '  package=d.get("package",{}).get("name","")',
+ '  sections=[d,d.get("workspace",{}),*d.get("target",{}).values()]',
+ '  for section in sections:',
+ '   for key in ("dependencies","dev-dependencies","build-dependencies"):',
+ '    for name,value in section.get(key,{}).items(): out.append(value.get("package",name) if isinstance(value,Mapping) else name)',
+ ' return {"package":package,"dependencies":out}',
+ 'results={}',
+ 'for key,kind,text in json.load(sys.stdin):',
+ ' try: results[key]={"value":parse(kind,text)}',
+ ' except Exception as exc: results[key]={"error":str(exc)}',
+ 'json.dump(results,sys.stdout)'
 ].join('\n');
-const extractManifest=(path,text)=>{
+const isToml=kind=>kind==='pyproject.toml'||kind==='cargo.toml';
+const parseTomlBatch=entries=>entries.length?new Promise(resolve=>{
+ const child=execFile(process.env.PROFILE_PYTHON||'python',['-c',tomlProgram],{encoding:'utf8',maxBuffer:64*1024*1024},(error,stdout)=>{
+  if(error){resolve({});return;}
+  try{resolve(JSON.parse(stdout));}catch{resolve({});}
+ });
+ child.stdin.on('error',()=>{});
+ child.stdin.end(JSON.stringify(entries));
+}):Promise.resolve({});
+const extractManifest=(path,text,toml)=>{
  const technologies=new Set(),dependencies=new Set();const kind=manifestKind(path);let pkg='',ecosystem='';
  const add=v=>{if(typeof v==='string'&&v.trim())dependencies.add(v.trim());};
  try{
@@ -38,7 +52,8 @@ const extractManifest=(path,text)=>{
    for(const [dep,label] of [['react','React'],['next','Next.js'],['vue','Vue'],['svelte','Svelte'],['typescript','TypeScript'],['vite','Vite'],['express','Express']])if(dependencies.has(dep))technologies.add(label);
   }else if(kind==='pyproject.toml'||kind==='cargo.toml'){
    const python=kind==='pyproject.toml';ecosystem=python?'pypi':'cargo';technologies.add(python?'Python':'Rust');
-   const parsed=JSON.parse(execFileSync(process.env.PROFILE_PYTHON||'python',['-c',tomlProgram,kind],{input:text,encoding:'utf8'}));
+   if(!toml?.value)throw Error(toml?.error||'TOML parser unavailable');
+   const parsed=toml.value;
    pkg=python?(pythonName(parsed.package)||''):parsed.package;
    for(const v of parsed.dependencies)add(python?pythonName(v):v);
   }else if(kind==='requirements.txt'){
@@ -74,6 +89,13 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
   const headers={Accept:'application/vnd.github+json','User-Agent':username+'-profile-platform'};
   if (token) headers.Authorization='Bearer '+token;
   const results={};
+  const repoNames=new Set((repositories||[]).map(repo=>repo.name));
+  // Git blob SHA is the immutable content identity, independent of repository.
+  const blobEntries=new Map(),blobTasks=new Map();
+  for(const [url,entry] of Object.entries(next.requests)){
+    const sha=url.match(/\/git\/blobs\/([a-f0-9]+)$/)?.[1];
+    if(sha&&entry.payload?.encoding==='base64'&&!blobEntries.has(sha))blobEntries.set(sha,{url,entry});
+  }
 
   const fetchWorkflowHealth = async repoName => {
     const url=`https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repoName)}/actions/runs?per_page=10`;
@@ -107,15 +129,38 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
     const payload=await response.json(); next.requests[url]={etag:response.headers.get('etag')||'',payload}; return payload;
   };
 
+  const githubBlob=async(base,sha)=>{
+    const known=blobEntries.get(sha);
+    if(known)return known.entry.payload;
+    const existing=blobTasks.get(sha);
+    if(existing){
+      const payload=await existing;
+      if(payload)return payload;
+    }
+    const url=base+'/git/blobs/'+sha;
+    const task=githubFile(url);
+    blobTasks.set(sha,task);
+    try{
+      const payload=await task;
+      if(payload?.encoding==='base64')blobEntries.set(sha,{url,entry:next.requests[url]});
+      return payload;
+    }finally{if(blobTasks.get(sha)===task)blobTasks.delete(sha);}
+  };
+
   await Promise.all((repositories||[]).map(async repo=>{
     const fingerprint=String(repo.pushedAt||repo.updatedAt||'')+'|'+repo.defaultBranch;
     const previous=next.repositories[repo.name];
     const base='https://api.github.com/repos/'+encodeURIComponent(username)+'/'+encodeURIComponent(repo.name);
-    const workflowHealth=await fetchWorkflowHealth(repo.name);
-    if(previous?.fingerprint===fingerprint&&previous.result?.sourceTree&&previous.result?.references){
-      const result={...previous.result,workflowHealth};results[repo.name]=result;next.repositories[repo.name]={fingerprint,result};return;
-    }
+    const workflowTask=fetchWorkflowHealth(repo.name);
+    const reuse=async()=>{
+      const result={...previous.result,workflowHealth:await workflowTask};
+      results[repo.name]=result;next.repositories[repo.name]={fingerprint,result};
+    };
+    const reusable=previous?.result?.sourceTree&&previous.result?.references;
+    if(reusable&&previous.fingerprint===fingerprint){await reuse();return;}
     const tree=await githubFile(base+'/git/trees/'+encodeURIComponent(repo.defaultBranch)+'?recursive=1');
+    // A push outside the default tree or an equivalent tree needs no rescan.
+    if(reusable&&!tree?.truncated&&tree?.sha===previous.result.sourceTree.sha){await reuse();return;}
     const complete=Array.isArray(tree?.tree)&&!tree.truncated;
     const blobs=complete?tree.tree.filter(v=>v.type==='blob'):[];
     const groups=new Map();
@@ -123,26 +168,52 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
     const sourceTree=complete?{sha:tree.sha,files:blobs.length,bytes:[...groups.values()].reduce((s,g)=>s+g.bytes,0),groups:[...groups.values()].sort((a,b)=>b.files-a.files||a.path.localeCompare(b.path))}:null;
     const referenceTask=sourceTree?run(process.env.PROFILE_PYTHON||'python',[referenceAnalyzer,repo.url+'.git',repo.defaultBranch,sourceTree.sha],{encoding:'utf8',maxBuffer:64*1024*1024}).then(r=>JSON.parse(r.stdout)).catch(e=>{console.warn('Static reference scan unavailable:',repo.name,e.message.split('\n')[0]);return null;}):Promise.resolve(null);
     const technologies=new Set(repo.language?[repo.language]:[]),dependencies=new Set(),manifests=[],declarations=[];
-    const bySha=new Map();
-    await Promise.all(blobs.filter(v=>manifestKind(v.path)).map(async v=>{
-      if(!bySha.has(v.sha))bySha.set(v.sha,githubFile(base+'/git/blobs/'+v.sha));
-      const payload=await bySha.get(v.sha);
-      const content=payload?.encoding==='base64'?Buffer.from(payload.content.replace(/\s/g,''),'base64').toString('utf8'):'';
-      if(!content)return;
-      const parsed=extractManifest(v.path,content);
+    const candidates=blobs.filter(v=>manifestKind(v.path));
+    const contents=new Map();
+    await Promise.all([...new Set(candidates.map(v=>v.sha))].map(async sha=>{
+      const payload=await githubBlob(base,sha);
+      if(payload?.encoding==='base64')contents.set(sha,Buffer.from(payload.content.replace(/\s/g,''),'base64').toString('utf8'));
+    }));
+    const tomlEntries=new Map();
+    for(const v of candidates){
+      const kind=manifestKind(v.path),content=contents.get(v.sha),key=kind+':'+v.sha;
+      if(content&&isToml(kind)&&!tomlEntries.has(key))tomlEntries.set(key,[key,kind,content]);
+    }
+    const toml=await parseTomlBatch([...tomlEntries.values()]),parsedByKey=new Map();
+    for(const v of candidates){
+      const content=contents.get(v.sha),key=manifestKind(v.path)+':'+v.sha;
+      if(!content)continue;
+      if(!parsedByKey.has(key))parsedByKey.set(key,extractManifest(v.path,content,toml[key]));
+      const parsed=parsedByKey.get(key);
       parsed.technologies.forEach(x=>technologies.add(x));parsed.dependencies.forEach(x=>dependencies.add(x));
       manifests.push({path:v.path,sha:v.sha,size:finite(v.size),ecosystem:parsed.ecosystem,package:parsed.package,parsed:parsed.parsed});
       for(const name of parsed.dependencies)declarations.push({ecosystem:parsed.ecosystem,name,path:v.path});
-    }));
+    }
     manifests.sort((a,b)=>a.path.localeCompare(b.path));
     declarations.sort((a,b)=>a.path.localeCompare(b.path)||a.name.localeCompare(b.name));
-    const references=await referenceTask;
+    const [references,workflowHealth]=await Promise.all([referenceTask,workflowTask]);
     if(references)console.log('Static references:',repo.name,references.edges.length,JSON.stringify(references.languages));
     const result={technologies:[...technologies].sort(),dependencies:[...dependencies].sort(),manifests,declarations,sourceTree,references,workflowHealth};
     results[repo.name]=result;next.repositories[repo.name]={fingerprint,result};
   }));
-  for(const name of Object.keys(next.repositories))if(!(repositories||[]).some(r=>r.name===name))delete next.repositories[name];
-  return {results,cache:next};
+  for(const name of Object.keys(next.repositories))if(!repoNames.has(name))delete next.repositories[name];
+  // Retain only the active branch-tree entries and the unique immutable blobs
+  // still used by the portfolio. The cache cannot grow with obsolete commits.
+  const treeUrls=new Set(),neededBlobs=new Set();
+  for(const repo of repositories||[]){
+    const base='https://api.github.com/repos/'+encodeURIComponent(username)+'/'+encodeURIComponent(repo.name);
+    treeUrls.add(base+'/git/trees/'+encodeURIComponent(repo.defaultBranch)+'?recursive=1');
+    const result=results[repo.name];
+    const manifests=result?.sourceTree?result.manifests:previousCache.repositories?.[repo.name]?.result?.manifests;
+    for(const manifest of manifests||[])neededBlobs.add(manifest.sha);
+  }
+  const keep=new Set(treeUrls);
+  for(const sha of neededBlobs){
+    const blob=blobEntries.get(sha);
+    if(blob)keep.add(blob.url);
+  }
+  next.requests=Object.fromEntries(Object.entries(next.requests).filter(([url])=>keep.has(url)).sort(([a],[b])=>a.localeCompare(b)));
+  return {results:Object.fromEntries((repositories||[]).map(repo=>[repo.name,results[repo.name]])),cache:next};
 };
 
 export async function fetchHubPortfolio(profile,spaceName){
