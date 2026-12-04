@@ -68,8 +68,8 @@
       "pushedAt": "2026-12-04T04:08:06Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.999539,
-        "orbitRadius": 0.534095,
+        "luminosity": 0.999527,
+        "orbitRadius": 0.534097,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -153,8 +153,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.986815,
-        "orbitRadius": 0.535467,
+        "luminosity": 0.986803,
+        "orbitRadius": 0.535468,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -241,8 +241,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.936729,
-        "orbitRadius": 0.540964,
+        "luminosity": 0.936718,
+        "orbitRadius": 0.540965,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -580,8 +580,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.651169,
-        "orbitRadius": 0.575866,
+        "luminosity": 0.651162,
+        "orbitRadius": 0.575867,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -717,7 +717,7 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.539297,
+        "luminosity": 0.539291,
         "orbitRadius": 0.524997,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
@@ -835,7 +835,7 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.564949,
-        "luminosity": 0.539289,
+        "luminosity": 0.539283,
         "orbitRadius": 0.477037,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
@@ -953,7 +953,7 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.197229,
+        "luminosity": 0.197226,
         "orbitRadius": 0.652661,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
