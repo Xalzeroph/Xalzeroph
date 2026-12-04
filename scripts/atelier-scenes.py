@@ -399,9 +399,97 @@ def theory(data):
                 u=(k+1)/4;v=u*u*(3-2*u);spread=(1-v)*width+v*widths[i+1]
                 curve('Manifold coordinate',[(1.64*(q/32-1)*spread,.96+.56*sin(pi*u)*(1-(q/32-1)**2),z+step*u-.07) for q in range(65)],.009,M['silver'])
 
+
+def hero_art(data):
+    """A continuous coordinate fabric: stellar flow, abstraction, physical computation."""
+    S.render.resolution_x=1680
+    S.render.resolution_y=420
+    S.render.image_settings.compression=90
+    S.cycles.samples=48
+    S.cycles.adaptive_threshold=.035
+    ice=mat('Iridescent silver','#B7D9F0',.66,.24)
+    blue=mat('Deep mineral blue','#527A9E',.43,.30)
+    pale=mat('Pearlescent titanium','#D9E6F0',.44,.26)
+    gold=mat('Copper interconnect','#CFA477',.68,.28)
+    substrate=mat('Ceramic substrate','#263E48',.27,.40)
+    silicon=mat('Silicon die','#597E85',.50,.23)
+    glass=mat('Translucent sapphire','#8EBBD2',.19,.18)
+    bsdf=glass.node_tree.nodes.get('Principled BSDF')
+    bsdf.inputs['Transmission Weight'].default_value=.28
+    glow=mat('Stellar illumination','#B4D8FF',.12,.32)
+    bsdf=glow.node_tree.nodes.get('Principled BSDF')
+    bsdf.inputs['Emission Color'].default_value=(*color('#8CBFFF'),1)
+    bsdf.inputs['Emission Strength'].default_value=1.4
+    def smooth(t):
+        t=max(0,min(1,t))
+        return t*t*(3-2*t)
+    def field(t,u):
+        # A common parameter domain, curving and folding into planar conductors.
+        x=-5.75+9.45*t
+        fade=1-smooth((t-.60)/.40)
+        phase=pi*(1.42*(1-t)**1.5-.12)*fade
+        width=.79+.48*sin(pi*t)
+        y=width*u*cos(phase)+.36*sin(2*pi*t)*fade
+        z=.28+fade*(.72+.28*sin(pi*t)+width*u*sin(phase))
+        return x,y,z
+    # Surface patches and coordinate threads derive from precisely the same field.
+    n=144
+    for j in range(6):
+        a=-1+j/3
+        b=a+.19
+        vs=[field(.16+.58*k/n,u) for k in range(n+1) for u in (a,b)]
+        o=mesh('Continuous manifold ribbon '+str(j),vs,[(2*k,2*k+1,2*k+3,2*k+2) for k in range(n)],glass if j%2 else blue,True)
+        mod=o.modifiers.new('Finite surface','SOLIDIFY');mod.thickness=.016
+    for j in range(17):
+        u=(j-8)/8
+        pts=[field(k/n,u) for k in range(n+1)]
+        curve('Shared coordinate fibre '+str(j),pts,.026 if j%4==0 else .013,ice if j%4==0 else pale)
+        # Exact endpoint of each fibre is the beginning of its copper trace.
+        p=pts[-1]
+        curve('Physical interconnect '+str(j),[p,(3.90,p[1],p[2]),(4.10,p[1]*.78,p[2]),(4.45,p[1]*.78,p[2])],.018,gold)
+    for k in range(12):
+        t=.18+.52*k/11
+        curve('Transverse coordinate', [field(t,(j-16)/16) for j in range(33)],.008,blue)
+    # Stellar particles occupy the continuation of the same mathematical fabric.
+    # One indexed mesh rather than hundreds of individually allocated objects.
+    import random
+    rng=random.Random(74);verts=[];faces=[]
+    for i in range(680):
+        t=.34*rng.random();u=rng.uniform(-1.45,1.45)
+        x,y,z=field(t,u);r=rng.uniform(.009,.031)*(1.3-t)
+        x+=rng.gauss(0,.12);y+=rng.gauss(0,.15);z+=rng.gauss(0,.14)
+        start=len(verts)
+        verts.extend([(x+r,y,z),(x-r,y,z),(x,y+r,z),(x,y-r,z),(x,y,z+r),(x,y,z-r)])
+        faces.extend(tuple(start+k for k in f) for f in ((0,2,4),(2,1,4),(1,3,4),(3,0,4),(2,0,5),(1,2,5),(3,1,5),(0,3,5)))
+    mesh('Stellar matter along the coordinate fabric',verts,faces,glow,True)
+    # Physical realization: an actual layered IC assembly rather than abstract cubes.
+    cx=4.78
+    cube('Printed circuit substrate',(4.60,0,.10),(3.12,2.55,.20),substrate,.07)
+    cube('Package ceramic',(cx,0,.29),(1.78,1.73,.16),blue,.065)
+    cube('Die carrier',(cx,0,.42),(1.43,1.39,.12),pale,.04)
+    cube('Exposed silicon',(cx,0,.53),(1.12,1.10,.10),silicon,.025)
+    for j in range(6):
+        for k in range(6):
+            cube('Compute tile',(cx+(j-2.5)*.154,(k-2.5)*.154,.595),(.132,.132,.035),ice if (j+k)%3 else gold,.007)
+    for j in range(12):
+        y=(j-5.5)*.145
+        for sign in (-1,1):
+            x=cx+sign*.91
+            cube('Package terminal',(x,y,.245),(.22,.087,.055),gold,.009)
+        # The outer board routes continue into precisely positioned pads.
+        curve('Fan-out conductor',[(cx+.94,y,.235),(cx+1.10,y,.235),(cx+1.20,y*1.16,.235),(cx+1.28,y*1.16,.235)],.017,gold)
+    for sign in (-1,1):
+        for j in range(4):
+            x=4.2+j*.40
+            cube('Surface-mount passive',(x,sign*1.10,.265),(.20,.18,.14),pale,.02)
+            for side in (-1,1):
+                cube('Solder joint',(x+side*.085,sign*1.10,.24),(.045,.20,.045),gold,.008)
+    # The original hero text and astronomical background remain separate SVG layers.
+
 jobs={'works':(works,{'items':[{'kind':v.get('repositoryClass',v['kind']) if v['kind']=='project' else v['kind'],'title':v['title']} for v in D['platform']['works']['items']], 'edges':D['platform']['projectGraph']['edges']},(3,-8,10)),
       'composition':(composition,[{'name':v['name'],'percent':v['percent']} for v in D['languages']],(3,-7,10))}
 jobs['theory']=(theory,{'tiers':['mathematics','science','engineering']},(0,-10,2.8))
+jobs['hero-art']=(hero_art,{'concept':'continuous coordinate fabric'},(0,-3.8,10))
 def outputs(key):
     return [OUT/f'{key}-{theme}.png' for theme in ('light','dark')]
 def spatial_outputs(key):

@@ -22,10 +22,10 @@ export async function buildProfile(ROOT){
   assets.readJson('scripts/profile-octicons.json'),
   rendererSignature(new URL(import.meta.url)),
   assets.sourceHash('assets/atelier/theory-anchors.json'),
-  Promise.all(['theory','works','composition'].map(async kind=>[kind,Object.fromEntries(await Promise.all(['light','dark'].map(async theme=>[theme,await assets.sourceHash('assets/atelier/'+kind+'-'+theme+'.png')])))]))
+  Promise.all(['theory','works','composition','hero-art'].map(async kind=>[kind,Object.fromEntries(await Promise.all(['light','dark'].map(async theme=>[theme,await assets.sourceHash('assets/atelier/'+kind+'-'+theme+'.png')])))]))
  ]);
  const model=createRenderModel(D,history.trim().split(/\r?\n/).filter(Boolean).map(JSON.parse).sort((a,b)=>a.date.localeCompare(b.date)));
- const icons=createIconRenderer(octicons),identity=createBrandRenderer(model,astronomy,icons),panels=createPanelRenderer(model,assets),native=createNativeRenderer(model,icons);
+ const icons=createIconRenderer(octicons),identity=createBrandRenderer(model,astronomy,icons,assets),panels=createPanelRenderer(model,assets),native=createNativeRenderer(model,icons);
  const spatial=contributionScene(D.contributions.current.days,D.contributions.current.from,false);
  const brands=Object.fromEntries(['en','zh'].map(l=>[l,identity.sharedBrand(l)]));
  // Compose both locales first; native components register their semantic assets.

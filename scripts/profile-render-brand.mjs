@@ -16,57 +16,6 @@ function topLevel(source){
  }
  return children;
 }
-// One abstract incidence structure, embedded three ways. All edge indices are shared;
-// spatial curves bridge the embeddings without claiming identical physical laws.
-function growth(w,h,mobile){
- const cy=mobile?448:330,central=w*.5,l=w*.18,r=w*.82,scale=mobile?.72:1.12;
- const torus=(u,v)=>{const x=(70+29*Math.cos(v))*Math.cos(u),y=(70+29*Math.cos(v))*Math.sin(u),z=29*Math.sin(v);
-  const a=-.43,xx=x*Math.cos(a)-y*Math.sin(a),yy=x*Math.sin(a)+y*Math.cos(a);
-  return [central+xx*scale,cy+(yy*.48+z*.89)*scale,yy*.89-z*.48];};
- const pts=Array.from({length:36},(_,i)=>{const u=2*Math.PI*(i%12)/12,v=2*Math.PI*Math.floor(i/12)/3;
-  const rr=14+(i%12)*6.7,theta=(i%12)*.46+Math.floor(i/12)*2*Math.PI/3;
-  const x=(i%6-2.5)*26,y=(Math.floor(i/6)-2.5)*20;
-  return [[l+Math.cos(theta)*rr*scale,cy+Math.sin(theta)*rr*.52*scale],torus(u,v).slice(0,2),[r+(x-y*.55)*scale,cy+(x*.35+y*.68)*scale]];
- });
- const edges=[];for(let i=0;i<pts.length;i++){if(i%12<11)edges.push([i,i+1]);if(i>=12)edges.push([i,i-12])}
- let s='<g>';
- // A logarithmic-spiral stellar field: the shared graph's natural realization is embedded within it.
- s+='<ellipse cx="'+fmt(l)+'" cy="'+fmt(cy)+'" rx="'+fmt(112*scale)+'" ry="'+fmt(67*scale)+'" fill="url(#atelierStar)" opacity=".30"/>';
- for(let arm=0;arm<3;arm++)for(let i=0;i<180;i++){
-  const n=(Math.sin((i+1)*127.1+arm*311.7)*43758.5453)%1,nn=n-Math.floor(n);
-  const t=i/179,theta=arm*2*Math.PI/3+t*5.3+(nn-.5)*.48;
-  const rad=(8+95*Math.pow(t,1.35))*(.82+.30*nn)*scale;
-  const x=l+Math.cos(theta)*rad,y=cy+Math.sin(theta)*rad*.48;
-  const size=(.45+(1-t)*.7+nn*.55)*scale;
-  s+='<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+fmt(size)+'" fill="'+(i%9===0?'#C2E6FF':'#DBECFC')+'" opacity="'+fmt(.18+(1-t)*.36+nn*.25)+'"/>';
- }
- s+='<circle cx="'+fmt(l)+'" cy="'+fmt(cy)+'" r="'+fmt(23*scale)+'" fill="url(#atelierStar)" opacity=".96"/>';
- // True projected surface coordinates share the abstract torus embedding.
- const grid=new Map();const segment=(a,b,color,width,opacity)=>{const k=[color,width,opacity].join('|');if(!grid.has(k))grid.set(k,[]);grid.get(k).push('M'+fmt(a[0])+' '+fmt(a[1])+'L'+fmt(b[0])+' '+fmt(b[1]));};
- for(let j=0;j<12;j++){
-  const v=2*Math.PI*j/12,coords=Array.from({length:145},(_,i)=>torus(i*2*Math.PI/144,v));
-  for(let k=0;k<144;k+=4){const a=coords[k],b=coords[k+4];segment(a,b,'#B9DAF4',j%3===0?1.05:.63,a[2]>0?.48:.19)}
- }
- for(let j=0;j<24;j++){
-  const u=2*Math.PI*j/24,coords=Array.from({length:49},(_,i)=>torus(u,i*2*Math.PI/48));
-  for(let k=0;k<48;k+=3){const a=coords[k],b=coords[k+3];segment(a,b,'#E2EFFF',j%4===0?.92:.48,a[2]>0?.6:.18)}
- }
- for(const [k,segments] of grid){const [color,width,opacity]=k.split('|');s+='<path d="'+segments.join('')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'"/>';}
- // Incidence-preserving strands grow in both directions from the mathematical object.
- for(let i=0;i<pts.length;i++){
-  const [a,b,c]=pts[i];
-  s+='<path d="M'+fmt(a[0])+' '+fmt(a[1])+' C'+fmt((a[0]+b[0])*.5)+' '+fmt(a[1]-18*scale)+' '+fmt((a[0]+b[0])*.5)+' '+fmt(b[1]+14*scale)+' '+fmt(b[0])+' '+fmt(b[1])+' S'+fmt((b[0]+c[0])*.5)+' '+fmt(c[1])+' '+fmt(c[0])+' '+fmt(c[1])+'" fill="none" stroke="url(#atelierFlow)" stroke-width="'+(i%4===0?1.2:.55)+'" opacity="'+(i%4===0?.53:.20)+'"/>';
- }
- for(const [a,b] of edges)for(let j=0;j<3;j++)s+=line(...pts[a][j],...pts[b][j],['#9AC0E4','#D9E8F8','#8EBDD5'][j],j===1?.85:.65,j===1?.45:.48);
- // An isometric engineered realization: projected modules grow from the same vertices.
- for(let i=0;i<pts.length;i++){
-  const [x,y]=pts[i][2],a=7.5*scale,b=4.2*scale,d=(5+(i%3)*3)*scale;
-  s+='<path d="M'+fmt(x-a)+' '+fmt(y)+'l'+fmt(a)+' '+fmt(-b)+' '+fmt(a)+' '+fmt(b)+' '+fmt(-a)+' '+fmt(b)+'z" fill="#B3D3E9" fill-opacity=".42" stroke="#DAE8F5" stroke-width=".65"/><path d="M'+fmt(x-a)+' '+fmt(y)+'v'+fmt(d)+'l'+fmt(a)+' '+fmt(b)+'v'+fmt(-d)+'z" fill="#577D9A" fill-opacity=".85" stroke="#A9C8DC" stroke-width=".5"/><path d="M'+fmt(x)+' '+fmt(y+b)+'v'+fmt(d)+'l'+fmt(a)+' '+fmt(-b)+'v'+fmt(-d)+'z" fill="#263E55" stroke="#8EACC4" stroke-width=".5"/>';
- }
- for(let j=0;j<2;j++)for(let i=0;i<pts.length;i++){const [x,y]=pts[i][j];s+='<circle cx="'+fmt(x)+'" cy="'+fmt(y)+'" r="'+(j===0?3.5:1.8)*scale+'" fill="'+(j===0?'url(#atelierStar)':'#D7E9F9')+'" opacity=".88"/>'}
- for(let i=0;i<6;i++){const p=pts[i*6];s+='<circle r="'+(2.2*scale)+'" fill="#E1F1FF" opacity=".9"><animateMotion path="M'+fmt(p[0][0])+' '+fmt(p[0][1])+' Q'+fmt((p[0][0]+p[1][0])/2)+' '+fmt(p[1][1])+' '+fmt(p[1][0])+' '+fmt(p[1][1])+' T'+fmt(p[2][0])+' '+fmt(p[2][1])+'" dur="'+(6+i*.65)+'s" begin="-'+(i*1.2)+'s" repeatCount="indefinite"/></circle>'}
- return s+'</g>';
-}
 function heroWave(w,h,offset=0){
  return 'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(w*.49)+' '+fmt(h-27-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
 }
@@ -99,21 +48,22 @@ function heroMeteors(templates,w,h){
 // The astronomical cover intentionally retains its original cool spectrum.
 // Other domains use their own accents on neutral surfaces.
 
-export function createBrandRenderer(model,astronomy,icons){
+export function createBrandRenderer(model,astronomy,icons,assets){
  const {I}=model,{octicon}=icons;
  const old=topLevel(astronomy);
 const cosmicDefs=old.find(x=>x.startsWith('<defs'))||'<defs/>';
 const cosmic=old.filter(x=>/^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x)).join('');
 const meteors=old.filter(x=>/^<g\b[^>]*data-meteor=/.test(x));
 const hole=old.find(x=>/^<g\b[^>]*data-black-hole-core=/.test(x))||'';
-function hero(locale,mobile,theme){
+async function hero(locale,mobile,theme){
  const w=mobile?680:1200,h=mobile?620:522,cy=mobile?448:330;
  const mask='<defs><clipPath id="atelierMask">'+heroContour(w,h,0)+'</clipPath><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
  let b=cosmicDefs+mask+heroHorizon(w,h,theme)+'<g clip-path="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>'+heroMeteors(meteors,w,h);
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
- b+=growth(w,h,mobile);
+ const art=await assets.png('hero-art',theme),artWidth=w*.98,artHeight=mobile?188:268;
+ b+='<image data-hero-art="continuous-coordinate-fabric" x="'+fmt((w-artWidth)/2)+'" y="'+fmt(cy-artHeight/2-(mobile?0:12))+'" width="'+fmt(artWidth)+'" height="'+artHeight+'" preserveAspectRatio="xMidYMid meet" href="'+art+'"/>';
  b+='<ellipse cx="'+w/2+'" cy="'+(mobile?158:118)+'" rx="'+(w*.48)+'" ry="'+(mobile?180:128)+'" fill="url(#atelierTypeVeil)"/>';
  const ty=typography(mobile),nameSize=mobile?100:128,nameY=mobile?160:145,nameWidth=mobile?568:786;
  b+=text(w/2,mobile?62:46,'RESEARCH & ENGINEERING',ty.small,'#AFC2D8',{anchor:'middle',weight:500,spacing:3.8});
