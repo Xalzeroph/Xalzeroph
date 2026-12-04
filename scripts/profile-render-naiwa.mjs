@@ -379,21 +379,21 @@ function cycleValues(sequence,coordinate){
  return sparse.length<uniform.length?sparse:uniform;
 }
 const clockValue=t=>t.toFixed(9).replace(/\.?0+$/,'');
-function runTrack(run,attr,coordinate,total,phase,id){
+function runTrack(run,coordinate,total,phase,id){
  const clock=sec(total);
  const start=clock*precision(run.at/total);
  const span=clock*(precision((run.at+run.duration)/total)-precision(run.at/total));
  const offset=((start-sec(phase))%clock+clock)%clock;
  const begin=offset+span>clock?offset-clock:offset;
  const cycle=span*run.sequence.length/run.count;
- return '<animate id="'+id+'" attributeName="'+attr+'" calcMode="discrete"'+cycleValues(run.sequence,coordinate)+
+ return '<animateTransform id="'+id+'" attributeName="transform" type="translate" calcMode="discrete"'+cycleValues(run.sequence,coordinate)+
   ' dur="'+clockValue(cycle)+'s" repeatCount="'+(run.count/run.sequence.length)+'" begin="'+clockValue(begin)+'s;'+id+'.end+'+clockValue(clock-span)+'s"/>';
 }
-function clipTracks(runs,name,facing,c,total,motion,actor){
- const x=i=>c.x-(i%c.columns)*c.w,y=i=>c.y-Math.floor(i/c.columns)*c.h;
+function clipTracks(runs,indices,name,facing,c,total,motion,actor){
+ const coordinate=i=>(c.x-(i%c.columns)*c.w)+' '+(c.y-Math.floor(i/c.columns)*c.h);
  const seq=c.sequence,actions=[],visible=[];
- for(let j=0;j<runs.length;j++){
-  const v=runs[j];if(v.clip!==name||visualFacing(v)!==facing)continue;
+ for(const j of indices){
+  const v=runs[j];
   const a=v.at,b=a+v.duration;
   visible.push([a,'inline'],[b,'none']);
   let sequence,count;
@@ -413,18 +413,17 @@ function clipTracks(runs,name,facing,c,total,motion,actor){
  const index=actions[0].sequence[0];
  // Choose the smaller exact encoding for each axis. Short actions benefit
  // from one sparse track; repeated footage benefits from native SMIL cycles.
- const texture=[['x',x],['y',y]].map(([attr,coordinate])=>{
-  const compact=actions.map(v=>runTrack(v,attr,coordinate,total,actor.phase,
-   'naiwa-frame-'+actor.id+'-'+name+'-'+(facing===1?'r':'l')+'-'+v.j+'-'+attr)).join('');
-  const entries=[];
-  for(const v of actions)for(let i=0;i<v.count;i++)entries.push([v.at+v.duration*i/v.count,coordinate(v.sequence[i%v.sequence.length])]);
-  const expanded=track('animate',attr,entries,total,{discrete:true});
-  return expanded.length<=compact.length?expanded:compact;
- }).join('');
+ const compact=actions.map(v=>runTrack(v,coordinate,total,actor.phase,
+  'naiwa-frame-'+actor.id+'-'+name+'-'+(facing===1?'r':'l')+'-'+v.j)).join('');
+ const entries=[];
+ for(const v of actions)for(let i=0;i<v.count;i++)entries.push([v.at+v.duration*i/v.count,coordinate(v.sequence[i%v.sequence.length])]);
+ const expanded=track('animateTransform','transform',entries,total,{type:'translate',discrete:true});
+ const texture=expanded.length<=compact.length?expanded:compact;
  return '<g display="'+(initial?'inline':'none')+'" transform="scale('+facing+' 1)">'+
   track('animate','display',visible,total,{discrete:true})+
-  '<g clip-path="url(#naiwa-cell-'+name+')"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+x(index)+'" y="'+y(index)+'">'+texture+'</use></g></g>';
+  '<g clip-path="url(#naiwa-cell-'+name+')"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" transform="translate('+coordinate(index)+')">'+texture+'</use></g></g>';
 }
+
 const actorClips=actors=>[...new Set(actors.flatMap(a=>[...a.segments.map(v=>v.clip),...(a.anchored?['idle_belly']:[])]))];
 async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
  const unit=manifest.unit,scale=s.size/unit;
@@ -435,12 +434,17 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
   names.map(name=>{const c=manifest.clips[name];return '<clipPath id="naiwa-cell-'+name+'"><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'"/></clipPath>';}).join('')+
   images.join('')+'</defs>';
  const body=actors.map(a=>{
-  const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=[...new Map(runs.map(v=>[v.clip+'|'+visualFacing(v),[v.clip,visualFacing(v)]])).values()];
+  const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=new Map();
+  for(const [j,v] of runs.entries()){
+   const facing=visualFacing(v),key=v.clip+'|'+facing;
+   if(!used.has(key))used.set(key,{name:v.clip,facing,indices:[]});
+   used.get(key).indices.push(j);
+  }
   const actor='<g data-naiwa-actor="'+a.id+'"'+(a.anchored?' data-naiwa-anchored="true"':'')+' display="'+m.initial+'">'+m.display+
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
    '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="'+(theme==='dark'?'.23':'.12')+'"/>'+
-   used.map(([name,facing])=>clipTracks(runs,name,facing,manifest.clips[name],duration,motion,a)).join('')+
+   [...used.values()].map(({name,facing,indices})=>clipTracks(runs,indices,name,facing,manifest.clips[name],duration,motion,a)).join('')+
    '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
  }).join('');

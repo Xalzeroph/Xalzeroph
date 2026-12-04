@@ -22,12 +22,15 @@ function heroWave(w,h,offset=0){
  return 'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(foot.x)+' '+fmt(foot.y-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
 }
 function heroContour(w,h,offset,attrs=''){
- const states=[0,2.5,-2.5,0].map(v=>heroWave(w,h,offset+v));
+ const exterior='M0 0H'+w+'V'+h+'H0Z ';
+ const states=[0,2.5,-2.5,0].map(v=>exterior+heroWave(w,h,offset+v));
  return '<path d="'+states[0]+'"'+attrs+'><animate attributeName="d" values="'+states.join(';')+'" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" dur="29s" repeatCount="indefinite"/></path>';
 }
 function heroHorizon(w,h,theme){
  const palette=theme==='dark'?['#182332','#293e56','#3b5978']:['#e5ebf2','#b9c9db','#829fbd'];
- return '<g data-hero-horizon="paired-complementary-contours"><rect width="'+w+'" height="'+h+'" fill="'+palette[0]+'"/>'+heroContour(w,h,-10,' fill="'+palette[1]+'"')+heroContour(w,h,-5,' fill="'+palette[2]+'"')+'</g>';
+ // Draw the complementary contours over the opaque sky, from inner to outer.
+ // The moving boundary no longer clips and invalidates the expensive scene.
+ return '<g data-hero-horizon="paired-complementary-contours" fill-rule="evenodd">'+heroContour(w,h,0,' fill="'+palette[2]+'"')+heroContour(w,h,-5,' fill="'+palette[1]+'"')+heroContour(w,h,-10,' fill="'+palette[0]+'"')+'</g>';
 }
 function heroMeteors(templates,w,h){
  const fraction=x=>x-Math.floor(x), scale=w/1200, count=templates.length*(w/h>1.5?4:3);
@@ -60,15 +63,13 @@ function blackHoleOrbit(hole){
  // filaments travel through the plane itself, not a rotating black disk.
  const x0=cx-radius*2.1,y0=cy-radius*.8,w=radius*4.2,h=radius*1.6;
  const defs='<defs><clipPath id="bh-flow-far"><rect x="'+fmt(x0)+'" y="'+fmt(y0)+'" width="'+fmt(w)+'" height="'+fmt(h/2)+'"/></clipPath><clipPath id="bh-flow-near"><rect x="'+fmt(x0)+'" y="'+fmt(cy)+'" width="'+fmt(w)+'" height="'+fmt(h/2)+'"/></clipPath></defs>';
- const group=front=>{
-  const band=Array.from({length:5},(_,i)=>{
+ const band=Array.from({length:5},(_,i)=>{
    const rx=radius*(1.17+i*.16),ry=radius*(.32+i*.055),period=32+i*6;
    const path='M '+fmt(cx+rx)+' '+fmt(cy)+' A '+fmt(rx)+' '+fmt(ry)+' 0 1 1 '+fmt(cx-rx)+' '+fmt(cy)+' A '+fmt(rx)+' '+fmt(ry)+' 0 1 1 '+fmt(cx+rx)+' '+fmt(cy);
-   return '<path d="'+path+'" transform="rotate(-3 '+cx+' '+cy+')" pathLength="100" fill="none" stroke="'+(i%2?'#C0DBEF':'#80B3DF')+'" stroke-width="'+fmt(1.7+i*.32)+'" stroke-linecap="round" stroke-dasharray="12 8 3 7 18 12 5 10 7 18" opacity="'+(front?.74:.46)+'"><animate attributeName="stroke-dashoffset" from="'+(i*19)+'" to="'+(i*19-100)+'" dur="'+period+'s" repeatCount="indefinite"/></path>';
+   return '<path d="'+path+'" transform="rotate(-3 '+cx+' '+cy+')" pathLength="100" fill="none" stroke="'+(i%2?'#C0DBEF':'#80B3DF')+'" stroke-width="'+fmt(1.7+i*.32)+'" stroke-linecap="round" stroke-dasharray="12 8 3 7 18 12 5 10 7 18"><animate attributeName="stroke-dashoffset" from="'+(i*19)+'" to="'+(i*19-100)+'" dur="'+period+'s" repeatCount="indefinite"/></path>';
   }).join('');
-  return '<g data-accretion-rotation="'+(front?'near':'far')+'" clip-path="url(#bh-flow-'+(front?'near':'far')+')">'+band+'</g>';
- };
- return hole.replace(/(<g\b[^>]*data-shadow=)/,defs+group(false)+'$1').replace(/<\/g>$/,group(true)+'</g>');
+ const group=front=>'<g data-accretion-rotation="'+(front?'near':'far')+'" clip-path="url(#bh-flow-'+(front?'near':'far')+')"><use href="#bh-flow-band" stroke-opacity="'+(front?.74:.46)+'"/></g>';
+ return hole.replace(/(<g\b[^>]*data-shadow=)/,defs+'<defs><g id="bh-flow-band">'+band+'</g></defs>'+group(false)+'$1').replace(/<\/g>$/,group(true)+'</g>');
 }
 export function createBrandRenderer(model,astronomy,icons,assets){
  const {I}=model,{octicon}=icons;
@@ -79,8 +80,8 @@ const meteors=old.filter(x=>/^<g\b[^>]*data-meteor=/.test(x));
 const hole=blackHoleOrbit(old.find(x=>/^<g\b[^>]*data-black-hole-core=/.test(x))||'');
 async function hero(locale,mobile,theme){
  const w=mobile?680:1200,h=mobile?620:522,cy=mobile?448:330;
- const mask='<defs><clipPath id="atelierMask">'+heroContour(w,h,0)+'</clipPath><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
- let b=cosmicDefs+mask+heroHorizon(w,h,theme)+'<g clip-path="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>'+heroMeteors(meteors,w,h);
+ const mask='<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
+ let b=cosmicDefs+mask+'<g><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>'+heroMeteors(meteors,w,h);
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
@@ -93,7 +94,7 @@ async function hero(locale,mobile,theme){
  b+='<path d="M'+fmt(w*.19)+' '+fmt(nameY+20)+' Q'+w/2+' '+fmt(nameY+50)+' '+fmt(w*.82)+' '+fmt(nameY+9)+'" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".62"/>';
  b+=text(w/2,nameY+(mobile?72:59),I.bio||'Finding structure. Building systems.',ty.body,'#E2EAF3',{anchor:'middle',family:serif});
  b+=text(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,'#91A8C1',{anchor:'middle',spacing:3});
- b+='</g>';
+ b+='</g>'+heroHorizon(w,h,theme);
  const foot=heroFoot(w,h);
  b+='<g data-naiwa-home-x="'+fmt(foot.x)+'" data-naiwa-home-y="'+fmt(foot.y)+'"/>';
  return svg(w,h,'One world of mathematical structures',b);
