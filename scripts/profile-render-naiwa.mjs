@@ -262,7 +262,7 @@ function keys(entries,total,discrete=false){
  if(!k.length)return [];
  if(k[0][0]>0)k.unshift([0,k[0][1]]);
  if(k.at(-1)[0]<1)k.push([1,k.at(-1)[1]]);
- return discrete?k.filter((v,i)=>!i||i===k.length-1||v[1]!==k[i-1][1]):k;
+ return discrete?k.filter((v,i)=>!i||i===k.length-1||v[1]!==k[i-1][1]):k.filter((v,i)=>!i||i===k.length-1||v[1]!==k[i-1][1]||v[1]!==k[i+1][1]);
 }
 function track(tag,attr,entries,total,{type='',discrete=false,ease=false}={}){
  const k=keys(entries,total,discrete);
@@ -282,21 +282,21 @@ function motionTracks(segments,total){
   positions.push([a,pos(v.from)],[b,pos(v.to)]);
   angles.push([a,angle(v.from)],[b,angle(v.to)]);
   if(!prev||a-prev.at-prev.duration>1e-5){
-   visible.push([a,'visible']);
-   if(prev)visible.push([prev.at+prev.duration,'hidden']);
+   visible.push([a,'inline']);
+   if(prev)visible.push([prev.at+prev.duration,'none']);
   }
   prev=v;
  }
- visible.push([prev.at+prev.duration,'hidden']);
- if(segments[0].at>0)visible.push([0,'hidden']);
- if(segments[0].at===0&&Math.abs(prev.at+prev.duration-total)<1e-5)visible.push([total,'visible']);
+ visible.push([prev.at+prev.duration,'none']);
+ if(segments[0].at>0)visible.push([0,'none']);
+ if(segments[0].at===0&&Math.abs(prev.at+prev.duration-total)<1e-5)visible.push([total,'inline']);
  const first=segments[0].from;
  return {
   p:pos(first),r:angle(first),
   translate:track('animateTransform','transform',positions,total,{type:'translate'}),
   rotate:track('animateTransform','transform',angles,total,{type:'rotate',ease:true}),
-  visibility:track('animate','visibility',visible,total,{discrete:true}),
-  initial:segments[0].at===0?'visible':'hidden'
+  display:track('animate','display',visible,total,{discrete:true}),
+  initial:segments[0].at===0?'inline':'none'
  };
 }
 function clipRuns(segments){
@@ -368,29 +368,61 @@ function loopPhase(runs,j,c,motion){
  }
  return {count,start,lo,n};
 }
-function clipTracks(runs,name,facing,c,total,motion){
+// Encode an action's native sample cycle once. Syncbase timing repeats the
+// finite run at the colony period; all offsets are absolute and script-free.
+function cycleValues(sequence,coordinate){
+ const values=sequence.map(coordinate);
+ const uniform=' values="'+values.join(';')+'"';
+ const changed=values.map((v,i)=>[v,i]).filter(([v,i])=>!i||v!==values[i-1]);
+ if(changed.length===1)return ' values="'+changed[0][0]+'"';
+ const sparse=' values="'+changed.map(v=>v[0]).join(';')+'" keyTimes="'+changed.map(v=>precision(v[1]/values.length)).join(';')+'"';
+ return sparse.length<uniform.length?sparse:uniform;
+}
+const clockValue=t=>t.toFixed(9).replace(/\.?0+$/,'');
+function runTrack(run,attr,coordinate,total,phase,id){
+ const clock=sec(total);
+ const start=clock*precision(run.at/total);
+ const span=clock*(precision((run.at+run.duration)/total)-precision(run.at/total));
+ const offset=((start-sec(phase))%clock+clock)%clock;
+ const begin=offset+span>clock?offset-clock:offset;
+ const cycle=span*run.sequence.length/run.count;
+ return '<animate id="'+id+'" attributeName="'+attr+'" calcMode="discrete"'+cycleValues(run.sequence,coordinate)+
+  ' dur="'+clockValue(cycle)+'s" repeatCount="'+(run.count/run.sequence.length)+'" begin="'+clockValue(begin)+'s;'+id+'.end+'+clockValue(clock-span)+'s"/>';
+}
+function clipTracks(runs,name,facing,c,total,motion,actor){
  const x=i=>c.x-(i%c.columns)*c.w,y=i=>c.y-Math.floor(i/c.columns)*c.h;
- const seq=c.sequence,frames=[],visible=[];
+ const seq=c.sequence,actions=[],visible=[];
  for(let j=0;j<runs.length;j++){
   const v=runs[j];if(v.clip!==name||visualFacing(v)!==facing)continue;
   const a=v.at,b=a+v.duration;
-  visible.push([a,'visible'],[b,'hidden']);
+  visible.push([a,'inline'],[b,'none']);
+  let sequence,count;
   if(v.loop&&!v.reverse){
-   const {count,start,lo,n}=loopPhase(runs,j,c,motion);
-   if(n===1)frames.push([a,seq[start]]);
-   else for(let i=0;i<count;i++)frames.push([a+v.duration*i/count,seq[lo+(start-lo+i)%n]]);
+   const phase=loopPhase(runs,j,c,motion),{start,lo,n}=phase;
+   count=n===1?1:phase.count;
+   sequence=Array.from({length:Math.min(n,count)},(_,i)=>seq[lo+(start-lo+i)%n]);
   }else{
-   for(let i=0;i<seq.length;i++)frames.push([a+v.duration*i/seq.length,seq[v.reverse?seq.length-1-i:i]]);
+   sequence=v.reverse?seq.toReversed():seq;
+   count=sequence.length;
   }
+  actions.push({at:a,duration:v.duration,sequence,count,j});
  }
- if(!frames.length)return '';
- const initial=visible.some(v=>v[0]===0&&v[1]==='visible');
- if(!initial)visible.push([0,'hidden']);
- const index=frames[0][1];
- const texture=track('animate','x',frames.map(([t,i])=>[t,x(i)]),total,{discrete:true})+
-  track('animate','y',frames.map(([t,i])=>[t,y(i)]),total,{discrete:true});
- return '<g visibility="'+(initial?'visible':'hidden')+'" transform="scale('+facing+' 1)">'+
-  track('animate','visibility',visible,total,{discrete:true})+
+ if(!actions.length)return '';
+ const initial=visible.some(v=>v[0]===0&&v[1]==='inline');
+ if(!initial)visible.push([0,'none']);
+ const index=actions[0].sequence[0];
+ // Choose the smaller exact encoding for each axis. Short actions benefit
+ // from one sparse track; repeated footage benefits from native SMIL cycles.
+ const texture=[['x',x],['y',y]].map(([attr,coordinate])=>{
+  const compact=actions.map(v=>runTrack(v,attr,coordinate,total,actor.phase,
+   'naiwa-frame-'+actor.id+'-'+name+'-'+(facing===1?'r':'l')+'-'+v.j+'-'+attr)).join('');
+  const entries=[];
+  for(const v of actions)for(let i=0;i<v.count;i++)entries.push([v.at+v.duration*i/v.count,coordinate(v.sequence[i%v.sequence.length])]);
+  const expanded=track('animate',attr,entries,total,{discrete:true});
+  return expanded.length<=compact.length?expanded:compact;
+ }).join('');
+ return '<g display="'+(initial?'inline':'none')+'" transform="scale('+facing+' 1)">'+
+  track('animate','display',visible,total,{discrete:true})+
   '<g clip-path="url(#naiwa-cell-'+name+')"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+x(index)+'" y="'+y(index)+'">'+texture+'</use></g></g>';
 }
 const actorClips=actors=>[...new Set(actors.flatMap(a=>[...a.segments.map(v=>v.clip),...(a.anchored?['idle_belly']:[])]))];
@@ -404,11 +436,11 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
   images.join('')+'</defs>';
  const body=actors.map(a=>{
   const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=[...new Map(runs.map(v=>[v.clip+'|'+visualFacing(v),[v.clip,visualFacing(v)]])).values()];
-  const actor='<g data-naiwa-actor="'+a.id+'"'+(a.anchored?' data-naiwa-anchored="true"':'')+' visibility="'+m.initial+'">'+m.visibility+
+  const actor='<g data-naiwa-actor="'+a.id+'"'+(a.anchored?' data-naiwa-anchored="true"':'')+' display="'+m.initial+'">'+m.display+
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
    '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="'+(theme==='dark'?'.23':'.12')+'"/>'+
-   used.map(([name,facing])=>clipTracks(runs,name,facing,manifest.clips[name],duration,motion)).join('')+
+   used.map(([name,facing])=>clipTracks(runs,name,facing,manifest.clips[name],duration,motion,a)).join('')+
    '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
  }).join('');
