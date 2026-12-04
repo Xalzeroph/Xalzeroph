@@ -53,6 +53,9 @@ function visibleSurfaces(markup,byName,seed){
   // metadata glyphs cannot become independent physical surfaces.
   const variants=pictureVariants(tag),img=tag.match(/<img\b[^>]*>/)?.[0]||'';
   if(!variants||variants.some(v=>!byName.has(v.name))||!(/\balt="[^"]+"/.test(img)))continue;
+  // Fixed-height inline badges are native navigation/link controls, not
+  // independent habitats. Preserve their authored dimensions and alignment.
+  if(/\bheight="[\d.]+"/.test(img)&&!(/\bwidth="/.test(img)))continue;
   const wide=/\bwidth="100%"/.test(img)&&!(/\bheight="/.test(img))&&new Set(variants.map(v=>v.name)).size===variants.length;
   if(wide&&!depth&&!tables.length){full.push({at,end,variants,depth,transport:'full',primary:true,markup:tag});band++;continue;}
   collect({at,end,variants,depth,transport:wide?'full':'inline',markup:tag});
