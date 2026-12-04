@@ -6,7 +6,7 @@ import {scheduleColony} from './profile-naiwa-planner.mjs';
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
-const policy={readingPixels:{desktop:76,mobile:70},readingWidth:{desktop:760,mobile:360},bodySpeed:1.65,turnTime:.55,restTime:1.5,blendTime:.10};
+const policy={readingPixels:{desktop:76,mobile:70},readingWidth:{desktop:760,mobile:360},bodySpeed:1.65,turnTime:.55,restTime:1.5,blendTime:0};
 const precision=x=>Number(x.toFixed(8));
 const pose=(x,y,angle,face)=>({x,y,angle,face});
 const reversePose=p=>({...p,face:-p.face});
@@ -158,7 +158,17 @@ function buildTimeline(surfaces,markup,entries,clips,random,palettes,coverage,hu
  const visit=(s,nodes)=>{
   for(const n of nodes){
    if(n.kind==='move')travel(s,n.from,n.to);
-   else if(n.kind==='corner')add(s,'crawl',n.from,n.to,policy.turnTime,true);
+   else if(n.kind==='corner'){
+    const visible=n.from.y>=0&&n.from.y<=s.h;
+    if(visible&&n.from.face!==n.to.face){
+     // Rise from the real side-view crawl, pass through a frontal pose, and
+     // descend using the other side-view footage. No edge-on image scaling.
+     const p={...n.to,face:n.from.face};
+     add(s,'crawl_up',n.from,p,clips.crawl_up.duration);
+     add(s,'idle_belly',p,n.to,policy.turnTime,true);
+     play(s,'crawl_down',n.to);
+    }else add(s,'crawl',n.from,n.to,policy.turnTime,true);
+   }
    else{
     const p=n.from;
     play(s,'crawl_up',p);perches++;
@@ -207,17 +217,17 @@ function track(tag,attr,entries,total,{type='',discrete=false,ease=false}={}){
  const extra=(type?' type="'+type+'"':'')+' calcMode="'+(discrete?'discrete':ease?'spline':'linear')+'"'+(ease?' keySplines="'+Array(k.length-1).fill('.33 .07 .67 .93').join(';')+'"':'');
  return '<'+tag+' attributeName="'+attr+'"'+extra+' values="'+k.map(v=>v[1]).join(';')+'" keyTimes="'+k.map(v=>v[0]).join(';')+'" dur="'+sec(total)+'s" repeatCount="indefinite"/>';
 }
+// A mirrored side view is a fixed choice of source camera, never an
+// animated body transform. Actual turn footage keeps its original handedness.
+const visualFacing=v=>v.clip==='crawl'||v.clip==='crawl_up'?v.from.face:v.clip==='crawl_down'?v.to.face:1;
 function motionTracks(segments,total){
- const pos=p=>fmt(p.x)+' '+fmt(p.y),angle=p=>fmt(p.angle),face=p=>fmt(p.face)+' 1';
- const positions=[],angles=[],faces=[],visible=[];
+ const pos=p=>fmt(p.x)+' '+fmt(p.y),angle=p=>fmt(p.angle);
+ const positions=[],angles=[],visible=[];
  let prev=null;
  for(const v of segments){
   const a=v.at,b=a+v.duration;
   positions.push([a,pos(v.from)],[b,pos(v.to)]);
   angles.push([a,angle(v.from)],[b,angle(v.to)]);
-  faces.push([a,face(v.from)]);
-  if(v.from.face!==v.to.face)faces.push([a+v.duration*.5,face(v.to)]);
-  faces.push([b,face(v.to)]);
   if(!prev||a-prev.at-prev.duration>1e-5){
    visible.push([a,'visible']);
    if(prev)visible.push([prev.at+prev.duration,'hidden']);
@@ -229,10 +239,9 @@ function motionTracks(segments,total){
  if(segments[0].at===0&&Math.abs(prev.at+prev.duration-total)<1e-5)visible.push([total,'visible']);
  const first=segments[0].from;
  return {
-  p:pos(first),r:angle(first),f:face(first),
+  p:pos(first),r:angle(first),
   translate:track('animateTransform','transform',positions,total,{type:'translate'}),
   rotate:track('animateTransform','transform',angles,total,{type:'rotate',ease:true}),
-  face:track('animateTransform','transform',faces,total,{type:'scale',discrete:true}),
   visibility:track('animate','visibility',visible,total,{discrete:true}),
   initial:segments[0].at===0?'visible':'hidden'
  };
@@ -241,85 +250,81 @@ function clipRuns(segments){
  const out=[];
  for(const seg of segments){
   const p=out.at(-1);
-  if(p&&seg.clip===p.clip&&seg.loop===p.loop&&seg.reverse===p.reverse&&Math.abs(p.at+p.duration-seg.at)<1e-5&&seg.loop){
+  if(p&&seg.clip===p.clip&&visualFacing(seg)===visualFacing(p)&&seg.loop===p.loop&&seg.reverse===p.reverse&&Math.abs(p.at+p.duration-seg.at)<1e-5&&seg.loop){
    p.duration+=seg.duration;
   }else out.push({...seg});
  }
  return out;
 }
-function loopPhase(runs,name,c,total,motion){
- const n=c.sequence.length;
- const period=total/Math.max(1,Math.round(total/(n/c.fps)));
- const data=motion.clips[name].features;
- const distance=(a,b)=>{let sum=0;for(let i=0;i<a.length;i++){const d=a[i]-b[i];sum+=d*d;}return sum;};
- const ends=(run,end)=>{
-  const f=motion.clips[run.clip].features,last=end!==!!run.reverse,k=last?f.length-1:0;
-  const j=last?Math.max(0,k-1):Math.min(f.length-1,k+1);
-  return {feature:f[k],velocity:Float32Array.from(f[k],(v,i)=>(last?v-f[j][i]:f[j][i]-v)*(run.reverse?-1:1))};
- };
- const edges=[];
- for(let j=0;j<runs.length;j++)if(runs[j].clip===name){
-  const v=runs[j],prev=runs[j-1],next=runs[j+1];
-  if(prev&&prev.clip!==name&&Math.abs(prev.at+prev.duration-v.at)<1e-5)edges.push([v.at,ends(prev,true)]);
-  if(next&&next.clip!==name&&Math.abs(v.at+v.duration-next.at)<1e-5)edges.push([v.at+v.duration,ends(next,false)]);
+function featureDistance(a,b,mirror=false){
+ const side=Math.sqrt(a.length/2);let cost=0;
+ for(let i=0;i<a.length;i++){
+  const j=mirror?i-i%side+side-1-i%side:i,d=a[i]-b[j];cost+=d*d;
  }
- let best=0,cost=Infinity;
- for(let phase=0;phase<n;phase++){
-  let e=0;
-  for(const [t,f] of edges){const k=(Math.floor(t/period*n)+phase)%n,prev=data[(k+n-1)%n];e+=distance(data[k],f.feature);for(let i=0;i<prev.length;i++){const d=data[k][i]-prev[i]-f.velocity[i];e+=.3*d*d;}}
-  if(e<cost){cost=e;best=phase;}
- }
- return {period,offset:period*best/n,cost};
+ return cost;
 }
-function clipTracks(runs,name,c,total,motion,phase){
+function loopWindow(features){
+ const n=features.length;
+ if(n<3)return {lo:0,hi:n-1};
+ const adjacent=features.slice(1).map((f,i)=>featureDistance(f,features[i])).sort((a,b)=>a-b);
+ const typical=Math.max(1,adjacent[Math.floor(adjacent.length*.75)]);
+ let lo=0,hi=n-1,best=featureDistance(features[hi],features[lo]);
+ // Keep the complete native loop if its seam is already as smooth as
+ // ordinary adjacent frames; otherwise search only the peripheral samples.
+ if(best<=typical)return {lo,hi};
+ const edge=Math.max(1,Math.floor(n*.18));
+ for(let i=0;i<=edge;i++)for(let j=n-1-edge;j<n;j++){
+  const seam=featureDistance(features[j],features[i]);
+  const cost=seam+typical*.10*(i+n-1-j);
+  if(cost<best){best=cost;lo=i;hi=j;}
+ }
+ return {lo,hi};
+}
+function loopPhase(runs,j,c,motion){
+ const v=runs[j],features=motion.clips[v.clip].features;
+ const {lo,hi}=motion.clips[v.clip].loop,n=hi-lo+1;
+ const count=Math.max(1,Math.round(v.duration*c.fps));
+ if(n===1)return {count,start:lo,lo,n};
+ const before=runs[j-1],after=runs[j+1];
+ const target=(other,end)=>{
+  if(!other)return null;
+  const f=motion.clips[other.clip].features,reverse=!!other.reverse;
+  const k=end!==reverse?f.length-1:0;
+  return {f:f[k],mirror:visualFacing(other)!==visualFacing(v)};
+ };
+ const A=before&&Math.abs(before.at+before.duration-v.at)<1e-5?target(before,true):null;
+ const B=after&&Math.abs(v.at+v.duration-after.at)<1e-5?target(after,false):null;
+ let best=Infinity,start=lo;
+ for(let i=0;i<n;i++){
+  const first=lo+i,last=lo+(i+count-1)%n;
+  const cost=(A?featureDistance(features[first],A.f,A.mirror):0)+(B?featureDistance(features[last],B.f,B.mirror):0);
+  if(cost<best){best=cost;start=first;}
+ }
+ return {count,start,lo,n};
+}
+function clipTracks(runs,name,facing,c,total,motion){
  const x=i=>c.x-(i%c.columns)*c.w,y=i=>c.y-Math.floor(i/c.columns)*c.h;
- const seq=c.sequence;
- const frames=[],alpha=[],visible=[];
- const looping=runs.filter(v=>v.clip===name).every(v=>v.loop&&!v.reverse);
+ const seq=c.sequence,frames=[],visible=[];
  for(let j=0;j<runs.length;j++){
-  const v=runs[j];if(v.clip!==name)continue;
+  const v=runs[j];if(v.clip!==name||visualFacing(v)!==facing)continue;
   const a=v.at,b=a+v.duration;
-  const prev=runs[j-1],next=runs[j+1];
-  const before=prev&&prev.clip!==name&&Math.abs(prev.at+prev.duration-a)<1e-5;
-  const after=next&&next.clip!==name&&Math.abs(b-next.at)<1e-5;
-  const fadeIn=before?Math.min(policy.blendTime,v.duration*.20,prev.duration*.20):0;
-  const fadeOut=after?Math.min(policy.blendTime,v.duration*.20,next.duration*.20):0;
-  const start=a-fadeIn,end=b+fadeOut;
-  visible.push([Math.max(0,start),'visible'],[Math.min(total,end),'hidden']);
-  // Short overlap only at action boundaries. The contact anchor is shared.
-  alpha.push([Math.max(0,start),fadeIn?0:1],[Math.min(b,a+fadeIn),1],[Math.max(a,b-fadeOut),1],[Math.min(total,end),fadeOut?0:1]);
-  const n=seq.length,idx=i=>seq[v.reverse?n-1-i:i];
-  frames.push([Math.max(0,start),idx(0)]);
-  if(looping){continue;}
-  if(v.loop){
-   const count=Math.max(1,n-(n>1&&seq[0]===seq.at(-1)?1:0));
-   const period=1/c.fps;
-   if(count>1)for(let i=0;i*period<v.duration;i++)frames.push([a+i*period,idx(i%count)]);
-   frames.push([b,idx(Math.max(0,Math.ceil(v.duration/period)-1)%count)]);
+  visible.push([a,'visible'],[b,'hidden']);
+  if(v.loop&&!v.reverse){
+   const {count,start,lo,n}=loopPhase(runs,j,c,motion);
+   if(n===1)frames.push([a,seq[start]]);
+   else for(let i=0;i<count;i++)frames.push([a+v.duration*i/count,seq[lo+(start-lo+i)%n]]);
   }else{
-   for(let i=0;i<n;i++)frames.push([a+v.duration*i/Math.max(1,n-1),idx(i)]);
-   frames.push([b,idx(n-1)]);
+   for(let i=0;i<seq.length;i++)frames.push([a+v.duration*i/seq.length,seq[v.reverse?seq.length-1-i:i]]);
   }
  }
  if(!frames.length)return '';
  const initial=visible.some(v=>v[0]===0&&v[1]==='visible');
  if(!initial)visible.push([0,'hidden']);
- const startAlpha=initial?1:0;
- if(!initial)alpha.push([0,0]);
  const index=frames[0][1];
- let texture;
- if(looping){
-  const {period,offset}=loopPhase(runs,name,c,total,motion);
-  const knots=motion.clips[name].knots;
-  const entries=knots.map(i=>[i/seq.length*period,seq[i]]);
-  entries.push([period,seq[0]]);
-  const local=(attr,fn)=>track('animate',attr,entries.map(([t,i])=>[t,fn(i)]),period,{discrete:true}).replace('<animate ','<animate begin="-'+sec(phase+offset)+'s" ');
-  texture=local('x',x)+local('y',y);
- }else texture=track('animate','x',frames.map(([t,i])=>[t,x(i)]),total,{discrete:true})+
+ const texture=track('animate','x',frames.map(([t,i])=>[t,x(i)]),total,{discrete:true})+
   track('animate','y',frames.map(([t,i])=>[t,y(i)]),total,{discrete:true});
- return '<g visibility="'+(initial?'visible':'hidden')+'" opacity="'+startAlpha+'">'+
+ return '<g visibility="'+(initial?'visible':'hidden')+'" transform="scale('+facing+' 1)">'+
   track('animate','visibility',visible,total,{discrete:true})+
-  track('animate','opacity',alpha,total)+
   '<g clip-path="url(#naiwa-cell-'+name+')"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+x(index)+'" y="'+y(index)+'">'+texture+'</use></g></g>';
 }
 async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
@@ -331,16 +336,16 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
   names.map(name=>{const c=manifest.clips[name];return '<clipPath id="naiwa-cell-'+name+'"><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'"/></clipPath>';}).join('')+
   images.join('')+'</defs>';
  const body=actors.map(a=>{
-  const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=[...new Set(runs.map(v=>v.clip))];
+  const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=[...new Map(runs.map(v=>[v.clip+'|'+visualFacing(v),[v.clip,visualFacing(v)]])).values()];
   const actor='<g data-naiwa-actor="'+a.id+'" visibility="'+m.initial+'">'+m.visibility+
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
    '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(unit*.21)+'" ry="2.3" fill="#000" opacity="'+(theme==='dark'?'.23':'.12')+'"/>'+
-   '<g transform="scale('+m.f+')">'+m.face+used.map(name=>clipTracks(runs,name,manifest.clips[name],duration,motion,a.phase)).join('')+
-   '</g></g></g></g></g>';
+   used.map(([name,facing])=>clipTracks(runs,name,facing,manifest.clips[name],duration,motion)).join('')+
+   '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
  }).join('');
- return svg.replace(/<\/svg>\s*$/,defs+'<style>@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}}</style><g class="naiwa-world" data-naiwa-world="4" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+body+'</g></svg>\n');
+ return svg.replace(/<\/svg>\s*$/,defs+'<style>@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}}</style><g class="naiwa-world" data-naiwa-world="5" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+body+'</g></svg>\n');
 }
 export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,naiwaSignature){
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/naiwa/manifest.json'),'utf8'));
@@ -349,6 +354,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   const b=Buffer.from(c.features,'base64'),stride=motion.featureSize/2;
   c.features=Array.from({length:b.length/stride},(_,i)=>Uint8Array.from({length:motion.featureSize},(_,j)=>j%2?b[i*stride+(j>>1)]&15:b[i*stride+(j>>1)]>>4));
  }
+ for(const c of Object.values(motion.clips))c.loop=loopWindow(c.features);
  const motionHash=await assets.sourceHash('assets/naiwa/motion.json');
  // Only cache misses request encoded texture data, with shared in-flight reads.
  const atlasReads=new Map();
@@ -396,5 +402,5 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   }
   newPages.push([file,markup.replace(/((?:srcset|src)="\.\/assets\/atelier\/)([^"]+\.svg)"/g,(all,prefix,name)=>replacements.has(name)?prefix+replacements.get(name)+'"':all)]);
  }
- return {pages:newPages,world:{schema:4,clock:'independent-image-nominal',policy,worlds}};
+ return {pages:newPages,world:{schema:5,clock:'independent-image-nominal',policy,worlds}};
 }

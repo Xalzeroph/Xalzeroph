@@ -500,14 +500,28 @@ def hero_orbit(data):
     from mathutils import Matrix
     directory=Path(os.environ['PROFILE_HERO_ORBIT_DIR']);directory.mkdir(parents=True,exist_ok=True)
     begin(True);hero_art(data)
+    # Preserve the authored manifold, but give its rotating representation
+    # real section thickness and rounded edges instead of a thin glass sheet.
+    shell=next(o for o in S.objects if o.type=='MESH' and any(m.type=='SOLIDIFY' for m in o.modifiers))
+    solid=next(m for m in shell.modifiers if m.type=='SOLIDIFY')
+    solid.thickness*=3.8;solid.offset=-1
+    bevel=shell.modifiers.new('Rounded mineral edge','BEVEL')
+    bevel.width=solid.thickness*.19;bevel.segments=3
+    surface=shell.data.materials[0].node_tree.nodes.get('Principled BSDF')
+    surface.inputs['Transmission Weight'].default_value=.07
+    surface.inputs['Metallic'].default_value=.34
+    surface.inputs['Roughness'].default_value=.32
+    S.view_settings.exposure=-.65
     objects=[o for o in S.objects if o.type in {'MESH','CURVE'}]
     bpy.context.view_layer.update()
     points=[o.matrix_world@Vector(v) for o in objects for v in o.bound_box]
     low=Vector(tuple(min(p[i] for p in points) for i in range(3)))
     high=Vector(tuple(max(p[i] for p in points) for i in range(3)))
     center=(low+high)*.5
-    S.render.resolution_x=400;S.render.resolution_y=224
-    S.cycles.samples=12;S.cycles.adaptive_threshold=.08
+    S.render.resolution_x=448;S.render.resolution_y=256
+    S.cycles.samples=32;S.cycles.adaptive_threshold=.035
+    S.cycles.seed=19;S.cycles.use_animated_seed=False
+    S.world.node_tree.nodes["Background"].inputs[1].default_value=.40
     S.render.use_persistent_data=True
     prefs=bpy.context.preferences.addons['cycles'].preferences
     for backend in ('OPTIX','CUDA'):
@@ -518,17 +532,25 @@ def hero_orbit(data):
                 for d in prefs.devices:d.use=d in gpu
                 S.cycles.device='GPU';break
         except Exception:continue
-    finish(directory/'initial.png',jobs['hero-art'][2])
+    finish(directory/'initial.png',(0,-8,8.5))
     # Fixed orthographic view, stationary studio lights; rotate the original
     # geometry about its world-space vertical axis. Same camera for every frame.
     inv=S.camera.rotation_euler.to_quaternion().inverted()
     aspect=S.render.resolution_x/S.render.resolution_y
-    vertical=math.hypot((inv@Vector((1,0,0))).y,(inv@Vector((0,1,0))).y)
-    depth=abs((inv@Vector((0,0,1))).y)
-    extent=[(math.hypot(p.x-center.x,p.y-center.y),abs(p.z-center.z)) for p in points]
-    S.camera.data.ortho_scale=2*max(max(a for a,b in extent),aspect*max(a*vertical+b*depth for a,b in extent))*1.10
+    # Exact conservative full-yaw envelope, not a projected bounding sphere.
+    # Keep the original orthographic camera angle and fixed studio lighting.
+    axis_x=inv@Vector((1,0,0));axis_y=inv@Vector((0,1,0));axis_z=inv@Vector((0,0,1))
+    extent=[(math.hypot(p.x-center.x,p.y-center.y),p.z-center.z) for p in points]
+    hx=max(a*math.hypot(axis_x.x,axis_y.x)+abs(b*axis_z.x) for a,b in extent)
+    hy=max(a*math.hypot(axis_x.y,axis_y.y)+abs(b*axis_z.y) for a,b in extent)
+    S.camera.data.ortho_scale=2*max(hx,aspect*hy)*1.055
+    # A directional studio key and a quieter fill preserve volume as it turns.
+    for light in (o for o in S.objects if o.type=='LIGHT'):
+        if light.name=='Key':light.data.energy*=1.22;light.data.size*=.78
+        elif light.name=='Fill':light.data.energy*=.55
+        elif light.name=='Rim':light.data.energy*=.82
     matrices=[o.matrix_world.copy() for o in objects]
-    count=120
+    count=360
     for i in range(count):
         filename=directory/f'{i:03d}.png'
         if filename.exists():continue
@@ -536,7 +558,7 @@ def hero_orbit(data):
         for o,m in zip(objects,matrices):o.matrix_world=R@m
         S.render.filepath=str(filename);bpy.ops.render.render(write_still=True)
         print('HERO_ORBIT',i+1,count,flush=True)
-    (directory/'scene.json').write_text(json.dumps({'frames':count,'width':400,'height':224,'duration':40,'axis':'world-Z','scene':digest(hero_orbit,data,jobs['hero-art'][2])}),encoding='utf-8')
+    (directory/'scene.json').write_text(json.dumps({'frames':count,'width':448,'height':256,'duration':48,'axis':'world-Z','scene':digest(hero_orbit,data,jobs['hero-art'][2])}),encoding='utf-8')
 if ORBIT_PLAN:
     motion=ROOT/'assets'/'hero-motion'
     manifest=motion/'manifest.json'

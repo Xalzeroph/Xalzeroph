@@ -51,39 +51,33 @@ function heroMeteors(templates,w,h){
 // The accretion plane retains its inclination. The visible matter orbits
 // horizontally around the stationary shadow, with correct foreground ordering.
 function blackHoleOrbit(hole){
+ if(!hole)return hole;
+ const get=(key,fallback)=>Number(hole.match(new RegExp(key+'="([^"]+)"'))?.[1]??fallback);
+ const cx=get('data-black-hole-center-x',840),cy=get('data-black-hole-center-y',250),radius=get('data-shadow-diameter',160)/2;
+ // A lensed stationary shadow and inclined accretion plane. Bright extended
+ // filaments travel through the plane itself, not a rotating black disk.
+ const x0=cx-radius*2.1,y0=cy-radius*.8,w=radius*4.2,h=radius*1.6;
+ const defs='<defs><clipPath id="bh-flow-far"><rect x="'+fmt(x0)+'" y="'+fmt(y0)+'" width="'+fmt(w)+'" height="'+fmt(h/2)+'"/></clipPath><clipPath id="bh-flow-near"><rect x="'+fmt(x0)+'" y="'+fmt(cy)+'" width="'+fmt(w)+'" height="'+fmt(h/2)+'"/></clipPath></defs>';
  const group=front=>{
-  let out='';
-  for(let i=0;i<16;i++){
-   const phase=i*.61803398875,rx=95+53*((i*.754877666)%1),ry=31+10*((i*.569840296)%1),period=30+18*((i*.414213562)%1),start=-period*(phase%1);
-   const points=Array.from({length:49},(_,j)=>{const t=2*Math.PI*j/48;return [840+rx*Math.cos(t),254+ry*Math.sin(t)-rx*Math.cos(t)*.045,Math.sin(t)];});
-   const attr=(name,values)=>'<animate attributeName="'+name+'" values="'+values.join(';')+'" dur="'+fmt(period)+'s" begin="'+fmt(start)+'s" repeatCount="indefinite"/>';
-   const opacity=points.map(p=>fmt(Math.max(0,front?p[2]:-p[2])*(front?.46:.25)));
-   out+='<ellipse cx="'+fmt(points[0][0])+'" cy="'+fmt(points[0][1])+'" rx="'+fmt(1.5+(i%4)*.55)+'" ry=".8" fill="#A4C6E6" opacity="0">'+attr('cx',points.map(p=>fmt(p[0])))+attr('cy',points.map(p=>fmt(p[1])))+attr('opacity',opacity)+'</ellipse>';
-  }
-  return '<g data-accretion-rotation="'+(front?'near':'far')+'">'+out+'</g>';
+  const band=Array.from({length:5},(_,i)=>{
+   const rx=radius*(1.17+i*.16),ry=radius*(.32+i*.055),period=32+i*6;
+   const path='M '+fmt(cx+rx)+' '+fmt(cy)+' A '+fmt(rx)+' '+fmt(ry)+' 0 1 1 '+fmt(cx-rx)+' '+fmt(cy)+' A '+fmt(rx)+' '+fmt(ry)+' 0 1 1 '+fmt(cx+rx)+' '+fmt(cy);
+   return '<path d="'+path+'" transform="rotate(-3 '+cx+' '+cy+')" pathLength="100" fill="none" stroke="'+(i%2?'#C0DBEF':'#80B3DF')+'" stroke-width="'+fmt(1.7+i*.32)+'" stroke-linecap="round" stroke-dasharray="12 8 3 7 18 12 5 10 7 18" opacity="'+(front?.74:.46)+'"><animate attributeName="stroke-dashoffset" from="'+(i*19)+'" to="'+(i*19-100)+'" dur="'+period+'s" repeatCount="indefinite"/></path>';
+  }).join('');
+  return '<g data-accretion-rotation="'+(front?'near':'far')+'" clip-path="url(#bh-flow-'+(front?'near':'far')+')">'+band+'</g>';
  };
- return hole.replace(/(<g\b[^>]*data-shadow=)/,group(false)+'$1').replace(/<\/g>$/,group(true)+'</g>');
+ return hole.replace(/(<g\b[^>]*data-shadow=)/,defs+group(false)+'$1').replace(/<\/g>$/,group(true)+'</g>');
 }
-// Two alternating, shared texture views interpolate neighboring physical
-// Blender renders. No screen-plane rotation and no raster duplication.
+// A single opaque-in-itself view per physical camera angle: no alternating
+// translucent images, no luminance dip, no double silhouette.
 async function heroOrbit(assets,x,y,width,height,theme){
  const [m,atlas]=await Promise.all([assets.readJson('assets/hero-motion/manifest.json'),assets.dataUri('assets/hero-motion/orbit.webp','image/webp')]);
  const {frames:n,width:w,height:h,columns:c,rows:r,duration}=m;
- const index=(i)=>i%n;
- const xs=i=>-(index(i)%c)*w,ys=i=>-Math.floor(index(i)/c)*h;
- const animate=(attr,values,times,discrete=false)=>'<animate attributeName="'+attr+'" values="'+values.join(';')+'" keyTimes="'+times.map(v=>Number(v.toFixed(8))).join(';')+'" calcMode="'+(discrete?'discrete':'linear')+'" dur="'+duration+'s" repeatCount="indefinite"/>';
- const layer=(odd)=>{
-  // Even layer changes while fully transparent on odd ticks; vice versa.
-  const ids=[],times=[];
-  for(let k=0;k<=n;k++){
-   const i=(k%2===odd?k:k+1)%n;
-   ids.push(i);times.push(k/n);
-  }
-  const opacity=Array.from({length:n+1},(_,k)=>k%2===odd?1:0);
-  return '<g opacity="'+opacity[0]+'">'+animate('opacity',opacity,times)+'<use href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas" x="'+xs(ids[0])+'" y="'+ys(ids[0])+'">'+animate('x',ids.map(xs),times,true)+animate('y',ids.map(ys),times,true)+'</use></g>';
- };
+ const ids=Array.from({length:n+1},(_,i)=>i%n),times=ids.map((_,i)=>Number((i/n).toFixed(8))).join(';');
+ const xs=i=>-(i%c)*w,ys=i=>-Math.floor(i/c)*h;
+ const track=(attr,fn)=>'<animate attributeName="'+attr+'" values="'+ids.map(fn).join(';')+'" keyTimes="'+times+'" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';
  const scale=Math.min(width/w,height/h),px=x+(width-w*scale)/2,py=y+(height-h*scale)/2;
- return '<g transform="translate('+fmt(px)+' '+fmt(py)+') scale('+fmt(scale)+')"><defs><clipPath id="hero-orbit-cell"><rect width="'+w+'" height="'+h+'"/></clipPath><image id="hero-orbit-atlas" width="'+(c*w)+'" height="'+(r*h)+'" href="'+atlas+'"/></defs><style>.hero-orbit-static{display:none}@media(prefers-reduced-motion:reduce){.hero-orbit-moving{display:none}.hero-orbit-static{display:inline}}</style><g clip-path="url(#hero-orbit-cell)"><g class="hero-orbit-moving" data-hero-art="world-z-orbit">'+layer(0)+layer(1)+'</g><use class="hero-orbit-static" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas"/></g></g>';
+ return '<g transform="translate('+fmt(px)+' '+fmt(py)+') scale('+fmt(scale)+')"><defs><clipPath id="hero-orbit-cell"><rect width="'+w+'" height="'+h+'"/></clipPath><image id="hero-orbit-atlas" width="'+(c*w)+'" height="'+(r*h)+'" href="'+atlas+'"/></defs><style>.hero-orbit-static{display:none}@media(prefers-reduced-motion:reduce){.hero-orbit-moving{display:none}.hero-orbit-static{display:inline}}</style><g clip-path="url(#hero-orbit-cell)"><use class="hero-orbit-moving" data-hero-art="world-z-orbit" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas" x="0" y="0">'+track('x',xs)+track('y',ys)+'</use><use class="hero-orbit-static" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas"/></g></g>';
 }
 export function createBrandRenderer(model,astronomy,icons,assets){
  const {I}=model,{octicon}=icons;
