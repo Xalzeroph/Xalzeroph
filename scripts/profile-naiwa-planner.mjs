@@ -177,8 +177,7 @@ function closeRoute(route,total,clips,policy){
  const delta=total-route.duration;
  if(delta<EPS)return;
  const all=route.plan.flatMap(s=>s.segments.map(v=>({s,v}))).sort((a,b)=>a.v.at-b.v.at);
- let slots=all.filter(({v})=>v.clip==='idle_belly'||v.clip==='idle_relax'||v.clip==='squat');
- if(!slots.length)slots=all.filter(({v})=>v.from.angle===0&&v.from.x===v.to.x&&v.from.y===v.to.y);
+ const slots=all.filter(({v})=>clips[v.clip].unique===1&&v.from.angle===v.to.angle&&v.from.x===v.to.x&&v.from.y===v.to.y&&v.from.face===v.to.face);
  if(!slots.length){
   const portal=route.portals?.at(-1);
   if(portal)portal.duration+=delta;
@@ -189,11 +188,8 @@ function closeRoute(route,total,clips,policy){
  for(const {s,v} of all){
   v.at+=offset;
   if(chosen.has(v)){
-   if(v.loop)v.duration+=share;
-   else{
-    const p=v.to;
-    s.segments.push({clip:'idle_belly',from:p,to:p,at:v.at+v.duration,duration:share,loop:true,reverse:false});
-   }
+   v.duration+=share;
+   v.loop=true;
    offset+=share;
   }
  }

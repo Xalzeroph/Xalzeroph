@@ -211,11 +211,13 @@ function directedRoute(surface,descending,random,meeting){
  if(floor){
   const fx=descending?g.hi:g.lo,wy=g.floor-g.cut;
   step('move',pose(x,wy,wallAngle,wallFace));
-  step('corner',pose(fx,g.floor,0,floorFace));
+  step('corner',pose(fx,g.floor,0,wallFace));
+  if(current.face!==floorFace)step('corner',pose(fx,g.floor,0,floorFace));
   step('move',pose(floor.perch,g.floor,0,floorFace));
   step('perch',reversePose(current));
   if(meeting)nodes.at(-1).gaze=meeting.gaze;
   step('move',pose(fx,g.floor,0,-floorFace));
+  if(current.face!==wallFace)step('corner',pose(fx,g.floor,0,wallFace));
   step('corner',pose(x,wy,wallAngle,wallFace));
  }
  step('move',pose(x,descending?bottom:top,wallAngle,wallFace));
@@ -366,24 +368,8 @@ function behavior(random,model){
 function circuit(plan,gapDuration,random,model,meetings){
  const stages=[];
  const add=(s,nodes,gap=0,portal=null)=>stages.push({s,nodes,gap,portal});
- if(plan.length===1&&plan[0].region){
-  const s=plan[0],{spawn,lo,hi}=s.region;
-  const nodes=[];
-  let current=spawn;
-  const points=[hi,lo].map(boundary=>pose(spawn.x+(boundary-spawn.x)*random(),spawn.y,0,spawn.face));
-  for(const point of [...points,spawn]){
-   if(Math.abs(point.x-current.x)<1e-7)continue;
-   const face=Math.sign(point.x-current.x),from={...current,face},to={...point,face};
-   nodes.push({kind:'perch',from:current,to:from},{kind:'move',from,to});
-   current=to;
-  }
-  if(!nodes.length)nodes.push({kind:'perch',from:spawn,to:spawn});
-  add(s,nodes);
-  return stages;
- }
- // The route is a closed ordered walk over the globally reachable graph.
- // Each individual picks its own orientation and exits completely before
- // the next projection appears. No component owns the actor.
+ // Exploration is an open walk. Only the last, fully off-canvas portal
+ // joins the finite playback period to its first entry.
  const routes=plan.map(s=>({s,...directedRoute(s,random()<.5,random,meetings.get(s.name))}));
  for(let i=0;i<routes.length;i++){
   const a=routes[i],b=routes[(i+1)%routes.length];
@@ -439,8 +425,8 @@ function buildTimeline(surfaces,gapDuration,clips,random,hub,model,{startPhase,m
     // A waypoint that does not require a turn permits ordinary through
     // travel. The same internal state decides whether to stop and interact.
     if(n.from.face===n.to.face&&!hub.has(s.name)&&!agent.wantsRest(s))continue;
-    play(s,'crawl_up',p);perches++;
     const gaze=n.gaze===undefined?p:{...p,face:n.gaze};
+    add(s,'crawl_up',p,gaze,clips.crawl_up.duration);perches++;
     if(hub.has(s.name))add(s,'idle_belly',gaze,gaze,hub.get(s.name),true);
     for(const v of agent.choose()){
      const clip=typeof v==='string'?v:v.clip;
@@ -452,13 +438,41 @@ function buildTimeline(surfaces,gapDuration,clips,random,hub,model,{startPhase,m
    }
   }
  };
- do{
+ if(plan.length===1&&plan[0].region){
+  const s=plan[0],{spawn,lo,hi}=s.region;
+  // The playback seam shares a native frontal idle pose. Intermediate
+  // exploration has no attraction to its initial coordinate.
+  const idle={...spawn,face:1};
+  play(s,'idle_belly',idle);
+  let current=idle,departed=false;
+  const walk=point=>{
+   const face=Math.sign(point.x-current.x);
+   if(!face)return;
+   const from={...current,face},to={...point,face};
+   if(!departed){add(s,'crawl_down',current,from,clips.crawl_down.duration);departed=true;}
+   else visit(s,[{kind:'perch',from:current,to:from}]);
+   travel(s,from,to);current=to;
+  };
+  if(hi-lo>1e-7){
+   // Cut the playback period at the first naturally sampled passage
+   // through its seam after the coverage horizon. No intermediate
+   // destination is selected for the purpose of returning home.
+   for(;;){
+    const target=pose(lo+(hi-lo)*random(),spawn.y,0,current.face);
+    const seam=clock>=minDuration&&((current.x-idle.x)*(target.x-idle.x)<=0||idle.x===lo||idle.x===hi);
+    walk(seam?idle:target);
+    if(seam)break;
+   }
+   if(departed)add(s,'crawl_up',current,idle,clips.crawl_up.duration);
+  }
+  play(s,'idle_belly',idle,true);
+ }else{
   for(const {s,nodes,gap,portal} of circuit(plan,gapDuration,random,model,meetings)){
    visit(s,nodes);
    if(portal){portals.push({...portal,at:clock,duration:gap});agent.update(gap,true);}
    clock+=gap;
   }
- }while(clock<minDuration);
+ }
  return {plan,duration:clock,perches,speed,rest,startPhase,portals};
 }
 // One set of motion channels per surface, one texture group per used clip.
@@ -775,16 +789,16 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     sets[best].add(surface);loads[best]+=work.get(surface);
    }
    const visited=new Map(home?[[home,1]]:[]),social=new Set(hubCandidates);
-   // Exact maximum-entropy distribution over closed coverage permutations
-   // for each individual's assigned subset, including the return edge.
+   // Exact maximum-entropy distribution over open coverage permutations
+   // for each individual's assigned subset; playback closure is separate.
    const order=(items,stream)=>{
     const nodes=[...items];if(nodes.length<2)return nodes;
     const start=nodes.splice(Math.floor(stream()*nodes.length),1)[0],n=nodes.length;
     const all=(1n<<BigInt(n))-1n,cache=new Map();
     const edge=(u,v)=>-gapDuration(u.entry,v.entry)/model.restTime;
-    const edges=[start,...nodes].map(u=>nodes.map(v=>edge(u,v))),back=[start,...nodes].map(u=>edge(u,start));
+    const edges=[start,...nodes].map(u=>nodes.map(v=>edge(u,v)));
     const partition=(last,mask)=>{
-     if(!mask)return back[last];
+     if(!mask)return 0;
      const key=mask*BigInt(n+1)+BigInt(last);
      if(cache.has(key))return cache.get(key);
      const values=[];
@@ -803,7 +817,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    };
    // Variable-length maximum-entropy exploration with an explicit stop
    // action. Each extra visit competes against the accumulated work of
-   // the actor's closed route; no fixed number of shared destinations.
+   // the actor's exploration route; no fixed number of shared destinations.
    const socialActions=model.graph.social.get('idle_belly');
    const interactionTime=model.socialDwell;
    const primaries=sets.map((set,id)=>{
@@ -813,9 +827,9 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const options=(walk,pool,workload,history)=>{
     const candidates=[];
     for(const candidate of pool){
-     const costs=walk.map((u,i)=>{
-      const v=walk[(i+1)%walk.length];
-      return gapDuration(u.entry,candidate.entry)+gapDuration(candidate.entry,v.entry)-gapDuration(u.entry,v.entry)+work.get(candidate)+interactionTime;
+     const costs=Array.from({length:walk.length+1},(_,i)=>{
+      const u=walk[i-1],v=walk[i];
+      return (u?gapDuration(u.entry,candidate.entry):0)+(v?gapDuration(candidate.entry,v.entry):0)-(u&&v?gapDuration(u.entry,v.entry):0)+work.get(candidate)+interactionTime;
      });
      if(!costs.length)continue;
      const min=Math.min(...costs),potential=Math.log1p(socialActions.length);
@@ -846,7 +860,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
      if(!chosen||chosen===stop)break;
      const {candidate,costs,min}=chosen;
      const k=weightedChoice(costs.map((cost,index)=>({cost,index})),v=>Math.exp(-(v.cost-min)/interactionTime),stream).index;
-     walk.splice(k+1,0,candidate);pool.delete(candidate);hub.set(candidate.name,undefined);
+     walk.splice(k,0,candidate);pool.delete(candidate);hub.set(candidate.name,undefined);
      workload+=costs[k];visited.set(candidate,visited.get(candidate)+1);mustShare=false;
     }
     for(const surface of set)visited.set(surface,(visited.get(surface)||0)+1);
