@@ -285,12 +285,13 @@ function clipTracks(runs,name,c,total){
   track('animate','opacity',alpha,total)+
   '<g clip-path="url(#naiwa-cell-'+name+')"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+x(index)+'" y="'+y(index)+'">'+motion+'</use></g></g>';
 }
-function overlay(svg,s,duration,manifest,atlases,theme,phase){
+async function overlay(svg,s,duration,manifest,atlas,theme,phase){
  const unit=manifest.unit,scale=s.size/unit,runs=clipRuns(s.segments),names=[...new Set(runs.map(v=>v.clip))];
  const textures=new Map(names.map(n=>[manifest.clips[n].file,n]));
+ const images=await Promise.all([...textures].map(async ([file,name])=>{const c=manifest.clips[name];return '<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+await atlas(file)+'"/>'; }));
  const defs='<defs><clipPath id="naiwa-world-bounds"><rect width="'+s.w+'" height="'+s.h+'"/></clipPath>'+
   names.map(name=>{const c=manifest.clips[name];return '<clipPath id="naiwa-cell-'+name+'"><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'"/></clipPath>';}).join('')+
-  [...textures].map(([file,name])=>{const c=manifest.clips[name];return '<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+atlases[file]+'"/>';}).join('')+'</defs>';
+  images.join('')+'</defs>';
  const m=motionTracks(s.segments,duration);
  const actor='<g visibility="'+m.initial+'">'+m.visibility+
   '<g transform="translate('+m.p+')">'+m.translate+
@@ -303,8 +304,13 @@ function overlay(svg,s,duration,manifest,atlases,theme,phase){
 }
 export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,naiwaSignature){
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/naiwa/manifest.json'),'utf8'));
- const files=[...new Set(Object.values(manifest.clips).map(c=>c.file))];
- const atlases=Object.fromEntries(await Promise.all(files.map(async file=>[file,'data:image/webp;base64,'+(await fs.readFile(path.join(ROOT,'assets/naiwa',file))).toString('base64')])));
+ // Only a cache miss needs encoded textures. Share one in-flight read
+ // per atlas, and release the raw buffer as soon as encoding completes.
+ const atlasReads=new Map();
+ const atlas=file=>{
+  if(!atlasReads.has(file))atlasReads.set(file,fs.readFile(path.join(ROOT,'assets/naiwa',file)).then(data=>'data:image/webp;base64,'+data.toString('base64')));
+  return atlasReads.get(file);
+ };
  const byName=new Map(jobs.map(j=>[j.name,j])),memo=new Map();
  const base=name=>{
   if(!memo.has(name)){
@@ -338,7 +344,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
      all.push({file:s.name,actor:id,dimensions:[s.w,s.h],size:s.size,intervals:s.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))});
      const name=s.name.replace(/\.svg$/,'-naiwa.svg'),job=byName.get(s.name);
      replacements.set(s.name,name);
-     jobs.push({name,input:hash(JSON.stringify([naiwaSignature,job.input,manifest.unit,[...new Set(s.segments.map(v=>v.clip))].map(n=>[n,manifest.clips[n]]),s.segments,duration,phase])),render:()=>overlay(s.svg,s,duration,manifest,atlases,theme,phase)});
+     jobs.push({name,input:hash(JSON.stringify([naiwaSignature,job.input,manifest.unit,[...new Set(s.segments.map(v=>v.clip))].map(n=>[n,manifest.clips[n]]),s.segments,duration,phase])),render:()=>overlay(s.svg,s,duration,manifest,atlas,theme,phase)});
     }
    }
    worlds.push({file,viewport,theme,population:members.length,members,perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});

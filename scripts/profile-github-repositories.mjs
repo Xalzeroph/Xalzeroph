@@ -69,22 +69,14 @@ export async function collectRepositoryDetails(client,username,{repos,exclude}){
 const sourceBase = repos
   .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name));
 
-const sourceRepos = (await Promise.all(
-  sourceBase.map(repo =>
-    fetchJson(`https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}`)
-      .catch(() => repo)
-  )
-))
-  .filter(repo => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name))
-  .sort((a, b) => new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0));
-
-const languageMaps = await Promise.all(
-  sourceRepos.map(repo =>
-    fetchJson(
-      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/languages`
-    ).catch(() => ({}))
-  )
-);
-
-return {sourceRepos,languageMaps};
+// Pipeline each repository independently; a slow detail no longer delays
+// language acquisition for every other repository.
+const entries = (await Promise.all(sourceBase.map(async repo => {
+  const base = `https://api.github.com/repos/${encodeURIComponent(username)}/`;
+  const detail = await fetchJson(base + encodeURIComponent(repo.name)).catch(() => repo);
+  if (detail.private || detail.fork || detail.archived || exclude.has(detail.name)) return null;
+  const languages = await fetchJson(base + encodeURIComponent(detail.name) + '/languages').catch(() => ({}));
+  return {detail,languages};
+}))).filter(Boolean).sort((a,b)=>new Date(b.detail.pushed_at||0)-new Date(a.detail.pushed_at||0));
+return {sourceRepos:entries.map(v=>v.detail),languageMaps:entries.map(v=>v.languages)};
 }

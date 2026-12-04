@@ -13,7 +13,7 @@ export function createAssetStore(ROOT){
  const readText=async file=>(await source(path.join(ROOT,file))).toString('utf8');
  const readJson=async file=>JSON.parse(await readText(file));
  const sourceHash=async file=>createHash('sha256').update(await source(path.join(ROOT,file))).digest('hex');
- const write=async(file,s)=>{let old;try{old=await fs.readFile(file,'utf8')}catch{}if(old!==s)await fs.writeFile(file,s)};
+ const write=async(file,s)=>{const data=Buffer.from(s,'utf8');const old=await fs.readFile(file).catch(()=>null);if(!old?.equals(data))await fs.writeFile(file,data)};
  const save=async(name,s)=>{generated.add(name);await write(path.join(A,name),s)};
  const pngCache=new Map();
  const dataUri=(file,mime)=>{const key=mime+'|'+file;if(!pngCache.has(key))pngCache.set(key,source(path.join(ROOT,file)).then(data=>'data:'+mime+';base64,'+data.toString('base64')));return pngCache.get(key);};
@@ -26,7 +26,7 @@ export function createAssetStore(ROOT){
  const jobKey=(job,signature)=>hash(JSON.stringify([signature,job.name,job.input]));
  const resolve=async(job,signature)=>{
   const [previous,existing]=await Promise.all([prior,existingFiles]);
-  if(previous[job.name]===jobKey(job,signature)&&existing.has(job.name))return readText('assets/atelier/'+job.name);
+  if(previous[job.name]===jobKey(job,signature)&&existing.has(job.name))return fs.readFile(path.join(A,job.name),'utf8');
   return job.render();
  };
  const execute=async(jobs,signature)=>{
@@ -43,7 +43,8 @@ export function createAssetStore(ROOT){
     await save(name,await render());rendered++;
    }
   }
-  await Promise.all(Array.from({length:Math.min(jobs.length,availableParallelism())},worker));
+  const ioParallelism=Number(process.env.UV_THREADPOOL_SIZE)||4;
+  await Promise.all(Array.from({length:Math.min(jobs.length,availableParallelism(),ioParallelism)},worker));
   await write(cacheFile,JSON.stringify(Object.fromEntries([...next].sort(([a],[b])=>a.localeCompare(b))),null,2)+'\n');
   return {reused,rendered};
  };

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter, defaultdict
+from functools import cache
 from pathlib import Path, PurePosixPath
 
 from tree_sitter import Language, Parser
@@ -57,9 +58,12 @@ def scan(root, tree):
         key = module_key(p)
         # Absolute names are resolved only if a single tracked target exists.
         modules[key.replace("/", ".")].add(p)
-        for base in roots:
-            if base and key.startswith(base + "/"):
-                modules[key[len(base)+1:].replace("/", ".")].add(p)
+        # Only ancestors can be source roots; never scan unrelated roots.
+        end = key.rfind("/")
+        while end >= 0:
+            if key[:end] in roots and end:
+                modules[key[end+1:].replace("/", ".")].add(p)
+            end = key.rfind("/", 0, end)
     edges = set()
     counts = defaultdict(Counter)
     def record(src, target, language):
@@ -68,6 +72,7 @@ def scan(root, tree):
             counts[language]["resolved"] += 1
             if target != src:
                 edges.add((src, target, language))
+    @cache
     def python_target(name):
         parts = name.split(".")
         while parts:
