@@ -297,12 +297,12 @@ function motionModel(clips,motion,unit){
  const mean=Float64Array.from(seq[0],(_,j)=>seq.reduce((sum,v)=>sum+v[j],0)/n);
  let power=-1,cycles=1;
  for(let k=1;k<=Math.floor(n/2);k++){
+  const cos=new Float64Array(n),sin=new Float64Array(n);
+  for(let t=0;t<n;t++){const a=2*Math.PI*k*t/n;cos[t]=Math.cos(a);sin[t]=Math.sin(a);}
   let e=0;
   for(let j=0;j<mean.length;j++){
    let x=0,y=0;
-   for(let t=0;t<n;t++){
-    const a=2*Math.PI*k*t/n,v=seq[t][j]-mean[j];x+=v*Math.cos(a);y+=v*Math.sin(a);
-   }
+   for(let t=0;t<n;t++){const v=seq[t][j]-mean[j];x+=v*cos[t];y+=v*sin[t];}
    e+=x*x+y*y;
   }
   if(e>power){power=e;cycles=k;}
@@ -465,9 +465,12 @@ function buildTimeline(surfaces,gapDuration,clips,random,hub,model,{startPhase,m
 // SMIL remains script-free in GitHub's SVG image sandbox.
 const sec=t=>Number(t.toFixed(6));
 function keys(entries,total,discrete=false){
- const m=new Map();
- for(const [t,v] of entries)m.set(precision(Math.max(0,Math.min(1,t/total))),v);
- const k=[...m].sort((a,b)=>a[0]-b[0]);
+ const m=new Map();let sorted=true,last=-Infinity;
+ for(const [t,v] of entries){
+  const key=precision(Math.max(0,Math.min(1,t/total)));
+  if(key<last)sorted=false;last=key;m.set(key,v);
+ }
+ const k=[...m];if(!sorted)k.sort((a,b)=>a[0]-b[0]);
  if(!k.length)return [];
  if(k[0][0]>0)k.unshift([0,k[0][1]]);
  if(k.at(-1)[0]<1)k.push([1,k.at(-1)[1]]);
@@ -631,9 +634,17 @@ function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
  // from one sparse track; repeated footage benefits from native SMIL cycles.
  const compact=actions.map(v=>runTrack(v,coordinate,total,actor.phase,
   'naiwa-frame-'+actor.id+'-'+name+'-'+(facing===1?'r':'l')+'-'+v.j)).join('');
- const entries=[];
- for(const v of actions)for(let i=0;i<v.count;i++)entries.push([v.at+v.duration*i/v.count,coordinate(v.sequence[i%v.sequence.length])]);
- const expanded=track('animateTransform','transform',entries,total,{type:'translate',discrete:true});
+ // Stream the candidate expansion instead of retaining a second complete
+ // copy. A repeated native frame has the same coordinates on every use.
+ const coordinates=new Map();
+ function* entries(){
+  for(const v of actions)for(let i=0;i<v.count;i++){
+   const frame=v.sequence[i%v.sequence.length];
+   if(!coordinates.has(frame))coordinates.set(frame,coordinate(frame));
+   yield [v.at+v.duration*i/v.count,coordinates.get(frame)];
+  }
+ }
+ const expanded=track('animateTransform','transform',entries(),total,{type:'translate',discrete:true});
  const texture=expanded.length<=compact.length?expanded:compact;
  const initialDisplay=initial?'inline':'none',display=track('animate','display',visible,total,{discrete:true});
  // Identical actor/clip schedules share the ancestor's effective display.
