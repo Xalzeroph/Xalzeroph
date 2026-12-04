@@ -19,15 +19,22 @@ export function createAssetStore(ROOT){
  const png=(key,theme)=>{const id=key+'-'+theme;if(!pngCache.has(id))pngCache.set(id,source(path.join(A,id+'.png')).then(data=>'data:image/png;base64,'+data.toString('base64')));return pngCache.get(id);};
  const prune=async()=>{for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));};
  // Reuse only an artifact whose recipe and renderer closure are unchanged.
+ const cacheFile=path.join(ROOT,'data','profile','render-cache.json');
+ const prior=fs.readFile(cacheFile,'utf8').then(JSON.parse).catch(()=>({}));
+ const existingFiles=fs.readdir(A).then(files=>new Set(files));
+ const jobKey=(job,signature)=>hash(JSON.stringify([signature,job.name,job.input]));
+ const resolve=async(job,signature)=>{
+  const [previous,existing]=await Promise.all([prior,existingFiles]);
+  if(previous[job.name]===jobKey(job,signature)&&existing.has(job.name))return readText('assets/atelier/'+job.name);
+  return job.render();
+ };
  const execute=async(jobs,signature)=>{
-  const file=path.join(ROOT,'data','profile','render-cache.json');
-  let previous={};try{previous=JSON.parse(await fs.readFile(file,'utf8'));}catch{}
-  const existing=new Set(await fs.readdir(A)),next=new Map(),reused=new Set();
+  const [previous,existing]=await Promise.all([prior,existingFiles]),next=new Map(),reused=new Set();
   let cursor=0,rendered=0;
   async function worker(){
    while(cursor<jobs.length){
     const {name,input,render}=jobs[cursor++];
-    const key=hash(JSON.stringify([signature,name,input]));
+    const key=jobKey({name,input},signature);
     next.set(name,key);
     if(previous[name]===key&&existing.has(name)){
      generated.add(name);reused.add('assets/atelier/'+name);continue;
@@ -36,10 +43,10 @@ export function createAssetStore(ROOT){
    }
   }
   await Promise.all(Array.from({length:Math.min(jobs.length,availableParallelism())},worker));
-  await write(file,JSON.stringify(Object.fromEntries([...next].sort(([a],[b])=>a.localeCompare(b))),null,2)+'\n');
+  await write(cacheFile,JSON.stringify(Object.fromEntries([...next].sort(([a],[b])=>a.localeCompare(b))),null,2)+'\n');
   return {reused,rendered};
  };
- return {readText,readJson,sourceHash,write,png,prune,execute,generated};
+ return {readText,readJson,sourceHash,write,png,prune,resolve,execute,generated};
 }
 
 export function createIconRenderer(octicons){
@@ -51,20 +58,24 @@ return {octicon,nativeIconName,nativeIconArt};
 
 // Fingerprint the actual static module closure, not a manually versioned list.
 // JSON catalogs loaded by a module are included alongside imported modules.
-export async function rendererSignature(entry){
+export async function moduleClosure(entry,excluded=new Set()){
  const sources=new Map();
  async function visit(url){
-  if(sources.has(url.href))return;
+  if(excluded.has(url.href)||sources.has(url.href))return;
   sources.set(url.href,'');
   const source=await fs.readFile(url,'utf8');
   sources.set(url.href,hash(source));
   if(!url.pathname.endsWith('.mjs'))return;
   const dependencies=new Set([
    ...Array.from(source.matchAll(/^import\s+(?:[^'"]*?\sfrom\s+)?['"](\.\/[^'"]+)['"]/gm),m=>m[1]),
-   ...Array.from(source.matchAll(/new URL\(\s*['"](\.\/[^'"]+\.json)['"]\s*,\s*import\.meta\.url\s*\)/g),m=>m[1])
+   ...Array.from(source.matchAll(/new URL\(\s*['"](\.\/[^'"]+\.(?:json|py))['"]\s*,\s*import\.meta\.url\s*\)/g),m=>m[1])
   ]);
   await Promise.all([...dependencies].map(dependency=>visit(new URL(dependency,url))));
  }
  await visit(entry);
+ return sources;
+}
+export async function rendererSignature(entry,excluded){
+ const sources=await moduleClosure(entry,excluded);
  return hash(JSON.stringify([...sources].map(([url,digest])=>[url.slice(url.lastIndexOf('/')+1),digest]).sort(([a],[b])=>a.localeCompare(b))));
 }

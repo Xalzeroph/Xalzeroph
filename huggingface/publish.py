@@ -1,5 +1,6 @@
 """Publish the canonical generated GitHub profile as a static Hub Space."""
 import json
+import hashlib
 from html import escape as esc
 from urllib.parse import quote
 import os
@@ -10,7 +11,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from huggingface_hub import HfApi
+from huggingface_hub import HfApi, RepoFile
 
 ROOT = Path(__file__).resolve().parent.parent
 ADAPTER = Path(__file__).resolve().parent
@@ -129,6 +130,21 @@ def main():
         (out / "hub.json").write_text(json.dumps(resources, ensure_ascii=False, sort_keys=True), encoding="utf-8")
         print("Hub resources:", {kind:len(rows) for kind,rows in resources.items()}, flush=True)
         print(f"Publishing {len(parser.paths)} shared identity assets; {len(view['relationships'])} explicit relationships",flush=True)
+        remote = {f.path: f for f in api.list_repo_tree(SPACE, repo_type="space", recursive=True)
+                  if isinstance(f, RepoFile)}
+        payload = {p.relative_to(out).as_posix(): p for p in out.rglob("*") if p.is_file() and p.name != "revision.txt"}
+        def same(name, file):
+            item = remote.get(name)
+            if item is None or item.size != file.stat().st_size:
+                return False
+            data = file.read_bytes()
+            if item.lfs:
+                return hashlib.sha256(data).hexdigest() == item.lfs.sha256
+            return hashlib.sha1(f"blob {len(data)}".encode() + bytes(1) + data).hexdigest() == item.blob_id
+        obsolete_assets = any(name.startswith("assets/") and name not in payload for name in remote)
+        if "revision.txt" in remote and not obsolete_assets and all(same(name, file) for name, file in payload.items()):
+            print("Published profile content unchanged; no upload or commit needed.", flush=True)
+            return
         result = api.upload_folder(repo_id=SPACE, repo_type="space", folder_path=out,
                                    commit_message=f"Sync Hub-native profile {revision[:12]}",
                                    delete_patterns=["assets/**"])

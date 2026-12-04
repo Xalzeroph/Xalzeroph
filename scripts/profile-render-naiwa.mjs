@@ -5,7 +5,7 @@ import {fmt,units} from './profile-render-primitives.mjs';
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
-const policy={readingPixels:56,readingWidth:{desktop:760,mobile:360},bodySpeed:1.65,turnTime:.55,restTime:1.5,blendTime:.10};
+const policy={readingPixels:{desktop:76,mobile:70},readingWidth:{desktop:760,mobile:360},bodySpeed:1.65,turnTime:.55,restTime:1.5,blendTime:.10};
 const precision=x=>Number(x.toFixed(8));
 const pose=(x,y,angle,face)=>({x,y,angle,face});
 const reversePose=p=>({...p,face:-p.face});
@@ -100,11 +100,18 @@ const moodCycle=[
 ];
 function buildTimeline(surfaces,markup,entries,clips){
  let side='right',clock=0,perches=0;
- const habitatMoods=new Map();
  const plan=surfaces.map((s,i)=>{
   const route=routeFor(s,side,i===0,i===surfaces.length-1);side=route.side;
   return {...s,...route,segments:[]};
  });
+ // Assign the entire action repertoire over the available habitats. When
+ // larger body geometry removes perches, distribute extra actions over the
+ // remaining perches rather than silently dropping them.
+ const habitats=plan.filter(s=>s.nodes.some(n=>n.kind==='perch'));
+ const habitatMoods=new Map(habitats.map((s,i)=>[s.name,[...moodCycle[i%moodCycle.length]]]));
+ for(let i=habitats.length;i<moodCycle.length&&habitats.length;i++){
+  habitatMoods.get(habitats[i%habitats.length].name).push(...moodCycle[i]);
+ }
  const add=(s,clip,from,to,duration,loop=false,reverse=false)=>{
   if(duration<=0)return;
   s.segments.push({clip,from,to,at:clock,duration,loop,reverse});clock+=duration;
@@ -123,7 +130,6 @@ function buildTimeline(surfaces,markup,entries,clips){
    }else{
     const p=n.from;
     play(s,'crawl_up',p);
-    if(!habitatMoods.has(s.name))habitatMoods.set(s.name,moodCycle[habitatMoods.size%moodCycle.length]);
     perches++;
     const moods=habitatMoods.get(s.name);
     for(const v of moods){
@@ -267,15 +273,15 @@ function overlay(svg,s,duration,manifest,atlases,theme){
   '</g></g></g></g></g>';
  return svg.replace(/<\/svg>\s*$/,defs+'<style>@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}}</style><g class="naiwa-world" data-naiwa-world="2" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+actor+'</g></svg>\n');
 }
-export async function compileNaiwaWorld(ROOT,pages,jobs){
+export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,naiwaSignature){
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/naiwa/manifest.json'),'utf8'));
  const files=[...new Set(Object.values(manifest.clips).map(c=>c.file))];
  const atlases=Object.fromEntries(await Promise.all(files.map(async file=>[file,'data:image/webp;base64,'+(await fs.readFile(path.join(ROOT,'assets/naiwa',file))).toString('base64')])));
  const byName=new Map(jobs.map(j=>[j.name,j])),memo=new Map();
  const base=name=>{
   if(!memo.has(name)){
-   const job=byName.get(name),render=job.render;
-   const promise=Promise.resolve().then(render);memo.set(name,promise);job.render=()=>promise;
+   const job=byName.get(name);
+   const promise=assets.resolve({...job},baseSignature);memo.set(name,promise);job.render=()=>promise;
   }
   return memo.get(name);
  };
@@ -286,14 +292,14 @@ export async function compileNaiwaWorld(ROOT,pages,jobs){
    const candidates=entries.map(e=>e.variants.find(v=>v.viewport===viewport&&v.theme===theme));
    const surfaces=await Promise.all(candidates.map(async v=>{
     const svg=await base(v.name),dim=dimension(svg);
-    return {...v,...dim,svg,size:dim.w*policy.readingPixels/policy.readingWidth[viewport]};
+    return {...v,...dim,svg,size:dim.w*policy.readingPixels[viewport]/policy.readingWidth[viewport]};
    }));
    const {plan,duration,perches}=buildTimeline(surfaces,markup,entries,manifest.clips);
    worlds.push({file,viewport,theme,duration:precision(duration),perches,surfaces:plan.map(s=>({file:s.name,dimensions:[s.w,s.h],size:s.size,intervals:s.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))}))});
    for(const s of plan){
     const name=s.name.replace(/\.svg$/,'-naiwa.svg'),job=byName.get(s.name);
     replacements.set(s.name,name);
-    jobs.push({name,input:hash(JSON.stringify([job.input,manifest.unit,[...new Set(s.segments.map(v=>v.clip))].map(n=>[n,manifest.clips[n]]),s.segments,duration])),render:()=>overlay(s.svg,s,duration,manifest,atlases,theme)});
+    jobs.push({name,input:hash(JSON.stringify([naiwaSignature,job.input,manifest.unit,[...new Set(s.segments.map(v=>v.clip))].map(n=>[n,manifest.clips[n]]),s.segments,duration])),render:()=>overlay(s.svg,s,duration,manifest,atlases,theme)});
    }
   }
   newPages.push([file,markup.replace(/((?:srcset|src)="\.\/assets\/atelier\/)([^"]+\.svg)"/g,(all,prefix,name)=>replacements.has(name)?prefix+replacements.get(name)+'"':all)]);

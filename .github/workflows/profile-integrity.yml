@@ -2,36 +2,42 @@ name: Profile integrity
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Update profile"]
-    types: [completed]
+  push:
     branches: [main]
+    paths:
+      - "README.md"
+      - "README.zh-CN.md"
+      - "profile-data.json"
+      - ".profile-state.json"
+      - ".profile-platform-state.json"
+      - "data/profile/**"
+      - "assets/atelier/**"
+      - "assets/archive/**"
+      - "scripts/validate-profile*.mjs"
+      - ".github/workflows/profile-integrity.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: profile-integrity-${{ github.event.workflow_run.id || github.run_id }}
+  group: profile-integrity-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   validate:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: main
+          persist-credentials: false
 
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: "22"
 
-      - name: Verify committed snapshot consistency
-        run: node scripts/validate-profile-snapshot.mjs
-
-      - name: Validate committed profile contracts
+      - name: Verify committed profile
         run: |
+          node scripts/validate-profile-snapshot.mjs
           node scripts/validate-profile.mjs
           node scripts/validate-profile-platform.mjs

@@ -16,19 +16,21 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           ref: main
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: huggingface/requirements.txt
       - name: Install Hub client
-        run: python -m pip install huggingface_hub
+        run: python -m pip install -r huggingface/requirements.txt
       - name: Publish generated profile
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

@@ -16,12 +16,14 @@ import {compileNaiwaWorld} from './profile-render-naiwa.mjs';
 // Composition root: one snapshot, one artifact plan, and one asset executor.
 export async function buildProfile(ROOT){
  const assets=createAssetStore(ROOT);
- const [D,history,astronomy,octicons,signature,anchors,images]=await Promise.all([
+ const naiModule=new URL("./profile-render-naiwa.mjs",import.meta.url);
+ const [D,history,astronomy,octicons,signature,naiwaSignature,anchors,images]=await Promise.all([
   assets.readJson('profile-data.json'),
   assets.readText('data/profile/history.jsonl'),
   assets.readText('assets/profile-header-dark.svg'),
   assets.readJson('scripts/profile-octicons.json'),
-  rendererSignature(new URL(import.meta.url)),
+  rendererSignature(new URL(import.meta.url),new Set([naiModule.href])),
+  rendererSignature(naiModule),
   assets.sourceHash('assets/atelier/theory-anchors.json'),
   Promise.all(['theory','works','composition','hero-art'].map(async kind=>[kind,Object.fromEntries(await Promise.all(['light','dark'].map(async theme=>[theme,await assets.sourceHash('assets/atelier/'+kind+'-'+theme+'.png')])))]))
  ]);
@@ -33,7 +35,7 @@ export async function buildProfile(ROOT){
  let pages=['en','zh'].map(l=>[l==='en'?'README.md':'README.zh-CN.md',renderReadme(l,brands[l],model,native,identity)]);
  const sources={header:hash(astronomy),icons:hash(JSON.stringify(octicons)),anchors,...Object.fromEntries(images)};
  const jobs=createRenderPlan({model,identity,panels,native,icons,octicons,sources});
- const nai=await compileNaiwaWorld(ROOT,pages,jobs);
+ const nai=await compileNaiwaWorld(ROOT,pages,jobs,assets,signature,naiwaSignature);
  pages=nai.pages;
  const {reused,rendered}=await assets.execute(jobs,signature);
  await Promise.all([
