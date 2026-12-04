@@ -130,7 +130,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
  if(!routes.length)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
  // Align all routes to one circular time domain, then sample permitted
  // offsets against the same swept body reservations.
- const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration));
+ const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)));
  const radius=radiusOf(clips,unit)+.04;
  for(const r of routes)closeRoute(r,total,clips,policy);
  const members=[];let socialSeconds=0;
@@ -140,8 +140,12 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
  // cost accumulates once per pair: triple occupancy incurs three pair costs.
  const q=1/Math.sqrt(Math.max(2,surfaces.length)),repulsion=-Math.log(q);
 
- for(const route of routes){
+ for(const preferred of routes){
   const seeksCompany=random()<q;
+  // An optional visit may compete for an occupied habitat. Search its
+  // alternative walk in the same time domain rather than discarding an actor.
+  for(const route of [preferred,preferred.alternative].filter(Boolean)){
+  if(route!==preferred)closeRoute(route,total,clips,policy);
   const offsets=[];
   if(route.startPhase!==undefined)offsets.push(route.startPhase);
   else{
@@ -176,7 +180,8 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
    const sample=score-Math.log(-Math.log(u));
    if(!best||sample>best.sample)best={phase,reservations:r,sample,social,initial,start:initial?.name??null};
   }
-  if(best){socialSeconds+=best.social;members.push({...route,...best,id:members.length});}
+  if(best){socialSeconds+=best.social;members.push({...route,...best,id:members.length});break;}
+  }
  }
  const encounters=[],reactions=[],used=new Set(),windows=[];
  for(let i=0;i<members.length;i++)for(let j=0;j<i;j++){

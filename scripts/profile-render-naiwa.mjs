@@ -85,8 +85,9 @@ function projectSurface(entry,svg,viewport,clips,unit){
  const size=pixels,scale=size/unit;
  const bodyHeight=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.y,c.y+c.h)))*scale);
  const halfWidth=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.x,c.x+c.w)))*scale);
- const radius=(radiusOf(clips,unit)+.04)*size;
- const w=Math.max(d?.w??0,Math.ceil(2*radius+2*halfWidth));
+ // Only allocate the horizontal space actually occupied by a body.
+ // Native HTML cells need a small free walkway; artwork keeps its own width.
+ const w=Math.max(d?.w??0,d?2*halfWidth+1:4*halfWidth);
  const h=bodyHeight+Math.max(d?.h??0,PROFILE_NATIVE_LAYOUT.lineBox);
  const x=d?Math.round((w-d.w)/2):0;
  const body=svg?svg.trim().replace('<svg ','<svg x="'+x+'" y="'+bodyHeight+'" '):'';
@@ -99,7 +100,7 @@ function surfaceMarkup(entry,variants){
  const fallback=img.replace(/\s(?:src|height)="[^"]*"/g,'').replace(/\s*\/?\s*>$/,' src="./assets/atelier/'+names['desktop|light']+'">');
  // The original badge keeps its exact width and artwork; padding exists
  // only above the original surface and the bottom stays aligned.
- const image=entry.transport==='inline'?fallback.replace(/align="[^"]*"/,'align="bottom"'):fallback;
+ const image=entry.transport==='inline'?fallback.replace(/\swidth="[^"]*"/g,'').replace(/align="[^"]*"/,'align="bottom"'):fallback;
  return '<picture>'+source('(max-width: 640px) and (prefers-color-scheme: dark)',names['mobile|dark'])+source('(max-width: 640px)',names['mobile|light'])+source('(prefers-color-scheme: dark)',names['desktop|dark'])+image+'</picture>';
 }
 // Read the authored frame contract and registered body envelope once per
@@ -587,7 +588,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const distance=Math.hypot(a.from.x-b.from.x,a.from.y-b.from.y);
     return distance>=2*s.geometry.radius&&distance<=3.5*s.geometry.radius;
    });
-   const hub=new Set(),count=Math.max(0,target-(home?1:0));
+   const hub=new Set(),count=Math.min(surfaces.length-(home?1:0),Math.max(0,target-(home?1:0)));
    // Balance work in global randomized order, not in fixed geographical
    // partitions. Each route can cross any portal. One coverage assignment
    // plus a sampled shared visit gives O(V+N) route incidences.
@@ -597,33 +598,35 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    };
    const work=new Map(surfaces.map(s=>[s,cost(s)]));
    const loads=Array(count).fill(0),sets=Array.from({length:count},()=>new Set());
-   if(count){
-    for(const surface of shuffle(surfaces,random).sort((a,b)=>work.get(b)-work.get(a))){
-     let best=0;for(let i=1;i<count;i++)if(loads[i]<loads[best])best=i;
-     sets[best].add(surface);loads[best]+=work.get(surface);
-    }
-    const social=shuffle(hubCandidates,random);
-    const q=1/Math.sqrt(Math.max(2,surfaces.length));
-    for(let i=0;i<count;i++){
-     if(count<2)break;
-     const peer=(i+1)%count;
-     const candidate=social.find(s=>sets[peer].has(s)&&!sets[i].has(s))??[...sets[peer]].find(s=>!sets[i].has(s));
-     if(candidate&&(random()<q||i===0)){
-      sets[i].add(candidate);
-      if(social.includes(candidate))hub.add(candidate.name);
-     }
-    }
+   // First cover every nonresident surface with one owner. These ownership
+   // sets are scheduling resources, not geographic boundaries. Later actors
+   // may visit earlier owners and the resident without losing coverage.
+   for(const surface of shuffle(surfaces.filter(s=>s!==home),random).sort((a,b)=>work.get(b)-work.get(a))){
+    if(!count)break;
+    let best=0;for(let i=1;i<count;i++)if(loads[i]<loads[best])best=i;
+    sets[best].add(surface);loads[best]+=work.get(surface);
    }
+   const visited=new Set(home?[home]:[]),social=shuffle(hubCandidates,random);
+   const q=1/Math.sqrt(Math.max(2,surfaces.length));
    const routes=sets.map((set,id)=>{
     const stream=randomStream(seed+'|'+id);
-    const route=shuffle([...set],stream);
-    return buildTimeline(route,markup,route.map(s=>s.entry),manifest.clips,stream,hub);
+    const primary=shuffle([...set],stream);
+    const possible=[...visited];
+    const candidate=social.find(s=>visited.has(s))??(possible.length?possible[Math.floor(random()*possible.length)]:null);
+    const extra=candidate&&(random()<q||id===1)?candidate:null;
+    if(extra&&social.includes(extra))hub.add(extra.name);
+    for(const surface of set)visited.add(surface);
+    const base=buildTimeline(primary,markup,primary.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|base'),hub);
+    if(!extra)return base;
+    const walk=[...primary];walk.splice(Math.floor(stream()*(walk.length+1)),0,extra);
+    const preferred=buildTimeline(walk,markup,walk.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|visit'),hub);
+    return {...preferred,alternative:base};
    });
    if(home){
     const {geometry:g,home:spawn,w}=home;
     const region={spawn,lo:Math.min(spawn.x,Math.max(g.halfWidth,2*g.radius)),hi:Math.max(spawn.x,Math.min(w-g.halfWidth,w-2*g.radius))};
     const habitat=[{...home,region}],stream=randomStream(seed+'|anchor');
-    routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,hub,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration))}));
+    routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,hub,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+policy.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)))}));
    }
    const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,policy,surfaces);
    const all=[];
