@@ -14,7 +14,9 @@ function reservations(route,phase,total,radius,blend){
   const add=(v,a,b,p,q,stationary)=>{
    if(b-a<EPS)return;
    const start=mod(a-phase,total),dt=b-a;
-   const part=(lo,hi,u,w)=>items.push({a:lo,b:hi,x0:lerp(p.x,q.x,u),y0:lerp(p.y,q.y,u),x1:lerp(p.x,q.x,w),y1:lerp(p.y,q.y,w),r:radius*s.size,w:s.w,h:s.h,stationary,face:p.face,clip:v.clip,segment:v});
+   const r=radius*s.size,g=s.geometry,half=g.halfWidth,up=g.height,down=g.bottom;
+   const box=p.angle!==q.angle?[-r,-r,r,r]:p.angle===0?[-half,-up,half,down]:p.angle===90?[-down,-half,up,half]:p.angle===-90?[-up,-half,down,half]:[-r,-r,r,r];
+   const part=(lo,hi,u,w)=>items.push({a:lo,b:hi,x0:lerp(p.x,q.x,u),y0:lerp(p.y,q.y,u),x1:lerp(p.x,q.x,w),y1:lerp(p.y,q.y,w),r,box,size:s.size,w:s.w,h:s.h,stationary,face:p.face,clip:v.clip,segment:v});
    if(start+dt<=total+EPS)part(start,Math.min(total,start+dt),0,1);
    else{const cut=(total-start)/dt;part(start,total,0,cut);part(0,start+dt-total,cut,1);}
   };
@@ -32,10 +34,11 @@ function reservations(route,phase,total,radius,blend){
 }
 // Intersect the swept body with the visible surface using a slab test.
 // Off-screen turnarounds do not count as gatherings.
-function visibleSpan(v){
+function visibleSpan(v,center=false){
  let lo=0,hi=1;
- for(const [a,b,max] of [[v.x0,v.x1,v.w],[v.y0,v.y1,v.h]]){
-  const d=b-a,min=-v.r,upper=max+v.r;
+ const box=center?[0,0,0,0]:v.box;
+ for(const [a,b,min,upper] of [[v.x0,v.x1,-box[2],v.w-box[0]],[v.y0,v.y1,-box[3],v.h-box[1]]]){
+  const d=b-a;
   if(Math.abs(d)<EPS){if(a<min||a>upper)return null;continue;}
   const p=(min-a)/d,q=(upper-a)/d;
   lo=Math.max(lo,Math.min(p,q));hi=Math.min(hi,Math.max(p,q));
@@ -64,11 +67,18 @@ function occupancy(members,total){
  }
  return {period:total,surfaceSecondsByOccupancy:Array.from({length:members.length},(_,i)=>seconds[i+1]??0)};
 }
-function relation(a,b,lo,hi){
- const p=pAt(a,lo),q=pAt(b,lo),P=pAt(a,hi),Q=pAt(b,hi);
- const x=p[0]-q[0],y=p[1]-q[1],dx=P[0]-Q[0]-x,dy=P[1]-Q[1]-y;
- const d2=dx*dx+dy*dy,t=d2?Math.max(0,Math.min(1,-(x*dx+y*dy)/d2)):0;
- return Math.hypot(x+t*dx,y+t*dy);
+const limits=(a,b)=>[b.box[0]-a.box[2]+EPS,b.box[1]-a.box[3]+EPS,b.box[2]-a.box[0]-EPS,b.box[3]-a.box[1]-EPS];
+function collision(a,b,lo,hi){
+ const p=pAt(a,lo),q=pAt(b,lo),P=pAt(a,hi),Q=pAt(b,hi),box=limits(a,b);
+ let from=0,to=1;
+ for(let k=0;k<2;k++){
+  const x=p[k]-q[k],dx=P[k]-Q[k]-x;
+  if(Math.abs(dx)<EPS){if(x<box[k]||x>box[k+2])return false;continue;}
+  const u=(box[k]-x)/dx,v=(box[k+2]-x)/dx;
+  from=Math.max(from,Math.min(u,v));to=Math.min(to,Math.max(u,v));
+  if(to<from)return false;
+ }
+ return true;
 }
 function compare(A,B,policy){
  let social=0,near=0,exchange=0,shared=0;const encounters=[];
@@ -78,17 +88,19 @@ function compare(A,B,policy){
   while(i<as.length&&j<bs.length){
    const a=as[i],b=bs[j],lo=Math.max(a.a,b.a),hi=Math.min(a.b,b.b);
    if(hi>lo+EPS){
-    const d=relation(a,b,lo,hi),limit=a.r+b.r;
-    if(d<limit-EPS)return null;
+    if(collision(a,b,lo,hi))return null;
+    const p0=pAt(a,lo),q0=pAt(b,lo);
+    const d=Math.hypot(p0[0]-q0[0],p0[1]-q0[1]);
+    const limit=(a.box[2]-a.box[0]+b.box[2]-b.box[0])/2;
     if(a.visible&&b.visible)shared+=Math.max(0,Math.min(a.visible[1],b.visible[1])-Math.max(a.visible[0],b.visible[0]));
-    const reach=limit+policy.socialReach*(a.r+b.r)/2;
+    const reach=limit+policy.socialReach*(a.size+b.size)/2;
     if(a.stationary&&b.stationary&&d<reach){
      const p=pAt(a,lo),q=pAt(b,lo);
      const facing=(q[0]-p[0])*a.face>0&&(p[0]-q[0])*b.face>0;
      const from=a.visible&&b.visible?Math.max(lo,a.visible[0],b.visible[0]):hi;
      const to=a.visible&&b.visible?Math.min(hi,a.visible[1],b.visible[1]):lo;
      const overlap=Math.max(0,to-from);
-     social+=overlap*(facing?1:0)*(1-(d-limit)/(reach-limit));
+     social+=overlap*(facing?1:0)*Math.max(0,Math.min(1,1-(d-limit)/(reach-limit)));
      if(facing&&overlap>0&&policy.idle.has(a.clip)&&policy.idle.has(b.clip))exchange+=overlap;
      if(facing&&overlap>=policy.contactTime)encounters.push({surface,lo:from,hi:to,a,b,d});
     }
@@ -99,33 +111,23 @@ function compare(A,B,policy){
  }
  return {social,near,exchange,shared,encounters};
 }
+// Clip the two-segment time square by the four relative AABB inequalities.
+ // The extrema of its phase projection are attained at polygon vertices.
 function unsafePhase(a,b){
- const u=[a.x1-a.x0,a.y1-a.y0],v=[b.x0-b.x1,b.y0-b.y1],p=[a.x0-b.x0,a.y0-b.y0];
- const r=a.r+b.r,da=a.b-a.a,db=b.b-b.a,values=[];
- const add=(x,y)=>{
-  if(x<-EPS||x>1+EPS||y<-EPS||y>1+EPS)return;
-  x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));
-  if(Math.hypot(p[0]+u[0]*x+v[0]*y,p[1]+u[1]*x+v[1]*y)<=r+EPS)values.push(a.a-b.a+da*x-db*y);
- };
- const edge=(fixed,axis)=>{
-  const z=axis===0?u:v,w=axis===0?v:u;
-  const base=[p[0]+fixed*w[0],p[1]+fixed*w[1]];
-  const A=z[0]*z[0]+z[1]*z[1],B=base[0]*z[0]+base[1]*z[1],C=base[0]*base[0]+base[1]*base[1]-r*r;
-  const f=t=>axis===0?add(t,fixed):add(fixed,t);
-  f(0);f(1);
-  if(A>EPS*EPS){
-   const D=B*B-A*C;
-   if(D>=0){const d=Math.sqrt(D);f((-B-d)/A);f((-B+d)/A);}
+ const u=[a.x1-a.x0,a.y1-a.y0],v=[b.x0-b.x1,b.y0-b.y1],p=[a.x0-b.x0,a.y0-b.y0],box=limits(a,b);
+ let polygon=[[0,0],[1,0],[1,1],[0,1]];
+ for(let k=0;k<2;k++)for(const sign of [1,-1]){
+  const bound=sign===1?box[k+2]:-box[k],next=[];
+  const distance=([x,y])=>bound-sign*(p[k]+u[k]*x+v[k]*y);
+  for(let i=0;i<polygon.length;i++){
+   const A=polygon[i],B=polygon[(i+1)%polygon.length],da=distance(A),db=distance(B);
+   if(da>=0)next.push(A);
+   if((da>=0)!==(db>=0)){const t=da/(da-db);next.push([lerp(A[0],B[0],t),lerp(A[1],B[1],t)]);}
   }
- };
- for(const fixed of [0,1]){edge(fixed,0);edge(fixed,1);}
- const det=u[0]*v[1]-u[1]*v[0];
- if(Math.abs(det)>Number.EPSILON*Math.hypot(...u)*Math.hypot(...v)){
-  const inv=([x,y])=>[(v[1]*x-v[0]*y)/det,(-u[1]*x+u[0]*y)/det];
-  const g=[(da*v[1]+db*u[1])/det,(-da*v[0]-db*u[0])/det],norm=Math.hypot(...g);
-  if(norm)for(const sign of [-1,1])add(...inv([sign*r*g[0]/norm-p[0],sign*r*g[1]/norm-p[1]]));
+  polygon=next;if(!polygon.length)return null;
  }
- return values.length?[Math.min(...values),Math.max(...values)]:null;
+ const values=polygon.map(([x,y])=>a.a-b.a+(a.b-a.a)*x-(b.b-b.a)*y);
+ return [Math.min(...values),Math.max(...values)];
 }
 function feasiblePhaseCells(route,members,total,radius,policy){
  const own=reservations(route,0,total,radius,policy.blendTime),forbidden=[],events=[0,total];
@@ -136,7 +138,7 @@ function feasiblePhaseCells(route,members,total,radius,policy){
   if(b<=total)forbidden.push([a,b]);else forbidden.push([a,total],[0,b-total]);
  };
  for(const [name,as] of own){
-  for(const a of as){const center=visibleSpan({...a,r:0});if(center)events.push(...center);}
+  for(const a of as){const center=visibleSpan(a,true);if(center)events.push(...center);}
   for(const member of members){
    const bs=member.reservations.get(name);if(!bs)continue;
    for(const a of as)for(const b of bs){
@@ -144,8 +146,7 @@ function feasiblePhaseCells(route,members,total,radius,policy){
     // the spatial trajectories are disjoint.
     if(a.visible&&b.visible)for(const x of a.visible)for(const y of b.visible)events.push(mod(x-y,total));
     // Swept AABB broad phase eliminates spatially disjoint segments.
-    const r=a.r+b.r;
-    if(Math.min(a.x0,a.x1)>Math.max(b.x0,b.x1)+r||Math.min(b.x0,b.x1)>Math.max(a.x0,a.x1)+r||Math.min(a.y0,a.y1)>Math.max(b.y0,b.y1)+r||Math.min(b.y0,b.y1)>Math.max(a.y0,a.y1)+r)continue;
+    if(Math.min(a.x0,a.x1)+a.box[0]>Math.max(b.x0,b.x1)+b.box[2]||Math.min(b.x0,b.x1)+b.box[0]>Math.max(a.x0,a.x1)+a.box[2]||Math.min(a.y0,a.y1)+a.box[1]>Math.max(b.y0,b.y1)+b.box[3]||Math.min(b.y0,b.y1)+b.box[1]>Math.max(a.y0,a.y1)+a.box[3])continue;
     const interval=unsafePhase(a,b);
     if(interval)addInterval(...interval);
     if(a.stationary&&b.stationary){
@@ -215,7 +216,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
  const idle=new Set(socialGraph.keys());
  const gestures=[...socialGraph.values()].flat(),gestureDuration=Math.min(...gestures.map(g=>g.duration));
  const reach=Math.max(...gestures.flatMap(g=>g.sequence.map(v=>clips[typeof v==='string'?v:v.clip].w)));
- policy={...policy,idle,socialReach:reach/(unit*radius),contactTime:1/Math.max(...Object.values(clips).map(c=>c.fps)),gestureDuration};
+ policy={...policy,idle,socialReach:reach/unit,contactTime:1/Math.max(...Object.values(clips).map(c=>c.fps)),gestureDuration};
  for(const r of routes)closeRoute(r,total,clips,policy);
  const members=[];let socialSeconds=0;
  const indices=new Map(surfaces.map((s,i)=>[s.name,i]));
