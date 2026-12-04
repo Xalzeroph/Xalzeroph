@@ -119,33 +119,24 @@ function closeRoute(route,total,clips,policy){
  for(const s of route.plan)s.segments.sort((a,b)=>a.at-b.at);
  route.duration=total;
 }
-export function scheduleColony(routes,clips,unit,random,policy,home,surfaces){
- if(!routes.length&&!home)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
- // Every member traverses the whole graph; idle at the origin to align the
- // circular time domain, then search offsets against swept body reservations.
- const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration));
+export function scheduleColony(routes,clips,unit,random,policy,resident,surfaces){
+ if(!routes.length&&!resident)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
+ // Align resident and roaming routes to one circular time domain, then
+ // search roaming offsets against the same swept body reservations.
+ const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration),resident?.duration??0);
  const radius=radiusOf(clips,unit)+.04;
  for(const r of routes)closeRoute(r,total,clips,policy);
+ if(resident)closeRoute(resident,total,clips,policy);
  const members=[];let socialSeconds=0;
  const indices=new Map(surfaces.map((s,i)=>[s.name,i]));
  const meanVisit=total/Math.max(1,surfaces.length);
  // Geometric social prior derived from available habitat count. The Gibbs
  // cost accumulates once per pair: triple occupancy incurs three pair costs.
  const q=1/Math.sqrt(Math.max(2,surfaces.length)),repulsion=-Math.log(q);
- if(home){
-  const p=home.home,segments=[],gesture=clips.idle_special.duration;
-  const count=Math.max(1,Math.floor(Math.sqrt(total/gesture))),spacing=total/(count+1);
-  let clock=0;
-  const add=(clip,dt,loop)=>{if(dt>EPS){segments.push({clip,from:p,to:p,at:clock,duration:dt,loop,reverse:false});clock+=dt;}};
-  for(let i=1;i<=count;i++){
-   const at=i*spacing;
-   if(at+gesture>=total||at<clock)continue;
-   add('idle_belly',at-clock,true);add('idle_special',gesture,false);
-  }
-  add('idle_belly',total-clock,true);
-  const resident={id:0,fixed:true,plan:[{...home,segments}],duration:total,phase:0,start:home.name,perches:1,speed:0,rest:total};
+ if(resident){
+  const home=resident.plan[0];
+  Object.assign(resident,{id:0,phase:0,start:home.name,initial:{name:home.name,index:indices.get(home.name)}});
   resident.reservations=reservations(resident,0,total,radius,policy.blendTime);
-  resident.initial={name:home.name,index:indices.get(home.name)};
   members.push(resident);
  }
  for(const route of routes){
