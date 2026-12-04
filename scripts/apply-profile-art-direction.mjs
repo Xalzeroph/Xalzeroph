@@ -395,9 +395,9 @@ function groupFrame(body){return body?'<blockquote>\n'+body+'\n</blockquote>':''
 function chapterFrame(body){return groupFrame(body.filter(Boolean).join('\n\n'));}
 const statusBadge=label=>label?'<code>'+esc(label)+'</code>':'';
 const inlineCount=count=>' · '+esc(num(count));
-// GitHub uses intrinsic table sizing. A real, responsive hairline separates
-// the resource header from its content and establishes the common reading width.
-const surfaceRule=()=>nativeArt('resource-rule','', '100%',1);
+// GitHub sizes native tables intrinsically. An invisible width anchor keeps
+// independent cards aligned without drawing a divider between their contents.
+const surfaceWidth=()=>nativeArt('resource-width','', '100%',1);
 const editorialHeading=(level,label,{count=null,href=''}={})=>'<h'+level+' align="left">'+(href?anchor(label,href):esc(label))+(count==null?'':inlineCount(count))+'</h'+level+'>';
 const barAssets=new Map();
 function dataBar(domain,segments,alt){
@@ -415,7 +415,7 @@ function nativeTable(columns,groups,{header=true}={}){
  if(!groups.some(g=>g.rows.length))return '';
  const align=c=>c.align||'left';
  const head=header?'<thead><tr>'+columns.map(c=>'<th align="'+align(c)+'"'+(c.width?' width="'+c.width+'"':'')+'>'+esc(c.label)+'</th>').join('')+'</tr></thead>':'';
- const bodies=groups.filter(g=>g.rows.length).map((g,index)=>'<tbody>\n'+(g.heading?'<tr><th align="left" colspan="'+columns.length+'">'+nativeIcon(g.icon||'file')+'&nbsp;'+g.heading+(index===0?'<br>'+surfaceRule():'')+'</th></tr>\n':'')+g.rows.map(row=>'<tr>'+columns.map((c,i)=>'<td align="'+align(c)+'" valign="'+(c.valign||'middle')+'"'+(!header&&c.width?' width="'+c.width+'"':'')+'>'+(row[i]??'')+'</td>').join('')+'</tr>').join('\n')+'\n</tbody>').join('\n');
+ const bodies=groups.filter(g=>g.rows.length).map((g,index)=>'<tbody>\n'+(g.heading?'<tr><th align="left" colspan="'+columns.length+'">'+nativeIcon(g.icon||'file')+'&nbsp;'+g.heading+(index===0?surfaceWidth():'')+'</th></tr>\n':'')+g.rows.map(row=>'<tr>'+columns.map((c,i)=>'<td align="'+align(c)+'" valign="'+(c.valign||'middle')+'"'+(!header&&c.width?' width="'+c.width+'"':'')+'>'+(row[i]??'')+'</td>').join('')+'</tr>').join('\n')+'\n</tbody>').join('\n');
  return '<table align="center" width="100%">'+head+'\n'+bodies+'</table>';
 }
 function recordCells(v,kind){
@@ -754,9 +754,9 @@ function resourceMarkup(v,l,links){
  const descLines=split(description,PROFILE_RESOURCE_DENSITY.descriptionLineUnits);
  const compact=descLines.length<=PROFILE_RESOURCE_DENSITY.descriptionVisibleLines;
  const metadata=[...fields,...actions].join(sep);
- const body=[title,surfaceRule(),compact&&description?esc(description):'',metadata,related.length?related.join('<br>\n'):''].filter(Boolean).join('<br>\n');
+ const body=[title,compact&&description?esc(description):'',metadata,related.length?related.join('<br>\n'):''].filter(Boolean).join('<br>\n');
  const disclosure=!compact?'<details><summary>'+esc(descLines.slice(0,PROFILE_RESOURCE_DENSITY.descriptionVisibleLines).join(' '))+'… · '+t('Read more','查看完整描述')+'</summary><p>'+esc(description)+'</p></details>':'';
- return body+(disclosure?'\n'+disclosure:'');
+ return body+(disclosure?'\n'+disclosure:'')+surfaceWidth();
 }
 function resourceCollection(items,l,links){
  const columns=[{label:'',width:'100%',valign:'top'}];
@@ -996,7 +996,7 @@ for(const locale of ['en','zh'])await write(path.join(ROOT,locale==='en'?'README
 for(const theme of Object.keys(themes)){
  for(const [key,v] of barAssets)await save(key+'-'+theme+'.svg',dataBarArt(v,theme));
  const w=PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth;
- await save('resource-rule-'+theme+'.svg',svg(w,1,'',rect(0,0,w,1,nativePalette[theme].border,.55)));
+ await save('resource-width-'+theme+'.svg',svg(w,1,'',''));
 }
 await writeProfileVisualInventory(ROOT);
 for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));
