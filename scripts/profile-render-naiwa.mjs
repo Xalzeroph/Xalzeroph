@@ -723,7 +723,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  for(const [file,markup] of pages){
   const day=snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash;
   const {entries,candidates,eligible}=visibleSurfaces(markup,byName,JSON.stringify([day,file])),replacements=new Map();
-  const gapDuration=documentDistances(markup,entries,model.turnTime);
+  const gapDuration=documentDistances(markup,entries,model.turnTime),colonyCache=new Map();
   const nodeId=e=>hash(file+'|'+e.at+'|'+(e.sourceAt??e.markup)).slice(0,20);
   // Document adjacency connects every candidate, including dormant
   // projections. The portal relation is complete and implicit (O(V)).
@@ -739,6 +739,12 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,manifest.clips,manifest.unit,ledge)};
    }));
    const seed=JSON.stringify([snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash,viewport,file,surfaces.map(s=>[s.w,s.h])]);
+   // Planning observes only registered geometry and the seed. Appearance
+   // is applied after scheduling, so equivalent theme variants share one
+   // colony computation without sharing their SVG image clocks.
+   const planKey=JSON.stringify([seed,surfaces.map(s=>[s.entry.at,s.entry.end,s.entry.depth,s.w,s.h,s.size,s.ledge,s.home,s.geometry])]);
+   let colony=colonyCache.get(planKey);
+   if(!colony){
    const random=randomStream(seed),demography=population(surfaces,random),target=demography.count,home=surfaces.find(s=>s.home);
    const meetingSites=new Map(surfaces.map(s=>[s.name,meetingPair(s,model.socialReach*s.size)]).filter(([,sites])=>sites));
    const hubCandidates=surfaces.filter(s=>meetingSites.has(s.name));
@@ -863,7 +869,16 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const habitat=[{...home,region}],stream=randomStream(seed+'|anchor');
     routes.unshift(buildTimeline(habitat,gapDuration,manifest.clips,stream,hub,model,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+model.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)))}));
    }
-   const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,dynamics,surfaces,model.graph.social);
+   const scheduled=scheduleColony(routes,manifest.clips,manifest.unit,random,dynamics,surfaces,model.graph.social);
+   colony={...scheduled,names:surfaces.map(s=>s.name),demography,target,meetingSiteCount:meetingSites.size,sharedDestinations:hub.size};
+   colonyCache.set(planKey,colony);
+   }
+   const names=new Map(colony.names.map((name,i)=>[name,surfaces[i].name]));
+   const rename=name=>names.get(name)??name;
+   const {duration,socialSeconds,radius,distribution,demography,target,meetingSiteCount,sharedDestinations}=colony;
+   const members=colony.members.map(a=>({...a,start:rename(a.start),plan:a.plan.map(p=>({name:rename(p.name),segments:p.segments})),portals:a.portals.map(p=>({...p,from:rename(p.from),to:rename(p.to)}))}));
+   const encounters=colony.encounters.map(e=>({...e,surface:rename(e.surface)}));
+   const reactions=colony.reactions.map(e=>({...e,surface:rename(e.surface)}));
    const all=[];
    for(const s of surfaces){
     const actors=members.map(a=>({id:a.id,phase:a.phase,anchored:a.startPhase!==undefined,segments:a.plan.find(p=>p.name===s.name)?.segments??[]})).filter(a=>a.segments.length);
@@ -875,7 +890,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const used=actorClips(actors);
     jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
    }
-   worlds.push({file,viewport,theme,eligible,graph,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],ledge:s.ledge})),demography:{expected:demography.expected,probabilities:demography.probabilities},meetingSites:meetingSites.size,sharedDestinations:hub.size,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   worlds.push({file,viewport,theme,eligible,graph,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],ledge:s.ledge})),demography:{expected:demography.expected,probabilities:demography.probabilities},meetingSites:meetingSiteCount,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   let cursor=0;const parts=[];
