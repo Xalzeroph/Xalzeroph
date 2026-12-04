@@ -24,6 +24,60 @@ function visibility(pages){
  return visible;
 }
 
+// Animated image sheets share exactly the same native texture set.  Each
+// fragment keeps its original intrinsic dimensions and independent SVG
+// image time. Unselected tiles are display:none; no additional texture
+// is loaded merely to render an unrelated tile.
+const atlasPattern=/<image id="(naiwa-atlas-[^"]+)"[^>]*\bhref="data:image\/webp;base64,[^"]+"\s*\/>/g;
+function animatedTile(name,svg,mask){
+ const d=svg.match(dimensions);
+ if(!d||d[1]!==d[3]||d[2]!==d[4])return null;
+ const w=Number(d[1]),h=Number(d[2]);
+ if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<=0||h<=0)return null;
+ const atlases=new Map([...svg.matchAll(atlasPattern)].map(m=>[m[1],m[0]]));
+ if(!atlases.size)return null;
+ let tile=svg.replace(atlasPattern,'').trim();
+ // Complex raster or identifier-based artwork stays independent.
+ // Simple native carriers and frames have only self-contained Naiwa IDs.
+ if(/<image\b/.test(tile)||[...tile.matchAll(/\bid="([^"]+)"/g)].some(m=>!m[1].startsWith('naiwa-frame-')))return null;
+ if(/<style\b[^>]*>[\s\S]*?#(?:naiwa-frame-|[a-zA-Z][\w-]*\s*\{)/.test(tile))return null;
+ const id=name.slice(0,-4);
+ // Prefix all finite-cycle syncbase names and their definitions in one
+ // pass. Texture references are intentionally not renamed.
+ tile=tile.replace(/\bnaiwa-frame-[\w-]+/g,m=>id+'-'+m);
+ const key=JSON.stringify([w,h,mask,[...atlases].sort(([a],[b])=>a.localeCompare(b)).map(([id,xml])=>[id,hash(xml)])]);
+ return {name,id,w,h,key,tile,atlases,bytes:Buffer.byteLength(svg)};
+}
+async function compileAnimatedDelivery(root,visible,assets,replacements){
+ const groups=new Map();
+ const names=[...visible.keys()].filter(n=>n.endsWith('-naiwa.svg')).sort();
+ await Promise.all(names.map(async name=>{
+  const tile=animatedTile(name,await assets.readText('assets/atelier/'+name),visible.get(name));
+  if(!tile)return;
+  if(!groups.has(tile.key))groups.set(tile.key,[]);
+  groups.get(tile.key).push(tile);
+ }));
+ let merged=0,sheets=0;
+ await Promise.all([...groups.values()].filter(g=>g.length>1).map(async group=>{
+  const rows=group.sort((a,b)=>a.name.localeCompare(b.name)),{w,h,atlases}=rows[0];
+  const cols=Math.ceil(Math.sqrt(rows.length*h/w));
+  const body=rows.map(({id,tile},i)=>{
+   const x=i%cols*w,y=Math.floor(i/cols)*h;
+   return '<view id="'+id+'" viewBox="'+[x,y,w,h].join(' ')+'"/><g class="naiwa-delivery-tile">'+tile.replace('<svg ','<svg x="'+x+'" y="'+y+'" ')+'</g>';
+  }).join('');
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" text-rendering="geometricPrecision"><defs>'+[...atlases.values()].join('')+'</defs><style>.naiwa-delivery-tile{display:none}view:target+.naiwa-delivery-tile{display:inline}</style>'+body+'</svg>\n';
+  // Avoid an extra XML document when the exact delivery representation
+  // is not smaller than the original co-visible images.
+  if(Buffer.byteLength(svg)>=rows.reduce((sum,r)=>sum+r.bytes,0))return;
+  const name='delivery-naiwa-'+hash(svg).slice(0,24)+'.svg';
+  for(const row of rows)replacements.set(row.name,name+'#'+row.id);
+  assets.generated.add(name);
+  await assets.write(path.join(root,'assets','atelier',name),svg);
+  merged+=rows.length;sheets++;
+ }));
+ return {merged,sheets};
+}
+
 export async function compileSvgDelivery(root,pages,assets){
  const visible=visibility(pages),groups=new Map(),replacements=new Map();
  // Full animated surfaces remain independent, including their original clock.
@@ -52,8 +106,9 @@ export async function compileSvgDelivery(root,pages,assets){
   await assets.write(path.join(root,'assets','atelier',name),svg);
   merged+=rows.length;sheets++;
  }));
+ const animated=await compileAnimatedDelivery(root,visible,assets,replacements);
  const rewritten=pages.map(([file,markup])=>[file,markup.replace(sourcePattern,(all,name)=>replacements.has(name)?all.replace(name,replacements.get(name)):all)]);
- return {pages:rewritten,merged,sheets};
+ return {pages:rewritten,merged:merged+animated.merged,sheets:sheets+animated.sheets,animated};
 }
 
 // Preserve relative references while composing previews, and address the
