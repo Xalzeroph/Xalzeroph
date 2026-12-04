@@ -1,7 +1,7 @@
 {
   "version": 5,
   "hubHash": "e35cbc5aeefb414d191af14ed06c00d64bb3e2eec46d32df204cd69ea4f2944a",
-  "sourceHash": "478006a6e5d987f73f619bcae475b12bb5462ebcb77cf08046819ee56d411b41",
+  "sourceHash": "234829518c2a0f1beeb24a6de4040fe83c627e37d9d06d5e39ed25959c86cb3d",
   "snapshot": {
     "date": "2026-12-04",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -85,7 +85,7 @@
       "stars": 13,
       "forks": 2,
       "active30": 3,
-      "contributions365": 2309,
+      "contributions365": 2310,
       "activeDays365": 48,
       "releases": 4,
       "externalPullRequests": 415
@@ -789,7 +789,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-02T01:04:59Z",
-            "pushedAt": "2026-12-04T06:04:36Z",
+            "pushedAt": "2026-12-04T06:05:30Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -3589,7 +3589,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59336,
-              "impactScore": 624.844647
+              "impactScore": 624.844481
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3620,7 +3620,7 @@
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
               "adoptionSignal": 107574,
-              "impactScore": 545.163502
+              "impactScore": 545.163351
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3646,7 +3646,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12834,
-              "impactScore": 462.799277
+              "impactScore": 462.799154
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -4741,7 +4741,7 @@
         "from": "2025-12-05T00:00:00.000Z",
         "to": "2026-12-04T23:59:59.000Z",
         "summary": {
-          "total": 2309,
+          "total": 2310,
           "activeDays": 48,
           "maxDay": 657,
           "longestStreak": 15
@@ -6205,7 +6205,7 @@
           ],
           [
             "2026-12-04",
-            95
+            96
           ]
         ]
       },
@@ -7864,9 +7864,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8977765120264793,
-            "entropy": 0.9858794403475446,
-            "targetCoverage": 0.9377407104556071
+            "coverage": 0.8977764829175892,
+            "entropy": 0.9858794244198396,
+            "targetCoverage": 0.9377407079071743
           },
           "languages": {
             "count": 1,
@@ -7882,27 +7882,27 @@
           },
           "recentRepositories": {
             "count": 6,
-            "coverage": 0.9760644542497607,
+            "coverage": 0.9760644542497605,
             "entropy": 0.9243099522223304,
             "targetCoverage": 0.9278895923555729
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932448544996288,
-            "targetCoverage": 0.9389191767199406
+            "entropy": 0.9932448544750329,
+            "targetCoverage": 0.9389191767160052
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915300989952605,
-            "targetCoverage": 0.9386448158392418
+            "entropy": 0.9915300987447856,
+            "targetCoverage": 0.9386448157991657
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319140930946902,
-            "entropy": 0.7682114700255889,
-            "targetCoverage": 0.9029138352040943
+            "coverage": 0.9319140911165172,
+            "entropy": 0.7682114762214494,
+            "targetCoverage": 0.902913836195432
           },
           "releases": {
             "count": 4,
@@ -8041,5 +8041,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-04T06:05:24.389Z"
+  "generatedAt": "2026-12-04T06:06:08.931Z"
 }
