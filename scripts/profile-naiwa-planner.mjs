@@ -85,8 +85,12 @@ function compare(A,B,policy){
     if(a.stationary&&b.stationary&&d<reach){
      const p=pAt(a,lo),q=pAt(b,lo);
      const facing=(q[0]-p[0])*a.face>0&&(p[0]-q[0])*b.face>0;
-     social+=(hi-lo)*(facing?1:0)*(1-(d-limit)/(reach-limit));
-     if(facing&&hi-lo>=policy.contactTime){encounters.push({surface,lo,hi,a,b,d});if(a.clip==='idle_belly'&&b.clip==='idle_belly')exchange+=hi-lo;}
+     const from=a.visible&&b.visible?Math.max(lo,a.visible[0],b.visible[0]):hi;
+     const to=a.visible&&b.visible?Math.min(hi,a.visible[1],b.visible[1]):lo;
+     const overlap=Math.max(0,to-from);
+     social+=overlap*(facing?1:0)*(1-(d-limit)/(reach-limit));
+     if(facing&&overlap>0&&policy.idle.has(a.clip)&&policy.idle.has(b.clip))exchange+=overlap;
+     if(facing&&overlap>=policy.contactTime)encounters.push({surface,lo:from,hi:to,a,b,d});
     }
     if(d<reach)near+=hi-lo;
    }
@@ -123,7 +127,7 @@ function unsafePhase(a,b){
  }
  return values.length?[Math.min(...values),Math.max(...values)]:null;
 }
-function feasiblePhaseCells(route,members,total,radius,policy,random){
+function feasiblePhaseCells(route,members,total,radius,policy){
  const own=reservations(route,0,total,radius,policy.blendTime),forbidden=[],events=[0,total];
  const addInterval=(lo,hi)=>{
   const span=hi-lo;if(span>=total){forbidden.push([0,total]);return;}
@@ -132,10 +136,13 @@ function feasiblePhaseCells(route,members,total,radius,policy,random){
   if(b<=total)forbidden.push([a,b]);else forbidden.push([a,total],[0,b-total]);
  };
  for(const [name,as] of own){
-  for(const a of as)if(a.visible)events.push(...a.visible);
+  for(const a of as){const center=visibleSpan({...a,r:0});if(center)events.push(...center);}
   for(const member of members){
    const bs=member.reservations.get(name);if(!bs)continue;
    for(const a of as)for(const b of bs){
+    // Shared visible time is piecewise linear in the phase even when
+    // the spatial trajectories are disjoint.
+    if(a.visible&&b.visible)for(const x of a.visible)for(const y of b.visible)events.push(mod(x-y,total));
     // Swept AABB broad phase eliminates spatially disjoint segments.
     const r=a.r+b.r;
     if(Math.min(a.x0,a.x1)>Math.max(b.x0,b.x1)+r||Math.min(b.x0,b.x1)>Math.max(a.x0,a.x1)+r||Math.min(a.y0,a.y1)>Math.max(b.y0,b.y1)+r||Math.min(b.y0,b.y1)>Math.max(a.y0,a.y1)+r)continue;
@@ -157,9 +164,9 @@ function feasiblePhaseCells(route,members,total,radius,policy,random){
   while(i<cuts.length&&cuts[i]<=lo+EPS)i++;
   let a=lo;
   while(i<cuts.length&&cuts[i]<hi-EPS){
-   const b=cuts[i++];if(b-a>EPS)result.push({phase:a+(b-a)*random(),mass:b-a});a=b;
+   const b=cuts[i++];if(b-a>EPS)result.push([a,b]);a=b;
   }
-  if(hi-a>EPS)result.push({phase:a+(hi-a)*random(),mass:hi-a});
+  if(hi-a>EPS)result.push([a,hi]);
  }
  return result;
 }
@@ -171,7 +178,11 @@ function closeRoute(route,total,clips,policy){
  const all=route.plan.flatMap(s=>s.segments.map(v=>({s,v}))).sort((a,b)=>a.v.at-b.v.at);
  let slots=all.filter(({v})=>v.clip==='idle_belly'||v.clip==='idle_relax'||v.clip==='squat');
  if(!slots.length)slots=all.filter(({v})=>v.from.angle===0&&v.from.x===v.to.x&&v.from.y===v.to.y);
- if(!slots.length)slots=[all.at(-1)];
+ if(!slots.length){
+  const portal=route.portals?.at(-1);
+  if(portal)portal.duration+=delta;
+  route.duration=total;return;
+ }
  const chosen=new Set(slots.map(x=>x.v)),share=delta/slots.length;
  let offset=0;
  for(const {s,v} of all){
@@ -195,17 +206,19 @@ function closeRoute(route,total,clips,policy){
  }
  route.duration=total;
 }
-export function scheduleColony(routes,clips,unit,random,policy,surfaces){
+export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGraph){
  if(!routes.length)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
  // Align all routes to one circular time domain, then sample permitted
  // offsets against the same swept body reservations.
  const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)));
  const radius=radiusOf(clips,unit)+.04;
- policy={...policy,socialReach:clips.idle_special.w/(unit*radius),contactTime:1/clips.idle_special.fps};
+ const idle=new Set(socialGraph.keys());
+ const gestures=[...socialGraph.values()].flat(),gestureDuration=Math.min(...gestures.map(g=>g.duration));
+ const reach=Math.max(...gestures.flatMap(g=>g.sequence.map(v=>clips[typeof v==='string'?v:v.clip].w)));
+ policy={...policy,idle,socialReach:reach/(unit*radius),contactTime:1/Math.max(...Object.values(clips).map(c=>c.fps)),gestureDuration};
  for(const r of routes)closeRoute(r,total,clips,policy);
  const members=[];let socialSeconds=0;
  const indices=new Map(surfaces.map((s,i)=>[s.name,i]));
- const meanVisit=total/Math.max(1,surfaces.length);
  // Geometric social prior derived from available habitat count. The Gibbs
  // cost accumulates once per pair: triple occupancy incurs three pair costs.
  const repulsion=Math.log1p(surfaces.length);
@@ -217,30 +230,40 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
   // alternative walk in the same time domain rather than discarding an actor.
   for(const route of [preferred,preferred.alternative].filter(Boolean)){
   if(route!==preferred)closeRoute(route,total,clips,policy);
-  const offsets=route.startPhase!==undefined?[{phase:route.startPhase,mass:total}]:feasiblePhaseCells(route,members,total,radius,policy,random);
-  let best=null;
-  for(const {phase,mass} of offsets){
+  const evaluate=phase=>{
    const r=reservations(route,phase,total,radius,policy.blendTime);
-   let social=0,near=0,exchange=0,shared=0,valid=true;
+   let social=0,exchange=0,shared=0;
    for(const member of members){
     const c=compare(r,member.reservations,policy);
-    if(!c){valid=false;break;}
-    social+=c.social;near+=c.near;exchange+=c.exchange;shared+=c.shared;
+    if(!c)return null;
+    social+=c.social;exchange+=c.exchange;shared+=c.shared;
    }
-   if(!valid)continue;
    const initial=initialSurface(r,indices);
    let initialCrowding=0;
-   if(initial)for(const m of members)if(m.initial){
-    const distance=Math.abs(initial.index-m.initial.index);
-    initialCrowding+=distance===0?2:1/(1+distance);
+   if(initial)for(const m of members)if(m.initial)initialCrowding+=1/(1+Math.abs(initial.index-m.initial.index));
+   const score=(initial?repulsion:-repulsion)-repulsion*(shared/total+initialCrowding)+(social+exchange)/policy.gestureDuration;
+   return {phase,reservations:r,social,initial,start:initial?.name??null,score};
+  };
+  let best=null;
+  if(route.startPhase!==undefined)best=evaluate(route.startPhase);
+  else{
+   // Exact integral of exp(a+b*t) on each event cell. Gumbel-max selects
+   // a cell by integrated mass; inverse CDF selects a continuous phase.
+   const cells=feasiblePhaseCells(route,members,total,radius,policy);
+   let selected=null,bestMass=-Infinity;
+   for(const [lo,hi] of cells){
+    const span=hi-lo,one=evaluate(lo+span/3),two=evaluate(lo+2*span/3);
+    if(!one||!two)continue;
+    const delta=3*(two.score-one.score),left=one.score-delta/3,right=left+delta,abs=Math.abs(delta);
+    const logMass=Math.log(span)+Math.max(left,right)+(abs<Math.sqrt(Number.EPSILON)?0:Math.log(-Math.expm1(-abs)/abs));
+    const u=Math.max(Number.EPSILON,random()),sample=logMass-Math.log(-Math.log(u));
+    if(sample>bestMass){bestMass=sample;selected={lo,hi,delta};}
    }
-   const benefit=Math.log1p(exchange/clips.idle_special.duration)+Math.log1p(social/policy.contactTime);
-   const score=(initial?repulsion:-repulsion)-repulsion*(shared/meanVisit+initialCrowding)+benefit;
-   // Gumbel-max samples the normalized exponential weights without storing
-   // all candidate trajectories. It is not a maximum-encounter optimizer.
-   const u=Math.max(Number.EPSILON,Math.min(1-Number.EPSILON,random()));
-   const sample=score+Math.log(mass)-Math.log(-Math.log(u));
-   if(!best||sample>best.sample)best={phase,reservations:r,sample,social,initial,start:initial?.name??null};
+   if(selected){
+    const {lo,hi,delta}=selected,u=Math.max(Number.EPSILON,random());
+    const x=Math.abs(delta)<Math.sqrt(Number.EPSILON)?u:delta>0?1+Math.log(u+(1-u)*Math.exp(-delta))/delta:Math.log1p(u*Math.expm1(delta))/delta;
+    best=evaluate(lo+(hi-lo)*x);
+   }
   }
   if(best){socialSeconds+=best.social;members.push({...route,...best,id:members.length});break;}
   }
@@ -253,42 +276,51 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
    windows.push({...e,A,B});
   }
  }
- const idle=new Set(['idle_belly','idle_relax']);
- const clip='idle_special',duration=clips[clip].duration;
- const prepare=(member,span,surfaceName,time)=>{
-  const v=span.segment;
+ const actionUse=new Map();
+ const prepare=(member,span,surfaceName,time,gesture)=>{
+  const v=span.segment,duration=gesture.duration;
   if(used.has(v)||!idle.has(v.clip))return null;
   const surface=member.plan.find(p=>p.name===surfaceName);
   const start=mod(time+member.phase,total);
   if(start<v.at-EPS||start+duration>v.at+v.duration+EPS||!surface.segments.includes(v))return null;
   const pieces=[],left=start-v.at,right=v.at+v.duration-start-duration;
   if(left>EPS)pieces.push({...v,duration:left});
-  pieces.push({...v,clip,at:start,duration,loop:false,reverse:false});
+  let at=start;
+  for(const item of gesture.sequence){
+   const clip=typeof item==='string'?item:item.clip;
+   pieces.push({...v,clip,at,duration:clips[clip].duration,loop:false,reverse:typeof item==='object'&&item.reverse});
+   at+=clips[clip].duration;
+  }
   if(right>EPS)pieces.push({...v,at:start+duration,duration:right});
-  return {surface,v,pieces,member,time};
+  return {surface,v,pieces,member,time,gesture};
  };
  const apply=(plan,source,kind)=>{
-  const {surface,v,pieces,member,time}=plan;
+  const {surface,v,pieces,member,time,gesture}=plan;
   surface.segments.splice(surface.segments.indexOf(v),1,...pieces);used.add(v);
-  reactions.push({actor:member.id,source:source.id,surface:surface.name,at:time,clip,duration,kind});
+  const key=JSON.stringify(gesture.sequence);
+  actionUse.set(key,(actionUse.get(key)||0)+1);
+  reactions.push({actor:member.id,source:source.id,surface:surface.name,at:time,clip:typeof gesture.sequence[0]==='string'?gesture.sequence[0]:gesture.sequence[0].clip,sequence:gesture.sequence,duration:gesture.duration,kind});
  };
- // Jointly allocate genuine non-looping gestures in two stationary idle
- // reservations. The responder waits until the initiator finishes.
+ const select=(span,window)=>{
+  let best=-Infinity,chosen;
+  for(const g of socialGraph.get(span.clip)??[]){
+   if(g.duration>window+EPS)continue;
+   const key=JSON.stringify(g.sequence),weight=g.activity*g.duration/(1+(actionUse.get(key)||0));
+   const score=Math.log(weight)-Math.log(-Math.log(Math.max(Number.EPSILON,random())));
+   if(score>best){best=score;chosen=g;}
+  }
+  return chosen;
+ };
  for(const e of windows.sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo))){
-  const delay=Math.min(policy.turnTime,Math.max(0,e.hi-e.lo-2*duration));
-  if(e.hi-e.lo<2*duration+delay)continue;
-  const first=prepare(e.A,e.a,e.surface,e.lo);
-  const second=prepare(e.B,e.b,e.surface,e.lo+duration+delay);
-  if(first&&second){apply(first,e.B,'initiate');apply(second,e.A,'respond');}
- }
- // Shorter encounters can still trigger a complete acknowledgment while
- // the other actor is present; never truncate a source gesture.
- const expressive=new Set(['laugh','original_laugh','idle_special','destroy_sniff']);
- for(const e of windows){
-  if(e.hi-e.lo<duration)continue;
-  for(const [listener,speaker,L,S] of [[e.a,e.b,e.A,e.B],[e.b,e.a,e.B,e.A]]){
-   if(!expressive.has(speaker.clip)&&!idle.has(speaker.clip))continue;
-   const plan=prepare(L,listener,e.surface,e.lo);
+  const span=e.hi-e.lo;
+  if(used.has(e.a.segment)||used.has(e.b.segment))continue;
+  const ga=select(e.a,span-gestureDuration),gb=ga&&select(e.b,span-ga.duration);
+  if(ga&&gb){
+   const first=prepare(e.A,e.a,e.surface,e.lo,ga),second=prepare(e.B,e.b,e.surface,e.lo+ga.duration,gb);
+   if(first&&second){apply(first,e.B,'initiate');apply(second,e.A,'respond');continue;}
+  }
+  for(const [listener,L,S] of [[e.a,e.A,e.B],[e.b,e.B,e.A]]){
+   const g=select(listener,span),plan=g&&prepare(L,listener,e.surface,e.lo,g);
    if(plan){apply(plan,S,'acknowledge');break;}
   }
  }
