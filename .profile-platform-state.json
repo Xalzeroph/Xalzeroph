@@ -1,7 +1,7 @@
 {
   "version": 5,
   "hubHash": "e35cbc5aeefb414d191af14ed06c00d64bb3e2eec46d32df204cd69ea4f2944a",
-  "sourceHash": "013155cd35fee1e39ebd9f406604c2675ea762f27756b1f3bc4e4889a02ec6b3",
+  "sourceHash": "a3ea14f2ccdd820a42a5ae5a8c6c98b39fddb99f76e153e80bfb041970ee4802",
   "snapshot": {
     "date": "2026-12-04",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -15,7 +15,7 @@
         "forks": 0,
         "subscribers": 0,
         "openIssues": 0,
-        "pushedAt": "2026-12-04T15:34:58Z",
+        "pushedAt": "2026-12-04T15:46:16Z",
         "updatedAt": "2026-12-04T04:15:18Z",
         "createdAt": "2026-12-04T00:33:53Z"
       },
@@ -85,10 +85,10 @@
       "stars": 13,
       "forks": 2,
       "active30": 3,
-      "contributions365": 2335,
+      "contributions365": 2024,
       "activeDays365": 48,
       "releases": 4,
-      "externalPullRequests": 415
+      "externalPullRequests": 232
     },
     "achievements": [
       "galaxy-brain",
@@ -424,46 +424,7 @@
       "isaac-sim/IsaacLab#7902": "2026-09-21",
       "HKUDS/nanobot#5867": "2026-09-22",
       "HKUDS/nanobot#5868": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#73": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#72": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#71": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#70": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#69": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#68": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#67": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#66": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#65": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#64": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#63": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#62": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#61": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#60": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#59": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#58": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#57": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#56": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#55": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#54": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#53": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#52": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#51": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#50": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#49": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#48": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#47": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#46": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#45": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#44": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#43": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#42": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#41": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#40": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#39": "2026-09-22",
-      "00zero-zero/agent-runtime-engineering-notes#38": "2026-09-22",
-      "isaac-sim/IsaacLab#7893": "2026-09-22",
-      "00zero-zero/pair-engineering-lab#100": "2026-09-21",
-      "00zero-zero/github-collaboration-lab#38": "2026-09-21",
-      "00zero-zero/research-reproducibility-notes#20": "2026-09-21"
+      "isaac-sim/IsaacLab#7893": "2026-09-22"
     },
     "releaseDates": {
       "Noetrium@v1.0.0": "2026-10-13",
@@ -472,45 +433,6 @@
       "math_modeling-agent@v1.0": "2026-05-11"
     },
     "recentMergedPullRequests": [
-      "00zero-zero/agent-runtime-engineering-notes#38",
-      "00zero-zero/agent-runtime-engineering-notes#39",
-      "00zero-zero/agent-runtime-engineering-notes#40",
-      "00zero-zero/agent-runtime-engineering-notes#41",
-      "00zero-zero/agent-runtime-engineering-notes#42",
-      "00zero-zero/agent-runtime-engineering-notes#43",
-      "00zero-zero/agent-runtime-engineering-notes#44",
-      "00zero-zero/agent-runtime-engineering-notes#45",
-      "00zero-zero/agent-runtime-engineering-notes#46",
-      "00zero-zero/agent-runtime-engineering-notes#47",
-      "00zero-zero/agent-runtime-engineering-notes#48",
-      "00zero-zero/agent-runtime-engineering-notes#49",
-      "00zero-zero/agent-runtime-engineering-notes#50",
-      "00zero-zero/agent-runtime-engineering-notes#51",
-      "00zero-zero/agent-runtime-engineering-notes#52",
-      "00zero-zero/agent-runtime-engineering-notes#53",
-      "00zero-zero/agent-runtime-engineering-notes#54",
-      "00zero-zero/agent-runtime-engineering-notes#55",
-      "00zero-zero/agent-runtime-engineering-notes#56",
-      "00zero-zero/agent-runtime-engineering-notes#57",
-      "00zero-zero/agent-runtime-engineering-notes#58",
-      "00zero-zero/agent-runtime-engineering-notes#59",
-      "00zero-zero/agent-runtime-engineering-notes#60",
-      "00zero-zero/agent-runtime-engineering-notes#61",
-      "00zero-zero/agent-runtime-engineering-notes#62",
-      "00zero-zero/agent-runtime-engineering-notes#63",
-      "00zero-zero/agent-runtime-engineering-notes#64",
-      "00zero-zero/agent-runtime-engineering-notes#65",
-      "00zero-zero/agent-runtime-engineering-notes#66",
-      "00zero-zero/agent-runtime-engineering-notes#67",
-      "00zero-zero/agent-runtime-engineering-notes#68",
-      "00zero-zero/agent-runtime-engineering-notes#69",
-      "00zero-zero/agent-runtime-engineering-notes#70",
-      "00zero-zero/agent-runtime-engineering-notes#71",
-      "00zero-zero/agent-runtime-engineering-notes#72",
-      "00zero-zero/agent-runtime-engineering-notes#73",
-      "00zero-zero/github-collaboration-lab#38",
-      "00zero-zero/pair-engineering-lab#100",
-      "00zero-zero/research-reproducibility-notes#20",
       "HKUDS/nanobot#5867",
       "HKUDS/nanobot#5868",
       "OpenHands/OpenHands#17544",
@@ -668,7 +590,7 @@
         "building": {
           "repository": "Structologics",
           "url": "https://github.com/Xalzeroph/Structologics",
-          "pushedAt": "2026-12-04T15:34:58Z",
+          "pushedAt": "2026-12-04T15:46:16Z",
           "language": "Python",
           "stars": 1
         },
@@ -789,7 +711,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-02T01:04:59Z",
-            "pushedAt": "2026-12-04T15:37:01Z",
+            "pushedAt": "2026-12-04T15:49:54Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -842,7 +764,7 @@
             "hasDiscussions": false,
             "isTemplate": false,
             "createdAt": "2026-12-04T00:33:53Z",
-            "pushedAt": "2026-12-04T15:34:58Z",
+            "pushedAt": "2026-12-04T15:46:16Z",
             "updatedAt": "2026-12-04T04:15:18Z",
             "homepage": "",
             "license": ""
@@ -1316,7 +1238,7 @@
           "score": 19.169925,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Noetrium",
             "Structologics"
@@ -1337,7 +1259,7 @@
           "score": 19.169925,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1442,7 +1364,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1463,7 +1385,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1841,7 +1763,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -1857,7 +1779,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -1873,7 +1795,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -1889,7 +1811,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -1905,7 +1827,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2753,7 +2675,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2769,7 +2691,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2785,7 +2707,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2801,7 +2723,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2817,7 +2739,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2833,7 +2755,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2849,7 +2771,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2865,7 +2787,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2881,7 +2803,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -2897,7 +2819,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796398498000,
+          "latest": 1796399176000,
           "repositories": [
             "Structologics"
           ],
@@ -3539,8 +3461,8 @@
       "collaboration": {
         "contributorPortfolio": {
           "query": "author:Xalzeroph is:pr is:merged",
-          "searchTotal": 415,
-          "indexedMergedPullRequests": 415,
+          "searchTotal": 232,
+          "indexedMergedPullRequests": 232,
           "truncated": false,
           "internalNamespaces": [
             "xalzeroph"
@@ -3581,7 +3503,7 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-12-04T15:30:43Z",
+              "pushedAt": "2026-12-04T15:40:31Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
@@ -3589,7 +3511,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59352,
-              "impactScore": 624.747188
+              "impactScore": 624.744326
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3598,7 +3520,7 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 94878,
+              "stars": 94880,
               "forks": 12734,
               "topics": [
                 "agent",
@@ -3619,8 +3541,8 @@
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107612,
-              "impactScore": 545.080589
+              "adoptionSignal": 107614,
+              "impactScore": 545.079743
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3646,139 +3568,11 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12839,
-              "impactScore": 462.742542
-            },
-            {
-              "repository": "00zero-zero/pair-engineering-lab",
-              "owner": "00zero-zero",
-              "name": "pair-engineering-lab",
-              "url": "https://github.com/00zero-zero/pair-engineering-lab",
-              "description": "Independent, reviewable engineering contributions for real pair-programming and collaboration practice.",
-              "language": "",
-              "stars": 0,
-              "forks": 0,
-              "topics": [],
-              "archived": false,
-              "pushedAt": "2026-09-21T16:34:34Z",
-              "mergedPullRequests": 99,
-              "firstMergedAt": "2026-09-21T15:46:23Z",
-              "lastMergedAt": "2026-09-21T16:34:34Z",
-              "lastPullRequestNumber": 100,
-              "lastPullRequestUrl": "https://github.com/00zero-zero/pair-engineering-lab/pull/100",
-              "lastPullRequestTitle": "docs: add Secret rotation",
-              "adoptionSignal": 0,
-              "impactScore": 0
-            },
-            {
-              "repository": "00zero-zero/agent-runtime-engineering-notes",
-              "owner": "00zero-zero",
-              "name": "agent-runtime-engineering-notes",
-              "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-              "description": "Engineering notes on agent runtimes, orchestration, observability, and experiment systems.",
-              "language": "",
-              "stars": 0,
-              "forks": 0,
-              "topics": [],
-              "archived": false,
-              "pushedAt": "2026-09-22T12:57:48Z",
-              "mergedPullRequests": 58,
-              "firstMergedAt": "2026-09-21T15:19:32Z",
-              "lastMergedAt": "2026-09-22T12:57:49Z",
-              "lastPullRequestNumber": 73,
-              "lastPullRequestUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
-              "lastPullRequestTitle": "docs: add metric provenance guide",
-              "adoptionSignal": 0,
-              "impactScore": 0
-            },
-            {
-              "repository": "00zero-zero/github-collaboration-lab",
-              "owner": "00zero-zero",
-              "name": "github-collaboration-lab",
-              "url": "https://github.com/00zero-zero/github-collaboration-lab",
-              "description": "Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.",
-              "language": "PowerShell",
-              "stars": 0,
-              "forks": 0,
-              "topics": [],
-              "archived": false,
-              "pushedAt": "2026-09-21T15:41:00Z",
-              "mergedPullRequests": 16,
-              "firstMergedAt": "2026-09-21T15:17:35Z",
-              "lastMergedAt": "2026-09-21T15:41:00Z",
-              "lastPullRequestNumber": 38,
-              "lastPullRequestUrl": "https://github.com/00zero-zero/github-collaboration-lab/pull/38",
-              "lastPullRequestTitle": "chore: add markdownlint configuration",
-              "adoptionSignal": 0,
-              "impactScore": 0
-            },
-            {
-              "repository": "00zero-zero/research-reproducibility-notes",
-              "owner": "00zero-zero",
-              "name": "research-reproducibility-notes",
-              "url": "https://github.com/00zero-zero/research-reproducibility-notes",
-              "description": "Practical notes on reproducible experiments, Git workflows, and research infrastructure.",
-              "language": "",
-              "stars": 0,
-              "forks": 0,
-              "topics": [],
-              "archived": false,
-              "pushedAt": "2026-09-21T15:31:32Z",
-              "mergedPullRequests": 10,
-              "firstMergedAt": "2026-09-21T15:18:34Z",
-              "lastMergedAt": "2026-09-21T15:31:32Z",
-              "lastPullRequestNumber": 20,
-              "lastPullRequestUrl": "https://github.com/00zero-zero/research-reproducibility-notes/pull/20",
-              "lastPullRequestTitle": "docs: add hardware provenance guide",
-              "adoptionSignal": 0,
-              "impactScore": 0
+              "impactScore": 462.740423
             }
           ]
         },
         "repositories": [
-          {
-            "repository": "00zero-zero/pair-engineering-lab",
-            "url": "https://github.com/00zero-zero/pair-engineering-lab",
-            "language": "",
-            "languageColor": "",
-            "stars": 0,
-            "commits": 80,
-            "pullRequests": 100,
-            "reviews": 0,
-            "total": 180
-          },
-          {
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "language": "",
-            "languageColor": "",
-            "stars": 0,
-            "commits": 11,
-            "pullRequests": 59,
-            "reviews": 0,
-            "total": 70
-          },
-          {
-            "repository": "00zero-zero/github-collaboration-lab",
-            "url": "https://github.com/00zero-zero/github-collaboration-lab",
-            "language": "PowerShell",
-            "languageColor": "#012456",
-            "stars": 0,
-            "commits": 18,
-            "pullRequests": 22,
-            "reviews": 0,
-            "total": 40
-          },
-          {
-            "repository": "00zero-zero/research-reproducibility-notes",
-            "url": "https://github.com/00zero-zero/research-reproducibility-notes",
-            "language": "",
-            "languageColor": "",
-            "stars": 0,
-            "commits": 10,
-            "pullRequests": 15,
-            "reviews": 0,
-            "total": 25
-          },
           {
             "repository": "PrismarineJS/mineflayer",
             "url": "https://github.com/PrismarineJS/mineflayer",
@@ -3839,7 +3633,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 94878,
+            "stars": 94880,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3940,150 +3734,6 @@
             "repository": "OpenHands/OpenHands",
             "repositoryUrl": "https://github.com/OpenHands/OpenHands",
             "owner": "OpenHands"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:38Z",
-            "createdAt": "2026-09-21T15:39:14Z",
-            "url": "https://github.com/00zero-zero/research-reproducibility-notes/pull/25",
-            "title": "docs: add artifact retention policy",
-            "number": 25,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/research-reproducibility-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/research-reproducibility-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:37Z",
-            "createdAt": "2026-09-21T15:39:04Z",
-            "url": "https://github.com/00zero-zero/research-reproducibility-notes/pull/24",
-            "title": "docs: add experiment failure taxonomy",
-            "number": 24,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/research-reproducibility-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/research-reproducibility-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:37Z",
-            "createdAt": "2026-09-21T15:38:50Z",
-            "url": "https://github.com/00zero-zero/research-reproducibility-notes/pull/23",
-            "title": "docs: add trial identity guide",
-            "number": 23,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/research-reproducibility-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/research-reproducibility-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:36Z",
-            "createdAt": "2026-09-21T15:38:26Z",
-            "url": "https://github.com/00zero-zero/research-reproducibility-notes/pull/21",
-            "title": "docs: add dataset snapshot contract",
-            "number": 21,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/research-reproducibility-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/research-reproducibility-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:36Z",
-            "createdAt": "2026-09-21T15:38:38Z",
-            "url": "https://github.com/00zero-zero/research-reproducibility-notes/pull/22",
-            "title": "docs: add evaluator determinism guide",
-            "number": 22,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/research-reproducibility-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/research-reproducibility-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:11Z",
-            "createdAt": "2026-09-21T15:38:08Z",
-            "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/32",
-            "title": "docs: add release tag integrity guide",
-            "number": 32,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/github-collaboration-lab",
-            "repositoryUrl": "https://github.com/00zero-zero/github-collaboration-lab",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:11Z",
-            "createdAt": "2026-09-21T15:39:14Z",
-            "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/39",
-            "title": "ci: validate Markdown",
-            "number": 39,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/github-collaboration-lab",
-            "repositoryUrl": "https://github.com/00zero-zero/github-collaboration-lab",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:10Z",
-            "createdAt": "2026-09-21T15:37:54Z",
-            "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/31",
-            "title": "docs: add fork remote hygiene guide",
-            "number": 31,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/github-collaboration-lab",
-            "repositoryUrl": "https://github.com/00zero-zero/github-collaboration-lab",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:10Z",
-            "createdAt": "2026-09-21T15:37:43Z",
-            "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/30",
-            "title": "docs: add review re-request guide",
-            "number": 30,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/github-collaboration-lab",
-            "repositoryUrl": "https://github.com/00zero-zero/github-collaboration-lab",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:09Z",
-            "createdAt": "2026-09-21T15:37:32Z",
-            "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/29",
-            "title": "docs: add merge queue safety guide",
-            "number": 29,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/github-collaboration-lab",
-            "repositoryUrl": "https://github.com/00zero-zero/github-collaboration-lab",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:12:09Z",
-            "createdAt": "2026-09-21T15:37:19Z",
-            "url": "https://github.com/00zero-zero/github-collaboration-lab/pull/28",
-            "title": "docs: add CODEOWNERS scope guide",
-            "number": 28,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/github-collaboration-lab",
-            "repositoryUrl": "https://github.com/00zero-zero/github-collaboration-lab",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-12-02T16:10:43Z",
-            "createdAt": "2026-09-21T15:39:39Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21",
-            "title": "docs: add runtime backpressure guide",
-            "number": 21,
-            "state": "CLOSED",
-            "mergedAt": "",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
           },
           {
             "occurredAt": "2026-11-17T12:10:56Z",
@@ -4302,436 +3952,28 @@
             "owner": "browser-use"
           },
           {
-            "occurredAt": "2026-09-22T12:57:49Z",
-            "createdAt": "2026-09-22T12:52:02Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73",
-            "title": "docs: add metric provenance guide",
-            "number": 73,
+            "occurredAt": "2026-09-22T07:44:12Z",
+            "createdAt": "2026-09-19T01:44:22Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+            "title": "Fix DelayBuffer state mutation on invalid lag",
+            "number": 7893,
             "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:49Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
+            "mergedAt": "2026-09-22T07:44:12Z",
+            "repository": "isaac-sim/IsaacLab",
+            "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
+            "owner": "isaac-sim"
           },
           {
-            "occurredAt": "2026-09-22T12:57:45Z",
-            "createdAt": "2026-09-22T12:51:57Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/72",
-            "title": "docs: add environment capability negotiation guide",
-            "number": 72,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:44Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:40Z",
-            "createdAt": "2026-09-22T12:51:52Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/71",
-            "title": "docs: add resource garbage collection guide",
-            "number": 71,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:40Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:34Z",
-            "createdAt": "2026-09-22T12:51:47Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/70",
-            "title": "docs: add runtime image identity guide",
-            "number": 70,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:34Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:29Z",
-            "createdAt": "2026-09-22T12:51:41Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/69",
-            "title": "docs: add communication visibility guide",
-            "number": 69,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:28Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:24Z",
-            "createdAt": "2026-09-22T12:51:36Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/68",
-            "title": "docs: add warm pool isolation guide",
-            "number": 68,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:24Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:19Z",
-            "createdAt": "2026-09-22T12:51:31Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/67",
-            "title": "docs: add configuration layering guide",
-            "number": 67,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:19Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:14Z",
-            "createdAt": "2026-09-22T12:51:25Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/66",
-            "title": "docs: add cache invalidation guide",
-            "number": 66,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:14Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:09Z",
-            "createdAt": "2026-09-22T12:51:19Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/65",
-            "title": "docs: add effect reconciliation guide",
-            "number": 65,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:08Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:57:03Z",
-            "createdAt": "2026-09-22T12:51:14Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/64",
-            "title": "docs: add duplicate suppression guide",
-            "number": 64,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:57:03Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:58Z",
-            "createdAt": "2026-09-22T12:51:09Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/63",
-            "title": "docs: add content addressed storage guide",
-            "number": 63,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:58Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:53Z",
-            "createdAt": "2026-09-22T12:51:03Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/62",
-            "title": "docs: add temporary file lifecycle guide",
-            "number": 62,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:53Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:48Z",
-            "createdAt": "2026-09-22T12:50:58Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/61",
-            "title": "docs: add accelerator allocation guide",
-            "number": 61,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:48Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:42Z",
-            "createdAt": "2026-09-22T12:50:52Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/60",
-            "title": "docs: add executor isolation guide",
-            "number": 60,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:42Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:37Z",
-            "createdAt": "2026-09-22T12:50:47Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/59",
-            "title": "docs: add shared state conflicts guide",
-            "number": 59,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:36Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:32Z",
-            "createdAt": "2026-09-22T12:50:42Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/58",
-            "title": "docs: add message ordering guide",
-            "number": 58,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:31Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:27Z",
-            "createdAt": "2026-09-22T12:50:36Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/57",
-            "title": "docs: add human intervention boundary guide",
-            "number": 57,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:27Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:22Z",
-            "createdAt": "2026-09-22T12:50:31Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/56",
-            "title": "docs: add nested runtime ownership guide",
-            "number": 56,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:22Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:17Z",
-            "createdAt": "2026-09-22T12:50:26Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/55",
-            "title": "docs: add benchmark binding guide",
-            "number": 55,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:17Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:12Z",
-            "createdAt": "2026-09-22T12:50:21Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/54",
-            "title": "docs: add trial identity guide",
-            "number": 54,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:12Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:08Z",
-            "createdAt": "2026-09-22T12:50:16Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/53",
-            "title": "docs: add scorer determinism guide",
-            "number": 53,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:08Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:04Z",
-            "createdAt": "2026-09-22T12:50:10Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/52",
-            "title": "docs: add evaluator isolation guide",
-            "number": 52,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:56:04Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:56:00Z",
-            "createdAt": "2026-09-22T12:50:05Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/51",
-            "title": "docs: add dependency pinning guide",
-            "number": 51,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:59Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:55Z",
-            "createdAt": "2026-09-22T12:50:00Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/50",
-            "title": "docs: add plugin versioning guide",
-            "number": 50,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:55Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:52Z",
-            "createdAt": "2026-09-22T12:49:54Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/49",
-            "title": "docs: add tool schema evolution guide",
-            "number": 49,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:51Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:47Z",
-            "createdAt": "2026-09-22T12:49:49Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/48",
-            "title": "docs: add feature flag provenance guide",
-            "number": 48,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:47Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:44Z",
-            "createdAt": "2026-09-22T12:49:43Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/47",
-            "title": "docs: add config snapshot guide",
-            "number": 47,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:43Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:40Z",
-            "createdAt": "2026-09-22T12:49:37Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/46",
-            "title": "docs: add heartbeat liveness guide",
-            "number": 46,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:40Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:35Z",
-            "createdAt": "2026-09-22T12:49:32Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/45",
-            "title": "docs: add priority inversion guide",
-            "number": 45,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:35Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:30Z",
-            "createdAt": "2026-09-22T12:49:26Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/44",
-            "title": "docs: add batching boundaries guide",
-            "number": 44,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:30Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:25Z",
-            "createdAt": "2026-09-22T12:49:21Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/43",
-            "title": "docs: add workspace snapshot guide",
-            "number": 43,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:25Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:21Z",
-            "createdAt": "2026-09-22T12:49:16Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/42",
-            "title": "docs: add orphan reaping guide",
-            "number": 42,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:21Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:16Z",
-            "createdAt": "2026-09-22T12:49:09Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/41",
-            "title": "docs: add event ordering guide",
-            "number": 41,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:16Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:11Z",
-            "createdAt": "2026-09-22T12:49:04Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/40",
-            "title": "docs: add cache identity guide",
-            "number": 40,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:11Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:07Z",
-            "createdAt": "2026-09-22T12:48:58Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/39",
-            "title": "docs: add fair scheduling guide",
-            "number": 39,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:07Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
-          },
-          {
-            "occurredAt": "2026-09-22T12:55:02Z",
-            "createdAt": "2026-09-22T12:48:53Z",
-            "url": "https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/38",
-            "title": "docs: add load shedding guide",
-            "number": 38,
-            "state": "MERGED",
-            "mergedAt": "2026-09-22T12:55:02Z",
-            "repository": "00zero-zero/agent-runtime-engineering-notes",
-            "repositoryUrl": "https://github.com/00zero-zero/agent-runtime-engineering-notes",
-            "owner": "00zero-zero"
+            "occurredAt": "2026-09-22T04:47:28Z",
+            "createdAt": "2026-09-19T10:47:58Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/pull/7898",
+            "title": "fix(camera): reject intrinsic matrix batch mismatches",
+            "number": 7898,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "isaac-sim/IsaacLab",
+            "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
+            "owner": "isaac-sim"
           }
         ]
       }
@@ -4741,9 +3983,9 @@
         "from": "2025-12-05T00:00:00.000Z",
         "to": "2026-12-04T23:59:59.000Z",
         "summary": {
-          "total": 2335,
+          "total": 2024,
           "activeDays": 48,
-          "maxDay": 657,
+          "maxDay": 491,
           "longestStreak": 15
         },
         "days": [
@@ -5909,11 +5151,11 @@
           ],
           [
             "2026-09-21",
-            657
+            491
           ],
           [
             "2026-09-22",
-            295
+            146
           ],
           [
             "2026-09-23",
@@ -6205,7 +5447,7 @@
           ],
           [
             "2026-12-04",
-            121
+            125
           ]
         ]
       },
@@ -7790,7 +7032,7 @@
         {
           "name": "Structologics",
           "createdAt": "2026-12-04T00:33:53Z",
-          "pushedAt": "2026-12-04T15:34:58Z"
+          "pushedAt": "2026-12-04T15:46:16Z"
         },
         {
           "name": "MCFig",
@@ -7864,9 +7106,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.897766912979269,
-            "entropy": 0.9858732825592705,
-            "targetCoverage": 0.9377397252094833
+            "coverage": 0.8977666230308495,
+            "entropy": 0.9858731086320568,
+            "targetCoverage": 0.9377396973811292
           },
           "languages": {
             "count": 1,
@@ -7882,27 +7124,27 @@
           },
           "recentRepositories": {
             "count": 6,
-            "coverage": 0.9760944475749699,
-            "entropy": 0.9241050296489297,
-            "targetCoverage": 0.9278568047438288
+            "coverage": 0.9760949417629148,
+            "entropy": 0.9241016302661075,
+            "targetCoverage": 0.9278562608425772
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932463218769482,
-            "targetCoverage": 0.9389194115003118
+            "entropy": 0.9932463272812229,
+            "targetCoverage": 0.9389194123649957
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.991531464587758,
-            "targetCoverage": 0.9386450343340413
+            "entropy": 0.9915315306038014,
+            "targetCoverage": 0.9386450448966083
           },
           "collaborationPullRequests": {
-            "count": 8,
-            "coverage": 0.931913041278474,
-            "entropy": 0.7682147693741821,
-            "targetCoverage": 0.9029143630998692
+            "count": 5,
+            "coverage": 0.9245553615255134,
+            "entropy": 0.7541909385967501,
+            "targetCoverage": 0.90067055017548
           },
           "releases": {
             "count": 4,
@@ -7995,18 +7237,6 @@
           [
             "zai-org/Open-AutoGLM",
             427
-          ],
-          [
-            "00zero-zero/research-reproducibility-notes",
-            25
-          ],
-          [
-            "00zero-zero/github-collaboration-lab",
-            39
-          ],
-          [
-            "00zero-zero/agent-runtime-engineering-notes",
-            21
           ]
         ],
         "releases": [
@@ -8041,5 +7271,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-04T15:37:26.609Z"
+  "generatedAt": "2026-12-04T15:50:13.586Z"
 }

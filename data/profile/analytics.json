@@ -6,11 +6,11 @@
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 6.39726,
+    "contributionDensity": 5.545205,
     "activeDayRatio": 0,
     "burstiness": 0,
     "activeRepositoryRatio": 0.428571,
-    "medianRepositoryInactivityDays": 51.902
+    "medianRepositoryInactivityDays": 51.911
   },
   "diversity": {
     "languageEntropy": 0.250664,
@@ -20,7 +20,7 @@
   "portfolio": {
     "starGini": 0.351648,
     "topRepositoryStarShare": 0.384615,
-    "weightedAgeDays": 80.354,
+    "weightedAgeDays": 80.363,
     "repositories": 7,
     "nextStarMilestone": 25,
     "epochs": [
@@ -41,8 +41,8 @@
     "releases365": 4
   },
   "collaboration": {
-    "externalityRatio": 0.150909,
-    "indexedExternalPullRequests": 415
+    "externalityRatio": 0.102837,
+    "indexedExternalPullRequests": 232
   },
   "workflowHealth": {
     "repositoriesObserved": 3,
@@ -126,31 +126,31 @@
   "repositoryMomentum": [
     {
       "repository": "Structologics",
-      "score": 0.691085
+      "score": 0.691081
     },
     {
       "repository": "vehicle-window-restoration",
-      "score": 0.666353
+      "score": 0.666315
     },
     {
       "repository": "MCFig",
-      "score": 0.655275
+      "score": 0.655235
     },
     {
       "repository": "Noetrium",
-      "score": 0.531366
+      "score": 0.53134
     },
     {
       "repository": "Charterion",
-      "score": 0.528758
+      "score": 0.528736
     },
     {
       "repository": "AnchorBell",
-      "score": 0.494465
+      "score": 0.494443
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.259028
+      "score": 0.25902
     }
   ]
 }
