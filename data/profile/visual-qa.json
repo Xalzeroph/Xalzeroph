@@ -5,7 +5,7 @@
   "summary": {
     "surfaces": 628,
     "animated": 244,
-    "totalAnimations": 6468
+    "totalAnimations": 5638
   },
   "surfaces": [
     {
@@ -68,9 +68,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 3,
-      "shapeCount": 30,
+      "shapeCount": 29,
       "reducedMotion": true
     },
     {
@@ -81,9 +81,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 3,
-      "shapeCount": 30,
+      "shapeCount": 29,
       "reducedMotion": true
     },
     {
@@ -120,9 +120,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 21,
       "textCount": 3,
-      "shapeCount": 40,
+      "shapeCount": 45,
       "reducedMotion": true
     },
     {
@@ -133,9 +133,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 21,
       "textCount": 3,
-      "shapeCount": 40,
+      "shapeCount": 45,
       "reducedMotion": true
     },
     {
@@ -146,9 +146,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 3,
+      "animationCount": 19,
       "textCount": 4,
-      "shapeCount": 40,
+      "shapeCount": 44,
       "reducedMotion": true
     },
     {
@@ -159,9 +159,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 3,
+      "animationCount": 19,
       "textCount": 4,
-      "shapeCount": 40,
+      "shapeCount": 44,
       "reducedMotion": true
     },
     {
@@ -172,9 +172,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 21,
       "textCount": 3,
-      "shapeCount": 22,
+      "shapeCount": 27,
       "reducedMotion": true
     },
     {
@@ -185,9 +185,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 21,
       "textCount": 3,
-      "shapeCount": 22,
+      "shapeCount": 27,
       "reducedMotion": true
     },
     {
@@ -224,9 +224,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 23,
+      "animationCount": 3,
       "textCount": 3,
-      "shapeCount": 28,
+      "shapeCount": 22,
       "reducedMotion": true
     },
     {
@@ -237,9 +237,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 23,
+      "animationCount": 3,
       "textCount": 3,
-      "shapeCount": 28,
+      "shapeCount": 22,
       "reducedMotion": true
     },
     {
@@ -250,9 +250,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 23,
+      "animationCount": 3,
       "textCount": 4,
-      "shapeCount": 28,
+      "shapeCount": 22,
       "reducedMotion": true
     },
     {
@@ -263,9 +263,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 23,
+      "animationCount": 3,
       "textCount": 4,
-      "shapeCount": 28,
+      "shapeCount": 22,
       "reducedMotion": true
     },
     {
@@ -276,9 +276,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 4,
-      "shapeCount": 17,
+      "shapeCount": 23,
       "reducedMotion": true
     },
     {
@@ -289,9 +289,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 4,
-      "shapeCount": 17,
+      "shapeCount": 23,
       "reducedMotion": true
     },
     {
@@ -328,9 +328,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 21,
+      "animationCount": 24,
       "textCount": 3,
-      "shapeCount": 29,
+      "shapeCount": 30,
       "reducedMotion": true
     },
     {
@@ -341,9 +341,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 21,
+      "animationCount": 24,
       "textCount": 3,
-      "shapeCount": 29,
+      "shapeCount": 30,
       "reducedMotion": true
     },
     {
@@ -354,9 +354,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 3,
+      "animationCount": 22,
       "textCount": 3,
-      "shapeCount": 24,
+      "shapeCount": 29,
       "reducedMotion": true
     },
     {
@@ -367,9 +367,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 3,
+      "animationCount": 22,
       "textCount": 3,
-      "shapeCount": 24,
+      "shapeCount": 29,
       "reducedMotion": true
     },
     {
@@ -380,9 +380,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 19,
+      "animationCount": 42,
       "textCount": 3,
-      "shapeCount": 44,
+      "shapeCount": 48,
       "reducedMotion": true
     },
     {
@@ -393,9 +393,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 19,
+      "animationCount": 42,
       "textCount": 3,
-      "shapeCount": 44,
+      "shapeCount": 48,
       "reducedMotion": true
     },
     {
@@ -406,9 +406,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 3,
-      "shapeCount": 40,
+      "shapeCount": 46,
       "reducedMotion": true
     },
     {
@@ -419,9 +419,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 3,
-      "shapeCount": 40,
+      "shapeCount": 46,
       "reducedMotion": true
     },
     {
@@ -432,9 +432,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 3,
-      "shapeCount": 22,
+      "shapeCount": 28,
       "reducedMotion": true
     },
     {
@@ -445,9 +445,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 3,
-      "shapeCount": 22,
+      "shapeCount": 28,
       "reducedMotion": true
     },
     {
@@ -484,9 +484,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 3,
-      "shapeCount": 27,
+      "shapeCount": 28,
       "reducedMotion": true
     },
     {
@@ -497,9 +497,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 3,
-      "shapeCount": 27,
+      "shapeCount": 28,
       "reducedMotion": true
     },
     {
@@ -2136,9 +2136,9 @@
       "width": 1200,
       "height": 1843,
       "aspect": 0.6511,
-      "animationCount": 19,
+      "animationCount": 23,
       "textCount": 57,
-      "shapeCount": 122,
+      "shapeCount": 124,
       "reducedMotion": true
     },
     {
@@ -2149,9 +2149,9 @@
       "width": 1200,
       "height": 1843,
       "aspect": 0.6511,
-      "animationCount": 19,
+      "animationCount": 23,
       "textCount": 57,
-      "shapeCount": 122,
+      "shapeCount": 124,
       "reducedMotion": true
     },
     {
@@ -2162,9 +2162,9 @@
       "width": 680,
       "height": 2775,
       "aspect": 0.245,
-      "animationCount": 63,
+      "animationCount": 38,
       "textCount": 58,
-      "shapeCount": 129,
+      "shapeCount": 124,
       "reducedMotion": true
     },
     {
@@ -2175,9 +2175,9 @@
       "width": 680,
       "height": 2775,
       "aspect": 0.245,
-      "animationCount": 63,
+      "animationCount": 38,
       "textCount": 58,
-      "shapeCount": 129,
+      "shapeCount": 124,
       "reducedMotion": true
     },
     {
@@ -3280,9 +3280,9 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 1,
-      "shapeCount": 12,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -3293,9 +3293,9 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 1,
-      "shapeCount": 12,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -3332,9 +3332,9 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 21,
+      "animationCount": 19,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 10,
       "reducedMotion": true
     },
     {
@@ -3345,9 +3345,9 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 21,
+      "animationCount": 19,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 10,
       "reducedMotion": true
     },
     {
@@ -3358,9 +3358,9 @@
       "width": 680,
       "height": 104,
       "aspect": 6.5385,
-      "animationCount": 21,
+      "animationCount": 19,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 10,
       "reducedMotion": true
     },
     {
@@ -3371,9 +3371,9 @@
       "width": 680,
       "height": 104,
       "aspect": 6.5385,
-      "animationCount": 21,
+      "animationCount": 19,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 10,
       "reducedMotion": true
     },
     {
@@ -3436,9 +3436,9 @@
       "width": 1200,
       "height": 283,
       "aspect": 4.2403,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 14,
-      "shapeCount": 8,
+      "shapeCount": 14,
       "reducedMotion": true
     },
     {
@@ -3449,9 +3449,9 @@
       "width": 1200,
       "height": 283,
       "aspect": 4.2403,
-      "animationCount": 3,
+      "animationCount": 23,
       "textCount": 14,
-      "shapeCount": 8,
+      "shapeCount": 14,
       "reducedMotion": true
     },
     {
@@ -3488,9 +3488,9 @@
       "width": 1200,
       "height": 522,
       "aspect": 2.2989,
-      "animationCount": 247,
+      "animationCount": 237,
       "textCount": 4,
-      "shapeCount": 1101,
+      "shapeCount": 1100,
       "reducedMotion": true
     },
     {
@@ -3501,9 +3501,9 @@
       "width": 1200,
       "height": 522,
       "aspect": 2.2989,
-      "animationCount": 247,
+      "animationCount": 237,
       "textCount": 4,
-      "shapeCount": 1101,
+      "shapeCount": 1100,
       "reducedMotion": true
     },
     {
@@ -3516,7 +3516,7 @@
       "aspect": 1.0968,
       "animationCount": 225,
       "textCount": 4,
-      "shapeCount": 1085,
+      "shapeCount": 1086,
       "reducedMotion": true
     },
     {
@@ -3529,7 +3529,7 @@
       "aspect": 1.0968,
       "animationCount": 225,
       "textCount": 4,
-      "shapeCount": 1085,
+      "shapeCount": 1086,
       "reducedMotion": true
     },
     {
@@ -3540,9 +3540,9 @@
       "width": 1200,
       "height": 522,
       "aspect": 2.2989,
-      "animationCount": 224,
+      "animationCount": 242,
       "textCount": 4,
-      "shapeCount": 1097,
+      "shapeCount": 1101,
       "reducedMotion": true
     },
     {
@@ -3553,9 +3553,9 @@
       "width": 1200,
       "height": 522,
       "aspect": 2.2989,
-      "animationCount": 224,
+      "animationCount": 242,
       "textCount": 4,
-      "shapeCount": 1097,
+      "shapeCount": 1101,
       "reducedMotion": true
     },
     {
@@ -3566,9 +3566,9 @@
       "width": 680,
       "height": 620,
       "aspect": 1.0968,
-      "animationCount": 208,
+      "animationCount": 211,
       "textCount": 4,
-      "shapeCount": 1081,
+      "shapeCount": 1086,
       "reducedMotion": true
     },
     {
@@ -3579,9 +3579,9 @@
       "width": 680,
       "height": 620,
       "aspect": 1.0968,
-      "animationCount": 208,
+      "animationCount": 211,
       "textCount": 4,
-      "shapeCount": 1081,
+      "shapeCount": 1086,
       "reducedMotion": true
     },
     {
@@ -3696,9 +3696,9 @@
       "width": 1200,
       "height": 205,
       "aspect": 5.8537,
-      "animationCount": 22,
+      "animationCount": 20,
       "textCount": 4,
-      "shapeCount": 13,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
@@ -3709,9 +3709,9 @@
       "width": 1200,
       "height": 205,
       "aspect": 5.8537,
-      "animationCount": 22,
+      "animationCount": 20,
       "textCount": 4,
-      "shapeCount": 13,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
@@ -3904,9 +3904,9 @@
       "width": 1200,
       "height": 306,
       "aspect": 3.9216,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 14,
-      "shapeCount": 18,
+      "shapeCount": 17,
       "reducedMotion": true
     },
     {
@@ -3917,9 +3917,9 @@
       "width": 1200,
       "height": 306,
       "aspect": 3.9216,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 14,
-      "shapeCount": 18,
+      "shapeCount": 17,
       "reducedMotion": true
     },
     {
@@ -5010,9 +5010,9 @@
       "width": 1200,
       "height": 789,
       "aspect": 1.5209,
-      "animationCount": 6,
+      "animationCount": 3,
       "textCount": 62,
-      "shapeCount": 62,
+      "shapeCount": 61,
       "reducedMotion": true
     },
     {
@@ -5023,9 +5023,9 @@
       "width": 1200,
       "height": 789,
       "aspect": 1.5209,
-      "animationCount": 6,
+      "animationCount": 3,
       "textCount": 62,
-      "shapeCount": 62,
+      "shapeCount": 61,
       "reducedMotion": true
     },
     {
@@ -6700,11 +6700,11 @@
         "en"
       ],
       "width": 224,
-      "height": 88,
-      "aspect": 2.5455,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 9.7391,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6713,11 +6713,11 @@
         "en"
       ],
       "width": 224,
-      "height": 88,
-      "aspect": 2.5455,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 9.7391,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6726,11 +6726,11 @@
         "en"
       ],
       "width": 169,
-      "height": 106,
-      "aspect": 1.5943,
-      "animationCount": 23,
+      "height": 46,
+      "aspect": 3.6739,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6739,11 +6739,11 @@
         "en"
       ],
       "width": 169,
-      "height": 106,
-      "aspect": 1.5943,
-      "animationCount": 23,
+      "height": 46,
+      "aspect": 3.6739,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6752,11 +6752,11 @@
         "zh"
       ],
       "width": 112,
-      "height": 85,
-      "aspect": 1.3176,
-      "animationCount": 23,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 12,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -6765,11 +6765,11 @@
         "zh"
       ],
       "width": 112,
-      "height": 85,
-      "aspect": 1.3176,
-      "animationCount": 23,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 12,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -6778,11 +6778,11 @@
         "zh"
       ],
       "width": 112,
-      "height": 80,
-      "aspect": 1.4,
-      "animationCount": 21,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 11,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -6791,11 +6791,11 @@
         "zh"
       ],
       "width": 112,
-      "height": 80,
-      "aspect": 1.4,
-      "animationCount": 21,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 11,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -6804,11 +6804,11 @@
         "zh"
       ],
       "width": 265,
-      "height": 88,
-      "aspect": 3.0114,
-      "animationCount": 21,
+      "height": 23,
+      "aspect": 11.5217,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6817,11 +6817,11 @@
         "zh"
       ],
       "width": 265,
-      "height": 88,
-      "aspect": 3.0114,
-      "animationCount": 21,
+      "height": 23,
+      "aspect": 11.5217,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6830,11 +6830,11 @@
         "zh"
       ],
       "width": 170,
-      "height": 106,
-      "aspect": 1.6038,
-      "animationCount": 19,
+      "height": 46,
+      "aspect": 3.6957,
+      "animationCount": 3,
       "textCount": 3,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6843,11 +6843,11 @@
         "zh"
       ],
       "width": 170,
-      "height": 106,
-      "aspect": 1.6038,
-      "animationCount": 19,
+      "height": 46,
+      "aspect": 3.6957,
+      "animationCount": 3,
       "textCount": 3,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6858,9 +6858,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -6871,9 +6871,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -6908,11 +6908,11 @@
         "en"
       ],
       "width": 117,
-      "height": 94,
-      "aspect": 1.2447,
-      "animationCount": 23,
+      "height": 29,
+      "aspect": 4.0345,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6921,11 +6921,11 @@
         "en"
       ],
       "width": 117,
-      "height": 94,
-      "aspect": 1.2447,
-      "animationCount": 23,
+      "height": 29,
+      "aspect": 4.0345,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6934,11 +6934,11 @@
         "en"
       ],
       "width": 117,
-      "height": 89,
-      "aspect": 1.3146,
-      "animationCount": 23,
+      "height": 29,
+      "aspect": 4.0345,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6947,11 +6947,11 @@
         "en"
       ],
       "width": 117,
-      "height": 89,
-      "aspect": 1.3146,
-      "animationCount": 23,
+      "height": 29,
+      "aspect": 4.0345,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6960,11 +6960,11 @@
         "en"
       ],
       "width": 450,
-      "height": 88,
-      "aspect": 5.1136,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 19.5652,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6973,11 +6973,11 @@
         "en"
       ],
       "width": 450,
-      "height": 88,
-      "aspect": 5.1136,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 19.5652,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6986,11 +6986,11 @@
         "en"
       ],
       "width": 182,
-      "height": 129,
-      "aspect": 1.4109,
-      "animationCount": 19,
+      "height": 69,
+      "aspect": 2.6377,
+      "animationCount": 3,
       "textCount": 4,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -6999,11 +6999,11 @@
         "en"
       ],
       "width": 182,
-      "height": 129,
-      "aspect": 1.4109,
-      "animationCount": 19,
+      "height": 69,
+      "aspect": 2.6377,
+      "animationCount": 3,
       "textCount": 4,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7014,9 +7014,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7027,9 +7027,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7040,9 +7040,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7053,9 +7053,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7118,9 +7118,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 19,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 7,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7131,9 +7131,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 19,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 7,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7144,9 +7144,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7157,9 +7157,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7219,12 +7219,12 @@
       "locales": [
         "en"
       ],
-      "width": 107,
-      "height": 94,
-      "aspect": 1.1383,
-      "animationCount": 21,
+      "width": 73,
+      "height": 29,
+      "aspect": 2.5172,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7232,12 +7232,12 @@
       "locales": [
         "en"
       ],
-      "width": 107,
-      "height": 94,
-      "aspect": 1.1383,
-      "animationCount": 21,
+      "width": 73,
+      "height": 29,
+      "aspect": 2.5172,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7245,12 +7245,12 @@
       "locales": [
         "en"
       ],
-      "width": 99,
-      "height": 89,
-      "aspect": 1.1124,
-      "animationCount": 19,
+      "width": 73,
+      "height": 29,
+      "aspect": 2.5172,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7258,12 +7258,12 @@
       "locales": [
         "en"
       ],
-      "width": 99,
-      "height": 89,
-      "aspect": 1.1124,
-      "animationCount": 19,
+      "width": 73,
+      "height": 29,
+      "aspect": 2.5172,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7274,9 +7274,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7287,9 +7287,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7324,11 +7324,11 @@
         "zh"
       ],
       "width": 211,
-      "height": 88,
-      "aspect": 2.3977,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 9.1739,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7337,11 +7337,11 @@
         "zh"
       ],
       "width": 211,
-      "height": 88,
-      "aspect": 2.3977,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 9.1739,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7350,11 +7350,11 @@
         "zh"
       ],
       "width": 210,
-      "height": 83,
-      "aspect": 2.5301,
-      "animationCount": 23,
+      "height": 23,
+      "aspect": 9.1304,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7363,11 +7363,11 @@
         "zh"
       ],
       "width": 210,
-      "height": 83,
-      "aspect": 2.5301,
-      "animationCount": 23,
+      "height": 23,
+      "aspect": 9.1304,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7378,9 +7378,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7391,9 +7391,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7404,9 +7404,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7417,9 +7417,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7427,12 +7427,12 @@
       "locales": [
         "zh"
       ],
-      "width": 107,
-      "height": 94,
-      "aspect": 1.1383,
-      "animationCount": 23,
+      "width": 99,
+      "height": 29,
+      "aspect": 3.4138,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7440,12 +7440,12 @@
       "locales": [
         "zh"
       ],
-      "width": 107,
-      "height": 94,
-      "aspect": 1.1383,
-      "animationCount": 23,
+      "width": 99,
+      "height": 29,
+      "aspect": 3.4138,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7454,11 +7454,11 @@
         "zh"
       ],
       "width": 99,
-      "height": 89,
-      "aspect": 1.1124,
-      "animationCount": 21,
+      "height": 29,
+      "aspect": 3.4138,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7467,11 +7467,11 @@
         "zh"
       ],
       "width": 99,
-      "height": 89,
-      "aspect": 1.1124,
-      "animationCount": 21,
+      "height": 29,
+      "aspect": 3.4138,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7479,12 +7479,12 @@
       "locales": [
         "zh"
       ],
-      "width": 107,
-      "height": 99,
-      "aspect": 1.0808,
-      "animationCount": 21,
+      "width": 56,
+      "height": 34,
+      "aspect": 1.6471,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7492,12 +7492,12 @@
       "locales": [
         "zh"
       ],
-      "width": 107,
-      "height": 99,
-      "aspect": 1.0808,
-      "animationCount": 21,
+      "width": 56,
+      "height": 34,
+      "aspect": 1.6471,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7505,12 +7505,12 @@
       "locales": [
         "zh"
       ],
-      "width": 99,
-      "height": 94,
-      "aspect": 1.0532,
-      "animationCount": 21,
+      "width": 56,
+      "height": 34,
+      "aspect": 1.6471,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7518,12 +7518,12 @@
       "locales": [
         "zh"
       ],
-      "width": 99,
-      "height": 94,
-      "aspect": 1.0532,
-      "animationCount": 21,
+      "width": 56,
+      "height": 34,
+      "aspect": 1.6471,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7532,11 +7532,11 @@
         "en"
       ],
       "width": 112,
-      "height": 85,
-      "aspect": 1.3176,
-      "animationCount": 19,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 11,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7545,11 +7545,11 @@
         "en"
       ],
       "width": 112,
-      "height": 85,
-      "aspect": 1.3176,
-      "animationCount": 19,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 11,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7558,11 +7558,11 @@
         "en"
       ],
       "width": 112,
-      "height": 80,
-      "aspect": 1.4,
-      "animationCount": 23,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 13,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7571,11 +7571,11 @@
         "en"
       ],
       "width": 112,
-      "height": 80,
-      "aspect": 1.4,
-      "animationCount": 23,
+      "height": 20,
+      "aspect": 5.6,
+      "animationCount": 3,
       "textCount": 0,
-      "shapeCount": 13,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7586,9 +7586,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7599,9 +7599,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7612,9 +7612,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7625,9 +7625,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7664,9 +7664,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 19,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 7,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7677,9 +7677,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 19,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 7,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7687,12 +7687,12 @@
       "locales": [
         "en"
       ],
-      "width": 107,
-      "height": 99,
-      "aspect": 1.0808,
-      "animationCount": 23,
+      "width": 97,
+      "height": 34,
+      "aspect": 2.8529,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7700,12 +7700,12 @@
       "locales": [
         "en"
       ],
-      "width": 107,
-      "height": 99,
-      "aspect": 1.0808,
-      "animationCount": 23,
+      "width": 97,
+      "height": 34,
+      "aspect": 2.8529,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 11,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7713,12 +7713,12 @@
       "locales": [
         "en"
       ],
-      "width": 99,
-      "height": 94,
-      "aspect": 1.0532,
-      "animationCount": 21,
+      "width": 97,
+      "height": 34,
+      "aspect": 2.8529,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7726,12 +7726,12 @@
       "locales": [
         "en"
       ],
-      "width": 99,
-      "height": 94,
-      "aspect": 1.0532,
-      "animationCount": 21,
+      "width": 97,
+      "height": 34,
+      "aspect": 2.8529,
+      "animationCount": 3,
       "textCount": 1,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7742,9 +7742,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7755,9 +7755,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -7768,9 +7768,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7781,9 +7781,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7792,11 +7792,11 @@
         "en"
       ],
       "width": 263,
-      "height": 88,
-      "aspect": 2.9886,
-      "animationCount": 66,
+      "height": 23,
+      "aspect": 11.4348,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 16,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7805,11 +7805,11 @@
         "en"
       ],
       "width": 263,
-      "height": 88,
-      "aspect": 2.9886,
-      "animationCount": 66,
+      "height": 23,
+      "aspect": 11.4348,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 16,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7818,11 +7818,11 @@
         "en"
       ],
       "width": 208,
-      "height": 106,
-      "aspect": 1.9623,
-      "animationCount": 19,
+      "height": 46,
+      "aspect": 4.5217,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7831,11 +7831,11 @@
         "en"
       ],
       "width": 208,
-      "height": 106,
-      "aspect": 1.9623,
-      "animationCount": 19,
+      "height": 46,
+      "aspect": 4.5217,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7846,9 +7846,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7859,9 +7859,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 21,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 8,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7872,9 +7872,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 19,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 7,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7885,9 +7885,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 19,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 7,
+      "shapeCount": 9,
       "reducedMotion": true
     },
     {
@@ -7898,9 +7898,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7911,9 +7911,9 @@
       "width": 212,
       "height": 85,
       "aspect": 2.4941,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7924,9 +7924,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7937,9 +7937,9 @@
       "width": 196,
       "height": 80,
       "aspect": 2.45,
-      "animationCount": 23,
+      "animationCount": 21,
       "textCount": 0,
-      "shapeCount": 9,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -7948,11 +7948,11 @@
         "zh"
       ],
       "width": 427,
-      "height": 88,
-      "aspect": 4.8523,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 18.5652,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7961,11 +7961,11 @@
         "zh"
       ],
       "width": 427,
-      "height": 88,
-      "aspect": 4.8523,
-      "animationCount": 19,
+      "height": 23,
+      "aspect": 18.5652,
+      "animationCount": 3,
       "textCount": 2,
-      "shapeCount": 9,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7974,11 +7974,11 @@
         "zh"
       ],
       "width": 175,
-      "height": 129,
-      "aspect": 1.3566,
-      "animationCount": 21,
+      "height": 69,
+      "aspect": 2.5362,
+      "animationCount": 3,
       "textCount": 4,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -7987,11 +7987,11 @@
         "zh"
       ],
       "width": 175,
-      "height": 129,
-      "aspect": 1.3566,
-      "animationCount": 21,
+      "height": 69,
+      "aspect": 2.5362,
+      "animationCount": 3,
       "textCount": 4,
-      "shapeCount": 10,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -8262,9 +8262,9 @@
       "width": 1200,
       "height": 1229,
       "aspect": 0.9764,
-      "animationCount": 6,
+      "animationCount": 3,
       "textCount": 19,
-      "shapeCount": 15,
+      "shapeCount": 14,
       "reducedMotion": true
     },
     {
@@ -8275,9 +8275,9 @@
       "width": 1200,
       "height": 1229,
       "aspect": 0.9764,
-      "animationCount": 6,
+      "animationCount": 3,
       "textCount": 19,
-      "shapeCount": 15,
+      "shapeCount": 14,
       "reducedMotion": true
     },
     {
@@ -8288,9 +8288,9 @@
       "width": 680,
       "height": 1108,
       "aspect": 0.6137,
-      "animationCount": 6,
+      "animationCount": 3,
       "textCount": 20,
-      "shapeCount": 15,
+      "shapeCount": 14,
       "reducedMotion": true
     },
     {
@@ -8301,9 +8301,9 @@
       "width": 680,
       "height": 1108,
       "aspect": 0.6137,
-      "animationCount": 6,
+      "animationCount": 3,
       "textCount": 20,
-      "shapeCount": 15,
+      "shapeCount": 14,
       "reducedMotion": true
     }
   ]
