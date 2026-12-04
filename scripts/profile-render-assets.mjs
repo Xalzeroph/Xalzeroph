@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {hash} from './profile-platform-utils.mjs';
 import {fmt,svg,nativePalette,iconTone} from './profile-render-primitives.mjs';
 import {PROFILE_NATIVE_LAYOUT} from './profile-visual-contracts.mjs';
+import {prepareRasterDelivery} from './profile-raster-delivery.mjs';
 
 // Per-build asset ownership: source reads share in-flight promises.
 export function createAssetStore(ROOT){
@@ -12,12 +13,18 @@ export function createAssetStore(ROOT){
  const source=file=>{if(!sourceReads.has(file))sourceReads.set(file,fs.readFile(file));return sourceReads.get(file);};
  const readText=async file=>(await source(path.join(ROOT,file))).toString('utf8');
  const readJson=async file=>JSON.parse(await readText(file));
- const sourceHash=async file=>createHash('sha256').update(await source(path.join(ROOT,file))).digest('hex');
+ const sourceDigests=new Map();
+ const sourceHash=file=>{if(!sourceDigests.has(file))sourceDigests.set(file,source(path.join(ROOT,file)).then(data=>createHash('sha256').update(data).digest('hex')));return sourceDigests.get(file);};
  const write=async(file,s)=>{const data=Buffer.from(s,'utf8');const old=await fs.readFile(file).catch(()=>null);if(!old?.equals(data))await fs.writeFile(file,data)};
  const save=async(name,s)=>{generated.add(name);await write(path.join(A,name),s)};
  const pngCache=new Map();
  const dataUri=(file,mime)=>{const key=mime+'|'+file;if(!pngCache.has(key))pngCache.set(key,source(path.join(ROOT,file)).then(data=>'data:'+mime+';base64,'+data.toString('base64')));return pngCache.get(key);};
- const png=(key,theme)=>{const id=key+'-'+theme;if(!pngCache.has(id))pngCache.set(id,source(path.join(A,id+'.png')).then(data=>'data:image/png;base64,'+data.toString('base64')));return pngCache.get(id);};
+ let delivery;
+ const png=(key,theme)=>{
+  const name=key+'-'+theme+'.png';
+  delivery??=prepareRasterDelivery(ROOT,{sourceHash:name=>sourceHash('assets/atelier/'+name)});
+  return delivery.then(files=>{const {file,mime}=files[name];return dataUri('assets/atelier/'+file,mime);});
+ };
  const prune=async()=>{for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));};
  // Reuse only an artifact whose recipe and renderer closure are unchanged.
  const cacheFile=path.join(ROOT,'data','profile','render-cache.json');
