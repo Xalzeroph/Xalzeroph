@@ -1,9 +1,9 @@
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/hero-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/hero-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/hero-en-desktop-dark.svg">
-  <img src="./assets/atelier/hero-en-desktop-light.svg" width="100%" alt="Xalzeroph — Finding structure. Building systems.">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/hero-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/hero-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/hero-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/hero-en-desktop-light-naiwa.svg" width="100%" alt="Xalzeroph — Finding structure. Building systems.">
 </picture>
 </p>
 
@@ -15,7 +15,7 @@
 
 <a name="works"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-desktop-dark.svg"><img src="./assets/atelier/chapter-en-works-desktop-light.svg" width="100%" alt="01 · Works"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-works-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-en-works-desktop-light-naiwa.svg" width="100%" alt="01 · Works"></picture></h2>
 
 <blockquote>
 <h3 align="left">Publications</h3>
@@ -181,20 +181,20 @@
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html?scene=works#spatial">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/works-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/works-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/works-en-desktop-dark.svg">
-  <img src="./assets/atelier/works-en-desktop-light.svg" width="100%" alt="Public works · interactive view">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/works-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/works-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/works-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/works-en-desktop-light-naiwa.svg" width="100%" alt="Public works · interactive view">
 </picture>
 </a>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/source-composition-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-en-desktop-dark.svg">
-  <img src="./assets/atelier/source-composition-en-desktop-light.svg" width="100%" alt="Programming languages">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/source-composition-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/source-composition-en-desktop-light-naiwa.svg" width="100%" alt="Programming languages">
 </picture>
 </p>
 
@@ -207,8 +207,8 @@
 <table align="center" width="100%"><thead><tr><th align="left" width="43%">Repository / path</th><th align="right" width="13%">Files</th><th align="right" width="19%">Bytes</th><th align="right" width="25%">File share</th></tr></thead>
 <tbody>
 <tr><th align="left" colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">Structologics</a> · main<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-width-dark.svg"><img src="./assets/atelier/resource-width-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">Root files</a></td><td align="right" valign="middle">16</td><td align="right" valign="middle">177,191</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-e6780c2eb0ad7ce1-dark.svg"><img src="./assets/atelier/data-bar-e6780c2eb0ad7ce1-light.svg" width="112" height="20" align="absmiddle" alt="16 / 16"></picture>&nbsp;100.0%</td></tr>
-<tr><td align="left" valign="top"><strong>Total</strong></td><td align="right" valign="middle"><strong>16</strong></td><td align="right" valign="middle"><strong>177,191</strong></td><td align="right" valign="middle">100%</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">Root files</a></td><td align="right" valign="middle">16</td><td align="right" valign="middle">413,382</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-e6780c2eb0ad7ce1-dark.svg"><img src="./assets/atelier/data-bar-e6780c2eb0ad7ce1-light.svg" width="112" height="20" align="absmiddle" alt="16 / 16"></picture>&nbsp;100.0%</td></tr>
+<tr><td align="left" valign="top"><strong>Total</strong></td><td align="right" valign="middle"><strong>16</strong></td><td align="right" valign="middle"><strong>413,382</strong></td><td align="right" valign="middle">100%</td></tr>
 </tbody>
 <tbody>
 <tr><th align="left" colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main">MCFig</a> · main</th></tr>
@@ -412,7 +412,7 @@
 
 <a name="contributions"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-en-contributions-desktop-light.svg" width="100%" alt="02 · Collaboration"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-contributions-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-en-contributions-desktop-light-naiwa.svg" width="100%" alt="02 · Collaboration"></picture></h2>
 
 <blockquote>
 <h3 align="left">Contributed repositories</h3>
@@ -431,7 +431,7 @@
 <tbody>
 <tr><td align="left" valign="top" width="100%"><div><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-a201ed416fe62294-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/resource-title-a201ed416fe62294-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-a201ed416fe62294-desktop-dark.svg"><img src="./assets/atelier/resource-title-a201ed416fe62294-desktop-light.svg" align="absmiddle" alt="OpenHands/OpenHands · Public"></picture></a></div>
 <div>🙌 OpenHands: AI-Driven Development</div>
-<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,871</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,732</a> &nbsp; · &nbsp; 1 merged PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
+<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,877</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,734</a> &nbsp; · &nbsp; 1 merged PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
 <div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Latest merged PR · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Latest recorded PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · Closed</div>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-width-dark.svg"><img src="./assets/atelier/resource-width-light.svg" width="100%" height="1" align="right" alt=""></picture></td></tr>
@@ -485,10 +485,10 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/relations-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-en-desktop-dark.svg">
-  <img src="./assets/atelier/relations-en-desktop-light.svg" width="100%" alt="Contributions by repository">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/relations-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/relations-en-desktop-light-naiwa.svg" width="100%" alt="Contributions by repository">
 </picture>
 </p>
 
@@ -609,15 +609,15 @@
 
 <a name="impact"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-en-impact-desktop-light.svg" width="100%" alt="03 · Impact"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-impact-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-en-impact-desktop-light-naiwa.svg" width="100%" alt="03 · Impact"></picture></h2>
 
 <blockquote>
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/impact-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-desktop-dark.svg">
-  <img src="./assets/atelier/impact-en-desktop-light.svg" width="100%" alt="Repository impact and star history">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/impact-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/impact-en-desktop-light-naiwa.svg" width="100%" alt="Repository impact and star history">
 </picture>
 </p>
 
@@ -645,10 +645,10 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/health-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/health-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/health-en-desktop-dark.svg">
-  <img src="./assets/atelier/health-en-desktop-light.svg" width="100%" alt="Workflow status">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/health-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/health-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/health-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/health-en-desktop-light-naiwa.svg" width="100%" alt="Workflow status">
 </picture>
 </p>
 
@@ -667,16 +667,16 @@
 
 <a name="evolution"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-en-evolution-desktop-light.svg" width="100%" alt="04 · Evolution"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-evolution-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-en-evolution-desktop-light-naiwa.svg" width="100%" alt="04 · Evolution"></picture></h2>
 
 <blockquote>
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html#spatial">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-en-desktop-light.svg" width="100%" alt="3D contribution history · interactive view">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/evolution-en-desktop-light-naiwa.svg" width="100%" alt="3D contribution history · interactive view">
 </picture>
 </a>
 </p>
@@ -816,7 +816,7 @@
 
 <a name="about"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-about-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-desktop-dark.svg"><img src="./assets/atelier/chapter-en-about-desktop-light.svg" width="100%" alt="05 · Identity"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-about-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-en-about-desktop-light-naiwa.svg" width="100%" alt="05 · Identity"></picture></h2>
 
 <blockquote>
 <p align="center">Mathematical structures provide a common language for nature and engineering. Science discovers and describes these structures; engineering uses them to design and build systems.</p>
@@ -839,25 +839,23 @@
 
 </details>
 
-<p align="center"><img src="./assets/profile-maodie-pixel.svg" width="100%" alt="Animated desk pet"></p>
-
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html?scene=theory#spatial">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/theory-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/theory-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/theory-en-desktop-dark.svg">
-  <img src="./assets/atelier/theory-en-desktop-light.svg" width="100%" alt="Knowledge structure · interactive view">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/theory-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/theory-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/theory-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/theory-en-desktop-light-naiwa.svg" width="100%" alt="Knowledge structure · interactive view">
 </picture>
 </a>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-desktop-dark.svg">
-  <img src="./assets/atelier/knowledge-en-desktop-light.svg" width="100%" alt="Research topics by repository">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/knowledge-en-desktop-light-naiwa.svg" width="100%" alt="Research topics by repository">
 </picture>
 </p>
 
@@ -929,9 +927,9 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/footer-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/footer-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/footer-en-desktop-dark.svg">
-  <img src="./assets/atelier/footer-en-desktop-light.svg" width="100%" alt="From the unknown, through zero, toward infinity.">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/footer-en-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/footer-en-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/footer-en-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/footer-en-desktop-light-naiwa.svg" width="100%" alt="From the unknown, through zero, toward infinity.">
 </picture>
 </p>

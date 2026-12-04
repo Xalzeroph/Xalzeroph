@@ -1,9 +1,9 @@
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/hero-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/hero-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/hero-zh-desktop-dark.svg">
-  <img src="./assets/atelier/hero-zh-desktop-light.svg" width="100%" alt="Xalzeroph — Finding structure. Building systems.">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/hero-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/hero-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/hero-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/hero-zh-desktop-light-naiwa.svg" width="100%" alt="Xalzeroph — Finding structure. Building systems.">
 </picture>
 </p>
 
@@ -15,7 +15,7 @@
 
 <a name="works"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-works-desktop-light.svg" width="100%" alt="01 · 研究与工程成果"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-zh-works-desktop-light-naiwa.svg" width="100%" alt="01 · 研究与工程成果"></picture></h2>
 
 <blockquote>
 <h3 align="left">论文</h3>
@@ -181,20 +181,20 @@
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html?scene=works#spatial">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/works-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-desktop-dark.svg">
-  <img src="./assets/atelier/works-zh-desktop-light.svg" width="100%" alt="公开成果 · 交互视图">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/works-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/works-zh-desktop-light-naiwa.svg" width="100%" alt="公开成果 · 交互视图">
 </picture>
 </a>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/source-composition-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-desktop-dark.svg">
-  <img src="./assets/atelier/source-composition-zh-desktop-light.svg" width="100%" alt="编程语言">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/source-composition-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/source-composition-zh-desktop-light-naiwa.svg" width="100%" alt="编程语言">
 </picture>
 </p>
 
@@ -207,8 +207,8 @@
 <table align="center" width="100%"><thead><tr><th align="left" width="43%">仓库／路径</th><th align="right" width="13%">文件数</th><th align="right" width="19%">字节数</th><th align="right" width="25%">文件占比</th></tr></thead>
 <tbody>
 <tr><th align="left" colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">Structologics</a> · main<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-width-dark.svg"><img src="./assets/atelier/resource-width-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">根目录文件</a></td><td align="right" valign="middle">16</td><td align="right" valign="middle">177,191</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-e6780c2eb0ad7ce1-dark.svg"><img src="./assets/atelier/data-bar-e6780c2eb0ad7ce1-light.svg" width="112" height="20" align="absmiddle" alt="16 / 16"></picture>&nbsp;100.0%</td></tr>
-<tr><td align="left" valign="top"><strong>合计</strong></td><td align="right" valign="middle"><strong>16</strong></td><td align="right" valign="middle"><strong>177,191</strong></td><td align="right" valign="middle">100%</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">根目录文件</a></td><td align="right" valign="middle">16</td><td align="right" valign="middle">413,382</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-e6780c2eb0ad7ce1-dark.svg"><img src="./assets/atelier/data-bar-e6780c2eb0ad7ce1-light.svg" width="112" height="20" align="absmiddle" alt="16 / 16"></picture>&nbsp;100.0%</td></tr>
+<tr><td align="left" valign="top"><strong>合计</strong></td><td align="right" valign="middle"><strong>16</strong></td><td align="right" valign="middle"><strong>413,382</strong></td><td align="right" valign="middle">100%</td></tr>
 </tbody>
 <tbody>
 <tr><th align="left" colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main">MCFig</a> · main</th></tr>
@@ -412,7 +412,7 @@
 
 <a name="contributions"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-contributions-desktop-light.svg" width="100%" alt="02 · 开源协作"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-zh-contributions-desktop-light-naiwa.svg" width="100%" alt="02 · 开源协作"></picture></h2>
 
 <blockquote>
 <h3 align="left">参与贡献的仓库</h3>
@@ -431,7 +431,7 @@
 <tbody>
 <tr><td align="left" valign="top" width="100%"><div><a href="https://github.com/OpenHands/OpenHands"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-c61e242100889364-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/resource-title-c61e242100889364-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-title-c61e242100889364-desktop-dark.svg"><img src="./assets/atelier/resource-title-c61e242100889364-desktop-light.svg" align="absmiddle" alt="OpenHands/OpenHands · 公开"></picture></a></div>
 <div>🙌 OpenHands: AI-Driven Development</div>
-<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,871</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,732</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
+<div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,877</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,734</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a></div>
 <div><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近记录的 PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · 已关闭</div>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-width-dark.svg"><img src="./assets/atelier/resource-width-light.svg" width="100%" height="1" align="right" alt=""></picture></td></tr>
@@ -485,10 +485,10 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/relations-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-desktop-dark.svg">
-  <img src="./assets/atelier/relations-zh-desktop-light.svg" width="100%" alt="各仓库贡献">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/relations-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/relations-zh-desktop-light-naiwa.svg" width="100%" alt="各仓库贡献">
 </picture>
 </p>
 
@@ -609,15 +609,15 @@
 
 <a name="impact"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-impact-desktop-light.svg" width="100%" alt="03 · 影响与认可"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-impact-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-zh-impact-desktop-light-naiwa.svg" width="100%" alt="03 · 影响与认可"></picture></h2>
 
 <blockquote>
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/impact-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-desktop-dark.svg">
-  <img src="./assets/atelier/impact-zh-desktop-light.svg" width="100%" alt="仓库影响与星标历史">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/impact-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/impact-zh-desktop-light-naiwa.svg" width="100%" alt="仓库影响与星标历史">
 </picture>
 </p>
 
@@ -645,10 +645,10 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/health-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/health-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/health-zh-desktop-dark.svg">
-  <img src="./assets/atelier/health-zh-desktop-light.svg" width="100%" alt="工作流状态">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/health-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/health-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/health-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/health-zh-desktop-light-naiwa.svg" width="100%" alt="工作流状态">
 </picture>
 </p>
 
@@ -667,16 +667,16 @@
 
 <a name="evolution"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-evolution-desktop-light.svg" width="100%" alt="04 · 发展演化"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-evolution-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-zh-evolution-desktop-light-naiwa.svg" width="100%" alt="04 · 发展演化"></picture></h2>
 
 <blockquote>
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html#spatial">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="三维贡献历史 · 交互视图">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/evolution-zh-desktop-light-naiwa.svg" width="100%" alt="三维贡献历史 · 交互视图">
 </picture>
 </a>
 </p>
@@ -816,7 +816,7 @@
 
 <a name="about"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-about-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-about-desktop-light.svg" width="100%" alt="05 · 身份与思想"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-mobile-dark-naiwa.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-about-mobile-light-naiwa.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-desktop-dark-naiwa.svg"><img src="./assets/atelier/chapter-zh-about-desktop-light-naiwa.svg" width="100%" alt="05 · 身份与思想"></picture></h2>
 
 <blockquote>
 <p align="center">数学结构是认识自然与构建工程系统的共同语言。科学发现并描述结构，工程运用结构来设计和构建系统。</p>
@@ -839,25 +839,23 @@
 
 </details>
 
-<p align="center"><img src="./assets/profile-maodie-pixel.svg" width="100%" alt="动态桌宠"></p>
-
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html?scene=theory#spatial">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/theory-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-desktop-dark.svg">
-  <img src="./assets/atelier/theory-zh-desktop-light.svg" width="100%" alt="知识结构 · 交互视图">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/theory-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/theory-zh-desktop-light-naiwa.svg" width="100%" alt="知识结构 · 交互视图">
 </picture>
 </a>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-desktop-dark.svg">
-  <img src="./assets/atelier/knowledge-zh-desktop-light.svg" width="100%" alt="仓库与研究主题">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/knowledge-zh-desktop-light-naiwa.svg" width="100%" alt="仓库与研究主题">
 </picture>
 </p>
 
@@ -929,9 +927,9 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/footer-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/footer-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/footer-zh-desktop-dark.svg">
-  <img src="./assets/atelier/footer-zh-desktop-light.svg" width="100%" alt="从未知，经零，走向无穷。">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/footer-zh-mobile-dark-naiwa.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/footer-zh-mobile-light-naiwa.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/footer-zh-desktop-dark-naiwa.svg">
+  <img src="./assets/atelier/footer-zh-desktop-light-naiwa.svg" width="100%" alt="从未知，经零，走向无穷。">
 </picture>
 </p>
