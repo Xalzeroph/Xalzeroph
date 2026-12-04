@@ -20,10 +20,10 @@
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-works-desktop-light.svg" width="100%" alt="01 · 研究与工程成果"></picture></h2>
 
 <blockquote>
-<h3 align="left">论文与研究成果</h3>
+<h3 align="left">论文</h3>
 
 <blockquote>
-<p align="left">ORCID 与 Crossref 当前没有公开成果记录。 · <a href="https://orcid.org/0009-0000-1782-2981">查看 ORCID 记录</a></p>
+<p align="left">ORCID 与 Crossref 暂无论文记录。 · <a href="https://orcid.org/0009-0000-1782-2981">查看 ORCID 记录</a></p>
 </blockquote>
 
 <h3 align="left">代码仓库 · 12</h3>
@@ -36,7 +36,7 @@
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Charterion">Charterion</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;5</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;2</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion/fork">创建派生</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;5</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;2</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Charterion/fork">Fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最新版本 <a href="https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0">v0.5.0</a> · 2026-08-31</td></tr>
 </tbody></table>
 
@@ -45,7 +45,7 @@ Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orche
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/AnchorBell">AnchorBell</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-d9aa89fdd15ad5c4-dark.svg"><img src="./assets/atelier/language-dot-d9aa89fdd15ad5c4-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Rust &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;3</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell/fork">创建派生</a></td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-d9aa89fdd15ad5c4-dark.svg"><img src="./assets/atelier/language-dot-d9aa89fdd15ad5c4-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Rust &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;3</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/AnchorBell/fork">Fork</a></td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -53,7 +53,7 @@ AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - repr
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Noetrium">Noetrium</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium/fork">创建派生</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Noetrium/fork">Fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最新版本 <a href="https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0">v1.0.0</a> · 2026-10-13</td></tr>
 </tbody></table>
 </blockquote>
@@ -66,14 +66,14 @@ Noetrium — reproducible research infrastructure for AI agents: experiments, mo
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; GPL-3.0 &nbsp; · &nbsp; 推送 2026-12-02 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/fork">创建派生</a></td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; GPL-3.0 &nbsp; · &nbsp; 最近推送 2026-12-02 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/fork">Fork</a></td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
 <tbody>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/vehicle-window-restoration">vehicle-window-restoration</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration/fork">创建派生</a></td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/vehicle-window-restoration/fork">Fork</a></td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -81,7 +81,7 @@ Programmatic native Minecraft scientific figures, Blender optics and vector publ
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/math_modeling-agent">math_modeling-agent</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 a math_modeling-agent<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent/fork">创建派生</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/math_modeling-agent/fork">Fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最新版本 <a href="https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0">v1.0</a> · 2026-05-11</td></tr>
 </tbody></table>
 </blockquote>
@@ -94,9 +94,9 @@ a math_modeling-agent<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/nanobot">nanobot</a></strong> &nbsp;<code>派生</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps<br>
-<a href="https://github.com/Xalzeroph/nanobot/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/nanobot/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; MIT &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/nanobot">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/nanobot/fork">创建派生</a><br>
+<a href="https://github.com/Xalzeroph/nanobot/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/nanobot/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; MIT &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/nanobot">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/nanobot/fork">Fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;派生自 <a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 <a href="https://github.com/HKUDS/nanobot/pull/5867">#5867 · fix(files): decode BOM-marked text correctly</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR <a href="https://github.com/HKUDS/nanobot/pull/5867">#5867 · fix(files): decode BOM-marked text correctly</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;网站／文档 <a href="https://nanobot.wiki">https://nanobot.wiki</a></td></tr>
 </tbody></table>
 
@@ -105,9 +105,9 @@ Ultra-lightweight, open-source, self-hosted personal AI agent framework in Pytho
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/IsaacLab">IsaacLab</a></strong> &nbsp;<code>派生</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Unified framework for robot learning with multi-physics/renderer support<br>
-<a href="https://github.com/Xalzeroph/IsaacLab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/IsaacLab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; BSD-3-Clause &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/IsaacLab">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/IsaacLab/fork">创建派生</a><br>
+<a href="https://github.com/Xalzeroph/IsaacLab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/IsaacLab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; BSD-3-Clause &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/IsaacLab">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/IsaacLab/fork">Fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;派生自 <a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 <a href="https://github.com/isaac-sim/IsaacLab/pull/7893">#7893 · Fix DelayBuffer state mutation on invalid lag</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR <a href="https://github.com/isaac-sim/IsaacLab/pull/7893">#7893 · Fix DelayBuffer state mutation on invalid lag</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;网站／文档 <a href="https://isaac-sim.github.io/IsaacLab">https://isaac-sim.github.io/IsaacLab</a></td></tr>
 </tbody></table>
 
@@ -116,7 +116,7 @@ Unified framework for robot learning with multi-physics/renderer support<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/lerobot">lerobot</a></strong> &nbsp;<code>派生</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot/fork">创建派生</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; Apache-2.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/lerobot/fork">Fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;派生自 <a href="https://github.com/huggingface/lerobot">huggingface/lerobot</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;网站／文档 <a href="https://huggingface.co/docs/lerobot">https://huggingface.co/docs/lerobot</a></td></tr>
 </tbody></table>
@@ -126,27 +126,27 @@ Unified framework for robot learning with multi-physics/renderer support<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/mineflayer">mineflayer</a></strong> &nbsp;<code>派生</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-b27ad06d123c6145-dark.svg"><img src="./assets/atelier/language-dot-b27ad06d123c6145-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;JavaScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; MIT &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer/fork">创建派生</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-b27ad06d123c6145-dark.svg"><img src="./assets/atelier/language-dot-b27ad06d123c6145-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;JavaScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; MIT &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/mineflayer/fork">Fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;派生自 <a href="https://github.com/PrismarineJS/mineflayer">PrismarineJS/mineflayer</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;网站／文档 <a href="https://prismarinejs.github.io/mineflayer/">https://prismarinejs.github.io/mineflayer/</a></td></tr>
 </tbody></table>
 </blockquote>
 
 <blockquote>
-<h4 align="left">主页与基础设施 · 2</h4>
+<h4 align="left">基础设施 · 2</h4>
 
 <table align="center" width="100%">
 <tbody>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Xalzeroph.github.io">Xalzeroph.github.io</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-b27ad06d123c6145-dark.svg"><img src="./assets/atelier/language-dot-b27ad06d123c6145-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;JavaScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io/fork">创建派生</a></td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-b27ad06d123c6145-dark.svg"><img src="./assets/atelier/language-dot-b27ad06d123c6145-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;JavaScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph.github.io/fork">Fork</a></td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
 <tbody>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Xalzeroph">Xalzeroph</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-b27ad06d123c6145-dark.svg"><img src="./assets/atelier/language-dot-b27ad06d123c6145-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;JavaScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph/fork">创建派生</a></td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-b27ad06d123c6145-dark.svg"><img src="./assets/atelier/language-dot-b27ad06d123c6145-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;JavaScript &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Xalzeroph/fork">Fork</a></td></tr>
 </tbody></table>
 </blockquote>
 
@@ -162,7 +162,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset">vehicle-window-restoration-dataset</a></strong> &nbsp;<code>数据集</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 38 下载 &nbsp; · &nbsp; 0 点赞 &nbsp; · &nbsp; 2026-09-10
-<details><summary>Vehicle Window Restoration Dataset Research data for vehicle-window and windshield image restoration, focused on two degradation factors: reflection contamination caused by glass surfaces; low-light exposure and sensor degradation. The project has two evaluation lines: Single-frame restoration: recover the transmitted scene from one degraded… · 完整描述</summary><p>Vehicle Window Restoration Dataset Research data for vehicle-window and windshield image restoration, focused on two degradation factors: reflection contamination caused by glass surfaces; low-light exposure and sensor degradation. The project has two evaluation lines: Single-frame restoration: recover the transmitted scene from one degraded image. Multi-frame/video restoration: use neighboring frames while preserving layer-aware temporal consistency. Current… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset.</p></details></td></tr>
+<details><summary>Vehicle Window Restoration Dataset Research data for vehicle-window and windshield image restoration, focused on two degradation factors: reflection contamination caused by glass surfaces; low-light exposure and sensor degradation. The project has two evaluation lines: Single-frame restoration: recover the transmitted scene from one degraded… · 查看完整描述</summary><p>Vehicle Window Restoration Dataset Research data for vehicle-window and windshield image restoration, focused on two degradation factors: reflection contamination caused by glass surfaces; low-light exposure and sensor degradation. The project has two evaluation lines: Single-frame restoration: recover the transmitted scene from one degraded image. Multi-frame/video restoration: use neighboring frames while preserving layer-aware temporal consistency. Current… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset.</p></details></td></tr>
 </tbody></table>
 </blockquote>
 
@@ -172,7 +172,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/works-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/works-zh-desktop-dark.svg">
-  <img src="./assets/atelier/works-zh-desktop-light.svg" width="100%" alt="全部公开资源的整体几何 · 打开交互视图">
+  <img src="./assets/atelier/works-zh-desktop-light.svg" width="100%" alt="公开成果 · 交互视图">
 </picture>
 </a>
 </p>
@@ -182,15 +182,15 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/source-composition-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-desktop-dark.svg">
-  <img src="./assets/atelier/source-composition-zh-desktop-light.svg" width="100%" alt="精确源码构成">
+  <img src="./assets/atelier/source-composition-zh-desktop-light.svg" width="100%" alt="编程语言">
 </picture>
 </p>
 
-<h3 align="left">工程结构与依赖</h3>
+<h3 align="left">源码与依赖</h3>
 
 <blockquote>
 <details>
-<summary><b>完整源码分区</b></summary>
+<summary><b>仓库文件与大小</b></summary>
 
 <table align="center" width="100%"><thead><tr><th align="left" width="43%">仓库／路径</th><th align="right" width="13%">文件数</th><th align="right" width="19%">字节数</th><th align="right" width="25%">文件占比</th></tr></thead>
 <tbody>
@@ -273,7 +273,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 
 <blockquote>
 <details>
-<summary><b>声明依赖图谱</b></summary>
+<summary><b>项目依赖</b></summary>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">
@@ -281,12 +281,12 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-1-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-zh-1-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-1-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-zh-1-desktop-light.svg" width="100%" alt="vehicle-window-restoration · 声明依赖">
+  <img src="./assets/atelier/detail-manifests-zh-1-desktop-light.svg" width="100%" alt="vehicle-window-restoration · 项目依赖">
 </picture>
 </a>
 </p>
 
-<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;vehicle-window-restoration · 依赖清单</strong></p><ul><li><a href="https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt">requirements.txt</a> · pypi · 123 B</li></ul>
+<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;vehicle-window-restoration · 依赖文件</strong></p><ul><li><a href="https://github.com/Xalzeroph/vehicle-window-restoration/blob/main/requirements.txt">requirements.txt</a> · pypi · 123 B</li></ul>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Noetrium/tree/main">
@@ -294,12 +294,12 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-2-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-zh-2-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-2-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-zh-2-desktop-light.svg" width="100%" alt="Noetrium · 声明依赖">
+  <img src="./assets/atelier/detail-manifests-zh-2-desktop-light.svg" width="100%" alt="Noetrium · 项目依赖">
 </picture>
 </a>
 </p>
 
-<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;Noetrium · 依赖清单</strong></p><ul><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/bootstrap/Dockerfile">deploy/bootstrap/Dockerfile</a> · oci · 1,733 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/compose.yaml">deploy/compose.yaml</a> · oci · 1,270 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/Dockerfile">deploy/Dockerfile</a> · oci · 3,047 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/compose.yaml">deploy/environments/base/compose.yaml</a> · oci · 937 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/Dockerfile">deploy/environments/base/Dockerfile</a> · oci · 1,074 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/compose.yaml">deploy/environments/embodied/compose.yaml</a> · oci · 981 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/Dockerfile">deploy/environments/embodied/Dockerfile</a> · oci · 1,252 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/compose.yaml">deploy/environments/gui/compose.yaml</a> · oci · 956 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/Dockerfile">deploy/environments/gui/Dockerfile</a> · oci · 1,181 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/compose.yaml">deploy/environments/minecraft/compose.yaml</a> · oci · 1,390 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/Dockerfile">deploy/environments/minecraft/Dockerfile</a> · oci · 3,095 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/compose.yaml">deploy/environments/software/compose.yaml</a> · oci · 981 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/Dockerfile">deploy/environments/software/Dockerfile</a> · oci · 1,218 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/compose.yaml">deploy/environments/web/compose.yaml</a> · oci · 956 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/Dockerfile">deploy/environments/web/Dockerfile</a> · oci · 1,165 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/test/Dockerfile">deploy/test/Dockerfile</a> · oci · 215 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json">noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json</a> · npm · noetrium-minecraft-mineflayer-bridge · 403 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml">pyproject.toml</a> · pypi · noetrium · 2,194 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/research/benchmarks/alfworld/runtime/Dockerfile">research/benchmarks/alfworld/runtime/Dockerfile</a> · oci · 2,515 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/rust/Cargo.toml">sdk/rust/Cargo.toml</a> · cargo · noetrium-machine-sdk · 194 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/typescript/package.json">sdk/typescript/package.json</a> · npm · @noetrium/machine-sdk · 152 B</li></ul>
+<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;Noetrium · 依赖文件</strong></p><ul><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/bootstrap/Dockerfile">deploy/bootstrap/Dockerfile</a> · oci · 1,733 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/compose.yaml">deploy/compose.yaml</a> · oci · 1,270 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/Dockerfile">deploy/Dockerfile</a> · oci · 3,047 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/compose.yaml">deploy/environments/base/compose.yaml</a> · oci · 937 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/base/Dockerfile">deploy/environments/base/Dockerfile</a> · oci · 1,074 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/compose.yaml">deploy/environments/embodied/compose.yaml</a> · oci · 981 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/embodied/Dockerfile">deploy/environments/embodied/Dockerfile</a> · oci · 1,252 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/compose.yaml">deploy/environments/gui/compose.yaml</a> · oci · 956 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/gui/Dockerfile">deploy/environments/gui/Dockerfile</a> · oci · 1,181 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/compose.yaml">deploy/environments/minecraft/compose.yaml</a> · oci · 1,390 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/minecraft/Dockerfile">deploy/environments/minecraft/Dockerfile</a> · oci · 3,095 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/compose.yaml">deploy/environments/software/compose.yaml</a> · oci · 981 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/software/Dockerfile">deploy/environments/software/Dockerfile</a> · oci · 1,218 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/compose.yaml">deploy/environments/web/compose.yaml</a> · oci · 956 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/environments/web/Dockerfile">deploy/environments/web/Dockerfile</a> · oci · 1,165 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/deploy/test/Dockerfile">deploy/test/Dockerfile</a> · oci · 215 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json">noetrium_platform/capabilities/environment/minecraft/providers/assets/mineflayer_bridge/package.json</a> · npm · noetrium-minecraft-mineflayer-bridge · 403 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/pyproject.toml">pyproject.toml</a> · pypi · noetrium · 2,194 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/research/benchmarks/alfworld/runtime/Dockerfile">research/benchmarks/alfworld/runtime/Dockerfile</a> · oci · 2,515 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/rust/Cargo.toml">sdk/rust/Cargo.toml</a> · cargo · noetrium-machine-sdk · 194 B</li><li><a href="https://github.com/Xalzeroph/Noetrium/blob/main/sdk/typescript/package.json">sdk/typescript/package.json</a> · npm · @noetrium/machine-sdk · 152 B</li></ul>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/AnchorBell/tree/main">
@@ -307,12 +307,12 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-3-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-zh-3-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-3-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-zh-3-desktop-light.svg" width="100%" alt="AnchorBell · 声明依赖">
+  <img src="./assets/atelier/detail-manifests-zh-3-desktop-light.svg" width="100%" alt="AnchorBell · 项目依赖">
 </picture>
 </a>
 </p>
 
-<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;AnchorBell · 依赖清单</strong></p><ul><li><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml">Cargo.toml</a> · cargo · 387 B</li><li><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/engine/Cargo.toml">engine/Cargo.toml</a> · cargo · anchorbell-engine · 951 B</li></ul>
+<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;AnchorBell · 依赖文件</strong></p><ul><li><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/Cargo.toml">Cargo.toml</a> · cargo · 387 B</li><li><a href="https://github.com/Xalzeroph/AnchorBell/blob/main/engine/Cargo.toml">engine/Cargo.toml</a> · cargo · anchorbell-engine · 951 B</li></ul>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Charterion/tree/main">
@@ -320,12 +320,12 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-4-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-zh-4-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-4-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-zh-4-desktop-light.svg" width="100%" alt="Charterion · 声明依赖">
+  <img src="./assets/atelier/detail-manifests-zh-4-desktop-light.svg" width="100%" alt="Charterion · 项目依赖">
 </picture>
 </a>
 </p>
 
-<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;Charterion · 依赖清单</strong></p><ul><li><a href="https://github.com/Xalzeroph/Charterion/blob/main/package.json">package.json</a> · npm · charterion · 4,468 B</li></ul>
+<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;Charterion · 依赖文件</strong></p><ul><li><a href="https://github.com/Xalzeroph/Charterion/blob/main/package.json">package.json</a> · npm · charterion · 4,468 B</li></ul>
 
 <p align="center">
 <a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">
@@ -333,25 +333,25 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-5-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-zh-5-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-zh-5-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-zh-5-desktop-light.svg" width="100%" alt="math_modeling-agent · 声明依赖">
+  <img src="./assets/atelier/detail-manifests-zh-5-desktop-light.svg" width="100%" alt="math_modeling-agent · 项目依赖">
 </picture>
 </a>
 </p>
 
-<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;math_modeling-agent · 依赖清单</strong></p><ul><li><a href="https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt">requirements.txt</a> · pypi · 751 B</li></ul>
+<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;math_modeling-agent · 依赖文件</strong></p><ul><li><a href="https://github.com/Xalzeroph/math_modeling-agent/blob/master/requirements.txt">requirements.txt</a> · pypi · 751 B</li></ul>
 
 </details>
 </blockquote>
 
 <details>
-<summary><b>共同声明包依赖</b></summary>
+<summary><b>共同依赖</b></summary>
 
 <p align="center">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/typed-relations-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/typed-relations-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/typed-relations-zh-desktop-dark.svg">
-  <img src="./assets/atelier/typed-relations-zh-desktop-light.svg" width="100%" alt="共同声明包依赖">
+  <img src="./assets/atelier/typed-relations-zh-desktop-light.svg" width="100%" alt="共同依赖">
 </picture>
 </p>
 
@@ -359,9 +359,9 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 
 <blockquote>
 <details>
-<summary><b>版本发布记录 · 4</b></summary>
+<summary><b>版本发布历史 · 4</b></summary>
 
-<table align="center" width="100%"><thead><tr><th align="left" width="60%">版本发布</th><th align="left" width="22%">状态</th><th align="left" width="18%">发布时间</th></tr></thead>
+<table align="center" width="100%"><thead><tr><th align="left" width="60%">版本</th><th align="left" width="22%">状态</th><th align="left" width="18%">发布日期</th></tr></thead>
 <tbody>
 <tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Noetrium<br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0">Noetrium v1.0.0</a></strong><br>v1.0.0</td><td align="left" valign="middle"><code>正式发布</code></td><td align="left" valign="middle">2026-10-13</td></tr>
@@ -387,7 +387,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-contributions-desktop-light.svg" width="100%" alt="02 · 开源协作"></picture></h2>
 
 <blockquote>
-<h3 align="left">开源贡献作品集</h3>
+<h3 align="left">参与贡献的仓库</h3>
 
 <blockquote>
 <table align="center" width="100%">
@@ -395,8 +395,8 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/HKUDS/nanobot">HKUDS/nanobot</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Your lightweight open-source personal agent.<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;50,535</a> &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;8,798</a> &nbsp; · &nbsp; 2 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot/fork">创建派生</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #5867 <a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a> · 2026-09-22</td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;50,536</a> &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;8,798</a> &nbsp; · &nbsp; 2 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/HKUDS/nanobot/fork">Fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #5867 <a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a> · 2026-09-22</td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -404,9 +404,9 @@ Your lightweight open-source personal agent.<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 🙌 OpenHands: AI-Driven Development<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,839</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">创建派生</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近观测 PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · 已关闭</td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,840</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近记录的 PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · 已关闭</td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -414,8 +414,8 @@ Your lightweight open-source personal agent.<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/isaac-sim/IsaacLab">isaac-sim/IsaacLab</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Unified framework for robot learning with multi-physics/renderer support<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;8,791</a> &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;4,043</a> &nbsp; · &nbsp; 2 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab/fork">创建派生</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #7893 <a href="https://github.com/isaac-sim/IsaacLab/pull/7893">Fix DelayBuffer state mutation on invalid lag</a> · 2026-09-22</td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;8,791</a> &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;4,043</a> &nbsp; · &nbsp; 2 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/isaac-sim/IsaacLab/fork">Fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #7893 <a href="https://github.com/isaac-sim/IsaacLab/pull/7893">Fix DelayBuffer state mutation on invalid lag</a> · 2026-09-22</td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -423,8 +423,8 @@ Unified framework for robot learning with multi-physics/renderer support<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/00zero-zero/pair-engineering-lab">00zero-zero/pair-engineering-lab</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Independent, reviewable engineering contributions for real pair-programming and collaboration practice.<br>
-<a href="https://github.com/00zero-zero/pair-engineering-lab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/pair-engineering-lab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 99 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/pair-engineering-lab">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/pair-engineering-lab/fork">创建派生</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #100 <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100">docs: add Secret rotation</a> · 2026-09-21</td></tr>
+<a href="https://github.com/00zero-zero/pair-engineering-lab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/pair-engineering-lab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 99 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/pair-engineering-lab">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/pair-engineering-lab/fork">Fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #100 <a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100">docs: add Secret rotation</a> · 2026-09-21</td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -432,8 +432,8 @@ Independent, reviewable engineering contributions for real pair-programming and 
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes">00zero-zero/agent-runtime-engineering-notes</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Engineering notes on agent runtimes, orchestration, observability, and experiment systems.<br>
-<a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 58 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/fork">创建派生</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #73 <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a> · 2026-09-22</td></tr>
+<a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 58 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/fork">Fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #73 <a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a> · 2026-09-22</td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -441,8 +441,8 @@ Engineering notes on agent runtimes, orchestration, observability, and experimen
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/00zero-zero/github-collaboration-lab">00zero-zero/github-collaboration-lab</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Practical Git and GitHub collaboration patterns, multi-account workflows, review practices, and reproducible examples.<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-55947b6cce205ad3-dark.svg"><img src="./assets/atelier/language-dot-55947b6cce205ad3-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;PowerShell &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 16 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab/fork">创建派生</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #38 <a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38">chore: add markdownlint configuration</a> · 2026-09-21</td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-55947b6cce205ad3-dark.svg"><img src="./assets/atelier/language-dot-55947b6cce205ad3-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;PowerShell &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 16 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/github-collaboration-lab/fork">Fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #38 <a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38">chore: add markdownlint configuration</a> · 2026-09-21</td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -450,8 +450,8 @@ Practical Git and GitHub collaboration patterns, multi-account workflows, review
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/00zero-zero/research-reproducibility-notes">00zero-zero/research-reproducibility-notes</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Practical notes on reproducible experiments, Git workflows, and research infrastructure.<br>
-<a href="https://github.com/00zero-zero/research-reproducibility-notes/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/research-reproducibility-notes/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 10 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/research-reproducibility-notes">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/research-reproducibility-notes/fork">创建派生</a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #20 <a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20">docs: add hardware provenance guide</a> · 2026-09-21</td></tr>
+<a href="https://github.com/00zero-zero/research-reproducibility-notes/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/research-reproducibility-notes/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; 10 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/research-reproducibility-notes">添加星标</a> &nbsp; · &nbsp; <a href="https://github.com/00zero-zero/research-reproducibility-notes/fork">Fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并的 PR · #20 <a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20">docs: add hardware provenance guide</a> · 2026-09-21</td></tr>
 </tbody></table>
 </blockquote>
 
@@ -460,13 +460,13 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/relations-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/relations-zh-desktop-dark.svg">
-  <img src="./assets/atelier/relations-zh-desktop-light.svg" width="100%" alt="外部协作贡献分布">
+  <img src="./assets/atelier/relations-zh-desktop-light.svg" width="100%" alt="各仓库贡献">
 </picture>
 </p>
 
 <blockquote>
 <details>
-<summary><b>PR 编年记录</b></summary>
+<summary><b>PR 历史</b></summary>
 
 <table align="center" width="100%"><thead><tr><th align="left" width="65%">合并请求</th><th align="left" width="17%">状态</th><th align="left" width="18%">日期</th></tr></thead>
 <tbody>
@@ -544,26 +544,26 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 </tbody>
 <tbody>
 <tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;PrismarineJS/mineflayer · 10</th></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4150">fix: remove stale sleep listener after bed timeout</a></strong><br>PrismarineJS/mineflayer #4150</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-11-17</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4156">fix(bed): remove sleep listener after timeout</a></strong><br>PrismarineJS/mineflayer #4156</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-10</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4153">Fix empty title text components</a></strong><br>PrismarineJS/mineflayer #4153</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-10</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4155">Restore book state after write failures</a></strong><br>PrismarineJS/mineflayer #4155</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-10</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4154">Clear stale scoreboard display slots</a></strong><br>PrismarineJS/mineflayer #4154</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-10</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4149">Fix overlapping chat patterns after partial pattern sets</a></strong><br>PrismarineJS/mineflayer #4149</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-10</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4148">Fix entity placement wait after unrelated spawns</a></strong><br>PrismarineJS/mineflayer #4148</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-10</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4151">fix: keep waiting for the placed entity</a></strong><br>PrismarineJS/mineflayer #4151</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-03</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4133">Fix explosion damage calculations for non-player entity sizes</a></strong><br>PrismarineJS/mineflayer #4133</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-03</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4152">fix: handle rejected creative slot clears</a></strong><br>PrismarineJS/mineflayer #4152</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-03</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4150">fix: remove stale sleep listener after bed timeout</a></strong><br>PrismarineJS/mineflayer #4150</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-11-17</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4156">fix(bed): remove sleep listener after timeout</a></strong><br>PrismarineJS/mineflayer #4156</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-10</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4153">Fix empty title text components</a></strong><br>PrismarineJS/mineflayer #4153</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-10</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4155">Restore book state after write failures</a></strong><br>PrismarineJS/mineflayer #4155</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-10</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4154">Clear stale scoreboard display slots</a></strong><br>PrismarineJS/mineflayer #4154</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-10</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4149">Fix overlapping chat patterns after partial pattern sets</a></strong><br>PrismarineJS/mineflayer #4149</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-10</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4148">Fix entity placement wait after unrelated spawns</a></strong><br>PrismarineJS/mineflayer #4148</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-10</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4151">fix: keep waiting for the placed entity</a></strong><br>PrismarineJS/mineflayer #4151</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-03</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4133">Fix explosion damage calculations for non-player entity sizes</a></strong><br>PrismarineJS/mineflayer #4133</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-03</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4152">fix: handle rejected creative slot clears</a></strong><br>PrismarineJS/mineflayer #4152</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-03</td></tr>
 </tbody>
 <tbody>
 <tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;isaac-sim/IsaacLab · 2</th></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7901">fix(physx): handle collection deletion events safely</a></strong><br>isaac-sim/IsaacLab #7901</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-19</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7901">fix(physx): handle collection deletion events safely</a></strong><br>isaac-sim/IsaacLab #7901</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-19</td></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7902">fix(frame-transformer): keep duplicate implicit offsets distinct</a></strong><br>isaac-sim/IsaacLab #7902</td><td align="left" valign="middle"><code>已合并</code></td><td align="left" valign="middle">2026-09-21</td></tr>
 </tbody>
 <tbody>
 <tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;huggingface/lerobot · 2</th></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/huggingface/lerobot/pull/4680">Fix programmatic policy loading of checkpoint processors</a></strong><br>huggingface/lerobot #4680</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-10-02</td></tr>
-<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/huggingface/lerobot/pull/4683">fix(record): persist action returned by robot</a></strong><br>huggingface/lerobot #4683</td><td align="left" valign="middle"><code>开放中</code></td><td align="left" valign="middle">2026-09-23</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/huggingface/lerobot/pull/4680">Fix programmatic policy loading of checkpoint processors</a></strong><br>huggingface/lerobot #4680</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-10-02</td></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/huggingface/lerobot/pull/4683">fix(record): persist action returned by robot</a></strong><br>huggingface/lerobot #4683</td><td align="left" valign="middle"><code>待处理</code></td><td align="left" valign="middle">2026-09-23</td></tr>
 </tbody>
 <tbody>
 <tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;HKUDS/nanobot · 2</th></tr>
@@ -591,11 +591,11 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/impact-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-desktop-dark.svg">
-  <img src="./assets/atelier/impact-zh-desktop-light.svg" width="100%" alt="采用规模与观测星标历史">
+  <img src="./assets/atelier/impact-zh-desktop-light.svg" width="100%" alt="仓库影响与星标历史">
 </picture>
 </p>
 
-<h3 align="left">官方成就</h3>
+<h3 align="left">成就</h3>
 
 <blockquote>
 <p align="center"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="56" height="56" alt="Galaxy Brain ×4" title="Galaxy Brain ×4"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="56" height="56" alt="Pair Extraordinaire ×1" title="Pair Extraordinaire"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="56" height="56" alt="Pull Shark ×3" title="Pull Shark ×3"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="56" height="56" alt="Quickdraw ×1" title="Quickdraw"></a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="56" height="56" alt="YOLO ×1" title="YOLO"></a></p>
@@ -604,14 +604,14 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 </blockquote>
 
 <details>
-<summary><b>独立影响维度</b></summary>
+<summary><b>影响力概览</b></summary>
 
 <p align="center">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-overview-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/impact-overview-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-overview-zh-desktop-dark.svg">
-  <img src="./assets/atelier/impact-overview-zh-desktop-light.svg" width="100%" alt="独立影响维度">
+  <img src="./assets/atelier/impact-overview-zh-desktop-light.svg" width="100%" alt="影响力概览">
 </picture>
 </p>
 
@@ -622,16 +622,16 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/health-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/health-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/health-zh-desktop-dark.svg">
-  <img src="./assets/atelier/health-zh-desktop-light.svg" width="100%" alt="工程运行观测">
+  <img src="./assets/atelier/health-zh-desktop-light.svg" width="100%" alt="工作流状态">
 </picture>
 </p>
 
-<h3 align="left">工作流样本</h3>
+<h3 align="left">工作流运行记录</h3>
 
 <blockquote>
-<table align="center" width="100%"><thead><tr><th align="left" width="43%">仓库／工作流</th><th align="left" width="22%">最近运行</th><th align="left" width="35%">观测结果</th></tr></thead>
+<table align="center" width="100%"><thead><tr><th align="left" width="43%">仓库／工作流</th><th align="left" width="22%">最近运行</th><th align="left" width="35%">运行结果</th></tr></thead>
 <tbody>
-<tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;各仓库最近工作流运行<br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
+<tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;各仓库最近运行<br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-check-circle-fill-dark.svg"><img src="./assets/atelier/native-check-circle-fill-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422">Noetrium</a></strong></td><td align="left" valign="middle"><code>成功</code><br>2026-10-13</td><td align="left" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-c12a47b1cb6613db-dark.svg"><img src="./assets/atelier/data-bar-c12a47b1cb6613db-light.svg" width="112" height="20" align="absmiddle" alt="3/6 成功 · 3 失败"></picture><br>3/6 成功 · 3 失败</td></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-check-circle-fill-dark.svg"><img src="./assets/atelier/native-check-circle-fill-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293">AnchorBell</a></strong></td><td align="left" valign="middle"><code>成功</code><br>2026-09-23</td><td align="left" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-834ed85b2d73c28a-dark.svg"><img src="./assets/atelier/data-bar-834ed85b2d73c28a-light.svg" width="112" height="20" align="absmiddle" alt="8/10 成功 · 1 失败 · 1 其他"></picture><br>8/10 成功 · 1 失败 · 1 其他</td></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-check-circle-fill-dark.svg"><img src="./assets/atelier/native-check-circle-fill-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Charterion/actions/runs/35580859757">Charterion</a></strong></td><td align="left" valign="middle"><code>成功</code><br>2026-09-21</td><td align="left" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-c4283fe1b78e4169-dark.svg"><img src="./assets/atelier/data-bar-c4283fe1b78e4169-light.svg" width="112" height="20" align="absmiddle" alt="8/10 成功 · 2 失败"></picture><br>8/10 成功 · 2 失败</td></tr>
@@ -652,13 +652,13 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/evolution-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/evolution-zh-desktop-dark.svg">
-  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="三维贡献景观与生长蛇体 · 打开交互视图">
+  <img src="./assets/atelier/evolution-zh-desktop-light.svg" width="100%" alt="三维贡献历史 · 交互视图">
 </picture>
 </a>
 </p>
 
 <details>
-<summary><b>已记录结构演化</b></summary>
+<summary><b>项目发展历史</b></summary>
 
 <p align="center">
 <a href="https://xalzeroph.github.io/archive.html">
@@ -666,7 +666,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/history-overview-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/history-overview-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/history-overview-zh-desktop-dark.svg">
-  <img src="./assets/atelier/history-overview-zh-desktop-light.svg" width="100%" alt="观测结构演化">
+  <img src="./assets/atelier/history-overview-zh-desktop-light.svg" width="100%" alt="项目发展历史">
 </picture>
 </a>
 </p>
@@ -675,7 +675,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <blockquote>
 <details>
-<summary><b>其他历史里程碑</b></summary>
+<summary><b>其他里程碑</b></summary>
 
 <table align="center" width="100%"><thead><tr><th align="left" width="22%">日期</th><th align="left" width="53%">事件</th><th align="left" width="25%">类别</th></tr></thead>
 <tbody>
@@ -734,7 +734,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-about-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-about-desktop-light.svg" width="100%" alt="05 · 身份与思想"></picture></h2>
 
 <blockquote>
-<p align="center">数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。</p>
+<p align="center">数学结构是认识自然与构建工程系统的共同语言。科学发现并描述结构，工程运用结构来设计和构建系统。</p>
 
 <p align="center"><sub>Chengdu Sichuan · 开放合作</sub></p>
 
@@ -746,15 +746,15 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/identity-meaning-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/identity-meaning-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/identity-meaning-zh-desktop-dark.svg">
-  <img src="./assets/atelier/identity-meaning-zh-desktop-light.svg" width="100%" alt="动态身份几何">
+  <img src="./assets/atelier/identity-meaning-zh-desktop-light.svg" width="100%" alt="X / ZERO / ALEPH">
 </picture>
 </p>
 
-<p align="center"><b>X</b> 是代数未知量，<b>ZERO</b> 与 <b>ALEPH</b> 在 E 处重合，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。</p>
+<p align="center"><b>X</b> 代表未知量。<b>ZERO</b> 与 <b>ALEPH</b> 共享字母 E，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。</p>
 
 </details>
 
-<p align="center"><img src="./assets/profile-maodie-pixel.svg" width="100%" alt="动态耄耋桌宠"></p>
+<p align="center"><img src="./assets/profile-maodie-pixel.svg" width="100%" alt="动态桌宠"></p>
 
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html?scene=theory#spatial">
@@ -762,7 +762,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/theory-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/theory-zh-desktop-dark.svg">
-  <img src="./assets/atelier/theory-zh-desktop-light.svg" width="100%" alt="概念知识层级 · 打开交互视图">
+  <img src="./assets/atelier/theory-zh-desktop-light.svg" width="100%" alt="知识结构 · 交互视图">
 </picture>
 </a>
 </p>
@@ -772,20 +772,20 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/knowledge-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/knowledge-zh-desktop-dark.svg">
-  <img src="./assets/atelier/knowledge-zh-desktop-light.svg" width="100%" alt="研究主题关联矩阵">
+  <img src="./assets/atelier/knowledge-zh-desktop-light.svg" width="100%" alt="仓库与研究主题">
 </picture>
 </p>
 
 <blockquote>
 <details>
-<summary><b>其余知识星群</b></summary>
+<summary><b>更多研究主题</b></summary>
 
 <p align="center">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-1-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-zh-1-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-1-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-zh-1-desktop-light.svg" width="100%" alt="其余知识星群 1 / 4">
+  <img src="./assets/atelier/detail-knowledge-zh-1-desktop-light.svg" width="100%" alt="更多研究主题 1 / 4">
 </picture>
 </p>
 
@@ -794,7 +794,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-2-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-zh-2-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-2-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-zh-2-desktop-light.svg" width="100%" alt="其余知识星群 2 / 4">
+  <img src="./assets/atelier/detail-knowledge-zh-2-desktop-light.svg" width="100%" alt="更多研究主题 2 / 4">
 </picture>
 </p>
 
@@ -803,7 +803,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-3-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-zh-3-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-3-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-zh-3-desktop-light.svg" width="100%" alt="其余知识星群 3 / 4">
+  <img src="./assets/atelier/detail-knowledge-zh-3-desktop-light.svg" width="100%" alt="更多研究主题 3 / 4">
 </picture>
 </p>
 
@@ -812,7 +812,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-4-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-zh-4-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-zh-4-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-zh-4-desktop-light.svg" width="100%" alt="其余知识星群 4 / 4">
+  <img src="./assets/atelier/detail-knowledge-zh-4-desktop-light.svg" width="100%" alt="更多研究主题 4 / 4">
 </picture>
 </p>
 
@@ -822,7 +822,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <p align="center"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>
 
-<p align="center"><sub><a href="./profile-data.json">根据公开数据自动生成。</a></sub></p>
+<p align="center"><sub><a href="./profile-data.json">基于公开数据自动更新。</a></sub></p>
 
 <p align="center">
 <picture>
