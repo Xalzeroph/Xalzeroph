@@ -2,721 +2,725 @@
   "contract": "profile-event-stream-v1",
   "events": [
     {
-      "id": "02a5b2e3e5221e380d2b",
+      "id": "49b008e155361444e8df",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#41",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#41"
+      "key": "00zero-zero/github-collaboration-lab#38",
+      "occurredAt": "2026-09-21",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-04",
+      "pullRequest": "00zero-zero/github-collaboration-lab#38"
     },
     {
-      "id": "0b6c4039a8bb0ef3b2b4",
+      "id": "5251c5708a05ea6ef287",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#37",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#37"
+      "key": "00zero-zero/pair-engineering-lab#100",
+      "occurredAt": "2026-09-21",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-04",
+      "pullRequest": "00zero-zero/pair-engineering-lab#100"
     },
     {
-      "id": "0c398599f7238f958504",
+      "id": "8f1bdd7eb9d0d18249a5",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#64",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#64"
+      "key": "isaac-sim/IsaacLab#7902",
+      "occurredAt": "2026-09-21",
+      "pullRequest": "isaac-sim/IsaacLab#7902",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "0cd9bc261243d99cb416",
+      "id": "ead6fb1f303436617dc9",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#61",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#61"
+      "key": "00zero-zero/research-reproducibility-notes#20",
+      "occurredAt": "2026-09-21",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-04",
+      "pullRequest": "00zero-zero/research-reproducibility-notes#20"
     },
     {
-      "id": "1c2b28e9f906e0d2a675",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#39",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#39"
-    },
-    {
-      "id": "2441e3be036c36948e2a",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#70",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#70"
-    },
-    {
-      "id": "27500bbf2d8420150f2f",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#53",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#53"
-    },
-    {
-      "id": "28a011c039bd080ae031",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#51",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#51"
-    },
-    {
-      "id": "28d44ebe3e99cb7b95ac",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#65",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#65"
-    },
-    {
-      "id": "2db50ee8448eab491e05",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#26",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#26"
-    },
-    {
-      "id": "51913cf94b76fd1465a7",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#56",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#56"
-    },
-    {
-      "id": "530a2476b9f3c65fb4de",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#31",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#31"
-    },
-    {
-      "id": "59208ebac058d27b2f82",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#34",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#34"
-    },
-    {
-      "id": "5b21e3d934f4d0b95c90",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#54",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#54"
-    },
-    {
-      "id": "5d8a7fceb88f7083a177",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#42",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#42"
-    },
-    {
-      "id": "68337d881ab6a1338094",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#57",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#57"
-    },
-    {
-      "id": "6b7995c83414408e8db5",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#47",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#47"
-    },
-    {
-      "id": "6ff92e26bd92423d338e",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#35",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#35"
-    },
-    {
-      "id": "70a7a75ef14b17c697b9",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#49",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#49"
-    },
-    {
-      "id": "77ecd8bed9e763f37a24",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#29",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#29"
-    },
-    {
-      "id": "78c31cfa01e47679849c",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#68",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#68"
-    },
-    {
-      "id": "7c3149b59470be9e8658",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#27",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#27"
-    },
-    {
-      "id": "7e6062ab21964ea9cd9d",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#66",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#66"
-    },
-    {
-      "id": "81dbeb3ecc76121f2eab",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#63",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#63"
-    },
-    {
-      "id": "89413597d639183e936e",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#60",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#60"
-    },
-    {
-      "id": "8a94d9204346ae66d00b",
+      "id": "025f161eeca50f1d6b6c",
       "type": "ExternalPRMerged",
       "key": "HKUDS/nanobot#5868",
       "occurredAt": "2026-09-22",
-      "pullRequest": "HKUDS/nanobot#5868"
+      "pullRequest": "HKUDS/nanobot#5868",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "8b90f8a7600adaa77363",
+      "id": "07475ca8f6473f98ca43",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#71",
+      "key": "00zero-zero/agent-runtime-engineering-notes#61",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#71"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#61",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "93cafe636faef9014cc3",
+      "id": "0e502d84e25b70bfdad7",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#50",
+      "key": "00zero-zero/agent-runtime-engineering-notes#51",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#50"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#51",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "9bd27d750c491971ed04",
+      "id": "12ba460350273034c278",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#62",
+      "key": "00zero-zero/agent-runtime-engineering-notes#68",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#62"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#68",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "9e38ca01a4d0d418a589",
+      "id": "1512f43b5c95d1c84368",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#42",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#42",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "17f6e01921639b212e0c",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#31",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#31",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "1e83df45420fc79e6a61",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#53",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#53",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "1fc2c41e4259f6f5fdd8",
       "type": "ExternalPRMerged",
       "key": "00zero-zero/agent-runtime-engineering-notes#58",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#58"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#58",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "a5e8acb222ef1b4868a1",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#72",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#72"
-    },
-    {
-      "id": "aa73688dcccdd7ee44d4",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#73",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#73"
-    },
-    {
-      "id": "aaf4cd8dab86099459e2",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#32",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#32"
-    },
-    {
-      "id": "ac47475c27af466ee26d",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#48",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#48"
-    },
-    {
-      "id": "adbe486d73aa88ef5b5c",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#36",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#36"
-    },
-    {
-      "id": "aef4b71318348a6c16fc",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#28",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#28"
-    },
-    {
-      "id": "b135092e6763a1667fe2",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#38",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#38"
-    },
-    {
-      "id": "b38ac7a37048efd41075",
+      "id": "2cf213d356c13e76b1c1",
       "type": "ExternalPRMerged",
       "key": "00zero-zero/agent-runtime-engineering-notes#43",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#43"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#43",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "b6d4cb103368a4ec65a1",
+      "id": "32833060b0092eb1854f",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#46",
+      "key": "00zero-zero/agent-runtime-engineering-notes#49",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#46"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#49",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "b84620b3d63819bed618",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#67",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#67"
-    },
-    {
-      "id": "bb9b4990d4f8cbccff3f",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#33",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#33"
-    },
-    {
-      "id": "c336c4b3f4c2031ed912",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#30",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#30"
-    },
-    {
-      "id": "d602e3d043a8f036eb2a",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#55",
-      "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#55"
-    },
-    {
-      "id": "d67f1ba44088ea74f24d",
+      "id": "337610944780a0bc26db",
       "type": "ExternalPRMerged",
       "key": "00zero-zero/agent-runtime-engineering-notes#52",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#52"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#52",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "d987372ec74e5013614a",
+      "id": "3d4ac58a7242f32ad592",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#44",
+      "key": "00zero-zero/agent-runtime-engineering-notes#27",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#44"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#27",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "e1bc11c1dc0b6ad90beb",
+      "id": "3e23377156ac296e87ff",
       "type": "ExternalPRMerged",
-      "key": "HKUDS/nanobot#5867",
+      "key": "00zero-zero/agent-runtime-engineering-notes#55",
       "occurredAt": "2026-09-22",
-      "pullRequest": "HKUDS/nanobot#5867"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#55",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "e6dcaf92358017cf73fc",
+      "id": "3f4cfbebfacc99e557a7",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#45",
+      "key": "00zero-zero/agent-runtime-engineering-notes#28",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#45"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#28",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "ed8ea6a913af62efe61d",
+      "id": "438ee33d673b05970308",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#30",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#30",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "4b9a76d1d18811f35a35",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#73",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#73",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "4d0dd76d15318025cde7",
+      "type": "ExternalPRMerged",
+      "key": "isaac-sim/IsaacLab#7893",
+      "occurredAt": "2026-09-22",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-04",
+      "pullRequest": "isaac-sim/IsaacLab#7893"
+    },
+    {
+      "id": "4e019ce884fd9d3abd6b",
       "type": "ExternalPRMerged",
       "key": "00zero-zero/agent-runtime-engineering-notes#59",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#59"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#59",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "f752a2901618d6f58fb4",
+      "id": "5256551b27816036fa0a",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#69",
+      "key": "00zero-zero/agent-runtime-engineering-notes#70",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#69"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#70",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "fccfb0e732a5611b3102",
+      "id": "54f97610b99084f4ec81",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#57",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#57",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "559a1c8def014c6a384c",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#29",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#29",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "68580cc5792c548de4fd",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#26",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#26",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "7346757b678d6d491121",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#67",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#67",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "7470e0f42e72d0b950a4",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#54",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#54",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "7504404a3e480dcc92e3",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#41",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#41",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "79581967fe4720e20901",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#65",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#65",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "7fa6b09669610c484aff",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#62",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#62",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "8574969fd12aa5b491ed",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#35",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#35",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "85d139072b297dd9cf3a",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#37",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#37",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "86580a54e8e5f9c1aa6f",
       "type": "ExternalPRMerged",
       "key": "00zero-zero/agent-runtime-engineering-notes#40",
       "occurredAt": "2026-09-22",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#40"
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#40",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
     },
     {
-      "id": "15867d31e3617e1df4ce",
+      "id": "87329b54e046d5619afe",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#64",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#64",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "a03c0e289cd8c9752f18",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#72",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#72",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "a192af82051b8571b274",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#33",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#33",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "a221d2618704b4422125",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#48",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#48",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "a2cf353567cc85e8b934",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#34",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#34",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "ab8e518a33cae7cf9b14",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#46",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#46",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "aee24a9412326b2a1e71",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#38",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#38",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "af3490148507dbec1202",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#32",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#32",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "b884e6473a119c4a5fc1",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#45",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#45",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "bd35cff43f26a0efd7c9",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#44",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#44",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "bda890c115b02fd7761c",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#69",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#69",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "bf3699af03c48fde77a4",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#60",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#60",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "c7bb44b42ea44828f492",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#56",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#56",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "c95a4bb04e87a866fb58",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#71",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#71",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "cc2ebf8659e550f69659",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#50",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#50",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "da3c14ae58e9e57a19df",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#47",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#47",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "ddf1dfac35908189a86f",
+      "type": "ExternalPRMerged",
+      "key": "HKUDS/nanobot#5867",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "HKUDS/nanobot#5867",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "de5ebede56094cb6726e",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#63",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#63",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "efdb16e249a88391219b",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#39",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#39",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "f71df68392a0f1dac969",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#66",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#66",
+      "dateKind": "occurred",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "fce2ee1dd6e2246549df",
+      "type": "ExternalPRMerged",
+      "key": "00zero-zero/agent-runtime-engineering-notes#36",
+      "occurredAt": "2026-09-22",
+      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#36",
+      "dateKind": "observed",
+      "observedAt": "2026-09-22"
+    },
+    {
+      "id": "b0c6d4bfc657a2e27185",
       "type": "SubscriberMilestone",
       "key": "Noetrium:1",
       "occurredAt": "2026-09-24",
       "repository": "Noetrium",
       "milestone": 1,
-      "subscribers": 1
+      "subscribers": 1,
+      "dateKind": "observed",
+      "observedAt": "2026-09-24"
     },
     {
-      "id": "0281f67c3cc2063bc728",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#34",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#34"
+      "id": "0859009f200786892471",
+      "type": "ReleasePublished",
+      "key": "Noetrium@v1.0.0",
+      "occurredAt": "2026-10-13",
+      "release": "Noetrium@v1.0.0",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "07533fed4d70fb1cb764",
+      "id": "a942e4523ded6c56c265",
       "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#30",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#30"
+      "key": "OpenHands/OpenHands#17544",
+      "occurredAt": "2026-10-20",
+      "pullRequest": "OpenHands/OpenHands#17544",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "0e6021f6098d69830085",
       "type": "TopicEntered",
       "key": "native",
       "occurredAt": "2026-12-02",
-      "topic": "native"
+      "topic": "native",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "14a02df98fa2b6049427",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#32",
+      "id": "1609f0719abf54ab4960",
+      "type": "ForkMilestone",
+      "key": "Charterion:1",
       "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#32"
-    },
-    {
-      "id": "1fa5adb8b334fe0d9dd5",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#44",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#44"
-    },
-    {
-      "id": "39df79660b8cfc33ea47",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#49",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#49"
+      "repository": "Charterion",
+      "milestone": 1,
+      "forks": 2,
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "43299af44501b030e038",
       "type": "TopicEntered",
       "key": "research-platform",
       "occurredAt": "2026-12-02",
-      "topic": "research-platform"
+      "topic": "research-platform",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "46d49ec6819973edd3c8",
       "type": "TopicEntered",
       "key": "graphics",
       "occurredAt": "2026-12-02",
-      "topic": "graphics"
-    },
-    {
-      "id": "496de5ea36434642c121",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#43",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#43"
-    },
-    {
-      "id": "4c53b7c433b8e1a1561c",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#31",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#31"
-    },
-    {
-      "id": "4d569826a10647b7fae9",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#28",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#28"
-    },
-    {
-      "id": "4ef190bb526bf707db32",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#48",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#48"
-    },
-    {
-      "id": "50a81177f2b64ed05497",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#36",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#36"
-    },
-    {
-      "id": "514d76b414011c0fd247",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#46",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#46"
+      "topic": "graphics",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "5250b8cb5c6b03371666",
       "type": "TopicEntered",
       "key": "vector",
       "occurredAt": "2026-12-02",
-      "topic": "vector"
+      "topic": "vector",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "5a93c678b4d483e5eeeb",
       "type": "TopicEntered",
       "key": "blender",
       "occurredAt": "2026-12-02",
-      "topic": "blender"
-    },
-    {
-      "id": "5e1e7e6b347530e9f079",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#37",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#37"
+      "topic": "blender",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "68e91edb455efbd5e1b1",
       "type": "TopicEntered",
       "key": "figures",
       "occurredAt": "2026-12-02",
-      "topic": "figures"
-    },
-    {
-      "id": "69127d8c9e78be716381",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#26",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#26"
-    },
-    {
-      "id": "6d8345a0630d5792ad90",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#27",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#27"
-    },
-    {
-      "id": "7bebda4d7054fe7c9292",
-      "type": "StarMilestone",
-      "key": "Charterion:5",
-      "occurredAt": "2026-12-02",
-      "repository": "Charterion",
-      "milestone": 5,
-      "stars": 5
-    },
-    {
-      "id": "8514cc3b5ace8a3e7a9c",
-      "type": "StarMilestone",
-      "key": "MCFig:1",
-      "occurredAt": "2026-12-02",
-      "repository": "MCFig",
-      "milestone": 1,
-      "stars": 1
+      "topic": "figures",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "86375218243f9bd35ede",
       "type": "TopicEntered",
       "key": "minecraft",
       "occurredAt": "2026-12-02",
-      "topic": "minecraft"
+      "topic": "minecraft",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "870d50179aaa9cad2c9b",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#39",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#39"
-    },
-    {
-      "id": "9207e79b231cbdfc75ee",
+      "id": "917d0c47a85040d434e6",
       "type": "ForkMilestone",
-      "key": "Charterion:1",
+      "key": "Charterion:2",
       "occurredAt": "2026-12-02",
       "repository": "Charterion",
-      "milestone": 1,
-      "forks": 2
-    },
-    {
-      "id": "93256410b23476108ada",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#40",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#40"
+      "milestone": 2,
+      "forks": 2,
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "9de87f2956e0277e933f",
       "type": "TopicEntered",
       "key": "scientific-workflows",
       "occurredAt": "2026-12-02",
-      "topic": "scientific-workflows"
-    },
-    {
-      "id": "a484c3afda8356c628ea",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#29",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#29"
-    },
-    {
-      "id": "a4a352097a6425432eda",
-      "type": "ForkMilestone",
-      "key": "Charterion:2",
-      "occurredAt": "2026-12-02",
-      "repository": "Charterion",
-      "milestone": 2,
-      "forks": 2
+      "topic": "scientific-workflows",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "a690629be71c44e4028a",
       "type": "TopicEntered",
       "key": "mcfig",
       "occurredAt": "2026-12-02",
-      "topic": "mcfig"
+      "topic": "mcfig",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "a9f8ab115ffd6c416608",
       "type": "TopicEntered",
       "key": "scientific",
       "occurredAt": "2026-12-02",
-      "topic": "scientific"
+      "topic": "scientific",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "adf84ab5889be49213ae",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#35",
+      "id": "aa3a64546dabd6880bd4",
+      "type": "AchievementUnlocked",
+      "key": "pair-extraordinaire",
       "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#35"
+      "achievement": "pair-extraordinaire",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "c5018d61d72b66a4295a",
-      "type": "ExternalPRMerged",
-      "key": "OpenHands/OpenHands#17544",
+      "id": "bf762d427b5eb3fe52af",
+      "type": "StarMilestone",
+      "key": "Charterion:5",
       "occurredAt": "2026-12-02",
-      "pullRequest": "OpenHands/OpenHands#17544"
-    },
-    {
-      "id": "c69573c7866eddb0de91",
-      "type": "RepositoryCreated",
-      "key": "MCFig",
-      "occurredAt": "2026-12-02",
-      "repository": "MCFig"
+      "repository": "Charterion",
+      "milestone": 5,
+      "stars": 5,
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "c6d80838fee3fc4a7041",
       "type": "TopicEntered",
       "key": "ai-research",
       "occurredAt": "2026-12-02",
-      "topic": "ai-research"
+      "topic": "ai-research",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "ca7c16c558078c79ec0c",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#38",
+      "id": "cd69b9e7aa236b5f2236",
+      "type": "StarMilestone",
+      "key": "MCFig:1",
       "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#38"
-    },
-    {
-      "id": "cbe49975e3d924ee59d8",
-      "type": "ReleasePublished",
-      "key": "Noetrium@v1.0.0",
-      "occurredAt": "2026-12-02",
-      "release": "Noetrium@v1.0.0"
-    },
-    {
-      "id": "cd6b7f3bd4c84d47a6ed",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#51",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#51"
-    },
-    {
-      "id": "d787f7e9bdeed59803ce",
-      "type": "AchievementUnlocked",
-      "key": "pair-extraordinaire",
-      "occurredAt": "2026-12-02",
-      "achievement": "pair-extraordinaire"
-    },
-    {
-      "id": "e12eaced276d6574a6fd",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#47",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#47"
+      "repository": "MCFig",
+      "milestone": 1,
+      "stars": 1,
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "e3732df66f691b052a2b",
       "type": "TopicEntered",
       "key": "experiment-tracking",
       "occurredAt": "2026-12-02",
-      "topic": "experiment-tracking"
-    },
-    {
-      "id": "e3c84526d83d2f98f229",
-      "type": "ExternalPRMerged",
-      "key": "isaac-sim/IsaacLab#7902",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "isaac-sim/IsaacLab#7902"
+      "topic": "experiment-tracking",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "e49abbe22ab87e992942",
       "type": "TopicEntered",
       "key": "publication",
       "occurredAt": "2026-12-02",
-      "topic": "publication"
-    },
-    {
-      "id": "ea799aaaf4f29ef12b5f",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#33",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#33"
+      "topic": "publication",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "eaad4e674615cc86b8af",
       "type": "TopicEntered",
       "key": "programmatic",
       "occurredAt": "2026-12-02",
-      "topic": "programmatic"
+      "topic": "programmatic",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
       "id": "edbe2fbb60c6af173d29",
       "type": "TopicEntered",
       "key": "optics",
       "occurredAt": "2026-12-02",
-      "topic": "optics"
+      "topic": "optics",
+      "dateKind": "observed",
+      "observedAt": "2026-12-02"
     },
     {
-      "id": "ee8865e86405bd25e5fa",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#45",
+      "id": "f9cc005f17aa8f78bf99",
+      "type": "RepositoryCreated",
+      "key": "MCFig",
       "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#45"
-    },
-    {
-      "id": "f71dac520ff6e8b56c11",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#41",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#41"
-    },
-    {
-      "id": "fa29dc7556c148640f4e",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#50",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#50"
-    },
-    {
-      "id": "ffcf0d55aaa25de8c2cd",
-      "type": "ExternalPRMerged",
-      "key": "00zero-zero/agent-runtime-engineering-notes#42",
-      "occurredAt": "2026-12-02",
-      "pullRequest": "00zero-zero/agent-runtime-engineering-notes#42"
+      "repository": "MCFig",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-02"
     }
   ]
 }

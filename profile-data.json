@@ -1,6 +1,6 @@
 {
   "schemaVersion": 14,
-  "snapshotHash": "2fa2441fe6d64462143ac69f7617b7a6c2a53c93ecaf86ed5c5bb660694f4322",
+  "snapshotHash": "998f514c1bc65468f3e7eb104b5e7973847b7d14e507bb52de8c5b94f8007a07",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -12,10 +12,10 @@
     "avatarUrl": "https://avatars.githubusercontent.com/u/203086430?v=4",
     "profileUrl": "https://github.com/Xalzeroph",
     "followers": 4,
-    "following": 5,
+    "following": 6,
     "publicRepos": 12,
     "createdAt": "2025-03-13T09:21:31Z",
-    "updatedAt": "2026-12-03T08:50:36Z",
+    "updatedAt": "2026-12-03T23:46:06Z",
     "social": [
       {
         "provider": "generic",
@@ -75,10 +75,10 @@
       "languageDiversity": 0.2515138284111905,
       "repositoryConcentration": 0.4,
       "repositoryActivity": 0.3333333333333333,
-      "contributionBurstiness": 0.825894385052913,
-      "contributionMomentum": 0.9996682354029589,
-      "activityIntensity": 0.7075449924385288,
-      "continuity": 0.12876712328767123,
+      "contributionBurstiness": 0.8255214925385507,
+      "contributionMomentum": 0.9996732978671901,
+      "activityIntensity": 0.7123788485361078,
+      "continuity": 0.13150684931506848,
       "collaborationBreadth": 0.950212931632136,
       "collaborationIntensity": 0.9999999997210532,
       "researchBreadth": 1,
@@ -87,19 +87,19 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.686995,
-        "amplitudeScale": 1.119545,
-        "durationScale": 0.905742,
+        "energy": 0.688348,
+        "amplitudeScale": 1.119897,
+        "durationScale": 0.905403,
         "composition": {
           "centerX": 0.4966,
           "centerY": 0.4964,
           "rotationDirection": -1,
-          "baseRotation": 5.429,
-          "eccentricity": 0.664,
-          "dustDensity": 0.7455,
-          "starDensity": 0.8105,
-          "glow": 0.6649,
-          "armTwist": 0.5694
+          "baseRotation": 5.438,
+          "eccentricity": 0.6642,
+          "dustDensity": 0.746,
+          "starDensity": 0.8109,
+          "glow": 0.6653,
+          "armTwist": 0.5697
         }
       },
       "galaxy": {
@@ -155,81 +155,81 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.911762,
-        "amplitudeScale": 1.124426,
-        "durationScale": 0.879007,
+        "energy": 0.912826,
+        "amplitudeScale": 1.124702,
+        "durationScale": 0.878741,
         "composition": {
           "centerX": 0.5886,
-          "centerY": 0.5766,
+          "centerY": 0.5765,
           "rotationDirection": 1,
-          "baseRotation": -10.688,
-          "eccentricity": 0.6993,
-          "dustDensity": 0.91,
-          "starDensity": 0.7913,
-          "glow": 0.6924,
-          "armTwist": 0.6315
+          "baseRotation": -10.681,
+          "eccentricity": 0.6995,
+          "dustDensity": 0.9104,
+          "starDensity": 0.7917,
+          "glow": 0.6927,
+          "armTwist": 0.6317
         }
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.510275,
-        "amplitudeScale": 1.028601,
-        "durationScale": 0.97467,
+        "energy": 0.511484,
+        "amplitudeScale": 1.028916,
+        "durationScale": 0.974368,
         "composition": {
-          "centerX": 0.4008,
+          "centerX": 0.4009,
           "centerY": 0.4148,
           "rotationDirection": 1,
-          "baseRotation": 21.548,
-          "eccentricity": 0.5945,
-          "dustDensity": 0.7641,
-          "starDensity": 0.7207,
-          "glow": 0.546,
-          "armTwist": 0.6297
+          "baseRotation": 21.557,
+          "eccentricity": 0.5947,
+          "dustDensity": 0.7645,
+          "starDensity": 0.7211,
+          "glow": 0.5463,
+          "armTwist": 0.6299
         }
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.856574,
-        "amplitudeScale": 1.124353,
-        "durationScale": 0.884953,
+        "energy": 0.857579,
+        "amplitudeScale": 1.124614,
+        "durationScale": 0.884701,
         "composition": {
           "centerX": 0.4115,
           "centerY": 0.4238,
           "rotationDirection": -1,
-          "baseRotation": -14.83,
-          "eccentricity": 0.7151,
-          "dustDensity": 0.7651,
-          "starDensity": 0.8343,
-          "glow": 0.6936,
-          "armTwist": 0.617
+          "baseRotation": -14.823,
+          "eccentricity": 0.7153,
+          "dustDensity": 0.7655,
+          "starDensity": 0.8346,
+          "glow": 0.6939,
+          "armTwist": 0.6172
         }
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.335526,
-        "amplitudeScale": 0.982489,
-        "durationScale": 1.01873,
+        "energy": 0.338457,
+        "amplitudeScale": 0.983251,
+        "durationScale": 1.017997,
         "composition": {
-          "centerX": 0.6077,
-          "centerY": 0.5903,
+          "centerX": 0.6076,
+          "centerY": 0.5902,
           "rotationDirection": -1,
-          "baseRotation": 2.855,
-          "eccentricity": 0.5064,
-          "dustDensity": 0.7079,
-          "starDensity": 0.6534,
-          "glow": 0.5226,
-          "armTwist": 0.5535
+          "baseRotation": 2.875,
+          "eccentricity": 0.507,
+          "dustDensity": 0.7089,
+          "starDensity": 0.6543,
+          "glow": 0.5235,
+          "armTwist": 0.554
         }
       }
     },
     "focus": {
       "policy": "relative-domain-energy-v1",
       "weights": {
-        "research": 0.76,
-        "systems": 0.5521,
+        "research": 0.7583,
+        "systems": 0.5498,
         "open": 1,
-        "observatory": 0.6656,
-        "activity": 0.954,
+        "observatory": 0.6646,
+        "activity": 0.9538,
         "long": 0.52
       }
     },
@@ -259,8 +259,8 @@
         "systems": {
           "count": 6,
           "coverage": 1,
-          "entropy": 0.9265684652245069,
-          "targetCoverage": 0.9282509544359211
+          "entropy": 0.9265455514136881,
+          "targetCoverage": 0.9282472882261901
         },
         "languages": {
           "count": 1,
@@ -276,27 +276,27 @@
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9690330309856753,
+          "coverage": 0.9690330309856754,
           "entropy": 0.911910568371434,
           "targetCoverage": 0.9259056909394294
         },
         "contributorProjects": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9932453443731327,
-          "targetCoverage": 0.9389192550997012
+          "entropy": 0.9932453917048468,
+          "targetCoverage": 0.9389192626727756
         },
         "collaborationRepositories": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9915306069079806,
-          "targetCoverage": 0.938644897105277
+          "entropy": 0.9915306006927302,
+          "targetCoverage": 0.9386448961108369
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.9319151921030281,
-          "entropy": 0.7682080557150281,
-          "targetCoverage": 0.9029132889144045
+          "coverage": 0.9319147247642215,
+          "entropy": 0.7682095198570414,
+          "targetCoverage": 0.9029135231771267
         },
         "releases": {
           "count": 4,
@@ -526,7 +526,7 @@
         "license": "",
         "homepage": "",
         "createdAt": "2026-09-02T01:04:59Z",
-        "pushedAt": "2026-12-03T22:02:56Z",
+        "pushedAt": "2026-12-04T01:42:02Z",
         "stars": 1,
         "forks": 0,
         "archived": false,
@@ -543,7 +543,7 @@
         "license": "",
         "homepage": "",
         "createdAt": "2026-09-19T17:17:16Z",
-        "pushedAt": "2026-12-03T22:01:46Z",
+        "pushedAt": "2026-12-03T22:08:18Z",
         "stars": 1,
         "forks": 0,
         "archived": false,
@@ -760,19 +760,15 @@
   },
   "contributions": {
     "current": {
-      "from": "2025-12-04T00:00:00.000Z",
-      "to": "2026-12-03T23:59:59.000Z",
+      "from": "2025-12-05T00:00:00.000Z",
+      "to": "2026-12-04T23:59:59.000Z",
       "summary": {
-        "total": 2213,
-        "activeDays": 47,
+        "total": 2243,
+        "activeDays": 48,
         "maxDay": 657,
         "longestStreak": 15
       },
       "days": [
-        [
-          "2025-12-04",
-          0
-        ],
         [
           "2025-12-05",
           0
@@ -2227,13 +2223,17 @@
         ],
         [
           "2026-12-03",
-          56
+          57
+        ],
+        [
+          "2026-12-04",
+          29
         ]
       ]
     },
     "previous": {
-      "from": "2024-12-04T00:00:00.000Z",
-      "to": "2025-12-03T23:59:59.999Z",
+      "from": "2024-12-05T00:00:00.000Z",
+      "to": "2025-12-04T23:59:59.999Z",
       "summary": {
         "total": 1,
         "activeDays": 1,
@@ -2241,10 +2241,6 @@
         "longestStreak": 1
       },
       "days": [
-        [
-          "2024-12-04",
-          0
-        ],
         [
           "2024-12-05",
           0
@@ -3700,6 +3696,10 @@
         [
           "2025-12-03",
           0
+        ],
+        [
+          "2025-12-04",
+          0
         ]
       ]
     },
@@ -3723,8 +3723,8 @@
             "url": "https://github.com/HKUDS/nanobot",
             "description": "Your lightweight open-source personal agent.",
             "language": "Python",
-            "stars": 50530,
-            "forks": 8797,
+            "stars": 50533,
+            "forks": 8799,
             "topics": [
               "agent-framework",
               "ai-agent",
@@ -3755,8 +3755,8 @@
             "lastPullRequestNumber": 5867,
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-            "adoptionSignal": 59327,
-            "impactScore": 624.935402
+            "adoptionSignal": 59332,
+            "impactScore": 624.89586
           },
           {
             "repository": "OpenHands/OpenHands",
@@ -3765,8 +3765,8 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "description": "🙌 OpenHands: AI-Driven Development",
             "language": "TypeScript",
-            "stars": 94828,
-            "forks": 12727,
+            "stars": 94835,
+            "forks": 12730,
             "topics": [
               "agent",
               "artificial-intelligence",
@@ -3779,15 +3779,15 @@
               "openai"
             ],
             "archived": false,
-            "pushedAt": "2026-12-03T21:55:07Z",
+            "pushedAt": "2026-12-04T00:10:44Z",
             "mergedPullRequests": 1,
             "firstMergedAt": "2026-10-20T15:19:54Z",
             "lastMergedAt": "2026-10-20T15:19:54Z",
             "lastPullRequestNumber": 17544,
             "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
             "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-            "adoptionSignal": 107555,
-            "impactScore": 545.244793
+            "adoptionSignal": 107565,
+            "impactScore": 545.209007
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -3796,7 +3796,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "description": "Unified framework for robot learning with multi-physics/renderer support",
             "language": "Python",
-            "stars": 8790,
+            "stars": 8791,
             "forks": 4043,
             "topics": [
               "isaac-sim",
@@ -3805,15 +3805,15 @@
               "robotics"
             ],
             "archived": false,
-            "pushedAt": "2026-12-03T19:52:23Z",
+            "pushedAt": "2026-12-04T01:41:19Z",
             "mergedPullRequests": 2,
             "firstMergedAt": "2026-09-21T07:06:59Z",
             "lastMergedAt": "2026-09-22T07:44:12Z",
             "lastPullRequestNumber": 7893,
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-            "adoptionSignal": 12833,
-            "impactScore": 462.871607
+            "adoptionSignal": 12834,
+            "impactScore": 462.842864
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -3951,7 +3951,7 @@
           "url": "https://github.com/PrismarineJS/mineflayer",
           "language": "JavaScript",
           "languageColor": "#f1e05a",
-          "stars": 7835,
+          "stars": 7836,
           "commits": 0,
           "pullRequests": 10,
           "reviews": 0,
@@ -3962,7 +3962,7 @@
           "url": "https://github.com/HKUDS/nanobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 50530,
+          "stars": 50533,
           "commits": 6,
           "pullRequests": 2,
           "reviews": 0,
@@ -3973,7 +3973,7 @@
           "url": "https://github.com/isaac-sim/IsaacLab",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 8790,
+          "stars": 8791,
           "commits": 2,
           "pullRequests": 5,
           "reviews": 0,
@@ -3984,7 +3984,7 @@
           "url": "https://github.com/huggingface/lerobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 29227,
+          "stars": 29228,
           "commits": 0,
           "pullRequests": 4,
           "reviews": 0,
@@ -3995,7 +3995,7 @@
           "url": "https://github.com/browser-use/browser-harness",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 19365,
+          "stars": 19367,
           "commits": 0,
           "pullRequests": 3,
           "reviews": 0,
@@ -4006,7 +4006,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 94828,
+          "stars": 94835,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -4028,7 +4028,7 @@
           "url": "https://github.com/browser-use/jev-ultrafast",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 24846,
+          "stars": 24848,
           "commits": 0,
           "pullRequests": 1,
           "reviews": 0,
@@ -6718,7 +6718,7 @@
     "generatedBy": "scripts/update-profile.mjs"
   },
   "platform": {
-    "contract": 4,
+    "contract": 5,
     "works": {
       "items": [
         {
@@ -6955,10 +6955,10 @@
       }
     },
     "snapshot": {
-      "date": "2026-12-03",
+      "date": "2026-12-04",
       "accountCreatedAt": "2025-03-13T09:21:31Z",
       "followers": 4,
-      "following": 5,
+      "following": 6,
       "publicRepos": 12,
       "repositories": [
         {
@@ -7027,8 +7027,8 @@
         "stars": 12,
         "forks": 2,
         "active30": 2,
-        "contributions365": 2213,
-        "activeDays365": 47,
+        "contributions365": 2243,
+        "activeDays365": 48,
         "releases": 4,
         "externalPullRequests": 415
       },
@@ -7275,6 +7275,58 @@
         "math": 1.25,
         "modeling": 1.25
       },
+      "mergedPullRequestDates": {
+        "OpenHands/OpenHands#17544": "2026-10-20",
+        "isaac-sim/IsaacLab#7902": "2026-09-21",
+        "HKUDS/nanobot#5867": "2026-09-22",
+        "HKUDS/nanobot#5868": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#73": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#72": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#71": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#70": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#69": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#68": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#67": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#66": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#65": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#64": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#63": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#62": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#61": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#60": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#59": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#58": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#57": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#56": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#55": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#54": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#53": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#52": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#51": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#50": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#49": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#48": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#47": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#46": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#45": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#44": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#43": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#42": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#41": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#40": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#39": "2026-09-22",
+        "00zero-zero/agent-runtime-engineering-notes#38": "2026-09-22",
+        "isaac-sim/IsaacLab#7893": "2026-09-22",
+        "00zero-zero/pair-engineering-lab#100": "2026-09-21",
+        "00zero-zero/github-collaboration-lab#38": "2026-09-21",
+        "00zero-zero/research-reproducibility-notes#20": "2026-09-21"
+      },
+      "releaseDates": {
+        "Noetrium@v1.0.0": "2026-10-13",
+        "Charterion@v0.5.0": "2026-08-31",
+        "Charterion@v0.4.1": "2026-08-31",
+        "math_modeling-agent@v1.0": "2026-05-11"
+      },
       "recentMergedPullRequests": [
         "00zero-zero/agent-runtime-engineering-notes#38",
         "00zero-zero/agent-runtime-engineering-notes#39",
@@ -7312,9 +7364,13 @@
         "00zero-zero/agent-runtime-engineering-notes#71",
         "00zero-zero/agent-runtime-engineering-notes#72",
         "00zero-zero/agent-runtime-engineering-notes#73",
+        "00zero-zero/github-collaboration-lab#38",
+        "00zero-zero/pair-engineering-lab#100",
+        "00zero-zero/research-reproducibility-notes#20",
         "HKUDS/nanobot#5867",
         "HKUDS/nanobot#5868",
         "OpenHands/OpenHands#17544",
+        "isaac-sim/IsaacLab#7893",
         "isaac-sim/IsaacLab#7902"
       ]
     },
@@ -7326,11 +7382,11 @@
         "forksPerDay": 0
       },
       "activity": {
-        "contributionDensity": 6.063014,
+        "contributionDensity": 6.145205,
         "activeDayRatio": 0,
         "burstiness": 0,
         "activeRepositoryRatio": 0.333333,
-        "medianRepositoryInactivityDays": 62.48
+        "medianRepositoryInactivityDays": 62.632
       },
       "diversity": {
         "languageEntropy": 0.251514,
@@ -7340,7 +7396,7 @@
       "portfolio": {
         "starGini": 0.361111,
         "topRepositoryStarShare": 0.416667,
-        "weightedAgeDays": 90.303,
+        "weightedAgeDays": 90.455,
         "repositories": 6,
         "nextStarMilestone": 25,
         "epochs": [
@@ -7361,7 +7417,7 @@
         "releases365": 4
       },
       "collaboration": {
-        "externalityRatio": 0.157915,
+        "externalityRatio": 0.156132,
         "indexedExternalPullRequests": 415
       },
       "workflowHealth": {
@@ -7446,27 +7502,27 @@
       "repositoryMomentum": [
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.669494
+          "score": 0.668839
         },
         {
           "repository": "MCFig",
-          "score": 0.658584
+          "score": 0.657894
         },
         {
           "repository": "Noetrium",
-          "score": 0.53355
+          "score": 0.533095
         },
         {
           "repository": "Charterion",
-          "score": 0.530567
+          "score": 0.530189
         },
         {
           "repository": "AnchorBell",
-          "score": 0.496273
+          "score": 0.495896
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.259689
+          "score": 0.259551
         }
       ]
     },
@@ -7540,8 +7596,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.989355,
-            "orbitRadius": 0.535192,
+            "luminosity": 0.988101,
+            "orbitRadius": 0.535328,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7618,8 +7674,8 @@
           "pushedAt": "2026-11-26T09:13:25Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.939141,
-            "orbitRadius": 0.540695,
+            "luminosity": 0.93795,
+            "orbitRadius": 0.540828,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7957,8 +8013,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.652846,
-            "orbitRadius": 0.57564,
+            "luminosity": 0.652018,
+            "orbitRadius": 0.575752,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8096,8 +8152,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.540685,
-            "orbitRadius": 0.524817,
+            "luminosity": 0.54,
+            "orbitRadius": 0.524906,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -8214,8 +8270,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 3.564949,
-            "luminosity": 0.540677,
-            "orbitRadius": 0.476879,
+            "luminosity": 0.539992,
+            "orbitRadius": 0.476957,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.477592
@@ -8322,8 +8378,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.197736,
-            "orbitRadius": 0.652547,
+            "luminosity": 0.197486,
+            "orbitRadius": 0.652603,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -9287,13 +9343,13 @@
       "contract": "profile-change-graph-v1",
       "domains": {
         "identity": {
-          "hash": "562ea43135038d89c1b5acb26e38dec5a8d293d56cf927a94b359ffdfc6d3944",
+          "hash": "dd72ee7c3820689f1aefbb225a03a6d29efc950e8f61fc106ee03a2615e13a28",
           "previousHash": "562ea43135038d89c1b5acb26e38dec5a8d293d56cf927a94b359ffdfc6d3944",
-          "changed": false
+          "changed": true
         },
         "portfolio": {
-          "hash": "a0c5f3f23e26bd9558069398c0cb70ddc7f5e823e60070f8aec4b42e9f1e37fd",
-          "previousHash": "30a9818d95653d51d981a6c251cce46974b9462b852635c516ceda4aa9d217a7",
+          "hash": "a88b692d5ccec9ff1255d6e140e98cc39cc5d7427b9d7cca3175f6bf5094bbdf",
+          "previousHash": "a0c5f3f23e26bd9558069398c0cb70ddc7f5e823e60070f8aec4b42e9f1e37fd",
           "changed": true
         },
         "research": {
@@ -9302,13 +9358,13 @@
           "changed": false
         },
         "openSource": {
-          "hash": "b01a8c6e260162f04ce0af0cf10129d3f5600094411dac2e975a7bc6ae1399e4",
-          "previousHash": "71faa64425aa142070d583f603a93fe4ab5b4f4c81558bb06e3587a2fa3d45b3",
+          "hash": "4c97df54511fe55b45da43be09e688e55165e2102dbf0516f7c188e07000cb7e",
+          "previousHash": "b01a8c6e260162f04ce0af0cf10129d3f5600094411dac2e975a7bc6ae1399e4",
           "changed": true
         },
         "activity": {
-          "hash": "05c1de6f95af23cdf67af3141cccdaae0fcfd598c00467f97c5b11f7b663239c",
-          "previousHash": "f50a6c56e5e48c7c2d75f1ac81811dca1558788336837bbad7dd948cc9d893e0",
+          "hash": "c57438e9fb47d3d6bf5f8ac65366da4ac8aa328f17036da1045d999271e009df",
+          "previousHash": "05c1de6f95af23cdf67af3141cccdaae0fcfd598c00467f97c5b11f7b663239c",
           "changed": true
         },
         "adoption": {
@@ -9322,12 +9378,13 @@
           "changed": false
         },
         "navigation": {
-          "hash": "f77bab23acd6652aba18adb69b6f96610a47fa20e058f7b8779164a8ade51a59",
-          "previousHash": "aa18187ea87335dd7b731a0e1c95f4c36dc75f404fd12ab451fd704b9be5ce9c",
+          "hash": "7cb139a5b6861c04a203c80e7df4a5efa66663b9c6503be22b40cea9942ace11",
+          "previousHash": "f77bab23acd6652aba18adb69b6f96610a47fa20e058f7b8779164a8ade51a59",
           "changed": true
         }
       },
       "changedDomains": [
+        "identity",
         "portfolio",
         "openSource",
         "activity",
@@ -9336,721 +9393,725 @@
     },
     "events": [
       {
-        "id": "02a5b2e3e5221e380d2b",
+        "id": "49b008e155361444e8df",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#41",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#41"
+        "key": "00zero-zero/github-collaboration-lab#38",
+        "occurredAt": "2026-09-21",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-04",
+        "pullRequest": "00zero-zero/github-collaboration-lab#38"
       },
       {
-        "id": "0b6c4039a8bb0ef3b2b4",
+        "id": "5251c5708a05ea6ef287",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#37",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#37"
+        "key": "00zero-zero/pair-engineering-lab#100",
+        "occurredAt": "2026-09-21",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-04",
+        "pullRequest": "00zero-zero/pair-engineering-lab#100"
       },
       {
-        "id": "0c398599f7238f958504",
+        "id": "8f1bdd7eb9d0d18249a5",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#64",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#64"
+        "key": "isaac-sim/IsaacLab#7902",
+        "occurredAt": "2026-09-21",
+        "pullRequest": "isaac-sim/IsaacLab#7902",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "0cd9bc261243d99cb416",
+        "id": "ead6fb1f303436617dc9",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#61",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#61"
+        "key": "00zero-zero/research-reproducibility-notes#20",
+        "occurredAt": "2026-09-21",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-04",
+        "pullRequest": "00zero-zero/research-reproducibility-notes#20"
       },
       {
-        "id": "1c2b28e9f906e0d2a675",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#39",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#39"
-      },
-      {
-        "id": "2441e3be036c36948e2a",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#70",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#70"
-      },
-      {
-        "id": "27500bbf2d8420150f2f",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#53",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#53"
-      },
-      {
-        "id": "28a011c039bd080ae031",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#51",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#51"
-      },
-      {
-        "id": "28d44ebe3e99cb7b95ac",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#65",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#65"
-      },
-      {
-        "id": "2db50ee8448eab491e05",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#26",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#26"
-      },
-      {
-        "id": "51913cf94b76fd1465a7",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#56",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#56"
-      },
-      {
-        "id": "530a2476b9f3c65fb4de",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#31",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#31"
-      },
-      {
-        "id": "59208ebac058d27b2f82",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#34",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#34"
-      },
-      {
-        "id": "5b21e3d934f4d0b95c90",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#54",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#54"
-      },
-      {
-        "id": "5d8a7fceb88f7083a177",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#42",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#42"
-      },
-      {
-        "id": "68337d881ab6a1338094",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#57",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#57"
-      },
-      {
-        "id": "6b7995c83414408e8db5",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#47",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#47"
-      },
-      {
-        "id": "6ff92e26bd92423d338e",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#35",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#35"
-      },
-      {
-        "id": "70a7a75ef14b17c697b9",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#49",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#49"
-      },
-      {
-        "id": "77ecd8bed9e763f37a24",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#29",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#29"
-      },
-      {
-        "id": "78c31cfa01e47679849c",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#68",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#68"
-      },
-      {
-        "id": "7c3149b59470be9e8658",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#27",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#27"
-      },
-      {
-        "id": "7e6062ab21964ea9cd9d",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#66",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#66"
-      },
-      {
-        "id": "81dbeb3ecc76121f2eab",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#63",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#63"
-      },
-      {
-        "id": "89413597d639183e936e",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#60",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#60"
-      },
-      {
-        "id": "8a94d9204346ae66d00b",
+        "id": "025f161eeca50f1d6b6c",
         "type": "ExternalPRMerged",
         "key": "HKUDS/nanobot#5868",
         "occurredAt": "2026-09-22",
-        "pullRequest": "HKUDS/nanobot#5868"
+        "pullRequest": "HKUDS/nanobot#5868",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "8b90f8a7600adaa77363",
+        "id": "07475ca8f6473f98ca43",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#71",
+        "key": "00zero-zero/agent-runtime-engineering-notes#61",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#71"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#61",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "93cafe636faef9014cc3",
+        "id": "0e502d84e25b70bfdad7",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#50",
+        "key": "00zero-zero/agent-runtime-engineering-notes#51",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#50"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#51",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "9bd27d750c491971ed04",
+        "id": "12ba460350273034c278",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#62",
+        "key": "00zero-zero/agent-runtime-engineering-notes#68",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#62"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#68",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "9e38ca01a4d0d418a589",
+        "id": "1512f43b5c95d1c84368",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#42",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#42",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "17f6e01921639b212e0c",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#31",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#31",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "1e83df45420fc79e6a61",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#53",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#53",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "1fc2c41e4259f6f5fdd8",
         "type": "ExternalPRMerged",
         "key": "00zero-zero/agent-runtime-engineering-notes#58",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#58"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#58",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "a5e8acb222ef1b4868a1",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#72",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#72"
-      },
-      {
-        "id": "aa73688dcccdd7ee44d4",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#73",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#73"
-      },
-      {
-        "id": "aaf4cd8dab86099459e2",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#32",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#32"
-      },
-      {
-        "id": "ac47475c27af466ee26d",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#48",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#48"
-      },
-      {
-        "id": "adbe486d73aa88ef5b5c",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#36",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#36"
-      },
-      {
-        "id": "aef4b71318348a6c16fc",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#28",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#28"
-      },
-      {
-        "id": "b135092e6763a1667fe2",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#38",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#38"
-      },
-      {
-        "id": "b38ac7a37048efd41075",
+        "id": "2cf213d356c13e76b1c1",
         "type": "ExternalPRMerged",
         "key": "00zero-zero/agent-runtime-engineering-notes#43",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#43"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#43",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "b6d4cb103368a4ec65a1",
+        "id": "32833060b0092eb1854f",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#46",
+        "key": "00zero-zero/agent-runtime-engineering-notes#49",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#46"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#49",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "b84620b3d63819bed618",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#67",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#67"
-      },
-      {
-        "id": "bb9b4990d4f8cbccff3f",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#33",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#33"
-      },
-      {
-        "id": "c336c4b3f4c2031ed912",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#30",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#30"
-      },
-      {
-        "id": "d602e3d043a8f036eb2a",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#55",
-        "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#55"
-      },
-      {
-        "id": "d67f1ba44088ea74f24d",
+        "id": "337610944780a0bc26db",
         "type": "ExternalPRMerged",
         "key": "00zero-zero/agent-runtime-engineering-notes#52",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#52"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#52",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "d987372ec74e5013614a",
+        "id": "3d4ac58a7242f32ad592",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#44",
+        "key": "00zero-zero/agent-runtime-engineering-notes#27",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#44"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#27",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "e1bc11c1dc0b6ad90beb",
+        "id": "3e23377156ac296e87ff",
         "type": "ExternalPRMerged",
-        "key": "HKUDS/nanobot#5867",
+        "key": "00zero-zero/agent-runtime-engineering-notes#55",
         "occurredAt": "2026-09-22",
-        "pullRequest": "HKUDS/nanobot#5867"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#55",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "e6dcaf92358017cf73fc",
+        "id": "3f4cfbebfacc99e557a7",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#45",
+        "key": "00zero-zero/agent-runtime-engineering-notes#28",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#45"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#28",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "ed8ea6a913af62efe61d",
+        "id": "438ee33d673b05970308",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#30",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#30",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "4b9a76d1d18811f35a35",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#73",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#73",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "4d0dd76d15318025cde7",
+        "type": "ExternalPRMerged",
+        "key": "isaac-sim/IsaacLab#7893",
+        "occurredAt": "2026-09-22",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-04",
+        "pullRequest": "isaac-sim/IsaacLab#7893"
+      },
+      {
+        "id": "4e019ce884fd9d3abd6b",
         "type": "ExternalPRMerged",
         "key": "00zero-zero/agent-runtime-engineering-notes#59",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#59"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#59",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "f752a2901618d6f58fb4",
+        "id": "5256551b27816036fa0a",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#69",
+        "key": "00zero-zero/agent-runtime-engineering-notes#70",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#69"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#70",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "fccfb0e732a5611b3102",
+        "id": "54f97610b99084f4ec81",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#57",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#57",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "559a1c8def014c6a384c",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#29",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#29",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "68580cc5792c548de4fd",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#26",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#26",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "7346757b678d6d491121",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#67",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#67",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "7470e0f42e72d0b950a4",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#54",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#54",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "7504404a3e480dcc92e3",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#41",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#41",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "79581967fe4720e20901",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#65",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#65",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "7fa6b09669610c484aff",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#62",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#62",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "8574969fd12aa5b491ed",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#35",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#35",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "85d139072b297dd9cf3a",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#37",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#37",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "86580a54e8e5f9c1aa6f",
         "type": "ExternalPRMerged",
         "key": "00zero-zero/agent-runtime-engineering-notes#40",
         "occurredAt": "2026-09-22",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#40"
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#40",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
       },
       {
-        "id": "15867d31e3617e1df4ce",
+        "id": "87329b54e046d5619afe",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#64",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#64",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "a03c0e289cd8c9752f18",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#72",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#72",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "a192af82051b8571b274",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#33",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#33",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "a221d2618704b4422125",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#48",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#48",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "a2cf353567cc85e8b934",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#34",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#34",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "ab8e518a33cae7cf9b14",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#46",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#46",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "aee24a9412326b2a1e71",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#38",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#38",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "af3490148507dbec1202",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#32",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#32",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "b884e6473a119c4a5fc1",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#45",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#45",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "bd35cff43f26a0efd7c9",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#44",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#44",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "bda890c115b02fd7761c",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#69",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#69",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "bf3699af03c48fde77a4",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#60",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#60",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "c7bb44b42ea44828f492",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#56",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#56",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "c95a4bb04e87a866fb58",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#71",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#71",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "cc2ebf8659e550f69659",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#50",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#50",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "da3c14ae58e9e57a19df",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#47",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#47",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "ddf1dfac35908189a86f",
+        "type": "ExternalPRMerged",
+        "key": "HKUDS/nanobot#5867",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "HKUDS/nanobot#5867",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "de5ebede56094cb6726e",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#63",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#63",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "efdb16e249a88391219b",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#39",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#39",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "f71df68392a0f1dac969",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#66",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#66",
+        "dateKind": "occurred",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "fce2ee1dd6e2246549df",
+        "type": "ExternalPRMerged",
+        "key": "00zero-zero/agent-runtime-engineering-notes#36",
+        "occurredAt": "2026-09-22",
+        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#36",
+        "dateKind": "observed",
+        "observedAt": "2026-09-22"
+      },
+      {
+        "id": "b0c6d4bfc657a2e27185",
         "type": "SubscriberMilestone",
         "key": "Noetrium:1",
         "occurredAt": "2026-09-24",
         "repository": "Noetrium",
         "milestone": 1,
-        "subscribers": 1
+        "subscribers": 1,
+        "dateKind": "observed",
+        "observedAt": "2026-09-24"
       },
       {
-        "id": "0281f67c3cc2063bc728",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#34",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#34"
+        "id": "0859009f200786892471",
+        "type": "ReleasePublished",
+        "key": "Noetrium@v1.0.0",
+        "occurredAt": "2026-10-13",
+        "release": "Noetrium@v1.0.0",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "07533fed4d70fb1cb764",
+        "id": "a942e4523ded6c56c265",
         "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#30",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#30"
+        "key": "OpenHands/OpenHands#17544",
+        "occurredAt": "2026-10-20",
+        "pullRequest": "OpenHands/OpenHands#17544",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "0e6021f6098d69830085",
         "type": "TopicEntered",
         "key": "native",
         "occurredAt": "2026-12-02",
-        "topic": "native"
+        "topic": "native",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "14a02df98fa2b6049427",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#32",
+        "id": "1609f0719abf54ab4960",
+        "type": "ForkMilestone",
+        "key": "Charterion:1",
         "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#32"
-      },
-      {
-        "id": "1fa5adb8b334fe0d9dd5",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#44",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#44"
-      },
-      {
-        "id": "39df79660b8cfc33ea47",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#49",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#49"
+        "repository": "Charterion",
+        "milestone": 1,
+        "forks": 2,
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "43299af44501b030e038",
         "type": "TopicEntered",
         "key": "research-platform",
         "occurredAt": "2026-12-02",
-        "topic": "research-platform"
+        "topic": "research-platform",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "46d49ec6819973edd3c8",
         "type": "TopicEntered",
         "key": "graphics",
         "occurredAt": "2026-12-02",
-        "topic": "graphics"
-      },
-      {
-        "id": "496de5ea36434642c121",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#43",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#43"
-      },
-      {
-        "id": "4c53b7c433b8e1a1561c",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#31",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#31"
-      },
-      {
-        "id": "4d569826a10647b7fae9",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#28",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#28"
-      },
-      {
-        "id": "4ef190bb526bf707db32",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#48",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#48"
-      },
-      {
-        "id": "50a81177f2b64ed05497",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#36",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#36"
-      },
-      {
-        "id": "514d76b414011c0fd247",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#46",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#46"
+        "topic": "graphics",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "5250b8cb5c6b03371666",
         "type": "TopicEntered",
         "key": "vector",
         "occurredAt": "2026-12-02",
-        "topic": "vector"
+        "topic": "vector",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "5a93c678b4d483e5eeeb",
         "type": "TopicEntered",
         "key": "blender",
         "occurredAt": "2026-12-02",
-        "topic": "blender"
-      },
-      {
-        "id": "5e1e7e6b347530e9f079",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#37",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#37"
+        "topic": "blender",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "68e91edb455efbd5e1b1",
         "type": "TopicEntered",
         "key": "figures",
         "occurredAt": "2026-12-02",
-        "topic": "figures"
-      },
-      {
-        "id": "69127d8c9e78be716381",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#26",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#26"
-      },
-      {
-        "id": "6d8345a0630d5792ad90",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#27",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#27"
-      },
-      {
-        "id": "7bebda4d7054fe7c9292",
-        "type": "StarMilestone",
-        "key": "Charterion:5",
-        "occurredAt": "2026-12-02",
-        "repository": "Charterion",
-        "milestone": 5,
-        "stars": 5
-      },
-      {
-        "id": "8514cc3b5ace8a3e7a9c",
-        "type": "StarMilestone",
-        "key": "MCFig:1",
-        "occurredAt": "2026-12-02",
-        "repository": "MCFig",
-        "milestone": 1,
-        "stars": 1
+        "topic": "figures",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "86375218243f9bd35ede",
         "type": "TopicEntered",
         "key": "minecraft",
         "occurredAt": "2026-12-02",
-        "topic": "minecraft"
+        "topic": "minecraft",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "870d50179aaa9cad2c9b",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#39",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#39"
-      },
-      {
-        "id": "9207e79b231cbdfc75ee",
+        "id": "917d0c47a85040d434e6",
         "type": "ForkMilestone",
-        "key": "Charterion:1",
+        "key": "Charterion:2",
         "occurredAt": "2026-12-02",
         "repository": "Charterion",
-        "milestone": 1,
-        "forks": 2
-      },
-      {
-        "id": "93256410b23476108ada",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#40",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#40"
+        "milestone": 2,
+        "forks": 2,
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "9de87f2956e0277e933f",
         "type": "TopicEntered",
         "key": "scientific-workflows",
         "occurredAt": "2026-12-02",
-        "topic": "scientific-workflows"
-      },
-      {
-        "id": "a484c3afda8356c628ea",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#29",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#29"
-      },
-      {
-        "id": "a4a352097a6425432eda",
-        "type": "ForkMilestone",
-        "key": "Charterion:2",
-        "occurredAt": "2026-12-02",
-        "repository": "Charterion",
-        "milestone": 2,
-        "forks": 2
+        "topic": "scientific-workflows",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "a690629be71c44e4028a",
         "type": "TopicEntered",
         "key": "mcfig",
         "occurredAt": "2026-12-02",
-        "topic": "mcfig"
+        "topic": "mcfig",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "a9f8ab115ffd6c416608",
         "type": "TopicEntered",
         "key": "scientific",
         "occurredAt": "2026-12-02",
-        "topic": "scientific"
+        "topic": "scientific",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "adf84ab5889be49213ae",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#35",
+        "id": "aa3a64546dabd6880bd4",
+        "type": "AchievementUnlocked",
+        "key": "pair-extraordinaire",
         "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#35"
+        "achievement": "pair-extraordinaire",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "c5018d61d72b66a4295a",
-        "type": "ExternalPRMerged",
-        "key": "OpenHands/OpenHands#17544",
+        "id": "bf762d427b5eb3fe52af",
+        "type": "StarMilestone",
+        "key": "Charterion:5",
         "occurredAt": "2026-12-02",
-        "pullRequest": "OpenHands/OpenHands#17544"
-      },
-      {
-        "id": "c69573c7866eddb0de91",
-        "type": "RepositoryCreated",
-        "key": "MCFig",
-        "occurredAt": "2026-12-02",
-        "repository": "MCFig"
+        "repository": "Charterion",
+        "milestone": 5,
+        "stars": 5,
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "c6d80838fee3fc4a7041",
         "type": "TopicEntered",
         "key": "ai-research",
         "occurredAt": "2026-12-02",
-        "topic": "ai-research"
+        "topic": "ai-research",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "ca7c16c558078c79ec0c",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#38",
+        "id": "cd69b9e7aa236b5f2236",
+        "type": "StarMilestone",
+        "key": "MCFig:1",
         "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#38"
-      },
-      {
-        "id": "cbe49975e3d924ee59d8",
-        "type": "ReleasePublished",
-        "key": "Noetrium@v1.0.0",
-        "occurredAt": "2026-12-02",
-        "release": "Noetrium@v1.0.0"
-      },
-      {
-        "id": "cd6b7f3bd4c84d47a6ed",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#51",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#51"
-      },
-      {
-        "id": "d787f7e9bdeed59803ce",
-        "type": "AchievementUnlocked",
-        "key": "pair-extraordinaire",
-        "occurredAt": "2026-12-02",
-        "achievement": "pair-extraordinaire"
-      },
-      {
-        "id": "e12eaced276d6574a6fd",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#47",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#47"
+        "repository": "MCFig",
+        "milestone": 1,
+        "stars": 1,
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "e3732df66f691b052a2b",
         "type": "TopicEntered",
         "key": "experiment-tracking",
         "occurredAt": "2026-12-02",
-        "topic": "experiment-tracking"
-      },
-      {
-        "id": "e3c84526d83d2f98f229",
-        "type": "ExternalPRMerged",
-        "key": "isaac-sim/IsaacLab#7902",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "isaac-sim/IsaacLab#7902"
+        "topic": "experiment-tracking",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "e49abbe22ab87e992942",
         "type": "TopicEntered",
         "key": "publication",
         "occurredAt": "2026-12-02",
-        "topic": "publication"
-      },
-      {
-        "id": "ea799aaaf4f29ef12b5f",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#33",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#33"
+        "topic": "publication",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "eaad4e674615cc86b8af",
         "type": "TopicEntered",
         "key": "programmatic",
         "occurredAt": "2026-12-02",
-        "topic": "programmatic"
+        "topic": "programmatic",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
         "id": "edbe2fbb60c6af173d29",
         "type": "TopicEntered",
         "key": "optics",
         "occurredAt": "2026-12-02",
-        "topic": "optics"
+        "topic": "optics",
+        "dateKind": "observed",
+        "observedAt": "2026-12-02"
       },
       {
-        "id": "ee8865e86405bd25e5fa",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#45",
+        "id": "f9cc005f17aa8f78bf99",
+        "type": "RepositoryCreated",
+        "key": "MCFig",
         "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#45"
-      },
-      {
-        "id": "f71dac520ff6e8b56c11",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#41",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#41"
-      },
-      {
-        "id": "fa29dc7556c148640f4e",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#50",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#50"
-      },
-      {
-        "id": "ffcf0d55aaa25de8c2cd",
-        "type": "ExternalPRMerged",
-        "key": "00zero-zero/agent-runtime-engineering-notes#42",
-        "occurredAt": "2026-12-02",
-        "pullRequest": "00zero-zero/agent-runtime-engineering-notes#42"
+        "repository": "MCFig",
+        "dateKind": "occurred",
+        "observedAt": "2026-12-02"
       }
     ],
     "archiveSummary": {
@@ -10227,16 +10288,16 @@
           }
         },
         "last": {
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "followers": 4,
-          "following": 5,
+          "following": 6,
           "publicRepos": 12,
           "repos": 6,
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2213,
-          "activeDays365": 47,
+          "contributions365": 2243,
+          "activeDays365": 48,
           "releases": 4,
           "externalPullRequests": 415,
           "achievementCount": 5,
@@ -10399,7 +10460,7 @@
         "starDelta": 0,
         "followerDelta": 0,
         "peakStars": 12,
-        "peakContributions365": 2213
+        "peakContributions365": 2243
       },
       "latestYear": {
         "period": "2026",
@@ -10563,16 +10624,16 @@
           }
         },
         "last": {
-          "date": "2026-12-03",
+          "date": "2026-12-04",
           "followers": 4,
-          "following": 5,
+          "following": 6,
           "publicRepos": 12,
           "repos": 6,
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2213,
-          "activeDays365": 47,
+          "contributions365": 2243,
+          "activeDays365": 48,
           "releases": 4,
           "externalPullRequests": 415,
           "achievementCount": 5,
@@ -10739,103 +10800,6 @@
       }
     },
     "technologies": {
-      "vehicle-window-restoration": {
-        "technologies": [
-          "NumPy",
-          "PyTorch",
-          "Python"
-        ],
-        "dependencies": [
-          "loguru",
-          "numpy",
-          "pillow",
-          "pyyaml",
-          "timm",
-          "torch",
-          "torchvision"
-        ],
-        "manifests": [
-          {
-            "path": "requirements.txt",
-            "sha": "99217256f2b1d206bbaee66dc466e2fd64bb7b5c",
-            "size": 123,
-            "ecosystem": "pypi",
-            "package": "",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "pypi",
-            "name": "loguru",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "numpy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pillow",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pyyaml",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "timm",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "torch",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "torchvision",
-            "path": "requirements.txt"
-          }
-        ],
-        "sourceTree": {
-          "sha": "f434d771477c467da6baafee136aa107df998e07",
-          "files": 16,
-          "bytes": 153310,
-          "groups": [
-            {
-              "path": "src",
-              "files": 8,
-              "bytes": 26150
-            },
-            {
-              "path": ".",
-              "files": 6,
-              "bytes": 69730
-            },
-            {
-              "path": "models",
-              "files": 2,
-              "bytes": 57430
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 0,
-          "completed": 0,
-          "successes": 0,
-          "failures": 0,
-          "successRate": null,
-          "latestStatus": "",
-          "latestConclusion": "",
-          "latestAt": "",
-          "latestUrl": ""
-        }
-      },
       "MCFig": {
         "technologies": [
           "Python"
@@ -10893,171 +10857,116 @@
           "latestUrl": ""
         }
       },
-      "AnchorBell": {
+      "Charterion": {
         "technologies": [
-          "Rust"
+          "Node.js",
+          "TypeScript"
         ],
         "dependencies": [
-          "futures-util",
-          "hex",
-          "hmac",
-          "inventory",
-          "reqwest",
-          "rustls",
-          "serde",
-          "serde_json",
-          "sha2",
-          "thiserror",
-          "tokio",
-          "tokio-tungstenite",
-          "windows-sys",
-          "zeroize",
-          "zstd"
+          "@types/chrome",
+          "@types/jsdom",
+          "@types/node",
+          "esbuild",
+          "jsdom",
+          "typescript",
+          "vitest"
         ],
         "manifests": [
           {
-            "path": "Cargo.toml",
-            "sha": "e6f7613b4356dccb60f907ea078d1c764041b563",
-            "size": 387,
-            "ecosystem": "cargo",
-            "package": "",
-            "parsed": true
-          },
-          {
-            "path": "engine/Cargo.toml",
-            "sha": "b922c294a43553efec6bc9020badb6daff3c4c01",
-            "size": 951,
-            "ecosystem": "cargo",
-            "package": "anchorbell-engine",
+            "path": "package.json",
+            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
+            "size": 4468,
+            "ecosystem": "npm",
+            "package": "charterion",
             "parsed": true
           }
         ],
         "declarations": [
           {
-            "ecosystem": "cargo",
-            "name": "futures-util",
-            "path": "engine/Cargo.toml"
+            "ecosystem": "npm",
+            "name": "@types/chrome",
+            "path": "package.json"
           },
           {
-            "ecosystem": "cargo",
-            "name": "hex",
-            "path": "engine/Cargo.toml"
+            "ecosystem": "npm",
+            "name": "@types/jsdom",
+            "path": "package.json"
           },
           {
-            "ecosystem": "cargo",
-            "name": "hmac",
-            "path": "engine/Cargo.toml"
+            "ecosystem": "npm",
+            "name": "@types/node",
+            "path": "package.json"
           },
           {
-            "ecosystem": "cargo",
-            "name": "inventory",
-            "path": "engine/Cargo.toml"
+            "ecosystem": "npm",
+            "name": "esbuild",
+            "path": "package.json"
           },
           {
-            "ecosystem": "cargo",
-            "name": "reqwest",
-            "path": "engine/Cargo.toml"
+            "ecosystem": "npm",
+            "name": "jsdom",
+            "path": "package.json"
           },
           {
-            "ecosystem": "cargo",
-            "name": "rustls",
-            "path": "engine/Cargo.toml"
+            "ecosystem": "npm",
+            "name": "typescript",
+            "path": "package.json"
           },
           {
-            "ecosystem": "cargo",
-            "name": "serde",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "serde_json",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "sha2",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "thiserror",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "tokio",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "tokio-tungstenite",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "windows-sys",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "zeroize",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "zstd",
-            "path": "engine/Cargo.toml"
+            "ecosystem": "npm",
+            "name": "vitest",
+            "path": "package.json"
           }
         ],
         "sourceTree": {
-          "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
-          "files": 267,
-          "bytes": 2855218,
+          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
+          "files": 281,
+          "bytes": 1732783,
           "groups": [
             {
-              "path": "engine",
-              "files": 149,
-              "bytes": 1880071
+              "path": "control",
+              "files": 71,
+              "bytes": 702696
             },
             {
-              "path": ".github",
-              "files": 46,
-              "bytes": 387785
+              "path": "src",
+              "files": 62,
+              "bytes": 339748
             },
             {
-              "path": "docs",
-              "files": 31,
-              "bytes": 469891
-            },
-            {
-              "path": ".",
-              "files": 13,
-              "bytes": 73329
-            },
-            {
-              "path": "research",
-              "files": 9,
-              "bytes": 5719
-            },
-            {
-              "path": "config",
-              "files": 6,
-              "bytes": 13626
+              "path": "tests",
+              "files": 55,
+              "bytes": 174638
             },
             {
               "path": "scripts",
+              "files": 32,
+              "bytes": 130892
+            },
+            {
+              "path": ".",
+              "files": 30,
+              "bytes": 227900
+            },
+            {
+              "path": "docs",
+              "files": 13,
+              "bytes": 124088
+            },
+            {
+              "path": ".github",
+              "files": 8,
+              "bytes": 7514
+            },
+            {
+              "path": "native-host",
               "files": 6,
-              "bytes": 21922
+              "bytes": 13165
             },
             {
-              "path": "deploy",
+              "path": "shared",
               "files": 4,
-              "bytes": 1929
-            },
-            {
-              "path": "data",
-              "files": 3,
-              "bytes": 946
+              "bytes": 12142
             }
           ]
         },
@@ -11066,169 +10975,12 @@
           "sample": 10,
           "completed": 10,
           "successes": 8,
-          "failures": 1,
+          "failures": 2,
           "successRate": 0.8,
           "latestStatus": "completed",
           "latestConclusion": "success",
-          "latestAt": "2026-09-23T15:44:19Z",
-          "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
-        }
-      },
-      "math_modeling-agent": {
-        "technologies": [
-          "NumPy",
-          "Python"
-        ],
-        "dependencies": [
-          "matplotlib",
-          "networkx",
-          "numpy",
-          "openpyxl",
-          "ortools",
-          "pandas",
-          "pdfplumber",
-          "pulp",
-          "requests",
-          "scikit-learn",
-          "scipy",
-          "seaborn",
-          "statsmodels"
-        ],
-        "manifests": [
-          {
-            "path": "requirements.txt",
-            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
-            "size": 751,
-            "ecosystem": "pypi",
-            "package": "",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "pypi",
-            "name": "matplotlib",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "networkx",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "numpy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "openpyxl",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "ortools",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pandas",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pdfplumber",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pulp",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "requests",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scikit-learn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scipy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "seaborn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "statsmodels",
-            "path": "requirements.txt"
-          }
-        ],
-        "sourceTree": {
-          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
-          "files": 1426,
-          "bytes": 2231295775,
-          "groups": [
-            {
-              "path": "references",
-              "files": 1359,
-              "bytes": 2227739323
-            },
-            {
-              "path": "skills",
-              "files": 15,
-              "bytes": 54230
-            },
-            {
-              "path": "tools",
-              "files": 15,
-              "bytes": 116190
-            },
-            {
-              "path": "templates",
-              "files": 10,
-              "bytes": 798587
-            },
-            {
-              "path": "algorithms",
-              "files": 9,
-              "bytes": 421737
-            },
-            {
-              "path": "sessions",
-              "files": 8,
-              "bytes": 1870667
-            },
-            {
-              "path": ".",
-              "files": 5,
-              "bytes": 65130
-            },
-            {
-              "path": "roles",
-              "files": 5,
-              "bytes": 229911
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 0,
-          "completed": 0,
-          "successes": 0,
-          "failures": 0,
-          "successRate": null,
-          "latestStatus": "",
-          "latestConclusion": "",
-          "latestAt": "",
-          "latestUrl": ""
+          "latestAt": "2026-09-21T09:01:40Z",
+          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
         }
       },
       "Noetrium": {
@@ -11658,116 +11410,268 @@
           "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
         }
       },
-      "Charterion": {
+      "vehicle-window-restoration": {
         "technologies": [
-          "Node.js",
-          "TypeScript"
+          "NumPy",
+          "PyTorch",
+          "Python"
         ],
         "dependencies": [
-          "@types/chrome",
-          "@types/jsdom",
-          "@types/node",
-          "esbuild",
-          "jsdom",
-          "typescript",
-          "vitest"
+          "loguru",
+          "numpy",
+          "pillow",
+          "pyyaml",
+          "timm",
+          "torch",
+          "torchvision"
         ],
         "manifests": [
           {
-            "path": "package.json",
-            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
-            "size": 4468,
-            "ecosystem": "npm",
-            "package": "charterion",
+            "path": "requirements.txt",
+            "sha": "99217256f2b1d206bbaee66dc466e2fd64bb7b5c",
+            "size": 123,
+            "ecosystem": "pypi",
+            "package": "",
             "parsed": true
           }
         ],
         "declarations": [
           {
-            "ecosystem": "npm",
-            "name": "@types/chrome",
-            "path": "package.json"
+            "ecosystem": "pypi",
+            "name": "loguru",
+            "path": "requirements.txt"
           },
           {
-            "ecosystem": "npm",
-            "name": "@types/jsdom",
-            "path": "package.json"
+            "ecosystem": "pypi",
+            "name": "numpy",
+            "path": "requirements.txt"
           },
           {
-            "ecosystem": "npm",
-            "name": "@types/node",
-            "path": "package.json"
+            "ecosystem": "pypi",
+            "name": "pillow",
+            "path": "requirements.txt"
           },
           {
-            "ecosystem": "npm",
-            "name": "esbuild",
-            "path": "package.json"
+            "ecosystem": "pypi",
+            "name": "pyyaml",
+            "path": "requirements.txt"
           },
           {
-            "ecosystem": "npm",
-            "name": "jsdom",
-            "path": "package.json"
+            "ecosystem": "pypi",
+            "name": "timm",
+            "path": "requirements.txt"
           },
           {
-            "ecosystem": "npm",
-            "name": "typescript",
-            "path": "package.json"
+            "ecosystem": "pypi",
+            "name": "torch",
+            "path": "requirements.txt"
           },
           {
-            "ecosystem": "npm",
-            "name": "vitest",
-            "path": "package.json"
+            "ecosystem": "pypi",
+            "name": "torchvision",
+            "path": "requirements.txt"
           }
         ],
         "sourceTree": {
-          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
-          "files": 281,
-          "bytes": 1732783,
+          "sha": "f434d771477c467da6baafee136aa107df998e07",
+          "files": 16,
+          "bytes": 153310,
           "groups": [
             {
-              "path": "control",
-              "files": 71,
-              "bytes": 702696
-            },
-            {
               "path": "src",
-              "files": 62,
-              "bytes": 339748
-            },
-            {
-              "path": "tests",
-              "files": 55,
-              "bytes": 174638
-            },
-            {
-              "path": "scripts",
-              "files": 32,
-              "bytes": 130892
+              "files": 8,
+              "bytes": 26150
             },
             {
               "path": ".",
-              "files": 30,
-              "bytes": 227900
+              "files": 6,
+              "bytes": 69730
             },
             {
-              "path": "docs",
-              "files": 13,
-              "bytes": 124088
+              "path": "models",
+              "files": 2,
+              "bytes": 57430
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      },
+      "AnchorBell": {
+        "technologies": [
+          "Rust"
+        ],
+        "dependencies": [
+          "futures-util",
+          "hex",
+          "hmac",
+          "inventory",
+          "reqwest",
+          "rustls",
+          "serde",
+          "serde_json",
+          "sha2",
+          "thiserror",
+          "tokio",
+          "tokio-tungstenite",
+          "windows-sys",
+          "zeroize",
+          "zstd"
+        ],
+        "manifests": [
+          {
+            "path": "Cargo.toml",
+            "sha": "e6f7613b4356dccb60f907ea078d1c764041b563",
+            "size": 387,
+            "ecosystem": "cargo",
+            "package": "",
+            "parsed": true
+          },
+          {
+            "path": "engine/Cargo.toml",
+            "sha": "b922c294a43553efec6bc9020badb6daff3c4c01",
+            "size": 951,
+            "ecosystem": "cargo",
+            "package": "anchorbell-engine",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "cargo",
+            "name": "futures-util",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "hex",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "hmac",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "inventory",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "reqwest",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "rustls",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "serde",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "serde_json",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "sha2",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "thiserror",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "tokio",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "tokio-tungstenite",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "windows-sys",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "zeroize",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "zstd",
+            "path": "engine/Cargo.toml"
+          }
+        ],
+        "sourceTree": {
+          "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
+          "files": 267,
+          "bytes": 2855218,
+          "groups": [
+            {
+              "path": "engine",
+              "files": 149,
+              "bytes": 1880071
             },
             {
               "path": ".github",
-              "files": 8,
-              "bytes": 7514
+              "files": 46,
+              "bytes": 387785
             },
             {
-              "path": "native-host",
+              "path": "docs",
+              "files": 31,
+              "bytes": 469891
+            },
+            {
+              "path": ".",
+              "files": 13,
+              "bytes": 73329
+            },
+            {
+              "path": "research",
+              "files": 9,
+              "bytes": 5719
+            },
+            {
+              "path": "config",
               "files": 6,
-              "bytes": 13165
+              "bytes": 13626
             },
             {
-              "path": "shared",
+              "path": "scripts",
+              "files": 6,
+              "bytes": 21922
+            },
+            {
+              "path": "deploy",
               "files": 4,
-              "bytes": 12142
+              "bytes": 1929
+            },
+            {
+              "path": "data",
+              "files": 3,
+              "bytes": 946
             }
           ]
         },
@@ -11776,20 +11680,177 @@
           "sample": 10,
           "completed": 10,
           "successes": 8,
-          "failures": 2,
+          "failures": 1,
           "successRate": 0.8,
           "latestStatus": "completed",
           "latestConclusion": "success",
-          "latestAt": "2026-09-21T09:01:40Z",
-          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+          "latestAt": "2026-09-23T15:44:19Z",
+          "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
+        }
+      },
+      "math_modeling-agent": {
+        "technologies": [
+          "NumPy",
+          "Python"
+        ],
+        "dependencies": [
+          "matplotlib",
+          "networkx",
+          "numpy",
+          "openpyxl",
+          "ortools",
+          "pandas",
+          "pdfplumber",
+          "pulp",
+          "requests",
+          "scikit-learn",
+          "scipy",
+          "seaborn",
+          "statsmodels"
+        ],
+        "manifests": [
+          {
+            "path": "requirements.txt",
+            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
+            "size": 751,
+            "ecosystem": "pypi",
+            "package": "",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "matplotlib",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "networkx",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "numpy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "openpyxl",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "ortools",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pandas",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pdfplumber",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pulp",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "requests",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scikit-learn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scipy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "seaborn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "statsmodels",
+            "path": "requirements.txt"
+          }
+        ],
+        "sourceTree": {
+          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
+          "files": 1426,
+          "bytes": 2231295775,
+          "groups": [
+            {
+              "path": "references",
+              "files": 1359,
+              "bytes": 2227739323
+            },
+            {
+              "path": "skills",
+              "files": 15,
+              "bytes": 54230
+            },
+            {
+              "path": "tools",
+              "files": 15,
+              "bytes": 116190
+            },
+            {
+              "path": "templates",
+              "files": 10,
+              "bytes": 798587
+            },
+            {
+              "path": "algorithms",
+              "files": 9,
+              "bytes": 421737
+            },
+            {
+              "path": "sessions",
+              "files": 8,
+              "bytes": 1870667
+            },
+            {
+              "path": ".",
+              "files": 5,
+              "bytes": 65130
+            },
+            {
+              "path": "roles",
+              "files": 5,
+              "bytes": 229911
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
         }
       }
     },
     "temporal": {
-      "date": "2026-12-03",
-      "dayOfYear": 337,
+      "date": "2026-12-04",
+      "dayOfYear": 338,
       "quarter": 4,
-      "annualPhase": 0.919937
+      "annualPhase": 0.922675
     },
     "budgets": {
       "color": {
@@ -11812,7 +11873,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "2fa2441fe6d64462143ac69f7617b7a6c2a53c93ecaf86ed5c5bb660694f4322",
+      "sourceHash": "998f514c1bc65468f3e7eb104b5e7973847b7d14e507bb52de8c5b94f8007a07",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",
