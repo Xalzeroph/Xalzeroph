@@ -532,6 +532,9 @@ function runTrack(run,coordinate,total,phase,id){
  return '<animateTransform id="'+id+'" attributeName="transform" type="translate" calcMode="discrete"'+cycleValues(run.sequence,coordinate)+
   ' dur="'+clockValue(cycle)+'s" repeatCount="'+(run.count/run.sequence.length)+'" begin="'+clockValue(begin)+'s;'+id+'.end+'+clockValue(clock-span)+'s"/>';
 }
+// The frame rectangle is a native SVG viewport. Its one-to-one viewBox
+// preserves atlas coordinates and avoids a separately resolved clip resource.
+const frameViewport=(c,body,attrs='')=>'<svg'+attrs+' x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" viewBox="'+[c.x,c.y,c.w,c.h].join(' ')+'" overflow="hidden">'+body+'</svg>';
 function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
  const coordinate=i=>(c.x-(i%c.columns)*c.w)+' '+(c.y-Math.floor(i/c.columns)*c.h);
  const seq=c.sequence,actions=[],visible=[];
@@ -567,7 +570,7 @@ function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
  const shared=initialDisplay===actorMotion.initial&&display===actorMotion.display;
  return '<g'+(shared?'':' display="'+initialDisplay+'"')+' transform="scale('+facing+' 1)">'+
   (shared?'':display)+
-  '<g clip-path="url(#naiwa-cell-'+name+')"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" transform="translate('+coordinate(index)+')">'+texture+'</use></g></g>';
+  frameViewport(c,'<use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" transform="translate('+coordinate(index)+')">'+texture+'</use>')+'</g>';
 }
 
 const actorClips=actors=>[...new Set(actors.flatMap(a=>[...a.segments.map(v=>v.clip),...(a.anchored?['idle_belly']:[])]))];
@@ -576,9 +579,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
  const names=actorClips(actors);
  const textures=new Map(names.map(n=>[manifest.clips[n].file,n]));
  const images=await Promise.all([...textures].map(async ([file,name])=>{const c=manifest.clips[name];return '<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+await atlas(file)+'"/>'; }));
- const defs='<defs><clipPath id="naiwa-world-bounds"><rect width="'+s.w+'" height="'+s.h+'"/></clipPath>'+
-  names.map(name=>{const c=manifest.clips[name];return '<clipPath id="naiwa-cell-'+name+'"><rect x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'"/></clipPath>';}).join('')+
-  images.join('')+'</defs>';
+ const defs='<defs>'+images.join('')+'</defs>';
  const body=actors.map(a=>{
   const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=new Map();
   for(const [j,v] of runs.entries()){
@@ -599,9 +600,9 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
  let still='';
  if(anchored){
   const c=manifest.clips.idle_belly,p=anchored.segments[0].from,i=c.sequence[0];
-  still='<g class="naiwa-still" transform="translate('+fmt(p.x)+' '+fmt(p.y)+') scale('+scale+')" clip-path="url(#naiwa-cell-idle_belly)"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+(c.x-(i%c.columns)*c.w)+'" y="'+(c.y-Math.floor(i/c.columns)*c.h)+'"/></g>';
+  still=frameViewport(c,'<use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+(c.x-(i%c.columns)*c.w)+'" y="'+(c.y-Math.floor(i/c.columns)*c.h)+'"/>',' class="naiwa-still" transform="translate('+fmt(p.x)+' '+fmt(p.y)+') scale('+scale+')"');
  }
- return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+body+'</g>'+still+'</svg>\n');
+ return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" aria-hidden="true">'+body+'</g>'+still+'</svg>\n');
 }
 export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,naiwaSignature){
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/naiwa/manifest.json'),'utf8'));
