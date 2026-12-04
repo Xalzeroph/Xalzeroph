@@ -1,9 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {hash} from './profile-platform-utils.mjs';
-import {fmt,units} from './profile-render-primitives.mjs';
+import {fmt,units,svg as makeSvg} from './profile-render-primitives.mjs';
 import {scheduleColony,radiusOf} from './profile-naiwa-planner.mjs';
-import {PROFILE_FRAME_STYLE,PROFILE_TYPOGRAPHY} from './profile-visual-contracts.mjs';
+import {PROFILE_FRAME_STYLE,PROFILE_TYPOGRAPHY,PROFILE_NATIVE_LAYOUT} from './profile-visual-contracts.mjs';
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
@@ -15,17 +15,81 @@ const dimension=s=>{
  const m=s.match(/<svg\b[^>]*\bviewBox="0 0 ([\d.]+) ([\d.]+)"/);
  return m?{w:Number(m[1]),h:Number(m[2])}:null;
 };
-function visibleSurfaces(markup){
- let depth=0;const result=[];
- for(const m of markup.matchAll(/<\/?details\b[^>]*>|<picture\b[^>]*>[\s\S]*?<\/picture>/g)){
-  if(m[0].startsWith('</details')){depth--;continue;}
-  if(m[0].startsWith('<details')){depth++;continue;}
-  if(depth||!/<img\b[^>]*\bwidth="100%"/.test(m[0]))continue;
-  const variants=[...m[0].matchAll(/(?:srcset|src)="\.\/assets\/atelier\/([^"]+-(desktop|mobile)-(dark|light)\.svg)"/g)]
-   .map(v=>({name:v[1],viewport:v[2],theme:v[3]}));
-  if(variants.length===4)result.push({at:m.index,end:m.index+m[0].length,variants});
+// The authored document is the only surface registry. The two transport
+// adapters expose the same local geometric domain to the world planner.
+const viewports=['desktop','mobile'],appearance=['dark','light'];
+function pictureVariants(markup){
+ const img=markup.match(/<img\b[^>]*>/)?.[0]||'';
+ const fallback=img.match(/\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
+ if(!fallback)return null;
+ const sources=[...markup.matchAll(/<source\b[^>]*media="([^"]+)"[^>]*srcset="\.\/assets\/atelier\/([^"]+\.svg)"/g)];
+ return viewports.flatMap(viewport=>appearance.map(theme=>{
+  const selected=sources.find(([,media])=>(!media.includes('max-width')||viewport==='mobile')&&(!media.includes('dark')||theme==='dark'));
+  return {name:selected?.[2]||fallback,viewport,theme};
+ }));
+}
+function visibleSurfaces(markup,byName,seed){
+ let depth=0,band=0;
+ const full=[],groups=new Map(),tables=[];
+ const collect=e=>{
+  const key=[band,e.depth,e.transport].join('|');
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(e);
+ };
+ for(const m of markup.matchAll(/<\/?details\b[^>]*>|<table\b[^>]*>|<\/table>|<td\b[^>]*>|<picture\b[^>]*>[\s\S]*?<\/picture>/g)){
+  const tag=m[0],at=m.index,end=at+tag.length;
+  if(tag.startsWith('</details')){depth--;continue;}
+  if(tag.startsWith('<details')){depth++;continue;}
+  if(tag.startsWith('<table')){tables.push({depth,at,cell:null});continue;}
+  if(tag.startsWith('<td')){const t=tables.at(-1);if(t&&!t.cell)t.cell=end;continue;}
+  if(tag==='</table>'){
+   const t=tables.pop();
+   if(t?.cell!=null)collect({at:t.cell,end:t.cell,depth:t.depth,transport:'native',sourceAt:t.at});
+   continue;
+  }
+  const variants=pictureVariants(tag),img=tag.match(/<img\b[^>]*>/)?.[0]||'';
+  if(!variants||variants.some(v=>!byName.has(v.name)))continue;
+  const wide=/\bwidth="100%"/.test(img);
+  if(wide&&!depth){full.push({at,end,variants,depth,transport:'full',markup:tag});band++;continue;}
+  // Decorative glyphs have no physical content; card titles inside native
+  // containers are represented by their containing boundary.
+  if(tables.length||!(/\balt="[^"]+"/.test(img)))continue;
+  collect({at,end,variants,depth,transport:wide?'full':'inline',markup:tag});
  }
- return result;
+ const random=randomStream(seed),selected=[];
+ const pools=[...groups.values()].map(items=>shuffle(items,random));
+ // Stratified rotation covers every visible region and transport without
+ // allocating an atlas to every DOM node. Budget follows existing surface
+ // count and occupied spatial strata, not the number of repositories.
+ for(const pool of pools)if(pool.length)selected.push(pool.pop());
+ const remaining=shuffle(pools.flat(),random);
+ const quota=Math.max(full.length,selected.length);
+ selected.push(...remaining.slice(0,Math.max(0,quota-selected.length)));
+ return {entries:[...full,...selected].sort((a,b)=>a.at-b.at),eligible:full.length+[...groups.values()].reduce((n,v)=>n+v.length,0)};
+}
+function projectedName(entry,file,viewport,theme){
+ return 'surface-'+hash(file+'|'+entry.at+'|'+(entry.sourceAt??entry.markup)).slice(0,20)+'-'+viewport+'-'+theme+'.svg';
+}
+function projectSurface(entry,svg,viewport,clips,unit){
+ const d=svg?dimension(svg):null;
+ if(entry.transport==='full')return {svg,...d,size:d.w*policy.readingPixels[viewport]/policy.readingWidth[viewport]};
+ const r=radiusOf(clips,unit),line=PROFILE_NATIVE_LAYOUT.lineBox;
+ const size=Math.min(policy.readingPixels[viewport],d?Math.min(d.h,d.w/(2*r)):2*line);
+ const height=Math.ceil(Math.max(...Object.values(clips).map(c=>-c.y))*size/unit);
+ const w=d?d.w:Math.ceil(4*r*size);
+ const h=height+(d?.h??0);
+ const body=svg?svg.trim().replace('<svg ','<svg x="0" y="'+height+'" '):'';
+ return {svg:makeSvg(w,h,'',body),w,h,size,ledge:height};
+}
+function surfaceMarkup(entry,variants){
+ const names=Object.fromEntries(variants.map(v=>[v.viewport+'|'+v.theme,v.name]));
+ const source=(media,name)=>'<source media="'+media+'" srcset="./assets/atelier/'+name+'">';
+ const img=entry.markup?.match(/<img\b[^>]*>/)?.[0]||'<img alt="" align="right">';
+ const fallback=img.replace(/\s(?:src|height)="[^"]*"/g,'').replace(/\s*\/?\s*>$/,' src="./assets/atelier/'+names['desktop|light']+'">');
+ // The original badge keeps its exact width and artwork; padding exists
+ // only above the original surface and the bottom stays aligned.
+ const image=entry.transport==='inline'?fallback.replace(/align="[^"]*"/,'align="bottom"'):fallback;
+ return '<picture>'+source('(max-width: 640px) and (prefers-color-scheme: dark)',names['mobile|dark'])+source('(max-width: 640px)',names['mobile|light'])+source('(prefers-color-scheme: dark)',names['desktop|dark'])+image+'</picture>';
 }
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
@@ -74,6 +138,14 @@ function gapDuration(markup,previous,next){
 }
 function directedRoute(surface,descending,random){
  const {w,h,size,geometry:g}=surface,inset=g.inset;
+ if(surface.ledge!==undefined){
+  const face=descending?-1:1,edge=g.radius,y=surface.ledge;
+  const start=pose(descending?w+edge:-edge,y,0,face);
+  const end=pose(descending?-edge:w+edge,y,0,face);
+  const lo=g.halfWidth,hi=w-g.halfWidth;
+  const perch=pose(lo+Math.max(0,hi-lo)*random(),y,0,face);
+  return {start,end,nodes:[{kind:'move',from:start,to:perch},{kind:'perch',from:perch,to:perch},{kind:'move',from:perch,to:end}]};
+ }
  const side=descending?'right':'left',x=descending?w-inset:inset;
  const wallAngle=descending?-90:90,wallFace=-1,floorFace=descending?-1:1;
  const edge=g.radius,top=-edge,bottom=h+edge;
@@ -149,7 +221,7 @@ function behavior(random){
  return {state,update,choose};
 }
 function habitatPalette(surfaces,random){
- const available=surfaces.filter(s=>s.region||[true,false].some(d=>directedRoute(s,d,()=>.5).nodes.some(n=>n.kind==='perch')));
+ const available=surfaces.filter(s=>s.region||s.ledge!==undefined||[true,false].some(d=>directedRoute(s,d,()=>.5).nodes.some(n=>n.kind==='perch')));
  const repertoire=shuffle(moodCycle.map((_,i)=>i),random);
  const palettes=new Map(available.map((s,i)=>[s.name,[repertoire[i%repertoire.length]]]));
  // Local texture locality; every group is assigned to at least one habitat.
@@ -491,15 +563,17 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  const worlds=[],newPages=[];
  const snapshot=JSON.parse(await fs.readFile(path.join(ROOT,'profile-data.json'),'utf8'));
  for(const [file,markup] of pages){
-  const entries=visibleSurfaces(markup),replacements=new Map();
-  for(const viewport of ['desktop','mobile'])for(const theme of ['dark','light']){
-   const candidates=entries.map(e=>e.variants.find(v=>v.viewport===viewport&&v.theme===theme));
-   const surfaces=await Promise.all(candidates.map(async v=>{
-    const svg=await base(v.name),dim=dimension(svg);
-    const size=dim.w*policy.readingPixels[viewport]/policy.readingWidth[viewport];
+  const day=snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash;
+  const {entries,eligible}=visibleSurfaces(markup,byName,JSON.stringify([day,file])),replacements=new Map();
+  for(const viewport of viewports)for(const theme of appearance){
+   const surfaces=await Promise.all(entries.map(async entry=>{
+    const v=entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme);
+    const original=v?await base(v.name):null;
+    const {svg,w,h,size,ledge}=projectSurface(entry,original,viewport,manifest.clips,manifest.unit);
+    const name=entry.transport==='full'&&entry.variants.every(x=>entry.variants.filter(y=>y.name===x.name).length===1)?v.name:projectedName(entry,file,viewport,theme);
     const anchor=svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
     const home=anchor?pose(Number(anchor[1]),Number(anchor[2]),0,1):null;
-    return {...v,...dim,svg,size,home,geometry:habitatGeometry(svg,dim.w,dim.h,size,manifest.clips,manifest.unit)};
+    return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,manifest.clips,manifest.unit)};
    }));
    const seed=JSON.stringify([snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash,viewport,file,surfaces.map(s=>[s.w,s.h])]);
    const random=randomStream(seed),target=population(surfaces,random),home=surfaces.find(s=>s.home);
@@ -520,15 +594,23 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const actors=members.map(a=>({id:a.id,phase:a.phase,anchored:a.startPhase!==undefined,segments:a.plan.find(p=>p.name===s.name)?.segments??[]})).filter(a=>a.segments.length);
     if(!actors.length)continue;
     for(const a of actors)all.push({file:s.name,actor:a.id,anchored:a.anchored,dimensions:[s.w,s.h],size:s.size,intervals:a.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))});
-    const name=s.name.replace(/\.svg$/,'-naiwa.svg'),job=byName.get(s.name);
-    replacements.set(s.name,name);
+    const name=s.name.replace(/\.svg$/,'-naiwa.svg');
+    if(!replacements.has(s.entry))replacements.set(s.entry,[]);
+    replacements.get(s.entry).push({name,viewport,theme});
     const used=actorClips(actors);
-    jobs.push({name,input:hash(JSON.stringify([naiwaSignature,job.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
+    jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
    }
-   worlds.push({file,viewport,theme,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   worlds.push({file,viewport,theme,eligible,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,depth:s.entry.depth,dimensions:[s.w,s.h],ledge:s.ledge})),target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
-  newPages.push([file,markup.replace(/((?:srcset|src)="\.\/assets\/atelier\/)([^"]+\.svg)"/g,(all,prefix,name)=>replacements.has(name)?prefix+replacements.get(name)+'"':all)]);
+  let cursor=0;const parts=[];
+  for(const entry of entries){
+   const variants=replacements.get(entry);
+   if(!variants||variants.length!==viewports.length*appearance.length)continue;
+   parts.push(markup.slice(cursor,entry.at),surfaceMarkup(entry,variants));cursor=entry.end;
+  }
+  parts.push(markup.slice(cursor));
+  newPages.push([file,parts.join('')]);
  }
- return {pages:newPages,world:{schema:9,clock:'independent-image-nominal',policy,worlds}};
+ return {pages:newPages,world:{schema:10,clock:'independent-image-nominal',policy,worlds}};
 }
