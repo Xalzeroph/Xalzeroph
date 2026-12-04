@@ -4,13 +4,16 @@ export const buildProfileSnapshot = profile => {
   const repos=(profile?.repositories?.source||[]).map(repo=>({name:repo.name,stars:finite(repo.stars),forks:finite(repo.forks),subscribers:finite(repo.subscribers),openIssues:finite(repo.openIssues),pushedAt:repo.pushedAt||'',updatedAt:repo.updatedAt||'',createdAt:repo.createdAt||''}));
   const contributions=profile?.contributions?.current?.summary||{};
   const recentPullRequests=profile?.contributions?.collaboration?.recentPullRequests||[];
+  const mergedPullRequestDates=Object.fromEntries(recentPullRequests.filter(x=>x.mergedAt).map(x=>[`${x.repository}#${x.number}`,String(x.mergedAt).slice(0,10)]));
+  for(const item of profile?.contributions?.collaboration?.contributorPortfolio?.projects||[])if(item.lastMergedAt&&item.lastPullRequestNumber)mergedPullRequestDates[`${item.repository}#${item.lastPullRequestNumber}`]=String(item.lastMergedAt).slice(0,10);
+  const releaseDates=Object.fromEntries((profile?.releases||[]).filter(x=>x.published_at).map(x=>[`${x.repo}@${x.tag}`,String(x.published_at).slice(0,10)]));
   const achievements=(profile?.achievements||[]).map(item=>item.slug||item.name||item.title).filter(Boolean).sort();
   const releases=(profile?.releases||[]).map(item=>`${item.repo||''}@${item.tag||''}`).filter(Boolean).sort();
   const languages=(profile?.languages||[]).map(item=>item.name).filter(Boolean).sort();
   const languageShares=Object.fromEntries((profile?.languages||[]).map(item=>[item.name,Number(finite(item.percent).toFixed(6))]).filter(([name])=>Boolean(name)));
   const topics=unique((profile?.researchSignals||[]).map(item=>item.slug)).sort();
   const researchSignals=Object.fromEntries((profile?.researchSignals||[]).map(item=>[item.slug,Number(finite(item.score).toFixed(6))]).filter(([slug])=>Boolean(slug)));
-  return {date:isoDate(),accountCreatedAt:profile?.identity?.createdAt||'',followers:finite(profile?.identity?.followers),following:finite(profile?.identity?.following),publicRepos:finite(profile?.identity?.publicRepos),repositories:repos,totals:{repos:finite(profile?.repositories?.totals?.repos),stars:finite(profile?.repositories?.totals?.stars),forks:finite(profile?.repositories?.totals?.forks),active30:finite(profile?.repositories?.totals?.active30),contributions365:finite(contributions.totalContributions||contributions.total),activeDays365:finite(contributions.activeDays),releases:releases.length,externalPullRequests:finite(profile?.contributions?.collaboration?.contributorPortfolio?.searchTotal)},achievements,releases,languages,languageShares,topics,researchSignals,recentMergedPullRequests:recentPullRequests.filter(x=>String(x.state||'').toUpperCase()==='MERGED').map(x=>`${x.repository||''}#${x.number||0}`).sort()};
+  return {date:isoDate(),accountCreatedAt:profile?.identity?.createdAt||'',followers:finite(profile?.identity?.followers),following:finite(profile?.identity?.following),publicRepos:finite(profile?.identity?.publicRepos),repositories:repos,totals:{repos:finite(profile?.repositories?.totals?.repos),stars:finite(profile?.repositories?.totals?.stars),forks:finite(profile?.repositories?.totals?.forks),active30:finite(profile?.repositories?.totals?.active30),contributions365:finite(contributions.totalContributions||contributions.total),activeDays365:finite(contributions.activeDays),releases:releases.length,externalPullRequests:finite(profile?.contributions?.collaboration?.contributorPortfolio?.searchTotal)},achievements,releases,languages,languageShares,topics,researchSignals,mergedPullRequestDates,releaseDates,recentMergedPullRequests:unique([...recentPullRequests.filter(x=>x.mergedAt||String(x.state||'').toUpperCase()==='MERGED').map(x=>`${x.repository||''}#${x.number||0}`),...Object.keys(mergedPullRequestDates)]).sort()};
 };
 
 export const updateProfileHistory = (history, snapshot, limit=3650) => {
@@ -20,7 +23,7 @@ export const updateProfileHistory = (history, snapshot, limit=3650) => {
 
 export const buildProfileEvents = (previous,current,previousEvents=[],limit=512) => {
   const events=[];
-  const push=(type,key,payload={},occurredAt=current.date)=>{ const id=hash({type,key,occurredAt,payload}).slice(0,20); events.push({id,type,key,occurredAt,...payload}); };
+  const push=(type,key,payload={},occurredAt=null)=>{ const when=occurredAt||current.date; const id=hash({type,key,occurredAt:when,payload}).slice(0,20); events.push({id,type,key,occurredAt:when,dateKind:occurredAt?'occurred':'observed',observedAt:current.date,...payload}); };
   const anniversaryYears = createdAt => {
     const created=Date.parse(createdAt||''); const now=Date.parse(current.date+'T00:00:00Z');
     if (!Number.isFinite(created)||!Number.isFinite(now)||now<=created) return 0;
@@ -49,13 +52,27 @@ export const buildProfileEvents = (previous,current,previousEvents=[],limit=512)
       }
     }
     const diff=(a,b)=>{const s=new Set(a||[]);return (b||[]).filter(x=>!s.has(x));};
-    for (const item of diff(previous.releases,current.releases)) push('ReleasePublished',item,{release:item});
+    for (const item of diff(previous.releases,current.releases)) push('ReleasePublished',item,{release:item},current.releaseDates?.[item]);
     for (const item of diff(previous.achievements,current.achievements)) push('AchievementUnlocked',item,{achievement:item});
     for (const item of diff(previous.languages,current.languages)) push('LanguageEntered',item,{language:item});
     for (const item of diff(previous.topics,current.topics)) push('TopicEntered',item,{topic:item});
-    for (const item of diff(previous.recentMergedPullRequests,current.recentMergedPullRequests)) push('ExternalPRMerged',item,{pullRequest:item});
+    for (const item of diff(previous.recentMergedPullRequests,current.recentMergedPullRequests)) push('ExternalPRMerged',item,{pullRequest:item},current.mergedPullRequestDates?.[item]);
   }
-  const byId=new Map(); for (const event of [...(previousEvents||[]),...events]) byId.set(event.id,event);
+  // Stable one-time event identity. A rolling observation window may rediscover
+  // an event, but cannot create a second merger or release.
+  const single=new Set(['ExternalPRMerged','ReleasePublished','RepositoryCreated','AchievementUnlocked','ProfileAnniversary','RepositoryAnniversary','StarMilestone','ForkMilestone','SubscriberMilestone']);
+  const repoDates=new Map((current.repositories||[]).map(r=>[r.name,r.createdAt]));
+  const byId=new Map();
+  for(const event of [...(previousEvents||[]),...events]){
+    const known=event.type==='ExternalPRMerged'?current.mergedPullRequestDates?.[event.key]:event.type==='ReleasePublished'?current.releaseDates?.[event.key]:event.type==='RepositoryCreated'?repoDates.get(event.key):null;
+    const exact=known?String(known).slice(0,10):event.dateKind==='occurred'?event.occurredAt:null;
+    const observed=event.observedAt||event.occurredAt;
+    const id=single.has(event.type)?hash({type:event.type,key:event.key}).slice(0,20):event.id;
+    const prior=byId.get(id),first=prior&&prior.observedAt<observed?prior.observedAt:observed;
+    if(prior?.dateKind==='occurred'&&!exact){byId.set(id,{...prior,observedAt:first});continue;}
+    if(prior&&!exact&&prior.occurredAt<=observed){byId.set(id,{...prior,observedAt:first});continue;}
+    byId.set(id,{...event,id,occurredAt:exact||first,dateKind:exact?'occurred':'observed',observedAt:first});
+  }
   return [...byId.values()].sort((a,b)=>String(a.occurredAt).localeCompare(String(b.occurredAt))||a.id.localeCompare(b.id)).slice(-limit);
 };
 

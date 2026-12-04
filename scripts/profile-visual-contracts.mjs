@@ -1,5 +1,11 @@
-export const PROFILE_RENDER_CONTRACT = 86;
+export const PROFILE_RENDER_CONTRACT = 87;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
+
+// Shared collection geometry: metadata never determines the card span.
+export const PROFILE_CARD_GEOMETRY = Object.freeze({
+  half: Object.freeze({ columns: 2, desktop: Object.freeze({w:600,width:350}), mobile: Object.freeze({w:600,width:320}) }),
+  full: Object.freeze({ columns: 1, desktop: Object.freeze({w:1080,width:660}), mobile: Object.freeze({w:600,width:320}) })
+});
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
   policy: 'effective-readability-v1',
