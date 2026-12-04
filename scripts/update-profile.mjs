@@ -417,6 +417,23 @@ const contributionData = await graphql(`
     $previousTo: DateTime!
   ) {
     user(login: $login) {
+      pinnedItems(first: 6) {
+        nodes {
+          __typename
+          ... on Repository {
+            nameWithOwner
+            name
+            url
+            description
+            isFork
+            isArchived
+            stargazerCount
+            forkCount
+            primaryLanguage { name }
+            licenseInfo { spdxId }
+          }
+        }
+      }
       contributionsCollection(from: $from, to: $to) {
         contributionCalendar {
           totalContributions
@@ -483,6 +500,22 @@ const contributionData = await graphql(`
   previousFrom: previousContributionFrom.toISOString(),
   previousTo: previousContributionTo.toISOString()
 });
+
+// GitHub profile pins are an ordered, user-curated relationship, not a ranking.
+profileAuthority.pinnedRepositories = contributionData.user.pinnedItems.nodes
+  .filter(item => item?.__typename === 'Repository')
+  .map(item => ({
+    nameWithOwner: item.nameWithOwner,
+    name: item.name,
+    url: item.url,
+    description: item.description || '',
+    isFork: item.isFork,
+    archived: item.isArchived,
+    stars: item.stargazerCount,
+    forks: item.forkCount,
+    language: item.primaryLanguage?.name || '',
+    license: item.licenseInfo?.spdxId || ''
+  }));
 
 const contributionCalendar =
   contributionData.user?.contributionsCollection?.contributionCalendar || {
