@@ -1,0 +1,59 @@
+import {esc,num,T} from './profile-render-primitives.mjs';
+import {PROFILE_NATIVE_LAYOUT} from './profile-visual-contracts.mjs';
+function picture(stem,alt,href=''){
+ const p='<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-mobile-dark.svg">\n  <source media="(max-width: 640px)" srcset="./assets/atelier/'+stem+'-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-desktop-dark.svg">\n  <img src="./assets/atelier/'+stem+'-desktop-light.svg" width="100%" alt="'+esc(alt)+'">\n</picture>';
+ return '<p align="center">\n'+(href?'<a href="'+esc(href)+'">\n'+p+'\n</a>':p)+'\n</p>';
+}
+const centered=body=>'<p align="center">'+body+'</p>';
+function railMarkup(items,render){return items.length?centered(items.map(render).join(' &#8194; ')):'';}
+const details=(name,body)=>'<details>\n<summary><b>'+esc(name)+'</b></summary>\n\n'+body+'\n\n</details>';
+// Native links stay on their actual semantic objects. Aggregate artwork never acts as a fake multi-link surface.
+const anchor=(label,href)=>href?'<a href="'+esc(href)+'">'+esc(label)+'</a>':esc(label);
+const sourceTreeUrl=r=>r.url+'/tree/'+encodeURIComponent(r.defaultBranch);
+const sourceFileUrl=(r,file)=>r.url+'/blob/'+encodeURIComponent(r.defaultBranch)+'/'+file.split('/').map(encodeURIComponent).join('/');
+const nativeArt=(key,alt,width,height,align='absmiddle')=>'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" width="'+width+'"'+(height?' height="'+height+'"':'')+' align="'+align+'" alt="'+esc(alt)+'"></picture>';
+const nativeIcon=(name,size=PROFILE_NATIVE_LAYOUT.iconSize)=>nativeArt('native-'+name,'',size,size);
+const record=(title,href,meta=[],description='',related=[],icon='file')=>({title,href,meta:meta.filter(v=>v!=null&&v!==''),description,related,icon});
+// Native boundaries express actual grouping. Chapter artwork already supplies the
+// artistic hierarchy; no independent ornaments compete with the information.
+function groupFrame(body){return body?'<blockquote>\n'+body+'\n</blockquote>':'';}
+function chapterFrame(body){return groupFrame(body.filter(Boolean).join('\n\n'));}
+const statusBadge=label=>label?'<code>'+esc(label)+'</code>':'';
+const inlineCount=count=>' · '+esc(num(count));
+// GitHub sizes native tables intrinsically. An invisible width anchor keeps
+// independent cards aligned without drawing a divider between their contents.
+const surfaceWidth=(align='absmiddle')=>nativeArt('resource-width','', '100%',1,align);
+const editorialHeading=(level,label,{count=null,href=''}={})=>'<h'+level+' align="left">'+(href?anchor(label,href):esc(label))+(count==null?'':inlineCount(count))+'</h'+level+'>';
+function nativeTable(columns,groups,{header=true}={}){
+ if(!groups.some(g=>g.rows.length))return '';
+ const align=c=>c.align||'left';
+ const head=header?'<thead><tr>'+columns.map(c=>'<th align="'+align(c)+'"'+(c.width?' width="'+c.width+'"':'')+'>'+esc(c.label)+'</th>').join('')+'</tr></thead>':'';
+ const bodies=groups.filter(g=>g.rows.length).map((g,index)=>'<tbody>\n'+(g.heading?'<tr><th align="left" colspan="'+columns.length+'">'+nativeIcon(g.icon||'file')+'&nbsp;'+g.heading+(index===0?surfaceWidth():'')+'</th></tr>\n':'')+g.rows.map(row=>'<tr>'+columns.map((c,i)=>'<td align="'+align(c)+'" valign="'+(c.valign||'middle')+'"'+(!header&&c.width?' width="'+c.width+'"':'')+'>'+(row[i]??'')+'</td>').join('')+'</tr>').join('\n')+'\n</tbody>').join('\n');
+ return '<table align="center" width="100%">'+head+'\n'+bodies+'</table>';
+}
+function recordCells(v,kind){
+ const title=nativeIcon(v.icon)+'&nbsp;<strong>'+anchor(v.title,v.href)+'</strong>';
+ const related=v.related.map(r=>anchor(r.title,r.href)+(r.meta?.length?' · '+r.meta.map(esc).join(' · '):''));
+ const main=[title,v.description?esc(v.description):'',...related].filter(Boolean).join('<br>\n');
+ const context=v.meta.map(esc).join(' · '),status=v.status?statusBadge(v.status.label,v.status.tone):'';
+ if(kind==='pr')return [[main,context].filter(Boolean).join('<br>'),status,esc(v.when||'')];
+ if(kind==='release')return [[main,context].filter(Boolean).join('<br>'),status,esc(v.when||'')];
+ if(kind==='workflow')return [main,[status,esc(v.when||'')].filter(Boolean).join('<br>'),[v.bar,context].filter(Boolean).join('<br>')];
+ if(kind==='timeline')return [esc(v.when||''),main,context];
+ return [main,context];
+}
+function recordTable(groups,l,kind='generic'){
+ const t=(en,zh)=>T(l,en,zh),column=(en,zh,width,align='left',valign='middle')=>({label:t(en,zh),width,align,valign});
+ const layouts={
+  pr:{domain:'relations',columns:[column('Pull request','合并请求','65%','left','top'),column('Status','状态','17%'),column('Date','日期','18%')]},
+  release:{domain:'systems',columns:[column('Release','版本','60%','left','top'),column('Status','状态','22%'),column('Published','发布日期','18%')]},
+  workflow:{domain:'health',columns:[column('Repository / workflow','仓库／工作流','43%','left','top'),column('Latest run','最近运行','22%'),column('Run results','运行结果','35%')]},
+  timeline:{domain:'evolution',columns:[column('Date','日期','22%'),column('Event','事件','53%','left','top'),column('Type','类别','25%')]},
+  generic:{domain:'relations',columns:[column('Record','记录','60%','left','top'),column('Details','详细信息','40%')]}
+ };
+ const layout=layouts[kind];
+ return nativeTable(layout.columns,groups.map(g=>({heading:esc(g.heading||''),icon:g.icon,rows:g.rows.map(v=>recordCells(v,kind))})),{domain:layout.domain});
+}
+const recordList=(rows,l,heading='',icon='file',kind='generic')=>recordTable([{heading,icon,rows}],l,kind);
+
+export {picture,centered,railMarkup,details,anchor,sourceTreeUrl,sourceFileUrl,nativeArt,nativeIcon,record,groupFrame,chapterFrame,statusBadge,surfaceWidth,editorialHeading,nativeTable,recordTable,recordList};

@@ -1,7 +1,8 @@
+import {svg,text,line,rect,dot,fitText,split,labelLines,measureText,sectionMetric,fmt,esc,num,T} from './profile-render-primitives.mjs';
 import {contributionScene} from './profile-contribution-scene.mjs';
 /** Data-specific compositions; all geometry derives from the canonical profile snapshot. */
-export function renderDataPanel(kind,D,l,theme,mobile,d,H){
- const {w,p,t,ty,g,inner}=d,{svg,text,line,rect,dot,fitText,split,labelLines,measureText,sectionMetric,fmt,esc,num,T}=H;
+export function renderDataPanel(kind,D,l,theme,mobile,d){
+ const {w,p,t,ty,g,inner}=d;
  const tr=(a,b)=>T(l,a,b),n=v=>Number(v)||0,when=v=>String(v||'').slice(0,10),colors=theme==='dark'?['#9abfda','#c2a5db','#e4b68d']:['#517da5','#8563a9','#a36a42'];
  const header=(title,note)=>measureText(d,l,ty.heading+g.close,title,note),finish=(title,y,b)=>svg(w,Math.ceil(y+g.close),title,b);
  const poly=(pts,fill,attrs='')=>'<polygon points="'+pts.map(v=>v.map(fmt).join(',')).join(' ')+'" fill="'+fill+'" '+attrs+'/>';
