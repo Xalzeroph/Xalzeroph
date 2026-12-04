@@ -119,33 +119,31 @@ function closeRoute(route,total,clips,policy){
  for(const s of route.plan)s.segments.sort((a,b)=>a.at-b.at);
  route.duration=total;
 }
-export function scheduleColony(routes,clips,unit,random,policy,resident,surfaces){
- if(!routes.length&&!resident)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
- // Align resident and roaming routes to one circular time domain, then
- // search roaming offsets against the same swept body reservations.
- const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration),resident?.duration??0);
+export function scheduleColony(routes,clips,unit,random,policy,surfaces){
+ if(!routes.length)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
+ // Align all routes to one circular time domain, then sample permitted
+ // offsets against the same swept body reservations.
+ const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration));
  const radius=radiusOf(clips,unit)+.04;
  for(const r of routes)closeRoute(r,total,clips,policy);
- if(resident)closeRoute(resident,total,clips,policy);
  const members=[];let socialSeconds=0;
  const indices=new Map(surfaces.map((s,i)=>[s.name,i]));
  const meanVisit=total/Math.max(1,surfaces.length);
  // Geometric social prior derived from available habitat count. The Gibbs
  // cost accumulates once per pair: triple occupancy incurs three pair costs.
  const q=1/Math.sqrt(Math.max(2,surfaces.length)),repulsion=-Math.log(q);
- if(resident){
-  const home=resident.plan[0];
-  Object.assign(resident,{id:0,phase:0,start:home.name,initial:{name:home.name,index:indices.get(home.name)}});
-  resident.reservations=reservations(resident,0,total,radius,policy.blendTime);
-  members.push(resident);
- }
+
  for(const route of routes){
   const seeksCompany=random()<q;
-  const count=Math.max(256,Math.ceil(total/.75));
-  const jitter=random(),offsets=Array.from({length:count},(_,i)=>total*(i+jitter)/count);
-  // Include actual visible rest segments, not just evenly spaced offsets.
-  for(const s of route.plan)for(const v of s.segments){
-   if(v.from.angle===0&&v.from.x===v.to.x&&v.from.y===v.to.y&&v.duration>.25)offsets.push(mod(v.at+v.duration*.5,total));
+  const offsets=[];
+  if(route.startPhase!==undefined)offsets.push(route.startPhase);
+  else{
+   const count=Math.max(256,Math.ceil(total/.75)),jitter=random();
+   for(let i=0;i<count;i++)offsets.push(total*(i+jitter)/count);
+   // Include actual visible rest segments, not just evenly spaced offsets.
+   for(const s of route.plan)for(const v of s.segments){
+    if(v.from.angle===0&&v.from.x===v.to.x&&v.from.y===v.to.y&&v.duration>.25)offsets.push(mod(v.at+v.duration*.5,total));
+   }
   }
   let best=null;
   for(const phase of offsets){
