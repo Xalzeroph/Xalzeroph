@@ -70,7 +70,7 @@ function relation(a,b,lo,hi){
  const d2=dx*dx+dy*dy,t=d2?Math.max(0,Math.min(1,-(x*dx+y*dy)/d2)):0;
  return Math.hypot(x+t*dx,y+t*dy);
 }
-function compare(A,B){
+function compare(A,B,policy){
  let social=0,near=0,exchange=0,shared=0;const encounters=[];
  for(const [surface,as] of A){
   const bs=B.get(surface);if(!bs)continue;
@@ -81,18 +81,87 @@ function compare(A,B){
     const d=relation(a,b,lo,hi),limit=a.r+b.r;
     if(d<limit-EPS)return null;
     if(a.visible&&b.visible)shared+=Math.max(0,Math.min(a.visible[1],b.visible[1])-Math.max(a.visible[0],b.visible[0]));
-    if(a.stationary&&b.stationary&&d<limit*1.75){
+    const reach=limit+policy.socialReach*(a.r+b.r)/2;
+    if(a.stationary&&b.stationary&&d<reach){
      const p=pAt(a,lo),q=pAt(b,lo);
      const facing=(q[0]-p[0])*a.face>0&&(p[0]-q[0])*b.face>0;
-     social+=(hi-lo)*(facing?1:.35)*(1-(d-limit)/(limit*.75));
-     if(facing&&hi-lo>.30){encounters.push({surface,lo,hi,a,b,d});if(a.clip==='idle_belly'&&b.clip==='idle_belly')exchange+=hi-lo;}
+     social+=(hi-lo)*(facing?1:0)*(1-(d-limit)/(reach-limit));
+     if(facing&&hi-lo>=policy.contactTime){encounters.push({surface,lo,hi,a,b,d});if(a.clip==='idle_belly'&&b.clip==='idle_belly')exchange+=hi-lo;}
     }
-    if(d<limit*2.5)near+=Math.min(hi-lo,2);
+    if(d<reach)near+=hi-lo;
    }
    if(a.b<b.b-EPS)i++;else if(b.b<a.b-EPS)j++;else{i++;j++;}
   }
  }
  return {social,near,exchange,shared,encounters};
+}
+function unsafePhase(a,b){
+ const u=[a.x1-a.x0,a.y1-a.y0],v=[b.x0-b.x1,b.y0-b.y1],p=[a.x0-b.x0,a.y0-b.y0];
+ const r=a.r+b.r,da=a.b-a.a,db=b.b-b.a,values=[];
+ const add=(x,y)=>{
+  if(x<-EPS||x>1+EPS||y<-EPS||y>1+EPS)return;
+  x=Math.max(0,Math.min(1,x));y=Math.max(0,Math.min(1,y));
+  if(Math.hypot(p[0]+u[0]*x+v[0]*y,p[1]+u[1]*x+v[1]*y)<=r+EPS)values.push(a.a-b.a+da*x-db*y);
+ };
+ const edge=(fixed,axis)=>{
+  const z=axis===0?u:v,w=axis===0?v:u;
+  const base=[p[0]+fixed*w[0],p[1]+fixed*w[1]];
+  const A=z[0]*z[0]+z[1]*z[1],B=base[0]*z[0]+base[1]*z[1],C=base[0]*base[0]+base[1]*base[1]-r*r;
+  const f=t=>axis===0?add(t,fixed):add(fixed,t);
+  f(0);f(1);
+  if(A>EPS*EPS){
+   const D=B*B-A*C;
+   if(D>=0){const d=Math.sqrt(D);f((-B-d)/A);f((-B+d)/A);}
+  }
+ };
+ for(const fixed of [0,1]){edge(fixed,0);edge(fixed,1);}
+ const det=u[0]*v[1]-u[1]*v[0];
+ if(Math.abs(det)>Number.EPSILON*Math.hypot(...u)*Math.hypot(...v)){
+  const inv=([x,y])=>[(v[1]*x-v[0]*y)/det,(-u[1]*x+u[0]*y)/det];
+  const g=[(da*v[1]+db*u[1])/det,(-da*v[0]-db*u[0])/det],norm=Math.hypot(...g);
+  if(norm)for(const sign of [-1,1])add(...inv([sign*r*g[0]/norm-p[0],sign*r*g[1]/norm-p[1]]));
+ }
+ return values.length?[Math.min(...values),Math.max(...values)]:null;
+}
+function feasiblePhaseCells(route,members,total,radius,policy,random){
+ const own=reservations(route,0,total,radius,policy.blendTime),forbidden=[],events=[0,total];
+ const addInterval=(lo,hi)=>{
+  const span=hi-lo;if(span>=total){forbidden.push([0,total]);return;}
+  if(span<=EPS)return;
+  const a=mod(lo,total),b=a+span;
+  if(b<=total)forbidden.push([a,b]);else forbidden.push([a,total],[0,b-total]);
+ };
+ for(const [name,as] of own){
+  for(const a of as)if(a.visible)events.push(...a.visible);
+  for(const member of members){
+   const bs=member.reservations.get(name);if(!bs)continue;
+   for(const a of as)for(const b of bs){
+    // Swept AABB broad phase eliminates spatially disjoint segments.
+    const r=a.r+b.r;
+    if(Math.min(a.x0,a.x1)>Math.max(b.x0,b.x1)+r||Math.min(b.x0,b.x1)>Math.max(a.x0,a.x1)+r||Math.min(a.y0,a.y1)>Math.max(b.y0,b.y1)+r||Math.min(b.y0,b.y1)>Math.max(a.y0,a.y1)+r)continue;
+    const interval=unsafePhase(a,b);
+    if(interval)addInterval(...interval);
+    if(a.stationary&&b.stationary){
+     for(const t of [a.a-b.a,a.a-b.b,a.b-b.a,a.b-b.b])events.push(mod(t,total));
+    }
+   }
+  }
+ }
+ forbidden.sort((a,b)=>a[0]-b[0]);
+ const safe=[];let end=0;
+ for(const [a,b] of forbidden){if(a>end+EPS)safe.push([end,a]);end=Math.max(end,b);}
+ if(end<total-EPS)safe.push([end,total]);
+ const cuts=[...new Set(events)].sort((a,b)=>a-b),result=[];
+ let i=0;
+ for(const [lo,hi] of safe){
+  while(i<cuts.length&&cuts[i]<=lo+EPS)i++;
+  let a=lo;
+  while(i<cuts.length&&cuts[i]<hi-EPS){
+   const b=cuts[i++];if(b-a>EPS)result.push({phase:a+(b-a)*random(),mass:b-a});a=b;
+  }
+  if(hi-a>EPS)result.push({phase:a+(hi-a)*random(),mass:hi-a});
+ }
+ return result;
 }
 function closeRoute(route,total,clips,policy){
  // Distribute time slack over existing stationary rest opportunities, not
@@ -132,13 +201,14 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
  // offsets against the same swept body reservations.
  const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)));
  const radius=radiusOf(clips,unit)+.04;
+ policy={...policy,socialReach:clips.idle_special.w/(unit*radius),contactTime:1/clips.idle_special.fps};
  for(const r of routes)closeRoute(r,total,clips,policy);
  const members=[];let socialSeconds=0;
  const indices=new Map(surfaces.map((s,i)=>[s.name,i]));
  const meanVisit=total/Math.max(1,surfaces.length);
  // Geometric social prior derived from available habitat count. The Gibbs
  // cost accumulates once per pair: triple occupancy incurs three pair costs.
- const q=1/Math.sqrt(Math.max(2,surfaces.length)),repulsion=-Math.log(q);
+ const q=1/Math.max(1,surfaces.length),repulsion=Math.log1p(surfaces.length);
 
  for(const preferred of routes){
   const seeksCompany=random()<q;
@@ -146,22 +216,13 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
   // alternative walk in the same time domain rather than discarding an actor.
   for(const route of [preferred,preferred.alternative].filter(Boolean)){
   if(route!==preferred)closeRoute(route,total,clips,policy);
-  const offsets=[];
-  if(route.startPhase!==undefined)offsets.push(route.startPhase);
-  else{
-   const count=Math.max(256,Math.ceil(total/.75)),jitter=random();
-   for(let i=0;i<count;i++)offsets.push(total*(i+jitter)/count);
-   // Include actual visible rest segments, not just evenly spaced offsets.
-   for(const s of route.plan)for(const v of s.segments){
-    if(v.from.angle===0&&v.from.x===v.to.x&&v.from.y===v.to.y&&v.duration>.25)offsets.push(mod(v.at+v.duration*.5,total));
-   }
-  }
+  const offsets=route.startPhase!==undefined?[{phase:route.startPhase,mass:total}]:feasiblePhaseCells(route,members,total,radius,policy,random);
   let best=null;
-  for(const phase of offsets){
+  for(const {phase,mass} of offsets){
    const r=reservations(route,phase,total,radius,policy.blendTime);
    let social=0,near=0,exchange=0,shared=0,valid=true;
    for(const member of members){
-    const c=compare(r,member.reservations);
+    const c=compare(r,member.reservations,policy);
     if(!c){valid=false;break;}
     social+=c.social;near+=c.near;exchange+=c.exchange;shared+=c.shared;
    }
@@ -177,7 +238,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
    // Gumbel-max samples the normalized exponential weights without storing
    // all candidate trajectories. It is not a maximum-encounter optimizer.
    const u=Math.max(Number.EPSILON,Math.min(1-Number.EPSILON,random()));
-   const sample=score-Math.log(-Math.log(u));
+   const sample=score+Math.log(mass)-Math.log(-Math.log(u));
    if(!best||sample>best.sample)best={phase,reservations:r,sample,social,initial,start:initial?.name??null};
   }
   if(best){socialSeconds+=best.social;members.push({...route,...best,id:members.length});break;}
@@ -186,7 +247,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
  const encounters=[],reactions=[],used=new Set(),windows=[];
  for(let i=0;i<members.length;i++)for(let j=0;j<i;j++){
   const A=members[i],B=members[j];
-  for(const e of compare(A.reservations,B.reservations)?.encounters??[]){
+  for(const e of compare(A.reservations,B.reservations,policy)?.encounters??[]){
    encounters.push({actors:[A.id,B.id],surface:e.surface,at:e.lo,duration:e.hi-e.lo,distance:e.d});
    windows.push({...e,A,B});
   }
@@ -213,7 +274,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
  // Jointly allocate genuine non-looping gestures in two stationary idle
  // reservations. The responder waits until the initiator finishes.
  for(const e of windows.sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo))){
-  const delay=Math.min(policy.restTime*.25,Math.max(0,e.hi-e.lo-2*duration));
+  const delay=Math.min(policy.turnTime,Math.max(0,e.hi-e.lo-2*duration));
   if(e.hi-e.lo<2*duration+delay)continue;
   const first=prepare(e.A,e.a,e.surface,e.lo);
   const second=prepare(e.B,e.b,e.surface,e.lo+duration+delay);

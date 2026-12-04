@@ -7,7 +7,7 @@ import {PROFILE_FRAME_STYLE,PROFILE_TYPOGRAPHY,PROFILE_NATIVE_LAYOUT} from './pr
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
-const policy={readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,bodySpeed:1.65,turnTime:.55,restTime:1.5,blendTime:0,readingHabitatSpacing:3};
+const policy={readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,blendTime:0};
 const precision=x=>Number(x.toFixed(8));
 const pose=(x,y,angle,face)=>({x,y,angle,face});
 const reversePose=p=>({...p,face:-p.face});
@@ -152,14 +152,14 @@ function floorRange(s,side,random){
  if(span<g.halfWidth)return null;
  return {perch:start+(limit-start)*(.62+.24*random())};
 }
-function gapDuration(markup,previous,next){
+function gapDuration(markup,previous,next,turnTime){
  // Native HTML is not a controllable surface. Keep a hidden traversal interval
  // proportional to intervening native content rather than inventing its geometry.
  const lo=Math.min(previous.end,next.end),hi=Math.max(previous.at,next.at);
  const between=markup.slice(lo,hi);
  // A portal is a hidden, continuous locomotion interval; long jumps are
  // sublinear in document distance rather than teleporting a visible body.
- return policy.turnTime+Math.sqrt((between.match(/<(?:tr|p|h[1-6]|table|blockquote)\b/g)||[]).length)*policy.turnTime;
+ return turnTime*(1+Math.sqrt((between.match(/<(?:tr|p|h[1-6]|table|blockquote)\b/g)||[]).length));
 }
 // A single edge-walking operator: the physical contour supplies its
 // side, ledge, and exit. Projected labels have an upper ledge; authored
@@ -201,44 +201,103 @@ function randomStream(seed){
 function shuffle(items,random){
  const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;
 }
+const median=values=>{const a=[...values].sort((a,b)=>a-b),i=Math.floor(a.length/2);return a.length%2?a[i]:(a[i-1]+a[i])/2;};
+function weightedChoice(items,weight,random){
+ let best=-Infinity,chosen;
+ for(const item of items){
+  const w=weight(item);if(!(w>0))continue;
+  const u=Math.max(Number.EPSILON,random()),score=Math.log(w)-Math.log(-Math.log(u));
+  if(score>best){best=score;chosen=item;}
+ }
+ return chosen;
+}
+// Motion graphs: semantic bundles preserve valid source transitions, while
+// duration and activity are measured from contact-registered source frames.
+function motionModel(clips,motion,unit){
+ const stats=new Map();
+ for(const [name,c] of Object.entries(clips)){
+  const f=motion.clips[name].features;
+  const activity=f.slice(1).reduce((sum,v,i)=>sum+Math.sqrt(featureDistance(v,f[i])/v.length),0)/Math.max(1,f.length-1)*c.fps;
+  stats.set(name,{activity,duration:c.duration});
+ }
+ const crawl=motion.clips.crawl,seq=crawl.features.slice(crawl.loop.lo,crawl.loop.hi+1),n=seq.length;
+ // Dominant cyclic frequency in the registered appearance trajectory.
+ // Fourier power is accumulated directly over the tiny source clip.
+ const mean=Float64Array.from(seq[0],(_,j)=>seq.reduce((sum,v)=>sum+v[j],0)/n);
+ let power=-1,cycles=1;
+ for(let k=1;k<=Math.floor(n/2);k++){
+  let e=0;
+  for(let j=0;j<mean.length;j++){
+   let x=0,y=0;
+   for(let t=0;t<n;t++){
+    const a=2*Math.PI*k*t/n,v=seq[t][j]-mean[j];x+=v*Math.cos(a);y+=v*Math.sin(a);
+   }
+   e+=x*x+y*y;
+  }
+  if(e>power){power=e;cycles=k;}
+ }
+ const gaitPeriod=n/(clips.crawl.fps*cycles);
+ // The clip is in-place. One body-envelope length per inferred gait cycle
+ // is an explicit locomotion model, not measured external translation.
+ const bodySpeed=(clips.crawl.w/unit)/gaitPeriod;
+ const groups=moodCycle.map((sequence,index)=>{
+  const entries=sequence.map(v=>stats.get(typeof v==='string'?v:v.clip));
+  const duration=entries.reduce((a,v)=>a+v.duration,0);
+  const activity=entries.reduce((a,v)=>a+v.activity*v.duration,0)/duration;
+  return {index,sequence,duration,activity};
+ });
+ const restSamples=groups.filter(g=>g.activity<=median(groups.map(x=>x.activity))).map(g=>g.duration);
+ const restTime=median(restSamples),turnTime=gaitPeriod/4;
+ const activities=groups.map(g=>g.activity),activityScale=Math.max(...activities,stats.get('crawl').activity,Number.EPSILON);
+ return {bodySpeed,gaitPeriod,turnTime,restTime,groups,stats,activityScale,restSamples};
+}
+// Use the effective number of observable habitats. Under independent
+// placement, the expected number of pairs sharing a habitat is N(N-1)/2H.
+// One expected overlapping pair is the declared dispersion design objective.
 function population(surfaces,random){
  const visible=surfaces.filter(s=>!s.entry.depth);
- const capacity=visible.reduce((sum,s)=>sum+Math.max(1,Math.floor((s.w+s.h)/(2*s.geometry.radius))),0);
- const nominal=visible.length/policy.readingHabitatSpacing;
- return Math.min(capacity,Math.max(2,Math.round(nominal+(random()-.5))));
+ const masses=visible.map(s=>{
+  const length=Math.max(s.w,s.h),r=s.geometry.radius;
+  return length/(length+2*r);
+ });
+ const sum=masses.reduce((a,b)=>a+b,0),squares=masses.reduce((a,b)=>a+b*b,0);
+ const effective=squares?sum*sum/squares:1;
+ const nominal=(1+Math.sqrt(1+8*effective))/2;
+ const count=Math.floor(nominal)+(random()<nominal%1?1:0);
+ return Math.min(visible.length,Math.max(1,count));
 }
-// Semi-Markov actions with a continuous, event-updated internal state.
-// Durations come from the actual action clips; no frame polling.
-function behavior(random){
- const state={energy:.55+.45*random(),arousal:.2+.5*random(),curiosity:random(),social:random()};
- const seen=new Set();let previous=-1;
+// Event-driven semi-Markov control. Activity is observable in the source
+// descriptors; time allocation is balanced against empirical clip duration.
+// No hand-tuned emotion-specific action weights.
+function behavior(random,model){
+ const visits=new Map(),time=new Map();
+ let energy=random(),last=null;
  const update=(seconds,moving)=>{
-  const recovery=1-Math.exp(-seconds/35);
-  state.energy+=( (moving?.18:.93)-state.energy)*recovery;
-  state.arousal+=((moving?.45:.18)-state.arousal)*recovery;
-  state.curiosity+=(1-state.curiosity)*recovery*.6;
+  const decay=Math.exp(-seconds/model.restTime);
+  energy=(moving?0:1)+(energy-(moving?0:1))*decay;
  };
  const choose=()=>{
-  const w=[.35+state.energy, .15+state.arousal*2, .25+(1-state.energy)*2,
-    .1+state.arousal*1.5, .2+(1-state.energy)*2, .3+state.curiosity+state.social];
-  for(let i=0;i<w.length;i++)w[i]*=(seen.has(i)?1:4)*(previous===i?.12:1);
-  let x=random()*w.reduce((a,b)=>a+b,0),k=w.findIndex(v=>(x-=v)<=0);
-  if(k<0)k=w.length-1;
-  seen.add(k);previous=k;
-  if(k===1||k===3)state.arousal=Math.min(1,state.arousal+.35);
-  if(k===5)state.curiosity*=.35;
-  return moodCycle[k];
+  const candidate=weightedChoice(model.groups,g=>{
+   const fatigue=1+g.activity/model.activityScale*(1-energy);
+   const exposure=(time.get(g.index)||0)/g.duration;
+   const novelty=1/(1+exposure);
+   const continuity=last===null?1:1/(1+Math.abs(g.activity-last.activity)/model.activityScale);
+   return novelty*continuity/fatigue;
+  },random);
+  visits.set(candidate.index,(visits.get(candidate.index)||0)+1);
+  time.set(candidate.index,(time.get(candidate.index)||0)+candidate.duration);
+  last=candidate;return candidate.sequence;
  };
  const wantsRest=surface=>{
-  const capacity=(surface.geometry.hi-surface.geometry.lo)/surface.size;
-  const inclination=(1-state.energy)+.5*state.curiosity+.25*state.social;
-  return random()<(1-Math.exp(-Math.max(0,capacity)))*Math.min(1,inclination);
+  const capacity=Math.max(0,surface.geometry.hi-surface.geometry.lo)/(2*surface.geometry.radius);
+  return random()<(1-energy)*capacity/(1+capacity);
  };
- return {state,update,choose,wantsRest};
+ const dwell=()=>model.restSamples[Math.floor(random()*model.restSamples.length)];
+ return {update,choose,wantsRest,dwell};
 }
 // Route topology is the only difference between bounded and page-wide habitats.
 // Both produce the same move/corner/perch nodes for the same behavior engine.
-function circuit(plan,markup,entries,random){
+function circuit(plan,markup,entries,random,model){
  const stages=[];
  const add=(s,nodes,gap=0,portal=null)=>stages.push({s,nodes,gap,portal});
  if(plan.length===1&&plan[0].region){
@@ -262,29 +321,29 @@ function circuit(plan,markup,entries,random){
  const routes=plan.map(s=>({s,...directedRoute(s,random()<.5,random)}));
  for(let i=0;i<routes.length;i++){
   const a=routes[i],b=routes[(i+1)%routes.length];
-  add(a.s,a.nodes,gapDuration(markup,a.s.entry,b.s.entry),{from:a.s.name,to:b.s.name,exit:a.end,entry:b.start});
+  add(a.s,a.nodes,gapDuration(markup,a.s.entry,b.s.entry,model.turnTime),{from:a.s.name,to:b.s.name,exit:a.end,entry:b.start});
  }
  return stages;
 }
-function buildTimeline(surfaces,markup,entries,clips,random,hub,{startPhase,minDuration=0}={}){
+function buildTimeline(surfaces,markup,entries,clips,random,hub,model,{startPhase,minDuration=0}={}){
  let clock=0,perches=0;const portals=[];
- const speed=policy.bodySpeed*(.94+.12*random()),rest=policy.restTime*(.85+.35*random());
+ const speed=model.bodySpeed,rest=model.restTime;
  const plan=surfaces.map(s=>({...s,segments:[]}));
- const agent=behavior(random);
+ const agent=behavior(random,model);
  const add=(s,clip,from,to,duration,loop=false,reverse=false)=>{
   if(duration<=0)return;
   s.segments.push({clip,from,to,at:clock,duration,loop,reverse});clock+=duration;
   agent.update(duration,clip==='crawl'&&(from.x!==to.x||from.y!==to.y));
  };
  const play=(s,clip,p,hold=false,reverse=false)=>{
-  add(s,clip,p,p,hold?Math.max(rest,clips[clip].duration):clips[clip].duration,hold,reverse);
+  add(s,clip,p,p,hold?Math.max(agent.dwell(),clips[clip].duration):clips[clip].duration,hold,reverse);
  };
  const travel=(s,from,to)=>{
   const d=Math.hypot(to.x-from.x,to.y-from.y);
   if(d<=1e-7)return;
   // A compact, acceleration-limited piecewise linear time law. The planner
   // and SVG use these exact same segments, not different interpolators.
-  const duration=d/(s.size*speed),ramp=Math.min(4/clips.crawl.fps,duration*.23),f=ramp/duration;
+  const duration=d/(s.size*speed),ramp=Math.min(model.turnTime,duration/3),f=ramp/duration;
   const a=f*.5/(1-f),knots=[[0,0],[f,a],[1-f,1-a],[1,1]];
   const at=u=>({...from,x:from.x+(to.x-from.x)*u,y:from.y+(to.y-from.y)*u,angle:from.angle+(to.angle-from.angle)*u});
   for(let i=1;i<knots.length;i++){
@@ -301,12 +360,12 @@ function buildTimeline(surfaces,markup,entries,clips,random,hub,{startPhase,minD
      // Standing and frontal footage belongs to upright ground poses only.
      const p={...n.to,face:n.from.face};
      add(s,'crawl_up',n.from,p,clips.crawl_up.duration);
-     add(s,'idle_belly',p,n.to,policy.turnTime,true);
+     add(s,'idle_belly',p,n.to,model.turnTime,true);
      play(s,'crawl_down',n.to);
     }else{
      // Turn on a wall using the natural low-profile crawling silhouette.
      // Never rotate an upright frog into a horizontal standing pose.
-     add(s,'crawl',n.from,n.to,policy.turnTime,true);
+     add(s,'crawl',n.from,n.to,model.turnTime,true);
     }
    }
    else{
@@ -315,7 +374,7 @@ function buildTimeline(surfaces,markup,entries,clips,random,hub,{startPhase,minD
     // travel. The same internal state decides whether to stop and interact.
     if(n.from.face===n.to.face&&!hub.has(s.name)&&!agent.wantsRest(s))continue;
     play(s,'crawl_up',p);perches++;
-    if(hub.has(s.name))add(s,'idle_belly',p,p,2*clips.idle_special.duration+policy.restTime,true);
+    if(hub.has(s.name))add(s,'idle_belly',p,p,2*clips.idle_special.duration+model.restTime,true);
     for(const v of agent.choose()){
      const clip=typeof v==='string'?v:v.clip;
      play(s,clip,p,['idle_belly','idle_relax','squat'].includes(clip),typeof v==='object'&&v.reverse);
@@ -327,7 +386,7 @@ function buildTimeline(surfaces,markup,entries,clips,random,hub,{startPhase,minD
   }
  };
  do{
-  for(const {s,nodes,gap,portal} of circuit(plan,markup,entries,random)){
+  for(const {s,nodes,gap,portal} of circuit(plan,markup,entries,random,model)){
    visit(s,nodes);
    if(portal){portals.push({...portal,at:clock,duration:gap});agent.update(gap,true);}
    clock+=gap;
@@ -559,6 +618,8 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  // A native frame occupies one complete sample interval, including the final
  // frame. Use the same duration authority for planning and playback.
  for(const c of Object.values(manifest.clips))c.duration=c.sequence.length/c.fps;
+ const model=motionModel(manifest.clips,motion,manifest.unit);
+ const dynamics={...policy,bodySpeed:model.bodySpeed,turnTime:model.turnTime,restTime:model.restTime,gaitPeriod:model.gaitPeriod};
  const motionHash=await assets.sourceHash('assets/naiwa/motion.json');
  // Only cache misses request encoded texture data, with shared in-flight reads.
  const atlasReads=new Map();
@@ -599,7 +660,8 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const a=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),b=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');
     if(!a||!b)return false;
     const distance=Math.hypot(a.from.x-b.from.x,a.from.y-b.from.y);
-    return distance>=2*s.geometry.radius&&distance<=3.5*s.geometry.radius;
+    const limit=2*s.geometry.radius,reach=manifest.clips.idle_special.w*s.size/manifest.unit;
+    return distance>=limit&&distance<=limit+reach;
    });
    const hub=new Set(),count=Math.min(surfaces.length-(home?1:0),Math.max(0,target-(home?1:0)));
    // Balance work in global randomized order, not in fixed geographical
@@ -607,7 +669,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    // plus a sampled shared visit gives O(V+N) route incidences.
    const cost=s=>{
     const nodes=directedRoute(s,true,()=>.5).nodes;
-    return nodes.reduce((sum,n)=>sum+(n.kind==='move'?Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/(s.size*policy.bodySpeed):n.kind==='perch'?manifest.clips.crawl_up.duration+manifest.clips.crawl_down.duration+manifest.clips.idle_special.duration:policy.turnTime),0);
+    return nodes.reduce((sum,n)=>sum+(n.kind==='move'?Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/(s.size*model.bodySpeed):n.kind==='perch'?manifest.clips.crawl_up.duration+manifest.clips.crawl_down.duration+model.restTime:model.turnTime),0);
    };
    const work=new Map(surfaces.map(s=>[s,cost(s)]));
    const loads=Array(count).fill(0),sets=Array.from({length:count},()=>new Set());
@@ -619,29 +681,41 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     let best=0;for(let i=1;i<count;i++)if(loads[i]<loads[best])best=i;
     sets[best].add(surface);loads[best]+=work.get(surface);
    }
-   const visited=new Set(home?[home]:[]),social=shuffle(hubCandidates,random);
-   const q=1/Math.sqrt(Math.max(2,surfaces.length));
+   const visited=new Map(home?[[home,1]]:[]),social=new Set(hubCandidates);
+   const order=(items,stream)=>{
+    const pool=new Set(items),path=[];
+    while(pool.size){
+     const prev=path.at(-1);
+     const next=weightedChoice(pool,s=>1/(1+(prev?gapDuration(markup,prev.entry,s.entry,model.turnTime)/model.restTime:0)),stream);
+     path.push(next);pool.delete(next);
+    }
+    return path;
+   };
    const routes=sets.map((set,id)=>{
     const stream=randomStream(seed+'|'+id);
-    const primary=shuffle([...set],stream);
-    const possible=[...visited];
-    const candidate=social.find(s=>visited.has(s))??(possible.length?possible[Math.floor(random()*possible.length)]:null);
-    const extra=candidate&&(random()<q||id===1)?candidate:null;
-    if(extra&&social.includes(extra))hub.add(extra.name);
-    for(const surface of set)visited.add(surface);
-    const base=buildTimeline(primary,markup,primary.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|base'),hub);
+    const primary=order(set,stream);
+    const possible=[...visited.keys()].filter(s=>!set.has(s));
+    // An extra visit competes against the marginal novelty of the remaining
+    // unvisited habitats. Shared destinations favor available geometry.
+    const candidate=weightedChoice(possible,s=>1/(1+visited.get(s))*(social.has(s)?(s.geometry.hi-s.geometry.lo)/(2*s.geometry.radius):1),stream);
+    const coverageMass=set.size,sharedMass=possible.reduce((sum,s)=>sum+1/(1+visited.get(s)),0);
+    const extra=candidate&&stream()<sharedMass/(sharedMass+coverageMass*possible.length)?candidate:null;
+    if(extra&&social.has(extra))hub.add(extra.name);
+    for(const surface of set)visited.set(surface,(visited.get(surface)||0)+1);
+    if(extra)visited.set(extra,(visited.get(extra)||0)+1);
+    const base=buildTimeline(primary,markup,primary.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|base'),hub,model);
     if(!extra)return base;
     const walk=[...primary];walk.splice(Math.floor(stream()*(walk.length+1)),0,extra);
-    const preferred=buildTimeline(walk,markup,walk.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|visit'),hub);
+    const preferred=buildTimeline(walk,markup,walk.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|visit'),hub,model);
     return {...preferred,alternative:base};
    });
    if(home){
     const {geometry:g,home:spawn,w}=home;
     const region={spawn,lo:Math.min(spawn.x,Math.max(g.halfWidth,2*g.radius)),hi:Math.max(spawn.x,Math.min(w-g.halfWidth,w-2*g.radius))};
     const habitat=[{...home,region}],stream=randomStream(seed+'|anchor');
-    routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,hub,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+policy.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)))}));
+    routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,hub,model,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+model.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)))}));
    }
-   const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,policy,surfaces);
+   const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,dynamics,surfaces);
    const all=[];
    for(const s of surfaces){
     const actors=members.map(a=>({id:a.id,phase:a.phase,anchored:a.startPhase!==undefined,segments:a.plan.find(p=>p.name===s.name)?.segments??[]})).filter(a=>a.segments.length);
@@ -665,5 +739,5 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   parts.push(markup.slice(cursor));
   newPages.push([file,parts.join('')]);
  }
- return {pages:newPages,world:{schema:11,clock:'independent-image-nominal',policy,worlds}};
+ return {pages:newPages,world:{schema:12,clock:'independent-image-nominal',policy:dynamics,model:{speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,actions:model.groups.map(({index,duration,activity})=>({index,duration,activity}))},worlds}};
 }
