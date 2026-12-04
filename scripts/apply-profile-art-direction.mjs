@@ -397,7 +397,7 @@ const statusBadge=label=>label?'<code>'+esc(label)+'</code>':'';
 const inlineCount=count=>' · '+esc(num(count));
 // GitHub sizes native tables intrinsically. An invisible width anchor keeps
 // independent cards aligned without drawing a divider between their contents.
-const surfaceWidth=()=>nativeArt('resource-width','', '100%',1);
+const surfaceWidth=(align='absmiddle')=>nativeArt('resource-width','', '100%',1,align);
 const editorialHeading=(level,label,{count=null,href=''}={})=>'<h'+level+' align="left">'+(href?anchor(label,href):esc(label))+(count==null?'':inlineCount(count))+'</h'+level+'>';
 const barAssets=new Map();
 function dataBar(domain,segments,alt){
@@ -723,7 +723,7 @@ function publicationIntro(l){
 }
 // Compact native resource entries: each record owns all its links and metadata.
 // No linked image, detached action rail, fixed card height or layout table.
-const nativeArt=(key,alt,width,height)=>'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" width="'+width+'"'+(height?' height="'+height+'"':'')+' align="absmiddle" alt="'+esc(alt)+'"></picture>';
+const nativeArt=(key,alt,width,height,align='absmiddle')=>'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" width="'+width+'"'+(height?' height="'+height+'"':'')+' align="'+align+'" alt="'+esc(alt)+'"></picture>';
 const languageKey=language=>'language-dot-'+crypto.createHash('sha256').update(language).digest('hex').slice(0,16);
 const resourceLanguages=[...new Set([...P.works.items,...C.contributorPortfolio.projects,...(I.pinnedRepositories||[])].map(v=>v.language).filter(Boolean))].sort();
 const inlineIconLink=(icon,label,href)=>'<a href="'+esc(href)+'">'+nativeIcon(icon)+'&nbsp;'+esc(label)+'</a>';
@@ -761,7 +761,9 @@ function resourceMarkup(v,l,links){
  const descriptionBlock=description?(compact?'<div>'+esc(description)+'</div>':disclosure):'';
  const metadataBlock=metadata?'<div>'+metadata+'</div>':'';
  const relatedBlock=related.length?'<div>'+related.join('<br>\n')+'</div>':'';
- return [title,descriptionBlock,metadataBlock,relatedBlock,surfaceWidth()].filter(Boolean).join('\n');
+ // Float the transparent intrinsic-width anchor so it does not create a
+ // trailing text line. Keep the native card heading and all content intact.
+ return [title,descriptionBlock,metadataBlock,relatedBlock,surfaceWidth('right')].filter(Boolean).join('\n');
 }
 function resourceCollection(items,l,links){
  const columns=[{label:'',width:'100%',valign:'top'}];
