@@ -48,12 +48,12 @@ function visibleSurfaces(markup,byName,seed){
    continue;
   }
   const variants=pictureVariants(tag),img=tag.match(/<img\b[^>]*>/)?.[0]||'';
-  if(!variants||variants.some(v=>!byName.has(v.name)))continue;
-  const wide=/\bwidth="100%"/.test(img);
+  if(!variants||variants.some(v=>!byName.has(v.name))||!(/\balt="[^"]+"/.test(img)))continue;
+  const wide=/\bwidth="100%"/.test(img)&&!(/\bheight="/.test(img));
   if(wide&&!depth){full.push({at,end,variants,depth,transport:'full',markup:tag});band++;continue;}
   // Decorative glyphs have no physical content; card titles inside native
   // containers are represented by their containing boundary.
-  if(tables.length||!(/\balt="[^"]+"/.test(img)))continue;
+  if(tables.length)continue;
   collect({at,end,variants,depth,transport:wide?'full':'inline',markup:tag});
  }
  const random=randomStream(seed),selected=[];
