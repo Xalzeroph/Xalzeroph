@@ -1,9 +1,9 @@
 {
   "contract": "profile-visual-qa-v2",
-  "renderContract": 90,
+  "renderContract": 91,
   "scope": "published-readme-svg-inventory",
   "summary": {
-    "surfaces": 465,
+    "surfaces": 395,
     "animated": 25,
     "totalAnimations": 2332
   },
@@ -2398,6 +2398,146 @@
       "animationCount": 0,
       "textCount": 68,
       "shapeCount": 89,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-18885f27b5af9012-dark.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-18885f27b5af9012-light.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-55947b6cce205ad3-dark.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-55947b6cce205ad3-light.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-b27ad06d123c6145-dark.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-b27ad06d123c6145-light.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-d9aa89fdd15ad5c4-dark.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-d9aa89fdd15ad5c4-light.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/language-dot-ed0504f70a48ffe9-light.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 16,
+      "height": 16,
+      "aspect": 1,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
       "reducedMotion": true
     },
     {
@@ -5034,1046 +5174,6 @@
       "animationCount": 0,
       "textCount": 11,
       "shapeCount": 10,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-41c3f11fa06f37b9-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-41c3f11fa06f37b9-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-697c60d2490b7326-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-697c60d2490b7326-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-6d54968a785f0749-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 707,
-      "aspect": 0.8487,
-      "animationCount": 0,
-      "textCount": 22,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-6d54968a785f0749-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 707,
-      "aspect": 0.8487,
-      "animationCount": 0,
-      "textCount": 22,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-81dad6b907d6ca1b-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-81dad6b907d6ca1b-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-8318203308c1a965-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-8318203308c1a965-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-86c9dfe81f214d14-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-86c9dfe81f214d14-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-8f3ffc728efbebca-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-8f3ffc728efbebca-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-90cd0b4a9c884d09-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-90cd0b4a9c884d09-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-95ce40cb7f04a885-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-95ce40cb7f04a885-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-96152a5a95b39a94-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-96152a5a95b39a94-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-9a52ad3981472d7d-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-9a52ad3981472d7d-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-a5bfebb5725fbb8c-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-a5bfebb5725fbb8c-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-ae829692f1cc073e-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-ae829692f1cc073e-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-b5367ac7da29de98-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-b5367ac7da29de98-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-c4a3d111e68290f0-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-c4a3d111e68290f0-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-c778fa92569395de-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-c778fa92569395de-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-d2df05f8d3802995-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-d2df05f8d3802995-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-ee2885bcab9e8ef6-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 12,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-ee2885bcab9e8ef6-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 12,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-f030370e2bdd14cf-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-f030370e2bdd14cf-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-f45ac5919e89fa09-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 11,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-en-f45ac5919e89fa09-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 11,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-41c3f11fa06f37b9-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-41c3f11fa06f37b9-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-697c60d2490b7326-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-697c60d2490b7326-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-6d54968a785f0749-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 707,
-      "aspect": 0.8487,
-      "animationCount": 0,
-      "textCount": 22,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-6d54968a785f0749-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 707,
-      "aspect": 0.8487,
-      "animationCount": 0,
-      "textCount": 22,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-81dad6b907d6ca1b-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-81dad6b907d6ca1b-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 9,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-8318203308c1a965-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-8318203308c1a965-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-86c9dfe81f214d14-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-86c9dfe81f214d14-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-8f3ffc728efbebca-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-8f3ffc728efbebca-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-90cd0b4a9c884d09-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-90cd0b4a9c884d09-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-95ce40cb7f04a885-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-95ce40cb7f04a885-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 274,
-      "aspect": 2.1898,
-      "animationCount": 0,
-      "textCount": 10,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-96152a5a95b39a94-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-96152a5a95b39a94-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-9a52ad3981472d7d-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-9a52ad3981472d7d-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-a5bfebb5725fbb8c-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-a5bfebb5725fbb8c-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-ae829692f1cc073e-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-ae829692f1cc073e-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 6,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-b5367ac7da29de98-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-b5367ac7da29de98-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 7,
-      "shapeCount": 5,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-c4a3d111e68290f0-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-c4a3d111e68290f0-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 170,
-      "aspect": 3.5294,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-c778fa92569395de-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-c778fa92569395de-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 5,
-      "shapeCount": 6,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-d2df05f8d3802995-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-d2df05f8d3802995-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 278,
-      "aspect": 2.1583,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-ee2885bcab9e8ef6-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 12,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-ee2885bcab9e8ef6-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 336,
-      "aspect": 1.7857,
-      "animationCount": 0,
-      "textCount": 12,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-f030370e2bdd14cf-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-f030370e2bdd14cf-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 212,
-      "aspect": 2.8302,
-      "animationCount": 0,
-      "textCount": 8,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-f45ac5919e89fa09-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 11,
-      "shapeCount": 7,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/work-card-zh-f45ac5919e89fa09-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 600,
-      "height": 305,
-      "aspect": 1.9672,
-      "animationCount": 0,
-      "textCount": 11,
-      "shapeCount": 7,
       "reducedMotion": true
     },
     {
