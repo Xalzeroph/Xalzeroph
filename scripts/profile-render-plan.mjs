@@ -27,7 +27,7 @@ export function createRenderPlan({model,identity,panels,native,icons,octicons,so
  surface('history-overview',observedHistory,panels.historyOverview,'evolution');
  surface('impact-overview',[D.repositories.totals,P.analytics.adoption.subscribers,I.followers,I.following,D.achievements.length],panels.impactOverview,'impact');
  surface('typed-relations',[P.projectGraph.dependencyDeclarations,P.projectGraph.repositoryDependencies],panels.typedRelations,'relations');
- surface('knowledge',[R,D.visualModel.selection.researchSignals,D.researchSignals,P.analytics.technologies],(l,t,m)=>panels.dataPanel('knowledge',l,t,m,'knowledge'),'knowledge');
+ surface('knowledge',[R,D.visualModel.selection.researchSignals,D.researchSignals,P.analytics.technologies,P.projectGraph.nodes.map(({id,technologies})=>[id,technologies])],(l,t,m)=>panels.dataPanel('knowledge',l,t,m,'knowledge'),'knowledge');
  surface('relations',[C.repositories,C.contributorPortfolio],(l,t,m)=>panels.dataPanel('collaboration',l,t,m,'relations'),'relations');
  surface('evolution',[D.contributions.current,D.contributions.previous,D.releases,R,P.events],(l,t,m)=>panels.dataPanel('evolution',l,t,m,'evolution'),'evolution');
  surface('impact',[D.repositories.totals,D.stars.history,R,P.analytics.adoption.subscribers],panels.impact,'impact');

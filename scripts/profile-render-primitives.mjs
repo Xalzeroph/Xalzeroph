@@ -1,5 +1,6 @@
 import {PROFILE_FRAME_STYLE} from './profile-visual-contracts.mjs';
 import {esc,num,date,T} from './profile-presentation-text.mjs';
+import {units,split} from './profile-text-layout.mjs';
 const fmt=x=>Number(x.toFixed(2));
 const themes={
  dark:{ink:'#f1f1f1',muted:'#b8b8b8',line:'#818181',strong:'#e6e6e6',accent:'#c7c7c7',alt:'#c3b5a2',quiet:'#353535'},
@@ -26,17 +27,6 @@ const script='Snell Roundhand, Segoe Script, URW Chancery L, Apple Chancery, Bru
 const text=(x,y,s,size,fill,opt={})=>'<text x="'+fmt(x)+'" y="'+fmt(y)+'" font-family="'+(opt.family||face)+'" font-size="'+size+'" fill="'+fill+'" font-weight="'+(opt.weight||400)+'" font-variant-numeric="tabular-nums" text-anchor="'+(opt.anchor||'start')+'"'+(opt.spacing?' letter-spacing="'+opt.spacing+'"':'')+(opt.length?' textLength="'+fmt(opt.length)+'" lengthAdjust="spacingAndGlyphs"':'')+(opt.italic?' font-style="italic"':'')+(opt.halo?' paint-order="stroke fill" stroke="'+opt.halo+'" stroke-width="3.4" stroke-linejoin="round"':'')+'>'+esc(s)+'</text>';
 const line=(x,y,X,Y,color,w=1,op=1)=>'<path d="M'+fmt(x)+' '+fmt(y)+'L'+fmt(X)+' '+fmt(Y)+'" fill="none" stroke="'+color+'" stroke-width="'+w+'" opacity="'+op+'"/>';
 const svg=(w,h,title,body)=>'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(title)+'" text-rendering="geometricPrecision"><title>'+esc(title)+'</title><style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>'+body+'</svg>\n';
-const units=s=>Array.from(String(s)).reduce((a,c)=>a+(/[^\x00-\x7F]/.test(c)?1:/[ilI.,' ]/.test(c)?.32:/[MW@%]/.test(c)?.9:.61),0);
-const split=(s,max)=>{
- const out=[];let cur='';
- const tokens=String(s??'').match(/[^\x00-\x7F]|[a-zA-Z0-9_.]+(?:[-/]|[ \t]+)?|[^\p{L}\p{N}]+|./gu)||[];
- for(const token of tokens){
-  if(cur&&units(cur+token)>max){out.push(cur.trim());cur=''}
-  if(units(token)>max){for(const ch of token){if(cur&&units(cur+ch)>max){out.push(cur.trim());cur=''}cur+=ch}}
-  else cur+=token;
- }
- if(cur.trim())out.push(cur.trim());return out.filter(Boolean);
-};
 const image=(uri,x,y,w,h)=>'<image x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(h)+'" xlink:href="'+uri+'"/>';
 // One composition per domain. Geometry and annotation are rendered in a shared coordinate system.
 function design(theme,mobile,domain){

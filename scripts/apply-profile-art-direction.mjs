@@ -36,6 +36,7 @@ export async function buildProfile(ROOT){
  await Promise.all([
   assets.write(path.join(ROOT,'data','profile','contribution-scene.json'),JSON.stringify({snapshotHash:D.snapshotHash,...spatial,route:spatial.route.map(v=>({index:v.index,pathIndex:v.pathIndex}))})+'\n'),
   assets.write(path.join(ROOT,'data','profile','brand.json'),JSON.stringify(brands,null,2)+'\n'),
+  assets.write(path.join(ROOT,'data','profile','hub-presentation.json'),JSON.stringify(model.hubPresentation,null,2)+'\n'),
   ...pages.map(([file,content])=>assets.write(path.join(ROOT,file),content))
  ]);
  await writeProfileVisualInventory(ROOT,reused);

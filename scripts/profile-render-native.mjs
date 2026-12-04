@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import {HUB_TYPES} from './profile-hub-presentation.mjs';
 import {PROFILE_RESOURCE_DENSITY,PROFILE_NATIVE_LAYOUT} from './profile-visual-contracts.mjs';
 import {T,num,date,fmt,esc,svg,text,rect,dot,fitText,split,units,domainTheme,nativePalette,iconTone} from './profile-render-primitives.mjs';
 import {picture,centered,details,anchor,sourceTreeUrl,sourceFileUrl,nativeArt,nativeIcon,record,groupFrame,surfaceWidth,editorialHeading,nativeTable,recordTable,recordList} from './profile-render-markup.mjs';
@@ -191,7 +192,7 @@ function workCatalog(l){
  if(P.works.hub.author){
   const author=P.works.hub.author,profile='https://huggingface.co/'+encodeURIComponent(author);
   rows.push(editorialHeading(3,'Hugging Face',{href:profile}));
-  const categories=[['model','Models','模型','models'],['dataset','Datasets','数据集','datasets'],['space','Spaces','交互空间','spaces']];
+  const categories=HUB_TYPES;
   rows.push('<p align="left">'+categories.map(([kind,en,zh,endpoint])=>{const n=(byKind.get(kind)||[]).length,unavailable=P.works.hub.unavailable.includes(kind);return '<strong>'+anchor(t(en,zh)+' · '+(unavailable?'—':num(n)),'https://huggingface.co/'+endpoint+'?author='+encodeURIComponent(author))+'</strong>';}).join(' &nbsp; · &nbsp; ')+'</p>');
   for(const [kind,en,zh,endpoint] of categories){const group=byKind.get(kind)||[];if(group.length)rows.push(groupFrame(label(t(en,zh),group.length,'https://huggingface.co/'+endpoint+'?author='+encodeURIComponent(author))+'\n\n'+resourceCollection(group,l,relatedWorkLinks)));}
  }

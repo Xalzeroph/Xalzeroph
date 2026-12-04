@@ -1,4 +1,5 @@
 import {T} from './profile-presentation-text.mjs';
+import {HUB_TYPES,createHubPresentation} from './profile-hub-presentation.mjs';
 const grouped=(rows,key)=>{const m=new Map();for(const v of rows){const k=key(v);if(!m.has(k))m.set(k,[]);m.get(k).push(v);}return [...m.entries()];};
 const paginate=(rows,size)=>Array.from({length:Math.ceil(rows.length/size)},(_,i)=>rows.slice(i*size,(i+1)*size));
 const detailTitles={knowledge:['More research topics','更多研究主题'],manifests:['Project dependencies','项目依赖'],prs:['Pull request history','PR 历史'],events:['More milestones','其他里程碑']};
@@ -7,9 +8,7 @@ const detailLabel=(l,id)=>T(l,...detailTitles[id]);
 const workTypes=[
  ['publication','Publications','论文'],
  ['project','Repositories','代码仓库'],
- ['model','Models','模型'],
- ['dataset','Datasets','数据集'],
- ['space','Spaces','交互空间'],
+ ...HUB_TYPES.map(([kind,en,zh])=>[kind,en,zh]),
  ['writing','Writing','文章']
 ];
 const detailIds=['knowledge','manifests'];
@@ -37,6 +36,7 @@ const repoByName=new Map([...R,...(D.repositories.archived||[])].map(r=>[r.name,
 const releasesByKey=new Map(D.releases.map(v=>[v.repo+'@'+v.tag,v]));
 const achievementBySlug=new Map(D.achievements.map(v=>[v.slug,v]));
 const worksByKind=new Map(grouped(P.works.items,v=>v.kind));
+const hubPresentation=createHubPresentation(P.works);
 function workGroups(l){
  return workTypes.filter(([kind])=>worksByKind.has(kind)).map(([kind,en,zh])=>({kind,label:T(l,en,zh),items:worksByKind.get(kind)}));
 }
@@ -48,5 +48,5 @@ const resourceLanguages=[...new Set([...P.works.items,...C.contributorPortfolio.
 const topologyNodes=P.projectGraph.nodes.filter(node=>node.references&&repoByName.has(node.id));
 const healthRows=P.analytics.workflowHealth.byRepository;
 const contributorRows=C.contributorPortfolio.projects;
-return {D,I,R,C,P,observedHistory,signals,graph,remainingTopics,prs,uniqueEvents,manifestRows,detailPages,repoByName,releasesByKey,achievementBySlug,workGroups,worksByKind,latestReleaseByRepo,contributorByRepo,now,resourceLanguages,topologyNodes,healthRows,contributorRows};
+return {D,I,R,C,P,hubPresentation,observedHistory,signals,graph,remainingTopics,prs,uniqueEvents,manifestRows,detailPages,repoByName,releasesByKey,achievementBySlug,workGroups,worksByKind,latestReleaseByRepo,contributorByRepo,now,resourceLanguages,topologyNodes,healthRows,contributorRows};
 }
