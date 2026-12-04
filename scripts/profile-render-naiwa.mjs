@@ -79,7 +79,14 @@ function projectedName(entry,file,viewport,theme){
 function projectSurface(entry,svg,viewport,clips,unit){
  const d=svg?dimension(svg):null;
  const pixels=policy.readingPixels[viewport];
- if(entry.transport==='full')return {svg,...d,size:d.w*pixels/policy.readingWidth[viewport]};
+ // Existing artwork is an immutable layout surface. No padding, rescaling,
+ // or replacement of its authored viewport to accommodate an actor.
+ if(d){
+  const img=entry.markup.match(/<img\b[^>]*>/)?.[0]||'';
+  const width=img.match(/\bwidth="([\d.]+)"/)?.[1],height=img.match(/\bheight="([\d.]+)"/)?.[1];
+  const displayWidth=entry.transport==='full'?policy.readingWidth[viewport]:width?Number(width):height?d.w*Number(height)/d.h:d.w;
+  return {svg,...d,size:d.w*pixels/displayWidth};
+ }
  // Body dimensions live in display coordinates, not in the component's
  // intrinsic height. Expand the projection envelope around its artwork.
  const size=pixels,scale=size/unit;
@@ -97,11 +104,10 @@ function surfaceMarkup(entry,variants){
  const names=Object.fromEntries(variants.map(v=>[v.viewport+'|'+v.theme,v.name]));
  const source=(media,name)=>'<source media="'+media+'" srcset="./assets/atelier/'+name+'">';
  const img=entry.markup?.match(/<img\b[^>]*>/)?.[0]||'<img alt="" align="right">';
- const fallback=img.replace(/\s(?:src|height)="[^"]*"/g,'').replace(/\s*\/?\s*>$/,' src="./assets/atelier/'+names['desktop|light']+'">');
- // The original badge keeps its exact width and artwork; padding exists
- // only above the original surface and the bottom stays aligned.
- const image=entry.transport==='inline'?fallback.replace(/\swidth="[^"]*"/g,'').replace(/align="[^"]*"/,'align="bottom"'):fallback;
- return '<picture>'+source('(max-width: 640px) and (prefers-color-scheme: dark)',names['mobile|dark'])+source('(max-width: 640px)',names['mobile|light'])+source('(prefers-color-scheme: dark)',names['desktop|dark'])+image+'</picture>';
+ // Preserve all existing HTML attributes, including intrinsic width/height
+ // and alignment. Only image references are owned by the animation layer.
+ const fallback=entry.markup?img.replace(/\bsrc="[^"]*"/,'src="./assets/atelier/'+names['desktop|light']+'"'):img.replace(/\s*\/?\s*>$/,' src="./assets/atelier/'+names['desktop|light']+'">');
+ return '<picture>'+source('(max-width: 640px) and (prefers-color-scheme: dark)',names['mobile|dark'])+source('(max-width: 640px)',names['mobile|light'])+source('(prefers-color-scheme: dark)',names['desktop|dark'])+fallback+'</picture>';
 }
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
