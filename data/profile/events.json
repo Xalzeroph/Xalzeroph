@@ -984,6 +984,17 @@
       "topic": "reusable"
     },
     {
+      "id": "849070def6f88095bc95",
+      "type": "StarMilestone",
+      "key": "Structologics:1",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "repository": "Structologics",
+      "milestone": 1,
+      "stars": 1
+    },
+    {
       "id": "84ef9233d4e31eb5fa92",
       "type": "TopicEntered",
       "key": "neural-search",

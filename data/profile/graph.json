@@ -49,7 +49,7 @@
           "parsed": true
         }
       ],
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "subscribers": 0,
       "openIssues": 0,
@@ -67,12 +67,12 @@
       "createdAt": "2026-12-04T00:33:53Z",
       "pushedAt": "2026-12-04T04:08:06Z",
       "physics": {
-        "mass": 1,
-        "luminosity": 0.999986,
-        "orbitRadius": 0.613749,
+        "mass": 2.098612,
+        "luminosity": 0.999882,
+        "orbitRadius": 0.534059,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
-        "halo": 0
+        "halo": 0.171573
       }
     },
     {
@@ -153,8 +153,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.987257,
-        "orbitRadius": 0.535419,
+        "luminosity": 0.987153,
+        "orbitRadius": 0.53543,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -241,8 +241,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.937149,
-        "orbitRadius": 0.540917,
+        "luminosity": 0.937051,
+        "orbitRadius": 0.540928,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -580,8 +580,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.651461,
-        "orbitRadius": 0.575827,
+        "luminosity": 0.651393,
+        "orbitRadius": 0.575836,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -717,8 +717,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.539538,
-        "orbitRadius": 0.524965,
+        "luminosity": 0.539482,
+        "orbitRadius": 0.524973,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -835,8 +835,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.564949,
-        "luminosity": 0.539531,
-        "orbitRadius": 0.477009,
+        "luminosity": 0.539474,
+        "orbitRadius": 0.477016,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.477592
@@ -953,8 +953,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.197317,
-        "orbitRadius": 0.652641,
+        "luminosity": 0.197296,
+        "orbitRadius": 0.652646,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -1155,6 +1155,26 @@
       "score": 9.584963
     },
     {
+      "source": "Noetrium",
+      "target": "ai-research",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "ai-research",
+      "score": 9.584963
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "mathematics",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "mathematics",
+      "score": 9.584963
+    },
+    {
       "source": "math_modeling-agent",
       "target": "research-tools",
       "score": 9.584963
@@ -1173,26 +1193,6 @@
       "source": "Noetrium",
       "target": "scientific-computing",
       "score": 9.584963
-    },
-    {
-      "source": "Noetrium",
-      "target": "ai-research",
-      "score": 9.584963
-    },
-    {
-      "source": "Structologics",
-      "target": "ai-research",
-      "score": 9
-    },
-    {
-      "source": "math_modeling-agent",
-      "target": "mathematics",
-      "score": 9.584963
-    },
-    {
-      "source": "Structologics",
-      "target": "mathematics",
-      "score": 9
     },
     {
       "source": "AnchorBell",
@@ -1216,32 +1216,32 @@
     },
     {
       "source": "math_modeling-agent",
+      "target": "mathematical",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "mathematical",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "reusable",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "reusable",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
       "target": "figures",
       "score": 1.25
     },
     {
       "source": "MCFig",
       "target": "figures",
-      "score": 1.25
-    },
-    {
-      "source": "math_modeling-agent",
-      "target": "mathematical",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "mathematical",
-      "score": 1.25
-    },
-    {
-      "source": "math_modeling-agent",
-      "target": "reusable",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "reusable",
       "score": 1.25
     },
     {
@@ -1348,6 +1348,31 @@
       "source": "AnchorBell",
       "target": "trading-engine",
       "score": 10.321928
+    },
+    {
+      "source": "Structologics",
+      "target": "automated-theorem-proving",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "formal-verification",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "lean4",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "mathematical-reasoning",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "neural-search",
+      "score": 9.584963
     },
     {
       "source": "MCFig",
@@ -1510,31 +1535,6 @@
       "score": 9.584963
     },
     {
-      "source": "Structologics",
-      "target": "automated-theorem-proving",
-      "score": 9
-    },
-    {
-      "source": "Structologics",
-      "target": "formal-verification",
-      "score": 9
-    },
-    {
-      "source": "Structologics",
-      "target": "lean4",
-      "score": 9
-    },
-    {
-      "source": "Structologics",
-      "target": "mathematical-reasoning",
-      "score": 9
-    },
-    {
-      "source": "Structologics",
-      "target": "neural-search",
-      "score": 9
-    },
-    {
       "source": "Charterion",
       "target": "agents",
       "score": 1.25
@@ -1632,6 +1632,56 @@
     {
       "source": "AnchorBell",
       "target": "risk",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "constructions",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "feedback",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "formal",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "lean",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "native",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "neural",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "search",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "structologics",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "structure",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "verified",
       "score": 1.25
     },
     {
@@ -1827,56 +1877,6 @@
     {
       "source": "math_modeling-agent",
       "target": "writing",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "constructions",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "feedback",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "formal",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "lean",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "native",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "neural",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "search",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "structologics",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "structure",
-      "score": 1.25
-    },
-    {
-      "source": "Structologics",
-      "target": "verified",
       "score": 1.25
     }
   ],

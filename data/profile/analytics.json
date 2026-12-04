@@ -1,26 +1,26 @@
 {
   "contract": "deterministic-profile-analytics-v1",
   "growth": {
-    "starsPerDay": 0,
+    "starsPerDay": 1,
     "followersPerDay": 0,
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 6.249315,
+    "contributionDensity": 6.254795,
     "activeDayRatio": 0,
     "burstiness": 0,
     "activeRepositoryRatio": 0.428571,
-    "medianRepositoryInactivityDays": 51.425
+    "medianRepositoryInactivityDays": 51.437
   },
   "diversity": {
     "languageEntropy": 0.250664,
-    "researchTopicEntropy": 0.912655,
+    "researchTopicEntropy": 0.912469,
     "technologyEntropy": 0.924799
   },
   "portfolio": {
-    "starGini": 0.452381,
-    "topRepositoryStarShare": 0.416667,
-    "weightedAgeDays": 83.512,
+    "starGini": 0.351648,
+    "topRepositoryStarShare": 0.384615,
+    "weightedAgeDays": 79.89,
     "repositories": 7,
     "nextStarMilestone": 25,
     "epochs": [
@@ -31,17 +31,17 @@
     ]
   },
   "adoption": {
-    "stars": 12,
+    "stars": 13,
     "subscribers": 0,
     "openIssues": 2,
-    "starsPerRepositoryYear": 1.714286
+    "starsPerRepositoryYear": 1.857143
   },
   "shipping": {
     "releasesPerMonth": 0.333333,
     "releases365": 4
   },
   "collaboration": {
-    "externalityRatio": 0.153932,
+    "externalityRatio": 0.153818,
     "indexedExternalPullRequests": 415
   },
   "workflowHealth": {
@@ -125,32 +125,32 @@
   ],
   "repositoryMomentum": [
     {
+      "repository": "Structologics",
+      "score": 0.691028
+    },
+    {
       "repository": "vehicle-window-restoration",
-      "score": 0.668399
+      "score": 0.668345
     },
     {
       "repository": "MCFig",
-      "score": 0.65743
-    },
-    {
-      "repository": "Structologics",
-      "score": 0.610701
+      "score": 0.657373
     },
     {
       "repository": "Noetrium",
-      "score": 0.532788
+      "score": 0.532751
     },
     {
       "repository": "Charterion",
-      "score": 0.529936
+      "score": 0.529905
     },
     {
       "repository": "AnchorBell",
-      "score": 0.495643
+      "score": 0.495612
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.259458
+      "score": 0.259447
     }
   ]
 }
