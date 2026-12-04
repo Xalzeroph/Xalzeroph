@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 98;
+export const PROFILE_RENDER_CONTRACT = 99;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 // Reading density, not a data-retention limit: long descriptions are disclosed
@@ -6,7 +6,7 @@ export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER
 export const PROFILE_RESOURCE_DENSITY=Object.freeze({descriptionLineUnits:95,descriptionVisibleLines:2});
 
 // Primer-compatible inline line boxes and semantic artwork geometry.
-export const PROFILE_NATIVE_LAYOUT=Object.freeze({iconSize:16,languageDotRadius:5.5,lineBox:20,barWidth:112,surfaceIntrinsicWidth:1200});
+export const PROFILE_NATIVE_LAYOUT=Object.freeze({iconSize:16,resourceTitleIconSize:18,languageDotRadius:5.5,lineBox:20,barWidth:112,surfaceIntrinsicWidth:1200});
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
   policy: 'effective-readability-v1',

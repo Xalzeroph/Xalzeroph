@@ -729,13 +729,16 @@ const resourceLanguages=[...new Set([...P.works.items,...C.contributorPortfolio.
 const inlineIconLink=(icon,label,href)=>'<a href="'+esc(href)+'">'+nativeIcon(icon)+'&nbsp;'+esc(label)+'</a>';
 const isRepo=v=>v.kind==='project'||v.kind==='contribution';
 const isHubWork=v=>['model','dataset','space'].includes(v.kind);
-// Keep the native repository title, description and related actions in one
-// block. Only long descriptions use a disclosure; the full text is retained.
+// Resource names are display headings within independent cards, with a native
+// clickable link. Descriptions retain the global reading size; compact tables
+// use their own inline record typography rather than the resource-card heading.
+const resourceHeading=(glyph,label,href,state)=>'<h3 align="left">'+nativeIcon(glyph,PROFILE_NATIVE_LAYOUT.resourceTitleIconSize)+'&nbsp;'+anchor(label,href)+(state?' &nbsp;<sub>'+statusBadge(state)+'</sub>':'')+'</h3>';
+// Keep the description directly below its heading, even when disclosed.
 function resourceMarkup(v,l,links){
  const t=(en,zh)=>T(l,en,zh),repo=isRepo(v),hub=isHubWork(v);
  const glyph=v.kind==='publication'||v.kind==='writing'?'file':repo?(v.repositoryClass==='forked'?'repo-forked':'repo'):'package';
  const state=repo?[v.repositoryClass==='forked'?t('Fork','派生'):t('Public','公开'),v.archived?t('Archived','已归档'):''].filter(Boolean).join(' · '):hub?T(l,...workTypes.find(x=>x[0]===v.kind).slice(1)):'';
- const title=nativeIcon(glyph)+'&nbsp;<strong>'+anchor(v.title,v.url)+'</strong>'+(state?' &nbsp;'+statusBadge(state):'');
+ const title=resourceHeading(glyph,v.title,v.url,state);
  const sep=' &nbsp; · &nbsp; ',fields=[];
  if(v.language)fields.push(nativeArt(languageKey(v.language),'',PROFILE_NATIVE_LAYOUT.iconSize,PROFILE_NATIVE_LAYOUT.iconSize)+'&nbsp;'+esc(v.language));
  if(repo&&v.stars!=null)fields.push(inlineIconLink('star',num(v.stars),v.url+'/stargazers'));
@@ -754,9 +757,11 @@ function resourceMarkup(v,l,links){
  const descLines=split(description,PROFILE_RESOURCE_DENSITY.descriptionLineUnits);
  const compact=descLines.length<=PROFILE_RESOURCE_DENSITY.descriptionVisibleLines;
  const metadata=[...fields,...actions].join(sep);
- const body=[title,compact&&description?esc(description):'',metadata,related.length?related.join('<br>\n'):''].filter(Boolean).join('<br>\n');
  const disclosure=!compact?'<details><summary>'+esc(descLines.slice(0,PROFILE_RESOURCE_DENSITY.descriptionVisibleLines).join(' '))+'… · '+t('Read more','查看完整描述')+'</summary><p>'+esc(description)+'</p></details>':'';
- return body+(disclosure?'\n'+disclosure:'')+surfaceWidth();
+ const descriptionBlock=description?(compact?'<div>'+esc(description)+'</div>':disclosure):'';
+ const metadataBlock=metadata?'<div>'+metadata+'</div>':'';
+ const relatedBlock=related.length?'<div>'+related.join('<br>\n')+'</div>':'';
+ return [title,descriptionBlock,metadataBlock,relatedBlock,surfaceWidth()].filter(Boolean).join('\n');
 }
 function resourceCollection(items,l,links){
  const columns=[{label:'',width:'100%',valign:'top'}];
