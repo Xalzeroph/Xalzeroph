@@ -9,8 +9,8 @@ import {PROFILE_NATIVE_LAYOUT} from './profile-visual-contracts.mjs';
 // Per-build asset ownership: source reads share in-flight promises.
 export function createAssetStore(ROOT){
  const A=path.join(ROOT,'assets','atelier'),generated=new Set(),sourceReads=new Map();
- const source=(file,encoding)=>{const key=JSON.stringify([file,encoding]);if(!sourceReads.has(key))sourceReads.set(key,fs.readFile(file,encoding));return sourceReads.get(key);};
- const readText=file=>source(path.join(ROOT,file),'utf8');
+ const source=file=>{if(!sourceReads.has(file))sourceReads.set(file,fs.readFile(file));return sourceReads.get(file);};
+ const readText=async file=>(await source(path.join(ROOT,file))).toString('utf8');
  const readJson=async file=>JSON.parse(await readText(file));
  const sourceHash=async file=>createHash('sha256').update(await source(path.join(ROOT,file))).digest('hex');
  const write=async(file,s)=>{let old;try{old=await fs.readFile(file,'utf8')}catch{}if(old!==s)await fs.writeFile(file,s)};

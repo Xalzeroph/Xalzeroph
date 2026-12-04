@@ -27,11 +27,8 @@ const prKeys=new Set(prs.map(v=>v.repository+'#'+v.number));
 const releaseKeys=new Set(D.releases.map(v=>v.repo+'@'+v.tag));
 const uniqueEvents=P.events.filter(v=>!(v.type==='ExternalPRMerged'&&prKeys.has(v.pullRequest||v.key))&&!(v.type==='ReleasePublished'&&releaseKeys.has(v.release||v.key))).sort((a,b)=>String(b.occurredAt).localeCompare(String(a.occurredAt)));
 const manifestRows=R.flatMap(r=>{const v=P.technologies[r.name];return v?.manifests?.length||v?.dependencies?.length?[{r,manifests:v.manifests||[],declarations:v.declarations||[],tokens:[...new Set(v.dependencies||[])].sort()}]:[];});
-function detailPages(id){
- if(id==='knowledge')return paginate(remainingTopics,24);
- if(id==='manifests')return manifestRows.map(v=>[v]);
- return [];
-}
+const pagesByDetail={knowledge:paginate(remainingTopics,24),manifests:manifestRows.map(v=>[v])};
+const detailPages=id=>pagesByDetail[id]||[];
 const repoByName=new Map([...R,...(D.repositories.archived||[])].map(r=>[r.name,r]));
 const releasesByKey=new Map(D.releases.map(v=>[v.repo+'@'+v.tag,v]));
 const achievementBySlug=new Map(D.achievements.map(v=>[v.slug,v]));

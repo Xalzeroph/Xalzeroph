@@ -225,7 +225,7 @@ function* semanticAssets(theme){
   yield [languageKey(language)+'-'+theme+'.svg',color,()=>svg(PROFILE_NATIVE_LAYOUT.iconSize,PROFILE_NATIVE_LAYOUT.iconSize,language,dot(PROFILE_NATIVE_LAYOUT.iconSize/2,PROFILE_NATIVE_LAYOUT.iconSize/2-PROFILE_NATIVE_LAYOUT.inlineGlyphLift,PROFILE_NATIVE_LAYOUT.languageDotRadius,color))];
  }
  for(const [key,v] of barAssets)yield [key+'-'+theme+'.svg',v,()=>dataBarArt(v,theme)];
- for(const [key,v] of resourceTitles)for(const mobile of [false,true])yield [key+'-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg',v,()=>resourceTitleArt(v,theme,mobile)];
+ for(const [key,v] of resourceTitles)for(const mobile of [false,true])yield [key+'-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg',[v,octicon(v.glyph,0,0,16,'')],()=>resourceTitleArt(v,theme,mobile)];
  yield ['resource-width-'+theme+'.svg',null,()=>svg(PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth,1,'','')];
 }
 return {detailPanel,releasePanel,structuralDetails,publicationIntro,achievementGrid,workCatalog,healthPanel,contributorPanel,semanticAssets};
