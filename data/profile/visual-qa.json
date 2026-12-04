@@ -1,9 +1,9 @@
 {
   "contract": "profile-visual-qa-v2",
-  "renderContract": 93,
+  "renderContract": 95,
   "scope": "published-readme-svg-inventory",
   "summary": {
-    "surfaces": 397,
+    "surfaces": 399,
     "animated": 25,
     "totalAnimations": 2332
   },
@@ -4878,6 +4878,34 @@
       "animationCount": 0,
       "textCount": 79,
       "shapeCount": 119,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/resource-rule-dark.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 1200,
+      "height": 1,
+      "aspect": 1200,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/resource-rule-light.svg",
+      "locales": [
+        "en",
+        "zh"
+      ],
+      "width": 1200,
+      "height": 1,
+      "aspect": 1200,
+      "animationCount": 0,
+      "textCount": 0,
+      "shapeCount": 1,
       "reducedMotion": true
     },
     {
