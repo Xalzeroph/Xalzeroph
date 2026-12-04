@@ -2293,8 +2293,8 @@
       "distribution": {
         "period": 112.37077670888776,
         "surfaceSecondsByOccupancy": [
-          1207.554195461143,
-          7.993605777301127e-13,
+          855.6103230713428,
+          1.06403774680075e-12,
           0,
           0,
           0,
@@ -2326,7 +2326,7 @@
           "id": 1,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 39.40990567,
+          "phase": 78.57302033,
           "start": "detail-knowledge-en-5-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -2378,7 +2378,7 @@
           "id": 2,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 3.58140527,
+          "phase": 5.69772053,
           "start": "history-overview-en-desktop-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -2440,8 +2440,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 106.3603889774807,
-              "duration": 6.010387731407059
+              "at": 61.22916176053606,
+              "duration": 51.141614948351695
             }
           ]
         },
@@ -2449,8 +2449,8 @@
           "id": 3,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 56.51354397,
-          "start": "theory-en-desktop-dark.svg",
+          "phase": 17.03173924,
+          "start": "source-composition-en-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -2520,7 +2520,7 @@
           "id": 4,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 18.00487162,
+          "phase": 18.27975529,
           "start": "relations-en-desktop-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -2582,8 +2582,8 @@
                 "angle": 90,
                 "face": -1
               },
-              "at": 106.42680182588079,
-              "duration": 5.943974883006984
+              "at": 31.42825826672945,
+              "duration": 80.94251844215832
             }
           ]
         },
@@ -2591,8 +2591,8 @@
           "id": 5,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 13.03360933,
-          "start": "knowledge-en-desktop-dark.svg",
+          "phase": 51.13274014,
+          "start": null,
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -2634,8 +2634,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 106.97494337555443,
-              "duration": 5.395833333333334
+              "at": 29.176451729351164,
+              "duration": 83.19432497953659
             }
           ]
         },
@@ -2643,7 +2643,7 @@
           "id": 6,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 11.57326705,
+          "phase": 10.27942544,
           "start": "impact-en-desktop-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -2686,8 +2686,8 @@
                 "angle": 90,
                 "face": -1
               },
-              "at": 109.26005265639795,
-              "duration": 3.110724052489819
+              "at": 28.12717240802182,
+              "duration": 84.24360430086594
             }
           ]
         },
@@ -2695,7 +2695,7 @@
           "id": 7,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 18.75479925,
+          "phase": 27.86846234,
           "start": "works-en-desktop-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -2738,8 +2738,8 @@
                 "angle": 90,
                 "face": -1
               },
-              "at": 105.25434733104194,
-              "duration": 7.116429377845836
+              "at": 32.37161761192034,
+              "duration": 79.99915909696742
             }
           ]
         },
@@ -2747,7 +2747,7 @@
           "id": 8,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 84.75372934,
+          "phase": 103.76193374,
           "start": "surface-221e6b1aca747b16a9b7-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -2799,8 +2799,8 @@
           "id": 9,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 61.65435386,
-          "start": "surface-80bf1c0aae314cb2b3ea-desktop-dark.svg",
+          "phase": 40.46127586,
+          "start": "identity-meaning-en-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -2851,8 +2851,8 @@
           "id": 10,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 112.15749473,
-          "start": null,
+          "phase": 28.93534742,
+          "start": "footer-en-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -2941,7 +2941,7 @@
           "id": 11,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 45.96327757,
+          "phase": 34.09977731,
           "start": "surface-ce56d4c0a9a12c50f720-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -3701,7 +3701,7 @@
             {
               "clip": "crawl",
               "at": 60.84374509,
-              "duration": 45.51664388,
+              "duration": 0.38541667,
               "from": {
                 "x": 0,
                 "y": -67.22573221843729,
@@ -3827,7 +3827,7 @@
             {
               "clip": "crawl",
               "at": 31.0428416,
-              "duration": 75.38396023,
+              "duration": 0.38541667,
               "from": {
                 "x": 117,
                 "y": 121.2257322184373,
@@ -5368,7 +5368,7 @@
             {
               "clip": "crawl",
               "at": 31.98620095,
-              "duration": 73.26814639,
+              "duration": 0.38541667,
               "from": {
                 "x": 1198.5,
                 "y": 1319.8487748959194,
@@ -5494,7 +5494,7 @@
             {
               "clip": "crawl",
               "at": 27.74175574,
-              "duration": 81.51829692,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -89.98208916744323,
@@ -5683,7 +5683,7 @@
             {
               "clip": "crawl",
               "at": 28.79103506,
-              "duration": 78.18390831,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -89.98208916744323,
@@ -9888,8 +9888,8 @@
       "distribution": {
         "period": 112.37077670888776,
         "surfaceSecondsByOccupancy": [
-          1207.554195461143,
-          7.993605777301127e-13,
+          855.6103230713428,
+          1.06403774680075e-12,
           0,
           0,
           0,
@@ -9921,7 +9921,7 @@
           "id": 1,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 39.40990567,
+          "phase": 78.57302033,
           "start": "detail-knowledge-en-5-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -9973,7 +9973,7 @@
           "id": 2,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 3.58140527,
+          "phase": 5.69772053,
           "start": "history-overview-en-desktop-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -10035,8 +10035,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 106.3603889774807,
-              "duration": 6.010387731407059
+              "at": 61.22916176053606,
+              "duration": 51.141614948351695
             }
           ]
         },
@@ -10044,8 +10044,8 @@
           "id": 3,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 56.51354397,
-          "start": "theory-en-desktop-light.svg",
+          "phase": 17.03173924,
+          "start": "source-composition-en-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -10115,7 +10115,7 @@
           "id": 4,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 18.00487162,
+          "phase": 18.27975529,
           "start": "relations-en-desktop-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -10177,8 +10177,8 @@
                 "angle": 90,
                 "face": -1
               },
-              "at": 106.42680182588079,
-              "duration": 5.943974883006984
+              "at": 31.42825826672945,
+              "duration": 80.94251844215832
             }
           ]
         },
@@ -10186,8 +10186,8 @@
           "id": 5,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 13.03360933,
-          "start": "knowledge-en-desktop-light.svg",
+          "phase": 51.13274014,
+          "start": null,
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -10229,8 +10229,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 106.97494337555443,
-              "duration": 5.395833333333334
+              "at": 29.176451729351164,
+              "duration": 83.19432497953659
             }
           ]
         },
@@ -10238,7 +10238,7 @@
           "id": 6,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 11.57326705,
+          "phase": 10.27942544,
           "start": "impact-en-desktop-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -10281,8 +10281,8 @@
                 "angle": 90,
                 "face": -1
               },
-              "at": 109.26005265639795,
-              "duration": 3.110724052489819
+              "at": 28.12717240802182,
+              "duration": 84.24360430086594
             }
           ]
         },
@@ -10290,7 +10290,7 @@
           "id": 7,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 18.75479925,
+          "phase": 27.86846234,
           "start": "works-en-desktop-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -10333,8 +10333,8 @@
                 "angle": 90,
                 "face": -1
               },
-              "at": 105.25434733104194,
-              "duration": 7.116429377845836
+              "at": 32.37161761192034,
+              "duration": 79.99915909696742
             }
           ]
         },
@@ -10342,7 +10342,7 @@
           "id": 8,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 84.75372934,
+          "phase": 103.76193374,
           "start": "surface-221e6b1aca747b16a9b7-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -10394,8 +10394,8 @@
           "id": 9,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 61.65435386,
-          "start": "surface-80bf1c0aae314cb2b3ea-desktop-light.svg",
+          "phase": 40.46127586,
+          "start": "identity-meaning-en-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -10446,8 +10446,8 @@
           "id": 10,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 112.15749473,
-          "start": null,
+          "phase": 28.93534742,
+          "start": "footer-en-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -10536,7 +10536,7 @@
           "id": 11,
           "anchored": false,
           "duration": 112.37077671,
-          "phase": 45.96327757,
+          "phase": 34.09977731,
           "start": "surface-ce56d4c0a9a12c50f720-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -11296,7 +11296,7 @@
             {
               "clip": "crawl",
               "at": 60.84374509,
-              "duration": 45.51664388,
+              "duration": 0.38541667,
               "from": {
                 "x": 0,
                 "y": -67.22573221843729,
@@ -11422,7 +11422,7 @@
             {
               "clip": "crawl",
               "at": 31.0428416,
-              "duration": 75.38396023,
+              "duration": 0.38541667,
               "from": {
                 "x": 117,
                 "y": 121.2257322184373,
@@ -12963,7 +12963,7 @@
             {
               "clip": "crawl",
               "at": 31.98620095,
-              "duration": 73.26814639,
+              "duration": 0.38541667,
               "from": {
                 "x": 1198.5,
                 "y": 1319.8487748959194,
@@ -13089,7 +13089,7 @@
             {
               "clip": "crawl",
               "at": 27.74175574,
-              "duration": 81.51829692,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -89.98208916744323,
@@ -13278,7 +13278,7 @@
             {
               "clip": "crawl",
               "at": 28.79103506,
-              "duration": 78.18390831,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -89.98208916744323,
@@ -17476,7 +17476,7 @@
       "target": 11,
       "population": 11,
       "duration": 173.92539172,
-      "socialScore": 18.17470394,
+      "socialScore": 20.66608091,
       "encounters": [
         {
           "actors": [
@@ -17484,8 +17484,8 @@
             1
           ],
           "surface": "detail-knowledge-en-5-mobile-dark.svg",
-          "at": 14.069741779763262,
-          "duration": 4.916666666666668,
+          "at": 0,
+          "duration": 23.942793766976337,
           "distance": 313.22937168757187
         },
         {
@@ -17494,8 +17494,28 @@
             1
           ],
           "surface": "detail-knowledge-en-5-mobile-dark.svg",
-          "at": 18.98640844642992,
-          "duration": 37.17744825897384,
+          "at": 23.942793766976337,
+          "duration": 4.8306642607761034,
+          "distance": 313.22937168757187
+        },
+        {
+          "actors": [
+            6,
+            1
+          ],
+          "surface": "detail-knowledge-en-5-mobile-dark.svg",
+          "at": 154.8345000551838,
+          "duration": 4.916666666666657,
+          "distance": 313.22937168757187
+        },
+        {
+          "actors": [
+            6,
+            1
+          ],
+          "surface": "detail-knowledge-en-5-mobile-dark.svg",
+          "at": 159.7511667218505,
+          "duration": 14.174225003047212,
           "distance": 313.22937168757187
         }
       ],
@@ -17504,18 +17524,30 @@
           "actor": 6,
           "source": 1,
           "surface": "detail-knowledge-en-5-mobile-dark.svg",
-          "at": 18.98640844642992,
-          "clip": "idle_special",
-          "duration": 4.333333333333333,
+          "at": 0,
+          "clip": "idle_transition",
+          "sequence": [
+            {
+              "clip": "idle_transition",
+              "reverse": true
+            },
+            "idle_transition"
+          ],
+          "duration": 10.083333333333334,
           "kind": "initiate"
         },
         {
           "actor": 1,
           "source": 6,
           "surface": "detail-knowledge-en-5-mobile-dark.svg",
-          "at": 23.70515844642992,
-          "clip": "idle_special",
-          "duration": 4.333333333333333,
+          "at": 10.083333333333334,
+          "clip": "squat_down",
+          "sequence": [
+            "squat_down",
+            "squat",
+            "squat_up"
+          ],
+          "duration": 11,
           "kind": "respond"
         }
       ],
@@ -17523,9 +17555,9 @@
       "distribution": {
         "period": 173.9253917248977,
         "surfaceSecondsByOccupancy": [
-          1598.189284233067,
-          97.9040383736486,
-          1.5987211554602254e-13,
+          1241.1080250261732,
+          97.9040383736484,
+          7.815970093361102e-14,
           0,
           0,
           0,
@@ -17555,7 +17587,7 @@
           "id": 1,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 108.52427691,
+          "phase": 135.91467559,
           "start": "detail-knowledge-en-5-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -17588,7 +17620,7 @@
           "id": 2,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 39.88915818,
+          "phase": 53.33246543,
           "start": "evolution-en-mobile-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -17650,8 +17682,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 170.3852036774052,
-              "duration": 3.540188047492507
+              "at": 58.28941838690628,
+              "duration": 115.63597333799143
             }
           ]
         },
@@ -17659,8 +17691,8 @@
           "id": 3,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 55.86479538,
-          "start": "knowledge-en-mobile-dark.svg",
+          "phase": 19.4413599,
+          "start": "surface-2aa26a593487627b8cf6-mobile-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -17740,8 +17772,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 173.15455839156436,
-              "duration": 0.7708333333333334
+              "at": 58.606721043477386,
+              "duration": 115.31867068142031
             }
           ]
         },
@@ -17749,8 +17781,8 @@
           "id": 4,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 131.03488626,
-          "start": "identity-meaning-en-mobile-dark.svg",
+          "phase": 166.90975972,
+          "start": "health-en-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -17839,8 +17871,8 @@
           "id": 5,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 2.92897581,
-          "start": "source-composition-en-mobile-dark.svg",
+          "phase": 60.88708433,
+          "start": "chapter-en-evolution-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -17929,8 +17961,8 @@
           "id": 6,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 2.06680807,
-          "start": "surface-8530a43283e3e1e9fede-mobile-dark.svg",
+          "phase": 35.22744152,
+          "start": "detail-knowledge-en-5-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -18038,8 +18070,8 @@
           "id": 7,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 9.37254814,
-          "start": "relations-en-mobile-dark.svg",
+          "phase": 43.2808485,
+          "start": null,
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -18100,8 +18132,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 167.86243302783228,
-              "duration": 6.062958697065424
+              "at": 37.42479645952327,
+              "duration": 136.50059526537444
             }
           ]
         },
@@ -18109,8 +18141,8 @@
           "id": 8,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 70.62848507,
-          "start": "surface-8a086cfb49369cb3d495-mobile-dark.svg",
+          "phase": 94.00453658,
+          "start": "chapter-en-works-mobile-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -18161,8 +18193,8 @@
           "id": 9,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 6.74798211,
-          "start": "surface-cf4dcabdefefaf1a12c2-mobile-dark.svg",
+          "phase": 101.05764465,
+          "start": "surface-bd71799c97293b8eb7bd-mobile-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -18213,8 +18245,8 @@
           "id": 10,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 17.0767264,
-          "start": "surface-33f709efde85db9d6c10-mobile-dark.svg",
+          "phase": 155.73178725,
+          "start": "surface-294136572534e4e19d08-mobile-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -22791,7 +22823,7 @@
             {
               "clip": "crawl",
               "at": 57.90400172,
-              "duration": 112.48120196,
+              "duration": 0.38541667,
               "from": {
                 "x": 678.5,
                 "y": 3145.576718348451,
@@ -23344,7 +23376,7 @@
             {
               "clip": "crawl",
               "at": 58.22130438,
-              "duration": 114.93325401,
+              "duration": 0.38541667,
               "from": {
                 "x": 678.5,
                 "y": 1989.4843151725804,
@@ -23526,7 +23558,7 @@
             {
               "clip": "idle_belly",
               "at": 107.09120602,
-              "duration": 25.13822934,
+              "duration": 38.90680291,
               "from": {
                 "x": 505.3981668908883,
                 "y": 2773.5,
@@ -23541,9 +23573,43 @@
               }
             },
             {
-              "clip": "idle_special",
-              "at": 132.22943536,
-              "duration": 4.33333333,
+              "clip": "squat_down",
+              "at": 145.99800892,
+              "duration": 4,
+              "from": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              },
+              "to": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              }
+            },
+            {
+              "clip": "squat",
+              "at": 149.99800892,
+              "duration": 3.04166667,
+              "from": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              },
+              "to": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              }
+            },
+            {
+              "clip": "squat_up",
+              "at": 153.03967559,
+              "duration": 3.95833333,
               "from": {
                 "x": 505.3981668908883,
                 "y": 2773.5,
@@ -23559,8 +23625,8 @@
             },
             {
               "clip": "idle_belly",
-              "at": 136.56276869,
-              "duration": 28.12536493,
+              "at": 156.99800892,
+              "duration": 7.69012469,
               "from": {
                 "x": 505.3981668908883,
                 "y": 2773.5,
@@ -23859,9 +23925,43 @@
               }
             },
             {
-              "clip": "idle_special",
+              "clip": "idle_belly",
               "at": 21.05321652,
-              "duration": 4.33333333,
+              "duration": 14.174225,
+              "from": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              },
+              "to": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              }
+            },
+            {
+              "clip": "idle_transition",
+              "at": 35.22744152,
+              "duration": 5.04166667,
+              "from": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              },
+              "to": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              }
+            },
+            {
+              "clip": "idle_transition",
+              "at": 40.26910819,
+              "duration": 5.04166667,
               "from": {
                 "x": 192.16879520331642,
                 "y": 2773.5,
@@ -23877,8 +23977,8 @@
             },
             {
               "clip": "idle_belly",
-              "at": 25.38654985,
-              "duration": 33.78368544,
+              "at": 45.31077485,
+              "duration": 13.85946043,
               "from": {
                 "x": 192.16879520331642,
                 "y": 2773.5,
@@ -24111,7 +24211,7 @@
             {
               "clip": "crawl",
               "at": 37.03937979,
-              "duration": 130.82305323,
+              "duration": 0.38541667,
               "from": {
                 "x": 0,
                 "y": -108.05565595197083,
@@ -26113,7 +26213,7 @@
       "target": 11,
       "population": 11,
       "duration": 173.92539172,
-      "socialScore": 18.17470394,
+      "socialScore": 20.66608091,
       "encounters": [
         {
           "actors": [
@@ -26121,8 +26221,8 @@
             1
           ],
           "surface": "detail-knowledge-en-5-mobile-light.svg",
-          "at": 14.069741779763262,
-          "duration": 4.916666666666668,
+          "at": 0,
+          "duration": 23.942793766976337,
           "distance": 313.22937168757187
         },
         {
@@ -26131,8 +26231,28 @@
             1
           ],
           "surface": "detail-knowledge-en-5-mobile-light.svg",
-          "at": 18.98640844642992,
-          "duration": 37.17744825897384,
+          "at": 23.942793766976337,
+          "duration": 4.8306642607761034,
+          "distance": 313.22937168757187
+        },
+        {
+          "actors": [
+            6,
+            1
+          ],
+          "surface": "detail-knowledge-en-5-mobile-light.svg",
+          "at": 154.8345000551838,
+          "duration": 4.916666666666657,
+          "distance": 313.22937168757187
+        },
+        {
+          "actors": [
+            6,
+            1
+          ],
+          "surface": "detail-knowledge-en-5-mobile-light.svg",
+          "at": 159.7511667218505,
+          "duration": 14.174225003047212,
           "distance": 313.22937168757187
         }
       ],
@@ -26141,18 +26261,30 @@
           "actor": 6,
           "source": 1,
           "surface": "detail-knowledge-en-5-mobile-light.svg",
-          "at": 18.98640844642992,
-          "clip": "idle_special",
-          "duration": 4.333333333333333,
+          "at": 0,
+          "clip": "idle_transition",
+          "sequence": [
+            {
+              "clip": "idle_transition",
+              "reverse": true
+            },
+            "idle_transition"
+          ],
+          "duration": 10.083333333333334,
           "kind": "initiate"
         },
         {
           "actor": 1,
           "source": 6,
           "surface": "detail-knowledge-en-5-mobile-light.svg",
-          "at": 23.70515844642992,
-          "clip": "idle_special",
-          "duration": 4.333333333333333,
+          "at": 10.083333333333334,
+          "clip": "squat_down",
+          "sequence": [
+            "squat_down",
+            "squat",
+            "squat_up"
+          ],
+          "duration": 11,
           "kind": "respond"
         }
       ],
@@ -26160,9 +26292,9 @@
       "distribution": {
         "period": 173.9253917248977,
         "surfaceSecondsByOccupancy": [
-          1598.189284233067,
-          97.9040383736486,
-          1.5987211554602254e-13,
+          1241.1080250261732,
+          97.9040383736484,
+          7.815970093361102e-14,
           0,
           0,
           0,
@@ -26192,7 +26324,7 @@
           "id": 1,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 108.52427691,
+          "phase": 135.91467559,
           "start": "detail-knowledge-en-5-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -26225,7 +26357,7 @@
           "id": 2,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 39.88915818,
+          "phase": 53.33246543,
           "start": "evolution-en-mobile-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -26287,8 +26419,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 170.3852036774052,
-              "duration": 3.540188047492507
+              "at": 58.28941838690628,
+              "duration": 115.63597333799143
             }
           ]
         },
@@ -26296,8 +26428,8 @@
           "id": 3,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 55.86479538,
-          "start": "knowledge-en-mobile-light.svg",
+          "phase": 19.4413599,
+          "start": "surface-2aa26a593487627b8cf6-mobile-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -26377,8 +26509,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 173.15455839156436,
-              "duration": 0.7708333333333334
+              "at": 58.606721043477386,
+              "duration": 115.31867068142031
             }
           ]
         },
@@ -26386,8 +26518,8 @@
           "id": 4,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 131.03488626,
-          "start": "identity-meaning-en-mobile-light.svg",
+          "phase": 166.90975972,
+          "start": "health-en-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -26476,8 +26608,8 @@
           "id": 5,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 2.92897581,
-          "start": "source-composition-en-mobile-light.svg",
+          "phase": 60.88708433,
+          "start": "chapter-en-evolution-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -26566,8 +26698,8 @@
           "id": 6,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 2.06680807,
-          "start": "surface-8530a43283e3e1e9fede-mobile-light.svg",
+          "phase": 35.22744152,
+          "start": "detail-knowledge-en-5-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -26675,8 +26807,8 @@
           "id": 7,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 9.37254814,
-          "start": "relations-en-mobile-light.svg",
+          "phase": 43.2808485,
+          "start": null,
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -26737,8 +26869,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 167.86243302783228,
-              "duration": 6.062958697065424
+              "at": 37.42479645952327,
+              "duration": 136.50059526537444
             }
           ]
         },
@@ -26746,8 +26878,8 @@
           "id": 8,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 70.62848507,
-          "start": "surface-8a086cfb49369cb3d495-mobile-light.svg",
+          "phase": 94.00453658,
+          "start": "chapter-en-works-mobile-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -26798,8 +26930,8 @@
           "id": 9,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 6.74798211,
-          "start": "surface-cf4dcabdefefaf1a12c2-mobile-light.svg",
+          "phase": 101.05764465,
+          "start": "surface-bd71799c97293b8eb7bd-mobile-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -26850,8 +26982,8 @@
           "id": 10,
           "anchored": false,
           "duration": 173.92539172,
-          "phase": 17.0767264,
-          "start": "surface-33f709efde85db9d6c10-mobile-light.svg",
+          "phase": 155.73178725,
+          "start": "surface-294136572534e4e19d08-mobile-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -31428,7 +31560,7 @@
             {
               "clip": "crawl",
               "at": 57.90400172,
-              "duration": 112.48120196,
+              "duration": 0.38541667,
               "from": {
                 "x": 678.5,
                 "y": 3145.576718348451,
@@ -31981,7 +32113,7 @@
             {
               "clip": "crawl",
               "at": 58.22130438,
-              "duration": 114.93325401,
+              "duration": 0.38541667,
               "from": {
                 "x": 678.5,
                 "y": 1989.4843151725804,
@@ -32163,7 +32295,7 @@
             {
               "clip": "idle_belly",
               "at": 107.09120602,
-              "duration": 25.13822934,
+              "duration": 38.90680291,
               "from": {
                 "x": 505.3981668908883,
                 "y": 2773.5,
@@ -32178,9 +32310,43 @@
               }
             },
             {
-              "clip": "idle_special",
-              "at": 132.22943536,
-              "duration": 4.33333333,
+              "clip": "squat_down",
+              "at": 145.99800892,
+              "duration": 4,
+              "from": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              },
+              "to": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              }
+            },
+            {
+              "clip": "squat",
+              "at": 149.99800892,
+              "duration": 3.04166667,
+              "from": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              },
+              "to": {
+                "x": 505.3981668908883,
+                "y": 2773.5,
+                "angle": 0,
+                "face": -1
+              }
+            },
+            {
+              "clip": "squat_up",
+              "at": 153.03967559,
+              "duration": 3.95833333,
               "from": {
                 "x": 505.3981668908883,
                 "y": 2773.5,
@@ -32196,8 +32362,8 @@
             },
             {
               "clip": "idle_belly",
-              "at": 136.56276869,
-              "duration": 28.12536493,
+              "at": 156.99800892,
+              "duration": 7.69012469,
               "from": {
                 "x": 505.3981668908883,
                 "y": 2773.5,
@@ -32496,9 +32662,43 @@
               }
             },
             {
-              "clip": "idle_special",
+              "clip": "idle_belly",
               "at": 21.05321652,
-              "duration": 4.33333333,
+              "duration": 14.174225,
+              "from": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              },
+              "to": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              }
+            },
+            {
+              "clip": "idle_transition",
+              "at": 35.22744152,
+              "duration": 5.04166667,
+              "from": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              },
+              "to": {
+                "x": 192.16879520331642,
+                "y": 2773.5,
+                "angle": 0,
+                "face": 1
+              }
+            },
+            {
+              "clip": "idle_transition",
+              "at": 40.26910819,
+              "duration": 5.04166667,
               "from": {
                 "x": 192.16879520331642,
                 "y": 2773.5,
@@ -32514,8 +32714,8 @@
             },
             {
               "clip": "idle_belly",
-              "at": 25.38654985,
-              "duration": 33.78368544,
+              "at": 45.31077485,
+              "duration": 13.85946043,
               "from": {
                 "x": 192.16879520331642,
                 "y": 2773.5,
@@ -32748,7 +32948,7 @@
             {
               "clip": "crawl",
               "at": 37.03937979,
-              "duration": 130.82305323,
+              "duration": 0.38541667,
               "from": {
                 "x": 0,
                 "y": -108.05565595197083,
@@ -34758,8 +34958,8 @@
       "distribution": {
         "period": 98.11673787277891,
         "surfaceSecondsByOccupancy": [
-          1069.4179637564623,
-          1.2683187833317788e-12,
+          1035.0546352835943,
+          1.2825296380469808e-12,
           0,
           0,
           0,
@@ -34791,7 +34991,7 @@
           "id": 1,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 21.44131264,
+          "phase": 27.11778231,
           "start": "evolution-zh-desktop-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -34834,8 +35034,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 92.84093194573066,
-              "duration": 5.2758059270482525
+              "at": 58.47760347286364,
+              "duration": 39.63913439991527
             }
           ]
         },
@@ -34843,7 +35043,7 @@
           "id": 2,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 67.20760625,
+          "phase": 39.08485428,
           "start": "chapter-zh-contributions-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -34895,8 +35095,8 @@
           "id": 3,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 22.82686972,
-          "start": "theory-zh-desktop-dark.svg",
+          "phase": 92.82799483,
+          "start": "knowledge-zh-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -34947,8 +35147,8 @@
           "id": 4,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 37.94308899,
-          "start": "chapter-zh-impact-desktop-dark.svg",
+          "phase": 83.70040304,
+          "start": "works-zh-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -34999,8 +35199,8 @@
           "id": 5,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 45.32213007,
-          "start": "chapter-zh-evolution-desktop-dark.svg",
+          "phase": 13.25286315,
+          "start": "impact-zh-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -35051,7 +35251,7 @@
           "id": 6,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 78.11264805,
+          "phase": 71.07074911,
           "start": "surface-7fb20ace71eeaccc682b-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -35103,8 +35303,8 @@
           "id": 7,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 58.60059414,
-          "start": "surface-40332b071a7a82fce685-desktop-dark.svg",
+          "phase": 17.39829102,
+          "start": "chapter-zh-works-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -35155,8 +35355,8 @@
           "id": 8,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 56.57372229,
-          "start": "surface-ef1e72d715756ec2e551-desktop-dark.svg",
+          "phase": 9.9644588,
+          "start": "footer-zh-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -35226,7 +35426,7 @@
           "id": 9,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 3.37262177,
+          "phase": 16.69220812,
           "start": "surface-84d91d39bbc8da0ee73f-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -35316,8 +35516,8 @@
           "id": 10,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 87.50389246,
-          "start": null,
+          "phase": 60.02044162,
+          "start": "surface-9034c56c4053048d8008-desktop-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -35406,8 +35606,8 @@
           "id": 11,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 48.79150352,
-          "start": null,
+          "phase": 59.34490844,
+          "start": "surface-5ac2a5000951610b4089-desktop-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -38491,7 +38691,7 @@
             {
               "clip": "crawl",
               "at": 58.09218681,
-              "duration": 34.74874514,
+              "duration": 0.38541667,
               "from": {
                 "x": 1198.5,
                 "y": 867.7230284234736,
@@ -44020,8 +44220,8 @@
       "distribution": {
         "period": 98.11673787277891,
         "surfaceSecondsByOccupancy": [
-          1069.4179637564623,
-          1.2683187833317788e-12,
+          1035.0546352835943,
+          1.2825296380469808e-12,
           0,
           0,
           0,
@@ -44053,7 +44253,7 @@
           "id": 1,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 21.44131264,
+          "phase": 27.11778231,
           "start": "evolution-zh-desktop-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -44096,8 +44296,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 92.84093194573066,
-              "duration": 5.2758059270482525
+              "at": 58.47760347286364,
+              "duration": 39.63913439991527
             }
           ]
         },
@@ -44105,7 +44305,7 @@
           "id": 2,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 67.20760625,
+          "phase": 39.08485428,
           "start": "chapter-zh-contributions-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -44157,8 +44357,8 @@
           "id": 3,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 22.82686972,
-          "start": "theory-zh-desktop-light.svg",
+          "phase": 92.82799483,
+          "start": "knowledge-zh-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -44209,8 +44409,8 @@
           "id": 4,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 37.94308899,
-          "start": "chapter-zh-impact-desktop-light.svg",
+          "phase": 83.70040304,
+          "start": "works-zh-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -44261,8 +44461,8 @@
           "id": 5,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 45.32213007,
-          "start": "chapter-zh-evolution-desktop-light.svg",
+          "phase": 13.25286315,
+          "start": "impact-zh-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -44313,7 +44513,7 @@
           "id": 6,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 78.11264805,
+          "phase": 71.07074911,
           "start": "surface-7fb20ace71eeaccc682b-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -44365,8 +44565,8 @@
           "id": 7,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 58.60059414,
-          "start": "surface-40332b071a7a82fce685-desktop-light.svg",
+          "phase": 17.39829102,
+          "start": "chapter-zh-works-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -44417,8 +44617,8 @@
           "id": 8,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 56.57372229,
-          "start": "surface-ef1e72d715756ec2e551-desktop-light.svg",
+          "phase": 9.9644588,
+          "start": "footer-zh-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -44488,7 +44688,7 @@
           "id": 9,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 3.37262177,
+          "phase": 16.69220812,
           "start": "surface-84d91d39bbc8da0ee73f-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -44578,8 +44778,8 @@
           "id": 10,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 87.50389246,
-          "start": null,
+          "phase": 60.02044162,
+          "start": "surface-9034c56c4053048d8008-desktop-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -44668,8 +44868,8 @@
           "id": 11,
           "anchored": false,
           "duration": 98.11673787,
-          "phase": 48.79150352,
-          "start": null,
+          "phase": 59.34490844,
+          "start": "surface-5ac2a5000951610b4089-desktop-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -47753,7 +47953,7 @@
             {
               "clip": "crawl",
               "at": 58.09218681,
-              "duration": 34.74874514,
+              "duration": 0.38541667,
               "from": {
                 "x": 1198.5,
                 "y": 867.7230284234736,
@@ -53282,8 +53482,8 @@
       "distribution": {
         "period": 110.5966487950286,
         "surfaceSecondsByOccupancy": [
-          1201.6593227498336,
-          1.2949641359227826e-12,
+          1029.9755386892004,
+          1.1368683772161603e-12,
           0,
           0,
           0,
@@ -53315,7 +53515,7 @@
           "id": 1,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 29.74192583,
+          "phase": 28.11550156,
           "start": "evolution-zh-mobile-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -53358,8 +53558,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 104.95484959931531,
-              "duration": 5.641799195713299
+              "at": 47.16529472234044,
+              "duration": 63.43135407268816
             }
           ]
         },
@@ -53367,7 +53567,7 @@
           "id": 2,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 59.84871281,
+          "phase": 35.80600641,
           "start": "chapter-zh-contributions-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -53457,7 +53657,7 @@
           "id": 3,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 21.91498883,
+          "phase": 14.70167092,
           "start": "knowledge-zh-mobile-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -53538,8 +53738,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 109.82581546169527,
-              "duration": 0.7708333333333334
+              "at": 62.21008554291134,
+              "duration": 48.38656325211726
             }
           ]
         },
@@ -53547,8 +53747,8 @@
           "id": 4,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 5.45082984,
-          "start": "chapter-zh-evolution-mobile-dark.svg",
+          "phase": 92.00572348,
+          "start": "works-zh-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -53618,8 +53818,8 @@
           "id": 5,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 8.18169001,
-          "start": "source-composition-zh-mobile-dark.svg",
+          "phase": 19.38300381,
+          "start": "chapter-zh-impact-mobile-dark.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -53699,8 +53899,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 103.49126292373674,
-              "duration": 7.1053858712918725
+              "at": 37.21276365886301,
+              "duration": 73.38388513616559
             }
           ]
         },
@@ -53708,8 +53908,8 @@
           "id": 6,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 97.28713494,
-          "start": "relations-zh-mobile-dark.svg",
+          "phase": 25.77820995,
+          "start": "detail-manifests-zh-2-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -53760,7 +53960,7 @@
           "id": 7,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 33.4338063,
+          "phase": 68.33931401,
           "start": "chapter-zh-works-mobile-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -53812,7 +54012,7 @@
           "id": 8,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 98.00551996,
+          "phase": 35.24655243,
           "start": "surface-c95a622ab1ffa4881b7b-mobile-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -53864,8 +54064,8 @@
           "id": 9,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 47.9270516,
-          "start": "surface-bbd9584454faefe6489d-mobile-dark.svg",
+          "phase": 54.36035013,
+          "start": null,
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -53916,7 +54116,7 @@
           "id": 10,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 66.95989845,
+          "phase": 77.76528091,
           "start": "surface-554c8b2f16dcaa80b3ba-mobile-dark.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -53968,7 +54168,7 @@
           "id": 11,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 42.41414422,
+          "phase": 35.59376375,
           "start": "surface-0b402e694d28a61aeab0-mobile-dark.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -59500,7 +59700,7 @@
             {
               "clip": "crawl",
               "at": 46.77987806,
-              "duration": 58.17497154,
+              "duration": 0.38541667,
               "from": {
                 "x": 678.5,
                 "y": 3017.5698499283353,
@@ -59563,7 +59763,7 @@
             {
               "clip": "crawl",
               "at": 36.82734699,
-              "duration": 66.66391593,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -108.32728669423324,
@@ -59626,7 +59826,7 @@
             {
               "clip": "crawl",
               "at": 61.82466888,
-              "duration": 48.00114659,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -109.11619782187836,
@@ -62000,8 +62200,8 @@
       "distribution": {
         "period": 110.5966487950286,
         "surfaceSecondsByOccupancy": [
-          1201.6593227498336,
-          1.2949641359227826e-12,
+          1029.9755386892004,
+          1.1368683772161603e-12,
           0,
           0,
           0,
@@ -62033,7 +62233,7 @@
           "id": 1,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 29.74192583,
+          "phase": 28.11550156,
           "start": "evolution-zh-mobile-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -62076,8 +62276,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 104.95484959931531,
-              "duration": 5.641799195713299
+              "at": 47.16529472234044,
+              "duration": 63.43135407268816
             }
           ]
         },
@@ -62085,7 +62285,7 @@
           "id": 2,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 59.84871281,
+          "phase": 35.80600641,
           "start": "chapter-zh-contributions-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -62175,7 +62375,7 @@
           "id": 3,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 21.91498883,
+          "phase": 14.70167092,
           "start": "knowledge-zh-mobile-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
@@ -62256,8 +62456,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 109.82581546169527,
-              "duration": 0.7708333333333334
+              "at": 62.21008554291134,
+              "duration": 48.38656325211726
             }
           ]
         },
@@ -62265,8 +62465,8 @@
           "id": 4,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 5.45082984,
-          "start": "chapter-zh-evolution-mobile-light.svg",
+          "phase": 92.00572348,
+          "start": "works-zh-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -62336,8 +62536,8 @@
           "id": 5,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 8.18169001,
-          "start": "source-composition-zh-mobile-light.svg",
+          "phase": 19.38300381,
+          "start": "chapter-zh-impact-mobile-light.svg",
           "perches": 0,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -62417,8 +62617,8 @@
                 "angle": -90,
                 "face": -1
               },
-              "at": 103.49126292373674,
-              "duration": 7.1053858712918725
+              "at": 37.21276365886301,
+              "duration": 73.38388513616559
             }
           ]
         },
@@ -62426,8 +62626,8 @@
           "id": 6,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 97.28713494,
-          "start": "relations-zh-mobile-light.svg",
+          "phase": 25.77820995,
+          "start": "detail-manifests-zh-2-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -62478,7 +62678,7 @@
           "id": 7,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 33.4338063,
+          "phase": 68.33931401,
           "start": "chapter-zh-works-mobile-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -62530,7 +62730,7 @@
           "id": 8,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 98.00551996,
+          "phase": 35.24655243,
           "start": "surface-c95a622ab1ffa4881b7b-mobile-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -62582,8 +62782,8 @@
           "id": 9,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 47.9270516,
-          "start": "surface-bbd9584454faefe6489d-mobile-light.svg",
+          "phase": 54.36035013,
+          "start": null,
           "perches": 2,
           "speed": 0.7027027027027026,
           "rest": 5.041666666666667,
@@ -62634,7 +62834,7 @@
           "id": 10,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 66.95989845,
+          "phase": 77.76528091,
           "start": "surface-554c8b2f16dcaa80b3ba-mobile-light.svg",
           "perches": 2,
           "speed": 0.7027027027027026,
@@ -62686,7 +62886,7 @@
           "id": 11,
           "anchored": false,
           "duration": 110.5966488,
-          "phase": 42.41414422,
+          "phase": 35.59376375,
           "start": "surface-0b402e694d28a61aeab0-mobile-light.svg",
           "perches": 1,
           "speed": 0.7027027027027026,
@@ -68218,7 +68418,7 @@
             {
               "clip": "crawl",
               "at": 46.77987806,
-              "duration": 58.17497154,
+              "duration": 0.38541667,
               "from": {
                 "x": 678.5,
                 "y": 3017.5698499283353,
@@ -68281,7 +68481,7 @@
             {
               "clip": "crawl",
               "at": 36.82734699,
-              "duration": 66.66391593,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -108.32728669423324,
@@ -68344,7 +68544,7 @@
             {
               "clip": "crawl",
               "at": 61.82466888,
-              "duration": 48.00114659,
+              "duration": 0.38541667,
               "from": {
                 "x": 1.5,
                 "y": -109.11619782187836,
