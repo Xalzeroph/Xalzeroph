@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 96;
+export const PROFILE_RENDER_CONTRACT = 97;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 // Reading density, not a data-retention limit: long descriptions are disclosed
