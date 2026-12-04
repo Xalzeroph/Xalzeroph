@@ -60,11 +60,9 @@ async function compileAnimatedDelivery(root,visible,assets,replacements){
  let merged=0,sheets=0;
  await Promise.all([...groups.values()].filter(g=>g.length>1).map(async group=>{
   const rows=group.sort((a,b)=>a.name.localeCompare(b.name)),{w,h,atlases}=rows[0];
-  const cols=Math.ceil(Math.sqrt(rows.length*h/w));
-  const body=rows.map(({id,tile},i)=>{
-   const x=i%cols*w,y=Math.floor(i/cols)*h;
-   return '<view id="'+id+'" viewBox="'+[x,y,w,h].join(' ')+'"/><g class="naiwa-delivery-tile">'+tile.replace('<svg ','<svg x="'+x+'" y="'+y+'" ')+'</g>';
-  }).join('');
+  // All fragments occupy the same coordinates. Flatten the outer viewport:
+  // nesting it would introduce an independent SMIL time container.
+  const body=rows.map(({id,tile})=>'<view id="'+id+'" viewBox="0 0 '+w+' '+h+'"/><g class="naiwa-delivery-tile">'+tile.slice(tile.indexOf('>')+1,tile.lastIndexOf('</svg>'))+'</g>').join('');
   const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" text-rendering="geometricPrecision"><defs>'+[...atlases.values()].join('')+'</defs><style>.naiwa-delivery-tile{display:none}view:target+.naiwa-delivery-tile{display:inline}</style>'+body+'</svg>\n';
   // Avoid an extra XML document when the exact delivery representation
   // is not smaller than the original co-visible images.
