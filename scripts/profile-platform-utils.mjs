@@ -44,13 +44,48 @@ export const median = values => {
   const m=Math.floor(clean.length/2);
   return clean.length%2 ? clean[m] : (clean[m-1]+clean[m])/2;
 };
+export const jaccardScore = (aSize,bSize,intersection) =>
+  intersection / Math.max(1, aSize+bSize-intersection);
+
 export const jaccard = (a,b) => {
-  const A=new Set(a||[]), B=new Set(b||[]);
-  if (!A.size && !B.size) return 0;
+  const A=a instanceof Set?a:new Set(a||[]), B=b instanceof Set?b:new Set(b||[]);
+  const [small,large]=A.size<=B.size?[A,B]:[B,A];
   let intersection=0;
-  for (const x of A) if (B.has(x)) intersection++;
-  return intersection / Math.max(1, A.size+B.size-intersection);
+  for(const x of small)if(large.has(x))intersection++;
+  return jaccardScore(A.size,B.size,intersection);
 };
+
+// The ordered incidence lists enumerate only nonzero intersections. Each
+// posting cursor advances exactly once per occurrence. A single sparse row
+// holds the counts, so no full pair matrix is materialized.
+export function* sharedFeaturePairs(rows) {
+  if(!rows.length)return;
+  const index=Array.from({length:rows[0].length},()=>new Map());
+  for(let i=0;i<rows.length;i++)for(let k=0;k<rows[i].length;k++){
+    const dimension=index[k];
+    for(const feature of rows[i][k]){
+      let posting=dimension.get(feature);
+      if(!posting)dimension.set(feature,posting={ids:[],cursor:0});
+      posting.ids.push(i);
+    }
+  }
+  for(let i=0;i<rows.length;i++){
+    const counts=new Map();
+    for(let k=0;k<rows[i].length;k++){
+      const dimension=index[k];
+      for(const feature of rows[i][k]){
+        const posting=dimension.get(feature);
+        for(let p=++posting.cursor;p<posting.ids.length;p++){
+          const j=posting.ids[p];
+          let count=counts.get(j);
+          if(!count)counts.set(j,count=new Uint32Array(rows[i].length));
+          count[k]++;
+        }
+      }
+    }
+    for(const [j,count] of counts)yield {i,j,count};
+  }
+}
 export const words = value => unique(String(value||'').toLowerCase().replace(/[^a-z0-9+.#-]+/g,' ').split(/\s+/).filter(x=>x.length>=3));
 export const fnv1a = value => {
   let h=0x811c9dc5;

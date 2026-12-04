@@ -1,4 +1,4 @@
-import { coefficientOfVariation, daysSince, finite, fnv1a, gini, hash, jaccard, median, nextMilestone, normalizedEntropy, words } from './profile-platform-utils.mjs';
+import { coefficientOfVariation, daysSince, finite, fnv1a, gini, hash, jaccardScore, sharedFeaturePairs, median, nextMilestone, normalizedEntropy, words } from './profile-platform-utils.mjs';
 
 export const buildProfileAnalytics = (profile,history,manifestInfo) => {
   const repos=profile?.repositories?.source||[], days=profile?.contributions?.current?.days||[], daily=days.map(d=>finite(d.count??d.contributionCount));
@@ -33,7 +33,21 @@ export const buildProjectGraph = (profile,manifestInfo) => {
   const repos=profile?.repositories?.source||[];
   const nodes=repos.map(repo=>{const info=manifestInfo?.[repo.name]||{technologies:[],dependencies:[]}, importance=Math.log1p(finite(repo.stars)*3+finite(repo.forks)*2+1)+Math.exp(-daysSince(repo.pushedAt)/180)*2, angle=(fnv1a(repo.name)%100000)/100000*Math.PI*2, radius=.22+.68*(1-Math.tanh(importance/6)); return {id:repo.name,label:repo.name,language:repo.language||'',topics:repo.topics||[],technologies:info.technologies||[],dependencies:info.dependencies||[],sourceTree:info.sourceTree||null,references:info.references||null,manifests:info.manifests||[],stars:finite(repo.stars),forks:finite(repo.forks),subscribers:finite(repo.subscribers),openIssues:finite(repo.openIssues),workflowHealth:info.workflowHealth||null,createdAt:repo.createdAt||'',pushedAt:repo.pushedAt||'',physics:{mass:Number((1+Math.log1p(finite(repo.stars)*2+finite(repo.forks))).toFixed(6)),luminosity:Number(Math.exp(-daysSince(repo.pushedAt)/120).toFixed(6)),orbitRadius:Number(radius.toFixed(6)),orbitPhase:Number((angle/(Math.PI*2)).toFixed(6)),spectralClass:repo.language||'Unknown',halo:Number(Math.tanh(Math.log1p(finite(repo.stars)+finite(repo.forks)+finite(repo.subscribers))/4).toFixed(6))}};});
   const edges=[];
-  for (let i=0;i<nodes.length;i++) for (let j=i+1;j<nodes.length;j++) {const a=nodes[i],b=nodes[j],topic=jaccard(a.topics,b.topics),tech=jaccard(a.technologies,b.technologies),dep=jaccard((manifestInfo?.[a.id]?.declarations||[]).map(v=>v.ecosystem+':'+v.name),(manifestInfo?.[b.id]?.declarations||[]).map(v=>v.ecosystem+':'+v.name)),lexical=jaccard(words((repos[i]?.description||'')+' '+a.label),words((repos[j]?.description||'')+' '+b.label)),language=a.language&&a.language===b.language?1:0,weight=topic*.34+tech*.24+dep*.22+lexical*.12+language*.08; if (weight>=.12) edges.push({source:a.id,target:b.id,weight:Number(weight.toFixed(6)),signals:{topic:Number(topic.toFixed(4)),technology:Number(tech.toFixed(4)),dependency:Number(dep.toFixed(4)),lexical:Number(lexical.toFixed(4)),language}});}
+  const features=nodes.map((node,i)=>[
+    new Set(node.topics),
+    new Set(node.technologies),
+    new Set((manifestInfo?.[node.id]?.declarations||[]).map(v=>v.ecosystem+':'+v.name)),
+    new Set(words((repos[i]?.description||'')+' '+node.label))
+  ]);
+  // A language match contributes only .08, below the .12 edge threshold.
+  // Every qualifying pair therefore shares at least one indexed feature.
+  for(const {i,j,count} of sharedFeaturePairs(features)){
+    const a=nodes[i],b=nodes[j],A=features[i],B=features[j];
+    const [topic,tech,dep,lexical]=A.map((set,k)=>jaccardScore(set.size,B[k].size,count[k]));
+    const language=a.language&&a.language===b.language?1:0;
+    const weight=topic*.34+tech*.24+dep*.22+lexical*.12+language*.08;
+    if(weight>=.12)edges.push({source:a.id,target:b.id,weight:Number(weight.toFixed(6)),signals:{topic:Number(topic.toFixed(4)),technology:Number(tech.toFixed(4)),dependency:Number(dep.toFixed(4)),lexical:Number(lexical.toFixed(4)),language}});
+  }
   edges.sort((a,b)=>b.weight-a.weight||a.source.localeCompare(b.source)||a.target.localeCompare(b.target)); const ids=new Set(nodes.map(n=>n.id));const topicIncidence=(profile.researchSignals||[]).flatMap(s=>(s.repositoryScores||[]).filter(v=>ids.has(v.repository)).map(v=>({source:v.repository,target:s.slug,score:v.score})));const dependencyDeclarations=nodes.flatMap(n=>(manifestInfo?.[n.id]?.declarations||[]).map(v=>({source:n.id,target:v.ecosystem+':'+v.name,manifest:v.path})));const packages=new Map();for(const node of nodes)for(const m of node.manifests)if(m.parsed&&m.package&&m.ecosystem){const key=m.ecosystem+':'+m.package;if(!packages.has(key))packages.set(key,new Set());packages.get(key).add(node.id);}const repositoryDependencies=[];for(const e of dependencyDeclarations){const owners=packages.get(e.target);if(owners?.size===1){const target=[...owners][0];if(target!==e.source)repositoryDependencies.push({source:e.source,target,package:e.target,manifest:e.manifest});}}return {contract:'profile-project-graph-v3',nodes,edges,topicIncidence,dependencyDeclarations,repositoryDependencies};
 };
 
