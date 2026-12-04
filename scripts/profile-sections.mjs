@@ -4,5 +4,5 @@ export const PROFILE_SECTIONS=Object.freeze([
  Object.freeze({id:'contributions',en:'Contributions',zh:'开源贡献',domain:'relations'}),
  Object.freeze({id:'impact',en:'Impact',zh:'影响与认可',domain:'impact'}),
  Object.freeze({id:'evolution',en:'Evolution',zh:'发展演化',domain:'evolution'}),
- Object.freeze({id:'about',en:'About',zh:'关于我',domain:'identity'})
+ Object.freeze({id:'about',en:'Identity',zh:'身份与思想',domain:'identity'})
 ]);
