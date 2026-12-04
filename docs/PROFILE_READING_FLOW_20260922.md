@@ -1,6 +1,6 @@
 # Profile reading flow — 2026-09-22
 
-> 2026-12-04: historical design record. The production reading order is now defined by `scripts/profile-sections.mjs` (Works, Contributions, Impact, Evolution, About). `PROFILE_CARD_GEOMETRY` in `scripts/profile-visual-contracts.mjs` defines two equal columns for repositories, Hub resources and contributor portfolios; papers and long records are full-width. Independent destinations remain native anchors inside the owning card. An odd card is centered at half width. Metadata never changes the card span. Native GitHub tables do not guarantee column stacking; responsive picture sources preserve artwork. Hero, Blender assets, animations and full-width data panels remain independent of card geometry. The original text below records the September implementation.
+> 2026-12-04: historical design record. Production reading order is defined by `scripts/profile-sections.mjs`. Repository, Hub and contributor collections use the independent inline two-column framed gallery (`PROFILE_RESOURCE_GEOMETRY`), with separately named native action links immediately below each pair. The artwork itself is not linked. Long records use the semantic table renderer. GitHub README cannot host authenticated Star controls or arbitrary CSS grids; the native Fork creation flow and statistics links remain separate. Hero, Blender assets and full-width panels retain their established design. The original text below records the September implementation.
 
 Scope: GitHub Profile only. The personal website is paused at the user's request.
 

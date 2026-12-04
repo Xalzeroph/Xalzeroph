@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolveEditorialBrand,socialBrand} from './profile-brand-icons.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
+import {PROFILE_RESOURCE_GEOMETRY} from './profile-visual-contracts.mjs';
 import {writeProfileVisualInventory} from './profile-visual-qa.mjs';
 import {renderDataPanel} from './profile-data-visuals.mjs';
 const ROOT=process.argv[2]||fileURLToPath(new URL('../',import.meta.url));
@@ -690,13 +691,55 @@ function publicationIntro(l){
  const label=T(l,'View ORCID record','查看 ORCID 记录');
  return (count?'':'<h3 align="center">'+T(l,'Publications','论文与研究成果')+'</h3>\n\n')+centered('<sub>'+esc(msg)+' · '+anchor(label,source.url)+'</sub>');
 }
-// Native repository-list semantics: no linked card images or layout tables.
+// Independent framed artwork retains the original inline two-column gallery.
+// Native action anchors are associated by resource name; never link an entire artwork.
 const nativeArt=(key,alt,width)=>'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" width="'+width+'" alt="'+esc(alt)+'"></picture>';
 const languageKey=language=>'language-dot-'+crypto.createHash('sha256').update(language).digest('hex').slice(0,16);
 const resourceLanguages=[...new Set([...P.works.items,...C.contributorPortfolio.projects].map(v=>v.language).filter(Boolean))].sort();
 const inlineIconLink=(icon,label,href)=>'<a href="'+esc(href)+'">'+nativeIcon(icon)+' '+esc(label)+'</a>';
 const isRepo=v=>v.kind==='project'||v.kind==='contribution';
 const isHubWork=v=>['model','dataset','space'].includes(v.kind);
+const workCardStem=(l,v)=>'work-card-'+l+'-'+crypto.createHash('sha256').update(v.kind+'\0'+(v.url||v.title)).digest('hex').slice(0,16);
+const workIcon=(kind,x,y,size,color)=>{
+ const official={project:'repo',publication:'file',model:'package',star:'star',fork:'repo-forked'};
+ if(official[kind])return octicon(official[kind],x,y,size,color);
+ if(kind==='language')return dot(x+size/2,y+size/2,size*.32,color);
+ const paths={project:'M2 2h16v18H2z M5 2v18 M8 15h7',publication:'M4 2h10l5 5v15H4z M14 2v5h5 M7 11h9 M7 15h9',dataset:'M2 5C2 0 22 0 22 5V19C22 24 2 24 2 19Z M2 5C2 10 22 10 22 5 M2 12C2 17 22 17 22 12',model:'M12 2L22 8V16L12 22 2 16V8Z M2 8L12 14 22 8 M12 14V22',space:'M2 3h20v18H2z M2 8h20 M7 5.5h1',writing:'M4 20l4-1 13-13-4-4L4 15z M15 4l4 4',star:'M12 2l3.1 6.6 7.2 1-5.2 5.2 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2L1.7 9.6l7.2-1z',fork:'M6 8v4q0 4 6 4v3 M18 8v4q0 4-6 4 M6 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M12 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6',download:'M12 2v13 M6 9l6 6 6-6 M3 17v5h18v-5',like:'M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6Z',license:'M12 2v19 M3 5h18 M3 5l-2 8h8z M21 5l-4 8h8z M7 22h10',language:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'};
+ return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/24)+')" stroke="'+color+'" fill="'+(kind==='language'?color:'none')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[kind]||paths.writing)+'"/></g>';
+};
+function workCardLayout(v,l,w=600){
+ const available=w-50,hub=isHubWork(v),offset=hub?26:0;
+ const title=split(v.title,(w-(v.kind==='project'?180:90))/28);
+ let desc=String(v.description||'').replace(/\s+/g,' ').trim();
+ if(desc.toLowerCase().startsWith(v.title.toLowerCase()))desc=desc.slice(v.title.length).replace(/^\s*[:—–-]\s*/,'').trim()||desc;
+ let description=split(desc,available/23);
+
+ const fields=[];
+ const field=(icon,value)=>{if(value!==null&&value!==undefined&&value!=='')fields.push({icon,value:String(value)});};
+ field('language',v.language);field('star',v.stars==null?null:num(v.stars));field('fork',v.forks==null?null:num(v.forks));
+ field('download',v.downloads==null?null:num(v.downloads));field('like',v.likes==null?null:num(v.likes));
+ field('license',v.license);for(const m of v.metadata||[])field('',m);
+ if(v.kind==='project'&&now.building?.repository===v.title)field('',T(l,'Recently pushed','最近推送')+' · '+date(now.building.pushedAt));
+ if(v.archived)field('',T(l,'Archived','已归档'));
+ const rows=[];let row=[],x=0;
+ for(const f of fields){const width=Math.min(available,Math.ceil(units(f.value)*20)+(f.icon?30:0)+22);if(row.length&&x+width>available){rows.push(row);row=[];x=0;}row.push({...f,x,width});x+=width;}
+ if(row.length)rows.push(row);
+ return {title,description,rows,h:offset+Math.max(170,45+title.length*35+description.length*31+rows.length*30+40)};
+}
+function workCardArt(v,l,theme,height,{framed=true,width=350,w=600}={}){
+ const t=themes[theme],p=24,{link,border,muted,ink}=nativePalette[theme],hub=isHubWork(v),offset=hub?26:0,hubAccent=theme==='dark'?{model:'#e6b86c',dataset:'#bca6e8',space:'#80bbc8'}:{model:'#a16a19',dataset:'#8158af',space:'#267c8c'},linkColor=hub?ink:link;
+ const a=workCardLayout(v,l,w);let b=framed?'<rect x="7" y="7" width="'+(w-14)+'" height="'+(height-14)+'" rx="10" fill="none" stroke="'+border+'" stroke-width="2"/>':'';
+ if(hub){const type=workTypes.find(x=>x[0]===v.kind);b+=fitText(p,30,v.owner||P.works.hub.author,19,muted,w*.56,{weight:500})+text(w-p,30,T(l,type[1],type[2]),17,hubAccent[v.kind],{anchor:'end',weight:600});}
+ b+=workIcon(v.kind==='contribution'?'project':v.kind,p,23+offset,26,hub?hubAccent[v.kind]:muted);
+ if(v.kind==='project'){const label=v.repositoryClass==='forked'?T(l,'Fork','派生'):v.archived?T(l,'Archived','已归档'):T(l,'Public','公开'),bw=Math.ceil(units(label)*17+26);b+='<rect x="'+(w-p-bw)+'" y="22" width="'+bw+'" height="27" rx="13.5" stroke="'+border+'" stroke-width="1.5" fill="none"/>';b+=text(w-p-bw/2,41,label,17,muted,{anchor:'middle',weight:550});}
+ b+=labelLines(a.title,p+38,45+offset,28,linkColor,35,{weight:650});
+ let y=45+offset+(a.title.length-1)*35+35;
+ b+=labelLines(a.description,p,y,23,muted,31);
+ const metaY=height-30-(a.rows.length-1)*30;
+ for(const [i,row] of a.rows.entries())for(const f of row){const x=p+f.x,yy=metaY+i*30;if(f.icon)b+=workIcon(f.icon,x,yy-19,20,f.icon==='language'?(D.visualModel.languageColorAuthority?.colors?.[v.language]||muted):muted);b+=fitText(x+(f.icon?27:0),yy,f.value,20,muted,f.width-(f.icon?32:8));}
+ return svg(w,height,v.title,b).replace('width="'+w+'" height="'+height+'"','width="'+width+'" height="'+Math.round(height*width/w)+'"');
+}
+
 function resourceMarkup(v,l,links){
  const t=(en,zh)=>T(l,en,zh),repo=isRepo(v),hub=isHubWork(v);
  const glyph=v.kind==='publication'||v.kind==='writing'?'file':repo?(v.repositoryClass==='forked'?'repo-forked':'repo'):'package';
@@ -718,8 +761,31 @@ function resourceMarkup(v,l,links){
  const parts=['<p>'+title+'</p>',description?'<p>'+esc(description)+'</p>':'',fields.length?'<p>'+fields.join(' &nbsp; · &nbsp; ')+'</p>':'',related.length?'<p>'+related.join('<br>\n')+'</p>':'',actions.length?'<p>'+actions.join(' &nbsp; · &nbsp; ')+'</p>':''];
  return '<blockquote>\n'+parts.filter(Boolean).join('\n')+'\n</blockquote>';
 }
+const resourceSpan=v=>['publication','writing'].includes(v.kind)?'full':'half';
+function resourceBatches(items){
+ const columns=PROFILE_RESOURCE_GEOMETRY[resourceSpan(items[0])].columns,rows=[];
+ for(let i=0;i<items.length;i+=columns)rows.push(items.slice(i,i+columns));
+ return rows;
+}
+function resourcePreview(v,l){
+ const spec=PROFILE_RESOURCE_GEOMETRY[resourceSpan(v)],key=workCardStem(l,v);
+ const alt=[v.title,v.description,v.language,v.stars==null?'':num(v.stars)+' stars',v.forks==null?'':num(v.forks)+' forks',v.license,...(v.metadata||[])].filter(Boolean).join(' · ').replace(/\s+/g,' ').trim();
+ return '<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" width="'+spec.width+'" alt="'+esc(alt)+'"></picture>';
+}
+function resourceActionRail(v,l,links){
+ const t=(en,zh)=>T(l,en,zh),parts=['<strong>'+anchor(v.title,v.url)+'</strong>'];
+ if(isRepo(v)){
+  if(v.stars!=null)parts.push(inlineIconLink('star',num(v.stars)+' '+t('stars','星标'),v.url+'/stargazers'));
+  if(v.forks!=null)parts.push(inlineIconLink('repo-forked',num(v.forks)+' '+t('forks','派生'),v.url+'/forks'));
+  parts.push(inlineIconLink('star',t('Star on GitHub','前往 GitHub 加星'),v.url),inlineIconLink('repo-forked',t('Create fork','创建派生'),v.url+'/fork'));
+ }
+ for(const x of links)parts.push(nativeIcon(x.icon)+' '+esc(x.label)+' · '+anchor(x.title,x.url)+(x.meta?' · '+esc(x.meta):''));
+ return parts.join(' &nbsp; · &nbsp; ');
+}
 function resourceCollection(items,l,links){
- return items.map(v=>resourceMarkup(v,l,links(v,l))).join('\n\n');
+ if(!items.length)return '';
+ if(resourceSpan(items[0])==='full')return items.map(v=>resourceMarkup(v,l,links(v,l))).join('\n\n');
+ return resourceBatches(items).map(batch=>centered(batch.map(v=>resourcePreview(v,l)).join(' '))+'\n\n'+centered(batch.map(v=>resourceActionRail(v,l,links(v,l))).join('<br>\n'))).join('\n\n');
 }
 function achievementGrid(){
  return centered(D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="56" height="56" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'" title="'+esc(a.name+(a.multiplier>1?' ×'+a.multiplier:''))+'"></a>').join(' &nbsp; '))+'\n\n'+centered(D.achievements.map(a=>anchor(a.name+(a.multiplier>1?' ×'+a.multiplier:''),a.url)).join(' &nbsp; · &nbsp; '));
@@ -900,6 +966,17 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
  }
 }
 for(const theme of Object.keys(themes)){
+ for(const l of ['en','zh']){
+  const groups=workGroups(l).flatMap(g=>g.kind==='project'?grouped(g.items,v=>v.repositoryClass).map(([,items])=>items):[g.items]);
+  groups.push(contributorRows.map(v=>contributorWork(v,l)));
+  for(const items of groups.filter(items=>items.length&&resourceSpan(items[0])==='half')){
+   const spec=PROFILE_RESOURCE_GEOMETRY.half;
+   for(const batch of resourceBatches(items)){
+    const height=Math.max(...batch.map(v=>workCardLayout(v,l,spec.viewBox).h));
+    for(const v of batch)await save(workCardStem(l,v)+'-'+theme+'.svg',workCardArt(v,l,theme,height,{framed:true,w:spec.viewBox,width:spec.width}));
+   }
+  }
+ }
  for(const language of resourceLanguages){
   const color=D.visualModel.languageColorAuthority?.colors?.[language]||nativePalette[theme].muted;
   await save(languageKey(language)+'-'+theme+'.svg',svg(16,16,language,dot(8,8,5.5,color)));
