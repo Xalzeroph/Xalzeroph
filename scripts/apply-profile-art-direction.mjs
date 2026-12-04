@@ -5,7 +5,6 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolveEditorialBrand,socialBrand} from './profile-brand-icons.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
-import {PROFILE_CARD_GEOMETRY} from './profile-visual-contracts.mjs';
 import {writeProfileVisualInventory} from './profile-visual-qa.mjs';
 import {renderDataPanel} from './profile-data-visuals.mjs';
 const ROOT=process.argv[2]||fileURLToPath(new URL('../',import.meta.url));
@@ -389,13 +388,26 @@ const nativeIconName=(name,theme)=>'native-'+name+'-'+theme+'.svg';
 const nativeIconArt=(name,theme)=>svg(16,16,name,octicon(name,0,0,16,nativePalette[theme][iconTone[name]||'muted']));
 const nativeIcon=name=>'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+nativeIconName(name,'dark')+'"><img src="./assets/atelier/'+nativeIconName(name,'light')+'" width="16" height="16" alt=""></picture>';
 const record=(title,href,meta=[],description='',related=[],icon='file')=>({title,href,meta:meta.filter(v=>v!=null&&v!==''),description,related,icon});
-function recordMarkup(v){
- const title='<strong>'+anchor(v.title,v.href)+'</strong>';
- const metadata=v.meta.length?'<sub>'+v.meta.map(esc).join(' · ')+'</sub>':'';
- const related=v.related.map(r=>anchor(r.title,r.href)+(r.meta?.length?' <sub>'+r.meta.map(esc).join(' · ')+'</sub>':''));
- return '<tr>'+(v.when?'<td align="left" valign="top"><sub>'+esc(v.when)+'</sub></td>':'')+'<td width="24" valign="top" align="center">'+nativeIcon(v.icon)+'</td><td>'+[title,metadata,v.description?esc(v.description):'',...related].filter(Boolean).join('<br>\n')+'</td></tr>';
+function nativeTable(columns,groups){
+ if(!groups.some(g=>g.rows.length))return '';
+ const align=c=>c.align||'left',head='<thead><tr>'+columns.map(c=>'<th align="'+align(c)+'"'+(c.width?' width="'+c.width+'"':'')+'>'+esc(c.label)+'</th>').join('')+'</tr></thead>';
+ const bodies=groups.filter(g=>g.rows.length).map(g=>'<tbody>\n'+(g.heading?'<tr><th align="left" colspan="'+columns.length+'">'+nativeIcon(g.icon||'file')+' &nbsp;'+g.heading+'</th></tr>\n':'')+g.rows.map(row=>'<tr>'+columns.map((c,i)=>'<td align="'+align(c)+'" valign="top">'+(row[i]??'')+'</td>').join('')+'</tr>').join('\n')+'\n</tbody>').join('\n');
+ return '<table align="center" width="100%">'+head+'\n'+bodies+'</table>';
 }
-const recordList=(rows,heading='',icon='file')=>rows.length?'<table align="center" width="100%"><tbody>\n'+(heading?'<tr><td colspan="'+(rows[0].when?3:2)+'">'+nativeIcon(icon)+' &nbsp;<strong>'+esc(heading)+'</strong></td></tr>\n':'')+rows.map(recordMarkup).join('\n')+'\n</tbody></table>':'';
+function recordCells(v,timeline){
+ const title=nativeIcon(v.icon)+' &nbsp;<strong>'+anchor(v.title,v.href)+'</strong>';
+ const related=v.related.map(r=>anchor(r.title,r.href)+(r.meta?.length?' · '+r.meta.map(esc).join(' · '):''));
+ const main=[title,v.description?esc(v.description):'',...related].filter(Boolean).join('<br>\n');
+ const context=v.meta.map(esc).join(' · ');
+ return timeline?[esc(v.when||''),main,context]:[main,context];
+}
+function recordTable(groups,l,timeline=false){
+ const t=(en,zh)=>T(l,en,zh);
+ const columns=[{label:t('Record','记录'),width:timeline?'46%':'58%'},{label:t('Details','详细信息')}];
+ if(timeline)columns.unshift({label:t('Date','日期'),width:'20%'});
+ return nativeTable(columns,groups.map(g=>({heading:esc(g.heading||''),icon:g.icon,rows:g.rows.map(v=>recordCells(v,timeline))})));
+}
+const recordList=(rows,l,heading='',icon='file')=>recordTable([{heading,icon,rows}],l);
 function prRecord(v,l){
  const state=v.mergedAt||v.state==='MERGED'?'MERGED':v.state;
  const info=state==='MERGED'?['git-merge','Merged','已合并']:state==='OPEN'?['git-pull-request','Open','开放中']:state==='CLOSED'?['git-pull-request-closed','Closed','已关闭']:['clock',state||'Unknown','未知'];
@@ -428,23 +440,23 @@ function detailArt(id,rows,l,theme,mobile){
 }
 const detailIds=['knowledge','manifests'];
 function detailPanel(id,l){
- if(id==='prs')return prs.length?details(detailLabel(l,id),grouped(prs,v=>v.repository).map(([repo,items])=>recordList(items.map(v=>prRecord(v,l)),repo+' · '+num(items.length),'git-pull-request')).join('\n\n')):'';
+ if(id==='prs')return prs.length?details(detailLabel(l,id),recordTable(grouped(prs,v=>v.repository).map(([repo,items])=>({heading:repo+' · '+num(items.length),icon:'git-pull-request',rows:items.map(v=>prRecord(v,l))})),l)):'';
  if(id==='events')return uniqueEvents.length?details(detailLabel(l,id),eventTimeline(l)):'';
  const pages=detailPages(id);if(!pages.length)return '';
  const body=pages.map((rows,i)=>{
   if(id==='knowledge')return picture(detailStem(id,l,i),detailLabel(l,id)+' '+(i+1)+' / '+pages.length);
   const {r,manifests}=rows[0];
-  const files=recordList(manifests.map(v=>record(v.path,sourceFileUrl(r,v.path),[v.ecosystem,v.package,num(v.size)+' B'])),r.name+' · '+T(l,'Dependency manifests','依赖清单'),'package');
+  const files=manifests.length?'<p><strong>'+nativeIcon('package')+' &nbsp;'+esc(r.name+' · '+T(l,'Dependency manifests','依赖清单'))+'</strong></p><ul>'+manifests.map(v=>'<li>'+anchor(v.path,sourceFileUrl(r,v.path))+' · '+[v.ecosystem,v.package,num(v.size)+' B'].filter(Boolean).map(esc).join(' · ')+'</li>').join('')+'</ul>':'';
   return picture(detailStem(id,l,i),r.name+' · '+T(l,'Declared dependencies','声明依赖'),sourceTreeUrl(r))+(files?'\n\n'+files:'');
  }).join('\n\n');
  return details(detailLabel(l,id),body);
 }
 function releasePanel(l){
- return D.releases.length?details(T(l,'Release records','版本发布记录')+' · '+num(D.releases.length),grouped(D.releases.slice().sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at))),v=>v.repo).map(([repo,rows])=>recordList(rows.map(v=>record(v.name||repo+' '+v.tag,v.url,[v.tag,date(v.published_at),v.prerelease?T(l,'Pre-release','预发布'):T(l,'Release','正式发布')],'',[],'tag')),repo,'tag')).join('\n\n')):'';
+ return D.releases.length?details(T(l,'Release records','版本发布记录')+' · '+num(D.releases.length),recordTable(grouped(D.releases.slice().sort((a,b)=>String(b.published_at).localeCompare(String(a.published_at))),v=>v.repo).map(([repo,rows])=>({heading:repo,icon:'tag',rows:rows.map(v=>({...record(v.name||repo+' '+v.tag,v.url,[v.tag,v.prerelease?T(l,'Pre-release','预发布'):T(l,'Release','正式发布')],'',[],'tag'),when:date(v.published_at)}))})),l,true)):'';
 }
 function eventTimeline(l){
  const icons={ExternalPRMerged:'git-merge',ReleasePublished:'tag',RepositoryCreated:'repo',StarMilestone:'star',ForkMilestone:'repo-forked',SubscriberMilestone:'repo',AchievementUnlocked:'star',TopicEntered:'package'};
- return grouped(uniqueEvents,v=>date(v.occurredAt).slice(0,7)).map(([month,rows])=>recordList(rows.map(v=>{const r=eventRecord(v,l);return {...r,when:r.meta[0],meta:r.meta.slice(1),icon:icons[v.type]||'clock'};}),month,'clock')).join('\n\n');
+ return recordTable(grouped(uniqueEvents,v=>date(v.occurredAt).slice(0,7)).map(([month,rows])=>({heading:month,icon:'clock',rows:rows.map(v=>{const r=eventRecord(v,l);return {...r,when:r.meta[0],meta:r.meta.slice(1),icon:icons[v.type]||'clock'};})})),l,true);
 }
 function healthArt(l,theme,mobile){
  const d=design(theme,mobile,'health'),{w,p,t,ty,g,inner}=d;
@@ -499,20 +511,22 @@ function identityMeaning(l,theme,mobile){
 }
 const partitionShareKey=(r,v,theme)=>'partition-share-'+crypto.createHash('sha256').update(r.name+'\0'+v.path).digest('hex').slice(0,16)+'-'+theme+'.svg';
 function partitionShareArt(r,tree,v,theme){
- const t=domainTheme(theme,'systems'),f=tree.files?v.files/tree.files:0,w=96,h=12;
- return svg(w,h,num(v.files)+' / '+num(tree.files),rect(1,3,w-2,6,t.line,.15,3)+rect(1,3,(w-2)*f,6,t.accent,.88,3));
+ const t=domainTheme(theme,'systems'),f=tree.files?v.files/tree.files:0,w=160,h=16;
+ return svg(w,h,num(v.files)+' / '+num(tree.files),rect(1,3,w-2,h-6,t.line,.15,5)+rect(1,3,(w-2)*f,h-6,t.accent,.88,5));
 }
-function sourcePartitionTable(r,tree,l){
- const t=(a,b)=>T(l,a,b),rows=tree.groups.map(v=>{
+function sourcePartitionGroup(r,tree,l){
+ const t=(a,b)=>T(l,a,b);
+ const rows=tree.groups.map(v=>{
   const name=v.path==='.'?t('Root files','根目录文件'):v.path,href=v.path==='.'?sourceTreeUrl(r):sourceTreeUrl(r)+'/'+v.path.split('/').map(encodeURIComponent).join('/');
-  const share='<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+partitionShareKey(r,v,'dark')+'"><img src="./assets/atelier/'+partitionShareKey(r,v,'light')+'" width="72" alt=""></picture> <sub>'+(tree.files?100*v.files/tree.files:0).toFixed(1)+'%</sub>';
-  return '<tr><td align="left">'+nativeIcon(v.path==='.'?'file':'file-directory')+' &nbsp;'+anchor(name,href)+'<br><sub>'+num(v.bytes)+' B</sub></td><td align="right">'+num(v.files)+'</td><td align="right">'+share+'</td></tr>';
+  const share='<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+partitionShareKey(r,v,'dark')+'"><img src="./assets/atelier/'+partitionShareKey(r,v,'light')+'" width="112" alt=""></picture> &nbsp;'+(tree.files?100*v.files/tree.files:0).toFixed(1)+'%';
+  return [nativeIcon(v.path==='.'?'file':'file-directory')+' &nbsp;'+anchor(name,href),num(v.files),num(v.bytes),share];
  });
- return '<table align="center" width="100%"><thead><tr><th align="left" width="60%">'+nativeIcon('file-directory')+' &nbsp;'+anchor(r.name,sourceTreeUrl(r))+' · '+esc(r.defaultBranch)+'</th><th align="right">'+t('Files','文件数')+'</th><th align="right">'+t('Share','占比')+'</th></tr></thead><tbody>'+rows.join('')+'<tr><td><strong>'+t('Total','合计')+'</strong></td><td align="right"><strong>'+num(tree.files)+'</strong></td><td align="right">'+(tree.files?'100%':'0%')+'</td></tr></tbody></table>';
+ rows.push(['<strong>'+t('Total','合计')+'</strong>','<strong>'+num(tree.files)+'</strong>','<strong>'+num(tree.bytes)+'</strong>',tree.files?'100%':'0%']);
+ return {heading:anchor(r.name,sourceTreeUrl(r))+' · '+esc(r.defaultBranch),icon:'file-directory',rows};
 }
 function structuralDetails(l){
- const entries=R.filter(r=>graph.get(r.name)?.sourceTree).map(r=>sourcePartitionTable(r,graph.get(r.name).sourceTree,l));
- return entries.length?details(T(l,'Complete tracked-file partitions','完整源码分区'),entries.join('\n\n')):'';
+ const t=(en,zh)=>T(l,en,zh),groups=R.filter(r=>graph.get(r.name)?.sourceTree).map(r=>sourcePartitionGroup(r,graph.get(r.name).sourceTree,l));
+ return groups.length?details(t('Complete tracked-file partitions','完整源码分区'),nativeTable([{label:t('Repository / path','仓库／路径'),width:'42%'},{label:t('Files','文件数'),align:'right'},{label:t('Bytes','字节数'),align:'right'},{label:t('File share','文件占比'),align:'right'}],groups)):'';
 }
 function typedRelations(l,theme,mobile){
  const d=design(theme,mobile,'relations'),{w,p,t,ty,g,inner}=d;
@@ -654,14 +668,6 @@ function workGroups(l){
  for(const v of P.works.items){if(!byType.has(v.kind))byType.set(v.kind,[]);byType.get(v.kind).push(v);}
  return workTypes.filter(([kind])=>byType.has(kind)).map(([kind,en,zh])=>({kind,label:T(l,en,zh),items:byType.get(kind)}));
 }
-const workCardStem=(l,v)=>'work-card-'+l+'-'+crypto.createHash('sha256').update(v.kind+'\0'+(v.url||v.title)).digest('hex').slice(0,16);
-const workIcon=(kind,x,y,size,color)=>{
- const official={project:'repo',publication:'file',model:'package',star:'star',fork:'repo-forked'};
- if(official[kind])return octicon(official[kind],x,y,size,color);
- if(kind==='language')return dot(x+size/2,y+size/2,size*.32,color);
- const paths={project:'M2 2h16v18H2z M5 2v18 M8 15h7',publication:'M4 2h10l5 5v15H4z M14 2v5h5 M7 11h9 M7 15h9',dataset:'M2 5C2 0 22 0 22 5V19C22 24 2 24 2 19Z M2 5C2 10 22 10 22 5 M2 12C2 17 22 17 22 12',model:'M12 2L22 8V16L12 22 2 16V8Z M2 8L12 14 22 8 M12 14V22',space:'M2 3h20v18H2z M2 8h20 M7 5.5h1',writing:'M4 20l4-1 13-13-4-4L4 15z M15 4l4 4',star:'M12 2l3.1 6.6 7.2 1-5.2 5.2 1.2 7.2-6.3-3.4-6.3 3.4 1.2-7.2L1.7 9.6l7.2-1z',fork:'M6 8v4q0 4 6 4v3 M18 8v4q0 4-6 4 M6 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6 M12 17a3 3 0 1 0 0 6 3 3 0 0 0 0-6',download:'M12 2v13 M6 9l6 6 6-6 M3 17v5h18v-5',like:'M12 21 3 12C-2 5 7-1 12 6c5-7 14-1 9 6Z',license:'M12 2v19 M3 5h18 M3 5l-2 8h8z M21 5l-4 8h8z M7 22h10',language:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'};
- return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/24)+')" stroke="'+color+'" fill="'+(kind==='language'?color:'none')+'" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+(paths[kind]||paths.writing)+'"/></g>';
-};
 const latestReleaseByRepo=new Map();
 for(const v of D.releases){const old=latestReleaseByRepo.get(v.repo);if(!old||String(v.published_at)>String(old.published_at))latestReleaseByRepo.set(v.repo,v);}
 const contributorByRepo=new Map(C.contributorPortfolio.projects.map(v=>[v.repository.toLowerCase(),v]));
@@ -676,42 +682,6 @@ const relatedWorkLinks=(v,l)=>{
  }
  return links;
 };
-const cardSpan=v=>['publication','writing'].includes(v.kind)?'full':'half';
-const cardGroup=v=>v.kind==='project'?v.repositoryClass:v.kind;
-const isHubWork=v=>['model','dataset','space'].includes(v.kind);
-function workCardLayout(v,l,w=600){
- const available=w-50,hub=isHubWork(v),offset=hub?26:0;
- const title=split(v.title,(w-(v.kind==='project'?180:90))/28);
- let desc=String(v.description||'').replace(/\s+/g,' ').trim();
- if(desc.toLowerCase().startsWith(v.title.toLowerCase()))desc=desc.slice(v.title.length).replace(/^\s*[:—–-]\s*/,'').trim()||desc;
- let description=split(desc,available/23);
- const limit=hub?3:4;
- if(v.kind!=='publication'&&description.length>limit){description=description.slice(0,limit);description[limit-1]=description[limit-1].replace(/[.,;: ]+$/,'')+'…';}
- const fields=[];
- const field=(icon,value)=>{if(value!==null&&value!==undefined&&value!=='')fields.push({icon,value:String(value)});};
- field('language',v.language);field('star',v.stars==null?null:num(v.stars));field('fork',v.forks==null?null:num(v.forks));
- field('download',v.downloads==null?null:num(v.downloads));field('like',v.likes==null?null:num(v.likes));
- field('license',v.license);for(const m of v.metadata||[])field('',m);
- if(v.kind==='project'&&now.building?.repository===v.title)field('',T(l,'Recently pushed','最近推送')+' · '+date(now.building.pushedAt));
- if(v.archived)field('',T(l,'Archived','已归档'));
- const rows=[];let row=[],x=0;
- for(const f of fields){const width=Math.min(available,Math.ceil(units(f.value)*20)+(f.icon?30:0)+22);if(row.length&&x+width>available){rows.push(row);row=[];x=0;}row.push({...f,x,width});x+=width;}
- if(row.length)rows.push(row);
- return {title,description,rows,h:offset+Math.max(170,26+title.length*35+12+description.length*31+12+rows.length*30+26)};
-}
-function workCardArt(v,l,theme,height,{framed=true,width=350,w=600}={}){
- const t=themes[theme],p=24,{link,border,muted,ink}=nativePalette[theme],hub=isHubWork(v),offset=hub?26:0,hubAccent=theme==='dark'?{model:'#e6b86c',dataset:'#bca6e8',space:'#80bbc8'}:{model:'#a16a19',dataset:'#8158af',space:'#267c8c'},linkColor=hub?ink:link;
- const a=workCardLayout(v,l,w);let b=framed?'<rect x="7" y="7" width="'+(w-14)+'" height="'+(height-14)+'" rx="10" fill="none" stroke="'+border+'" stroke-width="2"/>':'';
- if(hub){const type=workTypes.find(x=>x[0]===v.kind);b+=fitText(p,30,v.owner||P.works.hub.author,19,muted,w*.56,{weight:500})+text(w-p,30,T(l,type[1],type[2]),17,hubAccent[v.kind],{anchor:'end',weight:600});}
- b+=workIcon(v.kind==='contribution'?'project':v.kind,p,23+offset,26,hub?hubAccent[v.kind]:muted);
- if(v.kind==='project'){const label=v.repositoryClass==='forked'?T(l,'Fork','派生'):v.archived?T(l,'Archived','已归档'):T(l,'Public','公开'),bw=Math.ceil(units(label)*17+26);b+='<rect x="'+(w-p-bw)+'" y="22" width="'+bw+'" height="27" rx="13.5" stroke="'+border+'" stroke-width="1.5" fill="none"/>';b+=text(w-p-bw/2,41,label,17,muted,{anchor:'middle',weight:550});}
- b+=labelLines(a.title,p+38,45+offset,28,linkColor,35,{weight:650});
- let y=45+offset+(a.title.length-1)*35+35;
- b+=labelLines(a.description,p,y,23,muted,31);
- const metaY=height-30-(a.rows.length-1)*30;
- for(const [i,row] of a.rows.entries())for(const f of row){const x=p+f.x,yy=metaY+i*30;if(f.icon)b+=workIcon(f.icon,x,yy-19,20,f.icon==='language'?(D.visualModel.languageColorAuthority?.colors?.[v.language]||muted):muted);b+=fitText(x+(f.icon?27:0),yy,f.value,20,muted,f.width-(f.icon?32:8));}
- return svg(w,height,v.title,b).replace('width="'+w+'" height="'+height+'"','width="'+width+'" height="'+Math.round(height*width/w)+'"');
-}
 function publicationIntro(l){
  const count=P.works.items.filter(v=>v.kind==='publication').length,source=D.publicationSource||{status:'unknown',url:I.orcid?.url};
  if(count&&source.status==='available')return '';
@@ -720,32 +690,39 @@ function publicationIntro(l){
  const label=T(l,'View ORCID record','查看 ORCID 记录');
  return (count?'':'<h3 align="center">'+T(l,'Publications','论文与研究成果')+'</h3>\n\n')+centered('<sub>'+esc(msg)+' · '+anchor(label,source.url)+'</sub>');
 }
-// Group geometry is independent of metadata and shared across locales.
-function cardAlt(v,l){
- const t=(en,zh)=>T(l,en,zh);
- return [v.title,v.description,v.language,v.stars==null?'':num(v.stars)+' '+t(v.stars===1?'star':'stars','星标'),v.forks==null?'':num(v.forks)+' '+t(v.forks===1?'fork':'forks','派生'),v.downloads==null?'':num(v.downloads)+' '+t('downloads','下载'),v.likes==null?'':num(v.likes)+' '+t('likes','点赞'),v.license,...(v.metadata||[])].filter(Boolean).join(' · ').replace(/\s+/g,' ').trim();
+// Native repository-list semantics: no linked card images or layout tables.
+const nativeArt=(key,alt,width)=>'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+key+'-dark.svg"><img src="./assets/atelier/'+key+'-light.svg" width="'+width+'" alt="'+esc(alt)+'"></picture>';
+const languageKey=language=>'language-dot-'+crypto.createHash('sha256').update(language).digest('hex').slice(0,16);
+const resourceLanguages=[...new Set([...P.works.items,...C.contributorPortfolio.projects].map(v=>v.language).filter(Boolean))].sort();
+const inlineIconLink=(icon,label,href)=>'<a href="'+esc(href)+'">'+nativeIcon(icon)+' '+esc(label)+'</a>';
+const isRepo=v=>v.kind==='project'||v.kind==='contribution';
+const isHubWork=v=>['model','dataset','space'].includes(v.kind);
+function resourceMarkup(v,l,links){
+ const t=(en,zh)=>T(l,en,zh),repo=isRepo(v),hub=isHubWork(v);
+ const glyph=v.kind==='publication'||v.kind==='writing'?'file':repo?(v.repositoryClass==='forked'?'repo-forked':'repo'):'package';
+ const state=repo?(v.archived?t('Archived','已归档'):v.repositoryClass==='forked'?t('Fork','派生'):t('Public','公开')):hub?T(l,...workTypes.find(x=>x[0]===v.kind).slice(1)):'';
+ const title=nativeIcon(glyph)+' &nbsp;<strong>'+anchor(v.title,v.url)+'</strong>'+(state?' &nbsp;<sub>'+esc(state)+'</sub>':'');
+ const fields=[];
+ if(v.language)fields.push(nativeArt(languageKey(v.language),'',12)+' '+esc(v.language));
+ if(repo&&v.stars!=null)fields.push(inlineIconLink('star',num(v.stars)+' '+t('stars','星标'),v.url+'/stargazers'));
+ if(repo&&v.forks!=null)fields.push(inlineIconLink('repo-forked',num(v.forks)+' '+t('forks','派生'),v.url+'/forks'));
+ if(hub&&v.downloads!=null)fields.push(esc(num(v.downloads)+' '+t('downloads','下载')));
+ if(hub&&v.likes!=null)fields.push(esc(num(v.likes)+' '+t('likes','点赞')));
+ if(v.license)fields.push(esc(v.license));
+ fields.push(...(v.metadata||[]).filter(Boolean).map(esc));
+ if(v.kind==='project'&&now.building?.repository===v.title)fields.push(esc(t('Recently pushed','最近推送')+' · '+date(now.building.pushedAt)));
+ if(v.date&& !repo)fields.push(esc(date(v.date)));
+ const actions=repo?[inlineIconLink('star',t('Star on GitHub','前往 GitHub 加星'),v.url),inlineIconLink('repo-forked',t('Create fork','创建派生'),v.url+'/fork')]:[];
+ const related=links.map(x=>nativeIcon(x.icon)+' &nbsp;'+esc(x.label)+' · '+anchor(x.title,x.url)+(x.meta?' &nbsp; · '+esc(x.meta):''));
+ const description=String(v.description||'').replace(/\s+/g,' ').trim();
+ const parts=['<p>'+title+'</p>',description?'<p>'+esc(description)+'</p>':'',fields.length?'<p>'+fields.join(' &nbsp; · &nbsp; ')+'</p>':'',related.length?'<p>'+related.join('<br>\n')+'</p>':'',actions.length?'<p>'+actions.join(' &nbsp; · &nbsp; ')+'</p>':''];
+ return '<blockquote>\n'+parts.filter(Boolean).join('\n')+'\n</blockquote>';
 }
-function cardMarkup(v,l,links){
- const header=responsiveCardPicture(workCardStem(l,v),cardAlt(v,l),v.url,cardSpan(v));
- return header+links.map(x=>'<p align="left">'+nativeIcon(x.icon)+' &nbsp;<sub>'+esc(x.label)+(x.meta?' · '+esc(x.meta):'')+'</sub><br>'+anchor(x.title,x.url)+'</p>').join('');
-}
-// Native cells preserve independent link targets. Never branch on metadata.
-// Keep a single odd tail at half width, without a filler cell.
-function nativeGrid(items,columns,markup){
- if(!items.length)return '';
- const width=n=>String(Math.round(n*10000)/100)+'%';
- const row=batch=>'<tr>'+batch.map(v=>'<td align="center" valign="top" width="'+width(1/batch.length)+'">'+markup(v)+'</td>').join('')+'</tr>';
- const table=(rows,span)=>'<table align="center" width="'+width(span)+'"><tbody>'+rows.join('')+'</tbody></table>';
- const rows=[];let i=0;
- for(;i+columns<=items.length;i+=columns)rows.push(row(items.slice(i,i+columns)));
- const tail=items.slice(i);
- return [rows.length?table(rows,1):'',tail.length?table([row(tail)],tail.length/columns):''].filter(Boolean).join('\n\n');
-}
-function cardGrid(items,l,links){
- return items.length?nativeGrid(items,PROFILE_CARD_GEOMETRY[cardSpan(items[0])].columns,v=>cardMarkup(v,l,links(v,l))):'';
+function resourceCollection(items,l,links){
+ return items.map(v=>resourceMarkup(v,l,links(v,l))).join('\n\n');
 }
 function achievementGrid(){
- return nativeGrid(D.achievements,PROFILE_CARD_GEOMETRY.badge.columns,a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="56" height="56" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'"><br><sub>'+esc(a.name)+(a.multiplier>1?' ×'+a.multiplier:'')+'</sub></a>');
+ return centered(D.achievements.map(a=>'<a href="'+esc(a.url)+'"><img src="'+esc(a.imageUrl)+'" width="56" height="56" alt="'+esc(a.name+' ×'+(a.multiplier||1))+'" title="'+esc(a.name+(a.multiplier>1?' ×'+a.multiplier:''))+'"></a>').join(' &nbsp; '))+'\n\n'+centered(D.achievements.map(a=>anchor(a.name+(a.multiplier>1?' ×'+a.multiplier:''),a.url)).join(' &nbsp; · &nbsp; '));
 }
 function workCatalog(l){
  const t=(a,b)=>T(l,a,b),items=P.works.items,byKind=new Map();
@@ -753,14 +730,14 @@ function workCatalog(l){
  const label=(name,count,href='')=>'<h4 align="center">'+(href?anchor(name,href):esc(name))+' <sub>· '+num(count)+'</sub></h4>';
  const rows=[];
  for(const kind of ['publication','writing']){
-  const group=byKind.get(kind)||[];if(group.length){const type=workTypes.find(v=>v[0]===kind);rows.push('<h3 align="center">'+esc(t(type[1],type[2]))+'</h3>',cardGrid(group,l,relatedWorkLinks));}
+  const group=byKind.get(kind)||[];if(group.length){const type=workTypes.find(v=>v[0]===kind);rows.push('<h3 align="center">'+esc(t(type[1],type[2]))+'</h3>',resourceCollection(group,l,relatedWorkLinks));}
  }
  const repos=byKind.get('project')||[];
  if(repos.length){
   rows.push('<h3 align="center">'+nativeIcon('repo')+' &nbsp;'+t('Repositories','代码仓库')+' <sub>· '+num(repos.length)+'</sub></h3>');
   for(const [cls,en,zh] of [['original','Original repositories','原创仓库'],['forked','Forked repositories','派生仓库'],['infrastructure','Infrastructure','主页与基础设施']]){
    const group=repos.filter(v=>v.repositoryClass===cls);if(!group.length)continue;
-   rows.push(label(t(en,zh),group.length),cardGrid(group,l,relatedWorkLinks));
+   rows.push(label(t(en,zh),group.length),resourceCollection(group,l,relatedWorkLinks));
   }
  }
  if(P.works.hub.author){
@@ -768,23 +745,17 @@ function workCatalog(l){
   rows.push('<h3 align="center">'+anchor('Hugging Face',profile)+'</h3>');
   const categories=[['model','Models','模型','models'],['dataset','Datasets','数据集','datasets'],['space','Spaces','交互空间','spaces']];
   rows.push(centered(categories.map(([kind,en,zh,endpoint])=>{const n=(byKind.get(kind)||[]).length,unavailable=P.works.hub.unavailable.includes(kind);return '<strong>'+anchor(t(en,zh)+' · '+(unavailable?'—':num(n)),'https://huggingface.co/'+endpoint+'?author='+encodeURIComponent(author))+'</strong>';}).join(' &nbsp; · &nbsp; ')));
-  for(const [kind,en,zh,endpoint] of categories){const group=byKind.get(kind)||[];if(group.length)rows.push(label(t(en,zh),group.length,'https://huggingface.co/'+endpoint+'?author='+encodeURIComponent(author)),cardGrid(group,l,relatedWorkLinks));}
+  for(const [kind,en,zh,endpoint] of categories){const group=byKind.get(kind)||[];if(group.length)rows.push(label(t(en,zh),group.length,'https://huggingface.co/'+endpoint+'?author='+encodeURIComponent(author)),resourceCollection(group,l,relatedWorkLinks));}
  }
  return rows.join('\n\n');
 }
 
 const topologyNodes=P.projectGraph.nodes.filter(node=>node.references&&repoByName.has(node.id));
 const healthRows=P.analytics.workflowHealth.byRepository;
-const healthPanel=l=>healthRows.length?recordList(healthRows.map(v=>workflowRecord(v,l)),T(l,'Latest workflow runs by repository','各仓库最近工作流运行'),'clock'):'';
+const healthPanel=l=>healthRows.length?recordList(healthRows.map(v=>workflowRecord(v,l)),l,T(l,'Latest workflow runs by repository','各仓库最近工作流运行'),'clock'):'';
 const contributorRows=C.contributorPortfolio.projects;
 const contributorWork=(v,l)=>({kind:'contribution',title:v.repository,url:v.url,description:v.description||'',language:v.language,stars:v.stars,forks:v.forks,archived:v.archived,metadata:[num(v.mergedPullRequests)+' '+T(l,v.mergedPullRequests===1?'merged PR':'merged PRs','已合并 PR')]});
 const contributorSource=new Map(contributorRows.map(v=>[v.repository.toLowerCase(),v]));
-function responsiveCardPicture(key,alt,href,span){
- const asset=(device,theme)=>'./assets/atelier/'+key+'-'+device+'-'+theme+'.svg';
- const width=PROFILE_CARD_GEOMETRY[span].desktop.width;
- const pic='<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="'+asset('mobile','dark')+'"><source media="(max-width: 640px)" srcset="'+asset('mobile','light')+'"><source media="(prefers-color-scheme: dark)" srcset="'+asset('desktop','dark')+'"><img src="'+asset('desktop','light')+'" width="'+width+'" alt="'+esc(alt)+'"></picture>';
- return href?'<a href="'+esc(href)+'">'+pic+'</a>':pic;
-}
 function contributorLinks(w,l){
  const v=contributorSource.get(w.title.toLowerCase()),links=[];
  if(v.lastPullRequestUrl)links.push({icon:'git-merge',label:T(l,'Latest merged contribution','最近合并贡献')+' · #'+v.lastPullRequestNumber,title:v.lastPullRequestTitle,url:v.lastPullRequestUrl,meta:date(v.lastMergedAt)});
@@ -798,8 +769,8 @@ function contributorLinks(w,l){
 function contributorPanel(l){
  const items=contributorRows.map(v=>contributorWork(v,l));
  const n=D.now.contributing;
- const unmatched=n&&!contributorSource.has(n.repository.toLowerCase())&&!prs.some(v=>v.url===n.url)?recordList([prRecord(n,l)],T(l,'Latest observed PR','最近观测 PR'),'git-pull-request'):'';
- return [items.length?'<h3 align="center">'+T(l,'Contributor portfolio','开源贡献作品集')+'</h3>\n\n'+cardGrid(items,l,contributorLinks):'',unmatched].filter(Boolean).join('\n\n');
+ const unmatched=n&&!contributorSource.has(n.repository.toLowerCase())&&!prs.some(v=>v.url===n.url)?recordList([prRecord(n,l)],l,T(l,'Latest observed PR','最近观测 PR'),'git-pull-request'):'';
+ return [items.length?'<h3 align="center">'+T(l,'Contributor portfolio','开源贡献作品集')+'</h3>\n\n'+resourceCollection(items,l,contributorLinks):'',unmatched].filter(Boolean).join('\n\n');
 }
 
 function sharedBrand(l){
@@ -929,16 +900,9 @@ for(const theme of Object.keys(themes))for(const mobile of [false,true]){
  }
 }
 for(const theme of Object.keys(themes)){
- for(const l of ['en','zh']){
-  const groups=workGroups(l).flatMap(group=>grouped(group.items,cardGroup).map(([,items])=>items));
-  groups.push(contributorRows.map(v=>contributorWork(v,l)));
-  for(const items of groups.filter(v=>v.length)){
-   const spec=PROFILE_CARD_GEOMETRY[cardSpan(items[0])];
-   for(const device of ['desktop','mobile']){
-    const {w,width}=spec[device],h=Math.max(...items.map(v=>workCardLayout(v,l,w).h));
-    for(const v of items)await save(workCardStem(l,v)+'-'+device+'-'+theme+'.svg',workCardArt(v,l,theme,h,{framed:false,w,width}));
-   }
-  }
+ for(const language of resourceLanguages){
+  const color=D.visualModel.languageColorAuthority?.colors?.[language]||nativePalette[theme].muted;
+  await save(languageKey(language)+'-'+theme+'.svg',svg(16,16,language,dot(8,8,5.5,color)));
  }
  for(const name of Object.keys(octicons))await save(nativeIconName(name,theme),nativeIconArt(name,theme));
  for(const r of R){const tree=graph.get(r.name)?.sourceTree;if(tree)for(const v of tree.groups)await save(partitionShareKey(r,v,theme),partitionShareArt(r,tree,v,theme));}
