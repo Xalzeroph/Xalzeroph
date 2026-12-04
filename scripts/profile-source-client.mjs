@@ -77,7 +77,7 @@ export const createProfileSourceClient = ({
         continue;
       }
 
-      if (response.ok) return response;
+      if (response.ok || (options.allowNotFound && response.status === 404)) return response;
 
       const body = await response.text().catch(() => '');
       const limited = response.status === 429 || (response.status === 403 &&
@@ -100,12 +100,12 @@ export const createProfileSourceClient = ({
     throw lastError || new Error((options.label || 'Source request') + ' failed without a response.');
   };
 
-  const fetchJson = async (url, init = {}) => {
+  const fetchJson = async (url, {allowNotFound = false, ...init} = {}) => {
     const response = await request(url, {
       ...init,
       headers: { ...githubHeaders, ...(init.headers || {}) }
-    }, { label: 'GitHub API' });
-    return response.json();
+    }, { label: 'GitHub API', allowNotFound });
+    return response.status === 404 ? null : response.json();
   };
 
   const fetchPublicJson = async (url, extraHeaders = {}) => {

@@ -361,8 +361,8 @@ const externalContributorProjects = (await Promise.all(
   [...contributorProjectMap.values()]
     .sort((a, b) => a.repository.localeCompare(b.repository))
     .map(async item => {
-      const repository = await fetchJson(item.apiUrl);
-      if (repository?.private) return null;
+      const repository = await fetchJson(item.apiUrl, {allowNotFound:true});
+      if (!repository || repository.private) return null;
 
       const stars = Number(repository?.stargazers_count || 0);
       const forks = Number(repository?.forks_count || 0);
