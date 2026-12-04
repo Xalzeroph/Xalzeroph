@@ -1063,11 +1063,88 @@
           "latestUrl": ""
         }
       }
+    },
+    "Structologics": {
+      "fingerprint": "2026-12-04T04:08:06Z|main",
+      "result": {
+        "technologies": [
+          "PyTorch",
+          "Python"
+        ],
+        "dependencies": [
+          "datasets",
+          "huggingface-hub",
+          "lean-interact",
+          "safetensors",
+          "torch"
+        ],
+        "manifests": [
+          {
+            "path": "pyproject.toml",
+            "sha": "45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a",
+            "size": 591,
+            "ecosystem": "pypi",
+            "package": "structologics",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "datasets",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "huggingface-hub",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "lean-interact",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "safetensors",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "torch",
+            "path": "pyproject.toml"
+          }
+        ],
+        "sourceTree": {
+          "sha": "3cfbf9679179ecd006980b104261d994d9aecfa5",
+          "files": 16,
+          "bytes": 177191,
+          "groups": [
+            {
+              "path": ".",
+              "files": 16,
+              "bytes": 177191
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      }
     }
   },
   "requests": {
     "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/main?recursive=1": {
-      "etag": "W/\"36884143c975b9f26cb01b0154eeea5b7c5b5294187eb9b6e355549b5800bb93\"",
+      "etag": "W/\"639cc5ac04ca898e1985bf8e231d71631ff721ef4088ea7fcb58a770b093af3d\"",
       "payload": {
         "sha": "56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
         "url": "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
@@ -1555,7 +1632,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/main?recursive=1": {
-      "etag": "W/\"c66281c4a3b60537960f1732f177dbd6eba8abf73b24ac03beaa1978a37a3bcc\"",
+      "etag": "W/\"e2efce79105cb0b1c02d694193b9c855b216a1f777c5a76c31bb6df71df5a034\"",
       "payload": {
         "sha": "f434d771477c467da6baafee136aa107df998e07",
         "url": "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/f434d771477c467da6baafee136aa107df998e07",
@@ -1714,7 +1791,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/main?recursive=1": {
-      "etag": "W/\"aa0d914a620b9f7b08d39bc32e3ed4bbea90f45e7b6a15fb11abcdf7b96105e2\"",
+      "etag": "W/\"beb1b0e11dbde1bf9363dfdaf66c5dd20105b1299dd0e273423f9d254a163b3e\"",
       "payload": {
         "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
         "url": "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/afde4a493fa11311e56b4cf164f56c37940869f4",
@@ -4091,7 +4168,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/blobs/99217256f2b1d206bbaee66dc466e2fd64bb7b5c": {
-      "etag": "W/\"05f6bffdd43461d4c310f2a28b0554798908f1f6f2b721fee541f9328e90547d\"",
+      "etag": "W/\"ceec9d05b6be13529dc3c0de2463eb56d2860850116305c28bcca652e68f9404\"",
       "payload": {
         "sha": "99217256f2b1d206bbaee66dc466e2fd64bb7b5c",
         "node_id": "B_kwDOUUleW9oAKDk5MjE3MjU2ZjJiMWQyMDZiYmFlZTY2ZGM0NjZlMmZkNjRiYjdiNWM",
@@ -4102,7 +4179,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Charterion/git/blobs/48e088122318736ddc3cd1f59e6c391e6a5e9f86": {
-      "etag": "W/\"cc719ad4576dc4f472304544a080e6cb2188453cc67982a4b19e9cb8710a079d\"",
+      "etag": "W/\"fee990419c1d261031923611cfade25769e64668e823af274c0e0b4bbec7c7d3\"",
       "payload": {
         "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
         "node_id": "B_kwDOUIKuQ9oAKDQ4ZTA4ODEyMjMxODczNmRkYzNjZDFmNTllNmMzOTFlNmE1ZTlmODY",
@@ -4113,7 +4190,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/main?recursive=1": {
-      "etag": "W/\"803a2fcacfdfa1d3a8e8700da66a47a9ad7a10535ce4e9b0abf263dc4d48cbdc\"",
+      "etag": "W/\"5a6bf312a6eb8187292ce356e2396c6cb00fa2a995e13cbb47d57eccb271258c\"",
       "payload": {
         "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
         "url": "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/61e1d261cd4529868e6c0601ac5f7612e4a93436",
@@ -6511,7 +6588,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/main?recursive=1": {
-      "etag": "W/\"306b1cc95827ddbf7e57b78be92675012af97fdb1f12463b83f9aacf7d6442ce\"",
+      "etag": "W/\"309292bf938d6a1869c482f20ae3f22574e78b500f20d3782ae011b566f01376\"",
       "payload": {
         "sha": "21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
         "url": "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
@@ -43639,7 +43716,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/AnchorBell/git/blobs/b922c294a43553efec6bc9020badb6daff3c4c01": {
-      "etag": "W/\"857e6f3650446844a406d55872f673799913dc4f6be39ae3274a95dc69708360\"",
+      "etag": "W/\"834d9da18ce5b1d75a79a3b78550fffb4ef82fa5ca11a120241a9fb496a7abdd\"",
       "payload": {
         "sha": "b922c294a43553efec6bc9020badb6daff3c4c01",
         "node_id": "B_kwDOUKdaI9oAKGI5MjJjMjk0YTQzNTUzZWZlYzZiYzkwMjBiYWRiNmRhZmYzYzRjMDE",
@@ -43650,7 +43727,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/AnchorBell/git/blobs/e6f7613b4356dccb60f907ea078d1c764041b563": {
-      "etag": "W/\"840f93bebfc11e078185656af3c3b888278ff7d8d1ca6bd7c51a222a99145cc3\"",
+      "etag": "W/\"3b36fc366fb4245ecaaa6b0a9dc1e8b5852bdd41cca4dd559bb2ab0968ced683\"",
       "payload": {
         "sha": "e6f7613b4356dccb60f907ea078d1c764041b563",
         "node_id": "B_kwDOUKdaI9oAKGU2Zjc2MTNiNDM1NmRjY2I2MGY5MDdlYTA3OGQxYzc2NDA0MWI1NjM",
@@ -43661,7 +43738,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/b39757681bf91e485db2912f941ff6a042c01dad": {
-      "etag": "W/\"297ea15e19f65b0e6a6127dca3678f5e27bd53ab0cfce3422f657bae6e20a918\"",
+      "etag": "W/\"529a90bf8ff39416e3cbace37294bfb75401c3d1a486027d90fb65973e72f418\"",
       "payload": {
         "sha": "b39757681bf91e485db2912f941ff6a042c01dad",
         "node_id": "B_kwDOVH5sbNoAKGIzOTc1NzY4MWJmOTFlNDg1ZGIyOTEyZjk0MWZmNmEwNDJjMDFkYWQ",
@@ -43672,7 +43749,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/b2753898f286cd12a39876713ea32774b65733a7": {
-      "etag": "W/\"3b4a65bc7be570589444ae9495d55b60542b285e8a8097e2097df4943cd7e8bb\"",
+      "etag": "W/\"fe50e32026791b0b6586cdb8f9d01fc512b0204481ceae6a8052c86d32063cfd\"",
       "payload": {
         "sha": "b2753898f286cd12a39876713ea32774b65733a7",
         "node_id": "B_kwDOVH5sbNoAKGIyNzUzODk4ZjI4NmNkMTJhMzk4NzY3MTNlYTMyNzc0YjY1NzMzYTc",
@@ -43683,7 +43760,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/master?recursive=1": {
-      "etag": "W/\"510b37e30f8f55daf15d8e61b80a35355de2c78e06ea40d292dc6c348316ee1a\"",
+      "etag": "W/\"06621431b452b1f86a86830e90a9ad2c149c08120a471265bc97dfbb859963f5\"",
       "payload": {
         "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
         "url": "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
@@ -55535,7 +55612,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/b022c94796baf8838468de0b7959d5df172fe888": {
-      "etag": "W/\"b423caf0c74b71bb75866de1594dba9c408ed88be68b2e167e0d0672b304c523\"",
+      "etag": "W/\"ec5d0530523424bcbf2188dbbf26c83dda94301edaea46da466df0bd655f5299\"",
       "payload": {
         "sha": "b022c94796baf8838468de0b7959d5df172fe888",
         "node_id": "B_kwDOVH5sbNoAKGIwMjJjOTQ3OTZiYWY4ODM4NDY4ZGUwYjc5NTlkNWRmMTcyZmU4ODg",
@@ -55546,7 +55623,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/971f30f1c12741d4f253634581d55ff4cf8c55c8": {
-      "etag": "W/\"25cec6424c59bf0b3fa2d522140058739a6f1eb695c0b4824d5c1e398111f551\"",
+      "etag": "W/\"6cc25c2a938ccb1ceca3752c00e9c3eafa27ba05430844d155f3f330426b1769\"",
       "payload": {
         "sha": "971f30f1c12741d4f253634581d55ff4cf8c55c8",
         "node_id": "B_kwDOVH5sbNoAKDk3MWYzMGYxYzEyNzQxZDRmMjUzNjM0NTgxZDU1ZmY0Y2Y4YzU1Yzg",
@@ -55557,7 +55634,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/ee64aeffb9a0d93df54379c0e0287debaf7ef1e8": {
-      "etag": "W/\"24de882e080f5895f3dd5d54410b82cd06a02fdc65de0dbe4831ecff79f85ec0\"",
+      "etag": "W/\"9d7c689f8b417ab6777650600a4d453010490f9a8e521c2aa3dbf3e863319f4f\"",
       "payload": {
         "sha": "ee64aeffb9a0d93df54379c0e0287debaf7ef1e8",
         "node_id": "B_kwDOVH5sbNoAKGVlNjRhZWZmYjlhMGQ5M2RmNTQzNzljMGUwMjg3ZGViYWY3ZWYxZTg",
@@ -55568,7 +55645,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/cb57fd80824063e709cc3df499b0322a81b589d2": {
-      "etag": "W/\"a8cc3a785e3794f1b547a945d0a9ea12de03f1fe161f0b6f946f80926654e729\"",
+      "etag": "W/\"77ea98adceaf9f281ce7718903855c13e1fc38fb3a80a8a6cbd66a38c1b3387c\"",
       "payload": {
         "sha": "cb57fd80824063e709cc3df499b0322a81b589d2",
         "node_id": "B_kwDOVH5sbNoAKGNiNTdmZDgwODI0MDYzZTcwOWNjM2RmNDk5YjAzMjJhODFiNTg5ZDI",
@@ -55579,7 +55656,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/9351a39ef8cd22845cc09607a45c0527033ec87c": {
-      "etag": "W/\"a02e3c24181346fe03c188ec80e4f5576a76bd5e1e05979ec4602f929b559d4a\"",
+      "etag": "W/\"58dedb84a9ff51f24792996aacea1473c503cc92830ad75fb737eaaeee283cb4\"",
       "payload": {
         "sha": "9351a39ef8cd22845cc09607a45c0527033ec87c",
         "node_id": "B_kwDOVH5sbNoAKDkzNTFhMzllZjhjZDIyODQ1Y2MwOTYwN2E0NWMwNTI3MDMzZWM4N2M",
@@ -55590,7 +55667,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/3ea38f5ff75eb99fca758dde94aa505ddc20bd5e": {
-      "etag": "W/\"2890432e7794254b806c1b15b0bc26d8d39c5ccfcf8396fa23a598be071c3676\"",
+      "etag": "W/\"17be5d3657834d3322391455e55811e1860392df34b701d376fde5ec2f0c6980\"",
       "payload": {
         "sha": "3ea38f5ff75eb99fca758dde94aa505ddc20bd5e",
         "node_id": "B_kwDOVH5sbNoAKDNlYTM4ZjVmZjc1ZWI5OWZjYTc1OGRkZTk0YWE1MDVkZGMyMGJkNWU",
@@ -55601,7 +55678,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/068f2b1a8e8a995ad1bacde89d67fd2dd56eea2c": {
-      "etag": "W/\"78ff00ddc838e7732af889e21295a75e341d9a0b257a33d5097ee2bd88bb5179\"",
+      "etag": "W/\"8925da5ad221198b8c09fdb6ffe7b6710aab5b1527d60e297761a492b65a35e0\"",
       "payload": {
         "sha": "068f2b1a8e8a995ad1bacde89d67fd2dd56eea2c",
         "node_id": "B_kwDOVH5sbNoAKDA2OGYyYjFhOGU4YTk5NWFkMWJhY2RlODlkNjdmZDJkZDU2ZWVhMmM",
@@ -55612,7 +55689,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/17dfe8535f53542dd10f7c1ae91d77fe7c98e1f3": {
-      "etag": "W/\"fba19498072b9fe6cfb9314675a93b83d83cda9a644e54380e52ff3930d15052\"",
+      "etag": "W/\"48a5ed04819bffc46cd16c6bd374f43ee500ab493e357ded5da24bc9c1a2305c\"",
       "payload": {
         "sha": "17dfe8535f53542dd10f7c1ae91d77fe7c98e1f3",
         "node_id": "B_kwDOVH5sbNoAKDE3ZGZlODUzNWY1MzU0MmRkMTBmN2MxYWU5MWQ3N2ZlN2M5OGUxZjM",
@@ -55623,7 +55700,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/7bfd2804d423e9cff709164f5cb19608b5d05fd1": {
-      "etag": "W/\"b4f481cc08a68c5a597021aa680360d63d1ac3b01ffc2c10dab31404f3ae1232\"",
+      "etag": "W/\"3dca82260b4cf5ffcaf289fada99c082b76c4bc3cb7aa2dc892fda900c1d0d6a\"",
       "payload": {
         "sha": "7bfd2804d423e9cff709164f5cb19608b5d05fd1",
         "node_id": "B_kwDOVH5sbNoAKDdiZmQyODA0ZDQyM2U5Y2ZmNzA5MTY0ZjVjYjE5NjA4YjVkMDVmZDE",
@@ -55634,7 +55711,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/a6f0707c6f77e4c300bf57dd4316ae8fd214325a": {
-      "etag": "W/\"3bbad1eeb9a8f14e99340d4c6229416bdf7604f7664da0a5004f33d4196a7fe5\"",
+      "etag": "W/\"874e9285f14fe394fdcb39f2bcf150a3b6be84a2349336ae8a4b26ff701d0b36\"",
       "payload": {
         "sha": "a6f0707c6f77e4c300bf57dd4316ae8fd214325a",
         "node_id": "B_kwDOVH5sbNoAKGE2ZjA3MDdjNmY3N2U0YzMwMGJmNTdkZDQzMTZhZThmZDIxNDMyNWE",
@@ -55645,7 +55722,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/4e8c6c7288e25189d6fdb427d9e605e85b9e4432": {
-      "etag": "W/\"c669d4f968d4ae6721a586bcea8e64bd200669ec57f0f692fa6ee4ffab2d6db2\"",
+      "etag": "W/\"40defe6b68a4f21c8fe7892bbec579dde3a0e57cf7cc170a5cd2ea4dc8134320\"",
       "payload": {
         "sha": "4e8c6c7288e25189d6fdb427d9e605e85b9e4432",
         "node_id": "B_kwDOVH5sbNoAKDRlOGM2YzcyODhlMjUxODlkNmZkYjQyN2Q5ZTYwNWU4NWI5ZTQ0MzI",
@@ -55656,7 +55733,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/2fa94a395134871e0b3443db80b725ed17547022": {
-      "etag": "W/\"fd230c47c28c7b6e891caa261a2a5b9935a5392ebd2b3b7fa474bca25da79fb7\"",
+      "etag": "W/\"1db8f047b6090f3f17bb241ca208c513b881de3486ade254e3b556d8e8d4fa12\"",
       "payload": {
         "sha": "2fa94a395134871e0b3443db80b725ed17547022",
         "node_id": "B_kwDOVH5sbNoAKDJmYTk0YTM5NTEzNDg3MWUwYjM0NDNkYjgwYjcyNWVkMTc1NDcwMjI",
@@ -55667,7 +55744,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/5c7f6a7ab7d4706701edae36efc5b93a8e5cf4f5": {
-      "etag": "W/\"7137793a47885b5391a4d5208ba29eeaaf41b7ad0bced3a36d0540d62442ce5b\"",
+      "etag": "W/\"5f8c7475d704bb459b9d744cfd14afbf42df4b280c5bef4f9fe3830f5f079756\"",
       "payload": {
         "sha": "5c7f6a7ab7d4706701edae36efc5b93a8e5cf4f5",
         "node_id": "B_kwDOVH5sbNoAKDVjN2Y2YTdhYjdkNDcwNjcwMWVkYWUzNmVmYzViOTNhOGU1Y2Y0ZjU",
@@ -55678,7 +55755,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/e43b0e997bf5c9fc0772a24594d7b3d26905f6e7": {
-      "etag": "W/\"6c7079c7c1b9a0b27f063884e3a92591103744a64cf8c834873de8f5193991c1\"",
+      "etag": "W/\"45c8b360897355742bdf3b12ddd23ed98877d6b9b808782f5d85e6671d174516\"",
       "payload": {
         "sha": "e43b0e997bf5c9fc0772a24594d7b3d26905f6e7",
         "node_id": "B_kwDOVH5sbNoAKGU0M2IwZTk5N2JmNWM5ZmMwNzcyYTI0NTk0ZDdiM2QyNjkwNWY2ZTc",
@@ -55689,7 +55766,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/b87800dd4b2ab8e40d212df06e8917a85947633d": {
-      "etag": "W/\"24bd4a611250d0f6357dd5637a2561b13633f02f47dbdcaa55c61786001524de\"",
+      "etag": "W/\"fc4c77884eaa05a2781c58efd995b89182a1929a3ce441ac37ee0b87c4e38189\"",
       "payload": {
         "sha": "b87800dd4b2ab8e40d212df06e8917a85947633d",
         "node_id": "B_kwDOVH5sbNoAKGI4NzgwMGRkNGIyYWI4ZTQwZDIxMmRmMDZlODkxN2E4NTk0NzYzM2Q",
@@ -55700,7 +55777,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/383637d5d324cd0ab904c11df65c29f9d847d9d1": {
-      "etag": "W/\"0b91633b22c5dbb1b0f212b9e898840e5edceab078fc2f1a5f6699958f3cefec\"",
+      "etag": "W/\"1dcfedf1f51c78d66c77a1558e8ee435adb5cb014a969114fc77da449ec8df7c\"",
       "payload": {
         "sha": "383637d5d324cd0ab904c11df65c29f9d847d9d1",
         "node_id": "B_kwDOVH5sbNoAKDM4MzYzN2Q1ZDMyNGNkMGFiOTA0YzExZGY2NWMyOWY5ZDg0N2Q5ZDE",
@@ -55711,7 +55788,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/7b27cd84dfaf34ed828a8fce0e72350dc7f101f8": {
-      "etag": "W/\"0de4a81521371556f81e4454c1b0a6f44c6728a9c19a66c5de89831fedab9681\"",
+      "etag": "W/\"5ea3c57786c997000cc39c29b6ec66bffbe081d750911d5d493e6208fbc6e14b\"",
       "payload": {
         "sha": "7b27cd84dfaf34ed828a8fce0e72350dc7f101f8",
         "node_id": "B_kwDOVH5sbNoAKDdiMjdjZDg0ZGZhZjM0ZWQ4MjhhOGZjZTBlNzIzNTBkYzdmMTAxZjg",
@@ -55722,7 +55799,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/2f568057a9aca1a67f36eab2a90b9fb5b56f9bc4": {
-      "etag": "W/\"ae64d1e9828a9d9396c2659cdd9549e53eb9ba78c217bc314a169f92903bbd63\"",
+      "etag": "W/\"398ef3ecbdd451d27b552f4ec49fa9679227858a476958681342e6bb8fa0ba73\"",
       "payload": {
         "sha": "2f568057a9aca1a67f36eab2a90b9fb5b56f9bc4",
         "node_id": "B_kwDOVH5sbNoAKDJmNTY4MDU3YTlhY2ExYTY3ZjM2ZWFiMmE5MGI5ZmI1YjU2ZjliYzQ",
@@ -55733,7 +55810,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/blobs/023e3c42d3995b80b6b682c0e10c0cbd709e863f": {
-      "etag": "W/\"382da5bf13c4049386cb7bb9d6997f2fe03ce17bc546edef53a4745cd3f80709\"",
+      "etag": "W/\"a5d86694587d0f35786b60a5de5e9783191df538934b309a04147ede963e69cb\"",
       "payload": {
         "sha": "023e3c42d3995b80b6b682c0e10c0cbd709e863f",
         "node_id": "B_kwDOVH5sbNoAKDAyM2UzYzQyZDM5OTViODBiNmI2ODJjMGUxMGMwY2JkNzA5ZTg2M2Y",
@@ -55744,13 +55821,162 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/blobs/bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b": {
-      "etag": "W/\"6082a43e04ea88473b37ae7120d80ee5906a241aa52a18aae23ce3f1f758b025\"",
+      "etag": "W/\"5346a86ff48a6c91b3e308c6229fdc9d468b93e1bdd1218fb76315022ab0285c\"",
       "payload": {
         "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
         "node_id": "B_kwDOSZjcGtoAKGJiNjQzYjk1NzNmZDFmZGZkNmFkN2E5MjgwZjM1ZTc5Y2ZiMzUyM2I",
         "size": 751,
         "url": "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/blobs/bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
         "content": "IyBNYXRoIE1vZGVsaW5nIEVuZ2luZSBEZXBlbmRlbmNpZXMKIyBJbnN0YWxs\nOiBwaXAgaW5zdGFsbCAtciByZXF1aXJlbWVudHMudHh0CgojIENvcmUgc2Np\nZW50aWZpYyBjb21wdXRpbmcKbnVtcHkKc2NpcHkKcGFuZGFzCgojIE9wdGlt\naXphdGlvbgpzY2lraXQtbGVhcm4gICAgICAgICAjIE1ML2NsdXN0ZXJpbmcv\ncmVncmVzc2lvbgpwdWxwICAgICAgICAgICAgICAgICAjIExQL0lQIHNvbHZl\ncgoKIyBWaXN1YWxpemF0aW9uIChjb2RlcjogbWF0cGxvdGxpYiDihpIgU1ZH\nKQptYXRwbG90bGliICAgICAgICAgICAjIE5vdGU6IFNWRyBiYWNrZW5kLCBu\nbyBDYWlybyBkZXBlbmRlbmN5IG5lZWRlZApzZWFib3JuCgojIERvbWFpbi1z\ncGVjaWZpYwpuZXR3b3JreCAgICAgICAgICAgICAjIEdyYXBoIG1vZGVscwpz\ndGF0c21vZGVscyAgICAgICAgICAjIFRpbWUgc2VyaWVzL3N0YXRpc3RpY2Fs\nIHRlc3RzCm9wZW5weXhsICAgICAgICAgICAgICMgRXhjZWwgZmlsZSBwcm9j\nZXNzaW5nCm9ydG9vbHMgICAgICAgICAgICAgICMgT1ItVG9vbHMgKGFkdmFu\nY2VkIG9wdGltaXphdGlvbikKCiMgUERGIHJlYWRpbmcKcGRmcGx1bWJlcgoK\nIyBBUEkgY2FsbHMgKGNpdGF0aW9uIHZhbGlkYXRpb24sIGxpdGVyYXR1cmUg\nc2VhcmNoKQpyZXF1ZXN0cwoKIyBDaXRhdGlvbiB2ZXJpZmljYXRpb24gKG9w\ndGlvbmFsLCBmb3IgYXJYaXYgQVBJIGZhbGxiYWNrKQojIGx4bWwgIOKAlCBh\nbHJlYWR5IGluY2x1ZGVkIHZpYSBwZGZwbHVtYmVyCg==\n",
+        "encoding": "base64"
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/main?recursive=1": {
+      "etag": "W/\"2f5c538fd98f94419220e0f08ba006ef27ef30b38bd5c36a767043ad69d6d9a6\"",
+      "payload": {
+        "sha": "3cfbf9679179ecd006980b104261d994d9aecfa5",
+        "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/3cfbf9679179ecd006980b104261d994d9aecfa5",
+        "tree": [
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08fec0a3bcaa174244c572371c784a8de7a01e66",
+            "size": 51,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/08fec0a3bcaa174244c572371c784a8de7a01e66"
+          },
+          {
+            "path": "DESIGN.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d317afa19f7aec5cc51726ccf868e30ed7eafd18",
+            "size": 48145,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/d317afa19f7aec5cc51726ccf868e30ed7eafd18"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cbbd396916b73250d41c7583d61a3a71e862a7e1",
+            "size": 9700,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/cbbd396916b73250d41c7583d61a3a71e862a7e1"
+          },
+          {
+            "path": "benchmarks.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6c6dcf71e184c46f9741c9dd50aa8054d3ea2426",
+            "size": 2789,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/6c6dcf71e184c46f9741c9dd50aa8054d3ea2426"
+          },
+          {
+            "path": "catalog.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0dc4cbe1d32adc69f9319bdddcdbf6e665da91a1",
+            "size": 6675,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/0dc4cbe1d32adc69f9319bdddcdbf6e665da91a1"
+          },
+          {
+            "path": "construction.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a98418d0b2f0943dd2d32bc6aaae649117187caa",
+            "size": 10111,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/a98418d0b2f0943dd2d32bc6aaae649117187caa"
+          },
+          {
+            "path": "formal_core.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "529764720484f1dadbfdeaed1f01f2c6e88e1a33",
+            "size": 10620,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/529764720484f1dadbfdeaed1f01f2c6e88e1a33"
+          },
+          {
+            "path": "learning.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "de03e72653e7d626e35356113245cc3336f24809",
+            "size": 11654,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/de03e72653e7d626e35356113245cc3336f24809"
+          },
+          {
+            "path": "math_environment.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "13e0f8ef501804d785c486c3f84dfd257e4c23da",
+            "size": 18930,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/13e0f8ef501804d785c486c3f84dfd257e4c23da"
+          },
+          {
+            "path": "model_artifact.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b8b7359a62d3eaf431197f20353f87dd52f18446",
+            "size": 3622,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/b8b7359a62d3eaf431197f20353f87dd52f18446"
+          },
+          {
+            "path": "pyproject.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a",
+            "size": 591,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a"
+          },
+          {
+            "path": "research_model.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "132e5631ee7ace486813a4fe3127d31ab7dc106d",
+            "size": 11735,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/132e5631ee7ace486813a4fe3127d31ab7dc106d"
+          },
+          {
+            "path": "runtime_paths.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bc2cb4c9f2acd872cdcd514c9188fc4fa02e3d15",
+            "size": 1066,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/bc2cb4c9f2acd872cdcd514c9188fc4fa02e3d15"
+          },
+          {
+            "path": "search.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "738bf36f3409697a4bc8ab2a5c53f598b6c8ece1",
+            "size": 13908,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/738bf36f3409697a4bc8ab2a5c53f598b6c8ece1"
+          },
+          {
+            "path": "structologics.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "107a62b87a100f193d553842c8e370dcbc6e6150",
+            "size": 21677,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/107a62b87a100f193d553842c8e370dcbc6e6150"
+          },
+          {
+            "path": "structural_core.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0f6339d94f7e79a215d16a44d0b066d3dc35e69c",
+            "size": 5917,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/0f6339d94f7e79a215d16a44d0b066d3dc35e69c"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a": {
+      "etag": "W/\"b52abfd6555e839276329d0cd3330ca12f29900ae08f1d6d22fe76e22259e7bd\"",
+      "payload": {
+        "sha": "45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a",
+        "node_id": "B_kwDOWGJXstoAKDQ1MjQ2YjQ3NjU5MjVmZTU0ZDNiYzliNGZhZjZhMjhiY2YwYzhlM2E",
+        "size": 591,
+        "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a",
+        "content": "W2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInNldHVwdG9vbHM+PTY4Il0K\nYnVpbGQtYmFja2VuZCA9ICJzZXR1cHRvb2xzLmJ1aWxkX21ldGEiCltwcm9q\nZWN0XQpuYW1lID0gInN0cnVjdG9sb2dpY3MiCnZlcnNpb24gPSAiMC41LjAi\nCnJlcXVpcmVzLXB5dGhvbiA9ICI+PTMuMTEiCmRlcGVuZGVuY2llcyA9IFsi\ndG9yY2g+PTIuNSIsICJsZWFuLWludGVyYWN0Pj0wLjExLjUsPDAuMTIiLCAi\nZGF0YXNldHM+PTMiLCAiaHVnZ2luZ2ZhY2UtaHViIiwgInNhZmV0ZW5zb3Jz\nIl0KW3Byb2plY3Quc2NyaXB0c10Kc3RydWN0b2xvZ2ljcyA9ICJzdHJ1Y3Rv\nbG9naWNzOm1haW4iCnN0cnVjdG9sb2dpY3MtYmVuY2htYXJrID0gImJlbmNo\nbWFya3M6bWFpbiIKW3Rvb2wuc2V0dXB0b29sc10KcHktbW9kdWxlcyA9IFsi\nc3RydWN0b2xvZ2ljcyIsICJyZXNlYXJjaF9tb2RlbCIsICJtYXRoX2Vudmly\nb25tZW50IiwgImJlbmNobWFya3MiLCAic2VhcmNoIiwgInN0cnVjdHVyYWxf\nY29yZSIsICJmb3JtYWxfY29yZSIsICJsZWFybmluZyIsICJtb2RlbF9hcnRp\nZmFjdCIsICJjYXRhbG9nIiwgInJ1bnRpbWVfcGF0aHMiLCAiY29uc3RydWN0\naW9uIl0K\n",
         "encoding": "base64"
       }
     }

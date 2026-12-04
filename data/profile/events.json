@@ -723,6 +723,15 @@
       "observedAt": "2026-12-02"
     },
     {
+      "id": "01f9c3aa6b8cad9d3a7c",
+      "type": "TopicEntered",
+      "key": "structure",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "structure"
+    },
+    {
       "id": "08572ec9076b9e73b972",
       "type": "TopicEntered",
       "key": "aware",
@@ -741,6 +750,15 @@
       "topic": "research-tools"
     },
     {
+      "id": "1414d8a15c24ccd3cfd2",
+      "type": "TopicEntered",
+      "key": "lean",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "lean"
+    },
+    {
       "id": "15172f36bd8f2e37981e",
       "type": "TopicEntered",
       "key": "through",
@@ -748,6 +766,33 @@
       "dateKind": "observed",
       "observedAt": "2026-12-04",
       "topic": "through"
+    },
+    {
+      "id": "195ad8030f675b3ea47e",
+      "type": "TopicEntered",
+      "key": "native",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "native"
+    },
+    {
+      "id": "1df7b9ddaf8d498f19c2",
+      "type": "TopicEntered",
+      "key": "feedback",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "feedback"
+    },
+    {
+      "id": "26e7726e1b86f3837b66",
+      "type": "TopicEntered",
+      "key": "mathematical-reasoning",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "mathematical-reasoning"
     },
     {
       "id": "29a671521e00bb97b847",
@@ -775,6 +820,15 @@
       "dateKind": "observed",
       "observedAt": "2026-12-04",
       "topic": "latex"
+    },
+    {
+      "id": "31ecf5ed27886293d722",
+      "type": "TopicEntered",
+      "key": "neural",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "neural"
     },
     {
       "id": "3746e7577595314daa94",
@@ -930,6 +984,42 @@
       "topic": "reusable"
     },
     {
+      "id": "84ef9233d4e31eb5fa92",
+      "type": "TopicEntered",
+      "key": "neural-search",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "neural-search"
+    },
+    {
+      "id": "8e02b90289ac3314b7dc",
+      "type": "TopicEntered",
+      "key": "formal",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "formal"
+    },
+    {
+      "id": "8f6e7204a91b2ae55e7d",
+      "type": "TopicEntered",
+      "key": "constructions",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "constructions"
+    },
+    {
+      "id": "983a29cbafbc268f08e5",
+      "type": "TopicEntered",
+      "key": "lean4",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "lean4"
+    },
+    {
       "id": "9a91ec62a93d40f8c864",
       "type": "TopicEntered",
       "key": "ready",
@@ -975,6 +1065,15 @@
       "topic": "scientific-figures"
     },
     {
+      "id": "abf4cb1d0d507e3bb56a",
+      "type": "TopicEntered",
+      "key": "verified",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "verified"
+    },
+    {
       "id": "ac13fe794a73c2caeb1b",
       "type": "TopicEntered",
       "key": "market-data",
@@ -1002,6 +1101,15 @@
       "topic": "video-restoration"
     },
     {
+      "id": "b9cc39ca8e31e2d53cac",
+      "type": "TopicEntered",
+      "key": "search",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "search"
+    },
+    {
       "id": "babcbe36c77770bbace6",
       "type": "TopicEntered",
       "key": "reflection",
@@ -1011,6 +1119,15 @@
       "topic": "reflection"
     },
     {
+      "id": "bf98a975d5b83fcd38de",
+      "type": "TopicEntered",
+      "key": "formal-verification",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "formal-verification"
+    },
+    {
       "id": "c7338bb5eb73920c0b72",
       "type": "TopicEntered",
       "key": "pytorch",
@@ -1018,6 +1135,15 @@
       "dateKind": "observed",
       "observedAt": "2026-12-04",
       "topic": "pytorch"
+    },
+    {
+      "id": "ca0a1c003e756b12067b",
+      "type": "RepositoryCreated",
+      "key": "Structologics",
+      "occurredAt": "2026-12-04",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-04",
+      "repository": "Structologics"
     },
     {
       "id": "ca12691216b112a6516f",
@@ -1074,6 +1200,15 @@
       "topic": "computer-graphics"
     },
     {
+      "id": "dc6ee648c33a477f7fae",
+      "type": "TopicEntered",
+      "key": "structologics",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "structologics"
+    },
+    {
       "id": "de6663bf119f8e7263cc",
       "type": "TopicEntered",
       "key": "mathematical",
@@ -1099,6 +1234,15 @@
       "dateKind": "observed",
       "observedAt": "2026-12-04",
       "topic": "solvers"
+    },
+    {
+      "id": "e4a7becf5c278084e88b",
+      "type": "TopicEntered",
+      "key": "automated-theorem-proving",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "automated-theorem-proving"
     },
     {
       "id": "e5923c10eda3d473f206",

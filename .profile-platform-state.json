@@ -1,14 +1,24 @@
 {
   "version": 5,
   "hubHash": "e35cbc5aeefb414d191af14ed06c00d64bb3e2eec46d32df204cd69ea4f2944a",
-  "sourceHash": "86669c9eb4849f207b6aaeebe833cc235fc9775d3f573f8baa7bf73c9725d57a",
+  "sourceHash": "bdaaacd9d298ba947862a63b2c232d37c20ebc5b06cab0c320ab33bf9d9b8650",
   "snapshot": {
     "date": "2026-12-04",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 4,
     "following": 6,
-    "publicRepos": 12,
+    "publicRepos": 13,
     "repositories": [
+      {
+        "name": "Structologics",
+        "stars": 0,
+        "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-12-04T04:08:06Z",
+        "updatedAt": "2026-12-04T04:08:28Z",
+        "createdAt": "2026-12-04T00:33:53Z"
+      },
       {
         "name": "MCFig",
         "stars": 1,
@@ -71,11 +81,11 @@
       }
     ],
     "totals": {
-      "repos": 6,
+      "repos": 7,
       "stars": 12,
       "forks": 2,
-      "active30": 2,
-      "contributions365": 2279,
+      "active30": 3,
+      "contributions365": 2281,
       "activeDays365": 48,
       "releases": 4,
       "externalPullRequests": 415
@@ -109,19 +119,19 @@
       "TypeScript"
     ],
     "languageShares": {
-      "Python": 84.144652,
-      "Rust": 7.173752,
-      "TypeScript": 4.721985,
-      "JavaScript": 2.883809,
-      "TeX": 0.484587,
-      "Shell": 0.34667,
-      "Dockerfile": 0.066959,
-      "PowerShell": 0.06213,
-      "C#": 0.034184,
-      "CSS": 0.032245,
-      "HTML": 0.030727,
-      "Java": 0.013794,
-      "Batchfile": 0.004506
+      "Python": 84.217733,
+      "Rust": 7.140687,
+      "TypeScript": 4.700221,
+      "JavaScript": 2.870517,
+      "TeX": 0.482353,
+      "Shell": 0.345072,
+      "Dockerfile": 0.066651,
+      "PowerShell": 0.061843,
+      "C#": 0.034026,
+      "CSS": 0.032096,
+      "HTML": 0.030586,
+      "Java": 0.01373,
+      "Batchfile": 0.004485
     },
     "topics": [
       "agent",
@@ -136,6 +146,7 @@
       "algorithmic-trading",
       "anchorbell",
       "artificial-intelligence",
+      "automated-theorem-proving",
       "aware",
       "backtesting",
       "benchmarking",
@@ -151,6 +162,7 @@
       "combining",
       "computer-graphics",
       "computer-vision",
+      "constructions",
       "control",
       "control-plane",
       "controlled",
@@ -169,8 +181,11 @@
       "experiment-tracking",
       "experiments",
       "fault-tolerance",
+      "feedback",
       "figures",
       "first",
+      "formal",
+      "formal-verification",
       "git-worktree",
       "graphics",
       "image-enhancement",
@@ -178,6 +193,8 @@
       "infrastructure",
       "isolated",
       "latex",
+      "lean",
+      "lean4",
       "light",
       "llm-agents",
       "local",
@@ -189,6 +206,7 @@
       "math",
       "mathematical",
       "mathematical-modeling",
+      "mathematical-reasoning",
       "mathematics",
       "mcfig",
       "minecraft",
@@ -196,6 +214,9 @@
       "models",
       "multi",
       "multi-agent",
+      "native",
+      "neural",
+      "neural-search",
       "noetrium",
       "observability",
       "optimization",
@@ -233,7 +254,10 @@
       "scientific-figures",
       "scientific-visualization",
       "scientific-workflows",
+      "search",
       "solvers",
+      "structologics",
+      "structure",
       "testnet",
       "through",
       "trading-engine",
@@ -242,6 +266,7 @@
       "vector-graphics",
       "vehicle",
       "verification",
+      "verified",
       "video-restoration",
       "window",
       "windows",
@@ -259,9 +284,13 @@
       "reproducibility": 19.906891,
       "research-tools": 19.169925,
       "scientific-computing": 19.169925,
+      "ai-research": 18.584963,
+      "mathematics": 18.584963,
       "first": 2.5,
       "recovery": 2.5,
       "figures": 2.5,
+      "mathematical": 2.5,
+      "reusable": 2.5,
       "chatgpt": 12.057355,
       "backtesting": 11.571928,
       "binance": 11.571928,
@@ -301,7 +330,6 @@
       "agent-research": 9.584963,
       "agentic-ai": 9.584963,
       "ai-infrastructure": 9.584963,
-      "ai-research": 9.584963,
       "artificial-intelligence": 9.584963,
       "benchmarking": 9.584963,
       "experiment-management": 9.584963,
@@ -315,8 +343,12 @@
       "claude-code": 9.584963,
       "latex": 9.584963,
       "mathematical-modeling": 9.584963,
-      "mathematics": 9.584963,
       "optimization": 9.584963,
+      "automated-theorem-proving": 9,
+      "formal-verification": 9,
+      "lean4": 9,
+      "mathematical-reasoning": 9,
+      "neural-search": 9,
       "agents": 1.25,
       "charterion": 1.25,
       "control": 1.25,
@@ -370,14 +402,22 @@
       "claude": 1.25,
       "conversational": 1.25,
       "math": 1.25,
-      "mathematical": 1.25,
       "modeling": 1.25,
       "paper": 1.25,
-      "reusable": 1.25,
       "solvers": 1.25,
       "verification": 1.25,
       "workflow": 1.25,
-      "writing": 1.25
+      "writing": 1.25,
+      "constructions": 1.25,
+      "feedback": 1.25,
+      "formal": 1.25,
+      "lean": 1.25,
+      "native": 1.25,
+      "neural": 1.25,
+      "search": 1.25,
+      "structologics": 1.25,
+      "structure": 1.25,
+      "verified": 1.25
     },
     "mergedPullRequestDates": {
       "OpenHands/OpenHands#17544": "2026-10-20",
@@ -492,7 +532,7 @@
         "profileUrl": "https://github.com/Xalzeroph",
         "followers": 4,
         "following": 6,
-        "publicRepos": 12,
+        "publicRepos": 13,
         "createdAt": "2025-03-13T09:21:31Z",
         "updatedAt": "2026-12-03T23:46:06Z",
         "social": [
@@ -602,11 +642,11 @@
       ],
       "now": {
         "building": {
-          "repository": "MCFig",
-          "url": "https://github.com/Xalzeroph/MCFig",
-          "pushedAt": "2026-12-02T15:14:16Z",
+          "repository": "Structologics",
+          "url": "https://github.com/Xalzeroph/Structologics",
+          "pushedAt": "2026-12-04T04:08:06Z",
           "language": "Python",
-          "stars": 1
+          "stars": 0
         },
         "shipping": {
           "repository": "Noetrium",
@@ -632,7 +672,7 @@
     },
     "portfolio": {
       "repositories": {
-        "checked": 12,
+        "checked": 13,
         "forked": [
           {
             "name": "IsaacLab",
@@ -725,7 +765,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-02T01:04:59Z",
-            "pushedAt": "2026-12-04T03:52:33Z",
+            "pushedAt": "2026-12-04T04:02:14Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -752,6 +792,37 @@
           }
         ],
         "source": [
+          {
+            "name": "Structologics",
+            "fullName": "Xalzeroph/Structologics",
+            "url": "https://github.com/Xalzeroph/Structologics",
+            "description": "Structure-native mathematical research with neural search, reusable constructions and Lean-verified formal feedback.",
+            "topics": [
+              "ai-research",
+              "automated-theorem-proving",
+              "formal-verification",
+              "lean4",
+              "mathematical-reasoning",
+              "mathematics",
+              "neural-search",
+              "python"
+            ],
+            "language": "Python",
+            "stars": 0,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 218,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-12-04T00:33:53Z",
+            "pushedAt": "2026-12-04T04:08:06Z",
+            "updatedAt": "2026-12-04T04:08:28Z",
+            "homepage": "",
+            "license": ""
+          },
           {
             "name": "MCFig",
             "fullName": "Xalzeroph/MCFig",
@@ -973,6 +1044,7 @@
           "math_modeling-agent"
         ],
         "recent": [
+          "Structologics",
           "MCFig",
           "vehicle-window-restoration",
           "Noetrium",
@@ -980,10 +1052,10 @@
           "Charterion"
         ],
         "totals": {
-          "repos": 6,
+          "repos": 7,
           "stars": 12,
           "forks": 2,
-          "active30": 2
+          "active30": 3
         }
       },
       "releases": [
@@ -1025,68 +1097,68 @@
       "languages": [
         {
           "name": "Python",
-          "bytes": 21570501,
-          "percent": 84.144652
+          "bytes": 21689205,
+          "percent": 84.217733
         },
         {
           "name": "Rust",
           "bytes": 1838993,
-          "percent": 7.173752
+          "percent": 7.140687
         },
         {
           "name": "TypeScript",
           "bytes": 1210482,
-          "percent": 4.721985
+          "percent": 4.700221
         },
         {
           "name": "JavaScript",
           "bytes": 739265,
-          "percent": 2.883809
+          "percent": 2.870517
         },
         {
           "name": "TeX",
           "bytes": 124224,
-          "percent": 0.484587
+          "percent": 0.482353
         },
         {
           "name": "Shell",
           "bytes": 88869,
-          "percent": 0.34667
+          "percent": 0.345072
         },
         {
           "name": "Dockerfile",
           "bytes": 17165,
-          "percent": 0.066959
+          "percent": 0.066651
         },
         {
           "name": "PowerShell",
           "bytes": 15927,
-          "percent": 0.06213
+          "percent": 0.061843
         },
         {
           "name": "C#",
           "bytes": 8763,
-          "percent": 0.034184
+          "percent": 0.034026
         },
         {
           "name": "CSS",
           "bytes": 8266,
-          "percent": 0.032245
+          "percent": 0.032096
         },
         {
           "name": "HTML",
           "bytes": 7877,
-          "percent": 0.030727
+          "percent": 0.030586
         },
         {
           "name": "Java",
           "bytes": 3536,
-          "percent": 0.013794
+          "percent": 0.01373
         },
         {
           "name": "Batchfile",
           "bytes": 1155,
-          "percent": 0.004506
+          "percent": 0.004485
         }
       ],
       "researchSignals": [
@@ -1258,6 +1330,48 @@
           ]
         },
         {
+          "slug": "ai-research",
+          "score": 18.584963,
+          "repositoryCount": 2,
+          "stars": 1,
+          "latest": 1796357286000,
+          "repositories": [
+            "Noetrium",
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            },
+            {
+              "repository": "Structologics",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "slug": "mathematics",
+          "score": 18.584963,
+          "repositoryCount": 2,
+          "stars": 1,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            },
+            {
+              "repository": "Structologics",
+              "score": 9
+            }
+          ]
+        },
+        {
           "slug": "first",
           "score": 2.5,
           "repositoryCount": 2,
@@ -1316,6 +1430,48 @@
             },
             {
               "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "mathematical",
+          "score": 2.5,
+          "repositoryCount": 2,
+          "stars": 1,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            },
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "reusable",
+          "score": 2.5,
+          "repositoryCount": 2,
+          "stars": 1,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            },
+            {
+              "repository": "Structologics",
               "score": 1.25
             }
           ]
@@ -1945,22 +2101,6 @@
           ]
         },
         {
-          "slug": "ai-research",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1791914348000,
-          "repositories": [
-            "Noetrium"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "Noetrium",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
           "slug": "artificial-intelligence",
           "score": 9.584963,
           "repositoryCount": 1,
@@ -2169,7 +2309,7 @@
           ]
         },
         {
-          "slug": "mathematics",
+          "slug": "optimization",
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
@@ -2185,18 +2325,82 @@
           ]
         },
         {
-          "slug": "optimization",
-          "score": 9.584963,
+          "slug": "automated-theorem-proving",
+          "score": 9,
           "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1779530748000,
+          "stars": 0,
+          "latest": 1796357286000,
           "repositories": [
-            "math_modeling-agent"
+            "Structologics"
           ],
           "repositoryScores": [
             {
-              "repository": "math_modeling-agent",
-              "score": 9.584963
+              "repository": "Structologics",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "slug": "formal-verification",
+          "score": 9,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "slug": "lean4",
+          "score": 9,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "slug": "mathematical-reasoning",
+          "score": 9,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "slug": "neural-search",
+          "score": 9,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9
             }
           ]
         },
@@ -3049,22 +3253,6 @@
           ]
         },
         {
-          "slug": "mathematical",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1779530748000,
-          "repositories": [
-            "math_modeling-agent"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "math_modeling-agent",
-              "score": 1.25
-            }
-          ]
-        },
-        {
           "slug": "modeling",
           "score": 1.25,
           "repositoryCount": 1,
@@ -3082,22 +3270,6 @@
         },
         {
           "slug": "paper",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1779530748000,
-          "repositories": [
-            "math_modeling-agent"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "math_modeling-agent",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "reusable",
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
@@ -3175,6 +3347,166 @@
               "score": 1.25
             }
           ]
+        },
+        {
+          "slug": "constructions",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "feedback",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "formal",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "lean",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "native",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "neural",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "search",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "structologics",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "structure",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "verified",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796357286000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
         }
       ],
       "publications": []
@@ -3233,7 +3565,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59334,
-              "impactScore": 624.868572
+              "impactScore": 624.866586
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3264,7 +3596,7 @@
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
               "adoptionSignal": 107570,
-              "impactScore": 545.185167
+              "impactScore": 545.183367
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3290,7 +3622,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12834,
-              "impactScore": 462.819826
+              "impactScore": 462.818356
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -4385,7 +4717,7 @@
         "from": "2025-12-05T00:00:00.000Z",
         "to": "2026-12-04T23:59:59.000Z",
         "summary": {
-          "total": 2279,
+          "total": 2281,
           "activeDays": 48,
           "maxDay": 657,
           "longestStreak": 15
@@ -5849,7 +6181,7 @@
           ],
           [
             "2026-12-04",
-            65
+            67
           ]
         ]
       },
@@ -7375,6 +7707,13 @@
       },
       "repositories": [
         {
+          "name": "Structologics",
+          "stars": 0,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
           "name": "MCFig",
           "stars": 1,
           "forks": 0,
@@ -7420,6 +7759,11 @@
     },
     "archive": {
       "repositories": [
+        {
+          "name": "Structologics",
+          "createdAt": "2026-12-04T00:33:53Z",
+          "pushedAt": "2026-12-04T04:08:06Z"
+        },
         {
           "name": "MCFig",
           "createdAt": "2026-12-02T14:03:09Z",
@@ -7492,45 +7836,45 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 1,
-            "entropy": 0.9825385306222234,
-            "targetCoverage": 0.9372061648995558
+            "coverage": 0.902575326872539,
+            "entropy": 0.9806959354715135,
+            "targetCoverage": 0.9369113496754422
           },
           "languages": {
             "count": 1,
-            "coverage": 0.8414465241556444,
-            "entropy": 0.2515138284111906,
-            "targetCoverage": 0.8202422125457905
+            "coverage": 0.8421773283532904,
+            "entropy": 0.25066399033422815,
+            "targetCoverage": 0.8201062384534765
           },
           "researchSignals": {
             "count": 10,
-            "coverage": 0.4040838532058661,
-            "entropy": 0.8429871981636012,
-            "targetCoverage": 0.9148779517061763
+            "coverage": 0.40640018194786504,
+            "entropy": 0.8463172128930138,
+            "targetCoverage": 0.9154107540628822
           },
           "recentRepositories": {
-            "count": 5,
-            "coverage": 0.9690330309868703,
-            "entropy": 0.9119105683630094,
-            "targetCoverage": 0.9259056909380815
+            "count": 6,
+            "coverage": 0.9760644542497606,
+            "entropy": 0.9243099522223304,
+            "targetCoverage": 0.9278895923555729
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932451244280424,
-            "targetCoverage": 0.9389192199084868
+            "entropy": 0.9932451243026197,
+            "targetCoverage": 0.9389192198884192
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915303650925236,
-            "targetCoverage": 0.9386448584148038
+            "entropy": 0.9915303624869164,
+            "targetCoverage": 0.9386448579979066
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319143914927949,
-            "entropy": 0.7682105458693385,
-            "targetCoverage": 0.9029136873390942
+            "coverage": 0.9319143678732464,
+            "entropy": 0.7682106197992907,
+            "targetCoverage": 0.9029136991678866
           },
           "releases": {
             "count": 4,
@@ -7551,7 +7895,7 @@
             "targetCoverage": 0
           },
           "longView": {
-            "count": 6
+            "count": 7
           }
         },
         "systems": [
@@ -7572,12 +7916,13 @@
           "reproducibility",
           "research-tools",
           "scientific-computing",
+          "ai-research",
+          "mathematics",
           "agent",
-          "chatgpt",
-          "backtesting",
-          "binance"
+          "chatgpt"
         ],
         "recentRepositories": [
+          "Structologics",
           "MCFig",
           "vehicle-window-restoration",
           "Noetrium",
@@ -7590,7 +7935,8 @@
           "MCFig",
           "vehicle-window-restoration",
           "Noetrium",
-          "math_modeling-agent"
+          "math_modeling-agent",
+          "Structologics"
         ],
         "contributorProjects": [
           "HKUDS/nanobot",
@@ -7662,10 +8008,11 @@
           "AnchorBell",
           "vehicle-window-restoration",
           "Noetrium",
-          "MCFig"
+          "MCFig",
+          "Structologics"
         ]
       }
     }
   },
-  "generatedAt": "2026-12-04T04:01:32.346Z"
+  "generatedAt": "2026-12-04T04:10:23.984Z"
 }

@@ -2,6 +2,80 @@
   "contract": "profile-project-graph-v3",
   "nodes": [
     {
+      "id": "Structologics",
+      "label": "Structologics",
+      "language": "Python",
+      "topics": [
+        "ai-research",
+        "automated-theorem-proving",
+        "formal-verification",
+        "lean4",
+        "mathematical-reasoning",
+        "mathematics",
+        "neural-search",
+        "python"
+      ],
+      "technologies": [
+        "PyTorch",
+        "Python"
+      ],
+      "dependencies": [
+        "datasets",
+        "huggingface-hub",
+        "lean-interact",
+        "safetensors",
+        "torch"
+      ],
+      "sourceTree": {
+        "sha": "3cfbf9679179ecd006980b104261d994d9aecfa5",
+        "files": 16,
+        "bytes": 177191,
+        "groups": [
+          {
+            "path": ".",
+            "files": 16,
+            "bytes": 177191
+          }
+        ]
+      },
+      "references": null,
+      "manifests": [
+        {
+          "path": "pyproject.toml",
+          "sha": "45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a",
+          "size": 591,
+          "ecosystem": "pypi",
+          "package": "structologics",
+          "parsed": true
+        }
+      ],
+      "stars": 0,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 0,
+        "completed": 0,
+        "successes": 0,
+        "failures": 0,
+        "successRate": null,
+        "latestStatus": "",
+        "latestConclusion": "",
+        "latestAt": "",
+        "latestUrl": ""
+      },
+      "createdAt": "2026-12-04T00:33:53Z",
+      "pushedAt": "2026-12-04T04:08:06Z",
+      "physics": {
+        "mass": 1,
+        "luminosity": 0.999986,
+        "orbitRadius": 0.613749,
+        "orbitPhase": 0.29166,
+        "spectralClass": "Python",
+        "halo": 0
+      }
+    },
+    {
       "id": "MCFig",
       "label": "MCFig",
       "language": "Python",
@@ -79,8 +153,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.987307,
-        "orbitRadius": 0.535413,
+        "luminosity": 0.987257,
+        "orbitRadius": 0.535419,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -167,8 +241,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.937197,
-        "orbitRadius": 0.540912,
+        "luminosity": 0.937149,
+        "orbitRadius": 0.540917,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -506,8 +580,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.651494,
-        "orbitRadius": 0.575822,
+        "luminosity": 0.651461,
+        "orbitRadius": 0.575827,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -643,8 +717,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.539566,
-        "orbitRadius": 0.524962,
+        "luminosity": 0.539538,
+        "orbitRadius": 0.524965,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -761,8 +835,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.564949,
-        "luminosity": 0.539558,
-        "orbitRadius": 0.477006,
+        "luminosity": 0.539531,
+        "orbitRadius": 0.477009,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.477592
@@ -879,8 +953,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.197327,
-        "orbitRadius": 0.652639,
+        "luminosity": 0.197317,
+        "orbitRadius": 0.652641,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -901,6 +975,18 @@
       }
     },
     {
+      "source": "Structologics",
+      "target": "vehicle-window-restoration",
+      "weight": 0.2696,
+      "signals": {
+        "topic": 0,
+        "technology": 0.6667,
+        "dependency": 0.0909,
+        "lexical": 0.08,
+        "language": 1
+      }
+    },
+    {
       "source": "vehicle-window-restoration",
       "target": "math_modeling-agent",
       "weight": 0.259855,
@@ -909,6 +995,30 @@
         "technology": 0.6667,
         "dependency": 0.0526,
         "lexical": 0.069,
+        "language": 1
+      }
+    },
+    {
+      "source": "Structologics",
+      "target": "MCFig",
+      "weight": 0.228889,
+      "signals": {
+        "topic": 0.0588,
+        "technology": 0.5,
+        "dependency": 0,
+        "lexical": 0.0741,
+        "language": 1
+      }
+    },
+    {
+      "source": "Structologics",
+      "target": "math_modeling-agent",
+      "weight": 0.223795,
+      "signals": {
+        "topic": 0.1333,
+        "technology": 0.3333,
+        "dependency": 0,
+        "lexical": 0.1538,
         "language": 1
       }
     },
@@ -933,6 +1043,18 @@
         "technology": 0.2,
         "dependency": 0,
         "lexical": 0.1154,
+        "language": 1
+      }
+    },
+    {
+      "source": "Structologics",
+      "target": "Noetrium",
+      "weight": 0.150179,
+      "signals": {
+        "topic": 0.037,
+        "technology": 0.1667,
+        "dependency": 0.0345,
+        "lexical": 0.0833,
         "language": 1
       }
     },
@@ -1053,6 +1175,26 @@
       "score": 9.584963
     },
     {
+      "source": "Noetrium",
+      "target": "ai-research",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "ai-research",
+      "score": 9
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "mathematics",
+      "score": 9.584963
+    },
+    {
+      "source": "Structologics",
+      "target": "mathematics",
+      "score": 9
+    },
+    {
       "source": "AnchorBell",
       "target": "first",
       "score": 1.25
@@ -1080,6 +1222,26 @@
     {
       "source": "MCFig",
       "target": "figures",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "mathematical",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "mathematical",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "reusable",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "reusable",
       "score": 1.25
     },
     {
@@ -1279,11 +1441,6 @@
     },
     {
       "source": "Noetrium",
-      "target": "ai-research",
-      "score": 9.584963
-    },
-    {
-      "source": "Noetrium",
       "target": "artificial-intelligence",
       "score": 9.584963
     },
@@ -1349,13 +1506,33 @@
     },
     {
       "source": "math_modeling-agent",
-      "target": "mathematics",
+      "target": "optimization",
       "score": 9.584963
     },
     {
-      "source": "math_modeling-agent",
-      "target": "optimization",
-      "score": 9.584963
+      "source": "Structologics",
+      "target": "automated-theorem-proving",
+      "score": 9
+    },
+    {
+      "source": "Structologics",
+      "target": "formal-verification",
+      "score": 9
+    },
+    {
+      "source": "Structologics",
+      "target": "lean4",
+      "score": 9
+    },
+    {
+      "source": "Structologics",
+      "target": "mathematical-reasoning",
+      "score": 9
+    },
+    {
+      "source": "Structologics",
+      "target": "neural-search",
+      "score": 9
     },
     {
       "source": "Charterion",
@@ -1624,22 +1801,12 @@
     },
     {
       "source": "math_modeling-agent",
-      "target": "mathematical",
-      "score": 1.25
-    },
-    {
-      "source": "math_modeling-agent",
       "target": "modeling",
       "score": 1.25
     },
     {
       "source": "math_modeling-agent",
       "target": "paper",
-      "score": 1.25
-    },
-    {
-      "source": "math_modeling-agent",
-      "target": "reusable",
       "score": 1.25
     },
     {
@@ -1661,9 +1828,84 @@
       "source": "math_modeling-agent",
       "target": "writing",
       "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "constructions",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "feedback",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "formal",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "lean",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "native",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "neural",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "search",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "structologics",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "structure",
+      "score": 1.25
+    },
+    {
+      "source": "Structologics",
+      "target": "verified",
+      "score": 1.25
     }
   ],
   "dependencyDeclarations": [
+    {
+      "source": "Structologics",
+      "target": "pypi:datasets",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "Structologics",
+      "target": "pypi:huggingface-hub",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "Structologics",
+      "target": "pypi:lean-interact",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "Structologics",
+      "target": "pypi:safetensors",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "Structologics",
+      "target": "pypi:torch",
+      "manifest": "pyproject.toml"
+    },
     {
       "source": "vehicle-window-restoration",
       "target": "pypi:loguru",

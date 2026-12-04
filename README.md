@@ -26,7 +26,7 @@
 <p align="left">No publications listed in ORCID or Crossref yet. · <a href="https://orcid.org/0009-0000-1782-2981">View ORCID record</a></p>
 </blockquote>
 
-<h3 align="left">Repositories · 12</h3>
+<h3 align="left">Repositories · 13</h3>
 
 <blockquote>
 <h4 align="left">Pinned repositories · 3</h4>
@@ -59,14 +59,22 @@ Reproducible AI-agent research infrastructure for experiments, models, environme
 </blockquote>
 
 <blockquote>
-<h4 align="left">Original repositories · 3</h4>
+<h4 align="left">Original repositories · 4</h4>
+
+<table align="center" width="100%">
+<tbody>
+<tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Structologics">Structologics</a></strong> &nbsp;<code>Public</code><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
+Structure-native mathematical research with neural search, reusable constructions and Lean-verified formal feedback.<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Structologics/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Structologics/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; Last push 2026-12-04 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Structologics">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/Structologics/fork">Fork</a></td></tr>
+</tbody></table>
 
 <table align="center" width="100%">
 <tbody>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></strong> &nbsp;<code>Public</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 Programmatic scientific figures for Minecraft agent research, combining Blender rendering, vector graphics and publication-ready typography.<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; GPL-3.0 &nbsp; · &nbsp; Last push 2026-12-02 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/fork">Fork</a></td></tr>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-18885f27b5af9012-dark.svg"><img src="./assets/atelier/language-dot-18885f27b5af9012-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Python &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;1</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;0</a> &nbsp; · &nbsp; GPL-3.0 &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/Xalzeroph/MCFig/fork">Fork</a></td></tr>
 </tbody></table>
 
 <table align="center" width="100%">
@@ -200,7 +208,12 @@ Research and engineering portfolio with automatically updated GitHub, ORCID and 
 
 <table align="center" width="100%"><thead><tr><th align="left" width="43%">Repository / path</th><th align="right" width="13%">Files</th><th align="right" width="19%">Bytes</th><th align="right" width="25%">File share</th></tr></thead>
 <tbody>
-<tr><th align="left" colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main">MCFig</a> · main<br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
+<tr><th align="left" colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">Structologics</a> · main<br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
+<tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/Structologics/tree/main">Root files</a></td><td align="right" valign="middle">16</td><td align="right" valign="middle">177,191</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-e6780c2eb0ad7ce1-dark.svg"><img src="./assets/atelier/data-bar-e6780c2eb0ad7ce1-light.svg" width="112" height="20" align="absmiddle" alt="16 / 16"></picture>&nbsp;100.0%</td></tr>
+<tr><td align="left" valign="top"><strong>Total</strong></td><td align="right" valign="middle"><strong>16</strong></td><td align="right" valign="middle"><strong>177,191</strong></td><td align="right" valign="middle">100%</td></tr>
+</tbody>
+<tbody>
+<tr><th align="left" colspan="4"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main">MCFig</a> · main</th></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main/mcfig">mcfig</a></td><td align="right" valign="middle">34</td><td align="right" valign="middle">340,921</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-9fca737d5fef1300-dark.svg"><img src="./assets/atelier/data-bar-9fca737d5fef1300-light.svg" width="112" height="20" align="absmiddle" alt="34 / 51"></picture>&nbsp;66.7%</td></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-dark.svg"><img src="./assets/atelier/native-file-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main">Root files</a></td><td align="right" valign="middle">5</td><td align="right" valign="middle">40,987</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-efb1e823b92cdcf1-dark.svg"><img src="./assets/atelier/data-bar-efb1e823b92cdcf1-light.svg" width="112" height="20" align="absmiddle" alt="5 / 51"></picture>&nbsp;9.8%</td></tr>
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-file-directory-dark.svg"><img src="./assets/atelier/native-file-directory-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="https://github.com/Xalzeroph/MCFig/tree/main/tools">tools</a></td><td align="right" valign="middle">5</td><td align="right" valign="middle">13,097</td><td align="right" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-efb1e823b92cdcf1-dark.svg"><img src="./assets/atelier/data-bar-efb1e823b92cdcf1-light.svg" width="112" height="20" align="absmiddle" alt="5 / 51"></picture>&nbsp;9.8%</td></tr>
@@ -282,12 +295,25 @@ Research and engineering portfolio with automatically updated GitHub, ORCID and 
 <summary><b>Project dependencies</b></summary>
 
 <p align="center">
-<a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">
+<a href="https://github.com/Xalzeroph/Structologics/tree/main">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-1-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-1-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-1-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-en-1-desktop-light.svg" width="100%" alt="vehicle-window-restoration · Dependencies">
+  <img src="./assets/atelier/detail-manifests-en-1-desktop-light.svg" width="100%" alt="Structologics · Dependencies">
+</picture>
+</a>
+</p>
+
+<p><strong><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture> &nbsp;Structologics · Dependency files</strong></p><ul><li><a href="https://github.com/Xalzeroph/Structologics/blob/main/pyproject.toml">pyproject.toml</a> · pypi · structologics · 591 B</li></ul>
+
+<p align="center">
+<a href="https://github.com/Xalzeroph/vehicle-window-restoration/tree/main">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-2-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-2-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-2-desktop-dark.svg">
+  <img src="./assets/atelier/detail-manifests-en-2-desktop-light.svg" width="100%" alt="vehicle-window-restoration · Dependencies">
 </picture>
 </a>
 </p>
@@ -297,10 +323,10 @@ Research and engineering portfolio with automatically updated GitHub, ORCID and 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Noetrium/tree/main">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-2-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-2-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-2-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-en-2-desktop-light.svg" width="100%" alt="Noetrium · Dependencies">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-3-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-3-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-3-desktop-dark.svg">
+  <img src="./assets/atelier/detail-manifests-en-3-desktop-light.svg" width="100%" alt="Noetrium · Dependencies">
 </picture>
 </a>
 </p>
@@ -310,10 +336,10 @@ Research and engineering portfolio with automatically updated GitHub, ORCID and 
 <p align="center">
 <a href="https://github.com/Xalzeroph/AnchorBell/tree/main">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-3-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-3-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-3-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-en-3-desktop-light.svg" width="100%" alt="AnchorBell · Dependencies">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-4-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-4-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-4-desktop-dark.svg">
+  <img src="./assets/atelier/detail-manifests-en-4-desktop-light.svg" width="100%" alt="AnchorBell · Dependencies">
 </picture>
 </a>
 </p>
@@ -323,10 +349,10 @@ Research and engineering portfolio with automatically updated GitHub, ORCID and 
 <p align="center">
 <a href="https://github.com/Xalzeroph/Charterion/tree/main">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-4-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-4-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-4-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-en-4-desktop-light.svg" width="100%" alt="Charterion · Dependencies">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-5-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-5-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-5-desktop-dark.svg">
+  <img src="./assets/atelier/detail-manifests-en-5-desktop-light.svg" width="100%" alt="Charterion · Dependencies">
 </picture>
 </a>
 </p>
@@ -336,10 +362,10 @@ Research and engineering portfolio with automatically updated GitHub, ORCID and 
 <p align="center">
 <a href="https://github.com/Xalzeroph/math_modeling-agent/tree/master">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-5-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-5-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-5-desktop-dark.svg">
-  <img src="./assets/atelier/detail-manifests-en-5-desktop-light.svg" width="100%" alt="math_modeling-agent · Dependencies">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-6-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-manifests-en-6-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-manifests-en-6-desktop-dark.svg">
+  <img src="./assets/atelier/detail-manifests-en-6-desktop-light.svg" width="100%" alt="math_modeling-agent · Dependencies">
 </picture>
 </a>
 </p>
@@ -686,12 +712,18 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 <table align="center" width="100%"><thead><tr><th align="left" width="22%">Date</th><th align="left" width="53%">Event</th><th align="left" width="25%">Type</th></tr></thead>
 <tbody>
 <tr><th align="left" colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;2026-12<br><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture></th></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>structure</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>aware</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>research-tools</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>lean</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>through</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>native</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>feedback</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>mathematical-reasoning</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>light</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>mathematics</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>latex</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>neural</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>windows</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>image-restoration</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>optimization</strong></td><td align="left" valign="middle">New research topic</td></tr>
@@ -709,25 +741,35 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>physics</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>writing</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>reusable</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>neural-search</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>formal</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>constructions</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>lean4</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>ready</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>image-enhancement</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>isolated</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>deep-learning</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>scientific-figures</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>verified</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>market-data</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>git-worktree</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>video-restoration</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>search</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>reflection</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>formal-verification</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>pytorch</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Structologics">Structologics</a></strong></td><td align="left" valign="middle">Repository created</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>conversational</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>claude</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>scientific-visualization</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>workflow</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>rendering</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>computer-graphics</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>structologics</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>mathematical</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>physics-based-modeling</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>solvers</strong></td><td align="left" valign="middle">New research topic</td></tr>
+<tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>automated-theorem-proving</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>vector-graphics</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>typography</strong></td><td align="left" valign="middle">New research topic</td></tr>
 <tr><td align="left" valign="middle">2026-12-04 · Observed</td><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>removal</strong></td><td align="left" valign="middle">New research topic</td></tr>
@@ -837,7 +879,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-1-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-en-1-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-1-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-en-1-desktop-light.svg" width="100%" alt="More research topics 1 / 5">
+  <img src="./assets/atelier/detail-knowledge-en-1-desktop-light.svg" width="100%" alt="More research topics 1 / 6">
 </picture>
 </p>
 
@@ -846,7 +888,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-2-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-en-2-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-2-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-en-2-desktop-light.svg" width="100%" alt="More research topics 2 / 5">
+  <img src="./assets/atelier/detail-knowledge-en-2-desktop-light.svg" width="100%" alt="More research topics 2 / 6">
 </picture>
 </p>
 
@@ -855,7 +897,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-3-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-en-3-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-3-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-en-3-desktop-light.svg" width="100%" alt="More research topics 3 / 5">
+  <img src="./assets/atelier/detail-knowledge-en-3-desktop-light.svg" width="100%" alt="More research topics 3 / 6">
 </picture>
 </p>
 
@@ -864,7 +906,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-4-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-en-4-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-4-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-en-4-desktop-light.svg" width="100%" alt="More research topics 4 / 5">
+  <img src="./assets/atelier/detail-knowledge-en-4-desktop-light.svg" width="100%" alt="More research topics 4 / 6">
 </picture>
 </p>
 
@@ -873,7 +915,16 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-5-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-en-5-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-5-desktop-dark.svg">
-  <img src="./assets/atelier/detail-knowledge-en-5-desktop-light.svg" width="100%" alt="More research topics 5 / 5">
+  <img src="./assets/atelier/detail-knowledge-en-5-desktop-light.svg" width="100%" alt="More research topics 5 / 6">
+</picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-6-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/detail-knowledge-en-6-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/detail-knowledge-en-6-desktop-dark.svg">
+  <img src="./assets/atelier/detail-knowledge-en-6-desktop-light.svg" width="100%" alt="More research topics 6 / 6">
 </picture>
 </p>
 
