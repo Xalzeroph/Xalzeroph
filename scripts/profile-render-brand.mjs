@@ -67,6 +67,35 @@ function growth(w,h,mobile){
  for(let i=0;i<6;i++){const p=pts[i*6];s+='<circle r="'+(2.2*scale)+'" fill="#E1F1FF" opacity=".9"><animateMotion path="M'+fmt(p[0][0])+' '+fmt(p[0][1])+' Q'+fmt((p[0][0]+p[1][0])/2)+' '+fmt(p[1][1])+' '+fmt(p[1][0])+' '+fmt(p[1][1])+' T'+fmt(p[2][0])+' '+fmt(p[2][1])+'" dur="'+(6+i*.65)+'s" begin="-'+(i*1.2)+'s" repeatCount="indefinite"/></circle>'}
  return s+'</g>';
 }
+function heroWave(w,h,offset=0){
+ return 'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(w*.49)+' '+fmt(h-27-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
+}
+function heroContour(w,h,offset,attrs=''){
+ const states=[0,2.5,-2.5,0].map(v=>heroWave(w,h,offset+v));
+ return '<path d="'+states[0]+'"'+attrs+'><animate attributeName="d" values="'+states.join(';')+'" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" dur="29s" repeatCount="indefinite"/></path>';
+}
+function heroHorizon(w,h,theme){
+ const palette=theme==='dark'?['#182332','#293e56','#3b5978']:['#e5ebf2','#b9c9db','#829fbd'];
+ return '<g data-hero-horizon="paired-complementary-contours"><rect width="'+w+'" height="'+h+'" fill="'+palette[0]+'"/>'+heroContour(w,h,-10,' fill="'+palette[1]+'"')+heroContour(w,h,-5,' fill="'+palette[2]+'"')+'</g>';
+}
+function heroMeteors(templates,w,h){
+ const fraction=x=>x-Math.floor(x), scale=w/1200, count=templates.length*(w/h>1.5?4:3);
+ const tracks=Array.from({length:count},(_,i)=>{
+  const sample=k=>fraction((i+.5)*k);
+  const dx=w*(.13+.10*sample(.754877666)),slope=.27+.16*sample(.569840296),dy=dx*slope;
+  const x=w*(.025+.72*sample(.618033989)),y=h*.065+(h*.81-dy)*sample(.414213562);
+  const period=8.4+3.6*sample(.732050808),phase=period*(i+.5)/count;
+  const time=fmt(period)+'s',begin='-'+fmt(phase)+'s',original=templates[i%templates.length];
+  const tail=Number(original.match(/x2="-([\d.]+)"/)[1])*scale;
+  return original.replace(/transform="translate\([^"]+\)" data-meteor="\d+"/,'transform="translate('+fmt(x)+' '+fmt(y)+')" data-meteor="'+i+'"')
+   .replace(/x2="-?[\d.]+" y2="-?[\d.]+"/,'x2="'+fmt(-tail)+'" y2="'+fmt(-tail*slope)+'"')
+   .replace('opacity=".82"','opacity=".72"')
+   .replace('values="0;0;.94;.64;0;0" keyTimes="0;.06;.10;.20;.30;1"','values="0;0;.82;.62;0;0" keyTimes="0;.035;.12;.72;.90;1"')
+   .replace(/values="0 0;0 0;[\d.]+ [\d.]+;[\d.]+ [\d.]+" keyTimes="0;.08;.28;1"/,'values="0 0;0 0;'+fmt(dx)+' '+fmt(dy)+';'+fmt(dx)+' '+fmt(dy)+'" keyTimes="0;.035;.90;1"')
+   .replace(/dur="[\d.]+s"/g,'dur="'+time+'"').replace(/begin="-?[\d.]+s"/g,'begin="'+begin+'"');
+ });
+ return '<g data-hero-meteor-shower="viewport-adapted" data-meteor-count="'+count+'">'+tracks.join('')+'</g>';
+}
 // The astronomical cover intentionally retains its original cool spectrum.
 // Other domains use their own accents on neutral surfaces.
 
@@ -74,14 +103,13 @@ export function createBrandRenderer(model,astronomy,icons){
  const {I}=model,{octicon}=icons;
  const old=topLevel(astronomy);
 const cosmicDefs=old.find(x=>x.startsWith('<defs'))||'<defs/>';
-const cosmic=old.filter(x=>/^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|meteor|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x)).join('');
+const cosmic=old.filter(x=>/^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x)).join('');
+const meteors=old.filter(x=>/^<g\b[^>]*data-meteor=/.test(x));
 const hole=old.find(x=>/^<g\b[^>]*data-black-hole-core=/.test(x))||'';
 function hero(locale,mobile,theme){
- const w=mobile?680:1200,h=mobile?620:522,t=themes[theme],cy=mobile?448:330;
- // Clean, transparent wave silhouette; no vertical opacity gradient.
- const wave=(offset=0)=>'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(w*.49)+' '+fmt(h-27-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
- const mask='<defs><clipPath id="atelierMask"><path d="'+wave()+'"/></clipPath><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
- let b=cosmicDefs+mask+'<path d="'+wave(-9)+'" fill="'+t.accent+'" opacity=".13"/><path d="'+wave(-4)+'" fill="'+t.line+'" opacity=".22"/><g clip-path="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>';
+ const w=mobile?680:1200,h=mobile?620:522,cy=mobile?448:330;
+ const mask='<defs><clipPath id="atelierMask">'+heroContour(w,h,0)+'</clipPath><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
+ let b=cosmicDefs+mask+heroHorizon(w,h,theme)+'<g clip-path="url(#atelierMask)"><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>'+heroMeteors(meteors,w,h);
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
