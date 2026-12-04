@@ -1,0 +1,67 @@
+{
+  "kinds": [
+    "models",
+    "datasets",
+    "spaces"
+  ],
+  "resources": {
+    "models": [],
+    "datasets": [
+      {
+        "id": "Xalzeroph/vehicle-window-restoration-dataset",
+        "kind": "datasets",
+        "description": "\n\t\n\t\t\n\t\n\t\n\t\tVehicle Window Restoration Dataset\n\t\n\nResearch data for vehicle-window and windshield image restoration, focused on two degradation factors:\n\nreflection contamination caused by glass surfaces;\nlow-light exposure and sensor degradation.\n\nThe project has two evaluation lines:\n\nSingle-frame restoration: recover the transmitted scene from one degraded image.\nMulti-frame/video restoration: use neighboring frames while preserving layer-aware temporal consistency.\n\n\n\t\n\t\t\n\t\n\t\n\t\tCurrent… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset.",
+        "pipeline_tag": "",
+        "library_name": "",
+        "sdk": "",
+        "downloads": 38,
+        "likes": 0,
+        "tags": [
+          "region:us"
+        ],
+        "models": [],
+        "datasets": [],
+        "license": "",
+        "created_at": "2026-09-10T08:47:44.000Z",
+        "last_modified": "2026-09-10T13:55:17.000Z"
+      }
+    ],
+    "spaces": []
+  },
+  "hub": {
+    "author": "Xalzeroph",
+    "status": "available",
+    "unavailable": []
+  },
+  "facts": {
+    "models": {},
+    "datasets": {
+      "Xalzeroph/vehicle-window-restoration-dataset": []
+    },
+    "spaces": {}
+  },
+  "topics": [],
+  "relationships": [],
+  "events": [
+    [
+      "2026-09-10T13:55:17.000Z",
+      "datasets",
+      "Xalzeroph/vehicle-window-restoration-dataset",
+      "updated"
+    ],
+    [
+      "2026-09-10T08:47:44.000Z",
+      "datasets",
+      "Xalzeroph/vehicle-window-restoration-dataset",
+      "created"
+    ]
+  ],
+  "metrics": {
+    "models": {},
+    "datasets": {
+      "downloads": 38,
+      "likes": 0
+    },
+    "spaces": {}
+  }
+}
