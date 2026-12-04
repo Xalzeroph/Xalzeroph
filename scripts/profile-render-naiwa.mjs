@@ -73,14 +73,25 @@ function visibleSurfaces(markup,byName,seed){
  selected.push(...remaining.slice(0,Math.max(0,quota-selected.length)));
  return {entries:[...full,...selected].sort((a,b)=>a.at-b.at),candidates,eligible};
 }
-function projectedName(entry,file,viewport,theme){
- return 'surface-'+hash(file+'|'+entry.at+'|'+(entry.sourceAt??entry.markup)).slice(0,20)+'-'+viewport+'-'+theme+'.svg';
+function projectedName(entry,file,viewport,theme,geometry){
+ // A projection's intrinsic geometry is part of its public identity.
+ // A previously enlarged asset cannot be reused under the restored URL.
+ return 'surface-'+hash(JSON.stringify([file,entry.at,entry.sourceAt??entry.markup,geometry])).slice(0,20)+'-'+viewport+'-'+theme+'.svg';
 }
 function projectSurface(entry,svg,viewport,clips,unit){
  const d=svg?dimension(svg):null;
  const pixels=policy.readingPixels[viewport];
  // Existing artwork is an immutable layout surface. No padding, rescaling,
  // or replacement of its authored viewport to accommodate an actor.
+ if(d&&entry.transport==='inline'){
+  const r=radiusOf(clips,unit),line=PROFILE_NATIVE_LAYOUT.lineBox;
+  const size=Math.min(policy.readingPixels[viewport],d?Math.min(d.h,d.w/(2*r)):2*line);
+  const height=Math.ceil(Math.max(...Object.values(clips).map(c=>-c.y))*size/unit);
+  const w=d?d.w:Math.ceil(4*r*size);
+  const h=height+(d?.h??0);
+  const body=svg?svg.trim().replace('<svg ','<svg x="0" y="'+height+'" '):'';
+  return {svg:makeSvg(w,h,'',body),w,h,size,ledge:height};
+ }
  if(d){
   const img=entry.markup.match(/<img\b[^>]*>/)?.[0]||'';
   const width=img.match(/\bwidth="([\d.]+)"/)?.[1],height=img.match(/\bheight="([\d.]+)"/)?.[1];
@@ -104,9 +115,11 @@ function surfaceMarkup(entry,variants){
  const names=Object.fromEntries(variants.map(v=>[v.viewport+'|'+v.theme,v.name]));
  const source=(media,name)=>'<source media="'+media+'" srcset="./assets/atelier/'+name+'">';
  const img=entry.markup?.match(/<img\b[^>]*>/)?.[0]||'<img alt="" align="right">';
- // Preserve all existing HTML attributes, including intrinsic width/height
- // and alignment. Only image references are owned by the animation layer.
- const fallback=entry.markup?img.replace(/\bsrc="[^"]*"/,'src="./assets/atelier/'+names['desktop|light']+'"'):img.replace(/\s*\/?\s*>$/,' src="./assets/atelier/'+names['desktop|light']+'">');
+ // Inline projections use the established pre-global-remodel badge layout:
+ // their original artwork occupies its native size under the extra ledge.
+ const fallback=entry.transport==='inline'
+  ?img.replace(/\s(?:src|height)="[^"]*"/g,'').replace(/\s*\/?\s*>$/,' src="./assets/atelier/'+names['desktop|light']+'">').replace(/align="[^"]*"/,'align="bottom"')
+  :entry.markup?img.replace(/\bsrc="[^"]*"/,'src="./assets/atelier/'+names['desktop|light']+'"'):img.replace(/\s*\/?\s*>$/,' src="./assets/atelier/'+names['desktop|light']+'">');
  return '<picture>'+source('(max-width: 640px) and (prefers-color-scheme: dark)',names['mobile|dark'])+source('(max-width: 640px)',names['mobile|light'])+source('(prefers-color-scheme: dark)',names['desktop|dark'])+fallback+'</picture>';
 }
 // Read the authored frame contract and registered body envelope once per
@@ -584,7 +597,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const v=entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme);
     const original=v?await base(v.name):null;
     const {svg,w,h,size,ledge}=projectSurface(entry,original,viewport,manifest.clips,manifest.unit);
-    const name=entry.transport==='full'&&entry.variants.every(x=>entry.variants.filter(y=>y.name===x.name).length===1)?v.name:projectedName(entry,file,viewport,theme);
+    const name=entry.transport==='full'&&entry.variants.every(x=>entry.variants.filter(y=>y.name===x.name).length===1)?v.name:projectedName(entry,file,viewport,theme,[w,h,size,ledge]);
     const anchor=svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
     const home=anchor?pose(Number(anchor[1]),Number(anchor[2]),0,1):null;
     return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,manifest.clips,manifest.unit,ledge)};
