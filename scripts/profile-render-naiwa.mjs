@@ -655,12 +655,10 @@ function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
 }
 
 const actorClips=actors=>[...new Set(actors.flatMap(a=>[...a.segments.map(v=>v.clip),...(a.anchored?['idle_belly']:[])]))];
-async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
- const unit=manifest.unit,scale=s.size/unit;
- const names=actorClips(actors);
- const textures=new Map(names.map(n=>[manifest.clips[n].file,n]));
- const images=await Promise.all([...textures].map(async ([file,name])=>{const c=manifest.clips[name];return '<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+await atlas(file)+'"/>'; }));
- const defs='<defs>'+images.join('')+'</defs>';
+// The animation program depends on the physical scale and actual segments,
+ // not on the artwork or appearance. Compile it once for equivalent views.
+function compileActorProgram(size,actors,duration,manifest,motion){
+ const scale=size/manifest.unit;
  const body=actors.map(a=>{
   const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=new Map();
   for(const [j,v] of runs.entries()){
@@ -671,7 +669,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
   const actor='<g data-naiwa-actor="'+a.id+'"'+(a.anchored?' data-naiwa-anchored="true"':'')+' display="'+m.initial+'">'+m.display+
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
-   '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="'+(theme==='dark'?'.23':'.12')+'"/>'+
+   '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="NAIWA_SHADOW"/>'+
    [...used.values()].map(({name,facing,indices})=>clipTracks(runs,indices,name,facing,manifest.clips[name],duration,motion,a,m)).join('')+
    '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
@@ -683,7 +681,17 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
   const c=manifest.clips.idle_belly,p=anchored.segments[0].from,i=c.sequence[0];
   still=frameViewport(c,'<use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+(c.x-(i%c.columns)*c.w)+'" y="'+(c.y-Math.floor(i/c.columns)*c.h)+'"/>',' class="naiwa-still" transform="translate('+fmt(p.x)+' '+fmt(p.y)+') scale('+scale+')"');
  }
- return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" aria-hidden="true">'+body+'</g>'+still+'</svg>\n');
+ return {body,still};
+}
+async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion,programs){
+ const key=JSON.stringify([s.size,duration,actors]);
+ if(!programs.has(key))programs.set(key,compileActorProgram(s.size,actors,duration,manifest,motion));
+ const {body,still}=programs.get(key);
+ const textures=new Map(actorClips(actors).map(n=>[manifest.clips[n].file,n]));
+ const images=await Promise.all([...textures].map(async ([file,name])=>{const c=manifest.clips[name];return '<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+await atlas(file)+'"/>'; }));
+ const defs='<defs>'+images.join('')+'</defs>';
+ const painted=body.replaceAll('opacity="NAIWA_SHADOW"','opacity="'+(theme==='dark'?'.23':'.12')+'"');
+ return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" aria-hidden="true">'+painted+'</g>'+still+'</svg>\n');
 }
 export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,naiwaSignature){
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/naiwa/manifest.json'),'utf8'));
@@ -705,7 +713,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  const dynamics={...policy,bodySpeed:model.bodySpeed,turnTime:model.turnTime,restTime:model.restTime,gaitPeriod:model.gaitPeriod};
  const motionHash=await assets.sourceHash('assets/naiwa/motion.json');
  // Only cache misses request encoded texture data, with shared in-flight reads.
- const atlasReads=new Map();
+ const atlasReads=new Map(),programs=new Map();
  const atlas=file=>{
   if(!atlasReads.has(file))atlasReads.set(file,fs.readFile(path.join(ROOT,'assets/naiwa',file)).then(data=>'data:image/webp;base64,'+data.toString('base64')));
   return atlasReads.get(file);
@@ -879,16 +887,21 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const members=colony.members.map(a=>({...a,start:rename(a.start),plan:a.plan.map(p=>({name:rename(p.name),segments:p.segments})),portals:a.portals.map(p=>({...p,from:rename(p.from),to:rename(p.to)}))}));
    const encounters=colony.encounters.map(e=>({...e,surface:rename(e.surface)}));
    const reactions=colony.reactions.map(e=>({...e,surface:rename(e.surface)}));
-   const all=[];
+   const all=[],actorsBySurface=new Map();
+   for(const a of members)for(const p of a.plan){
+    if(!p.segments.length)continue;
+    if(!actorsBySurface.has(p.name))actorsBySurface.set(p.name,[]);
+    actorsBySurface.get(p.name).push({id:a.id,phase:a.phase,anchored:a.startPhase!==undefined,segments:p.segments});
+   }
    for(const s of surfaces){
-    const actors=members.map(a=>({id:a.id,phase:a.phase,anchored:a.startPhase!==undefined,segments:a.plan.find(p=>p.name===s.name)?.segments??[]})).filter(a=>a.segments.length);
+    const actors=actorsBySurface.get(s.name)??[];
     if(!actors.length)continue;
     for(const a of actors)all.push({file:s.name,actor:a.id,anchored:a.anchored,dimensions:[s.w,s.h],size:s.size,intervals:a.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))});
     const name=s.name.replace(/\.svg$/,'-naiwa.svg');
     if(!replacements.has(s.entry))replacements.set(s.entry,[]);
     replacements.get(s.entry).push({name,viewport,theme});
     const used=actorClips(actors);
-    jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
+    jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion,programs)});
    }
    worlds.push({file,viewport,theme,eligible,graph,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],ledge:s.ledge})),demography:{expected:demography.expected,probabilities:demography.probabilities},meetingSites:meetingSiteCount,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
