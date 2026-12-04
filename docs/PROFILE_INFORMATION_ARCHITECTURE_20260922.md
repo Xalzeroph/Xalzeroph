@@ -1,6 +1,6 @@
 # Profile Information Architecture — 2026-09-22
 
-> 2026-12-04: historical design record. Production reading order is defined by `scripts/profile-sections.mjs`. Compact single-column native resource entries have an independent native border and own all title, description, metadata, status and action links. Chapter and group scopes use native quotation boundaries and chapter-colored geometric rails; actual data tables have semantic columns and shared status/data-bar assets. Inline artwork shares `PROFILE_NATIVE_LAYOUT` line boxes; no subscript status labels, whole-card links, or detached action rails. No arbitrary CSS is assumed. Hero, Blender geometry, full-width data panels and native action destinations are retained. The original text below records the September implementation.
+> 2026-12-04: historical design record. Current production uses native left-aligned H3/H4 headings below the five artistic chapter titles. Publications, Repositories and Hugging Face are peers. Native quotation bars mark semantic groups, independent single-column tables frame individual resources, and a responsive hairline provides equal available width without decorative diamonds. Native repository names, statistics, state, descriptions and independent actions remain text/Octicon links; identity and navigation controls retain their existing graphic badges. The original text below records the September implementation.
 
 Scope: GitHub Profile only. This document is the semantic-ownership authority behind the v51 reading flow.
 
