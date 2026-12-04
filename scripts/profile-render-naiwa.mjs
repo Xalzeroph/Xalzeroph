@@ -81,35 +81,26 @@ function projectedName(entry,file,viewport,theme,geometry){
 function projectSurface(entry,svg,viewport,clips,unit){
  const d=svg?dimension(svg):null;
  const pixels=policy.readingPixels[viewport];
- // Existing artwork is an immutable layout surface. No padding, rescaling,
- // or replacement of its authored viewport to accommodate an actor.
- if(d&&entry.transport==='inline'){
-  const r=radiusOf(clips,unit),line=PROFILE_NATIVE_LAYOUT.lineBox;
-  const size=Math.min(policy.readingPixels[viewport],d?Math.min(d.h,d.w/(2*r)):2*line);
-  const height=Math.ceil(Math.max(...Object.values(clips).map(c=>-c.y))*size/unit);
-  const w=d?d.w:Math.ceil(4*r*size);
-  const h=height+(d?.h??0);
-  const body=svg?svg.trim().replace('<svg ','<svg x="0" y="'+height+'" '):'';
-  return {svg:makeSvg(w,h,'',body),w,h,size,ledge:height};
- }
  if(d){
   const img=entry.markup.match(/<img\b[^>]*>/)?.[0]||'';
   const width=img.match(/\bwidth="([\d.]+)"/)?.[1],height=img.match(/\bheight="([\d.]+)"/)?.[1];
-  const displayWidth=entry.transport==='full'?policy.readingWidth[viewport]:width?Number(width):height?d.w*Number(height)/d.h:d.w;
-  return {svg,...d,size:d.w*pixels/displayWidth};
+  const displayWidth=entry.transport==='full'?policy.readingWidth[viewport]:width?Number(width):entry.transport==='inline'?d.w:height?d.w*Number(height)/d.h:d.w;
+  const size=d.w*pixels/displayWidth;
+  if(entry.transport!=='inline')return {svg,...d,size};
+  // Keep the established label canvas exactly as authored. The ledge is
+  // layout geometry, not the actor's physical size.
+  const r=radiusOf(clips,unit);
+  const ledge=Math.ceil(Math.max(...Object.values(clips).map(c=>-c.y))*Math.min(pixels,d.h,d.w/(2*r))/unit);
+  const w=d.w,h=d.h+ledge;
+  const body=svg.trim().replace('<svg ','<svg x="0" y="'+ledge+'" ');
+  return {svg:makeSvg(w,h,'',body),w,h,size,ledge};
  }
- // Body dimensions live in display coordinates, not in the component's
- // intrinsic height. Expand the projection envelope around its artwork.
+ // Native cells supply the same physical body scale as all other surfaces.
  const size=pixels,scale=size/unit;
  const bodyHeight=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.y,c.y+c.h)))*scale);
  const halfWidth=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.x,c.x+c.w)))*scale);
- // Only allocate the horizontal space actually occupied by a body.
- // Native HTML cells need a small free walkway; artwork keeps its own width.
- const w=Math.max(d?.w??0,d?2*halfWidth+1:4*halfWidth);
- const h=bodyHeight+Math.max(d?.h??0,PROFILE_NATIVE_LAYOUT.lineBox);
- const x=d?Math.round((w-d.w)/2):0;
- const body=svg?svg.trim().replace('<svg ','<svg x="'+x+'" y="'+bodyHeight+'" '):'';
- return {svg:makeSvg(w,h,'',body),w,h,size,ledge:bodyHeight};
+ const w=4*halfWidth,h=bodyHeight+PROFILE_NATIVE_LAYOUT.lineBox;
+ return {svg:makeSvg(w,h,'',''),w,h,size,ledge:bodyHeight};
 }
 function surfaceMarkup(entry,variants){
  const names=Object.fromEntries(variants.map(v=>[v.viewport+'|'+v.theme,v.name]));
