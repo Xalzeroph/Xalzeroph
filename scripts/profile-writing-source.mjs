@@ -162,3 +162,70 @@ export const parseSyndicationFeed = (source, feedUrl) => {
     )
   );
 };
+
+export async function collectWriting(client,canonicalProfileWebsite,previousProfileData){
+ const {fetchPublicText}=client;
+const previousWritingAuthority =
+  previousProfileData.writing && typeof previousProfileData.writing === 'object'
+    ? previousProfileData.writing
+    : { siteUrl: canonicalProfileWebsite, feedUrl: '', feedType: '', items: [] };
+
+let writingAuthority = {
+  siteUrl: canonicalProfileWebsite,
+  feedUrl: '',
+  feedType: '',
+  items: []
+};
+
+if (canonicalProfileWebsite) {
+  const siteHtml = await fetchPublicText(canonicalProfileWebsite).catch(() => null);
+  if (siteHtml === null) {
+    writingAuthority = previousWritingAuthority;
+  } else {
+    const discoveredFeed = discoverSyndicationFeed(siteHtml, canonicalProfileWebsite);
+    if (discoveredFeed) {
+      const feedText = await fetchPublicText(discoveredFeed.url, {
+        Accept: 'application/rss+xml,application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8'
+      }).catch(() => null);
+
+      if (feedText === null) {
+        writingAuthority =
+          String(previousWritingAuthority.feedUrl || '') === discoveredFeed.url
+            ? previousWritingAuthority
+            : writingAuthority;
+      } else {
+        writingAuthority = {
+          siteUrl: canonicalProfileWebsite,
+          feedUrl: discoveredFeed.url,
+          feedType: discoveredFeed.type,
+          items: [...parseSyndicationFeed(feedText, discoveredFeed.url)]
+        };
+      }
+    }
+  }
+}
+
+const writingItems = Array.isArray(writingAuthority.items)
+  ? writingAuthority.items
+      .map(item => ({
+        title: String(item?.title || '').trim(),
+        url: String(item?.url || '').trim(),
+        publishedAt: String(item?.publishedAt || '').trim()
+      }))
+      .filter(item => item.title && /^https?:\/\//.test(item.url))
+      .sort((a, b) =>
+        (Date.parse(b.publishedAt || '') || 0) -
+          (Date.parse(a.publishedAt || '') || 0) ||
+        a.title.localeCompare(b.title)
+      )
+  : [];
+
+writingAuthority = {
+  siteUrl: canonicalProfileWebsite,
+  feedUrl: String(writingAuthority.feedUrl || ''),
+  feedType: String(writingAuthority.feedType || ''),
+  items: writingItems
+};
+
+return {writingAuthority,writingItems};
+}
