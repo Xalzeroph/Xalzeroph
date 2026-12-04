@@ -9,6 +9,10 @@ export function renderDataPanel(kind,D,l,theme,mobile,d,H){
   const title=tr('External collaboration portfolio','外部协作贡献分布'),rows=[...D.contributions.collaboration.repositories].sort((a,b)=>b.total-a.total||a.repository.localeCompare(b.repository)),fields=[['commits','Commits','提交'],['pullRequests','Pull requests','PR'],['reviews','Reviews','审查']];
   const totals=fields.map(([k])=>rows.reduce((sum,r)=>sum+n(r[k]),0)),peakCount=Math.max(1,...rows.map(r=>r.total)),rough=peakCount/4,magnitude=10**Math.floor(Math.log10(rough)),step=[1,2,2.5,5,10].map(v=>v*magnitude).find(v=>v>=rough),max=4*step;let m=header(title,tr('Observed contribution counts · exact values by repository and type','真实观测贡献 · 按仓库与类型精确统计')),b=m.b,y=m.y+ty.number;
   fields.forEach(([k,en,zh],i)=>{const x=p+inner*(i+.5)/3;b+=sectionMetric(d,x,y,num(totals[i]),tr(en,zh));b+=rect(x-ty.note*.35,y-ty.number*.85-7,ty.note*.7,4,colors[i],1,2);});y+=ty.label+g.close+g.section;
+  const portfolio=D.contributions.collaboration.contributorPortfolio;
+  const scope=[[rows.length,'Collaboration targets','协作对象'],[portfolio.indexedMergedPullRequests,'Indexed merged PRs','已索引合并 PR']];
+  if(portfolio.truncated)scope.push([portfolio.searchTotal,'Matched merged PRs','匹配合并 PR']);
+  y+=ty.number;scope.forEach(([v,en,zh],i)=>b+=sectionMetric(d,p+inner*(i+.5)/scope.length,y,num(v),tr(en,zh)));y+=ty.label+g.close+g.section;
   const labelW=mobile?inner:inner*.35,countW=mobile?0:inner*.27,barW=mobile?inner-ty.number*2.5:inner-labelW-countW-2*g.gutter,barX=mobile?p:p+labelW+g.gutter,countsX=w-p-countW,barH=ty.label*.53;
   if(!mobile){b+=text(p,y,tr('Repository','仓库'),ty.note,t.muted,{weight:600});fields.forEach((f,i)=>b+=text(countsX+(i+.5)*countW/4,y,tr(['C','PR','R'][i],['提交','PR','审查'][i]),ty.note,colors[i],{anchor:'middle',weight:600}));b+=text(w-p,y,tr('Total','合计'),ty.note,t.muted,{anchor:'end',weight:600});y+=g.group;}
   b+='<defs>'+colors.map((c,i)=>'<linearGradient id="collab-fill-'+i+'" x1="0" x2="0" y1="0" y2="1"><stop stop-color="'+c+'" stop-opacity=".75"/><stop offset="1" stop-color="'+c+'"/></linearGradient>').join('')+'</defs>';
