@@ -149,7 +149,8 @@ function directedRoute(surface,descending,random){
   const start=pose(descending?w+edge:-edge,y,0,face);
   const end=pose(descending?-edge:w+edge,y,0,face);
   const lo=g.halfWidth,hi=w-g.halfWidth;
-  const perch=pose(lo+Math.max(0,hi-lo)*random(),y,0,face);
+  const offset=Math.max(0,Math.min((hi-lo)/2,g.radius*(1.08+.12*random())));
+  const perch=pose(w/2+(descending?offset:-offset),y,0,face);
   return {start,end,nodes:[{kind:'move',from:start,to:perch},{kind:'perch',from:perch,to:perch},{kind:'move',from:perch,to:end}]};
  }
  const side=descending?'right':'left',x=descending?w-inset:inset;
@@ -225,14 +226,30 @@ function behavior(random){
   if(k===5)state.curiosity*=.35;
   return moodCycle[k];
  };
- return {state,update,choose};
+ const wantsRest=surface=>{
+  const capacity=(surface.geometry.hi-surface.geometry.lo)/surface.size;
+  const inclination=(1-state.energy)+.5*state.curiosity+.25*state.social;
+  return random()<(1-Math.exp(-Math.max(0,capacity)))*Math.min(1,inclination);
+ };
+ return {state,update,choose,wantsRest};
 }
-function habitatPalette(surfaces,random){
+function habitatPalette(surfaces,random,clips){
  const available=surfaces.filter(s=>s.region||s.ledge!==undefined||[true,false].some(d=>directedRoute(s,d,()=>.5).nodes.some(n=>n.kind==='perch')));
  const repertoire=shuffle(moodCycle.map((_,i)=>i),random);
- const palettes=new Map(available.map((s,i)=>[s.name,[repertoire[i%repertoire.length]]]));
- // Local texture locality; every group is assigned to at least one habitat.
- for(let i=available.length;i<repertoire.length&&available.length;i++)palettes.get(available[i%available.length].name).push(repertoire[i]);
+ const capacity=s=>(s.w*s.h)/(s.size*s.size);
+ const ordered=shuffle(available,random).sort((a,b)=>capacity(b)-capacity(a));
+ const palettes=new Map(ordered.map(s=>[s.name,[]]));
+ // Preserve complete behavioral diversity globally. Repeated assignments
+ // favor existing low-cost footage, never a reduced-quality texture.
+ const costs=moodCycle.map(group=>{
+  const files=new Map(group.map(v=>{const c=clips[typeof v==='string'?v:v.clip];return [c.file,c.deliveryBytes]}));
+  return [...files.values()].reduce((a,b)=>a+b,0);
+ });
+ const weights=costs.map(c=>1/c),mass=weights.reduce((a,b)=>a+b,0);
+ for(let i=0;i<repertoire.length&&ordered.length;i++)palettes.get(ordered[i%ordered.length].name).push(repertoire[i]);
+ for(const p of palettes.values())if(!p.length){
+  let x=random()*mass;let k=weights.findIndex(w=>(x-=w)<=0);p.push(k<0?weights.length-1:k);
+ }
  return palettes;
 }
 // Route topology is the only difference between bounded and page-wide habitats.
@@ -312,8 +329,11 @@ function buildTimeline(surfaces,markup,entries,clips,random,palettes,coverage,hu
    }
    else{
     const p=n.from;
+    // A waypoint that does not require a turn permits ordinary through
+    // travel. The same internal state decides whether to stop and interact.
+    if(n.from.face===n.to.face&&!hub.has(s.name)&&!agent.wantsRest(s))continue;
     play(s,'crawl_up',p);perches++;
-    if(s.name===hub)add(s,'idle_belly',p,p,2*clips.idle_special.duration+policy.restTime,true);
+    if(hub.has(s.name))add(s,'idle_belly',p,p,2*clips.idle_special.duration+policy.restTime,true);
     for(const v of agent.choose(palettes.get(s.name),coverage.get(s.name))){
      const clip=typeof v==='string'?v:v.clip;
      play(s,clip,p,['idle_belly','idle_relax','squat'].includes(clip),typeof v==='object'&&v.reverse);
@@ -554,7 +574,9 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  }
  // A native frame occupies one complete sample interval, including the final
  // frame. Use the same duration authority for planning and playback.
- for(const c of Object.values(manifest.clips))c.duration=c.sequence.length/c.fps;
+ const textureFiles=[...new Set(Object.values(manifest.clips).map(c=>c.file))];
+ const textureBytes=new Map(await Promise.all(textureFiles.map(async file=>[file,(await fs.stat(path.join(ROOT,'assets/naiwa',file))).size])));
+ for(const c of Object.values(manifest.clips)){c.duration=c.sequence.length/c.fps;c.deliveryBytes=textureBytes.get(c.file);}
  const motionHash=await assets.sourceHash('assets/naiwa/motion.json');
  // Only cache misses request encoded texture data, with shared in-flight reads.
  const atlasReads=new Map();
@@ -587,9 +609,9 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    }));
    const seed=JSON.stringify([snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash,viewport,file,surfaces.map(s=>[s.w,s.h])]);
    const random=randomStream(seed),target=population(surfaces,random),home=surfaces.find(s=>s.home);
-   const palettes=habitatPalette(surfaces,random),coverage=new Map([...palettes].map(([k])=>[k,new Set()]));
+   const palettes=habitatPalette(surfaces,random,manifest.clips),coverage=new Map([...palettes].map(([k])=>[k,new Set()]));
    const hubs=surfaces.map(s=>{const d=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),u=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');return {s,d,u};}).filter(v=>v.d&&v.u).map(v=>({...v,distance:Math.abs(v.d.from.x-v.u.from.x)/v.s.size})).filter(v=>v.distance>=2*v.s.geometry.radius/v.s.size&&v.distance<=3.5*v.s.geometry.radius/v.s.size).sort((a,b)=>a.distance-b.distance);
-   const hub=hubs[0]?.s.name;
+   const social=new Set(hubs.map(v=>v.s.name)),hub=new Set();
    // Contiguous, workload-balanced subgraphs keep the population dispersed
    // and make every surface recurrently visible without every actor visiting
    // every location. Neighboring routes overlap at one economical boundary.
@@ -619,8 +641,10 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    if(routesets.length)routesets.at(-1).end=surfaces.length;
    for(let i=1;i<routesets.length;i++){
     const boundary=routesets[i].from;
-    if(work[boundary-1]<=work[boundary])routesets[i].from--;
-    else routesets[i-1].end++;
+    const left=surfaces[boundary-1],right=surfaces[boundary];
+    const useLeft=social.has(left.name)!==social.has(right.name)?social.has(left.name):work[boundary-1]<=work[boundary];
+    if(useLeft){routesets[i].from--;if(social.has(left.name))hub.add(left.name);}
+    else{routesets[i-1].end++;if(social.has(right.name))hub.add(right.name);}
    }
    const routes=routesets.map(({from,end},id)=>{
     const route=surfaces.slice(from,end);
@@ -630,7 +654,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const {geometry:g,home:spawn,w}=home;
     const region={spawn,lo:Math.min(spawn.x,Math.max(g.halfWidth,2*g.radius)),hi:Math.max(spawn.x,Math.min(w-g.halfWidth,w-2*g.radius))};
     const habitat=[{...home,region}],stream=randomStream(seed+'|anchor');
-    const localPalettes=habitatPalette(habitat,stream),localCoverage=new Map([...localPalettes].map(([k])=>[k,new Set()]));
+    const localPalettes=habitatPalette(habitat,stream,manifest.clips),localCoverage=new Map([...localPalettes].map(([k])=>[k,new Set()]));
     routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,localPalettes,localCoverage,hub,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration))}));
    }
    const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,policy,surfaces);
