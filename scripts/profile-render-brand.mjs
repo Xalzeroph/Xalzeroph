@@ -73,11 +73,16 @@ function blackHoleOrbit(hole){
 async function heroOrbit(assets,x,y,width,height,theme){
  const [m,atlas]=await Promise.all([assets.readJson('assets/hero-motion/manifest.json'),assets.dataUri('assets/hero-motion/orbit.webp','image/webp')]);
  const {frames:n,width:w,height:h,columns:c,rows:r,duration}=m;
- const ids=Array.from({length:n+1},(_,i)=>i%n),times=ids.map((_,i)=>Number((i/n).toFixed(8))).join(';');
  const xs=i=>-(i%c)*w,ys=i=>-Math.floor(i/c)*h;
- const track=(attr,fn)=>'<animate attributeName="'+attr+'" values="'+ids.map(fn).join(';')+'" keyTimes="'+times+'" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';
+ // The vertical atlas coordinate changes only when a new texture row starts.
+ // Encode those boundaries directly, preserving the exact rounded SMIL clock.
+ const track=(attr,fn,stride=1)=>{
+  const frames=Array.from({length:Math.ceil(n/stride)},(_,i)=>i*stride);
+  frames.push(n);
+  return '<animate attributeName="'+attr+'" values="'+frames.map(i=>fn(i%n)).join(';')+'" keyTimes="'+frames.map(i=>Number((i/n).toFixed(8))).join(';')+'" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';
+ };
  const scale=Math.min(width/w,height/h),px=x+(width-w*scale)/2,py=y+(height-h*scale)/2;
- return '<g transform="translate('+fmt(px)+' '+fmt(py)+') scale('+fmt(scale)+')"><defs><clipPath id="hero-orbit-cell"><rect width="'+w+'" height="'+h+'"/></clipPath><image id="hero-orbit-atlas" width="'+(c*w)+'" height="'+(r*h)+'" href="'+atlas+'"/></defs><style>.hero-orbit-static{display:none}@media(prefers-reduced-motion:reduce){.hero-orbit-moving{display:none}.hero-orbit-static{display:inline}}</style><g clip-path="url(#hero-orbit-cell)"><use class="hero-orbit-moving" data-hero-art="world-z-orbit" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas" x="0" y="0">'+track('x',xs)+track('y',ys)+'</use><use class="hero-orbit-static" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas"/></g></g>';
+ return '<g transform="translate('+fmt(px)+' '+fmt(py)+') scale('+fmt(scale)+')"><defs><clipPath id="hero-orbit-cell"><rect width="'+w+'" height="'+h+'"/></clipPath><image id="hero-orbit-atlas" width="'+(c*w)+'" height="'+(r*h)+'" href="'+atlas+'"/></defs><style>.hero-orbit-static{display:none}@media(prefers-reduced-motion:reduce){.hero-orbit-moving{display:none}.hero-orbit-static{display:inline}}</style><g clip-path="url(#hero-orbit-cell)"><use class="hero-orbit-moving" data-hero-art="world-z-orbit" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas" x="0" y="0">'+track('x',xs)+track('y',ys,c)+'</use><use class="hero-orbit-static" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas"/></g></g>';
 }
 export function createBrandRenderer(model,astronomy,icons,assets){
  const {I}=model,{octicon}=icons;
