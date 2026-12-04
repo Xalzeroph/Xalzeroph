@@ -19,6 +19,7 @@
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-works-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-works-desktop-light.svg" width="100%" alt="01 · 研究与工程成果"></picture></h2>
 
+<blockquote>
 <h3 align="left">论文与研究成果</h3>
 
 <blockquote>
@@ -377,6 +378,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 
 </details>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -384,6 +386,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-contributions-desktop-light.svg" width="100%" alt="02 · 开源贡献"></picture></h2>
 
+<blockquote>
 <h3 align="left">开源贡献作品集</h3>
 
 <blockquote>
@@ -401,7 +404,7 @@ Your lightweight open-source personal agent.<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></strong> &nbsp;<code>公开</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 🙌 OpenHands: AI-Driven Development<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,838</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">创建派生</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,839</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 已合并 PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">前往加星</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">创建派生</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近合并贡献 · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;最近观测 PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · 已关闭</td></tr>
 </tbody></table>
@@ -574,6 +577,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 </details>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -581,6 +585,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-impact-desktop-light.svg" width="100%" alt="03 · 影响与认可"></picture></h2>
 
+<blockquote>
 <p align="center">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-mobile-dark.svg">
@@ -632,6 +637,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-check-circle-fill-dark.svg"><img src="./assets/atelier/native-check-circle-fill-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Charterion/actions/runs/35580859757">Charterion</a></strong></td><td align="left" valign="middle"><code>成功</code><br>2026-09-21</td><td align="left" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-c4283fe1b78e4169-dark.svg"><img src="./assets/atelier/data-bar-c4283fe1b78e4169-light.svg" width="112" height="20" align="absmiddle" alt="8/10 成功 · 2 失败"></picture><br>8/10 成功 · 2 失败</td></tr>
 </tbody></table>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -639,6 +645,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-evolution-desktop-light.svg" width="100%" alt="04 · 发展演化"></picture></h2>
 
+<blockquote>
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html#spatial">
 <picture>
@@ -718,6 +725,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 </details>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -725,6 +733,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-zh-about-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-zh-about-desktop-dark.svg"><img src="./assets/atelier/chapter-zh-about-desktop-light.svg" width="100%" alt="05 · 关于我"></picture></h2>
 
+<blockquote>
 <p align="center">数学结构是认识自然宇宙与人工系统的统一语言。科学发现与抽象结构，工程构造与变换结构。</p>
 
 <p align="center"><sub>Chengdu Sichuan · 开放合作</sub></p>
@@ -808,6 +817,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 </p>
 
 </details>
+</blockquote>
 </blockquote>
 
 <p align="center"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>

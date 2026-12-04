@@ -19,6 +19,7 @@
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-works-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-works-desktop-dark.svg"><img src="./assets/atelier/chapter-en-works-desktop-light.svg" width="100%" alt="01 · Works"></picture></h2>
 
+<blockquote>
 <h3 align="left">Publications</h3>
 
 <blockquote>
@@ -377,6 +378,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 
 </details>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -384,6 +386,7 @@ Create Minecraft bots with a powerful, stable, and high level JavaScript API.<br
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-contributions-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-contributions-desktop-dark.svg"><img src="./assets/atelier/chapter-en-contributions-desktop-light.svg" width="100%" alt="02 · Contributions"></picture></h2>
 
+<blockquote>
 <h3 align="left">Contributor portfolio</h3>
 
 <blockquote>
@@ -401,7 +404,7 @@ Your lightweight open-source personal agent.<br>
 <tr><td align="left" valign="top" width="100%"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></strong> &nbsp;<code>Public</code><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/resource-rule-dark.svg"><img src="./assets/atelier/resource-rule-light.svg" width="100%" height="1" align="absmiddle" alt=""></picture><br>
 🙌 OpenHands: AI-Driven Development<br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,838</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 merged PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Create fork</a><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/language-dot-ed0504f70a48ffe9-dark.svg"><img src="./assets/atelier/language-dot-ed0504f70a48ffe9-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;TypeScript &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/stargazers"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;94,839</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/forks"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;12,730</a> &nbsp; · &nbsp; 1 merged PR &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands">Star on GitHub</a> &nbsp; · &nbsp; <a href="https://github.com/OpenHands/OpenHands/fork">Create fork</a><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Latest merged contribution · #17544 <a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a> · 2026-10-20<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;Latest observed PR · #17542 <a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a> · Closed</td></tr>
 </tbody></table>
@@ -574,6 +577,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 </details>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -581,6 +585,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-impact-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-impact-desktop-dark.svg"><img src="./assets/atelier/chapter-en-impact-desktop-light.svg" width="100%" alt="03 · Impact"></picture></h2>
 
+<blockquote>
 <p align="center">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-en-mobile-dark.svg">
@@ -632,6 +637,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 <tr><td align="left" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-check-circle-fill-dark.svg"><img src="./assets/atelier/native-check-circle-fill-light.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong><a href="https://github.com/Xalzeroph/Charterion/actions/runs/35580859757">Charterion</a></strong></td><td align="left" valign="middle"><code>Success</code><br>2026-09-21</td><td align="left" valign="middle"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/data-bar-ecef01900f36a819-dark.svg"><img src="./assets/atelier/data-bar-ecef01900f36a819-light.svg" width="112" height="20" align="absmiddle" alt="8/10 successful · 2 failed"></picture><br>8/10 successful · 2 failed</td></tr>
 </tbody></table>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -639,6 +645,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-evolution-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-evolution-desktop-dark.svg"><img src="./assets/atelier/chapter-en-evolution-desktop-light.svg" width="100%" alt="04 · Evolution"></picture></h2>
 
+<blockquote>
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html#spatial">
 <picture>
@@ -718,6 +725,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 </details>
 </blockquote>
+</blockquote>
 
 <hr>
 
@@ -725,6 +733,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 
 <h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/chapter-en-about-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/chapter-en-about-desktop-dark.svg"><img src="./assets/atelier/chapter-en-about-desktop-light.svg" width="100%" alt="05 · About"></picture></h2>
 
+<blockquote>
 <p align="center">Mathematical structures offer a common language for the natural universe and engineered systems. Science discovers and abstracts structures; engineering constructs and transforms them.</p>
 
 <p align="center"><sub>Chengdu Sichuan · Open to work</sub></p>
@@ -808,6 +817,7 @@ Practical notes on reproducible experiments, Git workflows, and research infrast
 </p>
 
 </details>
+</blockquote>
 </blockquote>
 
 <p align="center"><a href="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml"><img src="https://github.com/Xalzeroph/Xalzeroph/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>
