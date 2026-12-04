@@ -392,7 +392,7 @@ const record=(title,href,meta=[],description='',related=[],icon='file')=>({title
 // Native boundaries express actual grouping. Chapter artwork already supplies the
 // artistic hierarchy; no independent ornaments compete with the information.
 function groupFrame(body){return body?'<blockquote>\n'+body+'\n</blockquote>':'';}
-function chapterFrame(body){return body.filter(Boolean).join('\n\n');}
+function chapterFrame(body){return groupFrame(body.filter(Boolean).join('\n\n'));}
 const statusBadge=label=>label?'<code>'+esc(label)+'</code>':'';
 const inlineCount=count=>' · '+esc(num(count));
 // GitHub uses intrinsic table sizing. A real, responsive hairline separates
@@ -887,41 +887,68 @@ function panelFrame(content,theme,domain){
  return content.replace('</style>','</style>'+frame);
 }
 const savePanel=(name,content,theme,domain)=>save(name,panelFrame(content,theme,domain));
+// The chapter marks use recognizable editorial subjects rather than arbitrary
+// ornaments. They are illustrative symbols, not quantitative charts.
 function chapterGlyph(id,t,x,y,r){
- const p=(a,b)=>[x+a*r,y+b*r],L=(a,b,c,d,op=.85)=>line(...p(a,b),...p(c,d),t.accent,1.6,op),C=(a,b,rad,op=1)=>dot(...p(a,b),rad*r,t.accent,op);
+ const P=(a,b)=>[x+a*r,y+b*r], L=(a,b,c,d,op=.85)=>line(...P(a,b),...P(c,d),t.accent,1.9,op);
+ const C=(a,b,rad,ink=t.accent,op=1)=>dot(...P(a,b),rad*r,ink,op);
+ const B=(a,b,w,h,ink,opacity=.1,round=.1)=>rect(...P(a,b),w*r,h*r,ink,opacity,round*r);
+ const pathMark=(d,fill='none',opacity=1)=>'<path d="'+d+'" transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(r)+')" fill="'+fill+'" stroke="'+t.accent+'" stroke-width="'+fmt(1.8/r)+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+opacity+'"/>';
+ const O=(name,a,b,size,ink=t.accent)=>octicon(name,...P(a,b),size*r,ink);
  let b='';
  if(id==='works'){
-  for(const [a,z] of [[-.48,.1],[.48,.1],[0,-.50]]){
-   const pts=[[a,z-.34],[a+.43,z-.10],[a,z+.15],[a-.43,z-.10],[a-.43,z+.41],[a,z+.66],[a+.43,z+.41]];
-   for(const [u,v] of [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[5,6],[6,1],[2,5]])b+=L(...pts[u],...pts[v]);
-  }
+  // A repository/book, a folded paper and a package: the actual Works categories.
+  b+=B(-.98,-.64,.9,1.3,t.accent,.11,.11)+O('repo',-.92,-.51,.78);
+  b+=pathMark('M-.12 -.94H.46L.79 -.61V.31H-.12Z',t.quiet,.94)+pathMark('M.46 -.94V-.61H.79');
+  b+=L(.04,-.34,.59,-.34)+L(.04,-.12,.59,-.12,.64)+L(.04,.10,.39,.10,.55);
+  b+=B(.23,.23,.77,.75,t.alt,.15,.12)+O('package',.29,.29,.65,t.alt);
  }else if(id==='contributions'){
-  const pts=Array.from({length:6},(_,i)=>[.84*Math.cos(i*Math.PI/3),.84*Math.sin(i*Math.PI/3)]);
-  for(const [i,v] of pts.entries()){b+=L(0,0,...v,.62)+L(...v,...pts[(i+1)%6],.30)+C(...v,.10);}
-  b+=C(0,0,.15);
+  // A Git branch rejoins its upstream; colored nodes indicate collaboration.
+  b+=pathMark('M-.72 .88V-.88 M-.72 .53C-.72 .14 .56 .19 .56 -.25V-.65 M-.72 -.25C-.72 -.02 .56 -.03 .56 -.42', 'none',.9);
+  for(const [a,z] of [[-.72,.82],[-.72,-.78],[-.72,.05],[.56,-.58]]){b+=C(a,z,.17,t.quiet)+C(a,z,.09,t.accent);}
+  b+=B(.10,.37,.9,.65,t.alt,.10,.11)+O('git-merge',.23,.39,.60,t.alt);
  }else if(id==='impact'){
-  for(const radius of [.30,.58,.86])b+='<circle cx="'+x+'" cy="'+y+'" r="'+fmt(radius*r)+'" fill="none" stroke="'+t.accent+'" stroke-width="1.5" opacity="'+fmt(1-radius*.65)+'"/>';
-  b+=L(-.70,.70,.70,-.70)+C(0,0,.13)+C(.57,-.57,.09);
+  // Adoption bars and an explicit star distinguish recognition from activity.
+  b+=L(-.92,.81,.92,.81,.65)+L(-.92,.81,-.92,-.65,.45);
+  for(const [i,h] of [.43,.75,1.20].entries()){
+   const a=-.72+i*.50;b+=B(a,.78-h,.32,h,i===2?t.accent:t.alt,.30+i*.18,.055);
+   b+=L(a,.78-h,a+.32,.78-h,.85);
+  }
+  b+=O('star',.34,-.95,.62);
  }else if(id==='evolution'){
-  const pts=Array.from({length:48},(_,i)=>{const a=i/47*2*Math.PI;return [-.90+i/47*1.80,.42*Math.cos(a)-.20*i/47]});
-  b+='<path d="M'+pts.map(v=>p(...v).map(fmt).join(' ')).join(' L')+'" fill="none" stroke="'+t.accent+'" stroke-width="2" stroke-linecap="round"/>';
-  for(const i of [0,12,24,36,47])b+=C(...pts[i],.085);
- }else{
-  for(const a of [0,60,120])b+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+fmt(r*.92)+'" ry="'+fmt(r*.37)+'" transform="rotate('+a+' '+x+' '+y+')" fill="none" stroke="'+t.accent+'" stroke-width="1.5"/>';
-  b+=C(0,0,.13);
+  // Contribution calendar cells with a chronological path and activity peaks.
+  const cells=[[0,0,1,0,0],[1,2,0,1,0],[0,1,2,2,1],[1,0,1,2,3]];
+  for(let j=0;j<cells.length;j++)for(let i=0;i<cells[j].length;i++)b+=B(-.97+i*.38,-.83+j*.37,.29,.29,t.accent,.08+cells[j][i]*.19,.045);
+  b+=pathMark('M-.90 .84L-.51 .60L-.13 .72L.25 .29L.63 -.08L.94 -.57');
+  for(const [a,z] of [[-.90,.84],[-.13,.72],[.25,.29],[.94,-.57]])b+=C(a,z,.065,t.accent);
+  b+=L(.94,-.57,.64,-.57)+L(.94,-.57,.94,-.27);
+ }else if(id==='about'){
+  // Mathematical foundations, knowledge strata, and the X / ZERO / ALEPH identity.
+  for(const [i,z] of [.56,.10,-.36].entries()){
+   const a=.80-i*.19;
+   b+=pathMark('M0 '+(z-.28)+'L'+a+' '+z+'L0 '+(z+.28)+'L-'+a+' '+z+'Z',i===2?t.accent:t.quiet,.72);
+  }
+  b+=text(x,y-r*.65,'ℵ',r*.72,t.accent,{anchor:'middle',weight:600});
+  b+=L(0,-.32,0,.84,.5);
  }
  return b;
 }
 function chapterArt(l,theme,mobile,section,index){
- const {w,p,t,ty,g}=design(theme,mobile,section.domain),h=mobile?126:120,cy=h/2,rad=mobile?34:36,x=p+rad;
- const captions={works:['Research artifacts · repositories · Hub resources','研究成果 · 代码仓库 · Hub 资源'],contributions:['Open-source collaboration · contributions','开源协作 · 贡献记录'],impact:['Adoption · recognition · operations','采用情况 · 认可 · 工程运行'],evolution:['Time · activity · structural growth','时间 · 活跃度 · 结构演化'],about:['Identity · mathematics · systems','身份 · 数学 · 系统']};
- let b='<defs><linearGradient id="chapter" x1="0" x2="1"><stop stop-color="'+t.accent+'" stop-opacity=".14"/><stop offset=".6" stop-color="'+t.quiet+'" stop-opacity=".09"/><stop offset="1" stop-color="'+t.accent+'" stop-opacity=".025"/></linearGradient></defs><rect x="1.5" y="1.5" width="'+(w-3)+'" height="'+(h-3)+'" rx="12" fill="url(#chapter)" stroke="'+t.line+'" stroke-opacity=".48" stroke-width="1.5"/>';
- b+=chapterGlyph(section.id,t,x,cy,rad)+line(x+rad+g.close,cy-19,x+rad+g.close,cy+19,t.line,1,.42);
- const left=x+rad+g.group;
- b+=fitText(left,cy-7,String(index+1).padStart(2,'0')+' · '+section[l],ty.title,t.ink,w-left-p-10,{weight:650});
- b+=fitText(left,cy+ty.note+g.fine,T(l,...captions[section.id]),ty.note,t.muted,w-left-p-10,{weight:500});
- b+=line(p,h-3,w-p,h-3,t.accent,2.5,.78);
- return svg(w,h,section[l],b);
+ const {w,p,t,ty,g}=design(theme,mobile,section.domain);
+ const captions={works:['Papers · repositories · models and datasets','论文 · 代码仓库 · 模型与数据集'],contributions:['Pull requests · collaboration · upstream projects','合并请求 · 开源协作 · 上游项目'],impact:['Adoption · recognition · engineering operations','成果采用 · 官方认可 · 工程运行'],evolution:['Contribution history · milestones · growth','贡献历史 · 里程碑 · 结构演化'],about:['Identity · mathematical structures · systems','个人身份 · 数学结构 · 系统思想']};
+ const h=mobile?166:150,cy=h/2,r=mobile?40:46,x=w-p-r-8;
+ const title=section[l],caption=T(l,...captions[section.id]),number=String(index+1).padStart(2,'0');
+ const titleSize=ty.title+Math.round(ty.title*.12),left=p+Math.round(ty.number*1.52),available=x-r-left-g.group;
+ const titleY=cy-Math.round(ty.note*.36),captionRows=split(caption,available/ty.note);
+ const captionY=titleY+ty.note+g.close;
+ let b='<defs><linearGradient id="chapter-surface" x1="0" y1="0" x2="1" y2="0"><stop stop-color="'+t.quiet+'" stop-opacity=".17"/><stop offset=".70" stop-color="'+t.quiet+'" stop-opacity=".05"/><stop offset="1" stop-color="'+t.accent+'" stop-opacity=".13"/></linearGradient></defs><rect x="1.5" y="1.5" width="'+(w-3)+'" height="'+(h-3)+'" rx="12" fill="url(#chapter-surface)" stroke="'+t.line+'" stroke-opacity=".46" stroke-width="1.5"/>';
+ b+=text(p,titleY,number,ty.number,t.accent,{weight:500,spacing:.5});
+ b+=line(left-g.close,titleY-titleSize*.77,left-g.close,captionY+(captionRows.length-1)*g.noteLead,t.line,1,.35);
+ b+=fitText(left,titleY,title,titleSize,t.ink,available,{weight:650});
+ b+=labelLines(captionRows,left,captionY,ty.note,t.muted,g.noteLead,{weight:400});
+ b+=chapterGlyph(section.id,t,x,cy,r);
+ b+=line(p,h-5,w-p,h-5,t.line,.75,.24)+line(p,h-5,p+Math.min(available*.24,w*.15),h-5,t.accent,2.4,.78);
+ return svg(w,h,number+' · '+title,b);
 }
 const dataVisualPrimitives={svg,text,line,rect,dot,fitText,split,labelLines,measureText,sectionMetric,fmt,esc,num,T};
 for(const theme of Object.keys(themes))for(const mobile of [false,true]){
