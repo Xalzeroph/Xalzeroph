@@ -293,14 +293,17 @@ function buildTimeline(surfaces,markup,entries,clips,random,hub,{startPhase,minD
    if(n.kind==='move')travel(s,n.from,n.to);
    else if(n.kind==='corner'){
     const visible=n.from.x>=0&&n.from.x<=s.w&&n.from.y>=0&&n.from.y<=s.h;
-    if(visible&&n.from.face!==n.to.face){
-     // Rise from the real side-view crawl, pass through a frontal pose, and
-     // descend using the other side-view footage. No edge-on image scaling.
+    if(visible&&n.from.angle===0&&n.to.angle===0&&n.from.face!==n.to.face){
+     // Standing and frontal footage belongs to upright ground poses only.
      const p={...n.to,face:n.from.face};
      add(s,'crawl_up',n.from,p,clips.crawl_up.duration);
      add(s,'idle_belly',p,n.to,policy.turnTime,true);
      play(s,'crawl_down',n.to);
-    }else add(s,'crawl',n.from,n.to,policy.turnTime,true);
+    }else{
+     // Turn on a wall using the natural low-profile crawling silhouette.
+     // Never rotate an upright frog into a horizontal standing pose.
+     add(s,'crawl',n.from,n.to,policy.turnTime,true);
+    }
    }
    else{
     const p=n.from;
