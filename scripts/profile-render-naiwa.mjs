@@ -263,6 +263,17 @@ function featureDistance(a,b,mirror=false){
  }
  return cost;
 }
+// Cache exact endpoint costs for each immutable clip feature sequence.
+// The weak keys keep the tables scoped to the lifetime of the loaded motion data.
+const distanceProfiles=new WeakMap();
+function distanceProfile(features,target,mirror){
+ let targets=distanceProfiles.get(features);
+ if(!targets){targets=new WeakMap();distanceProfiles.set(features,targets);}
+ let profiles=targets.get(target);
+ if(!profiles){profiles=[];targets.set(target,profiles);}
+ const index=Number(mirror);
+ return profiles[index]??=Float64Array.from(features,f=>featureDistance(f,target,mirror));
+}
 function loopWindow(features){
  const n=features.length;
  if(n<3)return {lo:0,hi:n-1};
@@ -294,10 +305,11 @@ function loopPhase(runs,j,c,motion){
  };
  const A=before&&Math.abs(before.at+before.duration-v.at)<1e-5?target(before,true):null;
  const B=after&&Math.abs(v.at+v.duration-after.at)<1e-5?target(after,false):null;
+ const aCost=A?distanceProfile(features,A.f,A.mirror):null,bCost=B?distanceProfile(features,B.f,B.mirror):null;
  let best=Infinity,start=lo;
  for(let i=0;i<n;i++){
   const first=lo+i,last=lo+(i+count-1)%n;
-  const cost=(A?featureDistance(features[first],A.f,A.mirror):0)+(B?featureDistance(features[last],B.f,B.mirror):0);
+  const cost=(aCost?.[first]??0)+(bCost?.[last]??0);
   if(cost<best){best=cost;start=first;}
  }
  return {count,start,lo,n};
