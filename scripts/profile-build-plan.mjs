@@ -21,7 +21,7 @@ async function plan(){
   closure('./apply-profile-art-direction.mjs'),closure('./update-profile.mjs'),closure('./update-profile-platform.mjs')
  ]);
  // Known non-module inputs of the existing visual pipeline.
- const visualInput=f=>f.startsWith('assets/naiwa/')||f.startsWith('assets/hero-motion/')||f.startsWith('assets/atelier/')||f.startsWith('assets/profile-header-')||f==='scripts/atelier-scenes.py'||f==='scripts/build-naiwa-assets.py'||f==='scripts/pack-hero-orbit.py';
+ const visualInput=f=>f.startsWith('assets/naiwa/')||f.startsWith('assets/hero-motion/')||f.startsWith('assets/atelier/')||f.startsWith('assets/profile-header-')||f==='scripts/atelier-scenes.py'||f==='scripts/build-naiwa-assets.py'||f==='scripts/build-naiwa-motion.py'||f==='scripts/pack-hero-orbit.py';
  const renderOnly=changes.length>0&&changes.every(f=>!collect.has(f)&&!platform.has(f)&&(render.has(f)||visualInput(f)));
  return {refresh:!renderOnly,reason:renderOnly?'visual inputs only':'source or unclassified inputs',changes};
 }

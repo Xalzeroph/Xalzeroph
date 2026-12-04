@@ -1,5 +1,5 @@
 """Build native-rate, fixed-anchor and deduplicated Naiwa texture atlases."""
-import argparse, hashlib, json, math, statistics
+import subprocess, sys, argparse, hashlib, json, math, statistics
 from pathlib import Path
 from PIL import Image
 parser=argparse.ArgumentParser()
@@ -67,3 +67,5 @@ manifest['clips']['recover']={**base,'frames':len(seq),'sequence':seq,'duration'
 (out/'manifest.json').write_text(json.dumps(manifest,separators=(',',':'))+'\n',encoding='utf-8')
 (out/'SOURCE-LICENSE.txt').write_text((args.original/'LICENSE').read_text(encoding='utf-8')+'\n\nSee manifest.json for source provenance and unresolved media rights.\n',encoding='utf-8')
 print('ATLAS',len(manifest['clips']),sum(x['frames'] for x in manifest['clips'].values()),sum(x['unique'] for k,x in manifest['clips'].items() if k!='recover'),sum(p.stat().st_size for p in out.glob('*.webp')))
+
+subprocess.run([sys.executable,str(Path(__file__).with_name("build-naiwa-motion.py")),str(out)],check=True)
