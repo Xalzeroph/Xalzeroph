@@ -147,7 +147,6 @@ function sharedBrand(l){
  centered(t('Mathematical structures provide a common language for nature and engineering. Science discovers and describes these structures; engineering uses them to design and build systems.','数学结构是认识自然与构建工程系统的共同语言。科学发现并描述结构，工程运用结构来设计和构建系统。')),
  [I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).length?centered('<sub>'+[I.location,I.company,I.hireable?t('Open to work','开放合作'):null].filter(Boolean).map(esc).join(' · ')+'</sub>'):'',
  details(t('X / ZERO / ALEPH','X / ZERO / ALEPH'),picture('identity-meaning-'+l,t('X / ZERO / ALEPH','X / ZERO / ALEPH'))+'\n\n'+centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'))),
- centered('<img src="./assets/profile-maodie-pixel.svg" width="100%" alt="'+t('Animated desk pet','动态桌宠')+'">')
  ].filter(Boolean).join('\n\n'),footer:picture('footer-'+l,t('From the unknown, through zero, toward infinity.','从未知，经零，走向无穷。'))};
 }
 // The chapter marks use recognizable editorial subjects rather than arbitrary

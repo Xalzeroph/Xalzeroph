@@ -11,6 +11,7 @@ import {createPanelRenderer} from './profile-render-panels.mjs';
 import {createNativeRenderer} from './profile-render-native.mjs';
 import {renderReadme} from './profile-render-readme.mjs';
 import {createRenderPlan} from './profile-render-plan.mjs';
+import {compileNaiwaWorld} from './profile-render-naiwa.mjs';
 
 // Composition root: one snapshot, one artifact plan, and one asset executor.
 export async function buildProfile(ROOT){
@@ -29,11 +30,14 @@ export async function buildProfile(ROOT){
  const spatial=contributionScene(D.contributions.current.days,D.contributions.current.from,false);
  const brands=Object.fromEntries(['en','zh'].map(l=>[l,identity.sharedBrand(l)]));
  // Compose both locales first; native components register their semantic assets.
- const pages=['en','zh'].map(l=>[l==='en'?'README.md':'README.zh-CN.md',renderReadme(l,brands[l],model,native,identity)]);
+ let pages=['en','zh'].map(l=>[l==='en'?'README.md':'README.zh-CN.md',renderReadme(l,brands[l],model,native,identity)]);
  const sources={header:hash(astronomy),icons:hash(JSON.stringify(octicons)),anchors,...Object.fromEntries(images)};
  const jobs=createRenderPlan({model,identity,panels,native,icons,octicons,sources});
+ const nai=await compileNaiwaWorld(ROOT,pages,jobs);
+ pages=nai.pages;
  const {reused,rendered}=await assets.execute(jobs,signature);
  await Promise.all([
+  assets.write(path.join(ROOT,'data','profile','naiwa-world.json'),JSON.stringify(nai.world,null,2)+'\n'),
   assets.write(path.join(ROOT,'data','profile','contribution-scene.json'),JSON.stringify({snapshotHash:D.snapshotHash,...spatial,route:spatial.route.map(v=>({index:v.index,pathIndex:v.pathIndex}))})+'\n'),
   assets.write(path.join(ROOT,'data','profile','brand.json'),JSON.stringify(brands,null,2)+'\n'),
   assets.write(path.join(ROOT,'data','profile','hub-presentation.json'),JSON.stringify(model.hubPresentation,null,2)+'\n'),
