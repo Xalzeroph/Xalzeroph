@@ -1,7 +1,7 @@
 {
   "version": 5,
   "hubHash": "e35cbc5aeefb414d191af14ed06c00d64bb3e2eec46d32df204cd69ea4f2944a",
-  "sourceHash": "44a8de81cb820d6b4ff1008e23ac65c4e18ef2db0b2770e5f1284798e5d9dcc6",
+  "sourceHash": "071b8dac4dee54f5c98826740b2a56cbafa2d0d573bf63bb9ab28d7e408cea76",
   "snapshot": {
     "date": "2026-12-04",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -75,7 +75,7 @@
       "stars": 12,
       "forks": 2,
       "active30": 2,
-      "contributions365": 2255,
+      "contributions365": 2257,
       "activeDays365": 48,
       "releases": 4,
       "externalPullRequests": 415
@@ -462,7 +462,45 @@
         "orcid": {
           "id": "0009-0000-1782-2981",
           "url": "https://orcid.org/0009-0000-1782-2981"
-        }
+        },
+        "pinnedRepositories": [
+          {
+            "nameWithOwner": "Xalzeroph/Charterion",
+            "name": "Charterion",
+            "url": "https://github.com/Xalzeroph/Charterion",
+            "description": "Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.",
+            "isFork": false,
+            "archived": false,
+            "stars": 5,
+            "forks": 2,
+            "language": "TypeScript",
+            "license": "Apache-2.0"
+          },
+          {
+            "nameWithOwner": "Xalzeroph/AnchorBell",
+            "name": "AnchorBell",
+            "url": "https://github.com/Xalzeroph/AnchorBell",
+            "description": "AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.",
+            "isFork": false,
+            "archived": false,
+            "stars": 3,
+            "forks": 0,
+            "language": "Rust",
+            "license": "Apache-2.0"
+          },
+          {
+            "nameWithOwner": "Xalzeroph/Noetrium",
+            "name": "Noetrium",
+            "url": "https://github.com/Xalzeroph/Noetrium",
+            "description": "Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.",
+            "isFork": false,
+            "archived": false,
+            "stars": 1,
+            "forks": 0,
+            "language": "Python",
+            "license": "Apache-2.0"
+          }
+        ]
       },
       "achievements": [
         {
@@ -631,7 +669,7 @@
             "license": "",
             "homepage": "",
             "createdAt": "2026-09-02T01:04:59Z",
-            "pushedAt": "2026-12-04T02:23:36Z",
+            "pushedAt": "2026-12-04T02:53:15Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -2619,7 +2657,7 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50534,
+              "stars": 50535,
               "forks": 8799,
               "topics": [
                 "agent-framework",
@@ -2651,8 +2689,8 @@
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59333,
-              "impactScore": 624.888478
+              "adoptionSignal": 59334,
+              "impactScore": 624.883734
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -2661,8 +2699,8 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 94835,
-              "forks": 12729,
+              "stars": 94836,
+              "forks": 12730,
               "topics": [
                 "agent",
                 "artificial-intelligence",
@@ -2682,8 +2720,8 @@
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107564,
-              "impactScore": 545.199702
+              "adoptionSignal": 107566,
+              "impactScore": 545.195414
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -2701,7 +2739,7 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-04T01:41:19Z",
+              "pushedAt": "2026-12-04T02:44:49Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
@@ -2709,7 +2747,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12834,
-              "impactScore": 462.835981
+              "impactScore": 462.83105
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -2858,7 +2896,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50534,
+            "stars": 50535,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -2880,7 +2918,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29229,
+            "stars": 29230,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -2891,7 +2929,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19367,
+            "stars": 19369,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -2902,7 +2940,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 94835,
+            "stars": 94836,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3804,7 +3842,7 @@
         "from": "2025-12-05T00:00:00.000Z",
         "to": "2026-12-04T23:59:59.000Z",
         "summary": {
-          "total": 2255,
+          "total": 2257,
           "activeDays": 48,
           "maxDay": 657,
           "longestStreak": 15
@@ -5268,7 +5306,7 @@
           ],
           [
             "2026-12-04",
-            41
+            43
           ]
         ]
       },
@@ -6912,8 +6950,8 @@
           "systems": {
             "count": 6,
             "coverage": 1,
-            "entropy": 0.9265412131536667,
-            "targetCoverage": 0.9282465941045868
+            "entropy": 0.926538106821014,
+            "targetCoverage": 0.9282460970913623
           },
           "languages": {
             "count": 1,
@@ -6929,27 +6967,27 @@
           },
           "recentRepositories": {
             "count": 5,
-            "coverage": 0.9690330309856753,
+            "coverage": 0.9690330309856754,
             "entropy": 0.911910568371434,
             "targetCoverage": 0.9259056909394294
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932452486930486,
-            "targetCoverage": 0.9389192397908879
+            "entropy": 0.99324511425166,
+            "targetCoverage": 0.9389192182802656
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915303689783904,
-            "targetCoverage": 0.9386448590365425
+            "entropy": 0.9915302455354598,
+            "targetCoverage": 0.9386448392856737
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319146147114036,
-            "entropy": 0.7682098813615711,
-            "targetCoverage": 0.9029135810178515
+            "coverage": 0.9319145513821968,
+            "entropy": 0.7682100746503282,
+            "targetCoverage": 0.9029136119440525
           },
           "releases": {
             "count": 4,
@@ -7086,5 +7124,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-04T02:24:09.367Z"
+  "generatedAt": "2026-12-04T02:53:52.183Z"
 }

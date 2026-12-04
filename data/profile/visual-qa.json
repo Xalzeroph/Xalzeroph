@@ -1,9 +1,9 @@
 {
   "contract": "profile-visual-qa-v2",
-  "renderContract": 92,
+  "renderContract": 93,
   "scope": "published-readme-svg-inventory",
   "summary": {
-    "surfaces": 483,
+    "surfaces": 397,
     "animated": 25,
     "totalAnimations": 2332
   },
@@ -3089,622 +3089,6 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/frame-evolution-chapter-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-evolution-chapter-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-evolution-chapter-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-evolution-chapter-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-evolution-table-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-evolution-table-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-evolution-table-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-evolution-table-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-health-table-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-health-table-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-health-table-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-health-table-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-identity-chapter-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-identity-chapter-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-identity-chapter-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-identity-chapter-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-impact-chapter-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-impact-chapter-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-impact-chapter-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-impact-chapter-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-chapter-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-chapter-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-chapter-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-chapter-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-entry-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 8,
-      "aspect": 95,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-entry-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 8,
-      "aspect": 95,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-entry-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 8,
-      "aspect": 38.75,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-entry-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 8,
-      "aspect": 38.75,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-table-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-table-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-table-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-relations-table-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-chapter-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-chapter-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 18,
-      "aspect": 42.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-chapter-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-chapter-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 18,
-      "aspect": 17.2222,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-entry-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 8,
-      "aspect": 95,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-entry-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 8,
-      "aspect": 95,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-entry-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 8,
-      "aspect": 38.75,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-entry-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 8,
-      "aspect": 38.75,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-table-desktop-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-table-desktop-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 760,
-      "height": 12,
-      "aspect": 63.3333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-table-mobile-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/frame-systems-table-mobile-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 310,
-      "height": 12,
-      "aspect": 25.8333,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
       "file": "assets/atelier/health-en-desktop-dark.svg",
       "locales": [
         "en"
@@ -4439,8 +3823,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4453,8 +3837,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4467,8 +3851,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4481,8 +3865,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4495,8 +3879,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4509,8 +3893,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4523,8 +3907,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4537,8 +3921,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4551,8 +3935,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4565,8 +3949,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4747,8 +4131,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4761,8 +4145,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4775,8 +4159,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4789,8 +4173,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4803,8 +4187,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4817,8 +4201,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4831,8 +4215,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4845,8 +4229,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4859,8 +4243,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4873,8 +4257,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4887,8 +4271,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4901,8 +4285,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4915,8 +4299,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4929,8 +4313,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4943,8 +4327,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4957,8 +4341,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4971,8 +4355,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4985,8 +4369,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -4999,8 +4383,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -5013,8 +4397,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -5027,8 +4411,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -5041,8 +4425,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -5055,8 +4439,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -5069,8 +4453,8 @@
         "zh"
       ],
       "width": 16,
-      "height": 20,
-      "aspect": 0.8,
+      "height": 16,
+      "aspect": 1,
       "animationCount": 0,
       "textCount": 0,
       "shapeCount": 1,
@@ -5598,562 +4982,6 @@
       "animationCount": 0,
       "textCount": 28,
       "shapeCount": 15,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-0b9e841f65c33a16-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-0b9e841f65c33a16-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-0ed971adc344e542-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 73,
-      "height": 20,
-      "aspect": 3.65,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-0ed971adc344e542-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 73,
-      "height": 20,
-      "aspect": 3.65,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-2101a84b64ee4a16-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 62,
-      "height": 20,
-      "aspect": 3.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-2101a84b64ee4a16-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 62,
-      "height": 20,
-      "aspect": 3.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-33a003cb779685cc-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 44,
-      "height": 20,
-      "aspect": 2.2,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-33a003cb779685cc-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 44,
-      "height": 20,
-      "aspect": 2.2,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-350e135e59c54e1d-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 38,
-      "height": 20,
-      "aspect": 1.9,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-350e135e59c54e1d-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 38,
-      "height": 20,
-      "aspect": 1.9,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-501b910ac166a865-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 62,
-      "height": 20,
-      "aspect": 3.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-501b910ac166a865-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 62,
-      "height": 20,
-      "aspect": 3.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-638998c1bfbe4ce6-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 38,
-      "height": 20,
-      "aspect": 1.9,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-638998c1bfbe4ce6-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 38,
-      "height": 20,
-      "aspect": 1.9,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-684b0bd3c5956a4d-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-684b0bd3c5956a4d-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-7af19f3113c4bc5e-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 29,
-      "height": 20,
-      "aspect": 1.45,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-7af19f3113c4bc5e-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 29,
-      "height": 20,
-      "aspect": 1.45,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-973248f00799c86e-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 51,
-      "height": 20,
-      "aspect": 2.55,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-973248f00799c86e-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 51,
-      "height": 20,
-      "aspect": 2.55,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-9e8d5a6560212e96-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 38,
-      "height": 20,
-      "aspect": 1.9,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-9e8d5a6560212e96-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 38,
-      "height": 20,
-      "aspect": 1.9,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-a4ada760290d1cc6-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 55,
-      "height": 20,
-      "aspect": 2.75,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-a4ada760290d1cc6-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 55,
-      "height": 20,
-      "aspect": 2.75,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-bd8d827149f3f1e3-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-bd8d827149f3f1e3-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-c0775a67b5c4d337-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-c0775a67b5c4d337-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-cbc9ec6155afbd9d-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-cbc9ec6155afbd9d-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d0ca4bba39288f30-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 62,
-      "height": 20,
-      "aspect": 3.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d0ca4bba39288f30-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 62,
-      "height": 20,
-      "aspect": 3.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d5f1d7d56a1c4d51-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d5f1d7d56a1c4d51-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d70f45d2ed2e3724-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d70f45d2ed2e3724-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 22,
-      "height": 20,
-      "aspect": 1.1,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d9efbf068f762e9a-dark.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d9efbf068f762e9a-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 50,
-      "height": 20,
-      "aspect": 2.5,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d9fb996da7036afb-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 44,
-      "height": 20,
-      "aspect": 2.2,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-d9fb996da7036afb-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 44,
-      "height": 20,
-      "aspect": 2.2,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-fb600f2382e9c720-dark.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 66,
-      "height": 20,
-      "aspect": 3.3,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/status-fb600f2382e9c720-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 66,
-      "height": 20,
-      "aspect": 3.3,
-      "animationCount": 0,
-      "textCount": 1,
-      "shapeCount": 1,
       "reducedMotion": true
     },
     {
