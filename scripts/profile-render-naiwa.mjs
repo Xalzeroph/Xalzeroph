@@ -177,6 +177,7 @@ function directedRoute(surface,descending,random){
  return {nodes,start,end:current};
 }
 function outsideTurn(surface,from,to,edge){
+ if(from.x===to.x&&from.y===to.y)return [{kind:'corner',from,to}];
  const y=edge==='bottom'?surface.h+surface.geometry.radius:-surface.geometry.radius;
  const a=pose(from.x,y,0,Math.sign(to.x-from.x)),b=pose(to.x,y,0,a.face);
  return [{kind:'corner',from,to:a},{kind:'move',from:a,to:b},{kind:'corner',from:b,to}];
@@ -299,7 +300,7 @@ function buildTimeline(surfaces,markup,entries,clips,random,palettes,coverage,hu
   for(const n of nodes){
    if(n.kind==='move')travel(s,n.from,n.to);
    else if(n.kind==='corner'){
-    const visible=n.from.y>=0&&n.from.y<=s.h;
+    const visible=n.from.x>=0&&n.from.x<=s.w&&n.from.y>=0&&n.from.y<=s.h;
     if(visible&&n.from.face!==n.to.face){
      // Rise from the real side-view crawl, pass through a frontal pose, and
      // descend using the other side-view footage. No edge-on image scaling.
@@ -589,24 +590,40 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const palettes=habitatPalette(surfaces,random),coverage=new Map([...palettes].map(([k])=>[k,new Set()]));
    const hubs=surfaces.map(s=>{const d=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),u=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');return {s,d,u};}).filter(v=>v.d&&v.u).map(v=>({...v,distance:Math.abs(v.d.from.x-v.u.from.x)/v.s.size})).filter(v=>v.distance>=2*v.s.geometry.radius/v.s.size&&v.distance<=3.5*v.s.geometry.radius/v.s.size).sort((a,b)=>a.distance-b.distance);
    const hub=hubs[0]?.s.name;
-   // Each individual explores an overlapping subgraph. Every sampled surface
-   // is assigned once before optional social overlap; no all-pairs route
-   // duplication or per-component behavior.
-   const count=Math.max(0,target-(home?1:0)),assigned=Array.from({length:count},()=>new Set()),loads=Array(count).fill(0);
-   if(count){
-    for(const surface of surfaces.filter(s=>s.entry.primary))for(let i=0;i<count;i++){assigned[i].add(surface);loads[i]+=surface.h/surface.size;}
-    for(const surface of shuffle(surfaces.filter(s=>!s.entry.primary),random)){
-     const cost=(surface.ledge===undefined?surface.h:surface.w)/surface.size;
-     let best=0;for(let i=1;i<count;i++)if(loads[i]<loads[best])best=i;
-     assigned[best].add(surface);loads[best]+=cost;
-     if(count>1&&random()<1/Math.sqrt(surfaces.length)){
-      let peer=(best+1)%count;for(let i=0;i<count;i++)if(i!==best&&loads[i]<loads[peer])peer=i;
-      assigned[peer].add(surface);loads[peer]+=cost;
-     }
+   // Contiguous, workload-balanced subgraphs keep the population dispersed
+   // and make every surface recurrently visible without every actor visiting
+   // every location. Neighboring routes overlap at one economical boundary.
+   const count=Math.max(0,target-(home?1:0));
+   const cost=surface=>{
+    let seconds=0;
+    const palette=palettes.get(surface.name)||[];
+    const mood=palette.length?palette.reduce((sum,i)=>sum+moodCycle[i].reduce((t,v)=>t+manifest.clips[typeof v==='string'?v:v.clip].duration,0),0)/palette.length:0;
+    for(const descending of [true,false])for(const n of directedRoute(surface,descending,()=>.5).nodes){
+     if(n.kind==='move')seconds+=Math.hypot(n.to.x-n.from.x,n.to.y-n.from.y)/(surface.size*policy.bodySpeed);
+     else if(n.kind==='perch')seconds+=manifest.clips.crawl_up.duration+manifest.clips.crawl_down.duration+mood;
+     else seconds+=policy.turnTime;
     }
+    return seconds;
+   };
+   const work=surfaces.map(cost),routesets=[];
+   let cursor=0,remaining=work.reduce((a,b)=>a+b,0);
+   for(let i=0;i<count;i++){
+    const from=cursor,goal=remaining/(count-i);
+    let load=0;
+    while(cursor<surfaces.length-(count-i-1)){
+     if(cursor>from&&Math.abs(load-goal)<=Math.abs(load+work[cursor]-goal))break;
+     load+=work[cursor++];
+    }
+    routesets.push({from,end:cursor});remaining-=load;
    }
-   const routes=assigned.map((set,id)=>{
-    const route=surfaces.filter(s=>set.has(s));
+   if(routesets.length)routesets.at(-1).end=surfaces.length;
+   for(let i=1;i<routesets.length;i++){
+    const boundary=routesets[i].from;
+    if(work[boundary-1]<=work[boundary])routesets[i].from--;
+    else routesets[i-1].end++;
+   }
+   const routes=routesets.map(({from,end},id)=>{
+    const route=surfaces.slice(from,end);
     return buildTimeline(route,markup,route.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id),palettes,coverage,hub);
    });
    if(home){
