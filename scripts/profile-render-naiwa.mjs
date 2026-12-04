@@ -769,32 +769,48 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    // the actor's closed route; no fixed number of shared destinations.
    const socialActions=model.graph.social.get('idle_belly');
    const interactionTime=model.socialDwell;
-   const walks=sets.map((set,id)=>{
-    const stream=randomStream(seed+'|'+id),primary=order(set,stream),walk=[...primary];
-    const pool=new Set([...visited.keys()].filter(s=>social.has(s)&&!set.has(s)));
-    let workload=loads[id];
-    while(pool.size){
-     const candidates=[];
-     for(const candidate of pool){
-      const costs=walk.map((u,i)=>{
-       const v=walk[(i+1)%walk.length];
-       return gapDuration(markup,u.entry,candidate.entry,model.turnTime)+gapDuration(markup,candidate.entry,v.entry,model.turnTime)-gapDuration(markup,u.entry,v.entry,model.turnTime)+work.get(candidate)+interactionTime;
-      });
-      if(!costs.length)continue;
-      const min=Math.min(...costs);
-      const potential=Math.log1p(socialActions.length);
-      const weight=potential*Math.exp(-min/(interactionTime+model.restTime))/visited.get(candidate);
-      candidates.push({candidate,costs,min,weight});
-     }
-     // Stopping preserves the already-covered route and its available time.
-     // Its mass grows continuously with accumulated service time.
-     const stop={weight:workload/(interactionTime+model.restTime)};
-     const chosen=weightedChoice([...candidates,stop],c=>c.weight,stream);
+   const primaries=sets.map((set,id)=>{
+    const stream=randomStream(seed+'|'+id);
+    return {id,set,stream,primary:order(set,stream)};
+   });
+   const options=(walk,pool,workload,history)=>{
+    const candidates=[];
+    for(const candidate of pool){
+     const costs=walk.map((u,i)=>{
+      const v=walk[(i+1)%walk.length];
+      return gapDuration(markup,u.entry,candidate.entry,model.turnTime)+gapDuration(markup,candidate.entry,v.entry,model.turnTime)-gapDuration(markup,u.entry,v.entry,model.turnTime)+work.get(candidate)+interactionTime;
+     });
+     if(!costs.length)continue;
+     const min=Math.min(...costs),potential=Math.log1p(socialActions.length);
+     const weight=potential*Math.exp(-min/(interactionTime+model.restTime))/history.get(candidate);
+     candidates.push({candidate,costs,min,weight});
+    }
+    return {candidates,stop:{weight:workload/(interactionTime+model.restTime)}};
+   };
+   // For a repeating static world, condition the exploration distribution
+   // on at least one shared visit when positive opportunities exist.
+   // Compute the exact first-event mass under the original stop policy.
+   const prefix=new Map(visited),firstEvents=[];let survival=1;
+   for(const {id,set,primary} of primaries){
+    const pool=[...prefix.keys()].filter(s=>social.has(s)&&!set.has(s));
+    const {candidates,stop}=options(primary,pool,loads[id],prefix);
+    const weight=candidates.reduce((sum,c)=>sum+c.weight,0),mass=weight/(weight+stop.weight);
+    if(weight>0)firstEvents.push({id,weight:survival*mass});
+    survival*=1-mass;
+    for(const s of set)prefix.set(s,(prefix.get(s)||0)+1);
+   }
+   const first=weightedChoice(firstEvents,e=>e.weight,random)?.id;
+   const walks=primaries.map(({id,set,stream,primary})=>{
+    const walk=[...primary],pool=new Set([...visited.keys()].filter(s=>social.has(s)&&!set.has(s)));
+    let workload=loads[id],mustShare=id===first;
+    while(pool.size&&(first===undefined||id>=first)){
+     const {candidates,stop}=options(walk,pool,workload,visited);
+     const chosen=weightedChoice(mustShare?candidates:[...candidates,stop],c=>c.weight,stream);
      if(!chosen||chosen===stop)break;
      const {candidate,costs,min}=chosen;
      const k=weightedChoice(costs.map((cost,index)=>({cost,index})),v=>Math.exp(-(v.cost-min)/interactionTime),stream).index;
      walk.splice(k+1,0,candidate);pool.delete(candidate);hub.set(candidate.name,undefined);
-     workload+=costs[k];visited.set(candidate,visited.get(candidate)+1);
+     workload+=costs[k];visited.set(candidate,visited.get(candidate)+1);mustShare=false;
     }
     for(const surface of set)visited.set(surface,(visited.get(surface)||0)+1);
     return {id,primary,walk};
