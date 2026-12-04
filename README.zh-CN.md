@@ -56,8 +56,16 @@
 </a>
 </p>
 
-<details>
-<summary><b>工程结构与依赖</b></summary>
+<p align="center">
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="./assets/atelier/source-composition-zh-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/source-composition-zh-desktop-dark.svg">
+  <img src="./assets/atelier/source-composition-zh-desktop-light.svg" width="100%" alt="精确源码构成">
+</picture>
+</p>
+
+<h3 align="center">工程结构与依赖</h3>
 
 <details>
 <summary><b>完整源码分区</b></summary>
@@ -208,6 +216,9 @@
 
 </details>
 
+<details>
+<summary><b>共同声明包依赖</b></summary>
+
 <p align="center">
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/typed-relations-zh-mobile-dark.svg">
@@ -220,7 +231,7 @@
 </details>
 
 <details>
-<summary><b>版本发布记录</b></summary>
+<summary><b>版本发布记录 · 4</b></summary>
 
 <table align="center" width="100%"><tbody>
 <tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-tag-dark.svg"><img src="./assets/atelier/native-tag-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>Noetrium</strong></td></tr>
@@ -268,11 +279,8 @@
 <details>
 <summary><b>PR 编年记录</b></summary>
 
-<details>
-<summary><b>browser-use/browser-harness · 3</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>browser-use/browser-harness · 3</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/browser-harness/pull/835">fix(ipc): preserve live Unix daemon endpoints</a></strong><br>
 <sub>browser-use/browser-harness #835 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/browser-harness/pull/834">fix(recorder): use event activity for idle rollover</a></strong><br>
@@ -281,39 +289,24 @@
 <sub>browser-use/browser-harness #832 · 已关闭 · 2026-12-02</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>zai-org/Open-AutoGLM · 2</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>zai-org/Open-AutoGLM · 2</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/427">fix(hdc): isolate screenshot temp files</a></strong><br>
 <sub>zai-org/Open-AutoGLM #427 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/zai-org/Open-AutoGLM/pull/425">fix(adb): report failed app launches</a></strong><br>
 <sub>zai-org/Open-AutoGLM #425 · 已关闭 · 2026-12-02</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>OpenHands/OpenHands · 2</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>OpenHands/OpenHands · 2</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/OpenHands/OpenHands/pull/17542">fix(cloud): retry failed sandbox resumes</a></strong><br>
 <sub>OpenHands/OpenHands #17542 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/OpenHands/OpenHands/pull/17544">ci(docker): verify agent server version in image</a></strong><br>
 <sub>OpenHands/OpenHands #17544 · 已合并 · 2026-10-20</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>00zero-zero/research-reproducibility-notes · 5</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>00zero-zero/research-reproducibility-notes · 5</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/25">docs: add artifact retention policy</a></strong><br>
 <sub>00zero-zero/research-reproducibility-notes #25 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/24">docs: add experiment failure taxonomy</a></strong><br>
@@ -326,13 +319,8 @@
 <sub>00zero-zero/research-reproducibility-notes #22 · 已关闭 · 2026-12-02</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>00zero-zero/github-collaboration-lab · 6</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>00zero-zero/github-collaboration-lab · 6</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/32">docs: add release tag integrity guide</a></strong><br>
 <sub>00zero-zero/github-collaboration-lab #32 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/39">ci: validate Markdown</a></strong><br>
@@ -347,13 +335,8 @@
 <sub>00zero-zero/github-collaboration-lab #28 · 已关闭 · 2026-12-02</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>00zero-zero/agent-runtime-engineering-notes · 37</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>00zero-zero/agent-runtime-engineering-notes · 37</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/21">docs: add runtime backpressure guide</a></strong><br>
 <sub>00zero-zero/agent-runtime-engineering-notes #21 · 已关闭 · 2026-12-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/73">docs: add metric provenance guide</a></strong><br>
@@ -430,13 +413,8 @@
 <sub>00zero-zero/agent-runtime-engineering-notes #38 · 已合并 · 2026-09-22</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>PrismarineJS/mineflayer · 10</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>PrismarineJS/mineflayer · 10</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4150">fix: remove stale sleep listener after bed timeout</a></strong><br>
 <sub>PrismarineJS/mineflayer #4150 · 开放中 · 2026-11-17</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/PrismarineJS/mineflayer/pull/4156">fix(bed): remove sleep listener after timeout</a></strong><br>
@@ -459,57 +437,35 @@
 <sub>PrismarineJS/mineflayer #4152 · 开放中 · 2026-10-03</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>isaac-sim/IsaacLab · 2</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>isaac-sim/IsaacLab · 2</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7901">fix(physx): handle collection deletion events safely</a></strong><br>
 <sub>isaac-sim/IsaacLab #7901 · 开放中 · 2026-10-19</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7902">fix(frame-transformer): keep duplicate implicit offsets distinct</a></strong><br>
 <sub>isaac-sim/IsaacLab #7902 · 已合并 · 2026-09-21</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>huggingface/lerobot · 2</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>huggingface/lerobot · 2</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/huggingface/lerobot/pull/4680">Fix programmatic policy loading of checkpoint processors</a></strong><br>
 <sub>huggingface/lerobot #4680 · 开放中 · 2026-10-02</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/huggingface/lerobot/pull/4683">fix(record): persist action returned by robot</a></strong><br>
 <sub>huggingface/lerobot #4683 · 开放中 · 2026-09-23</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>HKUDS/nanobot · 2</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>HKUDS/nanobot · 2</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5867">fix(files): decode BOM-marked text correctly</a></strong><br>
 <sub>HKUDS/nanobot #5867 · 已合并 · 2026-09-22</sub></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/HKUDS/nanobot/pull/5868">fix(exec): invoke quoted Windows executable without arguments</a></strong><br>
 <sub>HKUDS/nanobot #5868 · 已合并 · 2026-09-22</sub></td></tr>
 </tbody></table>
 
-</details>
-
-<details>
-<summary><b>browser-use/jev-ultrafast · 1</b></summary>
-
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>合并请求</strong></td></tr>
+<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-dark.svg"><img src="./assets/atelier/native-git-pull-request-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>browser-use/jev-ultrafast · 1</strong></td></tr>
 <tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-pull-request-closed-dark.svg"><img src="./assets/atelier/native-git-pull-request-closed-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/browser-use/jev-ultrafast/pull/121">fix(browser): close target when initialization fails</a></strong><br>
 <sub>browser-use/jev-ultrafast #121 · 已关闭 · 2026-09-22</sub></td></tr>
 </tbody></table>
-
-</details>
 
 </details>
 
@@ -524,13 +480,13 @@
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-mobile-dark.svg">
   <source media="(max-width: 640px)" srcset="./assets/atelier/impact-zh-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/impact-zh-desktop-dark.svg">
-  <img src="./assets/atelier/impact-zh-desktop-light.svg" width="100%" alt="采用规模、观测星标历史及源码构成">
+  <img src="./assets/atelier/impact-zh-desktop-light.svg" width="100%" alt="采用规模与观测星标历史">
 </picture>
 </p>
 
 <h3 align="center">官方成就</h3>
 
-<p align="center"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="56" height="56" alt="Galaxy Brain ×4"> Galaxy Brain ×4</a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="56" height="56" alt="Pair Extraordinaire ×1"> Pair Extraordinaire</a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="56" height="56" alt="Pull Shark ×3"> Pull Shark ×3</a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="56" height="56" alt="Quickdraw ×1"> Quickdraw</a> &nbsp; <a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="56" height="56" alt="YOLO ×1"> YOLO</a></p>
+<table align="center" width="100%"><tbody><tr><td align="center" valign="top" width="20%"><a href="https://github.com/Xalzeroph?achievement=galaxy-brain&amp;tab=achievements"><img src="https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png" width="56" height="56" alt="Galaxy Brain ×4"><br><sub>Galaxy Brain ×4</sub></a></td><td align="center" valign="top" width="20%"><a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png" width="56" height="56" alt="Pair Extraordinaire ×1"><br><sub>Pair Extraordinaire</sub></a></td><td align="center" valign="top" width="20%"><a href="https://github.com/Xalzeroph?achievement=pull-shark&amp;tab=achievements"><img src="https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png" width="56" height="56" alt="Pull Shark ×3"><br><sub>Pull Shark ×3</sub></a></td><td align="center" valign="top" width="20%"><a href="https://github.com/Xalzeroph?achievement=quickdraw&amp;tab=achievements"><img src="https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png" width="56" height="56" alt="Quickdraw ×1"><br><sub>Quickdraw</sub></a></td><td align="center" valign="top" width="20%"><a href="https://github.com/Xalzeroph?achievement=yolo&amp;tab=achievements"><img src="https://github.githubassets.com/assets/yolo-default-be0bbff04951.png" width="56" height="56" alt="YOLO ×1"><br><sub>YOLO</sub></a></td></tr></tbody></table>
 
 <details>
 <summary><b>独立影响维度</b></summary>
@@ -604,87 +560,87 @@
 <summary><b>其他历史里程碑</b></summary>
 
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>2026-12</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>native</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 1 派生</a></strong><br>
-<sub>2026-12-02 · 观测日期 · 派生里程碑</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>research-platform</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>graphics</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>vector</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>blender</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>figures</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>minecraft</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 2 派生</a></strong><br>
-<sub>2026-12-02 · 观测日期 · 派生里程碑</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>scientific-workflows</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>mcfig</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>scientific</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements">Pair Extraordinaire</a></strong><br>
-<sub>2026-12-02 · 观测日期 · 成就</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/stargazers">Charterion · 5 星标</a></strong><br>
-<sub>2026-12-02 · 观测日期 · 星标里程碑</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>ai-research</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/stargazers">MCFig · 1 星标</a></strong><br>
-<sub>2026-12-02 · 观测日期 · 星标里程碑</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>experiment-tracking</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>publication</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>programmatic</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>optics</strong><br>
-<sub>2026-12-02 · 观测日期 · 新增研究主题</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></strong><br>
-<sub>2026-12-02 · 创建仓库</sub></td></tr>
+<tr><td colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>2026-12</strong></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>native</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 1 派生</a></strong><br>
+<sub>派生里程碑</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>research-platform</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>graphics</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>vector</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>blender</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>figures</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>minecraft</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-forked-dark.svg"><img src="./assets/atelier/native-repo-forked-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/forks">Charterion · 2 派生</a></strong><br>
+<sub>派生里程碑</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>scientific-workflows</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>mcfig</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>scientific</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph?achievement=pair-extraordinaire&amp;tab=achievements">Pair Extraordinaire</a></strong><br>
+<sub>成就</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Charterion/stargazers">Charterion · 5 星标</a></strong><br>
+<sub>星标里程碑</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>ai-research</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-star-dark.svg"><img src="./assets/atelier/native-star-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig/stargazers">MCFig · 1 星标</a></strong><br>
+<sub>星标里程碑</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>experiment-tracking</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>publication</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>programmatic</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-package-dark.svg"><img src="./assets/atelier/native-package-light.svg" width="16" height="16" alt=""></picture></td><td><strong>optics</strong><br>
+<sub>新增研究主题</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-12-02</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/MCFig">MCFig</a></strong><br>
+<sub>创建仓库</sub></td></tr>
 </tbody></table>
 
 <table align="center" width="100%"><tbody>
-<tr><td colspan="2"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>2026-09</strong></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/watchers">Noetrium · 1 订阅</a></strong><br>
-<sub>2026-09-24 · 观测日期 · 订阅里程碑</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/31">00zero-zero/agent-runtime-engineering-notes#31</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/27">00zero-zero/agent-runtime-engineering-notes#27</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/28">00zero-zero/agent-runtime-engineering-notes#28</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/30">00zero-zero/agent-runtime-engineering-notes#30</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7893">isaac-sim/IsaacLab#7893</a></strong><br>
-<sub>2026-09-22 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/29">00zero-zero/agent-runtime-engineering-notes#29</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/26">00zero-zero/agent-runtime-engineering-notes#26</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/35">00zero-zero/agent-runtime-engineering-notes#35</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37">00zero-zero/agent-runtime-engineering-notes#37</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/33">00zero-zero/agent-runtime-engineering-notes#33</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34">00zero-zero/agent-runtime-engineering-notes#34</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/32">00zero-zero/agent-runtime-engineering-notes#32</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/36">00zero-zero/agent-runtime-engineering-notes#36</a></strong><br>
-<sub>2026-09-22 · 观测日期 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38">00zero-zero/github-collaboration-lab#38</a></strong><br>
-<sub>2026-09-21 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100">00zero-zero/pair-engineering-lab#100</a></strong><br>
-<sub>2026-09-21 · 已合并 PR</sub></td></tr>
-<tr><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20">00zero-zero/research-reproducibility-notes#20</a></strong><br>
-<sub>2026-09-21 · 已合并 PR</sub></td></tr>
+<tr><td colspan="3"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-clock-dark.svg"><img src="./assets/atelier/native-clock-light.svg" width="16" height="16" alt=""></picture> &nbsp;<strong>2026-09</strong></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-24 · 观测日期</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-repo-dark.svg"><img src="./assets/atelier/native-repo-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/Xalzeroph/Noetrium/watchers">Noetrium · 1 订阅</a></strong><br>
+<sub>订阅里程碑</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/31">00zero-zero/agent-runtime-engineering-notes#31</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/27">00zero-zero/agent-runtime-engineering-notes#27</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/28">00zero-zero/agent-runtime-engineering-notes#28</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/30">00zero-zero/agent-runtime-engineering-notes#30</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/isaac-sim/IsaacLab/pull/7893">isaac-sim/IsaacLab#7893</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/29">00zero-zero/agent-runtime-engineering-notes#29</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/26">00zero-zero/agent-runtime-engineering-notes#26</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/35">00zero-zero/agent-runtime-engineering-notes#35</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/37">00zero-zero/agent-runtime-engineering-notes#37</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/33">00zero-zero/agent-runtime-engineering-notes#33</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/34">00zero-zero/agent-runtime-engineering-notes#34</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/32">00zero-zero/agent-runtime-engineering-notes#32</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-22</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/agent-runtime-engineering-notes/pull/36">00zero-zero/agent-runtime-engineering-notes#36</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-21</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/github-collaboration-lab/pull/38">00zero-zero/github-collaboration-lab#38</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-21</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/pair-engineering-lab/pull/100">00zero-zero/pair-engineering-lab#100</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
+<tr><td align="left" valign="top"><sub>2026-09-21</sub></td><td width="24" valign="top" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/native-git-merge-dark.svg"><img src="./assets/atelier/native-git-merge-light.svg" width="16" height="16" alt=""></picture></td><td><strong><a href="https://github.com/00zero-zero/research-reproducibility-notes/pull/20">00zero-zero/research-reproducibility-notes#20</a></strong><br>
+<sub>已合并 PR</sub></td></tr>
 </tbody></table>
 
 </details>
