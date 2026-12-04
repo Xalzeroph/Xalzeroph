@@ -208,10 +208,11 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
  const meanVisit=total/Math.max(1,surfaces.length);
  // Geometric social prior derived from available habitat count. The Gibbs
  // cost accumulates once per pair: triple occupancy incurs three pair costs.
- const q=1/Math.max(1,surfaces.length),repulsion=Math.log1p(surfaces.length);
+ const repulsion=Math.log1p(surfaces.length);
 
  for(const preferred of routes){
-  const seeksCompany=random()<q;
+  // Social utility is continuous: genuine available encounters compete
+  // with dispersion rather than being enabled by a fixed Bernoulli gate.
   // An optional visit may compete for an occupied habitat. Search its
   // alternative walk in the same time domain rather than discarding an actor.
   for(const route of [preferred,preferred.alternative].filter(Boolean)){
@@ -233,7 +234,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces){
     const distance=Math.abs(initial.index-m.initial.index);
     initialCrowding+=distance===0?2:1/(1+distance);
    }
-   const benefit=seeksCompany?Math.log1p(exchange/clips.idle_special.duration)+Math.log1p(social/policy.restTime):0;
+   const benefit=Math.log1p(exchange/clips.idle_special.duration)+Math.log1p(social/policy.contactTime);
    const score=(initial?repulsion:-repulsion)-repulsion*(shared/meanVisit+initialCrowding)+benefit;
    // Gumbel-max samples the normalized exponential weights without storing
    // all candidate trajectories. It is not a maximum-encounter optimizer.

@@ -246,7 +246,8 @@ function motionModel(clips,motion,unit){
   const activity=entries.reduce((a,v)=>a+v.activity*v.duration,0)/duration;
   return {index,sequence,duration,activity};
  });
- const restSamples=groups.filter(g=>g.activity<=median(groups.map(x=>x.activity))).map(g=>g.duration);
+ const lowActivity=median([...stats.values()].filter(v=>v.activity>0).map(v=>v.activity));
+ const restSamples=[...stats.values()].filter(v=>v.activity>0&&v.activity<=lowActivity).map(v=>v.duration);
  const restTime=median(restSamples),turnTime=gaitPeriod/4;
  const activities=groups.map(g=>g.activity),activityScale=Math.max(...activities,stats.get('crawl').activity,Number.EPSILON);
  return {bodySpeed,gaitPeriod,turnTime,restTime,groups,stats,activityScale,restSamples};
@@ -697,9 +698,10 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const possible=[...visited.keys()].filter(s=>!set.has(s));
     // An extra visit competes against the marginal novelty of the remaining
     // unvisited habitats. Shared destinations favor available geometry.
-    const candidate=weightedChoice(possible,s=>1/(1+visited.get(s))*(social.has(s)?(s.geometry.hi-s.geometry.lo)/(2*s.geometry.radius):1),stream);
+    const reachable=possible.filter(s=>social.has(s));
+    const candidate=weightedChoice(reachable.length?reachable:possible,s=>1/(1+visited.get(s))*(s.geometry.hi-s.geometry.lo)/(2*s.geometry.radius),stream);
     const coverageMass=set.size,sharedMass=possible.reduce((sum,s)=>sum+1/(1+visited.get(s)),0);
-    const extra=candidate&&stream()<sharedMass/(sharedMass+coverageMass*possible.length)?candidate:null;
+    const extra=candidate&&stream()<sharedMass/(sharedMass+coverageMass)?candidate:null;
     if(extra&&social.has(extra))hub.add(extra.name);
     for(const surface of set)visited.set(surface,(visited.get(surface)||0)+1);
     if(extra)visited.set(extra,(visited.get(extra)||0)+1);
