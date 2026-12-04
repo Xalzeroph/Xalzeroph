@@ -1,4 +1,4 @@
-export const PROFILE_RENDER_CONTRACT = 101;
+export const PROFILE_RENDER_CONTRACT = 102;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 // Reading density, not a data-retention limit: long descriptions are disclosed
@@ -7,6 +7,12 @@ export const PROFILE_RESOURCE_DENSITY=Object.freeze({descriptionLineUnits:95,des
 
 // Primer-compatible inline line boxes and semantic artwork geometry.
 export const PROFILE_NATIVE_LAYOUT=Object.freeze({iconSize:16,inlineGlyphInset:1,inlineGlyphLift:1,resourceTitleIconSize:18,resourceTitleSize:17.5,resourceTitleLead:23,resourceTitleGap:6,resourceTitleBadgeSize:12,resourceTitleWidth:Object.freeze({desktop:720,mobile:210}),languageDotRadius:5.5,lineBox:20,barWidth:112,surfaceIntrinsicWidth:1200});
+
+export const PROFILE_FRAME_STYLE=Object.freeze({
+  panel:Object.freeze({inset:1.5,innerInset:4,cut:13,cornerLength:34,stroke:1.25,edgeOpacity:.47,innerOpacity:.15,cornerOpacity:.74,cornerStroke:2.15,tint:.045,quiet:.09}),
+  chapter:Object.freeze({inset:1.5,innerInset:4.5,cut:15,cornerLength:46,stroke:1.5,edgeOpacity:.59,innerOpacity:.22,cornerOpacity:.86,cornerStroke:2.65,tint:.095,quiet:.12}),
+  seam:Object.freeze({nodeRadius:3,stroke:.85,opacity:.44})
+});
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
   policy: 'effective-readability-v1',

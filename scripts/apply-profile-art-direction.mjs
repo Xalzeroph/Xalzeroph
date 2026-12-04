@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {resolveEditorialBrand,socialBrand} from './profile-brand-icons.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
-import {PROFILE_RESOURCE_DENSITY,PROFILE_NATIVE_LAYOUT} from './profile-visual-contracts.mjs';
+import {PROFILE_RESOURCE_DENSITY,PROFILE_NATIVE_LAYOUT,PROFILE_FRAME_STYLE} from './profile-visual-contracts.mjs';
 import {writeProfileVisualInventory} from './profile-visual-qa.mjs';
 import {renderDataPanel} from './profile-data-visuals.mjs';
 const ROOT=process.argv[2]||fileURLToPath(new URL('../',import.meta.url));
@@ -173,7 +173,9 @@ const rect=(x,y,w,h,color,op=1,r=0)=>'<rect x="'+fmt(x)+'" y="'+fmt(y)+'" width=
 const labelLines=(words,x,y,ty,color,step,opt={})=>words.map((v,i)=>text(x,y+i*step,v,ty,color,opt)).join('');
 function seam(d,y){
  const {w,p,t}=d,mid=w/2;
- return '<path d="M'+p+' '+y+' Q'+fmt(mid*.65)+' '+(y-13)+' '+mid+' '+y+' T'+(w-p)+' '+y+'" fill="none" stroke="'+t.line+'" stroke-width=".85" opacity=".55"/>'+dot(mid,y,2.6,t.accent,.75);
+ const {seam:st}=PROFILE_FRAME_STYLE,r=st.nodeRadius,k=Math.min(p,mid*.15),end=w-p;
+ const path='M'+p+' '+y+' H'+fmt(mid-k)+' Q'+fmt(mid-k*.45)+' '+y+' '+fmt(mid-r*2)+' '+fmt(y-r)+' L'+mid+' '+fmt(y-r*2)+' L'+fmt(mid+r*2)+' '+fmt(y-r)+' Q'+fmt(mid+k*.45)+' '+y+' '+fmt(mid+k)+' '+y+' H'+end;
+ return '<g fill="none" stroke-linejoin="round"><path d="'+path+'" stroke="'+t.line+'" stroke-width="'+st.stroke+'" opacity="'+st.opacity+'"/><path d="M'+fmt(mid-r)+' '+y+' L'+mid+' '+fmt(y-r)+' L'+fmt(mid+r)+' '+y+' L'+mid+' '+fmt(y+r)+'Z" stroke="'+t.accent+'" stroke-width="'+st.stroke+'" opacity=".85"/></g>';
 }
 // Transition from the preceding text baseline to the next heading baseline.
  // Include the previous descender and the full next line box, rather than confusing a baseline with a box edge.
@@ -903,16 +905,35 @@ function readme(l,brand){
  };
  return [
   brand.hero,languageRail(),brand.links,navRail(l),
-  ...PROFILE_SECTIONS.flatMap((s,i)=>['<hr>',sectionAnchor(s.id),heading(i+1,s[l],l,s.id),chapterFrame(sections[s.id])]),
+  ...PROFILE_SECTIONS.flatMap((s,i)=>[sectionAnchor(s.id),heading(i+1,s[l],l,s.id),chapterFrame(sections[s.id])]),
   '<p align="center"><a href="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml"><img src="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',
   centered('<sub>'+anchor(t('Automatically updated from public data.','基于公开数据自动更新。'),'./profile-data.json')+'</sub>'),brand.footer
  ].filter(Boolean).join('\n\n')+'\n';
 }
 
+// Shared perimeter grammar. Relief and accents stay inside the existing
+// margin and do not obscure data, change chart dimensions, or add body gaps.
+function surfaceFrame(w,h,t,role='panel'){
+ const F=PROFILE_FRAME_STYLE[role],inset=F.inset,cut=Math.min(F.cut,h*.12,w*.045),x=inset,y=inset,X=w-inset,Y=h-inset;
+ const outline=(a,b,c,d,k)=>'M'+fmt(a+k)+' '+fmt(b)+'H'+fmt(c-k)+'L'+fmt(c)+' '+fmt(b+k)+'V'+fmt(d-k)+'L'+fmt(c-k)+' '+fmt(d)+'H'+fmt(a+k)+'L'+fmt(a)+' '+fmt(d-k)+'V'+fmt(b+k)+'Z';
+ const id='frame-'+role,inner=inset+F.innerInset,ic=Math.max(2,cut-F.innerInset*.5);
+ const cap=Math.min(F.cornerLength,w*.13,h*.25),edge=F.stroke;
+ const corners=[
+  'M'+fmt(x)+' '+fmt(y+cap)+'V'+fmt(y+cut)+'L'+fmt(x+cut)+' '+fmt(y)+'H'+fmt(x+cap),
+  'M'+fmt(X-cap)+' '+fmt(Y)+'H'+fmt(X-cut)+'L'+fmt(X)+' '+fmt(Y-cut)+'V'+fmt(Y-cap)
+ ];
+ const defs='<defs><linearGradient id="'+id+'-surface" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="'+t.accent+'" stop-opacity="'+F.tint+'"/><stop offset=".26" stop-color="'+t.quiet+'" stop-opacity="'+F.quiet+'"/><stop offset=".78" stop-color="'+t.quiet+'" stop-opacity="'+F.quiet*.45+'"/><stop offset="1" stop-color="'+t.alt+'" stop-opacity="'+F.tint*.7+'"/></linearGradient><linearGradient id="'+id+'-edge" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="'+t.line+'" stop-opacity="'+F.edgeOpacity+'"/><stop offset=".50" stop-color="'+t.line+'" stop-opacity="'+F.edgeOpacity*.52+'"/><stop offset="1" stop-color="'+t.line+'" stop-opacity="'+F.edgeOpacity+'"/></linearGradient></defs>';
+ let b=defs+'<g data-frame-role="'+role+'" aria-hidden="true" fill="none" stroke-linejoin="round">';
+ b+='<path d="'+outline(x,y,X,Y,cut)+'" fill="url(#'+id+'-surface)" stroke="url(#'+id+'-edge)" stroke-width="'+edge+'"/>';
+ b+='<path d="'+outline(inner,inner,w-inner,h-inner,ic)+'" stroke="'+t.line+'" stroke-opacity="'+F.innerOpacity+'" stroke-width=".65"/>';
+ b+='<path d="'+corners.join(' ')+'" stroke="'+t.accent+'" stroke-opacity="'+F.cornerOpacity+'" stroke-width="'+F.cornerStroke+'" stroke-linecap="round"/>';
+ const q=cap+cut*.42;
+ b+=dot(x+q,y,1.35,t.accent,F.cornerOpacity)+dot(X-q,Y,1.35,t.alt,F.cornerOpacity*.85);
+ return b+'</g>';
+}
 function panelFrame(content,theme,domain){
- const {accent,line,quiet}=domainTheme(theme,domain),[,ws,hs]=content.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),w=Number(ws),h=Number(hs),r=Math.min(15,w*.018),q=r*2.2;
- const frame='<rect x="1.5" y="1.5" width="'+fmt(w-3)+'" height="'+fmt(h-3)+'" rx="'+r+'" fill="'+quiet+'" fill-opacity=".08" stroke="'+line+'" stroke-opacity=".38" stroke-width="1.5"/><path d="M'+fmt(q)+' 2.5H'+fmt(q*2.4)+' M'+fmt(w-q*2.4)+' '+fmt(h-2.5)+'H'+fmt(w-q)+'" fill="none" stroke="'+accent+'" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>';
- return content.replace('</style>','</style>'+frame);
+ const t=domainTheme(theme,domain),[,ws,hs]=content.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),w=Number(ws),h=Number(hs);
+ return content.replace('</style>','</style>'+surfaceFrame(w,h,t));
 }
 const savePanel=(name,content,theme,domain)=>save(name,panelFrame(content,theme,domain));
 // The chapter marks use recognizable editorial subjects rather than arbitrary
@@ -969,13 +990,17 @@ function chapterArt(l,theme,mobile,section,index){
  const titleSize=ty.title+Math.round(ty.title*.12),left=p+Math.round(ty.number*1.52),available=x-r-left-g.group;
  const titleY=cy-Math.round(ty.note*.36),captionRows=split(caption,available/ty.note);
  const captionY=titleY+ty.note+g.close;
- let b='<defs><linearGradient id="chapter-surface" x1="0" y1="0" x2="1" y2="0"><stop stop-color="'+t.quiet+'" stop-opacity=".17"/><stop offset=".70" stop-color="'+t.quiet+'" stop-opacity=".05"/><stop offset="1" stop-color="'+t.accent+'" stop-opacity=".13"/></linearGradient></defs><rect x="1.5" y="1.5" width="'+(w-3)+'" height="'+(h-3)+'" rx="12" fill="url(#chapter-surface)" stroke="'+t.line+'" stroke-opacity=".46" stroke-width="1.5"/>';
+ let b=surfaceFrame(w,h,t,'chapter');
+ // A restrained orbital register frames the existing semantic glyph.
+ const ring=r+g.fine,ring2=ring+g.fine;
+ b+='<g aria-hidden="true" fill="none" stroke-linecap="round"><circle cx="'+fmt(x)+'" cy="'+fmt(cy)+'" r="'+fmt(ring)+'" stroke="'+t.accent+'" stroke-opacity=".14" stroke-width=".9"/><path d="M'+fmt(x-ring2)+' '+fmt(cy)+' A'+fmt(ring2)+' '+fmt(ring2)+' 0 0 1 '+fmt(x)+' '+fmt(cy-ring2)+' M'+fmt(x+ring2)+' '+fmt(cy)+' A'+fmt(ring2)+' '+fmt(ring2)+' 0 0 1 '+fmt(x)+' '+fmt(cy+ring2)+'" stroke="'+t.alt+'" stroke-opacity=".45" stroke-width="1.1"/></g>';
+ b+=dot(x+ring,cy,2,t.accent,.70)+dot(x-ring,cy,1.5,t.alt,.55);
  b+=text(p,titleY,number,ty.number,t.accent,{weight:500,spacing:.5});
  b+=line(left-g.close,titleY-titleSize*.77,left-g.close,captionY+(captionRows.length-1)*g.noteLead,t.line,1,.35);
  b+=fitText(left,titleY,title,titleSize,t.ink,available,{weight:650});
  b+=labelLines(captionRows,left,captionY,ty.note,t.muted,g.noteLead,{weight:400});
  b+=chapterGlyph(section.id,t,x,cy,r);
- b+=line(p,h-5,w-p,h-5,t.line,.75,.24)+line(p,h-5,p+Math.min(available*.24,w*.15),h-5,t.accent,2.4,.78);
+ // No redundant bottom rule: the perimeter already defines the section.
  return svg(w,h,number+' · '+title,b);
 }
 const dataVisualPrimitives={svg,text,line,rect,dot,fitText,split,labelLines,measureText,sectionMetric,fmt,esc,num,T};
