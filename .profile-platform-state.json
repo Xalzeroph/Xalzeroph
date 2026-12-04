@@ -1,7 +1,7 @@
 {
   "version": 5,
   "hubHash": "e35cbc5aeefb414d191af14ed06c00d64bb3e2eec46d32df204cd69ea4f2944a",
-  "sourceHash": "134914873890372fab1a6f198011f826564c565228c3a8a69fb0cc084337d7e9",
+  "sourceHash": "013155cd35fee1e39ebd9f406604c2675ea762f27756b1f3bc4e4889a02ec6b3",
   "snapshot": {
     "date": "2026-12-04",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -15,7 +15,7 @@
         "forks": 0,
         "subscribers": 0,
         "openIssues": 0,
-        "pushedAt": "2026-12-04T15:13:41Z",
+        "pushedAt": "2026-12-04T15:34:58Z",
         "updatedAt": "2026-12-04T04:15:18Z",
         "createdAt": "2026-12-04T00:33:53Z"
       },
@@ -85,7 +85,7 @@
       "stars": 13,
       "forks": 2,
       "active30": 3,
-      "contributions365": 2331,
+      "contributions365": 2335,
       "activeDays365": 48,
       "releases": 4,
       "externalPullRequests": 415
@@ -534,7 +534,7 @@
         "following": 6,
         "publicRepos": 13,
         "createdAt": "2025-03-13T09:21:31Z",
-        "updatedAt": "2026-12-03T23:46:06Z",
+        "updatedAt": "2026-12-04T15:27:06Z",
         "social": [
           {
             "provider": "generic",
@@ -668,7 +668,7 @@
         "building": {
           "repository": "Structologics",
           "url": "https://github.com/Xalzeroph/Structologics",
-          "pushedAt": "2026-12-04T15:13:41Z",
+          "pushedAt": "2026-12-04T15:34:58Z",
           "language": "Python",
           "stars": 1
         },
@@ -789,7 +789,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-02T01:04:59Z",
-            "pushedAt": "2026-12-04T15:21:42Z",
+            "pushedAt": "2026-12-04T15:37:01Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -842,7 +842,7 @@
             "hasDiscussions": false,
             "isTemplate": false,
             "createdAt": "2026-12-04T00:33:53Z",
-            "pushedAt": "2026-12-04T15:13:41Z",
+            "pushedAt": "2026-12-04T15:34:58Z",
             "updatedAt": "2026-12-04T04:15:18Z",
             "homepage": "",
             "license": ""
@@ -1316,7 +1316,7 @@
           "score": 19.169925,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Noetrium",
             "Structologics"
@@ -1337,7 +1337,7 @@
           "score": 19.169925,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1442,7 +1442,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1463,7 +1463,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 2,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics",
             "math_modeling-agent"
@@ -1841,7 +1841,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -1857,7 +1857,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -1873,7 +1873,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -1889,7 +1889,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -1905,7 +1905,7 @@
           "score": 9.584963,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2753,7 +2753,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2769,7 +2769,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2785,7 +2785,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2801,7 +2801,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2817,7 +2817,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2833,7 +2833,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2849,7 +2849,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2865,7 +2865,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2881,7 +2881,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -2897,7 +2897,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 1,
-          "latest": 1796397221000,
+          "latest": 1796398498000,
           "repositories": [
             "Structologics"
           ],
@@ -3581,7 +3581,7 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-12-04T15:17:39Z",
+              "pushedAt": "2026-12-04T15:30:43Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
@@ -3589,7 +3589,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59352,
-              "impactScore": 624.750587
+              "impactScore": 624.747188
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3598,7 +3598,7 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 94877,
+              "stars": 94878,
               "forks": 12734,
               "topics": [
                 "agent",
@@ -3619,8 +3619,8 @@
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107611,
-              "impactScore": 545.082796
+              "adoptionSignal": 107612,
+              "impactScore": 545.080589
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3638,7 +3638,7 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-04T09:49:18Z",
+              "pushedAt": "2026-12-04T15:36:10Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
@@ -3646,7 +3646,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12839,
-              "impactScore": 462.745058
+              "impactScore": 462.742542
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -3839,7 +3839,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 94877,
+            "stars": 94878,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -4741,7 +4741,7 @@
         "from": "2025-12-05T00:00:00.000Z",
         "to": "2026-12-04T23:59:59.000Z",
         "summary": {
-          "total": 2331,
+          "total": 2335,
           "activeDays": 48,
           "maxDay": 657,
           "longestStreak": 15
@@ -6205,7 +6205,7 @@
           ],
           [
             "2026-12-04",
-            117
+            121
           ]
         ]
       },
@@ -7790,7 +7790,7 @@
         {
           "name": "Structologics",
           "createdAt": "2026-12-04T00:33:53Z",
-          "pushedAt": "2026-12-04T15:13:41Z"
+          "pushedAt": "2026-12-04T15:34:58Z"
         },
         {
           "name": "MCFig",
@@ -7864,9 +7864,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8977671104873943,
-            "entropy": 0.9858734193122651,
-            "targetCoverage": 0.9377397470899624
+            "coverage": 0.897766912979269,
+            "entropy": 0.9858732825592705,
+            "targetCoverage": 0.9377397252094833
           },
           "languages": {
             "count": 1,
@@ -7882,32 +7882,32 @@
           },
           "recentRepositories": {
             "count": 6,
-            "coverage": 0.9760935168455214,
-            "entropy": 0.9241114298618557,
-            "targetCoverage": 0.9278578287778969
+            "coverage": 0.9760944475749699,
+            "entropy": 0.9241050296489297,
+            "targetCoverage": 0.9278568047438288
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932463192792044,
-            "targetCoverage": 0.9389194110846727
+            "entropy": 0.9932463218769482,
+            "targetCoverage": 0.9389194115003118
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915314341564526,
-            "targetCoverage": 0.9386450294650325
+            "entropy": 0.991531464587758,
+            "targetCoverage": 0.9386450343340413
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319130766024427,
-            "entropy": 0.7682146661203978,
-            "targetCoverage": 0.9029143465792637
+            "coverage": 0.931913041278474,
+            "entropy": 0.7682147693741821,
+            "targetCoverage": 0.9029143630998692
           },
           "releases": {
             "count": 4,
             "coverage": 1,
-            "entropy": 0.9678103940798607,
+            "entropy": 0.9678103940798608,
             "targetCoverage": 0.9348496630527777
           },
           "publications": {
@@ -8041,5 +8041,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-04T15:22:15.625Z"
+  "generatedAt": "2026-12-04T15:37:26.609Z"
 }
