@@ -16,8 +16,10 @@ function topLevel(source){
  }
  return children;
 }
+const heroFoot=(w,h)=>({x:w*.49,y:h-27});
 function heroWave(w,h,offset=0){
- return 'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(w*.49)+' '+fmt(h-27-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
+ const foot=heroFoot(w,h);
+ return 'M0 '+fmt(18+offset)+' C'+fmt(w*.15)+' '+fmt(-4+offset)+' '+fmt(w*.30)+' '+fmt(34+offset)+' '+fmt(w*.49)+' '+fmt(17+offset)+' S'+fmt(w*.83)+' '+fmt(4+offset)+' '+w+' '+fmt(19+offset)+' L'+w+' '+fmt(h-35-offset)+' C'+fmt(w*.83)+' '+fmt(h-7-offset)+' '+fmt(w*.66)+' '+fmt(h-54-offset)+' '+fmt(foot.x)+' '+fmt(foot.y-offset)+' S'+fmt(w*.16)+' '+fmt(h-9-offset)+' 0 '+fmt(h-35-offset)+' Z';
 }
 function heroContour(w,h,offset,attrs=''){
  const states=[0,2.5,-2.5,0].map(v=>heroWave(w,h,offset+v));
@@ -68,22 +70,6 @@ function blackHoleOrbit(hole){
  };
  return hole.replace(/(<g\b[^>]*data-shadow=)/,defs+group(false)+'$1').replace(/<\/g>$/,group(true)+'</g>');
 }
-// A single opaque-in-itself view per physical camera angle: no alternating
-// translucent images, no luminance dip, no double silhouette.
-async function heroOrbit(assets,x,y,width,height,theme){
- const [m,atlas]=await Promise.all([assets.readJson('assets/hero-motion/manifest.json'),assets.dataUri('assets/hero-motion/orbit.webp','image/webp')]);
- const {frames:n,width:w,height:h,columns:c,rows:r,duration}=m;
- const xs=i=>-(i%c)*w,ys=i=>-Math.floor(i/c)*h;
- // The vertical atlas coordinate changes only when a new texture row starts.
- // Encode those boundaries directly, preserving the exact rounded SMIL clock.
- const track=(attr,fn,stride=1)=>{
-  const frames=Array.from({length:Math.ceil(n/stride)},(_,i)=>i*stride);
-  frames.push(n);
-  return '<animate attributeName="'+attr+'" values="'+frames.map(i=>fn(i%n)).join(';')+'" keyTimes="'+frames.map(i=>Number((i/n).toFixed(8))).join(';')+'" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite"/>';
- };
- const scale=Math.min(width/w,height/h),px=x+(width-w*scale)/2,py=y+(height-h*scale)/2;
- return '<g transform="translate('+fmt(px)+' '+fmt(py)+') scale('+fmt(scale)+')"><defs><clipPath id="hero-orbit-cell"><rect width="'+w+'" height="'+h+'"/></clipPath><image id="hero-orbit-atlas" width="'+(c*w)+'" height="'+(r*h)+'" href="'+atlas+'"/></defs><style>.hero-orbit-static{display:none}@media(prefers-reduced-motion:reduce){.hero-orbit-moving{display:none}.hero-orbit-static{display:inline}}</style><g clip-path="url(#hero-orbit-cell)"><use class="hero-orbit-moving" data-hero-art="world-z-orbit" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas" x="0" y="0">'+track('x',xs)+track('y',ys,c)+'</use><use class="hero-orbit-static" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas"/></g></g>';
-}
 export function createBrandRenderer(model,astronomy,icons,assets){
  const {I}=model,{octicon}=icons;
  const old=topLevel(astronomy);
@@ -98,8 +84,8 @@ async function hero(locale,mobile,theme){
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
- const artWidth=w*(mobile?.94:.75),artHeight=mobile?286:286;
- b+=await heroOrbit(assets,(w-artWidth)/2,cy-artHeight/2+(mobile?8:30),artWidth,artHeight,theme);
+ const art=await assets.png('hero-art',theme),artWidth=w*(mobile?.94:.75),artHeight=mobile?248:242;
+ b+='<image data-hero-art="single-spiral-manifold" x="'+fmt((w-artWidth)/2)+'" y="'+fmt(cy-artHeight/2+(mobile?8:30))+'" width="'+fmt(artWidth)+'" height="'+artHeight+'" preserveAspectRatio="xMidYMid meet" href="'+art+'"/>';
  b+='<ellipse cx="'+w/2+'" cy="'+(mobile?158:118)+'" rx="'+(w*.48)+'" ry="'+(mobile?180:128)+'" fill="url(#atelierTypeVeil)"/>';
  const ty=typography(mobile),nameSize=mobile?100:128,nameY=mobile?160:145,nameWidth=mobile?568:786;
  b+=text(w/2,mobile?62:46,'RESEARCH & ENGINEERING',ty.small,'#AFC2D8',{anchor:'middle',weight:500,spacing:3.8});
@@ -108,6 +94,8 @@ async function hero(locale,mobile,theme){
  b+=text(w/2,nameY+(mobile?72:59),I.bio||'Finding structure. Building systems.',ty.body,'#E2EAF3',{anchor:'middle',family:serif});
  b+=text(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,'#91A8C1',{anchor:'middle',spacing:3});
  b+='</g>';
+ const foot=heroFoot(w,h);
+ b+='<g data-naiwa-home-x="'+fmt(foot.x)+'" data-naiwa-home-y="'+fmt(foot.y)+'"/>';
  return svg(w,h,'One world of mathematical structures',b);
 }
 // The existing catalog is the only brand-icon authority. The globe is the generic website mark.

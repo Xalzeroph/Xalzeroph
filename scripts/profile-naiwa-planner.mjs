@@ -14,7 +14,7 @@ function reservations(route,phase,total,radius,blend){
   const add=(v,a,b,p,q,stationary)=>{
    if(b-a<EPS)return;
    const start=mod(a-phase,total),dt=b-a;
-   const part=(lo,hi,u,w)=>items.push({a:lo,b:hi,x0:lerp(p.x,q.x,u),y0:lerp(p.y,q.y,u),x1:lerp(p.x,q.x,w),y1:lerp(p.y,q.y,w),r:radius*s.size,stationary,face:p.face,clip:v.clip,segment:v});
+   const part=(lo,hi,u,w)=>items.push({a:lo,b:hi,x0:lerp(p.x,q.x,u),y0:lerp(p.y,q.y,u),x1:lerp(p.x,q.x,w),y1:lerp(p.y,q.y,w),r:radius*s.size,w:s.w,h:s.h,stationary,face:p.face,clip:v.clip,segment:v});
    if(start+dt<=total+EPS)part(start,Math.min(total,start+dt),0,1);
    else{const cut=(total-start)/dt;part(start,total,0,cut);part(0,start+dt-total,cut,1);}
   };
@@ -24,10 +24,45 @@ function reservations(route,phase,total,radius,blend){
    // Reserve the neighboring blend margins as well, when the whole actor is visible.
    // Within a contiguous visit the adjacent segments already reserve this space.
   }
+  for(const item of items)item.visible=visibleSpan(item);
   items.sort((a,b)=>a.a-b.a);
   result.set(s.name,items);
  }
  return result;
+}
+// Intersect the swept body with the visible surface using a slab test.
+// Off-screen turnarounds do not count as gatherings.
+function visibleSpan(v){
+ let lo=0,hi=1;
+ for(const [a,b,max] of [[v.x0,v.x1,v.w],[v.y0,v.y1,v.h]]){
+  const d=b-a,min=-v.r,upper=max+v.r;
+  if(Math.abs(d)<EPS){if(a<min||a>upper)return null;continue;}
+  const p=(min-a)/d,q=(upper-a)/d;
+  lo=Math.max(lo,Math.min(p,q));hi=Math.min(hi,Math.max(p,q));
+  if(hi<=lo)return null;
+ }
+ return [lerp(v.a,v.b,lo),lerp(v.a,v.b,hi)];
+}
+function initialSurface(r,indices){
+ for(const [surface,spans] of r)for(const s of spans){
+  if(s.a>EPS)break;
+  if(s.b>EPS&&s.x0>=0&&s.x0<=s.w&&s.y0>=0&&s.y0<=s.h)return {name:surface,index:indices.get(surface)};
+ }
+ return null;
+}
+function occupancy(members,total){
+ const events=new Map();
+ for(const member of members)for(const [name,spans] of member.reservations){
+  if(!events.has(name))events.set(name,[]);
+  const e=events.get(name);
+  for(const s of spans)if(s.visible)e.push([s.visible[0],1],[s.visible[1],-1]);
+ }
+ const seconds=[];
+ for(const e of events.values()){
+  e.sort((a,b)=>a[0]-b[0]);let n=0,last=0;
+  for(const [t,d] of e){if(n>0)seconds[n]=(seconds[n]??0)+Math.max(0,t-last);n+=d;last=t;}
+ }
+ return {period:total,surfaceSecondsByOccupancy:Array.from({length:members.length},(_,i)=>seconds[i+1]??0)};
 }
 function relation(a,b,lo,hi){
  const p=pAt(a,lo),q=pAt(b,lo),P=pAt(a,hi),Q=pAt(b,hi);
@@ -36,7 +71,7 @@ function relation(a,b,lo,hi){
  return Math.hypot(x+t*dx,y+t*dy);
 }
 function compare(A,B){
- let social=0,near=0,exchange=0;const encounters=[];
+ let social=0,near=0,exchange=0,shared=0;const encounters=[];
  for(const [surface,as] of A){
   const bs=B.get(surface);if(!bs)continue;
   let i=0,j=0;
@@ -45,6 +80,7 @@ function compare(A,B){
    if(hi>lo+EPS){
     const d=relation(a,b,lo,hi),limit=a.r+b.r;
     if(d<limit-EPS)return null;
+    if(a.visible&&b.visible)shared+=Math.max(0,Math.min(a.visible[1],b.visible[1])-Math.max(a.visible[0],b.visible[0]));
     if(a.stationary&&b.stationary&&d<limit*1.75){
      const p=pAt(a,lo),q=pAt(b,lo);
      const facing=(q[0]-p[0])*a.face>0&&(p[0]-q[0])*b.face>0;
@@ -56,7 +92,7 @@ function compare(A,B){
    if(a.b<b.b-EPS)i++;else if(b.b<a.b-EPS)j++;else{i++;j++;}
   }
  }
- return {social,near,exchange,encounters};
+ return {social,near,exchange,shared,encounters};
 }
 function closeRoute(route,total,clips,policy){
  // Distribute time slack over existing stationary rest opportunities, not
@@ -83,15 +119,37 @@ function closeRoute(route,total,clips,policy){
  for(const s of route.plan)s.segments.sort((a,b)=>a.at-b.at);
  route.duration=total;
 }
-export function scheduleColony(routes,clips,unit,random,policy){
- if(!routes.length)return {duration:0,members:[],socialSeconds:0};
+export function scheduleColony(routes,clips,unit,random,policy,home,surfaces){
+ if(!routes.length&&!home)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
  // Every member traverses the whole graph; idle at the origin to align the
  // circular time domain, then search offsets against swept body reservations.
- const total=Math.max(...routes.map(r=>r.duration));
+ const total=Math.max(clips.idle_special.duration+policy.restTime,...routes.map(r=>r.duration));
  const radius=radiusOf(clips,unit)+.04;
  for(const r of routes)closeRoute(r,total,clips,policy);
  const members=[];let socialSeconds=0;
+ const indices=new Map(surfaces.map((s,i)=>[s.name,i]));
+ const meanVisit=total/Math.max(1,surfaces.length);
+ // Geometric social prior derived from available habitat count. The Gibbs
+ // cost accumulates once per pair: triple occupancy incurs three pair costs.
+ const q=1/Math.sqrt(Math.max(2,surfaces.length)),repulsion=-Math.log(q);
+ if(home){
+  const p=home.home,segments=[],gesture=clips.idle_special.duration;
+  const count=Math.max(1,Math.floor(Math.sqrt(total/gesture))),spacing=total/(count+1);
+  let clock=0;
+  const add=(clip,dt,loop)=>{if(dt>EPS){segments.push({clip,from:p,to:p,at:clock,duration:dt,loop,reverse:false});clock+=dt;}};
+  for(let i=1;i<=count;i++){
+   const at=i*spacing;
+   if(at+gesture>=total||at<clock)continue;
+   add('idle_belly',at-clock,true);add('idle_special',gesture,false);
+  }
+  add('idle_belly',total-clock,true);
+  const resident={id:0,fixed:true,plan:[{...home,segments}],duration:total,phase:0,start:home.name,perches:1,speed:0,rest:total};
+  resident.reservations=reservations(resident,0,total,radius,policy.blendTime);
+  resident.initial={name:home.name,index:indices.get(home.name)};
+  members.push(resident);
+ }
  for(const route of routes){
+  const seeksCompany=random()<q;
   const count=Math.max(256,Math.ceil(total/.75));
   const jitter=random(),offsets=Array.from({length:count},(_,i)=>total*(i+jitter)/count);
   // Include actual visible rest segments, not just evenly spaced offsets.
@@ -101,17 +159,26 @@ export function scheduleColony(routes,clips,unit,random,policy){
   let best=null;
   for(const phase of offsets){
    const r=reservations(route,phase,total,radius,policy.blendTime);
-   let social=0,near=0,exchange=0,valid=true;
+   let social=0,near=0,exchange=0,shared=0,valid=true;
    for(const member of members){
     const c=compare(r,member.reservations);
     if(!c){valid=false;break;}
-    social+=c.social;near+=c.near;exchange+=c.exchange;
+    social+=c.social;near+=c.near;exchange+=c.exchange;shared+=c.shared;
    }
    if(!valid)continue;
-   const visible=route.plan.find(s=>s.segments.some(v=>v.at<=phase&&phase<v.at+v.duration&&v.from.x>=0&&v.from.x<=s.w&&v.from.y>=0&&v.from.y<=s.h));
-   const duplicate=members.some(v=>v.start===visible?.name);
-   const score=3*social+12*exchange+.2*near+(visible?2:0)-(duplicate?4:0)+random()*.05;
-   if(!best||score>best.score)best={phase,reservations:r,score,social,start:visible?.name??null};
+   const initial=initialSurface(r,indices);
+   let initialCrowding=0;
+   if(initial)for(const m of members)if(m.initial){
+    const distance=Math.abs(initial.index-m.initial.index);
+    initialCrowding+=distance===0?2:1/(1+distance);
+   }
+   const benefit=seeksCompany?Math.log1p(exchange/clips.idle_special.duration)+Math.log1p(social/policy.restTime):0;
+   const score=(initial?repulsion:-repulsion)-repulsion*(2*shared/meanVisit+initialCrowding)+benefit;
+   // Gumbel-max samples the normalized exponential weights without storing
+   // all candidate trajectories. It is not a maximum-encounter optimizer.
+   const u=Math.max(Number.EPSILON,Math.min(1-Number.EPSILON,random()));
+   const sample=score-Math.log(-Math.log(u));
+   if(!best||sample>best.sample)best={phase,reservations:r,sample,social,initial,start:initial?.name??null};
   }
   if(best){socialSeconds+=best.social;members.push({...route,...best,id:members.length});}
  }
@@ -162,5 +229,5 @@ export function scheduleColony(routes,clips,unit,random,policy){
    if(plan){apply(plan,S,'acknowledge');break;}
   }
  }
- return {duration:total,members,socialSeconds,radius,encounters,reactions};
+ return {duration:total,members,socialSeconds,radius,encounters,reactions,distribution:occupancy(members,total)};
 }

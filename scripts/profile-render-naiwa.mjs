@@ -53,6 +53,8 @@ function habitatGeometry(svg,w,h,size,clips,unit){
 }
 function floorRange(s,side,random){
  const {w,geometry:g}=s;
+ // The hero foreground belongs to its always-visible resident; roamers use the side paths.
+ if(s.home)return null;
  if(g.hi-g.lo<2*g.halfWidth)return null;
  if(g.empty){
   const offset=Math.min((g.hi-g.lo)/2-g.halfWidth,g.radius*(1.08+.12*random()));
@@ -373,7 +375,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
   images.join('')+'</defs>';
  const body=actors.map(a=>{
   const runs=clipRuns(a.segments),m=motionTracks(a.segments,duration),used=[...new Map(runs.map(v=>[v.clip+'|'+visualFacing(v),[v.clip,visualFacing(v)]])).values()];
-  const actor='<g data-naiwa-actor="'+a.id+'" visibility="'+m.initial+'">'+m.visibility+
+  const actor='<g data-naiwa-actor="'+a.id+'"'+(a.fixed?' data-naiwa-resident="true"':'')+' visibility="'+m.initial+'">'+m.visibility+
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
    '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="'+(theme==='dark'?'.23':'.12')+'"/>'+
@@ -381,7 +383,14 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion){
    '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
  }).join('');
- return svg.replace(/<\/svg>\s*$/,defs+'<style>@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}}</style><g class="naiwa-world" data-naiwa-world="6" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+body+'</g></svg>\n');
+ // Reduced-motion readers still see the same stationary resident.
+ const resident=actors.find(a=>a.fixed);
+ let still='';
+ if(resident){
+  const c=manifest.clips.idle_belly,p=resident.segments[0].from,i=c.sequence[0];
+  still='<g class="naiwa-still" transform="translate('+fmt(p.x)+' '+fmt(p.y)+') scale('+scale+')" clip-path="url(#naiwa-cell-idle_belly)"><use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+(c.x-(i%c.columns)*c.w)+'" y="'+(c.y-Math.floor(i/c.columns)*c.h)+'"/></g>';
+ }
+ return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="7" clip-path="url(#naiwa-world-bounds)" aria-hidden="true">'+body+'</g>'+still+'</svg>\n');
 }
 export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,naiwaSignature){
  const manifest=JSON.parse(await fs.readFile(path.join(ROOT,'assets/naiwa/manifest.json'),'utf8'));
@@ -423,29 +432,31 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const surfaces=await Promise.all(candidates.map(async v=>{
     const svg=await base(v.name),dim=dimension(svg);
     const size=dim.w*policy.readingPixels[viewport]/policy.readingWidth[viewport];
-    return {...v,...dim,svg,size,geometry:habitatGeometry(svg,dim.w,dim.h,size,manifest.clips,manifest.unit)};
+    const anchor=svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
+    const home=anchor?pose(Number(anchor[1]),Number(anchor[2]),0,1):null;
+    return {...v,...dim,svg,size,home,geometry:habitatGeometry(svg,dim.w,dim.h,size,manifest.clips,manifest.unit)};
    }));
    const seed=JSON.stringify([snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash,viewport,file,surfaces.map(s=>[s.w,s.h])]);
-   const random=randomStream(seed),target=population(surfaces,random);
+   const random=randomStream(seed),target=population(surfaces,random),home=surfaces.find(s=>s.home);
    const palettes=habitatPalette(surfaces,random),coverage=new Map([...palettes].map(([k])=>[k,new Set()]));
    const hubs=surfaces.map(s=>{const d=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),u=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');return {s,d,u};}).filter(v=>v.d&&v.u).map(v=>({...v,distance:Math.abs(v.d.from.x-v.u.from.x)/v.s.size})).filter(v=>v.distance>=2*v.s.geometry.radius/v.s.size&&v.distance<=3.5*v.s.geometry.radius/v.s.size).sort((a,b)=>a.distance-b.distance);
    const hub=hubs[0]?.s.name;
-   const routes=Array.from({length:target},(_,id)=>buildTimeline(surfaces,markup,entries,manifest.clips,randomStream(seed+'|'+id),palettes,coverage,hub));
-   const {members,duration,socialSeconds,radius,encounters,reactions}=scheduleColony(routes,manifest.clips,manifest.unit,random,policy);
+   const routes=Array.from({length:Math.max(0,target-(home?1:0))},(_,id)=>buildTimeline(surfaces,markup,entries,manifest.clips,randomStream(seed+'|'+id),palettes,coverage,hub));
+   const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,policy,home,surfaces);
    const all=[];
    for(const s of surfaces){
-    const actors=members.map(a=>({id:a.id,phase:a.phase,segments:a.plan.find(p=>p.name===s.name).segments})).filter(a=>a.segments.length);
+    const actors=members.map(a=>({id:a.id,phase:a.phase,fixed:!!a.fixed,segments:a.plan.find(p=>p.name===s.name)?.segments??[]})).filter(a=>a.segments.length);
     if(!actors.length)continue;
-    for(const a of actors)all.push({file:s.name,actor:a.id,dimensions:[s.w,s.h],size:s.size,intervals:a.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))});
+    for(const a of actors)all.push({file:s.name,actor:a.id,fixed:a.fixed,dimensions:[s.w,s.h],size:s.size,intervals:a.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))});
     const name=s.name.replace(/\.svg$/,'-naiwa.svg'),job=byName.get(s.name);
     replacements.set(s.name,name);
     const used=[...new Set(actors.flatMap(a=>a.segments.map(v=>v.clip)))];
     jobs.push({name,input:hash(JSON.stringify([naiwaSignature,job.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
    }
-   worlds.push({file,viewport,theme,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,members:members.map(a=>({id:a.id,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   worlds.push({file,viewport,theme,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,fixed:!!a.fixed,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   newPages.push([file,markup.replace(/((?:srcset|src)="\.\/assets\/atelier\/)([^"]+\.svg)"/g,(all,prefix,name)=>replacements.has(name)?prefix+replacements.get(name)+'"':all)]);
  }
- return {pages:newPages,world:{schema:6,clock:'independent-image-nominal',policy,worlds}};
+ return {pages:newPages,world:{schema:7,clock:'independent-image-nominal',policy,worlds}};
 }
