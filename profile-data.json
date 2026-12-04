@@ -1,6 +1,6 @@
 {
   "schemaVersion": 14,
-  "snapshotHash": "db1742d48d6c16fd4f28dc5b22a02d25763aa6622d243bb35005a417ce231c9f",
+  "snapshotHash": "86669c9eb4849f207b6aaeebe833cc235fc9775d3f573f8baa7bf73c9725d57a",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -45,7 +45,7 @@
         "nameWithOwner": "Xalzeroph/Charterion",
         "name": "Charterion",
         "url": "https://github.com/Xalzeroph/Charterion",
-        "description": "Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.",
+        "description": "A local-first control plane for ChatGPT Web agents, with multi-agent orchestration, isolated Git worktrees, review and recovery.",
         "isFork": false,
         "archived": false,
         "stars": 5,
@@ -57,7 +57,7 @@
         "nameWithOwner": "Xalzeroph/AnchorBell",
         "name": "AnchorBell",
         "url": "https://github.com/Xalzeroph/AnchorBell",
-        "description": "AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.",
+        "description": "Rust-first, maker-first Binance equity perpetual research engine for market replay, backtesting, risk controls and controlled execution.",
         "isFork": false,
         "archived": false,
         "stars": 3,
@@ -69,7 +69,7 @@
         "nameWithOwner": "Xalzeroph/Noetrium",
         "name": "Noetrium",
         "url": "https://github.com/Xalzeroph/Noetrium",
-        "description": "Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.",
+        "description": "Reproducible AI-agent research infrastructure for experiments, models, environments, evaluation, recovery and evidence.",
         "isFork": false,
         "archived": false,
         "stars": 1,
@@ -113,9 +113,9 @@
       "languageDiversity": 0.2515138284111905,
       "repositoryConcentration": 0.4,
       "repositoryActivity": 0.3333333333333333,
-      "contributionBurstiness": 0.8232892692637136,
-      "contributionMomentum": 0.9996790238420508,
-      "activityIntensity": 0.7179174599210614,
+      "contributionBurstiness": 0.8232268822275525,
+      "contributionMomentum": 0.9996791846756999,
+      "activityIntensity": 0.7180741289201316,
       "continuity": 0.13150684931506848,
       "collaborationBreadth": 0.950212931632136,
       "collaborationIntensity": 0.9999999997210532,
@@ -125,9 +125,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.689899,
-        "amplitudeScale": 1.120301,
-        "durationScale": 0.905015,
+        "energy": 0.689943,
+        "amplitudeScale": 1.120312,
+        "durationScale": 0.905004,
         "composition": {
           "centerX": 0.4966,
           "centerY": 0.4964,
@@ -193,9 +193,9 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.914044,
-        "amplitudeScale": 1.125019,
-        "durationScale": 0.878437,
+        "energy": 0.914079,
+        "amplitudeScale": 1.125028,
+        "durationScale": 0.878428,
         "composition": {
           "centerX": 0.5886,
           "centerY": 0.5765,
@@ -210,14 +210,14 @@
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.512868,
-        "amplitudeScale": 1.029276,
-        "durationScale": 0.974021,
+        "energy": 0.512907,
+        "amplitudeScale": 1.029286,
+        "durationScale": 0.974012,
         "composition": {
           "centerX": 0.4009,
           "centerY": 0.4148,
           "rotationDirection": 1,
-          "baseRotation": 21.566,
+          "baseRotation": 21.567,
           "eccentricity": 0.595,
           "dustDensity": 0.765,
           "starDensity": 0.7215,
@@ -227,9 +227,9 @@
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.857973,
-        "amplitudeScale": 1.124717,
-        "durationScale": 0.884603,
+        "energy": 0.857984,
+        "amplitudeScale": 1.12472,
+        "durationScale": 0.8846,
         "composition": {
           "centerX": 0.4116,
           "centerY": 0.4238,
@@ -244,9 +244,9 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.340831,
-        "amplitudeScale": 0.983869,
-        "durationScale": 1.017403,
+        "energy": 0.340898,
+        "amplitudeScale": 0.983886,
+        "durationScale": 1.017387,
         "composition": {
           "centerX": 0.6075,
           "centerY": 0.5902,
@@ -266,7 +266,7 @@
         "research": 0.7568,
         "systems": 0.5478,
         "open": 1,
-        "observatory": 0.6641,
+        "observatory": 0.664,
         "activity": 0.953,
         "long": 0.52
       }
@@ -297,8 +297,8 @@
         "systems": {
           "count": 6,
           "coverage": 1,
-          "entropy": 0.9265319841478197,
-          "targetCoverage": 0.9282451174636512
+          "entropy": 0.9825385306222234,
+          "targetCoverage": 0.9372061648995558
         },
         "languages": {
           "count": 1,
@@ -308,33 +308,33 @@
         },
         "researchSignals": {
           "count": 10,
-          "coverage": 0.4122874171522218,
-          "entropy": 0.8617867974639117,
-          "targetCoverage": 0.917885887594226
+          "coverage": 0.4040838532058661,
+          "entropy": 0.8429871981636012,
+          "targetCoverage": 0.9148779517061763
         },
         "recentRepositories": {
           "count": 5,
-          "coverage": 0.9690330309856753,
-          "entropy": 0.911910568371434,
-          "targetCoverage": 0.9259056909394294
+          "coverage": 0.9690330309868703,
+          "entropy": 0.9119105683630094,
+          "targetCoverage": 0.9259056909380815
         },
         "contributorProjects": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9932451245382101,
-          "targetCoverage": 0.9389192199261136
+          "entropy": 0.9932451244280424,
+          "targetCoverage": 0.9389192199084868
         },
         "collaborationRepositories": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.991530367787094,
-          "targetCoverage": 0.9386448588459351
+          "entropy": 0.9915303650925236,
+          "targetCoverage": 0.9386448584148038
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.9319144157470842,
-          "entropy": 0.7682104699437696,
-          "targetCoverage": 0.9029136751910032
+          "coverage": 0.9319143914927949,
+          "entropy": 0.7682105458693385,
+          "targetCoverage": 0.9029136873390942
         },
         "releases": {
           "count": 4,
@@ -361,25 +361,25 @@
       "systems": [
         "Charterion",
         "AnchorBell",
-        "Noetrium",
         "MCFig",
         "vehicle-window-restoration",
+        "Noetrium",
         "math_modeling-agent"
       ],
       "languages": [
         "Python"
       ],
       "researchSignals": [
-        "open-source",
         "ai-agents",
         "llm-agents",
         "multi-agent",
         "reproducibility",
-        "observability",
+        "research-tools",
+        "scientific-computing",
+        "agent",
         "chatgpt",
         "backtesting",
-        "binance",
-        "testnet"
+        "binance"
       ],
       "recentRepositories": [
         "MCFig",
@@ -391,9 +391,9 @@
       "portfolioRepositories": [
         "Charterion",
         "AnchorBell",
-        "Noetrium",
         "MCFig",
         "vehicle-window-restoration",
+        "Noetrium",
         "math_modeling-agent"
       ],
       "contributorProjects": [
@@ -559,12 +559,12 @@
         "name": "Xalzeroph",
         "fullName": "Xalzeroph/Xalzeroph",
         "url": "https://github.com/Xalzeroph/Xalzeroph",
-        "description": "",
+        "description": "Research and engineering portfolio with automatically updated GitHub, ORCID and Hugging Face data.",
         "language": "JavaScript",
         "license": "",
-        "homepage": "",
+        "homepage": "https://xalzeroph.github.io/",
         "createdAt": "2026-09-02T01:04:59Z",
-        "pushedAt": "2026-12-04T03:51:46Z",
+        "pushedAt": "2026-12-04T03:52:33Z",
         "stars": 1,
         "forks": 0,
         "archived": false,
@@ -576,10 +576,10 @@
         "name": "Xalzeroph.github.io",
         "fullName": "Xalzeroph/Xalzeroph.github.io",
         "url": "https://github.com/Xalzeroph/Xalzeroph.github.io",
-        "description": "",
+        "description": "Personal research and engineering website, with project portfolios, publication records and interactive visualizations.",
         "language": "JavaScript",
         "license": "",
-        "homepage": "",
+        "homepage": "https://xalzeroph.github.io/",
         "createdAt": "2026-09-19T17:17:16Z",
         "pushedAt": "2026-12-03T22:08:18Z",
         "stars": 1,
@@ -595,8 +595,19 @@
         "name": "MCFig",
         "fullName": "Xalzeroph/MCFig",
         "url": "https://github.com/Xalzeroph/MCFig",
-        "description": "Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics",
-        "topics": [],
+        "description": "Programmatic scientific figures for Minecraft agent research, combining Blender rendering, vector graphics and publication-ready typography.",
+        "topics": [
+          "ai-agents",
+          "blender",
+          "computer-graphics",
+          "data-visualization",
+          "minecraft",
+          "python",
+          "research-tools",
+          "scientific-figures",
+          "scientific-visualization",
+          "vector-graphics"
+        ],
         "language": "Python",
         "stars": 1,
         "forks": 0,
@@ -609,7 +620,7 @@
         "isTemplate": false,
         "createdAt": "2026-12-02T14:03:09Z",
         "pushedAt": "2026-12-02T15:14:16Z",
-        "updatedAt": "2026-12-02T16:12:43Z",
+        "updatedAt": "2026-12-04T04:00:14Z",
         "homepage": "",
         "license": "GPL-3.0"
       },
@@ -617,8 +628,18 @@
         "name": "vehicle-window-restoration",
         "fullName": "Xalzeroph/vehicle-window-restoration",
         "url": "https://github.com/Xalzeroph/vehicle-window-restoration",
-        "description": "",
-        "topics": [],
+        "description": "Research code for physics-aware reflection removal and low-light enhancement through vehicle windows and windshields.",
+        "topics": [
+          "computer-vision",
+          "deep-learning",
+          "image-enhancement",
+          "image-restoration",
+          "low-light-enhancement",
+          "physics-based-modeling",
+          "pytorch",
+          "reflection-removal",
+          "video-restoration"
+        ],
         "language": "Python",
         "stars": 1,
         "forks": 0,
@@ -631,15 +652,15 @@
         "isTemplate": false,
         "createdAt": "2026-09-10T08:43:28Z",
         "pushedAt": "2026-11-26T09:13:25Z",
-        "updatedAt": "2026-09-29T18:13:58Z",
-        "homepage": "",
+        "updatedAt": "2026-12-04T04:00:20Z",
+        "homepage": "https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset",
         "license": ""
       },
       {
         "name": "Noetrium",
         "fullName": "Xalzeroph/Noetrium",
         "url": "https://github.com/Xalzeroph/Noetrium",
-        "description": "Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.",
+        "description": "Reproducible AI-agent research infrastructure for experiments, models, environments, evaluation, recovery and evidence.",
         "topics": [
           "agent-evaluation",
           "agent-research",
@@ -674,7 +695,7 @@
         "isTemplate": false,
         "createdAt": "2026-10-13T17:13:41Z",
         "pushedAt": "2026-10-13T17:59:08Z",
-        "updatedAt": "2026-10-13T17:57:50Z",
+        "updatedAt": "2026-12-04T04:00:16Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -682,17 +703,15 @@
         "name": "AnchorBell",
         "fullName": "Xalzeroph/AnchorBell",
         "url": "https://github.com/Xalzeroph/AnchorBell",
-        "description": "AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.",
+        "description": "Rust-first, maker-first Binance equity perpetual research engine for market replay, backtesting, risk controls and controlled execution.",
         "topics": [
           "algorithmic-trading",
           "backtesting",
           "binance",
           "binance-futures",
           "event-driven",
-          "low-latency",
-          "maker-only",
+          "market-data",
           "market-making",
-          "open-source",
           "order-management",
           "quantitative-trading",
           "reproducibility",
@@ -713,7 +732,7 @@
         "isTemplate": false,
         "createdAt": "2026-09-01T04:51:02Z",
         "pushedAt": "2026-09-21T03:05:43Z",
-        "updatedAt": "2026-09-29T18:13:58Z",
+        "updatedAt": "2026-12-04T04:00:14Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -721,7 +740,7 @@
         "name": "Charterion",
         "fullName": "Xalzeroph/Charterion",
         "url": "https://github.com/Xalzeroph/Charterion",
-        "description": "Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.",
+        "description": "A local-first control plane for ChatGPT Web agents, with multi-agent orchestration, isolated Git worktrees, review and recovery.",
         "topics": [
           "agent-orchestration",
           "ai-agents",
@@ -729,10 +748,10 @@
           "chatgpt",
           "chatgpt-web",
           "control-plane",
-          "engineering",
+          "git-worktree",
           "llm-agents",
           "multi-agent",
-          "open-source"
+          "workflow-automation"
         ],
         "language": "TypeScript",
         "stars": 5,
@@ -746,7 +765,7 @@
         "isTemplate": false,
         "createdAt": "2026-08-29T16:31:53Z",
         "pushedAt": "2026-09-21T03:03:11Z",
-        "updatedAt": "2026-10-22T19:49:37Z",
+        "updatedAt": "2026-12-04T04:00:13Z",
         "homepage": "",
         "license": "Apache-2.0"
       },
@@ -754,8 +773,18 @@
         "name": "math_modeling-agent",
         "fullName": "Xalzeroph/math_modeling-agent",
         "url": "https://github.com/Xalzeroph/math_modeling-agent",
-        "description": "a math_modeling-agent",
-        "topics": [],
+        "description": "A conversational mathematical modeling workflow built on Claude Code, with reusable solvers, verification, figures and paper writing.",
+        "topics": [
+          "ai-agents",
+          "claude-code",
+          "latex",
+          "mathematical-modeling",
+          "mathematics",
+          "optimization",
+          "python",
+          "research-tools",
+          "scientific-computing"
+        ],
         "language": "Python",
         "stars": 1,
         "forks": 0,
@@ -768,7 +797,7 @@
         "isTemplate": false,
         "createdAt": "2026-05-10T15:46:40Z",
         "pushedAt": "2026-05-23T10:05:48Z",
-        "updatedAt": "2026-09-29T18:13:57Z",
+        "updatedAt": "2026-12-04T04:00:14Z",
         "homepage": "",
         "license": ""
       }
@@ -777,9 +806,9 @@
     "selected": [
       "Charterion",
       "AnchorBell",
-      "Noetrium",
       "MCFig",
       "vehicle-window-restoration",
+      "Noetrium",
       "math_modeling-agent"
     ],
     "recent": [
@@ -801,7 +830,7 @@
       "from": "2025-12-05T00:00:00.000Z",
       "to": "2026-12-04T23:59:59.000Z",
       "summary": {
-        "total": 2278,
+        "total": 2279,
         "activeDays": 48,
         "maxDay": 657,
         "longestStreak": 15
@@ -2265,7 +2294,7 @@
         ],
         [
           "2026-12-04",
-          64
+          65
         ]
       ]
     },
@@ -3794,7 +3823,7 @@
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
             "adoptionSignal": 59334,
-            "impactScore": 624.870611
+            "impactScore": 624.868572
           },
           {
             "repository": "OpenHands/OpenHands",
@@ -3825,7 +3854,7 @@
             "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
             "lastPullRequestTitle": "ci(docker): verify agent server version in image",
             "adoptionSignal": 107570,
-            "impactScore": 545.187016
+            "impactScore": 545.185167
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -3851,7 +3880,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
             "adoptionSignal": 12834,
-            "impactScore": 462.821335
+            "impactScore": 462.819826
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -5010,70 +5039,64 @@
   ],
   "researchSignals": [
     {
-      "slug": "recovery",
-      "score": 3.75,
-      "repositoryCount": 3,
-      "stars": 9,
-      "latest": 1791914348000,
-      "repositories": [
-        "AnchorBell",
-        "Charterion",
-        "Noetrium"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        },
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        },
-        {
-          "repository": "Noetrium",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "open-source",
-      "score": 21.129283,
-      "repositoryCount": 2,
-      "stars": 8,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell",
-        "Charterion"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 10.321928
-        },
-        {
-          "repository": "Charterion",
-          "score": 10.807355
-        }
-      ]
-    },
-    {
       "slug": "ai-agents",
-      "score": 20.392317,
-      "repositoryCount": 2,
-      "stars": 6,
-      "latest": 1791914348000,
+      "score": 39.562242,
+      "repositoryCount": 4,
+      "stars": 8,
+      "latest": 1796224456000,
       "repositories": [
         "Charterion",
-        "Noetrium"
+        "MCFig",
+        "Noetrium",
+        "math_modeling-agent"
       ],
       "repositoryScores": [
         {
           "repository": "Charterion",
           "score": 10.807355
+        },
+        {
+          "repository": "math_modeling-agent",
+          "score": 9.584963
+        },
+        {
+          "repository": "MCFig",
+          "score": 9.584963
         },
         {
           "repository": "Noetrium",
           "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "agent",
+      "score": 5,
+      "repositoryCount": 4,
+      "stars": 8,
+      "latest": 1796224456000,
+      "repositories": [
+        "Charterion",
+        "MCFig",
+        "Noetrium",
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "Charterion",
+          "score": 1.25
+        },
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        },
+        {
+          "repository": "MCFig",
+          "score": 1.25
+        },
+        {
+          "repository": "Noetrium",
+          "score": 1.25
         }
       ]
     },
@@ -5141,19 +5164,40 @@
       ]
     },
     {
-      "slug": "observability",
-      "score": 10.834963,
+      "slug": "research-tools",
+      "score": 19.169925,
       "repositoryCount": 2,
-      "stars": 4,
-      "latest": 1791914348000,
+      "stars": 2,
+      "latest": 1796224456000,
       "repositories": [
-        "AnchorBell",
-        "Noetrium"
+        "MCFig",
+        "math_modeling-agent"
       ],
       "repositoryScores": [
         {
-          "repository": "AnchorBell",
-          "score": 1.25
+          "repository": "math_modeling-agent",
+          "score": 9.584963
+        },
+        {
+          "repository": "MCFig",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "scientific-computing",
+      "score": 19.169925,
+      "repositoryCount": 2,
+      "stars": 2,
+      "latest": 1791914348000,
+      "repositories": [
+        "Noetrium",
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 9.584963
         },
         {
           "repository": "Noetrium",
@@ -5162,77 +5206,14 @@
       ]
     },
     {
-      "slug": "agents",
+      "slug": "first",
       "score": 2.5,
       "repositoryCount": 2,
-      "stars": 6,
-      "latest": 1791914348000,
-      "repositories": [
-        "Charterion",
-        "Noetrium"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        },
-        {
-          "repository": "Noetrium",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "evidence",
-      "score": 2.5,
-      "repositoryCount": 2,
-      "stars": 6,
-      "latest": 1791914348000,
-      "repositories": [
-        "Charterion",
-        "Noetrium"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        },
-        {
-          "repository": "Noetrium",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "agent",
-      "score": 2.5,
-      "repositoryCount": 2,
-      "stars": 6,
-      "latest": 1789959791000,
-      "repositories": [
-        "Charterion",
-        "math_modeling-agent"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        },
-        {
-          "repository": "math_modeling-agent",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "reproducible",
-      "score": 2.5,
-      "repositoryCount": 2,
-      "stars": 4,
-      "latest": 1791914348000,
+      "stars": 8,
+      "latest": 1789959943000,
       "repositories": [
         "AnchorBell",
-        "Noetrium"
+        "Charterion"
       ],
       "repositoryScores": [
         {
@@ -5240,7 +5221,49 @@
           "score": 1.25
         },
         {
+          "repository": "Charterion",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "recovery",
+      "score": 2.5,
+      "repositoryCount": 2,
+      "stars": 6,
+      "latest": 1791914348000,
+      "repositories": [
+        "Charterion",
+        "Noetrium"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "Charterion",
+          "score": 1.25
+        },
+        {
           "repository": "Noetrium",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "figures",
+      "score": 2.5,
+      "repositoryCount": 2,
+      "stars": 2,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig",
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        },
+        {
+          "repository": "MCFig",
           "score": 1.25
         }
       ]
@@ -5294,18 +5317,34 @@
       ]
     },
     {
-      "slug": "testnet",
-      "score": 11.571928,
+      "slug": "blender",
+      "score": 10.834963,
       "repositoryCount": 1,
-      "stars": 6,
-      "latest": 1789959943000,
+      "stars": 2,
+      "latest": 1796224456000,
       "repositories": [
-        "AnchorBell"
+        "MCFig"
       ],
       "repositoryScores": [
         {
-          "repository": "AnchorBell",
-          "score": 11.571928
+          "repository": "MCFig",
+          "score": 10.834963
+        }
+      ]
+    },
+    {
+      "slug": "minecraft",
+      "score": 10.834963,
+      "repositoryCount": 1,
+      "stars": 2,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 10.834963
         }
       ]
     },
@@ -5374,6 +5413,38 @@
       ]
     },
     {
+      "slug": "git-worktree",
+      "score": 10.807355,
+      "repositoryCount": 1,
+      "stars": 5,
+      "latest": 1789959791000,
+      "repositories": [
+        "Charterion"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "Charterion",
+          "score": 10.807355
+        }
+      ]
+    },
+    {
+      "slug": "workflow-automation",
+      "score": 10.807355,
+      "repositoryCount": 1,
+      "stars": 5,
+      "latest": 1789959791000,
+      "repositories": [
+        "Charterion"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "Charterion",
+          "score": 10.807355
+        }
+      ]
+    },
+    {
       "slug": "algorithmic-trading",
       "score": 10.321928,
       "repositoryCount": 1,
@@ -5422,23 +5493,7 @@
       ]
     },
     {
-      "slug": "low-latency",
-      "score": 10.321928,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 10.321928
-        }
-      ]
-    },
-    {
-      "slug": "maker-only",
+      "slug": "market-data",
       "score": 10.321928,
       "repositoryCount": 1,
       "stars": 3,
@@ -5518,6 +5573,22 @@
       ]
     },
     {
+      "slug": "testnet",
+      "score": 10.321928,
+      "repositoryCount": 1,
+      "stars": 3,
+      "latest": 1789959943000,
+      "repositories": [
+        "AnchorBell"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "AnchorBell",
+          "score": 10.321928
+        }
+      ]
+    },
+    {
       "slug": "trading-engine",
       "score": 10.321928,
       "repositoryCount": 1,
@@ -5530,6 +5601,230 @@
         {
           "repository": "AnchorBell",
           "score": 10.321928
+        }
+      ]
+    },
+    {
+      "slug": "computer-graphics",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "data-visualization",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "scientific-figures",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "scientific-visualization",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "vector-graphics",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "computer-vision",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "deep-learning",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "image-enhancement",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "image-restoration",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "low-light-enhancement",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "physics-based-modeling",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "pytorch",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "reflection-removal",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "video-restoration",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 9.584963
         }
       ]
     },
@@ -5694,6 +5989,22 @@
       ]
     },
     {
+      "slug": "observability",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1791914348000,
+      "repositories": [
+        "Noetrium"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "Noetrium",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
       "slug": "reproducible-research",
       "score": 9.584963,
       "repositoryCount": 1,
@@ -5742,22 +6053,6 @@
       ]
     },
     {
-      "slug": "scientific-computing",
-      "score": 9.584963,
-      "repositoryCount": 1,
-      "stars": 1,
-      "latest": 1791914348000,
-      "repositories": [
-        "Noetrium"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Noetrium",
-          "score": 9.584963
-        }
-      ]
-    },
-    {
       "slug": "scientific-workflows",
       "score": 9.584963,
       "repositoryCount": 1,
@@ -5774,7 +6069,87 @@
       ]
     },
     {
-      "slug": "browser",
+      "slug": "claude-code",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "latex",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "mathematical-modeling",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "mathematics",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "optimization",
+      "score": 9.584963,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 9.584963
+        }
+      ]
+    },
+    {
+      "slug": "agents",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 5,
@@ -5822,7 +6197,7 @@
       ]
     },
     {
-      "slug": "dispatch",
+      "slug": "isolated",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 5,
@@ -5838,23 +6213,7 @@
       ]
     },
     {
-      "slug": "durable",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 5,
-      "latest": 1789959791000,
-      "repositories": [
-        "Charterion"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "hosting",
+      "slug": "local",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 5,
@@ -5919,54 +6278,6 @@
     },
     {
       "slug": "review",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 5,
-      "latest": 1789959791000,
-      "repositories": [
-        "Charterion"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "self",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 5,
-      "latest": 1789959791000,
-      "repositories": [
-        "Charterion"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "state",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 5,
-      "latest": 1789959791000,
-      "repositories": [
-        "Charterion"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "Charterion",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "task",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 5,
@@ -6078,54 +6389,6 @@
       ]
     },
     {
-      "slug": "first",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "historical",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "lifecycle",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        }
-      ]
-    },
-    {
       "slug": "maker",
       "score": 1.25,
       "repositoryCount": 1,
@@ -6142,55 +6405,7 @@
       ]
     },
     {
-      "slug": "management",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        }
-      ]
-    },
-    {
       "slug": "market",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "only",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "order",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 3,
@@ -6254,39 +6469,7 @@
       ]
     },
     {
-      "slug": "trading",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 3,
-      "latest": 1789959943000,
-      "repositories": [
-        "AnchorBell"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "AnchorBell",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "blender",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 1,
-      "latest": 1796224456000,
-      "repositories": [
-        "MCFig"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "MCFig",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "figures",
+      "slug": "combining",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
@@ -6334,54 +6517,6 @@
       ]
     },
     {
-      "slug": "minecraft",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 1,
-      "latest": 1796224456000,
-      "repositories": [
-        "MCFig"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "MCFig",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "native",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 1,
-      "latest": 1796224456000,
-      "repositories": [
-        "MCFig"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "MCFig",
-          "score": 1.25
-        }
-      ]
-    },
-    {
-      "slug": "optics",
-      "score": 1.25,
-      "repositoryCount": 1,
-      "stars": 1,
-      "latest": 1796224456000,
-      "repositories": [
-        "MCFig"
-      ],
-      "repositoryScores": [
-        {
-          "repository": "MCFig",
-          "score": 1.25
-        }
-      ]
-    },
-    {
       "slug": "programmatic",
       "score": 1.25,
       "repositoryCount": 1,
@@ -6414,7 +6549,55 @@
       ]
     },
     {
+      "slug": "ready",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "rendering",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 1.25
+        }
+      ]
+    },
+    {
       "slug": "scientific",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1796224456000,
+      "repositories": [
+        "MCFig"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "MCFig",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "typography",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
@@ -6446,7 +6629,119 @@
       ]
     },
     {
+      "slug": "aware",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "enhancement",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "light",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "physics",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "reflection",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "removal",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
       "slug": "restoration",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "through",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
@@ -6494,6 +6789,38 @@
       ]
     },
     {
+      "slug": "windows",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "windshields",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1795684405000,
+      "repositories": [
+        "vehicle-window-restoration"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "vehicle-window-restoration",
+          "score": 1.25
+        }
+      ]
+    },
+    {
       "slug": "environments",
       "score": 1.25,
       "repositoryCount": 1,
@@ -6511,6 +6838,22 @@
     },
     {
       "slug": "evaluation",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1791914348000,
+      "repositories": [
+        "Noetrium"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "Noetrium",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "evidence",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
@@ -6590,7 +6933,7 @@
       ]
     },
     {
-      "slug": "verification",
+      "slug": "reproducible",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
@@ -6601,6 +6944,38 @@
       "repositoryScores": [
         {
           "repository": "Noetrium",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "claude",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "conversational",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
           "score": 1.25
         }
       ]
@@ -6622,7 +6997,119 @@
       ]
     },
     {
+      "slug": "mathematical",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
       "slug": "modeling",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "paper",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "reusable",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "solvers",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "verification",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "workflow",
+      "score": 1.25,
+      "repositoryCount": 1,
+      "stars": 1,
+      "latest": 1779530748000,
+      "repositories": [
+        "math_modeling-agent"
+      ],
+      "repositoryScores": [
+        {
+          "repository": "math_modeling-agent",
+          "score": 1.25
+        }
+      ]
+    },
+    {
+      "slug": "writing",
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 1,
@@ -6765,7 +7252,7 @@
           "upstream": null,
           "title": "MCFig",
           "url": "https://github.com/Xalzeroph/MCFig",
-          "description": "Programmatic native Minecraft scientific figures, Blender optics and vector publication graphics",
+          "description": "Programmatic scientific figures for Minecraft agent research, combining Blender rendering, vector graphics and publication-ready typography.",
           "date": "2026-12-02T14:03:09Z",
           "homepage": "",
           "archived": false,
@@ -6781,7 +7268,7 @@
           "upstream": null,
           "title": "Noetrium",
           "url": "https://github.com/Xalzeroph/Noetrium",
-          "description": "Noetrium — reproducible research infrastructure for AI agents: experiments, models, environments, evidence, recovery, evaluation, and verification.",
+          "description": "Reproducible AI-agent research infrastructure for experiments, models, environments, evaluation, recovery and evidence.",
           "date": "2026-10-13T17:13:41Z",
           "homepage": "",
           "archived": false,
@@ -6816,9 +7303,9 @@
           "upstream": null,
           "title": "Xalzeroph.github.io",
           "url": "https://github.com/Xalzeroph/Xalzeroph.github.io",
-          "description": "",
+          "description": "Personal research and engineering website, with project portfolios, publication records and interactive visualizations.",
           "date": "2026-09-19T17:17:16Z",
-          "homepage": "",
+          "homepage": "https://xalzeroph.github.io/",
           "archived": false,
           "language": "JavaScript",
           "license": "",
@@ -6911,9 +7398,9 @@
           "upstream": null,
           "title": "vehicle-window-restoration",
           "url": "https://github.com/Xalzeroph/vehicle-window-restoration",
-          "description": "",
+          "description": "Research code for physics-aware reflection removal and low-light enhancement through vehicle windows and windshields.",
           "date": "2026-09-10T08:43:28Z",
-          "homepage": "",
+          "homepage": "https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset",
           "archived": false,
           "language": "Python",
           "license": "",
@@ -6927,9 +7414,9 @@
           "upstream": null,
           "title": "Xalzeroph",
           "url": "https://github.com/Xalzeroph/Xalzeroph",
-          "description": "",
+          "description": "Research and engineering portfolio with automatically updated GitHub, ORCID and Hugging Face data.",
           "date": "2026-09-02T01:04:59Z",
-          "homepage": "",
+          "homepage": "https://xalzeroph.github.io/",
           "archived": false,
           "language": "JavaScript",
           "license": "",
@@ -6943,7 +7430,7 @@
           "upstream": null,
           "title": "AnchorBell",
           "url": "https://github.com/Xalzeroph/AnchorBell",
-          "description": "AnchorBell: Rust-First Maker-Only Binance Equity Perpetual Trading Engine - reproducible research, historical backtesting, market-data replay, controlled Testnet execution, risk controls, order lifecycle management, recovery, and observability.",
+          "description": "Rust-first, maker-first Binance equity perpetual research engine for market replay, backtesting, risk controls and controlled execution.",
           "date": "2026-09-01T04:51:02Z",
           "homepage": "",
           "archived": false,
@@ -6959,7 +7446,7 @@
           "upstream": null,
           "title": "Charterion",
           "url": "https://github.com/Xalzeroph/Charterion",
-          "description": "Charterion: Multi-Agent Engineering Control Plane for ChatGPT Web Agents - orchestration, task dispatch, browser control, durable state, worktrees, evidence, review, recovery, and self-hosting.",
+          "description": "A local-first control plane for ChatGPT Web agents, with multi-agent orchestration, isolated Git worktrees, review and recovery.",
           "date": "2026-08-29T16:31:53Z",
           "homepage": "",
           "archived": false,
@@ -6975,7 +7462,7 @@
           "upstream": null,
           "title": "math_modeling-agent",
           "url": "https://github.com/Xalzeroph/math_modeling-agent",
-          "description": "a math_modeling-agent",
+          "description": "A conversational mathematical modeling workflow built on Claude Code, with reusable solvers, verification, figures and paper writing.",
           "date": "2026-05-10T15:46:40Z",
           "homepage": "",
           "archived": false,
@@ -7006,7 +7493,7 @@
           "subscribers": 0,
           "openIssues": 0,
           "pushedAt": "2026-12-02T15:14:16Z",
-          "updatedAt": "2026-12-02T16:12:43Z",
+          "updatedAt": "2026-12-04T04:00:14Z",
           "createdAt": "2026-12-02T14:03:09Z"
         },
         {
@@ -7016,7 +7503,7 @@
           "subscribers": 0,
           "openIssues": 0,
           "pushedAt": "2026-11-26T09:13:25Z",
-          "updatedAt": "2026-09-29T18:13:58Z",
+          "updatedAt": "2026-12-04T04:00:20Z",
           "createdAt": "2026-09-10T08:43:28Z"
         },
         {
@@ -7026,7 +7513,7 @@
           "subscribers": 0,
           "openIssues": 0,
           "pushedAt": "2026-10-13T17:59:08Z",
-          "updatedAt": "2026-10-13T17:57:50Z",
+          "updatedAt": "2026-12-04T04:00:16Z",
           "createdAt": "2026-10-13T17:13:41Z"
         },
         {
@@ -7036,7 +7523,7 @@
           "subscribers": 0,
           "openIssues": 1,
           "pushedAt": "2026-09-21T03:05:43Z",
-          "updatedAt": "2026-09-29T18:13:58Z",
+          "updatedAt": "2026-12-04T04:00:14Z",
           "createdAt": "2026-09-01T04:51:02Z"
         },
         {
@@ -7046,7 +7533,7 @@
           "subscribers": 0,
           "openIssues": 1,
           "pushedAt": "2026-09-21T03:03:11Z",
-          "updatedAt": "2026-10-22T19:49:37Z",
+          "updatedAt": "2026-12-04T04:00:13Z",
           "createdAt": "2026-08-29T16:31:53Z"
         },
         {
@@ -7056,7 +7543,7 @@
           "subscribers": 0,
           "openIssues": 0,
           "pushedAt": "2026-05-23T10:05:48Z",
-          "updatedAt": "2026-09-29T18:13:57Z",
+          "updatedAt": "2026-12-04T04:00:14Z",
           "createdAt": "2026-05-10T15:46:40Z"
         }
       ],
@@ -7065,7 +7552,7 @@
         "stars": 12,
         "forks": 2,
         "active30": 2,
-        "contributions365": 2278,
+        "contributions365": 2279,
         "activeDays365": 48,
         "releases": 4,
         "externalPullRequests": 415
@@ -7126,22 +7613,29 @@
         "algorithmic-trading",
         "anchorbell",
         "artificial-intelligence",
+        "aware",
         "backtesting",
         "benchmarking",
         "binance",
         "binance-futures",
         "blender",
-        "browser",
         "browser-automation",
         "charterion",
         "chatgpt",
         "chatgpt-web",
+        "claude",
+        "claude-code",
+        "combining",
+        "computer-graphics",
+        "computer-vision",
         "control",
         "control-plane",
         "controlled",
         "controls",
-        "dispatch",
-        "durable",
+        "conversational",
+        "data-visualization",
+        "deep-learning",
+        "enhancement",
         "environments",
         "equity",
         "evaluation",
@@ -7154,95 +7648,132 @@
         "fault-tolerance",
         "figures",
         "first",
+        "git-worktree",
         "graphics",
-        "historical",
-        "hosting",
+        "image-enhancement",
+        "image-restoration",
         "infrastructure",
-        "lifecycle",
+        "isolated",
+        "latex",
+        "light",
         "llm-agents",
-        "low-latency",
+        "local",
+        "low-light-enhancement",
         "maker",
-        "maker-only",
-        "management",
         "market",
+        "market-data",
         "market-making",
         "math",
+        "mathematical",
+        "mathematical-modeling",
+        "mathematics",
         "mcfig",
         "minecraft",
         "modeling",
         "models",
         "multi",
         "multi-agent",
-        "native",
         "noetrium",
         "observability",
-        "only",
-        "open-source",
-        "optics",
+        "optimization",
         "orchestration",
-        "order",
         "order-management",
+        "paper",
         "perpetual",
+        "physics",
+        "physics-based-modeling",
         "plane",
         "programmatic",
         "publication",
+        "pytorch",
         "quantitative-trading",
+        "ready",
         "recovery",
+        "reflection",
+        "reflection-removal",
+        "removal",
+        "rendering",
         "replay",
         "reproducibility",
         "reproducible",
         "reproducible-research",
         "research-infrastructure",
         "research-platform",
+        "research-tools",
         "restoration",
+        "reusable",
         "review",
         "risk",
         "risk-management",
         "scientific",
         "scientific-computing",
+        "scientific-figures",
+        "scientific-visualization",
         "scientific-workflows",
-        "self",
-        "state",
-        "task",
+        "solvers",
         "testnet",
-        "trading",
+        "through",
         "trading-engine",
+        "typography",
         "vector",
+        "vector-graphics",
         "vehicle",
         "verification",
+        "video-restoration",
         "window",
-        "worktrees"
+        "windows",
+        "windshields",
+        "workflow",
+        "workflow-automation",
+        "worktrees",
+        "writing"
       ],
       "researchSignals": {
-        "recovery": 3.75,
-        "open-source": 21.129283,
-        "ai-agents": 20.392317,
+        "ai-agents": 39.562242,
+        "agent": 5,
         "llm-agents": 20.392317,
         "multi-agent": 20.392317,
         "reproducibility": 19.906891,
-        "observability": 10.834963,
-        "agents": 2.5,
-        "evidence": 2.5,
-        "agent": 2.5,
-        "reproducible": 2.5,
+        "research-tools": 19.169925,
+        "scientific-computing": 19.169925,
+        "first": 2.5,
+        "recovery": 2.5,
+        "figures": 2.5,
         "chatgpt": 12.057355,
         "backtesting": 11.571928,
         "binance": 11.571928,
-        "testnet": 11.571928,
+        "blender": 10.834963,
+        "minecraft": 10.834963,
         "agent-orchestration": 10.807355,
         "browser-automation": 10.807355,
         "chatgpt-web": 10.807355,
         "control-plane": 10.807355,
+        "git-worktree": 10.807355,
+        "workflow-automation": 10.807355,
         "algorithmic-trading": 10.321928,
         "binance-futures": 10.321928,
         "event-driven": 10.321928,
-        "low-latency": 10.321928,
-        "maker-only": 10.321928,
+        "market-data": 10.321928,
         "market-making": 10.321928,
         "order-management": 10.321928,
         "quantitative-trading": 10.321928,
         "risk-management": 10.321928,
+        "testnet": 10.321928,
         "trading-engine": 10.321928,
+        "computer-graphics": 9.584963,
+        "data-visualization": 9.584963,
+        "scientific-figures": 9.584963,
+        "scientific-visualization": 9.584963,
+        "vector-graphics": 9.584963,
+        "computer-vision": 9.584963,
+        "deep-learning": 9.584963,
+        "image-enhancement": 9.584963,
+        "image-restoration": 9.584963,
+        "low-light-enhancement": 9.584963,
+        "physics-based-modeling": 9.584963,
+        "pytorch": 9.584963,
+        "reflection-removal": 9.584963,
+        "video-restoration": 9.584963,
         "agent-evaluation": 9.584963,
         "agent-research": 9.584963,
         "agentic-ai": 9.584963,
@@ -7253,65 +7784,77 @@
         "experiment-management": 9.584963,
         "experiment-tracking": 9.584963,
         "fault-tolerance": 9.584963,
+        "observability": 9.584963,
         "reproducible-research": 9.584963,
         "research-infrastructure": 9.584963,
         "research-platform": 9.584963,
-        "scientific-computing": 9.584963,
         "scientific-workflows": 9.584963,
-        "browser": 1.25,
+        "claude-code": 9.584963,
+        "latex": 9.584963,
+        "mathematical-modeling": 9.584963,
+        "mathematics": 9.584963,
+        "optimization": 9.584963,
+        "agents": 1.25,
         "charterion": 1.25,
         "control": 1.25,
-        "dispatch": 1.25,
-        "durable": 1.25,
-        "hosting": 1.25,
+        "isolated": 1.25,
+        "local": 1.25,
         "multi": 1.25,
         "orchestration": 1.25,
         "plane": 1.25,
         "review": 1.25,
-        "self": 1.25,
-        "state": 1.25,
-        "task": 1.25,
         "worktrees": 1.25,
         "anchorbell": 1.25,
         "controlled": 1.25,
         "controls": 1.25,
         "equity": 1.25,
         "execution": 1.25,
-        "first": 1.25,
-        "historical": 1.25,
-        "lifecycle": 1.25,
         "maker": 1.25,
-        "management": 1.25,
         "market": 1.25,
-        "only": 1.25,
-        "order": 1.25,
         "perpetual": 1.25,
         "replay": 1.25,
         "risk": 1.25,
-        "trading": 1.25,
-        "blender": 1.25,
-        "figures": 1.25,
+        "combining": 1.25,
         "graphics": 1.25,
         "mcfig": 1.25,
-        "minecraft": 1.25,
-        "native": 1.25,
-        "optics": 1.25,
         "programmatic": 1.25,
         "publication": 1.25,
+        "ready": 1.25,
+        "rendering": 1.25,
         "scientific": 1.25,
+        "typography": 1.25,
         "vector": 1.25,
+        "aware": 1.25,
+        "enhancement": 1.25,
+        "light": 1.25,
+        "physics": 1.25,
+        "reflection": 1.25,
+        "removal": 1.25,
         "restoration": 1.25,
+        "through": 1.25,
         "vehicle": 1.25,
         "window": 1.25,
+        "windows": 1.25,
+        "windshields": 1.25,
         "environments": 1.25,
         "evaluation": 1.25,
+        "evidence": 1.25,
         "experiments": 1.25,
         "infrastructure": 1.25,
         "models": 1.25,
         "noetrium": 1.25,
-        "verification": 1.25,
+        "reproducible": 1.25,
+        "claude": 1.25,
+        "conversational": 1.25,
         "math": 1.25,
-        "modeling": 1.25
+        "mathematical": 1.25,
+        "modeling": 1.25,
+        "paper": 1.25,
+        "reusable": 1.25,
+        "solvers": 1.25,
+        "verification": 1.25,
+        "workflow": 1.25,
+        "writing": 1.25
       },
       "mergedPullRequestDates": {
         "OpenHands/OpenHands#17544": "2026-10-20",
@@ -7420,21 +7963,21 @@
         "forksPerDay": 0
       },
       "activity": {
-        "contributionDensity": 6.241096,
+        "contributionDensity": 6.243836,
         "activeDayRatio": 0,
         "burstiness": 0,
         "activeRepositoryRatio": 0.333333,
-        "medianRepositoryInactivityDays": 62.722
+        "medianRepositoryInactivityDays": 62.729
       },
       "diversity": {
         "languageEntropy": 0.251514,
-        "researchTopicEntropy": 0.897698,
+        "researchTopicEntropy": 0.913221,
         "technologyEntropy": 0.935785
       },
       "portfolio": {
         "starGini": 0.361111,
         "topRepositoryStarShare": 0.416667,
-        "weightedAgeDays": 90.545,
+        "weightedAgeDays": 90.551,
         "repositories": 6,
         "nextStarMilestone": 25,
         "epochs": [
@@ -7455,7 +7998,7 @@
         "releases365": 4
       },
       "collaboration": {
-        "externalityRatio": 0.154103,
+        "externalityRatio": 0.154046,
         "indexedExternalPullRequests": 415
       },
       "workflowHealth": {
@@ -7540,27 +8083,27 @@
       "repositoryMomentum": [
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.668452
+          "score": 0.668425
         },
         {
           "repository": "MCFig",
-          "score": 0.657486
+          "score": 0.657457
         },
         {
           "repository": "Noetrium",
-          "score": 0.532826
+          "score": 0.532807
         },
         {
           "repository": "Charterion",
-          "score": 0.529967
+          "score": 0.529951
         },
         {
           "repository": "AnchorBell",
-          "score": 0.495673
+          "score": 0.495658
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.25947
+          "score": 0.259464
         }
       ]
     },
@@ -7571,7 +8114,18 @@
           "id": "MCFig",
           "label": "MCFig",
           "language": "Python",
-          "topics": [],
+          "topics": [
+            "ai-agents",
+            "blender",
+            "computer-graphics",
+            "data-visualization",
+            "minecraft",
+            "python",
+            "research-tools",
+            "scientific-figures",
+            "scientific-visualization",
+            "vector-graphics"
+          ],
           "technologies": [
             "Python"
           ],
@@ -7634,8 +8188,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.987359,
-            "orbitRadius": 0.535408,
+            "luminosity": 0.987307,
+            "orbitRadius": 0.535413,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -7645,7 +8199,17 @@
           "id": "vehicle-window-restoration",
           "label": "vehicle-window-restoration",
           "language": "Python",
-          "topics": [],
+          "topics": [
+            "computer-vision",
+            "deep-learning",
+            "image-enhancement",
+            "image-restoration",
+            "low-light-enhancement",
+            "physics-based-modeling",
+            "pytorch",
+            "reflection-removal",
+            "video-restoration"
+          ],
           "technologies": [
             "NumPy",
             "PyTorch",
@@ -7712,8 +8276,8 @@
           "pushedAt": "2026-11-26T09:13:25Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.937246,
-            "orbitRadius": 0.540906,
+            "luminosity": 0.937197,
+            "orbitRadius": 0.540912,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8051,8 +8615,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.651529,
-            "orbitRadius": 0.575818,
+            "luminosity": 0.651494,
+            "orbitRadius": 0.575822,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8068,10 +8632,8 @@
             "binance",
             "binance-futures",
             "event-driven",
-            "low-latency",
-            "maker-only",
+            "market-data",
             "market-making",
-            "open-source",
             "order-management",
             "quantitative-trading",
             "reproducibility",
@@ -8190,8 +8752,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.539595,
-            "orbitRadius": 0.524958,
+            "luminosity": 0.539566,
+            "orbitRadius": 0.524962,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -8208,10 +8770,10 @@
             "chatgpt",
             "chatgpt-web",
             "control-plane",
-            "engineering",
+            "git-worktree",
             "llm-agents",
             "multi-agent",
-            "open-source"
+            "workflow-automation"
           ],
           "technologies": [
             "Node.js",
@@ -8308,8 +8870,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 3.564949,
-            "luminosity": 0.539587,
-            "orbitRadius": 0.477003,
+            "luminosity": 0.539558,
+            "orbitRadius": 0.477006,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.477592
@@ -8319,7 +8881,17 @@
           "id": "math_modeling-agent",
           "label": "math_modeling-agent",
           "language": "Python",
-          "topics": [],
+          "topics": [
+            "ai-agents",
+            "claude-code",
+            "latex",
+            "mathematical-modeling",
+            "mathematics",
+            "optimization",
+            "python",
+            "research-tools",
+            "scientific-computing"
+          ],
           "technologies": [
             "NumPy",
             "Python"
@@ -8416,8 +8988,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.197338,
-            "orbitRadius": 0.652636,
+            "luminosity": 0.197327,
+            "orbitRadius": 0.652639,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8426,161 +8998,98 @@
       ],
       "edges": [
         {
-          "source": "vehicle-window-restoration",
+          "source": "MCFig",
           "target": "math_modeling-agent",
-          "weight": 0.251579,
+          "weight": 0.271492,
           "signals": {
-            "topic": 0,
-            "technology": 0.6667,
-            "dependency": 0.0526,
-            "lexical": 0,
+            "topic": 0.1875,
+            "technology": 0.5,
+            "dependency": 0,
+            "lexical": 0.0645,
             "language": 1
           }
         },
         {
-          "source": "MCFig",
+          "source": "vehicle-window-restoration",
           "target": "math_modeling-agent",
-          "weight": 0.2,
+          "weight": 0.259855,
           "signals": {
             "topic": 0,
-            "technology": 0.5,
-            "dependency": 0,
-            "lexical": 0,
+            "technology": 0.6667,
+            "dependency": 0.0526,
+            "lexical": 0.069,
             "language": 1
           }
         },
         {
           "source": "MCFig",
           "target": "vehicle-window-restoration",
-          "weight": 0.16,
+          "weight": 0.173333,
           "signals": {
             "topic": 0,
             "technology": 0.3333,
             "dependency": 0,
-            "lexical": 0,
+            "lexical": 0.1111,
             "language": 1
           }
         },
         {
           "source": "MCFig",
           "target": "Noetrium",
-          "weight": 0.1328,
+          "weight": 0.15357,
           "signals": {
-            "topic": 0,
+            "topic": 0.0345,
             "technology": 0.2,
             "dependency": 0,
-            "lexical": 0.04,
+            "lexical": 0.1154,
             "language": 1
           }
         },
         {
           "source": "Noetrium",
           "target": "math_modeling-agent",
-          "weight": 0.12,
+          "weight": 0.149323,
           "signals": {
-            "topic": 0,
+            "topic": 0.0741,
             "technology": 0.1667,
             "dependency": 0,
-            "lexical": 0,
+            "lexical": 0.0345,
+            "language": 1
+          }
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "Noetrium",
+          "weight": 0.129286,
+          "signals": {
+            "topic": 0,
+            "technology": 0.1429,
+            "dependency": 0,
+            "lexical": 0.125,
             "language": 1
           }
         }
       ],
       "topicIncidence": [
         {
-          "source": "AnchorBell",
-          "target": "recovery",
-          "score": 1.25
-        },
-        {
-          "source": "Charterion",
-          "target": "recovery",
-          "score": 1.25
-        },
-        {
-          "source": "Noetrium",
-          "target": "recovery",
-          "score": 1.25
-        },
-        {
-          "source": "AnchorBell",
-          "target": "open-source",
-          "score": 10.321928
-        },
-        {
-          "source": "Charterion",
-          "target": "open-source",
-          "score": 10.807355
-        },
-        {
           "source": "Charterion",
           "target": "ai-agents",
           "score": 10.807355
         },
         {
-          "source": "Noetrium",
+          "source": "math_modeling-agent",
           "target": "ai-agents",
           "score": 9.584963
         },
         {
-          "source": "Charterion",
-          "target": "llm-agents",
-          "score": 10.807355
-        },
-        {
-          "source": "Noetrium",
-          "target": "llm-agents",
+          "source": "MCFig",
+          "target": "ai-agents",
           "score": 9.584963
         },
         {
-          "source": "Charterion",
-          "target": "multi-agent",
-          "score": 10.807355
-        },
-        {
           "source": "Noetrium",
-          "target": "multi-agent",
+          "target": "ai-agents",
           "score": 9.584963
-        },
-        {
-          "source": "AnchorBell",
-          "target": "reproducibility",
-          "score": 10.321928
-        },
-        {
-          "source": "Noetrium",
-          "target": "reproducibility",
-          "score": 9.584963
-        },
-        {
-          "source": "AnchorBell",
-          "target": "observability",
-          "score": 1.25
-        },
-        {
-          "source": "Noetrium",
-          "target": "observability",
-          "score": 9.584963
-        },
-        {
-          "source": "Charterion",
-          "target": "agents",
-          "score": 1.25
-        },
-        {
-          "source": "Noetrium",
-          "target": "agents",
-          "score": 1.25
-        },
-        {
-          "source": "Charterion",
-          "target": "evidence",
-          "score": 1.25
-        },
-        {
-          "source": "Noetrium",
-          "target": "evidence",
-          "score": 1.25
         },
         {
           "source": "Charterion",
@@ -8593,13 +9102,93 @@
           "score": 1.25
         },
         {
-          "source": "AnchorBell",
-          "target": "reproducible",
+          "source": "MCFig",
+          "target": "agent",
           "score": 1.25
         },
         {
           "source": "Noetrium",
-          "target": "reproducible",
+          "target": "agent",
+          "score": 1.25
+        },
+        {
+          "source": "Charterion",
+          "target": "llm-agents",
+          "score": 10.807355
+        },
+        {
+          "source": "Noetrium",
+          "target": "llm-agents",
+          "score": 9.584963
+        },
+        {
+          "source": "Charterion",
+          "target": "multi-agent",
+          "score": 10.807355
+        },
+        {
+          "source": "Noetrium",
+          "target": "multi-agent",
+          "score": 9.584963
+        },
+        {
+          "source": "AnchorBell",
+          "target": "reproducibility",
+          "score": 10.321928
+        },
+        {
+          "source": "Noetrium",
+          "target": "reproducibility",
+          "score": 9.584963
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "research-tools",
+          "score": 9.584963
+        },
+        {
+          "source": "MCFig",
+          "target": "research-tools",
+          "score": 9.584963
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "scientific-computing",
+          "score": 9.584963
+        },
+        {
+          "source": "Noetrium",
+          "target": "scientific-computing",
+          "score": 9.584963
+        },
+        {
+          "source": "AnchorBell",
+          "target": "first",
+          "score": 1.25
+        },
+        {
+          "source": "Charterion",
+          "target": "first",
+          "score": 1.25
+        },
+        {
+          "source": "Charterion",
+          "target": "recovery",
+          "score": 1.25
+        },
+        {
+          "source": "Noetrium",
+          "target": "recovery",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "figures",
+          "score": 1.25
+        },
+        {
+          "source": "MCFig",
+          "target": "figures",
           "score": 1.25
         },
         {
@@ -8618,9 +9207,14 @@
           "score": 11.571928
         },
         {
-          "source": "AnchorBell",
-          "target": "testnet",
-          "score": 11.571928
+          "source": "MCFig",
+          "target": "blender",
+          "score": 10.834963
+        },
+        {
+          "source": "MCFig",
+          "target": "minecraft",
+          "score": 10.834963
         },
         {
           "source": "Charterion",
@@ -8643,6 +9237,16 @@
           "score": 10.807355
         },
         {
+          "source": "Charterion",
+          "target": "git-worktree",
+          "score": 10.807355
+        },
+        {
+          "source": "Charterion",
+          "target": "workflow-automation",
+          "score": 10.807355
+        },
+        {
           "source": "AnchorBell",
           "target": "algorithmic-trading",
           "score": 10.321928
@@ -8659,12 +9263,7 @@
         },
         {
           "source": "AnchorBell",
-          "target": "low-latency",
-          "score": 10.321928
-        },
-        {
-          "source": "AnchorBell",
-          "target": "maker-only",
+          "target": "market-data",
           "score": 10.321928
         },
         {
@@ -8689,8 +9288,83 @@
         },
         {
           "source": "AnchorBell",
+          "target": "testnet",
+          "score": 10.321928
+        },
+        {
+          "source": "AnchorBell",
           "target": "trading-engine",
           "score": 10.321928
+        },
+        {
+          "source": "MCFig",
+          "target": "computer-graphics",
+          "score": 9.584963
+        },
+        {
+          "source": "MCFig",
+          "target": "data-visualization",
+          "score": 9.584963
+        },
+        {
+          "source": "MCFig",
+          "target": "scientific-figures",
+          "score": 9.584963
+        },
+        {
+          "source": "MCFig",
+          "target": "scientific-visualization",
+          "score": 9.584963
+        },
+        {
+          "source": "MCFig",
+          "target": "vector-graphics",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "computer-vision",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "deep-learning",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "image-enhancement",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "image-restoration",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "low-light-enhancement",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "physics-based-modeling",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "pytorch",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "reflection-removal",
+          "score": 9.584963
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "video-restoration",
+          "score": 9.584963
         },
         {
           "source": "Noetrium",
@@ -8744,6 +9418,11 @@
         },
         {
           "source": "Noetrium",
+          "target": "observability",
+          "score": 9.584963
+        },
+        {
+          "source": "Noetrium",
           "target": "reproducible-research",
           "score": 9.584963
         },
@@ -8759,17 +9438,37 @@
         },
         {
           "source": "Noetrium",
-          "target": "scientific-computing",
-          "score": 9.584963
-        },
-        {
-          "source": "Noetrium",
           "target": "scientific-workflows",
           "score": 9.584963
         },
         {
+          "source": "math_modeling-agent",
+          "target": "claude-code",
+          "score": 9.584963
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "latex",
+          "score": 9.584963
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "mathematical-modeling",
+          "score": 9.584963
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "mathematics",
+          "score": 9.584963
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "optimization",
+          "score": 9.584963
+        },
+        {
           "source": "Charterion",
-          "target": "browser",
+          "target": "agents",
           "score": 1.25
         },
         {
@@ -8784,17 +9483,12 @@
         },
         {
           "source": "Charterion",
-          "target": "dispatch",
+          "target": "isolated",
           "score": 1.25
         },
         {
           "source": "Charterion",
-          "target": "durable",
-          "score": 1.25
-        },
-        {
-          "source": "Charterion",
-          "target": "hosting",
+          "target": "local",
           "score": 1.25
         },
         {
@@ -8815,21 +9509,6 @@
         {
           "source": "Charterion",
           "target": "review",
-          "score": 1.25
-        },
-        {
-          "source": "Charterion",
-          "target": "self",
-          "score": 1.25
-        },
-        {
-          "source": "Charterion",
-          "target": "state",
-          "score": 1.25
-        },
-        {
-          "source": "Charterion",
-          "target": "task",
           "score": 1.25
         },
         {
@@ -8864,42 +9543,12 @@
         },
         {
           "source": "AnchorBell",
-          "target": "first",
-          "score": 1.25
-        },
-        {
-          "source": "AnchorBell",
-          "target": "historical",
-          "score": 1.25
-        },
-        {
-          "source": "AnchorBell",
-          "target": "lifecycle",
-          "score": 1.25
-        },
-        {
-          "source": "AnchorBell",
           "target": "maker",
           "score": 1.25
         },
         {
           "source": "AnchorBell",
-          "target": "management",
-          "score": 1.25
-        },
-        {
-          "source": "AnchorBell",
           "target": "market",
-          "score": 1.25
-        },
-        {
-          "source": "AnchorBell",
-          "target": "only",
-          "score": 1.25
-        },
-        {
-          "source": "AnchorBell",
-          "target": "order",
           "score": 1.25
         },
         {
@@ -8918,18 +9567,8 @@
           "score": 1.25
         },
         {
-          "source": "AnchorBell",
-          "target": "trading",
-          "score": 1.25
-        },
-        {
           "source": "MCFig",
-          "target": "blender",
-          "score": 1.25
-        },
-        {
-          "source": "MCFig",
-          "target": "figures",
+          "target": "combining",
           "score": 1.25
         },
         {
@@ -8944,21 +9583,6 @@
         },
         {
           "source": "MCFig",
-          "target": "minecraft",
-          "score": 1.25
-        },
-        {
-          "source": "MCFig",
-          "target": "native",
-          "score": 1.25
-        },
-        {
-          "source": "MCFig",
-          "target": "optics",
-          "score": 1.25
-        },
-        {
-          "source": "MCFig",
           "target": "programmatic",
           "score": 1.25
         },
@@ -8969,7 +9593,22 @@
         },
         {
           "source": "MCFig",
+          "target": "ready",
+          "score": 1.25
+        },
+        {
+          "source": "MCFig",
+          "target": "rendering",
+          "score": 1.25
+        },
+        {
+          "source": "MCFig",
           "target": "scientific",
+          "score": 1.25
+        },
+        {
+          "source": "MCFig",
+          "target": "typography",
           "score": 1.25
         },
         {
@@ -8979,7 +9618,42 @@
         },
         {
           "source": "vehicle-window-restoration",
+          "target": "aware",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "enhancement",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "light",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "physics",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "reflection",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "removal",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
           "target": "restoration",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "through",
           "score": 1.25
         },
         {
@@ -8993,6 +9667,16 @@
           "score": 1.25
         },
         {
+          "source": "vehicle-window-restoration",
+          "target": "windows",
+          "score": 1.25
+        },
+        {
+          "source": "vehicle-window-restoration",
+          "target": "windshields",
+          "score": 1.25
+        },
+        {
           "source": "Noetrium",
           "target": "environments",
           "score": 1.25
@@ -9000,6 +9684,11 @@
         {
           "source": "Noetrium",
           "target": "evaluation",
+          "score": 1.25
+        },
+        {
+          "source": "Noetrium",
+          "target": "evidence",
           "score": 1.25
         },
         {
@@ -9024,7 +9713,17 @@
         },
         {
           "source": "Noetrium",
-          "target": "verification",
+          "target": "reproducible",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "claude",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "conversational",
           "score": 1.25
         },
         {
@@ -9034,7 +9733,42 @@
         },
         {
           "source": "math_modeling-agent",
+          "target": "mathematical",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
           "target": "modeling",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "paper",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "reusable",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "solvers",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "verification",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "workflow",
+          "score": 1.25
+        },
+        {
+          "source": "math_modeling-agent",
+          "target": "writing",
           "score": 1.25
         }
       ],
@@ -9381,28 +10115,28 @@
       "contract": "profile-change-graph-v1",
       "domains": {
         "identity": {
-          "hash": "3692d260592fdb72043ff2a2f7a332b93a2a51249266b031a157825dce50e08e",
+          "hash": "f24b0959feb693794826d52a579364e7e0a3d6c3ab6ef0290ba81f356a39c330",
           "previousHash": "3692d260592fdb72043ff2a2f7a332b93a2a51249266b031a157825dce50e08e",
-          "changed": false
+          "changed": true
         },
         "portfolio": {
-          "hash": "bc0d631e40a75fa260288e6ffe0f73383a813cce8256aebf7858d890993c74a6",
-          "previousHash": "0ca15ec1b83b45b8d7cc262f16e7bc8abef1e4268f8c4989ba363656989224c2",
+          "hash": "14a39d827873cac182bfdc900e7cb3053a3e078e58b9907f1c16fade41e9ba69",
+          "previousHash": "bc0d631e40a75fa260288e6ffe0f73383a813cce8256aebf7858d890993c74a6",
           "changed": true
         },
         "research": {
-          "hash": "f2368240acf5c9df64c76ff6a2a77d99f1cbd2c570b988e8d9d886df3afd54c7",
+          "hash": "2323326c9f0a5c260b14d9b410ece1cea069eb2f11c7d687bbd850919da817d5",
           "previousHash": "f2368240acf5c9df64c76ff6a2a77d99f1cbd2c570b988e8d9d886df3afd54c7",
-          "changed": false
+          "changed": true
         },
         "openSource": {
-          "hash": "6a5c0f17669acd53cd4ebad34bcbbb4245b1cc063124c4e6361e87adfff6284b",
-          "previousHash": "1b3b1a83f935e9f1826e83786de7937d839c208e3fb681c2ed598f742e2501ed",
+          "hash": "d81063a8475f982962c19724b8467cdf94a76db27e121dc41ff517acf8436edf",
+          "previousHash": "6a5c0f17669acd53cd4ebad34bcbbb4245b1cc063124c4e6361e87adfff6284b",
           "changed": true
         },
         "activity": {
-          "hash": "bcdaf28ab435e33d62552b21a08f9df7dc1d0e195ca1421516ae5410b7c85497",
-          "previousHash": "c5ca417d7cf042fadaf0edd7e5fe406ece6e702ebf008f81362b88beb826859d",
+          "hash": "d41ba3ec44dd1772d9ee159807101ec5d813ba67257e986e24f2f450c0092dfe",
+          "previousHash": "bcdaf28ab435e33d62552b21a08f9df7dc1d0e195ca1421516ae5410b7c85497",
           "changed": true
         },
         "adoption": {
@@ -9416,13 +10150,15 @@
           "changed": false
         },
         "navigation": {
-          "hash": "dcf756003f75d9c9acedd3818dbf0bc0855cda7a4bce7a1b2944690ea34f64bb",
-          "previousHash": "068b566afa00ac6d36566829640b8a595b2009d681c14aa871556c6583ae6784",
+          "hash": "8f7747dbe93ce93699dfbd37dd0b9e658179db59beb4f27dbdb54f9a866b1445",
+          "previousHash": "dcf756003f75d9c9acedd3818dbf0bc0855cda7a4bce7a1b2944690ea34f64bb",
           "changed": true
         }
       },
       "changedDomains": [
+        "identity",
         "portfolio",
+        "research",
         "openSource",
         "activity",
         "navigation"
@@ -10149,6 +10885,420 @@
         "repository": "MCFig",
         "dateKind": "occurred",
         "observedAt": "2026-12-02"
+      },
+      {
+        "id": "08572ec9076b9e73b972",
+        "type": "TopicEntered",
+        "key": "aware",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "aware"
+      },
+      {
+        "id": "134eafc6fb3e6e935db8",
+        "type": "TopicEntered",
+        "key": "research-tools",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "research-tools"
+      },
+      {
+        "id": "15172f36bd8f2e37981e",
+        "type": "TopicEntered",
+        "key": "through",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "through"
+      },
+      {
+        "id": "29a671521e00bb97b847",
+        "type": "TopicEntered",
+        "key": "light",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "light"
+      },
+      {
+        "id": "2b8a23aede4d1d3eaec1",
+        "type": "TopicEntered",
+        "key": "mathematics",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "mathematics"
+      },
+      {
+        "id": "2bf2daac8273be84902b",
+        "type": "TopicEntered",
+        "key": "latex",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "latex"
+      },
+      {
+        "id": "3746e7577595314daa94",
+        "type": "TopicEntered",
+        "key": "windows",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "windows"
+      },
+      {
+        "id": "376f01485ff02a465ba6",
+        "type": "TopicEntered",
+        "key": "image-restoration",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "image-restoration"
+      },
+      {
+        "id": "44be6672c929dc95c26d",
+        "type": "TopicEntered",
+        "key": "optimization",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "optimization"
+      },
+      {
+        "id": "4836b90e2a5deb08a1f5",
+        "type": "TopicEntered",
+        "key": "local",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "local"
+      },
+      {
+        "id": "48999f4f7043f6fc4f00",
+        "type": "TopicEntered",
+        "key": "combining",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "combining"
+      },
+      {
+        "id": "4e8368f013e7bedddfcb",
+        "type": "TopicEntered",
+        "key": "mathematical-modeling",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "mathematical-modeling"
+      },
+      {
+        "id": "533018b2533d45c01afd",
+        "type": "TopicEntered",
+        "key": "low-light-enhancement",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "low-light-enhancement"
+      },
+      {
+        "id": "54b59e7261a77ef70e9a",
+        "type": "TopicEntered",
+        "key": "enhancement",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "enhancement"
+      },
+      {
+        "id": "54e3fdb46be01a8b96cf",
+        "type": "TopicEntered",
+        "key": "reflection-removal",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "reflection-removal"
+      },
+      {
+        "id": "552b751935ccd618dd69",
+        "type": "TopicEntered",
+        "key": "paper",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "paper"
+      },
+      {
+        "id": "5d41109e6122b5c43b7d",
+        "type": "TopicEntered",
+        "key": "claude-code",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "claude-code"
+      },
+      {
+        "id": "5d4354cee0675bcd510d",
+        "type": "TopicEntered",
+        "key": "computer-vision",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "computer-vision"
+      },
+      {
+        "id": "6cf8696898d201e5d394",
+        "type": "TopicEntered",
+        "key": "workflow-automation",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "workflow-automation"
+      },
+      {
+        "id": "6e93d144008c52fa3675",
+        "type": "TopicEntered",
+        "key": "windshields",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "windshields"
+      },
+      {
+        "id": "78480e30ae7b2642baef",
+        "type": "TopicEntered",
+        "key": "physics",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "physics"
+      },
+      {
+        "id": "7c62fcb9ca34c601eede",
+        "type": "TopicEntered",
+        "key": "writing",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "writing"
+      },
+      {
+        "id": "7ed144e5da334b6346c7",
+        "type": "TopicEntered",
+        "key": "reusable",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "reusable"
+      },
+      {
+        "id": "9a91ec62a93d40f8c864",
+        "type": "TopicEntered",
+        "key": "ready",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "ready"
+      },
+      {
+        "id": "9b62eec96e71928f877c",
+        "type": "TopicEntered",
+        "key": "image-enhancement",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "image-enhancement"
+      },
+      {
+        "id": "a24ccdc7330f34b4e8e9",
+        "type": "TopicEntered",
+        "key": "isolated",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "isolated"
+      },
+      {
+        "id": "aa8aaab5f50e553869e2",
+        "type": "TopicEntered",
+        "key": "deep-learning",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "deep-learning"
+      },
+      {
+        "id": "ab655869ccc8e76aa927",
+        "type": "TopicEntered",
+        "key": "scientific-figures",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "scientific-figures"
+      },
+      {
+        "id": "ac13fe794a73c2caeb1b",
+        "type": "TopicEntered",
+        "key": "market-data",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "market-data"
+      },
+      {
+        "id": "ae1f9582fd0da2c89fff",
+        "type": "TopicEntered",
+        "key": "git-worktree",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "git-worktree"
+      },
+      {
+        "id": "b2265dca6ba16d515eb3",
+        "type": "TopicEntered",
+        "key": "video-restoration",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "video-restoration"
+      },
+      {
+        "id": "babcbe36c77770bbace6",
+        "type": "TopicEntered",
+        "key": "reflection",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "reflection"
+      },
+      {
+        "id": "c7338bb5eb73920c0b72",
+        "type": "TopicEntered",
+        "key": "pytorch",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "pytorch"
+      },
+      {
+        "id": "ca12691216b112a6516f",
+        "type": "TopicEntered",
+        "key": "conversational",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "conversational"
+      },
+      {
+        "id": "ce0df080925eeb86b6df",
+        "type": "TopicEntered",
+        "key": "claude",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "claude"
+      },
+      {
+        "id": "d2676e40f3f10a08fc6a",
+        "type": "TopicEntered",
+        "key": "scientific-visualization",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "scientific-visualization"
+      },
+      {
+        "id": "d2a4b6fa5b699e488a6e",
+        "type": "TopicEntered",
+        "key": "workflow",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "workflow"
+      },
+      {
+        "id": "d3c5b894311fb7ca703b",
+        "type": "TopicEntered",
+        "key": "rendering",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "rendering"
+      },
+      {
+        "id": "d64b7cff9935da093762",
+        "type": "TopicEntered",
+        "key": "computer-graphics",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "computer-graphics"
+      },
+      {
+        "id": "de6663bf119f8e7263cc",
+        "type": "TopicEntered",
+        "key": "mathematical",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "mathematical"
+      },
+      {
+        "id": "e2532ab46d03bb10d69a",
+        "type": "TopicEntered",
+        "key": "physics-based-modeling",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "physics-based-modeling"
+      },
+      {
+        "id": "e4242cb60faf57a4f0cb",
+        "type": "TopicEntered",
+        "key": "solvers",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "solvers"
+      },
+      {
+        "id": "e5923c10eda3d473f206",
+        "type": "TopicEntered",
+        "key": "vector-graphics",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "vector-graphics"
+      },
+      {
+        "id": "e9739f78a76629e6cd97",
+        "type": "TopicEntered",
+        "key": "typography",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "typography"
+      },
+      {
+        "id": "efe0270788d5b46a6166",
+        "type": "TopicEntered",
+        "key": "removal",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "removal"
+      },
+      {
+        "id": "fc4d7c1fe323efeb7d9e",
+        "type": "TopicEntered",
+        "key": "data-visualization",
+        "occurredAt": "2026-12-04",
+        "dateKind": "observed",
+        "observedAt": "2026-12-04",
+        "topic": "data-visualization"
       }
     ],
     "archiveSummary": {
@@ -10333,13 +11483,13 @@
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2278,
+          "contributions365": 2279,
           "activeDays365": 48,
           "releases": 4,
           "externalPullRequests": 415,
           "achievementCount": 5,
           "languageCount": 13,
-          "topicCount": 98,
+          "topicCount": 126,
           "repositorySignals": {
             "MCFig": {
               "stars": 1,
@@ -10394,35 +11544,51 @@
             "Batchfile": 0.004506
           },
           "researchSignals": {
-            "recovery": 3.75,
-            "open-source": 21.129283,
-            "ai-agents": 20.392317,
+            "ai-agents": 39.562242,
+            "agent": 5,
             "llm-agents": 20.392317,
             "multi-agent": 20.392317,
             "reproducibility": 19.906891,
-            "observability": 10.834963,
-            "agents": 2.5,
-            "evidence": 2.5,
-            "agent": 2.5,
-            "reproducible": 2.5,
+            "research-tools": 19.169925,
+            "scientific-computing": 19.169925,
+            "first": 2.5,
+            "recovery": 2.5,
+            "figures": 2.5,
             "chatgpt": 12.057355,
             "backtesting": 11.571928,
             "binance": 11.571928,
-            "testnet": 11.571928,
+            "blender": 10.834963,
+            "minecraft": 10.834963,
             "agent-orchestration": 10.807355,
             "browser-automation": 10.807355,
             "chatgpt-web": 10.807355,
             "control-plane": 10.807355,
+            "git-worktree": 10.807355,
+            "workflow-automation": 10.807355,
             "algorithmic-trading": 10.321928,
             "binance-futures": 10.321928,
             "event-driven": 10.321928,
-            "low-latency": 10.321928,
-            "maker-only": 10.321928,
+            "market-data": 10.321928,
             "market-making": 10.321928,
             "order-management": 10.321928,
             "quantitative-trading": 10.321928,
             "risk-management": 10.321928,
+            "testnet": 10.321928,
             "trading-engine": 10.321928,
+            "computer-graphics": 9.584963,
+            "data-visualization": 9.584963,
+            "scientific-figures": 9.584963,
+            "scientific-visualization": 9.584963,
+            "vector-graphics": 9.584963,
+            "computer-vision": 9.584963,
+            "deep-learning": 9.584963,
+            "image-enhancement": 9.584963,
+            "image-restoration": 9.584963,
+            "low-light-enhancement": 9.584963,
+            "physics-based-modeling": 9.584963,
+            "pytorch": 9.584963,
+            "reflection-removal": 9.584963,
+            "video-restoration": 9.584963,
             "agent-evaluation": 9.584963,
             "agent-research": 9.584963,
             "agentic-ai": 9.584963,
@@ -10433,71 +11599,83 @@
             "experiment-management": 9.584963,
             "experiment-tracking": 9.584963,
             "fault-tolerance": 9.584963,
+            "observability": 9.584963,
             "reproducible-research": 9.584963,
             "research-infrastructure": 9.584963,
             "research-platform": 9.584963,
-            "scientific-computing": 9.584963,
             "scientific-workflows": 9.584963,
-            "browser": 1.25,
+            "claude-code": 9.584963,
+            "latex": 9.584963,
+            "mathematical-modeling": 9.584963,
+            "mathematics": 9.584963,
+            "optimization": 9.584963,
+            "agents": 1.25,
             "charterion": 1.25,
             "control": 1.25,
-            "dispatch": 1.25,
-            "durable": 1.25,
-            "hosting": 1.25,
+            "isolated": 1.25,
+            "local": 1.25,
             "multi": 1.25,
             "orchestration": 1.25,
             "plane": 1.25,
             "review": 1.25,
-            "self": 1.25,
-            "state": 1.25,
-            "task": 1.25,
             "worktrees": 1.25,
             "anchorbell": 1.25,
             "controlled": 1.25,
             "controls": 1.25,
             "equity": 1.25,
             "execution": 1.25,
-            "first": 1.25,
-            "historical": 1.25,
-            "lifecycle": 1.25,
             "maker": 1.25,
-            "management": 1.25,
             "market": 1.25,
-            "only": 1.25,
-            "order": 1.25,
             "perpetual": 1.25,
             "replay": 1.25,
             "risk": 1.25,
-            "trading": 1.25,
-            "blender": 1.25,
-            "figures": 1.25,
+            "combining": 1.25,
             "graphics": 1.25,
             "mcfig": 1.25,
-            "minecraft": 1.25,
-            "native": 1.25,
-            "optics": 1.25,
             "programmatic": 1.25,
             "publication": 1.25,
+            "ready": 1.25,
+            "rendering": 1.25,
             "scientific": 1.25,
+            "typography": 1.25,
             "vector": 1.25,
+            "aware": 1.25,
+            "enhancement": 1.25,
+            "light": 1.25,
+            "physics": 1.25,
+            "reflection": 1.25,
+            "removal": 1.25,
             "restoration": 1.25,
+            "through": 1.25,
             "vehicle": 1.25,
             "window": 1.25,
+            "windows": 1.25,
+            "windshields": 1.25,
             "environments": 1.25,
             "evaluation": 1.25,
+            "evidence": 1.25,
             "experiments": 1.25,
             "infrastructure": 1.25,
             "models": 1.25,
             "noetrium": 1.25,
-            "verification": 1.25,
+            "reproducible": 1.25,
+            "claude": 1.25,
+            "conversational": 1.25,
             "math": 1.25,
-            "modeling": 1.25
+            "mathematical": 1.25,
+            "modeling": 1.25,
+            "paper": 1.25,
+            "reusable": 1.25,
+            "solvers": 1.25,
+            "verification": 1.25,
+            "workflow": 1.25,
+            "writing": 1.25
           }
         },
         "starDelta": 0,
         "followerDelta": 0,
         "peakStars": 12,
-        "peakContributions365": 2278
+        "peakContributions365": 2279
       },
       "latestYear": {
         "period": "2026",
@@ -10669,13 +11847,13 @@
           "stars": 12,
           "forks": 2,
           "active30": 2,
-          "contributions365": 2278,
+          "contributions365": 2279,
           "activeDays365": 48,
           "releases": 4,
           "externalPullRequests": 415,
           "achievementCount": 5,
           "languageCount": 13,
-          "topicCount": 98,
+          "topicCount": 126,
           "repositorySignals": {
             "MCFig": {
               "stars": 1,
@@ -10730,35 +11908,51 @@
             "Batchfile": 0.004506
           },
           "researchSignals": {
-            "recovery": 3.75,
-            "open-source": 21.129283,
-            "ai-agents": 20.392317,
+            "ai-agents": 39.562242,
+            "agent": 5,
             "llm-agents": 20.392317,
             "multi-agent": 20.392317,
             "reproducibility": 19.906891,
-            "observability": 10.834963,
-            "agents": 2.5,
-            "evidence": 2.5,
-            "agent": 2.5,
-            "reproducible": 2.5,
+            "research-tools": 19.169925,
+            "scientific-computing": 19.169925,
+            "first": 2.5,
+            "recovery": 2.5,
+            "figures": 2.5,
             "chatgpt": 12.057355,
             "backtesting": 11.571928,
             "binance": 11.571928,
-            "testnet": 11.571928,
+            "blender": 10.834963,
+            "minecraft": 10.834963,
             "agent-orchestration": 10.807355,
             "browser-automation": 10.807355,
             "chatgpt-web": 10.807355,
             "control-plane": 10.807355,
+            "git-worktree": 10.807355,
+            "workflow-automation": 10.807355,
             "algorithmic-trading": 10.321928,
             "binance-futures": 10.321928,
             "event-driven": 10.321928,
-            "low-latency": 10.321928,
-            "maker-only": 10.321928,
+            "market-data": 10.321928,
             "market-making": 10.321928,
             "order-management": 10.321928,
             "quantitative-trading": 10.321928,
             "risk-management": 10.321928,
+            "testnet": 10.321928,
             "trading-engine": 10.321928,
+            "computer-graphics": 9.584963,
+            "data-visualization": 9.584963,
+            "scientific-figures": 9.584963,
+            "scientific-visualization": 9.584963,
+            "vector-graphics": 9.584963,
+            "computer-vision": 9.584963,
+            "deep-learning": 9.584963,
+            "image-enhancement": 9.584963,
+            "image-restoration": 9.584963,
+            "low-light-enhancement": 9.584963,
+            "physics-based-modeling": 9.584963,
+            "pytorch": 9.584963,
+            "reflection-removal": 9.584963,
+            "video-restoration": 9.584963,
             "agent-evaluation": 9.584963,
             "agent-research": 9.584963,
             "agentic-ai": 9.584963,
@@ -10769,65 +11963,77 @@
             "experiment-management": 9.584963,
             "experiment-tracking": 9.584963,
             "fault-tolerance": 9.584963,
+            "observability": 9.584963,
             "reproducible-research": 9.584963,
             "research-infrastructure": 9.584963,
             "research-platform": 9.584963,
-            "scientific-computing": 9.584963,
             "scientific-workflows": 9.584963,
-            "browser": 1.25,
+            "claude-code": 9.584963,
+            "latex": 9.584963,
+            "mathematical-modeling": 9.584963,
+            "mathematics": 9.584963,
+            "optimization": 9.584963,
+            "agents": 1.25,
             "charterion": 1.25,
             "control": 1.25,
-            "dispatch": 1.25,
-            "durable": 1.25,
-            "hosting": 1.25,
+            "isolated": 1.25,
+            "local": 1.25,
             "multi": 1.25,
             "orchestration": 1.25,
             "plane": 1.25,
             "review": 1.25,
-            "self": 1.25,
-            "state": 1.25,
-            "task": 1.25,
             "worktrees": 1.25,
             "anchorbell": 1.25,
             "controlled": 1.25,
             "controls": 1.25,
             "equity": 1.25,
             "execution": 1.25,
-            "first": 1.25,
-            "historical": 1.25,
-            "lifecycle": 1.25,
             "maker": 1.25,
-            "management": 1.25,
             "market": 1.25,
-            "only": 1.25,
-            "order": 1.25,
             "perpetual": 1.25,
             "replay": 1.25,
             "risk": 1.25,
-            "trading": 1.25,
-            "blender": 1.25,
-            "figures": 1.25,
+            "combining": 1.25,
             "graphics": 1.25,
             "mcfig": 1.25,
-            "minecraft": 1.25,
-            "native": 1.25,
-            "optics": 1.25,
             "programmatic": 1.25,
             "publication": 1.25,
+            "ready": 1.25,
+            "rendering": 1.25,
             "scientific": 1.25,
+            "typography": 1.25,
             "vector": 1.25,
+            "aware": 1.25,
+            "enhancement": 1.25,
+            "light": 1.25,
+            "physics": 1.25,
+            "reflection": 1.25,
+            "removal": 1.25,
             "restoration": 1.25,
+            "through": 1.25,
             "vehicle": 1.25,
             "window": 1.25,
+            "windows": 1.25,
+            "windshields": 1.25,
             "environments": 1.25,
             "evaluation": 1.25,
+            "evidence": 1.25,
             "experiments": 1.25,
             "infrastructure": 1.25,
             "models": 1.25,
             "noetrium": 1.25,
-            "verification": 1.25,
+            "reproducible": 1.25,
+            "claude": 1.25,
+            "conversational": 1.25,
             "math": 1.25,
-            "modeling": 1.25
+            "mathematical": 1.25,
+            "modeling": 1.25,
+            "paper": 1.25,
+            "reusable": 1.25,
+            "solvers": 1.25,
+            "verification": 1.25,
+            "workflow": 1.25,
+            "writing": 1.25
           }
         },
         "starDelta": 1,
@@ -10975,6 +12181,289 @@
               "path": "docs",
               "files": 1,
               "bytes": 23332
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      },
+      "Charterion": {
+        "technologies": [
+          "Node.js",
+          "TypeScript"
+        ],
+        "dependencies": [
+          "@types/chrome",
+          "@types/jsdom",
+          "@types/node",
+          "esbuild",
+          "jsdom",
+          "typescript",
+          "vitest"
+        ],
+        "manifests": [
+          {
+            "path": "package.json",
+            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
+            "size": 4468,
+            "ecosystem": "npm",
+            "package": "charterion",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "npm",
+            "name": "@types/chrome",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/jsdom",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/node",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "esbuild",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "jsdom",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "typescript",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "vitest",
+            "path": "package.json"
+          }
+        ],
+        "sourceTree": {
+          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
+          "files": 281,
+          "bytes": 1732783,
+          "groups": [
+            {
+              "path": "control",
+              "files": 71,
+              "bytes": 702696
+            },
+            {
+              "path": "src",
+              "files": 62,
+              "bytes": 339748
+            },
+            {
+              "path": "tests",
+              "files": 55,
+              "bytes": 174638
+            },
+            {
+              "path": "scripts",
+              "files": 32,
+              "bytes": 130892
+            },
+            {
+              "path": ".",
+              "files": 30,
+              "bytes": 227900
+            },
+            {
+              "path": "docs",
+              "files": 13,
+              "bytes": 124088
+            },
+            {
+              "path": ".github",
+              "files": 8,
+              "bytes": 7514
+            },
+            {
+              "path": "native-host",
+              "files": 6,
+              "bytes": 13165
+            },
+            {
+              "path": "shared",
+              "files": 4,
+              "bytes": 12142
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 8,
+          "failures": 2,
+          "successRate": 0.8,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-09-21T09:01:40Z",
+          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+        }
+      },
+      "math_modeling-agent": {
+        "technologies": [
+          "NumPy",
+          "Python"
+        ],
+        "dependencies": [
+          "matplotlib",
+          "networkx",
+          "numpy",
+          "openpyxl",
+          "ortools",
+          "pandas",
+          "pdfplumber",
+          "pulp",
+          "requests",
+          "scikit-learn",
+          "scipy",
+          "seaborn",
+          "statsmodels"
+        ],
+        "manifests": [
+          {
+            "path": "requirements.txt",
+            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
+            "size": 751,
+            "ecosystem": "pypi",
+            "package": "",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "matplotlib",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "networkx",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "numpy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "openpyxl",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "ortools",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pandas",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pdfplumber",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pulp",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "requests",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scikit-learn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scipy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "seaborn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "statsmodels",
+            "path": "requirements.txt"
+          }
+        ],
+        "sourceTree": {
+          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
+          "files": 1426,
+          "bytes": 2231295775,
+          "groups": [
+            {
+              "path": "references",
+              "files": 1359,
+              "bytes": 2227739323
+            },
+            {
+              "path": "skills",
+              "files": 15,
+              "bytes": 54230
+            },
+            {
+              "path": "tools",
+              "files": 15,
+              "bytes": 116190
+            },
+            {
+              "path": "templates",
+              "files": 10,
+              "bytes": 798587
+            },
+            {
+              "path": "algorithms",
+              "files": 9,
+              "bytes": 421737
+            },
+            {
+              "path": "sessions",
+              "files": 8,
+              "bytes": 1870667
+            },
+            {
+              "path": ".",
+              "files": 5,
+              "bytes": 65130
+            },
+            {
+              "path": "roles",
+              "files": 5,
+              "bytes": 229911
             }
           ]
         },
@@ -11418,132 +12907,6 @@
           "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
         }
       },
-      "Charterion": {
-        "technologies": [
-          "Node.js",
-          "TypeScript"
-        ],
-        "dependencies": [
-          "@types/chrome",
-          "@types/jsdom",
-          "@types/node",
-          "esbuild",
-          "jsdom",
-          "typescript",
-          "vitest"
-        ],
-        "manifests": [
-          {
-            "path": "package.json",
-            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
-            "size": 4468,
-            "ecosystem": "npm",
-            "package": "charterion",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "npm",
-            "name": "@types/chrome",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "@types/jsdom",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "@types/node",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "esbuild",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "jsdom",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "typescript",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "vitest",
-            "path": "package.json"
-          }
-        ],
-        "sourceTree": {
-          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
-          "files": 281,
-          "bytes": 1732783,
-          "groups": [
-            {
-              "path": "control",
-              "files": 71,
-              "bytes": 702696
-            },
-            {
-              "path": "src",
-              "files": 62,
-              "bytes": 339748
-            },
-            {
-              "path": "tests",
-              "files": 55,
-              "bytes": 174638
-            },
-            {
-              "path": "scripts",
-              "files": 32,
-              "bytes": 130892
-            },
-            {
-              "path": ".",
-              "files": 30,
-              "bytes": 227900
-            },
-            {
-              "path": "docs",
-              "files": 13,
-              "bytes": 124088
-            },
-            {
-              "path": ".github",
-              "files": 8,
-              "bytes": 7514
-            },
-            {
-              "path": "native-host",
-              "files": 6,
-              "bytes": 13165
-            },
-            {
-              "path": "shared",
-              "files": 4,
-              "bytes": 12142
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 10,
-          "completed": 10,
-          "successes": 8,
-          "failures": 2,
-          "successRate": 0.8,
-          "latestStatus": "completed",
-          "latestConclusion": "success",
-          "latestAt": "2026-09-21T09:01:40Z",
-          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
-        }
-      },
       "AnchorBell": {
         "technologies": [
           "Rust"
@@ -11724,163 +13087,6 @@
           "latestAt": "2026-09-23T15:44:19Z",
           "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
         }
-      },
-      "math_modeling-agent": {
-        "technologies": [
-          "NumPy",
-          "Python"
-        ],
-        "dependencies": [
-          "matplotlib",
-          "networkx",
-          "numpy",
-          "openpyxl",
-          "ortools",
-          "pandas",
-          "pdfplumber",
-          "pulp",
-          "requests",
-          "scikit-learn",
-          "scipy",
-          "seaborn",
-          "statsmodels"
-        ],
-        "manifests": [
-          {
-            "path": "requirements.txt",
-            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
-            "size": 751,
-            "ecosystem": "pypi",
-            "package": "",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "pypi",
-            "name": "matplotlib",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "networkx",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "numpy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "openpyxl",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "ortools",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pandas",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pdfplumber",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pulp",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "requests",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scikit-learn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scipy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "seaborn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "statsmodels",
-            "path": "requirements.txt"
-          }
-        ],
-        "sourceTree": {
-          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
-          "files": 1426,
-          "bytes": 2231295775,
-          "groups": [
-            {
-              "path": "references",
-              "files": 1359,
-              "bytes": 2227739323
-            },
-            {
-              "path": "skills",
-              "files": 15,
-              "bytes": 54230
-            },
-            {
-              "path": "tools",
-              "files": 15,
-              "bytes": 116190
-            },
-            {
-              "path": "templates",
-              "files": 10,
-              "bytes": 798587
-            },
-            {
-              "path": "algorithms",
-              "files": 9,
-              "bytes": 421737
-            },
-            {
-              "path": "sessions",
-              "files": 8,
-              "bytes": 1870667
-            },
-            {
-              "path": ".",
-              "files": 5,
-              "bytes": 65130
-            },
-            {
-              "path": "roles",
-              "files": 5,
-              "bytes": 229911
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 0,
-          "completed": 0,
-          "successes": 0,
-          "failures": 0,
-          "successRate": null,
-          "latestStatus": "",
-          "latestConclusion": "",
-          "latestAt": "",
-          "latestUrl": ""
-        }
       }
     },
     "temporal": {
@@ -11910,7 +13116,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "db1742d48d6c16fd4f28dc5b22a02d25763aa6622d243bb35005a417ce231c9f",
+      "sourceHash": "86669c9eb4849f207b6aaeebe833cc235fc9775d3f573f8baa7bf73c9725d57a",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",

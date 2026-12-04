@@ -5,7 +5,18 @@
       "id": "MCFig",
       "label": "MCFig",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "ai-agents",
+        "blender",
+        "computer-graphics",
+        "data-visualization",
+        "minecraft",
+        "python",
+        "research-tools",
+        "scientific-figures",
+        "scientific-visualization",
+        "vector-graphics"
+      ],
       "technologies": [
         "Python"
       ],
@@ -68,8 +79,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.987359,
-        "orbitRadius": 0.535408,
+        "luminosity": 0.987307,
+        "orbitRadius": 0.535413,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -79,7 +90,17 @@
       "id": "vehicle-window-restoration",
       "label": "vehicle-window-restoration",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "computer-vision",
+        "deep-learning",
+        "image-enhancement",
+        "image-restoration",
+        "low-light-enhancement",
+        "physics-based-modeling",
+        "pytorch",
+        "reflection-removal",
+        "video-restoration"
+      ],
       "technologies": [
         "NumPy",
         "PyTorch",
@@ -146,8 +167,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.937246,
-        "orbitRadius": 0.540906,
+        "luminosity": 0.937197,
+        "orbitRadius": 0.540912,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -485,8 +506,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.651529,
-        "orbitRadius": 0.575818,
+        "luminosity": 0.651494,
+        "orbitRadius": 0.575822,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -502,10 +523,8 @@
         "binance",
         "binance-futures",
         "event-driven",
-        "low-latency",
-        "maker-only",
+        "market-data",
         "market-making",
-        "open-source",
         "order-management",
         "quantitative-trading",
         "reproducibility",
@@ -624,8 +643,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.539595,
-        "orbitRadius": 0.524958,
+        "luminosity": 0.539566,
+        "orbitRadius": 0.524962,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -642,10 +661,10 @@
         "chatgpt",
         "chatgpt-web",
         "control-plane",
-        "engineering",
+        "git-worktree",
         "llm-agents",
         "multi-agent",
-        "open-source"
+        "workflow-automation"
       ],
       "technologies": [
         "Node.js",
@@ -742,8 +761,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.564949,
-        "luminosity": 0.539587,
-        "orbitRadius": 0.477003,
+        "luminosity": 0.539558,
+        "orbitRadius": 0.477006,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.477592
@@ -753,7 +772,17 @@
       "id": "math_modeling-agent",
       "label": "math_modeling-agent",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "latex",
+        "mathematical-modeling",
+        "mathematics",
+        "optimization",
+        "python",
+        "research-tools",
+        "scientific-computing"
+      ],
       "technologies": [
         "NumPy",
         "Python"
@@ -850,8 +879,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.197338,
-        "orbitRadius": 0.652636,
+        "luminosity": 0.197327,
+        "orbitRadius": 0.652639,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -860,161 +889,98 @@
   ],
   "edges": [
     {
-      "source": "vehicle-window-restoration",
+      "source": "MCFig",
       "target": "math_modeling-agent",
-      "weight": 0.251579,
+      "weight": 0.271492,
       "signals": {
-        "topic": 0,
-        "technology": 0.6667,
-        "dependency": 0.0526,
-        "lexical": 0,
+        "topic": 0.1875,
+        "technology": 0.5,
+        "dependency": 0,
+        "lexical": 0.0645,
         "language": 1
       }
     },
     {
-      "source": "MCFig",
+      "source": "vehicle-window-restoration",
       "target": "math_modeling-agent",
-      "weight": 0.2,
+      "weight": 0.259855,
       "signals": {
         "topic": 0,
-        "technology": 0.5,
-        "dependency": 0,
-        "lexical": 0,
+        "technology": 0.6667,
+        "dependency": 0.0526,
+        "lexical": 0.069,
         "language": 1
       }
     },
     {
       "source": "MCFig",
       "target": "vehicle-window-restoration",
-      "weight": 0.16,
+      "weight": 0.173333,
       "signals": {
         "topic": 0,
         "technology": 0.3333,
         "dependency": 0,
-        "lexical": 0,
+        "lexical": 0.1111,
         "language": 1
       }
     },
     {
       "source": "MCFig",
       "target": "Noetrium",
-      "weight": 0.1328,
+      "weight": 0.15357,
       "signals": {
-        "topic": 0,
+        "topic": 0.0345,
         "technology": 0.2,
         "dependency": 0,
-        "lexical": 0.04,
+        "lexical": 0.1154,
         "language": 1
       }
     },
     {
       "source": "Noetrium",
       "target": "math_modeling-agent",
-      "weight": 0.12,
+      "weight": 0.149323,
       "signals": {
-        "topic": 0,
+        "topic": 0.0741,
         "technology": 0.1667,
         "dependency": 0,
-        "lexical": 0,
+        "lexical": 0.0345,
+        "language": 1
+      }
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "Noetrium",
+      "weight": 0.129286,
+      "signals": {
+        "topic": 0,
+        "technology": 0.1429,
+        "dependency": 0,
+        "lexical": 0.125,
         "language": 1
       }
     }
   ],
   "topicIncidence": [
     {
-      "source": "AnchorBell",
-      "target": "recovery",
-      "score": 1.25
-    },
-    {
-      "source": "Charterion",
-      "target": "recovery",
-      "score": 1.25
-    },
-    {
-      "source": "Noetrium",
-      "target": "recovery",
-      "score": 1.25
-    },
-    {
-      "source": "AnchorBell",
-      "target": "open-source",
-      "score": 10.321928
-    },
-    {
-      "source": "Charterion",
-      "target": "open-source",
-      "score": 10.807355
-    },
-    {
       "source": "Charterion",
       "target": "ai-agents",
       "score": 10.807355
     },
     {
-      "source": "Noetrium",
+      "source": "math_modeling-agent",
       "target": "ai-agents",
       "score": 9.584963
     },
     {
-      "source": "Charterion",
-      "target": "llm-agents",
-      "score": 10.807355
-    },
-    {
-      "source": "Noetrium",
-      "target": "llm-agents",
+      "source": "MCFig",
+      "target": "ai-agents",
       "score": 9.584963
     },
     {
-      "source": "Charterion",
-      "target": "multi-agent",
-      "score": 10.807355
-    },
-    {
       "source": "Noetrium",
-      "target": "multi-agent",
+      "target": "ai-agents",
       "score": 9.584963
-    },
-    {
-      "source": "AnchorBell",
-      "target": "reproducibility",
-      "score": 10.321928
-    },
-    {
-      "source": "Noetrium",
-      "target": "reproducibility",
-      "score": 9.584963
-    },
-    {
-      "source": "AnchorBell",
-      "target": "observability",
-      "score": 1.25
-    },
-    {
-      "source": "Noetrium",
-      "target": "observability",
-      "score": 9.584963
-    },
-    {
-      "source": "Charterion",
-      "target": "agents",
-      "score": 1.25
-    },
-    {
-      "source": "Noetrium",
-      "target": "agents",
-      "score": 1.25
-    },
-    {
-      "source": "Charterion",
-      "target": "evidence",
-      "score": 1.25
-    },
-    {
-      "source": "Noetrium",
-      "target": "evidence",
-      "score": 1.25
     },
     {
       "source": "Charterion",
@@ -1027,13 +993,93 @@
       "score": 1.25
     },
     {
-      "source": "AnchorBell",
-      "target": "reproducible",
+      "source": "MCFig",
+      "target": "agent",
       "score": 1.25
     },
     {
       "source": "Noetrium",
-      "target": "reproducible",
+      "target": "agent",
+      "score": 1.25
+    },
+    {
+      "source": "Charterion",
+      "target": "llm-agents",
+      "score": 10.807355
+    },
+    {
+      "source": "Noetrium",
+      "target": "llm-agents",
+      "score": 9.584963
+    },
+    {
+      "source": "Charterion",
+      "target": "multi-agent",
+      "score": 10.807355
+    },
+    {
+      "source": "Noetrium",
+      "target": "multi-agent",
+      "score": 9.584963
+    },
+    {
+      "source": "AnchorBell",
+      "target": "reproducibility",
+      "score": 10.321928
+    },
+    {
+      "source": "Noetrium",
+      "target": "reproducibility",
+      "score": 9.584963
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "research-tools",
+      "score": 9.584963
+    },
+    {
+      "source": "MCFig",
+      "target": "research-tools",
+      "score": 9.584963
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "scientific-computing",
+      "score": 9.584963
+    },
+    {
+      "source": "Noetrium",
+      "target": "scientific-computing",
+      "score": 9.584963
+    },
+    {
+      "source": "AnchorBell",
+      "target": "first",
+      "score": 1.25
+    },
+    {
+      "source": "Charterion",
+      "target": "first",
+      "score": 1.25
+    },
+    {
+      "source": "Charterion",
+      "target": "recovery",
+      "score": 1.25
+    },
+    {
+      "source": "Noetrium",
+      "target": "recovery",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "figures",
+      "score": 1.25
+    },
+    {
+      "source": "MCFig",
+      "target": "figures",
       "score": 1.25
     },
     {
@@ -1052,9 +1098,14 @@
       "score": 11.571928
     },
     {
-      "source": "AnchorBell",
-      "target": "testnet",
-      "score": 11.571928
+      "source": "MCFig",
+      "target": "blender",
+      "score": 10.834963
+    },
+    {
+      "source": "MCFig",
+      "target": "minecraft",
+      "score": 10.834963
     },
     {
       "source": "Charterion",
@@ -1077,6 +1128,16 @@
       "score": 10.807355
     },
     {
+      "source": "Charterion",
+      "target": "git-worktree",
+      "score": 10.807355
+    },
+    {
+      "source": "Charterion",
+      "target": "workflow-automation",
+      "score": 10.807355
+    },
+    {
       "source": "AnchorBell",
       "target": "algorithmic-trading",
       "score": 10.321928
@@ -1093,12 +1154,7 @@
     },
     {
       "source": "AnchorBell",
-      "target": "low-latency",
-      "score": 10.321928
-    },
-    {
-      "source": "AnchorBell",
-      "target": "maker-only",
+      "target": "market-data",
       "score": 10.321928
     },
     {
@@ -1123,8 +1179,83 @@
     },
     {
       "source": "AnchorBell",
+      "target": "testnet",
+      "score": 10.321928
+    },
+    {
+      "source": "AnchorBell",
       "target": "trading-engine",
       "score": 10.321928
+    },
+    {
+      "source": "MCFig",
+      "target": "computer-graphics",
+      "score": 9.584963
+    },
+    {
+      "source": "MCFig",
+      "target": "data-visualization",
+      "score": 9.584963
+    },
+    {
+      "source": "MCFig",
+      "target": "scientific-figures",
+      "score": 9.584963
+    },
+    {
+      "source": "MCFig",
+      "target": "scientific-visualization",
+      "score": 9.584963
+    },
+    {
+      "source": "MCFig",
+      "target": "vector-graphics",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "computer-vision",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "deep-learning",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "image-enhancement",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "image-restoration",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "low-light-enhancement",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "physics-based-modeling",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "pytorch",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "reflection-removal",
+      "score": 9.584963
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "video-restoration",
+      "score": 9.584963
     },
     {
       "source": "Noetrium",
@@ -1178,6 +1309,11 @@
     },
     {
       "source": "Noetrium",
+      "target": "observability",
+      "score": 9.584963
+    },
+    {
+      "source": "Noetrium",
       "target": "reproducible-research",
       "score": 9.584963
     },
@@ -1193,17 +1329,37 @@
     },
     {
       "source": "Noetrium",
-      "target": "scientific-computing",
-      "score": 9.584963
-    },
-    {
-      "source": "Noetrium",
       "target": "scientific-workflows",
       "score": 9.584963
     },
     {
+      "source": "math_modeling-agent",
+      "target": "claude-code",
+      "score": 9.584963
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "latex",
+      "score": 9.584963
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "mathematical-modeling",
+      "score": 9.584963
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "mathematics",
+      "score": 9.584963
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "optimization",
+      "score": 9.584963
+    },
+    {
       "source": "Charterion",
-      "target": "browser",
+      "target": "agents",
       "score": 1.25
     },
     {
@@ -1218,17 +1374,12 @@
     },
     {
       "source": "Charterion",
-      "target": "dispatch",
+      "target": "isolated",
       "score": 1.25
     },
     {
       "source": "Charterion",
-      "target": "durable",
-      "score": 1.25
-    },
-    {
-      "source": "Charterion",
-      "target": "hosting",
+      "target": "local",
       "score": 1.25
     },
     {
@@ -1249,21 +1400,6 @@
     {
       "source": "Charterion",
       "target": "review",
-      "score": 1.25
-    },
-    {
-      "source": "Charterion",
-      "target": "self",
-      "score": 1.25
-    },
-    {
-      "source": "Charterion",
-      "target": "state",
-      "score": 1.25
-    },
-    {
-      "source": "Charterion",
-      "target": "task",
       "score": 1.25
     },
     {
@@ -1298,42 +1434,12 @@
     },
     {
       "source": "AnchorBell",
-      "target": "first",
-      "score": 1.25
-    },
-    {
-      "source": "AnchorBell",
-      "target": "historical",
-      "score": 1.25
-    },
-    {
-      "source": "AnchorBell",
-      "target": "lifecycle",
-      "score": 1.25
-    },
-    {
-      "source": "AnchorBell",
       "target": "maker",
       "score": 1.25
     },
     {
       "source": "AnchorBell",
-      "target": "management",
-      "score": 1.25
-    },
-    {
-      "source": "AnchorBell",
       "target": "market",
-      "score": 1.25
-    },
-    {
-      "source": "AnchorBell",
-      "target": "only",
-      "score": 1.25
-    },
-    {
-      "source": "AnchorBell",
-      "target": "order",
       "score": 1.25
     },
     {
@@ -1352,18 +1458,8 @@
       "score": 1.25
     },
     {
-      "source": "AnchorBell",
-      "target": "trading",
-      "score": 1.25
-    },
-    {
       "source": "MCFig",
-      "target": "blender",
-      "score": 1.25
-    },
-    {
-      "source": "MCFig",
-      "target": "figures",
+      "target": "combining",
       "score": 1.25
     },
     {
@@ -1378,21 +1474,6 @@
     },
     {
       "source": "MCFig",
-      "target": "minecraft",
-      "score": 1.25
-    },
-    {
-      "source": "MCFig",
-      "target": "native",
-      "score": 1.25
-    },
-    {
-      "source": "MCFig",
-      "target": "optics",
-      "score": 1.25
-    },
-    {
-      "source": "MCFig",
       "target": "programmatic",
       "score": 1.25
     },
@@ -1403,7 +1484,22 @@
     },
     {
       "source": "MCFig",
+      "target": "ready",
+      "score": 1.25
+    },
+    {
+      "source": "MCFig",
+      "target": "rendering",
+      "score": 1.25
+    },
+    {
+      "source": "MCFig",
       "target": "scientific",
+      "score": 1.25
+    },
+    {
+      "source": "MCFig",
+      "target": "typography",
       "score": 1.25
     },
     {
@@ -1413,7 +1509,42 @@
     },
     {
       "source": "vehicle-window-restoration",
+      "target": "aware",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "enhancement",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "light",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "physics",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "reflection",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "removal",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
       "target": "restoration",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "through",
       "score": 1.25
     },
     {
@@ -1427,6 +1558,16 @@
       "score": 1.25
     },
     {
+      "source": "vehicle-window-restoration",
+      "target": "windows",
+      "score": 1.25
+    },
+    {
+      "source": "vehicle-window-restoration",
+      "target": "windshields",
+      "score": 1.25
+    },
+    {
       "source": "Noetrium",
       "target": "environments",
       "score": 1.25
@@ -1434,6 +1575,11 @@
     {
       "source": "Noetrium",
       "target": "evaluation",
+      "score": 1.25
+    },
+    {
+      "source": "Noetrium",
+      "target": "evidence",
       "score": 1.25
     },
     {
@@ -1458,7 +1604,17 @@
     },
     {
       "source": "Noetrium",
-      "target": "verification",
+      "target": "reproducible",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "claude",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "conversational",
       "score": 1.25
     },
     {
@@ -1468,7 +1624,42 @@
     },
     {
       "source": "math_modeling-agent",
+      "target": "mathematical",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
       "target": "modeling",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "paper",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "reusable",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "solvers",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "verification",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "workflow",
+      "score": 1.25
+    },
+    {
+      "source": "math_modeling-agent",
+      "target": "writing",
       "score": 1.25
     }
   ],

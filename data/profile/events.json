@@ -721,6 +721,420 @@
       "repository": "MCFig",
       "dateKind": "occurred",
       "observedAt": "2026-12-02"
+    },
+    {
+      "id": "08572ec9076b9e73b972",
+      "type": "TopicEntered",
+      "key": "aware",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "aware"
+    },
+    {
+      "id": "134eafc6fb3e6e935db8",
+      "type": "TopicEntered",
+      "key": "research-tools",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "research-tools"
+    },
+    {
+      "id": "15172f36bd8f2e37981e",
+      "type": "TopicEntered",
+      "key": "through",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "through"
+    },
+    {
+      "id": "29a671521e00bb97b847",
+      "type": "TopicEntered",
+      "key": "light",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "light"
+    },
+    {
+      "id": "2b8a23aede4d1d3eaec1",
+      "type": "TopicEntered",
+      "key": "mathematics",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "mathematics"
+    },
+    {
+      "id": "2bf2daac8273be84902b",
+      "type": "TopicEntered",
+      "key": "latex",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "latex"
+    },
+    {
+      "id": "3746e7577595314daa94",
+      "type": "TopicEntered",
+      "key": "windows",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "windows"
+    },
+    {
+      "id": "376f01485ff02a465ba6",
+      "type": "TopicEntered",
+      "key": "image-restoration",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "image-restoration"
+    },
+    {
+      "id": "44be6672c929dc95c26d",
+      "type": "TopicEntered",
+      "key": "optimization",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "optimization"
+    },
+    {
+      "id": "4836b90e2a5deb08a1f5",
+      "type": "TopicEntered",
+      "key": "local",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "local"
+    },
+    {
+      "id": "48999f4f7043f6fc4f00",
+      "type": "TopicEntered",
+      "key": "combining",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "combining"
+    },
+    {
+      "id": "4e8368f013e7bedddfcb",
+      "type": "TopicEntered",
+      "key": "mathematical-modeling",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "mathematical-modeling"
+    },
+    {
+      "id": "533018b2533d45c01afd",
+      "type": "TopicEntered",
+      "key": "low-light-enhancement",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "low-light-enhancement"
+    },
+    {
+      "id": "54b59e7261a77ef70e9a",
+      "type": "TopicEntered",
+      "key": "enhancement",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "enhancement"
+    },
+    {
+      "id": "54e3fdb46be01a8b96cf",
+      "type": "TopicEntered",
+      "key": "reflection-removal",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "reflection-removal"
+    },
+    {
+      "id": "552b751935ccd618dd69",
+      "type": "TopicEntered",
+      "key": "paper",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "paper"
+    },
+    {
+      "id": "5d41109e6122b5c43b7d",
+      "type": "TopicEntered",
+      "key": "claude-code",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "claude-code"
+    },
+    {
+      "id": "5d4354cee0675bcd510d",
+      "type": "TopicEntered",
+      "key": "computer-vision",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "computer-vision"
+    },
+    {
+      "id": "6cf8696898d201e5d394",
+      "type": "TopicEntered",
+      "key": "workflow-automation",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "workflow-automation"
+    },
+    {
+      "id": "6e93d144008c52fa3675",
+      "type": "TopicEntered",
+      "key": "windshields",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "windshields"
+    },
+    {
+      "id": "78480e30ae7b2642baef",
+      "type": "TopicEntered",
+      "key": "physics",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "physics"
+    },
+    {
+      "id": "7c62fcb9ca34c601eede",
+      "type": "TopicEntered",
+      "key": "writing",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "writing"
+    },
+    {
+      "id": "7ed144e5da334b6346c7",
+      "type": "TopicEntered",
+      "key": "reusable",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "reusable"
+    },
+    {
+      "id": "9a91ec62a93d40f8c864",
+      "type": "TopicEntered",
+      "key": "ready",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "ready"
+    },
+    {
+      "id": "9b62eec96e71928f877c",
+      "type": "TopicEntered",
+      "key": "image-enhancement",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "image-enhancement"
+    },
+    {
+      "id": "a24ccdc7330f34b4e8e9",
+      "type": "TopicEntered",
+      "key": "isolated",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "isolated"
+    },
+    {
+      "id": "aa8aaab5f50e553869e2",
+      "type": "TopicEntered",
+      "key": "deep-learning",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "deep-learning"
+    },
+    {
+      "id": "ab655869ccc8e76aa927",
+      "type": "TopicEntered",
+      "key": "scientific-figures",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "scientific-figures"
+    },
+    {
+      "id": "ac13fe794a73c2caeb1b",
+      "type": "TopicEntered",
+      "key": "market-data",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "market-data"
+    },
+    {
+      "id": "ae1f9582fd0da2c89fff",
+      "type": "TopicEntered",
+      "key": "git-worktree",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "git-worktree"
+    },
+    {
+      "id": "b2265dca6ba16d515eb3",
+      "type": "TopicEntered",
+      "key": "video-restoration",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "video-restoration"
+    },
+    {
+      "id": "babcbe36c77770bbace6",
+      "type": "TopicEntered",
+      "key": "reflection",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "reflection"
+    },
+    {
+      "id": "c7338bb5eb73920c0b72",
+      "type": "TopicEntered",
+      "key": "pytorch",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "pytorch"
+    },
+    {
+      "id": "ca12691216b112a6516f",
+      "type": "TopicEntered",
+      "key": "conversational",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "conversational"
+    },
+    {
+      "id": "ce0df080925eeb86b6df",
+      "type": "TopicEntered",
+      "key": "claude",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "claude"
+    },
+    {
+      "id": "d2676e40f3f10a08fc6a",
+      "type": "TopicEntered",
+      "key": "scientific-visualization",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "scientific-visualization"
+    },
+    {
+      "id": "d2a4b6fa5b699e488a6e",
+      "type": "TopicEntered",
+      "key": "workflow",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "workflow"
+    },
+    {
+      "id": "d3c5b894311fb7ca703b",
+      "type": "TopicEntered",
+      "key": "rendering",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "rendering"
+    },
+    {
+      "id": "d64b7cff9935da093762",
+      "type": "TopicEntered",
+      "key": "computer-graphics",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "computer-graphics"
+    },
+    {
+      "id": "de6663bf119f8e7263cc",
+      "type": "TopicEntered",
+      "key": "mathematical",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "mathematical"
+    },
+    {
+      "id": "e2532ab46d03bb10d69a",
+      "type": "TopicEntered",
+      "key": "physics-based-modeling",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "physics-based-modeling"
+    },
+    {
+      "id": "e4242cb60faf57a4f0cb",
+      "type": "TopicEntered",
+      "key": "solvers",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "solvers"
+    },
+    {
+      "id": "e5923c10eda3d473f206",
+      "type": "TopicEntered",
+      "key": "vector-graphics",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "vector-graphics"
+    },
+    {
+      "id": "e9739f78a76629e6cd97",
+      "type": "TopicEntered",
+      "key": "typography",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "typography"
+    },
+    {
+      "id": "efe0270788d5b46a6166",
+      "type": "TopicEntered",
+      "key": "removal",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "removal"
+    },
+    {
+      "id": "fc4d7c1fe323efeb7d9e",
+      "type": "TopicEntered",
+      "key": "data-visualization",
+      "occurredAt": "2026-12-04",
+      "dateKind": "observed",
+      "observedAt": "2026-12-04",
+      "topic": "data-visualization"
     }
   ]
 }
