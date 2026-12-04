@@ -62,8 +62,8 @@ async function hero(locale,mobile,theme){
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
- const art=await assets.png('hero-art',theme),artWidth=w*.98,artHeight=mobile?188:268;
- b+='<image data-hero-art="continuous-coordinate-fabric" x="'+fmt((w-artWidth)/2)+'" y="'+fmt(cy-artHeight/2-(mobile?0:12))+'" width="'+fmt(artWidth)+'" height="'+artHeight+'" preserveAspectRatio="xMidYMid meet" href="'+art+'"/>';
+ const art=await assets.png('hero-art',theme),artWidth=w*(mobile?.94:.75),artHeight=mobile?248:242;
+ b+='<image data-hero-art="single-spiral-manifold" x="'+fmt((w-artWidth)/2)+'" y="'+fmt(cy-artHeight/2+(mobile?8:30))+'" width="'+fmt(artWidth)+'" height="'+artHeight+'" preserveAspectRatio="xMidYMid meet" href="'+art+'"/>';
  b+='<ellipse cx="'+w/2+'" cy="'+(mobile?158:118)+'" rx="'+(w*.48)+'" ry="'+(mobile?180:128)+'" fill="url(#atelierTypeVeil)"/>';
  const ty=typography(mobile),nameSize=mobile?100:128,nameY=mobile?160:145,nameWidth=mobile?568:786;
  b+=text(w/2,mobile?62:46,'RESEARCH & ENGINEERING',ty.small,'#AFC2D8',{anchor:'middle',weight:500,spacing:3.8});
@@ -71,10 +71,8 @@ async function hero(locale,mobile,theme){
  b+='<path d="M'+fmt(w*.19)+' '+fmt(nameY+20)+' Q'+w/2+' '+fmt(nameY+50)+' '+fmt(w*.82)+' '+fmt(nameY+9)+'" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".62"/>';
  b+=text(w/2,nameY+(mobile?72:59),I.bio||'Finding structure. Building systems.',ty.body,'#E2EAF3',{anchor:'middle',family:serif});
  b+=text(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,'#91A8C1',{anchor:'middle',spacing:3});
- const captions=[T(locale,'NATURE','自然'),T(locale,'STRUCTURE','结构'),T(locale,'ENGINEERING','工程')];
- for(let i=0;i<3;i++)b+=text(w*[.18,.5,.82][i],cy+(mobile?105:108),captions[i],ty.label,'#C0D2E5',{anchor:'middle',spacing:2});
  b+='</g>';
- return svg(w,h,'Mathematical structure, natural realization and engineered realization',b);
+ return svg(w,h,'One world of mathematical structures',b);
 }
 // The existing catalog is the only brand-icon authority. The globe is the generic website mark.
 function brandMark(kind,href,x,y,size,color){
