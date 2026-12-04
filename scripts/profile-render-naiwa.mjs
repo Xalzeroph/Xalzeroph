@@ -434,7 +434,7 @@ function buildTimeline(surfaces,markup,entries,clips,random,hub,model,{startPhas
     if(n.from.face===n.to.face&&!hub.has(s.name)&&!agent.wantsRest(s))continue;
     play(s,'crawl_up',p);perches++;
     const gaze=n.gaze===undefined?p:{...p,face:n.gaze};
-    if(hub.has(s.name))add(s,'idle_belly',gaze,gaze,model.socialDwell,true);
+    if(hub.has(s.name))add(s,'idle_belly',gaze,gaze,hub.get(s.name),true);
     for(const v of agent.choose()){
      const clip=typeof v==='string'?v:v.clip;
      play(s,clip,gaze,model.graph.loopable.has(clip),typeof v==='object'&&v.reverse);
@@ -719,7 +719,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const random=randomStream(seed),demography=population(surfaces,random),target=demography.count,home=surfaces.find(s=>s.home);
    const meetingSites=new Map(surfaces.map(s=>[s.name,meetingPair(s,model.socialReach*s.size)]).filter(([,sites])=>sites));
    const hubCandidates=surfaces.filter(s=>meetingSites.has(s.name));
-   const hub=new Set(),count=Math.min(surfaces.length-(home?1:0),Math.max(0,target-(home?1:0)));
+   const hub=new Map(),count=Math.min(surfaces.length-(home?1:0),Math.max(0,target-(home?1:0)));
    // Balance work in global randomized order, not in fixed geographical
    // partitions. Each route can cross any portal. One coverage assignment
    // plus a sampled shared visit gives O(V+N) route incidences.
@@ -764,27 +764,48 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     }
     return route;
    };
+   // Variable-length maximum-entropy exploration with an explicit stop
+   // action. Each extra visit competes against the accumulated work of
+   // the actor's closed route; no fixed number of shared destinations.
+   const socialActions=model.graph.social.get('idle_belly');
+   const interactionTime=model.socialDwell;
    const walks=sets.map((set,id)=>{
     const stream=randomStream(seed+'|'+id),primary=order(set,stream),walk=[...primary];
-    // Every compatible shared destination competes on marginal detour,
-    // visitation history and the source gesture time scale.
-    for(const candidate of shuffle([...visited.keys()].filter(s=>social.has(s)&&!set.has(s)),stream)){
-     const costs=walk.map((u,i)=>{
-      const v=walk[(i+1)%walk.length];
-      return gapDuration(markup,u.entry,candidate.entry,model.turnTime)+gapDuration(markup,candidate.entry,v.entry,model.turnTime)-gapDuration(markup,u.entry,v.entry,model.turnTime)+work.get(candidate);
-     });
-     if(!costs.length)continue;
-     const min=Math.min(...costs),opportunity=manifest.clips.crawl_up.duration+manifest.clips.crawl_down.duration+model.restTime;
-     const odds=Math.exp(-min/opportunity)*Math.expm1(opportunity/model.restTime)/visited.get(candidate);
-     if(stream()<odds/(1+odds)){
-      const k=weightedChoice(costs.map((cost,index)=>({cost,index})),v=>Math.exp(-(v.cost-min)/opportunity),stream).index;
-      walk.splice(k+1,0,candidate);hub.add(candidate.name);visited.set(candidate,visited.get(candidate)+1);
+    const pool=new Set([...visited.keys()].filter(s=>social.has(s)&&!set.has(s)));
+    let workload=loads[id];
+    while(pool.size){
+     const candidates=[];
+     for(const candidate of pool){
+      const costs=walk.map((u,i)=>{
+       const v=walk[(i+1)%walk.length];
+       return gapDuration(markup,u.entry,candidate.entry,model.turnTime)+gapDuration(markup,candidate.entry,v.entry,model.turnTime)-gapDuration(markup,u.entry,v.entry,model.turnTime)+work.get(candidate)+interactionTime;
+      });
+      if(!costs.length)continue;
+      const min=Math.min(...costs);
+      const potential=Math.log1p(socialActions.length);
+      const weight=potential*Math.exp(-min/(interactionTime+model.restTime))/visited.get(candidate);
+      candidates.push({candidate,costs,min,weight});
      }
+     // Stopping preserves the already-covered route and its available time.
+     // Its mass grows continuously with accumulated service time.
+     const stop={weight:workload/(interactionTime+model.restTime)};
+     const chosen=weightedChoice([...candidates,stop],c=>c.weight,stream);
+     if(!chosen||chosen===stop)break;
+     const {candidate,costs,min}=chosen;
+     const k=weightedChoice(costs.map((cost,index)=>({cost,index})),v=>Math.exp(-(v.cost-min)/interactionTime),stream).index;
+     walk.splice(k+1,0,candidate);pool.delete(candidate);hub.set(candidate.name,undefined);
+     workload+=costs[k];visited.set(candidate,visited.get(candidate)+1);
     }
     for(const surface of set)visited.set(surface,(visited.get(surface)||0)+1);
     return {id,primary,walk};
    });
    // Finalize shared destinations before compiling either participant.
+   // Sample a compatible native action pair at each occupied meeting site.
+   // Its complete duration determines the shared rest reservation.
+   for(const name of hub.keys()){
+    const pair=Array.from({length:2},()=>weightedChoice(socialActions,g=>g.activity/g.duration,random));
+    hub.set(name,pair.reduce((sum,g)=>sum+g.duration,model.gaitPeriod));
+   }
    const slotCounts=new Map();
    const routes=walks.map(({id,primary,walk})=>{
     const meetings=new Map();
