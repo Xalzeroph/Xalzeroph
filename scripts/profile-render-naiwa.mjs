@@ -185,14 +185,6 @@ function directedRoute(surface,descending,random){
  step('move',pose(x,descending?bottom:top,wallAngle,wallFace));
  return {nodes,start,end:current};
 }
-const moodCycle=[
- ['idle_belly','idle_special'],
- ['laugh'],
- ['squat_down','squat','squat_up'],
- ['original_laugh','recover'],
- ['idle_transition','idle_relax',{clip:'idle_transition',reverse:true}],
- ['destroy_sniff','destroy_turn','destroy_return']
-];
 // Reproducible diversity keyed by the data snapshot, not by rendering order.
 function randomStream(seed){
  let state=parseInt(hash(seed).slice(0,8),16)>>>0;
@@ -211,8 +203,51 @@ function weightedChoice(items,weight,random){
  }
  return chosen;
 }
-// Motion graphs: semantic bundles preserve valid source transitions, while
-// duration and activity are measured from contact-registered source frames.
+// Motion graph over complete native clips. Derive transitions from registered
+// endpoints and natural frame-to-frame distances, with no authored bundles.
+function buildMotionGraph(clips,motion,stats){
+ const d=(a,b)=>featureDistance(a,b)/a.length;
+ const endpoint=(name,reverse=false)=>{
+  const f=motion.clips[name].features;
+  return {name,reverse,start:f[reverse?f.length-1:0],end:f[reverse?0:f.length-1],duration:clips[name].duration,activity:stats.get(name).activity};
+ };
+ const rest=Object.keys(clips).filter(n=>clips[n].unique===1).map(n=>endpoint(n));
+ const native=Object.keys(clips).filter(n=>!['crawl','crawl_up','crawl_down'].includes(n)).map(n=>endpoint(n));
+ const tolerance=median(Object.values(motion.clips).flatMap(c=>c.features.slice(1).map((v,i)=>d(v,c.features[i]))).filter(x=>x>0));
+ const isRest=f=>rest.some(r=>d(f,r.start)<=tolerance);
+ const nodes=[...native];
+ for(const n of native)if(isRest(n.start)&&isRest(n.end)&&d(n.start,n.end)>tolerance&&!native.some(v=>d(n.end,v.start)<=tolerance&&d(n.start,v.end)<=tolerance))nodes.push(endpoint(n.name,true));
+ const prefer=(a,b)=>a.seam<b.seam-Number.EPSILON||Math.abs(a.seam-b.seam)<=Number.EPSILON&&a.time<b.time;
+ function paths(anchor,reverse){
+  const result=nodes.map(n=>({seam:reverse?d(n.end,anchor):d(anchor,n.start),time:n.duration,chain:[n]})),done=new Set();
+  for(let k=0;k<nodes.length;k++){
+   let u=-1;for(let i=0;i<nodes.length;i++)if(!done.has(i)&&(u<0||prefer(result[i],result[u])))u=i;
+   done.add(u);
+   for(let v=0;v<nodes.length;v++)if(!done.has(v)){
+    const a=nodes[u],b=nodes[v],cost=reverse?d(b.end,a.start):d(a.end,b.start);
+    const next={seam:result[u].seam+cost,time:result[u].time+b.duration,chain:reverse?[b,...result[u].chain]:[...result[u].chain,b]};
+    if(prefer(next,result[v]))result[v]=next;
+   }
+  }
+  return result;
+ }
+ const groups=(start,end)=>{
+  const enter=paths(start,false),leave=paths(end,true),found=new Map();
+  for(let k=0;k<native.length;k++){
+   const chain=[...enter[k].chain,...leave[k].chain.slice(1)];
+   const sequence=chain.map(n=>n.reverse?{clip:n.name,reverse:true}:n.name);
+   const key=JSON.stringify(sequence),duration=chain.reduce((t,n)=>t+n.duration,0);
+   const activity=chain.reduce((t,n)=>t+n.duration*n.activity,0)/duration;
+   if(!found.has(key))found.set(key,{sequence,duration,activity,seam:enter[k].seam+leave[k].seam});
+  }
+  return [...found.values()].map((g,index)=>({...g,index}));
+ };
+ const gestures=groups(endpoint('crawl_up').end,endpoint('crawl_down').start);
+ const low=median([...stats.values()].filter(v=>v.activity>0).map(v=>v.activity));
+ const loopable=new Set(native.filter(n=>n.activity<=low&&d(n.start,n.end)<=tolerance).map(n=>n.name));
+ const social=new Map(rest.map(r=>[r.name,groups(r.start,r.end).filter(g=>g.activity>0&&g.seam<=tolerance)]));
+ return {gestures,loopable,social,tolerance,nodes:nodes.length};
+}
 function motionModel(clips,motion,unit){
  const stats=new Map();
  for(const [name,c] of Object.entries(clips)){
@@ -240,32 +275,24 @@ function motionModel(clips,motion,unit){
  // The clip is in-place. One body-envelope length per inferred gait cycle
  // is an explicit locomotion model, not measured external translation.
  const bodySpeed=(clips.crawl.w/unit)/gaitPeriod;
- const groups=moodCycle.map((sequence,index)=>{
-  const entries=sequence.map(v=>stats.get(typeof v==='string'?v:v.clip));
-  const duration=entries.reduce((a,v)=>a+v.duration,0);
-  const activity=entries.reduce((a,v)=>a+v.activity*v.duration,0)/duration;
-  return {index,sequence,duration,activity};
- });
+ const graph=buildMotionGraph(clips,motion,stats),groups=graph.gestures;
  const lowActivity=median([...stats.values()].filter(v=>v.activity>0).map(v=>v.activity));
  const restSamples=[...stats.values()].filter(v=>v.activity>0&&v.activity<=lowActivity).map(v=>v.duration);
  const restTime=median(restSamples),turnTime=gaitPeriod/4;
  const activities=groups.map(g=>g.activity),activityScale=Math.max(...activities,stats.get('crawl').activity,Number.EPSILON);
- return {bodySpeed,gaitPeriod,turnTime,restTime,groups,stats,activityScale,restSamples};
+ return {bodySpeed,gaitPeriod,turnTime,restTime,groups,stats,activityScale,restSamples,graph};
 }
-// Use the effective number of observable habitats. Under independent
-// placement, the expected number of pairs sharing a habitat is N(N-1)/2H.
-// One expected overlapping pair is the declared dispersion design objective.
+// Grand-canonical binary occupancy: relative accessible phase-space
+// measure defines each potential habitat's occupation odds.
 function population(surfaces,random){
- const visible=surfaces.filter(s=>!s.entry.depth);
- const masses=visible.map(s=>{
-  const length=Math.max(s.w,s.h),r=s.geometry.radius;
-  return length/(length+2*r);
+ const visible=surfaces.filter(s=>!s.entry.depth),resident=visible.filter(s=>s.home).length;
+ const probabilities=visible.filter(s=>!s.home).map(s=>{
+  const length=Math.max(s.w,s.h),accessible=length/(length+2*s.geometry.radius);
+  return accessible/(1+accessible);
  });
- const sum=masses.reduce((a,b)=>a+b,0),squares=masses.reduce((a,b)=>a+b*b,0);
- const effective=squares?sum*sum/squares:1;
- const nominal=(1+Math.sqrt(1+8*effective))/2;
- const count=Math.floor(nominal)+(random()<nominal%1?1:0);
- return Math.min(visible.length,Math.max(1,count));
+ const expected=resident+probabilities.reduce((sum,v)=>sum+v,0);
+ const count=Math.floor(expected)+(random()<expected%1?1:0);
+ return {count:Math.min(visible.length,Math.max(resident||1,count)),expected,probabilities};
 }
 // Event-driven semi-Markov control. Activity is observable in the source
 // descriptors; time allocation is balanced against empirical clip duration.
@@ -283,7 +310,7 @@ function behavior(random,model){
    const exposure=(time.get(g.index)||0)/g.duration;
    const novelty=1/(1+exposure);
    const continuity=last===null?1:1/(1+Math.abs(g.activity-last.activity)/model.activityScale);
-   return novelty*continuity/fatigue;
+   return novelty*continuity/(fatigue*(1+g.seam/model.graph.tolerance));
   },random);
   visits.set(candidate.index,(visits.get(candidate.index)||0)+1);
   time.set(candidate.index,(time.get(candidate.index)||0)+candidate.duration);
@@ -378,7 +405,7 @@ function buildTimeline(surfaces,markup,entries,clips,random,hub,model,{startPhas
     if(hub.has(s.name))add(s,'idle_belly',p,p,2*clips.idle_special.duration+model.restTime,true);
     for(const v of agent.choose()){
      const clip=typeof v==='string'?v:v.clip;
-     play(s,clip,p,['idle_belly','idle_relax','squat'].includes(clip),typeof v==='object'&&v.reverse);
+     play(s,clip,p,model.graph.loopable.has(clip),typeof v==='object'&&v.reverse);
     }
     // Standing gestures already finish facing forward; native crawl-down
     // supplies the real frontal-to-side transition without a redundant spin.
@@ -657,7 +684,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,manifest.clips,manifest.unit,ledge)};
    }));
    const seed=JSON.stringify([snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash,viewport,file,surfaces.map(s=>[s.w,s.h])]);
-   const random=randomStream(seed),target=population(surfaces,random),home=surfaces.find(s=>s.home);
+   const random=randomStream(seed),demography=population(surfaces,random),target=demography.count,home=surfaces.find(s=>s.home);
    const hubCandidates=surfaces.filter(s=>{
     const a=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),b=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');
     if(!a||!b)return false;
@@ -684,31 +711,56 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     sets[best].add(surface);loads[best]+=work.get(surface);
    }
    const visited=new Map(home?[[home,1]]:[]),social=new Set(hubCandidates);
+   // Exact maximum-entropy distribution over closed coverage permutations
+   // for each individual's assigned subset, including the return edge.
    const order=(items,stream)=>{
-    const pool=new Set(items),path=[];
-    while(pool.size){
-     const prev=path.at(-1);
-     const next=weightedChoice(pool,s=>1/(1+(prev?gapDuration(markup,prev.entry,s.entry,model.turnTime)/model.restTime:0)),stream);
-     path.push(next);pool.delete(next);
+    const nodes=[...items];if(nodes.length<2)return nodes;
+    const start=nodes.splice(Math.floor(stream()*nodes.length),1)[0],n=nodes.length;
+    const all=(1n<<BigInt(n))-1n,cache=new Map();
+    const edge=(u,v)=>-gapDuration(markup,u.entry,v.entry,model.turnTime)/model.restTime;
+    const edges=[start,...nodes].map(u=>nodes.map(v=>edge(u,v))),back=[start,...nodes].map(u=>edge(u,start));
+    const partition=(last,mask)=>{
+     if(!mask)return back[last];
+     const key=mask*BigInt(n+1)+BigInt(last);
+     if(cache.has(key))return cache.get(key);
+     const values=[];
+     for(let j=0;j<n;j++){const bit=1n<<BigInt(j);if(mask&bit)values.push(edges[last][j]+partition(j+1,mask^bit));}
+     const max=Math.max(...values),value=max+Math.log(values.reduce((sum,v)=>sum+Math.exp(v-max),0));
+     cache.set(key,value);return value;
+    };
+    const route=[start];let last=0,mask=all;
+    while(mask){
+     const candidates=[];
+     for(let j=0;j<n;j++){const bit=1n<<BigInt(j);if(mask&bit)candidates.push({j,bit,log:edges[last][j]+partition(j+1,mask^bit)});}
+     const max=Math.max(...candidates.map(c=>c.log)),next=weightedChoice(candidates,c=>Math.exp(c.log-max),stream);
+     route.push(nodes[next.j]);last=next.j+1;mask^=next.bit;
     }
-    return path;
+    return route;
    };
-   const routes=sets.map((set,id)=>{
-    const stream=randomStream(seed+'|'+id);
-    const primary=order(set,stream);
-    const possible=[...visited.keys()].filter(s=>!set.has(s));
-    // An extra visit competes against the marginal novelty of the remaining
-    // unvisited habitats. Shared destinations favor available geometry.
-    const reachable=possible.filter(s=>social.has(s));
-    const candidate=weightedChoice(reachable.length?reachable:possible,s=>1/(1+visited.get(s))*(s.geometry.hi-s.geometry.lo)/(2*s.geometry.radius),stream);
-    const coverageMass=set.size,sharedMass=possible.reduce((sum,s)=>sum+1/(1+visited.get(s)),0);
-    const extra=candidate&&stream()<sharedMass/(sharedMass+coverageMass)?candidate:null;
-    if(extra&&social.has(extra))hub.add(extra.name);
+   const walks=sets.map((set,id)=>{
+    const stream=randomStream(seed+'|'+id),primary=order(set,stream),walk=[...primary];
+    // Every compatible shared destination competes on marginal detour,
+    // visitation history and the source gesture time scale.
+    for(const candidate of shuffle([...visited.keys()].filter(s=>social.has(s)&&!set.has(s)),stream)){
+     const costs=walk.map((u,i)=>{
+      const v=walk[(i+1)%walk.length];
+      return gapDuration(markup,u.entry,candidate.entry,model.turnTime)+gapDuration(markup,candidate.entry,v.entry,model.turnTime)-gapDuration(markup,u.entry,v.entry,model.turnTime)+work.get(candidate);
+     });
+     if(!costs.length)continue;
+     const min=Math.min(...costs),opportunity=manifest.clips.crawl_up.duration+manifest.clips.crawl_down.duration+model.restTime;
+     const odds=Math.exp(-min/opportunity)*Math.expm1(opportunity/model.restTime)/visited.get(candidate);
+     if(stream()<odds/(1+odds)){
+      const k=weightedChoice(costs.map((cost,index)=>({cost,index})),v=>Math.exp(-(v.cost-min)/opportunity),stream).index;
+      walk.splice(k+1,0,candidate);hub.add(candidate.name);visited.set(candidate,visited.get(candidate)+1);
+     }
+    }
     for(const surface of set)visited.set(surface,(visited.get(surface)||0)+1);
-    if(extra)visited.set(extra,(visited.get(extra)||0)+1);
+    return {id,primary,walk};
+   });
+   // Finalize shared destinations before compiling either participant.
+   const routes=walks.map(({id,primary,walk})=>{
     const base=buildTimeline(primary,markup,primary.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|base'),hub,model);
-    if(!extra)return base;
-    const walk=[...primary];walk.splice(Math.floor(stream()*(walk.length+1)),0,extra);
+    if(walk.length===primary.length)return base;
     const preferred=buildTimeline(walk,markup,walk.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|visit'),hub,model);
     return {...preferred,alternative:base};
    });
@@ -718,7 +770,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const habitat=[{...home,region}],stream=randomStream(seed+'|anchor');
     routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,hub,model,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+model.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)))}));
    }
-   const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,dynamics,surfaces);
+   const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,dynamics,surfaces,model.graph.social);
    const all=[];
    for(const s of surfaces){
     const actors=members.map(a=>({id:a.id,phase:a.phase,anchored:a.startPhase!==undefined,segments:a.plan.find(p=>p.name===s.name)?.segments??[]})).filter(a=>a.segments.length);
@@ -730,7 +782,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const used=actorClips(actors);
     jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
    }
-   worlds.push({file,viewport,theme,eligible,graph,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],ledge:s.ledge})),target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   worlds.push({file,viewport,theme,eligible,graph,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],ledge:s.ledge})),demography:{expected:demography.expected,probabilities:demography.probabilities},target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   let cursor=0;const parts=[];
@@ -742,5 +794,5 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   parts.push(markup.slice(cursor));
   newPages.push([file,parts.join('')]);
  }
- return {pages:newPages,world:{schema:12,clock:'independent-image-nominal',policy:dynamics,model:{speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,actions:model.groups.map(({index,duration,activity})=>({index,duration,activity}))},worlds}};
+ return {pages:newPages,world:{schema:13,clock:'independent-image-nominal',policy:dynamics,model:{speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,motionGraph:{nodes:model.graph.nodes,tolerance:model.graph.tolerance,social:Object.fromEntries(model.graph.social)},actions:model.groups},worlds}};
 }
