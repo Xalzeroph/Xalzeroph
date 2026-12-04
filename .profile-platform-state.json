@@ -1,7 +1,7 @@
 {
   "version": 5,
   "hubHash": "e35cbc5aeefb414d191af14ed06c00d64bb3e2eec46d32df204cd69ea4f2944a",
-  "sourceHash": "43e0ac15584fe7fbb9dddeb6a7539f98a9afd2fa07fa26753b18a961f302b6cb",
+  "sourceHash": "388c3c9effcd7d932fc8c532f34b2c140e42cea138f0f363a5d866a869e745f6",
   "snapshot": {
     "date": "2026-12-04",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -85,7 +85,7 @@
       "stars": 13,
       "forks": 2,
       "active30": 3,
-      "contributions365": 2291,
+      "contributions365": 2293,
       "activeDays365": 48,
       "releases": 4,
       "externalPullRequests": 415
@@ -789,7 +789,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-02T01:04:59Z",
-            "pushedAt": "2026-12-04T05:19:34Z",
+            "pushedAt": "2026-12-04T05:25:14Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -3589,7 +3589,7 @@
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
               "adoptionSignal": 59335,
-              "impactScore": 624.852882
+              "impactScore": 624.851489
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3598,7 +3598,7 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 94842,
+              "stars": 94843,
               "forks": 12730,
               "topics": [
                 "agent",
@@ -3619,8 +3619,8 @@
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107572,
-              "impactScore": 545.170955
+              "adoptionSignal": 107573,
+              "impactScore": 545.170567
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3646,7 +3646,7 @@
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
               "adoptionSignal": 12834,
-              "impactScore": 462.806792
+              "impactScore": 462.805761
             },
             {
               "repository": "00zero-zero/pair-engineering-lab",
@@ -3839,7 +3839,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 94842,
+            "stars": 94843,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -4741,7 +4741,7 @@
         "from": "2025-12-05T00:00:00.000Z",
         "to": "2026-12-04T23:59:59.000Z",
         "summary": {
-          "total": 2291,
+          "total": 2293,
           "activeDays": 48,
           "maxDay": 657,
           "longestStreak": 15
@@ -6205,7 +6205,7 @@
           ],
           [
             "2026-12-04",
-            77
+            79
           ]
         ]
       },
@@ -7864,9 +7864,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8977782878076922,
-            "entropy": 0.9858804119528842,
-            "targetCoverage": 0.9377408659124615
+            "coverage": 0.8977780440153692,
+            "entropy": 0.9858802785708176,
+            "targetCoverage": 0.9377408445713309
           },
           "languages": {
             "count": 1,
@@ -7882,27 +7882,27 @@
           },
           "recentRepositories": {
             "count": 6,
-            "coverage": 0.9760644542497607,
+            "coverage": 0.9760644542497606,
             "entropy": 0.9243099522223304,
             "targetCoverage": 0.9278895923555729
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932449891827102,
-            "targetCoverage": 0.9389191982692336
+            "entropy": 0.9932449919188324,
+            "targetCoverage": 0.9389191987070132
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9915302270727088,
-            "targetCoverage": 0.9386448363316334
+            "entropy": 0.9915302601737195,
+            "targetCoverage": 0.9386448416277952
           },
           "collaborationPullRequests": {
             "count": 8,
-            "coverage": 0.9319141979543978,
-            "entropy": 0.7682111467388295,
-            "targetCoverage": 0.9029137834782127
+            "coverage": 0.9319141865012578,
+            "entropy": 0.7682111752717898,
+            "targetCoverage": 0.9029137880434864
           },
           "releases": {
             "count": 4,
@@ -8041,5 +8041,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-04T05:20:07.177Z"
+  "generatedAt": "2026-12-04T05:26:20.201Z"
 }
