@@ -29,43 +29,49 @@ function pictureVariants(markup){
  }));
 }
 function visibleSurfaces(markup,byName,seed){
- let depth=0,band=0;
+ let depth=0,band=0,paragraph=0,heading=0;
  const full=[],groups=new Map(),tables=[];
  const collect=e=>{
-  const key=[band,e.depth,e.transport].join('|');
+  const key=[band,e.depth,e.transport,e.transport==='inline'?paragraph:e.transport==='native'?heading:0].join('|');
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push(e);
  };
- for(const m of markup.matchAll(/<\/?details\b[^>]*>|<table\b[^>]*>|<\/table>|<td\b[^>]*>|<picture\b[^>]*>[\s\S]*?<\/picture>/g)){
+ for(const m of markup.matchAll(/<\/?details\b[^>]*>|<table\b[^>]*>|<\/table>|<td\b[^>]*>|<p\b[^>]*>|<h[1-6]\b[^>]*>|<picture\b[^>]*>[\s\S]*?<\/picture>/g)){
   const tag=m[0],at=m.index,end=at+tag.length;
   if(tag.startsWith('</details')){depth--;continue;}
   if(tag.startsWith('<details')){depth++;continue;}
+  if(/^<p\b/.test(tag)){paragraph++;continue;}
+  if(/^<h[1-6]\b/.test(tag)){heading++;continue;}
   if(tag.startsWith('<table')){tables.push({depth,at,cell:null});continue;}
   if(tag.startsWith('<td')){const t=tables.at(-1);if(t&&!t.cell)t.cell=end;continue;}
   if(tag==='</table>'){
    const t=tables.pop();
-   if(t?.cell!=null)collect({at:t.cell,end:t.cell,depth:t.depth,transport:'native',sourceAt:t.at});
+   if(t?.cell!=null)collect({at:t.cell,end:t.cell,depth:t.depth,transport:'native',sourceAt:t.at,label:markup.slice(t.cell,at).match(/\balt="([^"]+)"/)?.[1]??null});
    continue;
   }
+  // A native table owns its boundary; its 1px width anchors and tiny
+  // metadata glyphs cannot become independent physical surfaces.
+  if(tables.length)continue;
   const variants=pictureVariants(tag),img=tag.match(/<img\b[^>]*>/)?.[0]||'';
   if(!variants||variants.some(v=>!byName.has(v.name))||!(/\balt="[^"]+"/.test(img)))continue;
-  const wide=/\bwidth="100%"/.test(img)&&!(/\bheight="/.test(img));
-  if(wide&&!depth){full.push({at,end,variants,depth,transport:'full',markup:tag});band++;continue;}
-  // Decorative glyphs have no physical content; card titles inside native
-  // containers are represented by their containing boundary.
-  if(tables.length)continue;
+  const wide=/\bwidth="100%"/.test(img)&&!(/\bheight="/.test(img))&&new Set(variants.map(v=>v.name)).size===variants.length;
+  if(wide&&!depth){full.push({at,end,variants,depth,transport:'full',primary:true,markup:tag});band++;continue;}
   collect({at,end,variants,depth,transport:wide?'full':'inline',markup:tag});
  }
+ const eligible=full.length+[...groups.values()].reduce((n,v)=>n+v.length,0);
  const random=randomStream(seed),selected=[];
  const pools=[...groups.values()].map(items=>shuffle(items,random));
- // Stratified rotation covers every visible region and transport without
- // allocating an atlas to every DOM node. Budget follows existing surface
- // count and occupied spatial strata, not the number of repositories.
- for(const pool of pools)if(pool.length)selected.push(pool.pop());
- const remaining=shuffle(pools.flat(),random);
- const quota=Math.max(full.length,selected.length);
+ const visible=shuffle(pools.filter(items=>!items[0].depth),random);
+ const folded=shuffle(pools.filter(items=>items[0].depth),random);
+ // The existing fully rendered world sets the additional delivery capacity.
+ // Cover visible spatial strata first; folded regions share a rotating slot.
+ const quota=full.length;
+ const reserve=folded.length&&visible.length<quota?Math.max(1,Math.floor(Math.sqrt(quota))):0;
+ for(const pool of visible.slice(0,quota-reserve))selected.push(pool.pop());
+ for(const pool of folded.slice(0,Math.min(reserve,quota-selected.length)))selected.push(pool.pop());
+ const remaining=shuffle([...visible.flat(),...folded.flat()],random);
  selected.push(...remaining.slice(0,Math.max(0,quota-selected.length)));
- return {entries:[...full,...selected].sort((a,b)=>a.at-b.at),eligible:full.length+[...groups.values()].reduce((n,v)=>n+v.length,0)};
+ return {entries:[...full,...selected].sort((a,b)=>a.at-b.at),eligible};
 }
 function projectedName(entry,file,viewport,theme){
  return 'surface-'+hash(file+'|'+entry.at+'|'+(entry.sourceAt??entry.markup)).slice(0,20)+'-'+viewport+'-'+theme+'.svg';
@@ -583,7 +589,26 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const palettes=habitatPalette(surfaces,random),coverage=new Map([...palettes].map(([k])=>[k,new Set()]));
    const hubs=surfaces.map(s=>{const d=directedRoute(s,true,()=>.5).nodes.find(n=>n.kind==='perch'),u=directedRoute(s,false,()=>.5).nodes.find(n=>n.kind==='perch');return {s,d,u};}).filter(v=>v.d&&v.u).map(v=>({...v,distance:Math.abs(v.d.from.x-v.u.from.x)/v.s.size})).filter(v=>v.distance>=2*v.s.geometry.radius/v.s.size&&v.distance<=3.5*v.s.geometry.radius/v.s.size).sort((a,b)=>a.distance-b.distance);
    const hub=hubs[0]?.s.name;
-   const routes=Array.from({length:Math.max(0,target-(home?1:0))},(_,id)=>buildTimeline(surfaces,markup,entries,manifest.clips,randomStream(seed+'|'+id),palettes,coverage,hub));
+   // Each individual explores an overlapping subgraph. Every sampled surface
+   // is assigned once before optional social overlap; no all-pairs route
+   // duplication or per-component behavior.
+   const count=Math.max(0,target-(home?1:0)),assigned=Array.from({length:count},()=>new Set()),loads=Array(count).fill(0);
+   if(count){
+    for(const surface of surfaces.filter(s=>s.entry.primary))for(let i=0;i<count;i++){assigned[i].add(surface);loads[i]+=surface.h/surface.size;}
+    for(const surface of shuffle(surfaces.filter(s=>!s.entry.primary),random)){
+     const cost=(surface.ledge===undefined?surface.h:surface.w)/surface.size;
+     let best=0;for(let i=1;i<count;i++)if(loads[i]<loads[best])best=i;
+     assigned[best].add(surface);loads[best]+=cost;
+     if(count>1&&random()<1/Math.sqrt(surfaces.length)){
+      let peer=(best+1)%count;for(let i=0;i<count;i++)if(i!==best&&loads[i]<loads[peer])peer=i;
+      assigned[peer].add(surface);loads[peer]+=cost;
+     }
+    }
+   }
+   const routes=assigned.map((set,id)=>{
+    const route=surfaces.filter(s=>set.has(s));
+    return buildTimeline(route,markup,route.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id),palettes,coverage,hub);
+   });
    if(home){
     const {geometry:g,home:spawn,w}=home;
     const region={spawn,lo:Math.min(spawn.x,Math.max(g.halfWidth,2*g.radius)),hi:Math.max(spawn.x,Math.min(w-g.halfWidth,w-2*g.radius))};
@@ -603,7 +628,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const used=actorClips(actors);
     jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,used.map(n=>[n,manifest.clips[n]]),actors,duration])),render:()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion)});
    }
-   worlds.push({file,viewport,theme,eligible,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,depth:s.entry.depth,dimensions:[s.w,s.h],ledge:s.ledge})),target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   worlds.push({file,viewport,theme,eligible,activeSurfaces:surfaces.length,surfaceTopology:surfaces.map(s=>({file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,depth:s.entry.depth,dimensions:[s.w,s.h],ledge:s.ledge})),target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,radius,distribution,members:members.map(a=>({id:a.id,anchored:a.startPhase!==undefined,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   let cursor=0;const parts=[];
