@@ -1,4 +1,5 @@
 import path from 'node:path';
+import {execFileSync} from 'node:child_process';
 import {hash} from './profile-platform-utils.mjs';
 
 const sourcePattern=/(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
@@ -53,4 +54,26 @@ export async function compileSvgDelivery(root,pages,assets){
  }));
  const rewritten=pages.map(([file,markup])=>[file,markup.replace(sourcePattern,(all,name)=>replacements.has(name)?all.replace(name,replacements.get(name)):all)]);
  return {pages:rewritten,merged,sheets};
+}
+
+// Preserve relative references while composing previews, and address the
+// repository's raw origin directly only at the final public delivery boundary.
+export function publishDeliveryUrls(root,pages,identity){
+ if(process.env.GITHUB_EVENT_NAME==='pull_request')return pages;
+ const gitRef=ref=>execFileSync('git',['symbolic-ref','--quiet','--short',ref],{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim();
+ let branch;
+ try{branch=gitRef('HEAD');}catch{branch=gitRef('refs/remotes/origin/HEAD').replace(/^origin\//,'');}
+ const repository=process.env.GITHUB_REPOSITORY||identity.login+'/'+identity.login;
+ const encode=value=>value.split('/').map(encodeURIComponent).join('/');
+ const base='https://raw.githubusercontent.com/'+encode(repository)+'/refs/heads/'+encode(branch)+'/';
+ return pages.map(([file,markup])=>[file,markup.replace(/((?:src|srcset)=")\.\/(assets\/atelier\/[^"]+)"/g,(_,attr,asset)=>attr+base+asset+'"')]);
+}
+
+// The same reference reader serves both integrity checks and visual inventory,
+// irrespective of the transport used by a preview or a public profile.
+export function* profileAssetReferences(markup){
+ for(const [,value] of markup.matchAll(/(?:src|srcset)="([^"]+)"/g)){
+  const ref=value.match(/^(?:\.\/|https:\/\/raw\.githubusercontent\.com\/[^"]+?\/)(assets\/[^"#]+)(?:#([^"]+))?$/);
+  if(ref)yield {file:ref[1],fragment:ref[2]};
+ }
 }
