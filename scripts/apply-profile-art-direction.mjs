@@ -12,6 +12,7 @@ import {createNativeRenderer} from './profile-render-native.mjs';
 import {renderReadme} from './profile-render-readme.mjs';
 import {createRenderPlan} from './profile-render-plan.mjs';
 import {compileNaiwaWorld} from './profile-render-naiwa.mjs';
+import {compileSvgDelivery} from './profile-svg-delivery.mjs';
 
 // Composition root: one snapshot, one artifact plan, and one asset executor.
 export async function buildProfile(ROOT){
@@ -39,6 +40,8 @@ export async function buildProfile(ROOT){
  const nai=await compileNaiwaWorld(ROOT,pages,jobs,assets,signature,naiwaSignature);
  pages=nai.pages;
  const {reused,rendered}=await assets.execute(jobs,signature);
+ const delivery=await compileSvgDelivery(ROOT,pages,assets);
+ pages=delivery.pages;
  await Promise.all([
   assets.write(path.join(ROOT,'data','profile','naiwa-world.json'),JSON.stringify(nai.world,null,2)+'\n'),
   assets.write(path.join(ROOT,'data','profile','contribution-scene.json'),JSON.stringify({snapshotHash:D.snapshotHash,...spatial,route:spatial.route.map(v=>({index:v.index,pathIndex:v.pathIndex}))})+'\n'),
@@ -48,7 +51,7 @@ export async function buildProfile(ROOT){
  ]);
  await writeProfileVisualInventory(ROOT,reused);
  await assets.prune();
- const result={snapshot:D.snapshotHash,chapters:PROFILE_SECTIONS.length,projects:model.R.length,signals:model.signals.length,collaborations:model.C.repositories.length,generated:assets.generated.size,rendered,reused:reused.size};
+ const result={snapshot:D.snapshotHash,chapters:PROFILE_SECTIONS.length,projects:model.R.length,signals:model.signals.length,collaborations:model.C.repositories.length,generated:assets.generated.size,rendered,reused:reused.size,delivery:{merged:delivery.merged,sheets:delivery.sheets}};
  console.log(JSON.stringify(result));
  return result;
 }

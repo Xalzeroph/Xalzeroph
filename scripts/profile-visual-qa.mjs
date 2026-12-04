@@ -7,8 +7,8 @@ export async function writeProfileVisualInventory(ROOT=fileURLToPath(new URL('..
  const refs=new Map();
  for(const [file,locale] of [['README.md','en'],['README.zh-CN.md','zh']]){
   const content=await fs.readFile(path.join(ROOT,file),'utf8');
-  for(const match of content.matchAll(/(?:src|srcset)="\.\/(assets\/[^"]+\.svg)"/g)){
-   const ref=match[1];if(!refs.has(ref))refs.set(ref,new Set());refs.get(ref).add(locale);
+  for(const match of content.matchAll(/(?:src|srcset)="\.\/(assets\/[^"#]+\.svg)(?:#([^"]+))?"/g)){
+   const ref=match[2]?path.posix.join(path.posix.dirname(match[1]),match[2]+".svg"):match[1];if(!refs.has(ref))refs.set(ref,new Set());refs.get(ref).add(locale);
   }
  }
  const reportFile=path.join(ROOT,'data/profile/visual-qa.json');
