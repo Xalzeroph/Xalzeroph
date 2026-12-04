@@ -17,7 +17,7 @@ import {compileNaiwaWorld} from './profile-render-naiwa.mjs';
 export async function buildProfile(ROOT){
  const assets=createAssetStore(ROOT);
  const naiModule=new URL("./profile-render-naiwa.mjs",import.meta.url);
- const [D,history,astronomy,octicons,signature,naiwaSignature,anchors,images]=await Promise.all([
+ const [D,history,astronomy,octicons,signature,naiwaSignature,anchors,images,heroMotion]=await Promise.all([
   assets.readJson('profile-data.json'),
   assets.readText('data/profile/history.jsonl'),
   assets.readText('assets/profile-header-dark.svg'),
@@ -25,7 +25,8 @@ export async function buildProfile(ROOT){
   rendererSignature(new URL(import.meta.url),new Set([naiModule.href])),
   rendererSignature(naiModule),
   assets.sourceHash('assets/atelier/theory-anchors.json'),
-  Promise.all(['theory','works','composition','hero-art'].map(async kind=>[kind,Object.fromEntries(await Promise.all(['light','dark'].map(async theme=>[theme,await assets.sourceHash('assets/atelier/'+kind+'-'+theme+'.png')])))]))
+  Promise.all(['theory','works','composition','hero-art'].map(async kind=>[kind,Object.fromEntries(await Promise.all(['light','dark'].map(async theme=>[theme,await assets.sourceHash('assets/atelier/'+kind+'-'+theme+'.png')])))])),
+  Promise.all(['manifest.json','orbit.webp'].map(file=>assets.sourceHash('assets/hero-motion/'+file)))
  ]);
  const model=createRenderModel(D,history.trim().split(/\r?\n/).filter(Boolean).map(JSON.parse).sort((a,b)=>a.date.localeCompare(b.date)));
  const icons=createIconRenderer(octicons),identity=createBrandRenderer(model,astronomy,icons,assets),panels=createPanelRenderer(model,assets),native=createNativeRenderer(model,icons);
@@ -33,7 +34,7 @@ export async function buildProfile(ROOT){
  const brands=Object.fromEntries(['en','zh'].map(l=>[l,identity.sharedBrand(l)]));
  // Compose both locales first; native components register their semantic assets.
  let pages=['en','zh'].map(l=>[l==='en'?'README.md':'README.zh-CN.md',renderReadme(l,brands[l],model,native,identity)]);
- const sources={header:hash(astronomy),icons:hash(JSON.stringify(octicons)),anchors,...Object.fromEntries(images)};
+ const sources={header:hash(astronomy),icons:hash(JSON.stringify(octicons)),anchors,heroMotion,...Object.fromEntries(images)};
  const jobs=createRenderPlan({model,identity,panels,native,icons,octicons,sources});
  const nai=await compileNaiwaWorld(ROOT,pages,jobs,assets,signature,naiwaSignature);
  pages=nai.pages;

@@ -48,13 +48,50 @@ function heroMeteors(templates,w,h){
 // The astronomical cover intentionally retains its original cool spectrum.
 // Other domains use their own accents on neutral surfaces.
 
+// The accretion plane retains its inclination. The visible matter orbits
+// horizontally around the stationary shadow, with correct foreground ordering.
+function blackHoleOrbit(hole){
+ const group=front=>{
+  let out='';
+  for(let i=0;i<16;i++){
+   const phase=i*.61803398875,rx=95+53*((i*.754877666)%1),ry=31+10*((i*.569840296)%1),period=30+18*((i*.414213562)%1),start=-period*(phase%1);
+   const points=Array.from({length:49},(_,j)=>{const t=2*Math.PI*j/48;return [840+rx*Math.cos(t),254+ry*Math.sin(t)-rx*Math.cos(t)*.045,Math.sin(t)];});
+   const attr=(name,values)=>'<animate attributeName="'+name+'" values="'+values.join(';')+'" dur="'+fmt(period)+'s" begin="'+fmt(start)+'s" repeatCount="indefinite"/>';
+   const opacity=points.map(p=>fmt(Math.max(0,front?p[2]:-p[2])*(front?.46:.25)));
+   out+='<ellipse cx="'+fmt(points[0][0])+'" cy="'+fmt(points[0][1])+'" rx="'+fmt(1.5+(i%4)*.55)+'" ry=".8" fill="#A4C6E6" opacity="0">'+attr('cx',points.map(p=>fmt(p[0])))+attr('cy',points.map(p=>fmt(p[1])))+attr('opacity',opacity)+'</ellipse>';
+  }
+  return '<g data-accretion-rotation="'+(front?'near':'far')+'">'+out+'</g>';
+ };
+ return hole.replace(/(<g\b[^>]*data-shadow=)/,group(false)+'$1').replace(/<\/g>$/,group(true)+'</g>');
+}
+// Two alternating, shared texture views interpolate neighboring physical
+// Blender renders. No screen-plane rotation and no raster duplication.
+async function heroOrbit(assets,x,y,width,height,theme){
+ const [m,atlas]=await Promise.all([assets.readJson('assets/hero-motion/manifest.json'),assets.dataUri('assets/hero-motion/orbit.webp','image/webp')]);
+ const {frames:n,width:w,height:h,columns:c,rows:r,duration}=m;
+ const index=(i)=>i%n;
+ const xs=i=>-(index(i)%c)*w,ys=i=>-Math.floor(index(i)/c)*h;
+ const animate=(attr,values,times,discrete=false)=>'<animate attributeName="'+attr+'" values="'+values.join(';')+'" keyTimes="'+times.map(v=>Number(v.toFixed(8))).join(';')+'" calcMode="'+(discrete?'discrete':'linear')+'" dur="'+duration+'s" repeatCount="indefinite"/>';
+ const layer=(odd)=>{
+  // Even layer changes while fully transparent on odd ticks; vice versa.
+  const ids=[],times=[];
+  for(let k=0;k<=n;k++){
+   const i=(k%2===odd?k:k+1)%n;
+   ids.push(i);times.push(k/n);
+  }
+  const opacity=Array.from({length:n+1},(_,k)=>k%2===odd?1:0);
+  return '<g opacity="'+opacity[0]+'">'+animate('opacity',opacity,times)+'<use href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas" x="'+xs(ids[0])+'" y="'+ys(ids[0])+'">'+animate('x',ids.map(xs),times,true)+animate('y',ids.map(ys),times,true)+'</use></g>';
+ };
+ const scale=Math.min(width/w,height/h),px=x+(width-w*scale)/2,py=y+(height-h*scale)/2;
+ return '<g transform="translate('+fmt(px)+' '+fmt(py)+') scale('+fmt(scale)+')"><defs><clipPath id="hero-orbit-cell"><rect width="'+w+'" height="'+h+'"/></clipPath><image id="hero-orbit-atlas" width="'+(c*w)+'" height="'+(r*h)+'" href="'+atlas+'"/></defs><style>.hero-orbit-static{display:none}@media(prefers-reduced-motion:reduce){.hero-orbit-moving{display:none}.hero-orbit-static{display:inline}}</style><g clip-path="url(#hero-orbit-cell)"><g class="hero-orbit-moving" data-hero-art="world-z-orbit">'+layer(0)+layer(1)+'</g><use class="hero-orbit-static" href="#hero-orbit-atlas" xlink:href="#hero-orbit-atlas"/></g></g>';
+}
 export function createBrandRenderer(model,astronomy,icons,assets){
  const {I}=model,{octicon}=icons;
  const old=topLevel(astronomy);
 const cosmicDefs=old.find(x=>x.startsWith('<defs'))||'<defs/>';
 const cosmic=old.filter(x=>/^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x)).join('');
 const meteors=old.filter(x=>/^<g\b[^>]*data-meteor=/.test(x));
-const hole=old.find(x=>/^<g\b[^>]*data-black-hole-core=/.test(x))||'';
+const hole=blackHoleOrbit(old.find(x=>/^<g\b[^>]*data-black-hole-core=/.test(x))||'');
 async function hero(locale,mobile,theme){
  const w=mobile?680:1200,h=mobile?620:522,cy=mobile?448:330;
  const mask='<defs><clipPath id="atelierMask">'+heroContour(w,h,0)+'</clipPath><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
@@ -62,8 +99,8 @@ async function hero(locale,mobile,theme){
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';
- const art=await assets.png('hero-art',theme),artWidth=w*(mobile?.94:.75),artHeight=mobile?248:242;
- b+='<image data-hero-art="single-spiral-manifold" x="'+fmt((w-artWidth)/2)+'" y="'+fmt(cy-artHeight/2+(mobile?8:30))+'" width="'+fmt(artWidth)+'" height="'+artHeight+'" preserveAspectRatio="xMidYMid meet" href="'+art+'"/>';
+ const artWidth=w*(mobile?.94:.75),artHeight=mobile?286:286;
+ b+=await heroOrbit(assets,(w-artWidth)/2,cy-artHeight/2+(mobile?8:30),artWidth,artHeight,theme);
  b+='<ellipse cx="'+w/2+'" cy="'+(mobile?158:118)+'" rx="'+(w*.48)+'" ry="'+(mobile?180:128)+'" fill="url(#atelierTypeVeil)"/>';
  const ty=typography(mobile),nameSize=mobile?100:128,nameY=mobile?160:145,nameWidth=mobile?568:786;
  b+=text(w/2,mobile?62:46,'RESEARCH & ENGINEERING',ty.small,'#AFC2D8',{anchor:'middle',weight:500,spacing:3.8});

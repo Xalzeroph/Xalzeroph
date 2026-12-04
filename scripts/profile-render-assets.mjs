@@ -16,6 +16,7 @@ export function createAssetStore(ROOT){
  const write=async(file,s)=>{let old;try{old=await fs.readFile(file,'utf8')}catch{}if(old!==s)await fs.writeFile(file,s)};
  const save=async(name,s)=>{generated.add(name);await write(path.join(A,name),s)};
  const pngCache=new Map();
+ const dataUri=(file,mime)=>{const key=mime+'|'+file;if(!pngCache.has(key))pngCache.set(key,source(path.join(ROOT,file)).then(data=>'data:'+mime+';base64,'+data.toString('base64')));return pngCache.get(key);};
  const png=(key,theme)=>{const id=key+'-'+theme;if(!pngCache.has(id))pngCache.set(id,source(path.join(A,id+'.png')).then(data=>'data:image/png;base64,'+data.toString('base64')));return pngCache.get(id);};
  const prune=async()=>{for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));};
  // Reuse only an artifact whose recipe and renderer closure are unchanged.
@@ -46,7 +47,7 @@ export function createAssetStore(ROOT){
   await write(cacheFile,JSON.stringify(Object.fromEntries([...next].sort(([a],[b])=>a.localeCompare(b))),null,2)+'\n');
   return {reused,rendered};
  };
- return {readText,readJson,sourceHash,write,png,prune,resolve,execute,generated};
+ return {readText,readJson,sourceHash,write,png,dataUri,prune,resolve,execute,generated};
 }
 
 export function createIconRenderer(octicons){
