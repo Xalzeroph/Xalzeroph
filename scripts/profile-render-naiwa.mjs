@@ -179,14 +179,21 @@ function meetingPair(surface,reach){
  options.sort((a,b)=>Number(b.separate)-Number(a.separate)||b.capacity-a.capacity);
  return options[0]?.sites??null;
 }
-function gapDuration(markup,previous,next,turnTime){
- // Native HTML is not a controllable surface. Keep a hidden traversal interval
- // proportional to intervening native content rather than inventing its geometry.
- const lo=Math.min(previous.end,next.end),hi=Math.max(previous.at,next.at);
- const between=markup.slice(lo,hi);
- // A portal is a hidden, continuous locomotion interval; long jumps are
- // sublinear in document distance rather than teleporting a visible body.
- return turnTime*(1+Math.sqrt((between.match(/<(?:tr|p|h[1-6]|table|blockquote)\b/g)||[]).length));
+// Index the document once. Every portal endpoint is an authored tag boundary;
+// prefix counts make repeated route-edge queries independent of HTML length.
+function documentDistances(markup,entries,turnTime){
+ const offsets=[...new Set(entries.flatMap(e=>[e.at,e.end]))].sort((a,b)=>a-b);
+ const counts=new Map();
+ const tags=markup.matchAll(/<(?:tr|p|h[1-6]|table|blockquote)\b/g);
+ let next=tags.next(),count=0;
+ for(const offset of offsets){
+  while(!next.done&&next.value.index<offset){count++;next=tags.next();}
+  counts.set(offset,count);
+ }
+ return (previous,next)=>{
+  const lo=Math.min(previous.end,next.end),hi=Math.max(previous.at,next.at);
+  return turnTime*(1+Math.sqrt(Math.max(0,counts.get(hi)-counts.get(lo))));
+ };
 }
 // A single edge-walking operator: the physical contour supplies its
 // side, ledge, and exit. Projected labels have an upper ledge; authored
@@ -356,7 +363,7 @@ function behavior(random,model){
 }
 // Route topology is the only difference between bounded and page-wide habitats.
 // Both produce the same move/corner/perch nodes for the same behavior engine.
-function circuit(plan,markup,entries,random,model,meetings){
+function circuit(plan,gapDuration,random,model,meetings){
  const stages=[];
  const add=(s,nodes,gap=0,portal=null)=>stages.push({s,nodes,gap,portal});
  if(plan.length===1&&plan[0].region){
@@ -380,11 +387,11 @@ function circuit(plan,markup,entries,random,model,meetings){
  const routes=plan.map(s=>({s,...directedRoute(s,random()<.5,random,meetings.get(s.name))}));
  for(let i=0;i<routes.length;i++){
   const a=routes[i],b=routes[(i+1)%routes.length];
-  add(a.s,a.nodes,gapDuration(markup,a.s.entry,b.s.entry,model.turnTime),{from:a.s.name,to:b.s.name,exit:a.end,entry:b.start});
+  add(a.s,a.nodes,gapDuration(a.s.entry,b.s.entry),{from:a.s.name,to:b.s.name,exit:a.end,entry:b.start});
  }
  return stages;
 }
-function buildTimeline(surfaces,markup,entries,clips,random,hub,model,{startPhase,minDuration=0,meetings=new Map()}={}){
+function buildTimeline(surfaces,gapDuration,clips,random,hub,model,{startPhase,minDuration=0,meetings=new Map()}={}){
  let clock=0,perches=0;const portals=[];
  const speed=model.bodySpeed,rest=model.restTime;
  const plan=surfaces.map(s=>({...s,segments:[]}));
@@ -446,7 +453,7 @@ function buildTimeline(surfaces,markup,entries,clips,random,hub,model,{startPhas
   }
  };
  do{
-  for(const {s,nodes,gap,portal} of circuit(plan,markup,entries,random,model,meetings)){
+  for(const {s,nodes,gap,portal} of circuit(plan,gapDuration,random,model,meetings)){
    visit(s,nodes);
    if(portal){portals.push({...portal,at:clock,duration:gap});agent.update(gap,true);}
    clock+=gap;
@@ -512,9 +519,13 @@ function clipRuns(segments){
  return out;
 }
 function featureDistance(a,b,mirror=false){
- const side=Math.sqrt(a.length/2);let cost=0;
- for(let i=0;i<a.length;i++){
-  const j=mirror?i-i%side+side-1-i%side:i,d=a[i]-b[j];cost+=d*d;
+ let cost=0;
+ if(!mirror){
+  for(let i=0;i<a.length;i++){const d=a[i]-b[i];cost+=d*d;}
+ }else{
+  const side=Math.sqrt(a.length/2);
+  for(let row=0;row<a.length;row+=side)
+   for(let i=row,j=row+side-1;i<row+side;i++,j--){const d=a[i]-b[j];cost+=d*d;}
  }
  return cost;
 }
@@ -701,6 +712,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  for(const [file,markup] of pages){
   const day=snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash;
   const {entries,candidates,eligible}=visibleSurfaces(markup,byName,JSON.stringify([day,file])),replacements=new Map();
+  const gapDuration=documentDistances(markup,entries,model.turnTime);
   const nodeId=e=>hash(file+'|'+e.at+'|'+(e.sourceAt??e.markup)).slice(0,20);
   // Document adjacency connects every candidate, including dormant
   // projections. The portal relation is complete and implicit (O(V)).
@@ -744,7 +756,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const nodes=[...items];if(nodes.length<2)return nodes;
     const start=nodes.splice(Math.floor(stream()*nodes.length),1)[0],n=nodes.length;
     const all=(1n<<BigInt(n))-1n,cache=new Map();
-    const edge=(u,v)=>-gapDuration(markup,u.entry,v.entry,model.turnTime)/model.restTime;
+    const edge=(u,v)=>-gapDuration(u.entry,v.entry)/model.restTime;
     const edges=[start,...nodes].map(u=>nodes.map(v=>edge(u,v))),back=[start,...nodes].map(u=>edge(u,start));
     const partition=(last,mask)=>{
      if(!mask)return back[last];
@@ -778,7 +790,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     for(const candidate of pool){
      const costs=walk.map((u,i)=>{
       const v=walk[(i+1)%walk.length];
-      return gapDuration(markup,u.entry,candidate.entry,model.turnTime)+gapDuration(markup,candidate.entry,v.entry,model.turnTime)-gapDuration(markup,u.entry,v.entry,model.turnTime)+work.get(candidate)+interactionTime;
+      return gapDuration(u.entry,candidate.entry)+gapDuration(candidate.entry,v.entry)-gapDuration(u.entry,v.entry)+work.get(candidate)+interactionTime;
      });
      if(!costs.length)continue;
      const min=Math.min(...costs),potential=Math.log1p(socialActions.length);
@@ -829,16 +841,16 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
      const sites=meetingSites.get(s.name),count=slotCounts.get(s.name)||0;
      meetings.set(s.name,sites[count%sites.length]);slotCounts.set(s.name,count+1);
     }
-    const base=buildTimeline(primary,markup,primary.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|base'),hub,model,{meetings});
+    const base=buildTimeline(primary,gapDuration,manifest.clips,randomStream(seed+'|'+id+'|base'),hub,model,{meetings});
     if(walk.length===primary.length)return base;
-    const preferred=buildTimeline(walk,markup,walk.map(s=>s.entry),manifest.clips,randomStream(seed+'|'+id+'|visit'),hub,model,{meetings});
+    const preferred=buildTimeline(walk,gapDuration,manifest.clips,randomStream(seed+'|'+id+'|visit'),hub,model,{meetings});
     return {...preferred,alternative:base};
    });
    if(home){
     const {geometry:g,home:spawn,w}=home;
     const region={spawn,lo:Math.min(spawn.x,Math.max(g.halfWidth,2*g.radius)),hi:Math.max(spawn.x,Math.min(w-g.halfWidth,w-2*g.radius))};
     const habitat=[{...home,region}],stream=randomStream(seed+'|anchor');
-    routes.unshift(buildTimeline(habitat,markup,entries,manifest.clips,stream,hub,model,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+model.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)))}));
+    routes.unshift(buildTimeline(habitat,gapDuration,manifest.clips,stream,hub,model,{startPhase:0,minDuration:Math.max(manifest.clips.idle_special.duration+model.restTime,...routes.map(r=>Math.max(r.duration,r.alternative?.duration??0)))}));
    }
    const {members,duration,socialSeconds,radius,encounters,reactions,distribution}=scheduleColony(routes,manifest.clips,manifest.unit,random,dynamics,surfaces,model.graph.social);
    const all=[];
