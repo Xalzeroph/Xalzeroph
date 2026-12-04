@@ -1,8 +1,5 @@
 import {PROFILE_FRAME_STYLE} from './profile-visual-contracts.mjs';
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=n=>Number(n??0).toLocaleString('en-US');
-const date=s=>String(s??'').slice(0,10);
-const T=(l,en,zh)=>l==='zh'?zh:en;
+import {esc,num,date,T} from './profile-presentation-text.mjs';
 const fmt=x=>Number(x.toFixed(2));
 const themes={
  dark:{ink:'#f1f1f1',muted:'#b8b8b8',line:'#818181',strong:'#e6e6e6',accent:'#c7c7c7',alt:'#c3b5a2',quiet:'#353535'},

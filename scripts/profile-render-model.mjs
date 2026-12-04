@@ -1,4 +1,4 @@
-import {T} from './profile-render-primitives.mjs';
+import {T} from './profile-presentation-text.mjs';
 const grouped=(rows,key)=>{const m=new Map();for(const v of rows){const k=key(v);if(!m.has(k))m.set(k,[]);m.get(k).push(v);}return [...m.entries()];};
 const paginate=(rows,size)=>Array.from({length:Math.ceil(rows.length/size)},(_,i)=>rows.slice(i*size,(i+1)*size));
 const detailTitles={knowledge:['More research topics','更多研究主题'],manifests:['Project dependencies','项目依赖'],prs:['Pull request history','PR 历史'],events:['More milestones','其他里程碑']};
