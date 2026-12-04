@@ -1,6 +1,6 @@
 {
   "schemaVersion": 14,
-  "snapshotHash": "388c3c9effcd7d932fc8c532f34b2c140e42cea138f0f363a5d866a869e745f6",
+  "snapshotHash": "592e6e56233b74816a62f0e3e01f0cdefdc3e66f15c23af63eddf3fa656f34f0",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -137,9 +137,9 @@
       "languageDiversity": 0.25066399033422815,
       "repositoryConcentration": 0.36363636363636365,
       "repositoryActivity": 0.42857142857142855,
-      "contributionBurstiness": 0.8223616649681385,
-      "contributionMomentum": 0.9996814205820259,
-      "activityIntensity": 0.720258380372859,
+      "contributionBurstiness": 0.8222393164552045,
+      "contributionMomentum": 0.9996817376135894,
+      "activityIntensity": 0.7205690317785927,
       "continuity": 0.13150684931506848,
       "collaborationBreadth": 0.950212931632136,
       "collaborationIntensity": 0.9999999997210532,
@@ -149,18 +149,18 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.7095,
-        "amplitudeScale": 1.125397,
-        "durationScale": 0.900115,
+        "energy": 0.709587,
+        "amplitudeScale": 1.125419,
+        "durationScale": 0.900093,
         "composition": {
           "centerX": 0.4966,
           "centerY": 0.4964,
           "rotationDirection": -1,
-          "baseRotation": 5.586,
+          "baseRotation": 5.587,
           "eccentricity": 0.6685,
           "dustDensity": 0.7532,
           "starDensity": 0.8173,
-          "glow": 0.6712,
+          "glow": 0.6713,
           "armTwist": 0.5735
         }
       },
@@ -217,26 +217,26 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.914559,
-        "amplitudeScale": 1.125153,
-        "durationScale": 0.878308,
+        "energy": 0.914627,
+        "amplitudeScale": 1.125171,
+        "durationScale": 0.878291,
         "composition": {
           "centerX": 0.5886,
           "centerY": 0.5765,
           "rotationDirection": 1,
-          "baseRotation": -10.669,
+          "baseRotation": -10.668,
           "eccentricity": 0.6998,
-          "dustDensity": 0.9109,
+          "dustDensity": 0.911,
           "starDensity": 0.7922,
-          "glow": 0.6931,
+          "glow": 0.6932,
           "armTwist": 0.632
         }
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.552251,
-        "amplitudeScale": 1.039515,
-        "durationScale": 0.964176,
+        "energy": 0.552328,
+        "amplitudeScale": 1.039535,
+        "durationScale": 0.964156,
         "composition": {
           "centerX": 0.4019,
           "centerY": 0.4155,
@@ -251,9 +251,9 @@
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.858146,
-        "amplitudeScale": 1.124762,
-        "durationScale": 0.88456,
+        "energy": 0.858169,
+        "amplitudeScale": 1.124768,
+        "durationScale": 0.884554,
         "composition": {
           "centerX": 0.4116,
           "centerY": 0.4238,
@@ -262,20 +262,20 @@
           "eccentricity": 0.7154,
           "dustDensity": 0.7657,
           "starDensity": 0.8348,
-          "glow": 0.694,
+          "glow": 0.6941,
           "armTwist": 0.6173
         }
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.341831,
-        "amplitudeScale": 0.984129,
-        "durationScale": 1.017153,
+        "energy": 0.341964,
+        "amplitudeScale": 0.984163,
+        "durationScale": 1.01712,
         "composition": {
           "centerX": 0.6075,
           "centerY": 0.5902,
           "rotationDirection": -1,
-          "baseRotation": 2.899,
+          "baseRotation": 2.9,
           "eccentricity": 0.5077,
           "dustDensity": 0.7101,
           "starDensity": 0.6553,
@@ -287,10 +287,10 @@
     "focus": {
       "policy": "relative-domain-energy-v1",
       "weights": {
-        "research": 0.7832,
-        "systems": 0.5734,
+        "research": 0.7831,
+        "systems": 0.5733,
         "open": 1,
-        "observatory": 0.6964,
+        "observatory": 0.6963,
         "activity": 0.9527,
         "long": 0.52
       }
@@ -320,9 +320,9 @@
       "diagnostics": {
         "systems": {
           "count": 6,
-          "coverage": 0.8977780440153692,
-          "entropy": 0.9858802785708176,
-          "targetCoverage": 0.9377408445713309
+          "coverage": 0.8977779880297931,
+          "entropy": 0.9858802479400367,
+          "targetCoverage": 0.9377408396704059
         },
         "languages": {
           "count": 1,
@@ -338,32 +338,32 @@
         },
         "recentRepositories": {
           "count": 6,
-          "coverage": 0.9760644542497606,
-          "entropy": 0.9243099522223304,
-          "targetCoverage": 0.9278895923555729
+          "coverage": 0.9760644542518654,
+          "entropy": 0.9243099522096015,
+          "targetCoverage": 0.9278895923535363
         },
         "contributorProjects": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9932449919188324,
-          "targetCoverage": 0.9389191987070132
+          "entropy": 0.9932449918603115,
+          "targetCoverage": 0.9389191986976498
         },
         "collaborationRepositories": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9915302601737195,
-          "targetCoverage": 0.9386448416277952
+          "entropy": 0.9915302597166665,
+          "targetCoverage": 0.9386448415546667
         },
         "collaborationPullRequests": {
           "count": 8,
-          "coverage": 0.9319141865012578,
-          "entropy": 0.7682111752717898,
-          "targetCoverage": 0.9029137880434864
+          "coverage": 0.9319141826811265,
+          "entropy": 0.7682111872280611,
+          "targetCoverage": 0.9029137899564899
         },
         "releases": {
           "count": 4,
           "coverage": 1,
-          "entropy": 0.9678103940798608,
+          "entropy": 0.9678103940798607,
           "targetCoverage": 0.9348496630527777
         },
         "publications": {
@@ -590,7 +590,7 @@
         "license": "",
         "homepage": "https://xalzeroph.github.io/",
         "createdAt": "2026-09-02T01:04:59Z",
-        "pushedAt": "2026-12-04T05:25:14Z",
+        "pushedAt": "2026-12-04T05:27:12Z",
         "stars": 1,
         "forks": 0,
         "archived": false,
@@ -888,7 +888,7 @@
       "from": "2025-12-05T00:00:00.000Z",
       "to": "2026-12-04T23:59:59.000Z",
       "summary": {
-        "total": 2293,
+        "total": 2295,
         "activeDays": 48,
         "maxDay": 657,
         "longestStreak": 15
@@ -2352,7 +2352,7 @@
         ],
         [
           "2026-12-04",
-          79
+          81
         ]
       ]
     },
@@ -3881,7 +3881,7 @@
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
             "adoptionSignal": 59335,
-            "impactScore": 624.851489
+            "impactScore": 624.851168
           },
           {
             "repository": "OpenHands/OpenHands",
@@ -3912,7 +3912,7 @@
             "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
             "lastPullRequestTitle": "ci(docker): verify agent server version in image",
             "adoptionSignal": 107573,
-            "impactScore": 545.170567
+            "impactScore": 545.170276
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -3938,7 +3938,7 @@
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
             "adoptionSignal": 12834,
-            "impactScore": 462.805761
+            "impactScore": 462.805523
           },
           {
             "repository": "00zero-zero/pair-engineering-lab",
@@ -7900,7 +7900,7 @@
         "stars": 13,
         "forks": 2,
         "active30": 3,
-        "contributions365": 2293,
+        "contributions365": 2295,
         "activeDays365": 48,
         "releases": 4,
         "externalPullRequests": 415
@@ -8341,11 +8341,11 @@
         "forksPerDay": 0
       },
       "activity": {
-        "contributionDensity": 6.282192,
+        "contributionDensity": 6.287671,
         "activeDayRatio": 0,
         "burstiness": 0,
         "activeRepositoryRatio": 0.428571,
-        "medianRepositoryInactivityDays": 51.477
+        "medianRepositoryInactivityDays": 51.478
       },
       "diversity": {
         "languageEntropy": 0.250664,
@@ -8355,7 +8355,7 @@
       "portfolio": {
         "starGini": 0.351648,
         "topRepositoryStarShare": 0.384615,
-        "weightedAgeDays": 79.93,
+        "weightedAgeDays": 79.931,
         "repositories": 7,
         "nextStarMilestone": 25,
         "epochs": [
@@ -8376,7 +8376,7 @@
         "releases365": 4
       },
       "collaboration": {
-        "externalityRatio": 0.15325,
+        "externalityRatio": 0.153137,
         "indexedExternalPullRequests": 415
       },
       "workflowHealth": {
@@ -8461,31 +8461,31 @@
       "repositoryMomentum": [
         {
           "repository": "Structologics",
-          "score": 0.690844
+          "score": 0.69084
         },
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.668172
+          "score": 0.668168
         },
         {
           "repository": "MCFig",
-          "score": 0.657191
+          "score": 0.657186
         },
         {
           "repository": "Noetrium",
-          "score": 0.532631
+          "score": 0.532628
         },
         {
           "repository": "Charterion",
-          "score": 0.529805
+          "score": 0.529803
         },
         {
           "repository": "AnchorBell",
-          "score": 0.495512
+          "score": 0.49551
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.259411
+          "score": 0.25941
         }
       ]
     },
@@ -8559,8 +8559,8 @@
           "pushedAt": "2026-12-04T04:08:06Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.999547,
-            "orbitRadius": 0.534094,
+            "luminosity": 0.999539,
+            "orbitRadius": 0.534095,
             "orbitPhase": 0.29166,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8644,8 +8644,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.986823,
-            "orbitRadius": 0.535466,
+            "luminosity": 0.986815,
+            "orbitRadius": 0.535467,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8732,8 +8732,8 @@
           "pushedAt": "2026-11-26T09:13:25Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.936737,
-            "orbitRadius": 0.540963,
+            "luminosity": 0.936729,
+            "orbitRadius": 0.540964,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -9071,8 +9071,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.651175,
-            "orbitRadius": 0.575865,
+            "luminosity": 0.651169,
+            "orbitRadius": 0.575866,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -9208,8 +9208,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.539301,
-            "orbitRadius": 0.524996,
+            "luminosity": 0.539297,
+            "orbitRadius": 0.524997,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -9326,8 +9326,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 3.564949,
-            "luminosity": 0.539293,
-            "orbitRadius": 0.477036,
+            "luminosity": 0.539289,
+            "orbitRadius": 0.477037,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.477592
@@ -9444,7 +9444,7 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.19723,
+            "luminosity": 0.197229,
             "orbitRadius": 0.652661,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
@@ -10744,8 +10744,8 @@
           "changed": false
         },
         "portfolio": {
-          "hash": "1a2645f2898d245ed1fec8ab29e6daeb5d781de959fdac86652fb2c34c04c637",
-          "previousHash": "702d7d272c02d3325bfb98b0a32c62f9ff1bcc365d8bf6b2359921b23ef6a006",
+          "hash": "2f35fded1749fcc8aa490aeb571228785778de82e4c31e85b3db6580b90cb19b",
+          "previousHash": "1a2645f2898d245ed1fec8ab29e6daeb5d781de959fdac86652fb2c34c04c637",
           "changed": true
         },
         "research": {
@@ -10754,13 +10754,13 @@
           "changed": false
         },
         "openSource": {
-          "hash": "155d21024d436f134f202c4af0c57c1d797219cc66ce7c221c1f7a2682ecacb5",
-          "previousHash": "730c040c2c852adf94a7f1b48db88240cd892bba38c4f3f66db3da557a95fdd2",
+          "hash": "73ef889ef1b901554a83fc7de52c1d51afc949317390f05c63ff521a90804168",
+          "previousHash": "155d21024d436f134f202c4af0c57c1d797219cc66ce7c221c1f7a2682ecacb5",
           "changed": true
         },
         "activity": {
-          "hash": "678312a08451c7fab59a4efde034a444e8c368c302c8e8c2c19ded0c61e34fc3",
-          "previousHash": "4aeb62277e1187bb95ce035454ec673d2597437286bb153fef7e2b845c226bec",
+          "hash": "205a44a99dc593627e9a6c698d288154595b37ec68e825bca569d128f0503f25",
+          "previousHash": "678312a08451c7fab59a4efde034a444e8c368c302c8e8c2c19ded0c61e34fc3",
           "changed": true
         },
         "adoption": {
@@ -10774,8 +10774,8 @@
           "changed": false
         },
         "navigation": {
-          "hash": "3ae7d67df6ec4b6048c073ceae1c9534b20a21c67b871d4782498f9e56724533",
-          "previousHash": "2a0b8ea5a6e18b2268cf57027983862f41835a93ecb54d9a070bd1dafd6c0df7",
+          "hash": "1620cf9199236d5606f4a47d207306a69b3b37b9a972153bb4af324d46b24fcf",
+          "previousHash": "3ae7d67df6ec4b6048c073ceae1c9534b20a21c67b871d4782498f9e56724533",
           "changed": true
         }
       },
@@ -12260,7 +12260,7 @@
           "stars": 13,
           "forks": 2,
           "active30": 3,
-          "contributions365": 2293,
+          "contributions365": 2295,
           "activeDays365": 48,
           "releases": 4,
           "externalPullRequests": 415,
@@ -12473,7 +12473,7 @@
         "starDelta": 1,
         "followerDelta": 0,
         "peakStars": 13,
-        "peakContributions365": 2293
+        "peakContributions365": 2295
       },
       "latestYear": {
         "period": "2026",
@@ -12645,7 +12645,7 @@
           "stars": 13,
           "forks": 2,
           "active30": 3,
-          "contributions365": 2293,
+          "contributions365": 2295,
           "activeDays365": 48,
           "releases": 4,
           "externalPullRequests": 415,
@@ -12862,6 +12862,80 @@
       }
     },
     "technologies": {
+      "Structologics": {
+        "technologies": [
+          "PyTorch",
+          "Python"
+        ],
+        "dependencies": [
+          "datasets",
+          "huggingface-hub",
+          "lean-interact",
+          "safetensors",
+          "torch"
+        ],
+        "manifests": [
+          {
+            "path": "pyproject.toml",
+            "sha": "45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a",
+            "size": 591,
+            "ecosystem": "pypi",
+            "package": "structologics",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "datasets",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "huggingface-hub",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "lean-interact",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "safetensors",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "torch",
+            "path": "pyproject.toml"
+          }
+        ],
+        "sourceTree": {
+          "sha": "3cfbf9679179ecd006980b104261d994d9aecfa5",
+          "files": 16,
+          "bytes": 177191,
+          "groups": [
+            {
+              "path": ".",
+              "files": 16,
+              "bytes": 177191
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
+      },
       "MCFig": {
         "technologies": [
           "Python"
@@ -13014,544 +13088,6 @@
           "latestConclusion": "",
           "latestAt": "",
           "latestUrl": ""
-        }
-      },
-      "Structologics": {
-        "technologies": [
-          "PyTorch",
-          "Python"
-        ],
-        "dependencies": [
-          "datasets",
-          "huggingface-hub",
-          "lean-interact",
-          "safetensors",
-          "torch"
-        ],
-        "manifests": [
-          {
-            "path": "pyproject.toml",
-            "sha": "45246b4765925fe54d3bc9b4faf6a28bcf0c8e3a",
-            "size": 591,
-            "ecosystem": "pypi",
-            "package": "structologics",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "pypi",
-            "name": "datasets",
-            "path": "pyproject.toml"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "huggingface-hub",
-            "path": "pyproject.toml"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "lean-interact",
-            "path": "pyproject.toml"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "safetensors",
-            "path": "pyproject.toml"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "torch",
-            "path": "pyproject.toml"
-          }
-        ],
-        "sourceTree": {
-          "sha": "3cfbf9679179ecd006980b104261d994d9aecfa5",
-          "files": 16,
-          "bytes": 177191,
-          "groups": [
-            {
-              "path": ".",
-              "files": 16,
-              "bytes": 177191
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 0,
-          "completed": 0,
-          "successes": 0,
-          "failures": 0,
-          "successRate": null,
-          "latestStatus": "",
-          "latestConclusion": "",
-          "latestAt": "",
-          "latestUrl": ""
-        }
-      },
-      "Charterion": {
-        "technologies": [
-          "Node.js",
-          "TypeScript"
-        ],
-        "dependencies": [
-          "@types/chrome",
-          "@types/jsdom",
-          "@types/node",
-          "esbuild",
-          "jsdom",
-          "typescript",
-          "vitest"
-        ],
-        "manifests": [
-          {
-            "path": "package.json",
-            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
-            "size": 4468,
-            "ecosystem": "npm",
-            "package": "charterion",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "npm",
-            "name": "@types/chrome",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "@types/jsdom",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "@types/node",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "esbuild",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "jsdom",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "typescript",
-            "path": "package.json"
-          },
-          {
-            "ecosystem": "npm",
-            "name": "vitest",
-            "path": "package.json"
-          }
-        ],
-        "sourceTree": {
-          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
-          "files": 281,
-          "bytes": 1732783,
-          "groups": [
-            {
-              "path": "control",
-              "files": 71,
-              "bytes": 702696
-            },
-            {
-              "path": "src",
-              "files": 62,
-              "bytes": 339748
-            },
-            {
-              "path": "tests",
-              "files": 55,
-              "bytes": 174638
-            },
-            {
-              "path": "scripts",
-              "files": 32,
-              "bytes": 130892
-            },
-            {
-              "path": ".",
-              "files": 30,
-              "bytes": 227900
-            },
-            {
-              "path": "docs",
-              "files": 13,
-              "bytes": 124088
-            },
-            {
-              "path": ".github",
-              "files": 8,
-              "bytes": 7514
-            },
-            {
-              "path": "native-host",
-              "files": 6,
-              "bytes": 13165
-            },
-            {
-              "path": "shared",
-              "files": 4,
-              "bytes": 12142
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 10,
-          "completed": 10,
-          "successes": 8,
-          "failures": 2,
-          "successRate": 0.8,
-          "latestStatus": "completed",
-          "latestConclusion": "success",
-          "latestAt": "2026-09-21T09:01:40Z",
-          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
-        }
-      },
-      "math_modeling-agent": {
-        "technologies": [
-          "NumPy",
-          "Python"
-        ],
-        "dependencies": [
-          "matplotlib",
-          "networkx",
-          "numpy",
-          "openpyxl",
-          "ortools",
-          "pandas",
-          "pdfplumber",
-          "pulp",
-          "requests",
-          "scikit-learn",
-          "scipy",
-          "seaborn",
-          "statsmodels"
-        ],
-        "manifests": [
-          {
-            "path": "requirements.txt",
-            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
-            "size": 751,
-            "ecosystem": "pypi",
-            "package": "",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "pypi",
-            "name": "matplotlib",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "networkx",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "numpy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "openpyxl",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "ortools",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pandas",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pdfplumber",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "pulp",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "requests",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scikit-learn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "scipy",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "seaborn",
-            "path": "requirements.txt"
-          },
-          {
-            "ecosystem": "pypi",
-            "name": "statsmodels",
-            "path": "requirements.txt"
-          }
-        ],
-        "sourceTree": {
-          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
-          "files": 1426,
-          "bytes": 2231295775,
-          "groups": [
-            {
-              "path": "references",
-              "files": 1359,
-              "bytes": 2227739323
-            },
-            {
-              "path": "skills",
-              "files": 15,
-              "bytes": 54230
-            },
-            {
-              "path": "tools",
-              "files": 15,
-              "bytes": 116190
-            },
-            {
-              "path": "templates",
-              "files": 10,
-              "bytes": 798587
-            },
-            {
-              "path": "algorithms",
-              "files": 9,
-              "bytes": 421737
-            },
-            {
-              "path": "sessions",
-              "files": 8,
-              "bytes": 1870667
-            },
-            {
-              "path": ".",
-              "files": 5,
-              "bytes": 65130
-            },
-            {
-              "path": "roles",
-              "files": 5,
-              "bytes": 229911
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 0,
-          "completed": 0,
-          "successes": 0,
-          "failures": 0,
-          "successRate": null,
-          "latestStatus": "",
-          "latestConclusion": "",
-          "latestAt": "",
-          "latestUrl": ""
-        }
-      },
-      "AnchorBell": {
-        "technologies": [
-          "Rust"
-        ],
-        "dependencies": [
-          "futures-util",
-          "hex",
-          "hmac",
-          "inventory",
-          "reqwest",
-          "rustls",
-          "serde",
-          "serde_json",
-          "sha2",
-          "thiserror",
-          "tokio",
-          "tokio-tungstenite",
-          "windows-sys",
-          "zeroize",
-          "zstd"
-        ],
-        "manifests": [
-          {
-            "path": "Cargo.toml",
-            "sha": "e6f7613b4356dccb60f907ea078d1c764041b563",
-            "size": 387,
-            "ecosystem": "cargo",
-            "package": "",
-            "parsed": true
-          },
-          {
-            "path": "engine/Cargo.toml",
-            "sha": "b922c294a43553efec6bc9020badb6daff3c4c01",
-            "size": 951,
-            "ecosystem": "cargo",
-            "package": "anchorbell-engine",
-            "parsed": true
-          }
-        ],
-        "declarations": [
-          {
-            "ecosystem": "cargo",
-            "name": "futures-util",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "hex",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "hmac",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "inventory",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "reqwest",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "rustls",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "serde",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "serde_json",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "sha2",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "thiserror",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "tokio",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "tokio-tungstenite",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "windows-sys",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "zeroize",
-            "path": "engine/Cargo.toml"
-          },
-          {
-            "ecosystem": "cargo",
-            "name": "zstd",
-            "path": "engine/Cargo.toml"
-          }
-        ],
-        "sourceTree": {
-          "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
-          "files": 267,
-          "bytes": 2855218,
-          "groups": [
-            {
-              "path": "engine",
-              "files": 149,
-              "bytes": 1880071
-            },
-            {
-              "path": ".github",
-              "files": 46,
-              "bytes": 387785
-            },
-            {
-              "path": "docs",
-              "files": 31,
-              "bytes": 469891
-            },
-            {
-              "path": ".",
-              "files": 13,
-              "bytes": 73329
-            },
-            {
-              "path": "research",
-              "files": 9,
-              "bytes": 5719
-            },
-            {
-              "path": "config",
-              "files": 6,
-              "bytes": 13626
-            },
-            {
-              "path": "scripts",
-              "files": 6,
-              "bytes": 21922
-            },
-            {
-              "path": "deploy",
-              "files": 4,
-              "bytes": 1929
-            },
-            {
-              "path": "data",
-              "files": 3,
-              "bytes": 946
-            }
-          ]
-        },
-        "references": null,
-        "workflowHealth": {
-          "sample": 10,
-          "completed": 10,
-          "successes": 8,
-          "failures": 1,
-          "successRate": 0.8,
-          "latestStatus": "completed",
-          "latestConclusion": "success",
-          "latestAt": "2026-09-23T15:44:19Z",
-          "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
         }
       },
       "Noetrium": {
@@ -13980,6 +13516,470 @@
           "latestAt": "2026-10-13T18:02:14Z",
           "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
         }
+      },
+      "AnchorBell": {
+        "technologies": [
+          "Rust"
+        ],
+        "dependencies": [
+          "futures-util",
+          "hex",
+          "hmac",
+          "inventory",
+          "reqwest",
+          "rustls",
+          "serde",
+          "serde_json",
+          "sha2",
+          "thiserror",
+          "tokio",
+          "tokio-tungstenite",
+          "windows-sys",
+          "zeroize",
+          "zstd"
+        ],
+        "manifests": [
+          {
+            "path": "Cargo.toml",
+            "sha": "e6f7613b4356dccb60f907ea078d1c764041b563",
+            "size": 387,
+            "ecosystem": "cargo",
+            "package": "",
+            "parsed": true
+          },
+          {
+            "path": "engine/Cargo.toml",
+            "sha": "b922c294a43553efec6bc9020badb6daff3c4c01",
+            "size": 951,
+            "ecosystem": "cargo",
+            "package": "anchorbell-engine",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "cargo",
+            "name": "futures-util",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "hex",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "hmac",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "inventory",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "reqwest",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "rustls",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "serde",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "serde_json",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "sha2",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "thiserror",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "tokio",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "tokio-tungstenite",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "windows-sys",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "zeroize",
+            "path": "engine/Cargo.toml"
+          },
+          {
+            "ecosystem": "cargo",
+            "name": "zstd",
+            "path": "engine/Cargo.toml"
+          }
+        ],
+        "sourceTree": {
+          "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
+          "files": 267,
+          "bytes": 2855218,
+          "groups": [
+            {
+              "path": "engine",
+              "files": 149,
+              "bytes": 1880071
+            },
+            {
+              "path": ".github",
+              "files": 46,
+              "bytes": 387785
+            },
+            {
+              "path": "docs",
+              "files": 31,
+              "bytes": 469891
+            },
+            {
+              "path": ".",
+              "files": 13,
+              "bytes": 73329
+            },
+            {
+              "path": "research",
+              "files": 9,
+              "bytes": 5719
+            },
+            {
+              "path": "config",
+              "files": 6,
+              "bytes": 13626
+            },
+            {
+              "path": "scripts",
+              "files": 6,
+              "bytes": 21922
+            },
+            {
+              "path": "deploy",
+              "files": 4,
+              "bytes": 1929
+            },
+            {
+              "path": "data",
+              "files": 3,
+              "bytes": 946
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 8,
+          "failures": 1,
+          "successRate": 0.8,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-09-23T15:44:19Z",
+          "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
+        }
+      },
+      "Charterion": {
+        "technologies": [
+          "Node.js",
+          "TypeScript"
+        ],
+        "dependencies": [
+          "@types/chrome",
+          "@types/jsdom",
+          "@types/node",
+          "esbuild",
+          "jsdom",
+          "typescript",
+          "vitest"
+        ],
+        "manifests": [
+          {
+            "path": "package.json",
+            "sha": "48e088122318736ddc3cd1f59e6c391e6a5e9f86",
+            "size": 4468,
+            "ecosystem": "npm",
+            "package": "charterion",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "npm",
+            "name": "@types/chrome",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/jsdom",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "@types/node",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "esbuild",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "jsdom",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "typescript",
+            "path": "package.json"
+          },
+          {
+            "ecosystem": "npm",
+            "name": "vitest",
+            "path": "package.json"
+          }
+        ],
+        "sourceTree": {
+          "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
+          "files": 281,
+          "bytes": 1732783,
+          "groups": [
+            {
+              "path": "control",
+              "files": 71,
+              "bytes": 702696
+            },
+            {
+              "path": "src",
+              "files": 62,
+              "bytes": 339748
+            },
+            {
+              "path": "tests",
+              "files": 55,
+              "bytes": 174638
+            },
+            {
+              "path": "scripts",
+              "files": 32,
+              "bytes": 130892
+            },
+            {
+              "path": ".",
+              "files": 30,
+              "bytes": 227900
+            },
+            {
+              "path": "docs",
+              "files": 13,
+              "bytes": 124088
+            },
+            {
+              "path": ".github",
+              "files": 8,
+              "bytes": 7514
+            },
+            {
+              "path": "native-host",
+              "files": 6,
+              "bytes": 13165
+            },
+            {
+              "path": "shared",
+              "files": 4,
+              "bytes": 12142
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 10,
+          "completed": 10,
+          "successes": 8,
+          "failures": 2,
+          "successRate": 0.8,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-09-21T09:01:40Z",
+          "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+        }
+      },
+      "math_modeling-agent": {
+        "technologies": [
+          "NumPy",
+          "Python"
+        ],
+        "dependencies": [
+          "matplotlib",
+          "networkx",
+          "numpy",
+          "openpyxl",
+          "ortools",
+          "pandas",
+          "pdfplumber",
+          "pulp",
+          "requests",
+          "scikit-learn",
+          "scipy",
+          "seaborn",
+          "statsmodels"
+        ],
+        "manifests": [
+          {
+            "path": "requirements.txt",
+            "sha": "bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b",
+            "size": 751,
+            "ecosystem": "pypi",
+            "package": "",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "matplotlib",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "networkx",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "numpy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "openpyxl",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "ortools",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pandas",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pdfplumber",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pulp",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "requests",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scikit-learn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scipy",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "seaborn",
+            "path": "requirements.txt"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "statsmodels",
+            "path": "requirements.txt"
+          }
+        ],
+        "sourceTree": {
+          "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
+          "files": 1426,
+          "bytes": 2231295775,
+          "groups": [
+            {
+              "path": "references",
+              "files": 1359,
+              "bytes": 2227739323
+            },
+            {
+              "path": "skills",
+              "files": 15,
+              "bytes": 54230
+            },
+            {
+              "path": "tools",
+              "files": 15,
+              "bytes": 116190
+            },
+            {
+              "path": "templates",
+              "files": 10,
+              "bytes": 798587
+            },
+            {
+              "path": "algorithms",
+              "files": 9,
+              "bytes": 421737
+            },
+            {
+              "path": "sessions",
+              "files": 8,
+              "bytes": 1870667
+            },
+            {
+              "path": ".",
+              "files": 5,
+              "bytes": 65130
+            },
+            {
+              "path": "roles",
+              "files": 5,
+              "bytes": 229911
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 0,
+          "completed": 0,
+          "successes": 0,
+          "failures": 0,
+          "successRate": null,
+          "latestStatus": "",
+          "latestConclusion": "",
+          "latestAt": "",
+          "latestUrl": ""
+        }
       }
     },
     "temporal": {
@@ -14009,7 +14009,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "388c3c9effcd7d932fc8c532f34b2c140e42cea138f0f363a5d866a869e745f6",
+      "sourceHash": "592e6e56233b74816a62f0e3e01f0cdefdc3e66f15c23af63eddf3fa656f34f0",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",
