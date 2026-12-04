@@ -1,8 +1,9 @@
-export const PROFILE_RENDER_CONTRACT = 90;
+export const PROFILE_RENDER_CONTRACT = 91;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
-// Restore the original independent inline gallery; avoid GitHub's joined table borders.
-export const PROFILE_RESOURCE_GEOMETRY=Object.freeze({half:Object.freeze({columns:2,width:350,viewBox:600}),full:Object.freeze({columns:1})});
+// Reading density, not a data-retention limit: long descriptions are disclosed
+// in the same native entry without truncating the stored source text.
+export const PROFILE_RESOURCE_DENSITY=Object.freeze({descriptionLineUnits:95,descriptionVisibleLines:2});
 
 export const PROFILE_TYPOGRAPHY = Object.freeze({
   policy: 'effective-readability-v1',

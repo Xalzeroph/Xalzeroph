@@ -1,6 +1,6 @@
 # Profile reading flow — 2026-09-22
 
-> 2026-12-04: historical design record. Production reading order is defined by `scripts/profile-sections.mjs`. Repository, Hub and contributor collections use the independent inline two-column framed gallery (`PROFILE_RESOURCE_GEOMETRY`), with separately named native action links immediately below each pair. The artwork itself is not linked. Long records use the semantic table renderer. GitHub README cannot host authenticated Star controls or arbitrary CSS grids; the native Fork creation flow and statistics links remain separate. Hero, Blender assets and full-width panels retain their established design. The original text below records the September implementation.
+> 2026-12-04: historical design record. Production reading order is defined by `scripts/profile-sections.mjs`. All resource and contributor entries use a compact single-column native record (`resourceCollection`), with repository, description, metadata, statistics, action and related links inside the same block. No artwork-based cards, detached link rails, or layout tables. Long descriptions retain their full content in the same record through a disclosure. GitHub's authenticated Star control remains on its repository page; the Fork creation link uses the native flow. The five semantic data tables, Hero, Blender assets and full-width panels remain independent. The original text below records the September implementation.
 
 Scope: GitHub Profile only. The personal website is paused at the user's request.
 
