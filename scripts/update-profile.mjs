@@ -33,12 +33,238 @@ const titleCaseTopic = (slug) => String(slug || '')
     : word.charAt(0).toUpperCase() + word.slice(1))
   .join(' ');
 
-const xml = (value) => String(value ?? '')
-  .replaceAll('&', '&amp;')
-  .replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;')
-  .replaceAll("'", '&apos;');
+// Start independent sources immediately. Attach rejection handlers at launch
+// while preserving failures at their eventual await site.
+const launch = task => { task.catch(()=>{}); return task; };
+const today = new Date();
+const contributionTo = new Date(Date.UTC(
+  today.getUTCFullYear(),
+  today.getUTCMonth(),
+  today.getUTCDate(),
+  23, 59, 59
+));
+const contributionFrom = new Date(contributionTo);
+contributionFrom.setUTCDate(contributionFrom.getUTCDate() - 364);
+contributionFrom.setUTCHours(0, 0, 0, 0);
+
+const previousContributionTo = new Date(contributionFrom);
+previousContributionTo.setUTCMilliseconds(-1);
+const previousContributionFrom = new Date(previousContributionTo);
+previousContributionFrom.setUTCDate(previousContributionFrom.getUTCDate() - 364);
+previousContributionFrom.setUTCHours(0, 0, 0, 0);
+
+const contributionTask = launch(graphql(`
+  query ContributionRhythm(
+    $login: String!,
+    $from: DateTime!,
+    $to: DateTime!,
+    $previousFrom: DateTime!,
+    $previousTo: DateTime!
+  ) {
+    user(login: $login) {
+      pinnedItems(first: 6) {
+        nodes {
+          __typename
+          ... on Repository {
+            nameWithOwner
+            name
+            url
+            description
+            isFork
+            isArchived
+            stargazerCount
+            forkCount
+            primaryLanguage { name }
+            licenseInfo { spdxId }
+          }
+        }
+      }
+      contributionsCollection(from: $from, to: $to) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              contributionCount
+              date
+              weekday
+            }
+          }
+        }
+        commitContributionsByRepository(maxRepositories: 100) {
+          repository {
+            nameWithOwner
+            url
+            isPrivate
+            stargazerCount
+            owner { login }
+            primaryLanguage { name color }
+          }
+          contributions { totalCount }
+        }
+        pullRequestContributionsByRepository(maxRepositories: 100) {
+          repository {
+            nameWithOwner
+            url
+            isPrivate
+            stargazerCount
+            owner { login }
+            primaryLanguage { name color }
+          }
+          contributions { totalCount }
+        }
+        pullRequestReviewContributionsByRepository(maxRepositories: 100) {
+          repository {
+            nameWithOwner
+            url
+            isPrivate
+            stargazerCount
+            owner { login }
+            primaryLanguage { name color }
+          }
+          contributions { totalCount }
+        }
+      }
+      previousContributions: contributionsCollection(from: $previousFrom, to: $previousTo) {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              contributionCount
+              date
+              weekday
+            }
+          }
+        }
+      }
+    }
+  }
+`, {
+  login: username,
+  from: contributionFrom.toISOString(),
+  to: contributionTo.toISOString(),
+  previousFrom: previousContributionFrom.toISOString(),
+  previousTo: previousContributionTo.toISOString()
+}));
+
+const collaborationSearchQuery = [
+  'author:' + username,
+  'is:pr',
+  'created:>=' + contributionFrom.toISOString().slice(0, 10)
+].join(' ');
+
+const collaborationTask = fetchJson(
+  'https://api.github.com/search/issues?q=' +
+    encodeURIComponent(collaborationSearchQuery) +
+    '&sort=updated&order=desc&per_page=100',
+  { Accept: 'application/vnd.github+json' }
+).catch(() => ({ items: [] }));
+
+
+const contributorSearchQuery = [
+  'author:' + username,
+  'is:pr',
+  'is:merged'
+].join(' ');
+
+const contributorSearchPageUrl = page =>
+  'https://api.github.com/search/issues?q=' +
+  encodeURIComponent(contributorSearchQuery) +
+  '&sort=updated&order=desc&per_page=100&page=' + page;
+
+const contributorTask=launch((async()=>{
+const firstContributorSearchPage = await fetchJson(
+  contributorSearchPageUrl(1),
+  { Accept: 'application/vnd.github+json' }
+);
+const contributorSearchTotal = Number(firstContributorSearchPage?.total_count || 0);
+const contributorSearchTarget = Math.min(contributorSearchTotal, 1000);
+const contributorSearchPageCount = Math.min(10, Math.max(1, Math.ceil(contributorSearchTarget / 100)));
+const remainingContributorSearchPages = contributorSearchPageCount > 1
+  ? await Promise.all(
+      Array.from({ length: contributorSearchPageCount - 1 }, (_, index) =>
+        fetchJson(
+          contributorSearchPageUrl(index + 2),
+          { Accept: 'application/vnd.github+json' }
+        )
+      )
+    )
+  : [];
+const contributorSearchItems = [
+  ...(Array.isArray(firstContributorSearchPage?.items) ? firstContributorSearchPage.items : []),
+  ...remainingContributorSearchPages.flatMap(payload =>
+    Array.isArray(payload?.items) ? payload.items : []
+  ),
+].slice(0, contributorSearchTarget);
+return {contributorSearchTotal,contributorSearchItems};
+})());
+
+const repositoryTask=launch((async()=>{
+const repos = await fetchRepositoryIndex();
+const exclude = new Set([username, `${username}.github.io`]);
+
+const supplementalTask = launch(fetchSupplementalRepositories(repos,username,fetchJson));
+
+const snapshotRows = repos
+  .filter(repo => !repo.private && !exclude.has(repo.name))
+  .map(repo => ({
+    name: repo.name,
+    full_name: repo.full_name,
+    fork: Boolean(repo.fork),
+    archived: Boolean(repo.archived),
+    visibility: repo.visibility || (repo.private ? 'private' : 'public'),
+    description: repo.description || '',
+    topics: [...(repo.topics || [])].sort(),
+    language: repo.language || '',
+    stars: Number(repo.stargazers_count || 0),
+    forks: Number(repo.forks_count || 0),
+    created_at: repo.created_at || '',
+    pushed_at: repo.pushed_at || '',
+    updated_at: repo.updated_at || ''
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const sourceSnapshotRows = snapshotRows
+  .filter(repo => !repo.fork && !repo.archived)
+  .sort((a, b) =>
+    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
+    a.name.localeCompare(b.name)
+  );
+
+const releaseTask = Promise.all(
+  sourceSnapshotRows.map(repo =>
+    fetchJson(
+      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/releases?per_page=3`
+    ).then(items => items
+      .filter(release => !release.draft)
+      .map(release => ({
+        repo: repo.name,
+        tag: release.tag_name || '',
+        name: release.name || release.tag_name || 'Release',
+        url: release.html_url || '',
+        published_at: release.published_at || release.created_at || '',
+        prerelease: Boolean(release.prerelease)
+      }))
+    )
+  )
+);
+
+const [supplementalRepositories,releaseLists] = await Promise.all([supplementalTask,releaseTask]);
+
+const releaseSnapshot = releaseLists
+  .flat()
+  .sort((a, b) =>
+    new Date(b.published_at || 0) - new Date(a.published_at || 0) ||
+    a.repo.localeCompare(b.repo) ||
+    a.tag.localeCompare(b.tag)
+  );
+
+const allReleases = releaseSnapshot;
+return {repos,exclude,snapshotRows,supplementalRepositories,releaseSnapshot,allReleases};
+})());
+
+const githubProfileHtmlTask=fetchPublicText(
+  'https://github.com/' + encodeURIComponent(username)
+).catch(() => '');
 
 let previousProfileData = {};
 try {
@@ -127,10 +353,10 @@ async function fetchCrossrefWorks(){
   }
   return items;
 }
-const [orcidWorksPayload,crossrefWorksPayload]=orcidId?await Promise.all([
+const publicationTask=orcidId?Promise.all([
   fetchPublicJson(`https://pub.orcid.org/v3.0/${encodeURIComponent(orcidId)}/works`,{Accept:'application/json'}).catch(()=>null),
   fetchCrossrefWorks().catch(()=>null)
-]):[{group:[]},[]];
+]):Promise.resolve([{group:[]},[]]);
 
 const profileAuthority = {
   login: githubProfile.login || username,
@@ -234,9 +460,7 @@ writingAuthority = {
   items: writingItems
 };
 
-const githubProfileHtml = await fetchPublicText(
-  'https://github.com/' + encodeURIComponent(username)
-).catch(() => '');
+const githubProfileHtml = await githubProfileHtmlTask;
 
 
 
@@ -320,6 +544,7 @@ const githubAchievements = (() => {
 
   return found.sort((a, b) => a.name.localeCompare(b.name));
 })();
+const [orcidWorksPayload,crossrefWorksPayload]=await publicationTask;
 const publicationSource = {
   status: !orcidId?'not-configured':Array.isArray(orcidWorksPayload?.group)&&Array.isArray(crossrefWorksPayload)?'available':!Array.isArray(orcidWorksPayload?.group)&&!Array.isArray(crossrefWorksPayload)?'unavailable':'partial',
   url: orcidId?`https://orcid.org/${orcidId}`:null,
@@ -385,115 +610,7 @@ for(const v of [...liveOrcidWorks,...liveCrossrefWorks,...previousWorks.flatMap(
 }
 const publicWorks=[...publicationMap.values()].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||a.title.localeCompare(b.title));
 
-const today = new Date();
-const contributionTo = new Date(Date.UTC(
-  today.getUTCFullYear(),
-  today.getUTCMonth(),
-  today.getUTCDate(),
-  23, 59, 59
-));
-const contributionFrom = new Date(contributionTo);
-contributionFrom.setUTCDate(contributionFrom.getUTCDate() - 364);
-contributionFrom.setUTCHours(0, 0, 0, 0);
-
-const previousContributionTo = new Date(contributionFrom);
-previousContributionTo.setUTCMilliseconds(-1);
-const previousContributionFrom = new Date(previousContributionTo);
-previousContributionFrom.setUTCDate(previousContributionFrom.getUTCDate() - 364);
-previousContributionFrom.setUTCHours(0, 0, 0, 0);
-
-const contributionData = await graphql(`
-  query ContributionRhythm(
-    $login: String!,
-    $from: DateTime!,
-    $to: DateTime!,
-    $previousFrom: DateTime!,
-    $previousTo: DateTime!
-  ) {
-    user(login: $login) {
-      pinnedItems(first: 6) {
-        nodes {
-          __typename
-          ... on Repository {
-            nameWithOwner
-            name
-            url
-            description
-            isFork
-            isArchived
-            stargazerCount
-            forkCount
-            primaryLanguage { name }
-            licenseInfo { spdxId }
-          }
-        }
-      }
-      contributionsCollection(from: $from, to: $to) {
-        contributionCalendar {
-          totalContributions
-          weeks {
-            contributionDays {
-              contributionCount
-              date
-              weekday
-            }
-          }
-        }
-        commitContributionsByRepository(maxRepositories: 100) {
-          repository {
-            nameWithOwner
-            url
-            isPrivate
-            stargazerCount
-            owner { login }
-            primaryLanguage { name color }
-          }
-          contributions { totalCount }
-        }
-        pullRequestContributionsByRepository(maxRepositories: 100) {
-          repository {
-            nameWithOwner
-            url
-            isPrivate
-            stargazerCount
-            owner { login }
-            primaryLanguage { name color }
-          }
-          contributions { totalCount }
-        }
-        pullRequestReviewContributionsByRepository(maxRepositories: 100) {
-          repository {
-            nameWithOwner
-            url
-            isPrivate
-            stargazerCount
-            owner { login }
-            primaryLanguage { name color }
-          }
-          contributions { totalCount }
-        }
-      }
-      previousContributions: contributionsCollection(from: $previousFrom, to: $previousTo) {
-        contributionCalendar {
-          totalContributions
-          weeks {
-            contributionDays {
-              contributionCount
-              date
-              weekday
-            }
-          }
-        }
-      }
-    }
-  }
-`, {
-  login: username,
-  from: contributionFrom.toISOString(),
-  to: contributionTo.toISOString(),
-  previousFrom: previousContributionFrom.toISOString(),
-  previousTo: previousContributionTo.toISOString()
-});
+const contributionData = await contributionTask;
 
 // GitHub profile pins are an ordered, user-curated relationship, not a ranking.
 profileAuthority.pinnedRepositories = contributionData.user.pinnedItems.nodes
@@ -602,18 +719,7 @@ const externalContributionSnapshot = externalContributions.map(item => [
   item.stars
 ]);
 
-const collaborationSearchQuery = [
-  'author:' + username,
-  'is:pr',
-  'created:>=' + contributionFrom.toISOString().slice(0, 10)
-].join(' ');
-
-const publicPullRequestSearch = await fetchJson(
-  'https://api.github.com/search/issues?q=' +
-    encodeURIComponent(collaborationSearchQuery) +
-    '&sort=updated&order=desc&per_page=100',
-  { Accept: 'application/vnd.github+json' }
-).catch(() => ({ items: [] }));
+const publicPullRequestSearch = await collaborationTask;
 
 const recentCollaborationPullRequests = (publicPullRequestSearch.items || [])
   .map(item => {
@@ -658,40 +764,7 @@ const collaborationPullRequestSnapshot = recentCollaborationPullRequests.map(ite
 ]);
 
 
-const contributorSearchQuery = [
-  'author:' + username,
-  'is:pr',
-  'is:merged'
-].join(' ');
-
-const contributorSearchPageUrl = page =>
-  'https://api.github.com/search/issues?q=' +
-  encodeURIComponent(contributorSearchQuery) +
-  '&sort=updated&order=desc&per_page=100&page=' + page;
-
-const firstContributorSearchPage = await fetchJson(
-  contributorSearchPageUrl(1),
-  { Accept: 'application/vnd.github+json' }
-);
-const contributorSearchTotal = Number(firstContributorSearchPage?.total_count || 0);
-const contributorSearchTarget = Math.min(contributorSearchTotal, 1000);
-const contributorSearchPageCount = Math.min(10, Math.max(1, Math.ceil(contributorSearchTarget / 100)));
-const remainingContributorSearchPages = contributorSearchPageCount > 1
-  ? await Promise.all(
-      Array.from({ length: contributorSearchPageCount - 1 }, (_, index) =>
-        fetchJson(
-          contributorSearchPageUrl(index + 2),
-          { Accept: 'application/vnd.github+json' }
-        )
-      )
-    )
-  : [];
-const contributorSearchItems = [
-  ...(Array.isArray(firstContributorSearchPage?.items) ? firstContributorSearchPage.items : []),
-  ...remainingContributorSearchPages.flatMap(payload =>
-    Array.isArray(payload?.items) ? payload.items : []
-  ),
-].slice(0, contributorSearchTarget);
+const {contributorSearchTotal,contributorSearchItems} = await contributorTask;
 
 const contributorProjectMap = new Map();
 for (const item of contributorSearchItems) {
@@ -802,64 +875,7 @@ const contributorProjectSnapshot = externalContributorProjects.map(item => [
   item.impactScore
 ]);
 
-const repos = await fetchRepositoryIndex();
-const exclude = new Set([username, `${username}.github.io`]);
-
-const supplementalRepositories = await fetchSupplementalRepositories(repos,username,fetchJson);
-
-const snapshotRows = repos
-  .filter(repo => !repo.private && !exclude.has(repo.name))
-  .map(repo => ({
-    name: repo.name,
-    full_name: repo.full_name,
-    fork: Boolean(repo.fork),
-    archived: Boolean(repo.archived),
-    visibility: repo.visibility || (repo.private ? 'private' : 'public'),
-    description: repo.description || '',
-    topics: [...(repo.topics || [])].sort(),
-    language: repo.language || '',
-    stars: Number(repo.stargazers_count || 0),
-    forks: Number(repo.forks_count || 0),
-    created_at: repo.created_at || '',
-    pushed_at: repo.pushed_at || '',
-    updated_at: repo.updated_at || ''
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name));
-
-const sourceSnapshotRows = snapshotRows
-  .filter(repo => !repo.fork && !repo.archived)
-  .sort((a, b) =>
-    new Date(b.pushed_at || 0) - new Date(a.pushed_at || 0) ||
-    a.name.localeCompare(b.name)
-  );
-
-const releaseLists = await Promise.all(
-  sourceSnapshotRows.map(repo =>
-    fetchJson(
-      `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repo.name)}/releases?per_page=3`
-    ).then(items => items
-      .filter(release => !release.draft)
-      .map(release => ({
-        repo: repo.name,
-        tag: release.tag_name || '',
-        name: release.name || release.tag_name || 'Release',
-        url: release.html_url || '',
-        published_at: release.published_at || release.created_at || '',
-        prerelease: Boolean(release.prerelease)
-      }))
-    )
-  )
-);
-
-const releaseSnapshot = releaseLists
-  .flat()
-  .sort((a, b) =>
-    new Date(b.published_at || 0) - new Date(a.published_at || 0) ||
-    a.repo.localeCompare(b.repo) ||
-    a.tag.localeCompare(b.tag)
-  );
-
-const allReleases = releaseSnapshot;
+const {repos,exclude,snapshotRows,supplementalRepositories,releaseSnapshot,allReleases}=await repositoryTask;
 
 const snapshotJson = JSON.stringify({
   profile: profileAuthority,
