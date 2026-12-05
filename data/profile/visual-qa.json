@@ -5,7 +5,7 @@
   "summary": {
     "surfaces": 630,
     "animated": 248,
-    "totalAnimations": 6208
+    "totalAnimations": 6220
   },
   "surfaces": [
     {
@@ -3564,7 +3564,7 @@
       "width": 680,
       "height": 620,
       "aspect": 1.0968,
-      "animationCount": 231,
+      "animationCount": 237,
       "textCount": 4,
       "shapeCount": 1069,
       "reducedMotion": true
@@ -3577,7 +3577,7 @@
       "width": 680,
       "height": 620,
       "aspect": 1.0968,
-      "animationCount": 231,
+      "animationCount": 237,
       "textCount": 4,
       "shapeCount": 1069,
       "reducedMotion": true
