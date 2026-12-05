@@ -1,0 +1,7271 @@
+{
+  "version": 5,
+  "hubHash": "573a941711807e5168e8fc96756e3a6ebf60f1ab939321f06e0fe818a3111f5a",
+  "sourceHash": "ad7b20156dd55c52e37e72a885c5a2e882b615ddbc6b14f8fa3acf5b7a66ecaa",
+  "snapshot": {
+    "date": "2026-12-05",
+    "accountCreatedAt": "2025-03-13T09:21:31Z",
+    "followers": 5,
+    "following": 6,
+    "publicRepos": 13,
+    "repositories": [
+      {
+        "name": "Structologics",
+        "stars": 1,
+        "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-12-04T19:20:31Z",
+        "updatedAt": "2026-12-04T04:15:18Z",
+        "createdAt": "2026-12-04T00:33:53Z"
+      },
+      {
+        "name": "MCFig",
+        "stars": 1,
+        "forks": 1,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-12-02T15:14:16Z",
+        "updatedAt": "2026-12-04T04:00:14Z",
+        "createdAt": "2026-12-02T14:03:09Z"
+      },
+      {
+        "name": "vehicle-window-restoration",
+        "stars": 1,
+        "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-11-26T09:13:25Z",
+        "updatedAt": "2026-12-04T04:00:20Z",
+        "createdAt": "2026-09-10T08:43:28Z"
+      },
+      {
+        "name": "Noetrium",
+        "stars": 1,
+        "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-10-13T17:59:08Z",
+        "updatedAt": "2026-12-04T04:00:16Z",
+        "createdAt": "2026-10-13T17:13:41Z"
+      },
+      {
+        "name": "AnchorBell",
+        "stars": 3,
+        "forks": 0,
+        "subscribers": 0,
+        "openIssues": 1,
+        "pushedAt": "2026-09-21T03:05:43Z",
+        "updatedAt": "2026-12-04T04:00:14Z",
+        "createdAt": "2026-09-01T04:51:02Z"
+      },
+      {
+        "name": "Charterion",
+        "stars": 5,
+        "forks": 3,
+        "subscribers": 0,
+        "openIssues": 1,
+        "pushedAt": "2026-09-21T03:03:11Z",
+        "updatedAt": "2026-12-04T04:00:13Z",
+        "createdAt": "2026-08-29T16:31:53Z"
+      },
+      {
+        "name": "math_modeling-agent",
+        "stars": 1,
+        "forks": 0,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-05-23T10:05:48Z",
+        "updatedAt": "2026-12-04T04:00:14Z",
+        "createdAt": "2026-05-10T15:46:40Z"
+      }
+    ],
+    "totals": {
+      "repos": 7,
+      "stars": 13,
+      "forks": 4,
+      "active30": 3,
+      "contributions365": 2148,
+      "activeDays365": 49,
+      "releases": 4,
+      "externalPullRequests": 232
+    },
+    "achievements": [
+      "galaxy-brain",
+      "pair-extraordinaire",
+      "pull-shark",
+      "quickdraw",
+      "yolo"
+    ],
+    "releases": [
+      "Charterion@v0.4.1",
+      "Charterion@v0.5.0",
+      "Noetrium@v1.0.0",
+      "math_modeling-agent@v1.0"
+    ],
+    "languages": [
+      "Batchfile",
+      "C#",
+      "CSS",
+      "Dockerfile",
+      "HTML",
+      "Java",
+      "JavaScript",
+      "PowerShell",
+      "Python",
+      "Rust",
+      "Shell",
+      "TeX",
+      "TypeScript"
+    ],
+    "languageShares": {
+      "Python": 84.261431,
+      "Rust": 7.120916,
+      "TypeScript": 4.687207,
+      "JavaScript": 2.862569,
+      "TeX": 0.481018,
+      "Shell": 0.344117,
+      "Dockerfile": 0.066466,
+      "PowerShell": 0.061672,
+      "C#": 0.033932,
+      "CSS": 0.032007,
+      "HTML": 0.030501,
+      "Java": 0.013692,
+      "Batchfile": 0.004472
+    },
+    "topics": [
+      "agent",
+      "agent-evaluation",
+      "agent-orchestration",
+      "agent-research",
+      "agentic-ai",
+      "agents",
+      "ai-agents",
+      "ai-infrastructure",
+      "ai-research",
+      "algorithmic-trading",
+      "anchorbell",
+      "artificial-intelligence",
+      "automated-theorem-proving",
+      "aware",
+      "backtesting",
+      "benchmarking",
+      "binance",
+      "binance-futures",
+      "blender",
+      "browser-automation",
+      "charterion",
+      "chatgpt",
+      "chatgpt-web",
+      "claude",
+      "claude-code",
+      "combining",
+      "computer-graphics",
+      "computer-vision",
+      "constructions",
+      "control",
+      "control-plane",
+      "controlled",
+      "controls",
+      "conversational",
+      "data-visualization",
+      "deep-learning",
+      "enhancement",
+      "environments",
+      "equity",
+      "evaluation",
+      "event-driven",
+      "evidence",
+      "execution",
+      "experiment-management",
+      "experiment-tracking",
+      "experiments",
+      "fault-tolerance",
+      "feedback",
+      "figures",
+      "first",
+      "formal",
+      "formal-verification",
+      "git-worktree",
+      "graphics",
+      "image-enhancement",
+      "image-restoration",
+      "infrastructure",
+      "isolated",
+      "latex",
+      "lean",
+      "lean4",
+      "light",
+      "llm-agents",
+      "local",
+      "low-light-enhancement",
+      "maker",
+      "market",
+      "market-data",
+      "market-making",
+      "math",
+      "mathematical",
+      "mathematical-modeling",
+      "mathematical-reasoning",
+      "mathematics",
+      "mcfig",
+      "minecraft",
+      "modeling",
+      "models",
+      "multi",
+      "multi-agent",
+      "native",
+      "neural",
+      "neural-search",
+      "noetrium",
+      "observability",
+      "optimization",
+      "orchestration",
+      "order-management",
+      "paper",
+      "perpetual",
+      "physics",
+      "physics-based-modeling",
+      "plane",
+      "programmatic",
+      "publication",
+      "pytorch",
+      "quantitative-trading",
+      "ready",
+      "recovery",
+      "reflection",
+      "reflection-removal",
+      "removal",
+      "rendering",
+      "replay",
+      "reproducibility",
+      "reproducible",
+      "reproducible-research",
+      "research-infrastructure",
+      "research-platform",
+      "research-tools",
+      "restoration",
+      "reusable",
+      "review",
+      "risk",
+      "risk-management",
+      "scientific",
+      "scientific-computing",
+      "scientific-figures",
+      "scientific-visualization",
+      "scientific-workflows",
+      "search",
+      "solvers",
+      "structologics",
+      "structure",
+      "testnet",
+      "through",
+      "trading-engine",
+      "typography",
+      "vector",
+      "vector-graphics",
+      "vehicle",
+      "verification",
+      "verified",
+      "video-restoration",
+      "window",
+      "windows",
+      "windshields",
+      "workflow",
+      "workflow-automation",
+      "worktrees",
+      "writing"
+    ],
+    "researchSignals": {
+      "ai-agents": 39.562242,
+      "agent": 5,
+      "llm-agents": 20.392317,
+      "multi-agent": 20.392317,
+      "reproducibility": 19.906891,
+      "ai-research": 19.169925,
+      "mathematics": 19.169925,
+      "research-tools": 19.169925,
+      "scientific-computing": 19.169925,
+      "first": 2.5,
+      "recovery": 2.5,
+      "mathematical": 2.5,
+      "reusable": 2.5,
+      "figures": 2.5,
+      "chatgpt": 12.057355,
+      "backtesting": 11.571928,
+      "binance": 11.571928,
+      "blender": 10.834963,
+      "minecraft": 10.834963,
+      "agent-orchestration": 10.807355,
+      "browser-automation": 10.807355,
+      "chatgpt-web": 10.807355,
+      "control-plane": 10.807355,
+      "git-worktree": 10.807355,
+      "workflow-automation": 10.807355,
+      "algorithmic-trading": 10.321928,
+      "binance-futures": 10.321928,
+      "event-driven": 10.321928,
+      "market-data": 10.321928,
+      "market-making": 10.321928,
+      "order-management": 10.321928,
+      "quantitative-trading": 10.321928,
+      "risk-management": 10.321928,
+      "testnet": 10.321928,
+      "trading-engine": 10.321928,
+      "automated-theorem-proving": 9.584963,
+      "formal-verification": 9.584963,
+      "lean4": 9.584963,
+      "mathematical-reasoning": 9.584963,
+      "neural-search": 9.584963,
+      "computer-graphics": 9.584963,
+      "data-visualization": 9.584963,
+      "scientific-figures": 9.584963,
+      "scientific-visualization": 9.584963,
+      "vector-graphics": 9.584963,
+      "computer-vision": 9.584963,
+      "deep-learning": 9.584963,
+      "image-enhancement": 9.584963,
+      "image-restoration": 9.584963,
+      "low-light-enhancement": 9.584963,
+      "physics-based-modeling": 9.584963,
+      "pytorch": 9.584963,
+      "reflection-removal": 9.584963,
+      "video-restoration": 9.584963,
+      "agent-evaluation": 9.584963,
+      "agent-research": 9.584963,
+      "agentic-ai": 9.584963,
+      "ai-infrastructure": 9.584963,
+      "artificial-intelligence": 9.584963,
+      "benchmarking": 9.584963,
+      "experiment-management": 9.584963,
+      "experiment-tracking": 9.584963,
+      "fault-tolerance": 9.584963,
+      "observability": 9.584963,
+      "reproducible-research": 9.584963,
+      "research-infrastructure": 9.584963,
+      "research-platform": 9.584963,
+      "scientific-workflows": 9.584963,
+      "claude-code": 9.584963,
+      "latex": 9.584963,
+      "mathematical-modeling": 9.584963,
+      "optimization": 9.584963,
+      "agents": 1.25,
+      "charterion": 1.25,
+      "control": 1.25,
+      "isolated": 1.25,
+      "local": 1.25,
+      "multi": 1.25,
+      "orchestration": 1.25,
+      "plane": 1.25,
+      "review": 1.25,
+      "worktrees": 1.25,
+      "anchorbell": 1.25,
+      "controlled": 1.25,
+      "controls": 1.25,
+      "equity": 1.25,
+      "execution": 1.25,
+      "maker": 1.25,
+      "market": 1.25,
+      "perpetual": 1.25,
+      "replay": 1.25,
+      "risk": 1.25,
+      "constructions": 1.25,
+      "feedback": 1.25,
+      "formal": 1.25,
+      "lean": 1.25,
+      "native": 1.25,
+      "neural": 1.25,
+      "search": 1.25,
+      "structologics": 1.25,
+      "structure": 1.25,
+      "verified": 1.25,
+      "combining": 1.25,
+      "graphics": 1.25,
+      "mcfig": 1.25,
+      "programmatic": 1.25,
+      "publication": 1.25,
+      "ready": 1.25,
+      "rendering": 1.25,
+      "scientific": 1.25,
+      "typography": 1.25,
+      "vector": 1.25,
+      "aware": 1.25,
+      "enhancement": 1.25,
+      "light": 1.25,
+      "physics": 1.25,
+      "reflection": 1.25,
+      "removal": 1.25,
+      "restoration": 1.25,
+      "through": 1.25,
+      "vehicle": 1.25,
+      "window": 1.25,
+      "windows": 1.25,
+      "windshields": 1.25,
+      "environments": 1.25,
+      "evaluation": 1.25,
+      "evidence": 1.25,
+      "experiments": 1.25,
+      "infrastructure": 1.25,
+      "models": 1.25,
+      "noetrium": 1.25,
+      "reproducible": 1.25,
+      "claude": 1.25,
+      "conversational": 1.25,
+      "math": 1.25,
+      "modeling": 1.25,
+      "paper": 1.25,
+      "solvers": 1.25,
+      "verification": 1.25,
+      "workflow": 1.25,
+      "writing": 1.25
+    },
+    "mergedPullRequestDates": {
+      "OpenHands/OpenHands#17544": "2026-10-20",
+      "isaac-sim/IsaacLab#7902": "2026-09-21",
+      "HKUDS/nanobot#5867": "2026-09-22",
+      "HKUDS/nanobot#5868": "2026-09-22",
+      "isaac-sim/IsaacLab#7893": "2026-09-22"
+    },
+    "releaseDates": {
+      "Noetrium@v1.0.0": "2026-10-13",
+      "Charterion@v0.5.0": "2026-08-31",
+      "Charterion@v0.4.1": "2026-08-31",
+      "math_modeling-agent@v1.0": "2026-05-11"
+    },
+    "recentMergedPullRequests": [
+      "HKUDS/nanobot#5867",
+      "HKUDS/nanobot#5868",
+      "OpenHands/OpenHands#17544",
+      "isaac-sim/IsaacLab#7893",
+      "isaac-sim/IsaacLab#7902"
+    ]
+  },
+  "domainSlices": {
+    "identity": {
+      "identity": {
+        "login": "Xalzeroph",
+        "name": "Zihan Xu",
+        "bio": "Finding structure. Building systems.",
+        "blog": "https://xalzeroph.github.io/",
+        "location": "Chengdu Sichuan",
+        "company": "",
+        "hireable": true,
+        "avatarUrl": "https://avatars.githubusercontent.com/u/203086430?v=4",
+        "profileUrl": "https://github.com/Xalzeroph",
+        "followers": 5,
+        "following": 6,
+        "publicRepos": 13,
+        "createdAt": "2025-03-13T09:21:31Z",
+        "updatedAt": "2026-12-04T15:59:36Z",
+        "social": [
+          {
+            "provider": "generic",
+            "url": "https://huggingface.co/Xalzeroph",
+            "brand": "huggingface",
+            "label": "Hugging Face"
+          },
+          {
+            "provider": "generic",
+            "url": "https://www.patreon.com/cw/Xalzeroph0",
+            "brand": "patreon",
+            "label": "Patreon"
+          },
+          {
+            "provider": "twitter",
+            "url": "https://x.com/Xalzeroph",
+            "brand": "x",
+            "label": "X"
+          }
+        ],
+        "orcid": {
+          "id": "0009-0000-1782-2981",
+          "url": "https://orcid.org/0009-0000-1782-2981"
+        },
+        "pinnedRepositories": [
+          {
+            "nameWithOwner": "Xalzeroph/Charterion",
+            "name": "Charterion",
+            "url": "https://github.com/Xalzeroph/Charterion",
+            "description": "A local-first control plane for ChatGPT Web agents, with multi-agent orchestration, isolated Git worktrees, review and recovery.",
+            "isFork": false,
+            "archived": false,
+            "stars": 5,
+            "forks": 3,
+            "language": "TypeScript",
+            "license": "Apache-2.0"
+          },
+          {
+            "nameWithOwner": "Xalzeroph/AnchorBell",
+            "name": "AnchorBell",
+            "url": "https://github.com/Xalzeroph/AnchorBell",
+            "description": "Rust-first, maker-first Binance equity perpetual research engine for market replay, backtesting, risk controls and controlled execution.",
+            "isFork": false,
+            "archived": false,
+            "stars": 3,
+            "forks": 0,
+            "language": "Rust",
+            "license": "Apache-2.0"
+          },
+          {
+            "nameWithOwner": "Xalzeroph/Noetrium",
+            "name": "Noetrium",
+            "url": "https://github.com/Xalzeroph/Noetrium",
+            "description": "Reproducible AI-agent research infrastructure for experiments, models, environments, evaluation, recovery and evidence.",
+            "isFork": false,
+            "archived": false,
+            "stars": 1,
+            "forks": 0,
+            "language": "Python",
+            "license": "Apache-2.0"
+          },
+          {
+            "nameWithOwner": "Xalzeroph/MCFig",
+            "name": "MCFig",
+            "url": "https://github.com/Xalzeroph/MCFig",
+            "description": "Programmatic scientific figures for Minecraft agent research, combining Blender rendering, vector graphics and publication-ready typography.",
+            "isFork": false,
+            "archived": false,
+            "stars": 1,
+            "forks": 1,
+            "language": "Python",
+            "license": "GPL-3.0"
+          },
+          {
+            "nameWithOwner": "Xalzeroph/Structologics",
+            "name": "Structologics",
+            "url": "https://github.com/Xalzeroph/Structologics",
+            "description": "Structure-native mathematical research with neural search, reusable constructions and Lean-verified formal feedback.",
+            "isFork": false,
+            "archived": false,
+            "stars": 1,
+            "forks": 0,
+            "language": "Python",
+            "license": ""
+          }
+        ]
+      },
+      "achievements": [
+        {
+          "slug": "galaxy-brain",
+          "name": "Galaxy Brain",
+          "multiplier": 4,
+          "imageUrl": "https://github.githubassets.com/assets/galaxy-brain-gold-9c2c03fd1acf.png",
+          "imageAlt": "Achievement: Galaxy Brain",
+          "url": "https://github.com/Xalzeroph?achievement=galaxy-brain&tab=achievements"
+        },
+        {
+          "slug": "pair-extraordinaire",
+          "name": "Pair Extraordinaire",
+          "multiplier": 1,
+          "imageUrl": "https://github.githubassets.com/assets/pair-extraordinaire-default-579438a20e01.png",
+          "imageAlt": "Achievement: Pair Extraordinaire",
+          "url": "https://github.com/Xalzeroph?achievement=pair-extraordinaire&tab=achievements"
+        },
+        {
+          "slug": "pull-shark",
+          "name": "Pull Shark",
+          "multiplier": 3,
+          "imageUrl": "https://github.githubassets.com/assets/pull-shark-silver-0643f87ac9fd.png",
+          "imageAlt": "Achievement: Pull Shark",
+          "url": "https://github.com/Xalzeroph?achievement=pull-shark&tab=achievements"
+        },
+        {
+          "slug": "quickdraw",
+          "name": "Quickdraw",
+          "multiplier": 1,
+          "imageUrl": "https://github.githubassets.com/assets/quickdraw-default--light-8f798b35341a.png",
+          "imageAlt": "Achievement: Quickdraw",
+          "url": "https://github.com/Xalzeroph?achievement=quickdraw&tab=achievements"
+        },
+        {
+          "slug": "yolo",
+          "name": "YOLO",
+          "multiplier": 1,
+          "imageUrl": "https://github.githubassets.com/assets/yolo-default-be0bbff04951.png",
+          "imageAlt": "Achievement: YOLO",
+          "url": "https://github.com/Xalzeroph?achievement=yolo&tab=achievements"
+        }
+      ],
+      "now": {
+        "building": {
+          "repository": "Structologics",
+          "url": "https://github.com/Xalzeroph/Structologics",
+          "pushedAt": "2026-12-04T19:20:31Z",
+          "language": "Python",
+          "stars": 1
+        },
+        "shipping": {
+          "repository": "Noetrium",
+          "tag": "v1.0.0",
+          "name": "Noetrium v1.0.0",
+          "url": "https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0",
+          "publishedAt": "2026-10-13T18:03:33Z",
+          "prerelease": false
+        },
+        "contributing": {
+          "repository": "isaac-sim/IsaacLab",
+          "number": 7901,
+          "title": "fix(physx): handle collection deletion events safely",
+          "url": "https://github.com/isaac-sim/IsaacLab/pull/7901",
+          "occurredAt": "2026-12-04T21:08:59Z",
+          "state": "CLOSED"
+        },
+        "site": {
+          "url": "https://xalzeroph.github.io/",
+          "host": "xalzeroph.github.io"
+        }
+      }
+    },
+    "portfolio": {
+      "repositories": {
+        "checked": 13,
+        "forked": [
+          {
+            "name": "IsaacLab",
+            "fullName": "Xalzeroph/IsaacLab",
+            "url": "https://github.com/Xalzeroph/IsaacLab",
+            "description": "Unified framework for robot learning with multi-physics/renderer support",
+            "language": "",
+            "license": "BSD-3-Clause",
+            "homepage": "https://isaac-sim.github.io/IsaacLab",
+            "createdAt": "2026-09-19T01:41:11Z",
+            "pushedAt": "2026-09-23T01:44:43Z",
+            "stars": 1,
+            "forks": 0,
+            "archived": false,
+            "defaultBranch": "develop",
+            "repositoryClass": "forked",
+            "upstream": {
+              "name": "isaac-sim/IsaacLab",
+              "url": "https://github.com/isaac-sim/IsaacLab"
+            }
+          },
+          {
+            "name": "lerobot",
+            "fullName": "Xalzeroph/lerobot",
+            "url": "https://github.com/Xalzeroph/lerobot",
+            "description": "🤗 LeRobot: Making AI for Robotics more accessible with end-to-end learning",
+            "language": "Python",
+            "license": "Apache-2.0",
+            "homepage": "https://huggingface.co/docs/lerobot",
+            "createdAt": "2026-09-19T00:54:44Z",
+            "pushedAt": "2026-09-23T07:04:17Z",
+            "stars": 1,
+            "forks": 0,
+            "archived": false,
+            "defaultBranch": "main",
+            "repositoryClass": "forked",
+            "upstream": {
+              "name": "huggingface/lerobot",
+              "url": "https://github.com/huggingface/lerobot"
+            }
+          },
+          {
+            "name": "mineflayer",
+            "fullName": "Xalzeroph/mineflayer",
+            "url": "https://github.com/Xalzeroph/mineflayer",
+            "description": "Create Minecraft bots with a powerful, stable, and high level JavaScript API.",
+            "language": "JavaScript",
+            "license": "MIT",
+            "homepage": "https://prismarinejs.github.io/mineflayer/",
+            "createdAt": "2026-09-18T10:40:07Z",
+            "pushedAt": "2026-10-10T16:21:57Z",
+            "stars": 1,
+            "forks": 0,
+            "archived": false,
+            "defaultBranch": "master",
+            "repositoryClass": "forked",
+            "upstream": {
+              "name": "PrismarineJS/mineflayer",
+              "url": "https://github.com/PrismarineJS/mineflayer"
+            }
+          },
+          {
+            "name": "nanobot",
+            "fullName": "Xalzeroph/nanobot",
+            "url": "https://github.com/Xalzeroph/nanobot",
+            "description": "Ultra-lightweight, open-source, self-hosted personal AI agent framework in Python with WebUI, tools, memory, MCP, multi-agent workflows, automation, and chat apps",
+            "language": "",
+            "license": "MIT",
+            "homepage": "https://nanobot.wiki",
+            "createdAt": "2026-09-22T13:42:54Z",
+            "pushedAt": "2026-09-22T16:05:24Z",
+            "stars": 0,
+            "forks": 0,
+            "archived": false,
+            "defaultBranch": "main",
+            "repositoryClass": "forked",
+            "upstream": {
+              "name": "HKUDS/nanobot",
+              "url": "https://github.com/HKUDS/nanobot"
+            }
+          }
+        ],
+        "infrastructure": [
+          {
+            "name": "Xalzeroph",
+            "fullName": "Xalzeroph/Xalzeroph",
+            "url": "https://github.com/Xalzeroph/Xalzeroph",
+            "description": "Research and engineering portfolio with automatically updated GitHub, ORCID and Hugging Face data.",
+            "language": "JavaScript",
+            "license": "",
+            "homepage": "https://xalzeroph.github.io/",
+            "createdAt": "2026-09-02T01:04:59Z",
+            "pushedAt": "2026-12-05T19:12:40Z",
+            "stars": 1,
+            "forks": 0,
+            "archived": false,
+            "defaultBranch": "main",
+            "repositoryClass": "infrastructure",
+            "upstream": null
+          },
+          {
+            "name": "Xalzeroph.github.io",
+            "fullName": "Xalzeroph/Xalzeroph.github.io",
+            "url": "https://github.com/Xalzeroph/Xalzeroph.github.io",
+            "description": "Personal research and engineering website, with project portfolios, publication records and interactive visualizations.",
+            "language": "JavaScript",
+            "license": "",
+            "homepage": "https://xalzeroph.github.io/",
+            "createdAt": "2026-09-19T17:17:16Z",
+            "pushedAt": "2026-12-05T12:33:56Z",
+            "stars": 1,
+            "forks": 0,
+            "archived": false,
+            "defaultBranch": "main",
+            "repositoryClass": "infrastructure",
+            "upstream": null
+          }
+        ],
+        "source": [
+          {
+            "name": "Structologics",
+            "fullName": "Xalzeroph/Structologics",
+            "url": "https://github.com/Xalzeroph/Structologics",
+            "description": "Structure-native mathematical research with neural search, reusable constructions and Lean-verified formal feedback.",
+            "topics": [
+              "ai-research",
+              "automated-theorem-proving",
+              "formal-verification",
+              "lean4",
+              "mathematical-reasoning",
+              "mathematics",
+              "neural-search",
+              "python"
+            ],
+            "language": "Python",
+            "stars": 1,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 1332,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-12-04T00:33:53Z",
+            "pushedAt": "2026-12-04T19:20:31Z",
+            "updatedAt": "2026-12-04T04:15:18Z",
+            "homepage": "",
+            "license": ""
+          },
+          {
+            "name": "MCFig",
+            "fullName": "Xalzeroph/MCFig",
+            "url": "https://github.com/Xalzeroph/MCFig",
+            "description": "Programmatic scientific figures for Minecraft agent research, combining Blender rendering, vector graphics and publication-ready typography.",
+            "topics": [
+              "ai-agents",
+              "blender",
+              "computer-graphics",
+              "data-visualization",
+              "minecraft",
+              "python",
+              "research-tools",
+              "scientific-figures",
+              "scientific-visualization",
+              "vector-graphics"
+            ],
+            "language": "Python",
+            "stars": 1,
+            "forks": 1,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 252,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-12-02T14:03:09Z",
+            "pushedAt": "2026-12-02T15:14:16Z",
+            "updatedAt": "2026-12-04T04:00:14Z",
+            "homepage": "",
+            "license": "GPL-3.0"
+          },
+          {
+            "name": "vehicle-window-restoration",
+            "fullName": "Xalzeroph/vehicle-window-restoration",
+            "url": "https://github.com/Xalzeroph/vehicle-window-restoration",
+            "description": "Research code for physics-aware reflection removal and low-light enhancement through vehicle windows and windshields.",
+            "topics": [
+              "computer-vision",
+              "deep-learning",
+              "image-enhancement",
+              "image-restoration",
+              "low-light-enhancement",
+              "physics-based-modeling",
+              "pytorch",
+              "reflection-removal",
+              "video-restoration"
+            ],
+            "language": "Python",
+            "stars": 1,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 307372,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-09-10T08:43:28Z",
+            "pushedAt": "2026-11-26T09:13:25Z",
+            "updatedAt": "2026-12-04T04:00:20Z",
+            "homepage": "https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset",
+            "license": ""
+          },
+          {
+            "name": "Noetrium",
+            "fullName": "Xalzeroph/Noetrium",
+            "url": "https://github.com/Xalzeroph/Noetrium",
+            "description": "Reproducible AI-agent research infrastructure for experiments, models, environments, evaluation, recovery and evidence.",
+            "topics": [
+              "agent-evaluation",
+              "agent-research",
+              "agentic-ai",
+              "ai-agents",
+              "ai-infrastructure",
+              "ai-research",
+              "artificial-intelligence",
+              "benchmarking",
+              "experiment-management",
+              "experiment-tracking",
+              "fault-tolerance",
+              "llm-agents",
+              "multi-agent",
+              "observability",
+              "reproducibility",
+              "reproducible-research",
+              "research-infrastructure",
+              "research-platform",
+              "scientific-computing",
+              "scientific-workflows"
+            ],
+            "language": "Python",
+            "stars": 1,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 6391,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": true,
+            "isTemplate": false,
+            "createdAt": "2026-10-13T17:13:41Z",
+            "pushedAt": "2026-10-13T17:59:08Z",
+            "updatedAt": "2026-12-04T04:00:16Z",
+            "homepage": "",
+            "license": "Apache-2.0"
+          },
+          {
+            "name": "AnchorBell",
+            "fullName": "Xalzeroph/AnchorBell",
+            "url": "https://github.com/Xalzeroph/AnchorBell",
+            "description": "Rust-first, maker-first Binance equity perpetual research engine for market replay, backtesting, risk controls and controlled execution.",
+            "topics": [
+              "algorithmic-trading",
+              "backtesting",
+              "binance",
+              "binance-futures",
+              "event-driven",
+              "market-data",
+              "market-making",
+              "order-management",
+              "quantitative-trading",
+              "reproducibility",
+              "risk-management",
+              "rust",
+              "testnet",
+              "trading-engine"
+            ],
+            "language": "Rust",
+            "stars": 3,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 1,
+            "sizeKiB": 2475,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-09-01T04:51:02Z",
+            "pushedAt": "2026-09-21T03:05:43Z",
+            "updatedAt": "2026-12-04T04:00:14Z",
+            "homepage": "",
+            "license": "Apache-2.0"
+          },
+          {
+            "name": "Charterion",
+            "fullName": "Xalzeroph/Charterion",
+            "url": "https://github.com/Xalzeroph/Charterion",
+            "description": "A local-first control plane for ChatGPT Web agents, with multi-agent orchestration, isolated Git worktrees, review and recovery.",
+            "topics": [
+              "agent-orchestration",
+              "ai-agents",
+              "browser-automation",
+              "chatgpt",
+              "chatgpt-web",
+              "control-plane",
+              "git-worktree",
+              "llm-agents",
+              "multi-agent",
+              "workflow-automation"
+            ],
+            "language": "TypeScript",
+            "stars": 5,
+            "forks": 3,
+            "subscribers": 0,
+            "openIssues": 1,
+            "sizeKiB": 908,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-08-29T16:31:53Z",
+            "pushedAt": "2026-09-21T03:03:11Z",
+            "updatedAt": "2026-12-04T04:00:13Z",
+            "homepage": "",
+            "license": "Apache-2.0"
+          },
+          {
+            "name": "math_modeling-agent",
+            "fullName": "Xalzeroph/math_modeling-agent",
+            "url": "https://github.com/Xalzeroph/math_modeling-agent",
+            "description": "A conversational mathematical modeling workflow built on Claude Code, with reusable solvers, verification, figures and paper writing.",
+            "topics": [
+              "ai-agents",
+              "claude-code",
+              "latex",
+              "mathematical-modeling",
+              "mathematics",
+              "optimization",
+              "python",
+              "research-tools",
+              "scientific-computing"
+            ],
+            "language": "Python",
+            "stars": 1,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 1480435,
+            "defaultBranch": "master",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-05-10T15:46:40Z",
+            "pushedAt": "2026-05-23T10:05:48Z",
+            "updatedAt": "2026-12-04T04:00:14Z",
+            "homepage": "",
+            "license": ""
+          }
+        ],
+        "archived": [],
+        "selected": [
+          "Charterion",
+          "AnchorBell",
+          "MCFig",
+          "Structologics",
+          "vehicle-window-restoration",
+          "Noetrium"
+        ],
+        "recent": [
+          "Structologics",
+          "MCFig",
+          "vehicle-window-restoration",
+          "Noetrium",
+          "AnchorBell",
+          "Charterion"
+        ],
+        "totals": {
+          "repos": 7,
+          "stars": 13,
+          "forks": 4,
+          "active30": 3
+        }
+      },
+      "releases": [
+        {
+          "repo": "Noetrium",
+          "tag": "v1.0.0",
+          "name": "Noetrium v1.0.0",
+          "url": "https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0",
+          "published_at": "2026-10-13T18:03:33Z",
+          "prerelease": false
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.5.0",
+          "name": "Charterion v0.5.0",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0",
+          "published_at": "2026-08-31T12:07:20Z",
+          "prerelease": false
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.4.1",
+          "name": "Charterion v0.4.1",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1",
+          "published_at": "2026-08-31T11:09:38Z",
+          "prerelease": false
+        },
+        {
+          "repo": "math_modeling-agent",
+          "tag": "v1.0",
+          "name": "论文库 v1.0 — 按模型类型六分类",
+          "url": "https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0",
+          "published_at": "2026-05-11T10:44:39Z",
+          "prerelease": false
+        }
+      ]
+    },
+    "research": {
+      "languages": [
+        {
+          "name": "Python",
+          "bytes": 21760710,
+          "percent": 84.261431
+        },
+        {
+          "name": "Rust",
+          "bytes": 1838993,
+          "percent": 7.120916
+        },
+        {
+          "name": "TypeScript",
+          "bytes": 1210482,
+          "percent": 4.687207
+        },
+        {
+          "name": "JavaScript",
+          "bytes": 739265,
+          "percent": 2.862569
+        },
+        {
+          "name": "TeX",
+          "bytes": 124224,
+          "percent": 0.481018
+        },
+        {
+          "name": "Shell",
+          "bytes": 88869,
+          "percent": 0.344117
+        },
+        {
+          "name": "Dockerfile",
+          "bytes": 17165,
+          "percent": 0.066466
+        },
+        {
+          "name": "PowerShell",
+          "bytes": 15927,
+          "percent": 0.061672
+        },
+        {
+          "name": "C#",
+          "bytes": 8763,
+          "percent": 0.033932
+        },
+        {
+          "name": "CSS",
+          "bytes": 8266,
+          "percent": 0.032007
+        },
+        {
+          "name": "HTML",
+          "bytes": 7877,
+          "percent": 0.030501
+        },
+        {
+          "name": "Java",
+          "bytes": 3536,
+          "percent": 0.013692
+        },
+        {
+          "name": "Batchfile",
+          "bytes": 1155,
+          "percent": 0.004472
+        }
+      ],
+      "researchSignals": [
+        {
+          "slug": "ai-agents",
+          "score": 39.562242,
+          "repositoryCount": 4,
+          "stars": 8,
+          "latest": 1796224456000,
+          "repositories": [
+            "Charterion",
+            "MCFig",
+            "Noetrium",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            },
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            },
+            {
+              "repository": "MCFig",
+              "score": 9.584963
+            },
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "agent",
+          "score": 5,
+          "repositoryCount": 4,
+          "stars": 8,
+          "latest": 1796224456000,
+          "repositories": [
+            "Charterion",
+            "MCFig",
+            "Noetrium",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            },
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            },
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            },
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "llm-agents",
+          "score": 20.392317,
+          "repositoryCount": 2,
+          "stars": 6,
+          "latest": 1791914348000,
+          "repositories": [
+            "Charterion",
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            },
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "multi-agent",
+          "score": 20.392317,
+          "repositoryCount": 2,
+          "stars": 6,
+          "latest": 1791914348000,
+          "repositories": [
+            "Charterion",
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            },
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "reproducibility",
+          "score": 19.906891,
+          "repositoryCount": 2,
+          "stars": 4,
+          "latest": 1791914348000,
+          "repositories": [
+            "AnchorBell",
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            },
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "ai-research",
+          "score": 19.169925,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796412031000,
+          "repositories": [
+            "Noetrium",
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            },
+            {
+              "repository": "Structologics",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "mathematics",
+          "score": 19.169925,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            },
+            {
+              "repository": "Structologics",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "research-tools",
+          "score": 19.169925,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            },
+            {
+              "repository": "MCFig",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "scientific-computing",
+          "score": 19.169925,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            },
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "first",
+          "score": 2.5,
+          "repositoryCount": 2,
+          "stars": 8,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell",
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            },
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "recovery",
+          "score": 2.5,
+          "repositoryCount": 2,
+          "stars": 6,
+          "latest": 1791914348000,
+          "repositories": [
+            "Charterion",
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            },
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "mathematical",
+          "score": 2.5,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            },
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "reusable",
+          "score": 2.5,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            },
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "figures",
+          "score": 2.5,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig",
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            },
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "chatgpt",
+          "score": 12.057355,
+          "repositoryCount": 1,
+          "stars": 10,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 12.057355
+            }
+          ]
+        },
+        {
+          "slug": "backtesting",
+          "score": 11.571928,
+          "repositoryCount": 1,
+          "stars": 6,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 11.571928
+            }
+          ]
+        },
+        {
+          "slug": "binance",
+          "score": 11.571928,
+          "repositoryCount": 1,
+          "stars": 6,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 11.571928
+            }
+          ]
+        },
+        {
+          "slug": "blender",
+          "score": 10.834963,
+          "repositoryCount": 1,
+          "stars": 2,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 10.834963
+            }
+          ]
+        },
+        {
+          "slug": "minecraft",
+          "score": 10.834963,
+          "repositoryCount": 1,
+          "stars": 2,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 10.834963
+            }
+          ]
+        },
+        {
+          "slug": "agent-orchestration",
+          "score": 10.807355,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            }
+          ]
+        },
+        {
+          "slug": "browser-automation",
+          "score": 10.807355,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            }
+          ]
+        },
+        {
+          "slug": "chatgpt-web",
+          "score": 10.807355,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            }
+          ]
+        },
+        {
+          "slug": "control-plane",
+          "score": 10.807355,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            }
+          ]
+        },
+        {
+          "slug": "git-worktree",
+          "score": 10.807355,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            }
+          ]
+        },
+        {
+          "slug": "workflow-automation",
+          "score": 10.807355,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 10.807355
+            }
+          ]
+        },
+        {
+          "slug": "algorithmic-trading",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "binance-futures",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "event-driven",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "market-data",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "market-making",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "order-management",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "quantitative-trading",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "risk-management",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "testnet",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "trading-engine",
+          "score": 10.321928,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "automated-theorem-proving",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "formal-verification",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "lean4",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "mathematical-reasoning",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "neural-search",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "computer-graphics",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "data-visualization",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "scientific-figures",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "scientific-visualization",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "vector-graphics",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "computer-vision",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "deep-learning",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "image-enhancement",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "image-restoration",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "low-light-enhancement",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "physics-based-modeling",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "pytorch",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "reflection-removal",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "video-restoration",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "agent-evaluation",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "agent-research",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "agentic-ai",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "ai-infrastructure",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "artificial-intelligence",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "benchmarking",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "experiment-management",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "experiment-tracking",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "fault-tolerance",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "observability",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "reproducible-research",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "research-infrastructure",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "research-platform",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "scientific-workflows",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "claude-code",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "latex",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "mathematical-modeling",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "optimization",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "agents",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "charterion",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "control",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "isolated",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "local",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "multi",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "orchestration",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "plane",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "review",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "worktrees",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 5,
+          "latest": 1789959791000,
+          "repositories": [
+            "Charterion"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Charterion",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "anchorbell",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "controlled",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "controls",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "equity",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "execution",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "maker",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "market",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "perpetual",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "replay",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "risk",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 3,
+          "latest": 1789959943000,
+          "repositories": [
+            "AnchorBell"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "constructions",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "feedback",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "formal",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "lean",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "native",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "neural",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "search",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "structologics",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "structure",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "verified",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796412031000,
+          "repositories": [
+            "Structologics"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Structologics",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "combining",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "graphics",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "mcfig",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "programmatic",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "publication",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "ready",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "rendering",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "scientific",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "typography",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "vector",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796224456000,
+          "repositories": [
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MCFig",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "aware",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "enhancement",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "light",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "physics",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "reflection",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "removal",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "restoration",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "through",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "vehicle",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "window",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "windows",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "windshields",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1795684405000,
+          "repositories": [
+            "vehicle-window-restoration"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "vehicle-window-restoration",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "environments",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "evaluation",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "evidence",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "experiments",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "infrastructure",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "models",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "noetrium",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "reproducible",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1791914348000,
+          "repositories": [
+            "Noetrium"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "Noetrium",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "claude",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "conversational",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "math",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "modeling",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "paper",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "solvers",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "verification",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "workflow",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "writing",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1779530748000,
+          "repositories": [
+            "math_modeling-agent"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "math_modeling-agent",
+              "score": 1.25
+            }
+          ]
+        }
+      ],
+      "publications": []
+    },
+    "openSource": {
+      "collaboration": {
+        "contributorPortfolio": {
+          "query": "author:Xalzeroph is:pr is:merged",
+          "searchTotal": 232,
+          "indexedMergedPullRequests": 232,
+          "truncated": false,
+          "internalNamespaces": [
+            "xalzeroph"
+          ],
+          "namespacePolicy": "profile-root-derived-v1",
+          "namespaceRoot": "xalzeroph",
+          "selectionBasis": "merged-prs+public-adoption",
+          "projects": [
+            {
+              "repository": "HKUDS/nanobot",
+              "owner": "HKUDS",
+              "name": "nanobot",
+              "url": "https://github.com/HKUDS/nanobot",
+              "description": "Your lightweight open-source personal agent.",
+              "language": "Python",
+              "stars": 50563,
+              "forks": 8805,
+              "topics": [
+                "agent-framework",
+                "ai-agent",
+                "ai-agents",
+                "chatbot",
+                "chatops",
+                "discord-bot",
+                "llm-agents",
+                "llms",
+                "local-llm",
+                "mcp",
+                "model-context-protocol",
+                "multi-agent",
+                "openai-compatible",
+                "openclaw",
+                "personal-ai-assistant",
+                "python",
+                "self-hosted",
+                "telegram-bot-ai-assistant",
+                "webui",
+                "workflow-automation"
+              ],
+              "archived": false,
+              "pushedAt": "2026-12-05T18:41:11Z",
+              "mergedPullRequests": 2,
+              "firstMergedAt": "2026-09-22T16:04:20Z",
+              "lastMergedAt": "2026-09-22T16:29:52Z",
+              "lastPullRequestNumber": 5867,
+              "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
+              "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
+              "adoptionSignal": 59368,
+              "impactScore": 624.406878
+            },
+            {
+              "repository": "OpenHands/OpenHands",
+              "owner": "OpenHands",
+              "name": "OpenHands",
+              "url": "https://github.com/OpenHands/OpenHands",
+              "description": "🙌 OpenHands: AI-Driven Development",
+              "language": "TypeScript",
+              "stars": 94942,
+              "forks": 12747,
+              "topics": [
+                "agent",
+                "artificial-intelligence",
+                "chatgpt",
+                "claude-ai",
+                "cli",
+                "developer-tools",
+                "gpt",
+                "llm",
+                "openai"
+              ],
+              "archived": false,
+              "pushedAt": "2026-12-05T09:28:03Z",
+              "mergedPullRequests": 1,
+              "firstMergedAt": "2026-10-20T15:19:54Z",
+              "lastMergedAt": "2026-10-20T15:19:54Z",
+              "lastPullRequestNumber": 17544,
+              "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
+              "lastPullRequestTitle": "ci(docker): verify agent server version in image",
+              "adoptionSignal": 107689,
+              "impactScore": 544.811556
+            },
+            {
+              "repository": "isaac-sim/IsaacLab",
+              "owner": "isaac-sim",
+              "name": "IsaacLab",
+              "url": "https://github.com/isaac-sim/IsaacLab",
+              "description": "Unified framework for robot learning with multi-physics/renderer support",
+              "language": "Python",
+              "stars": 8798,
+              "forks": 4044,
+              "topics": [
+                "isaac-sim",
+                "omniverse-kit-extension",
+                "robot-learning",
+                "robotics"
+              ],
+              "archived": false,
+              "pushedAt": "2026-12-05T17:38:29Z",
+              "mergedPullRequests": 2,
+              "firstMergedAt": "2026-09-21T07:06:59Z",
+              "lastMergedAt": "2026-09-22T07:44:12Z",
+              "lastPullRequestNumber": 7893,
+              "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+              "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
+              "adoptionSignal": 12842,
+              "impactScore": 462.490775
+            }
+          ]
+        },
+        "repositories": [
+          {
+            "repository": "PrismarineJS/mineflayer",
+            "url": "https://github.com/PrismarineJS/mineflayer",
+            "language": "JavaScript",
+            "languageColor": "#f1e05a",
+            "stars": 7841,
+            "commits": 0,
+            "pullRequests": 10,
+            "reviews": 0,
+            "total": 10
+          },
+          {
+            "repository": "isaac-sim/IsaacLab",
+            "url": "https://github.com/isaac-sim/IsaacLab",
+            "language": "Python",
+            "languageColor": "#3572A5",
+            "stars": 8798,
+            "commits": 3,
+            "pullRequests": 5,
+            "reviews": 0,
+            "total": 8
+          },
+          {
+            "repository": "HKUDS/nanobot",
+            "url": "https://github.com/HKUDS/nanobot",
+            "language": "Python",
+            "languageColor": "#3572A5",
+            "stars": 50563,
+            "commits": 6,
+            "pullRequests": 2,
+            "reviews": 0,
+            "total": 8
+          },
+          {
+            "repository": "huggingface/lerobot",
+            "url": "https://github.com/huggingface/lerobot",
+            "language": "Python",
+            "languageColor": "#3572A5",
+            "stars": 29249,
+            "commits": 0,
+            "pullRequests": 4,
+            "reviews": 0,
+            "total": 4
+          },
+          {
+            "repository": "browser-use/browser-harness",
+            "url": "https://github.com/browser-use/browser-harness",
+            "language": "Python",
+            "languageColor": "#3572A5",
+            "stars": 19389,
+            "commits": 0,
+            "pullRequests": 3,
+            "reviews": 0,
+            "total": 3
+          },
+          {
+            "repository": "OpenHands/OpenHands",
+            "url": "https://github.com/OpenHands/OpenHands",
+            "language": "TypeScript",
+            "languageColor": "#3178c6",
+            "stars": 94942,
+            "commits": 0,
+            "pullRequests": 2,
+            "reviews": 0,
+            "total": 2
+          },
+          {
+            "repository": "zai-org/Open-AutoGLM",
+            "url": "https://github.com/zai-org/Open-AutoGLM",
+            "language": "Python",
+            "languageColor": "#3572A5",
+            "stars": 26722,
+            "commits": 0,
+            "pullRequests": 2,
+            "reviews": 0,
+            "total": 2
+          },
+          {
+            "repository": "browser-use/jev-ultrafast",
+            "url": "https://github.com/browser-use/jev-ultrafast",
+            "language": "Python",
+            "languageColor": "#3572A5",
+            "stars": 24866,
+            "commits": 0,
+            "pullRequests": 1,
+            "reviews": 0,
+            "total": 1
+          }
+        ],
+        "recentPullRequests": [
+          {
+            "occurredAt": "2026-12-04T21:08:59Z",
+            "createdAt": "2026-09-19T11:17:08Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/pull/7901",
+            "title": "fix(physx): handle collection deletion events safely",
+            "number": 7901,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "isaac-sim/IsaacLab",
+            "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
+            "owner": "isaac-sim"
+          },
+          {
+            "occurredAt": "2026-12-02T16:16:08Z",
+            "createdAt": "2026-09-23T02:22:34Z",
+            "url": "https://github.com/browser-use/browser-harness/pull/835",
+            "title": "fix(ipc): preserve live Unix daemon endpoints",
+            "number": 835,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "browser-use/browser-harness",
+            "repositoryUrl": "https://github.com/browser-use/browser-harness",
+            "owner": "browser-use"
+          },
+          {
+            "occurredAt": "2026-12-02T16:16:07Z",
+            "createdAt": "2026-09-23T02:22:12Z",
+            "url": "https://github.com/browser-use/browser-harness/pull/834",
+            "title": "fix(recorder): use event activity for idle rollover",
+            "number": 834,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "browser-use/browser-harness",
+            "repositoryUrl": "https://github.com/browser-use/browser-harness",
+            "owner": "browser-use"
+          },
+          {
+            "occurredAt": "2026-12-02T16:16:06Z",
+            "createdAt": "2026-09-22T11:52:59Z",
+            "url": "https://github.com/browser-use/browser-harness/pull/832",
+            "title": "fix(paths): harden private directories on Windows",
+            "number": 832,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "browser-use/browser-harness",
+            "repositoryUrl": "https://github.com/browser-use/browser-harness",
+            "owner": "browser-use"
+          },
+          {
+            "occurredAt": "2026-12-02T16:15:41Z",
+            "createdAt": "2026-09-23T02:15:21Z",
+            "url": "https://github.com/zai-org/Open-AutoGLM/pull/427",
+            "title": "fix(hdc): isolate screenshot temp files",
+            "number": 427,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "zai-org/Open-AutoGLM",
+            "repositoryUrl": "https://github.com/zai-org/Open-AutoGLM",
+            "owner": "zai-org"
+          },
+          {
+            "occurredAt": "2026-12-02T16:15:40Z",
+            "createdAt": "2026-09-22T14:21:26Z",
+            "url": "https://github.com/zai-org/Open-AutoGLM/pull/425",
+            "title": "fix(adb): report failed app launches",
+            "number": 425,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "zai-org/Open-AutoGLM",
+            "repositoryUrl": "https://github.com/zai-org/Open-AutoGLM",
+            "owner": "zai-org"
+          },
+          {
+            "occurredAt": "2026-12-02T16:15:15Z",
+            "createdAt": "2026-09-19T10:48:24Z",
+            "url": "https://github.com/OpenHands/OpenHands/pull/17542",
+            "title": "fix(cloud): retry failed sandbox resumes",
+            "number": 17542,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "OpenHands/OpenHands",
+            "repositoryUrl": "https://github.com/OpenHands/OpenHands",
+            "owner": "OpenHands"
+          },
+          {
+            "occurredAt": "2026-11-17T12:10:56Z",
+            "createdAt": "2026-09-23T04:45:48Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4150",
+            "title": "fix: remove stale sleep listener after bed timeout",
+            "number": 4150,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-20T22:23:39Z",
+            "createdAt": "2026-09-19T11:27:58Z",
+            "url": "https://github.com/OpenHands/OpenHands/pull/17544",
+            "title": "ci(docker): verify agent server version in image",
+            "number": 17544,
+            "state": "MERGED",
+            "mergedAt": "2026-10-20T15:19:54Z",
+            "repository": "OpenHands/OpenHands",
+            "repositoryUrl": "https://github.com/OpenHands/OpenHands",
+            "owner": "OpenHands"
+          },
+          {
+            "occurredAt": "2026-10-10T16:41:08Z",
+            "createdAt": "2026-09-23T07:08:52Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4156",
+            "title": "fix(bed): remove sleep listener after timeout",
+            "number": 4156,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-10T16:41:02Z",
+            "createdAt": "2026-09-23T05:56:19Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4153",
+            "title": "Fix empty title text components",
+            "number": 4153,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-10T16:41:01Z",
+            "createdAt": "2026-09-23T06:12:09Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4155",
+            "title": "Restore book state after write failures",
+            "number": 4155,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-10T16:40:56Z",
+            "createdAt": "2026-09-23T06:07:59Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4154",
+            "title": "Clear stale scoreboard display slots",
+            "number": 4154,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-10T16:40:48Z",
+            "createdAt": "2026-09-23T02:40:17Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4149",
+            "title": "Fix overlapping chat patterns after partial pattern sets",
+            "number": 4149,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-10T16:40:34Z",
+            "createdAt": "2026-09-23T02:38:07Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4148",
+            "title": "Fix entity placement wait after unrelated spawns",
+            "number": 4148,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-03T18:46:54Z",
+            "createdAt": "2026-09-23T04:48:02Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4151",
+            "title": "fix: keep waiting for the placed entity",
+            "number": 4151,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-03T18:46:43Z",
+            "createdAt": "2026-09-18T10:46:51Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4133",
+            "title": "Fix explosion damage calculations for non-player entity sizes",
+            "number": 4133,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-03T16:04:38Z",
+            "createdAt": "2026-09-23T04:54:31Z",
+            "url": "https://github.com/PrismarineJS/mineflayer/pull/4152",
+            "title": "fix: handle rejected creative slot clears",
+            "number": 4152,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "PrismarineJS/mineflayer",
+            "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
+            "owner": "PrismarineJS"
+          },
+          {
+            "occurredAt": "2026-10-02T22:42:38Z",
+            "createdAt": "2026-09-19T01:05:14Z",
+            "url": "https://github.com/huggingface/lerobot/pull/4680",
+            "title": "Fix programmatic policy loading of checkpoint processors",
+            "number": 4680,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "huggingface/lerobot",
+            "repositoryUrl": "https://github.com/huggingface/lerobot",
+            "owner": "huggingface"
+          },
+          {
+            "occurredAt": "2026-09-25T09:56:14Z",
+            "createdAt": "2026-09-19T11:24:24Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/pull/7902",
+            "title": "fix(frame-transformer): keep duplicate implicit offsets distinct",
+            "number": 7902,
+            "state": "MERGED",
+            "mergedAt": "2026-09-21T07:06:59Z",
+            "repository": "isaac-sim/IsaacLab",
+            "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
+            "owner": "isaac-sim"
+          },
+          {
+            "occurredAt": "2026-09-23T02:04:06Z",
+            "createdAt": "2026-09-19T10:48:45Z",
+            "url": "https://github.com/huggingface/lerobot/pull/4683",
+            "title": "fix(record): persist action returned by robot",
+            "number": 4683,
+            "state": "OPEN",
+            "mergedAt": "",
+            "repository": "huggingface/lerobot",
+            "repositoryUrl": "https://github.com/huggingface/lerobot",
+            "owner": "huggingface"
+          },
+          {
+            "occurredAt": "2026-09-22T16:29:53Z",
+            "createdAt": "2026-09-22T13:50:58Z",
+            "url": "https://github.com/HKUDS/nanobot/pull/5867",
+            "title": "fix(files): decode BOM-marked text correctly",
+            "number": 5867,
+            "state": "MERGED",
+            "mergedAt": "2026-09-22T16:29:52Z",
+            "repository": "HKUDS/nanobot",
+            "repositoryUrl": "https://github.com/HKUDS/nanobot",
+            "owner": "HKUDS"
+          },
+          {
+            "occurredAt": "2026-09-22T16:04:20Z",
+            "createdAt": "2026-09-22T13:59:00Z",
+            "url": "https://github.com/HKUDS/nanobot/pull/5868",
+            "title": "fix(exec): invoke quoted Windows executable without arguments",
+            "number": 5868,
+            "state": "MERGED",
+            "mergedAt": "2026-09-22T16:04:20Z",
+            "repository": "HKUDS/nanobot",
+            "repositoryUrl": "https://github.com/HKUDS/nanobot",
+            "owner": "HKUDS"
+          },
+          {
+            "occurredAt": "2026-09-22T13:28:17Z",
+            "createdAt": "2026-09-22T13:26:17Z",
+            "url": "https://github.com/browser-use/jev-ultrafast/pull/121",
+            "title": "fix(browser): close target when initialization fails",
+            "number": 121,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "browser-use/jev-ultrafast",
+            "repositoryUrl": "https://github.com/browser-use/jev-ultrafast",
+            "owner": "browser-use"
+          },
+          {
+            "occurredAt": "2026-09-22T07:44:12Z",
+            "createdAt": "2026-09-19T01:44:22Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/pull/7893",
+            "title": "Fix DelayBuffer state mutation on invalid lag",
+            "number": 7893,
+            "state": "MERGED",
+            "mergedAt": "2026-09-22T07:44:12Z",
+            "repository": "isaac-sim/IsaacLab",
+            "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
+            "owner": "isaac-sim"
+          },
+          {
+            "occurredAt": "2026-09-22T04:47:28Z",
+            "createdAt": "2026-09-19T10:47:58Z",
+            "url": "https://github.com/isaac-sim/IsaacLab/pull/7898",
+            "title": "fix(camera): reject intrinsic matrix batch mismatches",
+            "number": 7898,
+            "state": "CLOSED",
+            "mergedAt": "",
+            "repository": "isaac-sim/IsaacLab",
+            "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
+            "owner": "isaac-sim"
+          }
+        ]
+      }
+    },
+    "activity": {
+      "current": {
+        "from": "2025-12-06T00:00:00.000Z",
+        "to": "2026-12-05T23:59:59.000Z",
+        "summary": {
+          "total": 2148,
+          "activeDays": 49,
+          "maxDay": 491,
+          "longestStreak": 15
+        },
+        "days": [
+          [
+            "2025-12-06",
+            0
+          ],
+          [
+            "2025-12-07",
+            0
+          ],
+          [
+            "2025-12-08",
+            0
+          ],
+          [
+            "2025-12-09",
+            0
+          ],
+          [
+            "2025-12-10",
+            0
+          ],
+          [
+            "2025-12-11",
+            0
+          ],
+          [
+            "2025-12-12",
+            0
+          ],
+          [
+            "2025-12-13",
+            0
+          ],
+          [
+            "2025-12-14",
+            0
+          ],
+          [
+            "2025-12-15",
+            0
+          ],
+          [
+            "2025-12-16",
+            0
+          ],
+          [
+            "2025-12-17",
+            0
+          ],
+          [
+            "2025-12-18",
+            0
+          ],
+          [
+            "2025-12-19",
+            0
+          ],
+          [
+            "2025-12-20",
+            0
+          ],
+          [
+            "2025-12-21",
+            0
+          ],
+          [
+            "2025-12-22",
+            0
+          ],
+          [
+            "2025-12-23",
+            0
+          ],
+          [
+            "2025-12-24",
+            0
+          ],
+          [
+            "2025-12-25",
+            0
+          ],
+          [
+            "2025-12-26",
+            0
+          ],
+          [
+            "2025-12-27",
+            0
+          ],
+          [
+            "2025-12-28",
+            0
+          ],
+          [
+            "2025-12-29",
+            0
+          ],
+          [
+            "2025-12-30",
+            0
+          ],
+          [
+            "2025-12-31",
+            0
+          ],
+          [
+            "2026-01-01",
+            0
+          ],
+          [
+            "2026-01-02",
+            0
+          ],
+          [
+            "2026-01-03",
+            0
+          ],
+          [
+            "2026-01-04",
+            0
+          ],
+          [
+            "2026-01-05",
+            0
+          ],
+          [
+            "2026-01-06",
+            0
+          ],
+          [
+            "2026-01-07",
+            0
+          ],
+          [
+            "2026-01-08",
+            0
+          ],
+          [
+            "2026-01-09",
+            0
+          ],
+          [
+            "2026-01-10",
+            0
+          ],
+          [
+            "2026-01-11",
+            0
+          ],
+          [
+            "2026-01-12",
+            0
+          ],
+          [
+            "2026-01-13",
+            0
+          ],
+          [
+            "2026-01-14",
+            0
+          ],
+          [
+            "2026-01-15",
+            0
+          ],
+          [
+            "2026-01-16",
+            0
+          ],
+          [
+            "2026-01-17",
+            0
+          ],
+          [
+            "2026-01-18",
+            0
+          ],
+          [
+            "2026-01-19",
+            0
+          ],
+          [
+            "2026-01-20",
+            0
+          ],
+          [
+            "2026-01-21",
+            0
+          ],
+          [
+            "2026-01-22",
+            0
+          ],
+          [
+            "2026-01-23",
+            0
+          ],
+          [
+            "2026-01-24",
+            0
+          ],
+          [
+            "2026-01-25",
+            0
+          ],
+          [
+            "2026-01-26",
+            0
+          ],
+          [
+            "2026-01-27",
+            0
+          ],
+          [
+            "2026-01-28",
+            0
+          ],
+          [
+            "2026-01-29",
+            0
+          ],
+          [
+            "2026-01-30",
+            0
+          ],
+          [
+            "2026-01-31",
+            0
+          ],
+          [
+            "2026-02-01",
+            0
+          ],
+          [
+            "2026-02-02",
+            0
+          ],
+          [
+            "2026-02-03",
+            0
+          ],
+          [
+            "2026-02-04",
+            0
+          ],
+          [
+            "2026-02-05",
+            0
+          ],
+          [
+            "2026-02-06",
+            0
+          ],
+          [
+            "2026-02-07",
+            0
+          ],
+          [
+            "2026-02-08",
+            0
+          ],
+          [
+            "2026-02-09",
+            0
+          ],
+          [
+            "2026-02-10",
+            0
+          ],
+          [
+            "2026-02-11",
+            0
+          ],
+          [
+            "2026-02-12",
+            0
+          ],
+          [
+            "2026-02-13",
+            0
+          ],
+          [
+            "2026-02-14",
+            0
+          ],
+          [
+            "2026-02-15",
+            0
+          ],
+          [
+            "2026-02-16",
+            0
+          ],
+          [
+            "2026-02-17",
+            0
+          ],
+          [
+            "2026-02-18",
+            0
+          ],
+          [
+            "2026-02-19",
+            0
+          ],
+          [
+            "2026-02-20",
+            0
+          ],
+          [
+            "2026-02-21",
+            0
+          ],
+          [
+            "2026-02-22",
+            0
+          ],
+          [
+            "2026-02-23",
+            0
+          ],
+          [
+            "2026-02-24",
+            0
+          ],
+          [
+            "2026-02-25",
+            0
+          ],
+          [
+            "2026-02-26",
+            0
+          ],
+          [
+            "2026-02-27",
+            0
+          ],
+          [
+            "2026-02-28",
+            0
+          ],
+          [
+            "2026-03-01",
+            0
+          ],
+          [
+            "2026-03-02",
+            0
+          ],
+          [
+            "2026-03-03",
+            0
+          ],
+          [
+            "2026-03-04",
+            0
+          ],
+          [
+            "2026-03-05",
+            2
+          ],
+          [
+            "2026-03-06",
+            0
+          ],
+          [
+            "2026-03-07",
+            0
+          ],
+          [
+            "2026-03-08",
+            0
+          ],
+          [
+            "2026-03-09",
+            0
+          ],
+          [
+            "2026-03-10",
+            0
+          ],
+          [
+            "2026-03-11",
+            0
+          ],
+          [
+            "2026-03-12",
+            0
+          ],
+          [
+            "2026-03-13",
+            0
+          ],
+          [
+            "2026-03-14",
+            0
+          ],
+          [
+            "2026-03-15",
+            0
+          ],
+          [
+            "2026-03-16",
+            0
+          ],
+          [
+            "2026-03-17",
+            0
+          ],
+          [
+            "2026-03-18",
+            0
+          ],
+          [
+            "2026-03-19",
+            0
+          ],
+          [
+            "2026-03-20",
+            8
+          ],
+          [
+            "2026-03-21",
+            2
+          ],
+          [
+            "2026-03-22",
+            0
+          ],
+          [
+            "2026-03-23",
+            0
+          ],
+          [
+            "2026-03-24",
+            0
+          ],
+          [
+            "2026-03-25",
+            0
+          ],
+          [
+            "2026-03-26",
+            0
+          ],
+          [
+            "2026-03-27",
+            0
+          ],
+          [
+            "2026-03-28",
+            0
+          ],
+          [
+            "2026-03-29",
+            0
+          ],
+          [
+            "2026-03-30",
+            0
+          ],
+          [
+            "2026-03-31",
+            0
+          ],
+          [
+            "2026-04-01",
+            0
+          ],
+          [
+            "2026-04-02",
+            0
+          ],
+          [
+            "2026-04-03",
+            0
+          ],
+          [
+            "2026-04-04",
+            0
+          ],
+          [
+            "2026-04-05",
+            0
+          ],
+          [
+            "2026-04-06",
+            0
+          ],
+          [
+            "2026-04-07",
+            0
+          ],
+          [
+            "2026-04-08",
+            0
+          ],
+          [
+            "2026-04-09",
+            0
+          ],
+          [
+            "2026-04-10",
+            0
+          ],
+          [
+            "2026-04-11",
+            0
+          ],
+          [
+            "2026-04-12",
+            0
+          ],
+          [
+            "2026-04-13",
+            0
+          ],
+          [
+            "2026-04-14",
+            0
+          ],
+          [
+            "2026-04-15",
+            0
+          ],
+          [
+            "2026-04-16",
+            0
+          ],
+          [
+            "2026-04-17",
+            0
+          ],
+          [
+            "2026-04-18",
+            0
+          ],
+          [
+            "2026-04-19",
+            0
+          ],
+          [
+            "2026-04-20",
+            0
+          ],
+          [
+            "2026-04-21",
+            0
+          ],
+          [
+            "2026-04-22",
+            0
+          ],
+          [
+            "2026-04-23",
+            0
+          ],
+          [
+            "2026-04-24",
+            0
+          ],
+          [
+            "2026-04-25",
+            0
+          ],
+          [
+            "2026-04-26",
+            0
+          ],
+          [
+            "2026-04-27",
+            0
+          ],
+          [
+            "2026-04-28",
+            0
+          ],
+          [
+            "2026-04-29",
+            0
+          ],
+          [
+            "2026-04-30",
+            0
+          ],
+          [
+            "2026-05-01",
+            0
+          ],
+          [
+            "2026-05-02",
+            0
+          ],
+          [
+            "2026-05-03",
+            0
+          ],
+          [
+            "2026-05-04",
+            0
+          ],
+          [
+            "2026-05-05",
+            0
+          ],
+          [
+            "2026-05-06",
+            0
+          ],
+          [
+            "2026-05-07",
+            0
+          ],
+          [
+            "2026-05-08",
+            0
+          ],
+          [
+            "2026-05-09",
+            0
+          ],
+          [
+            "2026-05-10",
+            1
+          ],
+          [
+            "2026-05-11",
+            4
+          ],
+          [
+            "2026-05-12",
+            38
+          ],
+          [
+            "2026-05-13",
+            16
+          ],
+          [
+            "2026-05-14",
+            0
+          ],
+          [
+            "2026-05-15",
+            1
+          ],
+          [
+            "2026-05-16",
+            5
+          ],
+          [
+            "2026-05-17",
+            13
+          ],
+          [
+            "2026-05-18",
+            0
+          ],
+          [
+            "2026-05-19",
+            9
+          ],
+          [
+            "2026-05-20",
+            0
+          ],
+          [
+            "2026-05-21",
+            0
+          ],
+          [
+            "2026-05-22",
+            3
+          ],
+          [
+            "2026-05-23",
+            7
+          ],
+          [
+            "2026-05-24",
+            0
+          ],
+          [
+            "2026-05-25",
+            0
+          ],
+          [
+            "2026-05-26",
+            0
+          ],
+          [
+            "2026-05-27",
+            0
+          ],
+          [
+            "2026-05-28",
+            0
+          ],
+          [
+            "2026-05-29",
+            0
+          ],
+          [
+            "2026-05-30",
+            0
+          ],
+          [
+            "2026-05-31",
+            0
+          ],
+          [
+            "2026-06-01",
+            0
+          ],
+          [
+            "2026-06-02",
+            0
+          ],
+          [
+            "2026-06-03",
+            0
+          ],
+          [
+            "2026-06-04",
+            0
+          ],
+          [
+            "2026-06-05",
+            0
+          ],
+          [
+            "2026-06-06",
+            0
+          ],
+          [
+            "2026-06-07",
+            0
+          ],
+          [
+            "2026-06-08",
+            0
+          ],
+          [
+            "2026-06-09",
+            0
+          ],
+          [
+            "2026-06-10",
+            0
+          ],
+          [
+            "2026-06-11",
+            0
+          ],
+          [
+            "2026-06-12",
+            0
+          ],
+          [
+            "2026-06-13",
+            0
+          ],
+          [
+            "2026-06-14",
+            1
+          ],
+          [
+            "2026-06-15",
+            1
+          ],
+          [
+            "2026-06-16",
+            0
+          ],
+          [
+            "2026-06-17",
+            0
+          ],
+          [
+            "2026-06-18",
+            1
+          ],
+          [
+            "2026-06-19",
+            0
+          ],
+          [
+            "2026-06-20",
+            0
+          ],
+          [
+            "2026-06-21",
+            0
+          ],
+          [
+            "2026-06-22",
+            0
+          ],
+          [
+            "2026-06-23",
+            0
+          ],
+          [
+            "2026-06-24",
+            0
+          ],
+          [
+            "2026-06-25",
+            0
+          ],
+          [
+            "2026-06-26",
+            0
+          ],
+          [
+            "2026-06-27",
+            0
+          ],
+          [
+            "2026-06-28",
+            0
+          ],
+          [
+            "2026-06-29",
+            0
+          ],
+          [
+            "2026-06-30",
+            0
+          ],
+          [
+            "2026-07-01",
+            0
+          ],
+          [
+            "2026-07-02",
+            0
+          ],
+          [
+            "2026-07-03",
+            0
+          ],
+          [
+            "2026-07-04",
+            0
+          ],
+          [
+            "2026-07-05",
+            0
+          ],
+          [
+            "2026-07-06",
+            0
+          ],
+          [
+            "2026-07-07",
+            0
+          ],
+          [
+            "2026-07-08",
+            0
+          ],
+          [
+            "2026-07-09",
+            0
+          ],
+          [
+            "2026-07-10",
+            0
+          ],
+          [
+            "2026-07-11",
+            0
+          ],
+          [
+            "2026-07-12",
+            0
+          ],
+          [
+            "2026-07-13",
+            0
+          ],
+          [
+            "2026-07-14",
+            0
+          ],
+          [
+            "2026-07-15",
+            0
+          ],
+          [
+            "2026-07-16",
+            0
+          ],
+          [
+            "2026-07-17",
+            0
+          ],
+          [
+            "2026-07-18",
+            0
+          ],
+          [
+            "2026-07-19",
+            0
+          ],
+          [
+            "2026-07-20",
+            0
+          ],
+          [
+            "2026-07-21",
+            0
+          ],
+          [
+            "2026-07-22",
+            0
+          ],
+          [
+            "2026-07-23",
+            0
+          ],
+          [
+            "2026-07-24",
+            0
+          ],
+          [
+            "2026-07-25",
+            0
+          ],
+          [
+            "2026-07-26",
+            0
+          ],
+          [
+            "2026-07-27",
+            0
+          ],
+          [
+            "2026-07-28",
+            0
+          ],
+          [
+            "2026-07-29",
+            0
+          ],
+          [
+            "2026-07-30",
+            0
+          ],
+          [
+            "2026-07-31",
+            0
+          ],
+          [
+            "2026-08-01",
+            0
+          ],
+          [
+            "2026-08-02",
+            0
+          ],
+          [
+            "2026-08-03",
+            0
+          ],
+          [
+            "2026-08-04",
+            0
+          ],
+          [
+            "2026-08-05",
+            0
+          ],
+          [
+            "2026-08-06",
+            0
+          ],
+          [
+            "2026-08-07",
+            0
+          ],
+          [
+            "2026-08-08",
+            0
+          ],
+          [
+            "2026-08-09",
+            0
+          ],
+          [
+            "2026-08-10",
+            0
+          ],
+          [
+            "2026-08-11",
+            0
+          ],
+          [
+            "2026-08-12",
+            0
+          ],
+          [
+            "2026-08-13",
+            0
+          ],
+          [
+            "2026-08-14",
+            0
+          ],
+          [
+            "2026-08-15",
+            0
+          ],
+          [
+            "2026-08-16",
+            0
+          ],
+          [
+            "2026-08-17",
+            0
+          ],
+          [
+            "2026-08-18",
+            0
+          ],
+          [
+            "2026-08-19",
+            0
+          ],
+          [
+            "2026-08-20",
+            0
+          ],
+          [
+            "2026-08-21",
+            0
+          ],
+          [
+            "2026-08-22",
+            0
+          ],
+          [
+            "2026-08-23",
+            0
+          ],
+          [
+            "2026-08-24",
+            0
+          ],
+          [
+            "2026-08-25",
+            0
+          ],
+          [
+            "2026-08-26",
+            0
+          ],
+          [
+            "2026-08-27",
+            0
+          ],
+          [
+            "2026-08-28",
+            1
+          ],
+          [
+            "2026-08-29",
+            2
+          ],
+          [
+            "2026-08-30",
+            18
+          ],
+          [
+            "2026-08-31",
+            14
+          ],
+          [
+            "2026-09-01",
+            103
+          ],
+          [
+            "2026-09-02",
+            56
+          ],
+          [
+            "2026-09-03",
+            16
+          ],
+          [
+            "2026-09-04",
+            3
+          ],
+          [
+            "2026-09-05",
+            28
+          ],
+          [
+            "2026-09-06",
+            20
+          ],
+          [
+            "2026-09-07",
+            13
+          ],
+          [
+            "2026-09-08",
+            154
+          ],
+          [
+            "2026-09-09",
+            69
+          ],
+          [
+            "2026-09-10",
+            57
+          ],
+          [
+            "2026-09-11",
+            17
+          ],
+          [
+            "2026-09-12",
+            0
+          ],
+          [
+            "2026-09-13",
+            0
+          ],
+          [
+            "2026-09-14",
+            0
+          ],
+          [
+            "2026-09-15",
+            3
+          ],
+          [
+            "2026-09-16",
+            1
+          ],
+          [
+            "2026-09-17",
+            0
+          ],
+          [
+            "2026-09-18",
+            3
+          ],
+          [
+            "2026-09-19",
+            47
+          ],
+          [
+            "2026-09-20",
+            341
+          ],
+          [
+            "2026-09-21",
+            491
+          ],
+          [
+            "2026-09-22",
+            146
+          ],
+          [
+            "2026-09-23",
+            81
+          ],
+          [
+            "2026-09-24",
+            6
+          ],
+          [
+            "2026-09-25",
+            3
+          ],
+          [
+            "2026-09-26",
+            0
+          ],
+          [
+            "2026-09-27",
+            0
+          ],
+          [
+            "2026-09-28",
+            0
+          ],
+          [
+            "2026-09-29",
+            0
+          ],
+          [
+            "2026-09-30",
+            0
+          ],
+          [
+            "2026-10-01",
+            0
+          ],
+          [
+            "2026-10-02",
+            0
+          ],
+          [
+            "2026-10-03",
+            0
+          ],
+          [
+            "2026-10-04",
+            0
+          ],
+          [
+            "2026-10-05",
+            0
+          ],
+          [
+            "2026-10-06",
+            0
+          ],
+          [
+            "2026-10-07",
+            0
+          ],
+          [
+            "2026-10-08",
+            0
+          ],
+          [
+            "2026-10-09",
+            0
+          ],
+          [
+            "2026-10-10",
+            0
+          ],
+          [
+            "2026-10-11",
+            0
+          ],
+          [
+            "2026-10-12",
+            0
+          ],
+          [
+            "2026-10-13",
+            2
+          ],
+          [
+            "2026-10-14",
+            2
+          ],
+          [
+            "2026-10-15",
+            0
+          ],
+          [
+            "2026-10-16",
+            0
+          ],
+          [
+            "2026-10-17",
+            0
+          ],
+          [
+            "2026-10-18",
+            0
+          ],
+          [
+            "2026-10-19",
+            0
+          ],
+          [
+            "2026-10-20",
+            0
+          ],
+          [
+            "2026-10-21",
+            0
+          ],
+          [
+            "2026-10-22",
+            0
+          ],
+          [
+            "2026-10-23",
+            0
+          ],
+          [
+            "2026-10-24",
+            0
+          ],
+          [
+            "2026-10-25",
+            0
+          ],
+          [
+            "2026-10-26",
+            0
+          ],
+          [
+            "2026-10-27",
+            0
+          ],
+          [
+            "2026-10-28",
+            0
+          ],
+          [
+            "2026-10-29",
+            0
+          ],
+          [
+            "2026-10-30",
+            0
+          ],
+          [
+            "2026-10-31",
+            0
+          ],
+          [
+            "2026-11-01",
+            0
+          ],
+          [
+            "2026-11-02",
+            0
+          ],
+          [
+            "2026-11-03",
+            0
+          ],
+          [
+            "2026-11-04",
+            0
+          ],
+          [
+            "2026-11-05",
+            0
+          ],
+          [
+            "2026-11-06",
+            0
+          ],
+          [
+            "2026-11-07",
+            0
+          ],
+          [
+            "2026-11-08",
+            0
+          ],
+          [
+            "2026-11-09",
+            0
+          ],
+          [
+            "2026-11-10",
+            0
+          ],
+          [
+            "2026-11-11",
+            0
+          ],
+          [
+            "2026-11-12",
+            0
+          ],
+          [
+            "2026-11-13",
+            0
+          ],
+          [
+            "2026-11-14",
+            0
+          ],
+          [
+            "2026-11-15",
+            0
+          ],
+          [
+            "2026-11-16",
+            0
+          ],
+          [
+            "2026-11-17",
+            0
+          ],
+          [
+            "2026-11-18",
+            5
+          ],
+          [
+            "2026-11-19",
+            3
+          ],
+          [
+            "2026-11-20",
+            0
+          ],
+          [
+            "2026-11-21",
+            0
+          ],
+          [
+            "2026-11-22",
+            0
+          ],
+          [
+            "2026-11-23",
+            0
+          ],
+          [
+            "2026-11-24",
+            0
+          ],
+          [
+            "2026-11-25",
+            0
+          ],
+          [
+            "2026-11-26",
+            0
+          ],
+          [
+            "2026-11-27",
+            0
+          ],
+          [
+            "2026-11-28",
+            0
+          ],
+          [
+            "2026-11-29",
+            0
+          ],
+          [
+            "2026-11-30",
+            0
+          ],
+          [
+            "2026-12-01",
+            0
+          ],
+          [
+            "2026-12-02",
+            25
+          ],
+          [
+            "2026-12-03",
+            57
+          ],
+          [
+            "2026-12-04",
+            173
+          ],
+          [
+            "2026-12-05",
+            76
+          ]
+        ]
+      },
+      "previous": {
+        "from": "2024-12-06T00:00:00.000Z",
+        "to": "2025-12-05T23:59:59.999Z",
+        "summary": {
+          "total": 1,
+          "activeDays": 1,
+          "maxDay": 1,
+          "longestStreak": 1
+        },
+        "days": [
+          [
+            "2024-12-06",
+            0
+          ],
+          [
+            "2024-12-07",
+            0
+          ],
+          [
+            "2024-12-08",
+            0
+          ],
+          [
+            "2024-12-09",
+            0
+          ],
+          [
+            "2024-12-10",
+            0
+          ],
+          [
+            "2024-12-11",
+            0
+          ],
+          [
+            "2024-12-12",
+            0
+          ],
+          [
+            "2024-12-13",
+            0
+          ],
+          [
+            "2024-12-14",
+            0
+          ],
+          [
+            "2024-12-15",
+            0
+          ],
+          [
+            "2024-12-16",
+            0
+          ],
+          [
+            "2024-12-17",
+            0
+          ],
+          [
+            "2024-12-18",
+            0
+          ],
+          [
+            "2024-12-19",
+            0
+          ],
+          [
+            "2024-12-20",
+            0
+          ],
+          [
+            "2024-12-21",
+            0
+          ],
+          [
+            "2024-12-22",
+            0
+          ],
+          [
+            "2024-12-23",
+            0
+          ],
+          [
+            "2024-12-24",
+            0
+          ],
+          [
+            "2024-12-25",
+            0
+          ],
+          [
+            "2024-12-26",
+            0
+          ],
+          [
+            "2024-12-27",
+            0
+          ],
+          [
+            "2024-12-28",
+            0
+          ],
+          [
+            "2024-12-29",
+            0
+          ],
+          [
+            "2024-12-30",
+            0
+          ],
+          [
+            "2024-12-31",
+            0
+          ],
+          [
+            "2025-01-01",
+            0
+          ],
+          [
+            "2025-01-02",
+            0
+          ],
+          [
+            "2025-01-03",
+            0
+          ],
+          [
+            "2025-01-04",
+            0
+          ],
+          [
+            "2025-01-05",
+            0
+          ],
+          [
+            "2025-01-06",
+            0
+          ],
+          [
+            "2025-01-07",
+            0
+          ],
+          [
+            "2025-01-08",
+            0
+          ],
+          [
+            "2025-01-09",
+            0
+          ],
+          [
+            "2025-01-10",
+            0
+          ],
+          [
+            "2025-01-11",
+            0
+          ],
+          [
+            "2025-01-12",
+            0
+          ],
+          [
+            "2025-01-13",
+            0
+          ],
+          [
+            "2025-01-14",
+            0
+          ],
+          [
+            "2025-01-15",
+            0
+          ],
+          [
+            "2025-01-16",
+            0
+          ],
+          [
+            "2025-01-17",
+            0
+          ],
+          [
+            "2025-01-18",
+            0
+          ],
+          [
+            "2025-01-19",
+            0
+          ],
+          [
+            "2025-01-20",
+            0
+          ],
+          [
+            "2025-01-21",
+            0
+          ],
+          [
+            "2025-01-22",
+            0
+          ],
+          [
+            "2025-01-23",
+            0
+          ],
+          [
+            "2025-01-24",
+            0
+          ],
+          [
+            "2025-01-25",
+            0
+          ],
+          [
+            "2025-01-26",
+            0
+          ],
+          [
+            "2025-01-27",
+            0
+          ],
+          [
+            "2025-01-28",
+            0
+          ],
+          [
+            "2025-01-29",
+            0
+          ],
+          [
+            "2025-01-30",
+            0
+          ],
+          [
+            "2025-01-31",
+            0
+          ],
+          [
+            "2025-02-01",
+            0
+          ],
+          [
+            "2025-02-02",
+            0
+          ],
+          [
+            "2025-02-03",
+            0
+          ],
+          [
+            "2025-02-04",
+            0
+          ],
+          [
+            "2025-02-05",
+            0
+          ],
+          [
+            "2025-02-06",
+            0
+          ],
+          [
+            "2025-02-07",
+            0
+          ],
+          [
+            "2025-02-08",
+            0
+          ],
+          [
+            "2025-02-09",
+            0
+          ],
+          [
+            "2025-02-10",
+            0
+          ],
+          [
+            "2025-02-11",
+            0
+          ],
+          [
+            "2025-02-12",
+            0
+          ],
+          [
+            "2025-02-13",
+            0
+          ],
+          [
+            "2025-02-14",
+            0
+          ],
+          [
+            "2025-02-15",
+            0
+          ],
+          [
+            "2025-02-16",
+            0
+          ],
+          [
+            "2025-02-17",
+            0
+          ],
+          [
+            "2025-02-18",
+            0
+          ],
+          [
+            "2025-02-19",
+            0
+          ],
+          [
+            "2025-02-20",
+            0
+          ],
+          [
+            "2025-02-21",
+            0
+          ],
+          [
+            "2025-02-22",
+            0
+          ],
+          [
+            "2025-02-23",
+            0
+          ],
+          [
+            "2025-02-24",
+            0
+          ],
+          [
+            "2025-02-25",
+            0
+          ],
+          [
+            "2025-02-26",
+            0
+          ],
+          [
+            "2025-02-27",
+            0
+          ],
+          [
+            "2025-02-28",
+            0
+          ],
+          [
+            "2025-03-01",
+            0
+          ],
+          [
+            "2025-03-02",
+            0
+          ],
+          [
+            "2025-03-03",
+            0
+          ],
+          [
+            "2025-03-04",
+            0
+          ],
+          [
+            "2025-03-05",
+            0
+          ],
+          [
+            "2025-03-06",
+            0
+          ],
+          [
+            "2025-03-07",
+            0
+          ],
+          [
+            "2025-03-08",
+            0
+          ],
+          [
+            "2025-03-09",
+            0
+          ],
+          [
+            "2025-03-10",
+            0
+          ],
+          [
+            "2025-03-11",
+            0
+          ],
+          [
+            "2025-03-12",
+            0
+          ],
+          [
+            "2025-03-13",
+            1
+          ],
+          [
+            "2025-03-14",
+            0
+          ],
+          [
+            "2025-03-15",
+            0
+          ],
+          [
+            "2025-03-16",
+            0
+          ],
+          [
+            "2025-03-17",
+            0
+          ],
+          [
+            "2025-03-18",
+            0
+          ],
+          [
+            "2025-03-19",
+            0
+          ],
+          [
+            "2025-03-20",
+            0
+          ],
+          [
+            "2025-03-21",
+            0
+          ],
+          [
+            "2025-03-22",
+            0
+          ],
+          [
+            "2025-03-23",
+            0
+          ],
+          [
+            "2025-03-24",
+            0
+          ],
+          [
+            "2025-03-25",
+            0
+          ],
+          [
+            "2025-03-26",
+            0
+          ],
+          [
+            "2025-03-27",
+            0
+          ],
+          [
+            "2025-03-28",
+            0
+          ],
+          [
+            "2025-03-29",
+            0
+          ],
+          [
+            "2025-03-30",
+            0
+          ],
+          [
+            "2025-03-31",
+            0
+          ],
+          [
+            "2025-04-01",
+            0
+          ],
+          [
+            "2025-04-02",
+            0
+          ],
+          [
+            "2025-04-03",
+            0
+          ],
+          [
+            "2025-04-04",
+            0
+          ],
+          [
+            "2025-04-05",
+            0
+          ],
+          [
+            "2025-04-06",
+            0
+          ],
+          [
+            "2025-04-07",
+            0
+          ],
+          [
+            "2025-04-08",
+            0
+          ],
+          [
+            "2025-04-09",
+            0
+          ],
+          [
+            "2025-04-10",
+            0
+          ],
+          [
+            "2025-04-11",
+            0
+          ],
+          [
+            "2025-04-12",
+            0
+          ],
+          [
+            "2025-04-13",
+            0
+          ],
+          [
+            "2025-04-14",
+            0
+          ],
+          [
+            "2025-04-15",
+            0
+          ],
+          [
+            "2025-04-16",
+            0
+          ],
+          [
+            "2025-04-17",
+            0
+          ],
+          [
+            "2025-04-18",
+            0
+          ],
+          [
+            "2025-04-19",
+            0
+          ],
+          [
+            "2025-04-20",
+            0
+          ],
+          [
+            "2025-04-21",
+            0
+          ],
+          [
+            "2025-04-22",
+            0
+          ],
+          [
+            "2025-04-23",
+            0
+          ],
+          [
+            "2025-04-24",
+            0
+          ],
+          [
+            "2025-04-25",
+            0
+          ],
+          [
+            "2025-04-26",
+            0
+          ],
+          [
+            "2025-04-27",
+            0
+          ],
+          [
+            "2025-04-28",
+            0
+          ],
+          [
+            "2025-04-29",
+            0
+          ],
+          [
+            "2025-04-30",
+            0
+          ],
+          [
+            "2025-05-01",
+            0
+          ],
+          [
+            "2025-05-02",
+            0
+          ],
+          [
+            "2025-05-03",
+            0
+          ],
+          [
+            "2025-05-04",
+            0
+          ],
+          [
+            "2025-05-05",
+            0
+          ],
+          [
+            "2025-05-06",
+            0
+          ],
+          [
+            "2025-05-07",
+            0
+          ],
+          [
+            "2025-05-08",
+            0
+          ],
+          [
+            "2025-05-09",
+            0
+          ],
+          [
+            "2025-05-10",
+            0
+          ],
+          [
+            "2025-05-11",
+            0
+          ],
+          [
+            "2025-05-12",
+            0
+          ],
+          [
+            "2025-05-13",
+            0
+          ],
+          [
+            "2025-05-14",
+            0
+          ],
+          [
+            "2025-05-15",
+            0
+          ],
+          [
+            "2025-05-16",
+            0
+          ],
+          [
+            "2025-05-17",
+            0
+          ],
+          [
+            "2025-05-18",
+            0
+          ],
+          [
+            "2025-05-19",
+            0
+          ],
+          [
+            "2025-05-20",
+            0
+          ],
+          [
+            "2025-05-21",
+            0
+          ],
+          [
+            "2025-05-22",
+            0
+          ],
+          [
+            "2025-05-23",
+            0
+          ],
+          [
+            "2025-05-24",
+            0
+          ],
+          [
+            "2025-05-25",
+            0
+          ],
+          [
+            "2025-05-26",
+            0
+          ],
+          [
+            "2025-05-27",
+            0
+          ],
+          [
+            "2025-05-28",
+            0
+          ],
+          [
+            "2025-05-29",
+            0
+          ],
+          [
+            "2025-05-30",
+            0
+          ],
+          [
+            "2025-05-31",
+            0
+          ],
+          [
+            "2025-06-01",
+            0
+          ],
+          [
+            "2025-06-02",
+            0
+          ],
+          [
+            "2025-06-03",
+            0
+          ],
+          [
+            "2025-06-04",
+            0
+          ],
+          [
+            "2025-06-05",
+            0
+          ],
+          [
+            "2025-06-06",
+            0
+          ],
+          [
+            "2025-06-07",
+            0
+          ],
+          [
+            "2025-06-08",
+            0
+          ],
+          [
+            "2025-06-09",
+            0
+          ],
+          [
+            "2025-06-10",
+            0
+          ],
+          [
+            "2025-06-11",
+            0
+          ],
+          [
+            "2025-06-12",
+            0
+          ],
+          [
+            "2025-06-13",
+            0
+          ],
+          [
+            "2025-06-14",
+            0
+          ],
+          [
+            "2025-06-15",
+            0
+          ],
+          [
+            "2025-06-16",
+            0
+          ],
+          [
+            "2025-06-17",
+            0
+          ],
+          [
+            "2025-06-18",
+            0
+          ],
+          [
+            "2025-06-19",
+            0
+          ],
+          [
+            "2025-06-20",
+            0
+          ],
+          [
+            "2025-06-21",
+            0
+          ],
+          [
+            "2025-06-22",
+            0
+          ],
+          [
+            "2025-06-23",
+            0
+          ],
+          [
+            "2025-06-24",
+            0
+          ],
+          [
+            "2025-06-25",
+            0
+          ],
+          [
+            "2025-06-26",
+            0
+          ],
+          [
+            "2025-06-27",
+            0
+          ],
+          [
+            "2025-06-28",
+            0
+          ],
+          [
+            "2025-06-29",
+            0
+          ],
+          [
+            "2025-06-30",
+            0
+          ],
+          [
+            "2025-07-01",
+            0
+          ],
+          [
+            "2025-07-02",
+            0
+          ],
+          [
+            "2025-07-03",
+            0
+          ],
+          [
+            "2025-07-04",
+            0
+          ],
+          [
+            "2025-07-05",
+            0
+          ],
+          [
+            "2025-07-06",
+            0
+          ],
+          [
+            "2025-07-07",
+            0
+          ],
+          [
+            "2025-07-08",
+            0
+          ],
+          [
+            "2025-07-09",
+            0
+          ],
+          [
+            "2025-07-10",
+            0
+          ],
+          [
+            "2025-07-11",
+            0
+          ],
+          [
+            "2025-07-12",
+            0
+          ],
+          [
+            "2025-07-13",
+            0
+          ],
+          [
+            "2025-07-14",
+            0
+          ],
+          [
+            "2025-07-15",
+            0
+          ],
+          [
+            "2025-07-16",
+            0
+          ],
+          [
+            "2025-07-17",
+            0
+          ],
+          [
+            "2025-07-18",
+            0
+          ],
+          [
+            "2025-07-19",
+            0
+          ],
+          [
+            "2025-07-20",
+            0
+          ],
+          [
+            "2025-07-21",
+            0
+          ],
+          [
+            "2025-07-22",
+            0
+          ],
+          [
+            "2025-07-23",
+            0
+          ],
+          [
+            "2025-07-24",
+            0
+          ],
+          [
+            "2025-07-25",
+            0
+          ],
+          [
+            "2025-07-26",
+            0
+          ],
+          [
+            "2025-07-27",
+            0
+          ],
+          [
+            "2025-07-28",
+            0
+          ],
+          [
+            "2025-07-29",
+            0
+          ],
+          [
+            "2025-07-30",
+            0
+          ],
+          [
+            "2025-07-31",
+            0
+          ],
+          [
+            "2025-08-01",
+            0
+          ],
+          [
+            "2025-08-02",
+            0
+          ],
+          [
+            "2025-08-03",
+            0
+          ],
+          [
+            "2025-08-04",
+            0
+          ],
+          [
+            "2025-08-05",
+            0
+          ],
+          [
+            "2025-08-06",
+            0
+          ],
+          [
+            "2025-08-07",
+            0
+          ],
+          [
+            "2025-08-08",
+            0
+          ],
+          [
+            "2025-08-09",
+            0
+          ],
+          [
+            "2025-08-10",
+            0
+          ],
+          [
+            "2025-08-11",
+            0
+          ],
+          [
+            "2025-08-12",
+            0
+          ],
+          [
+            "2025-08-13",
+            0
+          ],
+          [
+            "2025-08-14",
+            0
+          ],
+          [
+            "2025-08-15",
+            0
+          ],
+          [
+            "2025-08-16",
+            0
+          ],
+          [
+            "2025-08-17",
+            0
+          ],
+          [
+            "2025-08-18",
+            0
+          ],
+          [
+            "2025-08-19",
+            0
+          ],
+          [
+            "2025-08-20",
+            0
+          ],
+          [
+            "2025-08-21",
+            0
+          ],
+          [
+            "2025-08-22",
+            0
+          ],
+          [
+            "2025-08-23",
+            0
+          ],
+          [
+            "2025-08-24",
+            0
+          ],
+          [
+            "2025-08-25",
+            0
+          ],
+          [
+            "2025-08-26",
+            0
+          ],
+          [
+            "2025-08-27",
+            0
+          ],
+          [
+            "2025-08-28",
+            0
+          ],
+          [
+            "2025-08-29",
+            0
+          ],
+          [
+            "2025-08-30",
+            0
+          ],
+          [
+            "2025-08-31",
+            0
+          ],
+          [
+            "2025-09-01",
+            0
+          ],
+          [
+            "2025-09-02",
+            0
+          ],
+          [
+            "2025-09-03",
+            0
+          ],
+          [
+            "2025-09-04",
+            0
+          ],
+          [
+            "2025-09-05",
+            0
+          ],
+          [
+            "2025-09-06",
+            0
+          ],
+          [
+            "2025-09-07",
+            0
+          ],
+          [
+            "2025-09-08",
+            0
+          ],
+          [
+            "2025-09-09",
+            0
+          ],
+          [
+            "2025-09-10",
+            0
+          ],
+          [
+            "2025-09-11",
+            0
+          ],
+          [
+            "2025-09-12",
+            0
+          ],
+          [
+            "2025-09-13",
+            0
+          ],
+          [
+            "2025-09-14",
+            0
+          ],
+          [
+            "2025-09-15",
+            0
+          ],
+          [
+            "2025-09-16",
+            0
+          ],
+          [
+            "2025-09-17",
+            0
+          ],
+          [
+            "2025-09-18",
+            0
+          ],
+          [
+            "2025-09-19",
+            0
+          ],
+          [
+            "2025-09-20",
+            0
+          ],
+          [
+            "2025-09-21",
+            0
+          ],
+          [
+            "2025-09-22",
+            0
+          ],
+          [
+            "2025-09-23",
+            0
+          ],
+          [
+            "2025-09-24",
+            0
+          ],
+          [
+            "2025-09-25",
+            0
+          ],
+          [
+            "2025-09-26",
+            0
+          ],
+          [
+            "2025-09-27",
+            0
+          ],
+          [
+            "2025-09-28",
+            0
+          ],
+          [
+            "2025-09-29",
+            0
+          ],
+          [
+            "2025-09-30",
+            0
+          ],
+          [
+            "2025-10-01",
+            0
+          ],
+          [
+            "2025-10-02",
+            0
+          ],
+          [
+            "2025-10-03",
+            0
+          ],
+          [
+            "2025-10-04",
+            0
+          ],
+          [
+            "2025-10-05",
+            0
+          ],
+          [
+            "2025-10-06",
+            0
+          ],
+          [
+            "2025-10-07",
+            0
+          ],
+          [
+            "2025-10-08",
+            0
+          ],
+          [
+            "2025-10-09",
+            0
+          ],
+          [
+            "2025-10-10",
+            0
+          ],
+          [
+            "2025-10-11",
+            0
+          ],
+          [
+            "2025-10-12",
+            0
+          ],
+          [
+            "2025-10-13",
+            0
+          ],
+          [
+            "2025-10-14",
+            0
+          ],
+          [
+            "2025-10-15",
+            0
+          ],
+          [
+            "2025-10-16",
+            0
+          ],
+          [
+            "2025-10-17",
+            0
+          ],
+          [
+            "2025-10-18",
+            0
+          ],
+          [
+            "2025-10-19",
+            0
+          ],
+          [
+            "2025-10-20",
+            0
+          ],
+          [
+            "2025-10-21",
+            0
+          ],
+          [
+            "2025-10-22",
+            0
+          ],
+          [
+            "2025-10-23",
+            0
+          ],
+          [
+            "2025-10-24",
+            0
+          ],
+          [
+            "2025-10-25",
+            0
+          ],
+          [
+            "2025-10-26",
+            0
+          ],
+          [
+            "2025-10-27",
+            0
+          ],
+          [
+            "2025-10-28",
+            0
+          ],
+          [
+            "2025-10-29",
+            0
+          ],
+          [
+            "2025-10-30",
+            0
+          ],
+          [
+            "2025-10-31",
+            0
+          ],
+          [
+            "2025-11-01",
+            0
+          ],
+          [
+            "2025-11-02",
+            0
+          ],
+          [
+            "2025-11-03",
+            0
+          ],
+          [
+            "2025-11-04",
+            0
+          ],
+          [
+            "2025-11-05",
+            0
+          ],
+          [
+            "2025-11-06",
+            0
+          ],
+          [
+            "2025-11-07",
+            0
+          ],
+          [
+            "2025-11-08",
+            0
+          ],
+          [
+            "2025-11-09",
+            0
+          ],
+          [
+            "2025-11-10",
+            0
+          ],
+          [
+            "2025-11-11",
+            0
+          ],
+          [
+            "2025-11-12",
+            0
+          ],
+          [
+            "2025-11-13",
+            0
+          ],
+          [
+            "2025-11-14",
+            0
+          ],
+          [
+            "2025-11-15",
+            0
+          ],
+          [
+            "2025-11-16",
+            0
+          ],
+          [
+            "2025-11-17",
+            0
+          ],
+          [
+            "2025-11-18",
+            0
+          ],
+          [
+            "2025-11-19",
+            0
+          ],
+          [
+            "2025-11-20",
+            0
+          ],
+          [
+            "2025-11-21",
+            0
+          ],
+          [
+            "2025-11-22",
+            0
+          ],
+          [
+            "2025-11-23",
+            0
+          ],
+          [
+            "2025-11-24",
+            0
+          ],
+          [
+            "2025-11-25",
+            0
+          ],
+          [
+            "2025-11-26",
+            0
+          ],
+          [
+            "2025-11-27",
+            0
+          ],
+          [
+            "2025-11-28",
+            0
+          ],
+          [
+            "2025-11-29",
+            0
+          ],
+          [
+            "2025-11-30",
+            0
+          ],
+          [
+            "2025-12-01",
+            0
+          ],
+          [
+            "2025-12-02",
+            0
+          ],
+          [
+            "2025-12-03",
+            0
+          ],
+          [
+            "2025-12-04",
+            0
+          ],
+          [
+            "2025-12-05",
+            0
+          ]
+        ]
+      },
+      "releases": [
+        {
+          "repo": "Noetrium",
+          "tag": "v1.0.0",
+          "name": "Noetrium v1.0.0",
+          "url": "https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0",
+          "published_at": "2026-10-13T18:03:33Z",
+          "prerelease": false
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.5.0",
+          "name": "Charterion v0.5.0",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0",
+          "published_at": "2026-08-31T12:07:20Z",
+          "prerelease": false
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.4.1",
+          "name": "Charterion v0.4.1",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1",
+          "published_at": "2026-08-31T11:09:38Z",
+          "prerelease": false
+        },
+        {
+          "repo": "math_modeling-agent",
+          "tag": "v1.0",
+          "name": "论文库 v1.0 — 按模型类型六分类",
+          "url": "https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0",
+          "published_at": "2026-05-11T10:44:39Z",
+          "prerelease": false
+        }
+      ]
+    },
+    "adoption": {
+      "stars": {
+        "history": [
+          {
+            "date": "2026-09-20",
+            "total": 11
+          },
+          {
+            "date": "2026-09-24",
+            "total": 12
+          },
+          {
+            "date": "2026-12-04",
+            "total": 13
+          }
+        ]
+      },
+      "repositories": [
+        {
+          "name": "Structologics",
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
+          "name": "MCFig",
+          "stars": 1,
+          "forks": 1,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
+          "name": "vehicle-window-restoration",
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
+          "name": "Noetrium",
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
+          "name": "AnchorBell",
+          "stars": 3,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 1
+        },
+        {
+          "name": "Charterion",
+          "stars": 5,
+          "forks": 3,
+          "subscribers": 0,
+          "openIssues": 1
+        },
+        {
+          "name": "math_modeling-agent",
+          "stars": 1,
+          "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0
+        }
+      ]
+    },
+    "archive": {
+      "repositories": [
+        {
+          "name": "Structologics",
+          "createdAt": "2026-12-04T00:33:53Z",
+          "pushedAt": "2026-12-04T19:20:31Z"
+        },
+        {
+          "name": "MCFig",
+          "createdAt": "2026-12-02T14:03:09Z",
+          "pushedAt": "2026-12-02T15:14:16Z"
+        },
+        {
+          "name": "vehicle-window-restoration",
+          "createdAt": "2026-09-10T08:43:28Z",
+          "pushedAt": "2026-11-26T09:13:25Z"
+        },
+        {
+          "name": "Noetrium",
+          "createdAt": "2026-10-13T17:13:41Z",
+          "pushedAt": "2026-10-13T17:59:08Z"
+        },
+        {
+          "name": "AnchorBell",
+          "createdAt": "2026-09-01T04:51:02Z",
+          "pushedAt": "2026-09-21T03:05:43Z"
+        },
+        {
+          "name": "Charterion",
+          "createdAt": "2026-08-29T16:31:53Z",
+          "pushedAt": "2026-09-21T03:03:11Z"
+        },
+        {
+          "name": "math_modeling-agent",
+          "createdAt": "2026-05-10T15:46:40Z",
+          "pushedAt": "2026-05-23T10:05:48Z"
+        }
+      ],
+      "releases": [
+        {
+          "repo": "Noetrium",
+          "tag": "v1.0.0",
+          "name": "Noetrium v1.0.0",
+          "url": "https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0",
+          "published_at": "2026-10-13T18:03:33Z",
+          "prerelease": false
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.5.0",
+          "name": "Charterion v0.5.0",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.5.0",
+          "published_at": "2026-08-31T12:07:20Z",
+          "prerelease": false
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.4.1",
+          "name": "Charterion v0.4.1",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.4.1",
+          "published_at": "2026-08-31T11:09:38Z",
+          "prerelease": false
+        },
+        {
+          "repo": "math_modeling-agent",
+          "tag": "v1.0",
+          "name": "论文库 v1.0 — 按模型类型六分类",
+          "url": "https://github.com/Xalzeroph/math_modeling-agent/releases/tag/v1.0",
+          "published_at": "2026-05-11T10:44:39Z",
+          "prerelease": false
+        }
+      ]
+    },
+    "navigation": {
+      "selection": {
+        "policy": "adaptive-coverage-v1",
+        "diagnostics": {
+          "systems": {
+            "count": 6,
+            "coverage": 0.9007180860572161,
+            "entropy": 0.9843360346034191,
+            "targetCoverage": 0.9374937655365471
+          },
+          "languages": {
+            "count": 1,
+            "coverage": 0.8426143083632317,
+            "entropy": 0.25015508668708347,
+            "targetCoverage": 0.8200248138699334
+          },
+          "researchSignals": {
+            "count": 10,
+            "coverage": 0.40657528841212337,
+            "entropy": 0.846316688333356,
+            "targetCoverage": 0.915410670133337
+          },
+          "recentRepositories": {
+            "count": 6,
+            "coverage": 0.9761043162783732,
+            "entropy": 0.9240370047831951,
+            "targetCoverage": 0.9278459207653112
+          },
+          "contributorProjects": {
+            "count": 3,
+            "coverage": 1,
+            "entropy": 0.9932464396219164,
+            "targetCoverage": 0.9389194303395066
+          },
+          "collaborationRepositories": {
+            "count": 3,
+            "coverage": 1,
+            "entropy": 0.9919407005510407,
+            "targetCoverage": 0.9387105120881665
+          },
+          "collaborationPullRequests": {
+            "count": 4,
+            "coverage": 0.8997223645615097,
+            "entropy": 0.7367569110954045,
+            "targetCoverage": 0.8978811057752647
+          },
+          "releases": {
+            "count": 4,
+            "coverage": 1,
+            "entropy": 0.9678103940798608,
+            "targetCoverage": 0.9348496630527777
+          },
+          "publications": {
+            "count": 0,
+            "coverage": 0,
+            "entropy": 0,
+            "targetCoverage": 0
+          },
+          "writing": {
+            "count": 0,
+            "coverage": 0,
+            "entropy": 0,
+            "targetCoverage": 0
+          },
+          "longView": {
+            "count": 7
+          }
+        },
+        "systems": [
+          "Charterion",
+          "AnchorBell",
+          "MCFig",
+          "Structologics",
+          "vehicle-window-restoration",
+          "Noetrium"
+        ],
+        "languages": [
+          "Python"
+        ],
+        "researchSignals": [
+          "ai-agents",
+          "llm-agents",
+          "multi-agent",
+          "reproducibility",
+          "ai-research",
+          "mathematics",
+          "research-tools",
+          "scientific-computing",
+          "agent",
+          "chatgpt"
+        ],
+        "recentRepositories": [
+          "Structologics",
+          "MCFig",
+          "vehicle-window-restoration",
+          "Noetrium",
+          "AnchorBell",
+          "Charterion"
+        ],
+        "portfolioRepositories": [
+          "Charterion",
+          "AnchorBell",
+          "MCFig",
+          "Structologics",
+          "vehicle-window-restoration",
+          "Noetrium"
+        ],
+        "contributorProjects": [
+          "HKUDS/nanobot",
+          "OpenHands/OpenHands",
+          "isaac-sim/IsaacLab"
+        ],
+        "collaborationRepositories": [
+          "HKUDS/nanobot",
+          "OpenHands/OpenHands",
+          "isaac-sim/IsaacLab"
+        ],
+        "collaborationPullRequests": [
+          [
+            "isaac-sim/IsaacLab",
+            7901
+          ],
+          [
+            "OpenHands/OpenHands",
+            17542
+          ],
+          [
+            "HKUDS/nanobot",
+            5867
+          ],
+          [
+            "browser-use/browser-harness",
+            835
+          ]
+        ],
+        "releases": [
+          [
+            "Noetrium",
+            "v1.0.0"
+          ],
+          [
+            "Charterion",
+            "v0.5.0"
+          ],
+          [
+            "Charterion",
+            "v0.4.1"
+          ],
+          [
+            "math_modeling-agent",
+            "v1.0"
+          ]
+        ],
+        "publications": [],
+        "writing": [],
+        "longView": [
+          "math_modeling-agent",
+          "Charterion",
+          "AnchorBell",
+          "vehicle-window-restoration",
+          "Noetrium",
+          "MCFig",
+          "Structologics"
+        ]
+      }
+    }
+  },
+  "generatedAt": "2026-12-05T19:16:06.003Z"
+}

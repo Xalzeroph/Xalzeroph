@@ -1,0 +1,45 @@
+{
+  "encoder": "ff8c9e0d384dbd23f061ba31abb596bb071861946c0a7fc8bf6d883c5b060b20",
+  "files": {
+    "composition-dark.png": {
+      "source": "9ee5f9657597af7f41d142080e47bfd21d9451eedf2c4c0e950aaef801aabed7",
+      "file": "composition-dark.webp",
+      "mime": "image/webp"
+    },
+    "composition-light.png": {
+      "source": "8a481c73365de641b68e201e405a883bad1b3580697a6d8fd7641b034ddfa0df",
+      "file": "composition-light.webp",
+      "mime": "image/webp"
+    },
+    "hero-art-dark.png": {
+      "source": "338e7bd9bfd7788850c2651565a30d927085f916e83a5e9b33a5a6994c20c3e3",
+      "file": "hero-art-dark.webp",
+      "mime": "image/webp"
+    },
+    "hero-art-light.png": {
+      "source": "171dcc22692911ed61560a11e525b5c8a017446f1ca3b9762774c07f7021f08d",
+      "file": "hero-art-light.webp",
+      "mime": "image/webp"
+    },
+    "theory-dark.png": {
+      "source": "c15fa5d617ef299406aa0082c15ca8357c7d9dd6f1e3a579d49fd3d249282542",
+      "file": "theory-dark.webp",
+      "mime": "image/webp"
+    },
+    "theory-light.png": {
+      "source": "5ba7aebe4dd11105aa6ad4ed990413eb83be13f57932397a240572bfdc914af9",
+      "file": "theory-light.webp",
+      "mime": "image/webp"
+    },
+    "works-dark.png": {
+      "source": "14e368bcfb18f718ff99631e1bf70b1a551aaba084c1ecb7f71b984fa05b4eaf",
+      "file": "works-dark.webp",
+      "mime": "image/webp"
+    },
+    "works-light.png": {
+      "source": "241aaeec658188d940369a21c70035bf1ff6198653f49ccb97c777dd2820472e",
+      "file": "works-light.webp",
+      "mime": "image/webp"
+    }
+  }
+}

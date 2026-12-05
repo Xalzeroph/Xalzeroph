@@ -1,0 +1,187 @@
+name: Update profile
+
+on:
+  issue_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "assets/naiwa/**"
+      - "huggingface/**"
+      - ".github/workflows/publish-huggingface.yml"
+      - ".github/workflows/update-profile.yml"
+      - ".github/workflows/profile-integrity.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "README.zh-CN.md"
+      - "scripts/**"
+      - "assets/naiwa/**"
+      - ".github/workflows/update-profile.yml"
+      - ".github/workflows/profile-integrity.yml"
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('profile-preview-{0}', github.event.pull_request.number) || 'profile-writer' }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'issue_comment' || (!github.event.issue.pull_request && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.body, '<!-- living-traces -->'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
+
+      - name: Sync latest main for writer runs
+        if: github.event_name != 'pull_request'
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
+
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: "22"
+
+      - name: Reconcile Living Traces visitor state
+        id: traces
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/profile-living-traces.mjs --sync
+
+      - name: Plan incremental profile update
+        id: plan
+        run: node scripts/profile-build-plan.mjs
+
+      - name: Acquire normalize and render public profile state
+        if: steps.plan.outputs.refresh == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+        run: node scripts/update-profile.mjs
+
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.refresh == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: scripts/profile-source-requirements.txt
+
+      - name: Install static source grammars
+        if: steps.plan.outputs.refresh == 'true'
+        run: python -m pip install -r scripts/profile-source-requirements.txt
+
+      - name: Derive history events graph metrics and archive
+        if: steps.plan.outputs.refresh == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
+          FORCE_PROFILE_PLATFORM: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+        run: node scripts/update-profile-platform.mjs
+
+      - name: Plan changed three-dimensional scenes
+        if: github.event_name != 'issue_comment'
+        id: atelier-plan
+        run: echo "render=$(python scripts/atelier-scenes.py --plan .)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the Blender LTS renderer
+        if: steps.atelier-plan.outputs.render == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/blender-4.5.15-linux-x64
+          key: blender-4.5.15-linux-x64
+
+      - name: Install the pinned Blender renderer
+        if: steps.atelier-plan.outputs.render == 'true'
+        run: |
+          if [ ! -x "$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" ]; then
+            curl --fail --location --retry 2 https://mirror.blender.org/release/Blender4.5/blender-4.5.15-linux-x64.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          fi
+
+      - name: Generate changed native 3D scenes
+        if: steps.atelier-plan.outputs.render == 'true'
+        run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python scripts/atelier-scenes.py -- "$PWD"'
+
+      # Naiwa's sparse registered costumes use the same Pillow encoder as
+      # the static raster delivery pipeline, even on data-only updates.
+      - name: Install shared image encoder
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        run: python -m pip install Pillow==13.0.0 numpy==2.5.5 opencv-python-headless==5.1.0.95
+
+      - name: Recover high-density Naiwa atlases from pinned source frames
+        if: github.event_name != 'issue_comment'
+        run: |
+          if [ "$(python scripts/build-naiwa-assets.py assets/naiwa --plan)" = "true" ]; then
+            python scripts/build-naiwa-assets.py assets/naiwa
+          fi
+
+      - name: Compose bilingual structural atelier
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        run: node scripts/apply-profile-art-direction.mjs
+
+      - name: Validate generated profile before publication
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        run: |
+          node scripts/validate-profile-snapshot.mjs
+          node scripts/validate-profile.mjs
+          node scripts/validate-profile-platform.mjs
+
+      - name: Upload generated profile preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7.0.1
+        with:
+          name: profile-generated-preview
+          path: |
+            README.md
+            README.zh-CN.md
+            profile-data.json
+            .profile-state.json
+            .profile-platform-state.json
+            data/profile/
+            assets/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+
+      - name: Commit generated profile
+        if: github.event_name != 'pull_request' && (github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true')
+        run: |
+          if [ -z "$(git status --porcelain -- README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json)" ]; then
+            echo "Repository snapshot unchanged; nothing to commit."
+            exit 0
+          fi
+
+          git fetch origin main
+          current_head="$(git rev-parse HEAD)"
+          remote_head="$(git rev-parse origin/main)"
+          if [ "$remote_head" != "$current_head" ]; then
+            echo "main advanced from $current_head to $remote_head while this run was rendering."
+            echo "Skipping a stale generated commit; the newer writer run owns publication."
+            exit 0
+          fi
+
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+
+          git add README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json
+          if git diff --cached --quiet; then
+            echo "Repository snapshot unchanged after staging; nothing to commit."
+            exit 0
+          fi
+
+          git commit -m "Update profile data"
+          git push origin HEAD:main

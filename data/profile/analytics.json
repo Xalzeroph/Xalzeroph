@@ -1,0 +1,156 @@
+{
+  "contract": "deterministic-profile-analytics-v1",
+  "growth": {
+    "starsPerDay": 0,
+    "followersPerDay": 1,
+    "forksPerDay": 2
+  },
+  "activity": {
+    "contributionDensity": 5.884932,
+    "activeDayRatio": 0,
+    "burstiness": 0,
+    "activeRepositoryRatio": 0.428571,
+    "medianRepositoryInactivityDays": 53.053
+  },
+  "diversity": {
+    "languageEntropy": 0.250155,
+    "researchTopicEntropy": 0.912469,
+    "technologyEntropy": 0.924799
+  },
+  "portfolio": {
+    "starGini": 0.351648,
+    "topRepositoryStarShare": 0.384615,
+    "weightedAgeDays": 79.363,
+    "repositories": 7,
+    "nextStarMilestone": 25,
+    "epochs": [
+      {
+        "year": "2026",
+        "count": 7
+      }
+    ]
+  },
+  "adoption": {
+    "stars": 13,
+    "subscribers": 0,
+    "openIssues": 2,
+    "starsPerRepositoryYear": 1.857143
+  },
+  "shipping": {
+    "releasesPerMonth": 0.333333,
+    "releases365": 4
+  },
+  "collaboration": {
+    "externalityRatio": 0.097479,
+    "indexedExternalPullRequests": 232
+  },
+  "workflowHealth": {
+    "repositoriesObserved": 3,
+    "completed": 26,
+    "successes": 19,
+    "failures": 6,
+    "successRate": 0.730769,
+    "byRepository": [
+      {
+        "repository": "Noetrium",
+        "sample": 6,
+        "completed": 6,
+        "successes": 3,
+        "failures": 3,
+        "successRate": 0.5,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-10-13T18:02:14Z",
+        "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
+      },
+      {
+        "repository": "AnchorBell",
+        "sample": 10,
+        "completed": 10,
+        "successes": 8,
+        "failures": 1,
+        "successRate": 0.8,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-09-23T15:44:19Z",
+        "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
+      },
+      {
+        "repository": "Charterion",
+        "sample": 10,
+        "completed": 10,
+        "successes": 8,
+        "failures": 2,
+        "successRate": 0.8,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-09-21T09:01:40Z",
+        "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
+      }
+    ]
+  },
+  "technologies": [
+    {
+      "name": "Python",
+      "count": 5
+    },
+    {
+      "name": "Node.js",
+      "count": 2
+    },
+    {
+      "name": "NumPy",
+      "count": 2
+    },
+    {
+      "name": "PyTorch",
+      "count": 2
+    },
+    {
+      "name": "Rust",
+      "count": 2
+    },
+    {
+      "name": "Docker",
+      "count": 1
+    },
+    {
+      "name": "Docker Compose",
+      "count": 1
+    },
+    {
+      "name": "TypeScript",
+      "count": 1
+    }
+  ],
+  "repositoryMomentum": [
+    {
+      "repository": "Structologics",
+      "score": 0.687954
+    },
+    {
+      "repository": "MCFig",
+      "score": 0.669724
+    },
+    {
+      "repository": "vehicle-window-restoration",
+      "score": 0.661449
+    },
+    {
+      "repository": "Charterion",
+      "score": 0.529674
+    },
+    {
+      "repository": "Noetrium",
+      "score": 0.527957
+    },
+    {
+      "repository": "AnchorBell",
+      "score": 0.491642
+    },
+    {
+      "repository": "math_modeling-agent",
+      "score": 0.257995
+    }
+  ]
+}

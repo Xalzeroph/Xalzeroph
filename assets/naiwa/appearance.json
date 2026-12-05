@@ -1,0 +1,1007 @@
+{
+  "raster": {
+    "readingPixels": {
+      "desktop": 76,
+      "mobile": 70
+    },
+    "devicePixelRatio": 3,
+    "standingRatio": 0.75
+  },
+  "materials": {
+    "woven": {
+      "ease": 0.018,
+      "thickness": 0.019,
+      "roughness": 0.82,
+      "flex": 0.76,
+      "fold": 0.52,
+      "weave": 18,
+      "sheen": 0.13
+    },
+    "tailored": {
+      "ease": 0.014,
+      "thickness": 0.026,
+      "roughness": 0.72,
+      "flex": 0.38,
+      "fold": 0.32,
+      "weave": 15,
+      "sheen": 0.19
+    },
+    "soft": {
+      "ease": 0.032,
+      "thickness": 0.029,
+      "roughness": 0.89,
+      "flex": 0.93,
+      "fold": 0.81,
+      "weave": 13,
+      "sheen": 0.1
+    },
+    "leather": {
+      "ease": 0.023,
+      "thickness": 0.043,
+      "roughness": 0.55,
+      "flex": 0.18,
+      "fold": 0.18,
+      "weave": 7,
+      "sheen": 0.31
+    },
+    "ribbon": {
+      "ease": 0.015,
+      "thickness": 0.018,
+      "roughness": 0.62,
+      "flex": 0.66,
+      "fold": 0.65,
+      "weave": 12,
+      "sheen": 0.26
+    },
+    "metal": {
+      "ease": 0.006,
+      "thickness": 0.029,
+      "roughness": 0.27,
+      "flex": 0.08,
+      "fold": 0.04,
+      "weave": 0,
+      "sheen": 0.66
+    },
+    "botanical": {
+      "ease": 0.01,
+      "thickness": 0.023,
+      "roughness": 0.75,
+      "flex": 0.48,
+      "fold": 0.2,
+      "weave": 8,
+      "sheen": 0.18
+    }
+  },
+  "roles": {
+    "cosmos": {
+      "base": [
+        37,
+        49,
+        78
+      ],
+      "layers": [
+        {
+          "color": "base",
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.22,
+              0.89
+            ],
+            "w": 1.08,
+            "opening": 0.22,
+            "taper": 0.1
+          },
+          "material": "soft",
+          "pattern": [
+            {
+              "type": "dots",
+              "color": [
+                183,
+                197,
+                226
+              ],
+              "frequency": [
+                3,
+                7
+              ],
+              "width": 0.1,
+              "strength": 0.85
+            }
+          ],
+          "front": 0,
+          "wrap": true
+        },
+        {
+          "color": [
+            183,
+            197,
+            226
+          ],
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.232,
+              0.266
+            ],
+            "w": 0.99,
+            "u": 0,
+            "slope": 0,
+            "mirror": false
+          },
+          "material": "ribbon",
+          "pattern": [],
+          "front": 0,
+          "mount": "garment"
+        }
+      ],
+      "crown": {
+        "material": "metal",
+        "paths": [
+          {
+            "type": "line",
+            "color": [
+              158,
+              170,
+              199
+            ],
+            "points": [
+              [
+                0.85,
+                0.25
+              ],
+              [
+                0.8336674883427458,
+                0.19537470983548408
+              ],
+              [
+                0.7852976026345937,
+                0.14284863893777486
+              ],
+              [
+                0.7067491704571635,
+                0.09444033475451138
+              ],
+              [
+                0.6010407640085654,
+                0.0520101012677667
+              ],
+              [
+                0.4722346980666619,
+                0.017188508555287307
+              ],
+              [
+                0.32528091751032634,
+                -0.008686269103160338
+              ],
+              [
+                0.16582677371370907,
+                -0.024619878512904536
+              ],
+              [
+                5.204748896376251e-17,
+                -0.030000000000000027
+              ],
+              [
+                -0.16582677371370896,
+                -0.024619878512904536
+              ],
+              [
+                -0.3252809175103263,
+                -0.008686269103160338
+              ],
+              [
+                -0.47223469806666163,
+                0.017188508555287252
+              ],
+              [
+                -0.6010407640085653,
+                0.05201010126776667
+              ],
+              [
+                -0.7067491704571636,
+                0.09444033475451138
+              ],
+              [
+                -0.7852976026345937,
+                0.14284863893777483
+              ],
+              [
+                -0.8336674883427458,
+                0.195374709835484
+              ],
+              [
+                -0.85,
+                0.24999999999999997
+              ]
+            ],
+            "width": 0.1
+          },
+          {
+            "type": "polygon",
+            "color": [
+              224,
+              219,
+              244
+            ],
+            "points": [
+              [
+                0.55,
+                -0.65
+              ],
+              [
+                0.65,
+                -0.39
+              ],
+              [
+                0.93,
+                -0.29
+              ],
+              [
+                0.65,
+                -0.19
+              ],
+              [
+                0.55,
+                0.07
+              ],
+              [
+                0.45,
+                -0.19
+              ],
+              [
+                0.17,
+                -0.29
+              ],
+              [
+                0.45,
+                -0.39
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "works": {
+      "base": [
+        73,
+        102,
+        133
+      ],
+      "layers": [
+        {
+          "color": "base",
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.27,
+              0.96
+            ],
+            "w": 1.08,
+            "opening": 0,
+            "taper": 0.1
+          },
+          "material": "woven",
+          "pattern": [
+            {
+              "type": "plaid",
+              "colors": [
+                [
+                  31,
+                  48,
+                  67
+                ],
+                [
+                  174,
+                  159,
+                  131
+                ]
+              ],
+              "frequency": [
+                3,
+                7
+              ],
+              "width": 0.18,
+              "strength": [
+                0.72,
+                0.52
+              ]
+            }
+          ],
+          "front": 0,
+          "wrap": true,
+          "sleeveLength": 0.13
+        },
+        {
+          "color": [
+            210,
+            217,
+            213
+          ],
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.3,
+              0.82
+            ],
+            "w": 0.045,
+            "u": 0,
+            "slope": 0,
+            "mirror": false
+          },
+          "material": "ribbon",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        },
+        {
+          "color": [
+            49,
+            70,
+            94
+          ],
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.49,
+              0.67
+            ],
+            "w": 0.18,
+            "opening": 0,
+            "u": 0.36
+          },
+          "material": "tailored",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        },
+        {
+          "color": [
+            218,
+            224,
+            223
+          ],
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.43,
+              0.57
+            ],
+            "w": 0.035,
+            "u": 0.4,
+            "slope": 0,
+            "mirror": false
+          },
+          "material": "metal",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        }
+      ]
+    },
+    "contributions": {
+      "base": [
+        205,
+        105,
+        43
+      ],
+      "layers": [
+        {
+          "color": [
+            91,
+            62,
+            37
+          ],
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.3,
+              0.78
+            ],
+            "w": 0.065,
+            "u": 0.1,
+            "slope": 1.8,
+            "mirror": false
+          },
+          "material": "leather",
+          "pattern": [],
+          "front": 0
+        },
+        {
+          "color": [
+            123,
+            83,
+            51
+          ],
+          "shape": {
+            "type": "ellipse",
+            "u": 0.43,
+            "t": 0.69,
+            "rx": 0.27,
+            "ry": 0.13
+          },
+          "material": "leather",
+          "pattern": [],
+          "front": 0
+        },
+        {
+          "color": [
+            187,
+            119,
+            61
+          ],
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.62,
+              0.67
+            ],
+            "w": 0.23,
+            "u": 0.43,
+            "slope": 0,
+            "mirror": false
+          },
+          "material": "leather",
+          "pattern": [],
+          "front": 0
+        },
+        {
+          "color": "base",
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.24,
+              0.39
+            ],
+            "w": 0.96,
+            "u": 0,
+            "slope": 0,
+            "mirror": false
+          },
+          "material": "soft",
+          "pattern": [],
+          "front": 0
+        },
+        {
+          "color": "base",
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.34,
+              0.66
+            ],
+            "w": 0.2,
+            "u": 0.4,
+            "slope": -0.36,
+            "mirror": false
+          },
+          "material": "soft",
+          "pattern": [],
+          "front": 0
+        },
+        {
+          "color": [
+            240,
+            174,
+            94
+          ],
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.245,
+              0.28
+            ],
+            "w": 0.92,
+            "u": 0,
+            "slope": 0,
+            "mirror": false
+          },
+          "material": "ribbon",
+          "pattern": [],
+          "front": 0
+        }
+      ]
+    },
+    "impact": {
+      "base": [
+        130,
+        37,
+        57
+      ],
+      "layers": [
+        {
+          "color": "base",
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.23,
+              0.91
+            ],
+            "w": 1.08,
+            "opening": 0.24,
+            "taper": 0.1
+          },
+          "material": "tailored",
+          "pattern": [],
+          "front": 0,
+          "wrap": true
+        },
+        {
+          "color": [
+            225,
+            185,
+            82
+          ],
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.245,
+              0.278
+            ],
+            "w": 0.96,
+            "u": 0,
+            "slope": 0,
+            "mirror": false
+          },
+          "material": "ribbon",
+          "pattern": [],
+          "front": 0,
+          "mount": "garment"
+        },
+        {
+          "color": [
+            225,
+            185,
+            82
+          ],
+          "shape": {
+            "type": "ellipse",
+            "u": 0,
+            "t": 0.32,
+            "rx": 0.13,
+            "ry": 0.045
+          },
+          "material": "metal",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        }
+      ],
+      "crown": {
+        "material": "metal",
+        "paths": [
+          {
+            "type": "line",
+            "color": [
+              150,
+              109,
+              39
+            ],
+            "points": [
+              [
+                -0.22,
+                0.1
+              ],
+              [
+                -0.66,
+                0.08
+              ],
+              [
+                -0.93,
+                -0.34
+              ]
+            ],
+            "width": 0.1
+          },
+          {
+            "type": "polygon",
+            "color": [
+              238,
+              198,
+              86
+            ],
+            "points": [
+              [
+                -0.37,
+                0.08
+              ],
+              [
+                -0.6699999999999999,
+                -0.19
+              ],
+              [
+                -0.48,
+                0.13
+              ]
+            ]
+          },
+          {
+            "type": "polygon",
+            "color": [
+              238,
+              198,
+              86
+            ],
+            "points": [
+              [
+                -0.5700000000000001,
+                -0.020000000000000004
+              ],
+              [
+                -0.8700000000000001,
+                -0.29000000000000004
+              ],
+              [
+                -0.68,
+                0.03
+              ]
+            ]
+          },
+          {
+            "type": "polygon",
+            "color": [
+              238,
+              198,
+              86
+            ],
+            "points": [
+              [
+                -0.77,
+                -0.12000000000000001
+              ],
+              [
+                -1.07,
+                -0.39
+              ],
+              [
+                -0.88,
+                -0.07
+              ]
+            ]
+          },
+          {
+            "type": "line",
+            "color": [
+              150,
+              109,
+              39
+            ],
+            "points": [
+              [
+                0.22,
+                0.1
+              ],
+              [
+                0.66,
+                0.08
+              ],
+              [
+                0.93,
+                -0.34
+              ]
+            ],
+            "width": 0.1
+          },
+          {
+            "type": "polygon",
+            "color": [
+              238,
+              198,
+              86
+            ],
+            "points": [
+              [
+                0.37,
+                0.08
+              ],
+              [
+                0.6699999999999999,
+                -0.19
+              ],
+              [
+                0.48,
+                0.13
+              ]
+            ]
+          },
+          {
+            "type": "polygon",
+            "color": [
+              238,
+              198,
+              86
+            ],
+            "points": [
+              [
+                0.5700000000000001,
+                -0.020000000000000004
+              ],
+              [
+                0.8700000000000001,
+                -0.29000000000000004
+              ],
+              [
+                0.68,
+                0.03
+              ]
+            ]
+          },
+          {
+            "type": "polygon",
+            "color": [
+              238,
+              198,
+              86
+            ],
+            "points": [
+              [
+                0.77,
+                -0.12000000000000001
+              ],
+              [
+                1.07,
+                -0.39
+              ],
+              [
+                0.88,
+                -0.07
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "evolution": {
+      "base": [
+        83,
+        119,
+        66
+      ],
+      "layers": [
+        {
+          "color": "base",
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.43,
+              0.91
+            ],
+            "w": 1.08,
+            "opening": 0,
+            "taper": 0.1
+          },
+          "material": "woven",
+          "pattern": [],
+          "front": 0,
+          "wrap": true
+        },
+        {
+          "color": "base",
+          "shape": {
+            "type": "strip",
+            "t": [
+              0.26,
+              0.55
+            ],
+            "w": 0.12,
+            "u": 0.44,
+            "slope": 0,
+            "mirror": true
+          },
+          "material": "woven",
+          "pattern": [],
+          "front": 0,
+          "mount": "fitted"
+        },
+        {
+          "color": [
+            136,
+            161,
+            104
+          ],
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.56,
+              0.7
+            ],
+            "w": 0.34,
+            "opening": 0
+          },
+          "material": "tailored",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        },
+        {
+          "color": [
+            221,
+            190,
+            115
+          ],
+          "shape": {
+            "type": "ellipse",
+            "u": 0.44,
+            "t": 0.45,
+            "rx": 0.07,
+            "ry": 0.036
+          },
+          "material": "metal",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        },
+        {
+          "color": [
+            221,
+            190,
+            115
+          ],
+          "shape": {
+            "type": "ellipse",
+            "u": -0.44,
+            "t": 0.45,
+            "rx": 0.07,
+            "ry": 0.036
+          },
+          "material": "metal",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        }
+      ],
+      "crown": {
+        "material": "botanical",
+        "paths": [
+          {
+            "type": "line",
+            "color": [
+              58,
+              104,
+              44
+            ],
+            "points": [
+              [
+                0,
+                0.2
+              ],
+              [
+                0,
+                -0.8
+              ]
+            ],
+            "width": 0.13
+          },
+          {
+            "type": "polygon",
+            "color": [
+              116,
+              163,
+              77
+            ],
+            "points": [
+              [
+                0,
+                -0.48
+              ],
+              [
+                -0.58,
+                -0.98
+              ],
+              [
+                -0.61,
+                -0.51
+              ]
+            ]
+          },
+          {
+            "type": "polygon",
+            "color": [
+              76,
+              134,
+              55
+            ],
+            "points": [
+              [
+                0,
+                -0.52
+              ],
+              [
+                0.6,
+                -1.03
+              ],
+              [
+                0.5,
+                -0.5
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "about": {
+      "base": [
+        62,
+        68,
+        82
+      ],
+      "layers": [
+        {
+          "color": "base",
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.29,
+              0.91
+            ],
+            "w": 1.08,
+            "opening": 0,
+            "taper": 0.1
+          },
+          "material": "tailored",
+          "pattern": [],
+          "front": 0,
+          "wrap": true,
+          "sleeveLength": 0.15
+        },
+        {
+          "color": [
+            223,
+            216,
+            198
+          ],
+          "shape": {
+            "type": "panel",
+            "t": [
+              0.29,
+              0.59
+            ],
+            "w": 0.27,
+            "opening": 0,
+            "taper": 0.65
+          },
+          "material": "woven",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        },
+        {
+          "color": [
+            108,
+            43,
+            61
+          ],
+          "shape": {
+            "type": "ellipse",
+            "u": 0,
+            "t": 0.315,
+            "rx": 0.29,
+            "ry": 0.047
+          },
+          "material": "ribbon",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        },
+        {
+          "color": [
+            217,
+            189,
+            121
+          ],
+          "shape": {
+            "type": "ellipse",
+            "u": -0.38,
+            "t": 0.43,
+            "rx": 0.1,
+            "ry": 0.035
+          },
+          "material": "metal",
+          "pattern": [],
+          "front": 1,
+          "mount": "garment"
+        }
+      ]
+    }
+  }
+}
