@@ -349,26 +349,37 @@ function population(surfaces,random){
 // descriptors; time allocation is balanced against empirical clip duration.
 // No hand-tuned emotion-specific action weights.
 function behavior(random,model){
- const time=new Map();
+ // Measure actual played clips, rather than treating all stationary
+ // gestures as recovery or counting overlapping action bundles separately.
+ const time=new Map(),nameOf=v=>typeof v==='string'?v:v.clip;
  let energy=random(),last=null;
- const update=(seconds,moving)=>{
-  const decay=Math.exp(-seconds/model.restTime);
-  energy=(moving?0:1)+(energy-(moving?0:1))*decay;
+ const update=(seconds,clip,moving)=>{
+  const effort=moving?1:Math.min(1,model.stats.get(clip).activity/model.activityScale);
+  const target=1-effort,decay=Math.exp(-seconds/model.restTime);
+  energy=target+(energy-target)*decay;
+  time.set(clip,(time.get(clip)||0)+seconds);
  };
  const choose=()=>{
   const horizon=model.restSamples[Math.floor(random()*model.restSamples.length)];
-  const sequence=[],used=new Set();let elapsed=0;
+  const sequence=[],used=new Set(),pending=new Map();let elapsed=0;
   do{
    const choices=sequence.length?model.groups.filter(g=>g.activity>0&&!used.has(g.index)&&g.duration<=horizon-elapsed):model.groups;
    const candidate=weightedChoice(choices,g=>{
     const fatigue=1+g.activity/model.activityScale*(1-energy);
-    const exposure=(time.get(g.index)||0)/g.duration;
+    const dose=g.activity*g.duration;
+    const exposure=dose>0?g.sequence.reduce((sum,v)=>{
+     const name=nameOf(v);
+     return sum+model.stats.get(name).activity*((time.get(name)||0)+(pending.get(name)||0));
+    },0)/dose:0;
     const novelty=1/(1+exposure);
     const continuity=last===null?1:1/(1+Math.abs(g.activity-last.activity)/model.activityScale);
     return novelty*continuity/(fatigue*(1+g.seam/model.graph.tolerance));
    },random);
    if(!candidate)break;
-   time.set(candidate.index,(time.get(candidate.index)||0)+candidate.duration);
+   for(const v of candidate.sequence){
+    const name=nameOf(v);
+    pending.set(name,(pending.get(name)||0)+model.stats.get(name).duration);
+   }
    sequence.push(...candidate.sequence);used.add(candidate.index);
    elapsed+=candidate.duration;last=candidate;
   }while(elapsed<horizon);
@@ -403,7 +414,7 @@ function buildTimeline(surfaces,gapDuration,clips,random,hub,model,{startPhase,m
  const add=(s,clip,from,to,duration,loop=false,reverse=false)=>{
   if(duration<=0)return;
   s.segments.push({clip,from,to,at:clock,duration,loop,reverse});clock+=duration;
-  agent.update(duration,clip==='crawl'&&(from.x!==to.x||from.y!==to.y));
+  agent.update(duration,clip,from.x!==to.x||from.y!==to.y);
  };
  const play=(s,clip,p,hold=false,reverse=false)=>{
   add(s,clip,p,p,hold?Math.max(agent.dwell(),clips[clip].duration):clips[clip].duration,hold,reverse);
@@ -487,7 +498,7 @@ function buildTimeline(surfaces,gapDuration,clips,random,hub,model,{startPhase,m
  }else{
   for(const {s,nodes,gap,portal} of circuit(plan,gapDuration,random,model,meetings)){
    visit(s,nodes);
-   if(portal){portals.push({...portal,at:clock,duration:gap});agent.update(gap,true);}
+   if(portal){portals.push({...portal,at:clock,duration:gap});agent.update(gap,'crawl',true);}
    clock+=gap;
   }
  }

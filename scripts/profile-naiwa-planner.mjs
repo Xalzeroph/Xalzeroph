@@ -332,7 +332,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
   if(best){socialSeconds+=best.social;members.push({...route,...best,id:members.length});break;}
   }
  }
- const encounters=[],reactions=[],used=new Set(),windows=[];
+ const encounters=[],reactions=[],locked=new WeakSet(),windows=[];
  for(let i=0;i<members.length;i++)for(let j=0;j<i;j++){
   const A=members[i],B=members[j];
   for(const e of compare(A.reservations,B.reservations,policy)?.encounters??[]){
@@ -340,52 +340,93 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
    windows.push({...e,A,B});
   }
  }
- const actionUse=new Map();
- const prepare=(member,span,surfaceName,time,gesture)=>{
-  const v=span.segment,duration=gesture.duration;
-  if(used.has(v)||!idle.has(v.clip))return null;
-  const surface=member.plan.find(p=>p.name===surfaceName);
-  const start=mod(time+member.phase,total);
-  if(start<v.at-EPS||start+duration>v.at+v.duration+EPS||!surface.segments.includes(v))return null;
-  const pieces=[],left=start-v.at,right=v.at+v.duration-start-duration;
+ const plans=new Map(members.map(m=>[m,new Map(m.plan.map(p=>[p.name,p]))]));
+ // Only an inserted gesture occupies its own interval. The untouched
+ // remainder of the original stationary reservation remains available.
+ const free=(member,span,name,lo,hi)=>{
+  if(!idle.has(span.clip))return [];
+  const surface=plans.get(member).get(name),segments=surface.segments;
+  const local=mod(lo+member.phase,total),end=local+hi-lo;
+  let left=0,right=segments.length;
+  while(left<right){
+   const mid=(left+right)>>1,v=segments[mid];
+   if(v.at+v.duration<=local+EPS)left=mid+1;else right=mid;
+  }
+  const slots=[];
+  for(let i=left;i<segments.length;i++){
+   const v=segments[i];
+   if(v.at>=end-EPS)break;
+   if(locked.has(v)||!idle.has(v.clip))continue;
+   const a=Math.max(local,v.at),b=Math.min(end,v.at+v.duration);
+   if(b-a>EPS)slots.push({member,surface,v,local:a,lo:lo+a-local,hi:lo+b-local});
+  }
+  return slots;
+ };
+ const prepare=(slot,time,gesture)=>{
+  const {member,surface,v}=slot,duration=gesture.duration;
+  if(time<slot.lo-EPS||time+duration>slot.hi+EPS)return null;
+  const start=slot.local+time-slot.lo;
+  const pieces=[],occupied=[],left=start-v.at,right=v.at+v.duration-start-duration;
   if(left>EPS)pieces.push({...v,duration:left});
   let at=start;
   for(const item of gesture.sequence){
    const clip=typeof item==='string'?item:item.clip;
-   pieces.push({...v,clip,at,duration:clips[clip].duration,loop:false,reverse:typeof item==='object'&&item.reverse});
+   const piece={...v,clip,at,duration:clips[clip].duration,loop:false,reverse:typeof item==='object'&&item.reverse};
+   pieces.push(piece);occupied.push(piece);
    at+=clips[clip].duration;
   }
   if(right>EPS)pieces.push({...v,at:start+duration,duration:right});
-  return {surface,v,pieces,member,time,gesture};
+  return {surface,v,pieces,occupied,member,time,gesture};
+ };
+ // Exposure belongs to individuals and their pair relation, not to the
+ // whole population. Reciprocal responses favor comparable motion energy.
+ const individual=new Map(),relations=new Map();
+ const relation=(a,b)=>Math.min(a.id,b.id)+'|'+Math.max(a.id,b.id);
+ const remember=(store,id,key)=>{
+  if(!store.has(id))store.set(id,new Map());
+  const use=store.get(id);use.set(key,(use.get(key)||0)+1);
  };
  const apply=(plan,source,kind)=>{
-  const {surface,v,pieces,member,time,gesture}=plan;
-  surface.segments.splice(surface.segments.indexOf(v),1,...pieces);used.add(v);
+  const {surface,v,pieces,occupied,member,time,gesture}=plan;
+  surface.segments.splice(surface.segments.indexOf(v),1,...pieces);
+  for(const piece of occupied)locked.add(piece);
   const key=JSON.stringify(gesture.sequence);
-  actionUse.set(key,(actionUse.get(key)||0)+1);
+  remember(individual,member.id,key);remember(relations,relation(member,source),key);
   reactions.push({actor:member.id,source:source.id,surface:surface.name,at:time,clip:typeof gesture.sequence[0]==='string'?gesture.sequence[0]:gesture.sequence[0].clip,sequence:gesture.sequence,duration:gesture.duration,kind});
  };
- const select=(span,window)=>{
+ const select=(slot,source,window,reply)=>{
   let best=-Infinity,chosen;
-  for(const g of socialGraph.get(span.clip)??[]){
+  const actorUse=individual.get(slot.member.id),pairUse=relations.get(relation(slot.member,source));
+  for(const g of socialGraph.get(slot.v.clip)??[]){
    if(g.duration>window+EPS)continue;
-   const key=JSON.stringify(g.sequence),weight=g.activity*g.duration/(1+(actionUse.get(key)||0));
+   const key=JSON.stringify(g.sequence),exposure=(actorUse?.get(key)||0)+(pairUse?.get(key)||0);
+   const coherence=reply?Math.min(g.activity,reply.activity)/Math.max(g.activity,reply.activity):1;
+   const weight=g.activity*g.duration*coherence/(1+exposure);
    const score=Math.log(weight)-Math.log(-Math.log(Math.max(Number.EPSILON,random())));
    if(score>best){best=score;chosen=g;}
   }
   return chosen;
  };
  for(const e of windows.sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo))){
-  const span=e.hi-e.lo;
-  if(used.has(e.a.segment)||used.has(e.b.segment))continue;
-  const ga=select(e.a,span-gestureDuration),gb=ga&&select(e.b,span-ga.duration);
-  if(ga&&gb){
-   const first=prepare(e.A,e.a,e.surface,e.lo,ga),second=prepare(e.B,e.b,e.surface,e.lo+ga.duration,gb);
-   if(first&&second){apply(first,e.B,'initiate');apply(second,e.A,'respond');continue;}
+  const A=free(e.A,e.a,e.surface,e.lo,e.hi),B=free(e.B,e.b,e.surface,e.lo,e.hi);
+  let joint=null,i=0,j=0;
+  while(i<A.length&&j<B.length){
+   const a=A[i],b=B[j],lo=Math.max(a.lo,b.lo),hi=Math.min(a.hi,b.hi);
+   if(hi-lo>EPS&&(!joint||hi-lo>joint.hi-joint.lo))joint={a,b,lo,hi};
+   if(a.hi<b.hi-EPS)i++;else if(b.hi<a.hi-EPS)j++;else{i++;j++;}
   }
-  for(const [listener,L,S] of [[e.a,e.A,e.B],[e.b,e.B,e.A]]){
-   const g=select(listener,span),plan=g&&prepare(L,listener,e.surface,e.lo,g);
-   if(plan){apply(plan,S,'acknowledge');break;}
+  if(joint){
+   const {a,b,lo,hi}=joint,span=hi-lo;
+   const ga=select(a,e.B,span-gestureDuration),gb=ga&&select(b,e.A,span-ga.duration,ga);
+   if(ga&&gb){
+    const first=prepare(a,lo,ga),second=prepare(b,lo+ga.duration,gb);
+    if(first&&second){apply(first,e.B,'initiate');apply(second,e.A,'respond');continue;}
+   }
+  }
+  const singles=[...A.map(a=>[a,e.B]),...B.map(b=>[b,e.A])].sort((a,b)=>(b[0].hi-b[0].lo)-(a[0].hi-a[0].lo));
+  for(const [slot,source] of singles){
+   const g=select(slot,source,slot.hi-slot.lo),plan=g&&prepare(slot,slot.lo,g);
+   if(plan){apply(plan,source,'acknowledge');break;}
   }
  }
  return {duration:total,members,socialSeconds,radius,encounters,reactions,distribution:occupancy(members,total)};
