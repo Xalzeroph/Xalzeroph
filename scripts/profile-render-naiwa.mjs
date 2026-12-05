@@ -7,7 +7,7 @@ import {PROFILE_FRAME_STYLE,PROFILE_TYPOGRAPHY,PROFILE_NATIVE_LAYOUT} from './pr
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
-const policy={readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,blendTime:0};
+const policy={playbackRate:3,readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,blendTime:0};
 const precision=x=>Number(x.toFixed(8));
 const pose=(x,y,angle,face)=>({x,y,angle,face});
 const reversePose=p=>({...p,face:-p.face});
@@ -720,9 +720,13 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   c.forward=f.map((v,i)=>Int8Array.from(v,(x,j)=>f[Math.min(n-1,i+1)][j]-f[Math.max(0,i-1)][j]));
   c.backward=c.forward.map(v=>Int8Array.from(v,x=>-x));
  }
- // A native frame occupies one complete sample interval, including the final
- // frame. Use the same duration authority for planning and playback.
- for(const c of Object.values(manifest.clips))c.duration=c.sequence.length/c.fps;
+ // A single playback rate scales the entire motion time domain, including
+ // gait inference, turns, rests, gestures, portals and collision scheduling.
+ // Preserve every native frame and leave the source atlas manifest unchanged.
+ for(const c of Object.values(manifest.clips)){
+  c.fps*=policy.playbackRate;
+  c.duration=c.sequence.length/c.fps;
+ }
  const model=motionModel(manifest.clips,motion,manifest.unit);
  const dynamics={...policy,bodySpeed:model.bodySpeed,turnTime:model.turnTime,restTime:model.restTime,gaitPeriod:model.gaitPeriod};
  const motionHash=await assets.sourceHash('assets/naiwa/motion.json');
