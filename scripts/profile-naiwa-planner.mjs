@@ -80,8 +80,19 @@ function collision(a,b,lo,hi){
  }
  return true;
 }
+// The same contact relation drives the phase energy and realized encounters.
+function contact(a,b,policy){
+ if(!a.stationary||!b.stationary)return null;
+ const dx=b.x0-a.x0;
+ if(dx*a.face<=0||-dx*b.face<=0)return null;
+ const d=Math.hypot(dx,b.y0-a.y0);
+ const limit=(a.box[2]-a.box[0]+b.box[2]-b.box[0])/2;
+ const reach=limit+policy.socialReach*(a.size+b.size)/2;
+ if(d>=reach)return null;
+ return {d,weight:Math.max(0,Math.min(1,1-(d-limit)/(reach-limit))),exchange:policy.idle.has(a.clip)&&policy.idle.has(b.clip)};
+}
 function compare(A,B,policy){
- let social=0,near=0,exchange=0,shared=0;const encounters=[];
+ let social=0,exchange=0,shared=0;const encounters=[];
  for(const [surface,as] of A){
   const bs=B.get(surface);if(!bs)continue;
   let i=0,j=0;
@@ -89,27 +100,24 @@ function compare(A,B,policy){
    const a=as[i],b=bs[j],lo=Math.max(a.a,b.a),hi=Math.min(a.b,b.b);
    if(hi>lo+EPS){
     if(collision(a,b,lo,hi))return null;
-    const p0=pAt(a,lo),q0=pAt(b,lo);
-    const d=Math.hypot(p0[0]-q0[0],p0[1]-q0[1]);
-    const limit=(a.box[2]-a.box[0]+b.box[2]-b.box[0])/2;
-    if(a.visible&&b.visible)shared+=Math.max(0,Math.min(a.visible[1],b.visible[1])-Math.max(a.visible[0],b.visible[0]));
-    const reach=limit+policy.socialReach*(a.size+b.size)/2;
-    if(a.stationary&&b.stationary&&d<reach){
-     const p=pAt(a,lo),q=pAt(b,lo);
-     const facing=(q[0]-p[0])*a.face>0&&(p[0]-q[0])*b.face>0;
-     const from=a.visible&&b.visible?Math.max(lo,a.visible[0],b.visible[0]):hi;
-     const to=a.visible&&b.visible?Math.min(hi,a.visible[1],b.visible[1]):lo;
+    if(a.visible&&b.visible){
+     const from=Math.max(lo,a.visible[0],b.visible[0]),to=Math.min(hi,a.visible[1],b.visible[1]);
      const overlap=Math.max(0,to-from);
-     social+=overlap*(facing?1:0)*Math.max(0,Math.min(1,1-(d-limit)/(reach-limit)));
-     if(facing&&overlap>0&&policy.idle.has(a.clip)&&policy.idle.has(b.clip))exchange+=overlap;
-     if(facing&&overlap>=policy.contactTime)encounters.push({surface,lo:from,hi:to,a,b,d});
+     shared+=overlap;
+     if(overlap>0){
+      const c=contact(a,b,policy);
+      if(c){
+       social+=overlap*c.weight;
+       if(c.exchange)exchange+=overlap;
+       if(overlap>=policy.contactTime)encounters.push({surface,lo:from,hi:to,a,b,d:c.d});
+      }
+     }
     }
-    if(d<reach)near+=hi-lo;
    }
    if(a.b<b.b-EPS)i++;else if(b.b<a.b-EPS)j++;else{i++;j++;}
   }
  }
- return {social,near,exchange,shared,encounters};
+ return {social,exchange,shared,encounters};
 }
 // Clip the two-segment time square by the four relative AABB inequalities.
  // The extrema of its phase projection are attained at polygon vertices.
@@ -172,14 +180,10 @@ function feasiblePhaseCells(route,members,total,radius,policy,indices,repulsion)
     if(a.visible&&b.visible){
      for(const x of a.visible)for(const y of b.visible)events.push(mod(x-y,total));
      let weight=-repulsion/total;
-     if(a.stationary&&b.stationary){
-      const dx=b.x0-a.x0,d=Math.hypot(dx,b.y0-a.y0);
-      const limit=(a.box[2]-a.box[0]+b.box[2]-b.box[0])/2;
-      const reach=limit+policy.socialReach*(a.size+b.size)/2;
-      if(d<reach&&dx*a.face>0&&-dx*b.face>0){
-       weight+=Math.max(0,Math.min(1,1-(d-limit)/(reach-limit)))/policy.gestureDuration;
-       if(policy.idle.has(a.clip)&&policy.idle.has(b.clip))weight+=1/policy.gestureDuration;
-      }
+     const c=contact(a,b,policy);
+     if(c){
+      weight+=c.weight/policy.gestureDuration;
+      if(c.exchange)weight+=1/policy.gestureDuration;
      }
      overlap(a.visible,b.visible,weight);
     }
