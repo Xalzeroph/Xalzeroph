@@ -286,7 +286,7 @@ function feasiblePhaseCells(route,members,total,radius,policy,indices,repulsion)
  return result;
 }
 function closeRoute(route,total,clips,policy){
- // Only genuine prone recovery can absorb periodic time slack.
+ // Complete available time using the same motion and exploration generator.
  const delta=total-route.duration;
  if(delta<EPS)return;
  if(route.offscreenSlack){
@@ -294,30 +294,8 @@ function closeRoute(route,total,clips,policy){
   if(portal)portal.duration+=delta;
   route.duration=total;return;
  }
- const all=route.plan.flatMap(s=>s.segments.map(v=>({s,v}))).sort((a,b)=>a.v.at-b.v.at);
- const slots=all.filter(({v})=>v.clip==='rest_prone'&&v.from.angle===v.to.angle&&v.from.x===v.to.x&&v.from.y===v.to.y&&v.from.face===v.to.face);
- if(!slots.length){
-  const portal=route.portals?.at(-1);
-  if(portal)portal.duration+=delta;
-  route.duration=total;return;
- }
- const chosen=new Set(slots.map(x=>x.v)),share=delta/slots.length;
- const ends=slots.map(({v})=>v.at+v.duration);
- let offset=0;
- for(const {s,v} of all){
-  v.at+=offset;
-  if(chosen.has(v)){
-   v.duration+=share;
-   v.loop=true;
-   offset+=share;
-  }
- }
- let i=0;
- for(const portal of route.portals??[]){
-  while(i<ends.length&&ends[i]<=portal.at+EPS)i++;
-  portal.at+=i*share;
- }
- route.duration=total;
+ const completion=route.complete(total);Object.assign(route,completion);return;
+
 }
 export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGraph){
  if(!routes.length)return {duration:0,members:[],socialSeconds:0,encounters:[],reactions:[],distribution:{surfaceSecondsByOccupancy:[]}};
@@ -445,7 +423,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
  const baseline=memory.baseline;
  // A temporarily absent explorer retains its decayed identity history.
  const copy=rows=>Object.fromEntries(Object.entries(rows).map(([id,values])=>[id,{...values}]));
- const next={individual:copy(baseline.individual),pairs:copy(baseline.pairs),visits:copy(baseline.visits),traits:copy(baseline.traits)};
+ const next={individual:copy(baseline.individual),pairs:copy(baseline.pairs),visits:copy(baseline.visits),traits:copy(baseline.traits),actions:copy(baseline.actions??{})};
  const pairIdentity=(a,b)=>[a.identity,b.identity].sort().join('|');
  for(const member of members){const seen=new Set(member.plan.filter(s=>s.segments.length).flatMap(s=>policy.habitatKeys.get(s.name)));const visits=next.visits[member.identity]??={};for(const key of seen)visits[key]=(visits[key]||0)+1;}
  const record=(rows,id,key)=>{const values=rows[id]??={};values[key]=(values[key]||0)+1;};
@@ -544,6 +522,8 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
  for(const member of members){
   const row=next.traits[member.identity]??={},history=baseline.visits[member.identity]??{};
   const seen=new Set(),segments=member.plan.flatMap(p=>{if(p.segments.length)for(const key of policy.habitatKeys.get(p.name))seen.add(key);return p.segments;});
+  const uses=next.actions[member.identity]??={};
+  for(const v of segments){const c=clips[v.clip];if(v.duration+EPS>=c.duration)uses[v.clip]=(uses[v.clip]||0)+1;}
   const gait=policy.gaitPeriod;
   let elapsed=0,motion=0;
   for(const v of segments){elapsed+=v.duration;motion+=v.duration*(v.from.x!==v.to.x||v.from.y!==v.to.y?1:policy.clipActivity.get(v.clip));}
@@ -551,6 +531,18 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
   const stats={motion:motion/gait,elapsed:elapsed/gait,contact:Math.min(visible,contactByActor.get(member.id)||0)/gait,visible:visible/gait,novel:[...seen].reduce((sum,key)=>sum+1/(1+(history[key]||0)),0),visits:seen.size,energy:elapsed?1-motion/elapsed:.5,cycles:1};
   for(const [key,value] of Object.entries(stats))row[key]=(row[key]||0)+value;
  }
+ const coverage=new Set(),actorCoverage=[];
+ for(const member of members){
+  const segments=member.plan.flatMap(s=>s.segments.map(v=>({s,v}))).sort((a,b)=>a.v.at-b.v.at),actions=new Set();
+  let moving=0,stationary=0,longest=0,run=0,end=-Infinity,last=null;
+  for(const {s,v} of segments){
+   if(v.duration+EPS>=clips[v.clip].duration){actions.add(v.clip);coverage.add(v.clip);}
+   const moves=v.from.x!==v.to.x||v.from.y!==v.to.y;
+   if(moves){moving+=v.duration;run=0;}else{stationary+=v.duration;run=(last===s.name&&Math.abs(end-v.at)<EPS?run:0)+v.duration;longest=Math.max(longest,run);}
+   end=v.at+v.duration;last=s.name;
+  }
+  actorCoverage.push({id:member.id,identity:member.identity,actions:[...actions].sort(),moving,stationary,longestStationary:longest,extraVisits:member.extraVisits??0,excursions:member.excursions??0,residual:member.slack??0});
+ }
  const learned=learnedDispositions(next.traits);
- return {duration:total,dispositions:policy.dispositions,learned,members,socialSeconds,radius,encounters,reactions,idle:{before:idleBefore,after:idleAfter,filled,proneBefore,proneAfter},memory:{...memory,next},distribution:occupancy(members,total),relationships:[...relations].map(([pair,use])=>({actors:pair.split('|').map(Number),gestures:use.size,interactions:[...use.values()].reduce((a,b)=>a+b,0)}))};
+ return {duration:total,dispositions:policy.dispositions,learned,members,socialSeconds,radius,encounters,reactions,coverage:{actions:[...coverage].sort(),actors:actorCoverage},idle:{before:idleBefore,after:idleAfter,filled,proneBefore,proneAfter},memory:{...memory,next},distribution:occupancy(members,total),relationships:[...relations].map(([pair,use])=>({actors:pair.split('|').map(Number),gestures:use.size,interactions:[...use.values()].reduce((a,b)=>a+b,0)}))};
 }

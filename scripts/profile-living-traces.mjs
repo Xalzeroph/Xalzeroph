@@ -11,6 +11,7 @@ export const subtitle={en:'Explore a living colony of Milky Frogs, shaped by the
 const root=fileURLToPath(new URL('../',import.meta.url));
 const stateFile='data/profile/living-traces.json';
 const catalog=[
+ ['conversation','💬','Conversation / 交流','social',null],
  ['greet','👋','Hello / 你好','social',/\b(hi|hello|hey|welcome|bye|thanks|goodbye)\b|你好|哈喽|再见|谢谢|👋/iu],
  ['affection','❤️','Love / 喜爱','social',/\b(love|hug|pet|pat|cuddle|comfort)\b|喜欢|爱心|摸摸|抱抱|安慰|[❤💛💚💙💜🤗]/iu],
  ['play','⚽','Play / 玩耍','activity',/\b(play|chase|game|ball|tickle)\b|玩耍|一起玩|追逐|挠痒|[⚽🎾🎮🧸]/iu],
@@ -27,20 +28,50 @@ const catalog=[
  ['keepsake','⭐','Keepsake / 纪念','gift',/\b(gift|keepsake|star|trophy|souvenir|present)\b|礼物|纪念|星星|奖杯|[⭐🎁🏆]/iu],
  ['knowledge','💡','Ideas / 分享','explore',/\b(idea|suggest|recommend|project|repository|paper|research|github)\b|想法|建议|推荐|项目|论文|https?:\/\//iu],
 ];
-const reactionKinds={'+1':'greet','heart':'affection','laugh':'play','hooray':'celebrate','rocket':'explore','eyes':'observe','confused':'observe','-1':'rest'};
+const reactionKinds={'+1':'greet',heart:'affection',laugh:'play',hooray:'celebrate',rocket:'explore',eyes:'observe',confused:'conversation','-1':'conversation'};
+export const reactionLabels={'+1':['👍','Thumbs up','赞同'],'-1':['👎','Thumbs down','不赞同'],laugh:['😄','Laugh','笑容'],hooray:['🎉','Hooray','庆祝'],confused:['😕','Confused','疑惑'],heart:['❤️','Heart','喜爱'],rocket:['🚀','Rocket','探索'],eyes:['👀','Eyes','关注']};
 const byKind=new Map(catalog.map(c=>[c[0],c]));
 export const interactionCatalog=catalog;
 export const giftKinds=catalog.filter(c=>c[3]==='gift');
-const cleanKinds=body=>{
- const words=String(body??'').normalize('NFKC');
- const kinds=catalog.filter(c=>c[4].test(words)).map(c=>c[0]);
- return kinds.length?kinds:['greet'];
-};
-const refs=body=>[...new Set([...String(body??'').matchAll(/https:\/\/github\.com\/([A-Za-z0-9-]+)\/([A-Za-z0-9_.-]+)/g)].map(m=>(m[1]+'/'+m[2]).toLowerCase()))].sort();
+const clean=body=>String(body??'').normalize('NFKC').replace(/```[\s\S]*?```|~~~[\s\S]*?~~~|^\s*>.*$/gm,' ').replace(/`[^`]*`/g,' ');
+const giftIntent=/\b(give|gift|send|bring|offer|feed|for you|here(?:'s| is)|take this|present)\b|送给|送你|送奶蛙|赠送|投喂|喂食|给你|给奶蛙|请收下/iu;
+const negation=/\b(?:no|not|never|don't|do not|cannot|can't|won't|without)\b|不要|别|不送|不想|禁止|没送/iu;
+const emojiOnly=/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u;
+function resources(body){
+ const found=new Map();
+ for(const m of body.matchAll(/https?:\/\/[^\s<>"')\]]+/giu)){
+  let u;try{u=new URL(m[0]);}catch{continue;}
+  const host=u.hostname.toLowerCase().replace(/^www\./,''),p=u.pathname.split('/').filter(Boolean);
+  let key,url;
+  if(host==='github.com'&&p[0]!=='user-attachments'&&p.length>=2&&p.slice(0,2).every(v=>/^[\w.-]+$/.test(v))){key=p.slice(0,2).join('/');url='https://github.com/'+key;}
+  else if(host==='huggingface.co'&&p.length>=2){const parts=p.slice(0,['datasets','spaces'].includes(p[0])?3:2);if(parts.length<2||!parts.every(v=>/^[\w.-]+$/.test(v)))continue;key=parts.join('/');url='https://huggingface.co/'+key;}
+  else if(host==='arxiv.org'&&['abs','pdf'].includes(p[0])&&p.length>=2){key=p.slice(1).join('/').replace(/\.pdf$/,'');if(!/^[\w./-]+$/.test(key))continue;url='https://arxiv.org/abs/'+key;}
+  else if(host==='doi.org'&&/^10\.\d{4,9}\/.+/.test(p.join('/'))){key=p.join('/');url='https://doi.org/'+key;}
+  else continue;
+  found.set(url,{type:host,label:key,url});
+ }
+ return [...found.values()];
+}
+export function classifyTrace(body){
+ const words=clean(body),kinds=new Set(),links=resources(words);
+ const visible=words.replace(/!\[[^\]]*\]\([^)]+\)|https?:\/\/\S+/g,' ');
+ for(const clause of visible.split(/[.!?;。！？；\n]+/u)){
+  if(!clause.trim()||negation.test(clause))continue;
+  for(const c of catalog){
+   if(!c[4]?.test(clause))continue;
+   if(c[3]!=='gift'||giftIntent.test(clause)||emojiOnly.test(clause.trim()))kinds.add(c[0]);
+  }
+ }
+ if(links.length)kinds.add('knowledge');
+ if(!kinds.size)kinds.add('conversation');
+ const mentions=[...new Set([...words.matchAll(/(?:^|[^\w@])@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/g)].map(m=>m[1].toLowerCase()))];
+ const replies=[...new Set([...String(body??'').matchAll(/#issuecomment-(\d+)/g)].map(m=>Number(m[1])))];
+ const attachments=[...words.matchAll(/!\[[^\]]*\]\([^)]+\)|https:\/\/(?:github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)[^\s)]+/gi)].length;
+ return {kinds:[...kinds],repositories:links.filter(r=>r.type==='github.com').map(r=>r.label.toLowerCase()),links,mentions,replies,attachments};
+}
 const normalize=(comment,owner)=>comment.user.type==='Bot'?{id:comment.id,bot:true,updated:comment.updated_at}:({
- id:comment.id, actor:comment.user.id, owner:comment.user.login===owner,
- at:comment.created_at, updated:comment.updated_at,
- kinds:cleanKinds(comment.body), repositories:refs(comment.body),
+ id:comment.id,actor:comment.user.id,login:comment.user.login,owner:comment.user.login===owner,
+ at:comment.created_at,updated:comment.updated_at,...classifyTrace(comment.body),
  reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,comment.reactions?.[k]??0]))
 });
 export const emptyState=issue=>({issue,comments:{},reactions:{},cursor:null,reactionPage:0});
@@ -62,40 +93,49 @@ export function mergeTraces(previous,comments,issue,{complete=false,deleted=null
 // Bounded response per actor, category, and day. A busy visitor cannot
 // increase rendering work in proportion to the number of comments.
 export function summarizeTraces(state,date){
- const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map();
- let latest=null,commentReactions=0;const feedback={activity:0,social:0,explore:0,rest:0,gift:0};
- const asOf=Date.parse(date),rows=Object.values(state.comments);let messages=0;
- let ownerReplies=0;
+ const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map(),recent=new Map(),knowledge=new Map(),knownActors=new Map(),relations=new Set();
+ const rows=Object.values(state.comments).filter(r=>!r.bot);
+ for(const r of rows)if(r.login)knownActors.set(r.login.toLowerCase(),r.actor);
+ let latest=null,commentReactions=0,ownerReplies=0,replyCount=0,mentionCount=0,attachmentCount=0;
+ const feedback={activity:0,social:0,explore:0,rest:0,gift:0},reactionBreakdown=Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,0]));
+ const asOf=Date.parse(date),newer=(a,b)=>!b||a.updated>b.updated||(a.updated===b.updated&&a.id>b.id);
  for(const row of rows){
-  if(row.bot)continue;messages++;ownerReplies+=Number(row.owner);if(!row.owner)visitors.add(row.actor);
-  const day=Math.max(0,Math.floor((asOf-Date.parse(row.updated))/86400000));
-  const freshness=1/(1+day);
-  let actor=actors.get(row.actor);
-  if(!actor)actors.set(row.actor,actor=new Map());
+  ownerReplies+=Number(row.owner);if(!row.owner)visitors.add(row.actor);
+  const freshness=1/(1+Math.max(0,Math.floor((asOf-Date.parse(row.updated))/86400000)));
+  let actor=actors.get(row.actor);if(!actor)actors.set(row.actor,actor=new Map());
   for(const kind of row.kinds){
    counts.set(kind,(counts.get(kind)||0)+1);
    actor.set(kind,(actor.get(kind)||0)+freshness);
+   if(newer(row,recent.get(kind)))recent.set(kind,row);
    if(byKind.get(kind)?.[3]==='gift'){
     let g=inventory.get(kind);if(!g)inventory.set(kind,g={count:0,actors:new Set(),recent:0});
     g.count++;g.actors.add(row.actor);g.recent+=freshness;
    }
   }
   for(const r of row.repositories)repositories.set(r,(repositories.get(r)||0)+freshness);
+  for(const r of row.links??[]){const before=knowledge.get(r.type);if(newer(row,before?.row))knowledge.set(r.type,{...r,row});}
+  for(const id of row.replies??[]){const target=state.comments[id];if(target&&!target.bot&&target.actor!==row.actor){replyCount++;relations.add(row.actor+'|'+target.actor);}}
+  for(const name of row.mentions??[]){mentionCount++;const target=knownActors.get(name);if(target&&target!==row.actor)relations.add(row.actor+'|'+target);}
+  attachmentCount+=row.attachments??0;
   for(const [r,n] of Object.entries(row.reactions))if(n&&reactionKinds[r]){
-   const k=reactionKinds[r];commentReactions+=n;feedback[byKind.get(k)[3]]+=Math.sqrt(n)*freshness;
+   reactionBreakdown[r]+=n;commentReactions+=n;
+   if(r!=='-1'&&r!=='confused')feedback[byKind.get(reactionKinds[r])[3]]+=Math.sqrt(n)*freshness;
   }
-  if(!latest||row.updated>latest.at||(row.updated===latest.at&&row.id>latest.id))latest={id:row.id,at:row.updated,kinds:row.kinds,owner:row.owner};
+  if(newer(row,latest))latest=row;
  }
  const channels={...feedback};
- for(const a of actors.values())for(const [k,n] of a)channels[byKind.get(k)[3]]+=n/(1+n);
+ for(const a of actors.values())for(const [k,n] of a){const channel=byKind.get(k)?.[3];if(channel)channels[channel]+=n/(1+n);}
  let reactionCount=0;
- for(const [k,n] of Object.entries(state.reactions)){reactionCount+=n;const kind=reactionKinds[k];if(kind)channels[byKind.get(kind)[3]]+=n;}
+ for(const [k,n] of Object.entries(state.reactions)){reactionCount+=n;if(reactionKinds[k])reactionBreakdown[k]+=n;if(reactionKinds[k]&&k!=='-1'&&k!=='confused')channels[byKind.get(reactionKinds[k])[3]]+=n;}
  const scale=1+Math.sqrt(actors.size+reactionCount+commentReactions);
  const signals=Object.fromEntries(Object.entries(channels).map(([k,n])=>[k,n/(n+scale)]));
- return {issue:state.issue,visitors:visitors.size,comments:messages,reactionCount,commentReactions,ownerReplies,signals,
+ const record=row=>({id:row.id,login:row.login,at:row.updated,kinds:row.kinds,owner:row.owner});
+ return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,relationshipCount:relations.size,
   counts:Object.fromEntries(counts),repositories:Object.fromEntries(repositories),
   inventory:Object.fromEntries([...inventory].map(([k,g])=>[k,{count:g.count,visitors:g.actors.size,weight:g.recent}])),
-  latest};
+  recent:[...new Map([...recent.values()].map(row=>[row.id,row])).values()].sort((a,b)=>b.updated.localeCompare(a.updated)||b.id-a.id).map(record),
+  knowledge:[...knowledge.values()].map(({row,...r})=>({...r,comment:row.id})),
+  latest:latest?record(latest):null};
 }
 function endpoint(repo,issue){return 'https://api.github.com/repos/'+repo+'/issues/'+issue}
 async function readApi(url,token){
@@ -124,7 +164,7 @@ export async function syncTraces(ROOT=root){
  // The authoritative count also detects missed deletions. Bots have
  // only an ID and timestamp in the snapshot, never an ecological effect.
  const knownCount=Object.keys(next.comments).length;
- if(knownCount!==issue.comments){
+ if(knownCount!==issue.comments||(process.env.GITHUB_EVENT_NAME==='schedule'&&issue.comments&&state.cursor&&state.reactionPage===0)){
   const all=await pages(base,token);
   next=mergeTraces(state,all,issue,{complete:true});
  }
@@ -146,8 +186,8 @@ export function issueBody(repo){
  const base='https://raw.githubusercontent.com/'+repo+'/refs/heads/main/assets/atelier/';
  return MARKER+'\n\n# Living Traces\n\n'+subtitle.en+'\n\n'+subtitle.zh+'\n\n'
  +'<picture><source media="(prefers-color-scheme: dark)" srcset="'+base+'living-traces-observatory-dark.svg"><img src="'+base+'living-traces-observatory-light.svg" width="100%" alt="Colony observatory"></picture>\n\n'
- +'### Leave a trace · 留下印记\n\nReact to this issue, leave a message, share a paper or project, or bring a little gift. Your public interactions shape future colony simulations. You may edit or delete your own comment.\n\n'
- +'通过表情、留言、礼物、论文或项目推荐参与生态。公开互动会影响之后生成的奶蛙行为。\n\n'
+ +'### Leave a trace · 留下印记\n\nLeave a public comment, react, quote another visitor, mention someone, or share a repository, paper, model or little gift. Your interactions influence future colony simulations. You may edit or delete your own comment. Gift records represent recognized intentions.\n\n'
+ +'通过公开留言、表情、引用、提及、赠礼及论文、仓库或模型分享参与生态。互动影响后续生成的奶蛙行为；礼物记录代表识别到的赠礼意图。\n\n'
  +'<details><summary>Interaction guide · 互动指南</summary>\n\n'+catalog.map(c=>'- '+c[1]+' '+c[2]).join('\n')+'\n\n</details>\n\n'
  +'The observatory shows the latest published build. Comments and reactions are real GitHub interactions; frog activity is a simulated trajectory. No extra login or external service.\n\n观测图展示最新发布的构建结果。访客互动来自 GitHub，奶蛙活动为模拟轨迹。';
 }
