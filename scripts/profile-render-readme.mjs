@@ -1,3 +1,4 @@
+import {livingTracesSection} from './profile-render-traces-native.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
 import {T,esc} from './profile-render-primitives.mjs';
 import {picture,centered,details,anchor,sourceTreeUrl,groupFrame,chapterFrame,editorialHeading} from './profile-render-markup.mjs';
@@ -50,7 +51,7 @@ export function renderReadme(l,brand,model,native,identity){
  };
  return [
   brand.hero,languageRail(),brand.links,
-  model.livingTraces?.issue?picture('living-traces-'+l,t('Living Traces · Observe, interact, leave a trace','生命印记 · 观察、互动、留下印记'),I.profileUrl+'/'+I.login+'/issues/'+model.livingTraces.issue):'',
+  model.livingTraces?.issue?livingTracesSection(l,I,model.livingTraces):'',
   navRail(l),
   ...PROFILE_SECTIONS.flatMap((s,i)=>[sectionAnchor(s.id),heading(i+1,s[l],l,s.id),chapterFrame(sections[s.id])]),
   '<p align="center"><a href="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml"><img src="'+I.profileUrl+'/'+I.login+'/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',

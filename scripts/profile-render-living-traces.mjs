@@ -3,38 +3,40 @@ import {hash} from './profile-platform-utils.mjs';
 import {design,text,labelLines,split,svg,fmt,T,line,domainTheme,rect,dot,fitText} from './profile-render-primitives.mjs';
 import {subtitle,giftKinds} from './profile-living-traces.mjs';
 
-const geometry=JSON.parse(readFileSync(new URL('../assets/naiwa/living-traces-contour.json',import.meta.url),'utf8'));
-export const contourInput=hash(JSON.stringify(geometry));
-const path=(d,fill,stroke,sw,op=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" opacity="'+op+'" stroke-linejoin="round" stroke-linecap="round"/>';
-function silhouette(x,y,h,t){
- const scale=h/geometry.height,ink=t.ink,accent=t.alt;
- return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(scale)+')">'
- +path(geometry.outline,t.quiet,ink,7,.85)
- +'<clipPath id="trace-contour"><path d="'+geometry.outline+'"/></clipPath><g clip-path="url(#trace-contour)">'
- +geometry.isolines.slice().reverse().map((v,i)=>v.map(d=>path(d,accent,t.line,2.3,.07+.035*i)).join('')).join('')
- +geometry.dark.map(d=>path(d,ink,'none',0,.65)).join('')
- +geometry.green.map(d=>path(d,t.accent,ink,2,.8)).join('')
- +'</g>'+path(geometry.outline,'none',ink,5,.9)+'</g>';
+const geometry=JSON.parse(readFileSync(new URL('../assets/naiwa/living-traces-original.json',import.meta.url),'utf8'));
+const original=readFileSync(new URL('../assets/naiwa/living-traces-original.webp',import.meta.url));
+export const portraitInput=hash(original);
+function portrait(x,y,w,h){
+ return '<image x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(h)+'" href="data:image/webp;base64,'+original.toString('base64')+'" preserveAspectRatio="xMidYMid meet"/>';
 }
 export function livingTracesArt(l,theme,mobile,summary){
- const d=design(theme,mobile,'identity'),{w,p,t,ty,g,inner}=d;
- const title= T(l,'Living Traces','生命印记'),note=subtitle[l];
- const hImage=mobile?g.titleLead*4:g.titleLead*3;
- const scale=hImage/geometry.height,artWidth=geometry.width*scale;
- const x=p+artWidth+g.gutter+g.group;
+ const {w,p,t,ty,g}=design(theme,mobile,'identity');
+ const title=T(l,'Living Traces','生命印记'),note=subtitle[l];
+ const artH=g.titleLead*(mobile?4.8:4.2),artW=artH*geometry.width/geometry.height;
+ const x=p+artW+g.group+g.gutter,yTitle=p+ty.title;
  const lines=split(note,(w-p-x)/ty.label);
- const yTitle=p+ty.title;
  const yNote=yTitle+g.close+ty.label;
- const yAction=yNote+(lines.length-1)*g.labelLead+g.group+ty.note;
- const yStats=yAction+g.group+ty.note;
- const h=Math.ceil(Math.max(yStats+g.edge,p+hImage+g.edge)+ty.label);
- const call=T(l,'Observe · Interact · Leave a Trace','观察 · 互动 · 留下印记');
- const counts=summary?T(l,summary.visitors+' visitors · '+summary.comments+' messages · '+summary.reactionCount+' reactions',summary.visitors+' 位参与者 · '+summary.comments+' 条留言 · '+summary.reactionCount+' 个表情'):'';
- const b=silhouette(p,p,hImage,t)+text(x,yTitle,title,ty.title,t.ink,{weight:650})+labelLines(lines,x,yNote,ty.label,t.muted,g.labelLead)
- +line(x,yAction-ty.note-g.fine,w-p,yAction-ty.note-g.fine,t.line,.8,.38)
- +fitText(x,yAction,call+' ↗',ty.note,t.ink,w-p-x,{weight:600})
- +(counts?fitText(x,yStats,counts,ty.small,t.muted,w-p-x):'');
+ const yStats=yNote+(lines.length-1)*g.labelLead+g.group+ty.note;
+ const h=Math.ceil(Math.max(yStats+g.edge,p+artH+g.edge)+g.fine);
+ const counts=summary?T(l,summary.visitors+' visitors · '+summary.comments+' messages · '+(summary.reactionCount+summary.commentReactions)+' reactions',summary.visitors+' 位访客 · '+summary.comments+' 条留言 · '+(summary.reactionCount+summary.commentReactions)+' 个表情'):'';
+ const b=portrait(p,(h-artH)/2,artW,artH)
+  +text(x,yTitle,title,ty.title,t.ink,{weight:650})+labelLines(lines,x,yNote,ty.label,t.muted,g.labelLead)
+  +(counts?fitText(x,yStats,counts,ty.note,t.muted,w-p-x):'')
+  +line(p,h-g.fine,w-p,h-g.fine,t.line,.8,.38);
  return svg(w,h,title,b);
+}
+export function traceButtonArt(l,theme,mobile){
+ const {w,p,t,ty,g}=design(theme,mobile,'identity');
+ const h=Math.ceil(ty.heading+2*g.group),x=p+g.group,y=h/2;
+ const label=T(l,'Write a comment','留下留言'),hint=T(l,'Join the conversation on GitHub','进入 GitHub 原生评论区');
+ const stroke=t.ink;
+ const bubble='<path d="M'+fmt(x)+' '+fmt(y-9)+'h18a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-10l-6 5v-5h-2a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z" fill="none" stroke="'+stroke+'" stroke-width="1.7" stroke-linejoin="round"/>';
+ const xx=x+g.group+24;
+ const b='<rect x="'+p+'" y="'+g.fine+'" width="'+(w-2*p)+'" height="'+(h-2*g.fine)+'" rx="'+g.close+'" fill="'+t.quiet+'" stroke="'+t.line+'" stroke-width="1.2"/>'+bubble
+ +text(xx,y+ty.heading*.32,label,ty.heading,t.ink,{weight:650})
+ +(mobile?'':text(w-p-g.group-26,y+ty.note*.32,hint,ty.note,t.muted,{anchor:'end'}))
+ +text(w-p-g.group,y+ty.heading*.3,'↗',ty.heading,t.ink,{anchor:'end',weight:650});
+ return svg(w,h,label,b);
 }
 export function observatoryArt(theme,summary,world){
  const d=design(theme,false,'identity'),{w,p,t,ty,g,inner}=d;

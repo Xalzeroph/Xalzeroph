@@ -1,6 +1,7 @@
 import path from 'node:path';
 import {readTraces,summarizeTraces} from './profile-living-traces.mjs';
 import {observatoryArt} from './profile-render-living-traces.mjs';
+import {populateTraceStatistics} from './profile-render-traces-native.mjs';
 import {fileURLToPath} from 'node:url';
 import {hash} from './profile-platform-utils.mjs';
 import {contributionScene} from './profile-contribution-scene.mjs';
@@ -41,7 +42,7 @@ export async function buildProfile(ROOT){
  const sources={header:hash(astronomy),icons:hash(JSON.stringify(octicons)),anchors,...Object.fromEntries(images)};
  const jobs=createRenderPlan({model,identity,panels,native,icons,octicons,sources});
  const nai=await compileNaiwaWorld(ROOT,pages,jobs,assets,signature,naiwaSignature);
- pages=nai.pages;
+ pages=populateTraceStatistics(nai.pages,nai.world);
  if(traces.issue)for(const theme of ['dark','light'])jobs.push({name:'living-traces-observatory-'+theme+'.svg',input:hash(JSON.stringify([model.livingTraces,nai.world.worlds.map(w=>[w.file,w.viewport,w.theme,w.population,w.visitedSurfaces,w.eligible,w.encounters.length])])),render:()=>observatoryArt(theme,model.livingTraces,nai.world)});
  const {reused,rendered}=await assets.execute(jobs,signature);
  const delivery=await compileSvgDelivery(ROOT,pages,assets);

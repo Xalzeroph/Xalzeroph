@@ -29,6 +29,7 @@ const catalog=[
 ];
 const reactionKinds={'+1':'greet','heart':'affection','laugh':'play','hooray':'celebrate','rocket':'explore','eyes':'observe','confused':'observe','-1':'rest'};
 const byKind=new Map(catalog.map(c=>[c[0],c]));
+export const interactionCatalog=catalog;
 export const giftKinds=catalog.filter(c=>c[3]==='gift');
 const cleanKinds=body=>{
  const words=String(body??'').normalize('NFKC');
