@@ -7,7 +7,7 @@ import {PROFILE_FRAME_STYLE,PROFILE_TYPOGRAPHY,PROFILE_NATIVE_LAYOUT} from './pr
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
-const policy={playbackRate:3,textureFps:30,readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,blendTime:0};
+const policy={playbackRate:2,textureFps:30,readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,blendTime:0};
 const precision=x=>Number(x.toFixed(8));
 const pose=(x,y,angle,face)=>({x,y,angle,face});
 const reversePose=p=>({...p,face:-p.face});
@@ -340,7 +340,7 @@ function population(surfaces,random){
 // descriptors; time allocation is balanced against empirical clip duration.
 // No hand-tuned emotion-specific action weights.
 function behavior(random,model){
- const visits=new Map(),time=new Map();
+ const time=new Map();
  let energy=random(),last=null;
  const update=(seconds,moving)=>{
   const decay=Math.exp(-seconds/model.restTime);
@@ -359,7 +359,6 @@ function behavior(random,model){
     return novelty*continuity/(fatigue*(1+g.seam/model.graph.tolerance));
    },random);
    if(!candidate)break;
-   visits.set(candidate.index,(visits.get(candidate.index)||0)+1);
    time.set(candidate.index,(time.get(candidate.index)||0)+candidate.duration);
    sequence.push(...candidate.sequence);used.add(candidate.index);
    elapsed+=candidate.duration;last=candidate;
@@ -646,9 +645,14 @@ function sampleAction(sequence,count,duration,c,descriptor){
   const byFrame=new Map();
   for(let i=0;i<c.sequence.length;i++)if(!byFrame.has(c.sequence[i]))byFrame.set(c.sequence[i],features[i]);
   const changes=features.slice(1).map((f,i)=>featureDistance(f,features[i])).filter(d=>d>0).sort((a,b)=>a-b);
-  descriptor.sampling={byFrame,noise:changes.length?changes[Math.floor(changes.length/4)]:0};
+  descriptor.sampling={byFrame,noise:changes.length?changes[Math.floor(changes.length/4)]:0,cache:new Map()};
  }
- const {byFrame,noise}=descriptor.sampling,frame=i=>sequence[i%sequence.length];
+ const {byFrame,noise,cache}=descriptor.sampling,frame=i=>sequence[i%sequence.length];
+ // Equal source sequences and sample-cell counts have exactly equal
+ // medoid solutions, independently of the absolute action clock.
+ const key=JSON.stringify([sequence,nativeCount,ticks]);
+ const cached=cache.get(key);
+ if(cached)return {sequence:cached,count:ticks*repeats};
  const sampled=[],sum=new Float64Array(features[0].length);
  for(let k=0;k<ticks;k++){
   const lo=Math.floor(k*nativeCount/ticks),hi=Math.floor((k+1)*nativeCount/ticks);
@@ -667,6 +671,7 @@ function sampleAction(sequence,count,duration,c,descriptor){
   }
   sampled.push(selected);
  }
+ cache.set(key,sampled);
  return {sequence:sampled,count:ticks*repeats};
 }
 function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
@@ -693,7 +698,8 @@ function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
  const index=actions[0].sequence[0];
  // Choose the smaller exact encoding for each axis. Short actions benefit
  // from one sparse track; repeated footage benefits from native SMIL cycles.
- const compact=actions.map(v=>runTrack(v,coordinate,total,actor.phase,
+ const constant=actions.every(v=>v.sequence.every(frame=>frame===index));
+ const compact=constant?'':actions.map(v=>runTrack(v,coordinate,total,actor.phase,
   'naiwa-frame-'+actor.id+'-'+name+'-'+(facing===1?'r':'l')+'-'+v.j)).join('');
  // Stream the candidate expansion instead of retaining a second complete
  // copy. A repeated native frame has the same coordinates on every use.
@@ -705,14 +711,18 @@ function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
    yield [v.at+v.duration*i/v.count,coordinates.get(frame)];
   }
  }
- const expanded=track('animateTransform','transform',entries(),total,{type:'translate',discrete:true});
+ const expanded=constant?'':track('animateTransform','transform',entries(),total,{type:'translate',discrete:true});
  const texture=expanded.length<=compact.length?expanded:compact;
  const initialDisplay=initial?'inline':'none',display=track('animate','display',visible,total,{discrete:true});
  // Identical actor/clip schedules share the ancestor's effective display.
  const shared=initialDisplay===actorMotion.initial&&display===actorMotion.display;
+ const ref='#naiwa-atlas-'+c.file.replace(/\.webp$/,'');
+ const use='<use href="'+ref+'" xlink:href="'+ref+'" transform="translate('+coordinate(index)+')">'+texture+'</use>';
+ // A one-cell atlas is already exactly the native frame rectangle;
+ // there is nothing outside it to clip. Avoid a nested SVG viewport.
+ const frame=c.columns*c.rows===1?use:frameViewport(c,use);
  return '<g'+(shared?'':' display="'+initialDisplay+'"')+' transform="scale('+facing+' 1)">'+
-  (shared?'':display)+
-  frameViewport(c,'<use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" transform="translate('+coordinate(index)+')">'+texture+'</use>')+'</g>';
+  (shared?'':display)+frame+'</g>';
 }
 
 const actorClips=actors=>[...new Set(actors.flatMap(a=>[...a.segments.map(v=>v.clip),...(a.anchored?['idle_belly']:[])]))];
