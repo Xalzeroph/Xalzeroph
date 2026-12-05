@@ -81,7 +81,7 @@ function projectedName(entry,file,viewport,theme,geometry){
  // A previously enlarged asset cannot be reused under the restored URL.
  return 'surface-'+hash(JSON.stringify([file,entry.at,entry.sourceAt??entry.markup,geometry])).slice(0,20)+'-'+viewport+'-'+theme+'.svg';
 }
-function projectSurface(entry,svg,viewport,clips,unit){
+function projectSurface(entry,svg,viewport,envelope,unit){
  const d=svg?dimension(svg):null;
  const pixels=policy.readingPixels[viewport];
  if(d){
@@ -92,16 +92,15 @@ function projectSurface(entry,svg,viewport,clips,unit){
   if(entry.transport!=='inline')return {svg,...d,size};
   // Keep the established label canvas exactly as authored. The ledge is
   // layout geometry, not the actor's physical size.
-  const r=radiusOf(clips,unit);
-  const ledge=Math.ceil(Math.max(...Object.values(clips).map(c=>-c.y))*Math.min(pixels,d.h,d.w/(2*r))/unit);
+  const ledge=Math.ceil(envelope.height*Math.min(pixels,d.h,d.w/(2*envelope.radius))/unit);
   const w=d.w,h=d.h+ledge;
   const body=svg.trim().replace('<svg ','<svg x="0" y="'+ledge+'" ');
   return {svg:makeSvg(w,h,'',body),w,h,size,ledge};
  }
  // Native cells supply the same physical body scale as all other surfaces.
  const size=pixels,scale=size/unit;
- const bodyHeight=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.y,c.y+c.h)))*scale);
- const halfWidth=Math.ceil(Math.max(...Object.values(clips).map(c=>Math.max(-c.x,c.x+c.w)))*scale);
+ const bodyHeight=Math.ceil(Math.max(envelope.height,envelope.bottom)*scale);
+ const halfWidth=Math.ceil(envelope.halfWidth*scale);
  const w=4*halfWidth,h=bodyHeight+PROFILE_NATIVE_LAYOUT.lineBox;
  return {svg:makeSvg(w,h,'',''),w,h,size,ledge:bodyHeight};
 }
@@ -118,14 +117,12 @@ function surfaceMarkup(entry,variants){
 }
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
-function habitatGeometry(svg,w,h,size,clips,unit,ledge){
+function habitatGeometry(svg,w,h,size,envelope,unit,ledge){
  const frame=PROFILE_FRAME_STYLE[svg.match(/data-frame-role="([^"]+)"/)?.[1]];
  const inset=frame?.inset??0,cut=frame?Math.min(frame.cut,h*.12,w*.045):0;
  const floor=ledge??h-inset,scale=size/unit;
- const halfWidth=Math.max(...Object.values(clips).map(c=>Math.max(-c.x,c.x+c.w)))*scale;
- const height=Math.max(...Object.values(clips).map(c=>-c.y))*scale;
- const bottom=Math.max(...Object.values(clips).map(c=>c.y+c.h))*scale;
- const radius=(radiusOf(clips,unit)+.04)*size;
+ const halfWidth=envelope.halfWidth*scale,height=envelope.height*scale,bottom=envelope.bottom*scale;
+ const radius=(envelope.radius+.04)*size;
  const occupied=[];
  for(const m of (ledge===undefined?svg:'').matchAll(/<text\b([^>]*)>([\s\S]*?)<\/text>/g)){
   const attr=k=>m[1].match(new RegExp('\\b'+k+'="([^"]+)"'))?.[1];
@@ -257,18 +254,30 @@ function buildMotionGraph(clips,motion,stats){
  const nodes=[...native];
  for(const n of native)if(isRest(n.start)&&isRest(n.end)&&d(n.start,n.end)>tolerance&&!native.some(v=>d(n.end,v.start)<=tolerance&&d(n.start,v.end)<=tolerance))nodes.push(endpoint(n.name,true));
  const prefer=(a,b)=>a.seam<b.seam-Number.EPSILON||Math.abs(a.seam-b.seam)<=Number.EPSILON&&a.time<b.time;
+ // Dense endpoint geometry is invariant across all rest anchors. Resolve
+ // each high-dimensional edge once, then solve scalar shortest paths.
+ const edges=nodes.map(a=>Float64Array.from(nodes,b=>d(a.end,b.start)));
+ const pathCache=[new WeakMap(),new WeakMap()];
  function paths(anchor,reverse){
-  const result=nodes.map(n=>({seam:reverse?d(n.end,anchor):d(anchor,n.start),time:n.duration,chain:[n]})),done=new Set();
+  const cache=pathCache[Number(reverse)];
+  if(cache.has(anchor))return cache.get(anchor);
+  const result=nodes.map(n=>({seam:reverse?d(n.end,anchor):d(anchor,n.start),time:n.duration}));
+  const done=new Uint8Array(nodes.length),parent=new Int32Array(nodes.length).fill(-1);
   for(let k=0;k<nodes.length;k++){
-   let u=-1;for(let i=0;i<nodes.length;i++)if(!done.has(i)&&(u<0||prefer(result[i],result[u])))u=i;
-   done.add(u);
-   for(let v=0;v<nodes.length;v++)if(!done.has(v)){
-    const a=nodes[u],b=nodes[v],cost=reverse?d(b.end,a.start):d(a.end,b.start);
-    const next={seam:result[u].seam+cost,time:result[u].time+b.duration,chain:reverse?[b,...result[u].chain]:[...result[u].chain,b]};
-    if(prefer(next,result[v]))result[v]=next;
+   let u=-1;for(let i=0;i<nodes.length;i++)if(!done[i]&&(u<0||prefer(result[i],result[u])))u=i;
+   done[u]=1;
+   for(let v=0;v<nodes.length;v++)if(!done[v]){
+    const next={seam:result[u].seam+(reverse?edges[v][u]:edges[u][v]),time:result[u].time+nodes[v].duration};
+    if(prefer(next,result[v])){result[v]=next;parent[v]=u;}
    }
   }
-  return result;
+  // Materialize each chosen chain only once, not on every relaxation.
+  for(let i=0;i<nodes.length;i++){
+   const chain=[];
+   for(let j=i;j>=0;j=parent[j])chain.push(nodes[j]);
+   result[i].chain=reverse?chain:chain.reverse();
+  }
+  cache.set(anchor,result);return result;
  }
  const groups=(start,end)=>{
   const enter=paths(start,false),leave=paths(end,true),found=new Map();
@@ -488,12 +497,18 @@ function buildTimeline(surfaces,gapDuration,clips,random,hub,model,{startPhase,m
 // SMIL remains script-free in GitHub's SVG image sandbox.
 const sec=t=>Number(t.toFixed(6));
 function keys(entries,total,discrete=false){
- const m=new Map();let sorted=true,last=-Infinity;
+ let k=[],unordered=null,last=-Infinity;
  for(const [t,v] of entries){
   const key=precision(Math.max(0,Math.min(1,t/total)));
-  if(key<last)sorted=false;last=key;m.set(key,v);
+  // Ordered motion and texture tracks need no hash table or sort.
+  // Lazily promote only tracks that actually contain out-of-order events.
+  if(unordered)unordered.set(key,v);
+  else if(key<last){unordered=new Map(k);unordered.set(key,v);k=[];}
+  else if(key===last)k.at(-1)[1]=v;
+  else k.push([key,v]);
+  last=key;
  }
- const k=[...m];if(!sorted)k.sort((a,b)=>a[0]-b[0]);
+ if(unordered)k=[...unordered].sort((a,b)=>a[0]-b[0]);
  if(!k.length)return [];
  if(k[0][0]>0)k.unshift([0,k[0][1]]);
  if(k.at(-1)[0]<1)k.push([1,k.at(-1)[1]]);
@@ -784,6 +799,12 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   c.fps*=policy.playbackRate;
   c.duration=c.sequence.length/c.fps;
  }
+ const envelope={halfWidth:-Infinity,height:-Infinity,bottom:-Infinity,radius:radiusOf(manifest.clips,manifest.unit)};
+ for(const c of Object.values(manifest.clips)){
+  envelope.halfWidth=Math.max(envelope.halfWidth,-c.x,c.x+c.w);
+  envelope.height=Math.max(envelope.height,-c.y);
+  envelope.bottom=Math.max(envelope.bottom,c.y+c.h);
+ }
  const model=motionModel(manifest.clips,motion,manifest.unit);
  const dynamics={...policy,bodySpeed:model.bodySpeed,turnTime:model.turnTime,restTime:model.restTime,gaitPeriod:model.gaitPeriod};
  const motionHash=await assets.sourceHash('assets/naiwa/motion.json');
@@ -815,11 +836,11 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const surfaces=await Promise.all(entries.map(async entry=>{
     const v=entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme);
     const original=v?await base(v.name):null;
-    const {svg,w,h,size,ledge}=projectSurface(entry,original,viewport,manifest.clips,manifest.unit);
+    const {svg,w,h,size,ledge}=projectSurface(entry,original,viewport,envelope,manifest.unit);
     const name=entry.transport==='full'&&entry.variants.every(x=>entry.variants.filter(y=>y.name===x.name).length===1)?v.name:projectedName(entry,file,viewport,theme,[w,h,size,ledge]);
     const anchor=svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
     const home=anchor?pose(Number(anchor[1]),Number(anchor[2]),0,1):null;
-    return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,manifest.clips,manifest.unit,ledge)};
+    return {entry,name,viewport,theme,svg,w,h,size,ledge,home,input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,envelope,manifest.unit,ledge)};
    }));
    const seed=JSON.stringify([snapshot.provenance?.observedAt?.slice(0,10)??snapshot.now?.building?.pushedAt?.slice(0,10)??snapshot.snapshotHash,viewport,file,surfaces.map(s=>[s.w,s.h])]);
    // Planning observes only registered geometry and the seed. Appearance
