@@ -56,7 +56,7 @@ def pack(name,files,fps,registration):
     p=out/(name+'.webp')
     atlas.save(p,'WEBP',quality=73,method=6,exact=False)
     manifest['clips'][name]={'file':p.name,'columns':columns,'rows':rows,'frames':len(sequence),'unique':len(unique),'sequence':sequence,'fps':fps,'duration':max(1/fps,(len(sequence)-1)/fps),'w':cellw,'h':cellh,'x':x-1,'y':y-1,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}
-for name in ['crawl','crawl_down','crawl_up','squat','squat_down','squat_up','idle_belly','idle_relax','idle_special','idle_transition','laugh','destroy_turn','destroy_return','destroy_sniff']:
+for name in ['crawl','crawl_down','crawl_up','squat','squat_down','squat_up','idle_belly','idle_relax','idle_special','idle_transition','laugh','destroy_turn','destroy_return','destroy_sniff','destroy_slam','destroy_rise']:
     pack(name,sorted((assets/name).glob('*.png')),24,reference)
 pack('original_laugh',original,30,origin)
 # Reuse a suffix of the same atlas for the reverse recovery; no duplicated image.

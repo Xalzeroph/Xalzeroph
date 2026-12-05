@@ -7,7 +7,7 @@ import {PROFILE_FRAME_STYLE,PROFILE_TYPOGRAPHY,PROFILE_NATIVE_LAYOUT} from './pr
 
 // A compile-time world for GitHub's independent, sandboxed SVG image documents.
 // Shared nominal time, not a claim that separately loaded images share a clock.
-const policy={playbackRate:3,readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,blendTime:0};
+const policy={playbackRate:3,textureFps:30,readingPixels:{desktop:76,mobile:70},readingWidth:PROFILE_TYPOGRAPHY.renderedWidth,blendTime:0};
 const precision=x=>Number(x.toFixed(8));
 const pose=(x,y,angle,face)=>({x,y,angle,face});
 const reversePose=p=>({...p,face:-p.face});
@@ -251,7 +251,8 @@ function buildMotionGraph(clips,motion,stats){
  };
  const rest=Object.keys(clips).filter(n=>clips[n].unique===1).map(n=>endpoint(n));
  const native=Object.keys(clips).filter(n=>!['crawl','crawl_up','crawl_down'].includes(n)).map(n=>endpoint(n));
- const tolerance=median(Object.values(motion.clips).flatMap(c=>c.features.slice(1).map((v,i)=>d(v,c.features[i]))).filter(x=>x>0));
+ const steps=Object.values(motion.clips).flatMap(c=>c.features.slice(1).map((v,i)=>d(v,c.features[i]))).filter(x=>x>0).sort((a,b)=>a-b);
+ const tolerance=median(steps),transitionLimit=steps[Math.floor((steps.length-1)*.9)];
  const isRest=f=>rest.some(r=>d(f,r.start)<=tolerance);
  const nodes=[...native];
  for(const n of native)if(isRest(n.start)&&isRest(n.end)&&d(n.start,n.end)>tolerance&&!native.some(v=>d(n.end,v.start)<=tolerance&&d(n.start,v.end)<=tolerance))nodes.push(endpoint(n.name,true));
@@ -276,7 +277,8 @@ function buildMotionGraph(clips,motion,stats){
    const sequence=chain.map(n=>n.reverse?{clip:n.name,reverse:true}:n.name);
    const key=JSON.stringify(sequence),duration=chain.reduce((t,n)=>t+n.duration,0);
    const activity=chain.reduce((t,n)=>t+n.duration*n.activity,0)/duration;
-   if(!found.has(key))found.set(key,{sequence,duration,activity,seam:enter[k].seam+leave[k].seam});
+   const maxSeam=Math.max(d(start,chain[0].start),d(chain.at(-1).end,end),...chain.slice(1).map((n,i)=>d(chain[i].end,n.start)));
+   if(maxSeam<=transitionLimit&&!found.has(key))found.set(key,{sequence,duration,activity,seam:enter[k].seam+leave[k].seam,maxSeam});
   }
   return [...found.values()].map((g,index)=>({...g,index}));
  };
@@ -284,7 +286,7 @@ function buildMotionGraph(clips,motion,stats){
  const low=median([...stats.values()].filter(v=>v.activity>0).map(v=>v.activity));
  const loopable=new Set(native.filter(n=>n.activity<=low&&d(n.start,n.end)<=tolerance).map(n=>n.name));
  const social=new Map(rest.map(r=>[r.name,groups(r.start,r.end).filter(g=>g.activity>0&&g.seam<=tolerance)]));
- return {gestures,loopable,social,tolerance,nodes:nodes.length};
+ return {gestures,loopable,social,tolerance,transitionLimit,nodes:nodes.length};
 }
 function motionModel(clips,motion,unit){
  const stats=new Map();
@@ -345,16 +347,24 @@ function behavior(random,model){
   energy=(moving?0:1)+(energy-(moving?0:1))*decay;
  };
  const choose=()=>{
-  const candidate=weightedChoice(model.groups,g=>{
-   const fatigue=1+g.activity/model.activityScale*(1-energy);
-   const exposure=(time.get(g.index)||0)/g.duration;
-   const novelty=1/(1+exposure);
-   const continuity=last===null?1:1/(1+Math.abs(g.activity-last.activity)/model.activityScale);
-   return novelty*continuity/(fatigue*(1+g.seam/model.graph.tolerance));
-  },random);
-  visits.set(candidate.index,(visits.get(candidate.index)||0)+1);
-  time.set(candidate.index,(time.get(candidate.index)||0)+candidate.duration);
-  last=candidate;return candidate.sequence;
+  const horizon=model.restSamples[Math.floor(random()*model.restSamples.length)];
+  const sequence=[],used=new Set();let elapsed=0;
+  do{
+   const choices=sequence.length?model.groups.filter(g=>g.activity>0&&!used.has(g.index)&&g.duration<=horizon-elapsed):model.groups;
+   const candidate=weightedChoice(choices,g=>{
+    const fatigue=1+g.activity/model.activityScale*(1-energy);
+    const exposure=(time.get(g.index)||0)/g.duration;
+    const novelty=1/(1+exposure);
+    const continuity=last===null?1:1/(1+Math.abs(g.activity-last.activity)/model.activityScale);
+    return novelty*continuity/(fatigue*(1+g.seam/model.graph.tolerance));
+   },random);
+   if(!candidate)break;
+   visits.set(candidate.index,(visits.get(candidate.index)||0)+1);
+   time.set(candidate.index,(time.get(candidate.index)||0)+candidate.duration);
+   sequence.push(...candidate.sequence);used.add(candidate.index);
+   elapsed+=candidate.duration;last=candidate;
+  }while(elapsed<horizon);
+  return sequence;
  };
  const wantsRest=surface=>{
   const capacity=Math.max(0,surface.geometry.hi-surface.geometry.lo)/(2*surface.geometry.radius);
@@ -622,6 +632,43 @@ function runTrack(run,coordinate,total,phase,id){
 // The frame rectangle is a native SVG viewport. Its one-to-one viewBox
 // preserves atlas coordinates and avoids a separately resolved clip resource.
 const frameViewport=(c,body,attrs='')=>'<svg'+attrs+' x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" viewBox="'+[c.x,c.y,c.w,c.h].join(' ')+'" overflow="hidden">'+body+'</svg>';
+// Decouple native motion time from visible texture updates. Minimize
+// squared registered appearance error within each sample cell; hold the
+// previous texture when the improvement is below a source-derived noise floor.
+// Whole gait cycles retain their compact repeated SMIL representation.
+function sampleAction(sequence,count,duration,c,descriptor){
+ const repeats=count%sequence.length===0?count/sequence.length:1;
+ const nativeCount=count/repeats,span=duration/repeats;
+ const ticks=Math.max(1,Math.min(nativeCount,Math.floor(span*policy.textureFps+Number.EPSILON)));
+ if(ticks===nativeCount)return {sequence,count};
+ const features=descriptor.features;
+ if(!descriptor.sampling){
+  const byFrame=new Map();
+  for(let i=0;i<c.sequence.length;i++)if(!byFrame.has(c.sequence[i]))byFrame.set(c.sequence[i],features[i]);
+  const changes=features.slice(1).map((f,i)=>featureDistance(f,features[i])).filter(d=>d>0).sort((a,b)=>a-b);
+  descriptor.sampling={byFrame,noise:changes.length?changes[Math.floor(changes.length/4)]:0};
+ }
+ const {byFrame,noise}=descriptor.sampling,frame=i=>sequence[i%sequence.length];
+ const sampled=[],sum=new Float64Array(features[0].length);
+ for(let k=0;k<ticks;k++){
+  const lo=Math.floor(k*nativeCount/ticks),hi=Math.floor((k+1)*nativeCount/ticks);
+  let selected=frame(lo);
+  if(k===ticks-1&&k)selected=frame(nativeCount-1);
+  else if(k){
+   sum.fill(0);
+   for(let i=lo;i<hi;i++){const f=byFrame.get(frame(i));for(let j=0;j<sum.length;j++)sum[j]+=f[j];}
+   const n=hi-lo;
+   // The common sum of squared norms cancels in the medoid objective.
+   const loss=f=>{let v=0;for(let j=0;j<sum.length;j++)v+=n*f[j]*f[j]-2*f[j]*sum[j];return v;};
+   let best=Infinity;
+   for(let i=lo;i<hi;i++){const candidate=frame(i),cost=loss(byFrame.get(candidate));if(cost<best){best=cost;selected=candidate;}}
+   const previous=sampled.at(-1);
+   if(loss(byFrame.get(previous))-best<=n*noise)selected=previous;
+  }
+  sampled.push(selected);
+ }
+ return {sequence:sampled,count:ticks*repeats};
+}
 function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
  const coordinate=i=>(c.x-(i%c.columns)*c.w)+' '+(c.y-Math.floor(i/c.columns)*c.h);
  const seq=c.sequence,actions=[],visible=[];
@@ -638,7 +685,7 @@ function clipTracks(runs,indices,name,facing,c,total,motion,actor,actorMotion){
    sequence=v.reverse?seq.toReversed():seq;
    count=sequence.length;
   }
-  actions.push({at:a,duration:v.duration,sequence,count,j});
+  actions.push({at:a,duration:v.duration,...sampleAction(sequence,count,v.duration,c,motion.clips[name]),j});
  }
  if(!actions.length)return '';
  const initial=visible.some(v=>v[0]===0&&v[1]==='inline');
@@ -933,5 +980,5 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   parts.push(markup.slice(cursor));
   newPages.push([file,parts.join('')]);
  }
- return {pages:newPages,world:{schema:13,clock:'independent-image-nominal',policy:dynamics,model:{speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,motionGraph:{nodes:model.graph.nodes,tolerance:model.graph.tolerance,social:Object.fromEntries(model.graph.social)},actions:model.groups},worlds}};
+ return {pages:newPages,world:{schema:13,clock:'independent-image-nominal',policy:dynamics,model:{speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,motionGraph:{nodes:model.graph.nodes,tolerance:model.graph.tolerance,transitionLimit:model.graph.transitionLimit,social:Object.fromEntries(model.graph.social)},actions:model.groups},worlds}};
 }
