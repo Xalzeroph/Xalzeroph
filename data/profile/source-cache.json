@@ -1065,7 +1065,7 @@
       }
     },
     "Structologics": {
-      "fingerprint": "2026-12-04T17:35:37Z|main",
+      "fingerprint": "2026-12-04T19:20:31Z|main",
       "result": {
         "technologies": [
           "PyTorch",
@@ -1075,14 +1075,15 @@
           "datasets",
           "huggingface-hub",
           "lean-interact",
+          "psutil",
           "safetensors",
           "torch"
         ],
         "manifests": [
           {
             "path": "pyproject.toml",
-            "sha": "eb13bdd5dc28a5009e0b6f5e2226a88ee3d2acd6",
-            "size": 606,
+            "sha": "a13dd6121c75ecb4456c309c0f853c3391014459",
+            "size": 616,
             "ecosystem": "pypi",
             "package": "structologics",
             "parsed": true
@@ -1106,6 +1107,11 @@
           },
           {
             "ecosystem": "pypi",
+            "name": "psutil",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
             "name": "safetensors",
             "path": "pyproject.toml"
           },
@@ -1116,14 +1122,14 @@
           }
         ],
         "sourceTree": {
-          "sha": "45533017b73b7add1ca7fe1654bb395857aa3a41",
+          "sha": "d509073c5dba881df39c6dd9dbd2a37fc0702529",
           "files": 17,
-          "bytes": 584271,
+          "bytes": 596739,
           "groups": [
             {
               "path": ".",
               "files": 17,
-              "bytes": 584271
+              "bytes": 596739
             }
           ]
         },
@@ -1166,7 +1172,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/main?recursive=1": {
-      "etag": "W/\"7bda2c5bf2ed6474ab902cd50872bb8c031c4125bdc8760a7bd322adfbd851be\"",
+      "etag": "W/\"7ea9c45f85f248fe5d6b1e3fa1daf4fbb51d8c6024949d0c169d9ecfdaa2830a\"",
       "payload": {
         "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
         "url": "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/61e1d261cd4529868e6c0601ac5f7612e4a93436",
@@ -3575,7 +3581,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/main?recursive=1": {
-      "etag": "W/\"0ac1a2955c05e250b50793f3fbd46a18abcfe07116e9b4e3618c667d1757fc1a\"",
+      "etag": "W/\"c09f37d9ca33b84c34c2b9504d7c2f5d252be642c861b0376783cdbaa554095b\"",
       "payload": {
         "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
         "url": "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/afde4a493fa11311e56b4cf164f56c37940869f4",
@@ -5963,7 +5969,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/master?recursive=1": {
-      "etag": "W/\"07b408c07c03bcf173ce4370a3ac42758cdf1831599ca6b7cfea4c7029597ae2\"",
+      "etag": "W/\"b3a67b14e0cd9760289f0275a8c6775ed4b246afc64728dca8a4d48da47ca006\"",
       "payload": {
         "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
         "url": "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
@@ -17815,7 +17821,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/main?recursive=1": {
-      "etag": "W/\"b80c299999bcbc7851bd321e5d523879643f4766b7e9729b3782d1503481b5e1\"",
+      "etag": "W/\"fe7e7b2a95e9c933f14bea69ee56072c0303c826169fc868c06c4bb92111b2c5\"",
       "payload": {
         "sha": "56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
         "url": "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
@@ -18534,7 +18540,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/main?recursive=1": {
-      "etag": "W/\"c1d7a8ffd21f6fdd4fbfa577662ada4837a8be6ff2a9e3de1a3fb4e8b91bbf70\"",
+      "etag": "W/\"57c14d59e6d1b45ad71240582280bc21bcb4b84c0718853aa0412d32753d336c\"",
       "payload": {
         "sha": "21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
         "url": "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
@@ -55661,22 +55667,22 @@
         "truncated": false
       }
     },
-    "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/eb13bdd5dc28a5009e0b6f5e2226a88ee3d2acd6": {
-      "etag": "W/\"0cfea135719a9c5de38cec5810bca26752a78b5939a1221bae1a7c38a769407f\"",
+    "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/a13dd6121c75ecb4456c309c0f853c3391014459": {
+      "etag": "W/\"d915f44d87c599e05f8914b90ed893695048f498c8e0284aa3ae3be13c987add\"",
       "payload": {
-        "sha": "eb13bdd5dc28a5009e0b6f5e2226a88ee3d2acd6",
-        "node_id": "B_kwDOWGJXstoAKGViMTNiZGQ1ZGMyOGE1MDA5ZTBiNmY1ZTIyMjZhODhlZTNkMmFjZDY",
-        "size": 606,
-        "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/eb13bdd5dc28a5009e0b6f5e2226a88ee3d2acd6",
-        "content": "W2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInNldHVwdG9vbHM+PTY4Il0K\nYnVpbGQtYmFja2VuZCA9ICJzZXR1cHRvb2xzLmJ1aWxkX21ldGEiCltwcm9q\nZWN0XQpuYW1lID0gInN0cnVjdG9sb2dpY3MiCnZlcnNpb24gPSAiMC4yMC4w\nIgpyZXF1aXJlcy1weXRob24gPSAiPj0zLjExIgpkZXBlbmRlbmNpZXMgPSBb\nInRvcmNoPj0yLjUiLCAibGVhbi1pbnRlcmFjdD49MC4xMS41LDwwLjEyIiwg\nImRhdGFzZXRzPj0zIiwgImh1Z2dpbmdmYWNlLWh1YiIsICJzYWZldGVuc29y\ncyJdCltwcm9qZWN0LnNjcmlwdHNdCnN0cnVjdG9sb2dpY3MgPSAic3RydWN0\nb2xvZ2ljczptYWluIgpzdHJ1Y3RvbG9naWNzLWJlbmNobWFyayA9ICJiZW5j\naG1hcmtzOm1haW4iClt0b29sLnNldHVwdG9vbHNdCnB5LW1vZHVsZXMgPSBb\nInN0cnVjdG9sb2dpY3MiLCAicmVzZWFyY2hfbW9kZWwiLCAibWF0aF9lbnZp\ncm9ubWVudCIsICJiZW5jaG1hcmtzIiwgInNlYXJjaCIsICJzdHJ1Y3R1cmFs\nX2NvcmUiLCAiZm9ybWFsX2NvcmUiLCAibGVhcm5pbmciLCAibW9kZWxfYXJ0\naWZhY3QiLCAiY2F0YWxvZyIsICJydW50aW1lX3BhdGhzIiwgImNvbnN0cnVj\ndGlvbiIsICJjdXJyaWN1bHVtIl0K\n",
+        "sha": "a13dd6121c75ecb4456c309c0f853c3391014459",
+        "node_id": "B_kwDOWGJXstoAKGExM2RkNjEyMWM3NWVjYjQ0NTZjMzA5YzBmODUzYzMzOTEwMTQ0NTk",
+        "size": 616,
+        "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/a13dd6121c75ecb4456c309c0f853c3391014459",
+        "content": "W2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMgPSBbInNldHVwdG9vbHM+PTY4Il0K\nYnVpbGQtYmFja2VuZCA9ICJzZXR1cHRvb2xzLmJ1aWxkX21ldGEiCltwcm9q\nZWN0XQpuYW1lID0gInN0cnVjdG9sb2dpY3MiCnZlcnNpb24gPSAiMC4yMi4w\nIgpyZXF1aXJlcy1weXRob24gPSAiPj0zLjExIgpkZXBlbmRlbmNpZXMgPSBb\nInRvcmNoPj0yLjUiLCAibGVhbi1pbnRlcmFjdD49MC4xMS41LDwwLjEyIiwg\nImRhdGFzZXRzPj0zIiwgImh1Z2dpbmdmYWNlLWh1YiIsICJzYWZldGVuc29y\ncyIsICJwc3V0aWwiXQpbcHJvamVjdC5zY3JpcHRzXQpzdHJ1Y3RvbG9naWNz\nID0gInN0cnVjdG9sb2dpY3M6bWFpbiIKc3RydWN0b2xvZ2ljcy1iZW5jaG1h\ncmsgPSAiYmVuY2htYXJrczptYWluIgpbdG9vbC5zZXR1cHRvb2xzXQpweS1t\nb2R1bGVzID0gWyJzdHJ1Y3RvbG9naWNzIiwgInJlc2VhcmNoX21vZGVsIiwg\nIm1hdGhfZW52aXJvbm1lbnQiLCAiYmVuY2htYXJrcyIsICJzZWFyY2giLCAi\nc3RydWN0dXJhbF9jb3JlIiwgImZvcm1hbF9jb3JlIiwgImxlYXJuaW5nIiwg\nIm1vZGVsX2FydGlmYWN0IiwgImNhdGFsb2ciLCAicnVudGltZV9wYXRocyIs\nICJjb25zdHJ1Y3Rpb24iLCAiY3VycmljdWx1bSJdCg==\n",
         "encoding": "base64"
       }
     },
     "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/main?recursive=1": {
-      "etag": "W/\"09d4944176eb5158f217eb776bb3c1f3854e9786746afe71cba85d88e0fe0d3d\"",
+      "etag": "W/\"7662f1434dee95bbb659eab49f659f173564f1ec85f0f48fdf253702577376fa\"",
       "payload": {
-        "sha": "45533017b73b7add1ca7fe1654bb395857aa3a41",
-        "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/45533017b73b7add1ca7fe1654bb395857aa3a41",
+        "sha": "d509073c5dba881df39c6dd9dbd2a37fc0702529",
+        "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/d509073c5dba881df39c6dd9dbd2a37fc0702529",
         "tree": [
           {
             "path": ".gitignore",
@@ -55690,17 +55696,17 @@
             "path": "DESIGN.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "073198767ad700ae85513e2c4370741737006d0a",
-            "size": 388195,
-            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/073198767ad700ae85513e2c4370741737006d0a"
+            "sha": "b94f58a205807122c973ce0bcefad2a47107430c",
+            "size": 393791,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/b94f58a205807122c973ce0bcefad2a47107430c"
           },
           {
             "path": "README.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "12656daacbb7a5e50e35bb4d41df2c01b8ae86af",
-            "size": 11504,
-            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/12656daacbb7a5e50e35bb4d41df2c01b8ae86af"
+            "sha": "c27fce3b4b175ca6a829b29e00a69788e247ed8f",
+            "size": 12072,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/c27fce3b4b175ca6a829b29e00a69788e247ed8f"
           },
           {
             "path": "benchmarks.py",
@@ -55746,9 +55752,9 @@
             "path": "learning.py",
             "mode": "100644",
             "type": "blob",
-            "sha": "b74f5a67f1a50aed91c7492560c58ef260c2451f",
-            "size": 22527,
-            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/b74f5a67f1a50aed91c7492560c58ef260c2451f"
+            "sha": "596004b5075eecb5bde6f17af30da43177f90aee",
+            "size": 22515,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/596004b5075eecb5bde6f17af30da43177f90aee"
           },
           {
             "path": "math_environment.py",
@@ -55770,17 +55776,17 @@
             "path": "pyproject.toml",
             "mode": "100644",
             "type": "blob",
-            "sha": "eb13bdd5dc28a5009e0b6f5e2226a88ee3d2acd6",
-            "size": 606,
-            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/eb13bdd5dc28a5009e0b6f5e2226a88ee3d2acd6"
+            "sha": "a13dd6121c75ecb4456c309c0f853c3391014459",
+            "size": 616,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/a13dd6121c75ecb4456c309c0f853c3391014459"
           },
           {
             "path": "research_model.py",
             "mode": "100644",
             "type": "blob",
-            "sha": "8a0411f9863110ae33292b411071c003decdc08c",
-            "size": 21404,
-            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/8a0411f9863110ae33292b411071c003decdc08c"
+            "sha": "1d3b59973e1a7a4ca839b3ad1bf57e8f7d6a45b9",
+            "size": 24280,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/1d3b59973e1a7a4ca839b3ad1bf57e8f7d6a45b9"
           },
           {
             "path": "runtime_paths.py",
@@ -55794,17 +55800,17 @@
             "path": "search.py",
             "mode": "100644",
             "type": "blob",
-            "sha": "84324de78f949906b40073caa3562f7ae7f9cedc",
-            "size": 21226,
-            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/84324de78f949906b40073caa3562f7ae7f9cedc"
+            "sha": "20425ca9ae64ac9883ca66310f1ec7443c28a928",
+            "size": 21903,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/20425ca9ae64ac9883ca66310f1ec7443c28a928"
           },
           {
             "path": "structologics.py",
             "mode": "100644",
             "type": "blob",
-            "sha": "902754d3e5c5aea5b5d1475fbf51c550ee318e18",
-            "size": 27716,
-            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/902754d3e5c5aea5b5d1475fbf51c550ee318e18"
+            "sha": "7eea334882f4b9f0e645f621c4d2e6df35a5939d",
+            "size": 30469,
+            "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/blobs/7eea334882f4b9f0e645f621c4d2e6df35a5939d"
           },
           {
             "path": "structural_core.py",
@@ -55830,7 +55836,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/main?recursive=1": {
-      "etag": "W/\"7789dcef045e23b8a025201c1ed257933d3cd32ba467cc9e373944687b5ede8c\"",
+      "etag": "W/\"6efda3579ef3f15073357e02c600e09670fae83a2c6e9e20e775031da28595e0\"",
       "payload": {
         "sha": "f434d771477c467da6baafee136aa107df998e07",
         "url": "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/f434d771477c467da6baafee136aa107df998e07",

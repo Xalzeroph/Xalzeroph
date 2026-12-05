@@ -2,12 +2,12 @@
   "encoder": "ff8c9e0d384dbd23f061ba31abb596bb071861946c0a7fc8bf6d883c5b060b20",
   "files": {
     "composition-dark.png": {
-      "source": "6fdaedced4fe4c9f92b03cebffcea7887c6c5b746b2246fb7ad6a759d02ecf9e",
+      "source": "9ee5f9657597af7f41d142080e47bfd21d9451eedf2c4c0e950aaef801aabed7",
       "file": "composition-dark.webp",
       "mime": "image/webp"
     },
     "composition-light.png": {
-      "source": "e159793993f00bf94498db304baa3e78a8ec4a257a25dfec8b4df2c1ca7e8c10",
+      "source": "8a481c73365de641b68e201e405a883bad1b3580697a6d8fd7641b034ddfa0df",
       "file": "composition-light.webp",
       "mime": "image/webp"
     },
@@ -32,12 +32,12 @@
       "mime": "image/webp"
     },
     "works-dark.png": {
-      "source": "fea089e90715326ef345c16e1bc6db218310cecdb86f28386af291cc2d855c16",
+      "source": "14e368bcfb18f718ff99631e1bf70b1a551aaba084c1ecb7f71b984fa05b4eaf",
       "file": "works-dark.webp",
       "mime": "image/webp"
     },
     "works-light.png": {
-      "source": "93dcaef09b1b8260bd533345f016db8fdae566f62b9e7c40d296ca41638cad6b",
+      "source": "241aaeec658188d940369a21c70035bf1ff6198653f49ccb97c777dd2820472e",
       "file": "works-light.webp",
       "mime": "image/webp"
     }

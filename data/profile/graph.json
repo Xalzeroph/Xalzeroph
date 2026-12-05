@@ -23,18 +23,19 @@
         "datasets",
         "huggingface-hub",
         "lean-interact",
+        "psutil",
         "safetensors",
         "torch"
       ],
       "sourceTree": {
-        "sha": "45533017b73b7add1ca7fe1654bb395857aa3a41",
+        "sha": "d509073c5dba881df39c6dd9dbd2a37fc0702529",
         "files": 17,
-        "bytes": 584271,
+        "bytes": 596739,
         "groups": [
           {
             "path": ".",
             "files": 17,
-            "bytes": 584271
+            "bytes": 596739
           }
         ]
       },
@@ -42,8 +43,8 @@
       "manifests": [
         {
           "path": "pyproject.toml",
-          "sha": "eb13bdd5dc28a5009e0b6f5e2226a88ee3d2acd6",
-          "size": 606,
+          "sha": "a13dd6121c75ecb4456c309c0f853c3391014459",
+          "size": 616,
           "ecosystem": "pypi",
           "package": "structologics",
           "parsed": true
@@ -65,11 +66,11 @@
         "latestUrl": ""
       },
       "createdAt": "2026-12-04T00:33:53Z",
-      "pushedAt": "2026-12-04T17:35:37Z",
+      "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.999989,
-        "orbitRadius": 0.534047,
+        "luminosity": 0.997754,
+        "orbitRadius": 0.534287,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -153,8 +154,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.982656,
-        "orbitRadius": 0.535917,
+        "luminosity": 0.979865,
+        "orbitRadius": 0.53622,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -241,8 +242,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.932782,
-        "orbitRadius": 0.541404,
+        "luminosity": 0.930132,
+        "orbitRadius": 0.5417,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -580,8 +581,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.648425,
-        "orbitRadius": 0.576236,
+        "luminosity": 0.646584,
+        "orbitRadius": 0.576485,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -717,8 +718,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.537024,
-        "orbitRadius": 0.525291,
+        "luminosity": 0.535499,
+        "orbitRadius": 0.525488,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -835,8 +836,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.564949,
-        "luminosity": 0.537016,
-        "orbitRadius": 0.477296,
+        "luminosity": 0.535491,
+        "orbitRadius": 0.47747,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.477592
@@ -953,8 +954,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.196398,
-        "orbitRadius": 0.652848,
+        "luminosity": 0.19584,
+        "orbitRadius": 0.652974,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -977,11 +978,11 @@
     {
       "source": "Structologics",
       "target": "vehicle-window-restoration",
-      "weight": 0.2696,
+      "weight": 0.267933,
       "signals": {
         "topic": 0,
         "technology": 0.6667,
-        "dependency": 0.0909,
+        "dependency": 0.0833,
         "lexical": 0.08,
         "language": 1
       }
@@ -1049,11 +1050,11 @@
     {
       "source": "Structologics",
       "target": "Noetrium",
-      "weight": 0.150179,
+      "weight": 0.149926,
       "signals": {
         "topic": 0.037,
         "technology": 0.1667,
-        "dependency": 0.0345,
+        "dependency": 0.0333,
         "lexical": 0.0833,
         "language": 1
       }
@@ -1894,6 +1895,11 @@
     {
       "source": "Structologics",
       "target": "pypi:lean-interact",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "Structologics",
+      "target": "pypi:psutil",
       "manifest": "pyproject.toml"
     },
     {
