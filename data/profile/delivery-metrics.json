@@ -5,71 +5,76 @@
       "file": "README.md",
       "viewport": "desktop",
       "theme": "light",
-      "uniqueImages": 59,
-      "bytes": 54688992,
-      "animatedBytes": 53172115
+      "uniqueImages": 46,
+      "bytes": 30460527,
+      "animatedBytes": 30199608
     },
     {
       "file": "README.md",
       "viewport": "desktop",
       "theme": "dark",
-      "uniqueImages": 59,
-      "bytes": 54643558,
-      "animatedBytes": 53126748
+      "uniqueImages": 46,
+      "bytes": 30415088,
+      "animatedBytes": 30154241
     },
     {
       "file": "README.md",
       "viewport": "mobile",
       "theme": "light",
-      "uniqueImages": 57,
-      "bytes": 68784186,
-      "animatedBytes": 67673105
+      "uniqueImages": 43,
+      "bytes": 36181741,
+      "animatedBytes": 35900841
     },
     {
       "file": "README.md",
       "viewport": "mobile",
       "theme": "dark",
-      "uniqueImages": 57,
-      "bytes": 68738750,
-      "animatedBytes": 67627736
+      "uniqueImages": 43,
+      "bytes": 36136300,
+      "animatedBytes": 35855472
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "desktop",
       "theme": "light",
-      "uniqueImages": 54,
-      "bytes": 74559279,
-      "animatedBytes": 73032535
+      "uniqueImages": 40,
+      "bytes": 38272704,
+      "animatedBytes": 38001918
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "desktop",
       "theme": "dark",
-      "uniqueImages": 54,
-      "bytes": 74513837,
-      "animatedBytes": 72987166
+      "uniqueImages": 40,
+      "bytes": 38227257,
+      "animatedBytes": 37956549
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "mobile",
       "theme": "light",
-      "uniqueImages": 54,
-      "bytes": 64668080,
-      "animatedBytes": 63125478
+      "uniqueImages": 40,
+      "bytes": 34244570,
+      "animatedBytes": 33974997
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "mobile",
       "theme": "dark",
-      "uniqueImages": 54,
-      "bytes": 64622638,
-      "animatedBytes": 63080109
+      "uniqueImages": 40,
+      "bytes": 34199123,
+      "animatedBytes": 33929628
     }
   ],
   "animated": {
     "surfaces": 324,
-    "documents": 118,
-    "independentBytes": 817111742,
-    "bytes": 513824992
+    "documents": 40,
+    "independentBytes": 577639354,
+    "bytes": 275973254
+  },
+  "traces": {
+    "documents": 8,
+    "independentBytes": 1584160,
+    "bytes": 708202
   }
 }
