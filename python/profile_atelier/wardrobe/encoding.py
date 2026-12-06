@@ -5,16 +5,20 @@ import io
 import math
 import numpy as np
 from PIL import Image, ImageChops, ImageStat
-from .frames import materialize_registered_frame
+from .context import WardrobeContext
+from .frames import read_registered_frame
 from .packing import pack_texture_cells
+from .types import EncodedTexture, TextureRequest
 
 
-def encode_texture_request(context, item):
+def encode_texture_request(
+    context: WardrobeContext, item: tuple[str, TextureRequest]
+) -> EncodedTexture:
     key, request = item
     role, name, indices = request["role"], request["name"], request["indices"]
     c = context.clips[name]
     frames = [
-        materialize_registered_frame(context, role, name, i, palette=request["palette"])
+        read_registered_frame(context, role, name, i, request["palette"])
         for i in indices
     ]
     # A shared contact-registered bounding rectangle, not independently
@@ -23,7 +27,7 @@ def encode_texture_request(context, item):
     # The master retains every source sample. Delivery chooses the closest
     # high-DPI lattice that is indistinguishable at the requested display
     # scale within the source motion descriptor's own quantization noise.
-    pixelNeed = request["pixelNeed"]
+    pixel_need = request["pixelNeed"]
     density = master
     tolerance = 255 / 15 / 4
 
@@ -74,7 +78,7 @@ def encode_texture_request(context, item):
     # The registered master is the only source. Compare EVERY delivered
     # frame against it at the actual high-DPI display lattice, so spatial
     # reduction and codec error share one distortion envelope.
-    display = (max(1, round(w * pixelNeed)), max(1, round(h * pixelNeed)))
+    display = (max(1, round(w * pixel_need)), max(1, round(h * pixel_need)))
 
     def displayed(im):
         return appearance(
@@ -228,7 +232,7 @@ def encode_texture_request(context, item):
     sx, sy = w / pw, h / ph
     # Frame geometry and atlas translation share one exact logical
     # lattice. The renderer needs only these six numbers per distinct cell.
-    measure_silhouette = [
+    cell_geometry = [
         [
             x + cx * sx,
             y + cy * sy,
@@ -245,7 +249,7 @@ def encode_texture_request(context, item):
             "file": role + "-" + name + "-" + key + ".webp",
             "atlasWidth": atlas_size[0] * sx,
             "atlasHeight": atlas_size[1] * sy,
-            "cells": measure_silhouette,
+            "cells": cell_geometry,
             "rasterScale": density,
             "index": dict(zip(indices, slots)),
         },

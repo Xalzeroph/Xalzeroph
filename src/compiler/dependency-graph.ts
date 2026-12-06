@@ -26,6 +26,15 @@ export async function moduleClosure(
           if (specifier.startsWith('.')) dependencies.add(specifier);
         }
         if (
+          ts.isCallExpression(node) &&
+          node.expression.kind === ts.SyntaxKind.ImportKeyword &&
+          node.arguments.length === 1 &&
+          ts.isStringLiteral(node.arguments[0]) &&
+          node.arguments[0].text.startsWith('.')
+        ) {
+          dependencies.add(node.arguments[0].text);
+        }
+        if (
           ts.isNewExpression(node) &&
           node.expression.getText(tree) === 'URL' &&
           node.arguments?.length === 2

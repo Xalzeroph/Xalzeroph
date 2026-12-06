@@ -12,66 +12,72 @@ import cv2
 
 from .context import WardrobeContext
 from .encoding import encode_texture_request
-from .frames import materialize_registered_frame, render_pose_canvas
+from .frames import register_attached_frame, register_native_frame, render_pose_canvas
 from .tracking import track_attachment_poses
+from .types import TextureDemand, TextureMetadata, TextureRequest
 
 
-def main() -> None:
-    context = WardrobeContext.load(Path(sys.argv[1]))
-    demand = json.load(sys.stdin)
-    cv2.setNumThreads(1)
-    batches = {}
+def compile_requests(
+    context: WardrobeContext, demand: TextureDemand
+) -> dict[str, TextureMetadata | None]:
+    """Register each source batch before starting its parallel encoders."""
+    batches: dict[str, list[tuple[str, TextureRequest]]] = {}
     for key, request in demand.items():
         c = context.clips[request["name"]]
         batches.setdefault(c["file"], []).append((key, request))
-    canonical = {}
+    canonical_clip_by_source: dict[str, str] = {}
     for name, c in context.clips.items():
-        if c["file"] not in canonical or len(c["sequence"]) > len(
-            context.clips[canonical[c["file"]]]["sequence"]
+        if c["file"] not in canonical_clip_by_source or len(c["sequence"]) > len(
+            context.clips[canonical_clip_by_source[c["file"]]]["sequence"]
         ):
-            canonical[c["file"]] = name
+            canonical_clip_by_source[c["file"]] = name
     workers = min(
         len(demand) or 1,
         os.process_cpu_count() if hasattr(os, "process_cpu_count") else os.cpu_count() or 1,
         int(os.environ.get("UV_THREADPOOL_SIZE", "4")),
     )
-    result = {}
+    result: dict[str, TextureMetadata | None] = {}
     destination = context.root / "assets" / "atelier"
-    written = set()
+    written: set[str] = set()
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         for file, batch in batches.items():
-            wanted = {}
+            wanted: dict[int, set[tuple[str, tuple[float, ...]]]] = {}
             for _, request in batch:
                 name, role = request["name"], request["role"]
                 palette = tuple(request["palette"] or ())
                 for i in request["indices"]:
                     if role == "native":
-                        materialize_registered_frame(context, role, name, i, palette=palette)
+                        register_native_frame(context, name, i, palette)
                     else:
                         wanted.setdefault(i, set()).add((role, palette))
-            name = canonical[file]
+            name = canonical_clip_by_source[file]
             if wanted:
                 for i, pose in track_attachment_poses(context, context.clips[name], wanted):
                     density = context.clips[name]["rasterScale"]
                     frame, x, y = render_pose_canvas(context, context.clips[name], i, density)
                     prepared = (frame, x, y)
                     for role, palette in wanted[i]:
-                        materialize_registered_frame(
-                            context, role, name, i, pose, palette, prepared
-                        )
+                        register_attached_frame(context, role, name, i, pose, palette, prepared)
             for key, metadata, data in pool.map(partial(encode_texture_request, context), batch):
                 if metadata is not None:
-                    name = "naiwa-texture-" + hashlib.sha256(data).hexdigest() + ".webp"
-                    if name not in written:
-                        target = destination / name
+                    texture_name = "naiwa-texture-" + hashlib.sha256(data).hexdigest() + ".webp"
+                    if texture_name not in written:
+                        target = destination / texture_name
                         if not target.exists():
                             target.write_bytes(data)
-                        written.add(name)
-                    metadata["texture"] = name
+                        written.add(texture_name)
+                    metadata["texture"] = texture_name
                 result[key] = metadata
             context.dressed.clear()
             context.sources.pop(file, None)
-    json.dump(result, sys.stdout, separators=(",", ":"))
+    return result
+
+
+def main() -> None:
+    cv2.setNumThreads(1)
+    context = WardrobeContext.load(Path(sys.argv[1]))
+    demand: TextureDemand = json.load(sys.stdin)
+    json.dump(compile_requests(context, demand), sys.stdout, separators=(",", ":"))
 
 
 if __name__ == "__main__":

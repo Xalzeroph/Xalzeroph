@@ -44,7 +44,7 @@ import {
 import { derivePopulation } from './population/demography.ts';
 import { planMotionTimeline } from './planning/trajectory.mjs';
 import { actorClips, renderActorOverlay } from './rendering/actors.mjs';
-import { compileAnimationTrack } from './motion/timeline.mjs';
+import { compileAnimationTrack } from './motion/timeline.ts';
 
 export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature, naiwaSignature) {
   const { manifest, motion, envelope, model, dynamics } = await prepareMotionLibrary(root);

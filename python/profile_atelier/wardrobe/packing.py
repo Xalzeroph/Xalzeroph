@@ -1,10 +1,15 @@
-"""Compare regular and compact rectangular texture layouts."""
+"""Regular grids and height-ordered shelf packing for texture atlases."""
 
 import math
+from collections.abc import Iterator, Sequence
 from PIL import Image
 
+from .types import Placement
 
-def pack_texture_cells(unique, pw, ph):
+
+def pack_texture_cells(
+    unique: Sequence[Image.Image], pw: int, ph: int
+) -> Iterator[tuple[Image.Image, list[Placement]]]:
     # Pack visible rectangles, not their full common pose envelope. Each
     # cell keeps its own crop offset and a two-texel isolation gutter.
     n = len(unique)

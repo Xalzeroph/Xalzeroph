@@ -1,7 +1,7 @@
 import { visualFacing } from '../planning/scheduler.mjs';
 import { fmt } from '../../presentation/svg/primitives.mjs';
 import { hash } from '../../core/hash.ts';
-import { compileAnimationTrack, motionTracks, roundSeconds } from '../motion/timeline.mjs';
+import { compileAnimationTrack, motionTracks, roundSeconds } from '../motion/timeline.ts';
 import { sampleMotionFootage } from '../motion/sampling.mjs';
 
 // The frame rectangle is a native SVG viewport. Its one-to-one viewBox
@@ -38,7 +38,7 @@ function frameCell(c, i) {
   ];
 }
 
-const frameNumber = (x) => Number(x.toFixed(6));
+const frameNumber = roundSeconds;
 
 const framePosition = (c) => frameNumber(c[4]) + ' ' + frameNumber(c[5]);
 
@@ -77,17 +77,20 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
       if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame));
   const position = framePosition(initialCell),
     bounds = framePath(initialCell);
-  const positionChanges = [...cells.values()].some((c) => framePosition(c) !== position),
-    boundsChange = [...cells.values()].some((c) => framePath(c) !== bounds);
+  const serialized = new Map(
+    [...cells].map(([frame, cell]) => [frame, {position: framePosition(cell), bounds: framePath(cell)}]),
+  );
+  const positionChanges = [...serialized.values()].some((cell) => cell.position !== position),
+    boundsChange = [...serialized.values()].some((cell) => cell.bounds !== bounds);
   function* entries(select) {
     for (const v of actions)
       for (let i = 0; i < v.count; i++) {
         const frame = v.sequence[i % v.sequence.length];
-        yield [v.at + (v.duration * i) / v.count, select(cells.get(frame))];
+        yield [v.at + (v.duration * i) / v.count, serialized.get(frame)[select]];
       }
   }
   const texture = positionChanges
-    ? compileAnimationTrack('animateTransform', 'transform', entries(framePosition), total, {
+    ? compileAnimationTrack('animateTransform', 'transform', entries('position'), total, {
         type: 'translate',
         discrete: true,
       })
@@ -109,7 +112,7 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
   // Fixed bounds retain the cheaper native viewport. Variable bounds
   // use one discrete clip path on the same absolute texture clock.
   const clipping = boundsChange
-    ? compileAnimationTrack('animate', 'd', entries(framePath), total, { discrete: true })
+    ? compileAnimationTrack('animate', 'd', entries('bounds'), total, { discrete: true })
     : '';
   const soleCell = !delivery.cells
     ? delivery.columns * delivery.rows === 1

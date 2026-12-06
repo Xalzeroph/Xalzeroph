@@ -8,25 +8,27 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from .types import AppearanceCatalog, FrameKey, RegisteredFrame, SourceClip, SourceManifest
+
 
 @dataclass(slots=True)
 class WardrobeContext:
     root: Path
-    clips: dict
-    style: dict
+    clips: dict[str, SourceClip]
+    style: AppearanceCatalog
     left: int
     top: int
     right: int
     bottom: int
     pad: int
     sources: dict[str, Image.Image] = field(default_factory=dict)
-    dressed: dict = field(default_factory=dict)
+    dressed: dict[FrameKey, RegisteredFrame] = field(default_factory=dict)
 
     @classmethod
     def load(cls, root: Path) -> "WardrobeContext":
-        manifest = json.loads((root / "assets/naiwa/manifest.json").read_text(encoding="utf-8"))
+        manifest: SourceManifest = json.loads((root / "assets/naiwa/manifest.json").read_text(encoding="utf-8"))
         clips = manifest["clips"]
-        style = json.loads((root / "assets/naiwa/appearance.json").read_text(encoding="utf-8"))
+        style: AppearanceCatalog = json.loads((root / "assets/naiwa/appearance.json").read_text(encoding="utf-8"))
         for role in style["roles"].values():
             role["accessories"].sort(key=lambda accessory: accessory["depth"] != "rear")
             for accessory in role["accessories"]:

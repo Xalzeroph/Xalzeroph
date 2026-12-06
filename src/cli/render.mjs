@@ -8,7 +8,7 @@ import {
 } from '../presentation/components/visitor-markup.mjs';
 import { fileURLToPath } from 'node:url';
 import { hash } from '../core/hash.ts';
-import { contributionScene } from '../domain/contribution/route.mjs';
+import { contributionScene } from '../domain/contribution/route.ts';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { writeProfileVisualInventory } from '../presentation/visual-inventory.mjs';
 import { createRenderModel } from '../presentation/model.mjs';
@@ -23,17 +23,17 @@ import { createRenderPlan, appendTraceCardJobs } from '../compiler/render-plan.m
 import { compileNaiwaWorld } from '../naiwa/simulation.mjs';
 import { compileSvgDelivery, publishDeliveryUrls } from '../compiler/svg-delivery.mjs';
 // Composition root: one snapshot, one artifact plan, and one asset executor.
-export async function buildProfile(ROOT) {
-  const assets = createAssetStore(ROOT);
-  const naiModule = new URL('../naiwa/simulation.mjs', import.meta.url);
-  const [D, history, astronomy, octicons, signature, naiwaSignature, anchors, images] =
+export async function buildProfile(root) {
+  const assets = createAssetStore(root);
+  const simulationModule = new URL('../naiwa/simulation.mjs', import.meta.url);
+  const [snapshot, history, astronomy, octicons, signature, naiwaSignature, anchors, images] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
       assets.readText('assets/profile-header-dark.svg'),
       assets.readJson('assets/icons/octicons.json'),
-      rendererSignature(new URL(import.meta.url), new Set([naiModule.href])),
-      rendererSignature(naiModule),
+      rendererSignature(new URL(import.meta.url), new Set([simulationModule.href])),
+      rendererSignature(simulationModule),
       assets.sourceHash('assets/atelier/theory-anchors.json'),
       Promise.all(
         ['theory', 'works', 'composition', 'hero-art'].map(async (kind) => [
@@ -50,7 +50,7 @@ export async function buildProfile(ROOT) {
       ),
     ]);
   const model = createRenderModel(
-    D,
+    snapshot,
     history
       .trim()
       .split(/\r?\n/)
@@ -58,15 +58,15 @@ export async function buildProfile(ROOT) {
       .map(JSON.parse)
       .sort((a, b) => a.date.localeCompare(b.date)),
   );
-  const traces = await readTraces(ROOT);
-  model.livingTraces = summarizeTraces(traces, D.platform.temporal.date);
+  const traces = await readTraces(root);
+  model.livingTraces = summarizeTraces(traces, snapshot.platform.temporal.date);
   const icons = createIconRenderer(octicons),
     identity = createBrandRenderer(model, astronomy, icons, assets),
     panels = createPanelRenderer(model, assets),
     native = createNativeRenderer(model, icons);
-  const spatial = contributionScene(
-    D.contributions.current.days,
-    D.contributions.current.from,
+  const contributionRoute = contributionScene(
+    snapshot.contributions.current.days,
+    snapshot.contributions.current.from,
     false,
   );
   const brands = Object.fromEntries(['en', 'zh'].map((l) => [l, identity.sharedBrand(l)]));
@@ -82,11 +82,11 @@ export async function buildProfile(ROOT) {
     ...Object.fromEntries(images),
   };
   const jobs = createRenderPlan({ model, identity, panels, native, icons, octicons, sources });
-  const nai = await compileNaiwaWorld(ROOT, pages, jobs, assets, signature, naiwaSignature);
-  const life = colonyLife(nai.world, model.livingTraces);
-  const presented = { ...model.livingTraces, feedback: traceFeedback(nai.world) };
+  const simulation = await compileNaiwaWorld(root, pages, jobs, assets, signature, naiwaSignature);
+  const life = colonyLife(simulation.world, model.livingTraces);
+  const presented = { ...model.livingTraces, feedback: traceFeedback(simulation.world) };
   pages = traces.issue
-    ? nai.pages.map(([file, content]) => {
+    ? simulation.pages.map(([file, content]) => {
         const l = file === 'README.md' ? 'en' : 'zh';
         return [
           file,
@@ -96,7 +96,7 @@ export async function buildProfile(ROOT) {
           ),
         ];
       })
-    : nai.pages;
+    : simulation.pages;
   appendTraceCardJobs(jobs, presented);
   if (traces.issue)
     for (const l of ['en', 'zh'])
@@ -107,14 +107,14 @@ export async function buildProfile(ROOT) {
           render: () => colonyLifeArt(l, theme, life),
         });
   const { reused, rendered } = await assets.execute(jobs, signature);
-  const delivery = await compileSvgDelivery(ROOT, pages, assets, nai.deliveryGroups);
-  pages = publishDeliveryUrls(ROOT, delivery.pages, D.identity);
+  const delivery = await compileSvgDelivery(root, pages, assets, simulation.deliveryGroups);
+  pages = publishDeliveryUrls(root, delivery.pages, snapshot.identity);
   await Promise.all([
     assets.write(
-      path.join(ROOT, 'data', 'profile', 'delivery-metrics.json'),
+      path.join(root, 'data', 'profile', 'delivery-metrics.json'),
       JSON.stringify(
         {
-          snapshot: D.snapshotHash,
+          snapshot: snapshot.snapshotHash,
           views: delivery.metrics,
           animated: delivery.animated,
           traces: delivery.traces,
@@ -124,31 +124,31 @@ export async function buildProfile(ROOT) {
       ) + '\n',
     ),
     assets.write(
-      path.join(ROOT, 'data', 'profile', 'naiwa-world.json'),
-      JSON.stringify(nai.world, null, 2) + '\n',
+      path.join(root, 'data', 'profile', 'naiwa-world.json'),
+      JSON.stringify(simulation.world, null, 2) + '\n',
     ),
     assets.write(
-      path.join(ROOT, 'data', 'profile', 'contribution-scene.json'),
+      path.join(root, 'data', 'profile', 'contribution-scene.json'),
       JSON.stringify({
-        snapshotHash: D.snapshotHash,
-        ...spatial,
-        route: spatial.route.map((v) => ({ index: v.index, pathIndex: v.pathIndex })),
+        snapshotHash: snapshot.snapshotHash,
+        ...contributionRoute,
+        route: contributionRoute.route.map((v) => ({ index: v.index, pathIndex: v.pathIndex })),
       }) + '\n',
     ),
     assets.write(
-      path.join(ROOT, 'data', 'profile', 'brand.json'),
+      path.join(root, 'data', 'profile', 'brand.json'),
       JSON.stringify(brands, null, 2) + '\n',
     ),
     assets.write(
-      path.join(ROOT, 'data', 'profile', 'hub-presentation.json'),
+      path.join(root, 'data', 'profile', 'hub-presentation.json'),
       JSON.stringify(model.hubPresentation, null, 2) + '\n',
     ),
-    ...pages.map(([file, content]) => assets.write(path.join(ROOT, file), content)),
+    ...pages.map(([file, content]) => assets.write(path.join(root, file), content)),
   ]);
-  await writeProfileVisualInventory(ROOT, reused);
+  await writeProfileVisualInventory(root, reused);
   await assets.prune();
   const result = {
-    snapshot: D.snapshotHash,
+    snapshot: snapshot.snapshotHash,
     chapters: PROFILE_SECTIONS.length,
     projects: model.R.length,
     signals: model.signals.length,

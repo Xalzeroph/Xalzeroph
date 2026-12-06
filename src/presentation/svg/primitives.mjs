@@ -1,7 +1,8 @@
+import { roundDecimal } from '../../core/numeric.ts';
 import { PROFILE_FRAME_STYLE } from '../visual-policy.mjs';
 import { esc, num, date, T } from '../typography/format.ts';
 import { units, split } from '../typography/measure.ts';
-const fmt = (x) => Number(x.toFixed(2));
+const fmt = (x) => roundDecimal(x, 2);
 const themes = {
   dark: {
     ink: '#f1f1f1',

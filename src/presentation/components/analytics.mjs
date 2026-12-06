@@ -14,7 +14,7 @@ import {
   num,
   T,
 } from '../svg/primitives.mjs';
-import { contributionScene } from '../../domain/contribution/route.mjs';
+import { contributionScene } from '../../domain/contribution/route.ts';
 /** Data-specific compositions; all geometry derives from the canonical profile snapshot. */
 export function renderDataPanel(kind, D, l, theme, mobile, d) {
   const { w, p, t, ty, g, inner } = d;

@@ -1,7 +1,9 @@
 """Sequence-level head tracking and local attachment registration."""
 
 import math
+from collections.abc import Iterator
 import numpy as np
+from .context import WardrobeContext
 from .frames import render_pose_canvas
 from .geometry import (
     measure_silhouette,
@@ -11,6 +13,7 @@ from .geometry import (
     locate_limb_contact,
 )
 from .optics import estimate_optical_flow, sample_field, image_gradient
+from .types import AttachmentPose, SourceClip
 
 
 def solve_head_path(geometries, pairs):
@@ -39,7 +42,9 @@ def solve_head_path(geometries, pairs):
     return path[::-1]
 
 
-def track_attachment_poses(context, c, wanted):
+def track_attachment_poses(
+    context: WardrobeContext, c: SourceClip, wanted: dict[int, set[tuple[str, tuple[float, ...]]]]
+) -> Iterator[tuple[int, AttachmentPose]]:
     # The tracked point follows a globally selected path through head
     # candidates. Register neighboring observations in current-frame
     # coordinates; do not transport a dense anatomical material field.

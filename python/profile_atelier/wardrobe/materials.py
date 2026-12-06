@@ -1,11 +1,16 @@
-"""Local material shading and premultiplied-alpha compositing."""
+"""Contact-local shading and Porter-Duff compositing in linear light."""
 
 import cv2
 import math
+from typing import TYPE_CHECKING
 import numpy as np
 from PIL import Image, ImageDraw
 from .geometry import smoothstep
 from .optics import image_gradient
+from .types import AttachmentPose, Palette
+
+if TYPE_CHECKING:
+    from .context import WardrobeContext
 
 
 def interpolate_color(a, b, t):
@@ -26,7 +31,14 @@ def linear_to_srgb(x):
 SRGB8 = srgb_to_linear(np.arange(256, dtype=np.float32) / 255)
 
 
-def composite_accessories(context, im, role, pose, palette, density):
+def composite_accessories(
+    context: "WardrobeContext",
+    im: Image.Image,
+    role: str,
+    pose: AttachmentPose,
+    palette: Palette | None,
+    density: int,
+) -> Image.Image:
     spec = context.style["roles"][role]
     base = np.asarray(spec["base"], dtype=np.float32)
     if palette:

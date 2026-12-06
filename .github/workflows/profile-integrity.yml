@@ -13,7 +13,7 @@ on:
       - "data/profile/**"
       - "assets/atelier/**"
       - "assets/archive/**"
-      - "src/cli/validate-*.mjs"
+      - "src/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".python-version"
@@ -47,6 +47,9 @@ jobs:
           cache-dependency-path: pnpm-lock.yaml
       - name: Install locked JavaScript dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Check source types
+        run: pnpm run typecheck
 
       - name: Verify committed profile
         run: pnpm run profile:validate
