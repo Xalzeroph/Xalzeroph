@@ -5,6 +5,7 @@ from functools import partial
 import hashlib
 import json
 import os
+from collections import Counter
 from pathlib import Path
 import sys
 
@@ -50,6 +51,12 @@ def compile_requests(
                         register_native_frame(context, name, i, palette)
                     else:
                         wanted.setdefault(i, set()).add((role, palette))
+            # Each materialized frame has a single owner. Release it
+            # after the last consumer's encoding finishes.
+            remaining = Counter(
+                (request["role"], tuple(request["palette"] or ()), file, i)
+                for _, request in batch for i in request["indices"]
+            )
             name = canonical_clip_by_source[file]
             if wanted:
                 for i, pose in track_attachment_poses(context, context.clips[name], wanted):
@@ -62,7 +69,8 @@ def compile_requests(
                     }
                     for role, palette in wanted[i]:
                         register_attached_frame(context, role, name, i, pose, palette, prepared)
-            for key, metadata, data in pool.map(partial(encode_texture_request, context), batch):
+            encoded = pool.map(partial(encode_texture_request, context), batch)
+            for (_, request), (key, metadata, data) in zip(batch, encoded):
                 if metadata is not None:
                     texture_name = "naiwa-texture-" + hashlib.sha256(data).hexdigest() + ".webp"
                     if texture_name not in written:
@@ -72,6 +80,13 @@ def compile_requests(
                         written.add(texture_name)
                     metadata["texture"] = texture_name
                 result[key] = metadata
+                role, palette = request["role"], tuple(request["palette"] or ())
+                for i in request["indices"]:
+                    frame = (role, palette, file, i)
+                    remaining[frame] -= 1
+                    if not remaining[frame]:
+                        del context.dressed[frame]
+                        del remaining[frame]
             context.dressed.clear()
             context.sources.pop(file, None)
     return result

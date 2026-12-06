@@ -1,5 +1,6 @@
 """Source atlas ownership and immutable appearance configuration."""
 
+from base64 import b64decode
 from dataclasses import dataclass, field
 import json
 import math
@@ -25,6 +26,7 @@ class WardrobeContext:
     pad: int
     unit: int
     reference_radii: dict[Mount, float]
+    shared_boundaries: set[tuple[str, int]]
     sources: dict[str, Image.Image] = field(default_factory=dict)
     dressed: dict[FrameKey, RegisteredFrame] = field(default_factory=dict)
 
@@ -90,6 +92,22 @@ class WardrobeContext:
                 thickness = style["materials"][accessory["material"]]["thickness"]
                 reach = max(reach, radius * (extent + accessory["stroke"] / 2 + 4 * thickness))
         pad = math.ceil(max(manifest["unit"] / 10, reach) + 2)
+        # Source motion descriptors already identify equivalent poses in
+        # registered coordinates. Pin only boundaries shared across sources.
+        motion = json.loads((root / "assets/naiwa/motion.json").read_text(encoding="utf-8"))
+        stride = motion["featureSize"] // 2
+        boundaries = {}
+        for name, clip in clips.items():
+            features = b64decode(motion["clips"][name]["features"])
+            for i in {0, len(clip["sequence"]) - 1}:
+                signature = features[i * stride : (i + 1) * stride]
+                boundaries.setdefault(signature, set()).add((clip["file"], clip["sequence"][i]))
+        shared_boundaries = {
+            frame
+            for group in boundaries.values()
+            if len({file for file, _ in group}) > 1
+            for frame in group
+        }
         return cls(
             root,
             clips,
@@ -101,4 +119,5 @@ class WardrobeContext:
             pad,
             manifest["unit"],
             radii,
+            shared_boundaries,
         )

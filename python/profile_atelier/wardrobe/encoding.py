@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageStat
 from .context import WardrobeContext
 from .frames import read_registered_frame
-from .packing import pack_texture_cells
+from .packing import assemble_texture_cells, pack_texture_cells
 from .types import EncodedTexture, TextureRequest
 
 
@@ -53,7 +53,6 @@ def encode_texture_request(
     X = min(context.right, max(X + box[2] for box, X, Y in valid) + 1)
     Y = min(context.bottom, max(Y + box[3] for box, X, Y in valid) + 1)
     w, h = X - x, Y - y
-    n = len(frames)
 
     def appearance(im):
         a = im.getchannel("A")
@@ -118,26 +117,16 @@ def encode_texture_request(
     unique = []
     seen = {}
     slots = []
-    previous_slot = None
-    previous_display = None
-    for frame, ref in zip(originals, reference):
+    for frame in originals:
         cell = frame if frame.size == (pw, ph) else frame.resize((pw, ph), Image.Resampling.LANCZOS)
         digest = hashlib.blake2b(cell.tobytes(), digest_size=32).digest()
         if digest in seen:
             slot = seen[digest]
-        elif previous_display is not None and distance(ref, previous_display) <= tolerance:
-            # Near-static adjacent source poses can reuse the preceding
-            # decoded cell if they already meet the same display-domain
-            # error bound. Never relax the spatial or codec tolerance.
-            slot = previous_slot
         else:
             slot = len(unique)
             seen[digest] = slot
             unique.append(cell)
         slots.append(slot)
-        if slot != previous_slot:
-            previous_display = displayed(unique[slot])
-            previous_slot = slot
     del originals
 
     def encode_layout(atlas, placements):
@@ -156,10 +145,13 @@ def encode_texture_request(
         def acceptable(decoded):
             if ImageChops.difference(alpha, decoded.getchannel("A")).getbbox():
                 return False
-            return all(
-                distance(ref, displayed(restored(decoded, q))) <= tolerance
-                for q, ref in zip(cells, reference)
-            )
+            decoded_cells = {}
+            for q, ref in zip(cells, reference):
+                if q not in decoded_cells:
+                    decoded_cells[q] = displayed(restored(decoded, q))
+                if distance(ref, decoded_cells[q]) > tolerance:
+                    return False
+            return True
 
         def lossless(image):
             buf = io.BytesIO()
@@ -212,13 +204,20 @@ def encode_texture_request(
     # for any extra inline bytes. The objective is representation bytes,
     # not a fabricated estimate of browser latency.
     best = None
-    for atlas, placements in pack_texture_cells(unique, pw, ph):
+    for layout in pack_texture_cells(unique, pw, ph):
+        aw, ah, placements = layout
+        area = aw * ah
+        # Decoded memory alone is a lower bound on total delivery cost.
+        # A dominated layout cannot win even with zero compressed bytes.
+        if best is not None and 4 * area >= best[0][0]:
+            continue
+        atlas = assemble_texture_cells(unique, layout)
         data = encode_layout(atlas, placements)
-        area = atlas.width * atlas.height
         wire = ((len(data) + 2) // 3) * 4
         cost = (wire + 4 * area, wire, area)
         if best is None or cost < best[0]:
             best = (cost, data, atlas.size, placements)
+        del atlas
     del unique
     _, data, atlas_size, placements = best
     if role == "native" and density == master:

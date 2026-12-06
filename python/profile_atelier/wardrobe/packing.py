@@ -9,7 +9,7 @@ from .types import Placement
 
 def pack_texture_cells(
     unique: Sequence[Image.Image], pw: int, ph: int
-) -> Iterator[tuple[Image.Image, list[Placement]]]:
+) -> Iterator[tuple[int, int, list[Placement]]]:
     # Pack visible rectangles, not their full common pose envelope. Each
     # cell keeps its own crop offset and a two-texel isolation gutter.
     n = len(unique)
@@ -73,13 +73,16 @@ def pack_texture_cells(
         if (right * height, max(right, height)) < (best[0] * best[1], max(best[0], best[1])):
             best = (right, height, placements)
 
-    def assemble(layout):
-        aw, ah, placements = layout
-        atlas = Image.new("RGBA", (aw, ah))
-        for cell, (x, y, X, Y, ax, ay) in zip(unique, placements):
-            atlas.paste(cell.crop((x, y, X, Y)), (ax, ay))
-        return atlas, placements
-
-    yield assemble(best)
+    yield best
     if best is not regular:
-        yield assemble(regular)
+        yield regular
+
+
+def assemble_texture_cells(
+    unique: Sequence[Image.Image], layout: tuple[int, int, list[Placement]]
+) -> Image.Image:
+    aw, ah, placements = layout
+    atlas = Image.new("RGBA", (aw, ah))
+    for cell, (x, y, X, Y, ax, ay) in zip(unique, placements):
+        atlas.paste(cell.crop((x, y, X, Y)), (ax, ay))
+    return atlas

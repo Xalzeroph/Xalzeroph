@@ -4,7 +4,7 @@ import math
 from collections.abc import Iterator
 import numpy as np
 from .context import WardrobeContext
-from .frames import render_pose_canvas
+from .frames import read_native_frame
 from .geometry import (
     measure_silhouette,
     locate_crown_contact,
@@ -17,11 +17,15 @@ from .optics import estimate_optical_flow, sample_field, sample_fields, image_gr
 from .types import AttachmentPose, SourceClip
 
 
-def solve_head_path(geometries, pairs):
+def solve_head_path(geometries, pairs, pinned):
     # Global sequence-level tracking. Candidate emissions are constrained by
     # bidirectional optical flow, so a briefly occluded eye cannot send a hat
     # from the head to the back or feet.
     score = geometries[0]["scores"].copy()
+    if 0 in pinned:
+        best = int(score.argmax())
+        score[:] = -np.inf
+        score[best] = 0.0
     parents = []
     for k, (forward, backward) in enumerate(pairs, 1):
         a, b = geometries[k - 1], geometries[k]
@@ -36,6 +40,11 @@ def solve_head_path(geometries, pairs):
         parent = transition.argmax(axis=0)
         parents.append(parent)
         score = transition[parent, np.arange(len(q))] + b["scores"]
+        if k in pinned:
+            best = int(b["scores"].argmax())
+            chosen = score[best]
+            score[:] = -np.inf
+            score[best] = chosen
         score -= score.max()
     path = [int(score.argmax())]
     for parent in reversed(parents):
@@ -43,7 +52,7 @@ def solve_head_path(geometries, pairs):
     return path[::-1]
 
 
-def solve_motion_track(observations, displacements, errors, closed=False, noise=1 / 12):
+def solve_motion_track(observations, displacements, errors, closed=False, noise=1 / 12, pinned=()):
     """Fit observations and optical transport jointly in linear time."""
     values = np.asarray(observations, dtype=np.float64)
     n = len(values)
@@ -56,7 +65,7 @@ def solve_motion_track(observations, displacements, errors, closed=False, noise=
     variance = max(noise, float(np.median(residual**2)))
     weights = variance / (error + noise)
     diagonal = np.ones(n)
-    adjacent = weights[: n - 1]
+    adjacent = weights[: n - 1].copy()
     diagonal[:-1] += adjacent
     diagonal[1:] += adjacent
     rhs = values.copy()
@@ -64,6 +73,21 @@ def solve_motion_track(observations, displacements, errors, closed=False, noise=
     transport = adjacent.reshape(shape) * steps[: n - 1]
     rhs[:-1] -= transport
     rhs[1:] += transport
+
+    # Dirichlet boundary conditions preserve a common rest pose while
+    # the interior remains jointly optimized against optical transport.
+    for i in pinned:
+        if i:
+            rhs[i - 1] += adjacent[i - 1] * values[i]
+            adjacent[i - 1] = 0
+        if i + 1 < n:
+            rhs[i + 1] += adjacent[i] * values[i]
+            adjacent[i] = 0
+        diagonal[i] = 1
+        rhs[i] = values[i]
+    # Adjacent pinned nodes must not receive an eliminated neighbor's RHS.
+    for i in pinned:
+        rhs[i] = values[i]
 
     def solve(right):
         result = right.copy()
@@ -91,7 +115,7 @@ def solve_motion_track(observations, displacements, errors, closed=False, noise=
     return result - correction.reshape((n,) + (1,) * (values.ndim - 1)) * factor
 
 
-def transport_rig(points, geometries, pairs, closed, radius, axes=None):
+def transport_rig(points, geometries, pairs, closed, radius, axes=None, pinned=()):
     """Register translation and rotation from the same material patch."""
     points = np.asarray(points, dtype=np.float64)
     displacements, rotations, errors = [], [], []
@@ -114,12 +138,12 @@ def transport_rig(points, geometries, pairs, closed, radius, axes=None):
         if angles is not None and j == 0:
             delta += 2 * math.pi * round((angles[0] - angles[k] - delta) / (2 * math.pi))
         rotations.append(delta)
-    positions = solve_motion_track(points, displacements, errors, closed)
+    positions = solve_motion_track(points, displacements, errors, closed, pinned=pinned)
     if angles is None:
         return positions
     variance = 1 / (12 * radius**2)
     orientation = solve_motion_track(
-        angles, rotations, np.asarray(errors) / radius**2, closed, noise=variance
+        angles, rotations, np.asarray(errors) / radius**2, closed, noise=variance, pinned=pinned
     )
     return positions, np.column_stack((np.cos(orientation), np.sin(orientation)))
 
@@ -168,12 +192,17 @@ def joint_response(points, axes, radius, fps, unit, material, joint, reach, clos
 def track_attachment_poses(
     context: WardrobeContext, c: SourceClip, wanted: dict[int, set[tuple[str, tuple[float, ...]]]]
 ) -> Iterator[tuple[int, AttachmentPose]]:
+    # Track the native raster, not the much larger accessory canvas.
+    # All pose coordinates are translated exactly once at publication.
     sequence = list(dict.fromkeys(c["sequence"]))
-    first = render_pose_canvas(context, c, sequence[0])[0]
-    yy, xx = np.indices((first.height, first.width), dtype=np.float32)
+    yy, xx = np.indices((c["h"], c["w"]), dtype=np.float32)
     geometries = [
-        measure_silhouette(render_pose_canvas(context, c, i)[0], xx, yy) for i in sequence
+        measure_silhouette(read_native_frame(context, c, i, 1), xx, yy) for i in sequence
     ]
+    pinned = tuple(
+        k for k in sorted({0, len(sequence) - 1})
+        if (c["file"], sequence[k]) in context.shared_boundaries
+    )
     requested = set().union(*(values for values in wanted.values()))
     bindings = {}
     for role, _ in requested:
@@ -188,10 +217,10 @@ def track_attachment_poses(
         )
 
     pairs = [flow(a, b) for a, b in zip(geometries, geometries[1:])]
-    path = solve_head_path(geometries, pairs)
+    path = solve_head_path(geometries, pairs, pinned)
     observations = [g["candidates"][p] for g, p in zip(geometries, path)]
     closed = False
-    if len(sequence) > 2:
+    if len(sequence) > 2 and not pinned:
         def difference(a, b):
             return float(np.abs(a["gray"].astype(np.float32) - b["gray"]).mean())
 
@@ -200,7 +229,8 @@ def track_attachment_poses(
         if closed:
             pairs.append(flow(geometries[-1], geometries[0]))
     heads = transport_rig(
-        observations, geometries, pairs, closed, [g["r"] * 0.57 for g in geometries]
+        observations, geometries, pairs, closed, [g["r"] * 0.57 for g in geometries],
+        pinned=pinned,
     )
     radii = [
         max(1.0, min(g["r"] * 0.57, float(sample_field(g["dist"], head))))
@@ -222,7 +252,9 @@ def track_attachment_poses(
     for mount, data in observations.items():
         anchors, axes = zip(*data)
         radius = context.reference_radii[mount]
-        tracked, orientations = transport_rig(anchors, geometries, pairs, closed, radius, axes)
+        tracked, orientations = transport_rig(
+            anchors, geometries, pairs, closed, radius, axes, pinned=pinned
+        )
         trajectories[mount] = (tracked, orientations, radius)
         for key in bindings[mount]:
             _, material, joint, reach = key
@@ -231,6 +263,7 @@ def track_attachment_poses(
                 context.style["materials"][material], joint, reach, closed,
             )
     del pairs, observations
+    shift = np.array([context.pad, context.pad], dtype=np.float32)
     for k, i in enumerate(sequence):
         if i not in wanted:
             continue
@@ -251,11 +284,14 @@ def track_attachment_poses(
             )
             direction = np.array([float((gx[q] * support).sum()), float((gy[q] * support).sum())])
             direction /= max(float(np.linalg.norm(direction)), 1e-6)
-            contacts[mount] = (anchor, normal, physical_radius, direction)
+            contacts[mount] = (anchor + shift, normal, physical_radius, direction)
         yield i, dict(
             contacts=contacts,
-            head=head,
+            head=head + shift,
             radius=radius,
             sway={key: float(value[k]) for key, value in responses.items()},
-            surfaces=anatomical_surfaces(g, head, radius, xx, yy),
+            surfaces={
+                name: np.pad(field, context.pad)
+                for name, field in anatomical_surfaces(g, head, radius, xx, yy).items()
+            },
         )
