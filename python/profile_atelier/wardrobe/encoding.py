@@ -15,6 +15,7 @@ def encode_texture_request(
     frames: list[RegisteredFrame],
     c: SourceClip,
     original_size: int,
+    probe_cache,
 ) -> EncodedTexture:
     key, request = item
     role, name, indices = request["role"], request["name"], request["indices"]
@@ -86,14 +87,29 @@ def encode_texture_request(
     originals = []
     master_slots = []
     master_seen = {}
+    fingerprints = []
     for frame in frames:
         cell = crop(frame)
         fingerprint = hashlib.blake2b(cell.tobytes(), digest_size=32).digest()
         if fingerprint not in master_seen:
             master_seen[fingerprint] = len(originals)
             originals.append(cell)
+            fingerprints.append(fingerprint)
         master_slots.append(master_seen[fingerprint])
-    reference = [displayed(frame) for frame in originals]
+
+    def probe(frame, fingerprint, target):
+        # The crop geometry and display lattice participate in the key.
+        # Shared samples are immutable and can be consumed by any encoder.
+        def compute():
+            cell = frame if frame.size == target else frame.resize(target, Image.Resampling.LANCZOS)
+            return cell, displayed(cell)
+
+        return probe_cache.get((fingerprint, frame.size, target, display), compute)
+
+    reference = [
+        probe(frame, fingerprint, frame.size)[1]
+        for frame, fingerprint in zip(originals, fingerprints)
+    ]
     # Refine the sample grid on the longest physical pixel axis. Every
     # selected grid is measured against the registered master at display DPI.
     axis = max(w, h)
@@ -104,9 +120,9 @@ def encode_texture_request(
     def evaluate(samples):
         target = shape(samples)
         cells = []
-        for frame, ref in zip(originals, reference):
-            cell = frame if frame.size == target else frame.resize(target, Image.Resampling.LANCZOS)
-            if distance(ref, displayed(cell)) > tolerance:
+        for frame, fingerprint, ref in zip(originals, fingerprints, reference):
+            cell, appearance_probe = probe(frame, fingerprint, target)
+            if distance(ref, appearance_probe) > tolerance:
                 return None
             cells.append(cell)
         return cells
@@ -205,15 +221,18 @@ def encode_texture_request(
         visible = np.asarray(rgb)[support]
         if len(visible):
             training = Image.fromarray(visible.reshape(1, -1, 3), "RGB")
-            trained = training.quantize(
-                colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
-            )
-            palette = rgb.quantize(palette=trained, dither=Image.Dither.NONE).convert("RGBA")
-            palette.putalpha(alpha)
-            if acceptable(palette):
-                packed = lossless(palette)
-                if len(packed) < len(data):
-                    data = packed
+            # An already indexed visible color set cannot gain from
+            # quantization; the lossless codec already receives those colors.
+            if training.getcolors(256) is None:
+                trained = training.quantize(
+                    colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
+                )
+                palette = rgb.quantize(palette=trained, dither=Image.Dither.NONE).convert("RGBA")
+                palette.putalpha(alpha)
+                if acceptable(palette):
+                    packed = lossless(palette)
+                    if len(packed) < len(data):
+                        data = packed
         return data
 
     # Compare actual encoded rate against the decoded footprint. Prefer

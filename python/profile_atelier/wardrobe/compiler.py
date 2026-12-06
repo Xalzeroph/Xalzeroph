@@ -1,12 +1,15 @@
-"""Pipeline registered source batches into bounded parallel texture encoders."""
+"""Compile registered source batches through a cooperative worker pool."""
 
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from collections import defaultdict
+from dataclasses import replace
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
+import shutil
 import sys
+from threading import Lock
 from time import perf_counter
 
 import cv2
@@ -16,8 +19,187 @@ from .encoding import encode_texture_request
 from .frame_cache import restore_frame, store_frame
 from .frames import frame_key, register_attached_frame, register_native_frame, render_pose_canvas
 from .native import canonical_source_clips
+from .pipeline import run_pipeline
+from .probe_cache import ProbeCache
 from .tracking import prepare_shared_rigs, track_attachment_poses
 from .types import TextureDemand, TextureMetadata, TextureRequest
+
+
+def worker_capacity():
+    available = (
+        len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity")
+        else os.process_cpu_count() if hasattr(os, "process_cpu_count")
+        else os.cpu_count()
+    ) or 1
+    try:
+        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
+        if quota != "max":
+            available = min(available, math.ceil(int(quota) / int(period)))
+    except OSError:
+        pass
+    return max(1, available)
+
+
+def memory_capacity():
+    limits = []
+    if hasattr(os, "sysconf"):
+        try:
+            limits.append(os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE"))
+        except (OSError, ValueError):
+            pass
+    try:
+        maximum = Path("/sys/fs/cgroup/memory.max").read_text().strip()
+        if maximum != "max":
+            current = int(Path("/sys/fs/cgroup/memory.current").read_text())
+            limits.append(max(0, int(maximum) - current))
+    except OSError:
+        pass
+    return min((limit for limit in limits if limit >= 0), default=math.inf)
+
+
+def source_workload(context, clip, batch):
+    # Reserve the source atlas, worst-case registered cells and encoder
+    # working rasters. The estimate is an admission cost, not an RSS limit.
+    native = clip["w"] * clip["h"] * clip["rasterScale"]**2 * 4
+    atlas = native * clip["columns"] * clip["rows"]
+    width, height = clip["w"] + 2 * context.pad, clip["h"] + 2 * context.pad
+    canvas = width * height * clip["rasterScale"]**2 * 4
+    distinct = {
+        (request["role"], tuple(request["palette"] or ()), index)
+        for _, request in batch for index in request["indices"]
+    }
+    displayed = [
+        math.ceil(width * request["pixelNeed"]) * math.ceil(height * request["pixelNeed"]) * 4
+        for _, request in batch
+    ]
+    probe_budget = max(atlas, canvas + max(displayed))
+    registration = len(distinct) * canvas
+    analysis = len(clip["sequence"]) * clip["w"] * clip["h"] * (2 + 7 * 4)
+    encoding = sum(
+        len(request["indices"]) * (3 * canvas + display)
+        for (_, request), display in zip(batch, displayed)
+    )
+    return registration + analysis + atlas + probe_budget + encoding, probe_budget, encoding
+
+
+def source_requests(context, file, batch, name, probe_budget, ensure_rigs):
+    """Yield encoding work as its unique registered frame dependencies resolve."""
+    context = replace(context, sources={}, dressed={})
+    began = perf_counter()
+    frame_cache = context.root / ".cache" / "naiwa-frames"
+    original_size = (context.root / "assets" / "naiwa" / file).stat().st_size
+    probes = ProbeCache(probe_budget)
+    wanted = {}
+    recipes = {}
+    hits = 0
+    rendered = 0
+    items = dict(batch)
+    dependencies = {}
+    consumers = defaultdict(list)
+    unfinished = {}
+    ready = []
+    for request_id, request in batch:
+        role = request["role"]
+        keys = [
+            frame_key(context, role, request["name"], index, request["palette"])
+            for index in request["indices"]
+        ]
+        dependencies[request_id] = keys
+        unique = set(keys)
+        unfinished[request_id] = len(unique)
+        for key in unique:
+            consumers[key].append(request_id)
+        if role != "native":
+            recipes[role, tuple(request["palette"] or ())] = (
+                frame_cache / request["frameRecipe"]
+            )
+    references = {key: len(users) for key, users in consumers.items()}
+
+    def frame_ready(key):
+        for request_id in consumers.pop(key):
+            unfinished[request_id] -= 1
+            if unfinished[request_id]:
+                continue
+            del unfinished[request_id]
+            request = items[request_id]
+            keys = dependencies.pop(request_id)
+            frames = [context.dressed[key] for key in keys]
+            for used in set(keys):
+                references[used] -= 1
+                if references[used] == 0:
+                    del context.dressed[used], references[used]
+            ready.append((
+                (request_id, request), frames,
+                context.clips[request["name"]], original_size, probes,
+            ))
+
+    for key in list(consumers):
+        role, palette, _, index = key
+        if role == "native":
+            register_native_frame(context, name, index, palette)
+        else:
+            frame = restore_frame(recipes[role, palette], index)
+            if frame is None:
+                wanted.setdefault(index, set()).add((role, palette))
+                continue
+            context.dressed[key] = frame
+            hits += 1
+        frame_ready(key)
+        yield from ready
+        ready.clear()
+
+    if wanted:
+        ensure_rigs(file)
+        clip = context.clips[name]
+        for index, pose in track_attachment_poses(context, clip, wanted):
+            density = clip["rasterScale"]
+            prepared = render_pose_canvas(context, clip, index, density)
+            frame, _, _ = prepared
+            pose["surfaces"] = {
+                surface: cv2.resize(field, (frame.width, frame.height), interpolation=cv2.INTER_LINEAR)
+                for surface, field in pose["surfaces"].items()
+            }
+            for role, palette in wanted[index]:
+                register_attached_frame(context, role, name, index, pose, palette, prepared)
+                key = frame_key(context, role, name, index, palette)
+                store_frame(recipes[role, palette], index, context.dressed[key])
+                rendered += 1
+                frame_ready(key)
+                yield from ready
+                ready.clear()
+    if unfinished:
+        raise RuntimeError(f"Unresolved native frame dependencies for {file}: {list(unfinished)}")
+    context.sources.clear()
+    print(json.dumps({
+        "naiwaSource": file, "frameHits": hits, "rendered": rendered,
+        "sourceWallSeconds": round(perf_counter() - began, 3),
+        "requests": len(batch),
+    }), file=sys.stderr, flush=True)
+
+
+def persist_delivery(destination, cache, key, metadata, data):
+    # Commit each complete texture before waiting on unrelated encoders.
+    # Both the journal and the published index refer to the same digest.
+    if metadata is not None:
+        name = "naiwa-texture-" + hashlib.sha256(data).hexdigest() + ".webp"
+        target = destination / name
+        if not target.exists():
+            temporary = target.with_suffix(".tmp")
+            temporary.write_bytes(data)
+            temporary.replace(target)
+        saved = cache / name
+        if not saved.exists():
+            try:
+                os.link(target, saved)
+            except OSError:
+                temporary = saved.with_suffix(".tmp")
+                shutil.copyfile(target, temporary)
+                temporary.replace(saved)
+        metadata["texture"] = name
+    entry = cache / f"recipe-{key}.json"
+    temporary = entry.with_suffix(".tmp")
+    temporary.write_text(json.dumps(metadata, separators=(",", ":")), encoding="utf-8")
+    temporary.replace(entry)
 
 
 def compile_requests(
@@ -25,130 +207,41 @@ def compile_requests(
 ) -> dict[str, TextureMetadata | None]:
     batches: dict[str, list[tuple[str, TextureRequest]]] = {}
     for key, request in demand.items():
-        c = context.clips[request["name"]]
-        batches.setdefault(c["file"], []).append((key, request))
-    canonical_clip_by_source = canonical_source_clips(context.clips)
-    available = (
-        len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity")
-        else os.process_cpu_count() if hasattr(os, "process_cpu_count")
-        else os.cpu_count()
-    )
-    workers = min(len(demand) or 1, available or 1)
-    result: dict[str, TextureMetadata | None] = {}
+        file = context.clips[request["name"]]["file"]
+        batches.setdefault(file, []).append((key, request))
+    canonical = canonical_source_clips(context.clips)
+    workers = min(len(demand) or 1, worker_capacity())
+    budget = memory_capacity()
+    rig_lock = Lock()
+
+    def ensure_rigs(file):
+        # Canonical cross-source boundaries have one owner. Other workers
+        # register against the same immutable completed boundary rig.
+        with rig_lock:
+            prepare_shared_rigs(context, {file})
+
+    plans = []
+    for file, batch in batches.items():
+        name = canonical[file]
+        memory, probe_budget, cost = source_workload(context, context.clips[name], batch)
+        plans.append((cost, memory, source_requests(
+            context, file, batch, name, probe_budget, ensure_rigs,
+        )))
+    plans.sort(key=lambda plan: plan[0], reverse=True)
+    print(json.dumps({
+        "naiwaWorkers": workers, "sources": len(plans),
+        "memoryAdmissionBytes": budget if math.isfinite(budget) else None,
+    }), file=sys.stderr, flush=True)
     destination = context.root / "assets" / "atelier"
-    frame_cache = context.root / ".cache" / "naiwa-frames"
-    written: set[str] = set()
-    pending = set()
-
-    def harvest():
-        done, _ = wait(pending, return_when=FIRST_COMPLETED)
-        for future in done:
-            pending.remove(future)
-            key, metadata, data = future.result()
-            if metadata is not None:
-                texture_name = "naiwa-texture-" + hashlib.sha256(data).hexdigest() + ".webp"
-                if texture_name not in written:
-                    target = destination / texture_name
-                    if not target.exists():
-                        target.write_bytes(data)
-                    written.add(texture_name)
-                metadata["texture"] = texture_name
-            result[key] = metadata
-
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        for file, batch in batches.items():
-            began = perf_counter()
-            wanted = {}
-            recipes = {}
-            hits = 0
-            rendered = 0
-            original_size = (context.root / "assets/naiwa" / file).stat().st_size
-            items = dict(batch)
-            dependencies = {}
-            consumers = defaultdict(list)
-            unfinished = {}
-            for request_id, request in batch:
-                name, role = request["name"], request["role"]
-                keys = [
-                    frame_key(context, role, name, i, request["palette"])
-                    for i in request["indices"]
-                ]
-                dependencies[request_id] = keys
-                unique = set(keys)
-                unfinished[request_id] = len(unique)
-                for key in unique:
-                    consumers[key].append(request_id)
-                if role != "native":
-                    recipes[role, tuple(request["palette"] or ())] = (
-                        frame_cache / request["frameRecipe"]
-                    )
-            references = {key: len(users) for key, users in consumers.items()}
-
-            def submit(request_id):
-                request = items[request_id]
-                keys = dependencies.pop(request_id)
-                frames = [context.dressed[key] for key in keys]
-                for key in set(keys):
-                    references[key] -= 1
-                    if references[key] == 0:
-                        del context.dressed[key], references[key]
-                if len(pending) >= workers:
-                    harvest()
-                pending.add(pool.submit(
-                    encode_texture_request, (request_id, request), frames,
-                    context.clips[request["name"]], original_size,
-                ))
-
-            def frame_ready(key):
-                for request_id in consumers.pop(key):
-                    unfinished[request_id] -= 1
-                    if unfinished[request_id] == 0:
-                        del unfinished[request_id]
-                        submit(request_id)
-
-            name = canonical_clip_by_source[file]
-            for key in list(consumers):
-                role, palette, _, i = key
-                if role == "native":
-                    register_native_frame(context, name, i, palette)
-                    frame_ready(key)
-                    continue
-                frame = restore_frame(recipes[role, palette], i)
-                if frame is None:
-                    wanted.setdefault(i, set()).add((role, palette))
-                else:
-                    context.dressed[key] = frame
-                    hits += 1
-                    frame_ready(key)
-
-            if wanted:
-                prepare_shared_rigs(context, {file})
-                for i, pose in track_attachment_poses(context, context.clips[name], wanted):
-                    density = context.clips[name]["rasterScale"]
-                    prepared = render_pose_canvas(context, context.clips[name], i, density)
-                    frame, _, _ = prepared
-                    pose["surfaces"] = {
-                        name: cv2.resize(field, (frame.width, frame.height), interpolation=cv2.INTER_LINEAR)
-                        for name, field in pose["surfaces"].items()
-                    }
-                    for role, palette in wanted[i]:
-                        register_attached_frame(context, role, name, i, pose, palette, prepared)
-                        key = frame_key(context, role, name, i, palette)
-                        store_frame(recipes[role, palette], i, context.dressed[key])
-                        rendered += 1
-                        frame_ready(key)
-            print(json.dumps({
-                "naiwaSource": file, "frameHits": hits, "rendered": rendered,
-                "sourceSeconds": round(perf_counter() - began, 3),
-                "requests": len(batch),
-            }), file=sys.stderr, flush=True)
-            # Completed requests own their frame references independently.
-            # No registered image survives its last consumer's submission.
-            if unfinished:
-                raise RuntimeError(f"Unresolved native frame dependencies for {file}: {list(unfinished)}")
-            context.sources.pop(file, None)
-        while pending:
-            harvest()
+    cache = context.root / ".cache" / "naiwa-delivery"
+    cache.mkdir(parents=True, exist_ok=True)
+    result: dict[str, TextureMetadata | None] = {}
+    for key, metadata, data in run_pipeline(
+        [(memory, source) for _, memory, source in plans],
+        lambda task: encode_texture_request(*task), workers, budget,
+    ):
+        persist_delivery(destination, cache, key, metadata, data)
+        result[key] = metadata
     return result
 
 

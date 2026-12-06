@@ -10,7 +10,15 @@ async function readIndex(file) {
   }
 }
 
-/** Recover recipe-addressed outputs without publishing an obsolete render. */
+async function materialize(source, destination) {
+  try {
+    await fs.link(source, destination);
+  } catch (error) {
+    if (error.code !== 'EEXIST') await fs.copyFile(source, destination);
+  }
+}
+
+/** Recover published and checkpointed recipe outputs before compiling misses. */
 export async function openDeliveryCache(root, live) {
   const directory = path.join(root, '.cache/naiwa-delivery');
   const atlas = path.join(root, 'assets/atelier');
@@ -22,42 +30,46 @@ export async function openDeliveryCache(root, live) {
     fs.readdir(atlas).then((files) => new Set(files)),
     fs.readdir(directory).then((files) => new Set(files)),
   ]);
+  const journal = Object.fromEntries(await Promise.all(
+    [...live].filter((key) => stored.has('recipe-' + key + '.json')).map(async (key) => [
+      key, await readIndex(path.join(directory, 'recipe-' + key + '.json')),
+    ]),
+  ));
   const ready = new Map();
+  const restore = new Set();
   for (const key of live) {
     const value = published[key];
     if (value === null || (value && existing.has(value.texture))) {
       ready.set(key, value);
       continue;
     }
-    const saved = cached[key];
+    const saved = Object.hasOwn(journal, key) ? journal[key] : cached[key];
     if (saved === null) {
       ready.set(key, null);
     } else if (saved && stored.has(saved.texture)) {
-      if (!existing.has(saved.texture)) {
-        await fs.copyFile(path.join(directory, saved.texture), path.join(atlas, saved.texture));
-        existing.add(saved.texture);
-      }
+      if (!existing.has(saved.texture)) restore.add(saved.texture);
       ready.set(key, saved);
     }
   }
+  await Promise.all([...restore].map((file) =>
+    materialize(path.join(directory, file), path.join(atlas, file)),
+  ));
 
   return {
     ready,
     async snapshot() {
       const entries = Object.fromEntries([...ready].sort(([a], [b]) => a.localeCompare(b)));
       const files = new Set(Object.values(entries).flatMap((value) => value ? [value.texture] : []));
-      for (const file of files) {
-        if (!stored.has(file)) {
-          await fs.copyFile(path.join(atlas, file), path.join(directory, file));
-        }
-      }
+      await Promise.all([...files].filter((file) => !stored.has(file)).map((file) =>
+        materialize(path.join(atlas, file), path.join(directory, file)),
+      ));
       const data = JSON.stringify(entries) + '\n';
       const temporary = index + '.tmp';
       await fs.writeFile(temporary, data);
       await fs.rename(temporary, index);
-      for (const file of stored) {
-        if (file !== 'index.json' && !files.has(file)) await fs.rm(path.join(directory, file), { force: true });
-      }
+      const current = await fs.readdir(directory);
+      await Promise.all(current.filter((file) => file !== 'index.json' && !files.has(file))
+        .map((file) => fs.rm(path.join(directory, file), { force: true })));
       return data;
     },
   };
