@@ -4,6 +4,7 @@ import { hash, hashBytes } from '../../core/hash.ts';
 import { rendererSignature } from '../../compiler/dependency-graph.ts';
 import { appearanceCatalog } from '../configuration.mjs';
 import { compileWardrobeTextures, wardrobeEncoder } from './wardrobe.mjs';
+import { openDeliveryCache } from './delivery-cache.mjs';
 
 /** Source atlas ownership, recipe identity and batched encoding demand. */
 export async function createTextureCache(root, manifest, assets) {
@@ -79,23 +80,10 @@ export async function createTextureCache(root, manifest, assets) {
     );
   async function materializeRequestedAtlases() {
     const cacheFile = 'data/profile/wardrobe-cache.json';
-    const [previous, files] = await Promise.all([
-      fs.readFile(path.join(root, cacheFile), 'utf8').then(JSON.parse, (error) => {
-        if (error.code === 'ENOENT') return {};
-        throw error;
-      }),
-      fs.readdir(path.join(root, 'assets', 'atelier')).then((v) => new Set(v)),
-    ]);
-    const ready = new Map(),
-      pending = new Map(),
-      live = new Set();
-    for (const request of wardrobeDemand.values()) live.add(recipe(request));
-    for (const key of live)
-      if (
-        Object.hasOwn(previous, key) &&
-        (previous[key] === null || files.has(previous[key].texture))
-      )
-        ready.set(key, previous[key]);
+    const live = new Set([...wardrobeDemand.values()].map(recipe));
+    const cache = await openDeliveryCache(root, live);
+    const { ready } = cache;
+    const pending = new Map();
     const active = new Map([...activeWardrobeDemand].map(([id, request]) => [id, recipe(request)]));
     for (const [id, key] of active)
       if (!ready.has(key)) pending.set(key, activeWardrobeDemand.get(id));
@@ -107,7 +95,7 @@ export async function createTextureCache(root, manifest, assets) {
     }
     await assets.write(
       path.join(root, cacheFile),
-      JSON.stringify(Object.fromEntries([...ready].sort(([a], [b]) => a.localeCompare(b)))) + '\n',
+      await cache.snapshot(),
     );
     const unique = new Set(active.values()).size;
     console.log(

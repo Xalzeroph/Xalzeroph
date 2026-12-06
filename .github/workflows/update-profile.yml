@@ -157,6 +157,15 @@ jobs:
           key: naiwa-analysis-${{ runner.os }}-${{ hashFiles('assets/naiwa/*.webp', 'assets/naiwa/manifest.json', 'python/profile_atelier/wardrobe/analysis.py', 'python/profile_atelier/wardrobe/geometry.py', 'python/profile_atelier/wardrobe/optics.py', 'python/profile_atelier/wardrobe/frames.py', 'uv.lock') }}
           restore-keys: naiwa-analysis-${{ runner.os }}-
 
+      - name: Restore content-addressed Naiwa delivery
+        id: naiwa-delivery
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/naiwa-delivery
+          key: naiwa-delivery-${{ runner.os }}-run-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: naiwa-delivery-${{ runner.os }}-
+
       - name: Compose bilingual structural atelier
         if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
         run: pnpm run profile:render
@@ -164,6 +173,14 @@ jobs:
       - name: Validate generated profile before publication
         if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
         run: pnpm run profile:validate
+
+      # Save reusable products even when publication later detects a newer main.
+      - name: Save content-addressed Naiwa delivery
+        if: github.event_name != 'pull_request' && hashFiles('.cache/naiwa-delivery/index.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json'))
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/naiwa-delivery
+          key: naiwa-delivery-${{ runner.os }}-${{ hashFiles('.cache/naiwa-delivery/index.json') }}
 
       - name: Upload generated profile preview
         if: github.event_name == 'pull_request'
