@@ -1,4 +1,7 @@
-import {design,text,svg,line,rect,fitText} from './profile-render-primitives.mjs';
+import {readFileSync} from 'node:fs';
+import {hash} from './profile-platform-utils.mjs';
+import {traceEntries} from './profile-render-traces-native.mjs';
+import {design,text,svg,line,rect,fitText,image,split,units,labelLines,surfaceFrame,fmt,dot,nativePalette} from './profile-render-primitives.mjs';
 import {giftKinds} from './profile-living-traces.mjs';
 export function observatoryArt(theme,summary,observations){
  const d=design(theme,false,'identity'),{w,p,t,ty,g,inner}=d;
@@ -37,4 +40,118 @@ export function observatoryArt(theme,summary,observations){
  y+=g.section+ty.note;
  b+=text(p,y,'Public interactions are real; one shared colony is projected into local simulated trajectories.',ty.note,t.muted);
  return svg(w,y+g.group,'Colony Observatory · 群落观测',b);
+}
+
+const portrait=readFileSync(new URL('../assets/naiwa/living-traces-original.webp',import.meta.url));
+const portraitGeometry=JSON.parse(readFileSync(new URL('../assets/naiwa/living-traces-original.json',import.meta.url),'utf8'));
+export const portraitInput=hash(portrait.toString('base64'));
+const portraitUri='data:image/webp;base64,'+portrait.toString('base64');
+const avatars=new Map();
+async function avatarFor(actor){
+ if(!actor)return null;
+ if(!avatars.has(actor))avatars.set(actor,(async()=>{
+  try{
+   const r=await fetch('https://avatars.githubusercontent.com/u/'+actor+'?s=64&v=4',{signal:AbortSignal.timeout(8000)});
+   const type=r.headers.get('content-type')?.split(';')[0];
+   if(!r.ok||!['image/png','image/jpeg','image/webp','image/gif'].includes(type))return null;
+   return 'data:'+type+';base64,'+Buffer.from(await r.arrayBuffer()).toString('base64');
+  }catch{return null;}
+ })());
+ return avatars.get(actor);
+}
+// One continuous panel geometry. Each visible slice has one genuine
+// GitHub destination; frame, portrait and grid are sampled in the same
+// coordinate system rather than drawn as separate cards.
+export function traceCardLayout(l,theme,mobile,s){
+ const d=design(theme,mobile,'identity'),{w,p,t,ty,g}=d,entries=traceEntries(l,s);
+ const portraitW=Math.round(ty.heading*(mobile?3.1:4.15));
+ const x=p+portraitW+g.gutter,right=w-p,span=right-x;
+ const lines=(v,size,width=span)=>split(v,width/size);
+ const slices=[];let top=0;
+ for(const e of entries){
+  let y=top+(e.key==='intro'?p:g.group),body='',avatar=null;
+  if(e.key==='intro'){
+   y+=ty.heading;body+=text(x,y,e.title,ty.heading,t.ink,{weight:650});
+   y+=ty.note+g.close;
+   const description=lines(e.description,ty.note);
+   body+=labelLines(description,x,y,ty.note,t.muted,g.noteLead);y+=(description.length-1)*g.noteLead;
+   y+=g.group;
+   body+=line(x,y,right,y,t.line,1,.34);
+   y+=g.labelLead;
+   const actionW=units(e.action)*ty.label,meta=[e.count,e.reactions].filter(Boolean).join(' · ');
+   // A narrow reading width wraps metadata, not the primary link.
+   const metaW=span-actionW-g.group;
+   const sideBySide=metaW>=units(e.count)*ty.note+g.close;
+   if(sideBySide){
+    const m=lines(meta,ty.note,metaW);
+    body+=labelLines(m,x,y,ty.note,t.muted,g.noteLead);
+    body+=text(right,y,e.action,ty.label,nativePalette[theme].link,{weight:620,anchor:'end'});
+    y+=(m.length-1)*g.noteLead;
+   }else{
+    const m=lines(meta,ty.note);
+    body+=labelLines(m,x,y,ty.note,t.muted,g.noteLead);y+=(m.length-1)*g.noteLead+g.labelLead;
+    body+=text(right,y,e.action,ty.label,nativePalette[theme].link,{weight:620,anchor:'end'});
+   }
+   if(e.empty){
+    y+=g.bodyLead+g.close;
+    body+=labelLines(lines(e.empty,ty.body),x,y,ty.body,t.muted,g.bodyLead);
+    y+=(lines(e.empty,ty.body).length-1)*g.bodyLead+p;
+   }else y+=g.group;
+   y=Math.max(y,e.empty?2*p+ty.heading*6:y);
+  }else if(e.key==='more'){
+   y+=ty.label;body+=text(right,y,e.action,ty.label,nativePalette[theme].link,{anchor:'end',weight:550});y+=p;
+  }else{
+   body+=line(x,top,right,top,t.line,1,.21);
+   const size=ty.body+g.inline,ax=x+size/2,ay=y+size/2;
+   avatar={actor:e.actor,login:e.login,x:ax,y:ay,size};
+   const tx=x+size+g.close,available=right-tx;
+   y+=ty.label;
+   const dateW=units(e.date)*ty.small,name='@'+e.login+(e.owner?' · '+e.owner:'');
+   const separated=units(name)*ty.label+dateW+g.group>available;
+   const names=lines(name,ty.label,separated?available:available-dateW-g.group);
+   body+=labelLines(names,tx,y,ty.label,t.ink,g.labelLead,{weight:650});
+   if(!separated)body+=text(right,y,e.date,ty.small,t.muted,{anchor:'end'});
+   y+=(names.length-1)*g.labelLead;
+   if(separated){y+=g.noteLead;body+=text(tx,y,e.date,ty.small,t.muted);}
+   y+=g.bodyLead;
+   const actionW=units(e.action)*ty.note,summaryW=available-actionW-g.group;
+   const summary=lines(e.summary,ty.body,available);
+   // The short summary and the action share a baseline whenever the real
+   // measured glyph extents allow it. A longer comment or reaction rail
+   // gets its own line, without imposing a fixed-height row.
+   const inline=!e.reactions&&summaryW>=ty.body&&units(summary.at(-1))*ty.body<=summaryW;
+   body+=labelLines(summary,tx,y,ty.body,t.ink,g.bodyLead);
+   y+=(summary.length-1)*g.bodyLead;
+   if(!inline){
+    y+=g.noteLead;
+    if(e.reactions){
+     const reactW=available-actionW-g.group;
+     const separate=reactW<ty.small*4;
+     const react=lines(e.reactions,ty.small,separate?available:reactW);
+     body+=labelLines(react,tx,y,ty.small,t.muted,g.noteLead);
+     y+=(react.length-1)*g.noteLead+(separate?g.noteLead:0);
+    }
+   }
+   body+=text(right,y,e.action,ty.note,nativePalette[theme].link,{anchor:'end'});
+   y+=g.group;
+  }
+  if(e===entries.at(-1)&&e.key!=='intro'&&e.key!=='more')y+=g.close;
+  const end=Math.ceil(y);slices.push({key:e.key,top,end,body,avatar});top=end;
+ }
+ const h=top,aspect=portraitGeometry.height/portraitGeometry.width;
+ const ph=Math.min(h-2*p,ty.heading*6.8,portraitW*aspect),pw=ph/aspect;
+ const px=p+(portraitW-pw)/2,py=Math.min((h-ph)/2,p+g.group);
+ return {d,slices,h,portrait:{x:px,y:py,w:pw,h:ph}};
+}
+export async function traceCardArt(l,theme,mobile,s,key,layout=traceCardLayout(l,theme,mobile,s)){
+ const {d,slices,h,portrait:p}=layout,{w,t,ty}=d,part=slices.find(v=>v.key===key);
+ let body=surfaceFrame(w,h,t);
+ if(p.y+p.h>part.top&&p.y<part.end)body+=image(portraitUri,p.x,p.y,p.w,p.h);
+ body+=part.body;
+ if(part.avatar){
+  const a=part.avatar,r=a.size/2,uri=await avatarFor(a.actor),id='visitor-avatar';
+  if(uri)body+='<defs><clipPath id="'+id+'"><circle cx="'+fmt(a.x)+'" cy="'+fmt(a.y)+'" r="'+fmt(r)+'"/></clipPath></defs><g clip-path="url(#'+id+')">'+image(uri,a.x-r,a.y-r,a.size,a.size)+'</g>';
+  else body+=dot(a.x,a.y,r,t.quiet)+text(a.x,a.y+ty.small*.34,a.login.slice(0,1).toUpperCase(),ty.small,t.muted,{anchor:'middle',weight:650});
+ }
+ return svg(w,part.end-part.top,key,'<g transform="translate(0 -'+part.top+')">'+body+'</g>');
 }

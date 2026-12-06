@@ -1,29 +1,23 @@
 import {T,esc} from './profile-render-primitives.mjs';
-import {anchor,nativeTable} from './profile-render-markup.mjs';
+import {picture} from './profile-render-markup.mjs';
 import {interactionCatalog,reactionLabels,subtitle} from './profile-living-traces.mjs';
 const t=(l,en,zh)=>T(l,en,zh);
 const byKind=new Map(interactionCatalog.map(c=>[c[0],c]));
 const label=(l,k)=>{const c=byKind.get(k);return c?c[2].split(' / ')[l==='en'?0:1]:k;};
-const reactionRail=(reactions)=>Object.entries(reactionLabels).filter(([k])=>(reactions[k]??0)>0)
- .map(([k,v])=>esc(v[0]+' '+reactions[k])).join(' &nbsp; ');
-const record=(l,c,url)=>{
- const commentUrl=url+'#issuecomment-'+c.id,user=c.login?'@'+c.login:t(l,'Visitor','访客');
- const avatar=c.actor&&c.login?'<a href="'+esc('https://github.com/'+c.login)+'"><img src="https://avatars.githubusercontent.com/u/'+c.actor+'?s=64&amp;v=4" width="24" height="24" align="absmiddle" alt="'+esc(user)+'"></a> &nbsp; ':'';
- const author=c.owner?' &nbsp;<sub>'+t(l,'Author','作者')+'</sub>':'';
- const time=c.at.slice(0,10),edited=c.updated!==c.at?' · '+t(l,'edited','已编辑'):'';
- const kinds=c.kinds.filter(k=>k!=='conversation');
- const gifts=kinds.filter(k=>byKind.get(k)?.[3]==='gift').map(k=>label(l,k));
- const topics=kinds.filter(k=>byKind.get(k)?.[3]!=='gift').map(k=>label(l,k));
- const parts=[gifts.length?t(l,'Gift: ','赠礼：')+gifts.join(' / '):'',...topics].filter(Boolean);
- const summary=parts.length?parts.join(' · '):t(l,'Joined the conversation','参与交流');
- const related=[c.attachments?t(l,c.attachments+' attachment(s)',c.attachments+' 个附件'):'',c.tasks?.total?t(l,c.tasks.done+'/'+c.tasks.total+' tasks',c.tasks.done+'/'+c.tasks.total+' 项完成'):''].filter(Boolean);
- const references=(c.replies??[]).map(id=>anchor('#'+id,url+'#issuecomment-'+id)).join(' ');
- const reply=references?' &nbsp;<sub>'+t(l,'In reply to','引用留言')+' '+references+'</sub>':'';
- const reactions=reactionRail(c.reactions);
- const actions=[reactions,anchor(t(l,'Reply ↗','回复 ↗'),commentUrl)].filter(Boolean).join(' &nbsp;·&nbsp; ');
- return '<p>'+avatar+'<strong>'+anchor(user,c.login?'https://github.com/'+c.login:commentUrl)+'</strong>'+author+' &nbsp;<sub>'+anchor(time+edited,commentUrl)+'</sub><br>\n'
-  +esc([summary,...related].join(' · '))+reply+' &nbsp; <sub>'+actions+'</sub></p>';
-};
+const reactions=values=>Object.entries(reactionLabels).filter(([k])=>(values[k]??0)>0).map(([k,v])=>v[0]+' '+values[k]).join(' · ');
+export function traceEntries(l,s){
+ const L=(a,b)=>t(l,a,b),count=L(s.comments+' '+(s.comments===1?'comment':'comments'),s.comments+' 条留言');
+ const out=[{key:'intro',title:L('Living Traces','生命印记'),description:subtitle[l],count,reactions:reactions(s.issueReactions),action:L('Leave a comment ↗','留下留言 ↗'),empty:s.recent.length?'':L('Be the first to leave a trace.','欢迎留下第一份印记。')}];
+ for(const c of s.recent){
+  const kinds=c.kinds.filter(k=>k!=='conversation'),gifts=kinds.filter(k=>byKind.get(k)?.[3]==='gift').map(k=>label(l,k)),topics=kinds.filter(k=>byKind.get(k)?.[3]!=='gift').map(k=>label(l,k));
+  const parts=[gifts.length?L('Gift: ','赠礼：')+gifts.join(' / '):'',...topics].filter(Boolean);
+  const summary=parts.length?parts.join(' · '):L('Joined the conversation','参与交流');
+  const related=[c.attachments?L(c.attachments+' attachment(s)',c.attachments+' 个附件'):'',c.tasks?.total?L(c.tasks.done+'/'+c.tasks.total+' tasks',c.tasks.done+'/'+c.tasks.total+' 项完成'):'',c.replies?.length?L('Reply to ','回复 ')+c.replies.map(id=>'#'+id).join(', '):''].filter(Boolean);
+  out.push({key:'comment-'+c.id,id:c.id,actor:c.actor,login:c.login??L('Visitor','访客'),owner:c.owner?L('Author','作者'):'',date:c.at.slice(0,10)+(c.updated!==c.at?L(' · edited',' · 已编辑'):''),summary:[summary,...related].join(' · '),reactions:reactions(c.reactions),action:L('Reply ↗','回复 ↗')});
+ }
+ if(s.comments>s.recent.length)out.push({key:'more',action:L('View all comments ↗','查看全部留言 ↗')});
+ return out;
+}
 export function traceObservations(world){
  const out={},authoritative=world.worlds[0];
  const remembered=Object.keys(authoritative.resourceHistory?.next??{}).length;
@@ -52,15 +46,11 @@ export function traceObservations(world){
  return out;
 }
 export function livingTracesSection(l,I,s){
- const L=(en,zh)=>t(l,en,zh),url=I.profileUrl+'/'+I.login+'/issues/'+s.issue;
- const count=L(s.comments+' '+(s.comments===1?'comment':'comments'),s.comments+' 条留言');
- const issueRail=reactionRail(s.issueReactions);
- const title='<strong>'+L('Living Traces','生命印记')+'</strong>';
- const intro=title+'<br><sub>'+esc(subtitle[l])+'</sub>';
- const action=anchor(L('Leave a comment ↗','留下留言 ↗'),url+'#issue-comment-box');
- const toolbar='<br><sub>'+anchor(count,url)+(issueRail?' &nbsp;·&nbsp; '+issueRail:'')+' &nbsp;·&nbsp; <strong>'+action+'</strong></sub>';
- const feed=s.recent.length?s.recent.map(c=>record(l,c,url)).join('\n'):'<p><sub>'+L('Be the first to leave a trace.','欢迎留下第一份印记。')+'</sub></p>';
- const more=s.comments>s.recent.length?'<p align="right"><sub>'+anchor(L('View all comments ↗','查看全部留言 ↗'),url)+'</sub></p>':'';
- const portrait='<img src="./assets/naiwa/living-traces-original.webp" width="84" alt="'+L('Milky Frog','奶蛙')+'">';
- return nativeTable([{label:'',width:'20%',align:'center',valign:'middle'},{label:'',width:'80%',align:'left',valign:'top'}],[{rows:[[portrait,'<p>'+intro+toolbar+'</p>'+feed+more]]}],{header:false,id:'living-traces'});
+ const url=I.profileUrl+'/'+I.login+'/issues/'+s.issue;
+ const slices=traceEntries(l,s).map(e=>{
+  const alt=e.key==='intro'?[e.title,e.description,e.count,e.reactions,e.action,e.empty].filter(Boolean).join(' · '):e.key==='more'?e.action:[e.login,e.owner,e.date,e.summary,e.reactions,e.action].filter(Boolean).join(' · ');
+  const href=e.key==='intro'?url+'#issue-comment-box':e.key==='more'?url:url+'#issuecomment-'+e.id;
+  return picture('living-traces-card-'+e.key+'-'+l,alt,href,{inline:true});
+ });
+ return '<p id="living-traces" align="center">'+slices.join('')+'</p>';
 }

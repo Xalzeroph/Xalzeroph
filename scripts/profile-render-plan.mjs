@@ -1,3 +1,5 @@
+import {traceCardLayout,traceCardArt,portraitInput} from './profile-render-living-traces.mjs';
+import {traceEntries} from './profile-render-traces-native.mjs';
 import {hash} from './profile-platform-utils.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
 import {themes,panelFrame} from './profile-render-primitives.mjs';
@@ -31,6 +33,17 @@ export function createRenderPlan({model,identity,panels,native,icons,octicons,so
     const content=await render(locale,theme,mobile);
     return domain?panelFrame(content,theme,domain):content;
    },repositories);
+  }
+ }
+ if(model.livingTraces?.issue){
+  const summary=model.livingTraces;
+  for(const theme of Object.keys(themes))for(const mobile of [false,true])for(const locale of ['en','zh']){
+   const layout=traceCardLayout(locale,theme,mobile,summary),entries=traceEntries(locale,summary);
+   for(const e of entries){
+    const name='living-traces-card-'+e.key+'-'+locale+'-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg';
+    const part=layout.slices.find(v=>v.key===e.key);
+    add(name,[portraitInput,layout.h,layout.portrait,part],()=>traceCardArt(locale,theme,mobile,summary,e.key,layout));
+   }
   }
  }
  surface('hero',[I.login,I.name,I.bio,sources.header],(l,t,m)=>identity.hero(l,m,t),null,sources['hero-art']);

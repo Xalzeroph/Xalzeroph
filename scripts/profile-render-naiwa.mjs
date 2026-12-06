@@ -65,7 +65,7 @@ function visibleSurfaces(markup,byName,seed){
   // retain their authored geometry, links and baseline alignment.
   if(tables.length)continue;
   const variants=pictureVariants(tag),img=tag.match(/<img\b[^>]*>/)?.[0]||'';
-  if(!variants||variants.some(v=>!byName.has(v.name))||!(/\balt="[^"]+"/.test(img)))continue;
+  if(!variants||variants.some(v=>v.name.startsWith('living-traces-card-')||!byName.has(v.name))||!(/\balt="[^"]+"/.test(img)))continue;
   // Fixed-height inline badges are native navigation/link controls, not
   // independent habitats. Preserve their authored dimensions and alignment.
   if(/\bheight="[\d.]+"/.test(img)&&!(/\bwidth="/.test(img)))continue;
