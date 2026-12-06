@@ -1,0 +1,43 @@
+name: Resolve migration lockfiles
+on:
+  push:
+    branches: [migration/uv-pnpm-locks]
+    paths:
+      - pyproject.toml
+      - package.json
+      - .github/workflows/resolve-migration-locks.yml
+permissions:
+  contents: write
+jobs:
+  resolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: |
+            pyproject.toml
+            .python-version
+            package.json
+          sparse-checkout-cone-mode: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.10.0"
+          enable-cache: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: "22"
+      - run: |
+          uv lock
+          pnpm install --lockfile-only
+          uv sync --locked --all-groups
+          pnpm install --frozen-lockfile
+          uv run --locked --all-groups python -c 'import cv2, numpy, PIL, tree_sitter, tree_sitter_javascript, tree_sitter_rust, tree_sitter_typescript, huggingface_hub'
+          pnpm exec node -e "import('simple-icons')"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse uv.lock pnpm-lock.yaml
+          git commit -m "Resolve uv and pnpm lockfiles"
+          git push origin HEAD:refs/heads/migration/uv-pnpm-locks
