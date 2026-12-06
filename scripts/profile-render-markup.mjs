@@ -24,12 +24,12 @@ const inlineCount=count=>' · '+esc(num(count));
 // independent cards aligned without drawing a divider between their contents.
 const surfaceWidth=(align='absmiddle')=>nativeArt('resource-width','', '100%',1,align);
 const editorialHeading=(level,label,{count=null,href=''}={})=>'<h'+level+' align="left">'+(href?anchor(label,href):esc(label))+(count==null?'':inlineCount(count))+'</h'+level+'>';
-function nativeTable(columns,groups,{header=true}={}){
+function nativeTable(columns,groups,{header=true,id}={}){
  if(!groups.some(g=>g.rows.length))return '';
  const align=c=>c.align||'left';
  const head=header?'<thead><tr>'+columns.map(c=>'<th align="'+align(c)+'"'+(c.width?' width="'+c.width+'"':'')+'>'+esc(c.label)+'</th>').join('')+'</tr></thead>':'';
  const bodies=groups.filter(g=>g.rows.length).map((g,index)=>'<tbody>\n'+(g.heading?'<tr><th align="left" colspan="'+columns.length+'">'+nativeIcon(g.icon||'file')+'&nbsp;'+g.heading+(index===0?surfaceWidth():'')+'</th></tr>\n':'')+g.rows.map(row=>'<tr>'+columns.map((c,i)=>'<td align="'+align(c)+'" valign="'+(c.valign||'middle')+'"'+(!header&&c.width?' width="'+c.width+'"':'')+'>'+(row[i]??'')+'</td>').join('')+'</tr>').join('\n')+'\n</tbody>').join('\n');
- return '<table align="center" width="100%">'+head+'\n'+bodies+'</table>';
+ return '<table align="center" width="100%"'+(id?' id="'+esc(id)+'"':'')+'>'+head+'\n'+bodies+'</table>';
 }
 function recordCells(v,kind){
  const title=nativeIcon(v.icon)+'&nbsp;<strong>'+anchor(v.title,v.href)+'</strong>';

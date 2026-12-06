@@ -1,16 +1,7 @@
 import {giftKinds} from './profile-living-traces.mjs';
-import {design,svg,text,line,fmt,T,esc} from './profile-render-primitives.mjs';
+import {fmt,esc} from './profile-render-primitives.mjs';
 const kindIndex=new Map(giftKinds.map((c,i)=>[c[0],i]));
 export const resourceKinds=inventory=>giftKinds.filter(c=>inventory[c[0]]?.count>0).map(c=>({kind:c[0],label:c[2],...inventory[c[0]]}));
-const label=(l,item)=>item.label.split(' / ')[l==='en'?0:1];
-export function resourceHabitatArt(l,theme,mobile){
- const {w,t,ty,g}=design(theme,mobile,'identity');
- const h=Math.ceil(g.titleLead+g.bodyLead+g.section+g.titleLead);
- return svg(w,h,T(l,'Visitor garden','访客花园'),
-  text(g.inline,g.inline+ty.heading,T(l,'Visitor garden','访客花园'),ty.heading,t.ink,{weight:650})
-  +text(w-g.inline,g.inline+ty.heading,T(l,'Visitor gifts','访客赠礼'),ty.note,t.muted,{anchor:'end'})
-  +line(g.inline,h-g.fine,w-g.inline,h-g.fine,t.line,1,.4));
-}
 export function resourceSites(s,inventory,history,date,activeSources={},stock={}){
  const entries=resourceKinds(inventory).flatMap(item=>{if(item.kind!=='food')return [item];const units=Object.keys(activeSources).filter(k=>k.startsWith('food:')&&!stock[k]).sort((a,b)=>Number(a.slice(5))-Number(b.slice(5)));return units.length?[{...item,units,remaining:units.length,source:Number(units[0].slice(5)),sourceActor:activeSources[units[0]]}]:[];}),g=s.geometry;
  const prior=history?.date===date?history.baseline:history?.next,exposure={},personal={};
@@ -24,6 +15,23 @@ export function resourceSites(s,inventory,history,date,activeSources={},stock={}
   const x=g.lo+cell*(i+.5),reach=g.halfWidth+radius;
   const age=Math.max(0,(Date.parse(date)-Date.parse(item.first))/86400000);return {...item,growth:item.kind==='plant'?1-1/(1+age+item.count):null,x,y:g.floor-g.bottom,radius,perch:Math.max(g.lo+g.halfWidth,Math.min(g.hi-g.halfWidth,x-reach)),reach,index:kindIndex.get(item.kind),exposure:exposure[item.kind]??0,personal:personal[item.kind]??{}};
  });
+}
+export function placeResources(surfaces,inventory,history,date,activeSources,stock){
+ const available=resourceKinds(inventory).filter(r=>r.kind!=='food'||Object.keys(activeSources).some(k=>k.startsWith('food:')&&!stock[k]));
+ const candidates=surfaces.filter(s=>!s.home&&!s.entry.depth&&s.entry.transport==='full'&&s.geometry.floor>=s.geometry.height&&s.geometry.hi-s.geometry.lo>2*s.geometry.halfWidth);
+ const assigned=new Map();
+ const affinities={book:'works',plant:'evolution',keepsake:'impact'};
+ for(const item of available){
+  let chosen=null,best=-Infinity;
+  for(const s of candidates){
+   const g=s.geometry,capacity=(g.hi-g.lo)/(2*g.halfWidth),n=Object.keys(assigned.get(s)??{}).length;
+   const semantic=affinities[item.kind]===s.scope?2:1;
+   const score=semantic*capacity/(1+n)/(1+n);
+   if(score>best){chosen=s;best=score;}
+  }
+  if(chosen){const group=assigned.get(chosen)??{};group[item.kind]=inventory[item.kind];assigned.set(chosen,group);}
+ }
+ for(const [s,group] of assigned)s.resources=resourceSites(s,group,history,date,activeSources,stock);
 }
 export function chooseResourcePerch(s,lo,hi,random,identity){
  const sites=s.resources??[];

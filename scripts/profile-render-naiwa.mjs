@@ -1,4 +1,4 @@
-import {resourceSites,chooseResourcePerch,resourceLayer,observeResources,resourceMemory,giftedWardrobe,resourcePreference,resourceStock,resourceLifecycle} from './profile-trace-resources.mjs';
+import {placeResources,chooseResourcePerch,resourceLayer,observeResources,resourceMemory,giftedWardrobe,resourcePreference,resourceStock,resourceLifecycle} from './profile-trace-resources.mjs';
 import fs from 'node:fs/promises';
 import {readTraces,summarizeTraces} from './profile-living-traces.mjs';
 import {readFileSync} from 'node:fs';
@@ -54,11 +54,11 @@ function visibleSurfaces(markup,byName,seed){
   if(tag.startsWith('<details')){depth++;continue;}
   if(/^<p\b/.test(tag)){paragraph++;continue;}
   if(/^<h[1-6]\b/.test(tag)){heading++;continue;}
-  if(tag.startsWith('<table')){tables.push({depth,at,cell:null});continue;}
+  if(tag.startsWith('<table')){tables.push({depth,at,cell:null,editorial:tag.includes('id="living-traces"')});continue;}
   if(tag.startsWith('<td')){const t=tables.at(-1);if(t&&!t.cell)t.cell=end;continue;}
   if(tag==='</table>'){
    const t=tables.pop();
-   if(t?.cell!=null)collect({at:t.cell,end:t.cell,depth:t.depth,transport:'native',sourceAt:t.at,sourceEnd:at,label:markup.slice(t.cell,at).match(/\balt="([^"]+)"/)?.[1]??null});
+   if(t?.cell!=null&&!t.editorial)collect({at:t.cell,end:t.cell,depth:t.depth,transport:'native',sourceAt:t.at,sourceEnd:at,label:markup.slice(t.cell,at).match(/\balt="([^"]+)"/)?.[1]??null});
    continue;
   }
   // A native table is the sole habitat for its contents. Nested pictures
@@ -539,7 +539,7 @@ function surfaceActivity(entry,markup,context,byName){
  let social=common.rank,sharedEvidence=1,workflowPressure=0;
  for(const id of refs){const signal=context.shared.repositories[id];if(!signal)continue;const weight=signal.evidence/refs.size;social+=signal.rank*weight;sharedEvidence+=weight;}
  for(const id of refs)workflowPressure+=(context.workflow[id]?.pressure??0)/refs.size;
- const visitor=context.visitor,habitat=entry.variants?.some(v=>v.name.startsWith('living-traces-'));
+ const visitor=context.visitor,habitat=entry.scope==='preface';
  const linked=visitor&&[...refs].reduce((n,id)=>n+(visitor.repositories[id]??0),0);
  const local=visitor?.targets?.[entry.scope==='preface'?'cosmos':entry.scope];
  const incoming=visitor?.audience?.repositories??{};
@@ -1390,7 +1390,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    }));
    const canonical=authority===null,reference=file===pages[0][0]&&viewport===viewports[0];
    const stock=reference?sharedStock:authority.resourceStock.next;
-   for(const s of surfaces)if(s.entry.variants?.some(v=>v.name.startsWith('living-traces-habitat-')))s.resources=resourceSites(s,model.activity.visitor.inventory,priorResourceHistory,model.activity.asOf,model.activity.visitor.giftSources,stock);
+   placeResources(surfaces,model.activity.visitor.inventory,priorResourceHistory,model.activity.asOf,model.activity.visitor.giftSources,stock);
    const seed=JSON.stringify([identity,viewport,file,model.activity.asOf,surfaces.map(s=>[s.w,s.h])]);
    // Planning observes only registered geometry and the seed. Appearance
    // is applied after scheduling, so equivalent theme variants share one

@@ -1,42 +1,5 @@
-import {readFileSync} from 'node:fs';
-import {hash} from './profile-platform-utils.mjs';
-import {design,text,labelLines,split,svg,fmt,T,line,domainTheme,rect,dot,fitText} from './profile-render-primitives.mjs';
-import {subtitle,giftKinds} from './profile-living-traces.mjs';
-
-const geometry=JSON.parse(readFileSync(new URL('../assets/naiwa/living-traces-original.json',import.meta.url),'utf8'));
-const original=readFileSync(new URL('../assets/naiwa/living-traces-original.webp',import.meta.url));
-export const portraitInput=hash(original.toString('base64'));
-function portrait(x,y,w,h){
- return '<image x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(h)+'" href="data:image/webp;base64,'+original.toString('base64')+'" preserveAspectRatio="xMidYMid meet"/>';
-}
-export function livingTracesArt(l,theme,mobile){
- const {w,t,ty,g}=design(theme,mobile,'identity'),p=g.inline;
- const title=T(l,'Living Traces','生命印记'),note=subtitle[l];
- const artH=g.titleLead*(mobile?3.15:2.85),artW=artH*geometry.width/geometry.height;
- const x=p+artW+g.gutter+g.group;
- const lines=split(note,(w-p-x)/ty.label);
- const contentH=ty.title+g.close+ty.label+(lines.length-1)*g.labelLead+ty.label*.25;
- const bottom=Math.max(artH,contentH),h=Math.ceil(bottom+2*g.inline);
- const yTitle=g.inline+(bottom-contentH)/2+ty.title;
- return svg(w,h,title,portrait(p,g.inline+(bottom-artH)/2,artW,artH)
-  +text(x,yTitle,title,ty.title,t.ink,{weight:650})
-  +labelLines(lines,x,yTitle+g.close+ty.label,ty.label,t.muted,g.labelLead));
-}
-export function traceButtonArt(l,theme,mobile){
- const {w,t,ty,g}=design(theme,mobile,'health'),p=g.fine;
- const title=T(l,'Leave a comment','留下留言'),hint=T(l,'Public conversation on GitHub','在 GitHub 公开交流');
- const action=T(l,'Comment ↗','留言 ↗');
- const h=g.headingLead+g.noteLead+2*g.close+g.inline,r=g.close,x=p+g.group;
- const buttonH=g.headingLead+g.close,bx=w-p-g.group,bw=Math.min(w*.36,Math.max(ty.label*6,g.headingLead*3)),by=(h-buttonH)/2;
- const iy=h/2,ix=x+ty.heading*.46,tx=x+ty.heading+g.close;
- const bubble='<g fill="none" stroke="'+t.muted+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate('+fmt(ix)+' '+fmt(iy)+') scale('+fmt(ty.heading/24)+')"><path d="M-10-8H10V5H-2L-7 10V5H-10Z"/><path d="M-5-2H5M-5 1H2"/></g>';
- const body='<rect x="'+p+'" y="'+g.fine+'" width="'+(w-2*p)+'" height="'+(h-2*g.fine)+'" rx="'+r+'" fill="none" stroke="'+t.line+'" stroke-opacity=".7" stroke-width="1.2"/>'
-  +bubble+fitText(tx,g.close+ty.heading,title,ty.heading,t.ink,bx-bw-tx-g.close,{weight:620})
-  +fitText(tx,g.close+ty.heading+g.noteLead,hint,ty.note,t.muted,bx-bw-tx-g.close)
-  +rect(bx-bw,by,bw,buttonH,t.accent,1,r*.65)
-  +fitText(bx-bw/2,by+(buttonH+ty.label*.72)/2,action,ty.label,theme==='dark'?'#101a14':'#ffffff',bw-2*g.close,{anchor:'middle',weight:650});
- return svg(w,h,T(l,'Open the GitHub comment editor','打开 GitHub 评论编辑器'),body);
-}
+import {design,text,svg,line,rect,fitText} from './profile-render-primitives.mjs';
+import {giftKinds} from './profile-living-traces.mjs';
 export function observatoryArt(theme,summary,observations){
  const d=design(theme,false,'identity'),{w,p,t,ty,g,inner}=d;
  const views=['desktop','mobile'].map(v=>observations[['README.md',v,theme].join('|')]);
