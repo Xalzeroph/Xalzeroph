@@ -8,5 +8,10 @@
     1864
   ],
   "rights": "Underlying character and source media rights unverified.",
-  "transformation": "Original RGB pixels; background alpha and crop only; lossless WebP."
+  "transformation": "Original RGB pixels; background alpha and crop only; lossless WebP.",
+  "palette": {
+    "shadow": "#c38d2b",
+    "body": "#e2a941",
+    "light": "#f0c15c"
+  }
 }

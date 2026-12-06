@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {hash} from './profile-platform-utils.mjs';
 import {traceEntries} from './profile-render-traces-native.mjs';
-import {design,text,svg,line,rect,fitText,image,split,units,labelLines,surfaceFrame,fmt,dot,nativePalette} from './profile-render-primitives.mjs';
+import {design,text,svg,line,rect,fitText,image,split,units,labelLines,fmt,dot} from './profile-render-primitives.mjs';
 import {giftKinds} from './profile-living-traces.mjs';
 export function observatoryArt(theme,summary,observations){
  const d=design(theme,false,'identity'),{w,p,t,ty,g,inner}=d;
@@ -44,7 +44,7 @@ export function observatoryArt(theme,summary,observations){
 
 const portrait=readFileSync(new URL('../assets/naiwa/living-traces-original.webp',import.meta.url));
 const portraitGeometry=JSON.parse(readFileSync(new URL('../assets/naiwa/living-traces-original.json',import.meta.url),'utf8'));
-export const portraitInput=hash(portrait.toString('base64'));
+export const portraitInput=hash(portrait.toString('base64')+JSON.stringify(portraitGeometry));
 const portraitUri='data:image/webp;base64,'+portrait.toString('base64');
 const avatars=new Map();
 async function avatarFor(actor){
@@ -59,23 +59,40 @@ async function avatarFor(actor){
  })());
  return avatars.get(actor);
 }
+// Character-derived pigments; the same pigment changes luminance rather
+// than hue across display themes. Neutral text retains shared typography.
+const blend=(a,b,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(b.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+function colonyTheme(theme,mobile){
+ const d=design(theme,mobile),base=d.t,dark=theme==='dark',p=portraitGeometry.palette;
+ return {...d,t:{...base,ink:blend(base.ink,dark?p.light:p.shadow,.09),muted:blend(base.muted,dark?p.light:p.shadow,.14),accent:blend(base.ink,dark?p.light:p.shadow,dark?.77:.66),line:p.body,quiet:blend(base.quiet,p.body,.16),pigment:p}};
+}
+// A single organic enclosure: rounded perimeter, warm diffuse habitat
+// light and a ground plane derived from the actual portrait bounds.
+function colonyFrame(d,h,p){
+ const {w,g,t}=d,r=g.section,inset=g.fine/2,x=inset,y=inset,W=w-2*inset,H=h-2*inset;
+ const cx=(p.x+p.w/2)/w,cy=(p.y+p.h*.47)/h,rx=(p.w+g.gutter*2)/w;
+ return '<defs><radialGradient id="colony-warmth" cx="'+fmt(cx)+'" cy="'+fmt(cy)+'" r="'+fmt(Math.max(rx,.2))+'" gradientTransform="translate(0 '+fmt(cy)+') scale(1 '+fmt(w/h)+') translate(0 -'+fmt(cy)+')"><stop stop-color="'+t.pigment.light+'" stop-opacity=".14"/><stop offset="1" stop-color="'+t.pigment.light+'" stop-opacity="0"/></radialGradient><linearGradient id="colony-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+t.pigment.light+'" stop-opacity=".72"/><stop offset=".55" stop-color="'+t.pigment.body+'" stop-opacity=".38"/><stop offset="1" stop-color="'+t.pigment.shadow+'" stop-opacity=".58"/></linearGradient><radialGradient id="colony-shadow"><stop stop-color="'+t.pigment.shadow+'" stop-opacity=".32"/><stop offset="1" stop-color="'+t.pigment.shadow+'" stop-opacity="0"/></radialGradient></defs>'
+ +'<rect data-frame-role="colony" x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="'+r+'" fill="'+t.pigment.light+'" fill-opacity=".035" stroke="url(#colony-edge)" stroke-width="1.5"/>'
+ +'<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="'+r+'" fill="url(#colony-warmth)"/>'
+ +'<ellipse cx="'+fmt(p.x+p.w/2)+'" cy="'+fmt(p.y+p.h-g.fine/2)+'" rx="'+fmt(p.w*.57)+'" ry="'+fmt(g.close)+'" fill="url(#colony-shadow)"/>';
+}
 // One continuous panel geometry. Each visible slice has one genuine
 // GitHub destination; frame, portrait and grid are sampled in the same
 // coordinate system rather than drawn as separate cards.
 export function traceCardLayout(l,theme,mobile,s){
- const d=design(theme,mobile,'identity'),{w,p,t,ty,g}=d,entries=traceEntries(l,s);
- const portraitW=Math.round(ty.heading*(mobile?3.1:4.15));
- const x=p+portraitW+g.gutter,right=w-p,span=right-x;
+ const d=colonyTheme(theme,mobile),{w,p,t,ty,g}=d,entries=traceEntries(l,s);
+ const portraitW=Math.round(ty.heading*(mobile?3.3:4.5));
+ const x=p+portraitW+g.group,right=w-p,span=right-x;
  const lines=(v,size,width=span)=>split(v,width/size);
  const slices=[];let top=0;
  for(const e of entries){
   let y=top+(e.key==='intro'?p:g.group),body='',avatar=null;
   if(e.key==='intro'){
    y+=ty.heading;body+=text(x,y,e.title,ty.heading,t.ink,{weight:650});
-   y+=ty.note+g.close;
+   y+=ty.note+g.inline;
    const description=lines(e.description,ty.note);
    body+=labelLines(description,x,y,ty.note,t.muted,g.noteLead);y+=(description.length-1)*g.noteLead;
-   y+=g.group;
+   y+=g.close;
    body+=line(x,y,right,y,t.line,1,.34);
    y+=g.labelLead;
    const actionW=units(e.action)*ty.label,meta=[e.count,e.reactions].filter(Boolean).join(' · ');
@@ -85,24 +102,24 @@ export function traceCardLayout(l,theme,mobile,s){
    if(sideBySide){
     const m=lines(meta,ty.note,metaW);
     body+=labelLines(m,x,y,ty.note,t.muted,g.noteLead);
-    body+=text(right,y,e.action,ty.label,nativePalette[theme].link,{weight:620,anchor:'end'});
+    body+=text(right,y,e.action,ty.label,t.accent,{weight:620,anchor:'end'});
     y+=(m.length-1)*g.noteLead;
    }else{
     const m=lines(meta,ty.note);
     body+=labelLines(m,x,y,ty.note,t.muted,g.noteLead);y+=(m.length-1)*g.noteLead+g.labelLead;
-    body+=text(right,y,e.action,ty.label,nativePalette[theme].link,{weight:620,anchor:'end'});
+    body+=text(right,y,e.action,ty.label,t.accent,{weight:620,anchor:'end'});
    }
    if(e.empty){
     y+=g.bodyLead+g.close;
     body+=labelLines(lines(e.empty,ty.body),x,y,ty.body,t.muted,g.bodyLead);
     y+=(lines(e.empty,ty.body).length-1)*g.bodyLead+p;
    }else y+=g.group;
-   y=Math.max(y,e.empty?2*p+ty.heading*6:y);
+   y=Math.max(y,e.empty?2*p+Math.min(ty.heading*7.4,portraitW*portraitGeometry.height/portraitGeometry.width):y);
   }else if(e.key==='more'){
-   y+=ty.label;body+=text(right,y,e.action,ty.label,nativePalette[theme].link,{anchor:'end',weight:550});y+=p;
+   y+=ty.label;body+=text(right,y,e.action,ty.label,t.accent,{anchor:'end',weight:550});y+=p;
   }else{
-   body+=line(x,top,right,top,t.line,1,.21);
-   const size=ty.body+g.inline,ax=x+size/2,ay=y+size/2;
+   body+=line(x+g.inline,top,right-g.inline,top,t.line,1,.22);
+   const size=ty.heading+g.close,ax=x+size/2,ay=y+size/2;
    avatar={actor:e.actor,login:e.login,x:ax,y:ay,size};
    const tx=x+size+g.close,available=right-tx;
    y+=ty.label;
@@ -132,20 +149,20 @@ export function traceCardLayout(l,theme,mobile,s){
      y+=(react.length-1)*g.noteLead+(separate?g.noteLead:0);
     }
    }
-   body+=text(right,y,e.action,ty.note,nativePalette[theme].link,{anchor:'end'});
+   body+=text(right,y,e.action,ty.note,t.accent,{anchor:'end'});
    y+=g.group;
   }
   if(e===entries.at(-1)&&e.key!=='intro'&&e.key!=='more')y+=g.close;
   const end=Math.ceil(y);slices.push({key:e.key,top,end,body,avatar});top=end;
  }
  const h=top,aspect=portraitGeometry.height/portraitGeometry.width;
- const ph=Math.min(h-2*p,ty.heading*6.8,portraitW*aspect),pw=ph/aspect;
- const px=p+(portraitW-pw)/2,py=Math.min((h-ph)/2,p+g.group);
+ const ph=Math.min(h-2*p,ty.heading*7.4,portraitW*aspect),pw=ph/aspect;
+ const px=p+(portraitW-pw)/2,py=Math.min((h-ph)/2,p+g.close);
  return {d,slices,h,portrait:{x:px,y:py,w:pw,h:ph}};
 }
 export async function traceCardArt(l,theme,mobile,s,key,layout=traceCardLayout(l,theme,mobile,s)){
  const {d,slices,h,portrait:p}=layout,{w,t,ty}=d,part=slices.find(v=>v.key===key);
- let body=surfaceFrame(w,h,t);
+ let body=colonyFrame(d,h,p);
  if(p.y+p.h>part.top&&p.y<part.end)body+=image(portraitUri,p.x,p.y,p.w,p.h);
  body+=part.body;
  if(part.avatar){
