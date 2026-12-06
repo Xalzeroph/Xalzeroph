@@ -11,6 +11,7 @@ from .numerics import factor_tridiagonal, solve_factored
 from .geometry import (
     measure_silhouette,
     locate_face_contact,
+    body_axis,
     project_body_coordinates,
     observe_mount,
     project_skin_contact,
@@ -319,6 +320,7 @@ def track_attachment_poses(
     ]
     observations = {mount: [] for mount in bindings}
     face_confidence = []
+    face_views = []
     for k, (g, head, radius) in enumerate(zip(geometries, heads, radii)):
         if k in shared:
             for mount in bindings:
@@ -326,15 +328,37 @@ def track_attachment_poses(
                 observations[mount].append((anchor - origin, axis))
                 if mount[0] == "face":
                     face_confidence.append((1.0, 1.0))
+                    face_views.append(locate_face_contact(g, head, radius)[4])
             continue
         chart = project_body_coordinates(g, head, radius)
         for mount in bindings:
             if mount[0] == "face":
-                anchor, axis, _, confidence = locate_face_contact(g, head, radius)
+                anchor, axis, _, confidence, view = locate_face_contact(g, head, radius)
                 face_confidence.append(confidence)
+                face_views.append(view)
             else:
                 anchor, axis, _ = observe_mount(g, chart, head, radius, mount)
             observations[mount].append((anchor, axis))
+    ocular_reliability = np.ones(len(sequence))
+    if face_views:
+        anchors = np.asarray([anchor for anchor, _ in observations[("face",)]])
+        anterior = np.asarray([
+            (head - anchor) @ body_axis(g, head) / radius
+            for g, head, anchor, radius in zip(geometries, heads, anchors, radii)
+        ])
+        reference = float(np.median(anterior))
+        spread = max(
+            float(np.median(np.abs(anterior - reference))),
+            1 / (math.sqrt(12) * float(np.median(radii))),
+        )
+        # Compact mouth contrast can resemble an eye during a blink.
+        # Its posterior displacement is inconsistent with the clip's
+        # intrinsic ocular plane, even when the raw contrast is strong.
+        profile = np.asarray([view[0] for view in face_views])
+        error = np.minimum(anterior - reference, 0) / spread
+        ocular_reliability = np.exp(-0.5 * error**2 * (1 - profile))
+        ocular_reliability[list(pinned)] = 1
+        face_confidence = np.asarray(face_confidence) * ocular_reliability[:, None]
     trajectories = {}
     responses = {}
     for mount, data in observations.items():
@@ -420,6 +444,11 @@ def track_attachment_poses(
             skin=skin,
             skin_gradient=np.stack(image_gradient(skin), axis=-1),
             contacts=contacts,
+            face_view=(
+                (face_views[k][0], face_views[k][1], face_views[k][2] + shift,
+                 float(ocular_reliability[k]))
+                if face_views else None
+            ),
             head=head + shift,
             radius=radius,
             sway={key: float(value[k]) for key, value in responses.items()},

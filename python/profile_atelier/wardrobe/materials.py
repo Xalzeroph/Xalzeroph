@@ -119,6 +119,15 @@ def composite_accessories(
         # The physical size is fixed in the common reference pose. The
         # registered canvas has a catalog-derived swept ornament margin.
         points = normalized * r + np.array([hx, hy], np.float32)
+        face_view = pose.get("face_view") if mount[0] == "face" else None
+        if face_view is not None:
+            profile, side, eye, reliability = face_view
+            # Lens centers use the normalized ocular lattice (-1 and +1).
+            # Keep the near lens centered on actual image evidence while
+            # the far half recedes from the frontal projection.
+            lens_center = np.array([hx, hy]) + side * r * np.array([bx, by])
+            target = (eye + 0.5) * density - 0.5
+            points += profile * reliability * (target - lens_center)
         # Surface-bound paths use the same native material lattice at every
         # delivery density. Their endpoints are anatomical constraints.
         bound = {}
@@ -155,9 +164,10 @@ def composite_accessories(
         groups = {}
         for k, part in enumerate(accessory["paths"]):
             key = (part.get("surface", accessory["surface"]),
-                   part.get("material", accessory["material"]))
+                   part.get("material", accessory["material"]),
+                   part.get("ocularSide") if face_view is not None else None)
             groups.setdefault(key, []).append(k)
-        for (surface, material), indices in groups.items():
+        for (surface, material, ocular_side), indices in groups.items():
             mat = materials[material]
             sigma = max(0.6, mat["thickness"] * r)
             layer = Image.new("RGBA", ((X - x) * supersample, (Y - y) * supersample))
@@ -182,6 +192,12 @@ def composite_accessories(
                 layer.resize((X - x, Y - y), Image.Resampling.LANCZOS), dtype=np.float32
             ) / 255
             mask = pixels[..., 3]
+            if ocular_side is not None:
+                profile, side, _, _ = face_view
+                # Zero denotes the bridge; both a bridge and the hidden
+                # lens lose visibility continuously at a profile view.
+                visibility = 1 - profile if ocular_side == 0 else 1 - profile * (1 - side * ocular_side) / 2
+                mask = mask * visibility
             depth = cv2.distanceTransform((mask > 0.1).astype(np.uint8), cv2.DIST_L2, 5)
             # A bounded bevel approaches the material thickness rather
             # than growing indefinitely toward the center of a wide piece.

@@ -48,6 +48,7 @@ class AccessoryPath(TypedDict):
     bind: NotRequired[list[list[str | float] | None]]
     rigidAt: NotRequired[list[float]]
     material: NotRequired[str]
+    ocularSide: NotRequired[Literal[-1, 0, 1]]
 
 
 class Accessory(TypedDict):
@@ -97,6 +98,7 @@ class BoundaryRig(TypedDict):
 
 class AttachmentPose(TypedDict):
     contacts: dict[Mount, Attachment]
+    face_view: tuple[float, int, FloatArray, float] | None
     head: FloatArray
     radius: float
     sway: dict[Binding, float]

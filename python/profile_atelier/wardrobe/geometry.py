@@ -103,7 +103,12 @@ def body_axis(g, head):
 
 def locate_crown_contact(g, head, r, offset=0.0):
     """Fit the outward head contour in its intrinsic, rotating coordinates."""
-    axis = body_axis(g, head)
+    body = body_axis(g, head)
+    pitch = float(body[0]**2)
+    # The skull retains its dorsal direction as the torso approaches the
+    # ground. Transport the crown independently of the body chart.
+    axis = (1 - pitch) * body + pitch * np.array([0, 1], np.float32)
+    axis /= max(float(np.linalg.norm(axis)), np.finfo(np.float32).eps)
     tangent = np.array([axis[1], -axis[0]], np.float32)
     transverse = np.arange(-math.ceil(2 * r), math.ceil(2 * r) + 1, dtype=np.float32)
     longitudinal = np.arange(-math.ceil(3 * r), math.ceil(r) + 1, dtype=np.float32)
@@ -262,6 +267,8 @@ def locate_face_contact(g, head, radius):
     darkness = np.maximum(0.0, 1 - g["gray"].astype(np.float32) / 255)
     evidence = g["contrast"]**2 * darkness**2 * g["alpha"]**4
     evidence *= np.exp(-((v / radius + 0.2) / 0.65)**2)
+    # Eyes occupy the anterior skull, not the posterior mouth and hands.
+    evidence *= smoothstep(0.0, -0.35, v / radius)
     centers = []
     priors = []
     confidence = []
@@ -270,6 +277,11 @@ def locate_face_contact(g, head, radius):
         prior = head + radius * (side * 0.45 * tangent - 0.2 * axis)
         support = evidence * np.exp(-((u / radius - side * 0.45) / 0.5)**2)
         support *= smoothstep(0.0, 0.2, side * u / radius)
+        # Localize a compact ocular lobe instead of averaging disconnected
+        # shadows into a fictitious landmark between them.
+        peak = cv2.GaussianBlur(support, (0, 0), max(0.5, radius / 10))
+        py, px = np.unravel_index(peak.argmax(), peak.shape)
+        support *= np.exp(-((x - px)**2 + (y - py)**2) / (radius / 5)**2)
         mass = float(support.sum())
         # Use one quantization cell of integrated contrast as the noise
         # floor. A missing eye approaches its anatomical prior continuously.
@@ -295,7 +307,17 @@ def locate_face_contact(g, head, radius):
     normal = np.array([-lateral[1], lateral[0]], np.float32)
     center = (priors[0] + priors[1]) / 2
     center += ((left - priors[0]) + (right - priors[1])) / max(1.0, sum(confidence))
-    return center, normal, max(1.0, half_gap), (sum(confidence) / 2, pair_weight)
+    # In a pitched body view the upper ocular lobe supplies the near
+    # landmark. Blend the projected frame toward it instead of moving both
+    # lenses onto the same silhouette plane.
+    profile = float(axis[0]**2)
+    side = -1 if axis[0] < 0 else 1
+    eye = centers[0 if side < 0 else 1]
+    return (
+        center, normal, max(1.0, half_gap),
+        (sum(confidence) / 2, pair_weight),
+        (profile, side, eye),
+    )
 
 
 def locate_carry_contact(g, chart, t, side, radius):
