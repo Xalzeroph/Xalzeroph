@@ -1,4 +1,4 @@
-import { PROFILE_SECTIONS } from '../../domain/profile/sections.mjs';
+import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { hash } from '../../core/hash.ts';
 import { PROFILE_NATIVE_LAYOUT, PROFILE_FRAME_STYLE } from '../../presentation/visual-policy.mjs';
 import { svg as makeSvg } from '../../presentation/svg/primitives.mjs';

@@ -2,7 +2,7 @@ import { directedRoute } from '../world/habitat.mjs';
 import { behavior } from '../behavior/memory.mjs';
 import { pose, reversePose } from '../configuration.mjs';
 import { interest } from '../world/activity.mjs';
-import { weightedChoice } from './random.mjs';
+import { weightedChoice } from './random.ts';
 
 // Route topology is the only difference between bounded and page-wide habitats.
 // Both produce the same move/corner/perch nodes for the same behavior engine.
@@ -178,12 +178,10 @@ export function planMotionTimeline(
       travel(s, wall, outside);
       return outside;
     };
-    const visits = walkPlan
-      .slice(1)
-      .map((v) => ({
-        s: v,
-        ...directedRoute(v, random() < 0.5, random, meetings.get(v.name), identity),
-      }));
+    const visits = walkPlan.slice(1).map((v) => ({
+      s: v,
+      ...directedRoute(v, random() < 0.5, random, meetings.get(v.name), identity),
+    }));
     const transfer = (a, b, exit, entry) => {
       const duration = gapDuration(a.entry, b.entry);
       portals.push({ from: a.name, to: b.name, exit, entry, at: clock, duration });

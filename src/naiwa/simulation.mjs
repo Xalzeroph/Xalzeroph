@@ -15,12 +15,9 @@ import {
   resourceLayer,
 } from './world/resources.mjs';
 import { svg as makeSvg } from '../presentation/svg/primitives.mjs';
-import { randomStream, shuffle, weightedChoice } from './planning/random.mjs';
+import { randomStream, shuffle, weightedChoice } from './planning/random.ts';
 import { policy, appearanceCatalog, pose, precision } from './configuration.mjs';
-import {
-  collectTextureRequests,
-  resolveTextureRequests,
-} from './appearance/wardrobe.mjs';
+import { collectTextureRequests, resolveTextureRequests } from './appearance/wardrobe.mjs';
 import {
   activityContext,
   surfaceActivity,
@@ -44,14 +41,23 @@ import {
   directedRoute,
   surfaceMarkup,
 } from './world/habitat.mjs';
-import { derivePopulation } from './population/demography.mjs';
+import { derivePopulation } from './population/demography.ts';
 import { planMotionTimeline } from './planning/trajectory.mjs';
 import { actorClips, renderActorOverlay } from './rendering/actors.mjs';
 import { compileAnimationTrack } from './motion/timeline.mjs';
 
 export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature, naiwaSignature) {
   const { manifest, motion, envelope, model, dynamics } = await prepareMotionLibrary(root);
-  const { motionHash, appearanceHash, textureSignature, wardrobeDemand, activeWardrobeDemand, atlas, persistTexture, resolveWardrobe } = await createTextureCache(root, manifest, assets);
+  const {
+    motionHash,
+    appearanceHash,
+    textureSignature,
+    wardrobeDemand,
+    activeWardrobeDemand,
+    atlas,
+    persistTexture,
+    resolveWardrobe,
+  } = await createTextureCache(root, manifest, assets);
   const programs = new Map();
   const deliveryGroups = new Map();
   const byName = new Map(jobs.map((j) => [j.name, j])),
@@ -723,16 +729,14 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
           for (const p of a.plan) {
             if (!p.segments.length) continue;
             if (!actorsBySurface.has(p.name)) actorsBySurface.set(p.name, []);
-            actorsBySurface
-              .get(p.name)
-              .push({
-                id: a.id,
-                phase: a.phase,
-                anchored: a.startPhase !== undefined && p.name === a.home,
-                role: a.role,
-                attire: attire.get(a.identity)?.role,
-                segments: p.segments,
-              });
+            actorsBySurface.get(p.name).push({
+              id: a.id,
+              phase: a.phase,
+              anchored: a.startPhase !== undefined && p.name === a.home,
+              role: a.role,
+              attire: attire.get(a.identity)?.role,
+              segments: p.segments,
+            });
           }
         for (const s of surfaces) {
           const actors = actorsBySurface.get(s.name) ?? [];

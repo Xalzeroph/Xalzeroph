@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { radiusOf } from '../planning/scheduler.mjs';
 import { featureDistance, loopWindow } from './sampling.mjs';
-import { median } from '../planning/random.mjs';
+import { median } from '../../core/statistics.ts';
 import { policy } from '../configuration.mjs';
 import { motionModel } from './model.mjs';
 

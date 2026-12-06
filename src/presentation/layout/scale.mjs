@@ -36,17 +36,7 @@ export const quantizeUnit = (value, levels = 4) => {
   return Math.min(count, Math.max(1, Math.ceil(unit * count)));
 };
 
-export const normalizedEntropy = (weights) => {
-  const clean = (weights || []).map(Number).filter((value) => Number.isFinite(value) && value > 0);
-  if (clean.length <= 1) return 0;
-  const total = clean.reduce((sum, value) => sum + value, 0);
-  if (total <= 0) return 0;
-  const entropy = clean.reduce((sum, value) => {
-    const p = value / total;
-    return sum - p * Math.log(p);
-  }, 0);
-  return clamp01(entropy / Math.log(clean.length));
-};
+export { normalizedEntropy } from '../../core/statistics.ts';
 
 export const topShare = (weights) => {
   const clean = (weights || [])

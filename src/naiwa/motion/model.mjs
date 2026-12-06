@@ -1,5 +1,5 @@
 import { featureDistance } from './sampling.mjs';
-import { median } from '../planning/random.mjs';
+import { median } from '../../core/statistics.ts';
 
 // Motion graph over complete native clips. Derive transitions from registered
 // endpoints and natural frame-to-frame distances, with no authored bundles.
@@ -124,16 +124,14 @@ function buildMotionGraph(clips, motion, stats) {
     ]),
   );
   const transitions = clips.lie_down.duration + clips.rise_from_rest.duration;
-  const prone = social
-    .get('idle_belly')
-    .map((g) => ({
-      ...g,
-      sequence: ['rise_from_rest', ...g.sequence, 'lie_down'],
-      duration: g.duration + transitions,
-      activity:
-        (g.activity * g.duration + stats.get('lie_down').activity * transitions) /
-        (g.duration + transitions),
-    }));
+  const prone = social.get('idle_belly').map((g) => ({
+    ...g,
+    sequence: ['rise_from_rest', ...g.sequence, 'lie_down'],
+    duration: g.duration + transitions,
+    activity:
+      (g.activity * g.duration + stats.get('lie_down').activity * transitions) /
+      (g.duration + transitions),
+  }));
   const stir = stats.get('prone_stir');
   if (stir.activity > 0)
     prone.unshift({

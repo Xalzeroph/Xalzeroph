@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { moduleClosure } from '../compiler/dependency-graph.mjs';
+import { moduleClosure } from '../compiler/dependency-graph.ts';
 // Classify a push from the actual module dependency closures. The hourly
 // collection schedule remains the source freshness authority.
 

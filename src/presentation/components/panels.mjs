@@ -458,12 +458,10 @@ export function createPanelRenderer(model, assets) {
           : ecosystem || T(l, 'Other dependencies', '其他依赖');
       b += text(p, y + ty.note, label, ty.note, t.muted, { weight: 650 });
       y += ty.note + g.close;
-      const words = [...names]
-        .sort()
-        .map((v) => ({
-          v,
-          width: Math.min(inner, Math.max(ty.label * 3, units(v) * ty.label + 2 * g.close)),
-        }));
+      const words = [...names].sort().map((v) => ({
+        v,
+        width: Math.min(inner, Math.max(ty.label * 3, units(v) * ty.label + 2 * g.close)),
+      }));
       const bands = [];
       let band = [],
         used = 0;

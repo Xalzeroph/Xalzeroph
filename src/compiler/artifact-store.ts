@@ -10,14 +10,14 @@ import { availableParallelism } from 'node:os';
 async function matchesFile(file: string, bytes: Buffer): Promise<boolean> {
   try {
     if ((await fs.stat(file)).size !== bytes.length) return false;
-    let offset=0;
+    let offset = 0;
     for await (const chunk of createReadStream(file)) {
-      if (!chunk.equals(bytes.subarray(offset,offset+chunk.length))) return false;
-      offset+=chunk.length;
+      if (!chunk.equals(bytes.subarray(offset, offset + chunk.length))) return false;
+      offset += chunk.length;
     }
-    return offset===bytes.length;
+    return offset === bytes.length;
   } catch (error) {
-    if ((error as NodeJS.ErrnoException).code==='ENOENT') return false;
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
     throw error;
   }
 }
@@ -36,14 +36,18 @@ export function createAssetStore(root: string) {
   const generated = new Set<string>();
   const sourceDigests = new Map<string, Promise<string>>();
   const readText = (file: string) => fs.readFile(path.join(root, file), 'utf8');
-  const readJson = async <T = unknown>(file: string): Promise<T> => JSON.parse(await readText(file)) as T;
+  const readJson = async <T = unknown>(file: string): Promise<T> =>
+    JSON.parse(await readText(file)) as T;
   const sourceHash = (file: string): Promise<string> => {
-    if (!sourceDigests.has(file)) sourceDigests.set(file, hashFile(path.join(root,file)));
+    if (!sourceDigests.has(file)) sourceDigests.set(file, hashFile(path.join(root, file)));
     return sourceDigests.get(file)!;
   };
   const write = async (file: string, content: string | Uint8Array) => {
-    const bytes = typeof content === 'string' ? Buffer.from(content,'utf8') : Buffer.from(content.buffer,content.byteOffset,content.byteLength);
-    if (!await matchesFile(file, bytes)) await fs.writeFile(file,bytes);
+    const bytes =
+      typeof content === 'string'
+        ? Buffer.from(content, 'utf8')
+        : Buffer.from(content.buffer, content.byteOffset, content.byteLength);
+    if (!(await matchesFile(file, bytes))) await fs.writeFile(file, bytes);
   };
   const save = async (name: string, s: string) => {
     generated.add(name);
@@ -80,8 +84,8 @@ export function createAssetStore(root: string) {
   const cacheFile = path.join(root, 'data', 'profile', 'render-cache.json');
   const prior = fs
     .readFile(cacheFile, 'utf8')
-    .then(text => JSON.parse(text) as Record<string,string>)
-    .catch((): Record<string,string> => ({}));
+    .then((text) => JSON.parse(text) as Record<string, string>)
+    .catch((): Record<string, string> => ({}));
   const existingFiles = fs.readdir(directory).then((files) => new Set(files));
   const jobKey = (job: ArtifactRecipe, signature: string) =>
     hash(JSON.stringify([job.signature ?? signature, job.name, job.input]));
@@ -93,7 +97,7 @@ export function createAssetStore(root: string) {
   };
   const execute = async (jobs: readonly ArtifactRecipe[], signature: string) => {
     const [previous, existing] = await Promise.all([prior, existingFiles]),
-      next = new Map<string,string>(),
+      next = new Map<string, string>(),
       reused = new Set<string>();
     // Plan cache misses once before any render starts. Shared producers
     // only receive demands from artifacts that will actually be regenerated.

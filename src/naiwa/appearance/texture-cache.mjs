@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { hash, hashBytes } from '../../core/hash.ts';
-import { rendererSignature } from '../../compiler/dependency-graph.mjs';
+import { rendererSignature } from '../../compiler/dependency-graph.ts';
 import { appearanceCatalog } from '../configuration.mjs';
 import { compileWardrobeTextures, wardrobeEncoder } from './wardrobe.mjs';
 
@@ -38,9 +38,7 @@ export async function createTextureCache(root, manifest, assets) {
   // Persistent metadata references the existing content-addressed rasters.
   const textureSources = [...new Set(Object.values(manifest.clips).map((c) => c.file))].sort();
   const [encoderHash, manifestHash, sourceDigests] = await Promise.all([
-    rendererSignature(
-      wardrobeEncoder,
-    ),
+    rendererSignature(wardrobeEncoder),
     assets.sourceHash('assets/naiwa/manifest.json'),
     Promise.all(
       textureSources.map(async (file) => [file, await assets.sourceHash('assets/naiwa/' + file)]),
@@ -117,5 +115,14 @@ export async function createTextureCache(root, manifest, assets) {
     return Object.fromEntries([...active].map(([id, key]) => [id, ready.get(key)]));
   }
 
-  return { motionHash, appearanceHash, textureSignature, wardrobeDemand, activeWardrobeDemand, atlas, persistTexture, resolveWardrobe };
+  return {
+    motionHash,
+    appearanceHash,
+    textureSignature,
+    wardrobeDemand,
+    activeWardrobeDemand,
+    atlas,
+    persistTexture,
+    resolveWardrobe,
+  };
 }

@@ -1,4 +1,4 @@
-import { T } from './typography/format.mjs';
+import { T } from './typography/format.ts';
 import { HUB_TYPES, createHubPresentation } from './hub-model.mjs';
 const grouped = (rows, key) => {
   const m = new Map();

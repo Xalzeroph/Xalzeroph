@@ -1,6 +1,6 @@
 import { resourcePreference } from '../world/resources.mjs';
 import { habitatKeys } from '../world/activity.mjs';
-import { weightedChoice } from '../planning/random.mjs';
+import { weightedChoice } from '../planning/random.ts';
 
 export function explorerIdentities(sets, activity, history, roster = null) {
   // Normalize each assigned habitat profile. History describes experience,

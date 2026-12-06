@@ -3,8 +3,11 @@ import ts from 'typescript';
 import { hash } from '../core/hash.ts';
 
 /** Traverse source imports and local resources using the TypeScript parser. */
-export async function moduleClosure(entry: URL, excluded: ReadonlySet<string> = new Set()): Promise<Map<string,string>> {
-  const sources = new Map<string,string>();
+export async function moduleClosure(
+  entry: URL,
+  excluded: ReadonlySet<string> = new Set(),
+): Promise<Map<string, string>> {
+  const sources = new Map<string, string>();
   async function visit(url: URL): Promise<void> {
     if (excluded.has(url.href) || sources.has(url.href)) return;
     sources.set(url.href, '');
@@ -50,7 +53,10 @@ export async function moduleClosure(entry: URL, excluded: ReadonlySet<string> = 
   return sources;
 }
 
-export async function rendererSignature(entry: URL, excluded?: ReadonlySet<string>): Promise<string> {
+export async function rendererSignature(
+  entry: URL,
+  excluded?: ReadonlySet<string>,
+): Promise<string> {
   const sources = await moduleClosure(entry, excluded);
   const root = new URL('../../', import.meta.url).href;
   return hash(
