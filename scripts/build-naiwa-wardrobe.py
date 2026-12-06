@@ -24,6 +24,15 @@ demand = json.load(sys.stdin)
 clips = manifest['clips']
 unit = manifest['unit']
 style=json.loads((ROOT/'assets/naiwa/appearance.json').read_text(encoding='utf-8'))
+# Compile authored geometry once; all frames use one vectorized transform
+# per accessory, not one Python coordinate transform per vertex.
+for spec in style['roles'].values():
+    spec['accessories'].sort(key=lambda a:a['depth']!='rear')
+    for a in spec['accessories']:
+        a['vertices']=np.asarray([p for part in a['paths'] for p in part['points']],dtype=np.float32)
+        a['ends']=np.cumsum([0]+[len(part['points']) for part in a['paths']])
+        a['stroke']=max((part.get('width',0.) for part in a['paths']),default=0.)
+        a['bend']=np.maximum(0.,-a['vertices'][:,1])**2
 cv2.setNumThreads(1)
 # The original global swept envelope remains the collision authority.
 left = min(c['x'] for c in clips.values())
@@ -186,6 +195,24 @@ def body_contact(g,chart,t,side,head_radius):
     radius=min(head_radius,max(1.,(hi-lo)/2))
     return points[i],axis,radius
 
+def limb_contact(g,chart,side,head_radius):
+    points,v,u,thickness,axis,start,end=chart
+    posterior=v>=end
+    side_support=posterior&(u*side>=0)
+    if not side_support.any():side_support=posterior
+    if not side_support.any():side_support=v>=v.max()
+    candidates=np.flatnonzero(side_support)
+    # Seek the distal limb's thick supported segment rather than the
+    # outermost isolated toe. The attachment is always on native skin.
+    distal=v[candidates]
+    transverse=u[candidates]*side
+    span=max(1.,float(distal.max()-distal.min()))
+    lateral=max(1.,float(transverse.max()-transverse.min()))
+    score=(distal-distal.min())/span+(transverse-transverse.min())/lateral+thickness[candidates]/max(1.,head_radius)
+    i=candidates[int(np.argmax(score))]
+    radius=min(head_radius,max(1.,float(thickness[i])*1.5))
+    return points[i],axis,radius
+
 def flow(a,b):
     # Compute bidirectional correspondence once per source pair, never per role.
     window=max(5,(min(a.shape)//4)|1)
@@ -224,24 +251,34 @@ def registered_poses(c,wanted):
         radius=max(1.,min(g['r']*.57,float(sample(g['dist'],head))))
         # Only resolve contacts that are actually used in this frame.
         requested=set().union(*(mounts[role] for role,_ in wanted[i]))
-        chart=body_chart(g,head,radius) if any(a[0]=='body' for a in requested) else None
+        chart=body_chart(g,head,radius) if any(a[0]!='head' for a in requested) else None
         contacts={}
         for mount in requested:
             if mount[0]=='head':
                 anchor,axis=crown(g,head,radius,mount[1])
                 contacts[mount]=(anchor,axis,radius)
-            else:
+            elif mount[0]=='body':
                 contacts[mount]=body_contact(g,chart,mount[1],mount[2],radius)
+            else:
+                contacts[mount]=limb_contact(g,chart,mount[1],radius)
         _,axis=crown(g,head,radius)
         velocity=heads[min(k+1,len(sequence)-1)]-heads[max(0,k-1)]
         tangent=np.array([axis[1],-axis[0]])
         sway=float(np.tanh(np.dot(velocity,tangent)/radius))*min(1,k,len(sequence)-1-k)
-        # Estimate ornament lighting from the observed head neighborhood.
+        # Share native gradients and resolve illumination locally for
+        # head, shoulder, flank and limb contacts.
         gx,gy=grad(g['gray']/255.)
-        support=np.exp(-((xx-head[0])**2+(yy-head[1])**2)/radius**2)*g['alpha']
-        direction=np.array([float((gx*support).sum()),float((gy*support).sum())])
-        direction/=max(float(np.linalg.norm(direction)),1e-6)
-        yield i,dict(contacts=contacts,head=head,radius=radius,sway=sway,direction=direction)
+        for mount,(anchor,normal,r) in contacts.items():
+            px,py=anchor
+            radius_px=max(1.,r)
+            x=max(0,math.floor(px-2*r));X=min(g['gray'].shape[1],math.ceil(px+2*r)+1)
+            y=max(0,math.floor(py-2*r));Y=min(g['gray'].shape[0],math.ceil(py+2*r)+1)
+            q=np.s_[y:Y,x:X]
+            support=np.exp(-((xx[q]-px)**2+(yy[q]-py)**2)/radius_px**2)*g['alpha'][q]
+            direction=np.array([float((gx[q]*support).sum()),float((gy[q]*support).sum())])
+            direction/=max(float(np.linalg.norm(direction)),1e-6)
+            contacts[mount]=(anchor,normal,r,direction)
+        yield i,dict(contacts=contacts,head=head,radius=radius,sway=sway)
 
 def grad(im):
     im=np.asarray(im,dtype=np.float32)
@@ -265,38 +302,32 @@ def decorate(im,role,pose,palette,density):
     base=np.asarray(spec['base'],dtype=np.float32)
     if palette:
         base=255*linear_to_srgb(mix(srgb_to_linear(base/255),srgb_to_linear(np.asarray(palette[:3])/255),palette[3]/(1+palette[3])))
-    direction=pose['direction']
     out=im.copy()
     # Rear objects are occluded by the native silhouette; visible surface
     # accessories are composited last, so they cannot be erased by a rear mount.
-    for accessory in sorted(spec['accessories'],key=lambda a:a['depth']!='rear'):
+    for accessory in spec['accessories']:
         mount=tuple(accessory['anchor'])
-        anchor,axis,contact_radius=pose['contacts'][mount]
+        anchor,axis,contact_radius,direction=pose['contacts'][mount]
         hx,hy=(anchor+.5)*density-.5
         ax,ay=axis;bx,by=ay,-ax
 
         r=contact_radius*density*accessory['scale']
         mat=style['materials'][accessory['material']]
         supersample=2
-        def local(p):
-            u,v=p
-            u-=pose['sway']*mat['flex']*max(0.,-v)**2*.32
-            return bx*u+ax*v,by*u+ay*v
-        normalized=[(part,[local(p) for p in part['points']]) for part in accessory['paths']]
-        # Fit the ornament within the already-authoritative swept envelope.
-        # The attachment stays fixed; only its own scale may adapt.
-        for part,points in normalized:
-            q=np.asarray(points);edge=part.get('width',0.)/2
-            for available,extent in ((hx,-q[:,0].min()+edge),(im.width-1-hx,q[:,0].max()+edge),
-                                     (hy,-q[:,1].min()+edge),(im.height-1-hy,q[:,1].max()+edge)):
-                if extent>0:r=min(r,max(0.,available)/extent)
+        vertices=accessory['vertices']
+        u=vertices[:,0]-pose['sway']*mat['flex']*accessory['bend']*.32
+        v=vertices[:,1]
+        normalized=np.column_stack((bx*u+ax*v,by*u+ay*v))
+        # Fit the accessory, never the original frog, within the original
+        # swept envelope. Stroke support participates in the same bound.
+        edge=accessory['stroke']/2
+        lo=normalized.min(axis=0)-edge;hi=normalized.max(axis=0)+edge
+        for available,extent in ((hx,-lo[0]),(im.width-1-hx,hi[0]),
+                                 (hy,-lo[1]),(im.height-1-hy,hi[1])):
+            if extent>0:r=min(r,max(0.,available)/extent)
         if r<=0:continue
-        paths=[(part,[(hx+r*u,hy+r*v) for u,v in pts]) for part,pts in normalized]
-        # Work only on the physical support of the accessory, including
-        # its antialias and shadow halo. The native body outside it is
-        # untouched, and no full-frame material buffer is needed.
-        points=np.asarray([p for _,pts in paths for p in pts])
-        stroke=max((part.get('width',0.)*r for part,_ in paths),default=0.)
+        points=normalized*r+np.array([hx,hy],np.float32)
+        stroke=accessory['stroke']*r
         sigma=max(.6,mat['thickness']*r)
         halo=math.ceil(stroke/2+4*sigma+3)
         x=max(0,math.floor(points[:,0].min())-halo)
@@ -306,8 +337,9 @@ def decorate(im,role,pose,palette,density):
         if X<=x or Y<=y:continue
         layer=Image.new('RGBA',((X-x)*supersample,(Y-y)*supersample))
         d=ImageDraw.Draw(layer)
-        for part,points in paths:
-            pts=[(round((px-x)*supersample),round((py-y)*supersample)) for px,py in points]
+        raster_points=np.rint((points-np.array([x,y],np.float32))*supersample).astype(np.int32)
+        for k,part in enumerate(accessory['paths']):
+            pts=[tuple(p) for p in raster_points[accessory['ends'][k]:accessory['ends'][k+1]].tolist()]
             pigment=base if part['color']=='base' else part['color']
             color=tuple(int(round(v)) for v in pigment)+(255,)
             if part['type']=='line':
@@ -325,7 +357,7 @@ def decorate(im,role,pose,palette,density):
         if accessory['depth']=='rear':
             native_alpha=np.asarray(im.crop((x,y,X,Y)).getchannel('A'),dtype=np.float32)/255
             coverage=mask*(1-native_alpha)
-        if mount[0]=='body':
+        if mount[0]!='head':
             # A neck charm can approach the jaw, but a projected torso
             # mount must not repaint the tracked face in a foreshortened pose.
             hx0,hy0=(pose['head']+.5)*density-.5
@@ -353,6 +385,49 @@ def registered(role,name,i,pose=None,palette=None,prepared=None):
         value=(decorate(frame,role,pose,palette,density),x,y)
     dressed[key]=value
     return value
+
+def pack_cells(unique,pw,ph):
+    # Pack visible rectangles, not their full common pose envelope. Each
+    # cell keeps its own crop offset and a two-texel isolation gutter.
+    n=len(unique)
+    lo=max(1,math.ceil(n/max(1,16383//ph)));hi=min(n,16383//pw)
+    lengths=lambda c:max(c*pw,math.ceil(n/c)*ph)
+    compact=min(range(lo,hi+1),key=lengths)
+    extent=lengths(compact)+max(pw,ph)
+    columns=min((c for c in range(lo,hi+1) if lengths(c)<=extent),key=lambda c:(c*math.ceil(n/c),lengths(c)))
+    rows=math.ceil(n/columns)
+    best=(columns*pw,rows*ph,[(0,0,pw,ph,(i%columns)*pw,(i//columns)*ph) for i in range(n)])
+    # Align crop edges and atlas origins to the chroma sampling lattice.
+    # A transparent guard also isolates neighboring textures under SVG
+    # interpolation. Uniform packing remains a valid candidate.
+    crops=[]
+    for cell in unique:
+        box=cell.getchannel('A').getbbox() or (0,0,1,1)
+        x=max(0,(box[0]-2)//2*2);y=max(0,(box[1]-2)//2*2)
+        X=min(pw,math.ceil((box[2]+2)/2)*2);Y=min(ph,math.ceil((box[3]+2)/2)*2)
+        crops.append((x,y,X,Y))
+    sizes=[(math.ceil((X-x+4)/2)*2,math.ceil((Y-y+4)/2)*2) for x,y,X,Y in crops]
+    total=sum(w*h for w,h in sizes);longest=max(w for w,h in sizes)
+    ordered=sorted(range(n),key=lambda i:(-sizes[i][1],-sizes[i][0],i))
+    widths={max(longest,min(16382,math.ceil(w/2)*2)) for w in (math.sqrt(total),math.sqrt(total)+longest,best[0],longest)}
+    for limit in sorted(widths):
+        cursor=0;top=0;shelf=0;right=0;placements=[None]*n
+        for i in ordered:
+            w,h=sizes[i]
+            if cursor+w>limit:
+                top+=shelf;cursor=0;shelf=0
+            x,y,X,Y=crops[i]
+            placements[i]=(x,y,X,Y,cursor+2,top+2)
+            cursor+=w;shelf=max(shelf,h);right=max(right,cursor)
+        height=top+shelf
+        if height>16383 or right>16383 or max(right,height)>max(best[0],best[1]):continue
+        if (right*height,max(right,height))<(best[0]*best[1],max(best[0],best[1])):
+            best=(right,height,placements)
+    aw,ah,placements=best
+    atlas=Image.new('RGBA',(aw,ah))
+    for cell,(x,y,X,Y,ax,ay) in zip(unique,placements):
+        atlas.paste(cell.crop((x,y,X,Y)),(ax,ay))
+    return atlas,placements
 
 def encode(item):
     key,request=item
@@ -438,24 +513,20 @@ def encode(item):
         if slot!=previous_slot:
             previous_display=displayed(unique[slot]);previous_slot=slot
     del originals
-    n=len(unique)
-    lo=max(1,math.ceil(n/max(1,16383//ph)));hi=min(n,16383//pw)
-    # Keep the tight near-square packing bound, then minimize padded
-    # cells inside it: fewer decoded pixels without changing any frame.
-    lengths=lambda c:max(c*pw,math.ceil(n/c)*ph)
-    compact=min(range(lo,hi+1),key=lengths)
-    extent=lengths(compact)+max(pw,ph)
-    columns=min((c for c in range(lo,hi+1) if lengths(c)<=extent),key=lambda c:(c*math.ceil(n/c),lengths(c)))
-    rows=math.ceil(n/columns)
-    atlas=Image.new('RGBA',(columns*pw,rows*ph))
-    for j,cell in enumerate(unique):
-        atlas.paste(cell,((j%columns)*pw,(j//columns)*ph))
+    atlas,placements=pack_cells(unique,pw,ph)
     del unique
-    cells=[(j%columns*pw,j//columns*ph,(j%columns+1)*pw,(j//columns+1)*ph) for j in slots]
+    cells=[placements[j] for j in slots]
     alpha=atlas.getchannel('A')
+    def restored(decoded,cell):
+        x,y,X,Y,ax,ay=cell
+        patch=decoded.crop((ax,ay,ax+X-x,ay+Y-y))
+        if (x,y,X,Y)==(0,0,pw,ph):return patch
+        frame=Image.new('RGBA',(pw,ph))
+        frame.paste(patch,(x,y))
+        return frame
     def acceptable(decoded):
         if ImageChops.difference(alpha,decoded.getchannel('A')).getbbox():return False
-        return all(distance(ref,displayed(decoded.crop(q)))<=tolerance for q,ref in zip(cells,reference))
+        return all(distance(ref,displayed(restored(decoded,q)))<=tolerance for q,ref in zip(cells,reference))
     def candidate(quality):
         buf=io.BytesIO()
         atlas.save(buf,'WEBP',quality=quality,alpha_quality=100,method=4,exact=False)
@@ -487,8 +558,13 @@ def encode(item):
         original=(ROOT/'assets/naiwa'/c['file']).stat().st_size
         if len(data)>=original and atlas.width*atlas.height>=c['columns']*c['w']*c['rows']*c['h']*master*master:
             return key,None
-    return key,{'file':role+'-'+name+'-'+key+'.webp','x':x,'y':y,'w':w,'h':h,'columns':columns,'rows':rows,
-                'rasterScale':density,'index':dict(zip(indices,slots)),'uri':'data:image/webp;base64,'+base64.b64encode(data).decode('ascii')}
+    sx,sy=w/pw,h/ph
+    # Frame geometry and atlas translation share one exact logical
+    # lattice. The renderer needs only these six numbers per distinct cell.
+    geometry=[[x+cx*sx,y+cy*sy,(X-cx)*sx,(Y-cy)*sy,x+(cx-ax)*sx,y+(cy-ay)*sy]
+              for cx,cy,X,Y,ax,ay in placements]
+    return key,{'file':role+'-'+name+'-'+key+'.webp','atlasWidth':atlas.width*sx,'atlasHeight':atlas.height*sy,
+                'cells':geometry,'rasterScale':density,'index':dict(zip(indices,slots)),'uri':'data:image/webp;base64,'+base64.b64encode(data).decode('ascii')}
 
 # Track each source sequence once and release its derived accessory frames
 # after sparse encoding.

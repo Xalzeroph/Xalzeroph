@@ -1142,8 +1142,19 @@ function footage(segments,manifest,motion){
  }
  return footageCache.get(segments);
 }
-function clipTracks(runs,indices,facing,total,selected,actorMotion,delivery){
- const coordinate=i=>{const index=delivery.index?.[i]??i;return (delivery.x-(index%delivery.columns)*delivery.w)+' '+(delivery.y-Math.floor(index/delivery.columns)*delivery.h);};
+// Native pinned source grids and derived sparse atlases expose one
+// logical cell geometry. The latter keeps the exact original pose anchor.
+function frameCell(c,i){
+ const index=c.index?.[i]??i;
+ if(c.cells)return c.cells[index];
+ return [c.x,c.y,c.w,c.h,c.x-(index%c.columns)*c.w,c.y-Math.floor(index/c.columns)*c.h];
+}
+const frameNumber=x=>Number(x.toFixed(6));
+const framePosition=c=>frameNumber(c[4])+' '+frameNumber(c[5]);
+const frameBounds=c=>c.slice(0,4).map(frameNumber);
+const framePath=c=>{const [x,y,w,h]=frameBounds(c);return 'M'+x+' '+y+'h'+w+'v'+h+'h'+(-w)+'Z';};
+const frameWindow=c=>{const [x,y,w,h]=frameBounds(c);return {x,y,w,h};};
+function clipTracks(runs,indices,facing,total,selected,actorMotion,delivery,clipId){
  const actions=[],visible=[];
  for(const j of indices){
   const v=runs[j];visible.push([v.at,'inline'],[v.at+v.duration,'none']);
@@ -1157,24 +1168,27 @@ function clipTracks(runs,indices,facing,total,selected,actorMotion,delivery){
  // end-event chains can stop advancing in SVG image documents after a
  // suspended/offscreen interval. The texture phase is derived from the same
  // clock as motion and visibility, without event delivery or accumulated drift.
- const constant=actions.every(v=>v.sequence.every(frame=>frame===index));
- const coordinates=new Map();
- function* entries(){
+ const initialCell=frameCell(delivery,index);
+ const cells=new Map();
+ for(const v of actions)for(const frame of v.sequence)if(!cells.has(frame))cells.set(frame,frameCell(delivery,frame));
+ const position=framePosition(initialCell),bounds=framePath(initialCell);
+ const positionChanges=[...cells.values()].some(c=>framePosition(c)!==position),boundsChange=[...cells.values()].some(c=>framePath(c)!==bounds);
+ function* entries(select){
   for(const v of actions)for(let i=0;i<v.count;i++){
    const frame=v.sequence[i%v.sequence.length];
-   if(!coordinates.has(frame))coordinates.set(frame,coordinate(frame));
-   yield [v.at+v.duration*i/v.count,coordinates.get(frame)];
+   yield [v.at+v.duration*i/v.count,select(cells.get(frame))];
   }
  }
- const texture=constant?'':track('animateTransform','transform',entries(),total,{type:'translate',discrete:true});
+ const texture=positionChanges?track('animateTransform','transform',entries(framePosition),total,{type:'translate',discrete:true}):'';
  const initialDisplay=initial?'inline':'none',display=track('animate','display',visible,total,{discrete:true});
- // Identical actor/clip schedules share the ancestor's effective display.
  const shared=initialDisplay===actorMotion.initial&&display===actorMotion.display;
  const ref='#naiwa-atlas-'+delivery.file.replace(/\.webp$/,'');
- const use='<use href="'+ref+'" xlink:href="'+ref+'" transform="translate('+coordinate(index)+')">'+texture+'</use>';
- // A one-cell atlas is already exactly the native frame rectangle;
- // there is nothing outside it to clip. Avoid a nested SVG viewport.
- const frame=delivery.columns*delivery.rows===1?use:frameViewport(delivery,use);
+ const use='<use href="'+ref+'" xlink:href="'+ref+'" transform="translate('+framePosition(initialCell)+')">'+texture+'</use>';
+ // Fixed bounds retain the cheaper native viewport. Variable bounds
+ // use one discrete clip path on the same absolute texture clock.
+ const clipping=boundsChange?track('animate','d',entries(framePath),total,{discrete:true}):'';
+ const soleCell=!delivery.cells?delivery.columns*delivery.rows===1:delivery.cells.length===1&&Math.abs(delivery.atlasWidth-initialCell[2])<1e-6&&Math.abs(delivery.atlasHeight-initialCell[3])<1e-6;
+ const frame=clipping?'<defs><clipPath id="'+clipId+'" clipPathUnits="userSpaceOnUse"><path d="'+bounds+'">'+clipping+'</path></clipPath></defs><g clip-path="url(#'+clipId+')">'+use+'</g>':soleCell?use:frameViewport(frameWindow(initialCell),use);
  return '<g'+(shared?'':' display="'+initialDisplay+'"')+' transform="scale('+facing+' 1)">'+
   (shared?'':display)+frame+'</g>';
 }
@@ -1195,7 +1209,7 @@ function compileActorProgram(size,actors,duration,manifest,motion,wardrobe){
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
    '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="NAIWA_SHADOW"/>'+
-   [...used.values()].map(({facing,delivery,indices})=>clipTracks(runs,indices,facing,duration,actions,m,delivery)).join('')+
+   [...used].map(([key,{facing,delivery,indices}])=>clipTracks(runs,indices,facing,duration,actions,m,delivery,'naiwa-clip-'+hash(JSON.stringify([a.id,key])).slice(0,24))).join('')+
    '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
  }).join('');
@@ -1203,8 +1217,8 @@ function compileActorProgram(size,actors,duration,manifest,motion,wardrobe){
  const anchored=actors.find(a=>a.anchored);
  let still='';
  if(anchored){
-  const c=wardrobe[anchored.role]?.idle_belly??manifest.clips.idle_belly,p=anchored.segments[0].from,i=c.index?.[manifest.clips.idle_belly.sequence[0]]??manifest.clips.idle_belly.sequence[0];
-  still=frameViewport(c,'<use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" x="'+(c.x-(i%c.columns)*c.w)+'" y="'+(c.y-Math.floor(i/c.columns)*c.h)+'"/>',' class="naiwa-still" transform="translate('+fmt(p.x)+' '+fmt(p.y)+') scale('+scale+')"');
+  const c=wardrobe[anchored.role]?.idle_belly??manifest.clips.idle_belly,p=anchored.segments[0].from,cell=frameCell(c,manifest.clips.idle_belly.sequence[0]);
+  still=frameViewport(frameWindow(cell),'<use href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" xlink:href="#naiwa-atlas-'+c.file.replace(/\.webp$/,'')+'" transform="translate('+framePosition(cell)+')"/>',' class="naiwa-still" transform="translate('+fmt(p.x)+' '+fmt(p.y)+') scale('+scale+')"');
  }
  return {body,still};
 }
@@ -1216,7 +1230,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion,program
  for(const a of actors)for(const n of actorClips([a])){
   const c=wardrobe[a.attire??a.role??'native']?.[n]??manifest.clips[n];textures.set(c.file,c);
  }
- const images=await Promise.all([...textures].map(async ([file,c])=>'<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+(c.texture??await persistTexture(c.uri??await atlas(file)))+'"/>'));
+ const images=await Promise.all([...textures].map(async ([file,c])=>'<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.atlasWidth??c.columns*c.w)+'" height="'+(c.atlasHeight??c.rows*c.h)+'" href="'+(c.texture??await persistTexture(c.uri??await atlas(file)))+'"/>'));
  const defs='<defs>'+images.join('')+'</defs>';
  const painted=body.replaceAll('opacity="NAIWA_SHADOW"','opacity="'+(theme==='dark'?'.23':'.12')+'"');
  return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" aria-hidden="true">'+painted+'</g>'+still+'</svg>\n');

@@ -83,7 +83,7 @@ async function composeAnimated(rows,intrinsic,assets){
   }
   independentBytes+=Buffer.byteLength(source);
  }
- const definitions=await Promise.all([...shared.values()].map(async ref=>'<image id="'+ref.id+'" width="'+ref.width+'" height="'+ref.height+'" href="'+await payloads.get(ref.file)+'"/>'));
+ const definitions=await Promise.all([...shared.values()].map(async ref=>'<image id="'+ref.id+'" width="'+ref.width+'" height="'+ref.height+'" preserveAspectRatio="none" href="'+await payloads.get(ref.file)+'"/>'));
  for(const image of inlineImages.values())definitions.push('<image id="'+image.id+'" width="'+image.width+'" height="'+image.height+'" href="'+image.uri+'"/>');
  if(single){
   // The original SVG is already an independent viewport. There is no
