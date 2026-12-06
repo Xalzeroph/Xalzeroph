@@ -1,0 +1,199 @@
+"""Silhouette measurements and intrinsic attachment coordinates."""
+
+import cv2
+import math
+import numpy as np
+from .optics import sample_field
+
+
+def smoothstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0.0, 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def weighted_centroid(x, y, w):
+    n = max(float(w.sum()), np.finfo(np.float32).eps)
+    return np.array([(x * w).sum() / n, (y * w).sum() / n], np.float32)
+
+
+def measure_silhouette(im, x, y):
+    rgba = np.asarray(im, dtype=np.float32) / 255
+    lum = rgba[..., :3] @ np.array([0.3, 0.6, 0.1], np.float32)
+    alpha = rgba[..., 3]
+    mask = alpha > 0.2
+    dist = cv2.distanceTransform(mask.astype(np.uint8), cv2.DIST_L2, 5)
+    core = dist**4
+    torso = weighted_centroid(x, y, core)
+    cx, cy = torso
+    r = max(float(dist.max()), 1.0)
+    ys, xs = np.nonzero(mask)
+    aspect = float(smoothstep(0.85, 1.55, (xs.max() - xs.min() + 1) / (ys.max() - ys.min() + 1)))
+    dx, dy = x - cx, y - cy
+    rho = np.hypot(dx, dy) / r
+    blur = lambda v: cv2.GaussianBlur(v, (0, 0), max(1.0, r / 5))
+    local = blur(lum * alpha) / np.maximum(blur(alpha), 0.01)
+    eyes = (
+        np.maximum(local - lum, 0)
+        * smoothstep(0.48, 0.16, lum)
+        * smoothstep(0.6, 1.1, rho)
+        * smoothstep(2.5, 1.8, rho)
+        * smoothstep(cy + r * 0.5, cy - r * 0.35, y)
+        * (alpha > 0.8)
+        * (dist > 0.7)
+    )
+    # Sample overlapping potential head lobes. Thick silhouette support,
+    # radial separation, and compact eye contrast distinguish head from limbs.
+    candidates = []
+    scores = []
+    evidence = []
+    n = max(7, math.ceil(math.pi * r / (r / 3)))
+    for angle in np.linspace(-math.pi * 1.08, math.pi * 0.08, n):
+        d = np.array([math.cos(angle), math.sin(angle)], np.float32)
+        target = torso + d * r * (1.15 + 0.35 * aspect * abs(d[0]))
+        region = (
+            np.exp(-((x - target[0]) ** 2 + (y - target[1]) ** 2) / max(1.0, (0.48 * r) ** 2))
+            * alpha
+            * smoothstep(0.45, 0.85, rho)
+            * smoothstep(0, 0.3, dist / r)
+        )
+        h = weighted_centroid(x, y, region)
+        localeyes = eyes * np.exp(-((x - h[0]) ** 2 + (y - h[1]) ** 2) / max(1.0, (0.65 * r) ** 2))
+        strength = float(localeyes.sum())
+        if strength > 1e-7:
+            e = weighted_centroid(x, y, localeyes)
+            v = torso - e
+            e += v / max(float(np.linalg.norm(v)), 1.0) * r * 0.13
+            w = strength / (strength + 0.2)
+            h = h * (1 - w) + e * w
+        v = (h - torso) / r
+        separation = float(np.linalg.norm(v))
+        thick = float(sample_field(dist, h)) / r
+        shape = max(1e-4, (separation - 0.45) * max(thick, 0.0))
+        orientation = (1 - aspect) * (-v[1]) + aspect * abs(v[0])
+        scores.append(math.log(shape + 0.03) + orientation + 2 * math.log1p(strength * 5))
+        candidates.append(h)
+        evidence.append(strength)
+    gray = np.rint(np.clip((0.75 * lum + 0.25) * alpha, 0, 1) * 255).astype(np.uint8)
+    return {
+        "gray": gray,
+        "alpha": alpha,
+        "mask": mask,
+        "dist": dist,
+        "torso": torso,
+        "r": r,
+        "candidates": np.asarray(candidates, np.float32),
+        "scores": np.asarray(scores),
+        "evidence": evidence,
+    }
+
+
+def locate_crown_contact(g, head, r, offset=0.0):
+    # Restrict contacts to actual head-neighborhood foreground columns.
+    # A requested side offset can never fall back to a floating point.
+    mask = g["mask"]
+    H, W = mask.shape
+    y = float(np.clip(head[1], 0, H - 1))
+    lo = max(0, math.floor(y - r))
+    hi = min(H, math.ceil(y + r) + 1)
+    columns = np.flatnonzero(mask[lo:hi].any(axis=0))
+    if not len(columns):
+        columns = np.flatnonzero(mask.any(axis=0))
+    target = float(np.clip(head[0] + offset * r, 0, W - 1))
+    x = int(columns[np.argmin(np.abs(columns - target))])
+
+    def top(i):
+        hits = np.flatnonzero(mask[:, i])
+        j = int(hits[np.argmin(np.abs(hits - y))])
+        while j > 0 and mask[j - 1, i]:
+            j -= 1
+        return float(j)
+
+    y0 = top(x)
+    local = columns[np.abs(columns - x) <= max(1.0, r * 0.4)]
+    if len(local) > 1:
+        u = local.astype(np.float32) - x
+        v = np.asarray([top(i) for i in local], np.float32)
+        u -= u.mean()
+        v -= v.mean()
+        slope = float(np.dot(u, v) / max(float(np.dot(u, u)), 1e-6))
+    else:
+        slope = 0.0
+    cross = np.array([1.0, np.clip(slope, -0.75, 0.75)], np.float32)
+    cross /= np.linalg.norm(cross)
+    return np.array([x, y0], np.float32), np.array([-cross[1], cross[0]], np.float32)
+
+
+def project_body_coordinates(g, head, head_radius):
+    # The head-to-torso direction is intrinsic to the native pose, not
+    # the direction of page motion. Thick foreground excludes distal
+    # limbs from the longitudinal range whenever torso evidence exists.
+    longitudinal = g["torso"] - head
+    length = float(np.linalg.norm(longitudinal))
+    axis = longitudinal / length if length > 1e-6 else np.array([0.0, 1.0], np.float32)
+    tangent = np.array([axis[1], -axis[0]], np.float32)
+    ys, xs = np.nonzero(g["mask"])
+    points = np.column_stack((xs, ys)).astype(np.float32)
+    delta = points - head
+    v = delta @ axis
+    u = delta @ tangent
+    thickness = g["dist"][ys, xs]
+    thick = thickness >= g["r"] * 0.3
+    rear = float(np.max(v[thick])) if thick.any() else float(v.max())
+    # Start below the tracked face; end on the posterior torso rather
+    # than at a foot extended by a crawl or jump.
+    start = min(head_radius, max(0.0, rear))
+    end = max(start, rear)
+    return points, v, u, thickness, axis, start, end, {}
+
+
+def locate_body_contact(g, chart, t, side, head_radius):
+    points, v, u, thickness, axis, start, end, sections = chart
+    if t not in sections:
+        target = start + t * (end - start)
+        band = np.abs(v - target)
+        local = band <= max(1.0, g["r"] * 0.27)
+        core = local & (thickness >= g["r"] * 0.18)
+        if not core.any():
+            core = local
+        if not core.any():
+            core = band == band.min()
+        lo = float(u[core].min())
+        hi = float(u[core].max())
+        candidates = np.flatnonzero(local) if local.any() else np.flatnonzero(core)
+        longitudinal = (v[candidates] - target) ** 2 + np.maximum(
+            0.0, g["r"] * 0.15 - thickness[candidates]
+        ) ** 2
+        sections[t] = (lo, hi, candidates, longitudinal)
+    lo, hi, candidates, longitudinal = sections[t]
+    transverse = (lo + hi) / 2 + side * (hi - lo) / 2
+    # Project to actual skin. Prefer a substantial local contact over a
+    # thin distal silhouette, while preserving the requested side.
+    error = longitudinal + (u[candidates] - transverse) ** 2
+    i = candidates[np.argmin(error)]
+    radius = min(head_radius, max(1.0, (hi - lo) / 2))
+    return points[i], axis, radius
+
+
+def locate_limb_contact(g, chart, side, head_radius):
+    points, v, u, thickness, axis, start, end, _ = chart
+    posterior = v >= end
+    side_support = posterior & (u * side >= 0)
+    if not side_support.any():
+        side_support = posterior
+    if not side_support.any():
+        side_support = v >= v.max()
+    candidates = np.flatnonzero(side_support)
+    # Seek the distal limb's thick supported segment rather than the
+    # outermost isolated toe. The attachment is always on native skin.
+    distal = v[candidates]
+    transverse = u[candidates] * side
+    span = max(1.0, float(distal.max() - distal.min()))
+    lateral = max(1.0, float(transverse.max() - transverse.min()))
+    score = (
+        (distal - distal.min()) / span
+        + (transverse - transverse.min()) / lateral
+        + thickness[candidates] / max(1.0, head_radius)
+    )
+    i = candidates[int(np.argmax(score))]
+    radius = min(head_radius, max(1.0, float(thickness[i]) * 1.5))
+    return points[i], axis, radius

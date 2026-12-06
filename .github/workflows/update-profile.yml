@@ -9,11 +9,16 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/**"
+      - "src/**"
+      - "python/**"
+      - "assets/icons/**"
+      - "tools/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".python-version"
       - "package.json"
+      - "tsconfig.json"
+      - "biome.json"
       - "pnpm-lock.yaml"
       - "assets/naiwa/**"
       - "huggingface/**"
@@ -25,11 +30,16 @@ on:
     paths:
       - "README.md"
       - "README.zh-CN.md"
-      - "scripts/**"
+      - "src/**"
+      - "python/**"
+      - "assets/icons/**"
+      - "tools/**"
       - "pyproject.toml"
       - "uv.lock"
       - ".python-version"
       - "package.json"
+      - "tsconfig.json"
+      - "biome.json"
       - "pnpm-lock.yaml"
       - "assets/naiwa/**"
       - ".github/workflows/update-profile.yml"
@@ -112,7 +122,7 @@ jobs:
       - name: Plan changed three-dimensional scenes
         if: github.event_name != 'issue_comment'
         id: atelier-plan
-        run: echo "render=$(uv run --locked python scripts/atelier-scenes.py --plan .)" >> "$GITHUB_OUTPUT"
+        run: echo "render=$(uv run --locked python python/profile_atelier/scenes/atelier.py --plan .)" >> "$GITHUB_OUTPUT"
 
       - name: Cache the Blender LTS renderer
         if: steps.atelier-plan.outputs.render == 'true'
@@ -130,13 +140,13 @@ jobs:
 
       - name: Generate changed native 3D scenes
         if: steps.atelier-plan.outputs.render == 'true'
-        run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python scripts/atelier-scenes.py -- "$PWD"'
+        run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python python/profile_atelier/scenes/atelier.py -- "$PWD"'
 
       - name: Recover high-density Naiwa atlases from pinned source frames
         if: github.event_name != 'issue_comment'
         run: |
-          if [ "$(uv run --locked python scripts/build-naiwa-assets.py assets/naiwa --plan)" = "true" ]; then
-            uv run --locked python scripts/build-naiwa-assets.py assets/naiwa
+          if [ "$(uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa --plan)" = "true" ]; then
+            uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa
           fi
 
       - name: Compose bilingual structural atelier
