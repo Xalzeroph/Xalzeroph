@@ -7,6 +7,7 @@ import numpy as np
 from .context import WardrobeContext
 from .frames import read_native_frame
 from .analysis import analyze_source
+from .numerics import factor_tridiagonal, solve_factored
 from .geometry import (
     measure_silhouette,
     project_body_coordinates,
@@ -107,17 +108,11 @@ def solve_motion_track(observations, displacements, errors, closed=False, noise=
     for i in pinned:
         rhs[i] = values[i]
 
+    off_diagonal = -adjacent
+    factor = factor_tridiagonal(diagonal, off_diagonal)
+
     def solve(right):
-        result = right.copy()
-        pivots = diagonal.copy()
-        for i in range(1, n):
-            factor = -adjacent[i - 1] / pivots[i - 1]
-            pivots[i] += factor * adjacent[i - 1]
-            result[i] -= factor * result[i - 1]
-        result[-1] /= pivots[-1]
-        for i in range(n - 2, -1, -1):
-            result[i] = (result[i] + adjacent[i] * result[i + 1]) / pivots[i]
-        return result
+        return solve_factored(factor, off_diagonal, right)
 
     if not closed:
         return solve(rhs)
