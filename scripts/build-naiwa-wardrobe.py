@@ -1,8 +1,8 @@
 """Compile contact-registered ornaments on the unmodified native frog.
 
-Each role supplies small head-local accessories; there is no body garment,
-textile deformation or body repaint. Track the native head once per source
-sequence and share those attachment poses across all delivered role atlases.
+Each role supplies discrete anatomical ornaments; there is no body garment,
+textile deformation or body repaint. Track the native head and body once
+per source sequence and share the requested attachment poses across roles.
 Only requested frames are encoded.
 """
 import cv2
@@ -147,6 +147,45 @@ def crown(g,head,r,offset=0.):
     cross/=np.linalg.norm(cross)
     return np.array([x,y0],np.float32),np.array([-cross[1],cross[0]],np.float32)
 
+def body_chart(g,head,head_radius):
+    # The head-to-torso direction is intrinsic to the native pose, not
+    # the direction of page motion. Thick foreground excludes distal
+    # limbs from the longitudinal range whenever torso evidence exists.
+    longitudinal=g['torso']-head
+    length=float(np.linalg.norm(longitudinal))
+    axis=longitudinal/length if length>1e-6 else np.array([0.,1.],np.float32)
+    tangent=np.array([axis[1],-axis[0]],np.float32)
+    ys,xs=np.nonzero(g['mask'])
+    points=np.column_stack((xs,ys)).astype(np.float32)
+    delta=points-head
+    v=delta@axis;u=delta@tangent
+    thickness=g['dist'][ys,xs]
+    thick=thickness>=g['r']*.3
+    rear=float(np.max(v[thick])) if thick.any() else float(v.max())
+    # Start below the tracked face; end on the posterior torso rather
+    # than at a foot extended by a crawl or jump.
+    start=min(head_radius,max(0.,rear))
+    end=max(start,rear)
+    return points,v,u,thickness,axis,start,end
+
+def body_contact(g,chart,t,side,head_radius):
+    points,v,u,thickness,axis,start,end=chart
+    target=start+t*(end-start)
+    band=np.abs(v-target)
+    local=band<=max(1.,g['r']*.27)
+    core=local&(thickness>=g['r']*.18)
+    if not core.any():core=local
+    if not core.any():core=band==band.min()
+    lo=float(u[core].min());hi=float(u[core].max())
+    transverse=(lo+hi)/2+side*(hi-lo)/2
+    # Project to actual skin. Prefer a substantial local contact over a
+    # thin distal silhouette, while preserving the requested side.
+    candidates=np.flatnonzero(local) if local.any() else np.flatnonzero(core)
+    error=(v[candidates]-target)**2+(u[candidates]-transverse)**2
+    i=candidates[np.argmin(error+(np.maximum(0.,g['r']*.15-thickness[candidates]))**2)]
+    radius=min(head_radius,max(1.,(hi-lo)/2))
+    return points[i],axis,radius
+
 def flow(a,b):
     # Compute bidirectional correspondence once per source pair, never per role.
     window=max(5,(min(a.shape)//4)|1)
@@ -167,7 +206,7 @@ def registered_poses(c,wanted):
     pairs=[(flow(a['gray'],b['gray']),flow(b['gray'],a['gray'])) for a,b in zip(geometries,geometries[1:])]
     path=head_path(geometries,pairs)
     heads=[g['candidates'][p] for g,p in zip(geometries,path)]
-    offsets={a['anchor'] for spec in style['roles'].values() for a in spec['accessories']}
+    mounts={role:{tuple(a['anchor']) for a in spec['accessories']} for role,spec in style['roles'].items()}
     for k,i in enumerate(sequence):
         if i not in wanted:continue
         g=geometries[k]
@@ -183,7 +222,16 @@ def registered_poses(c,wanted):
             weight+=confidence
         head/=weight
         radius=max(1.,min(g['r']*.57,float(sample(g['dist'],head))))
-        contacts={offset:crown(g,head,radius,offset) for offset in offsets}
+        # Only resolve contacts that are actually used in this frame.
+        requested=set().union(*(mounts[role] for role,_ in wanted[i]))
+        chart=body_chart(g,head,radius) if any(a[0]=='body' for a in requested) else None
+        contacts={}
+        for mount in requested:
+            if mount[0]=='head':
+                anchor,axis=crown(g,head,radius,mount[1])
+                contacts[mount]=(anchor,axis,radius)
+            else:
+                contacts[mount]=body_contact(g,chart,mount[1],mount[2],radius)
         _,axis=crown(g,head,radius)
         velocity=heads[min(k+1,len(sequence)-1)]-heads[max(0,k-1)]
         tangent=np.array([axis[1],-axis[0]])
@@ -193,7 +241,7 @@ def registered_poses(c,wanted):
         support=np.exp(-((xx-head[0])**2+(yy-head[1])**2)/radius**2)*g['alpha']
         direction=np.array([float((gx*support).sum()),float((gy*support).sum())])
         direction/=max(float(np.linalg.norm(direction)),1e-6)
-        yield i,dict(contacts=contacts,radius=radius,sway=sway,direction=direction)
+        yield i,dict(contacts=contacts,head=head,radius=radius,sway=sway,direction=direction)
 
 def grad(im):
     im=np.asarray(im,dtype=np.float32)
@@ -219,12 +267,15 @@ def decorate(im,role,pose,palette,density):
         base=255*linear_to_srgb(mix(srgb_to_linear(base/255),srgb_to_linear(np.asarray(palette[:3])/255),palette[3]/(1+palette[3])))
     direction=pose['direction']
     out=im.copy()
-    for accessory in spec['accessories']:
-        anchor,axis=pose['contacts'][accessory['anchor']]
+    # Rear objects are occluded by the native silhouette; visible surface
+    # accessories are composited last, so they cannot be erased by a rear mount.
+    for accessory in sorted(spec['accessories'],key=lambda a:a['depth']!='rear'):
+        mount=tuple(accessory['anchor'])
+        anchor,axis,contact_radius=pose['contacts'][mount]
         hx,hy=(anchor+.5)*density-.5
         ax,ay=axis;bx,by=ay,-ax
 
-        r=pose['radius']*density*accessory['scale']
+        r=contact_radius*density*accessory['scale']
         mat=style['materials'][accessory['material']]
         supersample=2
         def local(p):
@@ -270,11 +321,19 @@ def decorate(im,role,pose,palette,density):
         pixels[...,:3]=np.clip(pixels[...,:3]*bevel[...,None]+(.13*mat['sheen']*np.exp(-depth/max(.5,density*.5)))[...,None],0,1)
         body=np.asarray(out.crop((x,y,X,Y)),dtype=np.float32)/255
         cast=cv2.GaussianBlur(mask,(0,0),sigma)*(1-mask)
-        bodyrgb=srgb_to_linear(body[...,:3])*(1-cast*(1-mat['roughness']))[...,None]
         coverage=mask
         if accessory['depth']=='rear':
             native_alpha=np.asarray(im.crop((x,y,X,Y)).getchannel('A'),dtype=np.float32)/255
             coverage=mask*(1-native_alpha)
+        if mount[0]=='body':
+            # A neck charm can approach the jaw, but a projected torso
+            # mount must not repaint the tracked face in a foreshortened pose.
+            hx0,hy0=(pose['head']+.5)*density-.5
+            yy,xx=np.ogrid[y:Y,x:X]
+            guard=smooth(.8,1.2,np.hypot(xx-hx0,yy-hy0)/max(1.,pose['radius']*density))
+            coverage=coverage*guard
+            cast*=guard
+        bodyrgb=srgb_to_linear(body[...,:3])*(1-cast*(1-mat['roughness']))[...,None]
         composed,a=over(bodyrgb,body[...,3],srgb_to_linear(pixels[...,:3]),coverage)
         rgba=np.rint(np.clip(np.dstack((linear_to_srgb(composed),a)),0,1)*255).astype(np.uint8)
         out.paste(Image.fromarray(rgba,'RGBA'),(x,y))
@@ -381,7 +440,12 @@ def encode(item):
     del originals
     n=len(unique)
     lo=max(1,math.ceil(n/max(1,16383//ph)));hi=min(n,16383//pw)
-    columns=min(range(lo,hi+1),key=lambda c:(max(c*pw,math.ceil(n/c)*ph),c*math.ceil(n/c)))
+    # Keep the tight near-square packing bound, then minimize padded
+    # cells inside it: fewer decoded pixels without changing any frame.
+    lengths=lambda c:max(c*pw,math.ceil(n/c)*ph)
+    compact=min(range(lo,hi+1),key=lengths)
+    extent=lengths(compact)+max(pw,ph)
+    columns=min((c for c in range(lo,hi+1) if lengths(c)<=extent),key=lambda c:(c*math.ceil(n/c),lengths(c)))
     rows=math.ceil(n/columns)
     atlas=Image.new('RGBA',(columns*pw,rows*ph))
     for j,cell in enumerate(unique):
