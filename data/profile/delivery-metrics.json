@@ -1,5 +1,5 @@
 {
-  "snapshot": "12e027b90625d125fb0995f9edf440d52bfd8f97f291499b20b08412db4bd3be",
+  "snapshot": "f850c18a591197024657584df2969370627376b0fd8f9b2e5ef0d9b387d65109",
   "views": [
     {
       "file": "README.md",
@@ -8,10 +8,10 @@
       "uniqueImages": 46,
       "imageOccurrences": 428,
       "heroBytes": 5118158,
-      "expandedBytes": 23639207,
-      "instanceDocumentBytes": 303528902,
-      "bytes": 30175253,
-      "animatedBytes": 29914334
+      "expandedBytes": 23639189,
+      "instanceDocumentBytes": 303528650,
+      "bytes": 30175235,
+      "animatedBytes": 29914316
     },
     {
       "file": "README.md",
@@ -20,10 +20,10 @@
       "uniqueImages": 46,
       "imageOccurrences": 428,
       "heroBytes": 5118157,
-      "expandedBytes": 23593823,
-      "instanceDocumentBytes": 302887633,
-      "bytes": 30129814,
-      "animatedBytes": 29868967
+      "expandedBytes": 23593805,
+      "instanceDocumentBytes": 302887381,
+      "bytes": 30129796,
+      "animatedBytes": 29868949
     },
     {
       "file": "README.md",
@@ -32,10 +32,10 @@
       "uniqueImages": 43,
       "imageOccurrences": 428,
       "heroBytes": 5127447,
-      "expandedBytes": 24289155,
-      "instanceDocumentBytes": 380088329,
-      "bytes": 35546689,
-      "animatedBytes": 35265789
+      "expandedBytes": 24289159,
+      "instanceDocumentBytes": 380088385,
+      "bytes": 35546693,
+      "animatedBytes": 35265793
     },
     {
       "file": "README.md",
@@ -44,10 +44,10 @@
       "uniqueImages": 43,
       "imageOccurrences": 428,
       "heroBytes": 5127446,
-      "expandedBytes": 24243773,
-      "instanceDocumentBytes": 379447052,
-      "bytes": 35501248,
-      "animatedBytes": 35220420
+      "expandedBytes": 24243777,
+      "instanceDocumentBytes": 379447108,
+      "bytes": 35501252,
+      "animatedBytes": 35220424
     },
     {
       "file": "README.zh-CN.md",
@@ -56,10 +56,10 @@
       "uniqueImages": 40,
       "imageOccurrences": 428,
       "heroBytes": 4716759,
-      "expandedBytes": 23608772,
-      "instanceDocumentBytes": 411063233,
-      "bytes": 38344219,
-      "animatedBytes": 38073433
+      "expandedBytes": 23608754,
+      "instanceDocumentBytes": 411062981,
+      "bytes": 38344201,
+      "animatedBytes": 38073415
     },
     {
       "file": "README.zh-CN.md",
@@ -68,10 +68,10 @@
       "uniqueImages": 40,
       "imageOccurrences": 428,
       "heroBytes": 4716758,
-      "expandedBytes": 23563384,
-      "instanceDocumentBytes": 410421944,
-      "bytes": 38298772,
-      "animatedBytes": 38028064
+      "expandedBytes": 23563366,
+      "instanceDocumentBytes": 410421692,
+      "bytes": 38298754,
+      "animatedBytes": 38028046
     },
     {
       "file": "README.zh-CN.md",
@@ -80,10 +80,10 @@
       "uniqueImages": 40,
       "imageOccurrences": 428,
       "heroBytes": 4233771,
-      "expandedBytes": 21492877,
-      "instanceDocumentBytes": 375745810,
-      "bytes": 34790662,
-      "animatedBytes": 34521089
+      "expandedBytes": 21492881,
+      "instanceDocumentBytes": 375745866,
+      "bytes": 34790666,
+      "animatedBytes": 34521093
     },
     {
       "file": "README.zh-CN.md",
@@ -92,17 +92,17 @@
       "uniqueImages": 40,
       "imageOccurrences": 428,
       "heroBytes": 4233770,
-      "expandedBytes": 21447488,
-      "instanceDocumentBytes": 375104499,
-      "bytes": 34745215,
-      "animatedBytes": 34475720
+      "expandedBytes": 21447492,
+      "instanceDocumentBytes": 375104555,
+      "bytes": 34745219,
+      "animatedBytes": 34475724
     }
   ],
   "animated": {
     "surfaces": 324,
     "documents": 40,
-    "independentBytes": 541894636,
-    "bytes": 275367816
+    "independentBytes": 541894580,
+    "bytes": 275367760
   },
   "traces": {
     "documents": 8,
