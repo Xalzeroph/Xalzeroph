@@ -88,8 +88,10 @@ export async function createTextureCache(root, manifest, assets) {
   ]));
   async function materializeRequestedAtlases() {
     const cacheFile = 'data/profile/wardrobe-cache.json';
-    const live = new Set([...wardrobeDemand.values()].map(recipe));
-    const cache = await openDeliveryCache(root, live);
+    const live = new Map([...wardrobeDemand.values()].map((request) => [
+      recipe(request), hash(JSON.stringify([encoderHash, frameRecipe(request)])),
+    ]));
+    const cache = await openDeliveryCache(root, live, new Set(live.values()));
     const { ready } = cache;
     const pending = new Map();
     const active = new Map([...activeWardrobeDemand].map(([id, request]) => [id, recipe(request)]));

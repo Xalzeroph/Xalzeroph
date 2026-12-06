@@ -186,11 +186,11 @@ jobs:
 
       # Save reusable products even when publication later detects a newer main.
       - name: Save content-addressed Naiwa delivery
-        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-delivery/index.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json'))))"
+        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-delivery/index.json', '.cache/naiwa-delivery/history.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json', '.cache/naiwa-delivery/history.json'))))"
         uses: actions/cache/save@v4
         with:
           path: .cache/naiwa-delivery
-          key: naiwa-delivery-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-delivery/index.json') }}
+          key: naiwa-delivery-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-delivery/index.json', '.cache/naiwa-delivery/history.json') }}
 
       - name: Save registered Naiwa frames
         if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-frames/index.json') != '' && steps.naiwa-frames.outputs.cache-matched-key != format('naiwa-frames-{0}-{1}', runner.os, hashFiles('.cache/naiwa-frames/index.json'))))"

@@ -18,26 +18,28 @@ async function materialize(source, destination) {
   }
 }
 
-/** Recover published and checkpointed recipe outputs before compiling misses. */
-export async function openDeliveryCache(root, live) {
+/** Recover live recipes and retain a bounded working set of valid history. */
+export async function openDeliveryCache(root, live, families) {
   const directory = path.join(root, '.cache/naiwa-delivery');
   const atlas = path.join(root, 'assets/atelier');
   const index = path.join(directory, 'index.json');
+  const historyIndex = path.join(directory, 'history.json');
   await fs.mkdir(directory, { recursive: true });
-  const [published, cached, existing, stored] = await Promise.all([
+  const [published, cached, historyIndexData, existing, stored] = await Promise.all([
     readIndex(path.join(root, 'data/profile/wardrobe-cache.json')),
     readIndex(index),
+    readIndex(historyIndex),
     fs.readdir(atlas).then((files) => new Set(files)),
     fs.readdir(directory).then((files) => new Set(files)),
   ]);
   const journal = Object.fromEntries(await Promise.all(
-    [...live].filter((key) => stored.has('recipe-' + key + '.json')).map(async (key) => [
+    [...live.keys()].filter((key) => stored.has('recipe-' + key + '.json')).map(async (key) => [
       key, await readIndex(path.join(directory, 'recipe-' + key + '.json')),
     ]),
   ));
   const ready = new Map();
   const restore = new Set();
-  for (const key of live) {
+  for (const key of live.keys()) {
     const value = published[key];
     if (value === null || (value && existing.has(value.texture))) {
       ready.set(key, value);
@@ -63,14 +65,54 @@ export async function openDeliveryCache(root, live) {
       await Promise.all([...files].filter((file) => !stored.has(file)).map((file) =>
         materialize(path.join(atlas, file), path.join(directory, file)),
       ));
-      const data = JSON.stringify(entries) + '\n';
+      const latest = Object.values(historyIndexData).reduce((generation, entry) =>
+        Math.max(generation, entry.generation), 0);
+      const lastActive = Object.keys(historyIndexData).filter((key) => historyIndexData[key].generation === latest);
+      const generation = lastActive.length === ready.size && lastActive.every((key) => ready.has(key))
+        ? latest : latest + 1;
+      const retained = { ...entries };
+      const history = Object.fromEntries([...ready].map(([key]) => [
+        key, { family: live.get(key), generation },
+      ]));
+      const candidates = Object.entries(cached).filter(([key, value]) =>
+        !live.has(key) && families.has(historyIndexData[key]?.family) &&
+        (value === null || stored.has(value?.texture)),
+      ).sort(([a], [b]) => historyIndexData[b].generation - historyIndexData[a].generation || a.localeCompare(b));
+      // Allocate one measured active working set to historical variants,
+      // including index metadata. Count each raster only once.
+      const sizes = new Map(await Promise.all([...new Set([
+        ...files, ...candidates.flatMap(([, value]) => value ? [value.texture] : []),
+      ])].map(async (file) => [file, (await fs.stat(path.join(directory, file))).size])));
+      const bytes = (key, value, record) => Buffer.byteLength(JSON.stringify([key, value, record]));
+      let allowance = [...files].reduce((total, file) => total + sizes.get(file), 0) +
+        Object.entries(retained).reduce((total, [key, value]) => total + bytes(key, value, history[key]), 0);
+      let historicalCount = 0;
+      for (const [key, value] of candidates) {
+        const texture = value?.texture;
+        const record = historyIndexData[key];
+        const cost = bytes(key, value, record) + (texture && !files.has(texture) ? sizes.get(texture) : 0);
+        if (cost > allowance) continue;
+        allowance -= cost;
+        retained[key] = value;
+        history[key] = record;
+        if (texture) files.add(texture);
+        historicalCount++;
+      }
       const temporary = index + '.tmp';
-      await fs.writeFile(temporary, data);
+      await fs.writeFile(temporary, JSON.stringify(Object.fromEntries(
+        Object.entries(retained).sort(([a], [b]) => a.localeCompare(b)),
+      )) + '\n');
       await fs.rename(temporary, index);
+      const historyTemporary = historyIndex + '.tmp';
+      await fs.writeFile(historyTemporary, JSON.stringify(Object.fromEntries(
+        Object.entries(history).sort(([a], [b]) => a.localeCompare(b)),
+      )) + '\n');
+      await fs.rename(historyTemporary, historyIndex);
       const current = await fs.readdir(directory);
-      await Promise.all(current.filter((file) => file !== 'index.json' && !files.has(file))
+      await Promise.all(current.filter((file) => file !== 'index.json' && file !== 'history.json' && !files.has(file))
         .map((file) => fs.rm(path.join(directory, file), { force: true })));
-      return data;
+      console.log(JSON.stringify({ naiwaDeliveryHistory: historicalCount }));
+      return JSON.stringify(entries) + '\n';
     },
   };
 }
