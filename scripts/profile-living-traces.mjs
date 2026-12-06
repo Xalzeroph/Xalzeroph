@@ -55,6 +55,8 @@ function resources(body){
 }
 export function classifyTrace(body){
  const words=clean(body),kinds=new Set(),links=resources(words);
+ const tasks={total:0,done:0};
+ for(const m of words.matchAll(/^\s*[-*+]\s+\[([ xX])\]\s+/gm)){tasks.total++;tasks.done+=Number(m[1].toLowerCase()==='x');}
  const visible=words.replace(/!\[[^\]]*\]\([^)]+\)|https?:\/\/\S+/g,' ');
  for(const clause of visible.split(/[.!?;。！？；\n]+/u)){
   if(!clause.trim()||negation.test(clause))continue;
@@ -64,24 +66,25 @@ export function classifyTrace(body){
   }
  }
  if(links.length)kinds.add('knowledge');
+ if(tasks.done)kinds.add('celebrate');
  if(!kinds.size)kinds.add('conversation');
  const mentions=[...new Set([...words.matchAll(/(?:^|[^\w@])@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/g)].map(m=>m[1].toLowerCase()))];
  const replies=[...new Set([...String(body??'').matchAll(/#issuecomment-(\d+)/g)].map(m=>Number(m[1])))];
  const attachments=[...words.matchAll(/!\[[^\]]*\]\([^)]+\)|https:\/\/(?:github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)[^\s)]+/gi)].length;
- return {kinds:[...kinds],repositories:links.filter(r=>r.type==='github.com').map(r=>r.label.toLowerCase()),links,mentions,replies,attachments};
+ return {kinds:[...kinds],repositories:links.filter(r=>r.type==='github.com').map(r=>r.label.toLowerCase()),links,mentions,replies,attachments,tasks};
 }
 const normalize=(comment,owner)=>comment.user.type==='Bot'?{id:comment.id,bot:true,updated:comment.updated_at}:({
  id:comment.id,actor:comment.user.id,login:comment.user.login,owner:comment.user.login===owner,
  at:comment.created_at,updated:comment.updated_at,...classifyTrace(comment.body),
  reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,comment.reactions?.[k]??0]))
 });
-export const emptyState=issue=>({issue,comments:{},reactions:{},reactionDetails:{},cursor:null,reactionPage:0});
+export const emptyState=issue=>({issue,comments:{},reactions:{},reactionDetails:{},cursor:null,reactionPage:0,reactionDetailCursor:null});
 export async function readTraces(ROOT=root){
  try{return JSON.parse(await fs.readFile(path.join(ROOT,stateFile),'utf8'))}
  catch(e){if(e.code==='ENOENT')return emptyState(null);throw e}
 }
 export function mergeTraces(previous,comments,issue,{complete=false,deleted=null}={}){
- const next={issue:previous.issue,comments:complete?{}:{...previous.comments},reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,issue.reactions?.[k]??0])),reactionDetails:{...(previous.reactionDetails??{})},cursor:previous.cursor,reactionPage:previous.reactionPage};
+ const next={issue:previous.issue,comments:complete?{}:{...previous.comments},reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,issue.reactions?.[k]??0])),reactionDetails:{...(previous.reactionDetails??{})},cursor:previous.cursor,reactionPage:previous.reactionPage,reactionDetailCursor:previous.reactionDetailCursor??null};
  if(deleted!==null)delete next.comments[deleted];
  for(const c of comments){
   if(!c.user)continue;
@@ -104,7 +107,7 @@ export function summarizeTraces(state,date){
  const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map(),recent=[],knowledge=new Map(),knownActors=new Map(),relations=new Set(),reactors=new Set(),reactionRelations=new Set();
  const rows=Object.values(state.comments).filter(r=>!r.bot);
  for(const r of rows)if(r.login)knownActors.set(r.login.toLowerCase(),r.actor);
- let latest=null,commentReactions=0,ownerReplies=0,replyCount=0,mentionCount=0,attachmentCount=0,identifiedReactions=0;
+ let latest=null,commentReactions=0,ownerReplies=0,replyCount=0,mentionCount=0,attachmentCount=0,identifiedReactions=0;const tasks={total:0,done:0};
  const feedback={activity:0,social:0,explore:0,rest:0,gift:0},reactionBreakdown=Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,0]));
  const asOf=Date.parse(date),newer=(a,b)=>!b||a.updated>b.updated||(a.updated===b.updated&&a.id>b.id);
  // Resolve each reaction to the actual actor when available. The same
@@ -138,10 +141,10 @@ export function summarizeTraces(state,date){
    }
   }
   for(const r of row.repositories)repositories.set(r,(repositories.get(r)||0)+freshness);
-  for(const r of row.links??[]){const before=knowledge.get(r.type);if(newer(row,before?.row))knowledge.set(r.type,{...r,row});}
+  for(const r of row.links??[]){const before=knowledge.get(r.url);if(newer(row,before?.row))knowledge.set(r.url,{...r,row});}
   for(const id of row.replies??[]){const target=state.comments[id];if(target&&!target.bot&&target.actor!==row.actor){replyCount++;relations.add(row.actor+'|'+target.actor);}}
   for(const name of row.mentions??[]){mentionCount++;const target=knownActors.get(name);if(target&&target!==row.actor)relations.add(row.actor+'|'+target);}
-  attachmentCount+=row.attachments??0;
+  attachmentCount+=row.attachments??0;tasks.total+=row.tasks?.total??0;tasks.done+=row.tasks?.done??0;
   const detailed=applyDetails(String(row.id),row.reactions,row);
   for(const [r,n] of Object.entries(row.reactions))if(n&&reactionKinds[r]){
    reactionBreakdown[r]+=n;commentReactions+=n;
@@ -162,12 +165,13 @@ export function summarizeTraces(state,date){
  for(const [k,n] of Object.entries(state.reactions)){reactionCount+=n;if(reactionKinds[k])reactionBreakdown[k]+=n;if(!issueDetailed&&reactionKinds[k]&&k!=='-1'&&k!=='confused')channels[byKind.get(reactionKinds[k])[3]]+=n;}
  const scale=1+Math.sqrt(actors.size+reactionCount+commentReactions);
  const signals=Object.fromEntries(Object.entries(channels).map(([k,n])=>[k,n/(n+scale)]));
- const record=row=>({id:row.id,actor:row.actor,login:row.login,at:row.at,updated:row.updated,kinds:row.kinds,owner:row.owner,reactions:row.reactions,attachments:row.attachments??0,replies:row.replies??[]});
- return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,relationshipCount:relations.size,reactors:reactors.size,reactionRelationships:reactionRelations.size,issueReactions:state.reactions,reactionIdentityCoverage:reactionCount+commentReactions?(100*identifiedReactions/(reactionCount+commentReactions)).toFixed(1)+'%':'—',
+ const record=row=>({id:row.id,actor:row.actor,login:row.login,at:row.at,updated:row.updated,kinds:row.kinds,owner:row.owner,reactions:row.reactions,attachments:row.attachments??0,replies:(row.replies??[]).filter(id=>state.comments[id]&&!state.comments[id].bot),tasks:row.tasks});
+ const resources=[];for(const item of knowledge.values()){const i=resources.findIndex(v=>newer(item.row,v.row));if(i>=0)resources.splice(i,0,item);else if(resources.length<conversationPreviewRows)resources.push(item);if(resources.length>conversationPreviewRows)resources.pop();}
+ return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,tasks,knowledgeCount:knowledge.size,relationshipCount:relations.size,reactors:reactors.size,reactionRelationships:reactionRelations.size,issueReactions:state.reactions,reactionIdentityCoverage:reactionCount+commentReactions?(100*identifiedReactions/(reactionCount+commentReactions)).toFixed(1)+'%':'—',
   counts:Object.fromEntries(counts),repositories:Object.fromEntries(repositories),
   inventory:Object.fromEntries([...inventory].map(([k,g])=>[k,{count:g.count,visitors:g.actors.size,weight:g.recent}])),
   recent:recent.map(record),
-  knowledge:[...knowledge.values()].map(({row,...r})=>({...r,comment:row.id})),
+  knowledge:resources.map(({row,...r})=>({...r,comment:row.id})),
   latest:latest?record(latest):null};
 }
 function endpoint(repo,issue){return 'https://api.github.com/repos/'+repo+'/issues/'+issue}
@@ -194,7 +198,12 @@ export async function reconcileReactionDetails(state,issueUrl,token,eventName,no
   if(recent.length>conversationPreviewRows)recent.pop();
  }
  for(const c of recent)selected.add(String(c.id));
- if(comments.length&&eventName==='schedule')selected.add(String(comments[Math.floor(now/3600000)%comments.length].id));
+ let cursor=state.reactionDetailCursor??null;
+ if(eventName==='schedule'){
+  let next=null,first=null;
+  for(const c of comments){if(selected.has(String(c.id)))continue;if(first===null||c.id<first)first=c.id;if(c.id>(cursor??0)&&(next===null||c.id<next))next=c.id;}
+  const target=next??first;if(target!==null){selected.add(String(target));cursor=target;}else cursor=null;
+ }
  const requests=await Promise.allSettled([...selected].filter(key=>eventName!=='issue_comment'||!matchReactionDetails(details[key],targets.get(key))).map(async key=>{
   const url=key==='issue'?issueUrl+'/reactions':issueUrl.replace(/\/\d+$/,'')+'/comments/'+key+'/reactions';
   const observed=await fetchPages(url+'?per_page=100',token);
@@ -203,7 +212,7 @@ export async function reconcileReactionDetails(state,issueUrl,token,eventName,no
   else delete details[key];
  }));
  for(const r of requests)if(r.status==='rejected')console.warn('::warning::Reaction target deferred: '+r.reason.message);
- return {...state,reactionDetails:details};
+ return {...state,reactionDetails:details,reactionDetailCursor:cursor};
 }
 export async function syncTraces(ROOT=root){
  const state=await readTraces(ROOT),repo=process.env.GITHUB_REPOSITORY,token=process.env.GITHUB_TOKEN;
@@ -215,23 +224,25 @@ export async function syncTraces(ROOT=root){
  const base=issueUrl+'/comments?per_page=100';
  // Inclusive cursor is deliberately revisited; merging by comment ID is idempotent.
  const since=state.cursor?'&since='+encodeURIComponent(new Date(Date.parse(state.cursor)-1000).toISOString()):'';
- const changed=await pages(base+since,token);
+ const scheduled=process.env.GITHUB_EVENT_NAME==='schedule';
+ let complete=!issue.comments||!state.cursor||(scheduled&&state.reactionPage===0);
+ const changed=issue.comments?await pages(complete?base:base+since,token):[];
  const deleted=event.action==='deleted'&&event.issue?.number===state.issue?event.comment.id:null;
- let next=mergeTraces(state,changed,issue,{complete:!state.cursor,deleted});
+ let next=mergeTraces(state,changed,issue,{complete,deleted});
  // The authoritative count also detects missed deletions. Bots have
  // only an ID and timestamp in the snapshot, never an ecological effect.
  const knownCount=Object.keys(next.comments).length;
- if(knownCount!==issue.comments||(process.env.GITHUB_EVENT_NAME==='schedule'&&issue.comments&&state.cursor&&state.reactionPage===0)){
+ if(knownCount!==issue.comments&&!complete){
   const all=await pages(base,token);
-  next=mergeTraces(state,all,issue,{complete:true});
+  next=mergeTraces(state,all,issue,{complete:true});complete=true;
  }
  // GitHub reaction changes need not change a comment's updated_at.
  // Poll the newest page and rotate over historical pages at the existing
  // schedule; comment-triggered updates remain proportional to the delta.
  if(process.env.GITHUB_EVENT_NAME==='schedule'&&issue.comments){
   const pageCount=Math.ceil(issue.comments/100),page=1+(state.reactionPage??0)%pageCount;
-  const observations=await Promise.all([...new Set([pageCount,page])].map(p=>readApi(base+'&page='+p,token)));
-  next=mergeTraces(next,observations.flatMap(v=>v.body),issue);
+  if(!complete){const observations=await Promise.all([...new Set([pageCount,page])].map(p=>readApi(base+'&page='+p,token)));
+  next=mergeTraces(next,observations.flatMap(v=>v.body),issue);}
   next.reactionPage=page%pageCount;
  }
  // Failure to resolve identities does not discard the authoritative count

@@ -10,7 +10,7 @@ function portrait(x,y,w,h){
  return '<image x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(h)+'" href="data:image/webp;base64,'+original.toString('base64')+'" preserveAspectRatio="xMidYMid meet"/>';
 }
 export function livingTracesArt(l,theme,mobile){
- const {w,p,t,ty,g}=design(theme,mobile,'identity');
+ const {w,t,ty,g}=design(theme,mobile,'identity'),p=g.inline;
  const title=T(l,'Living Traces','生命印记'),note=subtitle[l];
  const artH=g.titleLead*(mobile?3.15:2.85),artW=artH*geometry.width/geometry.height;
  const x=p+artW+g.gutter+g.group;
@@ -23,14 +23,14 @@ export function livingTracesArt(l,theme,mobile){
   +labelLines(lines,x,yTitle+g.close+ty.label,ty.label,t.muted,g.labelLead));
 }
 export function traceButtonArt(l,theme,mobile){
- const {w,p,t,ty,g}=design(theme,mobile,'health');
+ const {w,t,ty,g}=design(theme,mobile,'health'),p=g.fine;
  const h=Math.ceil(g.bodyLead+g.noteLead+3*g.close),x=p+g.group;
  const label=T(l,'Leave a comment…','留下一条留言…');
- const action=T(l,'Open editor ↗','打开编辑器 ↗');
- const foot=T(l,'GitHub · Public conversation','GitHub · 公开讨论');
+ const action=T(l,'Comment ↗','留言 ↗');
+ const foot=T(l,'Open on GitHub','在 GitHub 中发表');
  const baseline=g.close+ty.label,footer=h-g.close-ty.note*.2;
  const radius=g.close,bx=w-p-g.group,buttonHeight=g.headingLead+g.inline;
- const actionWidth=Math.min((w-2*p)/2,ty.label*(l==='en'?8.4:7.6));
+ const actionWidth=Math.min((w-2*p)/2,ty.label*(l==='en'?6.6:5.2));
  const buttonY=footer-buttonHeight+ty.note*.25;
  const body='<rect x="'+p+'" y="'+g.fine+'" width="'+(w-2*p)+'" height="'+(h-2*g.fine)+'" rx="'+radius+'" fill="none" stroke="'+t.line+'" stroke-width="1.2"/>'
   +text(x,baseline,label,ty.label,t.muted)

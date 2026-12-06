@@ -5,7 +5,7 @@ const accumulate=(s,initial=0)=>{let n=initial;for(const c of s)n+=advance(c);re
 export const units=s=>accumulate(String(s));
 export function split(s,max){
  const out=[];let cur='',width=0;
- const tokens=String(s??'').match(/[^\x00-\x7F]|[a-zA-Z0-9_.]+(?:[-/]|[ \t]+)?|[^\p{L}\p{N}]+|./gu)||[];
+ const tokens=String(s??'').match(/[^\x00-\x7F][、。，．：；？！）］｝〉》」』】〕]*|[a-zA-Z0-9_.]+(?:[-/]|[ \t]+)?|[^\p{L}\p{N}]+|./gu)||[];
  const flush=()=>{out.push(cur.trim());cur='';width=0;};
  for(const token of tokens){
   let next=accumulate(token,width);
