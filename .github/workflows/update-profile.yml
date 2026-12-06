@@ -184,4 +184,16 @@ jobs:
           fi
 
           git commit -m "Update profile data"
-          git push origin HEAD:main
+          # Publication remains a normal fast-forward push. If the source
+          # branch advances during the network transfer, the newer writer
+          # owns publication; never force-push generated data over it.
+          if git push origin HEAD:main; then
+            exit 0
+          fi
+          git fetch origin main
+          remote_head="$(git rev-parse origin/main)"
+          if [ "$remote_head" != "$current_head" ]; then
+            echo "main advanced during publication; newer writer owns generated output."
+            exit 0
+          fi
+          exit 1

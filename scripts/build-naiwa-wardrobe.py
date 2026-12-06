@@ -105,7 +105,7 @@ def geometry(im,x,y):
         scores.append(math.log(shape+.03)+orientation+2*math.log1p(strength*5))
         candidates.append(h);evidence.append(strength)
     gray=np.rint(np.clip((.75*lum+.25)*alpha,0,1)*255).astype(np.uint8)
-    return {'gray':gray,'alpha':alpha,'mask':mask,'dist':dist,'core':core,'torso':torso,'r':r,
+    return {'gray':gray,'alpha':alpha,'mask':mask,'dist':dist,'torso':torso,'r':r,
         'candidates':np.asarray(candidates,np.float32),'scores':np.asarray(scores),'evidence':evidence}
 
 def head_path(geometries,pairs):
@@ -233,15 +233,25 @@ def registered_poses(c,wanted):
     first=canvas(c,sequence[0])[0]
     yy,xx=np.indices((first.height,first.width),dtype=np.float32)
     geometries=[geometry(canvas(c,i)[0],xx,yy) for i in sequence]
-    pairs=[(flow(a['gray'],b['gray']),flow(b['gray'],a['gray'])) for a,b in zip(geometries,geometries[1:])]
-    path=head_path(geometries,pairs)
+    requested_positions={k for k,i in enumerate(sequence) if i in wanted}
+    needed={j for k in requested_positions for j in range(max(0,k-1),min(len(sequence),k+2))}
+    # Viterbi consumes the full native sequence, but dense flow fields
+    # are retained only where the requested contact neighborhood uses them.
+    pairs={}
+    def correspondence():
+        for k,(a,b) in enumerate(zip(geometries,geometries[1:])):
+            pair=(flow(a['gray'],b['gray']),flow(b['gray'],a['gray']))
+            if k in needed or k+1 in needed:pairs[k]=pair
+            yield pair
+    path=head_path(geometries,correspondence())
     heads=[g['candidates'][p] for g,p in zip(geometries,path)]
     mounts={role:{tuple(a['anchor']) for a in spec['accessories']} for role,spec in style['roles'].items()}
     # Stabilize the native head once, then register discrete body mounts
     # with bidirectional flow in neighboring frames. A rolling cache
     # retains only the local three-frame contact neighborhood.
-    stabilized=[]
-    for k,g in enumerate(geometries):
+    stabilized={}
+    for k in sorted(needed):
+        g=geometries[k]
         raw=heads[k]
         radius=max(1.,min(g['r']*.57,float(sample(g['dist'],raw))))
         head=raw.copy()
@@ -253,7 +263,9 @@ def registered_poses(c,wanted):
             head+=confidence*predicted
             weight+=confidence
         head/=weight
-        stabilized.append((head,max(1.,min(g['r']*.57,float(sample(g['dist'],head))))))
+        stabilized[k]=(head,max(1.,min(g['r']*.57,float(sample(g['dist'],head)))))
+    for k in range(len(geometries)):
+        if k not in needed:geometries[k]=None
     nearby={}
     def raw_contact(k,mount):
         if k not in nearby:nearby[k]=[None,{}]
@@ -269,10 +281,10 @@ def registered_poses(c,wanted):
             value=body_contact(g,chart,mount[1],mount[2],radius) if mount[0]=='body' else limb_contact(g,chart,mount[1],radius)
         cached[1][mount]=value
         return value
-    for k,i in enumerate(sequence):
+    for k in sorted(requested_positions):
+        i=sequence[k]
         for old in tuple(nearby):
             if old<k-1:del nearby[old]
-        if i not in wanted:continue
         g=geometries[k]
         head,radius=stabilized[k]
         requested=set().union(*(mounts[role] for role,_ in wanted[i]))
@@ -446,7 +458,8 @@ def pack_cells(unique,pw,ph):
     extent=lengths(compact)+max(pw,ph)
     columns=min((c for c in range(lo,hi+1) if lengths(c)<=extent),key=lambda c:(c*math.ceil(n/c),lengths(c)))
     rows=math.ceil(n/columns)
-    best=(columns*pw,rows*ph,[(0,0,pw,ph,(i%columns)*pw,(i//columns)*ph) for i in range(n)])
+    regular=(columns*pw,rows*ph,[(0,0,pw,ph,(i%columns)*pw,(i//columns)*ph) for i in range(n)])
+    best=regular
     # Align crop edges and atlas origins to the chroma sampling lattice.
     # A transparent guard also isolates neighboring textures under SVG
     # interpolation. Uniform packing remains a valid candidate.
@@ -473,11 +486,14 @@ def pack_cells(unique,pw,ph):
         if height>16383 or right>16383 or max(right,height)>max(best[0],best[1]):continue
         if (right*height,max(right,height))<(best[0]*best[1],max(best[0],best[1])):
             best=(right,height,placements)
-    aw,ah,placements=best
-    atlas=Image.new('RGBA',(aw,ah))
-    for cell,(x,y,X,Y,ax,ay) in zip(unique,placements):
-        atlas.paste(cell.crop((x,y,X,Y)),(ax,ay))
-    return atlas,placements
+    def assemble(layout):
+        aw,ah,placements=layout
+        atlas=Image.new('RGBA',(aw,ah))
+        for cell,(x,y,X,Y,ax,ay) in zip(unique,placements):
+            atlas.paste(cell.crop((x,y,X,Y)),(ax,ay))
+        return atlas,placements
+    yield assemble(best)
+    if best is not regular:yield assemble(regular)
 
 def encode(item):
     key,request=item
@@ -563,57 +579,79 @@ def encode(item):
         if slot!=previous_slot:
             previous_display=displayed(unique[slot]);previous_slot=slot
     del originals
-    atlas,placements=pack_cells(unique,pw,ph)
+    def encode_layout(atlas,placements):
+        cells=[placements[j] for j in slots]
+        alpha=atlas.getchannel('A')
+        def restored(decoded,cell):
+            x,y,X,Y,ax,ay=cell
+            patch=decoded.crop((ax,ay,ax+X-x,ay+Y-y))
+            if (x,y,X,Y)==(0,0,pw,ph):return patch
+            frame=Image.new('RGBA',(pw,ph))
+            frame.paste(patch,(x,y))
+            return frame
+        def acceptable(decoded):
+            if ImageChops.difference(alpha,decoded.getchannel('A')).getbbox():return False
+            return all(distance(ref,displayed(restored(decoded,q)))<=tolerance for q,ref in zip(cells,reference))
+        def lossless(image):
+            buf=io.BytesIO();image.save(buf,'WEBP',lossless=True,method=4,exact=False)
+            return buf.getvalue()
+        def candidate(quality):
+            buf=io.BytesIO()
+            atlas.save(buf,'WEBP',quality=quality,alpha_quality=100,method=4,exact=False)
+            packed=buf.getvalue()
+            with Image.open(io.BytesIO(packed)) as original:decoded=original.convert('RGBA')
+            return packed if acceptable(decoded) else None
+        # Keep the exact lossless encoding as a measured rate baseline, not
+        # just a fallback. More complex ornaments do not justify a larger
+        # file when WebP's lossless predictor already wins.
+        data=lossless(atlas)
+        for quality in (65,78,88,95):
+            packed=candidate(quality)
+            if packed is not None:
+                if len(packed)<len(data):data=packed
+                if quality==65:
+                    lower=candidate(40) or candidate(55)
+                    if lower is not None and len(lower)<len(data):data=lower
+                break
+        # Train the palette on actual visible colors. Transparent packing
+        # gutters contain no appearance information and must not consume
+        # the palette budget. Use the same decoded-frame error criterion.
+        rgb=atlas.convert('RGB')
+        support=np.asarray(alpha)>0
+        visible=np.asarray(rgb)[support]
+        if len(visible):
+            training=Image.fromarray(visible.reshape(1,-1,3),'RGB')
+            trained=training.quantize(colors=256,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE)
+            palette=rgb.quantize(palette=trained,dither=Image.Dither.NONE).convert('RGBA')
+            palette.putalpha(alpha)
+            if acceptable(palette):
+                packed=lossless(palette)
+                if len(packed)<len(data):data=packed
+        return data
+    # Compare actual encoded rate against the decoded footprint. Prefer
+    # a compact layout only when the reduction in RGBA allocation pays
+    # for any extra inline bytes. The objective is representation bytes,
+    # not a fabricated estimate of browser latency.
+    best=None
+    for atlas,placements in pack_cells(unique,pw,ph):
+        data=encode_layout(atlas,placements)
+        area=atlas.width*atlas.height
+        wire=((len(data)+2)//3)*4
+        cost=(wire+4*area,wire,area)
+        if best is None or cost<best[0]:
+            best=(cost,data,atlas.size,placements)
     del unique
-    cells=[placements[j] for j in slots]
-    alpha=atlas.getchannel('A')
-    def restored(decoded,cell):
-        x,y,X,Y,ax,ay=cell
-        patch=decoded.crop((ax,ay,ax+X-x,ay+Y-y))
-        if (x,y,X,Y)==(0,0,pw,ph):return patch
-        frame=Image.new('RGBA',(pw,ph))
-        frame.paste(patch,(x,y))
-        return frame
-    def acceptable(decoded):
-        if ImageChops.difference(alpha,decoded.getchannel('A')).getbbox():return False
-        return all(distance(ref,displayed(restored(decoded,q)))<=tolerance for q,ref in zip(cells,reference))
-    def candidate(quality):
-        buf=io.BytesIO()
-        atlas.save(buf,'WEBP',quality=quality,alpha_quality=100,method=4,exact=False)
-        packed=buf.getvalue()
-        with Image.open(io.BytesIO(packed)) as original:decoded=original.convert('RGBA')
-        return packed if acceptable(decoded) else None
-    def lossless(image):
-        buf=io.BytesIO();image.save(buf,'WEBP',lossless=True,method=4,exact=False)
-        return buf.getvalue()
-    # Search the low-rate branch only when the existing quality threshold
-    # already passes. A palette-coded lossless alternative can avoid
-    # chroma subsampling while keeping the delivered alpha plane exact.
-    data=candidate(65)
-    if data is not None:
-        smaller=candidate(40)
-        if smaller is None:smaller=candidate(55)
-        if smaller is not None and len(smaller)<len(data):data=smaller
-    else:
-        for quality in (78,88,95):
-            data=candidate(quality)
-            if data is not None:break
-    palette=atlas.convert('RGB').quantize(colors=256,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).convert('RGBA')
-    palette.putalpha(alpha)
-    if acceptable(palette):
-        packed=lossless(palette)
-        if data is None or len(packed)<len(data):data=packed
-    if data is None:data=lossless(atlas)
+    _,data,atlas_size,placements=best
     if role=='native' and density==master:
         original=(ROOT/'assets/naiwa'/c['file']).stat().st_size
-        if len(data)>=original and atlas.width*atlas.height>=c['columns']*c['w']*c['rows']*c['h']*master*master:
+        if len(data)>=original and atlas_size[0]*atlas_size[1]>=c['columns']*c['w']*c['rows']*c['h']*master*master:
             return key,None,None
     sx,sy=w/pw,h/ph
     # Frame geometry and atlas translation share one exact logical
     # lattice. The renderer needs only these six numbers per distinct cell.
     geometry=[[x+cx*sx,y+cy*sy,(X-cx)*sx,(Y-cy)*sy,x+(cx-ax)*sx,y+(cy-ay)*sy]
               for cx,cy,X,Y,ax,ay in placements]
-    return key,{'file':role+'-'+name+'-'+key+'.webp','atlasWidth':atlas.width*sx,'atlasHeight':atlas.height*sy,
+    return key,{'file':role+'-'+name+'-'+key+'.webp','atlasWidth':atlas_size[0]*sx,'atlasHeight':atlas_size[1]*sy,
                 'cells':geometry,'rasterScale':density,'index':dict(zip(indices,slots))},data
 
 # Track each source sequence once and release its derived accessory frames
