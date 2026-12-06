@@ -24,13 +24,90 @@ function visibility(pages){
  return visible;
 }
 
-export async function compileSvgDelivery(root,pages,assets){
+
+// An SVG image cannot fetch external subresources. The renderer caches
+// independent vector programs, then this boundary embeds their shared
+// raster bytes into a self-contained public image document. Local IDs,
+// URL references and SMIL syncbases are scoped to their own scene.
+const textureTag=/<image id="(naiwa-atlas-[^"]+)" width="([\d.]+)" height="([\d.]+)" href="(naiwa-texture-[a-f0-9]+\.webp)"\/>/g;
+function qualifyScene(svg,prefix,textureIds){
+ const names=new Map(textureIds);
+ for(const [,id] of svg.matchAll(/\bid="([^"]+)"/g))if(!names.has(id))names.set(id,prefix+id);
+ const lookup=id=>names.get(id)??id;
+ return svg.replace(/(\bid=")([^"]+)"/g,(_,a,id)=>a+lookup(id)+'"')
+  .replace(/((?:\bxlink:)?\bhref="#)([^"]+)"/g,(_,a,id)=>a+lookup(id)+'"')
+  .replace(/url\(#([^)]+)\)/g,(_,id)=>'url(#'+lookup(id)+')')
+  .replace(/(\b(?:begin|end)=")([^"]*)"/g,(_,a,value)=>a+value.replace(/(^|;)(\s*)([A-Za-z_][\w.-]*)\.(begin|end|repeat)(?=[(+;\s-]|$)/g,(_,sep,space,id,event)=>sep+space+lookup(id)+'.'+event)+'"')
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,style=>style.replace(/#([\w-]+)/g,(all,id)=>names.has(id)?'#'+lookup(id):all));
+}
+async function composeAnimated(rows,intrinsic,assets){
+ const shared=new Map(),scenes=[],payloads=new Map();
+ let y=0,independentBytes=0;
+ for(const [i,row] of rows.entries()){
+  const {name,svg,w,h}=row,textureIds=new Map();
+  const own=new Set();
+  const source=svg.replace(textureTag,(_,id,width,height,file)=>{
+   assets.generated.add(file);
+   const key=[file,width,height].join('|'),sharedId='texture-'+hash(key).slice(0,32);
+   textureIds.set(id,sharedId);own.add(key);
+   if(!shared.has(key))shared.set(key,{id:sharedId,file,width,height});
+   return '';
+  });
+  if(/<image\b[^>]*\bhref="naiwa-texture-/.test(source))throw Error('Unresolved texture in '+name);
+  let scene=qualifyScene(source,'scene-'+i+'-',textureIds);
+  const id=name.slice(0,-4);
+  // Physical viewBox coordinates remain the original local geometry.
+  // Without :has/:target support, offscreen scenes still cannot overlap.
+  scene=scene.trim().replace(/^<svg /,'<svg class="delivery-scene" x="0" y="'+y+'" ');
+  scenes.push('<view id="'+id+'" viewBox="0 '+y+' '+w+' '+h+'"/>'+scene);
+  y+=h;
+  for(const key of own){
+   const ref=shared.get(key);
+   if(!payloads.has(ref.file))payloads.set(ref.file,assets.dataUri('assets/atelier/'+ref.file,'image/webp'));
+   independentBytes+=(await payloads.get(ref.file)).length;
+  }
+  independentBytes+=Buffer.byteLength(source);
+ }
+ const definitions=await Promise.all([...shared.values()].map(async ref=>'<image id="'+ref.id+'" width="'+ref.width+'" height="'+ref.height+'" href="'+await payloads.get(ref.file)+'"/>'));
+ const {w,h}=rows[0],size=intrinsic?' width="'+w+'" height="'+h+'"':'';
+ // A fragment overrides the intrinsic aspect ratio for width=100%.
+ // Fixed-size native images instead retain an explicit root size.
+ const style='<style>:root:has(view:target) .delivery-scene{display:none}:root:has(view:target) view:target + .delivery-scene{display:inline}</style>';
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"'+size+' viewBox="0 0 '+w+' '+h+'" text-rendering="geometricPrecision">'+style+'<defs>'+definitions.join('')+'</defs>'+scenes.join('')+'</svg>\n';
+ return {svg,independentBytes,uniqueTextures:shared.size};
+}
+
+export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Map()){
  const visible=visibility(pages),groups=new Map(),replacements=new Map();
- // Animated surfaces stay independent: fragment-shared animated documents\n // invalidate all selected views on every update, increasing paint cost.
+ // Group animated surfaces by actual semantic ownership and co-visibility.
+ // The hero remains its own group, and native intrinsic sizes never mix.
+ const animatedGroups=new Map(),deliverySizes=new Map();
+ let independentAnimatedBytes=0,animatedBytes=0,animatedDocuments=0,animatedSurfaces=0;
+ for(const [name,mask] of visible){
+  if(!name.endsWith('-naiwa.svg'))continue;
+  const svg=await assets.readText('assets/atelier/'+name),d=svg.match(dimensions);
+  if(!d)throw Error('Invalid animated surface '+name);
+  const w=Number(d[1]),h=Number(d[2]),spec=deliveryGroups.get(name)??{group:name,intrinsic:true};
+  const key=JSON.stringify([spec.group,mask,spec.intrinsic? w+'x'+h:'responsive']);
+  if(!animatedGroups.has(key))animatedGroups.set(key,{intrinsic:spec.intrinsic,rows:[]});
+  animatedGroups.get(key).rows.push({name,svg,w,h});
+ }
+ // Keep only one assembled document live per group to bound peak memory.
+ for(const [key,{intrinsic,rows}] of animatedGroups){
+  const result=await composeAnimated(rows,intrinsic,assets);
+  const name='delivery-naiwa-'+hash(key).slice(0,12)+'-'+hash(result.svg).slice(0,20)+'.svg';
+  assets.generated.add(name);
+  await assets.write(path.join(root,'assets','atelier',name),result.svg);
+  for(const row of rows)replacements.set(row.name,name+'#'+row.name.slice(0,-4));
+  const bytes=Buffer.byteLength(result.svg);deliverySizes.set(name,bytes);
+  independentAnimatedBytes+=result.independentBytes;animatedBytes+=bytes;
+  animatedSurfaces+=rows.length;animatedDocuments++;
+ }
  const names=[...visible.keys()].filter(n=>!n.endsWith('-naiwa.svg')).sort();
  const rows=await Promise.all(names.map(async name=>({name,svg:await assets.readText('assets/atelier/'+name)})));
  for(const {name,svg} of rows){
   const d=svg.match(dimensions);
+  deliverySizes.set(name,Buffer.byteLength(svg));
   if(!d||d[1]!==d[3]||d[2]!==d[4])continue;
   const w=Number(d[1]),h=Number(d[2]),body=svg.slice(svg.indexOf('>')+1).replace(motionStyle,'');
   if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<=0||h<=0||/<(?:animate\w*|image|defs|filter|svg|style|script|use|foreignObject)\b|\bid\s*=/.test(body))continue;
@@ -50,10 +127,19 @@ export async function compileSvgDelivery(root,pages,assets){
   for(const {name:original} of rows)replacements.set(original,name+'#'+original.slice(0,-4));
   assets.generated.add(name);
   await assets.write(path.join(root,'assets','atelier',name),svg);
+  deliverySizes.set(name,Buffer.byteLength(svg));
   merged+=rows.length;sheets++;
  }));
  const rewritten=pages.map(([file,markup])=>[file,markup.replace(sourcePattern,(all,name)=>replacements.has(name)?all.replace(name,replacements.get(name)):all)]);
- return {pages:rewritten,merged,sheets};
+ // Report exact uncompressed unique resources per selectable view.
+ // No claim about network time: HTTP compression/cache are independent.
+ const metrics=[];
+ for(const [index,[file]] of pages.entries())for(const [i,[mobile,dark]] of [[false,false],[false,true],[true,false],[true,true]].entries()){
+  const names=new Set();
+  for(const [original,mask] of visible)if(mask&(1<<(index*4+i)))names.add((replacements.get(original)??original).split('#')[0]);
+  metrics.push({file,viewport:mobile?'mobile':'desktop',theme:dark?'dark':'light',uniqueImages:names.size,bytes:[...names].reduce((n,name)=>n+(deliverySizes.get(name)??0),0),animatedBytes:[...names].filter(n=>n.startsWith('delivery-naiwa-')).reduce((n,name)=>n+deliverySizes.get(name),0)});
+ }
+ return {pages:rewritten,merged,sheets,metrics,animated:{surfaces:animatedSurfaces,documents:animatedDocuments,independentBytes:independentAnimatedBytes,bytes:animatedBytes}};
 }
 
 // Preserve relative references while composing previews, and address the
@@ -66,7 +152,16 @@ export function publishDeliveryUrls(root,pages,identity){
  const repository=process.env.GITHUB_REPOSITORY||identity.login+'/'+identity.login;
  const encode=value=>value.split('/').map(encodeURIComponent).join('/');
  const base='https://raw.githubusercontent.com/'+encode(repository)+'/refs/heads/'+encode(branch)+'/';
- return pages.map(([file,markup])=>[file,markup.replace(/((?:src|srcset)=")\.\/(assets\/atelier\/[^"]+)"/g,(_,attr,asset)=>attr+base+asset+'"')]);
+ return pages.map(([file,markup])=>{
+  let first=true;
+  const content=markup.replace(/((?:src|srcset)=")\.\/(assets\/atelier\/[^"]+)"/g,(_,attr,asset)=>attr+base+asset+'"')
+   .replace(/<img\b[^>]*>/g,tag=>{
+    if(!tag.includes('/assets/atelier/'))return tag;
+    const attributes=first?' loading="eager" fetchpriority="high"':' loading="lazy" decoding="async"';
+    first=false;return tag.replace(/^<img\b/,'<img'+attributes);
+   });
+  return [file,content];
+ });
 }
 
 // The same reference reader serves both integrity checks and visual inventory,

@@ -690,7 +690,10 @@ def encode(item):
     # Quality is searched around the source encoder's authored quality.
     # The lowest accepted rate is found without always building a lossless
     # atlas first; lossless is reserved for cases outside the codec envelope.
-    data=candidate(78)
+    # Keep the existing per-frame distortion and exact alpha constraints.
+    # Try a smaller rate first; never trade away registered pixel fidelity.
+    data=candidate(65)
+    if data is None:data=candidate(78)
     if data is None:data=candidate(88)
     if data is None:data=candidate(95)
     if data is None:
@@ -698,7 +701,7 @@ def encode(item):
         data=buf.getvalue()
     if role=='native' and density==master:
         original=(ROOT/'assets/naiwa'/c['file']).stat().st_size
-        if len(data)>=original or atlas.width*atlas.height>=c['columns']*c['w']*c['rows']*c['h']*master*master:
+        if len(data)>=original and atlas.width*atlas.height>=c['columns']*c['w']*c['rows']*c['h']*master*master:
             return key,None
     return key,{'file':role+'-'+name+'-'+key+'.webp','x':x,'y':y,'w':w,'h':h,'columns':columns,'rows':rows,
                 'rasterScale':density,'index':{i:j for j,i in enumerate(indices)},'uri':'data:image/webp;base64,'+base64.b64encode(data).decode('ascii')}

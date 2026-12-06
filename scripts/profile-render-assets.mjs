@@ -25,7 +25,7 @@ export function createAssetStore(ROOT){
   delivery??=prepareRasterDelivery(ROOT,{sourceHash:name=>sourceHash('assets/atelier/'+name)});
   return delivery.then(files=>{const {file,mime}=files[name];return dataUri('assets/atelier/'+file,mime);});
  };
- const prune=async()=>{for(const file of await fs.readdir(A))if(file.endsWith('.svg')&&!generated.has(file))await fs.unlink(path.join(A,file));};
+ const prune=async()=>{for(const file of await fs.readdir(A))if((file.endsWith('.svg')||/^naiwa-texture-[a-f0-9]+\.webp$/.test(file))&&!generated.has(file))await fs.unlink(path.join(A,file));};
  // Reuse only an artifact whose recipe and renderer closure are unchanged.
  const cacheFile=path.join(ROOT,'data','profile','render-cache.json');
  const prior=fs.readFile(cacheFile,'utf8').then(JSON.parse).catch(()=>({}));

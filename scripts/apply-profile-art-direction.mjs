@@ -48,9 +48,10 @@ export async function buildProfile(ROOT){
  appendTraceCardJobs(jobs,presented);
  if(traces.issue)for(const theme of ['dark','light'])jobs.push({name:'living-traces-observatory-'+theme+'.svg',input:hash(JSON.stringify([model.livingTraces,observations])),render:()=>observatoryArt(theme,model.livingTraces,observations)});
  const {reused,rendered}=await assets.execute(jobs,signature);
- const delivery=await compileSvgDelivery(ROOT,pages,assets);
+ const delivery=await compileSvgDelivery(ROOT,pages,assets,nai.deliveryGroups);
  pages=publishDeliveryUrls(ROOT,delivery.pages,D.identity);
  await Promise.all([
+  assets.write(path.join(ROOT,'data','profile','delivery-metrics.json'),JSON.stringify({snapshot:D.snapshotHash,views:delivery.metrics,animated:delivery.animated},null,2)+'\n'),
   assets.write(path.join(ROOT,'data','profile','naiwa-world.json'),JSON.stringify(nai.world,null,2)+'\n'),
   assets.write(path.join(ROOT,'data','profile','contribution-scene.json'),JSON.stringify({snapshotHash:D.snapshotHash,...spatial,route:spatial.route.map(v=>({index:v.index,pathIndex:v.pathIndex}))})+'\n'),
   assets.write(path.join(ROOT,'data','profile','brand.json'),JSON.stringify(brands,null,2)+'\n'),
@@ -59,7 +60,7 @@ export async function buildProfile(ROOT){
  ]);
  await writeProfileVisualInventory(ROOT,reused);
  await assets.prune();
- const result={snapshot:D.snapshotHash,chapters:PROFILE_SECTIONS.length,projects:model.R.length,signals:model.signals.length,collaborations:model.C.repositories.length,generated:assets.generated.size,rendered,reused:reused.size,delivery:{merged:delivery.merged,sheets:delivery.sheets}};
+ const result={snapshot:D.snapshotHash,chapters:PROFILE_SECTIONS.length,projects:model.R.length,signals:model.signals.length,collaborations:model.C.repositories.length,generated:assets.generated.size,rendered,reused:reused.size,delivery:{merged:delivery.merged,sheets:delivery.sheets,animated:delivery.animated,views:delivery.metrics}};
  console.log(JSON.stringify(result));
  return result;
 }
