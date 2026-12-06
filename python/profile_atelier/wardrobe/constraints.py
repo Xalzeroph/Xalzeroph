@@ -7,7 +7,7 @@ from .numerics import factor_tridiagonal, solve_factored
 from .optics import sample_fields
 
 
-def rest_curve(path, weight, start, end, target_length, signed):
+def rest_curve(path, weight, start, end, target_length):
     """Construct a length-matched initial curve in intrinsic chord coordinates."""
     chord = path[-1] - path[0]
     target = end - start
@@ -46,13 +46,9 @@ def rest_curve(path, weight, start, end, target_length, signed):
         else:
             hi = mid
     amplitude = (lo + hi) / 2
-    authored = shape(amplitude, n)
-    alternate = shape(amplitude, -n)
-
-    def penetration(points):
-        return float(np.sum(np.minimum(sample_fields(signed, points), 0)**2))
-
-    points = alternate if penetration(alternate) < penetration(authored) else authored
+    # Preserve the authored bend orientation through time. Independently
+    # selecting a mirror image per frame introduces discontinuous flips.
+    points = shape(amplitude, n)
     points[0], points[-1] = start, end
     return points
 
@@ -72,7 +68,7 @@ def surface_path(rest, start, end, signed, gradient, compliance):
     arc = np.unique(np.r_[np.linspace(0, total, count), cumulative])
     path = np.column_stack([np.interp(arc, cumulative, rest[:, k]) for k in range(2)])
     desired = np.diff(arc) * max(1.0, float(np.linalg.norm(end - start)) / total)
-    points = rest_curve(path, arc / total, start, end, float(desired.sum()), signed)
+    points = rest_curve(path, arc / total, start, end, float(desired.sum()))
     inverse = np.ones(len(points))
     inverse[[0, -1]] = 0
     lam = np.zeros(len(desired))

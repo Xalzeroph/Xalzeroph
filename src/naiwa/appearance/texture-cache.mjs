@@ -38,8 +38,12 @@ export async function createTextureCache(root, manifest, assets) {
   // A texture is owned by its encoder recipe, not its destination surface.
   // Persistent metadata references the existing content-addressed rasters.
   const textureSources = [...new Set(Object.values(manifest.clips).map((c) => c.file))].sort();
-  const [encoderHash, manifestHash, sourceDigests] = await Promise.all([
-    rendererSignature(wardrobeEncoder),
+  const [encoderHash, nativeHash, trackingHash, frameHash, lockHash, manifestHash, sourceDigests] = await Promise.all([
+    rendererSignature(new URL('./encoding.py', wardrobeEncoder)),
+    rendererSignature(new URL('./native.py', wardrobeEncoder)),
+    rendererSignature(new URL('./tracking.py', wardrobeEncoder)),
+    rendererSignature(new URL('./frames.py', wardrobeEncoder)),
+    assets.sourceHash('uv.lock'),
     assets.sourceHash('assets/naiwa/manifest.json'),
     Promise.all(
       textureSources.map(async (file) => [file, await assets.sourceHash('assets/naiwa/' + file)]),
@@ -66,18 +70,22 @@ export async function createTextureCache(root, manifest, assets) {
   const rigSignature = hash(JSON.stringify([
     motionHash, manifestHash, sourceDigests, appearanceCatalog.motion,
   ]));
-  const textureSignature = hash(JSON.stringify([encoderHash, rigSignature]));
-  const recipe = (request) =>
-    hash(
-      JSON.stringify([
-        encoderHash,
-        manifestHash,
-        sourceHashes.get(manifest.clips[request.name].file),
-        request.role === 'native' ? null : rigSignature,
-        roleHashes.get(request.role) ?? null,
-        request,
-      ]),
-    );
+  const textureSignature = hash(JSON.stringify([
+    encoderHash, nativeHash, trackingHash, frameHash, lockHash, rigSignature,
+  ]));
+  const frameRecipe = (request) => {
+    const clip = manifest.clips[request.name];
+    // Frame IDs refer to a physical atlas, not a playback alias or destination.
+    const source = [clip.file, clip.x, clip.y, clip.w, clip.h, clip.columns, clip.rows, clip.rasterScale,
+      sourceHashes.get(clip.file), nativeHash, lockHash];
+    return hash(JSON.stringify(request.role === 'native' ? source : [
+      source, trackingHash, frameHash, rigSignature, roleHashes.get(request.role),
+      request.role, request.palette,
+    ]));
+  };
+  const recipe = (request) => hash(JSON.stringify([
+    encoderHash, frameRecipe(request), request.indices, request.pixelNeed,
+  ]));
   async function materializeRequestedAtlases() {
     const cacheFile = 'data/profile/wardrobe-cache.json';
     const live = new Set([...wardrobeDemand.values()].map(recipe));
@@ -86,7 +94,10 @@ export async function createTextureCache(root, manifest, assets) {
     const pending = new Map();
     const active = new Map([...activeWardrobeDemand].map(([id, request]) => [id, recipe(request)]));
     for (const [id, key] of active)
-      if (!ready.has(key)) pending.set(key, activeWardrobeDemand.get(id));
+      if (!ready.has(key)) {
+        const request = activeWardrobeDemand.get(id);
+        pending.set(key, { ...request, frameRecipe: frameRecipe(request) });
+      }
     if (pending.size) {
       const encoded = await compileWardrobeTextures(root, pending);
       // The encoder writes binary content-addressed textures directly;
@@ -97,6 +108,23 @@ export async function createTextureCache(root, manifest, assets) {
       path.join(root, cacheFile),
       await cache.snapshot(),
     );
+    // Keep only frame groups referenced by the current complete demand.
+    const directory = path.join(root, '.cache/naiwa-frames');
+    await fs.mkdir(directory, { recursive: true });
+    const groups = new Set([...wardrobeDemand.values()]
+      .filter((request) => request.role !== 'native').map(frameRecipe));
+    const index = [];
+    for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const location = path.join(directory, entry.name);
+      if (!groups.has(entry.name)) {
+        await fs.rm(location, { recursive: true, force: true });
+      } else {
+        index.push([entry.name, (await fs.readdir(location)).sort()]);
+      }
+    }
+    index.sort(([a], [b]) => a.localeCompare(b));
+    await fs.writeFile(path.join(directory, 'index.json'), JSON.stringify(index) + '\n');
     const unique = new Set(active.values()).size;
     console.log(
       JSON.stringify({

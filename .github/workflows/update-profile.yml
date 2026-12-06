@@ -154,7 +154,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/naiwa
-          key: naiwa-analysis-${{ runner.os }}-${{ hashFiles('assets/naiwa/*.webp', 'assets/naiwa/manifest.json', 'python/profile_atelier/wardrobe/analysis.py', 'python/profile_atelier/wardrobe/geometry.py', 'python/profile_atelier/wardrobe/optics.py', 'python/profile_atelier/wardrobe/frames.py', 'uv.lock') }}
+          key: naiwa-analysis-${{ runner.os }}-${{ hashFiles('assets/naiwa/*.webp', 'assets/naiwa/manifest.json', 'python/profile_atelier/wardrobe/analysis.py', 'python/profile_atelier/wardrobe/geometry.py', 'python/profile_atelier/wardrobe/optics.py', 'python/profile_atelier/wardrobe/native.py', 'uv.lock') }}
           restore-keys: naiwa-analysis-${{ runner.os }}-
 
       - name: Restore content-addressed Naiwa delivery
@@ -166,7 +166,17 @@ jobs:
           key: naiwa-delivery-${{ runner.os }}-run-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: naiwa-delivery-${{ runner.os }}-
 
+      - name: Restore registered Naiwa frames
+        id: naiwa-frames
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/naiwa-frames
+          key: naiwa-frames-${{ runner.os }}-run-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: naiwa-frames-${{ runner.os }}-
+
       - name: Compose bilingual structural atelier
+        id: compose
         if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
         run: pnpm run profile:render
 
@@ -181,6 +191,13 @@ jobs:
         with:
           path: .cache/naiwa-delivery
           key: naiwa-delivery-${{ runner.os }}-${{ hashFiles('.cache/naiwa-delivery/index.json') }}
+
+      - name: Save registered Naiwa frames
+        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-frames/index.json') != '' && steps.naiwa-frames.outputs.cache-matched-key != format('naiwa-frames-{0}-{1}', runner.os, hashFiles('.cache/naiwa-frames/index.json'))))"
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/naiwa-frames
+          key: naiwa-frames-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-frames/index.json') }}
 
       - name: Upload generated profile preview
         if: github.event_name == 'pull_request'

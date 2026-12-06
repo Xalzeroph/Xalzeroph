@@ -108,6 +108,7 @@ class TextureRequest(TypedDict):
     indices: list[int]
     pixelNeed: float
     palette: list[float] | None
+    frameRecipe: NotRequired[str]
 
 
 class TextureMetadata(TypedDict):

@@ -3,24 +3,21 @@
 import hashlib
 import io
 import math
+import cv2
 import numpy as np
-from PIL import Image, ImageChops, ImageStat
-from .context import WardrobeContext
-from .frames import read_registered_frame
+from PIL import Image, ImageChops
 from .packing import assemble_texture_cells, pack_texture_cells
-from .types import EncodedTexture, TextureRequest
+from .types import EncodedTexture, RegisteredFrame, SourceClip, TextureRequest
 
 
 def encode_texture_request(
-    context: WardrobeContext, item: tuple[str, TextureRequest]
+    item: tuple[str, TextureRequest],
+    frames: list[RegisteredFrame],
+    c: SourceClip,
+    original_size: int,
 ) -> EncodedTexture:
     key, request = item
     role, name, indices = request["role"], request["name"], request["indices"]
-    c = context.clips[name]
-    frames = [
-        read_registered_frame(context, role, name, i, request["palette"])
-        for i in indices
-    ]
     # A shared contact-registered bounding rectangle, not independently
     # re-centered crops. Keep a transparent texel guard against filtering.
     master = c["rasterScale"]
@@ -48,10 +45,10 @@ def encode_texture_request(
     valid = [(box, x, y) for box, x, y in bounds if box]
     if not valid:
         return key, None, None
-    x = max(context.left, min(X + box[0] for box, X, Y in valid) - 1)
-    y = max(context.top, min(Y + box[1] for box, X, Y in valid) - 1)
-    X = min(context.right, max(X + box[2] for box, X, Y in valid) + 1)
-    Y = min(context.bottom, max(Y + box[3] for box, X, Y in valid) + 1)
+    x = min(fx + box[0] for box, fx, fy in valid) - 1
+    y = min(fy + box[1] for box, fx, fy in valid) - 1
+    X = max(fx + box[2] for box, fx, fy in valid) + 1
+    Y = max(fy + box[3] for box, fx, fy in valid) + 1
     w, h = X - x, Y - y
 
     def appearance(im):
@@ -60,15 +57,15 @@ def encode_texture_request(
         # Premultiply luminance and centered chroma by the original alpha.
         y, cb, cr = im.convert("RGB").convert("YCbCr").split()
         csize = (max(1, im.width // 2), max(1, im.height // 2))
-        return (
+        return tuple(np.asarray(band) for band in (
             ImageChops.multiply(y, a),
             a,
             ImageChops.multiply(cb, a).resize(csize, Image.Resampling.BOX),
             ImageChops.multiply(cr, a).resize(csize, Image.Resampling.BOX),
-        )
+        ))
 
     def distance(a, b):
-        return max(ImageStat.Stat(ImageChops.difference(x, y)).rms[0] for x, y in zip(a, b))
+        return max(cv2.norm(x, y, cv2.NORM_L2) / math.sqrt(x.size) for x, y in zip(a, b))
 
     def crop(frame):
         im, fx, fy = frame
@@ -84,7 +81,18 @@ def encode_texture_request(
             im if im.size == display else im.resize(display, Image.Resampling.LANCZOS)
         )
 
-    originals = [crop(frame) for frame in frames]
+    # Identical registered masters share every subsequent distortion probe,
+    # not merely the final atlas slot. Keep the original clock/index mapping.
+    originals = []
+    master_slots = []
+    master_seen = {}
+    for frame in frames:
+        cell = crop(frame)
+        fingerprint = hashlib.blake2b(cell.tobytes(), digest_size=32).digest()
+        if fingerprint not in master_seen:
+            master_seen[fingerprint] = len(originals)
+            originals.append(cell)
+        master_slots.append(master_seen[fingerprint])
     reference = [displayed(frame) for frame in originals]
     # Refine the sample grid on the longest physical pixel axis. Every
     # selected grid is measured against the registered master at display DPI.
@@ -93,32 +101,38 @@ def encode_texture_request(
     def shape(samples):
         return (max(1, round(w * samples / axis)), max(1, round(h * samples / axis)))
 
-    def fits(samples):
+    def evaluate(samples):
         target = shape(samples)
-        return all(
-            distance(ref, displayed(frame.resize(target, Image.Resampling.LANCZOS))) <= tolerance
-            for frame, ref in zip(originals, reference)
-        )
+        cells = []
+        for frame, ref in zip(originals, reference):
+            cell = frame if frame.size == target else frame.resize(target, Image.Resampling.LANCZOS)
+            if distance(ref, displayed(cell)) > tolerance:
+                return None
+            cells.append(cell)
+        return cells
 
     low, high = axis, axis * master
-    if low < high and fits(low):
-        high = low
-    else:
-        while high - low > 1:
-            mid = (low + high) // 2
-            if fits(mid):
-                high = mid
-            else:
-                low = mid
+    selected = originals
+    if low < high:
+        cells = evaluate(low)
+        if cells is not None:
+            high, selected = low, cells
+        else:
+            while high - low > 1:
+                mid = (low + high) // 2
+                cells = evaluate(mid)
+                if cells is None:
+                    low = mid
+                else:
+                    high, selected = mid, cells
     density = high / axis
     pw, ph = shape(high)
     # Equivalent delivered cells share one slot. Original frame IDs and
     # temporal samples retain their full indexing and original clock.
     unique = []
     seen = {}
-    slots = []
-    for frame in originals:
-        cell = frame if frame.size == (pw, ph) else frame.resize((pw, ph), Image.Resampling.LANCZOS)
+    unique_slots = []
+    for cell in selected:
         digest = hashlib.blake2b(cell.tobytes(), digest_size=32).digest()
         if digest in seen:
             slot = seen[digest]
@@ -126,12 +140,13 @@ def encode_texture_request(
             slot = len(unique)
             seen[digest] = slot
             unique.append(cell)
-        slots.append(slot)
-    del originals
+        unique_slots.append(slot)
+    slots = [unique_slots[i] for i in master_slots]
+    del originals, selected
 
     def encode_layout(atlas, placements):
         comparisons = {}
-        for slot, ref in zip(slots, reference):
+        for slot, ref in zip(unique_slots, reference):
             comparisons.setdefault(placements[slot], []).append(ref)
         alpha = atlas.getchannel("A")
 
@@ -158,10 +173,12 @@ def encode_texture_request(
             image.save(buf, "WEBP", lossless=True, method=4, exact=False)
             return buf.getvalue()
 
-        def candidate(quality):
+        def candidate(quality, ceiling=None):
             buf = io.BytesIO()
             atlas.save(buf, "WEBP", quality=quality, alpha_quality=100, method=4, exact=False)
             packed = buf.getvalue()
+            if ceiling is not None and len(packed) >= ceiling:
+                return None
             with Image.open(io.BytesIO(packed)) as original:
                 decoded = original.convert("RGBA")
             return packed if acceptable(decoded) else None
@@ -176,7 +193,7 @@ def encode_texture_request(
                 if len(packed) < len(data):
                     data = packed
                 if quality == 65:
-                    lower = candidate(40) or candidate(55)
+                    lower = candidate(40, len(data)) or candidate(55, len(data))
                     if lower is not None and len(lower) < len(data):
                         data = lower
                 break
@@ -221,9 +238,8 @@ def encode_texture_request(
     del unique
     _, data, atlas_size, placements = best
     if role == "native" and density == master:
-        original = (context.root / "assets/naiwa" / c["file"]).stat().st_size
         if (
-            len(data) >= original
+            len(data) >= original_size
             and atlas_size[0] * atlas_size[1]
             >= c["columns"] * c["w"] * c["rows"] * c["h"] * master * master
         ):

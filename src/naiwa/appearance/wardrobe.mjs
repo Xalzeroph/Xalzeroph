@@ -16,7 +16,10 @@ export function compileWardrobeTextures(root, demand) {
     const stdout = [],
       stderr = [];
     child.stdout.on('data', (data) => stdout.push(data));
-    child.stderr.on('data', (data) => stderr.push(data));
+    child.stderr.on('data', (data) => {
+      stderr.push(data);
+      process.stderr.write(data);
+    });
     child.once('error', reject);
     child.stdin.on('error', reject);
     child.once('close', (code) => {

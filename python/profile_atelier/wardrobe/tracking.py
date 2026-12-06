@@ -5,7 +5,7 @@ from functools import lru_cache
 from collections.abc import Iterator
 import numpy as np
 from .context import WardrobeContext
-from .frames import read_native_frame
+from .native import read_native_frame
 from .analysis import analyze_source
 from .numerics import factor_tridiagonal, solve_factored
 from .geometry import (
@@ -217,7 +217,7 @@ def prepare_shared_rigs(context: WardrobeContext, source_files: set[str]) -> Non
     by_source = {clip["file"]: clip for clip in context.clips.values()}
     owners = {
         owner for frame, owner in context.shared_boundaries.items()
-        if frame[0] in source_files
+        if frame[0] in source_files and owner not in context.boundary_rigs
     }
     grouped = {}
     for source, index in sorted(owners):

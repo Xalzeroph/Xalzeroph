@@ -4,28 +4,8 @@ from PIL import Image
 
 from .context import WardrobeContext
 from .materials import composite_accessories
+from .native import read_native_frame
 from .types import AttachmentPose, FrameKey, Palette, RegisteredFrame, SourceClip
-
-
-def read_native_frame(
-    context: WardrobeContext, clip: SourceClip, index: int, density: int
-) -> Image.Image:
-    source = clip["file"]
-    if source not in context.sources:
-        with Image.open(context.root / "assets/naiwa" / source) as image:
-            context.sources[source] = image.convert("RGBA")
-    master_density = clip["rasterScale"]
-    width, height = clip["w"] * master_density, clip["h"] * master_density
-    x = index % clip["columns"] * width
-    y = index // clip["columns"] * height
-    frame = context.sources[source].crop((x, y, x + width, y + height))
-    return (
-        frame
-        if density == master_density
-        else frame.resize(
-            (clip["w"] * density, clip["h"] * density), Image.Resampling.LANCZOS
-        )
-    )
 
 
 def render_pose_canvas(
@@ -46,7 +26,7 @@ def render_pose_canvas(
 def frame_key(
     context: WardrobeContext, role: str, name: str, index: int, palette: Palette | None
 ) -> FrameKey:
-    return role, tuple(palette or ()), context.clips[name]["file"], index
+    return role, () if role == "native" else tuple(palette or ()), context.clips[name]["file"], index
 
 
 def register_native_frame(
@@ -87,8 +67,3 @@ def register_attached_frame(
             x, y = x + l, y + t
         context.dressed[key] = (composed, x, y)
 
-
-def read_registered_frame(
-    context: WardrobeContext, role: str, name: str, index: int, palette: Palette | None
-) -> RegisteredFrame:
-    return context.dressed[frame_key(context, role, name, index, palette)]
