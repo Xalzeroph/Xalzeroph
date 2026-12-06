@@ -209,7 +209,7 @@ def track_attachment_poses(
     observations = {mount: [] for mount in bindings}
     for g, head, radius in zip(geometries, heads, radii):
         chart = project_body_coordinates(g, head, radius)
-        for mount in materials:
+        for mount in bindings:
             if mount[0] == "head":
                 anchor, axis = locate_crown_contact(g, head, radius, mount[1])
             elif mount[0] == "body":
