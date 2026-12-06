@@ -1,43 +1,43 @@
 {
-  "encoder": "ff8c9e0d384dbd23f061ba31abb596bb071861946c0a7fc8bf6d883c5b060b20",
+  "encoder": "c231923245183827f8c0c4040bb80cca659f1cfd5a0ac1a90e4764cb9f057773",
   "files": {
     "composition-dark.png": {
-      "source": "9ee5f9657597af7f41d142080e47bfd21d9451eedf2c4c0e950aaef801aabed7",
+      "source": "4d26f55763f6ce26cecfae956da69475ca8bcc01305bb96f5e8abf2ac7f34f31",
       "file": "composition-dark.webp",
       "mime": "image/webp"
     },
     "composition-light.png": {
-      "source": "8a481c73365de641b68e201e405a883bad1b3580697a6d8fd7641b034ddfa0df",
+      "source": "da5cbd1409fb4b26b2822e4c29b2e9e0b7e5787105bffeed00fdc56b82e33fee",
       "file": "composition-light.webp",
       "mime": "image/webp"
     },
     "hero-art-dark.png": {
-      "source": "338e7bd9bfd7788850c2651565a30d927085f916e83a5e9b33a5a6994c20c3e3",
+      "source": "069c430e619f7bb45d96aab49f92cebb297a8cb51359186fc5462f2890a1ac72",
       "file": "hero-art-dark.webp",
       "mime": "image/webp"
     },
     "hero-art-light.png": {
-      "source": "171dcc22692911ed61560a11e525b5c8a017446f1ca3b9762774c07f7021f08d",
+      "source": "24f7c189375d3d91d94186e4d6f988734d49704c5a7762d9026ad997fada24cd",
       "file": "hero-art-light.webp",
       "mime": "image/webp"
     },
     "theory-dark.png": {
-      "source": "c15fa5d617ef299406aa0082c15ca8357c7d9dd6f1e3a579d49fd3d249282542",
+      "source": "475117e49508989e8ae68338e935a24223f519e9a8532eabe43b194a2e2faa63",
       "file": "theory-dark.webp",
       "mime": "image/webp"
     },
     "theory-light.png": {
-      "source": "5ba7aebe4dd11105aa6ad4ed990413eb83be13f57932397a240572bfdc914af9",
+      "source": "83b3a38208a56a97168dc0422cb5a7946ceacd0edc6bc7a7e895e10782a3b9ad",
       "file": "theory-light.webp",
       "mime": "image/webp"
     },
     "works-dark.png": {
-      "source": "aa28d859ff70d6af179b21c9be13b230212254ac3e09fc37c33e5b8b3aee7451",
+      "source": "3a0df00d16f6fde7aa127510ccdc90984ae9998db93e54662dfd13b936a11791",
       "file": "works-dark.webp",
       "mime": "image/webp"
     },
     "works-light.png": {
-      "source": "d0941f439bd92d3dec28d306224e27c6bbb0ab60a41a26de1ff3424bddf941e7",
+      "source": "138296ed574f633ad68c19401bf6bb932ff8779e68cba2a0a244feba438fee00",
       "file": "works-light.webp",
       "mime": "image/webp"
     }
