@@ -1634,7 +1634,12 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     // Keep first-paint hero independent. Preserve intrinsic dimensions
     // for native/inline slots; full-width images use fragment viewBoxes.
     const geometry=s.entry.transport==='full'?'responsive':s.w+'x'+s.h;
-    const group=JSON.stringify([file,viewport,s.role==='cosmos'?'hero':s.scope??'footer',s.entry.depth,geometry]);
+    // A reader selects one locale and viewport. Share the union of frames
+    // across co-visible chapter surfaces rather than duplicating it for
+    // each chapter. The first-paint hero and collapsed content retain
+    // their own delivery boundary. Native slots keep exact dimensions.
+    const region=s.role==='cosmos'?'hero':s.entry.depth?'folded':s.scope==='preface'?'preface':'body';
+    const group=JSON.stringify([file,viewport,region,geometry]);
     deliveryGroups.set(name,{group,intrinsic:geometry!=='responsive'});
     const textureLinks=collectWardrobe(actors,manifest,motion,wardrobeDemand,model.activity.palettes,pixelNeed,group);
     const demandIds=[...new Set(Object.values(textureLinks).flatMap(clips=>Object.values(clips)))].sort();

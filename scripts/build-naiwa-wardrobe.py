@@ -629,7 +629,7 @@ def encode(item):
     # high-DPI lattice that is indistinguishable at the requested display
     # scale within the source motion descriptor's own quantization noise.
     pixelNeed=request['pixelNeed']
-    density=min(master,max(1,round(pixelNeed)))
+    density=master
     tolerance=255/15/4
     def logical_bbox(im):
         box=im.getchannel('A').getbbox()
@@ -655,50 +655,62 @@ def encode(item):
     def crop(frame):
         im,fx,fy=frame
         return im.crop(tuple(v*master for v in (x-fx,y-fy,X-fx,Y-fy)))
-    # Estimate the spatial rate/distortion envelope directly from all
-    # requested frames. Never upsample a previously reduced texture.
-    if density<master:
-        for frame in frames:
-            source=crop(frame);reduced=source.resize((w*density,h*density),Image.Resampling.LANCZOS)
-            display=(max(1,round(w*pixelNeed)),max(1,round(h*pixelNeed)))
-            if distance(appearance(source.resize(display,Image.Resampling.LANCZOS)),appearance(reduced.resize(display,Image.Resampling.LANCZOS)))>tolerance:
-                density=master;break
+    # The registered master is the only source. Compare EVERY delivered
+    # frame against it at the actual high-DPI display lattice, so spatial
+    # reduction and codec error share one distortion envelope.
+    display=(max(1,round(w*pixelNeed)),max(1,round(h*pixelNeed)))
+    def displayed(im):
+        return appearance(im if im.size==display else im.resize(display,Image.Resampling.LANCZOS))
+    originals=[crop(frame) for frame in frames]
+    reference=[displayed(frame) for frame in originals]
+    for d in range(1,master):
+        target=(w*d,h*d)
+        if all(distance(ref,displayed(frame.resize(target,Image.Resampling.LANCZOS)))<=tolerance for frame,ref in zip(originals,reference)):
+            density=d
+            break
     pw,ph=w*density,h*density
     lo=max(1,math.ceil(n/max(1,16383//ph)));hi=min(n,16383//pw)
-    columns=min(range(lo,hi+1),key=lambda c:(c*math.ceil(n/c),c*pw+math.ceil(n/c)*ph))
+    # Minimize the longest decoded texture axis, then allocated cells.
+    # Avoid extremely long one-row atlases just to save one empty cell.
+    columns=min(range(lo,hi+1),key=lambda c:(max(c*pw,math.ceil(n/c)*ph),c*math.ceil(n/c)))
     rows=math.ceil(n/columns)
     atlas=Image.new('RGBA',(columns*pw,rows*ph))
-    for j,frame in enumerate(frames):
-        cell=crop(frame)
-        if density!=master:cell=cell.resize((pw,ph),Image.Resampling.LANCZOS)
+    for j,frame in enumerate(originals):
+        cell=frame if density==master else frame.resize((pw,ph),Image.Resampling.LANCZOS)
         atlas.paste(cell,((j%columns)*pw,(j//columns)*ph))
-    # Encode against the actual high-DPI appearance, not individual noisy
-    # subpixel RGB differences. Alpha stays exact; premultiplied color
-    # error is measured per cell so difficult gestures cannot be hidden
-    # by averaging them together with easy frames.
+    del originals
     cells=[(j%columns*pw,j//columns*ph,(j%columns+1)*pw,(j//columns+1)*ph) for j in range(n)]
-    reference=[appearance(atlas.crop(q)) for q in cells]
+    alpha=atlas.getchannel('A')
+    def acceptable(decoded):
+        if ImageChops.difference(alpha,decoded.getchannel('A')).getbbox():return False
+        return all(distance(ref,displayed(decoded.crop(q)))<=tolerance for q,ref in zip(cells,reference))
     def candidate(quality):
         buf=io.BytesIO()
         atlas.save(buf,'WEBP',quality=quality,alpha_quality=100,method=4,exact=False)
         packed=buf.getvalue()
         with Image.open(io.BytesIO(packed)) as original:decoded=original.convert('RGBA')
-        if ImageChops.difference(atlas.getchannel('A'),decoded.getchannel('A')).getbbox():return None
-        for q,ref in zip(cells,reference):
-            if distance(ref,appearance(decoded.crop(q)))>tolerance:return None
-        return packed
-    # Quality is searched around the source encoder's authored quality.
-    # The lowest accepted rate is found without always building a lossless
-    # atlas first; lossless is reserved for cases outside the codec envelope.
-    # Keep the existing per-frame distortion and exact alpha constraints.
-    # Try a smaller rate first; never trade away registered pixel fidelity.
+        return packed if acceptable(decoded) else None
+    def lossless(image):
+        buf=io.BytesIO();image.save(buf,'WEBP',lossless=True,method=4,exact=False)
+        return buf.getvalue()
+    # Search the low-rate branch only when the existing quality threshold
+    # already passes. A palette-coded lossless alternative can avoid
+    # chroma subsampling while keeping the delivered alpha plane exact.
     data=candidate(65)
-    if data is None:data=candidate(78)
-    if data is None:data=candidate(88)
-    if data is None:data=candidate(95)
-    if data is None:
-        buf=io.BytesIO();atlas.save(buf,'WEBP',lossless=True,method=4,exact=False)
-        data=buf.getvalue()
+    if data is not None:
+        smaller=candidate(40)
+        if smaller is None:smaller=candidate(55)
+        if smaller is not None and len(smaller)<len(data):data=smaller
+    else:
+        for quality in (78,88,95):
+            data=candidate(quality)
+            if data is not None:break
+    palette=atlas.convert('RGB').quantize(colors=256,method=Image.Quantize.FASTOCTREE,dither=Image.Dither.NONE).convert('RGBA')
+    palette.putalpha(alpha)
+    if acceptable(palette):
+        packed=lossless(palette)
+        if data is None or len(packed)<len(data):data=packed
+    if data is None:data=lossless(atlas)
     if role=='native' and density==master:
         original=(ROOT/'assets/naiwa'/c['file']).stat().st_size
         if len(data)>=original and atlas.width*atlas.height>=c['columns']*c['w']*c['rows']*c['h']*master*master:

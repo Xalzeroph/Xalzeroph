@@ -41,12 +41,12 @@ function qualifyScene(svg,prefix,textureIds){
   .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,style=>style.replace(/#([\w-]+)/g,(all,id)=>names.has(id)?'#'+lookup(id):all));
 }
 async function composeAnimated(rows,intrinsic,assets){
- const shared=new Map(),scenes=[],payloads=new Map();
+ const shared=new Map(),scenes=[],payloads=new Map(),inlineImages=new Map();
  let y=0,independentBytes=0;
  for(const [i,row] of rows.entries()){
   const {name,svg,w,h}=row,textureIds=new Map();
   const own=new Set();
-  const source=svg.replace(textureTag,(_,id,width,height,file)=>{
+  let source=svg.replace(textureTag,(_,id,width,height,file)=>{
    assets.generated.add(file);
    const key=[file,width,height].join('|'),sharedId='texture-'+hash(key).slice(0,32);
    textureIds.set(id,sharedId);own.add(key);
@@ -54,6 +54,14 @@ async function composeAnimated(rows,intrinsic,assets){
    return '';
   });
   if(/<image\b[^>]*\bhref="naiwa-texture-/.test(source))throw Error('Unresolved texture in '+name);
+  // Share embedded raster bytes across independently clickable tiles.
+  // Preserve each original x/y, clip, viewBox and physical image size.
+  source=source.replace(/<image x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)" xlink:href="(data:image\/webp;base64,[^"]+)"\/>/g,(_,x,y,width,height,uri)=>{
+   const key=hash(uri+'|'+width+'|'+height),id='inline-'+key.slice(0,32);
+   if(!inlineImages.has(key))inlineImages.set(key,{id,width,height,uri});
+   independentBytes+=uri.length;
+   return '<use href="#'+id+'" xlink:href="#'+id+'" x="'+x+'" y="'+y+'"/>';
+  });
   let scene=qualifyScene(source,'scene-'+i+'-',textureIds);
   const id=name.slice(0,-4);
   // Physical viewBox coordinates remain the original local geometry.
@@ -69,6 +77,7 @@ async function composeAnimated(rows,intrinsic,assets){
   independentBytes+=Buffer.byteLength(source);
  }
  const definitions=await Promise.all([...shared.values()].map(async ref=>'<image id="'+ref.id+'" width="'+ref.width+'" height="'+ref.height+'" href="'+await payloads.get(ref.file)+'"/>'));
+ for(const image of inlineImages.values())definitions.push('<image id="'+image.id+'" width="'+image.width+'" height="'+image.height+'" href="'+image.uri+'"/>');
  const {w,h}=rows[0],size=intrinsic?' width="'+w+'" height="'+h+'"':'';
  // A fragment overrides the intrinsic aspect ratio for width=100%.
  // Fixed-size native images instead retain an explicit root size.
@@ -81,7 +90,7 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
  const visible=visibility(pages),groups=new Map(),replacements=new Map();
  // Group animated surfaces by actual semantic ownership and co-visibility.
  // The hero remains its own group, and native intrinsic sizes never mix.
- const animatedGroups=new Map(),deliverySizes=new Map();
+ const animatedGroups=new Map(),deliverySizes=new Map(),traceGroups=new Map();
  let independentAnimatedBytes=0,animatedBytes=0,animatedDocuments=0,animatedSurfaces=0;
  for(const [name,mask] of visible){
   if(!name.endsWith('-naiwa.svg'))continue;
@@ -103,7 +112,26 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
   independentAnimatedBytes+=result.independentBytes;animatedBytes+=bytes;
   animatedSurfaces+=rows.length;animatedDocuments++;
  }
- const names=[...visible.keys()].filter(n=>!n.endsWith('-naiwa.svg')).sort();
+ // All local-link tiles for one selected view use one self-contained
+ // document. Native HTML anchors remain unchanged.
+ let traceBytes=0,traceIndependentBytes=0,traceDocuments=0;
+ for(const [name,mask] of visible){
+  if(!name.startsWith('living-traces-card-'))continue;
+  const svg=await assets.readText('assets/atelier/'+name),d=svg.match(dimensions);
+  if(!d)continue;
+  if(!traceGroups.has(mask))traceGroups.set(mask,[]);
+  traceGroups.get(mask).push({name,svg,w:Number(d[1]),h:Number(d[2])});
+ }
+ for(const [mask,rows] of traceGroups){
+  const result=await composeAnimated(rows,false,assets);
+  const name='delivery-traces-'+mask.toString(16)+'-'+hash(result.svg).slice(0,20)+'.svg';
+  assets.generated.add(name);
+  await assets.write(path.join(root,'assets','atelier',name),result.svg);
+  for(const row of rows)replacements.set(row.name,name+'#'+row.name.slice(0,-4));
+  const bytes=Buffer.byteLength(result.svg);deliverySizes.set(name,bytes);
+  traceBytes+=bytes;traceIndependentBytes+=result.independentBytes;traceDocuments++;
+ }
+ const names=[...visible.keys()].filter(n=>!n.endsWith('-naiwa.svg')&&!replacements.has(n)).sort();
  const rows=await Promise.all(names.map(async name=>({name,svg:await assets.readText('assets/atelier/'+name)})));
  for(const {name,svg} of rows){
   const d=svg.match(dimensions);
@@ -139,7 +167,7 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
   for(const [original,mask] of visible)if(mask&(1<<(index*4+i)))names.add((replacements.get(original)??original).split('#')[0]);
   metrics.push({file,viewport:mobile?'mobile':'desktop',theme:dark?'dark':'light',uniqueImages:names.size,bytes:[...names].reduce((n,name)=>n+(deliverySizes.get(name)??0),0),animatedBytes:[...names].filter(n=>n.startsWith('delivery-naiwa-')).reduce((n,name)=>n+deliverySizes.get(name),0)});
  }
- return {pages:rewritten,merged,sheets,metrics,animated:{surfaces:animatedSurfaces,documents:animatedDocuments,independentBytes:independentAnimatedBytes,bytes:animatedBytes}};
+ return {pages:rewritten,merged,sheets,metrics,animated:{surfaces:animatedSurfaces,documents:animatedDocuments,independentBytes:independentAnimatedBytes,bytes:animatedBytes},traces:{documents:traceDocuments,independentBytes:traceIndependentBytes,bytes:traceBytes}};
 }
 
 // Preserve relative references while composing previews, and address the

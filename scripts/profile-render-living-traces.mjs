@@ -1,3 +1,7 @@
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {fileURLToPath} from 'node:url';
+import {PROFILE_TYPOGRAPHY} from './profile-visual-contracts.mjs';
 import {resourceGlyph,resourceGlyphDefs} from './profile-trace-resources.mjs';
 import {readFileSync} from 'node:fs';
 import {hash} from './profile-platform-utils.mjs';
@@ -45,8 +49,22 @@ export function observatoryArt(theme,summary,observations){
 
 const portrait=readFileSync(new URL('../assets/naiwa/living-traces-original.webp',import.meta.url));
 const portraitGeometry=JSON.parse(readFileSync(new URL('../assets/naiwa/living-traces-original.json',import.meta.url),'utf8'));
-export const portraitInput=hash(portrait.toString('base64')+JSON.stringify(portraitGeometry));
-const portraitUri='data:image/webp;base64,'+portrait.toString('base64');
+const portraitRaster=JSON.parse(readFileSync(new URL('../assets/naiwa/appearance.json',import.meta.url),'utf8')).raster;
+export const portraitInput=hash(portrait.toString('base64')+JSON.stringify([portraitGeometry,portraitRaster.devicePixelRatio]));
+const portraitUri='data:image/webp;base64,'+portrait.toString('base64'),portraitCache=new Map();
+const runEncoder=promisify(execFile);
+function portraitDelivery(mobile,layout){
+ const p=layout.portrait,ratio=PROFILE_TYPOGRAPHY.renderedWidth[mobile?'mobile':'desktop']/layout.d.w*portraitRaster.devicePixelRatio;
+ const width=Math.max(1,Math.min(portraitGeometry.width,Math.ceil(p.w*ratio))),height=Math.max(1,Math.min(portraitGeometry.height,Math.ceil(p.h*ratio))),key=width+'x'+height;
+ if(!portraitCache.has(key))portraitCache.set(key,runEncoder(process.env.PROFILE_PYTHON||'python',[
+  '-c','from PIL import Image; import sys,io,base64; im=Image.open(sys.argv[1]).convert("RGBA"); im.thumbnail((int(sys.argv[2]),int(sys.argv[3])),Image.Resampling.LANCZOS); b=io.BytesIO(); im.save(b,"WEBP",lossless=True,method=6,exact=True); print(base64.b64encode(b.getvalue()).decode("ascii"))',
+  fileURLToPath(new URL('../assets/naiwa/living-traces-original.webp',import.meta.url)),String(width),String(height)
+ ],{maxBuffer:Math.max(1024*1024,portraitUri.length*2)}).then(({stdout})=>{
+  const uri='data:image/webp;base64,'+stdout.trim();
+  return uri.length<portraitUri.length?uri:portraitUri;
+ }));
+ return portraitCache.get(key);
+}
 const avatars=new Map();
 async function avatarFor(actor){
  if(!actor)return null;
@@ -165,7 +183,7 @@ export function traceCardLayout(l,theme,mobile,s){
 export async function traceCardArt(l,theme,mobile,s,key,layout=traceCardLayout(l,theme,mobile,s)){
  const {d,slices,h,portrait:p}=layout,{w,t,ty}=d,part=slices.find(v=>v.key===key);
  let body=resourceGlyphDefs+colonyFrame(d,h,p);
- if(p.y+p.h>part.top&&p.y<part.end&&p.x+p.w>part.left&&p.x<part.left+part.pixels)body+=image(portraitUri,p.x,p.y,p.w,p.h);
+ if(p.y+p.h>part.top&&p.y<part.end&&p.x+p.w>part.left&&p.x<part.left+part.pixels)body+=image(await portraitDelivery(mobile,layout),p.x,p.y,p.w,p.h);
  body+=part.body;
  if(part.avatar){
   const a=part.avatar,r=a.size/2,uri=await avatarFor(a.actor),id='visitor-avatar';
