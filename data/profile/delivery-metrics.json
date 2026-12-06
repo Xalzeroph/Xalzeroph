@@ -1,14 +1,14 @@
 {
-  "snapshot": "762bc43557dc96ce017a37c05fb60ebe5e87d9f88a844d83077f409b0609e781",
+  "snapshot": "8b691c327fbd73051ad98cc0020bce23c461118c1b2c9fc9baa5e393ced8618e",
   "views": [
     {
-      "instanceAnimationNodes": 1789,
-      "instanceRasterPixels": 342714071,
-      "uniqueRasterPixels": 342368795,
+      "instanceAnimationNodes": 1776,
+      "instanceRasterPixels": 342904183,
+      "uniqueRasterPixels": 342558907,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-0284c16fc147-ed91463c96c8a2a0a2df.svg",
-        "bytes": 7606717,
+        "name": "delivery-naiwa-0284c16fc147-2f290bde362f21945c9c.svg",
+        "bytes": 7603536,
         "animationNodes": 192,
         "rasterPixels": 20771042,
         "rasters": 15,
@@ -19,20 +19,20 @@
       "theme": "light",
       "uniqueImages": 79,
       "imageOccurrences": 452,
-      "heroBytes": 7606717,
-      "expandedBytes": 66190682,
-      "instanceDocumentBytes": 105059088,
-      "bytes": 100799803,
-      "animatedBytes": 100553728
+      "heroBytes": 7603536,
+      "expandedBytes": 65630504,
+      "instanceDocumentBytes": 104976829,
+      "bytes": 100717532,
+      "animatedBytes": 100471453
     },
     {
-      "instanceAnimationNodes": 1789,
-      "instanceRasterPixels": 342714071,
-      "uniqueRasterPixels": 342368795,
+      "instanceAnimationNodes": 1776,
+      "instanceRasterPixels": 342904183,
+      "uniqueRasterPixels": 342558907,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-ee6599a2de88-dcc70480acc52a6a5d6a.svg",
-        "bytes": 7606717,
+        "name": "delivery-naiwa-ee6599a2de88-7174f7d9c8e6c87a0dc3.svg",
+        "bytes": 7603536,
         "animationNodes": 192,
         "rasterPixels": 20771042,
         "rasters": 15,
@@ -43,11 +43,11 @@
       "theme": "dark",
       "uniqueImages": 79,
       "imageOccurrences": 452,
-      "heroBytes": 7606717,
-      "expandedBytes": 66143347,
-      "instanceDocumentBytes": 105004727,
-      "bytes": 100752417,
-      "animatedBytes": 100506420
+      "heroBytes": 7603536,
+      "expandedBytes": 65583169,
+      "instanceDocumentBytes": 104922468,
+      "bytes": 100670146,
+      "animatedBytes": 100424145
     },
     {
       "instanceAnimationNodes": 1320,
@@ -68,10 +68,10 @@
       "uniqueImages": 78,
       "imageOccurrences": 452,
       "heroBytes": 7230466,
-      "expandedBytes": 51732287,
-      "instanceDocumentBytes": 79954349,
-      "bytes": 75761347,
-      "animatedBytes": 75508504
+      "expandedBytes": 51732288,
+      "instanceDocumentBytes": 79954362,
+      "bytes": 75761348,
+      "animatedBytes": 75508501
     },
     {
       "instanceAnimationNodes": 1320,
@@ -92,10 +92,10 @@
       "uniqueImages": 78,
       "imageOccurrences": 452,
       "heroBytes": 7230466,
-      "expandedBytes": 51684952,
-      "instanceDocumentBytes": 79899988,
-      "bytes": 75713961,
-      "animatedBytes": 75461196
+      "expandedBytes": 51684953,
+      "instanceDocumentBytes": 79900001,
+      "bytes": 75713962,
+      "animatedBytes": 75461193
     },
     {
       "instanceAnimationNodes": 1546,
@@ -116,10 +116,10 @@
       "uniqueImages": 75,
       "imageOccurrences": 452,
       "heroBytes": 7708269,
-      "expandedBytes": 60495213,
-      "instanceDocumentBytes": 89793946,
-      "bytes": 85527794,
-      "animatedBytes": 85254137
+      "expandedBytes": 60495219,
+      "instanceDocumentBytes": 89793964,
+      "bytes": 85527800,
+      "animatedBytes": 85254139
     },
     {
       "instanceAnimationNodes": 1546,
@@ -140,10 +140,10 @@
       "uniqueImages": 75,
       "imageOccurrences": 452,
       "heroBytes": 7708269,
-      "expandedBytes": 60447872,
-      "instanceDocumentBytes": 89739573,
-      "bytes": 85480402,
-      "animatedBytes": 85206829
+      "expandedBytes": 60447878,
+      "instanceDocumentBytes": 89739591,
+      "bytes": 85480408,
+      "animatedBytes": 85206831
     },
     {
       "instanceAnimationNodes": 1225,
@@ -164,10 +164,10 @@
       "uniqueImages": 76,
       "imageOccurrences": 452,
       "heroBytes": 7818199,
-      "expandedBytes": 50596419,
-      "instanceDocumentBytes": 73168955,
-      "bytes": 68969200,
-      "animatedBytes": 68678044
+      "expandedBytes": 50596420,
+      "instanceDocumentBytes": 73168968,
+      "bytes": 68969201,
+      "animatedBytes": 68678041
     },
     {
       "instanceAnimationNodes": 1225,
@@ -188,17 +188,17 @@
       "uniqueImages": 76,
       "imageOccurrences": 452,
       "heroBytes": 7818199,
-      "expandedBytes": 50549078,
-      "instanceDocumentBytes": 73114582,
-      "bytes": 68921808,
-      "animatedBytes": 68630736
+      "expandedBytes": 50549079,
+      "instanceDocumentBytes": 73114595,
+      "bytes": 68921809,
+      "animatedBytes": 68630733
     }
   ],
   "animated": {
     "surfaces": 312,
     "documents": 312,
-    "independentBytes": 659882108,
-    "bytes": 659799594
+    "independentBytes": 659715684,
+    "bytes": 659635036
   },
   "traces": {
     "documents": 8,
