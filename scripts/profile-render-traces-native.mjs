@@ -5,18 +5,23 @@ const t=(l,en,zh)=>T(l,en,zh);
 const byKind=new Map(interactionCatalog.map(c=>[c[0],c]));
 const label=(l,k)=>{const c=byKind.get(k);return c?c[2].split(' / ')[l==='en'?0:1]:k;};
 const tr=(l,rows,cols=[t(l,'Metric','指标'),t(l,'Value','数值')])=>nativeTable(cols.map((label,i)=>({label,width:i?'35%':'65%',align:i?'right':'left'})),[{rows:rows.map(r=>r.map(v=>esc(String(v))))}]);
+const reactionRail=(l,reactions,url)=>{
+ const counts=Object.entries(reactionLabels).filter(([k])=>(reactions[k]??0)>0)
+  .map(([k,v])=>anchor(v[0]+' '+reactions[k],url));
+ const action=anchor(t(l,'React on GitHub ↗','添加表情 ↗'),url);
+ return '<sub>'+[...counts,action].join(' &nbsp; ')+'</sub>';
+};
 const record=(l,c,url)=>{
- const commentUrl=url+'#issuecomment-'+c.id;
- const user=c.login?'@'+c.login:t(l,'Visitor','访客');
- const avatar=c.actor?'<a href="'+esc('https://github.com/'+c.login)+'"><img src="https://avatars.githubusercontent.com/u/'+c.actor+'?s=64&amp;v=4" width="32" height="32" align="absmiddle" alt="'+esc(user)+'"></a> &nbsp; ':'';
+ const commentUrl=url+'#issuecomment-'+c.id,user=c.login?'@'+c.login:t(l,'Visitor','访客');
+ const avatar=c.actor&&c.login?'<a href="'+esc('https://github.com/'+c.login)+'"><img src="https://avatars.githubusercontent.com/u/'+c.actor+'?s=64&amp;v=4" width="28" height="28" align="absmiddle" alt="'+esc(user)+'"></a> &nbsp; ':'';
  const author=c.owner?' &nbsp;<sub>'+t(l,'Author','作者')+'</sub>':'';
- const time=esc(c.at.slice(0,16).replace('T',' '))+' UTC';
- const edited=c.updated!==c.at?' · '+t(l,'edited','已编辑'):'';
- const topic=c.kinds.filter(k=>k!=='conversation').map(k=>label(l,k)).join(' · ');
- const summary=topic?t(l,'Recognized topics: ','互动摘要：')+topic:t(l,'A comment in the conversation.','一条访客留言。');
- const reactions=Object.entries(reactionLabels).filter(([k])=>c.reactions[k]>0).map(([k,v])=>esc(v[0]+' '+c.reactions[k])).join(' &nbsp; ');
- return '<p>'+avatar+'<strong>'+anchor(user,commentUrl)+'</strong>'+author+' &nbsp;<sub>'+time+edited+'</sub></p>\n\n'
-  +'<blockquote><p>'+esc(summary)+'</p><p><sub>'+(reactions?reactions+' &nbsp;·&nbsp; ':'')+anchor(t(l,'View comment / reply','查看留言／回复'),commentUrl)+'</sub></p></blockquote>';
+ const time=esc(c.at.slice(0,16).replace('T',' '))+' UTC',edited=c.updated!==c.at?' · '+t(l,'edited','已编辑'):'';
+ const topics=c.kinds.filter(k=>k!=='conversation').map(k=>label(l,k));
+ const summary=topics.length?topics.join(' · '):t(l,'Joined the conversation','参与交流');
+ const related=[c.attachments?t(l,c.attachments+' attachment(s)',c.attachments+' 个附件'):'',c.replies?.length?t(l,'Reply','回复'):''].filter(Boolean);
+ return '<p>'+avatar+'<strong>'+anchor(user,commentUrl)+'</strong>'+author+' &nbsp;<sub>'+time+edited+'</sub><br>\n'
+  +'<sub>'+esc(t(l,'Activity summary · ','互动摘要 · ')+[summary,...related].join(' · '))+'</sub><br>\n'
+  +reactionRail(l,c.reactions,commentUrl)+' &nbsp; <sub>'+anchor(t(l,'Reply ↗','回复 ↗'),commentUrl)+'</sub></p>';
 };
 const heading=(l,en,zh)=>'<h4>'+esc(t(l,en,zh))+'</h4>';
 const empty=(l,en,zh)=>'<p>'+esc(t(l,en,zh))+'</p>';
@@ -58,25 +63,25 @@ export function traceObservations(world){
 export function livingTracesSection(l,I,s){
  const L=(en,zh)=>t(l,en,zh),url=I.profileUrl+'/'+I.login+'/issues/'+s.issue;
  const stats='<table width="100%"><thead><tr><th align="left">'+L('Simulated activity','模拟活动')+'</th><th align="right">'+L('Desktop','桌面')+'</th><th align="right">'+L('Mobile','移动')+'</th></tr></thead><tbody>'+statRows.map(([k,en,zh])=>'<tr><td>'+esc(L(en,zh))+'</td><td align="right">'+stat('desktop',k)+'</td><td align="right">'+stat('mobile',k)+'</td></tr>').join('\n')+'</tbody></table>';
- const real=tr(l,[[L('Commenting visitors','留言访客'),s.visitors],[L('Messages','留言'),s.comments],[L('Author replies','作者回复'),s.ownerReplies],[L('Issue reactions','主题表情'),s.reactionCount],[L('Comment reactions','留言表情'),s.commentReactions],[L('Recognized reply links','已识别引用关系'),s.replyCount],[L('Mention links','提及关系'),s.mentionCount],[L('Media attachments','媒体附件'),s.attachmentCount],[L('Visitor relationships','访客关系'),s.relationshipCount]]);
- const response=tr(l,Object.entries(reactionLabels).map(([k,c])=>[c[0]+' '+c[l==='en'?1:2],(s.reactionBreakdown[k]??0)]),[L('Reaction','表情'),L('Count','次数')]);
+ const real=tr(l,[[L('Commenting visitors','留言访客'),s.visitors],[L('Messages','留言'),s.comments],[L('Author replies','作者回复'),s.ownerReplies],[L('Issue reactions','主题表情'),s.reactionCount],[L('Comment reactions','留言表情'),s.commentReactions],[L('Recognized reply links','已识别引用关系'),s.replyCount],[L('Mention links','提及关系'),s.mentionCount],[L('Media attachments','媒体附件'),s.attachmentCount],[L('Visitor relationships','访客关系'),s.relationshipCount],[L('Identified reactors','已识别表情参与者'),s.reactors],[L('Reaction relationships','表情互动关系'),s.reactionRelationships],[L('Reaction identity coverage','表情身份解析覆盖率'),s.reactionIdentityCoverage]]);
+ const response='<p>'+Object.entries(reactionLabels).map(([k,c])=>'<span>'+esc(c[0]+' '+c[l==='en'?1:2])+' <b>'+esc(String(s.reactionBreakdown[k]??0))+'</b></span>').join(' &nbsp;·&nbsp; ')+'</p>';
  const observed=interactionCatalog.filter(c=>s.counts[c[0]]).map(c=>[c[1]+' '+label(l,c[0]),s.counts[c[0]]]);
  const journal=s.recent.length?s.recent.map(c=>record(l,c,url)).join('\n\n'):empty(l,'No visitor messages yet. Be the first to leave a trace.','尚无访客留言，欢迎留下第一份印记。');
  const gifts=interactionCatalog.filter(c=>c[3]==='gift'&&s.inventory[c[0]]).map(c=>[c[1]+' '+label(l,c[0]),s.inventory[c[0]].count,s.inventory[c[0]].visitors]);
  const inventory=gifts.length?'<table width="100%"><thead><tr><th align="left">'+L('Gift category','礼物类别')+'</th><th align="right">'+L('Records','记录')+'</th><th align="right">'+L('Contributors','赠送者')+'</th></tr></thead><tbody>'+gifts.map(g=>'<tr>'+g.map((v,i)=>'<td'+(i?' align="right"':'')+'>'+esc(String(v))+'</td>').join('')+'</tr>').join('\n')+'</tbody></table>':empty(l,'No gifts yet.','暂无礼物。');
  const knowledge=s.knowledge.length?s.knowledge.map(r=>'<p>'+anchor(r.label,r.url)+' &nbsp; <sub>'+anchor(L('Source comment','来源留言'),url+'#issuecomment-'+r.comment)+'</sub></p>').join('\n'):empty(l,'No shared resources yet.','暂无分享资源。');
- const discussion='<p><strong>'+L('Conversation','留言区')+'</strong> &nbsp;<sub>'+esc(String(s.comments))+' '+L(s.comments===1?'comment':'comments','条留言')+' · '+esc(String(s.reactionCount+s.commentReactions))+' '+L('reactions','个表情')+'</sub></p>';
- const feed=s.recent.length?journal+'\n\n<p><sub>'+L('Recent comments · summaries only; originals remain on GitHub.','近期留言 · 此处仅展示互动摘要，原文保留在 GitHub。')+'</sub></p>':
+ const discussion='<p><strong>'+L('Conversation','留言区')+'</strong> &nbsp;<sub>'+esc(String(s.comments))+' '+L(s.comments===1?'comment':'comments','条留言')+' · '+esc(String(s.visitors))+' '+L('visitors','位留言访客')+'</sub><br>\n'+reactionRail(l,s.issueReactions,url)+'</p>';
+ const feed=s.recent.length?journal:
   '<p align="center"><sub>'+L('No comments yet. Be the first to say hello.','还没有留言，欢迎第一个来打招呼。')+'</sub></p>';
  return [
   picture('living-traces-'+l,L('Living Traces','生命印记')),
   discussion,
   picture('living-traces-comment-'+l,L('Open the GitHub comment editor','打开 GitHub 评论编辑器'),url+'#issue-comment-box'),
   feed,
-  '<p align="right"><sub>'+anchor(L('View conversation on GitHub ↗','查看 GitHub 完整讨论 ↗'),url)+'</sub></p>',
+  s.comments?'<p align="right"><sub>'+anchor(L('View conversation on GitHub ↗','在 GitHub 查看完整讨论 ↗'),url)+'</sub></p>':'',
   details(L('Colony observatory','群落生态观测'),heading(l,'Real interactions','真实互动')+'\n\n'+real+'\n\n'+heading(l,'Reaction distribution','表情分布')+'\n\n'+response+(observed.length?'\n\n'+heading(l,'Recognized interactions','已识别互动')+'\n\n'+tr(l,observed):'')+'\n\n'+heading(l,'Published colony simulation','已发布群落模拟')+'\n\n'+stats+'\n\n<sub>'+L('Dark-theme reference trajectories for each viewport. Movement share and stationary spell are measured from compiled intervals, not visitor screen activity.','各设备深色主题参考轨迹。移动占比与原地活动时长来自编译轨迹，不代表访客屏幕实际活动。')+'</sub>'),
-  details(L('Gifts and discoveries','礼物与发现'),heading(l,'Received gift records','收到的礼物记录')+'\n\n'+inventory+'\n\n<sub>'+L('Counts are recognized gift intents, not proof of consumption or use.','数量为识别到的赠礼意图，不代表已被食用或使用。')+'</sub>\n\n'+heading(l,'Shared knowledge','共享知识')+'\n\n'+knowledge)
- ].join('\n\n');
+  details(L('Gifts and discoveries','礼物与发现'),heading(l,'Received gift records','收到的礼物记录')+'\n\n'+inventory+'\n\n<sub>'+L('Gift records are recognized intentions; physical use is not yet simulated.','礼物记录来自识别到的赠礼意图，尚未模拟实体使用。')+'</sub>\n\n'+heading(l,'Shared knowledge','共享知识')+'\n\n'+knowledge)
+ ].filter(Boolean).join('\n\n');
 }
 export function populateTraceStatistics(pages,observations){
  return pages.map(([file,markup])=>[file,markup.replace(/TRACE_STAT_(desktop|mobile)_([a-z]+)/g,(_,viewport,key)=>esc(String(observations[[file,viewport,'dark'].join('|')]?.[key]??'—')))]);
