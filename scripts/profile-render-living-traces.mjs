@@ -44,7 +44,7 @@ export function observatoryArt(theme,summary,observations){
  const sample=observations[['README.md','desktop',theme].join('|')];
  const stats=[
  ['Commenting visitors',summary.visitors],['Messages',summary.comments],['Issue reactions',summary.reactionCount],['Owner replies',summary.ownerReplies],
- ['Population · 模拟种群',sample?.population??'—'],['Habitat coverage · 空间覆盖',sample?.coverage??'—'],['Movement share · 移动占比',sample?.moving??'—'],['Encounters · 相遇',sample?.encounters??'—']
+ ['Population · 模拟种群',sample?.population??'—'],['Habitat coverage · 空间覆盖',sample?.coverage??'—'],['Movement share · 移动占比',sample?.moving??'—'],['Encounters · 相遇',sample?.encounters??'—'],['Placed gifts · 资源种类',sample?.resources??0],['Resource visits · 资源停留',sample?.discoveries??0]
  ];
  const cols=4,cell=inner/cols;
  let y=p+ty.title,b=text(p,y,'Colony Observatory · 群落观测',ty.title,t.ink,{weight:650});

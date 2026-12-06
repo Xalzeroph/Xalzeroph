@@ -136,8 +136,8 @@ export function summarizeTraces(state,date){
    counts.set(kind,(counts.get(kind)||0)+1);
    actor.set(kind,(actor.get(kind)||0)+freshness);
    if(byKind.get(kind)?.[3]==='gift'){
-    let g=inventory.get(kind);if(!g)inventory.set(kind,g={count:0,actors:new Set(),recent:0});
-    g.count++;g.actors.add(row.actor);g.recent+=freshness;
+    let g=inventory.get(kind);if(!g)inventory.set(kind,g={count:0,actors:new Set(),recent:0,first:row.at,last:row.updated,source:row.id});
+    g.count++;g.actors.add(row.actor);g.recent+=freshness;if(row.at<g.first)g.first=row.at;if(row.updated>g.last){g.last=row.updated;g.source=row.id;}
    }
   }
   for(const r of row.repositories)repositories.set(r,(repositories.get(r)||0)+freshness);
@@ -169,7 +169,7 @@ export function summarizeTraces(state,date){
  const resources=[];for(const item of knowledge.values()){const i=resources.findIndex(v=>newer(item.row,v.row));if(i>=0)resources.splice(i,0,item);else if(resources.length<conversationPreviewRows)resources.push(item);if(resources.length>conversationPreviewRows)resources.pop();}
  return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,tasks,knowledgeCount:knowledge.size,relationshipCount:relations.size,reactors:reactors.size,reactionRelationships:reactionRelations.size,issueReactions:state.reactions,reactionIdentityCoverage:reactionCount+commentReactions?(100*identifiedReactions/(reactionCount+commentReactions)).toFixed(1)+'%':'—',
   counts:Object.fromEntries(counts),repositories:Object.fromEntries(repositories),
-  inventory:Object.fromEntries([...inventory].map(([k,g])=>[k,{count:g.count,visitors:g.actors.size,weight:g.recent}])),
+  inventory:Object.fromEntries([...inventory].map(([k,g])=>[k,{count:g.count,visitors:g.actors.size,weight:g.recent,first:g.first,last:g.last,source:g.source}])),
   recent:recent.map(record),
   knowledge:resources.map(({row,...r})=>({...r,comment:row.id})),
   latest:latest?record(latest):null};

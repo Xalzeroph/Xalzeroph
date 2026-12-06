@@ -38,7 +38,7 @@ const statRows=[
  ['clips','Distinct motion clips used','使用的不同动作片段'],
  ['encounters','Encounters','模拟相遇'],
  ['social','Social responses','模拟社交响应'],
- ['period','Nominal cycle (s)','名义循环周期（秒）']
+ ['period','Nominal cycle (s)','名义循环周期（秒）'],['resources','Placed resource kinds','已放置资源种类'],['discoveries','Resource visits','资源附近停留次数'],['remembered','Frogs remembering resources','具有资源记忆的奶蛙']
 ];
 export function traceObservations(world){
  const out={};
@@ -56,7 +56,10 @@ export function traceObservations(world){
    }
   }
   const percent=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
-  out[[w.file,w.viewport,w.theme].join('|')]={population:w.population,residents:w.members.filter(a=>a.home).length,explorers:w.members.filter(a=>!a.home).length,visited:w.visitedSurfaces,eligible:w.eligible,coverage:percent(w.visitedSurfaces,w.eligible),moving:percent(moving,elapsed),stationary:longest.toFixed(1),clips:clips.size,encounters:w.encounters.length,social:w.reactions.length,period:w.duration.toFixed(1)};
+  const resourcesByKind={};for(const r of w.resources??[])resourcesByKind[r.kind]={visits:0,seconds:0};
+  for(const visit of w.resourceVisits??[]){const row=resourcesByKind[visit.kind];if(row){row.visits++;row.seconds+=visit.seconds;}}
+  const remembered=Object.keys(w.resourceHistory?.next??{}).length;
+  out[[w.file,w.viewport,w.theme].join('|')]={population:w.population,residents:w.members.filter(a=>a.home).length,explorers:w.members.filter(a=>!a.home).length,visited:w.visitedSurfaces,eligible:w.eligible,coverage:percent(w.visitedSurfaces,w.eligible),moving:percent(moving,elapsed),stationary:longest.toFixed(1),clips:clips.size,encounters:w.encounters.length,social:w.reactions.length,period:w.duration.toFixed(1),resources:w.resources?.length??0,discoveries:w.resourceVisits?.length??0,remembered,resourcesByKind};
  }
  return out;
 }
@@ -68,7 +71,10 @@ export function livingTracesSection(l,I,s){
  const observed=interactionCatalog.filter(c=>s.counts[c[0]]).map(c=>[c[1]+' '+label(l,c[0]),s.counts[c[0]]]);
  const journal=s.recent.length?[...s.recent].reverse().map(c=>record(l,c,url)).join('\n\n'):empty(l,'No visitor messages yet. Be the first to leave a trace.','尚无访客留言，欢迎留下第一份印记。');
  const gifts=interactionCatalog.filter(c=>c[3]==='gift'&&s.inventory[c[0]]).map(c=>[c[1]+' '+label(l,c[0]),s.inventory[c[0]].count,s.inventory[c[0]].visitors]);
- const inventory=gifts.length?'<table width="100%"><thead><tr><th align="left">'+L('Gift category','礼物类别')+'</th><th align="right">'+L('Records','记录')+'</th><th align="right">'+L('Contributors','赠送者')+'</th></tr></thead><tbody>'+gifts.map(g=>'<tr>'+g.map((v,i)=>'<td'+(i?' align="right"':'')+'>'+esc(String(v))+'</td>').join('')+'</tr>').join('\n')+'</tbody></table>':empty(l,'No gifts yet.','暂无礼物。');
+ const inventory=gifts.length?'<table width="100%"><thead><tr><th align="left">'+L('Gift','礼物')+'</th><th align="right">'+L('Records','记录')+'</th><th align="right">'+L('Contributors','赠送者')+'</th><th align="right">'+L('Visits D / M','停留 桌／移')+'</th></tr></thead><tbody>'+interactionCatalog.filter(c=>c[3]==='gift'&&s.inventory[c[0]]).map(c=>{
+ const row=s.inventory[c[0]],name=c[1]+' '+label(l,c[0]);
+ return '<tr><td>'+anchor(name,url+'#issuecomment-'+row.source)+'</td><td align="right">'+esc(String(row.count))+'</td><td align="right">'+esc(String(row.visitors))+'</td><td align="right">TRACE_RESOURCE_desktop_'+c[0]+' / TRACE_RESOURCE_mobile_'+c[0]+'</td></tr>';
+ }).join('\n')+'</tbody></table>':empty(l,'No gifts yet.','暂无礼物。');
  const knowledge=s.knowledge.length?s.knowledge.map(r=>'<p>'+anchor(r.label,r.url)+' &nbsp; <sub>'+anchor(L('Source','来源'),url+'#issuecomment-'+r.comment)+'</sub></p>').join('\n')+(s.knowledgeCount>s.knowledge.length?'<p><sub>'+anchor(L('More shared resources in the conversation ↗','在讨论中查看其他分享 ↗'),url)+'</sub></p>':''):empty(l,'No shared resources yet.','暂无分享资源。');
  const issueRail=reactionRail(s.issueReactions);
  const discussion='<p><strong>'+L('Conversation','留言区')+'</strong> &nbsp;<sub>'+esc(String(s.comments))+' '+L(s.comments===1?'comment':'comments','条留言')+' · '+esc(String(s.visitors))+' '+L('visitors','位留言访客')+' &nbsp;·&nbsp; '+anchor(L('Open discussion ↗','打开讨论 ↗'),url)+'</sub>'
@@ -81,10 +87,11 @@ export function livingTracesSection(l,I,s){
   discussion,
   feed,
   picture('living-traces-comment-'+l,L('Open the GitHub comment editor','打开 GitHub 评论编辑器'),url+'#issue-comment-box'),
+  gifts.length?picture('living-traces-habitat-'+l,L('Visitor garden — gifts from the conversation','访客花园 — 来自留言的礼物')):'',
   details(L('Colony observatory','群落生态观测'),'<p><b>'+esc(String(s.visitors))+'</b> '+L('commenting visitors','位留言访客')+' &nbsp;·&nbsp; <b>'+esc(String(s.comments))+'</b> '+L('comments','条留言')+' &nbsp;·&nbsp; <b>'+esc(String(s.reactionCount+s.commentReactions))+'</b> '+L('reactions','个表情')+'</p>\n\n'+heading(l,'Published colony simulation','已发布群落模拟')+'\n\n'+stats+'\n\n'+details(L('Interaction breakdown','互动明细'),real+'\n\n'+response+(observed.length?'\n\n'+tr(l,observed):''))+'\n\n<sub>'+L('Dark-theme reference trajectories for each viewport. Movement share and stationary spell are measured from compiled intervals, not visitor screen activity.','各设备深色主题参考轨迹。移动占比与原地活动时长来自编译轨迹，不代表访客屏幕实际活动。')+'</sub>'),
-  details(L('Gifts and discoveries','礼物与发现'),heading(l,'Received gift records','收到的礼物记录')+'\n\n'+inventory+'\n\n<sub>'+L('Gift records are recognized intentions; physical use is not yet simulated.','礼物记录来自识别到的赠礼意图，尚未模拟实体使用。')+'</sub>\n\n'+heading(l,'Shared knowledge','共享知识')+'\n\n'+knowledge)
+  details(L('Gifts and discoveries','礼物与发现')+(gifts.length?' · '+gifts.length+' '+L('kinds','类礼物'):'')+(s.knowledgeCount?' · '+s.knowledgeCount+' '+L('resources','份知识资源'):''),heading(l,'Received gift records','收到的礼物记录')+'\n\n'+inventory+'\n\n<sub>'+L('Gift records shape the visitor garden. Resource visits are observed in the published simulation; they do not establish physical consumption or wearing.','礼物记录塑造访客花园；资源附近停留来自实际编译轨迹，不代表已经食用或穿戴。')+'</sub>\n\n'+heading(l,'Shared knowledge','共享知识')+'\n\n'+knowledge)
  ].filter(Boolean).join('\n\n');
 }
 export function populateTraceStatistics(pages,observations){
- return pages.map(([file,markup])=>[file,markup.replace(/TRACE_STAT_(desktop|mobile)_([a-z]+)/g,(_,viewport,key)=>esc(String(observations[[file,viewport,'dark'].join('|')]?.[key]??'—')))]);
+ return pages.map(([file,markup])=>[file,markup.replace(/TRACE_STAT_(desktop|mobile)_([a-z]+)/g,(_,viewport,key)=>esc(String(observations[[file,viewport,'dark'].join('|')]?.[key]??'—'))).replace(/TRACE_RESOURCE_(desktop|mobile)_([a-z]+)/g,(_,viewport,kind)=>esc(String(observations[[file,viewport,'dark'].join('|')]?.resourcesByKind?.[kind]?.visits??0)))]);
 }

@@ -1,3 +1,4 @@
+import {resourceSites,chooseResourcePerch,resourceLayer,observeResources,resourceMemory} from './profile-trace-resources.mjs';
 import fs from 'node:fs/promises';
 import {readTraces,summarizeTraces} from './profile-living-traces.mjs';
 import {readFileSync} from 'node:fs';
@@ -142,7 +143,7 @@ function floorRange(s,side,random){
  const lo=g.lo+g.halfWidth,hi=g.hi-g.halfWidth;
  if(hi<=lo)return null;
  // Full connected floor. Both entrances can reach any point on it.
- return {perch:lo+(hi-lo)*random()};
+ return {perch:chooseResourcePerch(s,lo,hi,random)};
 }
 // Derive two reachable upright perches from the physical floor interval.
  // The minimum separation is the actual horizontal body envelope, not
@@ -1374,11 +1375,13 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const role=entry.chapter?.id??(anchor?'cosmos':null);
     return {entry,name,viewport,theme,svg,w,h,size,ledge,home,role,territory:entry.territory,scope:entry.scope,activity:surfaceActivity(entry,markup,model.activity,byName),input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,envelope,manifest.unit,ledge)};
    }));
+   const priorResourceHistory=previousWorld.worlds.find(w=>w.file===file&&w.viewport===viewport&&w.theme===theme)?.resourceHistory;
+   for(const s of surfaces)if(s.entry.variants?.some(v=>v.name.startsWith('living-traces-habitat-')))s.resources=resourceSites(s,model.activity.visitor.inventory,priorResourceHistory,model.activity.asOf);
    const seed=JSON.stringify([identity,viewport,file,model.activity.asOf,surfaces.map(s=>[s.w,s.h])]);
    // Planning observes only registered geometry and the seed. Appearance
    // is applied after scheduling, so equivalent theme variants share one
    // colony computation without sharing their SVG image clocks.
-   const planKey=JSON.stringify([seed,surfaces.map(s=>[s.entry.at,s.entry.end,s.entry.depth,s.w,s.h,s.size,s.ledge,s.home,s.scope,s.geometry,s.activity])]);
+   const planKey=JSON.stringify([seed,surfaces.map(s=>[s.entry.at,s.entry.end,s.entry.depth,s.w,s.h,s.size,s.ledge,s.home,s.scope,s.geometry,s.activity,s.resources])]);
    let colony=colonyCache.get(planKey);
    if(!colony){
    const random=randomStream(seed),demography=population(surfaces,random),target=demography.count,homes=surfaces.filter(s=>s.home);
@@ -1568,7 +1571,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    }
    for(const s of surfaces){
     const actors=actorsBySurface.get(s.name)??[];
-    if(!actors.length)continue;
+    if(!actors.length&&!s.resources?.length)continue;
     for(const a of actors)all.push({file:s.name,actor:a.id,anchored:a.anchored,role:a.role,dimensions:[s.w,s.h],size:s.size,intervals:a.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))});
     const name=s.name.replace(/\.svg$/,'-naiwa.svg');
     if(!replacements.has(s.entry))replacements.set(s.entry,[]);
@@ -1576,9 +1579,11 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const pixelNeed=policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit;
     const textureLinks=collectWardrobe(actors,manifest,motion,wardrobeDemand,model.activity.palettes,pixelNeed);
     const used=actorClips(actors);
-    jobs.push({name,input:hash(JSON.stringify([naiwaSignature,s.input,manifest.unit,motionHash,appearanceHash,used.map(n=>[n,manifest.clips[n]]),actors,duration,textureLinks])),prepare:()=>{for(const clips of Object.values(textureLinks))for(const id of Object.values(clips))activeWardrobeDemand.set(id,wardrobeDemand.get(id));},render:async()=>overlay(s.svg,s,actors,duration,manifest,atlas,theme,motion,programs,Object.keys(textureLinks).length?resolveWardrobe(textureLinks,await wardrobe()):{})});
+    jobs.push({name,signature:naiwaSignature,input:hash(JSON.stringify([hash(s.svg),manifest.unit,motionHash,appearanceHash,used.map(n=>[n,manifest.clips[n]]),actors,duration,textureLinks,s.resources])),prepare:()=>{for(const clips of Object.values(textureLinks))for(const id of Object.values(clips))activeWardrobeDemand.set(id,wardrobeDemand.get(id));},render:async()=>{const authored=s.resources?.length?s.svg.replace(/<\/svg>\s*$/,resourceLayer(s,theme)+'</svg>\n'):s.svg;return actors.length?overlay(authored,s,actors,duration,manifest,atlas,theme,motion,programs,Object.keys(textureLinks).length?resolveWardrobe(textureLinks,await wardrobe()):{}):authored;}});
    }
-   worlds.push({file,viewport,theme,eligible,graph,activeSurfaces:surfaces.length,visitedSurfaces:actorsBySurface.size,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,territory:s.territory,region:s.scope,role:s.role,visited:actorsBySurface.has(s.name),activity:s.activity,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],texturePixelNeed:policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit,ledge:s.ledge})),demography:{expected:demography.expected,residents:demography.resident,explorers:demography.explorers,probabilities:demography.probabilities},meetingSites:meetingSiteCount,gatheringCapacities,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,relationships:colony.relationships,coverage:colony.coverage,idle:colony.idle,memory:colony.memory,radius,distribution,members:members.map(a=>({id:a.id,identity:a.identity,disposition:colony.dispositions.get(a.identity)??colony.dispositions.get(null),learned:colony.learned.get(a.identity),anchored:a.startPhase!==undefined,role:a.role,home:a.home,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.filter(p=>p.segments.length).map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   const resourceVisits=observeResources(surfaces,members);
+   const resourceHistory=resourceMemory(priorResourceHistory,model.activity.asOf,model.activity.visitor.inventory,resourceVisits);
+   worlds.push({file,viewport,theme,resourceVisits,resourceHistory,resources:surfaces.flatMap(s=>(s.resources??[]).map(r=>({...r,surface:s.name}))),eligible,graph,activeSurfaces:surfaces.length,visitedSurfaces:actorsBySurface.size,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,territory:s.territory,region:s.scope,role:s.role,visited:actorsBySurface.has(s.name),activity:s.activity,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],texturePixelNeed:policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit,ledge:s.ledge})),demography:{expected:demography.expected,residents:demography.resident,explorers:demography.explorers,probabilities:demography.probabilities},meetingSites:meetingSiteCount,gatheringCapacities,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,relationships:colony.relationships,coverage:colony.coverage,idle:colony.idle,memory:colony.memory,radius,distribution,members:members.map(a=>({id:a.id,identity:a.identity,disposition:colony.dispositions.get(a.identity)??colony.dispositions.get(null),learned:colony.learned.get(a.identity),anchored:a.startPhase!==undefined,role:a.role,home:a.home,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.filter(p=>p.segments.length).map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   let cursor=0;const parts=[];

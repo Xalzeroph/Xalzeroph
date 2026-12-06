@@ -30,7 +30,7 @@ export function createAssetStore(ROOT){
  const cacheFile=path.join(ROOT,'data','profile','render-cache.json');
  const prior=fs.readFile(cacheFile,'utf8').then(JSON.parse).catch(()=>({}));
  const existingFiles=fs.readdir(A).then(files=>new Set(files));
- const jobKey=(job,signature)=>hash(JSON.stringify([signature,job.name,job.input]));
+ const jobKey=(job,signature)=>hash(JSON.stringify([job.signature??signature,job.name,job.input]));
  const resolve=async(job,signature)=>{
   const [previous,existing]=await Promise.all([prior,existingFiles]);
   if(previous[job.name]===jobKey(job,signature)&&existing.has(job.name))return fs.readFile(path.join(A,job.name),'utf8');
