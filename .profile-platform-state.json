@@ -1,9 +1,9 @@
 {
   "version": 5,
   "hubHash": "573a941711807e5168e8fc96756e3a6ebf60f1ab939321f06e0fe818a3111f5a",
-  "sourceHash": "0ff407a65e0fdd5886ba477ed9cf9343f1d416f4919a0648e5342af5a4139708",
+  "sourceHash": "9ca500d371d9b3b9c0442aeb45b25f7901b8d93b846c21d70fdb8a29ee0f0ebd",
   "snapshot": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 5,
     "following": 6,
@@ -85,8 +85,8 @@
       "stars": 13,
       "forks": 4,
       "active30": 3,
-      "contributions365": 2152,
-      "activeDays365": 49,
+      "contributions365": 2191,
+      "activeDays365": 50,
       "releases": 4,
       "externalPullRequests": 0
     },
@@ -692,7 +692,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-05T20:07:19Z",
+            "pushedAt": "2026-12-05T20:32:25Z",
             "stars": 0,
             "forks": 0,
             "archived": false,
@@ -709,7 +709,7 @@
             "license": "",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-19T17:17:16Z",
-            "pushedAt": "2026-12-05T12:33:56Z",
+            "pushedAt": "2026-12-05T20:52:16Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -3470,7 +3470,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7841,
+            "stars": 7842,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -3481,7 +3481,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8798,
+            "stars": 8799,
             "commits": 3,
             "pullRequests": 5,
             "reviews": 0,
@@ -3492,7 +3492,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50563,
+            "stars": 50567,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -3514,7 +3514,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19390,
+            "stars": 19392,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3525,7 +3525,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 94946,
+            "stars": 94961,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3536,7 +3536,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26722,
+            "stars": 26725,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3547,7 +3547,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24867,
+            "stars": 24868,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -3559,19 +3559,15 @@
     },
     "activity": {
       "current": {
-        "from": "2025-12-06T00:00:00.000Z",
-        "to": "2026-12-05T23:59:59.000Z",
+        "from": "2025-12-07T00:00:00.000Z",
+        "to": "2026-12-06T23:59:59.000Z",
         "summary": {
-          "total": 2152,
-          "activeDays": 49,
+          "total": 2191,
+          "activeDays": 50,
           "maxDay": 491,
           "longestStreak": 15
         },
         "days": [
-          [
-            "2025-12-06",
-            0
-          ],
           [
             "2025-12-07",
             0
@@ -5026,13 +5022,17 @@
           ],
           [
             "2026-12-05",
-            80
+            83
+          ],
+          [
+            "2026-12-06",
+            36
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-06T00:00:00.000Z",
-        "to": "2025-12-05T23:59:59.999Z",
+        "from": "2024-12-07T00:00:00.000Z",
+        "to": "2025-12-06T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -5040,10 +5040,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-06",
-            0
-          ],
           [
             "2024-12-07",
             0
@@ -6499,6 +6495,10 @@
           [
             "2025-12-05",
             0
+          ],
+          [
+            "2025-12-06",
+            0
           ]
         ]
       },
@@ -6685,9 +6685,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.9007162613658384,
-            "entropy": 0.9843349486161355,
-            "targetCoverage": 0.9374935917785817
+            "coverage": 0.9007044911231984,
+            "entropy": 0.9843279400360506,
+            "targetCoverage": 0.9374924704057681
           },
           "languages": {
             "count": 1,
@@ -6703,7 +6703,7 @@
           },
           "recentRepositories": {
             "count": 6,
-            "coverage": 0.9761043162783734,
+            "coverage": 0.9761043162783735,
             "entropy": 0.9240370047831952,
             "targetCoverage": 0.9278459207653112
           },
@@ -6829,5 +6829,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-05T20:07:43.914Z"
+  "generatedAt": "2026-12-06T01:40:54.592Z"
 }
