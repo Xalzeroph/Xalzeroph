@@ -121,23 +121,30 @@ def head_path(geometries,pairs):
     return path[::-1]
 
 def crown(g,head,r,offset=0.):
-    # A frog crawling on its belly still has an upward crown: the torso
-    # longitudinal axis is not a headwear rotation. Attach to the local
-    # upper silhouette near the tracked head, with the contour tangent.
+    # Restrict contacts to actual head-neighborhood foreground columns.
+    # A requested side offset can never fall back to a floating point.
     mask=g['mask'];H,W=mask.shape
-    x=float(np.clip(head[0]+offset*r,0,W-1));y=float(np.clip(head[1],0,H-1))
-    def top(px):
-        i=int(np.clip(round(px),0,W-1));j=int(round(y))
-        if not mask[j,i]:
-            hits=np.flatnonzero(mask[:,i])
-            if not len(hits):return y-r
-            j=int(hits[np.argmin(np.abs(hits-y))])
+    y=float(np.clip(head[1],0,H-1))
+    lo=max(0,math.floor(y-r));hi=min(H,math.ceil(y+r)+1)
+    columns=np.flatnonzero(mask[lo:hi].any(axis=0))
+    if not len(columns):columns=np.flatnonzero(mask.any(axis=0))
+    target=float(np.clip(head[0]+offset*r,0,W-1))
+    x=int(columns[np.argmin(np.abs(columns-target))])
+    def top(i):
+        hits=np.flatnonzero(mask[:,i])
+        j=int(hits[np.argmin(np.abs(hits-y))])
         while j>0 and mask[j-1,i]:j-=1
         return float(j)
-    d=max(1.,r*.4)
-    y0=top(x);slope=(top(x+d)-top(x-d))/(2*d)
-    slope=float(np.clip(slope,-.75,.75))
-    cross=np.array([1.,slope],np.float32);cross/=np.linalg.norm(cross)
+    y0=top(x)
+    local=columns[np.abs(columns-x)<=max(1.,r*.4)]
+    if len(local)>1:
+        u=local.astype(np.float32)-x
+        v=np.asarray([top(i) for i in local],np.float32)
+        u-=u.mean();v-=v.mean()
+        slope=float(np.dot(u,v)/max(float(np.dot(u,u)),1e-6))
+    else:slope=0.
+    cross=np.array([1.,np.clip(slope,-.75,.75)],np.float32)
+    cross/=np.linalg.norm(cross)
     return np.array([x,y0],np.float32),np.array([-cross[1],cross[0]],np.float32)
 
 def flow(a,b):
@@ -216,14 +223,24 @@ def decorate(im,role,pose,palette,density):
         anchor,axis=pose['contacts'][accessory['anchor']]
         hx,hy=(anchor+.5)*density-.5
         ax,ay=axis;bx,by=ay,-ax
+
         r=pose['radius']*density*accessory['scale']
         mat=style['materials'][accessory['material']]
         supersample=2
-        def xy(p):
+        def local(p):
             u,v=p
             u-=pose['sway']*mat['flex']*max(0.,-v)**2*.32
-            return hx+r*(bx*u+ax*v),hy+r*(by*u+ay*v)
-        paths=[(part,[xy(p) for p in part['points']]) for part in accessory['paths']]
+            return bx*u+ax*v,by*u+ay*v
+        normalized=[(part,[local(p) for p in part['points']]) for part in accessory['paths']]
+        # Fit the ornament within the already-authoritative swept envelope.
+        # The attachment stays fixed; only its own scale may adapt.
+        for part,points in normalized:
+            q=np.asarray(points);edge=part.get('width',0.)/2
+            for available,extent in ((hx,-q[:,0].min()+edge),(im.width-1-hx,q[:,0].max()+edge),
+                                     (hy,-q[:,1].min()+edge),(im.height-1-hy,q[:,1].max()+edge)):
+                if extent>0:r=min(r,max(0.,available)/extent)
+        if r<=0:continue
+        paths=[(part,[(hx+r*u,hy+r*v) for u,v in pts]) for part,pts in normalized]
         # Work only on the physical support of the accessory, including
         # its antialias and shadow halo. The native body outside it is
         # untouched, and no full-frame material buffer is needed.
@@ -254,7 +271,11 @@ def decorate(im,role,pose,palette,density):
         body=np.asarray(out.crop((x,y,X,Y)),dtype=np.float32)/255
         cast=cv2.GaussianBlur(mask,(0,0),sigma)*(1-mask)
         bodyrgb=srgb_to_linear(body[...,:3])*(1-cast*(1-mat['roughness']))[...,None]
-        composed,a=over(bodyrgb,body[...,3],srgb_to_linear(pixels[...,:3]),mask)
+        coverage=mask
+        if accessory['depth']=='rear':
+            native_alpha=np.asarray(im.crop((x,y,X,Y)).getchannel('A'),dtype=np.float32)/255
+            coverage=mask*(1-native_alpha)
+        composed,a=over(bodyrgb,body[...,3],srgb_to_linear(pixels[...,:3]),coverage)
         rgba=np.rint(np.clip(np.dstack((linear_to_srgb(composed),a)),0,1)*255).astype(np.uint8)
         out.paste(Image.fromarray(rgba,'RGBA'),(x,y))
     return out
@@ -338,15 +359,25 @@ def encode(item):
             else:low=mid
     density=high/axis
     pw,ph=shape(high)
-    # Exact equal delivered RGBA cells share one slot. Original frame IDs
-    # and temporal samples retain their full indexing.
+    # Equivalent delivered cells share one slot. Original frame IDs and
+    # temporal samples retain their full indexing and original clock.
     unique=[];seen={};slots=[]
-    for frame in originals:
+    previous_slot=None;previous_display=None
+    for frame,ref in zip(originals,reference):
         cell=frame if frame.size==(pw,ph) else frame.resize((pw,ph),Image.Resampling.LANCZOS)
         digest=hashlib.blake2b(cell.tobytes(),digest_size=32).digest()
-        if digest not in seen:
-            seen[digest]=len(unique);unique.append(cell)
-        slots.append(seen[digest])
+        if digest in seen:
+            slot=seen[digest]
+        elif previous_display is not None and distance(ref,previous_display)<=tolerance:
+            # Near-static adjacent source poses can reuse the preceding
+            # decoded cell if they already meet the same display-domain
+            # error bound. Never relax the spatial or codec tolerance.
+            slot=previous_slot
+        else:
+            slot=len(unique);seen[digest]=slot;unique.append(cell)
+        slots.append(slot)
+        if slot!=previous_slot:
+            previous_display=displayed(unique[slot]);previous_slot=slot
     del originals
     n=len(unique)
     lo=max(1,math.ceil(n/max(1,16383//ph)));hi=min(n,16383//pw)

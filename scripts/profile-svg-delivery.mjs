@@ -48,7 +48,7 @@ function qualifyScene(svg,prefix,textureIds){
   .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g,style=>style.replace(/#([\w-]+)/g,(all,id)=>names.has(id)?'#'+lookup(id):all));
 }
 async function composeAnimated(rows,intrinsic,assets){
- const shared=new Map(),scenes=[],payloads=new Map(),inlineImages=new Map();
+ const single=rows.length===1,shared=new Map(),scenes=[],payloads=new Map(),inlineImages=new Map();
  let y=0,independentBytes=0;
  for(const [i,row] of rows.entries()){
   const {name,svg,w,h}=row,textureIds=new Map();
@@ -69,12 +69,12 @@ async function composeAnimated(rows,intrinsic,assets){
    independentBytes+=uri.length;
    return '<use href="#'+id+'" xlink:href="#'+id+'" x="'+x+'" y="'+y+'"/>';
   });
-  let scene=qualifyScene(source,'scene-'+i+'-',textureIds);
+  let scene=qualifyScene(source,single?'':'scene-'+i+'-',textureIds);
   const id=name.slice(0,-4);
   // Physical viewBox coordinates remain the original local geometry.
   // Without :has/:target support, offscreen scenes still cannot overlap.
-  scene=scene.trim().replace(/^<svg /,'<svg class="delivery-scene" x="0" y="'+y+'" ');
-  scenes.push('<view id="'+id+'" viewBox="0 '+y+' '+w+' '+h+'"/>'+scene);
+  scene=scene.trim();
+  scenes.push(single?scene:'<view id="'+id+'" viewBox="0 '+y+' '+w+' '+h+'"/>'+scene.replace(/^<svg /,'<svg class="delivery-scene" x="0" y="'+y+'" '));
   y+=h;
   for(const key of own){
    const ref=shared.get(key);
@@ -85,6 +85,12 @@ async function composeAnimated(rows,intrinsic,assets){
  }
  const definitions=await Promise.all([...shared.values()].map(async ref=>'<image id="'+ref.id+'" width="'+ref.width+'" height="'+ref.height+'" href="'+await payloads.get(ref.file)+'"/>'));
  for(const image of inlineImages.values())definitions.push('<image id="'+image.id+'" width="'+image.width+'" height="'+image.height+'" href="'+image.uri+'"/>');
+ if(single){
+  // The original SVG is already an independent viewport. There is no
+  // fragment selection, nested root, CSS :has or unrelated scene to parse.
+  const svg=scenes[0].replace(/^<svg\b[^>]*>/,tag=>tag+'<defs>'+definitions.join('')+'</defs>')+'\n';
+  return {svg,independentBytes,uniqueTextures:shared.size};
+ }
  const {w,h}=rows[0],size=intrinsic?' width="'+w+'" height="'+h+'"':'';
  // A fragment overrides the intrinsic aspect ratio for width=100%.
  // Fixed-size native images instead retain an explicit root size.
@@ -93,11 +99,30 @@ async function composeAnimated(rows,intrinsic,assets){
  return {svg,independentBytes,uniqueTextures:shared.size};
 }
 
+// Count the physical decode footprint from embedded image headers, without
+// decoding the raster or allocating the full base64 payload. These are
+// workload indicators, not a browser memory or frame-time measurement.
+function documentWork(svg){
+ let pixels=0,unknownRasters=0,rasters=0;
+ for(const match of svg.matchAll(/data:image\/(png|webp);base64,([A-Za-z0-9+/=]{32,64})/g)){
+  const b=Buffer.from(match[2],'base64');let w=0,h=0;
+  if(match[1]==='png'&&b.length>=24){w=b.readUInt32BE(16);h=b.readUInt32BE(20);}
+  else if(b.length>=30&&b.toString('ascii',0,4)==='RIFF'){
+   const kind=b.toString('ascii',12,16);
+   if(kind==='VP8X'){w=b.readUIntLE(24,3)+1;h=b.readUIntLE(27,3)+1;}
+   else if(kind==='VP8L'&&b[20]===0x2f){const bits=b.readUInt32LE(21);w=(bits&0x3fff)+1;h=((bits>>>14)&0x3fff)+1;}
+   else if(kind==='VP8 '&&b[23]===0x9d&&b[24]===1&&b[25]===0x2a){w=b.readUInt16LE(26)&0x3fff;h=b.readUInt16LE(28)&0x3fff;}
+  }
+  rasters++;if(w&&h)pixels+=w*h;else unknownRasters++;
+ }
+ return {animationNodes:[...svg.matchAll(/<(?:animate|animateTransform|animateMotion|set)\b/g)].length,rasterPixels:pixels,rasters,unknownRasters};
+}
 export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Map()){
  const {visible,selections}=visibility(pages),groups=new Map(),replacements=new Map();
  // Animated SVG image instances are independent browser documents.
  // Never attach another scene's timeline or atlas to a local image.
- const deliverySizes=new Map(),traceGroups=new Map();
+ const deliverySizes=new Map(),work=new Map(),traceGroups=new Map();
+ const measure=(name,svg)=>{const bytes=Buffer.byteLength(svg);deliverySizes.set(name,bytes);work.set(name,documentWork(svg));return bytes;};
  let independentAnimatedBytes=0,animatedBytes=0,animatedDocuments=0,animatedSurfaces=0;
  for(const [name] of visible){
   if(!name.endsWith('-naiwa.svg'))continue;
@@ -109,8 +134,8 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
   const output='delivery-naiwa-'+hash(name).slice(0,12)+'-'+hash(result.svg).slice(0,20)+'.svg';
   assets.generated.add(output);
   await assets.write(path.join(root,'assets','atelier',output),result.svg);
-  replacements.set(name,output+'#'+name.slice(0,-4));
-  const bytes=Buffer.byteLength(result.svg);deliverySizes.set(output,bytes);
+  replacements.set(name,output);
+  const bytes=measure(output,result.svg);
   independentAnimatedBytes+=result.independentBytes;animatedBytes+=bytes;
   animatedSurfaces++;animatedDocuments++;
  }
@@ -129,15 +154,15 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
   const name='delivery-traces-'+mask.toString(16)+'-'+hash(result.svg).slice(0,20)+'.svg';
   assets.generated.add(name);
   await assets.write(path.join(root,'assets','atelier',name),result.svg);
-  for(const row of rows)replacements.set(row.name,name+'#'+row.name.slice(0,-4));
-  const bytes=Buffer.byteLength(result.svg);deliverySizes.set(name,bytes);
+  for(const row of rows)replacements.set(row.name,rows.length===1?name:name+'#'+row.name.slice(0,-4));
+  const bytes=measure(name,result.svg);
   traceBytes+=bytes;traceIndependentBytes+=result.independentBytes;traceDocuments++;
  }
  const names=[...visible.keys()].filter(n=>!n.endsWith('-naiwa.svg')&&!replacements.has(n)).sort();
  const rows=await Promise.all(names.map(async name=>({name,svg:await assets.readText('assets/atelier/'+name)})));
  for(const {name,svg} of rows){
   const d=svg.match(dimensions);
-  deliverySizes.set(name,Buffer.byteLength(svg));
+  measure(name,svg);
   if(!d||d[1]!==d[3]||d[2]!==d[4])continue;
   const w=Number(d[1]),h=Number(d[2]),body=svg.slice(svg.indexOf('>')+1).replace(motionStyle,'');
   if(!Number.isSafeInteger(w)||!Number.isSafeInteger(h)||w<=0||h<=0||/<(?:animate\w*|image|defs|filter|svg|style|script|use|foreignObject)\b|\bid\s*=/.test(body))continue;
@@ -157,7 +182,7 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
   for(const {name:original} of rows)replacements.set(original,name+'#'+original.slice(0,-4));
   assets.generated.add(name);
   await assets.write(path.join(root,'assets','atelier',name),svg);
-  deliverySizes.set(name,Buffer.byteLength(svg));
+  measure(name,svg);
   merged+=rows.length;sheets++;
  }));
  const rewritten=pages.map(([file,markup])=>[file,markup.replace(sourcePattern,(all,name)=>replacements.has(name)?all.replace(name,replacements.get(name)):all)]);
@@ -171,7 +196,9 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
   const heroBytes=selected.length?size(document(selected[0].name)):0;
   // Instance document bytes are diagnostic, not a measured decode cost.
   const expandedBytes=sum(expanded),instanceDocumentBytes=selected.reduce((n,v)=>n+size(document(v.name)),0);
-  metrics.push({file,viewport:mobile?'mobile':'desktop',theme:dark?'dark':'light',uniqueImages:names.size,imageOccurrences:selected.length,heroBytes,expandedBytes,instanceDocumentBytes,bytes:sum(names),animatedBytes:[...names].filter(n=>n.startsWith('delivery-naiwa-')).reduce((n,name)=>n+deliverySizes.get(name),0)});
+  const instances=selected.map(v=>document(v.name)),sumWork=(list,key)=>[...list].reduce((n,name)=>n+(work.get(name)?.[key]??0),0);
+  const largest=instances.reduce((best,name)=>size(name)>size(best)?name:best,'');
+  metrics.push({instanceAnimationNodes:sumWork(instances,'animationNodes'),instanceRasterPixels:sumWork(instances,'rasterPixels'),uniqueRasterPixels:sumWork(names,'rasterPixels'),unknownRasterHeaders:sumWork(names,'unknownRasters'),largestDocument:{name:largest,bytes:size(largest),...work.get(largest)},file,viewport:mobile?'mobile':'desktop',theme:dark?'dark':'light',uniqueImages:names.size,imageOccurrences:selected.length,heroBytes,expandedBytes,instanceDocumentBytes,bytes:sum(names),animatedBytes:[...names].filter(n=>n.startsWith('delivery-naiwa-')).reduce((n,name)=>n+deliverySizes.get(name),0)});
  }
  return {pages:rewritten,merged,sheets,metrics,animated:{surfaces:animatedSurfaces,documents:animatedDocuments,independentBytes:independentAnimatedBytes,bytes:animatedBytes},traces:{documents:traceDocuments,independentBytes:traceIndependentBytes,bytes:traceBytes}};
 }

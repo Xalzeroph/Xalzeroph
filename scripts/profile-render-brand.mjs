@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import {resolveEditorialBrand,socialBrand} from './profile-brand-icons.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
+import {PROFILE_TYPOGRAPHY} from './profile-visual-contracts.mjs';
 import {esc,T,fmt,themes,domainTheme,serif,typography,script,text,line,svg,units,split,design,dot,rect,fitText,labelLines,surfaceFrame} from './profile-render-primitives.mjs';
 import {picture,centered,railMarkup,details} from './profile-render-markup.mjs';
 // Reuse the existing mature animated astronomical field. Select only astronomical objects
@@ -78,10 +79,26 @@ const cosmicDefs=old.find(x=>x.startsWith('<defs'))||'<defs/>';
 const cosmic=old.filter(x=>/^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x)).join('');
 const meteors=old.filter(x=>/^<g\b[^>]*data-meteor=/.test(x));
 const hole=blackHoleOrbit(old.find(x=>/^<g\b[^>]*data-black-hole-core=/.test(x))||'');
+// Preserve the integrated brightness of stars smaller than one logical
+// screen pixel. Their individual twinkle is not resolved at reading size;
+// larger stars and the existing parallax layers retain live motion.
+function visibleStarMotion(field,w,h,mobile){
+ const reading=PROFILE_TYPOGRAPHY.renderedWidth[mobile?'mobile':'desktop'];
+ const projection=Math.max(w/1200,h/500)*reading/w;
+ return field.replace(/(<circle\b[^>]*\bdata-animated-star="1"[^>]*>)(<animate\b[^>]*attributeName="opacity"[^>]*\/>)(<\/circle>)/g,(all,tag,animation,end)=>{
+  const r=Number(tag.match(/\br="([\d.]+)"/)?.[1]);
+  if(!(2*r*projection<1))return all;
+  const values=animation.match(/\bvalues="([^"]+)"/)?.[1]?.split(';').map(Number);
+  if(!values?.length)return all;
+  const times=animation.match(/\bkeyTimes="([^"]+)"/)?.[1]?.split(';').map(Number)??values.map((_,i)=>i/(values.length-1));
+  const opacity=values.slice(1).reduce((sum,v,i)=>sum+(v+values[i])*(times[i+1]-times[i])/2,0);
+  return tag.replace(/\bopacity="[^"]+"/,'opacity="'+opacity.toFixed(3)+'"')+end;
+ });
+}
 async function hero(locale,mobile,theme){
  const w=mobile?680:1200,h=mobile?620:522,cy=mobile?448:330;
  const mask='<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
- let b=cosmicDefs+mask+'<g><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+cosmic+'</svg>'+heroMeteors(meteors,w,h);
+ let b=cosmicDefs+mask+'<g><rect width="'+w+'" height="'+h+'" fill="url(#atelierSky)"/><svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">'+visibleStarMotion(cosmic,w,h,mobile)+'</svg>'+heroMeteors(meteors,w,h);
  // Restore the old, mature lensed disk, now behind the natural embedding.
  const sc=mobile?.46:.58, hx=w*.18-840*sc,hy=cy-250*sc;
  b+='<g transform="translate('+fmt(hx)+' '+fmt(hy)+') scale('+sc+')" opacity=".83">'+hole+'</g>';

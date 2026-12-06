@@ -11,19 +11,22 @@ import {prepareRasterDelivery} from './profile-raster-delivery.mjs';
 export function createAssetStore(ROOT){
  const A=path.join(ROOT,'assets','atelier'),generated=new Set(),sourceReads=new Map();
  const source=file=>{if(!sourceReads.has(file))sourceReads.set(file,fs.readFile(file));return sourceReads.get(file);};
- const readText=async file=>(await source(path.join(ROOT,file))).toString('utf8');
+ // Generated SVGs can collectively be hundreds of megabytes. Read them
+ // on demand; only source digests retain shared immutable inputs.
+ const readText=file=>fs.readFile(path.join(ROOT,file),'utf8');
  const readJson=async file=>JSON.parse(await readText(file));
  const sourceDigests=new Map();
  const sourceHash=file=>{if(!sourceDigests.has(file))sourceDigests.set(file,source(path.join(ROOT,file)).then(data=>createHash('sha256').update(data).digest('hex')));return sourceDigests.get(file);};
  const write=async(file,s)=>{const data=Buffer.from(s,'utf8');const old=await fs.readFile(file).catch(()=>null);if(!old?.equals(data))await fs.writeFile(file,data)};
  const save=async(name,s)=>{generated.add(name);await write(path.join(A,name),s)};
  const pngCache=new Map();
- const dataUri=(file,mime)=>{const key=mime+'|'+file;if(!pngCache.has(key))pngCache.set(key,source(path.join(ROOT,file)).then(data=>'data:'+mime+';base64,'+data.toString('base64')));return pngCache.get(key);};
+ const dataUri=async(file,mime)=>'data:'+mime+';base64,'+(await fs.readFile(path.join(ROOT,file))).toString('base64');
  let delivery;
  const png=(key,theme)=>{
   const name=key+'-'+theme+'.png';
   delivery??=prepareRasterDelivery(ROOT,{sourceHash:name=>sourceHash('assets/atelier/'+name)});
-  return delivery.then(files=>{const {file,mime}=files[name];return dataUri('assets/atelier/'+file,mime);});
+  if(!pngCache.has(name))pngCache.set(name,delivery.then(files=>{const {file,mime}=files[name];return dataUri('assets/atelier/'+file,mime);}));
+  return pngCache.get(name);
  };
  const prune=async()=>{for(const file of await fs.readdir(A))if((file.endsWith('.svg')||/^naiwa-texture-[a-f0-9]+\.webp$/.test(file))&&!generated.has(file))await fs.unlink(path.join(A,file));};
  // Reuse only an artifact whose recipe and renderer closure are unchanged.
