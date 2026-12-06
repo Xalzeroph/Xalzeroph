@@ -3,9 +3,9 @@
   "renderContract": 102,
   "scope": "published-readme-svg-inventory",
   "summary": {
-    "surfaces": 693,
-    "animated": 338,
-    "totalAnimations": 17162
+    "surfaces": 713,
+    "animated": 370,
+    "totalAnimations": 20220
   },
   "surfaces": [
     {
@@ -16,9 +16,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 36,
       "textCount": 4,
-      "shapeCount": 15,
+      "shapeCount": 16,
       "reducedMotion": true
     },
     {
@@ -29,9 +29,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 36,
       "textCount": 4,
-      "shapeCount": 15,
+      "shapeCount": 16,
       "reducedMotion": true
     },
     {
@@ -42,9 +42,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 45,
+      "animationCount": 20,
       "textCount": 5,
-      "shapeCount": 16,
+      "shapeCount": 15,
       "reducedMotion": true
     },
     {
@@ -55,9 +55,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 45,
+      "animationCount": 20,
       "textCount": 5,
-      "shapeCount": 16,
+      "shapeCount": 15,
       "reducedMotion": true
     },
     {
@@ -68,9 +68,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 181,
       "textCount": 3,
-      "shapeCount": 22,
+      "shapeCount": 23,
       "reducedMotion": true
     },
     {
@@ -81,9 +81,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 181,
       "textCount": 3,
-      "shapeCount": 22,
+      "shapeCount": 23,
       "reducedMotion": true
     },
     {
@@ -94,7 +94,7 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 20,
+      "animationCount": 123,
       "textCount": 4,
       "shapeCount": 22,
       "reducedMotion": true
@@ -107,7 +107,7 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 20,
+      "animationCount": 123,
       "textCount": 4,
       "shapeCount": 22,
       "reducedMotion": true
@@ -120,9 +120,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 64,
       "textCount": 3,
-      "shapeCount": 38,
+      "shapeCount": 40,
       "reducedMotion": true
     },
     {
@@ -133,9 +133,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 64,
       "textCount": 3,
-      "shapeCount": 38,
+      "shapeCount": 40,
       "reducedMotion": true
     },
     {
@@ -146,7 +146,7 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 40,
+      "animationCount": 42,
       "textCount": 4,
       "shapeCount": 39,
       "reducedMotion": true
@@ -159,7 +159,7 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 40,
+      "animationCount": 42,
       "textCount": 4,
       "shapeCount": 39,
       "reducedMotion": true
@@ -172,7 +172,7 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 59,
+      "animationCount": 40,
       "textCount": 3,
       "shapeCount": 21,
       "reducedMotion": true
@@ -185,7 +185,7 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 59,
+      "animationCount": 40,
       "textCount": 3,
       "shapeCount": 21,
       "reducedMotion": true
@@ -198,9 +198,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 20,
+      "animationCount": 39,
       "textCount": 4,
-      "shapeCount": 20,
+      "shapeCount": 21,
       "reducedMotion": true
     },
     {
@@ -211,9 +211,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 20,
+      "animationCount": 39,
       "textCount": 4,
-      "shapeCount": 20,
+      "shapeCount": 21,
       "reducedMotion": true
     },
     {
@@ -224,9 +224,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 51,
+      "animationCount": 20,
       "textCount": 3,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
@@ -237,9 +237,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 51,
+      "animationCount": 20,
       "textCount": 3,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
@@ -276,7 +276,7 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 17,
+      "animationCount": 20,
       "textCount": 4,
       "shapeCount": 15,
       "reducedMotion": true
@@ -289,7 +289,7 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 17,
+      "animationCount": 20,
       "textCount": 4,
       "shapeCount": 15,
       "reducedMotion": true
@@ -302,9 +302,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 49,
+      "animationCount": 20,
       "textCount": 4,
-      "shapeCount": 16,
+      "shapeCount": 15,
       "reducedMotion": true
     },
     {
@@ -315,9 +315,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 49,
+      "animationCount": 20,
       "textCount": 4,
-      "shapeCount": 16,
+      "shapeCount": 15,
       "reducedMotion": true
     },
     {
@@ -328,7 +328,7 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 123,
+      "animationCount": 101,
       "textCount": 3,
       "shapeCount": 22,
       "reducedMotion": true
@@ -341,7 +341,7 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 123,
+      "animationCount": 101,
       "textCount": 3,
       "shapeCount": 22,
       "reducedMotion": true
@@ -354,9 +354,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 135,
+      "animationCount": 20,
       "textCount": 3,
-      "shapeCount": 23,
+      "shapeCount": 22,
       "reducedMotion": true
     },
     {
@@ -367,9 +367,9 @@
       "width": 680,
       "height": 166,
       "aspect": 4.0964,
-      "animationCount": 135,
+      "animationCount": 20,
       "textCount": 3,
-      "shapeCount": 23,
+      "shapeCount": 22,
       "reducedMotion": true
     },
     {
@@ -380,9 +380,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 74,
       "textCount": 3,
-      "shapeCount": 38,
+      "shapeCount": 40,
       "reducedMotion": true
     },
     {
@@ -393,9 +393,9 @@
       "width": 1200,
       "height": 150,
       "aspect": 8,
-      "animationCount": 20,
+      "animationCount": 74,
       "textCount": 3,
-      "shapeCount": 38,
+      "shapeCount": 40,
       "reducedMotion": true
     },
     {
@@ -2058,9 +2058,9 @@
       "width": 680,
       "height": 2681,
       "aspect": 0.2536,
-      "animationCount": 24,
+      "animationCount": 42,
       "textCount": 63,
-      "shapeCount": 112,
+      "shapeCount": 113,
       "reducedMotion": true
     },
     {
@@ -2071,35 +2071,35 @@
       "width": 680,
       "height": 2681,
       "aspect": 0.2536,
-      "animationCount": 24,
+      "animationCount": 42,
       "textCount": 63,
-      "shapeCount": 112,
+      "shapeCount": 113,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-en-3-desktop-dark.svg",
+      "file": "assets/atelier/detail-knowledge-en-3-desktop-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 2499,
       "aspect": 0.4802,
-      "animationCount": 0,
+      "animationCount": 24,
       "textCount": 61,
-      "shapeCount": 123,
+      "shapeCount": 124,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-en-3-desktop-light.svg",
+      "file": "assets/atelier/detail-knowledge-en-3-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 2499,
       "aspect": 0.4802,
-      "animationCount": 0,
+      "animationCount": 24,
       "textCount": 61,
-      "shapeCount": 123,
+      "shapeCount": 124,
       "reducedMotion": true
     },
     {
@@ -2110,7 +2110,7 @@
       "width": 680,
       "height": 3467,
       "aspect": 0.1961,
-      "animationCount": 38,
+      "animationCount": 28,
       "textCount": 65,
       "shapeCount": 124,
       "reducedMotion": true
@@ -2123,7 +2123,7 @@
       "width": 680,
       "height": 3467,
       "aspect": 0.1961,
-      "animationCount": 38,
+      "animationCount": 28,
       "textCount": 65,
       "shapeCount": 124,
       "reducedMotion": true
@@ -2136,7 +2136,7 @@
       "width": 1200,
       "height": 1843,
       "aspect": 0.6511,
-      "animationCount": 23,
+      "animationCount": 22,
       "textCount": 57,
       "shapeCount": 116,
       "reducedMotion": true
@@ -2149,7 +2149,7 @@
       "width": 1200,
       "height": 1843,
       "aspect": 0.6511,
-      "animationCount": 23,
+      "animationCount": 22,
       "textCount": 57,
       "shapeCount": 116,
       "reducedMotion": true
@@ -2162,9 +2162,9 @@
       "width": 680,
       "height": 2627,
       "aspect": 0.2589,
-      "animationCount": 41,
+      "animationCount": 19,
       "textCount": 58,
-      "shapeCount": 117,
+      "shapeCount": 116,
       "reducedMotion": true
     },
     {
@@ -2175,35 +2175,35 @@
       "width": 680,
       "height": 2627,
       "aspect": 0.2589,
-      "animationCount": 41,
+      "animationCount": 19,
       "textCount": 58,
+      "shapeCount": 116,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/detail-knowledge-en-5-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 1200,
+      "height": 1843,
+      "aspect": 0.6511,
+      "animationCount": 48,
+      "textCount": 57,
       "shapeCount": 117,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-en-5-desktop-dark.svg",
+      "file": "assets/atelier/detail-knowledge-en-5-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 1843,
       "aspect": 0.6511,
-      "animationCount": 0,
+      "animationCount": 48,
       "textCount": 57,
-      "shapeCount": 115,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/detail-knowledge-en-5-desktop-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 1200,
-      "height": 1843,
-      "aspect": 0.6511,
-      "animationCount": 0,
-      "textCount": 57,
-      "shapeCount": 115,
+      "shapeCount": 117,
       "reducedMotion": true
     },
     {
@@ -2214,7 +2214,7 @@
       "width": 680,
       "height": 2775,
       "aspect": 0.245,
-      "animationCount": 23,
+      "animationCount": 25,
       "textCount": 58,
       "shapeCount": 116,
       "reducedMotion": true
@@ -2227,7 +2227,7 @@
       "width": 680,
       "height": 2775,
       "aspect": 0.245,
-      "animationCount": 23,
+      "animationCount": 25,
       "textCount": 58,
       "shapeCount": 116,
       "reducedMotion": true
@@ -2240,9 +2240,9 @@
       "width": 1200,
       "height": 1195,
       "aspect": 1.0042,
-      "animationCount": 28,
+      "animationCount": 70,
       "textCount": 29,
-      "shapeCount": 60,
+      "shapeCount": 62,
       "reducedMotion": true
     },
     {
@@ -2253,9 +2253,9 @@
       "width": 1200,
       "height": 1195,
       "aspect": 1.0042,
-      "animationCount": 28,
+      "animationCount": 70,
       "textCount": 29,
-      "shapeCount": 60,
+      "shapeCount": 62,
       "reducedMotion": true
     },
     {
@@ -2318,9 +2318,9 @@
       "width": 680,
       "height": 2204,
       "aspect": 0.3085,
-      "animationCount": 47,
+      "animationCount": 24,
       "textCount": 54,
-      "shapeCount": 111,
+      "shapeCount": 110,
       "reducedMotion": true
     },
     {
@@ -2331,9 +2331,9 @@
       "width": 680,
       "height": 2204,
       "aspect": 0.3085,
-      "animationCount": 47,
+      "animationCount": 24,
       "textCount": 54,
-      "shapeCount": 111,
+      "shapeCount": 110,
       "reducedMotion": true
     },
     {
@@ -2344,7 +2344,7 @@
       "width": 1200,
       "height": 1707,
       "aspect": 0.703,
-      "animationCount": 23,
+      "animationCount": 22,
       "textCount": 55,
       "shapeCount": 112,
       "reducedMotion": true
@@ -2357,87 +2357,87 @@
       "width": 1200,
       "height": 1707,
       "aspect": 0.703,
-      "animationCount": 23,
+      "animationCount": 22,
       "textCount": 55,
       "shapeCount": 112,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-2-mobile-dark.svg",
+      "file": "assets/atelier/detail-knowledge-zh-2-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 2649,
       "aspect": 0.2567,
-      "animationCount": 0,
+      "animationCount": 21,
       "textCount": 62,
-      "shapeCount": 111,
+      "shapeCount": 112,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-2-mobile-light.svg",
+      "file": "assets/atelier/detail-knowledge-zh-2-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 2649,
       "aspect": 0.2567,
-      "animationCount": 0,
+      "animationCount": 21,
       "textCount": 62,
-      "shapeCount": 111,
+      "shapeCount": 112,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-3-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-3-desktop-dark.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 2499,
       "aspect": 0.4802,
-      "animationCount": 28,
+      "animationCount": 0,
       "textCount": 61,
-      "shapeCount": 124,
+      "shapeCount": 123,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-3-desktop-light-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-3-desktop-light.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 2499,
       "aspect": 0.4802,
-      "animationCount": 28,
+      "animationCount": 0,
       "textCount": 61,
-      "shapeCount": 124,
+      "shapeCount": 123,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-3-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-3-mobile-dark.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 3435,
       "aspect": 0.198,
-      "animationCount": 50,
+      "animationCount": 0,
       "textCount": 64,
-      "shapeCount": 125,
+      "shapeCount": 123,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-3-mobile-light-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-3-mobile-light.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 3435,
       "aspect": 0.198,
-      "animationCount": 50,
+      "animationCount": 0,
       "textCount": 64,
-      "shapeCount": 125,
+      "shapeCount": 123,
       "reducedMotion": true
     },
     {
@@ -2448,9 +2448,9 @@
       "width": 1200,
       "height": 1843,
       "aspect": 0.6511,
-      "animationCount": 45,
+      "animationCount": 23,
       "textCount": 57,
-      "shapeCount": 117,
+      "shapeCount": 116,
       "reducedMotion": true
     },
     {
@@ -2461,9 +2461,9 @@
       "width": 1200,
       "height": 1843,
       "aspect": 0.6511,
-      "animationCount": 45,
+      "animationCount": 23,
       "textCount": 57,
-      "shapeCount": 117,
+      "shapeCount": 116,
       "reducedMotion": true
     },
     {
@@ -2519,81 +2519,81 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-5-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-5-mobile-dark.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 2743,
       "aspect": 0.2479,
-      "animationCount": 41,
+      "animationCount": 0,
       "textCount": 57,
-      "shapeCount": 117,
+      "shapeCount": 115,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-5-mobile-light-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-5-mobile-light.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 2743,
       "aspect": 0.2479,
-      "animationCount": 41,
+      "animationCount": 0,
       "textCount": 57,
-      "shapeCount": 117,
+      "shapeCount": 115,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-6-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-6-desktop-dark.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 1195,
       "aspect": 1.0042,
-      "animationCount": 21,
+      "animationCount": 0,
       "textCount": 29,
-      "shapeCount": 60,
+      "shapeCount": 59,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-6-desktop-light-naiwa.svg",
+      "file": "assets/atelier/detail-knowledge-zh-6-desktop-light.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 1195,
       "aspect": 1.0042,
-      "animationCount": 21,
+      "animationCount": 0,
+      "textCount": 29,
+      "shapeCount": 59,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/detail-knowledge-zh-6-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 680,
+      "height": 1545,
+      "aspect": 0.4401,
+      "animationCount": 26,
       "textCount": 29,
       "shapeCount": 60,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-knowledge-zh-6-mobile-dark.svg",
+      "file": "assets/atelier/detail-knowledge-zh-6-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 1545,
       "aspect": 0.4401,
-      "animationCount": 0,
+      "animationCount": 26,
       "textCount": 29,
-      "shapeCount": 59,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/detail-knowledge-zh-6-mobile-light.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 680,
-      "height": 1545,
-      "aspect": 0.4401,
-      "animationCount": 0,
-      "textCount": 29,
-      "shapeCount": 59,
+      "shapeCount": 60,
       "reducedMotion": true
     },
     {
@@ -2623,133 +2623,133 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-1-mobile-dark.svg",
+      "file": "assets/atelier/detail-manifests-en-1-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 385,
       "aspect": 1.7662,
-      "animationCount": 0,
+      "animationCount": 19,
       "textCount": 10,
-      "shapeCount": 11,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-1-mobile-light.svg",
+      "file": "assets/atelier/detail-manifests-en-1-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 385,
       "aspect": 1.7662,
-      "animationCount": 0,
+      "animationCount": 19,
       "textCount": 10,
-      "shapeCount": 11,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-2-desktop-dark.svg",
+      "file": "assets/atelier/detail-manifests-en-2-desktop-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 0,
+      "animationCount": 24,
       "textCount": 10,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-2-desktop-light.svg",
+      "file": "assets/atelier/detail-manifests-en-2-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 0,
+      "animationCount": 24,
       "textCount": 10,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-2-mobile-dark.svg",
+      "file": "assets/atelier/detail-manifests-en-2-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 324,
       "aspect": 2.0988,
-      "animationCount": 0,
+      "animationCount": 23,
       "textCount": 11,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-2-mobile-light.svg",
+      "file": "assets/atelier/detail-manifests-en-2-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 324,
       "aspect": 2.0988,
-      "animationCount": 0,
+      "animationCount": 23,
       "textCount": 11,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-3-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-en-3-desktop-dark.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 846,
       "aspect": 1.4184,
-      "animationCount": 22,
+      "animationCount": 0,
       "textCount": 31,
-      "shapeCount": 31,
+      "shapeCount": 30,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-3-desktop-light-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-en-3-desktop-light.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 846,
       "aspect": 1.4184,
-      "animationCount": 22,
+      "animationCount": 0,
       "textCount": 31,
-      "shapeCount": 31,
+      "shapeCount": 30,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-3-mobile-dark.svg",
+      "file": "assets/atelier/detail-manifests-en-3-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 1331,
       "aspect": 0.5109,
-      "animationCount": 0,
+      "animationCount": 45,
       "textCount": 32,
-      "shapeCount": 30,
+      "shapeCount": 32,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-3-mobile-light.svg",
+      "file": "assets/atelier/detail-manifests-en-3-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 1331,
       "aspect": 0.5109,
-      "animationCount": 0,
+      "animationCount": 45,
       "textCount": 32,
-      "shapeCount": 30,
+      "shapeCount": 32,
       "reducedMotion": true
     },
     {
@@ -2779,55 +2779,55 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-4-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-en-4-mobile-dark.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 507,
       "aspect": 1.3412,
-      "animationCount": 19,
+      "animationCount": 0,
       "textCount": 19,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-4-mobile-light-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-en-4-mobile-light.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 507,
       "aspect": 1.3412,
-      "animationCount": 19,
+      "animationCount": 0,
       "textCount": 19,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-5-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-en-5-desktop-dark.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 45,
+      "animationCount": 0,
       "textCount": 10,
-      "shapeCount": 14,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-5-desktop-light-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-en-5-desktop-light.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 45,
+      "animationCount": 0,
       "textCount": 10,
-      "shapeCount": 14,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
@@ -2883,107 +2883,107 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-6-mobile-dark.svg",
+      "file": "assets/atelier/detail-manifests-en-6-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 446,
       "aspect": 1.5247,
-      "animationCount": 0,
+      "animationCount": 23,
       "textCount": 17,
-      "shapeCount": 18,
+      "shapeCount": 19,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-en-6-mobile-light.svg",
+      "file": "assets/atelier/detail-manifests-en-6-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 446,
       "aspect": 1.5247,
-      "animationCount": 0,
+      "animationCount": 23,
       "textCount": 17,
-      "shapeCount": 18,
+      "shapeCount": 19,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-1-desktop-dark.svg",
+      "file": "assets/atelier/detail-manifests-zh-1-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 0,
+      "animationCount": 19,
       "textCount": 9,
-      "shapeCount": 11,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-1-desktop-light.svg",
+      "file": "assets/atelier/detail-manifests-zh-1-desktop-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 0,
+      "animationCount": 19,
       "textCount": 9,
-      "shapeCount": 11,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-1-mobile-dark.svg",
+      "file": "assets/atelier/detail-manifests-zh-1-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 353,
       "aspect": 1.9263,
-      "animationCount": 0,
+      "animationCount": 106,
       "textCount": 9,
-      "shapeCount": 11,
+      "shapeCount": 15,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-1-mobile-light.svg",
+      "file": "assets/atelier/detail-manifests-zh-1-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 353,
       "aspect": 1.9263,
-      "animationCount": 0,
+      "animationCount": 106,
       "textCount": 9,
-      "shapeCount": 11,
+      "shapeCount": 15,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-2-desktop-dark.svg",
+      "file": "assets/atelier/detail-manifests-zh-2-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 0,
+      "animationCount": 21,
       "textCount": 10,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-2-desktop-light.svg",
+      "file": "assets/atelier/detail-manifests-zh-2-desktop-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 0,
+      "animationCount": 21,
       "textCount": 10,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
@@ -3065,55 +3065,55 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-4-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-zh-4-desktop-dark.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 249,
       "aspect": 4.8193,
-      "animationCount": 24,
+      "animationCount": 0,
       "textCount": 18,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-4-desktop-light-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-zh-4-desktop-light.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 249,
       "aspect": 4.8193,
-      "animationCount": 24,
+      "animationCount": 0,
       "textCount": 18,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-4-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-zh-4-mobile-dark.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 475,
       "aspect": 1.4316,
-      "animationCount": 19,
+      "animationCount": 0,
       "textCount": 18,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-4-mobile-light-naiwa.svg",
+      "file": "assets/atelier/detail-manifests-zh-4-mobile-light.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 475,
       "aspect": 1.4316,
-      "animationCount": 19,
+      "animationCount": 0,
       "textCount": 18,
-      "shapeCount": 21,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
@@ -3124,7 +3124,7 @@
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 22,
+      "animationCount": 21,
       "textCount": 10,
       "shapeCount": 13,
       "reducedMotion": true
@@ -3137,61 +3137,61 @@
       "width": 1200,
       "height": 197,
       "aspect": 6.0914,
-      "animationCount": 22,
+      "animationCount": 21,
       "textCount": 10,
       "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-5-mobile-dark.svg",
+      "file": "assets/atelier/detail-manifests-zh-5-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 353,
       "aspect": 1.9263,
-      "animationCount": 0,
+      "animationCount": 24,
       "textCount": 10,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-5-mobile-light.svg",
+      "file": "assets/atelier/detail-manifests-zh-5-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 353,
       "aspect": 1.9263,
-      "animationCount": 0,
+      "animationCount": 24,
       "textCount": 10,
-      "shapeCount": 12,
+      "shapeCount": 13,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-6-desktop-dark.svg",
+      "file": "assets/atelier/detail-manifests-zh-6-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 249,
       "aspect": 4.8193,
-      "animationCount": 0,
+      "animationCount": 25,
       "textCount": 16,
-      "shapeCount": 18,
+      "shapeCount": 19,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/detail-manifests-zh-6-desktop-light.svg",
+      "file": "assets/atelier/detail-manifests-zh-6-desktop-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 1200,
       "height": 249,
       "aspect": 4.8193,
-      "animationCount": 0,
+      "animationCount": 25,
       "textCount": 16,
-      "shapeCount": 18,
+      "shapeCount": 19,
       "reducedMotion": true
     },
     {
@@ -3228,7 +3228,7 @@
       "width": 1200,
       "height": 2592,
       "aspect": 0.463,
-      "animationCount": 223,
+      "animationCount": 231,
       "textCount": 126,
       "shapeCount": 1974,
       "reducedMotion": true
@@ -3241,7 +3241,7 @@
       "width": 1200,
       "height": 2592,
       "aspect": 0.463,
-      "animationCount": 223,
+      "animationCount": 231,
       "textCount": 126,
       "shapeCount": 1974,
       "reducedMotion": true
@@ -3254,9 +3254,9 @@
       "width": 680,
       "height": 3027,
       "aspect": 0.2246,
-      "animationCount": 248,
+      "animationCount": 206,
       "textCount": 130,
-      "shapeCount": 1975,
+      "shapeCount": 1974,
       "reducedMotion": true
     },
     {
@@ -3267,9 +3267,9 @@
       "width": 680,
       "height": 3027,
       "aspect": 0.2246,
-      "animationCount": 248,
+      "animationCount": 206,
       "textCount": 130,
-      "shapeCount": 1975,
+      "shapeCount": 1974,
       "reducedMotion": true
     },
     {
@@ -3280,9 +3280,9 @@
       "width": 1200,
       "height": 2592,
       "aspect": 0.463,
-      "animationCount": 254,
+      "animationCount": 201,
       "textCount": 126,
-      "shapeCount": 1975,
+      "shapeCount": 1974,
       "reducedMotion": true
     },
     {
@@ -3293,9 +3293,9 @@
       "width": 1200,
       "height": 2592,
       "aspect": 0.463,
-      "animationCount": 254,
+      "animationCount": 201,
       "textCount": 126,
-      "shapeCount": 1975,
+      "shapeCount": 1974,
       "reducedMotion": true
     },
     {
@@ -3306,9 +3306,9 @@
       "width": 680,
       "height": 2899,
       "aspect": 0.2346,
-      "animationCount": 211,
+      "animationCount": 250,
       "textCount": 126,
-      "shapeCount": 1974,
+      "shapeCount": 1975,
       "reducedMotion": true
     },
     {
@@ -3319,9 +3319,9 @@
       "width": 680,
       "height": 2899,
       "aspect": 0.2346,
-      "animationCount": 211,
+      "animationCount": 250,
       "textCount": 126,
-      "shapeCount": 1974,
+      "shapeCount": 1975,
       "reducedMotion": true
     },
     {
@@ -3332,9 +3332,9 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 22,
+      "animationCount": 70,
       "textCount": 1,
-      "shapeCount": 4,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -3345,9 +3345,9 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 22,
+      "animationCount": 70,
       "textCount": 1,
-      "shapeCount": 4,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -3358,9 +3358,9 @@
       "width": 680,
       "height": 104,
       "aspect": 6.5385,
-      "animationCount": 10,
+      "animationCount": 17,
       "textCount": 1,
-      "shapeCount": 6,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3371,9 +3371,9 @@
       "width": 680,
       "height": 104,
       "aspect": 6.5385,
-      "animationCount": 10,
+      "animationCount": 17,
       "textCount": 1,
-      "shapeCount": 6,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3384,7 +3384,7 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 49,
+      "animationCount": 47,
       "textCount": 1,
       "shapeCount": 5,
       "reducedMotion": true
@@ -3397,7 +3397,7 @@
       "width": 1200,
       "height": 88,
       "aspect": 13.6364,
-      "animationCount": 49,
+      "animationCount": 47,
       "textCount": 1,
       "shapeCount": 5,
       "reducedMotion": true
@@ -3410,7 +3410,7 @@
       "width": 680,
       "height": 104,
       "aspect": 6.5385,
-      "animationCount": 13,
+      "animationCount": 16,
       "textCount": 1,
       "shapeCount": 7,
       "reducedMotion": true
@@ -3423,7 +3423,7 @@
       "width": 680,
       "height": 104,
       "aspect": 6.5385,
-      "animationCount": 13,
+      "animationCount": 16,
       "textCount": 1,
       "shapeCount": 7,
       "reducedMotion": true
@@ -3436,9 +3436,9 @@
       "width": 1200,
       "height": 283,
       "aspect": 4.2403,
-      "animationCount": 19,
+      "animationCount": 134,
       "textCount": 14,
-      "shapeCount": 6,
+      "shapeCount": 10,
       "reducedMotion": true
     },
     {
@@ -3449,9 +3449,9 @@
       "width": 1200,
       "height": 283,
       "aspect": 4.2403,
-      "animationCount": 19,
+      "animationCount": 134,
       "textCount": 14,
-      "shapeCount": 6,
+      "shapeCount": 10,
       "reducedMotion": true
     },
     {
@@ -3462,7 +3462,7 @@
       "width": 680,
       "height": 490,
       "aspect": 1.3878,
-      "animationCount": 56,
+      "animationCount": 55,
       "textCount": 15,
       "shapeCount": 7,
       "reducedMotion": true
@@ -3475,7 +3475,7 @@
       "width": 680,
       "height": 490,
       "aspect": 1.3878,
-      "animationCount": 56,
+      "animationCount": 55,
       "textCount": 15,
       "shapeCount": 7,
       "reducedMotion": true
@@ -3488,9 +3488,9 @@
       "width": 1200,
       "height": 283,
       "aspect": 4.2403,
-      "animationCount": 58,
+      "animationCount": 28,
       "textCount": 14,
-      "shapeCount": 7,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -3501,9 +3501,9 @@
       "width": 1200,
       "height": 283,
       "aspect": 4.2403,
-      "animationCount": 58,
+      "animationCount": 28,
       "textCount": 14,
-      "shapeCount": 7,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -3514,9 +3514,9 @@
       "width": 680,
       "height": 458,
       "aspect": 1.4847,
-      "animationCount": 86,
+      "animationCount": 57,
       "textCount": 14,
-      "shapeCount": 8,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3527,9 +3527,9 @@
       "width": 680,
       "height": 458,
       "aspect": 1.4847,
-      "animationCount": 86,
+      "animationCount": 57,
       "textCount": 14,
-      "shapeCount": 8,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3566,9 +3566,9 @@
       "width": 680,
       "height": 620,
       "aspect": 1.0968,
-      "animationCount": 204,
+      "animationCount": 184,
       "textCount": 4,
-      "shapeCount": 1070,
+      "shapeCount": 1069,
       "reducedMotion": true
     },
     {
@@ -3579,9 +3579,9 @@
       "width": 680,
       "height": 620,
       "aspect": 1.0968,
-      "animationCount": 204,
+      "animationCount": 184,
       "textCount": 4,
-      "shapeCount": 1070,
+      "shapeCount": 1069,
       "reducedMotion": true
     },
     {
@@ -3644,9 +3644,9 @@
       "width": 1200,
       "height": 585,
       "aspect": 2.0513,
-      "animationCount": 43,
+      "animationCount": 50,
       "textCount": 20,
-      "shapeCount": 52,
+      "shapeCount": 51,
       "reducedMotion": true
     },
     {
@@ -3657,9 +3657,9 @@
       "width": 1200,
       "height": 585,
       "aspect": 2.0513,
-      "animationCount": 43,
+      "animationCount": 50,
       "textCount": 20,
-      "shapeCount": 52,
+      "shapeCount": 51,
       "reducedMotion": true
     },
     {
@@ -3670,9 +3670,9 @@
       "width": 680,
       "height": 698,
       "aspect": 0.9742,
-      "animationCount": 61,
+      "animationCount": 58,
       "textCount": 20,
-      "shapeCount": 52,
+      "shapeCount": 51,
       "reducedMotion": true
     },
     {
@@ -3683,9 +3683,9 @@
       "width": 680,
       "height": 698,
       "aspect": 0.9742,
-      "animationCount": 61,
+      "animationCount": 58,
       "textCount": 20,
-      "shapeCount": 52,
+      "shapeCount": 51,
       "reducedMotion": true
     },
     {
@@ -3696,9 +3696,9 @@
       "width": 1200,
       "height": 585,
       "aspect": 2.0513,
-      "animationCount": 57,
+      "animationCount": 90,
       "textCount": 20,
-      "shapeCount": 52,
+      "shapeCount": 53,
       "reducedMotion": true
     },
     {
@@ -3709,9 +3709,9 @@
       "width": 1200,
       "height": 585,
       "aspect": 2.0513,
-      "animationCount": 57,
+      "animationCount": 90,
       "textCount": 20,
-      "shapeCount": 52,
+      "shapeCount": 53,
       "reducedMotion": true
     },
     {
@@ -3748,7 +3748,7 @@
       "width": 1200,
       "height": 205,
       "aspect": 5.8537,
-      "animationCount": 51,
+      "animationCount": 58,
       "textCount": 4,
       "shapeCount": 7,
       "reducedMotion": true
@@ -3761,7 +3761,7 @@
       "width": 1200,
       "height": 205,
       "aspect": 5.8537,
-      "animationCount": 51,
+      "animationCount": 58,
       "textCount": 4,
       "shapeCount": 7,
       "reducedMotion": true
@@ -3774,9 +3774,9 @@
       "width": 680,
       "height": 250,
       "aspect": 2.72,
-      "animationCount": 25,
+      "animationCount": 40,
       "textCount": 4,
-      "shapeCount": 6,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3787,9 +3787,9 @@
       "width": 680,
       "height": 250,
       "aspect": 2.72,
-      "animationCount": 25,
+      "animationCount": 40,
       "textCount": 4,
-      "shapeCount": 6,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3826,9 +3826,9 @@
       "width": 680,
       "height": 250,
       "aspect": 2.72,
-      "animationCount": 20,
+      "animationCount": 45,
       "textCount": 4,
-      "shapeCount": 6,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3839,9 +3839,9 @@
       "width": 680,
       "height": 250,
       "aspect": 2.72,
-      "animationCount": 20,
+      "animationCount": 45,
       "textCount": 4,
-      "shapeCount": 6,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -3852,9 +3852,9 @@
       "width": 1200,
       "height": 1212,
       "aspect": 0.9901,
-      "animationCount": 57,
+      "animationCount": 87,
       "textCount": 66,
-      "shapeCount": 51,
+      "shapeCount": 52,
       "reducedMotion": true
     },
     {
@@ -3865,9 +3865,9 @@
       "width": 1200,
       "height": 1212,
       "aspect": 0.9901,
-      "animationCount": 57,
+      "animationCount": 87,
       "textCount": 66,
-      "shapeCount": 51,
+      "shapeCount": 52,
       "reducedMotion": true
     },
     {
@@ -3878,7 +3878,7 @@
       "width": 680,
       "height": 1712,
       "aspect": 0.3972,
-      "animationCount": 53,
+      "animationCount": 66,
       "textCount": 70,
       "shapeCount": 51,
       "reducedMotion": true
@@ -3891,7 +3891,7 @@
       "width": 680,
       "height": 1712,
       "aspect": 0.3972,
-      "animationCount": 53,
+      "animationCount": 66,
       "textCount": 70,
       "shapeCount": 51,
       "reducedMotion": true
@@ -3904,9 +3904,9 @@
       "width": 1200,
       "height": 306,
       "aspect": 3.9216,
-      "animationCount": 56,
+      "animationCount": 82,
       "textCount": 14,
-      "shapeCount": 11,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
@@ -3917,9 +3917,9 @@
       "width": 1200,
       "height": 306,
       "aspect": 3.9216,
-      "animationCount": 56,
+      "animationCount": 82,
       "textCount": 14,
-      "shapeCount": 11,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
@@ -3930,9 +3930,9 @@
       "width": 680,
       "height": 366,
       "aspect": 1.8579,
-      "animationCount": 25,
+      "animationCount": 40,
       "textCount": 14,
-      "shapeCount": 10,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -3943,9 +3943,9 @@
       "width": 680,
       "height": 366,
       "aspect": 1.8579,
-      "animationCount": 25,
+      "animationCount": 40,
       "textCount": 14,
-      "shapeCount": 10,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -3956,9 +3956,9 @@
       "width": 1200,
       "height": 306,
       "aspect": 3.9216,
-      "animationCount": 35,
+      "animationCount": 40,
       "textCount": 14,
-      "shapeCount": 10,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -3969,9 +3969,9 @@
       "width": 1200,
       "height": 306,
       "aspect": 3.9216,
-      "animationCount": 35,
+      "animationCount": 40,
       "textCount": 14,
-      "shapeCount": 10,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -3982,9 +3982,9 @@
       "width": 680,
       "height": 366,
       "aspect": 1.8579,
-      "animationCount": 71,
+      "animationCount": 44,
       "textCount": 14,
-      "shapeCount": 12,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -3995,9 +3995,9 @@
       "width": 680,
       "height": 366,
       "aspect": 1.8579,
-      "animationCount": 71,
+      "animationCount": 44,
       "textCount": 14,
-      "shapeCount": 12,
+      "shapeCount": 11,
       "reducedMotion": true
     },
     {
@@ -4008,9 +4008,9 @@
       "width": 1200,
       "height": 1212,
       "aspect": 0.9901,
-      "animationCount": 64,
+      "animationCount": 54,
       "textCount": 66,
-      "shapeCount": 52,
+      "shapeCount": 51,
       "reducedMotion": true
     },
     {
@@ -4021,9 +4021,9 @@
       "width": 1200,
       "height": 1212,
       "aspect": 0.9901,
-      "animationCount": 64,
+      "animationCount": 54,
       "textCount": 66,
-      "shapeCount": 52,
+      "shapeCount": 51,
       "reducedMotion": true
     },
     {
@@ -4034,9 +4034,9 @@
       "width": 680,
       "height": 1640,
       "aspect": 0.4146,
-      "animationCount": 42,
+      "animationCount": 106,
       "textCount": 68,
-      "shapeCount": 51,
+      "shapeCount": 52,
       "reducedMotion": true
     },
     {
@@ -4047,9 +4047,9 @@
       "width": 680,
       "height": 1640,
       "aspect": 0.4146,
-      "animationCount": 42,
+      "animationCount": 106,
       "textCount": 68,
-      "shapeCount": 51,
+      "shapeCount": 52,
       "reducedMotion": true
     },
     {
@@ -4060,9 +4060,9 @@
       "width": 1200,
       "height": 1124,
       "aspect": 1.0676,
-      "animationCount": 70,
+      "animationCount": 59,
       "textCount": 71,
-      "shapeCount": 106,
+      "shapeCount": 105,
       "reducedMotion": true
     },
     {
@@ -4073,9 +4073,9 @@
       "width": 1200,
       "height": 1124,
       "aspect": 1.0676,
-      "animationCount": 70,
+      "animationCount": 59,
       "textCount": 71,
-      "shapeCount": 106,
+      "shapeCount": 105,
       "reducedMotion": true
     },
     {
@@ -4086,9 +4086,9 @@
       "width": 680,
       "height": 1880,
       "aspect": 0.3617,
-      "animationCount": 28,
+      "animationCount": 46,
       "textCount": 76,
-      "shapeCount": 104,
+      "shapeCount": 105,
       "reducedMotion": true
     },
     {
@@ -4099,9 +4099,9 @@
       "width": 680,
       "height": 1880,
       "aspect": 0.3617,
-      "animationCount": 28,
+      "animationCount": 46,
       "textCount": 76,
-      "shapeCount": 104,
+      "shapeCount": 105,
       "reducedMotion": true
     },
     {
@@ -4112,7 +4112,7 @@
       "width": 1200,
       "height": 1124,
       "aspect": 1.0676,
-      "animationCount": 43,
+      "animationCount": 62,
       "textCount": 71,
       "shapeCount": 105,
       "reducedMotion": true
@@ -4125,7 +4125,7 @@
       "width": 1200,
       "height": 1124,
       "aspect": 1.0676,
-      "animationCount": 43,
+      "animationCount": 62,
       "textCount": 71,
       "shapeCount": 105,
       "reducedMotion": true
@@ -4138,7 +4138,7 @@
       "width": 680,
       "height": 1816,
       "aspect": 0.3744,
-      "animationCount": 45,
+      "animationCount": 57,
       "textCount": 74,
       "shapeCount": 105,
       "reducedMotion": true
@@ -4151,7 +4151,7 @@
       "width": 680,
       "height": 1816,
       "aspect": 0.3744,
-      "animationCount": 45,
+      "animationCount": 57,
       "textCount": 74,
       "shapeCount": 105,
       "reducedMotion": true
@@ -4444,9 +4444,9 @@
       "width": 1200,
       "height": 96,
       "aspect": 12.5,
-      "animationCount": 68,
+      "animationCount": 111,
       "textCount": 3,
-      "shapeCount": 4,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -4457,9 +4457,9 @@
       "width": 1200,
       "height": 96,
       "aspect": 12.5,
-      "animationCount": 68,
+      "animationCount": 111,
       "textCount": 3,
-      "shapeCount": 4,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -4470,9 +4470,9 @@
       "width": 680,
       "height": 114,
       "aspect": 5.9649,
-      "animationCount": 71,
+      "animationCount": 73,
       "textCount": 3,
-      "shapeCount": 4,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -4483,9 +4483,9 @@
       "width": 680,
       "height": 114,
       "aspect": 5.9649,
-      "animationCount": 71,
+      "animationCount": 73,
       "textCount": 3,
-      "shapeCount": 4,
+      "shapeCount": 5,
       "reducedMotion": true
     },
     {
@@ -4496,7 +4496,7 @@
       "width": 1200,
       "height": 96,
       "aspect": 12.5,
-      "animationCount": 85,
+      "animationCount": 87,
       "textCount": 3,
       "shapeCount": 5,
       "reducedMotion": true
@@ -4509,7 +4509,7 @@
       "width": 1200,
       "height": 96,
       "aspect": 12.5,
-      "animationCount": 85,
+      "animationCount": 87,
       "textCount": 3,
       "shapeCount": 5,
       "reducedMotion": true
@@ -4522,9 +4522,9 @@
       "width": 680,
       "height": 114,
       "aspect": 5.9649,
-      "animationCount": 80,
+      "animationCount": 103,
       "textCount": 3,
-      "shapeCount": 5,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
@@ -4535,9 +4535,9 @@
       "width": 680,
       "height": 114,
       "aspect": 5.9649,
-      "animationCount": 80,
+      "animationCount": 103,
       "textCount": 3,
-      "shapeCount": 5,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
@@ -4548,7 +4548,7 @@
       "width": 1200,
       "height": 148,
       "aspect": 8.1081,
-      "animationCount": 46,
+      "animationCount": 64,
       "textCount": 3,
       "shapeCount": 2,
       "reducedMotion": true
@@ -4561,7 +4561,7 @@
       "width": 1200,
       "height": 148,
       "aspect": 8.1081,
-      "animationCount": 46,
+      "animationCount": 64,
       "textCount": 3,
       "shapeCount": 2,
       "reducedMotion": true
@@ -4574,7 +4574,7 @@
       "width": 680,
       "height": 215,
       "aspect": 3.1628,
-      "animationCount": 69,
+      "animationCount": 79,
       "textCount": 5,
       "shapeCount": 2,
       "reducedMotion": true
@@ -4587,7 +4587,7 @@
       "width": 680,
       "height": 215,
       "aspect": 3.1628,
-      "animationCount": 69,
+      "animationCount": 79,
       "textCount": 5,
       "shapeCount": 2,
       "reducedMotion": true
@@ -4600,7 +4600,7 @@
       "width": 1200,
       "height": 148,
       "aspect": 8.1081,
-      "animationCount": 97,
+      "animationCount": 106,
       "textCount": 2,
       "shapeCount": 3,
       "reducedMotion": true
@@ -4613,7 +4613,7 @@
       "width": 1200,
       "height": 148,
       "aspect": 8.1081,
-      "animationCount": 97,
+      "animationCount": 106,
       "textCount": 2,
       "shapeCount": 3,
       "reducedMotion": true
@@ -4626,9 +4626,9 @@
       "width": 680,
       "height": 192,
       "aspect": 3.5417,
-      "animationCount": 84,
+      "animationCount": 64,
       "textCount": 4,
-      "shapeCount": 3,
+      "shapeCount": 2,
       "reducedMotion": true
     },
     {
@@ -4639,9 +4639,9 @@
       "width": 680,
       "height": 192,
       "aspect": 3.5417,
-      "animationCount": 84,
+      "animationCount": 64,
       "textCount": 4,
-      "shapeCount": 3,
+      "shapeCount": 2,
       "reducedMotion": true
     },
     {
@@ -5262,9 +5262,9 @@
       "width": 1200,
       "height": 789,
       "aspect": 1.5209,
-      "animationCount": 100,
+      "animationCount": 63,
       "textCount": 62,
-      "shapeCount": 60,
+      "shapeCount": 61,
       "reducedMotion": true
     },
     {
@@ -5275,9 +5275,9 @@
       "width": 1200,
       "height": 789,
       "aspect": 1.5209,
-      "animationCount": 100,
+      "animationCount": 63,
       "textCount": 62,
-      "shapeCount": 60,
+      "shapeCount": 61,
       "reducedMotion": true
     },
     {
@@ -5288,7 +5288,7 @@
       "width": 680,
       "height": 1470,
       "aspect": 0.4626,
-      "animationCount": 145,
+      "animationCount": 50,
       "textCount": 58,
       "shapeCount": 84,
       "reducedMotion": true
@@ -5301,7 +5301,7 @@
       "width": 680,
       "height": 1470,
       "aspect": 0.4626,
-      "animationCount": 145,
+      "animationCount": 50,
       "textCount": 58,
       "shapeCount": 84,
       "reducedMotion": true
@@ -5314,7 +5314,7 @@
       "width": 1200,
       "height": 789,
       "aspect": 1.5209,
-      "animationCount": 46,
+      "animationCount": 43,
       "textCount": 62,
       "shapeCount": 60,
       "reducedMotion": true
@@ -5327,7 +5327,7 @@
       "width": 1200,
       "height": 789,
       "aspect": 1.5209,
-      "animationCount": 46,
+      "animationCount": 43,
       "textCount": 62,
       "shapeCount": 60,
       "reducedMotion": true
@@ -5340,7 +5340,7 @@
       "width": 680,
       "height": 1438,
       "aspect": 0.4729,
-      "animationCount": 43,
+      "animationCount": 181,
       "textCount": 57,
       "shapeCount": 84,
       "reducedMotion": true
@@ -5353,7 +5353,7 @@
       "width": 680,
       "height": 1438,
       "aspect": 0.4729,
-      "animationCount": 43,
+      "animationCount": 181,
       "textCount": 57,
       "shapeCount": 84,
       "reducedMotion": true
@@ -6954,9 +6954,9 @@
       "width": 1200,
       "height": 777,
       "aspect": 1.5444,
-      "animationCount": 22,
+      "animationCount": 71,
       "textCount": 28,
-      "shapeCount": 19,
+      "shapeCount": 21,
       "reducedMotion": true
     },
     {
@@ -6967,9 +6967,9 @@
       "width": 1200,
       "height": 777,
       "aspect": 1.5444,
-      "animationCount": 22,
+      "animationCount": 71,
       "textCount": 28,
-      "shapeCount": 19,
+      "shapeCount": 21,
       "reducedMotion": true
     },
     {
@@ -6980,9 +6980,9 @@
       "width": 680,
       "height": 798,
       "aspect": 0.8521,
-      "animationCount": 22,
+      "animationCount": 50,
       "textCount": 29,
-      "shapeCount": 19,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
@@ -6993,9 +6993,9 @@
       "width": 680,
       "height": 798,
       "aspect": 0.8521,
-      "animationCount": 22,
+      "animationCount": 50,
       "textCount": 29,
-      "shapeCount": 19,
+      "shapeCount": 20,
       "reducedMotion": true
     },
     {
@@ -7006,7 +7006,7 @@
       "width": 1200,
       "height": 777,
       "aspect": 1.5444,
-      "animationCount": 27,
+      "animationCount": 21,
       "textCount": 28,
       "shapeCount": 19,
       "reducedMotion": true
@@ -7019,7 +7019,7 @@
       "width": 1200,
       "height": 777,
       "aspect": 1.5444,
-      "animationCount": 27,
+      "animationCount": 21,
       "textCount": 28,
       "shapeCount": 19,
       "reducedMotion": true
@@ -7032,9 +7032,9 @@
       "width": 680,
       "height": 766,
       "aspect": 0.8877,
-      "animationCount": 43,
+      "animationCount": 23,
       "textCount": 28,
-      "shapeCount": 20,
+      "shapeCount": 19,
       "reducedMotion": true
     },
     {
@@ -7045,59 +7045,137 @@
       "width": 680,
       "height": 766,
       "aspect": 0.8877,
-      "animationCount": 43,
+      "animationCount": 23,
       "textCount": 28,
-      "shapeCount": 20,
+      "shapeCount": 19,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-07dd4884f67eac935851-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-005e6086e2a33be9a64a-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 71,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-005e6086e2a33be9a64a-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 71,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-0293b7caf0c7b4dee705-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 19,
+      "animationCount": 44,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-0293b7caf0c7b4dee705-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 44,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-05c6f80e4e3735c2ac07-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 21,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-07dd4884f67eac935851-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-05c6f80e4e3735c2ac07-desktop-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 19,
+      "animationCount": 21,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-08cb2839275749e88e59-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-09a55f6e9f14531421df-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 24,
+      "animationCount": 42,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-09a55f6e9f14531421df-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 42,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-0e827d015ee895395d8c-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 22,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-08cb2839275749e88e59-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-0e827d015ee895395d8c-mobile-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
       ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 24,
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 22,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
@@ -7110,7 +7188,7 @@
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 47,
+      "animationCount": 31,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
@@ -7123,559 +7201,403 @@
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
+      "animationCount": 31,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-11550184ee53600427c8-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 68,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-11550184ee53600427c8-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 68,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-11d7764b10de75c68acc-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 62,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-11d7764b10de75c68acc-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 62,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-14e2b51d453b7cb4decb-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-14e2b51d453b7cb4decb-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-186784fe809a5b96627b-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 26,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-186784fe809a5b96627b-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 26,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-18e0e9b9686a5a9406a8-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 49,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-18e0e9b9686a5a9406a8-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 49,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-19553c6e31b3c189a837-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 42,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-19553c6e31b3c189a837-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 42,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-1a4bedddd5b501c6d510-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
       "animationCount": 47,
       "textCount": 0,
-      "shapeCount": 1,
+      "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-1d487a446b869a0720e1-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 21,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-1d487a446b869a0720e1-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 21,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-1f342f6f83782e3b2233-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-1a4bedddd5b501c6d510-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 19,
+      "animationCount": 47,
       "textCount": 0,
-      "shapeCount": 1,
+      "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-1f342f6f83782e3b2233-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 19,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-2190b2c5bddd51e0a4b5-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-1b193f6b6f5fd23e19c6-desktop-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 55,
+      "animationCount": 41,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-2190b2c5bddd51e0a4b5-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-1b193f6b6f5fd23e19c6-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 55,
+      "animationCount": 41,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-25b165861869f3cf37a7-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 81,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-25b165861869f3cf37a7-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 81,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-2a18f675393561167d17-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-1f40d50e74e5ae02f8b5-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 44,
+      "animationCount": 47,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-2a18f675393561167d17-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-1f40d50e74e5ae02f8b5-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 44,
+      "animationCount": 47,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-305ce39be4c04c40f814-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 25,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-305ce39be4c04c40f814-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 25,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-307a730b5a2fbf829a0a-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 64,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-307a730b5a2fbf829a0a-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 64,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-32ad92e86e1c232e7585-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 76,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-32ad92e86e1c232e7585-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 76,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-336b59a99d41e593f7d1-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 40,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-336b59a99d41e593f7d1-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 40,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-36500ccd5259bc45000f-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 44,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-36500ccd5259bc45000f-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 44,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-3bc51c3d9519651feab7-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 38,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-3bc51c3d9519651feab7-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 38,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-3be81e3dea49fdbd6754-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-2a8bef65488a0e779cb5-desktop-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 49,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-3be81e3dea49fdbd6754-desktop-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 49,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-40055efc12caa5fd0f2f-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
       "animationCount": 52,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-40055efc12caa5fd0f2f-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-2a8bef65488a0e779cb5-desktop-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
       ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
       "animationCount": 52,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-406a186ea457c1a02532-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-2b6d92f94797a162b0ca-desktop-dark-naiwa.svg",
       "locales": [
         "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 20,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-406a186ea457c1a02532-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 20,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-4127d10140c28efa1ead-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 31,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-4127d10140c28efa1ead-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 31,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-432afd19f45d1cffda30-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 42,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-432afd19f45d1cffda30-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 42,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-433037ca355989909b15-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 67,
+      "animationCount": 69,
       "textCount": 0,
       "shapeCount": 3,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-433037ca355989909b15-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-2b6d92f94797a162b0ca-desktop-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 67,
+      "animationCount": 69,
       "textCount": 0,
       "shapeCount": 3,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-4403f533fd0299dc6190-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-2fa870d20c73004d375d-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 55,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-4403f533fd0299dc6190-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 55,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-4df90a3c3229793e55b6-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 46,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-4df90a3c3229793e55b6-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 46,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-5025916bab66a01e2b59-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
       "animationCount": 22,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-5025916bab66a01e2b59-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-2fa870d20c73004d375d-desktop-light-naiwa.svg",
       "locales": [
-        "en"
+        "zh"
       ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
       "animationCount": 22,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-52e7b12d5f88d0c11bbe-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-30517c87790c55c2fd0f-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 64,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-30517c87790c55c2fd0f-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 64,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-339f491826555c91c1d1-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-339f491826555c91c1d1-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-341b03dd79794b218d6f-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 44,
+      "animationCount": 43,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-52e7b12d5f88d0c11bbe-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-341b03dd79794b218d6f-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 44,
+      "animationCount": 43,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-560437667b431dc67b67-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-34770f475063731f473b-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
@@ -7688,7 +7610,7 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-560437667b431dc67b67-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-34770f475063731f473b-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
@@ -7701,85 +7623,241 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-582ef87407f53a95cbce-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-393b476303021b0acd1a-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
+      "animationCount": 67,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-393b476303021b0acd1a-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 67,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-4092218dad0083269dad-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 27,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-4092218dad0083269dad-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 27,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-418d125a8bcb95953f2a-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 22,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-418d125a8bcb95953f2a-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 22,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-437c740444c7b0fac630-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 23,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-437c740444c7b0fac630-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 23,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-4fe4d7d777a22c7e225f-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
       "animationCount": 20,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-582ef87407f53a95cbce-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-4fe4d7d777a22c7e225f-desktop-light-naiwa.svg",
       "locales": [
         "zh"
       ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
       "animationCount": 20,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-654ef447754d73589c3d-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-566d09879de859f0f3a2-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 46,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-654ef447754d73589c3d-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 46,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-65ae00ba394a689e2ba5-desktop-dark-naiwa.svg",
-      "locales": [
-        "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 76,
+      "animationCount": 39,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-566d09879de859f0f3a2-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 39,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-5a74a41b1b98db8d8df0-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 23,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-5a74a41b1b98db8d8df0-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 23,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-5ed485e2e72fc1b08dd9-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 43,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-5ed485e2e72fc1b08dd9-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 43,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-60826d3a671dad61b545-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 65,
       "textCount": 0,
       "shapeCount": 3,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-65ae00ba394a689e2ba5-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-60826d3a671dad61b545-mobile-light-naiwa.svg",
       "locales": [
-        "en"
+        "zh"
       ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 76,
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 65,
       "textCount": 0,
       "shapeCount": 3,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-6604832071bc349bdd18-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-67ddf31c401a77a87f6b-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
@@ -7792,7 +7870,7 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-6604832071bc349bdd18-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-67ddf31c401a77a87f6b-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
@@ -7805,191 +7883,87 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-662df9255410017ac475-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-6d36204b1f2e47e806bf-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 42,
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 19,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-662df9255410017ac475-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-6d36204b1f2e47e806bf-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 42,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-6b6e7d97e83430e60592-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 25,
+      "animationCount": 19,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-6b6e7d97e83430e60592-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 25,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-6c2dd1bcb039e2a6272b-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 22,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-6c2dd1bcb039e2a6272b-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 22,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-70ea93e1787a79c1404d-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-748c42ee4ebc689010b8-desktop-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 46,
+      "animationCount": 92,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-70ea93e1787a79c1404d-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-748c42ee4ebc689010b8-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 46,
+      "animationCount": 92,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-7709af1b70c123a38fe5-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-785f2c886715495cc5ec-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 23,
+      "animationCount": 87,
       "textCount": 0,
-      "shapeCount": 1,
+      "shapeCount": 3,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-7709af1b70c123a38fe5-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-785f2c886715495cc5ec-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 23,
+      "animationCount": 87,
       "textCount": 0,
-      "shapeCount": 1,
+      "shapeCount": 3,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-77ba76188c720b522abb-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-7b6882cd213fe318a86c-mobile-dark-naiwa.svg",
       "locales": [
         "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 22,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-77ba76188c720b522abb-desktop-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 22,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-787f3b3a61436ce1b925-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 23,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-787f3b3a61436ce1b925-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 23,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-7bf40b8ecedcf370e335-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
       ],
       "width": 196,
       "height": 81,
@@ -8000,9 +7974,9 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-7bf40b8ecedcf370e335-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-7b6882cd213fe318a86c-mobile-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
       ],
       "width": 196,
       "height": 81,
@@ -8020,9 +7994,9 @@
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 40,
+      "animationCount": 41,
       "textCount": 0,
-      "shapeCount": 1,
+      "shapeCount": 2,
       "reducedMotion": true
     },
     {
@@ -8033,9 +8007,9 @@
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 40,
+      "animationCount": 41,
       "textCount": 0,
-      "shapeCount": 1,
+      "shapeCount": 2,
       "reducedMotion": true
     },
     {
@@ -8046,9 +8020,9 @@
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 74,
+      "animationCount": 31,
       "textCount": 0,
-      "shapeCount": 3,
+      "shapeCount": 1,
       "reducedMotion": true
     },
     {
@@ -8059,137 +8033,163 @@
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 74,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-7e4cb30283fe62620208-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 60,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-7e4cb30283fe62620208-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 60,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-806349faedb9ea2061c2-desktop-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 22,
+      "animationCount": 31,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-806349faedb9ea2061c2-desktop-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 22,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-827e50e4ae0a47d6147b-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-7cfe657ab9dda88a15b3-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 39,
+      "animationCount": 51,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-827e50e4ae0a47d6147b-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-7cfe657ab9dda88a15b3-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 39,
+      "animationCount": 51,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-82f94ce88bd910705735-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-7f51c26a4d39cc9f0fd2-desktop-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 45,
+      "animationCount": 85,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-82f94ce88bd910705735-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-7f51c26a4d39cc9f0fd2-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 45,
+      "animationCount": 85,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-7f69fb2d341386c1155e-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 103,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-7f69fb2d341386c1155e-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 103,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-7faedf19c25f73610a0c-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 51,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-8638fa6ae855cab8820e-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-7faedf19c25f73610a0c-mobile-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 51,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-80155b116de28772adc4-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 29,
+      "animationCount": 98,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-80155b116de28772adc4-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 98,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-834a7b37a0914a1244fa-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 43,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-8638fa6ae855cab8820e-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-834a7b37a0914a1244fa-mobile-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
       ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 29,
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 43,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
@@ -8202,9 +8202,9 @@
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 86,
+      "animationCount": 122,
       "textCount": 0,
-      "shapeCount": 3,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
@@ -8215,299 +8215,13 @@
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 86,
+      "animationCount": 122,
       "textCount": 0,
-      "shapeCount": 3,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-8b91dbea47f94fade30e-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 63,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-8b91dbea47f94fade30e-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 63,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-8c7a249023f4c62ac6ef-desktop-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 24,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-8c7a249023f4c62ac6ef-desktop-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 24,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-99aa1a293c0842f9ee79-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 48,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-99aa1a293c0842f9ee79-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 48,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-a016116a8f3272edc613-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 73,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-a016116a8f3272edc613-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 73,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-a43780265532d390c876-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 61,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-a43780265532d390c876-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 61,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-a5c0d57bd8c5f04e8a67-desktop-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 41,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-a5c0d57bd8c5f04e8a67-desktop-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 41,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-aa396496b982904d99ca-desktop-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 24,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-aa396496b982904d99ca-desktop-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 24,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b193546a9a97aaccc21c-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 19,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b193546a9a97aaccc21c-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 19,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b3f550c10d7152968688-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 43,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b3f550c10d7152968688-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 43,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b557bfb78ceeb0f4e968-desktop-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 53,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b557bfb78ceeb0f4e968-desktop-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 53,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b5e6c895eac1c9876760-mobile-dark-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 19,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-b5e6c895eac1c9876760-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 19,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-ba9cdcabb20ec16afc27-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-88955a419acba90bbc74-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
@@ -8520,7 +8234,7 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-ba9cdcabb20ec16afc27-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-88955a419acba90bbc74-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
@@ -8533,163 +8247,111 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-bddadedcf7e8b59308eb-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-8e85966b29ebbb48c8a2-desktop-dark-naiwa.svg",
       "locales": [
         "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 19,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-bddadedcf7e8b59308eb-mobile-light-naiwa.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 19,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-be7e4295f9f8f3303ee2-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 45,
+      "animationCount": 42,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-be7e4295f9f8f3303ee2-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 45,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-c0e96960a8e494597537-mobile-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 59,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-c0e96960a8e494597537-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 59,
-      "textCount": 0,
-      "shapeCount": 3,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-c3f1e80c78ed8525627f-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-8e85966b29ebbb48c8a2-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
+      "animationCount": 42,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-9121c7d837c317bafbe5-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 22,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-9121c7d837c317bafbe5-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 22,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-93c06f4586144ba92a48-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
       "animationCount": 21,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-c3f1e80c78ed8525627f-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-93c06f4586144ba92a48-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
       "animationCount": 21,
       "textCount": 0,
       "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-c95ac88addf275d78217-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-947e81ecefcfcacd63ac-desktop-dark-naiwa.svg",
       "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 50,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-c95ac88addf275d78217-mobile-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 196,
-      "height": 81,
-      "aspect": 2.4198,
-      "animationCount": 50,
-      "textCount": 0,
-      "shapeCount": 2,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-cc4e4fd76d8180c4d9de-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
+        "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 41,
+      "animationCount": 83,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-cc4e4fd76d8180c4d9de-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-947e81ecefcfcacd63ac-desktop-light-naiwa.svg",
       "locales": [
-        "zh"
+        "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 41,
+      "animationCount": 83,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-d17ff799eddc1d814342-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-97ba6c2f2b57ef5e7126-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
@@ -8702,7 +8364,7 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-d17ff799eddc1d814342-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-97ba6c2f2b57ef5e7126-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
@@ -8715,59 +8377,215 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-e2f648b9abbd49ec6f0c-desktop-dark-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 82,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-e2f648b9abbd49ec6f0c-desktop-light-naiwa.svg",
-      "locales": [
-        "zh"
-      ],
-      "width": 212,
-      "height": 86,
-      "aspect": 2.4651,
-      "animationCount": 82,
-      "textCount": 0,
-      "shapeCount": 4,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/surface-e6e8085bab550eb3d716-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-9994959d6d9a7f90143d-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 73,
+      "animationCount": 22,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-e6e8085bab550eb3d716-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-9994959d6d9a7f90143d-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 73,
+      "animationCount": 22,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-9da0add252f732109e0a-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 64,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-9da0add252f732109e0a-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 64,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-9fa57e52e893949cbefe-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 62,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-9fa57e52e893949cbefe-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 62,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-a12c7d48f79412b9c0c8-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 43,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-ed0c06662838624959a1-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-a12c7d48f79412b9c0c8-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 43,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-a3f7c8ea6917f4319596-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 50,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-a3f7c8ea6917f4319596-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 50,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-a6ca39eebd2e86c8b2b3-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 61,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-a6ca39eebd2e86c8b2b3-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 61,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-aa0aae21fdf3518ad214-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 39,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-aa0aae21fdf3518ad214-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 39,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b0f6f7bfa81a4d4745a8-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 41,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b0f6f7bfa81a4d4745a8-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 41,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b105dd7c081961dc1528-desktop-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
@@ -8780,7 +8598,7 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-ed0c06662838624959a1-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-b105dd7c081961dc1528-desktop-light-naiwa.svg",
       "locales": [
         "zh"
       ],
@@ -8793,55 +8611,497 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-f2206001cd285b4d7b9e-mobile-dark-naiwa.svg",
+      "file": "assets/atelier/surface-b1b6430633771a202efb-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 62,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b1b6430633771a202efb-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 62,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b25cc8c6b08d80158c1b-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 23,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b25cc8c6b08d80158c1b-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 23,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b274218b792bb6b1ac4b-mobile-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 55,
+      "animationCount": 23,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 1,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-f2206001cd285b4d7b9e-mobile-light-naiwa.svg",
+      "file": "assets/atelier/surface-b274218b792bb6b1ac4b-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 196,
       "height": 81,
       "aspect": 2.4198,
-      "animationCount": 55,
+      "animationCount": 23,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b51ecbb4f554ac540726-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 39,
       "textCount": 0,
       "shapeCount": 2,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-f83a7340ce9fcb7d6cf4-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/surface-b51ecbb4f554ac540726-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 39,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b85ecd33ed7aa377a989-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 42,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-b85ecd33ed7aa377a989-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 42,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-c44f766c657a385d2e3f-desktop-dark-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
-      "animationCount": 41,
+      "animationCount": 78,
       "textCount": 0,
-      "shapeCount": 2,
+      "shapeCount": 4,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/surface-f83a7340ce9fcb7d6cf4-desktop-light-naiwa.svg",
+      "file": "assets/atelier/surface-c44f766c657a385d2e3f-desktop-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 212,
       "height": 86,
       "aspect": 2.4651,
+      "animationCount": 78,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-c715ff0a64e66870b91f-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-c715ff0a64e66870b91f-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-c75eb876688085ebdddc-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 33,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-c75eb876688085ebdddc-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 33,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-cdc73dedb9fcb71f0236-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 100,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-cdc73dedb9fcb71f0236-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 100,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-cf466dcd293a5a1014ad-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 98,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-cf466dcd293a5a1014ad-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 98,
+      "textCount": 0,
+      "shapeCount": 4,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-d0bb5cc5d3d45d8949b2-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 71,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-d0bb5cc5d3d45d8949b2-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 71,
+      "textCount": 0,
+      "shapeCount": 3,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-d2ce16fc314509b0351b-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 22,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-d2ce16fc314509b0351b-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 22,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-de714afa7b381647c8b9-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
       "animationCount": 41,
       "textCount": 0,
       "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-de714afa7b381647c8b9-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 41,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-de8dd52a94c0a46cbd05-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-de8dd52a94c0a46cbd05-mobile-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 19,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e082f5e1f87b15d68115-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 32,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e082f5e1f87b15d68115-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 32,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e404670dabd1f759e738-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 63,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e404670dabd1f759e738-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 63,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e5a3074a655ac53b0f24-mobile-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 20,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e5a3074a655ac53b0f24-mobile-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 196,
+      "height": 81,
+      "aspect": 2.4198,
+      "animationCount": 20,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e8a8a87512d7a50c5d0b-desktop-dark-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 40,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-e8a8a87512d7a50c5d0b-desktop-light-naiwa.svg",
+      "locales": [
+        "zh"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 40,
+      "textCount": 0,
+      "shapeCount": 2,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-fdd3e0c657c282e1da13-desktop-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 20,
+      "textCount": 0,
+      "shapeCount": 1,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/surface-fdd3e0c657c282e1da13-desktop-light-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 212,
+      "height": 86,
+      "aspect": 2.4651,
+      "animationCount": 20,
+      "textCount": 0,
+      "shapeCount": 1,
       "reducedMotion": true
     },
     {
@@ -8852,9 +9112,9 @@
       "width": 1200,
       "height": 1086,
       "aspect": 1.105,
-      "animationCount": 25,
+      "animationCount": 84,
       "textCount": 17,
-      "shapeCount": 6,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -8865,9 +9125,9 @@
       "width": 1200,
       "height": 1086,
       "aspect": 1.105,
-      "animationCount": 25,
+      "animationCount": 84,
       "textCount": 17,
-      "shapeCount": 6,
+      "shapeCount": 8,
       "reducedMotion": true
     },
     {
@@ -8878,9 +9138,9 @@
       "width": 680,
       "height": 682,
       "aspect": 0.9971,
-      "animationCount": 40,
+      "animationCount": 23,
       "textCount": 18,
-      "shapeCount": 7,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -8891,9 +9151,9 @@
       "width": 680,
       "height": 682,
       "aspect": 0.9971,
-      "animationCount": 40,
+      "animationCount": 23,
       "textCount": 18,
-      "shapeCount": 7,
+      "shapeCount": 6,
       "reducedMotion": true
     },
     {
@@ -8904,7 +9164,7 @@
       "width": 1200,
       "height": 1086,
       "aspect": 1.105,
-      "animationCount": 54,
+      "animationCount": 50,
       "textCount": 17,
       "shapeCount": 7,
       "reducedMotion": true
@@ -8917,7 +9177,7 @@
       "width": 1200,
       "height": 1086,
       "aspect": 1.105,
-      "animationCount": 54,
+      "animationCount": 50,
       "textCount": 17,
       "shapeCount": 7,
       "reducedMotion": true
@@ -8930,9 +9190,9 @@
       "width": 680,
       "height": 650,
       "aspect": 1.0462,
-      "animationCount": 66,
+      "animationCount": 64,
       "textCount": 17,
-      "shapeCount": 8,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
@@ -8943,61 +9203,61 @@
       "width": 680,
       "height": 650,
       "aspect": 1.0462,
-      "animationCount": 66,
+      "animationCount": 64,
       "textCount": 17,
-      "shapeCount": 8,
+      "shapeCount": 7,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/typed-relations-en-desktop-dark-naiwa.svg",
+      "file": "assets/atelier/typed-relations-en-desktop-dark.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 638,
       "aspect": 1.8809,
-      "animationCount": 21,
+      "animationCount": 0,
       "textCount": 14,
-      "shapeCount": 18,
+      "shapeCount": 17,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/typed-relations-en-desktop-light-naiwa.svg",
+      "file": "assets/atelier/typed-relations-en-desktop-light.svg",
       "locales": [
         "en"
       ],
       "width": 1200,
       "height": 638,
       "aspect": 1.8809,
-      "animationCount": 21,
+      "animationCount": 0,
       "textCount": 14,
+      "shapeCount": 17,
+      "reducedMotion": true
+    },
+    {
+      "file": "assets/atelier/typed-relations-en-mobile-dark-naiwa.svg",
+      "locales": [
+        "en"
+      ],
+      "width": 680,
+      "height": 823,
+      "aspect": 0.8262,
+      "animationCount": 21,
+      "textCount": 16,
       "shapeCount": 18,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/typed-relations-en-mobile-dark.svg",
+      "file": "assets/atelier/typed-relations-en-mobile-light-naiwa.svg",
       "locales": [
         "en"
       ],
       "width": 680,
       "height": 823,
       "aspect": 0.8262,
-      "animationCount": 0,
+      "animationCount": 21,
       "textCount": 16,
-      "shapeCount": 17,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/typed-relations-en-mobile-light.svg",
-      "locales": [
-        "en"
-      ],
-      "width": 680,
-      "height": 823,
-      "aspect": 0.8262,
-      "animationCount": 0,
-      "textCount": 16,
-      "shapeCount": 17,
+      "shapeCount": 18,
       "reducedMotion": true
     },
     {
@@ -9027,29 +9287,29 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/typed-relations-zh-mobile-dark.svg",
+      "file": "assets/atelier/typed-relations-zh-mobile-dark-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 791,
       "aspect": 0.8597,
-      "animationCount": 0,
+      "animationCount": 21,
       "textCount": 15,
-      "shapeCount": 17,
+      "shapeCount": 18,
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/typed-relations-zh-mobile-light.svg",
+      "file": "assets/atelier/typed-relations-zh-mobile-light-naiwa.svg",
       "locales": [
         "zh"
       ],
       "width": 680,
       "height": 791,
       "aspect": 0.8597,
-      "animationCount": 0,
+      "animationCount": 21,
       "textCount": 15,
-      "shapeCount": 17,
+      "shapeCount": 18,
       "reducedMotion": true
     },
     {
@@ -9060,9 +9320,9 @@
       "width": 1200,
       "height": 1229,
       "aspect": 0.9764,
-      "animationCount": 46,
+      "animationCount": 72,
       "textCount": 19,
-      "shapeCount": 13,
+      "shapeCount": 14,
       "reducedMotion": true
     },
     {
@@ -9073,9 +9333,9 @@
       "width": 1200,
       "height": 1229,
       "aspect": 0.9764,
-      "animationCount": 46,
+      "animationCount": 72,
       "textCount": 19,
-      "shapeCount": 13,
+      "shapeCount": 14,
       "reducedMotion": true
     },
     {
@@ -9086,7 +9346,7 @@
       "width": 680,
       "height": 1108,
       "aspect": 0.6137,
-      "animationCount": 45,
+      "animationCount": 41,
       "textCount": 20,
       "shapeCount": 13,
       "reducedMotion": true
@@ -9099,7 +9359,7 @@
       "width": 680,
       "height": 1108,
       "aspect": 0.6137,
-      "animationCount": 45,
+      "animationCount": 41,
       "textCount": 20,
       "shapeCount": 13,
       "reducedMotion": true
@@ -9112,7 +9372,7 @@
       "width": 1200,
       "height": 1229,
       "aspect": 0.9764,
-      "animationCount": 19,
+      "animationCount": 20,
       "textCount": 19,
       "shapeCount": 12,
       "reducedMotion": true
@@ -9125,7 +9385,7 @@
       "width": 1200,
       "height": 1229,
       "aspect": 0.9764,
-      "animationCount": 19,
+      "animationCount": 20,
       "textCount": 19,
       "shapeCount": 12,
       "reducedMotion": true
@@ -9138,9 +9398,9 @@
       "width": 680,
       "height": 1108,
       "aspect": 0.6137,
-      "animationCount": 43,
+      "animationCount": 19,
       "textCount": 20,
-      "shapeCount": 13,
+      "shapeCount": 12,
       "reducedMotion": true
     },
     {
@@ -9151,9 +9411,9 @@
       "width": 680,
       "height": 1108,
       "aspect": 0.6137,
-      "animationCount": 43,
+      "animationCount": 19,
       "textCount": 20,
-      "shapeCount": 13,
+      "shapeCount": 12,
       "reducedMotion": true
     }
   ]
