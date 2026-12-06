@@ -1236,7 +1236,7 @@ function prepareWardrobe(root,demand){
   child.stdin.end(JSON.stringify(request));
  });
 }
-function collectWardrobe(actors,manifest,motion,demand,palettes,pixelNeed,group){
+function collectWardrobe(actors,manifest,motion,demand,palettes,pixelNeed){
  const groups=new Map();
  for(const actor of actors){
   const role=actor.attire??actor.role??'native';
@@ -1254,11 +1254,12 @@ function collectWardrobe(actors,manifest,motion,demand,palettes,pixelNeed,group)
  const links={};
  for(const [role,sources] of groups){
   for(const [name,{names,frames}] of sources){
-   const palette=palettes[role]??null,id=hash(JSON.stringify([group,role,name,pixelNeed,palette])).slice(0,24);
-   // The semantic delivery group owns the union of all requested native
-   // frames. Neither the theme nor an individual surface owns an encoder.
-   if(!demand.has(id))demand.set(id,{role,name,indices:new Set(),pixelNeed,palette});
-   const request=demand.get(id);for(const frame of frames)request.indices.add(frame);
+   // Each image instance needs only the frames that it actually displays.
+   // Equal requests share a content-addressed result across surfaces, themes
+   // and languages; never inflate a local atlas with another scene's frames.
+   const palette=palettes[role]??null,indices=[...frames].sort((a,b)=>a-b);
+   const request={role,name,indices,pixelNeed,palette},id=hash(JSON.stringify(request)).slice(0,24);
+   if(!demand.has(id))demand.set(id,request);
    for(const alias of names)(links[role]??={})[alias]=id;
   }
  }
@@ -1641,17 +1642,11 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     if(!replacements.has(s.entry))replacements.set(s.entry,[]);
     replacements.get(s.entry).push({name,viewport,theme});
     const pixelNeed=policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit;
-    // Keep first-paint hero independent. Preserve intrinsic dimensions
-    // for native/inline slots; full-width images use fragment viewBoxes.
-    const geometry=s.entry.transport==='full'?'responsive':s.w+'x'+s.h;
-    // A reader selects one locale and viewport. Share the union of frames
-    // across co-visible chapter surfaces rather than duplicating it for
-    // each chapter. The first-paint hero and collapsed content retain
-    // their own delivery boundary. Native slots keep exact dimensions.
-    const region=s.role==='cosmos'?'hero':s.entry.depth?'folded':s.scope==='preface'?'preface':'body';
-    const group=JSON.stringify([file,viewport,region,geometry]);
-    deliveryGroups.set(name,{group,intrinsic:geometry!=='responsive'});
-    const textureLinks=collectWardrobe(actors,manifest,motion,wardrobeDemand,model.activity.palettes,pixelNeed,group);
+    // GitHub renders every image occurrence independently. A local document
+    // owns only its actual scene, not a union of unrelated animation programs.
+    const intrinsic=s.entry.transport!=='full';
+    deliveryGroups.set(name,{intrinsic});
+    const textureLinks=collectWardrobe(actors,manifest,motion,wardrobeDemand,model.activity.palettes,pixelNeed);
     const demandIds=[...new Set(Object.values(textureLinks).flatMap(clips=>Object.values(clips)))].sort();
     const used=actorClips(actors);
     jobs.push({name,signature:naiwaSignature,textureDemand:demandIds,input:hash(JSON.stringify([hash(s.svg),manifest.unit,motionHash,appearanceHash,textureSignature,used.map(n=>[n,manifest.clips[n]]),actors,duration,textureLinks,s.resources,lifecycle.events.filter(v=>v.surface===s.name)])),prepare:()=>{for(const clips of Object.values(textureLinks))for(const id of Object.values(clips))activeWardrobeDemand.set(id,wardrobeDemand.get(id));},render:async()=>{const authored=s.resources?.length?s.svg.replace(/<\/svg>\s*$/,resourceLayer(s,theme,lifecycle.events,duration,track)+'</svg>\n'):s.svg;return actors.length?overlay(authored,s,actors,duration,manifest,atlas,theme,motion,programs,Object.keys(textureLinks).length?resolveWardrobe(textureLinks,await wardrobe()):{},persistTexture):authored;}});
@@ -1679,9 +1674,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   parts.push(markup.slice(cursor));
   newPages.push([file,parts.join('')]);
  }
- // Finalize the union before cache lookup. A changed frame set invalidates
- // exactly the surfaces that depend on it, including reused theme variants.
- for(const request of wardrobeDemand.values())request.indices=[...request.indices].sort((a,b)=>a-b);
+ // Exact frame-set recipes are already canonical before cache lookup.
  for(const job of jobs)if(job.textureDemand)job.input=hash(JSON.stringify([job.input,job.textureDemand.map(id=>wardrobeDemand.get(id))]));
  return {pages:newPages,deliveryGroups,world:{schema:14,clock:'independent-image-nominal',authority:{file:authority.file,viewport:authority.viewport,theme:authority.theme},policy:dynamics,model:{activity:model.activity,speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,motionGraph:{native:model.graph.native,nodes:model.graph.nodes,tolerance:model.graph.tolerance,transitionLimit:model.graph.transitionLimit,social:Object.fromEntries(model.graph.social)},actions:model.groups},worlds}};
 }

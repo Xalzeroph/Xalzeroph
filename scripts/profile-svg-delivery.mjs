@@ -95,29 +95,24 @@ async function composeAnimated(rows,intrinsic,assets){
 
 export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Map()){
  const {visible,selections}=visibility(pages),groups=new Map(),replacements=new Map();
- // Group animated surfaces by actual semantic ownership and co-visibility.
- // The hero remains its own group, and native intrinsic sizes never mix.
- const animatedGroups=new Map(),deliverySizes=new Map(),traceGroups=new Map();
+ // Animated SVG image instances are independent browser documents.
+ // Never attach another scene's timeline or atlas to a local image.
+ const deliverySizes=new Map(),traceGroups=new Map();
  let independentAnimatedBytes=0,animatedBytes=0,animatedDocuments=0,animatedSurfaces=0;
- for(const [name,mask] of visible){
+ for(const [name] of visible){
   if(!name.endsWith('-naiwa.svg'))continue;
   const svg=await assets.readText('assets/atelier/'+name),d=svg.match(dimensions);
   if(!d)throw Error('Invalid animated surface '+name);
-  const w=Number(d[1]),h=Number(d[2]),spec=deliveryGroups.get(name)??{group:name,intrinsic:true};
-  const key=JSON.stringify([spec.group,mask,spec.intrinsic? w+'x'+h:'responsive']);
-  if(!animatedGroups.has(key))animatedGroups.set(key,{intrinsic:spec.intrinsic,rows:[]});
-  animatedGroups.get(key).rows.push({name,svg,w,h});
- }
- // Keep only one assembled document live per group to bound peak memory.
- for(const [key,{intrinsic,rows}] of animatedGroups){
-  const result=await composeAnimated(rows,intrinsic,assets);
-  const name='delivery-naiwa-'+hash(key).slice(0,12)+'-'+hash(result.svg).slice(0,20)+'.svg';
-  assets.generated.add(name);
-  await assets.write(path.join(root,'assets','atelier',name),result.svg);
-  for(const row of rows)replacements.set(row.name,name+'#'+row.name.slice(0,-4));
-  const bytes=Buffer.byteLength(result.svg);deliverySizes.set(name,bytes);
+  const w=Number(d[1]),h=Number(d[2]),intrinsic=deliveryGroups.get(name)?.intrinsic??true;
+  const row={name,svg,w,h};
+  const result=await composeAnimated([row],intrinsic,assets);
+  const output='delivery-naiwa-'+hash(name).slice(0,12)+'-'+hash(result.svg).slice(0,20)+'.svg';
+  assets.generated.add(output);
+  await assets.write(path.join(root,'assets','atelier',output),result.svg);
+  replacements.set(name,output+'#'+name.slice(0,-4));
+  const bytes=Buffer.byteLength(result.svg);deliverySizes.set(output,bytes);
   independentAnimatedBytes+=result.independentBytes;animatedBytes+=bytes;
-  animatedSurfaces+=rows.length;animatedDocuments++;
+  animatedSurfaces++;animatedDocuments++;
  }
  // All local-link tiles for one selected view use one self-contained
  // document. Native HTML anchors remain unchanged.

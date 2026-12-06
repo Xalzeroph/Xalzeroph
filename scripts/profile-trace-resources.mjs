@@ -1,5 +1,6 @@
 import {giftKinds} from './profile-living-traces.mjs';
 import {fmt,esc} from './profile-render-primitives.mjs';
+import {hash} from './profile-platform-utils.mjs';
 const kindIndex=new Map(giftKinds.map((c,i)=>[c[0],i]));
 export const resourceKinds=inventory=>giftKinds.filter(c=>inventory[c[0]]?.count>0).map(c=>({kind:c[0],label:c[2],...inventory[c[0]]}));
 export function resourceSites(s,inventory,history,date,activeSources={},stock={}){
@@ -207,13 +208,12 @@ export function resourceMemory(previous,date,activeSources,observations){
  return {date,baseline,next};
 }
 
-// A representative clothing gift can be worn on the next published
-// period by one free explorer with actual prior encounter evidence.
-// The permanent residents retain their established role costumes.
+// An encountered accessory gift receives a stable, source-derived style.
+// Permanent residents retain their own ornaments.
 export function giftedWardrobe(members,history,date,inventory,wearables){
  const prior=history?.date===date?history.baseline:history?.next;
  const result=new Map(),used=new Set();
- for(const [kind,role] of Object.entries(wearables)){
+ for(const [kind,styles] of Object.entries(wearables)){
   const item=inventory[kind];if(!item)continue;
   let selected=null,evidence=null;
   for(const m of members){
@@ -222,7 +222,7 @@ export function giftedWardrobe(members,history,date,inventory,wearables){
    if(!record||record.actor!==item.sourceActor)continue;
    if(!evidence||record.days>evidence.days||(record.days===evidence.days&&record.seconds>evidence.seconds)||(record.days===evidence.days&&record.seconds===evidence.seconds&&m.identity<selected.identity)){selected=m;evidence=record;}
   }
-  if(selected){used.add(selected.identity);result.set(selected.identity,{role,kind,source:item.source,actor:item.sourceActor});}
+  if(selected){const role=styles[parseInt(hash(JSON.stringify([kind,item.source,item.sourceActor])).slice(0,12),16)%styles.length];used.add(selected.identity);result.set(selected.identity,{role,kind,source:item.source,actor:item.sourceActor});}
  }
  return result;
 }

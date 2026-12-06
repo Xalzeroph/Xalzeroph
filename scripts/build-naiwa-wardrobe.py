@@ -120,12 +120,12 @@ def head_path(geometries,pairs):
     for parent in reversed(parents):path.append(int(parent[path[-1]]))
     return path[::-1]
 
-def crown(g,head,r):
+def crown(g,head,r,offset=0.):
     # A frog crawling on its belly still has an upward crown: the torso
     # longitudinal axis is not a headwear rotation. Attach to the local
     # upper silhouette near the tracked head, with the contour tangent.
     mask=g['mask'];H,W=mask.shape
-    x=float(np.clip(head[0],0,W-1));y=float(np.clip(head[1],0,H-1))
+    x=float(np.clip(head[0]+offset*r,0,W-1));y=float(np.clip(head[1],0,H-1))
     def top(px):
         i=int(np.clip(round(px),0,W-1));j=int(round(y))
         if not mask[j,i]:
@@ -160,6 +160,7 @@ def registered_poses(c,wanted):
     pairs=[(flow(a['gray'],b['gray']),flow(b['gray'],a['gray'])) for a,b in zip(geometries,geometries[1:])]
     path=head_path(geometries,pairs)
     heads=[g['candidates'][p] for g,p in zip(geometries,path)]
+    offsets={a['anchor'] for spec in style['roles'].values() for a in spec['accessories']}
     for k,i in enumerate(sequence):
         if i not in wanted:continue
         g=geometries[k]
@@ -175,7 +176,8 @@ def registered_poses(c,wanted):
             weight+=confidence
         head/=weight
         radius=max(1.,min(g['r']*.57,float(sample(g['dist'],head))))
-        anchor,axis=crown(g,head,radius)
+        contacts={offset:crown(g,head,radius,offset) for offset in offsets}
+        _,axis=crown(g,head,radius)
         velocity=heads[min(k+1,len(sequence)-1)]-heads[max(0,k-1)]
         tangent=np.array([axis[1],-axis[0]])
         sway=float(np.tanh(np.dot(velocity,tangent)/radius))*min(1,k,len(sequence)-1-k)
@@ -184,7 +186,7 @@ def registered_poses(c,wanted):
         support=np.exp(-((xx-head[0])**2+(yy-head[1])**2)/radius**2)*g['alpha']
         direction=np.array([float((gx*support).sum()),float((gy*support).sum())])
         direction/=max(float(np.linalg.norm(direction)),1e-6)
-        yield i,dict(crown=anchor,axis=axis,radius=radius,sway=sway,direction=direction)
+        yield i,dict(contacts=contacts,radius=radius,sway=sway,direction=direction)
 
 def grad(im):
     im=np.asarray(im,dtype=np.float32)
@@ -205,42 +207,57 @@ def over(rgb,alpha,color,coverage):
 
 def decorate(im,role,pose,palette,density):
     spec=style['roles'][role]
-    crownSpec=spec['accessory']
     base=np.asarray(spec['base'],dtype=np.float32)
     if palette:
         base=255*linear_to_srgb(mix(srgb_to_linear(base/255),srgb_to_linear(np.asarray(palette[:3])/255),palette[3]/(1+palette[3])))
     direction=pose['direction']
-    hx,hy=(pose['crown']+.5)*density-.5
-    ax,ay=pose['axis'];bx,by=ay,-ax
-    r=pose['radius']*density
-    mat=style['materials'][crownSpec['material']]
-    # Free tips bend under observed head motion while their bases stay fixed.
-    # The source raster is never recolored to fit an accessory.
-    supersample=2
-    def xy(p):
-        u,v=p
-        u-=pose['sway']*mat['flex']*max(0.,-v)**2*.32
-        return round((hx+r*(bx*u+ax*v))*supersample),round((hy+r*(by*u+ay*v))*supersample)
-    layer=Image.new('RGBA',(im.width*supersample,im.height*supersample));d=ImageDraw.Draw(layer)
-    for part in crownSpec['paths']:
-        pts=[xy(p) for p in part['points']]
-        pigment=base if part['color']=='base' else part['color']
-        c=tuple(int(round(v)) for v in pigment)+(255,)
-        if part['type']=='line':
-            d.line(pts,fill=c,width=max(1,round(part['width']*r*supersample)),joint='curve')
-        else:d.polygon(pts,fill=c)
-    pixels=np.asarray(layer.resize(im.size,Image.Resampling.LANCZOS),dtype=np.float32)/255
-    mask=pixels[...,3]
-    depth=cv2.distanceTransform((mask>.1).astype(np.uint8),cv2.DIST_L2,5)
-    dx,dy=grad(depth)
-    bevel=np.clip(1-.26*(dx*direction[0]+dy*direction[1]),.65,1.25)
-    pixels[...,:3]=np.clip(pixels[...,:3]*bevel[...,None]+(.13*mat['sheen']*np.exp(-depth/max(.5,density*.5)))[...,None],0,1)
-    # Composite only the ornament and its localized contact shadow.
-    body=np.asarray(im,dtype=np.float32)/255
-    cast=cv2.GaussianBlur(mask,(0,0),max(.6,mat['thickness']*r))*(1-mask)
-    bodyrgb=srgb_to_linear(body[...,:3])*(1-cast*(1-mat['roughness']))[...,None]
-    composed,a=over(bodyrgb,body[...,3],srgb_to_linear(pixels[...,:3]),mask)
-    return Image.fromarray(np.rint(np.clip(np.dstack((linear_to_srgb(composed),a)),0,1)*255).astype(np.uint8),'RGBA')
+    out=im.copy()
+    for accessory in spec['accessories']:
+        anchor,axis=pose['contacts'][accessory['anchor']]
+        hx,hy=(anchor+.5)*density-.5
+        ax,ay=axis;bx,by=ay,-ax
+        r=pose['radius']*density*accessory['scale']
+        mat=style['materials'][accessory['material']]
+        supersample=2
+        def xy(p):
+            u,v=p
+            u-=pose['sway']*mat['flex']*max(0.,-v)**2*.32
+            return hx+r*(bx*u+ax*v),hy+r*(by*u+ay*v)
+        paths=[(part,[xy(p) for p in part['points']]) for part in accessory['paths']]
+        # Work only on the physical support of the accessory, including
+        # its antialias and shadow halo. The native body outside it is
+        # untouched, and no full-frame material buffer is needed.
+        points=np.asarray([p for _,pts in paths for p in pts])
+        stroke=max((part.get('width',0.)*r for part,_ in paths),default=0.)
+        sigma=max(.6,mat['thickness']*r)
+        halo=math.ceil(stroke/2+4*sigma+3)
+        x=max(0,math.floor(points[:,0].min())-halo)
+        y=max(0,math.floor(points[:,1].min())-halo)
+        X=min(im.width,math.ceil(points[:,0].max())+halo+1)
+        Y=min(im.height,math.ceil(points[:,1].max())+halo+1)
+        if X<=x or Y<=y:continue
+        layer=Image.new('RGBA',((X-x)*supersample,(Y-y)*supersample))
+        d=ImageDraw.Draw(layer)
+        for part,points in paths:
+            pts=[(round((px-x)*supersample),round((py-y)*supersample)) for px,py in points]
+            pigment=base if part['color']=='base' else part['color']
+            color=tuple(int(round(v)) for v in pigment)+(255,)
+            if part['type']=='line':
+                d.line(pts,fill=color,width=max(1,round(part['width']*r*supersample)),joint='curve')
+            else:d.polygon(pts,fill=color)
+        pixels=np.asarray(layer.resize((X-x,Y-y),Image.Resampling.LANCZOS),dtype=np.float32)/255
+        mask=pixels[...,3]
+        depth=cv2.distanceTransform((mask>.1).astype(np.uint8),cv2.DIST_L2,5)
+        dx,dy=grad(depth)
+        bevel=np.clip(1-.26*(dx*direction[0]+dy*direction[1]),.65,1.25)
+        pixels[...,:3]=np.clip(pixels[...,:3]*bevel[...,None]+(.13*mat['sheen']*np.exp(-depth/max(.5,density*.5)))[...,None],0,1)
+        body=np.asarray(out.crop((x,y,X,Y)),dtype=np.float32)/255
+        cast=cv2.GaussianBlur(mask,(0,0),sigma)*(1-mask)
+        bodyrgb=srgb_to_linear(body[...,:3])*(1-cast*(1-mat['roughness']))[...,None]
+        composed,a=over(bodyrgb,body[...,3],srgb_to_linear(pixels[...,:3]),mask)
+        rgba=np.rint(np.clip(np.dstack((linear_to_srgb(composed),a)),0,1)*255).astype(np.uint8)
+        out.paste(Image.fromarray(rgba,'RGBA'),(x,y))
+    return out
 
 # A single registered frame per source, pose and character, regardless of
 # language, theme, viewport, or aliases of the same source sequence.
