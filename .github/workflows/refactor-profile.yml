@@ -43,10 +43,29 @@ jobs:
           pnpm run profile:plan
           uv run --locked node --input-type=module -e "import('./src/cli/render.mjs')"
           uv run --locked python -c "from profile_atelier.wardrobe.context import WardrobeContext; from profile_atelier.wardrobe.compiler import main; from pathlib import Path; WardrobeContext.load(Path('.'))"
+          uv run --locked python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          manifest = json.loads(Path('assets/naiwa/manifest.json').read_text())
+          clip = manifest['clips']['idle_belly']
+          demand = {'real-pose': {'role':'cosmos','name':'idle_belly','indices':clip['sequence'][:1],'pixelNeed':2,'palette':None}}
+          run = subprocess.run([sys.executable,'-m','profile_atelier.wardrobe.compiler','.'],input=json.dumps(demand),text=True,check=True,capture_output=True)
+          result = json.loads(run.stdout)['real-pose']
+          print('Encoded real resident texture:', result['texture'], Path('assets/atelier', result['texture']).stat().st_size)
+          PY
+          uv run --locked node --input-type=module - <<'JS'
+          import {rendererSignature} from './src/compiler/dependency-graph.mjs';
+          console.log('Render dependency signature:', await rendererSignature(new URL('./src/cli/render.mjs', import.meta.url)));
+          JS
       - name: Commit refactored source
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          mkdir -p .migration/workflows
+          for name in update-profile profile-integrity publish-huggingface; do
+            cp ".github/workflows/$name.yml" ".migration/workflows/$name.yml"
+          done
+          git restore .github/workflows/update-profile.yml .github/workflows/profile-integrity.yml .github/workflows/publish-huggingface.yml
+          git add -A -- src python tools docs scripts assets/icons .migration/workflows package.json pnpm-lock.yaml pyproject.toml uv.lock tsconfig.json biome.json .editorconfig .gitignore huggingface
           git commit -m "Extract domain modules and standardize source style"
           git push origin HEAD:refs/heads/refactor/profile-compiler
