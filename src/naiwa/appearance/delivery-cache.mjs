@@ -98,16 +98,19 @@ export async function openDeliveryCache(root, live, families) {
         if (texture) files.add(texture);
         historicalCount++;
       }
-      const temporary = index + '.tmp';
-      await fs.writeFile(temporary, JSON.stringify(Object.fromEntries(
-        Object.entries(retained).sort(([a], [b]) => a.localeCompare(b)),
-      )) + '\n');
-      await fs.rename(temporary, index);
-      const historyTemporary = historyIndex + '.tmp';
-      await fs.writeFile(historyTemporary, JSON.stringify(Object.fromEntries(
-        Object.entries(history).sort(([a], [b]) => a.localeCompare(b)),
-      )) + '\n');
-      await fs.rename(historyTemporary, historyIndex);
+      const persistIndex = async (file, records, previous) => {
+        const data = JSON.stringify(Object.fromEntries(
+          Object.entries(records).sort(([a], [b]) => a.localeCompare(b)),
+        ));
+        if (stored.has(path.basename(file)) && data === JSON.stringify(previous)) return;
+        const temporary = file + '.tmp';
+        await fs.writeFile(temporary, data + '\n');
+        await fs.rename(temporary, file);
+      };
+      await Promise.all([
+        persistIndex(index, retained, cached),
+        persistIndex(historyIndex, history, historyIndexData),
+      ]);
       const current = await fs.readdir(directory);
       await Promise.all(current.filter((file) => file !== 'index.json' && file !== 'history.json' && !files.has(file))
         .map((file) => fs.rm(path.join(directory, file), { force: true })));

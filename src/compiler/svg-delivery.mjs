@@ -1,4 +1,3 @@
-import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { hash } from '../core/hash.ts';
 const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
@@ -86,12 +85,13 @@ function qualifyScene(svg, prefix, textureIds) {
       style.replace(/#([\w-]+)/g, (all, id) => (names.has(id) ? '#' + lookup(id) : all)),
     );
 }
-async function composeAnimated(rows, intrinsic, assets) {
+async function composeAnimated(rows, intrinsic, assets, texturePayload) {
   const single = rows.length === 1,
     shared = new Map(),
     scenes = [],
     payloads = new Map(),
     inlineImages = new Map();
+  const references = new Map();
   let y = 0,
     independentBytes = 0;
   for (const [i, row] of rows.entries()) {
@@ -143,12 +143,17 @@ async function composeAnimated(rows, intrinsic, assets) {
     y += h;
     for (const key of own) {
       const ref = shared.get(key);
-      if (!payloads.has(ref.file))
-        payloads.set(ref.file, assets.dataUri('assets/atelier/' + ref.file, 'image/webp'));
-      independentBytes += (await payloads.get(ref.file)).length;
+      if (!payloads.has(ref.file)) payloads.set(ref.file, texturePayload(ref.file));
+      references.set(ref.file, (references.get(ref.file) ?? 0) + 1);
     }
     independentBytes += Buffer.byteLength(source);
   }
+  // Start every independent read before awaiting its bytes. A single
+  // payload promise is shared by all documents in this delivery pass.
+  const sizes = await Promise.all(
+    [...references].map(async ([file, count]) => (await payloads.get(file)).length * count),
+  );
+  independentBytes += sizes.reduce((sum, size) => sum + size, 0);
   const definitions = await Promise.all(
     [...shared.values()].map(
       async (ref) =>
@@ -262,6 +267,12 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     work.set(name, documentWork(svg));
     return bytes;
   };
+  const texturePayloads = new Map();
+  const texturePayload = (file) => {
+    if (!texturePayloads.has(file))
+      texturePayloads.set(file, assets.dataUri('assets/atelier/' + file, 'image/webp'));
+    return texturePayloads.get(file);
+  };
   let independentAnimatedBytes = 0,
     animatedBytes = 0,
     animatedDocuments = 0,
@@ -275,11 +286,10 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       h = Number(d[2]),
       intrinsic = deliveryGroups.get(name)?.intrinsic ?? true;
     const row = { name, svg, w, h };
-    const result = await composeAnimated([row], intrinsic, assets);
+    const result = await composeAnimated([row], intrinsic, assets, texturePayload);
     const output =
       'delivery-naiwa-' + hash(name).slice(0, 12) + '-' + hash(result.svg).slice(0, 20) + '.svg';
-    assets.generated.add(output);
-    await assets.write(path.join(root, 'assets', 'atelier', output), result.svg);
+    await assets.saveContentAddressed(output, result.svg);
     replacements.set(name, output);
     const bytes = measure(output, result.svg);
     independentAnimatedBytes += result.independentBytes;
@@ -301,11 +311,10 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     traceGroups.get(mask).push({ name, svg, w: Number(d[1]), h: Number(d[2]) });
   }
   for (const [mask, rows] of traceGroups) {
-    const result = await composeAnimated(rows, false, assets);
+    const result = await composeAnimated(rows, false, assets, texturePayload);
     const name =
       'delivery-traces-' + mask.toString(16) + '-' + hash(result.svg).slice(0, 20) + '.svg';
-    assets.generated.add(name);
-    await assets.write(path.join(root, 'assets', 'atelier', name), result.svg);
+    await assets.saveContentAddressed(name, result.svg);
     for (const row of rows)
       replacements.set(row.name, rows.length === 1 ? name : name + '#' + row.name.slice(0, -4));
     const bytes = measure(name, result.svg);
@@ -313,6 +322,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     traceIndependentBytes += result.independentBytes;
     traceDocuments++;
   }
+  texturePayloads.clear();
   const names = [...visible.keys()]
     .filter((n) => !n.endsWith('-naiwa.svg') && !replacements.has(n))
     .sort();
@@ -386,8 +396,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         const name = 'delivery-' + key + '-' + hash(svg).slice(0, 16) + '.svg';
         for (const { name: original } of rows)
           replacements.set(original, name + '#' + original.slice(0, -4));
-        assets.generated.add(name);
-        await assets.write(path.join(root, 'assets', 'atelier', name), svg);
+        await assets.saveContentAddressed(name, svg);
         measure(name, svg);
         merged += rows.length;
         sheets++;
