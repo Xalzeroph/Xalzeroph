@@ -7,7 +7,6 @@ Only requested frames are encoded.
 """
 import cv2
 import numpy as np
-import base64
 import hashlib
 import io
 import json
@@ -175,28 +174,32 @@ def body_chart(g,head,head_radius):
     # than at a foot extended by a crawl or jump.
     start=min(head_radius,max(0.,rear))
     end=max(start,rear)
-    return points,v,u,thickness,axis,start,end
+    return points,v,u,thickness,axis,start,end,{}
 
 def body_contact(g,chart,t,side,head_radius):
-    points,v,u,thickness,axis,start,end=chart
-    target=start+t*(end-start)
-    band=np.abs(v-target)
-    local=band<=max(1.,g['r']*.27)
-    core=local&(thickness>=g['r']*.18)
-    if not core.any():core=local
-    if not core.any():core=band==band.min()
-    lo=float(u[core].min());hi=float(u[core].max())
+    points,v,u,thickness,axis,start,end,sections=chart
+    if t not in sections:
+        target=start+t*(end-start)
+        band=np.abs(v-target)
+        local=band<=max(1.,g['r']*.27)
+        core=local&(thickness>=g['r']*.18)
+        if not core.any():core=local
+        if not core.any():core=band==band.min()
+        lo=float(u[core].min());hi=float(u[core].max())
+        candidates=np.flatnonzero(local) if local.any() else np.flatnonzero(core)
+        longitudinal=(v[candidates]-target)**2+np.maximum(0.,g['r']*.15-thickness[candidates])**2
+        sections[t]=(lo,hi,candidates,longitudinal)
+    lo,hi,candidates,longitudinal=sections[t]
     transverse=(lo+hi)/2+side*(hi-lo)/2
     # Project to actual skin. Prefer a substantial local contact over a
     # thin distal silhouette, while preserving the requested side.
-    candidates=np.flatnonzero(local) if local.any() else np.flatnonzero(core)
-    error=(v[candidates]-target)**2+(u[candidates]-transverse)**2
-    i=candidates[np.argmin(error+(np.maximum(0.,g['r']*.15-thickness[candidates]))**2)]
+    error=longitudinal+(u[candidates]-transverse)**2
+    i=candidates[np.argmin(error)]
     radius=min(head_radius,max(1.,(hi-lo)/2))
     return points[i],axis,radius
 
 def limb_contact(g,chart,side,head_radius):
-    points,v,u,thickness,axis,start,end=chart
+    points,v,u,thickness,axis,start,end,_=chart
     posterior=v>=end
     side_support=posterior&(u*side>=0)
     if not side_support.any():side_support=posterior
@@ -234,9 +237,11 @@ def registered_poses(c,wanted):
     path=head_path(geometries,pairs)
     heads=[g['candidates'][p] for g,p in zip(geometries,path)]
     mounts={role:{tuple(a['anchor']) for a in spec['accessories']} for role,spec in style['roles'].items()}
-    for k,i in enumerate(sequence):
-        if i not in wanted:continue
-        g=geometries[k]
+    # Stabilize the native head once, then register discrete body mounts
+    # with bidirectional flow in neighboring frames. A rolling cache
+    # retains only the local three-frame contact neighborhood.
+    stabilized=[]
+    for k,g in enumerate(geometries):
         raw=heads[k]
         radius=max(1.,min(g['r']*.57,float(sample(g['dist'],raw))))
         head=raw.copy()
@@ -248,19 +253,49 @@ def registered_poses(c,wanted):
             head+=confidence*predicted
             weight+=confidence
         head/=weight
-        radius=max(1.,min(g['r']*.57,float(sample(g['dist'],head))))
-        # Only resolve contacts that are actually used in this frame.
+        stabilized.append((head,max(1.,min(g['r']*.57,float(sample(g['dist'],head))))))
+    nearby={}
+    def raw_contact(k,mount):
+        if k not in nearby:nearby[k]=[None,{}]
+        cached=nearby[k]
+        if mount in cached[1]:return cached[1][mount]
+        g=geometries[k];head,radius=stabilized[k]
+        if mount[0]=='head':
+            anchor,axis=crown(g,head,radius,mount[1])
+            value=(anchor,axis,radius)
+        else:
+            if cached[0] is None:cached[0]=body_chart(g,head,radius)
+            chart=cached[0]
+            value=body_contact(g,chart,mount[1],mount[2],radius) if mount[0]=='body' else limb_contact(g,chart,mount[1],radius)
+        cached[1][mount]=value
+        return value
+    for k,i in enumerate(sequence):
+        for old in tuple(nearby):
+            if old<k-1:del nearby[old]
+        if i not in wanted:continue
+        g=geometries[k]
+        head,radius=stabilized[k]
         requested=set().union(*(mounts[role] for role,_ in wanted[i]))
-        chart=body_chart(g,head,radius) if any(a[0]!='head' for a in requested) else None
         contacts={}
-        for mount in requested:
-            if mount[0]=='head':
-                anchor,axis=crown(g,head,radius,mount[1])
-                contacts[mount]=(anchor,axis,radius)
-            elif mount[0]=='body':
-                contacts[mount]=body_contact(g,chart,mount[1],mount[2],radius)
-            else:
-                contacts[mount]=limb_contact(g,chart,mount[1],radius)
+        for mount in sorted(requested):
+            anchor,axis,r=raw_contact(k,mount)
+            if mount[0]!='head':
+                estimate=anchor.copy();weight=1.
+                for j,f in ((k-1,pairs[k-1][0] if k else None),(k+1,pairs[k][1] if k+1<len(sequence) else None)):
+                    if f is None:continue
+                    neighbor,_,_=raw_contact(j,mount)
+                    predicted=neighbor+sample(f,neighbor)
+                    confidence=math.exp(-float(np.sum((predicted-anchor)**2))/(2*r*r))
+                    estimate+=confidence*predicted;weight+=confidence
+                estimate/=weight
+                # Reproject to native foreground near the original mount,
+                # rather than allowing temporal smoothing to detach it.
+                points=nearby[k][0][0]
+                error=((points-estimate)**2).sum(axis=1)
+                local=((points-anchor)**2).sum(axis=1)<=r*r
+                candidates=np.flatnonzero(local)
+                if len(candidates):anchor=points[candidates[np.argmin(error[candidates])]]
+            contacts[mount]=(anchor,axis,r)
         _,axis=crown(g,head,radius)
         velocity=heads[min(k+1,len(sequence)-1)]-heads[max(0,k-1)]
         tangent=np.array([axis[1],-axis[0]])
@@ -292,19 +327,21 @@ def linear_to_srgb(x):
     x=np.clip(x,0,1)
     return np.where(x<=.0031308,12.92*x,1.055*x**(1/2.4)-.055)
 
-def over(rgb,alpha,color,coverage):
-    a=coverage+alpha*(1-coverage)
-    rgb=(color*coverage[...,None]+rgb*(alpha*(1-coverage))[...,None])/np.maximum(a[...,None],1e-7)
-    return rgb,a
+# Convert native uint8 samples once. The linear-light premultiplied
+# representation is also the physical compositing authority.
+SRGB8=srgb_to_linear(np.arange(256,dtype=np.float32)/255)
 
 def decorate(im,role,pose,palette,density):
     spec=style['roles'][role]
     base=np.asarray(spec['base'],dtype=np.float32)
     if palette:
         base=255*linear_to_srgb(mix(srgb_to_linear(base/255),srgb_to_linear(np.asarray(palette[:3])/255),palette[3]/(1+palette[3])))
-    out=im.copy()
-    # Rear objects are occluded by the native silhouette; visible surface
-    # accessories are composited last, so they cannot be erased by a rear mount.
+    native=np.asarray(im,dtype=np.uint8)
+    alpha=native[...,3].astype(np.float32)/255
+    rgb=SRGB8[native[...,:3]]*alpha[...,None]
+    changed=np.zeros(alpha.shape,dtype=bool)
+    # Rear objects use under-compositing. Front objects use source-over.
+    # Neither path requantizes the native raster between ornaments.
     for accessory in spec['accessories']:
         mount=tuple(accessory['anchor'])
         anchor,axis,contact_radius,direction=pose['contacts'][mount]
@@ -351,25 +388,38 @@ def decorate(im,role,pose,palette,density):
         dx,dy=grad(depth)
         bevel=np.clip(1-.26*(dx*direction[0]+dy*direction[1]),.65,1.25)
         pixels[...,:3]=np.clip(pixels[...,:3]*bevel[...,None]+(.13*mat['sheen']*np.exp(-depth/max(.5,density*.5)))[...,None],0,1)
-        body=np.asarray(out.crop((x,y,X,Y)),dtype=np.float32)/255
-        cast=cv2.GaussianBlur(mask,(0,0),sigma)*(1-mask)
+        q=np.s_[y:Y,x:X]
         coverage=mask
-        if accessory['depth']=='rear':
-            native_alpha=np.asarray(im.crop((x,y,X,Y)).getchannel('A'),dtype=np.float32)/255
-            coverage=mask*(1-native_alpha)
+        rear=accessory['depth']=='rear'
+        cast=None if rear else cv2.GaussianBlur(mask,(0,0),sigma)*(1-mask)
         if mount[0]!='head':
-            # A neck charm can approach the jaw, but a projected torso
-            # mount must not repaint the tracked face in a foreshortened pose.
             hx0,hy0=(pose['head']+.5)*density-.5
             yy,xx=np.ogrid[y:Y,x:X]
             guard=smooth(.8,1.2,np.hypot(xx-hx0,yy-hy0)/max(1.,pose['radius']*density))
             coverage=coverage*guard
-            cast*=guard
-        bodyrgb=srgb_to_linear(body[...,:3])*(1-cast*(1-mat['roughness']))[...,None]
-        composed,a=over(bodyrgb,body[...,3],srgb_to_linear(pixels[...,:3]),coverage)
-        rgba=np.rint(np.clip(np.dstack((linear_to_srgb(composed),a)),0,1)*255).astype(np.uint8)
-        out.paste(Image.fromarray(rgba,'RGBA'),(x,y))
-    return out
+            if cast is not None:cast*=guard
+        a=alpha[q];p=rgb[q]
+        pigment=srgb_to_linear(pixels[...,:3])
+        if rear:
+            # Porter-Duff destination-over: the native silhouette
+            # occludes rear ornaments exactly once, including soft edges.
+            contribution=coverage*(1-a)
+            p+=pigment*contribution[...,None]
+            a+=contribution
+            changed[q]|=contribution>0
+        else:
+            shadow=cast*(1-mat['roughness'])
+            p*=((1-shadow)*(1-coverage))[...,None]
+            p+=pigment*coverage[...,None]
+            a+=coverage*(1-a)
+            changed[q]|=(coverage>0)|((shadow>0)&(a>0))
+    # Preserve the native bytes exactly wherever no accessory contributes.
+    out=native.copy()
+    a=alpha[changed]
+    color=rgb[changed]/np.maximum(a[:,None],1e-7)
+    out[changed,:3]=np.rint(linear_to_srgb(color)*255).astype(np.uint8)
+    out[changed,3]=np.rint(np.clip(a,0,1)*255).astype(np.uint8)
+    return Image.fromarray(out,'RGBA')
 
 # A single registered frame per source, pose and character, regardless of
 # language, theme, viewport, or aliases of the same source sequence.
@@ -448,7 +498,7 @@ def encode(item):
         return (box[0]//master,box[1]//master,math.ceil(box[2]/master),math.ceil(box[3]/master)) if box else None
     bounds=[(logical_bbox(im),x,y) for im,x,y in frames]
     valid=[(box,x,y) for box,x,y in bounds if box]
-    if not valid:return key,None
+    if not valid:return key,None,None
     x=max(left,min(X+box[0] for box,X,Y in valid)-1);y=max(top,min(Y+box[1] for box,X,Y in valid)-1)
     X=min(right,max(X+box[2] for box,X,Y in valid)+1);Y=min(bottom,max(Y+box[3] for box,X,Y in valid)+1)
     w,h=X-x,Y-y
@@ -557,14 +607,14 @@ def encode(item):
     if role=='native' and density==master:
         original=(ROOT/'assets/naiwa'/c['file']).stat().st_size
         if len(data)>=original and atlas.width*atlas.height>=c['columns']*c['w']*c['rows']*c['h']*master*master:
-            return key,None
+            return key,None,None
     sx,sy=w/pw,h/ph
     # Frame geometry and atlas translation share one exact logical
     # lattice. The renderer needs only these six numbers per distinct cell.
     geometry=[[x+cx*sx,y+cy*sy,(X-cx)*sx,(Y-cy)*sy,x+(cx-ax)*sx,y+(cy-ay)*sy]
               for cx,cy,X,Y,ax,ay in placements]
     return key,{'file':role+'-'+name+'-'+key+'.webp','atlasWidth':atlas.width*sx,'atlasHeight':atlas.height*sy,
-                'cells':geometry,'rasterScale':density,'index':dict(zip(indices,slots)),'uri':'data:image/webp;base64,'+base64.b64encode(data).decode('ascii')}
+                'cells':geometry,'rasterScale':density,'index':dict(zip(indices,slots))},data
 
 # Track each source sequence once and release its derived accessory frames
 # after sparse encoding.
@@ -578,6 +628,8 @@ for name,c in clips.items():
         canonical[c['file']]=name
 workers=min(len(demand) or 1,os.process_cpu_count() if hasattr(os,'process_cpu_count') else os.cpu_count() or 1,int(os.environ.get('UV_THREADPOOL_SIZE','4')))
 result={}
+destination=ROOT/'assets'/'atelier'
+written=set()
 with ThreadPoolExecutor(max_workers=max(1,workers)) as pool:
     for file,batch in batches.items():
         wanted={}
@@ -594,7 +646,15 @@ with ThreadPoolExecutor(max_workers=max(1,workers)) as pool:
                 frame,x,y=canvas(clips[name],i,density)
                 prepared=(frame,x,y)
                 for role,palette in wanted[i]:registered(role,name,i,pose,palette,prepared)
-        result.update(pool.map(encode,batch))
+        for key,metadata,data in pool.map(encode,batch):
+            if metadata is not None:
+                name='naiwa-texture-'+hashlib.sha256(data).hexdigest()+'.webp'
+                if name not in written:
+                    target=destination/name
+                    if not target.exists():target.write_bytes(data)
+                    written.add(name)
+                metadata['texture']=name
+            result[key]=metadata
         dressed.clear()
         sources.pop(file,None)
 json.dump(result,sys.stdout,separators=(',',':'))

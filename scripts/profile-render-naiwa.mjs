@@ -4,6 +4,7 @@ import {readTraces,summarizeTraces} from './profile-living-traces.mjs';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 import {spawn} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {hash} from './profile-platform-utils.mjs';
 import {fmt,svg as makeSvg} from './profile-render-primitives.mjs';
@@ -1230,7 +1231,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion,program
  for(const a of actors)for(const n of actorClips([a])){
   const c=wardrobe[a.attire??a.role??'native']?.[n]??manifest.clips[n];textures.set(c.file,c);
  }
- const images=await Promise.all([...textures].map(async ([file,c])=>'<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.atlasWidth??c.columns*c.w)+'" height="'+(c.atlasHeight??c.rows*c.h)+'" href="'+(c.texture??await persistTexture(c.uri??await atlas(file)))+'"/>'));
+ const images=await Promise.all([...textures].map(async ([file,c])=>'<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.atlasWidth??c.columns*c.w)+'" height="'+(c.atlasHeight??c.rows*c.h)+'" href="'+(c.texture??await persistTexture(await atlas(file)))+'"/>'));
  const defs='<defs>'+images.join('')+'</defs>';
  const painted=body.replaceAll('opacity="NAIWA_SHADOW"','opacity="'+(theme==='dark'?'.23':'.12')+'"');
  return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" aria-hidden="true">'+painted+'</g>'+still+'</svg>\n');
@@ -1353,26 +1354,30 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  let wardrobePromise;
  const wardrobe=()=>wardrobePromise??=cachedWardrobe();
  const atlas=file=>{
-  if(!atlasReads.has(file))atlasReads.set(file,fs.readFile(path.join(ROOT,'assets/naiwa',file)).then(data=>'data:image/webp;base64,'+data.toString('base64')));
+  if(!atlasReads.has(file))atlasReads.set(file,fs.readFile(path.join(ROOT,'assets/naiwa',file)));
   return atlasReads.get(file);
  };
  // Cache a compact intermediate surface and its content-addressed raster.
  // The public delivery compiler embeds the bytes once per document.
- const persistTexture=uri=>{
-  const name='naiwa-texture-'+hash(uri)+'.webp';
-  if(!textureFiles.has(name))textureFiles.set(name,assets.write(path.join(ROOT,'assets','atelier',name),Buffer.from(uri.slice(uri.indexOf(',')+1),'base64')).then(()=>name));
+ const persistTexture=data=>{
+  const name='naiwa-texture-'+createHash('sha256').update(data).digest('hex')+'.webp';
+  if(!textureFiles.has(name))textureFiles.set(name,assets.write(path.join(ROOT,'assets','atelier',name),data).then(()=>name));
   return textureFiles.get(name);
  };
  // A texture is owned by its encoder recipe, not its destination surface.
  // Persistent metadata references the existing content-addressed rasters.
  const textureSources=[...new Set(Object.values(manifest.clips).map(c=>c.file))].sort();
- const textureSignature=hash(JSON.stringify(await Promise.all([
+ const [encoderHash,manifestHash,sourceDigests]=await Promise.all([
   assets.sourceHash('scripts/build-naiwa-wardrobe.py'),
   assets.sourceHash('assets/naiwa/manifest.json'),
-  assets.sourceHash('assets/naiwa/appearance.json'),
-  ...textureSources.map(file=>assets.sourceHash('assets/naiwa/'+file))
- ])));
- const recipe=request=>hash(JSON.stringify([textureSignature,request]));
+  Promise.all(textureSources.map(async file=>[file,await assets.sourceHash('assets/naiwa/'+file)]))
+ ]);
+ const sourceHashes=new Map(sourceDigests);
+ const roleHashes=new Map(Object.entries(naiAppearance.roles).map(([role,spec])=>[role,hash(JSON.stringify([spec,[...new Set(spec.accessories.map(a=>a.material))].sort().map(name=>[name,naiAppearance.materials[name]])]))]));
+ // A new ornament or material should invalidate only the roles that
+ // actually depend on it; native frogs do not depend on the catalog.
+ const textureSignature=hash(JSON.stringify([encoderHash,manifestHash,sourceDigests]));
+ const recipe=request=>hash(JSON.stringify([encoderHash,manifestHash,sourceHashes.get(manifest.clips[request.name].file),roleHashes.get(request.role)??null,request]));
  async function cachedWardrobe(){
   const cacheFile='data/profile/wardrobe-cache.json';
   const [previous,files]=await Promise.all([
@@ -1386,11 +1391,9 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   for(const [id,key] of active)if(!ready.has(key))pending.set(key,activeWardrobeDemand.get(id));
   if(pending.size){
    const encoded=await prepareWardrobe(ROOT,pending);
-   await Promise.all(Object.entries(encoded).map(async ([key,value])=>{
-    if(value===null){ready.set(key,null);return;}
-    const {uri,...metadata}=value;
-    ready.set(key,{...metadata,texture:await persistTexture(uri)});
-   }));
+   // The encoder writes binary content-addressed textures directly;
+   // its stdout contains only the compact recipe metadata.
+   for(const [key,value] of Object.entries(encoded))ready.set(key,value);
   }
   await assets.write(path.join(ROOT,cacheFile),JSON.stringify(Object.fromEntries([...ready].sort(([a],[b])=>a.localeCompare(b))))+'\n');
   const unique=new Set(active.values()).size;

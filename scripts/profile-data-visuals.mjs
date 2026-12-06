@@ -101,7 +101,17 @@ export function renderDataPanel(kind,D,l,theme,mobile,d){
  const final=steps.at(-1);b+='<g class="static-scan"><use href="#scanRoute" xlink:href="#scanRoute" fill="none" stroke="#80aa91" stroke-width="'+fmt(radius*1.75)+'" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+dash(final)+'" stroke-dashoffset="'+dashOffset(final)+'"/><circle cx="'+fmt(pathPts.at(-1)[0])+'" cy="'+fmt(pathPts.at(-1)[1])+'" r="'+fmt(radius)+'" fill="url(#snakeHead)"/></g>';
  y=sceneTop+sceneH+ty.note+g.fine;b+=text(p,y,days[0]?.[0]||'',ty.note,t.muted)+text(w-p,y,days.at(-1)?.[0]||'',ty.note,t.muted,{anchor:'end'});y+=ty.label+g.group;
  const statusY=y;let cumulative=0;const counter=(count,sum)=>tr('Visited ','已遍历 ')+num(count)+' / '+num(active.length)+tr(' active days · ',' 个活跃日 · ')+num(sum)+tr(' contributions',' 次贡献');
- let states=[{start:0,count:0,sum:0}];active.forEach((v,i)=>{cumulative+=v.v.count;const state={start:activeTimes[i],count:i+1,sum:cumulative};if(state.start===0)states[0]=state;else states.push(state);});states.forEach((v,i)=>{const end=states[i+1]?.start??1;if(v.start>=end)return;b+='<g class="moving-scan" visibility="'+(v.start===0?'visible':'hidden')+'">'+fitText(w/2,statusY,counter(v.count,v.sum),ty.label,t.ink,inner,{anchor:'middle',weight:600})+scanVisibility(v.start,end)+'</g>';});b+='<g class="static-scan">'+fitText(w/2,statusY,counter(active.length,cumulative),ty.label,t.ink,inner,{anchor:'middle',weight:600})+'</g>';
+ let states=[{start:0,count:0,sum:0}];active.forEach((v,i)=>{cumulative+=v.v.count;const state={start:activeTimes[i],count:i+1,sum:cumulative};if(state.start===0)states[0]=state;else states.push(state);});
+ // One exact counter timeline, not one independently animated visibility
+ // channel per visited day. A fixed viewport shows the original label
+ // position while the strip of discrete states advances on the scan clock.
+ states=states.filter((v,i)=>v.start<(states[i+1]?.start??1));
+ const counterLabel=(v,baseline)=>fitText(w/2,baseline,counter(v.count,v.sum),ty.label,t.ink,inner,{anchor:'middle',weight:600});
+ const rowHeight=Math.ceil(ty.label*2),windowY=statusY-rowHeight*.75;
+ const strip=states.map((v,i)=>counterLabel(v,statusY+i*rowHeight)).join('');
+ const counterMotion=states.length>1?'<animateTransform attributeName="transform" type="translate" calcMode="discrete" dur="'+duration+'s" repeatCount="indefinite" keyTimes="'+[...states.map(v=>q(v.start)),q(1)].join(';')+'" values="'+[...states.map((v,i)=>'0 '+(-i*rowHeight)),'0 '+(-(states.length-1)*rowHeight)].join(';')+'"/>':'';
+ b+='<svg class="moving-scan" x="0" y="'+fmt(windowY)+'" width="'+w+'" height="'+rowHeight+'" viewBox="0 '+fmt(windowY)+' '+w+' '+rowHeight+'" overflow="hidden"><g>'+counterMotion+strip+'</g></svg>';
+ b+='<g class="static-scan">'+counterLabel({count:active.length,sum:cumulative},statusY)+'</g>';
  y+=g.noteLead+g.close;b+=fitText(w/2,y,tr('Height ∝ log(1 + daily contributions) · one length unit per active day','高度 ∝ log(1 + 日贡献量) · 每个活跃日增加一个长度单位'),ty.note,t.muted,inner,{anchor:'middle'});y+=g.noteLead;b+=fitText(w/2,y,tr('The path moves faster through inactive days. Visited bars remain visible.','动态路径加速经过无贡献日期，已访问柱体保留。'),ty.note,t.muted,inner,{anchor:'middle'});y+=ty.heading+g.section;
  m=measureText(d,l,y,tr('Contribution calendars','贡献日历'),tr('Both periods use actual weekdays and the same color scale.','两个周期按实际星期排列，使用同一色阶。'));b+=m.b;y=m.y+ty.label;
  const columns=Math.max(weeks,Math.ceil((previous.length+previousOffset)/7)),left=p+ty.note*2.1,right=w-p,step=(right-left)/Math.max(1,columns),size=Math.max(1,step-1.4);
