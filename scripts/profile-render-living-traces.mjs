@@ -1,3 +1,4 @@
+import {resourceGlyph,resourceGlyphDefs} from './profile-trace-resources.mjs';
 import {readFileSync} from 'node:fs';
 import {hash} from './profile-platform-utils.mjs';
 import {traceEntries} from './profile-render-traces-native.mjs';
@@ -109,6 +110,19 @@ export function traceCardLayout(l,theme,mobile,s){
     body+=labelLines(m,x,y,ty.note,t.muted,g.noteLead);y+=(m.length-1)*g.noteLead+g.labelLead;
     body+=text(right,y,e.action,ty.label,t.accent,{weight:620,anchor:'end'});
    }
+   // A single true editor link covers the header. These are invitations,
+   // not five fake buttons with identical destinations.
+   y+=g.labelLead+g.close;
+   body+=text(x,y,e.inviteLabel,ty.small,t.muted);
+   y+=g.labelLead+g.close;
+   const icon=ty.label,spacing=g.close,items=e.invitations.map(a=>({...a,width:icon+g.inline+units(a.label)*ty.label}));
+   const total=items.reduce((n,a)=>n+a.width,0)+spacing*(items.length-1);
+   const columns=Math.ceil(items.length/Math.max(1,Math.ceil(total/span)));
+   let ix=x,n=0;
+   for(const a of items){
+    if(n&&(n>=columns||ix+a.width>right)){ix=x;n=0;y+=g.bodyLead+g.close;}
+    body+=resourceGlyph(a.kind,ix+icon/2,y+g.fine,icon)+text(ix+icon+g.inline,y,a.label,ty.label,t.ink,{weight:540});ix+=a.width+spacing;n++;
+   }
    if(e.empty){
     y+=g.bodyLead+g.close;
     body+=labelLines(lines(e.empty,ty.body),x,y,ty.body,t.muted,g.bodyLead);
@@ -136,16 +150,20 @@ export function traceCardLayout(l,theme,mobile,s){
    // The short summary and the action share a baseline whenever the real
    // measured glyph extents allow it. A longer comment or reaction rail
    // gets its own line, without imposing a fixed-height row.
-   const inline=!e.reactions&&summaryW>=ty.body&&units(summary.at(-1))*ty.body<=summaryW;
+   const feedback=e.feedback.length?e.feedbackLabel+': '+e.feedback.map(f=>f.label).join(' · '):'';
+   const meta=[e.context,e.reactions,feedback].filter(Boolean).join(' · ');
+   const inline=!meta&&summaryW>=ty.body&&units(summary.at(-1))*ty.body<=summaryW;
    body+=labelLines(summary,tx,y,ty.body,t.ink,g.bodyLead);
    y+=(summary.length-1)*g.bodyLead;
    if(!inline){
     y+=g.noteLead;
-    if(e.reactions){
-     const reactW=available-actionW-g.group;
+    if(meta){
+     const icon=e.feedback.length===1&&!e.context&&!e.reactions?ty.small:0;
+     const left=tx+(icon?icon+g.inline:0),reactW=right-left-actionW-g.group;
      const separate=reactW<ty.small*4;
-     const react=lines(e.reactions,ty.small,separate?available:reactW);
-     body+=labelLines(react,tx,y,ty.small,t.muted,g.noteLead);
+     const react=lines(meta,ty.small,separate?right-left:reactW);
+     if(icon)body+=resourceGlyph(e.feedback[0].kind,tx+icon/2,y+g.fine,icon);
+     body+=labelLines(react,left,y,ty.small,e.feedback.length?t.accent:t.muted,g.noteLead);
      y+=(react.length-1)*g.noteLead+(separate?g.noteLead:0);
     }
    }
@@ -162,7 +180,7 @@ export function traceCardLayout(l,theme,mobile,s){
 }
 export async function traceCardArt(l,theme,mobile,s,key,layout=traceCardLayout(l,theme,mobile,s)){
  const {d,slices,h,portrait:p}=layout,{w,t,ty}=d,part=slices.find(v=>v.key===key);
- let body=colonyFrame(d,h,p);
+ let body=resourceGlyphDefs+colonyFrame(d,h,p);
  if(p.y+p.h>part.top&&p.y<part.end)body+=image(portraitUri,p.x,p.y,p.w,p.h);
  body+=part.body;
  if(part.avatar){

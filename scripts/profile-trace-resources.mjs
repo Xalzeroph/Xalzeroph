@@ -122,6 +122,13 @@ const art={
  facility:'<path d="M-10 -11L0 -20L10 -11L8 -9H-8Z" fill="url(#gift-roof)" stroke="#86594d"/><path d="M-8 -10H8V0H-8Z" fill="url(#gift-wood)" stroke="#9d8c70"/><path d="M-2 0V-7H3V0M-6 -7H-3V-4H-6Z" fill="#7e8d8e"/>',
  keepsake:'<path d="M0 -18L3 -12L10 -11L5 -6L6 0L0 -3L-6 0L-5 -6L-10 -11L-3 -12Z" fill="url(#gift-gold)" stroke="#ae873f"/><path d="M0 -15L1 -10L6 -10L2 -7L3 -3L0 -5" fill="none" stroke="#f8e7ae" stroke-width="1.1"/>'
 };
+// The interaction rail uses the exact same object geometry and material
+// palette as the habitat, not a separate icon illustration system.
+export function resourceGlyph(kind,x,y,size){
+ const shape=kind==='affection'?'<path d="M0 -3C-19 -15 -7 -24 0 -15C7 -24 19 -15 0 -3Z" fill="url(#gift-berry)" stroke="#ac4942"/>':art[kind];
+ return '<g transform="translate('+fmt(x)+' '+fmt(y)+') scale('+fmt(size/22)+')">'+(shape??'')+'</g>';
+}
+export const resourceGlyphDefs=materialDefs;
 export function resourceLayer(s,theme,events=[],duration=0,track=()=>''){
  const sites=s.resources??[];
  return materialDefs+'<style>.naiwa-resource-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-resource-motion{display:none}.naiwa-resource-still{display:inline}}</style>'+sites.map(r=>{

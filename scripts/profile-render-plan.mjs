@@ -1,5 +1,4 @@
 import {traceCardLayout,traceCardArt,portraitInput} from './profile-render-living-traces.mjs';
-import {traceEntries} from './profile-render-traces-native.mjs';
 import {hash} from './profile-platform-utils.mjs';
 import {PROFILE_SECTIONS} from './profile-sections.mjs';
 import {themes,panelFrame} from './profile-render-primitives.mjs';
@@ -35,17 +34,6 @@ export function createRenderPlan({model,identity,panels,native,icons,octicons,so
    },repositories);
   }
  }
- if(model.livingTraces?.issue){
-  const summary=model.livingTraces;
-  for(const theme of Object.keys(themes))for(const mobile of [false,true])for(const locale of ['en','zh']){
-   const layout=traceCardLayout(locale,theme,mobile,summary),entries=traceEntries(locale,summary);
-   for(const e of entries){
-    const name='living-traces-card-'+e.key+'-'+locale+'-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg';
-    const part=layout.slices.find(v=>v.key===e.key);
-    add(name,[portraitInput,layout.h,layout.portrait,part],()=>traceCardArt(locale,theme,mobile,summary,e.key,layout));
-   }
-  }
- }
  surface('hero',[I.login,I.name,I.bio,sources.header],(l,t,m)=>identity.hero(l,m,t),null,sources['hero-art']);
  for(const [i,section] of PROFILE_SECTIONS.entries())surface(l=>'chapter-'+l+'-'+section.id,[section,i,sources.icons],(l,t,m)=>identity.chapterArt(l,t,m,section,i));
  surface('identity-meaning',null,identity.identityMeaning);
@@ -72,4 +60,18 @@ export function createRenderPlan({model,identity,panels,native,icons,octicons,so
   for(const [name,input,render] of native.semanticAssets(theme))add(name,input,render);
  }
  return jobs;
+}
+
+// The comment card is a presentation of the just-compiled world, never
+// an input to its motion planner. Resource feedback therefore has no
+// stale-publication lag and cannot alter simulation state.
+export function appendTraceCardJobs(jobs,summary){
+ if(!summary?.issue)return;
+ for(const theme of Object.keys(themes))for(const mobile of [false,true])for(const locale of ['en','zh']){
+  const layout=traceCardLayout(locale,theme,mobile,summary);
+  for(const part of layout.slices){
+   const name='living-traces-card-'+part.key+'-'+locale+'-'+(mobile?'mobile':'desktop')+'-'+theme+'.svg';
+   jobs.push({name,input:hash(JSON.stringify([portraitInput,layout.h,layout.portrait,part])),render:()=>traceCardArt(locale,theme,mobile,summary,part.key,layout)});
+  }
+ }
 }

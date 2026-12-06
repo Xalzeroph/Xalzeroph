@@ -82,6 +82,20 @@ function visibleSurfaces(markup,byName,seed){
  // after routes have been scheduled; no habitat count or folded quota.
  return {entries:candidates,candidates,eligible:candidates.length};
 }
+const layoutSlotKey=s=>JSON.stringify([s.transport,s.source??null,s.label??null,s.territory??null,s.region??null,s.depth]);
+function inheritedLayoutSlots(world,surfaces,viewport,theme){
+ const slots=new Map();
+ for(const s of world?.surfaceTopology??[]){
+  if(s.transport==='full')continue;
+  const key=layoutSlotKey(s);let q=slots.get(key);if(!q)slots.set(key,q={rows:[],index:0});
+  q.rows.push(s.layoutSlot??s.visited);
+ }
+ for(const s of surfaces){
+  const e=s.entry;if(e.transport==='full'){s.layoutSlot=true;continue;}
+  const key=layoutSlotKey({transport:e.transport,source:e.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name,label:e.label,territory:s.territory,region:s.scope,depth:e.depth});
+  const q=slots.get(key);s.layoutSlot=q?Boolean(q.rows[q.index++]):false;
+ }
+}
 function projectedName(entry,file,viewport,theme,geometry){
  // A projection's intrinsic geometry is part of its public identity.
  // A previously enlarged asset cannot be reused under the restored URL.
@@ -89,7 +103,7 @@ function projectedName(entry,file,viewport,theme,geometry){
 }
 function projectSurface(entry,svg,viewport,envelope,unit,theme){
  const d=svg?dimension(svg):null;
- const pixels=policy.readingPixels[viewport];
+ const pixels=policy.readingPixels[viewport],canvasPixels=PROFILE_NATIVE_LAYOUT.projectionPixels[viewport];
  if(d){
   const img=entry.markup.match(/<img\b[^>]*>/)?.[0]||'';
   const width=img.match(/\bwidth="([\d.]+)"/)?.[1],height=img.match(/\bheight="([\d.]+)"/)?.[1];
@@ -104,13 +118,13 @@ function projectSurface(entry,svg,viewport,envelope,unit,theme){
   if(entry.transport!=='inline')return {svg,...d,size};
   // Keep the established label canvas exactly as authored. The ledge is
   // layout geometry, not the actor's physical size.
-  const ledge=Math.ceil(envelope.height*Math.min(pixels,d.h,d.w/(2*envelope.radius))/unit);
+  const ledge=Math.ceil(envelope.height*Math.min(canvasPixels,d.h,d.w/(2*envelope.radius))/unit);
   const w=d.w,h=d.h+ledge;
   const body=svg.trim().replace('<svg ','<svg x="0" y="'+ledge+'" ');
   return {svg:makeSvg(w,h,'',body),w,h,size,ledge};
  }
  // Native cells supply the same physical body scale as all other surfaces.
- const size=pixels,scale=size/unit;
+ const size=pixels,scale=canvasPixels/unit;
  const bodyHeight=Math.ceil(Math.max(envelope.height,envelope.bottom)*scale);
  const halfWidth=Math.ceil(envelope.halfWidth*scale);
  const w=4*halfWidth,h=bodyHeight+PROFILE_NATIVE_LAYOUT.lineBox;
@@ -1378,7 +1392,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   // projections. The portal relation is complete and implicit (O(V)).
   const graph={nodes:candidates.map(e=>({id:nodeId(e),depth:e.depth,transport:e.transport,territory:e.territory,region:e.scope,label:e.label??e.markup?.match(/\balt="([^"]+)"/)?.[1]??null,active:entries.includes(e)})),adjacency:candidates.slice(1).map((e,i)=>[nodeId(candidates[i]),nodeId(e)]),portalRelation:'any-to-any'};
   for(const viewport of viewports)for(const theme of appearance){
-   const surfaces=await Promise.all(entries.map(async entry=>{
+   const projectedSurfaces=await Promise.all(entries.map(async entry=>{
     const v=entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme);
     const original=v?await base(v.name):null;
     const {svg,w,h,size,ledge,home:chapterHome}=projectSurface(entry,original,viewport,envelope,manifest.unit,theme);
@@ -1388,6 +1402,8 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const role=entry.chapter?.id??(anchor?'cosmos':null);
     return {entry,name,viewport,theme,svg,w,h,size,ledge,home,role,territory:entry.territory,scope:entry.scope,activity:surfaceActivity(entry,markup,model.activity,byName),input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,envelope,manifest.unit,ledge)};
    }));
+   inheritedLayoutSlots(previousWorld.worlds.find(w=>w.file===file&&w.viewport===viewport&&w.theme===theme),projectedSurfaces,viewport,theme);
+   const surfaces=projectedSurfaces.filter(s=>s.layoutSlot);
    const canonical=authority===null,reference=file===pages[0][0]&&viewport===viewports[0];
    const stock=reference?sharedStock:authority.resourceStock.next;
    placeResources(surfaces,model.activity.visitor.inventory,priorResourceHistory,model.activity.asOf,model.activity.visitor.giftSources,stock);
@@ -1593,7 +1609,14 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    }
    for(const s of surfaces){
     const actors=actorsBySurface.get(s.name)??[];
-    if(!actors.length&&!s.resources?.length)continue;
+    if(!actors.length&&!s.resources?.length){
+     if(s.entry.transport!=='full'){
+      if(!replacements.has(s.entry))replacements.set(s.entry,[]);
+      replacements.get(s.entry).push({name:s.name,viewport,theme});
+      jobs.push({name:s.name,input:hash(s.svg),render:()=>s.svg});
+     }
+     continue;
+    }
     for(const a of actors)all.push({file:s.name,actor:a.id,anchored:a.anchored,role:a.role,dimensions:[s.w,s.h],size:s.size,intervals:a.segments.map(v=>({clip:v.clip,at:precision(v.at),duration:precision(v.duration),from:v.from,to:v.to}))});
     const name=s.name.replace(/\.svg$/,'-naiwa.svg');
     if(!replacements.has(s.entry))replacements.set(s.entry,[]);
@@ -1603,7 +1626,8 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const used=actorClips(actors);
     jobs.push({name,signature:naiwaSignature,input:hash(JSON.stringify([hash(s.svg),manifest.unit,motionHash,appearanceHash,used.map(n=>[n,manifest.clips[n]]),actors,duration,textureLinks,s.resources,lifecycle.events.filter(v=>v.surface===s.name)])),prepare:()=>{for(const clips of Object.values(textureLinks))for(const id of Object.values(clips))activeWardrobeDemand.set(id,wardrobeDemand.get(id));},render:async()=>{const authored=s.resources?.length?s.svg.replace(/<\/svg>\s*$/,resourceLayer(s,theme,lifecycle.events,duration,track)+'</svg>\n'):s.svg;return actors.length?overlay(authored,s,actors,duration,manifest,atlas,theme,motion,programs,Object.keys(textureLinks).length?resolveWardrobe(textureLinks,await wardrobe()):{}):authored;}});
    }
-   worlds.push({file,viewport,theme,...(canonical?{resourceStock:authority.resourceStock,resourceHistory:authority.resourceHistory,memory:authority.memory}:{}),resourceActions:lifecycle.events,giftedWardrobe:[...attire].filter(([identity])=>members.some(m=>m.identity===identity)).map(([identity,v])=>({identity,...v})),resourceVisits,resources:surfaces.flatMap(s=>(s.resources??[]).map(r=>({...r,surface:s.name}))),eligible,graph,activeSurfaces:surfaces.length,visitedSurfaces:actorsBySurface.size,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,territory:s.territory,region:s.scope,role:s.role,visited:actorsBySurface.has(s.name),activity:s.activity,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],texturePixelNeed:policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit,ledge:s.ledge})),demography:{expected:demography.expected,residents:demography.resident,explorers:demography.explorers,probabilities:demography.probabilities},meetingSites:meetingSiteCount,gatheringCapacities,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,relationships:colony.relationships,coverage:colony.coverage,idle:colony.idle,radius,distribution,members:members.map(a=>({id:a.id,identity:a.identity,disposition:colony.dispositions.get(a.identity)??colony.dispositions.get(null),learned:authority.learned.get(a.identity),anchored:a.startPhase!==undefined,role:a.role,attire:attire.get(a.identity)?.role??null,home:a.home,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.filter(p=>p.segments.length).map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   const activeNodes=new Set(surfaces.map(s=>nodeId(s.entry)));
+   worlds.push({file,viewport,theme,...(canonical?{resourceStock:authority.resourceStock,resourceHistory:authority.resourceHistory,memory:authority.memory}:{}),resourceActions:lifecycle.events,giftedWardrobe:[...attire].filter(([identity])=>members.some(m=>m.identity===identity)).map(([identity,v])=>({identity,...v})),resourceVisits,resources:surfaces.flatMap(s=>(s.resources??[]).map(r=>({...r,surface:s.name}))),eligible,graph:{...graph,nodes:graph.nodes.map(n=>({...n,active:activeNodes.has(n.id)}))},activeSurfaces:surfaces.length,visitedSurfaces:actorsBySurface.size,surfaceTopology:projectedSurfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,territory:s.territory,region:s.scope,role:s.role,layoutSlot:s.layoutSlot,visited:actorsBySurface.has(s.name),activity:s.activity,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],texturePixelNeed:policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit,ledge:s.ledge})),demography:{expected:demography.expected,residents:demography.resident,explorers:demography.explorers,probabilities:demography.probabilities},meetingSites:meetingSiteCount,gatheringCapacities,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,relationships:colony.relationships,coverage:colony.coverage,idle:colony.idle,radius,distribution,members:members.map(a=>({id:a.id,identity:a.identity,disposition:colony.dispositions.get(a.identity)??colony.dispositions.get(null),learned:authority.learned.get(a.identity),anchored:a.startPhase!==undefined,role:a.role,attire:attire.get(a.identity)?.role??null,home:a.home,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.filter(p=>p.segments.length).map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   let cursor=0;const parts=[];

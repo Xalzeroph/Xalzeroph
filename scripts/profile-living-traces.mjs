@@ -96,9 +96,22 @@ export function classifyTrace(body){
  const attachments=[...words.matchAll(/!\[[^\]]*\]\([^)]+\)|https:\/\/(?:github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)[^\s)]+/gi)].length;
  return {kinds:[...kinds],repositories:links.filter(r=>r.type==='github.com').map(r=>r.label.toLowerCase()),links,mentions,replies,attachments,tasks,targets:targetRoles(visible.split(/[.!?;。！？；\n]+/u).filter(c=>!negation.test(c)).join(' ')),structure:markdownFeatures(body)};
 }
+function commentExcerpt(body){
+ const plain=String(body??'').replace(/(?:\x60{3,}|~{3,})[\s\S]*?(?:\x60{3,}|~{3,})/g,' ').replace(/!\[[^\]]*\]\([^)]*\)/g,' ').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/<[^>]*>/g,' ').replace(/^\s*(?:>|#{1,6}\s|[-*]\s)/gm,'').replace(/[\x60*_~]/g,'').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g,' ').replace(/\s+/g,' ').trim();
+ const glyphs=Array.from(plain),limit=240;return glyphs.length>limit?glyphs.slice(0,limit-1).join('').trimEnd()+'…':plain;
+}
+function recentComments(comments){
+ const recent=[];
+ for(const r of Object.values(comments)){if(r.bot)continue;
+  const i=recent.findIndex(v=>r.at>v.at||(r.at===v.at&&r.id>v.id));
+  if(i>=0)recent.splice(i,0,r);else if(recent.length<conversationPreviewRows)recent.push(r);
+  if(recent.length>conversationPreviewRows)recent.pop();
+ }
+ return recent;
+}
 const normalize=(comment,owner)=>comment.user.type==='Bot'?{id:comment.id,bot:true,updated:comment.updated_at}:({
  id:comment.id,actor:comment.user.id,login:comment.user.login,owner:comment.user.login===owner,
- at:comment.created_at,updated:comment.updated_at,...classifyTrace(comment.body),
+ at:comment.created_at,updated:comment.updated_at,...classifyTrace(comment.body),preview:commentExcerpt(comment.body),
  reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,comment.reactions?.[k]??0]))
 });
 export const emptyState=issue=>({issue,comments:{},reactions:{},reactionDetails:{},cursor:null,reactionPage:0,reactionDetailCursor:null,audience:{}});
@@ -115,6 +128,8 @@ export function mergeTraces(previous,comments,issue,{complete=false,deleted=null
   next.comments[c.id]=normalize(c,issue.user.login);
   if(!next.cursor||c.updated_at>next.cursor)next.cursor=c.updated_at;
  }
+ const visible=new Set(recentComments(next.comments).map(c=>c.id));
+ for(const r of Object.values(next.comments))if(!visible.has(r.id)&&Object.hasOwn(r,'preview')){const {preview,...record}=r;next.comments[r.id]=record;}
  for(const key of Object.keys(next.reactionDetails))if(key!=='issue'&&!next.comments[key])delete next.reactionDetails[key];
  return next;
 }
@@ -127,7 +142,7 @@ const matchReactionDetails=(details,counts)=>{
 // Bounded response per actor, category, and day. A busy visitor cannot
 // increase rendering work in proportion to the number of comments.
 export function summarizeTraces(state,date){
- const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map(),recent=[],knowledge=new Map(),knownActors=new Map(),relations=new Set(),reactors=new Set(),reactionRelations=new Set();
+ const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map(),recent=recentComments(state.comments),knowledge=new Map(),knownActors=new Map(),relations=new Set(),reactors=new Set(),reactionRelations=new Set();
  const rows=Object.values(state.comments).filter(r=>!r.bot),targetActors=new Map(),giftSources={},structure={code:0,math:0,tables:0,quotes:0,headings:0};
  for(const r of rows)if(r.login)knownActors.set(r.login.toLowerCase(),r.actor);
  let latest=null,commentReactions=0,ownerReplies=0,replyCount=0,mentionCount=0,attachmentCount=0,identifiedReactions=0;const tasks={total:0,done:0};
@@ -178,10 +193,6 @@ export function summarizeTraces(state,date){
   if(newer(row,latest))latest=row;
   // The conversation is ordered by creation time. Editing a comment must
   // not move it ahead of later messages, and repeated topics stay visible.
-  const index=recent.findIndex(v=>row.at>v.at||(row.at===v.at&&row.id>v.id));
-  if(index>=0)recent.splice(index,0,row);
-  else if(recent.length<conversationPreviewRows)recent.push(row);
-  if(recent.length>conversationPreviewRows)recent.pop();
  }
  const issueDetailed=applyDetails('issue',state.reactions,null);
  const channels={...feedback};
@@ -191,7 +202,7 @@ export function summarizeTraces(state,date){
  const scale=1+Math.sqrt(actors.size+reactionCount+commentReactions);
  const signals=Object.fromEntries(Object.entries(channels).map(([k,n])=>[k,n/(n+scale)]));
  const targets={};for(const [role,people] of targetActors){const values={};for(const channels of people.values())for(const [key,n] of channels)values[key]=(values[key]??0)+n/(1+n);targets[role]=Object.fromEntries(Object.entries(values).map(([k,n])=>[k,n/(n+1+Math.sqrt(people.size))]));}
- const record=row=>({id:row.id,actor:row.actor,login:row.login,at:row.at,updated:row.updated,kinds:row.kinds,owner:row.owner,reactions:row.reactions,attachments:row.attachments??0,replies:(row.replies??[]).filter(id=>state.comments[id]&&!state.comments[id].bot),tasks:row.tasks,targets:row.targets??[]});
+ const record=row=>({preview:row.preview??'',id:row.id,actor:row.actor,login:row.login,at:row.at,updated:row.updated,kinds:row.kinds,owner:row.owner,reactions:row.reactions,attachments:row.attachments??0,replies:(row.replies??[]).filter(id=>state.comments[id]&&!state.comments[id].bot),tasks:row.tasks,targets:row.targets??[]});
  const resources=[];for(const item of knowledge.values()){const i=resources.findIndex(v=>newer(item.row,v.row));if(i>=0)resources.splice(i,0,item);else if(resources.length<conversationPreviewRows)resources.push(item);if(resources.length>conversationPreviewRows)resources.pop();}
  return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,tasks,structure,targets,audience:summarizeAudience(state.audience),giftSources,knowledgeCount:knowledge.size,relationshipCount:relations.size,reactors:reactors.size,reactionRelationships:reactionRelations.size,issueReactions:state.reactions,reactionIdentityCoverage:reactionCount+commentReactions?(100*identifiedReactions/(reactionCount+commentReactions)).toFixed(1)+'%':'—',
   counts:Object.fromEntries(counts),repositories:Object.fromEntries(repositories),
@@ -306,6 +317,9 @@ export async function syncTraces(ROOT=root){
   next=mergeTraces(next,observations.flatMap(v=>v.body),issue);}
   next.reactionPage=page%pageCount;
  }
+ // A deletion or an old-state refresh can expose a previously hidden row.
+ const missing=recentComments(next.comments).filter(c=>!Object.hasOwn(c,'preview'));
+ if(missing.length){const fresh=await Promise.allSettled(missing.map(c=>readApi(issueUrl.replace(/\/\d+$/,'')+'/comments/'+c.id,token)));next=mergeTraces(next,fresh.filter(r=>r.status==='fulfilled').map(r=>r.value.body),issue);}
  // Failure to resolve identities does not discard the authoritative count
  // and comment update. Stale details are ignored by the matching predicate.
  try{next=await reconcileReactionDetails(next,issueUrl,token,process.env.GITHUB_EVENT_NAME);}catch(e){console.warn('::warning::Reaction identity reconciliation deferred: '+e.message);}

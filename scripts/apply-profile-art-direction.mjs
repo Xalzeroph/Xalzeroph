@@ -1,7 +1,7 @@
 import path from 'node:path';
 import {readTraces,summarizeTraces} from './profile-living-traces.mjs';
 import {observatoryArt} from './profile-render-living-traces.mjs';
-import {traceObservations} from './profile-render-traces-native.mjs';
+import {traceObservations,traceFeedback,livingTracesSection} from './profile-render-traces-native.mjs';
 import {fileURLToPath} from 'node:url';
 import {hash} from './profile-platform-utils.mjs';
 import {contributionScene} from './profile-contribution-scene.mjs';
@@ -13,7 +13,7 @@ import {createBrandRenderer} from './profile-render-brand.mjs';
 import {createPanelRenderer} from './profile-render-panels.mjs';
 import {createNativeRenderer} from './profile-render-native.mjs';
 import {renderReadme} from './profile-render-readme.mjs';
-import {createRenderPlan} from './profile-render-plan.mjs';
+import {createRenderPlan,appendTraceCardJobs} from './profile-render-plan.mjs';
 import {compileNaiwaWorld} from './profile-render-naiwa.mjs';
 import {compileSvgDelivery,publishDeliveryUrls} from './profile-svg-delivery.mjs';
 
@@ -43,7 +43,9 @@ export async function buildProfile(ROOT){
  const jobs=createRenderPlan({model,identity,panels,native,icons,octicons,sources});
  const nai=await compileNaiwaWorld(ROOT,pages,jobs,assets,signature,naiwaSignature);
  const observations=traceObservations(nai.world);
- pages=nai.pages;
+ const presented={...model.livingTraces,feedback:traceFeedback(nai.world)};
+ pages=traces.issue?nai.pages.map(([file,content])=>{const l=file==='README.md'?'en':'zh';return [file,content.replace(livingTracesSection(l,model.I,model.livingTraces),livingTracesSection(l,model.I,presented))];}):nai.pages;
+ appendTraceCardJobs(jobs,presented);
  if(traces.issue)for(const theme of ['dark','light'])jobs.push({name:'living-traces-observatory-'+theme+'.svg',input:hash(JSON.stringify([model.livingTraces,observations])),render:()=>observatoryArt(theme,model.livingTraces,observations)});
  const {reused,rendered}=await assets.execute(jobs,signature);
  const delivery=await compileSvgDelivery(ROOT,pages,assets);
