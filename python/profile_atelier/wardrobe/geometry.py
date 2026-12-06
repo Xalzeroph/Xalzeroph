@@ -95,54 +95,80 @@ def measure_silhouette(im, x, y):
     }
 
 
+def body_axis(g, head):
+    axis = g["torso"] - head
+    length = float(np.linalg.norm(axis))
+    return axis / length if length > 1e-6 else np.array([0, 1], np.float32)
+
+
 def locate_crown_contact(g, head, r, offset=0.0):
-    """Subpixel crown registration from the connected head contour."""
-    mask = g["mask"]
-    alpha = g["alpha"]
-    height, width = mask.shape
-    y = float(np.clip(head[1], 0, height - 1))
-    lo = max(0, math.floor(y - r))
-    hi = min(height, math.ceil(y + r) + 1)
-    columns = np.flatnonzero(mask[lo:hi].any(axis=0))
-    if not len(columns):
-        columns = np.flatnonzero(mask.any(axis=0))
-    target = float(np.clip(head[0] + offset * r, columns[0], columns[-1]))
-
-    def top(i):
-        hits = np.flatnonzero(mask[:, i])
-        j = int(hits[np.argmin(np.abs(hits - y))])
-        while j > 0 and mask[j - 1, i]:
+    """Fit the outward head contour in its intrinsic, rotating coordinates."""
+    axis = body_axis(g, head)
+    tangent = np.array([axis[1], -axis[0]], np.float32)
+    transverse = np.arange(-math.ceil(2 * r), math.ceil(2 * r) + 1, dtype=np.float32)
+    longitudinal = np.arange(-math.ceil(3 * r), math.ceil(r) + 1, dtype=np.float32)
+    locations = (
+        head + transverse[:, None, None] * tangent
+        + longitudinal[None, :, None] * axis
+    )
+    samples = cv2.remap(
+        g["alpha"], locations.astype(np.float32), None, cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_CONSTANT,
+    )
+    contour = []
+    columns = []
+    for u, row in zip(transverse, samples):
+        hits = np.flatnonzero(row > 0.2)
+        if not len(hits):
+            continue
+        j = int(hits[np.argmin(np.abs(longitudinal[hits]))])
+        while j and row[j - 1] > 0.2:
             j -= 1
-        if j == 0:
-            return 0.0
-        before, after = float(alpha[j - 1, i]), float(alpha[j, i])
-        return j - 1 + (0.2 - before) / max(after - before, 1e-6)
-
-    distance = np.abs(columns - target)
-    support = columns[distance <= max(1.0, r * 0.4)]
-    if not len(support):
-        support = columns[np.argsort(distance)[:2]]
-        support.sort()
-    heights = np.asarray([top(i) for i in support])
-    weights = np.exp(-((support - target) / max(1.0, r * 0.4))**2)
-    mean_x = float(np.average(support, weights=weights))
-    mean_y = float(np.average(heights, weights=weights))
-    dx, dy = support - mean_x, heights - mean_y
+        edge = float(longitudinal[j])
+        if j:
+            edge -= (row[j] - 0.2) / (row[j] - row[j - 1])
+        columns.append(u)
+        contour.append(edge)
+    if not columns:
+        return head.copy(), axis
+    u = np.asarray(columns)
+    v = np.asarray(contour)
+    target = float(np.clip(offset * r, u[0], u[-1]))
+    weights = np.exp(-((u - target) / max(1.0, r * 0.4))**2)
+    dx = u - np.average(u, weights=weights)
+    dy = v - np.average(v, weights=weights)
     slope = float(np.sum(weights * dx * dy) / max(np.sum(weights * dx**2), 1e-6))
-    x = float(np.clip(target, support[0], support[-1]))
-    y0 = float(np.interp(x, support, heights))
-    axis = np.array([-slope, 1.0], np.float32)
-    axis /= np.linalg.norm(axis)
-    return np.array([x, y0], np.float32), axis
+    normal = axis - slope * tangent
+    normal /= np.linalg.norm(normal)
+    return head + target * tangent + np.interp(target, u, v) * axis, normal
+
+
+def project_skin_contact(g, point, observation):
+    """Project detached roots to the observed skin without scaling the object."""
+    if sample_field(g["alpha"], point) >= 0.2:
+        return point
+    yy, xx = np.nonzero(g["mask"])
+    pixels = np.column_stack((xx, yy))
+    # The observation breaks ties between disconnected anatomical regions.
+    distance = np.sum((pixels - point)**2, axis=1)
+    prior = np.sum((pixels - observation)**2, axis=1)
+    inner = pixels[np.argmin(distance + prior / max(1.0, g["r"]**2))].astype(np.float64)
+    outer = np.asarray(point, dtype=np.float64)
+    steps = max(0, math.ceil(math.log2(max(1.0, 32 * np.linalg.norm(outer - inner)))))
+    for _ in range(steps):
+        middle = (inner + outer) / 2
+        if sample_field(g["alpha"], middle) >= 0.2:
+            inner = middle
+        else:
+            outer = middle
+    return inner
 
 
 def project_body_coordinates(g, head, head_radius):
     # The head-to-torso direction is intrinsic to the native pose, not
     # the direction of page motion. Thick foreground excludes distal
     # limbs from the longitudinal range whenever torso evidence exists.
-    longitudinal = g["torso"] - head
-    length = float(np.linalg.norm(longitudinal))
-    axis = longitudinal / length if length > 1e-6 else np.array([0.0, 1.0], np.float32)
+    axis = body_axis(g, head)
     tangent = np.array([axis[1], -axis[0]], np.float32)
     ys, xs = np.nonzero(g["mask"])
     points = np.column_stack((xs, ys)).astype(np.float32)
@@ -209,9 +235,10 @@ def locate_limb_contact(g, chart, side, head_radius):
         + (transverse - transverse.min()) / lateral
         + thickness[candidates] / max(1.0, head_radius)
     )
-    i = candidates[int(np.argmax(score))]
-    radius = min(head_radius, max(1.0, float(thickness[i]) * 1.5))
-    return points[i], axis, radius
+    weight = np.exp((score - score.max()) * max(1.0, head_radius))
+    anchor = np.average(points[candidates], axis=0, weights=weight).astype(np.float32)
+    radius = min(head_radius, max(1.0, float(np.average(thickness[candidates], weights=weight)) * 1.5))
+    return anchor, axis, radius
 
 
 def observe_mount(g, chart, head, radius, mount):
@@ -225,8 +252,7 @@ def observe_mount(g, chart, head, radius, mount):
 
 def anatomical_surfaces(g, head, radius, x, y):
     """Estimate ordered visible surfaces from the registered native silhouette."""
-    longitudinal = g["torso"] - head
-    longitudinal /= max(float(np.linalg.norm(longitudinal)), 1e-6)
+    longitudinal = body_axis(g, head)
     dx, dy = x - head[0], y - head[1]
     along = dx * longitudinal[0] + dy * longitudinal[1]
     across = dx * longitudinal[1] - dy * longitudinal[0]

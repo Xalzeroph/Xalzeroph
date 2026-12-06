@@ -62,7 +62,9 @@ export async function createTextureCache(root, manifest, assets) {
   // actually depend on it; native frogs do not depend on the catalog.
   // Dressed frames also depend on the reference body and canonical rigs
   // from other native clips, not only the immediate source texture.
-  const rigSignature = hash(JSON.stringify([motionHash, manifestHash, sourceDigests]));
+  const rigSignature = hash(JSON.stringify([
+    motionHash, manifestHash, sourceDigests, appearanceCatalog.motion,
+  ]));
   const textureSignature = hash(JSON.stringify([encoderHash, rigSignature]));
   const recipe = (request) =>
     hash(

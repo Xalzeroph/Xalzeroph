@@ -134,19 +134,24 @@ function loopPhase(runs, j, c, motion) {
 // Sample the native motion clock directly. Appearance-driven frame holding
 // made contact motion stall and then jump, even on a regular native timeline.
 function sampleAction(sequence, count, duration) {
-  const repeats = count % sequence.length === 0 ? count / sequence.length : 1;
-  const nativeCount = count / repeats,
-    span = duration / repeats;
-  const ticks = Math.max(
-    1,
-    Math.min(nativeCount, Math.floor(span * policy.textureFps + Number.EPSILON)),
+  const ticks = Math.max(1, Math.min(count, Math.floor(duration * policy.textureFps)));
+  if (ticks === count) return { sequence, count, offsets: null };
+  // Preserve complete repeated cycles when their clocks are commensurate.
+  // A partial final cycle is sampled on its actual native timeline.
+  const repeats = count % sequence.length === 0 && ticks % (count / sequence.length) === 0
+    ? count / sequence.length : 1;
+  const nativeCount = count / repeats;
+  const tickCount = ticks / repeats;
+  const offsets = Array.from({ length: tickCount }, (_, k) =>
+    tickCount === 1 ? 0 : Math.round(k * (nativeCount - 1) / (tickCount - 1)),
   );
-  if (ticks === nativeCount) return { sequence, count };
-  const sampled = Array.from({ length: ticks }, (_, k) => {
-    const position = ticks === 1 ? 0 : Math.round((k * (nativeCount - 1)) / (ticks - 1));
-    return sequence[position % sequence.length];
-  });
-  return { sequence: sampled, count: ticks * repeats };
+  return {
+    sequence: offsets.map((i) => sequence[i % sequence.length]),
+    count: ticks,
+    offsets,
+    nativeCount: count,
+    cycleFrames: nativeCount,
+  };
 }
 
 function sampledRun(runs, j, c, motion) {

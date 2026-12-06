@@ -8,8 +8,7 @@ export const appearanceCatalog = JSON.parse(
 );
 
 export const policy = {
-  playbackRate: 2,
-  textureFps: 30,
+  ...appearanceCatalog.motion,
   readingPixels: appearanceCatalog.raster.readingPixels,
   readingWidth: PROFILE_TYPOGRAPHY.renderedWidth,
   blendTime: 0,

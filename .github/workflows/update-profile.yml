@@ -149,6 +149,14 @@ jobs:
             uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa
           fi
 
+      - name: Restore native Naiwa analysis
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        uses: actions/cache@v4
+        with:
+          path: .cache/naiwa
+          key: naiwa-analysis-${{ runner.os }}-${{ hashFiles('assets/naiwa/*.webp', 'assets/naiwa/manifest.json', 'python/profile_atelier/wardrobe/analysis.py', 'python/profile_atelier/wardrobe/geometry.py', 'python/profile_atelier/wardrobe/optics.py', 'python/profile_atelier/wardrobe/frames.py', 'uv.lock') }}
+          restore-keys: naiwa-analysis-${{ runner.os }}-
+
       - name: Compose bilingual structural atelier
         if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
         run: pnpm run profile:render

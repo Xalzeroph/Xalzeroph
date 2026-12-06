@@ -86,7 +86,10 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
     for (const v of actions)
       for (let i = 0; i < v.count; i++) {
         const frame = v.sequence[i % v.sequence.length];
-        yield [v.at + (v.duration * i) / v.count, serialized.get(frame)[select]];
+        const phase = v.offsets
+          ? (Math.floor(i / v.offsets.length) * v.cycleFrames + v.offsets[i % v.offsets.length]) / v.nativeCount
+          : i / v.count;
+        yield [v.at + v.duration * phase, serialized.get(frame)[select]];
       }
   }
   const texture = positionChanges

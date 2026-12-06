@@ -6,10 +6,12 @@ from collections.abc import Iterator
 import numpy as np
 from .context import WardrobeContext
 from .frames import read_native_frame
+from .analysis import analyze_source
 from .geometry import (
     measure_silhouette,
     project_body_coordinates,
     observe_mount,
+    project_skin_contact,
     anatomical_surfaces,
 )
 from .optics import (
@@ -250,9 +252,7 @@ def track_attachment_poses(
     # All pose coordinates are translated exactly once at publication.
     sequence = list(dict.fromkeys(c["sequence"]))
     yy, xx = np.indices((c["h"], c["w"]), dtype=np.float32)
-    geometries = [
-        measure_silhouette(read_native_frame(context, c, i, 1), xx, yy) for i in sequence
-    ]
+    geometries, pairs = analyze_source(context, c, sequence, xx, yy)
     origin = np.array([c["x"], c["y"]], dtype=np.float32)
     shared = {
         k: context.boundary_rigs[owner]
@@ -267,6 +267,9 @@ def track_attachment_poses(
         for accessory in context.style["roles"][role]["accessories"]:
             key = accessory["binding"]
             bindings.setdefault(key[0], set()).add(key)
+            for part in accessory["paths"]:
+                for mount in part.get("bind", ()):
+                    bindings.setdefault(tuple(mount), set())
 
     def flow(a, b):
         return (
@@ -274,7 +277,6 @@ def track_attachment_poses(
             estimate_optical_flow(b["gray"], a["gray"]),
         )
 
-    pairs = [flow(a, b) for a, b in zip(geometries, geometries[1:])]
     path = solve_head_path(geometries, pairs, common_heads)
     observations = [
         common_heads.get(k, g["candidates"][p])
@@ -317,11 +319,16 @@ def track_attachment_poses(
         tracked, orientations = transport_rig(
             anchors, geometries, pairs, closed, radius, axes, pinned=pinned
         )
+        tracked = np.asarray([
+            point if k in shared else project_skin_contact(g, point, anchors[k])
+            for k, (g, point) in enumerate(zip(geometries, tracked))
+        ])
         trajectories[mount] = (tracked, orientations, radius)
         for key in bindings[mount]:
             _, material, joint, reach = key
             responses[key] = joint_response(
-                tracked, orientations, radius, c["fps"], context.unit,
+                tracked, orientations, radius,
+                c["fps"] * context.style["motion"]["playbackRate"], context.unit,
                 context.style["materials"][material], joint, reach, closed, pinned,
             )
     del observations

@@ -48,6 +48,14 @@ class WardrobeContext:
                 accessory["vertices"] = vertices
                 accessory["ends"] = np.cumsum([0] + [len(part["points"]) for part in paths])
                 accessory["stroke"] = max((part.get("width", 0.0) for part in paths), default=0.0)
+                weights = {}
+                for k, part in enumerate(paths):
+                    if "bind" not in part:
+                        continue
+                    points = vertices[accessory["ends"][k] : accessory["ends"][k + 1]]
+                    length = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
+                    weights[k] = length / max(float(length[-1]), 1e-6)
+                accessory["path_weights"] = weights
                 distance = np.linalg.norm(vertices, axis=1)
                 reach = max(float(distance.max()), 1e-6)
                 if accessory["joint"] == "flex":
@@ -91,10 +99,14 @@ class WardrobeContext:
         for role in style["roles"].values():
             for accessory in role["accessories"]:
                 mount = tuple(accessory["anchor"])
-                if mount not in radii:
-                    radii[mount] = observe_mount(
-                        geometry, chart, head, head_radius, mount
-                    )[2]
+                mounts = {mount}
+                for part in accessory["paths"]:
+                    mounts.update(tuple(point) for point in part.get("bind", ()))
+                for point in mounts:
+                    if point not in radii:
+                        radii[point] = observe_mount(
+                            geometry, chart, head, head_radius, point
+                        )[2]
                 if accessory["joint"] == "flex":
                     coordinates, _, _ = accessory["flex_frame"]
                     # A bent cross section cannot exceed its neutral-axis

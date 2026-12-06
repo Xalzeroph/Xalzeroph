@@ -103,6 +103,17 @@ def composite_accessories(
         # The physical size is fixed in the common reference pose. The
         # registered canvas has a catalog-derived swept ornament margin.
         points = normalized * r + np.array([hx, hy], np.float32)
+        # Surface-bound paths (e.g. straps) connect two material landmarks.
+        # The authored rest curve is preserved up to a smooth endpoint warp.
+        for k, weight in accessory["path_weights"].items():
+            start, end = accessory["ends"][k : k + 2]
+            first, last = (pose["contacts"][tuple(p)][0] for p in accessory["paths"][k]["bind"])
+            target_a, target_b = (first + 0.5) * density - 0.5, (last + 0.5) * density - 0.5
+            delta_a = target_a - points[start]
+            delta_b = target_b - points[end - 1]
+            points[start:end] += (
+                (1 - weight[:, None]) * delta_a + weight[:, None] * delta_b
+            )
         stroke = accessory["stroke"] * r
         sigma = max(0.6, mat["thickness"] * r)
         halo = math.ceil(stroke / 2 + 4 * sigma + 3)
@@ -144,10 +155,21 @@ def composite_accessories(
             mask = pixels[..., 3]
             depth = cv2.distanceTransform((mask > 0.1).astype(np.uint8), cv2.DIST_L2, 5)
             dx, dy = image_gradient(depth)
-            bevel = np.clip(1 - 0.26 * (dx * direction[0] + dy * direction[1]), 0.65, 1.25)
-            pixels[..., :3] = np.clip(
-                pixels[..., :3] * bevel[..., None]
-                + (0.13 * mat["sheen"] * np.exp(-depth / max(0.5, density * 0.5)))[..., None],
+            # Distance-to-edge is a local bevel height field. Shade its
+            # normal in linear light with roughness-controlled specular width.
+            inv = 1 / np.sqrt(1 + dx**2 + dy**2)
+            light = np.array([-direction[0], -direction[1], 1.0])
+            light /= np.linalg.norm(light)
+            half = light + np.array([0.0, 0.0, 1.0])
+            half /= np.linalg.norm(half)
+            diffuse = np.clip((-dx * light[0] - dy * light[1] + light[2]) * inv, 0, 1)
+            cosine = np.clip((-dx * half[0] - dy * half[1] + half[2]) * inv, 0, 1)
+            power = 2 / max(mat["roughness"]**2, 1e-6) - 2
+            edge = np.exp(-depth / sigma)
+            pigment = srgb_to_linear(pixels[..., :3])
+            pigment = np.clip(
+                pigment * (0.75 + 0.25 * diffuse)[..., None]
+                + (mat["sheen"] * (1 - mat["roughness"]) * edge * cosine**power)[..., None],
                 0, 1,
             )
             q = np.s_[y:Y, x:X]
@@ -168,7 +190,6 @@ def composite_accessories(
             visibility = smoothstep(-pixel_depth, pixel_depth, depth - native_depth)
             front = mask * visibility
             back = np.divide(mask - front, 1 - front, out=np.zeros_like(front), where=front < 1)
-            pigment = srgb_to_linear(pixels[..., :3])
             bounds = (x, y, X, Y)
             add_layer(bounds, back, pigment, np.minimum(depth, native_depth - pixel_depth))
             add_layer(bounds, front, pigment, np.maximum(depth, native_depth + pixel_depth))

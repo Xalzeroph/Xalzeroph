@@ -45,6 +45,7 @@ class AccessoryPath(TypedDict):
     points: list[list[float]]
     width: NotRequired[float]
     surface: NotRequired[Surface]
+    bind: NotRequired[list[list[str | float]]]
 
 
 class Accessory(TypedDict):
@@ -59,6 +60,7 @@ class Accessory(TypedDict):
     stroke: NotRequired[float]
     flex_frame: NotRequired[tuple[FloatArray, FloatArray, float]]
     binding: NotRequired[Binding]
+    path_weights: NotRequired[dict[int, FloatArray]]
 
 
 class Material(TypedDict):
@@ -73,7 +75,13 @@ class RoleAppearance(TypedDict):
     accessories: list[Accessory]
 
 
+class MotionPolicy(TypedDict):
+    playbackRate: float
+    textureFps: float
+
+
 class AppearanceCatalog(TypedDict):
+    motion: MotionPolicy
     roles: dict[str, RoleAppearance]
     materials: dict[str, Material]
 
