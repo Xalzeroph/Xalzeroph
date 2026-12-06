@@ -26,9 +26,13 @@ def sample_field(field, point):
 
 def local_rigid_motion(forward, backward, source, target, point, radius):
     """Fit a skin-supported rigid patch; reject inconsistent optical transport."""
-    grid = np.arange(-1, 2, dtype=np.float32) * (radius / 2)
+    # A full disk at native-pixel spacing supplies dense material evidence.
+    # Very small patches retain subpixel samples instead of a degenerate fit.
+    extent = max(1, int(np.ceil(radius)))
+    grid = np.linspace(-radius, radius, 2 * extent + 1, dtype=np.float32)
     x, y = np.meshgrid(grid, grid)
-    offsets = np.column_stack((x.ravel(), y.ravel()))
+    support = x*x + y*y <= radius**2
+    offsets = np.column_stack((x[support], y[support]))
     positions = offsets + point
     flow = sample_fields(forward, positions)
     mapped = positions + flow
@@ -64,7 +68,10 @@ def local_rigid_motion(forward, backward, source, target, point, radius):
     scale = max(1 / 12, float(np.median(residual[weights > 0])))
     weights /= 1 + residual / scale
     delta, angle, residual = fit(weights)
+    # Weakly observed patches should not dominate the global trajectory.
+    support = weights.sum() * (1 / 12) / len(weights)
     error = float(np.average(cycle_error + residual, weights=weights))
+    error += (1 - min(1.0, support)) * (1 / 12)
     return delta, float(angle), error
 
 

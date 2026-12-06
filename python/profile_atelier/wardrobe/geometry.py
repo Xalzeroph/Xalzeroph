@@ -164,6 +164,14 @@ def project_skin_contact(g, point, observation):
     return inner
 
 
+def skin_distance(g, pad):
+    mask = np.pad(g["mask"].astype(np.uint8), pad)
+    return (
+        cv2.distanceTransform(mask, cv2.DIST_L2, 5)
+        - cv2.distanceTransform(1 - mask, cv2.DIST_L2, 5)
+    )
+
+
 def project_body_coordinates(g, head, head_radius):
     # The head-to-torso direction is intrinsic to the native pose, not
     # the direction of page motion. Thick foreground excludes distal

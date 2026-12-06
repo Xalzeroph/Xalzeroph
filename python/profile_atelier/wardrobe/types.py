@@ -60,7 +60,7 @@ class Accessory(TypedDict):
     stroke: NotRequired[float]
     flex_frame: NotRequired[tuple[FloatArray, FloatArray, float]]
     binding: NotRequired[Binding]
-    path_weights: NotRequired[dict[int, FloatArray]]
+    bound_paths: NotRequired[tuple[int, ...]]
 
 
 class Material(TypedDict):
@@ -98,6 +98,8 @@ class AttachmentPose(TypedDict):
     radius: float
     sway: dict[Binding, float]
     surfaces: dict[str, FloatArray]
+    skin: FloatArray
+    skin_gradient: FloatArray
 
 
 class TextureRequest(TypedDict):

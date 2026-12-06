@@ -12,6 +12,7 @@ from .geometry import (
     project_body_coordinates,
     observe_mount,
     project_skin_contact,
+    skin_distance,
     anatomical_surfaces,
 )
 from .optics import (
@@ -390,7 +391,10 @@ def track_attachment_poses(
             # lighting evidence; do not amplify it to a unit direction.
             direction /= max(float((np.hypot(gx[q], gy[q]) * support).sum()), 1e-6)
             contacts[mount] = (anchor + shift, normal, physical_radius, direction)
+        skin = skin_distance(g, context.pad)
         yield i, dict(
+            skin=skin,
+            skin_gradient=np.stack(image_gradient(skin), axis=-1),
             contacts=contacts,
             head=head + shift,
             radius=radius,

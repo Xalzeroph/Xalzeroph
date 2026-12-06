@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 import numpy as np
+import cv2
+from PIL import __version__ as pillow_version
 
 from .frames import read_native_frame
 from .geometry import measure_silhouette
@@ -19,7 +21,9 @@ def analyze_source(context, clip, sequence, xx, yy):
         digest.update(hashlib.file_digest(source, "sha256").digest())
     for module in ("analysis.py", "geometry.py", "optics.py", "frames.py"):
         digest.update(Path(__file__).with_name(module).read_bytes())
-    digest.update(json.dumps([clip, sequence, np.__version__], sort_keys=True).encode())
+    digest.update(json.dumps(
+        [clip, sequence, np.__version__, cv2.__version__, pillow_version], sort_keys=True
+    ).encode())
     path = root / (digest.hexdigest() + ".npz")
     if path.exists():
         with np.load(path, allow_pickle=False) as data:

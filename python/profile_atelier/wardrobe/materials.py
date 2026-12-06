@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 from PIL import Image, ImageDraw
 from .geometry import smoothstep
+from .constraints import surface_path
 from .optics import image_gradient
 from .types import AttachmentPose, Palette
 
@@ -103,24 +104,25 @@ def composite_accessories(
         # The physical size is fixed in the common reference pose. The
         # registered canvas has a catalog-derived swept ornament margin.
         points = normalized * r + np.array([hx, hy], np.float32)
-        # Surface-bound paths (e.g. straps) connect two material landmarks.
-        # The authored rest curve is preserved up to a smooth endpoint warp.
-        for k, weight in accessory["path_weights"].items():
+        # Surface-bound paths use the same native material lattice at every
+        # delivery density. Their endpoints are anatomical constraints.
+        bound = {}
+        for k in accessory["bound_paths"]:
             start, end = accessory["ends"][k : k + 2]
             first, last = (pose["contacts"][tuple(p)][0] for p in accessory["paths"][k]["bind"])
-            target_a, target_b = (first + 0.5) * density - 0.5, (last + 0.5) * density - 0.5
-            delta_a = target_a - points[start]
-            delta_b = target_b - points[end - 1]
-            points[start:end] += (
-                (1 - weight[:, None]) * delta_a + weight[:, None] * delta_b
+            rest = (points[start:end] + 0.5) / density - 0.5
+            chain = surface_path(
+                rest, first, last, pose["skin"], pose["skin_gradient"], mat["flex"]
             )
+            bound[k] = (chain + 0.5) * density - 0.5
+        extent = np.concatenate([points, *bound.values()]) if bound else points
         stroke = accessory["stroke"] * r
         sigma = max(0.6, mat["thickness"] * r)
         halo = math.ceil(stroke / 2 + 4 * sigma + 3)
-        x = max(0, math.floor(points[:, 0].min()) - halo)
-        y = max(0, math.floor(points[:, 1].min()) - halo)
-        X = min(im.width, math.ceil(points[:, 0].max()) + halo + 1)
-        Y = min(im.height, math.ceil(points[:, 1].max()) + halo + 1)
+        x = max(0, math.floor(extent[:, 0].min()) - halo)
+        y = max(0, math.floor(extent[:, 1].min()) - halo)
+        X = min(im.width, math.ceil(extent[:, 0].max()) + halo + 1)
+        Y = min(im.height, math.ceil(extent[:, 1].max()) + halo + 1)
         if X <= x or Y <= y:
             continue
         raster_points = np.rint((points - np.array([x, y], np.float32)) * supersample).astype(
@@ -136,10 +138,11 @@ def composite_accessories(
             d = ImageDraw.Draw(layer)
             for k in indices:
                 part = accessory["paths"][k]
-                pts = [
-                    tuple(p)
-                    for p in raster_points[accessory["ends"][k] : accessory["ends"][k + 1]].tolist()
-                ]
+                if k in bound:
+                    path = np.rint((bound[k] - [x, y]) * supersample).astype(np.int32)
+                else:
+                    path = raster_points[accessory["ends"][k] : accessory["ends"][k + 1]]
+                pts = [tuple(p) for p in path.tolist()]
                 pigment = base if part["color"] == "base" else part["color"]
                 color = tuple(int(round(v)) for v in pigment) + (255,)
                 if part["type"] == "line":
@@ -175,8 +178,9 @@ def composite_accessories(
             q = np.s_[y:Y, x:X]
             native_depth = body_depth[q]
             pixel_depth = 1 / max(1.0, contact_radius * density)
-            offset = max(pixel_depth, mat["thickness"])
+            offset = mat["thickness"] * accessory["scale"]
             if surface == "far":
+                # Rear pieces must never bleed through an opaque native pixel.
                 depth = np.full_like(mask, -offset)
             else:
                 depth = surfaces[mount[0]][q] + offset
@@ -187,7 +191,12 @@ def composite_accessories(
                         max(1.0, pose["radius"] * density)
                     )
                     depth -= np.maximum(0.0, np.abs(lateral) - 1.0)
-            visibility = smoothstep(-pixel_depth, pixel_depth, depth - native_depth)
+            if surface == "far":
+                visibility = np.zeros_like(mask)
+            else:
+                # Near pieces remain fully visible on their own surface;
+                # a distinct anatomical layer may occlude them.
+                visibility = smoothstep(-pixel_depth, pixel_depth, depth - native_depth + pixel_depth)
             front = mask * visibility
             back = np.divide(mask - front, 1 - front, out=np.zeros_like(front), where=front < 1)
             bounds = (x, y, X, Y)

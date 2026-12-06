@@ -48,14 +48,9 @@ class WardrobeContext:
                 accessory["vertices"] = vertices
                 accessory["ends"] = np.cumsum([0] + [len(part["points"]) for part in paths])
                 accessory["stroke"] = max((part.get("width", 0.0) for part in paths), default=0.0)
-                weights = {}
-                for k, part in enumerate(paths):
-                    if "bind" not in part:
-                        continue
-                    points = vertices[accessory["ends"][k] : accessory["ends"][k + 1]]
-                    length = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
-                    weights[k] = length / max(float(length[-1]), 1e-6)
-                accessory["path_weights"] = weights
+                accessory["bound_paths"] = tuple(
+                    k for k, part in enumerate(paths) if "bind" in part
+                )
                 distance = np.linalg.norm(vertices, axis=1)
                 reach = max(float(distance.max()), 1e-6)
                 if accessory["joint"] == "flex":
