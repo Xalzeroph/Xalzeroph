@@ -8,7 +8,7 @@ export function resourceHabitatArt(l,theme,mobile){
  const h=Math.ceil(g.titleLead+g.bodyLead+g.section+g.titleLead);
  return svg(w,h,T(l,'Visitor garden','访客花园'),
   text(g.inline,g.inline+ty.heading,T(l,'Visitor garden','访客花园'),ty.heading,t.ink,{weight:650})
-  +text(w-g.inline,g.inline+ty.heading,T(l,'Gifts from the conversation','来自留言的礼物'),ty.note,t.muted,{anchor:'end'})
+  +text(w-g.inline,g.inline+ty.heading,T(l,'Visitor gifts','访客赠礼'),ty.note,t.muted,{anchor:'end'})
   +line(g.inline,h-g.fine,w-g.inline,h-g.fine,t.line,1,.4));
 }
 export function resourceSites(s,inventory,history,date,activeSources={},stock={}){
@@ -98,18 +98,21 @@ export function resourceLifecycle(surfaces,members,duration,baseline,date,active
 }
 // Original lightweight material illustrations: model-space geometry scaled
 // to body envelope, not external image downloads or font-dependent emoji.
+const materials={
+ berry:['#f6a096','#d95550','#9d3839'],leaf:['#afd18b','#639a70','#477e54'],clay:['#e9b997','#bb8460','#876046'],ball:['#c2e6f1','#6ea9c7','#52778a'],cloth:['#d0b6e1','#9b7fb5','#665680'],paper:['#fff5dd','#f2e6d0','#c8b9a2'],cover:['#b2c9e6','#7390b6','#526683'],wood:['#f5dfb8','#d7c29a','#9d8c70'],roof:['#e6a795','#b97767','#86594d'],gold:['#fff0bb','#e5ba65','#ae873f']};
+const materialDefs='<defs>'+Object.entries(materials).map(([k,c])=>'<linearGradient id="gift-'+k+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".47" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient>').join('')+'</defs>';
 const art={
- food:'<path d="M-8 -13Q0 -16 8 -13Q11 -7 0 0Q-11 -7 -8 -13Z" fill="#dc6259" stroke="#ac4942"/><path d="M0 -15L-5 -18L-4 -12L0 -13L5 -18L4 -12Z" fill="#5a9561"/><g fill="#ffe6a0"><circle cx="-3" cy="-9" r=".8"/><circle cx="3" cy="-9" r=".8"/><circle cx="0" cy="-5" r=".8"/></g>',
- plant:'<path d="M-7 -6H7L5 0H-5Z" fill="#bb8460" stroke="#876046"/><path d="M0 -6V-17M0 -11Q-8 -15 -7 -9Q-3 -7 0 -11M0 -14Q7 -18 7 -12Q3 -10 0 -14" fill="#639a70" stroke="#477e54" stroke-width="1.3"/><g fill="#eac167"><circle cx="0" cy="-20" r="3"/><circle cx="-3" cy="-18" r="3"/><circle cx="3" cy="-18" r="3"/></g><circle cx="0" cy="-18" r="2" fill="#a2704b"/>',
- toy:'<circle cy="-8" r="8" fill="#6ea9c7" stroke="#52778a"/><path d="M-7 -12Q1 -16 7 -12M-7 -4Q0 -8 7 -4M0 -16Q-5 -8 0 0" stroke="#f3deb0" stroke-width="1.4" fill="none"/><ellipse cx="-3" cy="-12" rx="2" ry="1.3" fill="#dceef4" opacity=".8"/>',
- book:'<path d="M-10 -12L0 -15L10 -12V-2L0 0L-10 -2Z" fill="#7390b6" stroke="#526683"/><path d="M-9 -11L0 -13L9 -11V-3L0 -1L-9 -3Z" fill="#f2e6d0"/><path d="M0 -13V-1M-7 -8L-2 -9M2 -9L7 -8M-7 -5L-2 -6M2 -6L7 -5" fill="none" stroke="#a59b8c" stroke-width=".8"/>',
- clothing:'<path d="M-8 -3Q-4 -5 -4 -13Q0 -16 4 -13Q4 -5 8 -3L9 0H-9Z" fill="#9b7fb5" stroke="#665680"/><path d="M-5 -5Q0 -2 5 -5V-8Q0 -5 -5 -8Z" fill="#d5bc7c"/><path d="M-2 -13L-2 -7" stroke="#cdb6dc" stroke-width="1.2"/>',
- facility:'<path d="M-10 -11L0 -20L10 -11L8 -9H-8Z" fill="#b97767" stroke="#86594d"/><path d="M-8 -10H8V0H-8Z" fill="#d7c29a" stroke="#9d8c70"/><path d="M-2 0V-7H3V0M-6 -7H-3V-4H-6Z" fill="#7e8d8e"/>',
- keepsake:'<path d="M0 -18L3 -12L10 -11L5 -6L6 0L0 -3L-6 0L-5 -6L-10 -11L-3 -12Z" fill="#e5ba65" stroke="#ae873f"/><path d="M0 -15L1 -10L6 -10L2 -7L3 -3L0 -5" fill="none" stroke="#f8e7ae" stroke-width="1.1"/>'
+ food:'<path d="M-8 -13Q0 -16 8 -13Q11 -7 0 0Q-11 -7 -8 -13Z" fill="url(#gift-berry)" stroke="#ac4942"/><path d="M0 -15L-5 -18L-4 -12L0 -13L5 -18L4 -12Z" fill="url(#gift-leaf)"/><g fill="#ffe6a0"><circle cx="-3" cy="-9" r=".8"/><circle cx="3" cy="-9" r=".8"/><circle cx="0" cy="-5" r=".8"/></g>',
+ plant:'<path d="M-7 -6H7L5 0H-5Z" fill="url(#gift-clay)" stroke="#876046"/><path d="M0 -6V-17M0 -11Q-8 -15 -7 -9Q-3 -7 0 -11M0 -14Q7 -18 7 -12Q3 -10 0 -14" fill="url(#gift-leaf)" stroke="#477e54" stroke-width="1.3"/><g fill="#eac167"><circle cx="0" cy="-20" r="3"/><circle cx="-3" cy="-18" r="3"/><circle cx="3" cy="-18" r="3"/></g><circle cx="0" cy="-18" r="2" fill="#a2704b"/>',
+ toy:'<circle cy="-8" r="8" fill="url(#gift-ball)" stroke="#52778a"/><path d="M-7 -12Q1 -16 7 -12M-7 -4Q0 -8 7 -4M0 -16Q-5 -8 0 0" stroke="#f3deb0" stroke-width="1.4" fill="none"/><ellipse cx="-3" cy="-12" rx="2" ry="1.3" fill="#dceef4" opacity=".8"/>',
+ book:'<path d="M-10 -12L0 -15L10 -12V-2L0 0L-10 -2Z" fill="url(#gift-cover)" stroke="#526683"/><path d="M-9 -11L0 -13L9 -11V-3L0 -1L-9 -3Z" fill="url(#gift-paper)"/><path d="M0 -13V-1M-7 -8L-2 -9M2 -9L7 -8M-7 -5L-2 -6M2 -6L7 -5" fill="none" stroke="#a59b8c" stroke-width=".8"/>',
+ clothing:'<path d="M-8 -3Q-4 -5 -4 -13Q0 -16 4 -13Q4 -5 8 -3L9 0H-9Z" fill="url(#gift-cloth)" stroke="#665680"/><path d="M-5 -5Q0 -2 5 -5V-8Q0 -5 -5 -8Z" fill="#d5bc7c"/><path d="M-2 -13L-2 -7" stroke="#cdb6dc" stroke-width="1.2"/>',
+ facility:'<path d="M-10 -11L0 -20L10 -11L8 -9H-8Z" fill="url(#gift-roof)" stroke="#86594d"/><path d="M-8 -10H8V0H-8Z" fill="url(#gift-wood)" stroke="#9d8c70"/><path d="M-2 0V-7H3V0M-6 -7H-3V-4H-6Z" fill="#7e8d8e"/>',
+ keepsake:'<path d="M0 -18L3 -12L10 -11L5 -6L6 0L0 -3L-6 0L-5 -6L-10 -11L-3 -12Z" fill="url(#gift-gold)" stroke="#ae873f"/><path d="M0 -15L1 -10L6 -10L2 -7L3 -3L0 -5" fill="none" stroke="#f8e7ae" stroke-width="1.1"/>'
 };
 export function resourceLayer(s,theme,events=[],duration=0,track=()=>''){
  const sites=s.resources??[];
- return '<style>.naiwa-resource-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-resource-motion{display:none}.naiwa-resource-still{display:inline}}</style>'+sites.map(r=>{
+ return materialDefs+'<style>.naiwa-resource-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-resource-motion{display:none}.naiwa-resource-still{display:inline}}</style>'+sites.map(r=>{
   const scale=r.radius/10;
   const own=events.filter(v=>v.surface===s.name&&v.kind===r.kind),body=r.kind==='plant'?art.plant.replace('<path d="M0 -6','<g transform="translate(0 -6) scale(1 '+fmt(.5+.5*r.growth)+') translate(0 6)"><path d="M0 -6')+'</g>':art[r.kind];
   const shadow='<ellipse cx="0" cy="0" rx="11" ry="2.5" fill="'+(theme==='dark'?'#000':'#374151')+'" opacity=".22"/>';

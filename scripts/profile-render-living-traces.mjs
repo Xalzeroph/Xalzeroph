@@ -24,53 +24,54 @@ export function livingTracesArt(l,theme,mobile){
 }
 export function traceButtonArt(l,theme,mobile){
  const {w,t,ty,g}=design(theme,mobile,'health'),p=g.fine;
- const h=Math.ceil(g.bodyLead+g.noteLead+3*g.close),x=p+g.group;
- const label=T(l,'Leave a comment…','留下一条留言…');
+ const title=T(l,'Leave a comment','留下留言'),hint=T(l,'Public conversation on GitHub','在 GitHub 公开交流');
  const action=T(l,'Comment ↗','留言 ↗');
- const foot=T(l,'Open on GitHub','在 GitHub 中发表');
- const baseline=g.close+ty.label,footer=h-g.close-ty.note*.2;
- const radius=g.close,bx=w-p-g.group,buttonHeight=g.headingLead+g.inline;
- const actionWidth=Math.min((w-2*p)/2,ty.label*(l==='en'?6.6:5.2));
- const buttonY=footer-buttonHeight+ty.note*.25;
- const body='<rect x="'+p+'" y="'+g.fine+'" width="'+(w-2*p)+'" height="'+(h-2*g.fine)+'" rx="'+radius+'" fill="none" stroke="'+t.line+'" stroke-width="1.2"/>'
-  +text(x,baseline,label,ty.label,t.muted)
-  +fitText(x,footer,foot,ty.note,t.muted,bx-actionWidth-x-g.close)
-  +rect(bx-actionWidth,buttonY,actionWidth,buttonHeight,t.accent,1,radius*.65)
-  +fitText(bx-actionWidth/2,buttonY+(buttonHeight+ty.label*.7)/2,action,ty.label,theme==='dark'?'#101a14':'#ffffff',actionWidth-2*g.close,{anchor:'middle',weight:650});
+ const h=g.headingLead+g.noteLead+2*g.close+g.inline,r=g.close,x=p+g.group;
+ const buttonH=g.headingLead+g.close,bx=w-p-g.group,bw=Math.min(w*.36,Math.max(ty.label*6,g.headingLead*3)),by=(h-buttonH)/2;
+ const iy=h/2,ix=x+ty.heading*.46,tx=x+ty.heading+g.close;
+ const bubble='<g fill="none" stroke="'+t.muted+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" transform="translate('+fmt(ix)+' '+fmt(iy)+') scale('+fmt(ty.heading/24)+')"><path d="M-10-8H10V5H-2L-7 10V5H-10Z"/><path d="M-5-2H5M-5 1H2"/></g>';
+ const body='<rect x="'+p+'" y="'+g.fine+'" width="'+(w-2*p)+'" height="'+(h-2*g.fine)+'" rx="'+r+'" fill="none" stroke="'+t.line+'" stroke-opacity=".7" stroke-width="1.2"/>'
+  +bubble+fitText(tx,g.close+ty.heading,title,ty.heading,t.ink,bx-bw-tx-g.close,{weight:620})
+  +fitText(tx,g.close+ty.heading+g.noteLead,hint,ty.note,t.muted,bx-bw-tx-g.close)
+  +rect(bx-bw,by,bw,buttonH,t.accent,1,r*.65)
+  +fitText(bx-bw/2,by+(buttonH+ty.label*.72)/2,action,ty.label,theme==='dark'?'#101a14':'#ffffff',bw-2*g.close,{anchor:'middle',weight:650});
  return svg(w,h,T(l,'Open the GitHub comment editor','打开 GitHub 评论编辑器'),body);
 }
 export function observatoryArt(theme,summary,observations){
  const d=design(theme,false,'identity'),{w,p,t,ty,g,inner}=d;
- const sample=observations[['README.md','desktop',theme].join('|')];
- const stats=[
- ['Commenting visitors',summary.visitors],['Messages',summary.comments],['Issue reactions',summary.reactionCount],['Owner replies',summary.ownerReplies],
- ['Population · 模拟种群',sample?.population??'—'],['Habitat coverage · 空间覆盖',sample?.coverage??'—'],['Movement share · 移动占比',sample?.moving??'—'],['Encounters · 相遇',sample?.encounters??'—'],['Placed gifts · 资源种类',sample?.resources??0],['Resource visits · 资源停留',sample?.discoveries??0]
- ];
- const cols=4,cell=inner/cols;
+ const views=['desktop','mobile'].map(v=>observations[['README.md',v,theme].join('|')]);
+ const total=summary.reactionCount+summary.commentReactions;
+ const real=[['Visitors · 访客',summary.visitors],['Comments · 留言',summary.comments],['Reactions · 表情',total],['Owner replies · 作者回复',summary.ownerReplies]];
+ const cell=inner/real.length;
  let y=p+ty.title,b=text(p,y,'Colony Observatory · 群落观测',ty.title,t.ink,{weight:650});
- y+=g.titleLead;
- b+=text(p,y,'GitHub interactions · published simulation snapshot',ty.note,t.muted);
+ y+=g.noteLead;b+=text(p,y,'Public GitHub interactions · 真实公开互动',ty.note,t.muted);
  y+=g.section+ty.number;
- for(const [i,[label,value]] of stats.entries()){
-  const xx=p+(i%cols)*cell,yy=y+Math.floor(i/cols)*(ty.number+g.labelLead+g.section);
-  b+=text(xx,yy,String(value),ty.number,t.ink,{weight:650})+fitText(xx,yy+g.labelLead,label,ty.note,t.muted,cell-g.group);
+ for(const [i,[label,value]] of real.entries()){
+  const x=p+i*cell;
+  b+=text(x,y,String(value),ty.number,t.ink,{weight:650})+fitText(x,y+g.labelLead,label,ty.note,t.muted,cell-g.group);
  }
- y+=Math.ceil(stats.length/cols)*(ty.number+g.labelLead+g.section);
- b+=line(p,y,w-p,y,t.line,1,.4);y+=g.section+ty.heading;
- b+=text(p,y,'Visitor signals · 访客刺激',ty.heading,t.ink,{weight:650});y+=g.group+ty.label;
- for(const [key,value] of Object.entries(summary.signals)){
-  b+=text(p,y,key,ty.label,t.muted)+rect(p+inner*.2,y-ty.label*.7,inner*.7,ty.label*.65,t.quiet,.6,3)
-   +rect(p+inner*.2,y-ty.label*.7,inner*.7*value,ty.label*.65,t.accent,.8,3)+text(w-p,y,(value*100).toFixed(0)+'%',ty.note,t.muted,{anchor:'end'});
-  y+=g.labelLead+g.inline;
+ y+=g.labelLead+g.section;b+=line(p,y,w-p,y,t.line,1,.4);
+ y+=g.headingLead;b+=text(p,y,'Published simulation · 已发布模拟',ty.heading,t.ink,{weight:650});
+ y+=g.headingLead;
+ const labelW=inner*.37,cellW=(inner-labelW)/2;
+ b+=text(p+labelW+cellW/2,y,'Desktop · 桌面',ty.label,t.muted,{anchor:'middle'})+text(p+labelW+cellW*1.5,y,'Mobile · 移动',ty.label,t.muted,{anchor:'middle'});
+ const metrics=[['Population · 种群','population'],['Habitat coverage · 空间覆盖','coverage'],['Movement share · 移动占比','moving'],['Encounters · 相遇','encounters'],['Resource actions · 资源行为','resourceActions'],['Remaining food · 剩余食物','foodStock']];
+ for(const [label,key] of metrics){
+  y+=g.bodyLead;
+  b+=fitText(p,y,label,ty.label,t.ink,labelW-g.group);
+  for(const [i,v] of views.entries()){
+   const x=p+labelW+i*cellW,value=v?.[key]??'—',percent=typeof value==='string'&&value.endsWith('%')?Number.parseFloat(value)/100:null;
+   if(percent!==null){const bw=cellW-g.group-ty.label*3.2;b+=rect(x+g.inline,y-ty.label*.64,bw,ty.label*.45,t.quiet,1,3)+rect(x+g.inline,y-ty.label*.64,bw*percent,ty.label*.45,i?t.alt:t.accent,.9,3)+text(x+cellW-g.group/2,y,value,ty.note,t.ink,{anchor:'end'});}
+   else b+=text(x+cellW/2,y,String(value),ty.label,t.ink,{anchor:'middle',weight:600});
+  }
  }
- y+=g.group; b+=line(p,y,w-p,y,t.line,1,.4);y+=g.section+ty.heading;
- b+=text(p,y,'Gift records · 礼物记录',ty.heading,t.ink,{weight:650});y+=g.group+ty.label;
+ y+=g.section;b+=line(p,y,w-p,y,t.line,1,.4);y+=g.headingLead;
+ b+=text(p,y,'Visitor gifts · 访客赠礼',ty.heading,t.ink,{weight:650});
  const gifts=giftKinds.filter(c=>summary.inventory[c[0]]);
- if(!gifts.length){b+=text(p,y,'No gifts recorded yet.',ty.note,t.muted);y+=g.labelLead;}
- else for(const [kind,emoji,name] of gifts){
-  const row=summary.inventory[kind];b+=text(p,y,name,ty.label,t.ink)+text(w-p,y,row.count+' gifts · '+row.visitors+' contributors',ty.note,t.muted,{anchor:'end'});y+=g.labelLead;
- }
- if(summary.latest){y+=g.group+ty.note;b+=text(p,y,'Latest trace · '+summary.latest.at.slice(0,10)+' · '+summary.latest.kinds.join(' / '),ty.note,t.ink);}
- y+=g.group+ty.note;b+=text(p,y,'Observed interactions are public GitHub data; frog behaviour is simulated.',ty.note,t.muted);
- return svg(w,y+g.edge,'Colony Observatory · 群落观测',b);
+ if(gifts.length){
+  for(const [kind,emoji,name] of gifts){y+=g.labelLead+g.inline;const r=summary.inventory[kind];b+=text(p,y,name,ty.label,t.ink)+text(w-p,y,r.count+' records · '+r.visitors+' donors',ty.note,t.muted,{anchor:'end'});}
+ }else{y+=g.labelLead;b+=text(p,y,'No gifts yet · 暂无礼物',ty.note,t.muted);}
+ y+=g.section+ty.note;
+ b+=text(p,y,'GitHub interactions are real; device trajectories and resource actions are simulated.',ty.note,t.muted);
+ return svg(w,y+g.group,'Colony Observatory · 群落观测',b);
 }
