@@ -14,9 +14,9 @@
     "profile:validate": "node src/cli/validate-snapshot.mjs && node src/cli/validate-profile.mjs && node src/cli/validate-platform.mjs",
     "profile:brand": "node src/cli/update-icons.mjs",
     "profile:qa": "bash tools/visual-regression.sh",
-    "format": "biome format --write src huggingface && uv run --group dev ruff format python huggingface",
+    "format": "biome format --write src huggingface && uv run --locked --group dev ruff format python huggingface",
     "typecheck": "tsc --noEmit",
-    "check": "pnpm run typecheck && biome format src huggingface && uv run --group dev ruff format --check python huggingface"
+    "check": "pnpm run typecheck && biome format src huggingface && uv run --locked --group dev ruff format --check python huggingface"
   },
   "dependencies": {
     "simple-icons": "16.39.0"

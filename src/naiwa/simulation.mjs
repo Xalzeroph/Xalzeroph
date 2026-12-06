@@ -1,8 +1,8 @@
-import { rendererSignature } from '../compiler/dependency-graph.mjs';
+import { prepareMotionLibrary } from './motion/prepare.mjs';
+import { createTextureCache } from './appearance/texture-cache.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { radiusOf, learnedDispositions, scheduleColony } from './planning/scheduler.mjs';
-import { createHash } from 'node:crypto';
+import { learnedDispositions, scheduleColony } from './planning/scheduler.mjs';
 import { hash } from '../core/hash.ts';
 import { summarizeTraces, readTraces } from '../domain/visitor/state.mjs';
 import {
@@ -15,12 +15,9 @@ import {
   resourceLayer,
 } from './world/resources.mjs';
 import { svg as makeSvg } from '../presentation/svg/primitives.mjs';
-import { featureDistance, loopWindow } from './motion/sampling.mjs';
-import { median, randomStream, shuffle, weightedChoice } from './planning/random.mjs';
+import { randomStream, shuffle, weightedChoice } from './planning/random.mjs';
 import { policy, appearanceCatalog, pose, precision } from './configuration.mjs';
-import { motionModel } from './motion/model.mjs';
 import {
-  compileWardrobeTextures,
   collectTextureRequests,
   resolveTextureRequests,
 } from './appearance/wardrobe.mjs';
@@ -52,248 +49,11 @@ import { planMotionTimeline } from './planning/trajectory.mjs';
 import { actorClips, renderActorOverlay } from './rendering/actors.mjs';
 import { compileAnimationTrack } from './motion/timeline.mjs';
 
-export async function compileNaiwaWorld(ROOT, pages, jobs, assets, baseSignature, naiwaSignature) {
-  const manifest = JSON.parse(
-    await fs.readFile(path.join(ROOT, 'assets/naiwa/manifest.json'), 'utf8'),
-  );
-  const motion = JSON.parse(await fs.readFile(path.join(ROOT, 'assets/naiwa/motion.json'), 'utf8'));
-  for (const c of Object.values(motion.clips))
-    if (typeof c.features === 'string') {
-      const b = Buffer.from(c.features, 'base64'),
-        stride = motion.featureSize / 2;
-      c.features = Array.from({ length: b.length / stride }, (_, i) =>
-        Uint8Array.from({ length: motion.featureSize }, (_, j) =>
-          j % 2 ? b[i * stride + (j >> 1)] & 15 : b[i * stride + (j >> 1)] >> 4,
-        ),
-      );
-    }
-  // Select a low, elongated and settled native silhouette, not merely a low centroid.
-  const down = manifest.clips.crawl_down,
-    desc = motion.clips.crawl_down,
-    side = Math.sqrt(motion.featureSize / 2);
-  let deepest = Infinity,
-    settled = 0;
-  const heights = [];
-  for (const [i, feature] of desc.features.entries()) {
-    let left = side,
-      right = -1,
-      top = side,
-      bottom = -1;
-    for (let y = 0; y < side; y++)
-      for (let x = 0; x < side; x++)
-        if (feature[y * side + x]) {
-          left = Math.min(left, x);
-          right = Math.max(right, x);
-          top = Math.min(top, y);
-          bottom = Math.max(bottom, y);
-        }
-    let mass = 0,
-      head = 0;
-    for (let y = top; y <= bottom; y++)
-      for (let x = left; x <= right; x++) {
-        const a = feature[y * side + x] * ((x - left) / Math.max(1, right - left)) ** 3;
-        mass += a;
-        head += a * (bottom - y);
-      }
-    const shape = (bottom - top + 1 + head / Math.max(Number.EPSILON, mass)) / (right - left + 1);
-    const change =
-      (featureDistance(feature, desc.features[Math.max(0, i - 1)]) +
-        featureDistance(feature, desc.features[Math.min(desc.features.length - 1, i + 1)])) /
-      (2 * feature.length);
-    const score = shape + change;
-    heights.push(shape);
-    if (score < deepest) {
-      deepest = score;
-      settled = i;
-    }
-  }
-  const derive = (name, order) => {
-    const sequence = order.map((i) => down.sequence[i]);
-    manifest.clips[name] = {
-      ...down,
-      source: 'crawl_down',
-      sequence,
-      frames: sequence.length,
-      unique: new Set(sequence).size,
-    };
-    motion.clips[name] = {
-      features: order.map((i) => desc.features[i]),
-      knots: order.map((_, i) => i),
-      frames: order.length,
-    };
-  };
-  const descent = Array.from({ length: settled + 1 }, (_, i) => i);
-  derive('lie_down', descent);
-  derive('rest_prone', [settled]);
-  derive('rise_from_rest', [...descent].reverse());
-  // Strongest native change within the contiguous low-pose band.
-  // The symmetric path begins and ends at the exact prone source frame.
-  const threshold = Math.max(heights[settled], median(heights));
-  let lo = settled,
-    hi = settled;
-  while (lo > 0 && heights[lo - 1] <= threshold) lo--;
-  while (hi + 1 < heights.length && heights[hi + 1] <= threshold) hi++;
-  let endpoint = settled,
-    difference = 0;
-  for (let i = lo; i <= hi; i++) {
-    const d = featureDistance(desc.features[settled], desc.features[i]);
-    if (d > difference) {
-      difference = d;
-      endpoint = i;
-    }
-  }
-  const outward = Array.from(
-    { length: Math.abs(endpoint - settled) + 1 },
-    (_, i) => settled + i * Math.sign(endpoint - settled),
-  );
-  derive('prone_stir', [...outward, ...outward.slice(0, -1).reverse()]);
-  for (const c of Object.values(motion.clips)) {
-    const f = c.features,
-      n = f.length;
-    c.loop = loopWindow(f);
-    c.forward = f.map((v, i) =>
-      Int8Array.from(v, (x, j) => f[Math.min(n - 1, i + 1)][j] - f[Math.max(0, i - 1)][j]),
-    );
-    c.backward = c.forward.map((v) => Int8Array.from(v, (x) => -x));
-  }
-  // A single playback rate scales the entire motion time domain, including
-  // gait inference, turns, rests, gestures, portals and collision scheduling.
-  // Preserve every native frame and leave the source atlas manifest unchanged.
-  for (const c of Object.values(manifest.clips)) {
-    c.fps *= policy.playbackRate;
-    c.duration = c.sequence.length / c.fps;
-  }
-  const envelope = {
-    halfWidth: -Infinity,
-    height: -Infinity,
-    bottom: -Infinity,
-    radius: radiusOf(manifest.clips, manifest.unit),
-  };
-  for (const c of Object.values(manifest.clips)) {
-    envelope.halfWidth = Math.max(envelope.halfWidth, -c.x, c.x + c.w);
-    envelope.height = Math.max(envelope.height, -c.y);
-    envelope.bottom = Math.max(envelope.bottom, c.y + c.h);
-  }
-  const model = motionModel(manifest.clips, motion, manifest.unit);
-  const dynamics = {
-    ...policy,
-    bodySpeed: model.bodySpeed,
-    turnTime: model.turnTime,
-    restTime: model.restTime,
-    gaitPeriod: model.gaitPeriod,
-    proneSourceFrame: down.sequence[settled],
-  };
-  const [motionHash, appearanceHash] = await Promise.all([
-    assets.sourceHash('assets/naiwa/motion.json'),
-    assets.sourceHash('assets/naiwa/appearance.json'),
-  ]);
-  // Only cache misses request encoded texture data, with shared in-flight reads.
-  const atlasReads = new Map(),
-    programs = new Map(),
-    wardrobeDemand = new Map(),
-    activeWardrobeDemand = new Map(),
-    textureFiles = new Map(),
-    deliveryGroups = new Map();
-  let wardrobePromise;
-  const wardrobe = () => (wardrobePromise ??= cachedWardrobe());
-  const atlas = (file) => {
-    if (!atlasReads.has(file))
-      atlasReads.set(file, fs.readFile(path.join(ROOT, 'assets/naiwa', file)));
-    return atlasReads.get(file);
-  };
-  // Cache a compact intermediate surface and its content-addressed raster.
-  // The public delivery compiler embeds the bytes once per document.
-  const persistTexture = (data) => {
-    const name = 'naiwa-texture-' + createHash('sha256').update(data).digest('hex') + '.webp';
-    if (!textureFiles.has(name))
-      textureFiles.set(
-        name,
-        assets.write(path.join(ROOT, 'assets', 'atelier', name), data).then(() => name),
-      );
-    return textureFiles.get(name);
-  };
-  // A texture is owned by its encoder recipe, not its destination surface.
-  // Persistent metadata references the existing content-addressed rasters.
-  const textureSources = [...new Set(Object.values(manifest.clips).map((c) => c.file))].sort();
-  const [encoderHash, manifestHash, sourceDigests] = await Promise.all([
-    rendererSignature(
-      new URL('../../python/profile_atelier/wardrobe/compiler.py', import.meta.url),
-    ),
-    assets.sourceHash('assets/naiwa/manifest.json'),
-    Promise.all(
-      textureSources.map(async (file) => [file, await assets.sourceHash('assets/naiwa/' + file)]),
-    ),
-  ]);
-  const sourceHashes = new Map(sourceDigests);
-  const roleHashes = new Map(
-    Object.entries(appearanceCatalog.roles).map(([role, spec]) => [
-      role,
-      hash(
-        JSON.stringify([
-          spec,
-          [...new Set(spec.accessories.map((a) => a.material))]
-            .sort()
-            .map((name) => [name, appearanceCatalog.materials[name]]),
-        ]),
-      ),
-    ]),
-  );
-  // A new ornament or material should invalidate only the roles that
-  // actually depend on it; native frogs do not depend on the catalog.
-  const textureSignature = hash(JSON.stringify([encoderHash, manifestHash, sourceDigests]));
-  const recipe = (request) =>
-    hash(
-      JSON.stringify([
-        encoderHash,
-        manifestHash,
-        sourceHashes.get(manifest.clips[request.name].file),
-        roleHashes.get(request.role) ?? null,
-        request,
-      ]),
-    );
-  async function cachedWardrobe() {
-    const cacheFile = 'data/profile/wardrobe-cache.json';
-    const [previous, files] = await Promise.all([
-      fs.readFile(path.join(ROOT, cacheFile), 'utf8').then(JSON.parse, (error) => {
-        if (error.code === 'ENOENT') return {};
-        throw error;
-      }),
-      fs.readdir(path.join(ROOT, 'assets', 'atelier')).then((v) => new Set(v)),
-    ]);
-    const ready = new Map(),
-      pending = new Map(),
-      live = new Set();
-    for (const request of wardrobeDemand.values()) live.add(recipe(request));
-    for (const key of live)
-      if (
-        Object.hasOwn(previous, key) &&
-        (previous[key] === null || files.has(previous[key].texture))
-      )
-        ready.set(key, previous[key]);
-    const active = new Map([...activeWardrobeDemand].map(([id, request]) => [id, recipe(request)]));
-    for (const [id, key] of active)
-      if (!ready.has(key)) pending.set(key, activeWardrobeDemand.get(id));
-    if (pending.size) {
-      const encoded = await compileWardrobeTextures(ROOT, pending);
-      // The encoder writes binary content-addressed textures directly;
-      // its stdout contains only the compact recipe metadata.
-      for (const [key, value] of Object.entries(encoded)) ready.set(key, value);
-    }
-    await assets.write(
-      path.join(ROOT, cacheFile),
-      JSON.stringify(Object.fromEntries([...ready].sort(([a], [b]) => a.localeCompare(b)))) + '\n',
-    );
-    const unique = new Set(active.values()).size;
-    console.log(
-      JSON.stringify({
-        wardrobeRequests: active.size,
-        uniqueRecipes: unique,
-        encoded: pending.size,
-        reused: unique - pending.size,
-      }),
-    );
-    return Object.fromEntries([...active].map(([id, key]) => [id, ready.get(key)]));
-  }
+export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature, naiwaSignature) {
+  const { manifest, motion, envelope, model, dynamics } = await prepareMotionLibrary(root);
+  const { motionHash, appearanceHash, textureSignature, wardrobeDemand, activeWardrobeDemand, atlas, persistTexture, resolveWardrobe } = await createTextureCache(root, manifest, assets);
+  const programs = new Map();
+  const deliveryGroups = new Map();
   const byName = new Map(jobs.map((j) => [j.name, j])),
     memo = new Map();
   const base = (name) => {
@@ -307,11 +67,11 @@ export async function compileNaiwaWorld(ROOT, pages, jobs, assets, baseSignature
   };
   const worlds = [],
     newPages = [];
-  const snapshot = JSON.parse(await fs.readFile(path.join(ROOT, 'profile-data.json'), 'utf8'));
+  const snapshot = JSON.parse(await fs.readFile(path.join(root, 'profile-data.json'), 'utf8'));
   model.activity = activityContext(snapshot);
-  model.activity.visitor = summarizeTraces(await readTraces(ROOT), model.activity.asOf);
+  model.activity.visitor = summarizeTraces(await readTraces(root), model.activity.asOf);
   const previousWorld = await fs
-    .readFile(path.join(ROOT, 'data/profile/naiwa-world.json'), 'utf8')
+    .readFile(path.join(root, 'data/profile/naiwa-world.json'), 'utf8')
     .then(JSON.parse, (error) => {
       if (error.code === 'ENOENT') return { worlds: [] };
       throw error;
@@ -1066,7 +826,7 @@ export async function compileNaiwaWorld(ROOT, pages, jobs, assets, baseSignature
                     motion,
                     programs,
                     Object.keys(textureLinks).length
-                      ? resolveTextureRequests(textureLinks, await wardrobe())
+                      ? resolveTextureRequests(textureLinks, await resolveWardrobe())
                       : {},
                     persistTexture,
                   )

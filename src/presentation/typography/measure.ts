@@ -1,15 +1,15 @@
 // Text geometry is independent of SVG and platform markup. The existing
 // optical width policy is preserved until the design adopts a pinned font.
-const advance = (c) =>
+const advance = (c: string): number =>
   /[^\x00-\x7F]/.test(c) ? 1 : /[ilI.,' ]/.test(c) ? 0.32 : /[MW@%]/.test(c) ? 0.9 : 0.61;
-const accumulate = (s, initial = 0) => {
+const accumulate = (s: string, initial = 0): number => {
   let n = initial;
   for (const c of s) n += advance(c);
   return n;
 };
-export const units = (s) => accumulate(String(s));
-export function split(s, max) {
-  const out = [];
+export const units = (s: unknown): number => accumulate(String(s));
+export function split(s: unknown, max: number): string[] {
+  const out: string[] = [];
   let cur = '',
     width = 0;
   const tokens =
