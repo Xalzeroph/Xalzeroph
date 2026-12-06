@@ -9,6 +9,7 @@ artifact, not a second animation library.
 import cv2
 import numpy as np
 import base64
+import hashlib
 import io
 import json
 import math
@@ -663,23 +664,43 @@ def encode(item):
         return appearance(im if im.size==display else im.resize(display,Image.Resampling.LANCZOS))
     originals=[crop(frame) for frame in frames]
     reference=[displayed(frame) for frame in originals]
-    for d in range(1,master):
-        target=(w*d,h*d)
-        if all(distance(ref,displayed(frame.resize(target,Image.Resampling.LANCZOS)))<=tolerance for frame,ref in zip(originals,reference)):
-            density=d
-            break
-    pw,ph=w*density,h*density
+    # Refine the sample grid on the longest physical pixel axis. Every
+    # selected grid is measured against the registered master at display DPI.
+    axis=max(w,h)
+    def shape(samples):
+        return (max(1,round(w*samples/axis)),max(1,round(h*samples/axis)))
+    def fits(samples):
+        target=shape(samples)
+        return all(distance(ref,displayed(frame.resize(target,Image.Resampling.LANCZOS)))<=tolerance for frame,ref in zip(originals,reference))
+    low,high=axis,axis*master
+    if low<high and fits(low):
+        high=low
+    else:
+        while high-low>1:
+            mid=(low+high)//2
+            if fits(mid):high=mid
+            else:low=mid
+    density=high/axis
+    pw,ph=shape(high)
+    # Exact equal delivered RGBA cells share one slot. Original frame IDs
+    # and temporal samples retain their full indexing.
+    unique=[];seen={};slots=[]
+    for frame in originals:
+        cell=frame if frame.size==(pw,ph) else frame.resize((pw,ph),Image.Resampling.LANCZOS)
+        digest=hashlib.blake2b(cell.tobytes(),digest_size=32).digest()
+        if digest not in seen:
+            seen[digest]=len(unique);unique.append(cell)
+        slots.append(seen[digest])
+    del originals
+    n=len(unique)
     lo=max(1,math.ceil(n/max(1,16383//ph)));hi=min(n,16383//pw)
-    # Minimize the longest decoded texture axis, then allocated cells.
-    # Avoid extremely long one-row atlases just to save one empty cell.
     columns=min(range(lo,hi+1),key=lambda c:(max(c*pw,math.ceil(n/c)*ph),c*math.ceil(n/c)))
     rows=math.ceil(n/columns)
     atlas=Image.new('RGBA',(columns*pw,rows*ph))
-    for j,frame in enumerate(originals):
-        cell=frame if density==master else frame.resize((pw,ph),Image.Resampling.LANCZOS)
+    for j,cell in enumerate(unique):
         atlas.paste(cell,((j%columns)*pw,(j//columns)*ph))
-    del originals
-    cells=[(j%columns*pw,j//columns*ph,(j%columns+1)*pw,(j//columns+1)*ph) for j in range(n)]
+    del unique
+    cells=[(j%columns*pw,j//columns*ph,(j%columns+1)*pw,(j//columns+1)*ph) for j in slots]
     alpha=atlas.getchannel('A')
     def acceptable(decoded):
         if ImageChops.difference(alpha,decoded.getchannel('A')).getbbox():return False
@@ -716,7 +737,7 @@ def encode(item):
         if len(data)>=original and atlas.width*atlas.height>=c['columns']*c['w']*c['rows']*c['h']*master*master:
             return key,None
     return key,{'file':role+'-'+name+'-'+key+'.webp','x':x,'y':y,'w':w,'h':h,'columns':columns,'rows':rows,
-                'rasterScale':density,'index':{i:j for j,i in enumerate(indices)},'uri':'data:image/webp;base64,'+base64.b64encode(data).decode('ascii')}
+                'rasterScale':density,'index':dict(zip(indices,slots)),'uri':'data:image/webp;base64,'+base64.b64encode(data).decode('ascii')}
 
 # Work on one source atlas at a time. Shared material coordinates are
 # computed once and dressed textures are released after sparse encoding.

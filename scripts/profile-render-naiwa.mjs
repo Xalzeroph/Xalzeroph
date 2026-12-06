@@ -1240,7 +1240,7 @@ async function overlay(svg,s,actors,duration,manifest,atlas,theme,motion,program
  for(const a of actors)for(const n of actorClips([a])){
   const c=wardrobe[a.attire??a.role??'native']?.[n]??manifest.clips[n];textures.set(c.file,c);
  }
- const images=await Promise.all([...textures].map(async ([file,c])=>'<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+(await persistTexture(c.uri??await atlas(file)))+'"/>'));
+ const images=await Promise.all([...textures].map(async ([file,c])=>'<image id="naiwa-atlas-'+file.replace(/\.webp$/,'')+'" width="'+(c.columns*c.w)+'" height="'+(c.rows*c.h)+'" href="'+(c.texture??await persistTexture(c.uri??await atlas(file)))+'"/>'));
  const defs='<defs>'+images.join('')+'</defs>';
  const painted=body.replaceAll('opacity="NAIWA_SHADOW"','opacity="'+(theme==='dark'?'.23':'.12')+'"');
  return svg.replace(/<\/svg>\s*$/,defs+'<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" aria-hidden="true">'+painted+'</g>'+still+'</svg>\n');
@@ -1360,7 +1360,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  // Only cache misses request encoded texture data, with shared in-flight reads.
  const atlasReads=new Map(),programs=new Map(),wardrobeDemand=new Map(),activeWardrobeDemand=new Map(),textureFiles=new Map(),deliveryGroups=new Map();
  let wardrobePromise;
- const wardrobe=()=>wardrobePromise??=prepareWardrobe(ROOT,activeWardrobeDemand);
+ const wardrobe=()=>wardrobePromise??=cachedWardrobe();
  const atlas=file=>{
   if(!atlasReads.has(file))atlasReads.set(file,fs.readFile(path.join(ROOT,'assets/naiwa',file)).then(data=>'data:image/webp;base64,'+data.toString('base64')));
   return atlasReads.get(file);
@@ -1372,6 +1372,40 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   if(!textureFiles.has(name))textureFiles.set(name,assets.write(path.join(ROOT,'assets','atelier',name),Buffer.from(uri.slice(uri.indexOf(',')+1),'base64')).then(()=>name));
   return textureFiles.get(name);
  };
+ // A texture is owned by its encoder recipe, not its destination surface.
+ // Persistent metadata references the existing content-addressed rasters.
+ const textureSources=[...new Set(Object.values(manifest.clips).map(c=>c.file))].sort();
+ const textureSignature=hash(JSON.stringify(await Promise.all([
+  assets.sourceHash('scripts/build-naiwa-wardrobe.py'),
+  assets.sourceHash('assets/naiwa/manifest.json'),
+  assets.sourceHash('assets/naiwa/appearance.json'),
+  ...textureSources.map(file=>assets.sourceHash('assets/naiwa/'+file))
+ ])));
+ const recipe=request=>hash(JSON.stringify([textureSignature,request]));
+ async function cachedWardrobe(){
+  const cacheFile='data/profile/wardrobe-cache.json';
+  const [previous,files]=await Promise.all([
+   fs.readFile(path.join(ROOT,cacheFile),'utf8').then(JSON.parse,error=>{if(error.code==='ENOENT')return {};throw error;}),
+   fs.readdir(path.join(ROOT,'assets','atelier')).then(v=>new Set(v))
+  ]);
+  const ready=new Map(),pending=new Map(),live=new Set();
+  for(const request of wardrobeDemand.values())live.add(recipe(request));
+  for(const key of live)if(Object.hasOwn(previous,key)&&(previous[key]===null||files.has(previous[key].texture)))ready.set(key,previous[key]);
+  const active=new Map([...activeWardrobeDemand].map(([id,request])=>[id,recipe(request)]));
+  for(const [id,key] of active)if(!ready.has(key))pending.set(key,activeWardrobeDemand.get(id));
+  if(pending.size){
+   const encoded=await prepareWardrobe(ROOT,pending);
+   await Promise.all(Object.entries(encoded).map(async ([key,value])=>{
+    if(value===null){ready.set(key,null);return;}
+    const {uri,...metadata}=value;
+    ready.set(key,{...metadata,texture:await persistTexture(uri)});
+   }));
+  }
+  await assets.write(path.join(ROOT,cacheFile),JSON.stringify(Object.fromEntries([...ready].sort(([a],[b])=>a.localeCompare(b))))+'\n');
+  const unique=new Set(active.values()).size;
+  console.log(JSON.stringify({wardrobeRequests:active.size,uniqueRecipes:unique,encoded:pending.size,reused:unique-pending.size}));
+  return Object.fromEntries([...active].map(([id,key])=>[id,ready.get(key)]));
+ }
  const byName=new Map(jobs.map(j=>[j.name,j])),memo=new Map();
  const base=name=>{
   if(!memo.has(name)){
@@ -1644,7 +1678,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const textureLinks=collectWardrobe(actors,manifest,motion,wardrobeDemand,model.activity.palettes,pixelNeed,group);
     const demandIds=[...new Set(Object.values(textureLinks).flatMap(clips=>Object.values(clips)))].sort();
     const used=actorClips(actors);
-    jobs.push({name,signature:naiwaSignature,textureDemand:demandIds,input:hash(JSON.stringify([hash(s.svg),manifest.unit,motionHash,appearanceHash,used.map(n=>[n,manifest.clips[n]]),actors,duration,textureLinks,s.resources,lifecycle.events.filter(v=>v.surface===s.name)])),prepare:()=>{for(const clips of Object.values(textureLinks))for(const id of Object.values(clips))activeWardrobeDemand.set(id,wardrobeDemand.get(id));},render:async()=>{const authored=s.resources?.length?s.svg.replace(/<\/svg>\s*$/,resourceLayer(s,theme,lifecycle.events,duration,track)+'</svg>\n'):s.svg;return actors.length?overlay(authored,s,actors,duration,manifest,atlas,theme,motion,programs,Object.keys(textureLinks).length?resolveWardrobe(textureLinks,await wardrobe()):{},persistTexture):authored;}});
+    jobs.push({name,signature:naiwaSignature,textureDemand:demandIds,input:hash(JSON.stringify([hash(s.svg),manifest.unit,motionHash,appearanceHash,textureSignature,used.map(n=>[n,manifest.clips[n]]),actors,duration,textureLinks,s.resources,lifecycle.events.filter(v=>v.surface===s.name)])),prepare:()=>{for(const clips of Object.values(textureLinks))for(const id of Object.values(clips))activeWardrobeDemand.set(id,wardrobeDemand.get(id));},render:async()=>{const authored=s.resources?.length?s.svg.replace(/<\/svg>\s*$/,resourceLayer(s,theme,lifecycle.events,duration,track)+'</svg>\n'):s.svg;return actors.length?overlay(authored,s,actors,duration,manifest,atlas,theme,motion,programs,Object.keys(textureLinks).length?resolveWardrobe(textureLinks,await wardrobe()):{},persistTexture):authored;}});
    }
    const activeNodes=new Set(surfaces.map(s=>nodeId(s.entry)));
    worlds.push({file,viewport,theme,...(canonical?{resourceStock:authority.resourceStock,resourceHistory:authority.resourceHistory,memory:authority.memory}:{}),resourceActions:lifecycle.events,giftedWardrobe:[...attire].filter(([identity])=>members.some(m=>m.identity===identity)).map(([identity,v])=>({identity,...v})),resourceVisits,resources:surfaces.flatMap(s=>(s.resources??[]).map(r=>({...r,surface:s.name}))),eligible,graph:{...graph,nodes:graph.nodes.map(n=>({...n,active:activeNodes.has(n.id)}))},activeSurfaces:surfaces.length,visitedSurfaces:actorsBySurface.size,surfaceTopology:projectedSurfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,territory:s.territory,region:s.scope,role:s.role,layoutSlot:s.layoutSlot,visited:actorsBySurface.has(s.name),activity:s.activity,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],texturePixelNeed:policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit,ledge:s.ledge})),demography:{expected:demography.expected,residents:demography.resident,explorers:demography.explorers,probabilities:demography.probabilities},meetingSites:meetingSiteCount,gatheringCapacities,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,relationships:colony.relationships,coverage:colony.coverage,idle:colony.idle,radius,distribution,members:members.map(a=>({id:a.id,identity:a.identity,disposition:colony.dispositions.get(a.identity)??colony.dispositions.get(null),learned:authority.learned.get(a.identity),anchored:a.startPhase!==undefined,role:a.role,attire:attire.get(a.identity)?.role??null,home:a.home,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.filter(p=>p.segments.length).map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});

@@ -9,19 +9,26 @@ const motionStyle='<style>@media (prefers-reduced-motion: reduce){animate,animat
 // Compile only co-visible, same-size, self-contained SVGs. Every view uses
 // the same intrinsic dimensions as its original independent image.
 function visibility(pages){
- const visible=new Map(),mark=(name,bit)=>visible.set(name,(visible.get(name)||0)|bit);
+ const visible=new Map(),selections=new Map(),mark=(name,bit)=>visible.set(name,(visible.get(name)||0)|bit);
  for(const [index,[,markup]] of pages.entries()){
-  for(const picture of markup.matchAll(/<picture\b[^>]*>[\s\S]*?<\/picture>/g)){
-   const s=picture[0],fallback=s.match(/<img\b[^>]*\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
+  const folded=[];let hidden=0;
+  for(const picture of markup.matchAll(/<\/?details\b[^>]*>|<picture\b[^>]*>[\s\S]*?<\/picture>/g)){
+   const s=picture[0];
+   if(s.startsWith('</details')){if(folded.pop())hidden--;continue;}
+   if(s.startsWith('<details')){const closed=!/\bopen(?:\s|=|>)/.test(s);folded.push(closed);if(closed)hidden++;continue;}
+   const fallback=s.match(/<img\b[^>]*\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
    if(!fallback)continue;
    const sources=[...s.matchAll(/<source\b[^>]*media="([^"]+)"[^>]*srcset="\.\/assets\/atelier\/([^"]+\.svg)"/g)];
    for(const [i,[mobile,dark]] of [[false,false],[false,true],[true,false],[true,true]].entries()){
     const selected=sources.find(([,media])=>(!media.includes('max-width')||mobile)&&(!media.includes('dark')||dark));
-    mark(selected?.[2]||fallback,1<<(index*4+i));
+    const name=selected?.[2]||fallback,bit=1<<(index*4+i);
+    mark(name,bit);
+    if(!selections.has(bit))selections.set(bit,[]);
+    selections.get(bit).push({name,expanded:hidden===0});
    }
   }
  }
- return visible;
+ return {visible,selections};
 }
 
 
@@ -87,7 +94,7 @@ async function composeAnimated(rows,intrinsic,assets){
 }
 
 export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Map()){
- const visible=visibility(pages),groups=new Map(),replacements=new Map();
+ const {visible,selections}=visibility(pages),groups=new Map(),replacements=new Map();
  // Group animated surfaces by actual semantic ownership and co-visibility.
  // The hero remains its own group, and native intrinsic sizes never mix.
  const animatedGroups=new Map(),deliverySizes=new Map(),traceGroups=new Map();
@@ -163,9 +170,13 @@ export async function compileSvgDelivery(root,pages,assets,deliveryGroups=new Ma
  // No claim about network time: HTTP compression/cache are independent.
  const metrics=[];
  for(const [index,[file]] of pages.entries())for(const [i,[mobile,dark]] of [[false,false],[false,true],[true,false],[true,true]].entries()){
-  const names=new Set();
-  for(const [original,mask] of visible)if(mask&(1<<(index*4+i)))names.add((replacements.get(original)??original).split('#')[0]);
-  metrics.push({file,viewport:mobile?'mobile':'desktop',theme:dark?'dark':'light',uniqueImages:names.size,bytes:[...names].reduce((n,name)=>n+(deliverySizes.get(name)??0),0),animatedBytes:[...names].filter(n=>n.startsWith('delivery-naiwa-')).reduce((n,name)=>n+deliverySizes.get(name),0)});
+  const selected=selections.get(1<<(index*4+i))??[],document=name=>(replacements.get(name)??name).split('#')[0];
+  const names=new Set(selected.map(v=>document(v.name))),expanded=new Set(selected.filter(v=>v.expanded).map(v=>document(v.name)));
+  const size=name=>deliverySizes.get(name)??0,sum=set=>[...set].reduce((n,name)=>n+size(name),0);
+  const heroBytes=selected.length?size(document(selected[0].name)):0;
+  // Instance document bytes are diagnostic, not a measured decode cost.
+  const expandedBytes=sum(expanded),instanceDocumentBytes=selected.reduce((n,v)=>n+size(document(v.name)),0);
+  metrics.push({file,viewport:mobile?'mobile':'desktop',theme:dark?'dark':'light',uniqueImages:names.size,imageOccurrences:selected.length,heroBytes,expandedBytes,instanceDocumentBytes,bytes:sum(names),animatedBytes:[...names].filter(n=>n.startsWith('delivery-naiwa-')).reduce((n,name)=>n+deliverySizes.get(name),0)});
  }
  return {pages:rewritten,merged,sheets,metrics,animated:{surfaces:animatedSurfaces,documents:animatedDocuments,independentBytes:independentAnimatedBytes,bytes:animatedBytes},traces:{documents:traceDocuments,independentBytes:traceIndependentBytes,bytes:traceBytes}};
 }
