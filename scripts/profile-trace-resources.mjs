@@ -12,7 +12,7 @@ export function resourceHabitatArt(l,theme,mobile){
   +line(g.inline,h-g.fine,w-g.inline,h-g.fine,t.line,1,.4));
 }
 export function resourceSites(s,inventory,history,date,activeSources={},stock={}){
- const entries=resourceKinds(inventory).flatMap(item=>{if(item.kind!=='food')return [item];const units=Object.keys(activeSources).filter(k=>k.startsWith('food:')&&!stock[k]);return units.length?[{...item,units,remaining:units.length,source:Number(units[0].slice(5)),sourceActor:activeSources[units[0]]}]:[];}),g=s.geometry;
+ const entries=resourceKinds(inventory).flatMap(item=>{if(item.kind!=='food')return [item];const units=Object.keys(activeSources).filter(k=>k.startsWith('food:')&&!stock[k]).sort((a,b)=>Number(a.slice(5))-Number(b.slice(5)));return units.length?[{...item,units,remaining:units.length,source:Number(units[0].slice(5)),sourceActor:activeSources[units[0]]}]:[];}),g=s.geometry;
  const prior=history?.date===date?history.baseline:history?.next,exposure={},personal={};
  for(const [identity,row] of Object.entries(prior??{}))for(const [key,record] of Object.entries(row)){if(record?.kind&&activeSources[key]===record.actor){exposure[record.kind]=(exposure[record.kind]??0)+record.days;(personal[record.kind]??={})[identity]=((personal[record.kind]??{})[identity]??0)+record.days;}}
  if(!entries.length||g.floor<g.height)return [];
@@ -56,20 +56,24 @@ export function resourcePreference(surface,pose,sequence){
  const match=sequence.reduce((n,v)=>n+Number(clips.includes(typeof v==='string'?v:v.clip)),0);
  return 1+match/sequence.length*Math.log1p(r.weight??r.count);
 }
-export function resourceStock(previous,date,activeSources){
- const prior=previous?.date===date?previous.baseline:previous?.next;
+export function resourceStock(previous,date,activeSources,revision){
+ // An identical publication replays its original day baseline. A changed
+ // source snapshot starts from already committed stock, never resurrecting
+ // a previously consumed active gift. The public comment ID is the unit.
+ const replay=previous?.date===date&&previous?.revision===revision;
+ const prior=replay?previous.baseline:previous?.next;
  return Object.fromEntries(Object.entries(prior??{}).filter(([key,v])=>key.startsWith('food:')&&activeSources[key]===v.actor));
 }
 // Use the final, phase-shifted collision-scheduled intervals. No duplicate
 // action planner. The same time coordinate is used by the actor SMIL.
-export function resourceLifecycle(surfaces,members,duration,baseline,date,activeSources){
+export function resourceLifecycle(surfaces,members,duration,baseline,date,activeSources,commit=true){
  const byName=new Map(surfaces.filter(s=>s.resources?.length).map(s=>[s.name,s]));
  const candidates=new Map();
  for(const m of members)for(const part of m.plan){
   const s=byName.get(part.name);if(!s)continue;
   for(const v of part.segments){
    const r=nearestResource(s,v),rule=actions[r?.kind];
-   if(!rule||!rule.clips.includes(v.clip)||Math.abs(v.from.x-r.x)>r.reach+1e-6)continue;
+   if(!rule||(!commit&&r.kind==='food')||!rule.clips.includes(v.clip)||Math.abs(v.from.x-r.x)>r.reach+1e-6)continue;
    const at=((v.at-m.phase)%duration+duration)%duration;
    // An event crossing the publication seam is not executed twice.
    if(at+v.duration>duration+1e-7)continue;

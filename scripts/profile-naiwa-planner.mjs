@@ -419,14 +419,14 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
  // Exposure belongs to individuals and their pair relation, not to the
  // whole population. Reciprocal responses favor comparable motion energy.
  const individual=new Map(),relations=new Map();
- const memory=policy.memory;
+ const memory=policy.memory,advance=policy.advanceMemory;
  const baseline=memory.baseline;
  // A temporarily absent explorer retains its decayed identity history.
  const copy=rows=>Object.fromEntries(Object.entries(rows).map(([id,values])=>[id,{...values}]));
- const next={individual:copy(baseline.individual),pairs:copy(baseline.pairs),visits:copy(baseline.visits),traits:copy(baseline.traits),actions:copy(baseline.actions??{})};
+ const next=advance?{individual:copy(baseline.individual),pairs:copy(baseline.pairs),visits:copy(baseline.visits),traits:copy(baseline.traits),actions:copy(baseline.actions??{})}:baseline;
  const pairIdentity=(a,b)=>[a.identity,b.identity].sort().join('|');
- for(const member of members){const seen=new Set(member.plan.filter(s=>s.segments.length).flatMap(s=>policy.habitatKeys.get(s.name)));const visits=next.visits[member.identity]??={};for(const key of seen)visits[key]=(visits[key]||0)+1;}
- const record=(rows,id,key)=>{const values=rows[id]??={};values[key]=(values[key]||0)+1;};
+ if(advance)for(const member of members){const seen=new Set(member.plan.filter(s=>s.segments.length).flatMap(s=>policy.habitatKeys.get(s.name)));const visits=next.visits[member.identity]??={};for(const key of seen)visits[key]=(visits[key]||0)+1;}
+ const record=(rows,id,key)=>{if(!advance)return;const values=rows[id]??={};values[key]=(values[key]||0)+1;};
  const relation=(a,b)=>Math.min(a.id,b.id)+'|'+Math.max(a.id,b.id);
  const remember=(store,id,key)=>{
   if(!store.has(id))store.set(id,new Map());
@@ -519,7 +519,7 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
  // Summarize the final animation, not speculative route alternatives.
  const contactByActor=new Map();
  for(const e of encounters)for(const id of e.actors)contactByActor.set(id,(contactByActor.get(id)||0)+e.duration);
- for(const member of members){
+ if(advance)for(const member of members){
   const row=next.traits[member.identity]??={},history=baseline.visits[member.identity]??{};
   const seen=new Set(),segments=member.plan.flatMap(p=>{if(p.segments.length)for(const key of policy.habitatKeys.get(p.name))seen.add(key);return p.segments;});
   const uses=next.actions[member.identity]??={};
@@ -543,6 +543,6 @@ export function scheduleColony(routes,clips,unit,random,policy,surfaces,socialGr
   }
   actorCoverage.push({id:member.id,identity:member.identity,actions:[...actions].sort(),moving,stationary,longestStationary:longest,extraVisits:member.extraVisits??0,excursions:member.excursions??0,residual:member.slack??0});
  }
- const learned=learnedDispositions(next.traits);
+ const learned=advance?learnedDispositions(next.traits):policy.dispositions;
  return {duration:total,dispositions:policy.dispositions,learned,members,socialSeconds,radius,encounters,reactions,coverage:{actions:[...coverage].sort(),actors:actorCoverage},idle:{before:idleBefore,after:idleAfter,filled,proneBefore,proneAfter},memory:{...memory,next},distribution:occupancy(members,total),relationships:[...relations].map(([pair,use])=>({actors:pair.split('|').map(Number),gestures:use.size,interactions:[...use.values()].reduce((a,b)=>a+b,0)}))};
 }

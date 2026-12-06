@@ -574,7 +574,7 @@ const interest=(s,previous,context)=>visibilityPrior(s)*Math.exp(s.activity.rank
 // A semantic habitat is independent of render offset, locale text and theme.
 const habitatKeys=s=>s.activity.repositories.length?s.activity.repositories.map(id=>'repo:'+id):['section:'+(s.territory??'profile')];
 const exposure=(memory,s)=>habitatKeys(s).reduce((n,key)=>n+(memory?.[key]||0),0)/habitatKeys(s).length;
-function explorerIdentities(sets,activity,history){
+function explorerIdentities(sets,activity,history,roster=null){
  // Normalize each assigned habitat profile. History describes experience,
  // while assignment describes the next route, not a new individual.
  const profiles=sets.map(set=>{
@@ -585,7 +585,7 @@ function explorerIdentities(sets,activity,history){
   }
   return evidence;
  });
- const old=Object.entries(history).filter(([id])=>id.startsWith('explorer:')).sort(([a],[b])=>a.localeCompare(b));
+ const old=(roster?roster.map(id=>[id,history[id]??{}]):Object.entries(history).filter(([id])=>id.startsWith('explorer:'))).sort(([a],[b])=>a.localeCompare(b));
  const reserved=new Set(old.map(([id])=>id)),assigned=Array(sets.length);
  if(old.length&&sets.length){
   // Bhattacharyya overlap between normalized distributions. Each old
@@ -598,7 +598,7 @@ function explorerIdentities(sets,activity,history){
   });
   // Rectangular minimum-cost assignment by shortest augmenting paths.
   // Dummy columns allow a genuinely new identity when overlap is zero.
-  const n=sets.length,m=old.length+n,u=new Float64Array(n+1),v=new Float64Array(m+1),p=new Int32Array(m+1),way=new Int32Array(m+1);
+  const n=sets.length,m=old.length+(roster?0:n),u=new Float64Array(n+1),v=new Float64Array(m+1),p=new Int32Array(m+1),way=new Int32Array(m+1);
   for(let i=1;i<=n;i++){
    p[0]=i;let j0=0;
    const d=new Float64Array(m+1).fill(Infinity),used=new Uint8Array(m+1);
@@ -614,7 +614,7 @@ function explorerIdentities(sets,activity,history){
    }while(p[j0]);
    do{const j1=way[j0];p[j0]=p[j1];j0=j1;}while(j0);
   }
-  for(let j=1;j<=old.length;j++)if(p[j]&&weights[p[j]-1][j-1]>0)assigned[p[j]-1]=old[j-1][0];
+  for(let j=1;j<=old.length;j++)if(p[j]&&(roster||weights[p[j]-1][j-1]>0))assigned[p[j]-1]=old[j-1][0];
  }
  const counts=new Map();
  return profiles.map((profile,i)=>{
@@ -1362,7 +1362,12 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
  model.activity=activityContext(snapshot);
  model.activity.visitor=summarizeTraces(await readTraces(ROOT),model.activity.asOf);
  const previousWorld=await fs.readFile(path.join(ROOT,'data/profile/naiwa-world.json'),'utf8').then(JSON.parse,error=>{if(error.code==='ENOENT')return {worlds:[]};throw error;});
- const history=new Map(previousWorld.worlds.map(w=>[w.file+'|'+w.viewport+'|'+w.theme,w.memory]));
+ const priorWorld=previousWorld.worlds[0];
+ const sharedMemory=priorMemory(priorWorld?.memory,model.activity);
+ const priorResourceHistory=priorWorld?.resourceHistory;
+ const revision=hash(JSON.stringify([model.activity,baseSignature,naiwaSignature,pages[0][1]]));
+ const sharedStock=resourceStock(priorWorld?.resourceStock,model.activity.asOf,model.activity.visitor.giftSources,revision);
+ let authority=null;
  dynamics.activity=model.activity;dynamics.activityScale=model.activityScale;
  for(const [file,markup] of pages){
   const identity=snapshot.identity.login;
@@ -1383,17 +1388,18 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const role=entry.chapter?.id??(anchor?'cosmos':null);
     return {entry,name,viewport,theme,svg,w,h,size,ledge,home,role,territory:entry.territory,scope:entry.scope,activity:surfaceActivity(entry,markup,model.activity,byName),input:v?byName.get(v.name).input:hash(svg),geometry:habitatGeometry(svg,w,h,size,envelope,manifest.unit,ledge)};
    }));
-   const priorWorld=previousWorld.worlds.find(w=>w.file===file&&w.viewport===viewport&&w.theme===theme),priorResourceHistory=priorWorld?.resourceHistory;
-   const stock=resourceStock(priorWorld?.resourceStock,model.activity.asOf,model.activity.visitor.giftSources);
+   const canonical=authority===null,reference=file===pages[0][0]&&viewport===viewports[0];
+   const stock=reference?sharedStock:authority.resourceStock.next;
    for(const s of surfaces)if(s.entry.variants?.some(v=>v.name.startsWith('living-traces-habitat-')))s.resources=resourceSites(s,model.activity.visitor.inventory,priorResourceHistory,model.activity.asOf,model.activity.visitor.giftSources,stock);
    const seed=JSON.stringify([identity,viewport,file,model.activity.asOf,surfaces.map(s=>[s.w,s.h])]);
    // Planning observes only registered geometry and the seed. Appearance
    // is applied after scheduling, so equivalent theme variants share one
    // colony computation without sharing their SVG image clocks.
-   const planKey=JSON.stringify([seed,surfaces.map(s=>[s.entry.at,s.entry.end,s.entry.depth,s.w,s.h,s.size,s.ledge,s.home,s.scope,s.geometry,s.activity,s.resources])]);
+   const planKey=JSON.stringify([seed,reference?'authority':authority.explorers,surfaces.map(s=>[s.entry.at,s.entry.end,s.entry.depth,s.w,s.h,s.size,s.ledge,s.home,s.scope,s.geometry,s.activity,s.resources])]);
    let colony=colonyCache.get(planKey);
    if(!colony){
-   const random=randomStream(seed),demography=population(surfaces,random),target=demography.count,homes=surfaces.filter(s=>s.home);
+   const random=randomStream(seed),localDemography=population(surfaces,random),homes=surfaces.filter(s=>s.home);
+   const demography=reference?localDemography:{...localDemography,count:authority.members.length,explorers:authority.explorers.length,resident:homes.length},target=demography.count;
    const meetingSites=new Map(surfaces.map(s=>[s.name,gatheringSites(s,model.socialReach*s.size)]).filter(([,sites])=>sites));
    const hubCandidates=surfaces.filter(s=>meetingSites.has(s.name));
    const hub=new Map(),count=demography.explorers;
@@ -1409,7 +1415,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    // Guarantee primary-panel coverage. Optional habitats enter a weighted
    // without-replacement race against the source-derived exploration time,
    // not a hard count quota. All remain eligible for shared/local visits.
-   const memory=priorMemory(history.get(file+'|'+viewport+'|'+theme),model.activity);
+   const memory=sharedMemory;
    model.dispositions=learnedDispositions(memory.baseline.traits);model.priorTraits=memory.baseline.traits;model.priorActions=memory.baseline.actions;
    model.colonyActions=new Map();for(const counts of Object.values(model.priorActions))for(const [clip,n] of Object.entries(counts))model.colonyActions.set(clip,(model.colonyActions.get(clip)||0)+n);
    const disposition=id=>model.dispositions.get(id)??model.dispositions.get(null);
@@ -1426,7 +1432,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     let best=0;for(let i=1;i<count;i++)if(loads[i]<loads[best])best=i;
     sets[best].add(surface);loads[best]+=work.get(surface);
    }
-   const identities=explorerIdentities(sets,model.activity,memory.baseline.visits),visitsFor=id=>memory.baseline.visits[id];
+   const identities=explorerIdentities(sets,model.activity,reference?memory.baseline.visits:authority.memory.next.visits,reference?null:authority.explorers),visitsFor=id=>memory.baseline.visits[id];
    const visited=new Map(homes.map(s=>[s,1])),social=new Set(hubCandidates);
    // Sequential sampling, rather than the exponential partition over
    // coverage permutations. Assignment is a coverage fallback, not a territory.
@@ -1562,7 +1568,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     return buildTimeline([{...home,region:localRegion}],gapDuration,manifest.clips,stream,hub,model,{startPhase:0,residentHome:home});
    });
    routes.unshift(...residents);
-   const scheduled=scheduleColony(routes,manifest.clips,manifest.unit,random,{...dynamics,memory,dispositions:model.dispositions,clipActivity:new Map([...model.stats].map(([name,v])=>[name,Math.min(1,v.activity/model.activityScale)])),surfaceSocial:new Map(surfaces.map(s=>[s.name,s.activity.sharedRank])),surfaceActivity:new Map(surfaces.map(s=>[s.name,s.activity.rank])),habitatKeys:new Map(surfaces.map(s=>[s.name,habitatKeys(s)]))},surfaces,model.graph.social);
+   const scheduled=scheduleColony(routes,manifest.clips,manifest.unit,random,{...dynamics,memory,advanceMemory:canonical,dispositions:model.dispositions,clipActivity:new Map([...model.stats].map(([name,v])=>[name,Math.min(1,v.activity/model.activityScale)])),surfaceSocial:new Map(surfaces.map(s=>[s.name,s.activity.sharedRank])),surfaceActivity:new Map(surfaces.map(s=>[s.name,s.activity.rank])),habitatKeys:new Map(surfaces.map(s=>[s.name,habitatKeys(s)]))},surfaces,model.graph.social);
    colony={...scheduled,names:surfaces.map(s=>s.name),demography,target,meetingSiteCount:meetingSites.size,gatheringCapacities:[...meetingSites.values()].map(s=>s.length),sharedDestinations:hub.size};
    colonyCache.set(planKey,colony);
    }
@@ -1572,8 +1578,13 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
    const members=colony.members.map(a=>({...a,start:rename(a.start),home:rename(a.home),plan:a.plan.map(p=>({name:rename(p.name),segments:p.segments})),portals:a.portals.map(p=>({...p,from:rename(p.from),to:rename(p.to)}))}));
    const encounters=colony.encounters.map(e=>({...e,surface:rename(e.surface)}));
    const reactions=colony.reactions.map(e=>({...e,surface:rename(e.surface)}));
-   const attire=giftedWardrobe(members,priorResourceHistory,model.activity.asOf,model.activity.visitor.inventory,naiAppearance.wearables);
-   const lifecycle=resourceLifecycle(surfaces,members,duration,stock,model.activity.asOf,model.activity.visitor.giftSources);
+   const resourceVisits=observeResources(surfaces,members);
+   const attire=canonical?giftedWardrobe(members,priorResourceHistory,model.activity.asOf,model.activity.visitor.inventory,naiAppearance.wearables):authority.attire;
+   const lifecycle=reference&&!canonical?{stock:authority.resourceStock,events:authority.actions.map(v=>({...v,surface:rename(v.surface)}))}:resourceLifecycle(surfaces,members,duration,stock,model.activity.asOf,model.activity.visitor.giftSources,canonical);
+   if(canonical){
+    const resourceHistory=resourceMemory(priorResourceHistory,model.activity.asOf,model.activity.visitor.giftSources,resourceVisits);
+    authority={file,viewport,theme,members:members.map(m=>m.identity),explorers:members.filter(m=>!m.home).map(m=>m.identity),memory:colony.memory,learned:colony.learned,resourceHistory,resourceStock:{...lifecycle.stock,revision},actions:lifecycle.events,attire};
+   }
    const all=[],actorsBySurface=new Map();
    for(const a of members)for(const p of a.plan){
     if(!p.segments.length)continue;
@@ -1592,9 +1603,7 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
     const used=actorClips(actors);
     jobs.push({name,signature:naiwaSignature,input:hash(JSON.stringify([hash(s.svg),manifest.unit,motionHash,appearanceHash,used.map(n=>[n,manifest.clips[n]]),actors,duration,textureLinks,s.resources,lifecycle.events.filter(v=>v.surface===s.name)])),prepare:()=>{for(const clips of Object.values(textureLinks))for(const id of Object.values(clips))activeWardrobeDemand.set(id,wardrobeDemand.get(id));},render:async()=>{const authored=s.resources?.length?s.svg.replace(/<\/svg>\s*$/,resourceLayer(s,theme,lifecycle.events,duration,track)+'</svg>\n'):s.svg;return actors.length?overlay(authored,s,actors,duration,manifest,atlas,theme,motion,programs,Object.keys(textureLinks).length?resolveWardrobe(textureLinks,await wardrobe()):{}):authored;}});
    }
-   const resourceVisits=observeResources(surfaces,members);
-   const resourceHistory=resourceMemory(priorResourceHistory,model.activity.asOf,model.activity.visitor.giftSources,resourceVisits);
-   worlds.push({file,viewport,theme,resourceStock:lifecycle.stock,resourceActions:lifecycle.events,giftedWardrobe:[...attire].map(([identity,v])=>({identity,...v})),resourceVisits,resourceHistory,resources:surfaces.flatMap(s=>(s.resources??[]).map(r=>({...r,surface:s.name}))),eligible,graph,activeSurfaces:surfaces.length,visitedSurfaces:actorsBySurface.size,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,territory:s.territory,region:s.scope,role:s.role,visited:actorsBySurface.has(s.name),activity:s.activity,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],texturePixelNeed:policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit,ledge:s.ledge})),demography:{expected:demography.expected,residents:demography.resident,explorers:demography.explorers,probabilities:demography.probabilities},meetingSites:meetingSiteCount,gatheringCapacities,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,relationships:colony.relationships,coverage:colony.coverage,idle:colony.idle,memory:colony.memory,radius,distribution,members:members.map(a=>({id:a.id,identity:a.identity,disposition:colony.dispositions.get(a.identity)??colony.dispositions.get(null),learned:colony.learned.get(a.identity),anchored:a.startPhase!==undefined,role:a.role,attire:attire.get(a.identity)?.role??null,home:a.home,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.filter(p=>p.segments.length).map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
+   worlds.push({file,viewport,theme,...(canonical?{resourceStock:authority.resourceStock,resourceHistory:authority.resourceHistory,memory:authority.memory}:{}),resourceActions:lifecycle.events,giftedWardrobe:[...attire].filter(([identity])=>members.some(m=>m.identity===identity)).map(([identity,v])=>({identity,...v})),resourceVisits,resources:surfaces.flatMap(s=>(s.resources??[]).map(r=>({...r,surface:s.name}))),eligible,graph,activeSurfaces:surfaces.length,visitedSurfaces:actorsBySurface.size,surfaceTopology:surfaces.map(s=>({id:nodeId(s.entry),file:s.name,transport:s.entry.transport,source:s.entry.variants?.find(v=>v.viewport===viewport&&v.theme===theme)?.name??null,label:s.entry.label??null,territory:s.territory,region:s.scope,role:s.role,visited:actorsBySurface.has(s.name),activity:s.activity,depth:s.entry.depth,dimensions:[s.w,s.h],size:s.size,displayBodyPixels:policy.readingPixels[viewport],texturePixelNeed:policy.readingPixels[viewport]*naiAppearance.raster.devicePixelRatio/manifest.unit,ledge:s.ledge})),demography:{expected:demography.expected,residents:demography.resident,explorers:demography.explorers,probabilities:demography.probabilities},meetingSites:meetingSiteCount,gatheringCapacities,sharedDestinations,target,population:members.length,duration:precision(duration),socialScore:precision(socialSeconds),encounters,reactions,relationships:colony.relationships,coverage:colony.coverage,idle:colony.idle,radius,distribution,members:members.map(a=>({id:a.id,identity:a.identity,disposition:colony.dispositions.get(a.identity)??colony.dispositions.get(null),learned:authority.learned.get(a.identity),anchored:a.startPhase!==undefined,role:a.role,attire:attire.get(a.identity)?.role??null,home:a.home,duration:precision(duration),phase:precision(a.phase),start:a.start,perches:a.perches,speed:a.speed,rest:a.rest,route:a.plan.filter(p=>p.segments.length).map(p=>p.name),portals:a.portals})),perches:members.reduce((n,v)=>n+v.perches,0),surfaces:all});
 
   }
   let cursor=0;const parts=[];
@@ -1616,5 +1625,5 @@ export async function compileNaiwaWorld(ROOT,pages,jobs,assets,baseSignature,nai
   parts.push(markup.slice(cursor));
   newPages.push([file,parts.join('')]);
  }
- return {pages:newPages,world:{schema:13,clock:'independent-image-nominal',policy:dynamics,model:{activity:model.activity,speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,motionGraph:{native:model.graph.native,nodes:model.graph.nodes,tolerance:model.graph.tolerance,transitionLimit:model.graph.transitionLimit,social:Object.fromEntries(model.graph.social)},actions:model.groups},worlds}};
+ return {pages:newPages,world:{schema:14,clock:'independent-image-nominal',authority:{file:authority.file,viewport:authority.viewport,theme:authority.theme},policy:dynamics,model:{activity:model.activity,speedBasis:'body-envelope-per-inferred-gait-cycle',restSamples:model.restSamples,motionGraph:{native:model.graph.native,nodes:model.graph.nodes,tolerance:model.graph.tolerance,transitionLimit:model.graph.transitionLimit,social:Object.fromEntries(model.graph.social)},actions:model.groups},worlds}};
 }

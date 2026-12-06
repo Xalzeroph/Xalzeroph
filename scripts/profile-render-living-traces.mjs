@@ -72,6 +72,6 @@ export function observatoryArt(theme,summary,observations){
   for(const [kind,emoji,name] of gifts){y+=g.labelLead+g.inline;const r=summary.inventory[kind];b+=text(p,y,name,ty.label,t.ink)+text(w-p,y,r.count+' records · '+r.visitors+' donors',ty.note,t.muted,{anchor:'end'});}
  }else{y+=g.labelLead;b+=text(p,y,'No gifts yet · 暂无礼物',ty.note,t.muted);}
  y+=g.section+ty.note;
- b+=text(p,y,'GitHub interactions are real; device trajectories and resource actions are simulated.',ty.note,t.muted);
+ b+=text(p,y,'Public interactions are real; one shared colony is projected into local simulated trajectories.',ty.note,t.muted);
  return svg(w,y+g.group,'Colony Observatory · 群落观测',b);
 }
