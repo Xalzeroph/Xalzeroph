@@ -249,7 +249,47 @@ def locate_limb_contact(g, chart, side, head_radius):
     return anchor, axis, radius
 
 
+def locate_face_contact(g, head, radius):
+    """Register the ocular plane from paired local contrast evidence."""
+    axis = body_axis(g, head)
+    tangent = np.array([axis[1], -axis[0]], np.float32)
+    y, x = np.indices(g["gray"].shape, dtype=np.float32)
+    dx, dy = x - head[0], y - head[1]
+    u = dx * tangent[0] + dy * tangent[1]
+    v = dx * axis[0] + dy * axis[1]
+    # The tracked head is the prior, not the crown. Evidence is evaluated
+    # in its rotating anatomical coordinates, including sideways poses.
+    darkness = np.maximum(0.0, 1 - g["gray"].astype(np.float32) / 255)
+    evidence = g["contrast"]**2 * darkness**2 * g["alpha"]**4
+    evidence *= np.exp(-((v / radius + 0.2) / 0.65)**2)
+    centers = []
+    confidence = []
+    for side in (-1, 1):
+        prior = head + radius * (side * 0.45 * tangent - 0.2 * axis)
+        support = evidence * np.exp(-((u / radius - side * 0.45) / 0.5)**2)
+        support *= smoothstep(0.0, 0.2, side * u / radius)
+        mass = float(support.sum())
+        # Use one quantization cell of integrated contrast as the noise
+        # floor. A missing eye approaches its anatomical prior continuously.
+        weight = mass / (mass + 1 / 255)
+        observed = weighted_centroid(x, y, support)
+        centers.append(prior + weight * (observed - prior))
+        confidence.append(weight)
+    left, right = centers
+    separation = right - left
+    half_gap = float(np.linalg.norm(separation)) / 2
+    pair_weight = math.sqrt(confidence[0] * confidence[1])
+    lateral = separation / max(2 * half_gap, np.finfo(np.float32).eps)
+    # Preserve the anatomical handedness when the visible eye pair is weak.
+    lateral = tangent + pair_weight * (lateral - tangent)
+    lateral /= max(float(np.linalg.norm(lateral)), np.finfo(np.float32).eps)
+    normal = np.array([-lateral[1], lateral[0]], np.float32)
+    return (left + right) / 2, normal, max(1.0, half_gap)
+
+
 def observe_mount(g, chart, head, radius, mount):
+    if mount[0] == "face":
+        return locate_face_contact(g, head, radius)
     if mount[0] == "head":
         anchor, axis = locate_crown_contact(g, head, radius, mount[1])
         return anchor, axis, radius

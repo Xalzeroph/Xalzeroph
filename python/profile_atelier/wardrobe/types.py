@@ -45,7 +45,8 @@ class AccessoryPath(TypedDict):
     points: list[list[float]]
     width: NotRequired[float]
     surface: NotRequired[Surface]
-    bind: NotRequired[list[list[str | float]]]
+    bind: NotRequired[list[list[str | float] | None]]
+    rigidAt: NotRequired[list[float]]
 
 
 class Accessory(TypedDict):
@@ -61,6 +62,7 @@ class Accessory(TypedDict):
     flex_frame: NotRequired[tuple[FloatArray, FloatArray, float]]
     binding: NotRequired[Binding]
     bound_paths: NotRequired[tuple[int, ...]]
+    rigid_parts: NotRequired[tuple[tuple[int, int, FloatArray], ...]]
 
 
 class Material(TypedDict):

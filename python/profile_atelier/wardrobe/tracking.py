@@ -265,7 +265,8 @@ def track_attachment_poses(
             bindings.setdefault(key[0], set()).add(key)
             for part in accessory["paths"]:
                 for mount in part.get("bind", ()):
-                    bindings.setdefault(tuple(mount), set())
+                    if mount is not None:
+                        bindings.setdefault(tuple(mount), set())
 
     def flow(a, b):
         return (

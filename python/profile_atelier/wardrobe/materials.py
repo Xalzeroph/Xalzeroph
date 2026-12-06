@@ -32,7 +32,7 @@ def linear_to_srgb(x):
 SRGB8 = srgb_to_linear(np.arange(256, dtype=np.float32) / 255)
 
 
-def bend_coordinates(coordinates, axis, reach, angle):
+def bend_coordinates(coordinates, axis, reach, angle, rigid_parts=()):
     """Transport rigid cross sections along an inextensible circular arc."""
     s, t = coordinates.T
     width = float(np.abs(t).max())
@@ -46,7 +46,20 @@ def bend_coordinates(coordinates, axis, reach, angle):
         0.5 * curvature * s**2 * np.sinc(theta / (2 * np.pi))**2
         + t * np.cos(theta)
     )
-    return np.column_stack((longitudinal, transverse)) @ axis.T
+    bent = np.column_stack((longitudinal, transverse))
+    for start, end, pivot in rigid_parts:
+        # Rigid details ride the local cross section without inheriting
+        # its stretch: a medal, petal or leaf never bends like its support.
+        p, q = pivot
+        rotation = curvature * p
+        sine, cosine = np.sin(rotation), np.cos(rotation)
+        origin = np.array([
+            p * np.sinc(rotation / np.pi) - q * sine,
+            0.5 * curvature * p**2 * np.sinc(rotation / (2 * np.pi))**2 + q * cosine,
+        ])
+        transform = np.array([[cosine, -sine], [sine, cosine]])
+        bent[start:end] = origin + (coordinates[start:end] - pivot) @ transform.T
+    return bent @ axis.T
 
 
 def composite_accessories(
@@ -93,7 +106,9 @@ def composite_accessories(
         vertices = accessory["vertices"]
         angle = pose["sway"][accessory["binding"]]
         if accessory["joint"] == "flex":
-            u, v = bend_coordinates(*accessory["flex_frame"], angle).T
+            u, v = bend_coordinates(
+                *accessory["flex_frame"], angle, accessory.get("rigid_parts", ())
+            ).T
         elif accessory["joint"] == "hinge":
             cosine, sine = np.cos(angle), np.sin(angle)
             u = vertices[:, 0] * cosine - vertices[:, 1] * sine
@@ -109,8 +124,11 @@ def composite_accessories(
         bound = {}
         for k in accessory["bound_paths"]:
             start, end = accessory["ends"][k : k + 2]
-            first, last = (pose["contacts"][tuple(p)][0] for p in accessory["paths"][k]["bind"])
             rest = (points[start:end] + 0.5) / density - 0.5
+            first, last = (
+                rest[index] if mount is None else pose["contacts"][tuple(mount)][0]
+                for index, mount in zip((0, -1), accessory["paths"][k]["bind"])
+            )
             chain = surface_path(
                 rest, first, last, pose["skin"], pose["skin_gradient"], mat["flex"]
             )
@@ -183,7 +201,8 @@ def composite_accessories(
                 # Rear pieces must never bleed through an opaque native pixel.
                 depth = np.full_like(mask, -offset)
             else:
-                depth = surfaces[mount[0]][q] + offset
+                surface_name = "head" if mount[0] == "face" else mount[0]
+                depth = surfaces[surface_name][q] + offset
                 if mount[0] == "head":
                     yy, xx = np.ogrid[y:Y, x:X]
                     hx0, hy0 = (pose["head"] + 0.5) * density - 0.5

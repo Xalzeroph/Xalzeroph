@@ -67,6 +67,11 @@ class WardrobeContext:
                     accessory["flex_frame"] = (
                         coordinates, axis, max(float(np.abs(coordinates[:, 0]).max()), 1e-6)
                     )
+                    accessory["rigid_parts"] = tuple(
+                        (accessory["ends"][k], accessory["ends"][k + 1],
+                         np.asarray(part["rigidAt"], dtype=np.float32) @ axis)
+                        for k, part in enumerate(paths) if "rigidAt" in part
+                    )
                 accessory["binding"] = (
                     tuple(accessory["anchor"]), accessory["material"],
                     accessory["joint"], reach * accessory["scale"],
@@ -96,7 +101,7 @@ class WardrobeContext:
                 mount = tuple(accessory["anchor"])
                 mounts = {mount}
                 for part in accessory["paths"]:
-                    mounts.update(tuple(point) for point in part.get("bind", ()))
+                    mounts.update(tuple(point) for point in part.get("bind", ()) if point is not None)
                 for point in mounts:
                     if point not in radii:
                         radii[point] = observe_mount(
@@ -107,6 +112,11 @@ class WardrobeContext:
                     # A bent cross section cannot exceed its neutral-axis
                     # arc distance plus its transverse offset.
                     extent = float(np.abs(coordinates).sum(axis=1).max())
+                    for start, end, pivot in accessory.get("rigid_parts", ()):
+                        extent = max(extent, float(
+                            np.abs(pivot).sum()
+                            + np.linalg.norm(coordinates[start:end] - pivot, axis=1).max()
+                        ))
                 else:
                     extent = float(np.linalg.norm(accessory["vertices"], axis=1).max())
                 radius = radii[mount] * accessory["scale"]
