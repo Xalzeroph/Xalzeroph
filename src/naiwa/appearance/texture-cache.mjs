@@ -56,7 +56,9 @@ export async function createTextureCache(root, manifest, assets) {
       hash(
         JSON.stringify([
           spec,
-          [...new Set(spec.accessories.map((a) => a.material))]
+          [...new Set(spec.accessories.flatMap((a) => [
+            a.material, ...a.paths.map((p) => p.material ?? a.material),
+          ]))]
             .sort()
             .map((name) => [name, appearanceCatalog.materials[name]]),
         ]),

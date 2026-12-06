@@ -263,7 +263,9 @@ def locate_face_contact(g, head, radius):
     evidence = g["contrast"]**2 * darkness**2 * g["alpha"]**4
     evidence *= np.exp(-((v / radius + 0.2) / 0.65)**2)
     centers = []
+    priors = []
     confidence = []
+    masses = []
     for side in (-1, 1):
         prior = head + radius * (side * 0.45 * tangent - 0.2 * axis)
         support = evidence * np.exp(-((u / radius - side * 0.45) / 0.5)**2)
@@ -274,22 +276,53 @@ def locate_face_contact(g, head, radius):
         weight = mass / (mass + 1 / 255)
         observed = weighted_centroid(x, y, support)
         centers.append(prior + weight * (observed - prior))
+        priors.append(prior)
         confidence.append(weight)
+        masses.append(mass)
     left, right = centers
     separation = right - left
     half_gap = float(np.linalg.norm(separation)) / 2
-    pair_weight = math.sqrt(confidence[0] * confidence[1])
+    # Bilateral evidence must be balanced to determine a rotation. A
+    # strong single eye still constrains translation but not the eye axis.
+    balance = 2 * math.sqrt(masses[0] * masses[1]) / max(
+        sum(masses), np.finfo(np.float32).eps
+    )
+    pair_weight = math.sqrt(confidence[0] * confidence[1]) * balance
     lateral = separation / max(2 * half_gap, np.finfo(np.float32).eps)
     # Preserve the anatomical handedness when the visible eye pair is weak.
     lateral = tangent + pair_weight * (lateral - tangent)
     lateral /= max(float(np.linalg.norm(lateral)), np.finfo(np.float32).eps)
     normal = np.array([-lateral[1], lateral[0]], np.float32)
-    return (left + right) / 2, normal, max(1.0, half_gap)
+    center = (priors[0] + priors[1]) / 2
+    center += ((left - priors[0]) + (right - priors[1])) / max(1.0, sum(confidence))
+    return center, normal, max(1.0, half_gap), (sum(confidence) / 2, pair_weight)
+
+
+def locate_carry_contact(g, chart, t, side, radius):
+    """Keep a carried load on supported dorsal skin as the body pitches."""
+    axis = chart[4]
+    tangent = np.array([axis[1], -axis[0]], np.float32)
+    if side == 0:
+        return locate_body_contact(g, chart, t, side, radius)
+    handedness = math.copysign(1.0, side)
+    horizontal = float(axis[0]**2)
+    outward = (1 - horizontal) * handedness * tangent
+    outward += horizontal * np.array([0, -1], np.float32)
+    outward /= np.linalg.norm(outward)
+    # Project the changing carrying direction into the same intrinsic
+    # torso cross section. Preserve rigid geometry, not a screen offset.
+    projected_side = abs(side) * float(outward @ tangent)
+    anchor, _, size = locate_body_contact(g, chart, t, projected_side, radius)
+    local_tangent = handedness * outward
+    normal = np.array([-local_tangent[1], local_tangent[0]], np.float32)
+    return anchor, normal, size
 
 
 def observe_mount(g, chart, head, radius, mount):
+    if mount[0] == "carry":
+        return locate_carry_contact(g, chart, mount[1], mount[2], radius)
     if mount[0] == "face":
-        return locate_face_contact(g, head, radius)
+        return locate_face_contact(g, head, radius)[:3]
     if mount[0] == "head":
         anchor, axis = locate_crown_contact(g, head, radius, mount[1])
         return anchor, axis, radius

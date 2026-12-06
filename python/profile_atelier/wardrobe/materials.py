@@ -101,7 +101,7 @@ def composite_accessories(
         bx, by = ay, -ax
 
         r = contact_radius * density * accessory["scale"]
-        mat = context.style["materials"][accessory["material"]]
+        materials = context.style["materials"]
         supersample = 2
         vertices = accessory["vertices"]
         angle = pose["sway"][accessory["binding"]]
@@ -130,13 +130,17 @@ def composite_accessories(
                 for index, mount in zip((0, -1), accessory["paths"][k]["bind"])
             )
             chain = surface_path(
-                rest, first, last, pose["skin"], pose["skin_gradient"], mat["flex"]
+                rest, first, last, pose["skin"], pose["skin_gradient"],
+                materials[accessory["paths"][k].get("material", accessory["material"])]["flex"],
             )
             bound[k] = (chain + 0.5) * density - 0.5
         extent = np.concatenate([points, *bound.values()]) if bound else points
         stroke = accessory["stroke"] * r
-        sigma = max(0.6, mat["thickness"] * r)
-        halo = math.ceil(stroke / 2 + 4 * sigma + 3)
+        thickness = max(
+            materials[p.get("material", accessory["material"])]["thickness"]
+            for p in accessory["paths"]
+        )
+        halo = math.ceil(stroke / 2 + 4 * max(0.6, thickness * r) + 3)
         x = max(0, math.floor(extent[:, 0].min()) - halo)
         y = max(0, math.floor(extent[:, 1].min()) - halo)
         X = min(im.width, math.ceil(extent[:, 0].max()) + halo + 1)
@@ -150,8 +154,12 @@ def composite_accessories(
         # temple or rear brim may occupy a different surface from its parent.
         groups = {}
         for k, part in enumerate(accessory["paths"]):
-            groups.setdefault(part.get("surface", accessory["surface"]), []).append(k)
-        for surface, indices in groups.items():
+            key = (part.get("surface", accessory["surface"]),
+                   part.get("material", accessory["material"]))
+            groups.setdefault(key, []).append(k)
+        for (surface, material), indices in groups.items():
+            mat = materials[material]
+            sigma = max(0.6, mat["thickness"] * r)
             layer = Image.new("RGBA", ((X - x) * supersample, (Y - y) * supersample))
             d = ImageDraw.Draw(layer)
             for k in indices:
@@ -175,9 +183,10 @@ def composite_accessories(
             ) / 255
             mask = pixels[..., 3]
             depth = cv2.distanceTransform((mask > 0.1).astype(np.uint8), cv2.DIST_L2, 5)
-            dx, dy = image_gradient(depth)
-            # Distance-to-edge is a local bevel height field. Shade its
-            # normal in linear light with roughness-controlled specular width.
+            # A bounded bevel approaches the material thickness rather
+            # than growing indefinitely toward the center of a wide piece.
+            height = -sigma * np.expm1(-depth / sigma)
+            dx, dy = image_gradient(height)
             inv = 1 / np.sqrt(1 + dx**2 + dy**2)
             light = np.array([-direction[0], -direction[1], 1.0])
             light /= np.linalg.norm(light)
@@ -201,7 +210,7 @@ def composite_accessories(
                 # Rear pieces must never bleed through an opaque native pixel.
                 depth = np.full_like(mask, -offset)
             else:
-                surface_name = "head" if mount[0] == "face" else mount[0]
+                surface_name = {"face": "head", "carry": "body"}.get(mount[0], mount[0])
                 depth = surfaces[surface_name][q] + offset
                 if mount[0] == "head":
                     yy, xx = np.ogrid[y:Y, x:X]
@@ -222,7 +231,9 @@ def composite_accessories(
             add_layer(bounds, back, pigment, np.minimum(depth, native_depth - pixel_depth))
             add_layer(bounds, front, pigment, np.maximum(depth, native_depth + pixel_depth))
             if surface == "near":
-                cast = cv2.GaussianBlur(mask, (0, 0), sigma) * (1 - mask) * visibility
+                # Only the portion actually in front of the skin can cast
+                # a contact shadow. Blur the visible source, not hidden ink.
+                cast = cv2.GaussianBlur(front, (0, 0), sigma) * (1 - mask) * visibility
                 shadow = cast * (1 - mat["roughness"])
                 rgb[q] *= (1 - shadow)[..., None]
                 changed[q] |= (shadow > 0) & (alpha[q] > 0)

@@ -120,7 +120,10 @@ class WardrobeContext:
                 else:
                     extent = float(np.linalg.norm(accessory["vertices"], axis=1).max())
                 radius = radii[mount] * accessory["scale"]
-                thickness = style["materials"][accessory["material"]]["thickness"]
+                thickness = max(
+                    style["materials"][part.get("material", accessory["material"])]["thickness"]
+                    for part in accessory["paths"]
+                )
                 reach = max(reach, radius * (extent + accessory["stroke"] / 2 + 4 * thickness))
         pad = math.ceil(max(manifest["unit"] / 10, reach) + 2)
         # Source motion descriptors already identify equivalent poses in

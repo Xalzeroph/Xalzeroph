@@ -68,7 +68,12 @@ def surface_path(rest, start, end, signed, gradient, compliance):
     arc = np.unique(np.r_[np.linspace(0, total, count), cumulative])
     path = np.column_stack([np.interp(arc, cumulative, rest[:, k]) for k in range(2)])
     desired = np.diff(arc) * max(1.0, float(np.linalg.norm(end - start)) / total)
-    points = rest_curve(path, arc / total, start, end, float(desired.sum()))
+    weight = arc / total
+    points = rest_curve(path, weight, start, end, float(desired.sum()))
+    # A connector may leave the skin to meet an external rigid component.
+    # Transport the endpoint clearance continuously along its material arc.
+    endpoint_gap = np.minimum(sample_fields(signed, np.stack((start, end))), 0)
+    support_floor = (1 - weight[1:-1]) * endpoint_gap[0] + weight[1:-1] * endpoint_gap[1]
     inverse = np.ones(len(points))
     inverse[[0, -1]] = 0
     lam = np.zeros(len(desired))
@@ -107,7 +112,7 @@ def surface_path(rest, start, end, signed, gradient, compliance):
             step *= 0.5
 
         interior = points[1:-1]
-        gap = np.minimum(sample_fields(signed, interior), 0)
+        gap = np.minimum(sample_fields(signed, interior) - support_floor, 0)
         inward = sample_fields(gradient, interior)
         denominator = np.sum(inward**2, axis=1)
         interior -= (gap / np.maximum(denominator, 1e-6))[:, None] * inward

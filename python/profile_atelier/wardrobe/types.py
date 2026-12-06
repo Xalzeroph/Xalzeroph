@@ -47,6 +47,7 @@ class AccessoryPath(TypedDict):
     surface: NotRequired[Surface]
     bind: NotRequired[list[list[str | float] | None]]
     rigidAt: NotRequired[list[float]]
+    material: NotRequired[str]
 
 
 class Accessory(TypedDict):

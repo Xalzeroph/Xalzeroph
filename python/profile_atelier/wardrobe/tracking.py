@@ -10,6 +10,7 @@ from .analysis import analyze_source
 from .numerics import factor_tridiagonal, solve_factored
 from .geometry import (
     measure_silhouette,
+    locate_face_contact,
     project_body_coordinates,
     observe_mount,
     project_skin_contact,
@@ -61,7 +62,10 @@ def solve_head_path(geometries, pairs, pinned):
     return path[::-1]
 
 
-def solve_motion_track(observations, displacements, errors, closed=False, noise=1 / 12, pinned=()):
+def solve_motion_track(
+    observations, displacements, errors, closed=False, noise=1 / 12,
+    pinned=(), observation_precision=None,
+):
     """Fit observations and optical transport jointly in linear time."""
     values = np.asarray(observations, dtype=np.float64)
     n = len(values)
@@ -83,6 +87,8 @@ def solve_motion_track(observations, displacements, errors, closed=False, noise=
             innovation = innovation.mean(axis=1)
         uncertainty = variance + (error[: n - 2] + error[1 : n - 1]) / 4
         confidence[1:-1] = 1 / (1 + innovation / uncertainty)
+    if observation_precision is not None:
+        confidence *= observation_precision
     diagonal = confidence.copy()
     adjacent = weights[: n - 1].copy()
     diagonal[:-1] += adjacent
@@ -128,7 +134,10 @@ def solve_motion_track(observations, displacements, errors, closed=False, noise=
     return result - correction.reshape((n,) + (1,) * (values.ndim - 1)) * factor
 
 
-def transport_rig(points, geometries, pairs, closed, radius, axes=None, pinned=()):
+def transport_rig(
+    points, geometries, pairs, closed, radius, axes=None, pinned=(),
+    observation_confidence=None,
+):
     """Register translation and rotation from the same material patch."""
     points = np.asarray(points, dtype=np.float64)
     displacements, rotations, errors = [], [], []
@@ -151,12 +160,23 @@ def transport_rig(points, geometries, pairs, closed, radius, axes=None, pinned=(
         if angles is not None and j == 0:
             delta += 2 * math.pi * round((angles[0] - angles[k] - delta) / (2 * math.pi))
         rotations.append(delta)
-    positions = solve_motion_track(points, displacements, errors, closed, pinned=pinned)
+    position_precision = angle_precision = None
+    if observation_confidence is not None:
+        translation, rotation = np.asarray(observation_confidence).T
+        # Quantization precision competes with landmark-scale uncertainty.
+        # Preserve the same banded solve and positive observation weights.
+        position_precision = (1 / 12) / (1 / 12 + ((1 - translation) * radius)**2)
+        angle_precision = (1 / 12) / (1 / 12 + ((1 - rotation) * radius)**2)
+    positions = solve_motion_track(
+        points, displacements, errors, closed, pinned=pinned,
+        observation_precision=position_precision,
+    )
     if angles is None:
         return positions
     variance = 1 / (12 * radius**2)
     orientation = solve_motion_track(
-        angles, rotations, np.asarray(errors) / radius**2, closed, noise=variance, pinned=pinned
+        angles, rotations, np.asarray(errors) / radius**2, closed, noise=variance,
+        pinned=pinned, observation_precision=angle_precision,
     )
     return positions, np.column_stack((np.cos(orientation), np.sin(orientation)))
 
@@ -298,15 +318,22 @@ def track_attachment_poses(
         for k, (g, head) in enumerate(zip(geometries, heads))
     ]
     observations = {mount: [] for mount in bindings}
+    face_confidence = []
     for k, (g, head, radius) in enumerate(zip(geometries, heads, radii)):
         if k in shared:
             for mount in bindings:
                 anchor, axis, _ = shared[k]["mounts"][mount]
                 observations[mount].append((anchor - origin, axis))
+                if mount[0] == "face":
+                    face_confidence.append((1.0, 1.0))
             continue
         chart = project_body_coordinates(g, head, radius)
         for mount in bindings:
-            anchor, axis, _ = observe_mount(g, chart, head, radius, mount)
+            if mount[0] == "face":
+                anchor, axis, _, confidence = locate_face_contact(g, head, radius)
+                face_confidence.append(confidence)
+            else:
+                anchor, axis, _ = observe_mount(g, chart, head, radius, mount)
             observations[mount].append((anchor, axis))
     trajectories = {}
     responses = {}
@@ -314,7 +341,8 @@ def track_attachment_poses(
         anchors, axes = zip(*data)
         radius = context.reference_radii[mount]
         tracked, orientations = transport_rig(
-            anchors, geometries, pairs, closed, radius, axes, pinned=pinned
+            anchors, geometries, pairs, closed, radius, axes, pinned=pinned,
+            observation_confidence=face_confidence if mount[0] == "face" else None,
         )
         tracked = np.asarray([
             point if k in shared else project_skin_contact(g, point, anchors[k])
