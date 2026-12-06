@@ -1,0 +1,23 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      simple-icons:
+        specifier: 16.39.0
+        version: 16.39.0
+
+packages:
+
+  simple-icons@16.39.0:
+    resolution: {integrity: sha512-LHSABBcOUtTnBTclT0cNigYQkcYrJQONMD3E3FTIfkg3i2BOH7y8U8dYJapwxODMLgK5QRNlmKGzLZF1gLE6mQ==}
+    engines: {node: '>=0.12.18'}
+
+snapshots:
+
+  simple-icons@16.39.0: {}

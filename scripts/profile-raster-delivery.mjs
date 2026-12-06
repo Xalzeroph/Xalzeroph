@@ -30,7 +30,7 @@ export async function prepareRasterDelivery(root,{plan=false,sourceHash}={}){
  const changed=dirty.length>0||Object.keys(prior.files||{}).length!==names.length;
  if(plan)return changed;
  if(dirty.length){
-  const {stdout}=await run(process.env.PROFILE_PYTHON||'python',[fileURLToPath(encoder),dir,...dirty]);
+  const {stdout}=await run('python',[fileURLToPath(encoder),dir,...dirty]);
   const packed=JSON.parse(stdout),byName=new Map(hashes);
   for(const name of dirty)next[name]={source:byName.get(name),...packed[name]};
  }

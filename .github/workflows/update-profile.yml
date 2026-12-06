@@ -10,6 +10,11 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+      - "package.json"
+      - "pnpm-lock.yaml"
       - "assets/naiwa/**"
       - "huggingface/**"
       - ".github/workflows/publish-huggingface.yml"
@@ -21,6 +26,11 @@ on:
       - "README.md"
       - "README.zh-CN.md"
       - "scripts/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+      - "package.json"
+      - "pnpm-lock.yaml"
       - "assets/naiwa/**"
       - ".github/workflows/update-profile.yml"
       - ".github/workflows/profile-integrity.yml"
@@ -50,20 +60,25 @@ jobs:
           git fetch origin main
           git checkout -B main origin/main
 
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: "22"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install locked JavaScript dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Reconcile Living Traces visitor state
         id: traces
         if: github.event_name != 'pull_request'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/profile-living-traces.mjs --sync
+        run: pnpm run profile:sync-traces
 
       - name: Plan incremental profile update
         id: plan
-        run: node scripts/profile-build-plan.mjs
+        run: pnpm run profile:plan
 
       - name: Acquire normalize and render public profile state
         if: steps.plan.outputs.refresh == 'true'
@@ -71,18 +86,19 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
           FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
-        run: node scripts/update-profile.mjs
+        run: pnpm run profile:update
 
-      - uses: actions/setup-python@v5
-        if: steps.plan.outputs.refresh == 'true'
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
         with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: scripts/profile-source-requirements.txt
+          version: "0.10.0"
+          enable-cache: true
+          cache-python: true
+          cache-dependency-glob: uv.lock
 
-      - name: Install static source grammars
-        if: steps.plan.outputs.refresh == 'true'
-        run: python -m pip install -r scripts/profile-source-requirements.txt
+      - name: Synchronize locked Python environment
+        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        run: uv sync --locked
 
       - name: Derive history events graph metrics and archive
         if: steps.plan.outputs.refresh == 'true'
@@ -91,12 +107,12 @@ jobs:
           PROFILE_USERNAME: ${{ github.repository_owner }}
           HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
           FORCE_PROFILE_PLATFORM: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
-        run: node scripts/update-profile-platform.mjs
+        run: pnpm run profile:platform
 
       - name: Plan changed three-dimensional scenes
         if: github.event_name != 'issue_comment'
         id: atelier-plan
-        run: echo "render=$(python scripts/atelier-scenes.py --plan .)" >> "$GITHUB_OUTPUT"
+        run: echo "render=$(uv run --locked python scripts/atelier-scenes.py --plan .)" >> "$GITHUB_OUTPUT"
 
       - name: Cache the Blender LTS renderer
         if: steps.atelier-plan.outputs.render == 'true'
@@ -116,29 +132,20 @@ jobs:
         if: steps.atelier-plan.outputs.render == 'true'
         run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python scripts/atelier-scenes.py -- "$PWD"'
 
-      # Naiwa's sparse registered costumes use the same Pillow encoder as
-      # the static raster delivery pipeline, even on data-only updates.
-      - name: Install shared image encoder
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
-        run: python -m pip install Pillow==13.0.0 numpy==2.5.5 opencv-python-headless==5.1.0.95
-
       - name: Recover high-density Naiwa atlases from pinned source frames
         if: github.event_name != 'issue_comment'
         run: |
-          if [ "$(python scripts/build-naiwa-assets.py assets/naiwa --plan)" = "true" ]; then
-            python scripts/build-naiwa-assets.py assets/naiwa
+          if [ "$(uv run --locked python scripts/build-naiwa-assets.py assets/naiwa --plan)" = "true" ]; then
+            uv run --locked python scripts/build-naiwa-assets.py assets/naiwa
           fi
 
       - name: Compose bilingual structural atelier
         if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
-        run: node scripts/apply-profile-art-direction.mjs
+        run: pnpm run profile:render
 
       - name: Validate generated profile before publication
         if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
-        run: |
-          node scripts/validate-profile-snapshot.mjs
-          node scripts/validate-profile.mjs
-          node scripts/validate-profile-platform.mjs
+        run: pnpm run profile:validate
 
       - name: Upload generated profile preview
         if: github.event_name == 'pull_request'

@@ -1,4 +1,20 @@
 {
+  "name": "xalzeroph-profile",
+  "private": true,
+  "packageManager": "pnpm@10.30.0",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "profile:sync-traces": "node scripts/profile-living-traces.mjs --sync",
+    "profile:plan": "node scripts/profile-build-plan.mjs",
+    "profile:update": "node scripts/update-profile.mjs",
+    "profile:platform": "uv run --locked node scripts/update-profile-platform.mjs",
+    "profile:render": "uv run --locked node scripts/apply-profile-art-direction.mjs",
+    "profile:validate": "node scripts/validate-profile-snapshot.mjs && node scripts/validate-profile.mjs && node scripts/validate-profile-platform.mjs",
+    "profile:brand": "node scripts/update-brand-catalog.mjs",
+    "profile:qa": "bash scripts/render-profile-qa.sh"
+  },
   "dependencies": {
     "simple-icons": "16.39.0"
   }

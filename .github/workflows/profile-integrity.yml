@@ -14,6 +14,11 @@ on:
       - "assets/atelier/**"
       - "assets/archive/**"
       - "scripts/validate-profile*.mjs"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+      - "package.json"
+      - "pnpm-lock.yaml"
       - ".github/workflows/profile-integrity.yml"
 
 permissions:
@@ -32,12 +37,14 @@ jobs:
         with:
           persist-credentials: false
 
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: "22"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install locked JavaScript dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Verify committed profile
-        run: |
-          node scripts/validate-profile-snapshot.mjs
-          node scripts/validate-profile.mjs
-          node scripts/validate-profile-platform.mjs
+        run: pnpm run profile:validate

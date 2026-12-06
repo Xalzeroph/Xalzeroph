@@ -62,7 +62,7 @@ const runEncoder=promisify(execFile);
 function portraitDelivery(mobile,layout){
  const p=layout.portrait,ratio=PROFILE_TYPOGRAPHY.renderedWidth[mobile?'mobile':'desktop']/layout.d.w*portraitRaster.devicePixelRatio;
  const width=Math.max(1,Math.min(portraitGeometry.width,Math.ceil(p.w*ratio))),height=Math.max(1,Math.min(portraitGeometry.height,Math.ceil(p.h*ratio))),key=width+'x'+height;
- if(!portraitCache.has(key))portraitCache.set(key,runEncoder(process.env.PROFILE_PYTHON||'python',[
+ if(!portraitCache.has(key))portraitCache.set(key,runEncoder('python',[
   '-c','from PIL import Image; import sys,io,base64; im=Image.open(sys.argv[1]).convert("RGBA"); im.thumbnail((int(sys.argv[2]),int(sys.argv[3])),Image.Resampling.LANCZOS); b=io.BytesIO(); im.save(b,"WEBP",lossless=True,method=6,exact=True); print(base64.b64encode(b.getvalue()).decode("ascii"))',
   fileURLToPath(new URL('../assets/naiwa/living-traces-original.webp',import.meta.url)),String(width),String(height)
  ],{maxBuffer:Math.max(1024*1024,portraitUri.length*2)}).then(({stdout})=>{

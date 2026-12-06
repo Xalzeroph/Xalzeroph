@@ -1240,7 +1240,7 @@ const wardrobeEncoder=new URL('./build-naiwa-wardrobe.py',import.meta.url);
 function prepareWardrobe(root,demand){
  const request=Object.fromEntries(demand);
  return new Promise((resolve,reject)=>{
-  const child=spawn(process.env.PROFILE_PYTHON||'python',[fileURLToPath(wardrobeEncoder),root],{stdio:['pipe','pipe','pipe']});
+  const child=spawn('python',[fileURLToPath(wardrobeEncoder),root],{stdio:['pipe','pipe','pipe']});
   const stdout=[],stderr=[];
   child.stdout.on('data',data=>stdout.push(data));child.stderr.on('data',data=>stderr.push(data));
   child.once('error',reject);child.stdin.on('error',reject);

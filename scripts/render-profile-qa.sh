@@ -5,8 +5,8 @@ cd "$ROOT"
 MODE="${1:-current}"
 [[ "$MODE" == "baseline" || "$MODE" == "current" ]] || { echo "mode must be baseline or current" >&2; exit 1; }
 command -v rsvg-convert >/dev/null || { echo "rsvg-convert is required" >&2; exit 1; }
-node scripts/profile-visual-qa.mjs
-python3 - "$MODE" <<'PY'
+pnpm exec node scripts/profile-visual-qa.mjs
+uv run --locked python - "$MODE" <<'PY'
 import concurrent.futures
 import json
 import os

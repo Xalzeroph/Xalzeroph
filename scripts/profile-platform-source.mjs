@@ -35,7 +35,7 @@ const tomlProgram=[
 ].join('\n');
 const isToml=kind=>kind==='pyproject.toml'||kind==='cargo.toml';
 const parseTomlBatch=entries=>entries.length?new Promise(resolve=>{
- const child=execFile(process.env.PROFILE_PYTHON||'python',['-c',tomlProgram],{encoding:'utf8',maxBuffer:64*1024*1024},(error,stdout)=>{
+ const child=execFile('python',['-c',tomlProgram],{encoding:'utf8',maxBuffer:64*1024*1024},(error,stdout)=>{
   if(error){resolve({});return;}
   try{resolve(JSON.parse(stdout));}catch{resolve({});}
  });
@@ -166,7 +166,7 @@ export const fetchRepositoryManifests = async ({username,repositories,cache,toke
     const groups=new Map();
     for(const v of blobs){const key=v.path.includes('/')?v.path.split('/')[0]:'.';const g=groups.get(key)||{path:key,files:0,bytes:0};g.files++;g.bytes+=finite(v.size);groups.set(key,g);}
     const sourceTree=complete?{sha:tree.sha,files:blobs.length,bytes:[...groups.values()].reduce((s,g)=>s+g.bytes,0),groups:[...groups.values()].sort((a,b)=>b.files-a.files||a.path.localeCompare(b.path))}:null;
-    const referenceTask=sourceTree?run(process.env.PROFILE_PYTHON||'python',[referenceAnalyzer,repo.url+'.git',repo.defaultBranch,sourceTree.sha],{encoding:'utf8',maxBuffer:64*1024*1024}).then(r=>JSON.parse(r.stdout)).catch(e=>{console.warn('Static reference scan unavailable:',repo.name,e.message.split('\n')[0]);return null;}):Promise.resolve(null);
+    const referenceTask=sourceTree?run('python',[referenceAnalyzer,repo.url+'.git',repo.defaultBranch,sourceTree.sha],{encoding:'utf8',maxBuffer:64*1024*1024}).then(r=>JSON.parse(r.stdout)).catch(e=>{console.warn('Static reference scan unavailable:',repo.name,e.message.split('\n')[0]);return null;}):Promise.resolve(null);
     const technologies=new Set(repo.language?[repo.language]:[]),dependencies=new Set(),manifests=[],declarations=[];
     const candidates=blobs.filter(v=>manifestKind(v.path));
     const contents=new Map();

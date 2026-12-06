@@ -43,7 +43,31 @@ SVG directly. Retired overlays, old taxonomy and GIF routing are removed.
 
 ## Run
 
-The Update profile workflow is the production entrypoint. Local composition
-can be run with `node scripts/apply-profile-art-direction.mjs` against a
-complete generated snapshot and its 3D assets. The manual raster comparison
-tool consumes the published SVG inventory rather than obsolete asset names.
+The Update profile workflow is the production entrypoint. The repository uses
+uv for Python 3.12 and pnpm for Node.js 22; the only dependency authorities
+are `pyproject.toml` / `uv.lock` and `package.json` / `pnpm-lock.yaml`.
+Blender remains independently managed at its pinned release.
+
+From the repository root:
+
+```sh
+uv sync --locked
+pnpm install --frozen-lockfile
+pnpm run profile:render
+pnpm run profile:validate
+```
+
+The render command runs Node within uv's managed environment, so all Python
+children use the same interpreter. `pnpm run profile:platform` enriches the
+snapshot; `pnpm run profile:brand` rebuilds the icon catalog;
+`pnpm run profile:qa -- current` performs the optional raster comparison
+when the system raster tools are installed. Standalone Python tools are
+invoked with `uv run --locked python scripts/<tool>.py`.
+The separate Hub publisher uses the publish group only:
+
+```sh
+uv run --locked --no-default-groups --group publish python huggingface/publish.py
+```
+
+Change dependencies with uv or pnpm and commit the corresponding lockfile.
+Routine production execution always consumes the committed locks.
