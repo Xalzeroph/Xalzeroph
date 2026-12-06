@@ -10,6 +10,7 @@ export const title='Living Traces';
 export const subtitle={en:'Explore a living colony of Milky Frogs, shaped by the traces of my work and explorations, and evolving with every trace you leave.',zh:'探索由我的实践与探索印记塑造的奶蛙群落，让你留下的每一份印记也成为它演化的一部分。'};
 const root=fileURLToPath(new URL('../',import.meta.url));
 const stateFile='data/profile/living-traces.json';
+const conversationPreviewRows=5;
 const catalog=[
  ['conversation','💬','Conversation / 交流','social',null],
  ['greet','👋','Hello / 你好','social',/\b(hi|hello|hey|welcome|bye|thanks|goodbye)\b|你好|哈喽|再见|谢谢|👋/iu],
@@ -93,7 +94,7 @@ export function mergeTraces(previous,comments,issue,{complete=false,deleted=null
 // Bounded response per actor, category, and day. A busy visitor cannot
 // increase rendering work in proportion to the number of comments.
 export function summarizeTraces(state,date){
- const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map(),recent=new Map(),knowledge=new Map(),knownActors=new Map(),relations=new Set();
+ const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map(),recent=[],knowledge=new Map(),knownActors=new Map(),relations=new Set();
  const rows=Object.values(state.comments).filter(r=>!r.bot);
  for(const r of rows)if(r.login)knownActors.set(r.login.toLowerCase(),r.actor);
  let latest=null,commentReactions=0,ownerReplies=0,replyCount=0,mentionCount=0,attachmentCount=0;
@@ -106,7 +107,6 @@ export function summarizeTraces(state,date){
   for(const kind of row.kinds){
    counts.set(kind,(counts.get(kind)||0)+1);
    actor.set(kind,(actor.get(kind)||0)+freshness);
-   if(newer(row,recent.get(kind)))recent.set(kind,row);
    if(byKind.get(kind)?.[3]==='gift'){
     let g=inventory.get(kind);if(!g)inventory.set(kind,g={count:0,actors:new Set(),recent:0});
     g.count++;g.actors.add(row.actor);g.recent+=freshness;
@@ -122,6 +122,12 @@ export function summarizeTraces(state,date){
    if(r!=='-1'&&r!=='confused')feedback[byKind.get(reactionKinds[r])[3]]+=Math.sqrt(n)*freshness;
   }
   if(newer(row,latest))latest=row;
+  // The conversation is ordered by creation time. Editing a comment must
+  // not move it ahead of later messages, and repeated topics stay visible.
+  const index=recent.findIndex(v=>row.at>v.at||(row.at===v.at&&row.id>v.id));
+  if(index>=0)recent.splice(index,0,row);
+  else if(recent.length<conversationPreviewRows)recent.push(row);
+  if(recent.length>conversationPreviewRows)recent.pop();
  }
  const channels={...feedback};
  for(const a of actors.values())for(const [k,n] of a){const channel=byKind.get(k)?.[3];if(channel)channels[channel]+=n/(1+n);}
@@ -129,11 +135,11 @@ export function summarizeTraces(state,date){
  for(const [k,n] of Object.entries(state.reactions)){reactionCount+=n;if(reactionKinds[k])reactionBreakdown[k]+=n;if(reactionKinds[k]&&k!=='-1'&&k!=='confused')channels[byKind.get(reactionKinds[k])[3]]+=n;}
  const scale=1+Math.sqrt(actors.size+reactionCount+commentReactions);
  const signals=Object.fromEntries(Object.entries(channels).map(([k,n])=>[k,n/(n+scale)]));
- const record=row=>({id:row.id,login:row.login,at:row.updated,kinds:row.kinds,owner:row.owner});
+ const record=row=>({id:row.id,actor:row.actor,login:row.login,at:row.at,updated:row.updated,kinds:row.kinds,owner:row.owner,reactions:row.reactions});
  return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,relationshipCount:relations.size,
   counts:Object.fromEntries(counts),repositories:Object.fromEntries(repositories),
   inventory:Object.fromEntries([...inventory].map(([k,g])=>[k,{count:g.count,visitors:g.actors.size,weight:g.recent}])),
-  recent:[...new Map([...recent.values()].map(row=>[row.id,row])).values()].sort((a,b)=>b.updated.localeCompare(a.updated)||b.id-a.id).map(record),
+  recent:recent.map(record),
   knowledge:[...knowledge.values()].map(({row,...r})=>({...r,comment:row.id})),
   latest:latest?record(latest):null};
 }
@@ -184,12 +190,12 @@ export async function syncTraces(ROOT=root){
 }
 export function issueBody(repo){
  const base='https://raw.githubusercontent.com/'+repo+'/refs/heads/main/assets/atelier/';
- return MARKER+'\n\n# Living Traces\n\n'+subtitle.en+'\n\n'+subtitle.zh+'\n\n'
+ return MARKER+'\n\n'+subtitle.en+'\n\n'+subtitle.zh+'\n\n'
+ +'Welcome to the conversation. Say hello, share what you are working on, or simply leave a reaction.\n\n'
+ +'欢迎在这里交流，分享你的想法与近况，或者留一个表情。\n\n'
+ +'<details><summary>Colony observatory · 群落生态观测</summary>\n\n'
  +'<picture><source media="(prefers-color-scheme: dark)" srcset="'+base+'living-traces-observatory-dark.svg"><img src="'+base+'living-traces-observatory-light.svg" width="100%" alt="Colony observatory"></picture>\n\n'
- +'### Leave a trace · 留下印记\n\nLeave a public comment, react, quote another visitor, mention someone, or share a repository, paper, model or little gift. Your interactions influence future colony simulations. You may edit or delete your own comment. Gift records represent recognized intentions.\n\n'
- +'通过公开留言、表情、引用、提及、赠礼及论文、仓库或模型分享参与生态。互动影响后续生成的奶蛙行为；礼物记录代表识别到的赠礼意图。\n\n'
- +'<details><summary>Interaction guide · 互动指南</summary>\n\n'+catalog.map(c=>'- '+c[1]+' '+c[2]).join('\n')+'\n\n</details>\n\n'
- +'The observatory shows the latest published build. Comments and reactions are real GitHub interactions; frog activity is a simulated trajectory. No extra login or external service.\n\n观测图展示最新发布的构建结果。访客互动来自 GitHub，奶蛙活动为模拟轨迹。';
+ +'Comments and reactions are real GitHub interactions; frog activity is simulated. Gift records represent recognized intentions.\n\n留言与表情来自 GitHub，奶蛙活动为模拟轨迹；礼物记录代表识别到的赠礼意图。\n\n</details>';
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(process.argv[2]==='--sync'){

@@ -9,43 +9,33 @@ export const portraitInput=hash(original.toString('base64'));
 function portrait(x,y,w,h){
  return '<image x="'+fmt(x)+'" y="'+fmt(y)+'" width="'+fmt(w)+'" height="'+fmt(h)+'" href="data:image/webp;base64,'+original.toString('base64')+'" preserveAspectRatio="xMidYMid meet"/>';
 }
-export function livingTracesArt(l,theme,mobile,summary){
- const {w,p,t,ty,g,inner}=design(theme,mobile,'identity');
- const title=T(l,'Living Traces','生命印记'),note=subtitle[l],artH=g.titleLead*(mobile?4.2:3.7),artW=artH*geometry.width/geometry.height;
- const x=p+artW+g.gutter+g.group,yTitle=p+ty.title;
- const lines=split(note,(w-p-x)/ty.label);
- const yNote=yTitle+g.close+ty.label;
- const contentBottom=Math.max(yNote+(lines.length-1)*g.labelLead+ty.label*.25,p+artH);
- const railY=contentBottom+g.group+ty.heading;
- const h=Math.ceil(railY+g.group+ty.note+g.fine);
- const counts=[
-  [summary.visitors,T(l,'Visitors','留言访客')],
-  [summary.comments,T(l,'Messages','留言')],
-  [summary.reactionCount+summary.commentReactions,T(l,'Reactions','表情')]
- ];
- const b=portrait(p,p,artW,artH)
+export function livingTracesArt(l,theme,mobile){
+ const {w,p,t,ty,g}=design(theme,mobile,'identity');
+ const title=T(l,'Living Traces','生命印记'),note=subtitle[l];
+ const artH=g.titleLead*(mobile?3.5:3.2),artW=artH*geometry.width/geometry.height;
+ const x=p+artW+g.group+g.gutter,yTitle=p+ty.title;
+ const lines=split(note,(w-p-x)/ty.label),yNote=yTitle+g.close+ty.label;
+ const bottom=Math.max(p+artH,yNote+(lines.length-1)*g.labelLead+ty.label*.25);
+ return svg(w,Math.ceil(bottom+g.group),title,portrait(p,p,artW,artH)
   +text(x,yTitle,title,ty.title,t.ink,{weight:650})
-  +labelLines(lines,x,yNote,ty.label,t.muted,g.labelLead)
-  +line(p,contentBottom+g.group/2,w-p,contentBottom+g.group/2,t.line,.8,.32)
-  +counts.map(([value,label],i)=>{
-   const xx=p+i*inner/counts.length;
-   return text(xx,railY,String(value),ty.heading,t.ink,{weight:650})
-    +fitText(xx,railY+g.noteLead,label,ty.note,t.muted,inner/counts.length-g.group);
-  }).join('');
- return svg(w,h,title,b);
+  +labelLines(lines,x,yNote,ty.label,t.muted,g.labelLead));
 }
 export function traceButtonArt(l,theme,mobile){
  const {w,p,t,ty,g}=design(theme,mobile,'health');
- const h=Math.ceil(ty.heading+g.noteLead+2*g.group),x=p+g.group,y=g.group+ty.heading;
- const label=T(l,'Leave a trace','留下印记'),hint=T(l,'Write a public comment · GitHub','发表公开留言 · GitHub');
- const unit=ty.heading,iconX=x+unit*.45,iconY=y-unit*.34;
- const bubble='<g transform="translate('+fmt(iconX)+' '+fmt(iconY)+') scale('+fmt(unit/22)+')"><path d="M-9 -8h18a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H-1l-6 5V9h-2a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z" fill="none" stroke="'+t.accent+'" stroke-width="1.7" stroke-linejoin="round"/></g>';
- const xx=x+g.group+unit;
- const b='<rect x="'+p+'" y="'+g.fine+'" width="'+(w-2*p)+'" height="'+(h-2*g.fine)+'" rx="'+g.close+'" fill="'+t.quiet+'" stroke="'+t.accent+'" stroke-width="1.2"/>'
- +bubble+text(xx,y,label,ty.heading,t.ink,{weight:650})
- +fitText(xx,y+g.noteLead,hint,ty.note,t.muted,w-p-xx-2*unit-g.group)
- +text(w-p-g.group,h/2+unit*.3,'↗',unit,t.accent,{anchor:'end',weight:650});
- return svg(w,h,label,b);
+ const h=Math.ceil(g.bodyLead+g.headingLead+3*g.group),x=p+g.group;
+ const label=T(l,'Leave a comment…','留下一条留言…'),hint=T(l,'Open the GitHub comment editor','打开 GitHub 原生评论编辑器');
+ const action=T(l,'Comment ↗','留言 ↗');
+ const y=g.group+ty.label,footer=h-g.group;
+ const radius=g.close,bx=w-p-g.group;
+ const actionWidth=ty.heading*(mobile?5.2:6.2);
+ const buttonHeight=g.headingLead+g.inline;
+ const b='<rect x="'+p+'" y="'+g.fine+'" width="'+(w-2*p)+'" height="'+(h-2*g.fine)+'" rx="'+radius+'" fill="none" stroke="'+t.line+'" stroke-width="1.2"/>'
+  +text(x,y,label,ty.label,t.muted)
+  +line(p,h-g.headingLead-2*g.group,w-p,h-g.headingLead-2*g.group,t.line,.8,.45)
+  +fitText(x,footer,hint,ty.note,t.muted,bx-actionWidth-x-g.group)
+  +rect(bx-actionWidth,footer-buttonHeight+g.inline,actionWidth,buttonHeight,t.accent,1,radius*.65)
+  +text(bx-actionWidth/2,footer,action,ty.label,theme==='dark'?'#101a14':'#ffffff',{anchor:'middle',weight:650});
+ return svg(w,h,T(l,'Open the GitHub comment editor','打开 GitHub 评论编辑器'),b);
 }
 export function observatoryArt(theme,summary,observations){
  const d=design(theme,false,'identity'),{w,p,t,ty,g,inner}=d;

@@ -34,7 +34,7 @@ export function createRenderPlan({model,identity,panels,native,icons,octicons,so
    },repositories);
   }
  }
- if(model.livingTraces?.issue){surface('living-traces',[model.livingTraces,portraitInput],(l,t,m)=>livingTracesArt(l,t,m,model.livingTraces),null);surface('living-traces-comment',null,traceButtonArt,null);}
+ if(model.livingTraces?.issue){surface('living-traces',portraitInput,livingTracesArt,null);surface('living-traces-comment',null,traceButtonArt,null);}
  surface('hero',[I.login,I.name,I.bio,sources.header],(l,t,m)=>identity.hero(l,m,t),null,sources['hero-art']);
  for(const [i,section] of PROFILE_SECTIONS.entries())surface(l=>'chapter-'+l+'-'+section.id,[section,i,sources.icons],(l,t,m)=>identity.chapterArt(l,t,m,section,i));
  surface('identity-meaning',null,identity.identityMeaning);
