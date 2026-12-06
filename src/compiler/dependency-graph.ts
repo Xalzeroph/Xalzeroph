@@ -1,19 +1,22 @@
-import fs from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 import { hash } from '../core/hash.ts';
 
 /** Traverse source imports and local resources using the TypeScript parser. */
-export async function moduleClosure(entry, excluded = new Set()) {
-  const sources = new Map();
-  async function visit(url) {
+export async function moduleClosure(
+  entry: URL,
+  excluded: ReadonlySet<string> = new Set(),
+): Promise<Map<string, string>> {
+  const sources = new Map<string, string>();
+  async function visit(url: URL): Promise<void> {
     if (excluded.has(url.href) || sources.has(url.href)) return;
     sources.set(url.href, '');
-    const source = await fs.readFile(url, 'utf8');
+    const source = await readFile(url, 'utf8');
     sources.set(url.href, hash(source));
-    const dependencies = new Set();
+    const dependencies = new Set<string>();
     if (/\.(?:mjs|js|ts)$/.test(url.pathname)) {
       const tree = ts.createSourceFile(url.pathname, source, ts.ScriptTarget.Latest, true);
-      function inspect(node) {
+      function inspect(node: ts.Node): void {
         if (
           (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
           node.moduleSpecifier &&
@@ -50,7 +53,10 @@ export async function moduleClosure(entry, excluded = new Set()) {
   return sources;
 }
 
-export async function rendererSignature(entry, excluded) {
+export async function rendererSignature(
+  entry: URL,
+  excluded?: ReadonlySet<string>,
+): Promise<string> {
   const sources = await moduleClosure(entry, excluded);
   const root = new URL('../../', import.meta.url).href;
   return hash(

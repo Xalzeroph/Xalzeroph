@@ -1,4 +1,4 @@
-import { PROFILE_SECTIONS } from '../../domain/profile/sections.mjs';
+import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 
 // Event-driven semi-Markov control. Activity is observable in the source
 // descriptors; time allocation is balanced against empirical clip duration.

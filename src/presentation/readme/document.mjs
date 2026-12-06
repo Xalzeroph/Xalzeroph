@@ -1,5 +1,5 @@
 import { livingTracesSection } from '../components/visitor-markup.mjs';
-import { PROFILE_SECTIONS } from '../../domain/profile/sections.mjs';
+import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { T, esc } from '../svg/primitives.mjs';
 import {
   picture,

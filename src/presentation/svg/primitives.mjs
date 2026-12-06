@@ -1,6 +1,6 @@
 import { PROFILE_FRAME_STYLE } from '../visual-policy.mjs';
-import { esc, num, date, T } from '../typography/format.mjs';
-import { units, split } from '../typography/measure.mjs';
+import { esc, num, date, T } from '../typography/format.ts';
+import { units, split } from '../typography/measure.ts';
 const fmt = (x) => Number(x.toFixed(2));
 const themes = {
   dark: {

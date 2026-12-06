@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { createReadStream } from 'node:fs';
 
 /** Stable serialization for content-addressed build inputs. */
 export function canonical(value: unknown): string {
@@ -31,4 +32,14 @@ export function fnv1a(value: unknown): number {
     hashValue = Math.imul(hashValue, 0x01000193);
   }
   return hashValue >>> 0;
+}
+
+export const hashBytes = (bytes: Uint8Array): string =>
+  createHash('sha256').update(bytes).digest('hex');
+
+/** Hash files without retaining their contents in the build cache. */
+export async function hashFile(file: string | URL): Promise<string> {
+  const digest = createHash('sha256');
+  for await (const chunk of createReadStream(file)) digest.update(chunk);
+  return digest.digest('hex');
 }

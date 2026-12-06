@@ -4,7 +4,7 @@ import {
   portraitInput,
 } from '../presentation/components/visitor-art.mjs';
 import { hash } from '../core/hash.ts';
-import { PROFILE_SECTIONS } from '../domain/profile/sections.mjs';
+import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { themes, panelFrame } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
 export function createRenderPlan({ model, identity, panels, native, icons, octicons, sources }) {

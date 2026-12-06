@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { PROFILE_SECTIONS } from '../domain/profile/sections.mjs';
+import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { profileAssetReferences } from '../compiler/svg-delivery.mjs';
 const root = new URL('../../', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('profile-data.json', root), 'utf8'));

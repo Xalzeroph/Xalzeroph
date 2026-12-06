@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { resolveEditorialBrand, socialBrand } from '../icons/catalog.mjs';
-import { PROFILE_SECTIONS } from '../../domain/profile/sections.mjs';
+import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
 import {
   esc,
