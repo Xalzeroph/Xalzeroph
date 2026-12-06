@@ -1,0 +1,75 @@
+{
+  "snapshot": "12e027b90625d125fb0995f9edf440d52bfd8f97f291499b20b08412db4bd3be",
+  "views": [
+    {
+      "file": "README.md",
+      "viewport": "desktop",
+      "theme": "light",
+      "uniqueImages": 59,
+      "bytes": 54688992,
+      "animatedBytes": 53172115
+    },
+    {
+      "file": "README.md",
+      "viewport": "desktop",
+      "theme": "dark",
+      "uniqueImages": 59,
+      "bytes": 54643558,
+      "animatedBytes": 53126748
+    },
+    {
+      "file": "README.md",
+      "viewport": "mobile",
+      "theme": "light",
+      "uniqueImages": 57,
+      "bytes": 68784186,
+      "animatedBytes": 67673105
+    },
+    {
+      "file": "README.md",
+      "viewport": "mobile",
+      "theme": "dark",
+      "uniqueImages": 57,
+      "bytes": 68738750,
+      "animatedBytes": 67627736
+    },
+    {
+      "file": "README.zh-CN.md",
+      "viewport": "desktop",
+      "theme": "light",
+      "uniqueImages": 54,
+      "bytes": 74559279,
+      "animatedBytes": 73032535
+    },
+    {
+      "file": "README.zh-CN.md",
+      "viewport": "desktop",
+      "theme": "dark",
+      "uniqueImages": 54,
+      "bytes": 74513837,
+      "animatedBytes": 72987166
+    },
+    {
+      "file": "README.zh-CN.md",
+      "viewport": "mobile",
+      "theme": "light",
+      "uniqueImages": 54,
+      "bytes": 64668080,
+      "animatedBytes": 63125478
+    },
+    {
+      "file": "README.zh-CN.md",
+      "viewport": "mobile",
+      "theme": "dark",
+      "uniqueImages": 54,
+      "bytes": 64622638,
+      "animatedBytes": 63080109
+    }
+  ],
+  "animated": {
+    "surfaces": 324,
+    "documents": 118,
+    "independentBytes": 817111742,
+    "bytes": 513824992
+  }
+}
