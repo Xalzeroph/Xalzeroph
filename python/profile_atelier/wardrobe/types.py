@@ -13,6 +13,9 @@ type Palette = Sequence[float]
 type FrameKey = tuple[str, tuple[float, ...], str, int]
 type RegisteredFrame = tuple[Image.Image, int, int]
 type Attachment = tuple[FloatArray, FloatArray, float, FloatArray]
+type Joint = Literal["fixed", "hinge", "flex"]
+type Surface = Literal["near", "far"]
+type Binding = tuple[Mount, str, Joint, float]
 type Placement = tuple[int, int, int, int, int, int]
 
 
@@ -39,18 +42,21 @@ class AccessoryPath(TypedDict):
     color: Literal["base"] | list[int]
     points: list[list[float]]
     width: NotRequired[float]
+    surface: NotRequired[Surface]
 
 
 class Accessory(TypedDict):
     anchor: list[str | float]
     material: str
-    surface: Literal["near", "far"]
+    surface: Surface
+    joint: Joint
     scale: float
     paths: list[AccessoryPath]
     vertices: NotRequired[FloatArray]
     ends: NotRequired[NDArray[np.intp]]
     stroke: NotRequired[float]
     bend: NotRequired[FloatArray]
+    binding: NotRequired[Binding]
 
 
 class Material(TypedDict):
@@ -74,7 +80,7 @@ class AttachmentPose(TypedDict):
     contacts: dict[Mount, Attachment]
     head: FloatArray
     radius: float
-    sway: dict[tuple[Mount, str], float]
+    sway: dict[Binding, float]
     surfaces: dict[str, FloatArray]
 
 

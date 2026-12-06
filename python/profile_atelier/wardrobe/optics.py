@@ -13,9 +13,59 @@ def estimate_optical_flow(a: NDArray[np.uint8], b: NDArray[np.uint8]) -> FloatAr
     return cv2.calcOpticalFlowFarneback(a, b, None, 0.5, 2, window, 3, 5, 1.2, 0)
 
 
-def sample_field(a, p):
-    q = np.asarray(p, np.float32).reshape(1, 1, 2)
-    return cv2.remap(a, q, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[0, 0]
+def sample_fields(field, points):
+    coordinates = np.asarray(points, np.float32).reshape(1, -1, 2)
+    return cv2.remap(
+        field, coordinates, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE
+    )[0]
+
+
+def sample_field(field, point):
+    return sample_fields(field, [point])[0]
+
+
+def local_rigid_motion(forward, backward, source, target, point, radius):
+    """Fit a skin-supported rigid patch; reject inconsistent optical transport."""
+    grid = np.arange(-1, 2, dtype=np.float32) * (radius / 2)
+    x, y = np.meshgrid(grid, grid)
+    offsets = np.column_stack((x.ravel(), y.ravel()))
+    positions = offsets + point
+    flow = sample_fields(forward, positions)
+    mapped = positions + flow
+    cycle = flow + sample_fields(backward, mapped)
+    cycle_error = np.sum(cycle**2, axis=1)
+    weights = (
+        sample_fields(source["alpha"], positions)
+        * sample_fields(target["alpha"], mapped)
+        * np.exp(-np.sum(offsets**2, axis=1) / radius**2)
+        / (cycle_error + 1 / 12)
+    ).astype(np.float64)
+    if weights.sum() <= np.finfo(np.float32).eps:
+        delta = sample_field(forward, point)
+        error = delta + sample_field(backward, point + delta)
+        return delta, 0.0, float(error @ error + radius**2)
+
+    def fit(w):
+        w = w / w.sum()
+        a = w @ offsets
+        b = w @ (offsets + flow)
+        p = offsets - a
+        q = offsets + flow - b
+        cosine = np.sum(w * np.sum(p * q, axis=1))
+        sine = np.sum(w * (p[:, 0] * q[:, 1] - p[:, 1] * q[:, 0]))
+        angle = np.arctan2(sine, cosine)
+        c, s = np.cos(angle), np.sin(angle)
+        rotation = np.array([[c, -s], [s, c]])
+        delta = b - rotation @ a
+        residual = offsets @ rotation.T + delta - offsets - flow
+        return delta, angle, np.sum(residual**2, axis=1)
+
+    _, _, residual = fit(weights)
+    scale = max(1 / 12, float(np.median(residual[weights > 0])))
+    weights /= 1 + residual / scale
+    delta, angle, residual = fit(weights)
+    error = float(np.average(cycle_error + residual, weights=weights))
+    return delta, float(angle), error
 
 
 def image_gradient(im: FloatArray) -> tuple[FloatArray, FloatArray]:

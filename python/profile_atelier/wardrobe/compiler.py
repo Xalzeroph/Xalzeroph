@@ -56,6 +56,10 @@ def compile_requests(
                     density = context.clips[name]["rasterScale"]
                     frame, x, y = render_pose_canvas(context, context.clips[name], i, density)
                     prepared = (frame, x, y)
+                    pose["surfaces"] = {
+                        name: cv2.resize(field, (frame.width, frame.height), interpolation=cv2.INTER_LINEAR)
+                        for name, field in pose["surfaces"].items()
+                    }
                     for role, palette in wanted[i]:
                         register_attached_frame(context, role, name, i, pose, palette, prepared)
             for key, metadata, data in pool.map(partial(encode_texture_request, context), batch):

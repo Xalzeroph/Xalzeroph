@@ -88,39 +88,44 @@ def measure_silhouette(im, x, y):
 
 
 def locate_crown_contact(g, head, r, offset=0.0):
-    # Restrict contacts to actual head-neighborhood foreground columns.
-    # A requested side offset can never fall back to a floating point.
+    """Subpixel crown registration from the connected head contour."""
     mask = g["mask"]
-    H, W = mask.shape
-    y = float(np.clip(head[1], 0, H - 1))
+    alpha = g["alpha"]
+    height, width = mask.shape
+    y = float(np.clip(head[1], 0, height - 1))
     lo = max(0, math.floor(y - r))
-    hi = min(H, math.ceil(y + r) + 1)
+    hi = min(height, math.ceil(y + r) + 1)
     columns = np.flatnonzero(mask[lo:hi].any(axis=0))
     if not len(columns):
         columns = np.flatnonzero(mask.any(axis=0))
-    target = float(np.clip(head[0] + offset * r, 0, W - 1))
-    x = int(columns[np.argmin(np.abs(columns - target))])
+    target = float(np.clip(head[0] + offset * r, columns[0], columns[-1]))
 
     def top(i):
         hits = np.flatnonzero(mask[:, i])
         j = int(hits[np.argmin(np.abs(hits - y))])
         while j > 0 and mask[j - 1, i]:
             j -= 1
-        return float(j)
+        if j == 0:
+            return 0.0
+        before, after = float(alpha[j - 1, i]), float(alpha[j, i])
+        return j - 1 + (0.2 - before) / max(after - before, 1e-6)
 
-    y0 = top(x)
-    local = columns[np.abs(columns - x) <= max(1.0, r * 0.4)]
-    if len(local) > 1:
-        u = local.astype(np.float32) - x
-        v = np.asarray([top(i) for i in local], np.float32)
-        u -= u.mean()
-        v -= v.mean()
-        slope = float(np.dot(u, v) / max(float(np.dot(u, u)), 1e-6))
-    else:
-        slope = 0.0
-    cross = np.array([1.0, np.clip(slope, -0.75, 0.75)], np.float32)
-    cross /= np.linalg.norm(cross)
-    return np.array([x, y0], np.float32), np.array([-cross[1], cross[0]], np.float32)
+    distance = np.abs(columns - target)
+    support = columns[distance <= max(1.0, r * 0.4)]
+    if not len(support):
+        support = columns[np.argsort(distance)[:2]]
+        support.sort()
+    heights = np.asarray([top(i) for i in support])
+    weights = np.exp(-((support - target) / max(1.0, r * 0.4))**2)
+    mean_x = float(np.average(support, weights=weights))
+    mean_y = float(np.average(heights, weights=weights))
+    dx, dy = support - mean_x, heights - mean_y
+    slope = float(np.sum(weights * dx * dy) / max(np.sum(weights * dx**2), 1e-6))
+    x = float(np.clip(target, support[0], support[-1]))
+    y0 = float(np.interp(x, support, heights))
+    axis = np.array([-slope, 1.0], np.float32)
+    axis /= np.linalg.norm(axis)
+    return np.array([x, y0], np.float32), axis
 
 
 def project_body_coordinates(g, head, head_radius):
@@ -169,9 +174,11 @@ def locate_body_contact(g, chart, t, side, head_radius):
     # Project to actual skin. Prefer a substantial local contact over a
     # thin distal silhouette, while preserving the requested side.
     error = longitudinal + (u[candidates] - transverse) ** 2
-    i = candidates[np.argmin(error)]
     radius = min(head_radius, max(1.0, (hi - lo) / 2))
-    return points[i], axis, radius
+    # A continuous contact expectation removes integer-pixel argmin jumps.
+    support = np.exp(-(error - error.min()) / max(0.5, radius / 10)**2)
+    anchor = np.average(points[candidates], axis=0, weights=support).astype(np.float32)
+    return anchor, axis, radius
 
 
 def locate_limb_contact(g, chart, side, head_radius):

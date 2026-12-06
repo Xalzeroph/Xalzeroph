@@ -13,7 +13,7 @@ from .geometry import (
     locate_limb_contact,
     anatomical_surfaces,
 )
-from .optics import estimate_optical_flow, sample_field, image_gradient
+from .optics import estimate_optical_flow, sample_field, sample_fields, image_gradient, local_rigid_motion
 from .types import AttachmentPose, SourceClip
 
 
@@ -26,8 +26,8 @@ def solve_head_path(geometries, pairs):
     for k, (forward, backward) in enumerate(pairs, 1):
         a, b = geometries[k - 1], geometries[k]
         p, q = a["candidates"], b["candidates"]
-        pred = p + np.stack([sample_field(forward, v) for v in p])
-        rev = q + np.stack([sample_field(backward, v) for v in q])
+        pred = p + sample_fields(forward, p)
+        rev = q + sample_fields(backward, q)
         sigma = max(1.0, min(a["r"], b["r"]) / 4)
         err = ((pred[:, None, :] - q[None, :, :]) ** 2).sum(axis=2) + (
             (p[:, None, :] - rev[None, :, :]) ** 2
@@ -43,7 +43,7 @@ def solve_head_path(geometries, pairs):
     return path[::-1]
 
 
-def solve_motion_track(observations, displacements, errors, closed=False):
+def solve_motion_track(observations, displacements, errors, closed=False, noise=1 / 12):
     """Fit observations and optical transport jointly in linear time."""
     values = np.asarray(observations, dtype=np.float64)
     n = len(values)
@@ -53,8 +53,8 @@ def solve_motion_track(observations, displacements, errors, closed=False):
     error = np.asarray(errors, dtype=np.float64)
     observed_steps = np.diff(values, axis=0)
     residual = observed_steps - steps[: n - 1]
-    variance = max(1 / 12, float(np.median(residual**2)))
-    weights = variance / (error + 1 / 12)
+    variance = max(noise, float(np.median(residual**2)))
+    weights = variance / (error + noise)
     diagonal = np.ones(n)
     adjacent = weights[: n - 1]
     diagonal[:-1] += adjacent
@@ -91,48 +91,43 @@ def solve_motion_track(observations, displacements, errors, closed=False):
     return result - correction.reshape((n,) + (1,) * (values.ndim - 1)) * factor
 
 
-def transport_contacts(points, pairs, closed):
+def transport_rig(points, geometries, pairs, closed, radius, axes=None):
+    """Register translation and rotation from the same material patch."""
     points = np.asarray(points, dtype=np.float64)
-    displacements, errors = [], []
+    displacements, rotations, errors = [], [], []
+    angles = None if axes is None else np.unwrap(np.arctan2(
+        np.asarray(axes)[:, 1], np.asarray(axes)[:, 0]
+    ))
     for k, (forward, backward) in enumerate(pairs):
         j = (k + 1) % len(points)
-        f = sample_field(forward, points[k])
-        b = sample_field(backward, points[j])
-        displacements.append((f - b) / 2)
-        errors.append(float(np.dot(f + b, f + b)) / 4)
-    return solve_motion_track(points, displacements, errors, closed)
-
-
-def transport_axes(points, axes, radius, pairs, closed):
-    axes = np.asarray(axes, dtype=np.float64)
-    angles = np.unwrap(np.arctan2(axes[:, 1], axes[:, 0]))
-    displacements, errors = [], []
-
-    def rotation(vector, shifted):
-        return math.atan2(
-            vector[0] * shifted[1] - vector[1] * shifted[0], float(vector @ shifted)
+        r = radius if np.isscalar(radius) else (radius[k] + radius[j]) / 2
+        f, fa, fe = local_rigid_motion(
+            forward, backward, geometries[k], geometries[j], points[k], r
         )
-
-    for k, (forward, backward) in enumerate(pairs):
-        j = (k + 1) % len(points)
-        a, b = points[k], points[j]
-        u, v = axes[k] * radius / 2, axes[j] * radius / 2
-        f = rotation(u, u + sample_field(forward, a + u) - sample_field(forward, a))
-        r = rotation(v, v + sample_field(backward, b + v) - sample_field(backward, b))
-        delta = (f - r) / 2
-        if j == 0:
-            # Preserve the unwrapped winding when the source is cyclic.
+        b, ba, be = local_rigid_motion(
+            backward, forward, geometries[j], geometries[k], points[j], r
+        )
+        displacements.append((f - b) / 2)
+        error = (fe + be + float(np.sum((f + b)**2))) / 3
+        errors.append(error)
+        delta = (fa - ba) / 2
+        if angles is not None and j == 0:
             delta += 2 * math.pi * round((angles[0] - angles[k] - delta) / (2 * math.pi))
-        displacements.append(delta)
-        errors.append((f + r) ** 2 / 4)
-    result = solve_motion_track(angles, displacements, errors, closed)
-    return np.column_stack((np.cos(result), np.sin(result)))
+        rotations.append(delta)
+    positions = solve_motion_track(points, displacements, errors, closed)
+    if angles is None:
+        return positions
+    variance = 1 / (12 * radius**2)
+    orientation = solve_motion_track(
+        angles, rotations, np.asarray(errors) / radius**2, closed, noise=variance
+    )
+    return positions, np.column_stack((np.cos(orientation), np.sin(orientation)))
 
 
-def material_response(points, axes, radius, fps, unit, material, closed):
-    """Solve a damped, driven rotational mode at the native sample rate."""
+def joint_response(points, axes, radius, fps, unit, material, joint, reach, closed):
+    """Integrate the damped joint exactly over each native time interval."""
     n = len(points)
-    if n < 3 or not material["flex"]:
+    if n < 3 or joint == "fixed":
         return np.zeros(n)
     dt = 1 / fps
     acceleration = np.zeros_like(points)
@@ -141,31 +136,32 @@ def material_response(points, axes, radius, fps, unit, material, closed):
     else:
         acceleration[1:-1] = (points[2:] - 2 * points[1:-1] + points[:-2]) / dt**2
     tangent = np.column_stack((axes[:, 1], -axes[:, 0]))
-    force = -(acceleration * tangent).sum(axis=1) / radius
-    stiffness = unit / (radius * material["flex"])
-    damping = math.sqrt(stiffness) * (1 + material["roughness"])
-    denominator = 1 + dt * damping + dt**2 * stiffness
-    transition = np.array(
-        [
-            [1 - dt**2 * stiffness / denominator, dt / denominator],
-            [-dt * stiffness / denominator, 1 / denominator],
-        ]
+    length = radius * reach
+    force = -(acceleration * tangent).sum(axis=1) / length
+    # A hinge rotates a rigid object; a flexural joint bends its material.
+    compliance = material["flex"] if joint == "flex" else 1.0
+    stiffness = unit / (length * max(compliance, np.finfo(np.float32).eps))
+    decay = math.sqrt(stiffness) * (1 + material["roughness"]) / 2
+    frequency = math.sqrt(max(0.0, stiffness - decay**2))
+    identity = np.eye(2)
+    generator = np.array([[0.0, 1.0], [-stiffness, -2 * decay]])
+    transition = math.exp(-decay * dt) * (
+        math.cos(frequency * dt) * identity
+        + dt * np.sinc(frequency * dt / math.pi) * (generator + decay * identity)
     )
-    drive = np.array([dt**2, dt]) / denominator
+    drive = (identity - transition) @ np.array([1 / stiffness, 0.0])
     state = np.zeros(2)
     if closed:
         for f in force:
             state = transition @ state + drive * f
-        state = np.linalg.solve(np.eye(2) - np.linalg.matrix_power(transition, n), state)
+        state = np.linalg.solve(identity - np.linalg.matrix_power(transition, n), state)
     response = np.empty(n)
     for k, f in enumerate(force):
         response[k] = math.atan(state[0])
         state = transition @ state + drive * f
     if not closed:
-        # Shared/reversed source actions meet at their neutral material state.
         time = np.arange(n) * dt
-        settle = math.sqrt(stiffness)
-        response *= -np.expm1(-time * settle) * -np.expm1(-(time[-1] - time) * settle)
+        response *= -np.expm1(-time * decay) * -np.expm1(-(time[-1] - time) * decay)
     return response
 
 
@@ -179,10 +175,11 @@ def track_attachment_poses(
         measure_silhouette(render_pose_canvas(context, c, i)[0], xx, yy) for i in sequence
     ]
     requested = set().union(*(values for values in wanted.values()))
-    materials = {}
+    bindings = {}
     for role, _ in requested:
         for accessory in context.style["roles"][role]["accessories"]:
-            materials.setdefault(tuple(accessory["anchor"]), set()).add(accessory["material"])
+            key = accessory["binding"]
+            bindings.setdefault(key[0], set()).add(key)
 
     def flow(a, b):
         return (
@@ -202,12 +199,14 @@ def track_attachment_poses(
         closed = difference(geometries[-1], geometries[0]) <= float(np.median(adjacent))
         if closed:
             pairs.append(flow(geometries[-1], geometries[0]))
-    heads = transport_contacts(observations, pairs, closed)
+    heads = transport_rig(
+        observations, geometries, pairs, closed, [g["r"] * 0.57 for g in geometries]
+    )
     radii = [
         max(1.0, min(g["r"] * 0.57, float(sample_field(g["dist"], head))))
         for g, head in zip(geometries, heads)
     ]
-    observations = {mount: [] for mount in materials}
+    observations = {mount: [] for mount in bindings}
     for g, head, radius in zip(geometries, heads, radii):
         chart = project_body_coordinates(g, head, radius)
         for mount in materials:
@@ -223,13 +222,13 @@ def track_attachment_poses(
     for mount, data in observations.items():
         anchors, axes = zip(*data)
         radius = context.reference_radii[mount]
-        tracked = transport_contacts(anchors, pairs, closed)
-        orientations = transport_axes(anchors, axes, radius, pairs, closed)
+        tracked, orientations = transport_rig(anchors, geometries, pairs, closed, radius, axes)
         trajectories[mount] = (tracked, orientations, radius)
-        for material in materials[mount]:
-            responses[mount, material] = material_response(
+        for key in bindings[mount]:
+            _, material, joint, reach = key
+            responses[key] = joint_response(
                 tracked, orientations, radius, c["fps"], context.unit,
-                context.style["materials"][material], closed,
+                context.style["materials"][material], joint, reach, closed,
             )
     del pairs, observations
     for k, i in enumerate(sequence):

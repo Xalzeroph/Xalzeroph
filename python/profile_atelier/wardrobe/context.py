@@ -43,7 +43,14 @@ class WardrobeContext:
                 accessory["ends"] = np.cumsum([0] + [len(part["points"]) for part in paths])
                 accessory["stroke"] = max((part.get("width", 0.0) for part in paths), default=0.0)
                 distance = np.linalg.norm(vertices, axis=1)
-                accessory["bend"] = (distance / max(float(distance.max()), 1e-6)) ** 2
+                reach = max(float(distance.max()), 1e-6)
+                # The attachment is a root bone; flexible vertices carry a
+                # continuous influence from that root to the free boundary.
+                accessory["bend"] = (distance / reach) ** 2
+                accessory["binding"] = (
+                    tuple(accessory["anchor"]), accessory["material"],
+                    accessory["joint"], reach * accessory["scale"],
+                )
 
         # One anatomical ruler for every native action and every appearance.
         reference = clips["idle_belly"]
