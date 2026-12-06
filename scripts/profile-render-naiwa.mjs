@@ -1075,34 +1075,13 @@ function loopPhase(runs,j,c,motion){
  }
  return {count,start,lo,n};
 }
-// Encode an action's native sample cycle once. Syncbase timing repeats the
-// finite run at the colony period; all offsets are absolute and script-free.
-function cycleValues(sequence,coordinate){
- const values=sequence.map(coordinate);
- const uniform=' values="'+values.join(';')+'"';
- const changed=values.map((v,i)=>[v,i]).filter(([v,i])=>!i||v!==values[i-1]);
- if(changed.length===1)return ' values="'+changed[0][0]+'"';
- const sparse=' values="'+changed.map(v=>v[0]).join(';')+'" keyTimes="'+changed.map(v=>precision(v[1]/values.length)).join(';')+'"';
- return sparse.length<uniform.length?sparse:uniform;
-}
-const clockValue=t=>t.toFixed(9).replace(/\.?0+$/,'');
-function runTrack(run,coordinate,total,phase,id){
- const clock=sec(total);
- const start=clock*precision(run.at/total);
- const span=clock*(precision((run.at+run.duration)/total)-precision(run.at/total));
- const offset=((start-sec(phase))%clock+clock)%clock;
- const begin=offset+span>clock?offset-clock:offset;
- const cycle=span*run.sequence.length/run.count;
- return '<animateTransform id="'+id+'" attributeName="transform" type="translate" calcMode="discrete"'+cycleValues(run.sequence,coordinate)+
-  ' dur="'+clockValue(cycle)+'s" repeatCount="'+(run.count/run.sequence.length)+'" begin="'+clockValue(begin)+'s;'+id+'.end+'+clockValue(clock-span)+'s"/>';
-}
 // The frame rectangle is a native SVG viewport. Its one-to-one viewBox
 // preserves atlas coordinates and avoids a separately resolved clip resource.
 const frameViewport=(c,body,attrs='')=>'<svg'+attrs+' x="'+c.x+'" y="'+c.y+'" width="'+c.w+'" height="'+c.h+'" viewBox="'+[c.x,c.y,c.w,c.h].join(' ')+'" overflow="hidden">'+body+'</svg>';
 // Decouple native motion time from visible texture updates. Minimize
 // squared registered appearance error within each sample cell; hold the
 // previous texture when the improvement is below a source-derived noise floor.
-// Whole gait cycles retain their compact repeated SMIL representation.
+// All visible textures share the same absolute repeating actor clock.
 function sampleAction(sequence,count,duration,c,descriptor){
  const repeats=count%sequence.length===0?count/sequence.length:1;
  const nativeCount=count/repeats,span=duration/repeats;
@@ -1163,7 +1142,7 @@ function footage(segments,manifest,motion){
  }
  return footageCache.get(segments);
 }
-function clipTracks(runs,indices,name,facing,total,selected,actor,actorMotion,delivery){
+function clipTracks(runs,indices,facing,total,selected,actorMotion,delivery){
  const coordinate=i=>{const index=delivery.index?.[i]??i;return (delivery.x-(index%delivery.columns)*delivery.w)+' '+(delivery.y-Math.floor(index/delivery.columns)*delivery.h);};
  const actions=[],visible=[];
  for(const j of indices){
@@ -1174,13 +1153,11 @@ function clipTracks(runs,indices,name,facing,total,selected,actor,actorMotion,de
  const initial=visible.some(v=>v[0]===0&&v[1]==='inline');
  if(!initial)visible.push([0,'none']);
  const index=actions[0].sequence[0];
- // Choose the smaller exact encoding for each axis. Short actions benefit
- // from one sparse track; repeated footage benefits from native SMIL cycles.
+ // A single absolute periodic track is authoritative. Independent
+ // end-event chains can stop advancing in SVG image documents after a
+ // suspended/offscreen interval. The texture phase is derived from the same
+ // clock as motion and visibility, without event delivery or accumulated drift.
  const constant=actions.every(v=>v.sequence.every(frame=>frame===index));
- const compact=constant?'':actions.map(v=>runTrack(v,coordinate,total,actor.phase,
-  'naiwa-frame-'+actor.id+'-'+name+'-'+(facing===1?'r':'l')+'-'+v.j)).join('');
- // Stream the candidate expansion instead of retaining a second complete
- // copy. A repeated native frame has the same coordinates on every use.
  const coordinates=new Map();
  function* entries(){
   for(const v of actions)for(let i=0;i<v.count;i++){
@@ -1189,8 +1166,7 @@ function clipTracks(runs,indices,name,facing,total,selected,actor,actorMotion,de
    yield [v.at+v.duration*i/v.count,coordinates.get(frame)];
   }
  }
- const expanded=constant?'':track('animateTransform','transform',entries(),total,{type:'translate',discrete:true});
- const texture=expanded.length<=compact.length?expanded:compact;
+ const texture=constant?'':track('animateTransform','transform',entries(),total,{type:'translate',discrete:true});
  const initialDisplay=initial?'inline':'none',display=track('animate','display',visible,total,{discrete:true});
  // Identical actor/clip schedules share the ancestor's effective display.
  const shared=initialDisplay===actorMotion.initial&&display===actorMotion.display;
@@ -1212,14 +1188,14 @@ function compileActorProgram(size,actors,duration,manifest,motion,wardrobe){
   const {runs,actions}=footage(a.segments,manifest,motion),m=motionTracks(a.segments,duration),used=new Map();
   for(const [j,v] of runs.entries()){
    const facing=visualFacing(v),delivery=wardrobe[a.attire??a.role??'native']?.[v.clip]??manifest.clips[v.clip],key=delivery.file+'|'+facing;
-   if(!used.has(key))used.set(key,{name:v.clip,facing,delivery,indices:[]});
+   if(!used.has(key))used.set(key,{facing,delivery,indices:[]});
    used.get(key).indices.push(j);
   }
   const actor='<g data-naiwa-actor="'+a.id+'"'+(a.role?' data-naiwa-role="'+a.role+'"':'')+(a.attire?' data-naiwa-attire="'+a.attire+'"':'')+(a.anchored?' data-naiwa-anchored="true"':'')+' display="'+m.initial+'">'+m.display+
    '<g transform="translate('+m.p+')">'+m.translate+
    '<g transform="rotate('+m.r+')">'+m.rotate+
    '<g transform="scale('+scale+')"><ellipse cx="0" cy="0" rx="'+(manifest.clips.idle_belly.w*.42)+'" ry="'+fmt(manifest.clips.crawl.h*.065)+'" fill="#000" opacity="NAIWA_SHADOW"/>'+
-   [...used.values()].map(({name,facing,delivery,indices})=>clipTracks(runs,indices,name,facing,duration,actions,a,m,delivery)).join('')+
+   [...used.values()].map(({facing,delivery,indices})=>clipTracks(runs,indices,facing,duration,actions,m,delivery)).join('')+
    '</g></g></g></g>';
   return actor.replace(/<(animate(?:Transform)?)\b(?![^>]*\bbegin=)/g,'<$1 begin="-'+sec(a.phase)+'s"');
  }).join('');

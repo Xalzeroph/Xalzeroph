@@ -24,7 +24,10 @@ export function contributionScene(days,from,mobile=false){
  const weighted=[0],dist=[0];
  for(let i=1;i<worldPath.length;i++){const a=worldPath[i-1],b=worldPath[i];dist.push(dist.at(-1)+Math.hypot(...b.map((v,k)=>v-a[k])));}
  for(let i=1;i<route.length;i++){const a=route[i-1],b=route[i];weighted.push(weighted.at(-1)+(dist[b.pathIndex]-dist[a.pathIndex])*(a.v?.count||b.v?.count?1:.18));}
- const travel=.94,active=cells.filter(v=>v.count>0).length,duration=Math.max(10,route.length*.04+active*.14),total=weighted.at(-1)||1;
+ // Reserve one ordinary route sample for the terminal state, not a fixed
+ // fraction of the entire annual animation. The final observation remains
+ // visible without a long motionless tail.
+ const travel=(route.length-1)/route.length,active=cells.filter(v=>v.count>0).length,duration=Math.max(10,route.length*.04+active*.14),total=weighted.at(-1)||1;
  const phases=weighted.map(v=>travel*v/total);
  return {cells,route,worldPath,weeks,maximum,offset,bands,bandWeeks,monthMarkers,phases,travel,duration};
 }
