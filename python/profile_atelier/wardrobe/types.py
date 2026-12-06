@@ -57,7 +57,7 @@ class Accessory(TypedDict):
     vertices: NotRequired[FloatArray]
     ends: NotRequired[NDArray[np.intp]]
     stroke: NotRequired[float]
-    bend: NotRequired[FloatArray]
+    flex_frame: NotRequired[tuple[FloatArray, FloatArray, float]]
     binding: NotRequired[Binding]
 
 

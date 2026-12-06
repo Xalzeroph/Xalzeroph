@@ -68,6 +68,23 @@ def local_rigid_motion(forward, backward, source, target, point, radius):
     return delta, float(angle), error
 
 
+def temporal_surface(neighbor, outward, inward, grid, alpha, other_alpha, gray, other_gray):
+    """Pull adjacent depth evidence into the current skin coordinates."""
+    mapped = grid + outward
+
+    def warp(field):
+        return cv2.remap(
+            field, mapped, None, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT
+        )
+
+    cycle = outward + warp(inward)
+    error = np.sum(cycle**2, axis=2)
+    contrast = (gray.astype(np.float32) - warp(other_gray).astype(np.float32)) / 255
+    # Spatial and photometric quantization set the two noise scales.
+    weight = alpha * warp(other_alpha) / (1 + 12 * error + contrast**2 * 255)
+    return warp(neighbor) * weight, weight
+
+
 def image_gradient(im: FloatArray) -> tuple[FloatArray, FloatArray]:
     im = np.asarray(im, dtype=np.float32)
     return cv2.Sobel(im, cv2.CV_32F, 1, 0, ksize=3, scale=0.125), cv2.Sobel(

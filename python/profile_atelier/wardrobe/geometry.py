@@ -74,8 +74,16 @@ def measure_silhouette(im, x, y):
         candidates.append(h)
         evidence.append(strength)
     gray = np.rint(np.clip((0.75 * lum + 0.25) * alpha, 0, 1) * 255).astype(np.uint8)
+    # Internal hands and overlapping limbs need not touch the silhouette.
+    # Estimate their dark contrast against a broad local skin/background
+    # field, in addition to the existing geometric evidence.
+    background = cv2.GaussianBlur(lum * alpha, (0, 0), r / 2) / np.maximum(
+        cv2.GaussianBlur(alpha, (0, 0), r / 2), 1 / 255
+    )
+    contrast = np.maximum(0.0, background - lum) / np.maximum(background, 1 / 255)
     return {
         "gray": gray,
+        "contrast": contrast.astype(np.float32),
         "alpha": alpha,
         "mask": mask,
         "dist": dist,
@@ -225,11 +233,23 @@ def anatomical_surfaces(g, head, radius, x, y):
     thickness = g["dist"] / g["r"]
     body = thickness
     head_support = smoothstep(1.6, 0.75, np.hypot(dx, dy) / radius)
-    limb_support = (
+    posterior = smoothstep(0.0, 1.0, along / radius)
+    outer = (
         smoothstep(0.55, 1.25, np.abs(across) / g["r"])
         * smoothstep(0.75, 0.2, thickness)
-        * smoothstep(0.0, 1.0, along / radius)
+        * posterior
     )
+    interior = (
+        g["alpha"] * smoothstep(0.15, 0.45, thickness)
+        * smoothstep(0.0, 0.5, np.abs(across) / radius)
+        * smoothstep(0.5, 1.5, along / radius)
+    )
+    contrast = g["contrast"]
+    noise = max(1 / 255, math.sqrt(float(
+        np.sum(interior * contrast**2) / max(float(interior.sum()), 1e-6)
+    )))
+    hands = smoothstep(noise, 2 * noise, contrast) * interior
+    limb_support = np.maximum(outer, hands)
     face = body + head_support
     limb = body + limb_support
     return {

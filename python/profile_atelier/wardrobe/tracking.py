@@ -1,6 +1,7 @@
 """Sequence-level head tracking and local attachment registration."""
 
 import math
+from functools import lru_cache
 from collections.abc import Iterator
 import numpy as np
 from .context import WardrobeContext
@@ -11,7 +12,10 @@ from .geometry import (
     observe_mount,
     anatomical_surfaces,
 )
-from .optics import estimate_optical_flow, sample_field, sample_fields, image_gradient, local_rigid_motion
+from .optics import (
+    estimate_optical_flow, sample_field, sample_fields, image_gradient,
+    local_rigid_motion, temporal_surface,
+)
 from .types import AttachmentPose, SourceClip
 
 
@@ -320,7 +324,41 @@ def track_attachment_poses(
                 tracked, orientations, radius, c["fps"], context.unit,
                 context.style["materials"][material], joint, reach, closed, pinned,
             )
-    del pairs, observations
+    del observations
+    grid = np.stack((xx, yy), axis=2)
+
+    @lru_cache(maxsize=3)
+    def surface(k):
+        return anatomical_surfaces(geometries[k], heads[k], radii[k], xx, yy)
+
+    def registered_surfaces(k):
+        fields = surface(k)
+        g = geometries[k]
+        evidence = fields["limb"] - fields["body"]
+        total = evidence.copy()
+        weights = np.ones_like(evidence)
+        neighbors = []
+        if k > 0 or closed:
+            neighbors.append(((k - 1) % len(sequence), *reversed(pairs[k - 1])))
+        if k + 1 < len(sequence) or closed:
+            neighbors.append(((k + 1) % len(sequence), *pairs[k]))
+        for j, outward, inward in neighbors:
+            other = surface(j)
+            q = geometries[j]
+            transported, confidence = temporal_surface(
+                other["limb"] - other["body"], outward, inward, grid,
+                g["alpha"], q["alpha"], g["gray"], q["gray"],
+            )
+            total += transported
+            weights += confidence
+        limb = fields["body"] + total / weights
+        return {
+            "body": fields["body"],
+            "head": fields["head"],
+            "limb": limb,
+            "native": np.maximum(fields["head"], limb),
+        }
+
     shift = np.array([context.pad, context.pad], dtype=np.float32)
     for k, i in enumerate(sequence):
         if i not in wanted:
@@ -341,7 +379,9 @@ def track_attachment_poses(
                 * g["alpha"][q]
             )
             direction = np.array([float((gx[q] * support).sum()), float((gy[q] * support).sum())])
-            direction /= max(float(np.linalg.norm(direction)), 1e-6)
+            # A weak or symmetric luminance gradient supplies little
+            # lighting evidence; do not amplify it to a unit direction.
+            direction /= max(float((np.hypot(gx[q], gy[q]) * support).sum()), 1e-6)
             contacts[mount] = (anchor + shift, normal, physical_radius, direction)
         yield i, dict(
             contacts=contacts,
@@ -350,6 +390,6 @@ def track_attachment_poses(
             sway={key: float(value[k]) for key, value in responses.items()},
             surfaces={
                 name: np.pad(field, context.pad)
-                for name, field in anatomical_surfaces(g, head, radius, xx, yy).items()
+                for name, field in registered_surfaces(k).items()
             },
         )

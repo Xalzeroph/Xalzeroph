@@ -31,6 +31,23 @@ def linear_to_srgb(x):
 SRGB8 = srgb_to_linear(np.arange(256, dtype=np.float32) / 255)
 
 
+def bend_coordinates(coordinates, axis, reach, angle):
+    """Transport rigid cross sections along an inextensible circular arc."""
+    s, t = coordinates.T
+    width = float(np.abs(t).max())
+    curvature = angle / reach
+    if width > 0:
+        # Keep the inner offset curve regular: |curvature * width| < 1.
+        curvature = np.tanh(curvature * width) / width
+    theta = curvature * s
+    longitudinal = s * np.sinc(theta / np.pi) - t * np.sin(theta)
+    transverse = (
+        0.5 * curvature * s**2 * np.sinc(theta / (2 * np.pi))**2
+        + t * np.cos(theta)
+    )
+    return np.column_stack((longitudinal, transverse)) @ axis.T
+
+
 def composite_accessories(
     context: "WardrobeContext",
     im: Image.Image,
@@ -75,10 +92,13 @@ def composite_accessories(
         vertices = accessory["vertices"]
         angle = pose["sway"][accessory["binding"]]
         if accessory["joint"] == "flex":
-            angle = angle * accessory["bend"]
-        cosine, sine = np.cos(angle), np.sin(angle)
-        u = vertices[:, 0] * cosine - vertices[:, 1] * sine
-        v = vertices[:, 0] * sine + vertices[:, 1] * cosine
+            u, v = bend_coordinates(*accessory["flex_frame"], angle).T
+        elif accessory["joint"] == "hinge":
+            cosine, sine = np.cos(angle), np.sin(angle)
+            u = vertices[:, 0] * cosine - vertices[:, 1] * sine
+            v = vertices[:, 0] * sine + vertices[:, 1] * cosine
+        else:
+            u, v = vertices.T
         normalized = np.column_stack((bx * u + ax * v, by * u + ay * v))
         # The physical size is fixed in the common reference pose. The
         # registered canvas has a catalog-derived swept ornament margin.

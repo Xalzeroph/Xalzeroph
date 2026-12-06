@@ -50,9 +50,20 @@ class WardrobeContext:
                 accessory["stroke"] = max((part.get("width", 0.0) for part in paths), default=0.0)
                 distance = np.linalg.norm(vertices, axis=1)
                 reach = max(float(distance.max()), 1e-6)
-                # The attachment is a root bone; flexible vertices carry a
-                # continuous influence from that root to the free boundary.
-                accessory["bend"] = (distance / reach) ** 2
+                if accessory["joint"] == "flex":
+                    # The neutral axis is fitted to the actual authored shape,
+                    # with its origin at the attachment root.
+                    _, axes = np.linalg.eigh(vertices.T @ vertices)
+                    longitudinal = axes[:, -1]
+                    if longitudinal @ vertices[int(distance.argmax())] < 0:
+                        longitudinal = -longitudinal
+                    axis = np.column_stack((
+                        longitudinal, [-longitudinal[1], longitudinal[0]]
+                    ))
+                    coordinates = vertices @ axis
+                    accessory["flex_frame"] = (
+                        coordinates, axis, max(float(np.abs(coordinates[:, 0]).max()), 1e-6)
+                    )
                 accessory["binding"] = (
                     tuple(accessory["anchor"]), accessory["material"],
                     accessory["joint"], reach * accessory["scale"],
@@ -84,7 +95,13 @@ class WardrobeContext:
                     radii[mount] = observe_mount(
                         geometry, chart, head, head_radius, mount
                     )[2]
-                extent = float(np.linalg.norm(accessory["vertices"], axis=1).max())
+                if accessory["joint"] == "flex":
+                    coordinates, _, _ = accessory["flex_frame"]
+                    # A bent cross section cannot exceed its neutral-axis
+                    # arc distance plus its transverse offset.
+                    extent = float(np.abs(coordinates).sum(axis=1).max())
+                else:
+                    extent = float(np.linalg.norm(accessory["vertices"], axis=1).max())
                 radius = radii[mount] * accessory["scale"]
                 thickness = style["materials"][accessory["material"]]["thickness"]
                 reach = max(reach, radius * (extent + accessory["stroke"] / 2 + 4 * thickness))
