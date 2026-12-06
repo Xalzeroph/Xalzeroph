@@ -1148,7 +1148,7 @@
       }
     },
     ".github": {
-      "fingerprint": "2026-12-06T19:43:53Z|main",
+      "fingerprint": "2026-12-06T20:01:01Z|main",
       "result": {
         "technologies": [
           "Python"
@@ -1157,34 +1157,34 @@
         "manifests": [],
         "declarations": [],
         "sourceTree": {
-          "sha": "2a2cdedf6ceac7c1c7f3a39cb431380775a5bc0c",
-          "files": 40,
-          "bytes": 268965,
+          "sha": "1ac99fc4c0ae26ec45e0c511de5a1182ee86ef8b",
+          "files": 41,
+          "bytes": 289986,
           "groups": [
             {
               "path": ".",
               "files": 10,
-              "bytes": 16029
+              "bytes": 16347
             },
             {
               "path": ".github",
               "files": 9,
-              "bytes": 11350
+              "bytes": 12018
             },
             {
               "path": "governance",
-              "files": 8,
-              "bytes": 73720
+              "files": 9,
+              "bytes": 90473
             },
             {
               "path": "standards",
               "files": 6,
-              "bytes": 20648
+              "bytes": 23853
             },
             {
               "path": "templates",
               "files": 3,
-              "bytes": 586
+              "bytes": 663
             },
             {
               "path": "presets",
@@ -1201,31 +1201,31 @@
         "references": null,
         "workflowHealth": {
           "sample": 10,
-          "completed": 10,
-          "successes": 10,
+          "completed": 9,
+          "successes": 9,
           "failures": 0,
           "successRate": 1,
-          "latestStatus": "completed",
-          "latestConclusion": "success",
-          "latestAt": "2026-12-06T19:44:32Z",
-          "latestUrl": "https://github.com/Xalzeroph/.github/actions/runs/47693227753"
+          "latestStatus": "queued",
+          "latestConclusion": "",
+          "latestAt": "2026-12-06T20:01:38Z",
+          "latestUrl": "https://github.com/Xalzeroph/.github/actions/runs/47694951267"
         }
       }
     }
   },
   "requests": {
     "https://api.github.com/repos/Xalzeroph/.github/git/trees/main?recursive=1": {
-      "etag": "W/\"4ba6ee4834d90172e98fa06bd2cb59a34c594413b9383826becff315977e03c7\"",
+      "etag": "W/\"b288bafd933c4089c0fc570f8dda951f1277241975b71a1e063f5402be2a219b\"",
       "payload": {
-        "sha": "2a2cdedf6ceac7c1c7f3a39cb431380775a5bc0c",
-        "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/2a2cdedf6ceac7c1c7f3a39cb431380775a5bc0c",
+        "sha": "1ac99fc4c0ae26ec45e0c511de5a1182ee86ef8b",
+        "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/1ac99fc4c0ae26ec45e0c511de5a1182ee86ef8b",
         "tree": [
           {
             "path": ".github",
             "mode": "040000",
             "type": "tree",
-            "sha": "dc58ff2c5872e87448655a9fe70d2fac921efef7",
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/dc58ff2c5872e87448655a9fe70d2fac921efef7"
+            "sha": "8f34109a2954f14ba0a56f794d189211d229d46b",
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/8f34109a2954f14ba0a56f794d189211d229d46b"
           },
           {
             "path": ".github/ISSUE_TEMPLATE",
@@ -1278,16 +1278,16 @@
             "path": ".github/workflows",
             "mode": "040000",
             "type": "tree",
-            "sha": "b1f63a5058eae9b84edf96c638d92ad91e735720",
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/b1f63a5058eae9b84edf96c638d92ad91e735720"
+            "sha": "4f5fb47001c1d92c9b0b9a191019e8fb11f80fb5",
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/4f5fb47001c1d92c9b0b9a191019e8fb11f80fb5"
           },
           {
             "path": ".github/workflows/audit.yml",
             "mode": "100644",
             "type": "blob",
-            "sha": "2b843ce73e558af202caa723ad09662d667f3a5d",
-            "size": 5928,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/2b843ce73e558af202caa723ad09662d667f3a5d"
+            "sha": "c0084a1ccc870217923528f3e825481c47d2a134",
+            "size": 6596,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/c0084a1ccc870217923528f3e825481c47d2a134"
           },
           {
             "path": ".github/workflows/python.yml",
@@ -1317,9 +1317,9 @@
             "path": ".gitignore",
             "mode": "100644",
             "type": "blob",
-            "sha": "b8488e04fcecb2d46bf08f745417c7e2e6834bdf",
-            "size": 150,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/b8488e04fcecb2d46bf08f745417c7e2e6834bdf"
+            "sha": "3fd4dff63457c90cbabe81eb587b8e3a26eee122",
+            "size": 174,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/3fd4dff63457c90cbabe81eb587b8e3a26eee122"
           },
           {
             "path": "AI_POLICY.md",
@@ -1357,9 +1357,9 @@
             "path": "README.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "36049d9fd0b86f87e32dd49a83172fc83da2119e",
-            "size": 5536,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/36049d9fd0b86f87e32dd49a83172fc83da2119e"
+            "sha": "46b84cf0e78debb95bb8086c3800b9db960cb5f4",
+            "size": 5830,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/46b84cf0e78debb95bb8086c3800b9db960cb5f4"
           },
           {
             "path": "SECURITY.md",
@@ -1397,40 +1397,48 @@
             "path": "governance",
             "mode": "040000",
             "type": "tree",
-            "sha": "16293e151d4a88432bca0958eca8c1b5567a2550",
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/16293e151d4a88432bca0958eca8c1b5567a2550"
+            "sha": "20171b6a3f3279b769257fddb4aec9ee65da7f6d",
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/20171b6a3f3279b769257fddb4aec9ee65da7f6d"
           },
           {
             "path": "governance/capabilities.py",
             "mode": "100644",
             "type": "blob",
-            "sha": "998635b30a8f3d7f153622c0c0919bafff0efb50",
-            "size": 23231,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/998635b30a8f3d7f153622c0c0919bafff0efb50"
+            "sha": "c2c38b122f8740f6da241f021b0e79364ebf63b2",
+            "size": 32260,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/c2c38b122f8740f6da241f021b0e79364ebf63b2"
+          },
+          {
+            "path": "governance/evidence.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "697774d0ec6ae73f891ec936f5632d0622f629e4",
+            "size": 3294,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/697774d0ec6ae73f891ec936f5632d0622f629e4"
           },
           {
             "path": "governance/fleet.json",
             "mode": "100644",
             "type": "blob",
-            "sha": "fc5df37924bb689d4c9c91c7069f7e72e1c3db1c",
-            "size": 3947,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/fc5df37924bb689d4c9c91c7069f7e72e1c3db1c"
+            "sha": "5f6d93af11e1a1c1f7ea73c73860020f5c7a3524",
+            "size": 4574,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/5f6d93af11e1a1c1f7ea73c73860020f5c7a3524"
           },
           {
             "path": "governance/fleet.py",
             "mode": "100644",
             "type": "blob",
-            "sha": "18abde1b4877074298eb437aa9a5d075d1ff4583",
-            "size": 11251,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/18abde1b4877074298eb437aa9a5d075d1ff4583"
+            "sha": "65b2403b6c51afd68ca017c13259fb374ec8a952",
+            "size": 15142,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/65b2403b6c51afd68ca017c13259fb374ec8a952"
           },
           {
             "path": "governance/inventory.py",
             "mode": "100644",
             "type": "blob",
-            "sha": "03d229502bd9a01d3064e1fb58987e7cc875fba1",
-            "size": 17238,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/03d229502bd9a01d3064e1fb58987e7cc875fba1"
+            "sha": "e13e5641ff06bccfb38ecf4d3cb7a81cff5b6460",
+            "size": 17150,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/e13e5641ff06bccfb38ecf4d3cb7a81cff5b6460"
           },
           {
             "path": "governance/marketplace.py",
@@ -1514,8 +1522,8 @@
             "path": "standards",
             "mode": "040000",
             "type": "tree",
-            "sha": "63542f021eae71b2793035b5f075c81530a17ad9",
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/63542f021eae71b2793035b5f075c81530a17ad9"
+            "sha": "0aa82c369eab1b4d44f96eaa4a833af10d538505",
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/0aa82c369eab1b4d44f96eaa4a833af10d538505"
           },
           {
             "path": "standards/engineering.md",
@@ -1529,25 +1537,25 @@
             "path": "standards/fleet-organization.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "e6d2eddc1cf9c1e728c9f65964cbc5ae46341c8d",
-            "size": 4372,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/e6d2eddc1cf9c1e728c9f65964cbc5ae46341c8d"
+            "sha": "c39b3cca288013b5aaac7e2e458f96221629ae8f",
+            "size": 5618,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/c39b3cca288013b5aaac7e2e458f96221629ae8f"
           },
           {
             "path": "standards/github-app.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "a2d2823b1ab9d8d9d455d030e3dc9f7e9d55328b",
-            "size": 3991,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/a2d2823b1ab9d8d9d455d030e3dc9f7e9d55328b"
+            "sha": "d511c0899e4041ea128899a9335b49657061ff52",
+            "size": 4899,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/d511c0899e4041ea128899a9335b49657061ff52"
           },
           {
             "path": "standards/marketplace-research.md",
             "mode": "100644",
             "type": "blob",
-            "sha": "2d77bb42c1daea4b27127d52e77addf058a074a6",
-            "size": 9054,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/2d77bb42c1daea4b27127d52e77addf058a074a6"
+            "sha": "ba79d8b8f1af030651e0164fcbcbcbd86c0c971f",
+            "size": 10105,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/ba79d8b8f1af030651e0164fcbcbcbd86c0c971f"
           },
           {
             "path": "standards/research.md",
@@ -1569,16 +1577,16 @@
             "path": "templates",
             "mode": "040000",
             "type": "tree",
-            "sha": "53324fcccf488eb1a32c3912248c82cc416a496b",
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/53324fcccf488eb1a32c3912248c82cc416a496b"
+            "sha": "774faab3937fd0fd1cb153b4a8fa3b3abd270298",
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/trees/774faab3937fd0fd1cb153b4a8fa3b3abd270298"
           },
           {
             "path": "templates/governance.json",
             "mode": "100644",
             "type": "blob",
-            "sha": "51cfa15a63628c5ac01b3b278094504283545a72",
-            "size": 142,
-            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/51cfa15a63628c5ac01b3b278094504283545a72"
+            "sha": "994687afb4e8e5c216d7a2c0f3f8dd31add50cdd",
+            "size": 219,
+            "url": "https://api.github.com/repos/Xalzeroph/.github/git/blobs/994687afb4e8e5c216d7a2c0f3f8dd31add50cdd"
           },
           {
             "path": "templates/python",
@@ -1665,7 +1673,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/main?recursive=1": {
-      "etag": "W/\"349f5152ff161d24935ebfb5b18494b8551dab1399ff3bc56c969b6380e11495\"",
+      "etag": "W/\"23bb19a8b251451f5d4263264d372561a40523a7add9027553e14037d9285a59\"",
       "payload": {
         "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
         "url": "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/61e1d261cd4529868e6c0601ac5f7612e4a93436",
@@ -4074,7 +4082,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/main?recursive=1": {
-      "etag": "W/\"8375aabc813478c3b9959fb6c04e2d6d63c0cac53e8e050cf376693bb063f6fe\"",
+      "etag": "W/\"fe491bf4ee81e517ee6344bfdd92fde24a05ef53e16ee975d3a052709bc1f516\"",
       "payload": {
         "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
         "url": "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/afde4a493fa11311e56b4cf164f56c37940869f4",
@@ -6462,7 +6470,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/master?recursive=1": {
-      "etag": "W/\"e5ce490ce9a7c407f2666f05b1d3ee6b670a74756d7fd29c90a2a98013bd9297\"",
+      "etag": "W/\"46d4c38ae885bddd158b55c8a8cc37ca2ae85a8a93693fa90a914b976c4a24d4\"",
       "payload": {
         "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
         "url": "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
@@ -18314,7 +18322,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/main?recursive=1": {
-      "etag": "W/\"5faaef1417134bc9b36ded3da5548e4f0da5b8ef2c6aec7ddc0dbf3a9c42f296\"",
+      "etag": "W/\"d1f9069c3b34e56a14e11081e19787b157bcffa6dcc452de8f908c24aceb7fc5\"",
       "payload": {
         "sha": "56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
         "url": "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
@@ -19033,7 +19041,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/main?recursive=1": {
-      "etag": "W/\"ad30eeb074e5874f8f8fa19c5c48d36545953753f58bd391b9fa2320d26232f2\"",
+      "etag": "W/\"3fb43227c3338ca475f9b771831fa9cd94cb326628cc6b7bc5e887a61985751e\"",
       "payload": {
         "sha": "21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
         "url": "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
@@ -56172,7 +56180,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/main?recursive=1": {
-      "etag": "W/\"7c92b9341ca549f73397d2455dbdb5bec602c2b8950e2f5b86efec8364c8aaea\"",
+      "etag": "W/\"97753735fa69d4309e3a46f0372daaa7b086b367ff374c0fe304c7a7732c7f40\"",
       "payload": {
         "sha": "d509073c5dba881df39c6dd9dbd2a37fc0702529",
         "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/d509073c5dba881df39c6dd9dbd2a37fc0702529",
@@ -56329,7 +56337,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/main?recursive=1": {
-      "etag": "W/\"e10e41ba72f5c685c4b1892bcc5b85e0ad4852793ccd47dbb18c958cdea3c913\"",
+      "etag": "W/\"fe0d9a25dd44ba03f565ce1bbfdee093598ea2ba694073cf076fdd8473d5ec9d\"",
       "payload": {
         "sha": "f434d771477c467da6baafee136aa107df998e07",
         "url": "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/f434d771477c467da6baafee136aa107df998e07",
