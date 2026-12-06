@@ -1,7 +1,7 @@
 import path from 'node:path';
 import {readTraces,summarizeTraces} from './profile-living-traces.mjs';
-import {observatoryArt} from './profile-render-living-traces.mjs';
-import {traceObservations,traceFeedback,livingTracesSection} from './profile-render-traces-native.mjs';
+import {colonyLifeArt} from './profile-render-living-traces.mjs';
+import {colonyLife,traceFeedback,livingTracesSection} from './profile-render-traces-native.mjs';
 import {fileURLToPath} from 'node:url';
 import {hash} from './profile-platform-utils.mjs';
 import {contributionScene} from './profile-contribution-scene.mjs';
@@ -42,11 +42,11 @@ export async function buildProfile(ROOT){
  const sources={header:hash(astronomy),icons:hash(JSON.stringify(octicons)),anchors,...Object.fromEntries(images)};
  const jobs=createRenderPlan({model,identity,panels,native,icons,octicons,sources});
  const nai=await compileNaiwaWorld(ROOT,pages,jobs,assets,signature,naiwaSignature);
- const observations=traceObservations(nai.world);
+ const life=colonyLife(nai.world,model.livingTraces);
  const presented={...model.livingTraces,feedback:traceFeedback(nai.world)};
  pages=traces.issue?nai.pages.map(([file,content])=>{const l=file==='README.md'?'en':'zh';return [file,content.replace(livingTracesSection(l,model.I,model.livingTraces),livingTracesSection(l,model.I,presented))];}):nai.pages;
  appendTraceCardJobs(jobs,presented);
- if(traces.issue)for(const theme of ['dark','light'])jobs.push({name:'living-traces-observatory-'+theme+'.svg',input:hash(JSON.stringify([model.livingTraces,observations])),render:()=>observatoryArt(theme,model.livingTraces,observations)});
+ if(traces.issue)for(const l of ['en','zh'])for(const theme of ['dark','light'])jobs.push({name:'living-traces-life-'+l+'-'+theme+'.svg',input:hash(JSON.stringify([l,theme,life])),render:()=>colonyLifeArt(l,theme,life)});
  const {reused,rendered}=await assets.execute(jobs,signature);
  const delivery=await compileSvgDelivery(ROOT,pages,assets,nai.deliveryGroups);
  pages=publishDeliveryUrls(ROOT,delivery.pages,D.identity);

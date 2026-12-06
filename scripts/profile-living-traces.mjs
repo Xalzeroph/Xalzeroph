@@ -329,15 +329,45 @@ export async function syncTraces(ROOT=root){
  await fs.writeFile(path.join(ROOT,stateFile),after+'\n');
  return true;
 }
-export function issueBody(repo){
+
+// The issue is one bilingual community, not two comment streams.
+// Examples are ordinary comments understood by the existing classifier.
+const issueInteractions=[
+ ['food','Feed','投喂','I give you a strawberry!','送给奶蛙一颗草莓！'],
+ ['plant','Grow','种植','I bring you a sunflower.','送给奶蛙一株向日葵。'],
+ ['toy','Play','玩耍','I give you a toy.','送给奶蛙一个玩具。'],
+ ['affection','Pet','亲密互动','A hug for the little frogs!','抱抱小奶蛙！'],
+ ['clothing','Dress','服饰','I give you a hat.','送给奶蛙一顶帽子。'],
+ ['facility','Build','建设','I bring you a bench.','送给奶蛙一张长椅。'],
+ ['keepsake','Remember','纪念','I give you a trophy.','送给奶蛙一个奖杯。'],
+ ['book','Share','分享','I give you a book.','送给奶蛙一本书籍。']
+];
+export function issueBody(repo,issue=1){
  const base='https://raw.githubusercontent.com/'+repo+'/refs/heads/main/assets/atelier/';
- return MARKER+'\n\n'+subtitle.en+'\n\n'+subtitle.zh+'\n\n'
- +'Welcome to the conversation. Say hello, share what you are working on, or simply leave a reaction.\n\n'
- +'欢迎在这里交流，分享你的想法与近况，或者留一个表情。\n\n'
- +'<details><summary>Colony observatory · 群落生态观测</summary>\n\n'
- +'<picture><source media="(prefers-color-scheme: dark)" srcset="'+base+'living-traces-observatory-dark.svg"><img src="'+base+'living-traces-observatory-light.svg" width="100%" alt="Colony observatory"></picture>\n\n'
- +'Comments and reactions are real GitHub interactions; frog activity is simulated. Gift records represent recognized intentions.\n\n留言与表情来自 GitHub，奶蛙活动为模拟轨迹；礼物记录代表识别到的赠礼意图。\n\n</details>';
+ const root='https://github.com/'+repo,profile='https://github.com/'+repo.split('/')[0],compose=root+'/issues/'+issue+'#issue-comment-box';
+ const sections=['en','zh'].map(l=>{
+  const L=(en,zh)=>l==='en'?en:zh;
+  const rows=issueInteractions.map(([kind,en,zh,enExample,zhExample])=>{
+   const label=byKind.get(kind);
+   return '| '+label[1]+' **'+L(en,zh)+'** | '+L(enExample,zhExample)+' |';
+  }).join('\n');
+  const picture='<picture><source media="(prefers-color-scheme: dark)" srcset="'+base+'living-traces-life-'+l+'-dark.svg"><img src="'+base+'living-traces-life-'+l+'-light.svg" width="100%" alt="'+L('Colony life — published simulation','群落生活——已发布的模拟状态')+'"></picture>';
+  return [
+   '## '+L('English','中文'),
+   subtitle[l],
+   L('This is a little meeting place for visitors, ideas and gifts. A greeting, a discovery or a conversation can become part of the colony.','这里是访客、想法与礼物相遇的小天地。一句问候、一次发现或一段交流，都可以成为群落的一部分。'),
+   '**['+L('Leave a comment','留下留言')+']('+compose+')** · ['+L('Visit the colony','回到奶蛙群落')+']('+profile+')',
+   '### '+L('Make yourself at home','和奶蛙一起生活'),
+   L('Write naturally in the comments or leave a GitHub reaction. You can share your work, exchange ideas, or try any of these interactions:','直接在评论区用自然语言交流，或留下 GitHub 表情回应即可。你可以分享自己的作品、交流想法，也可以尝试这些互动：'),
+   '| '+L('Interaction','互动方式')+' | '+L('Example comment','留言示例')+' |\n| :--- | :--- |\n'+rows,
+   L('A paper, repository, model or dataset link is welcome too. No commands or special syntax are needed.','也欢迎分享论文、仓库、模型或数据集链接。无需命令或特殊语法。'),
+   '<details>\n<summary><strong>'+L('Colony life','群落生活')+'</strong></summary>\n\n'+picture+'\n\n'+L('The card reflects the latest published simulation. Gifts appear after they are recognized; discoveries, consumption and other effects are shown only when recorded.','卡片反映最近一次已发布的模拟结果。系统识别到赠礼后才会展示物品，发现、消耗等反馈仅在有相应记录时出现。')+'\n\n</details>',
+   L('Comments and reactions are public GitHub interactions; the frogs and their activities are simulated. Changes reach the profile after its next successful update.','留言和表情是真实公开的 GitHub 互动，奶蛙及其活动为模拟。变化将在主页下一次成功更新后呈现。')
+  ].join('\n\n');
+ });
+ return MARKER+'\n\n[English](#english) · [中文](#中文)\n\n'+sections.join('\n\n---\n\n');
 }
+
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(process.argv[2]==='--sync'){
   let changed=false;

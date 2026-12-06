@@ -30,33 +30,6 @@ export function traceEntries(l,s){
  if(s.comments>s.recent.length)out.push({key:'more',action:L('View all comments ↗','查看全部留言 ↗')});
  return out;
 }
-export function traceObservations(world){
- const out={},authoritative=world.worlds[0];
- const remembered=Object.keys(authoritative.resourceHistory?.next??{}).length;
- const rememberedVisitors=new Set(Object.values(authoritative.resourceHistory?.next??{}).flatMap(row=>Object.values(row).map(r=>r.actor))).size;
- const consumed=authoritative.resourceActions?.filter(v=>v.verb==='consume').length??0;
- const foodStock=Object.keys(world.model.activity.visitor.giftSources??{}).filter(k=>k.startsWith('food:')&&!authoritative.resourceStock?.next?.[k]).length;
- for(const w of world.worlds){
-  let elapsed=0,moving=0,longest=0;
-  const clips=new Set();
-  for(const s of w.surfaces){
-   let run=0,end=-Infinity;
-   for(const v of s.intervals){
-    clips.add(v.clip);elapsed+=v.duration;
-    const moves=v.from.x!==v.to.x||v.from.y!==v.to.y;
-    if(moves){moving+=v.duration;run=0;}
-    else{run=(Math.abs(end-v.at)<1e-5?run:0)+v.duration;longest=Math.max(longest,run);}
-    end=v.at+v.duration;
-   }
-  }
-  const percent=(a,b)=>b?(100*a/b).toFixed(1)+'%':'—';
-  const resourcesByKind={};for(const r of w.resources??[])resourcesByKind[r.kind]={visits:0,seconds:0,actions:0};
-  for(const visit of w.resourceVisits??[]){const row=resourcesByKind[visit.kind];if(row){row.visits++;row.seconds+=visit.seconds;}}
-  for(const v of w.resourceActions??[]){const row=resourcesByKind[v.kind];if(row)row.actions++;}
-  out[[w.file,w.viewport,w.theme].join('|')]={population:w.population,residents:w.members.filter(a=>a.home).length,explorers:w.members.filter(a=>!a.home).length,visited:w.visitedSurfaces,eligible:w.eligible,coverage:percent(w.visitedSurfaces,w.eligible),moving:percent(moving,elapsed),stationary:longest.toFixed(1),clips:clips.size,encounters:w.encounters.length,social:w.reactions.length,period:w.duration.toFixed(1),resources:w.resources?.length??0,discoveries:w.resourceVisits?.length??0,remembered,rememberedVisitors,wearers:authoritative.giftedWardrobe?.length??0,resourceActions:w.resourceActions?.length??0,consumed,foodStock,resourcesByKind};
- }
- return out;
-}
 // Shared semantic tile partition. HTML percentages and SVG coordinates
 // are generated from the same rows; only explicit controls have links.
 export function traceBands(e){
@@ -87,4 +60,25 @@ export function livingTracesSection(l,I,s){
   slices.push(picture('living-traces-card-'+tile.key+'-'+l,alt,href,{inline:true,width:tile.width+'%'}));
  }
  return '<p id="living-traces" align="center">'+slices.join('')+'</p>';
+}
+
+export function colonyLife(world,summary){
+ const w=world.worlds[0],feedback=traceFeedback(world),statusOrder=['placed','visited','worn','consumed'];
+ const giftRows=[];
+ for(const [kind] of interactionCatalog){
+  const entry=summary.inventory?.[kind];if(!entry?.count)continue;
+  const counts=Object.fromEntries(statusOrder.map(k=>[k,0]));
+  let recorded=0;
+  for(const byKind of Object.values(feedback)){
+   const status=byKind[kind];
+   if(status&&Object.hasOwn(counts,status)){counts[status]++;recorded++;}
+  }
+  // Only existing recognized gift records are counted; the unrecorded
+  // remainder is an intention rather than a claimed completed action.
+  giftRows.push({kind,count:entry.count,status:counts,pending:Math.max(0,entry.count-recorded)});
+ }
+ const memory=w.memory?.next?.individual??{};
+ const relationships=Array.isArray(w.relationships)?w.relationships.length:Object.keys(w.relationships??{}).length;
+ const verbs={};for(const e of w.resourceActions??[])verbs[e.verb]=(verbs[e.verb]??0)+1;
+ return {date:world.model.activity.asOf,population:w.population,places:w.visitedSurfaces,encounters:w.encounters?.length??0,relationships,learned:Object.values(memory).filter(v=>Object.keys(v).length).length,gifts:giftRows,verbs,visitors:summary.visitors,comments:summary.comments,reactions:summary.reactionCount+summary.commentReactions};
 }
