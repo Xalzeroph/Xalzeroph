@@ -242,7 +242,10 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Update profile data"
+          # Generated assets are content-addressed. Rename similarity
+          # detection is only a human-readable summary, not tree semantics.
+          git -c diff.renames=false commit --quiet -m "Update profile data"
+          echo "Generated profile commit: $(git rev-parse HEAD)"
           # Publication remains a normal fast-forward push. If the source
           # branch advances during the network transfer, the newer writer
           # owns publication; never force-push generated data over it.

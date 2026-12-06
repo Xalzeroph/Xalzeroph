@@ -14,7 +14,7 @@ def restore_frame(directory: Path, index: int) -> RegisteredFrame | None:
     with Image.open(file) as image:
         x, y = map(int, image.info["origin"].split())
         image.load()
-        return image.convert("RGBA"), x, y
+        return (image if image.mode == "RGBA" else image.convert("RGBA")), x, y
 
 
 def store_frame(directory: Path, index: int, frame: RegisteredFrame) -> None:
