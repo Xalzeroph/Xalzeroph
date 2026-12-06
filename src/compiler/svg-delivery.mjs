@@ -62,7 +62,7 @@ function visibility(pages) {
 // raster bytes into a self-contained public image document. Local IDs,
 // URL references and SMIL syncbases are scoped to their own scene.
 const textureTag =
-  /<image id="(naiwa-atlas-[^"]+)" width="([\d.]+)" height="([\d.]+)" href="(naiwa-texture-[a-f0-9]+\.webp)"\/>/g;
+  /<image id="(naiwa-atlas-[^"]+)" width="([\d.]+)" height="([\d.]+)" preserveAspectRatio="none" href="(naiwa-texture-[a-f0-9]+\.webp)"\/>/g;
 function qualifyScene(svg, prefix, textureIds) {
   const names = new Map(textureIds);
   for (const [, id] of svg.matchAll(/\bid="([^"]+)"/g))

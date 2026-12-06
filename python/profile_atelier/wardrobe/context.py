@@ -8,7 +8,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .types import AppearanceCatalog, FrameKey, RegisteredFrame, SourceClip, SourceManifest
+from .geometry import locate_body_contact, locate_limb_contact, measure_silhouette, project_body_coordinates
+from .optics import sample_field
+from .types import AppearanceCatalog, FrameKey, Mount, RegisteredFrame, SourceClip, SourceManifest
 
 
 @dataclass(slots=True)
@@ -21,6 +23,8 @@ class WardrobeContext:
     right: int
     bottom: int
     pad: int
+    unit: int
+    reference_radii: dict[Mount, float]
     sources: dict[str, Image.Image] = field(default_factory=dict)
     dressed: dict[FrameKey, RegisteredFrame] = field(default_factory=dict)
 
@@ -30,7 +34,6 @@ class WardrobeContext:
         clips = manifest["clips"]
         style: AppearanceCatalog = json.loads((root / "assets/naiwa/appearance.json").read_text(encoding="utf-8"))
         for role in style["roles"].values():
-            role["accessories"].sort(key=lambda accessory: accessory["depth"] != "rear")
             for accessory in role["accessories"]:
                 paths = accessory["paths"]
                 vertices = np.asarray(
@@ -39,14 +42,56 @@ class WardrobeContext:
                 accessory["vertices"] = vertices
                 accessory["ends"] = np.cumsum([0] + [len(part["points"]) for part in paths])
                 accessory["stroke"] = max((part.get("width", 0.0) for part in paths), default=0.0)
-                accessory["bend"] = np.maximum(0.0, -vertices[:, 1]) ** 2
+                distance = np.linalg.norm(vertices, axis=1)
+                accessory["bend"] = (distance / max(float(distance.max()), 1e-6)) ** 2
+
+        # One anatomical ruler for every native action and every appearance.
+        reference = clips["idle_belly"]
+        density = reference["rasterScale"]
+        width, height = reference["w"] * density, reference["h"] * density
+        index = reference["sequence"][0]
+        left = index % reference["columns"] * width
+        top = index // reference["columns"] * height
+        with Image.open(root / "assets/naiwa" / reference["file"]) as source:
+            image = source.convert("RGBA").crop((left, top, left + width, top + height))
+        image = image.resize((reference["w"], reference["h"]), Image.Resampling.LANCZOS)
+        yy, xx = np.indices((image.height, image.width), dtype=np.float32)
+        geometry = measure_silhouette(image, xx, yy)
+        head = geometry["candidates"][int(geometry["scores"].argmax())]
+        head_radius = max(
+            1.0, min(geometry["r"] * 0.57, float(sample_field(geometry["dist"], head)))
+        )
+        chart = project_body_coordinates(geometry, head, head_radius)
+        radii = {}
+        reach = 0.0
+        for role in style["roles"].values():
+            for accessory in role["accessories"]:
+                mount = tuple(accessory["anchor"])
+                if mount not in radii:
+                    if mount[0] == "head":
+                        radii[mount] = head_radius
+                    elif mount[0] == "body":
+                        radii[mount] = locate_body_contact(
+                            geometry, chart, mount[1], mount[2], head_radius
+                        )[2]
+                    else:
+                        radii[mount] = locate_limb_contact(
+                            geometry, chart, mount[1], head_radius
+                        )[2]
+                extent = float(np.linalg.norm(accessory["vertices"], axis=1).max())
+                radius = radii[mount] * accessory["scale"]
+                thickness = style["materials"][accessory["material"]]["thickness"]
+                reach = max(reach, radius * (extent + accessory["stroke"] / 2 + 4 * thickness))
+        pad = math.ceil(max(manifest["unit"] / 10, reach) + 2)
         return cls(
             root,
             clips,
             style,
-            min(c["x"] for c in clips.values()),
-            min(c["y"] for c in clips.values()),
-            max(c["x"] + c["w"] for c in clips.values()),
-            max(c["y"] + c["h"] for c in clips.values()),
-            math.ceil(manifest["unit"] / 10),
+            min(c["x"] for c in clips.values()) - pad,
+            min(c["y"] for c in clips.values()) - pad,
+            max(c["x"] + c["w"] for c in clips.values()) + pad,
+            max(c["y"] + c["h"] for c in clips.values()) + pad,
+            pad,
+            manifest["unit"],
+            radii,
         )

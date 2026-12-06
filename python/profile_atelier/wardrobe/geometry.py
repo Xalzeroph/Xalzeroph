@@ -197,3 +197,29 @@ def locate_limb_contact(g, chart, side, head_radius):
     i = candidates[int(np.argmax(score))]
     radius = min(head_radius, max(1.0, float(thickness[i]) * 1.5))
     return points[i], axis, radius
+
+
+
+def anatomical_surfaces(g, head, radius, x, y):
+    """Estimate ordered visible surfaces from the registered native silhouette."""
+    longitudinal = g["torso"] - head
+    longitudinal /= max(float(np.linalg.norm(longitudinal)), 1e-6)
+    dx, dy = x - head[0], y - head[1]
+    along = dx * longitudinal[0] + dy * longitudinal[1]
+    across = dx * longitudinal[1] - dy * longitudinal[0]
+    thickness = g["dist"] / g["r"]
+    body = thickness
+    head_support = smoothstep(1.6, 0.75, np.hypot(dx, dy) / radius)
+    limb_support = (
+        smoothstep(0.55, 1.25, np.abs(across) / g["r"])
+        * smoothstep(0.75, 0.2, thickness)
+        * smoothstep(0.0, 1.0, along / radius)
+    )
+    face = body + head_support
+    limb = body + limb_support
+    return {
+        "head": face.astype(np.float32),
+        "body": body.astype(np.float32),
+        "limb": limb.astype(np.float32),
+        "native": np.maximum(face, limb).astype(np.float32),
+    }

@@ -107,18 +107,27 @@ def pack(name, files, fps, registration, destination):
     unique = []
     ids = {}
     sequence = []
+    # Every frame uses exactly the same inverse source-to-logical mapping.
+    # Resampling independently rounded per-frame alpha boxes introduced
+    # subpixel translation and apparent scale changes during playback.
+    registered = (cx + x / scale, cy + y / scale, cx + X / scale, cy + Y / scale)
+    crop_box = (
+        math.floor(registered[0]),
+        math.floor(registered[1]),
+        math.ceil(registered[2]),
+        math.ceil(registered[3]),
+    )
+    sample_box = tuple(
+        value - crop_box[i % 2] for i, value in enumerate(registered)
+    )
     for path, b in zip(files, boxes):
-        f = Image.new("RGBA", (pw, ph))
         if b:
-            l, t, r, d = b
-            u = round(((l - cx) * scale - x) * density)
-            v = round(((t - cy) * scale - y) * density)
-            W = max(1, round(((r - cx) * scale - x) * density) - u)
-            H = max(1, round(((d - cy) * scale - y) * density) - v)
             with Image.open(path) as source:
-                f.paste(
-                    source.convert("RGBA").crop(b).resize((W, H), Image.Resampling.LANCZOS), (u, v)
+                f = source.convert("RGBA").crop(crop_box).resize(
+                    (pw, ph), Image.Resampling.LANCZOS, box=sample_box
                 )
+        else:
+            f = Image.new("RGBA", (pw, ph))
         key = hashlib.sha256(f.tobytes()).digest()
         if key not in ids:
             ids[key] = len(unique)

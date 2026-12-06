@@ -131,11 +131,9 @@ function loopPhase(runs, j, c, motion) {
   return { count, start, lo, n };
 }
 
-// Decouple native motion time from visible texture updates. Minimize
-// squared registered appearance error within each sample cell; hold the
-// previous texture when the improvement is below a source-derived noise floor.
-// All visible textures share the same absolute repeating actor clock.
-function sampleAction(sequence, count, duration, c, descriptor) {
+// Sample the native motion clock directly. Appearance-driven frame holding
+// made contact motion stall and then jump, even on a regular native timeline.
+function sampleAction(sequence, count, duration) {
   const repeats = count % sequence.length === 0 ? count / sequence.length : 1;
   const nativeCount = count / repeats,
     span = duration / repeats;
@@ -144,64 +142,10 @@ function sampleAction(sequence, count, duration, c, descriptor) {
     Math.min(nativeCount, Math.floor(span * policy.textureFps + Number.EPSILON)),
   );
   if (ticks === nativeCount) return { sequence, count };
-  const features = descriptor.features;
-  if (!descriptor.sampling) {
-    const byFrame = new Map();
-    for (let i = 0; i < c.sequence.length; i++)
-      if (!byFrame.has(c.sequence[i])) byFrame.set(c.sequence[i], features[i]);
-    const changes = features
-      .slice(1)
-      .map((f, i) => featureDistance(f, features[i]))
-      .filter((d) => d > 0)
-      .sort((a, b) => a - b);
-    descriptor.sampling = {
-      byFrame,
-      noise: changes.length ? changes[Math.floor(changes.length / 4)] : 0,
-      cache: new Map(),
-    };
-  }
-  const { byFrame, noise, cache } = descriptor.sampling,
-    frame = (i) => sequence[i % sequence.length];
-  // Equal source sequences and sample-cell counts have exactly equal
-  // medoid solutions, independently of the absolute action clock.
-  const key = JSON.stringify([sequence, nativeCount, ticks]);
-  const cached = cache.get(key);
-  if (cached) return { sequence: cached, count: ticks * repeats };
-  const sampled = [],
-    sum = new Float64Array(features[0].length);
-  for (let k = 0; k < ticks; k++) {
-    const lo = Math.floor((k * nativeCount) / ticks),
-      hi = Math.floor(((k + 1) * nativeCount) / ticks);
-    let selected = frame(lo);
-    if (k === ticks - 1 && k) selected = frame(nativeCount - 1);
-    else if (k) {
-      sum.fill(0);
-      for (let i = lo; i < hi; i++) {
-        const f = byFrame.get(frame(i));
-        for (let j = 0; j < sum.length; j++) sum[j] += f[j];
-      }
-      const n = hi - lo;
-      // The common sum of squared norms cancels in the medoid objective.
-      const loss = (f) => {
-        let v = 0;
-        for (let j = 0; j < sum.length; j++) v += n * f[j] * f[j] - 2 * f[j] * sum[j];
-        return v;
-      };
-      let best = Infinity;
-      for (let i = lo; i < hi; i++) {
-        const candidate = frame(i),
-          cost = loss(byFrame.get(candidate));
-        if (cost < best) {
-          best = cost;
-          selected = candidate;
-        }
-      }
-      const previous = sampled.at(-1);
-      if (loss(byFrame.get(previous)) - best <= n * noise) selected = previous;
-    }
-    sampled.push(selected);
-  }
-  cache.set(key, sampled);
+  const sampled = Array.from({ length: ticks }, (_, k) => {
+    const position = ticks === 1 ? 0 : Math.round((k * (nativeCount - 1)) / (ticks - 1));
+    return sequence[position % sequence.length];
+  });
   return { sequence: sampled, count: ticks * repeats };
 }
 
@@ -224,7 +168,7 @@ function sampledRun(runs, j, c, motion) {
   return {
     at: v.at,
     duration: v.duration,
-    ...sampleAction(sequence, count, v.duration, c, motion.clips[v.clip]),
+    ...sampleAction(sequence, count, v.duration),
     j,
   };
 }

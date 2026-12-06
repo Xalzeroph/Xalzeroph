@@ -26,6 +26,7 @@ class SourceClip(TypedDict):
     columns: int
     rows: int
     rasterScale: int
+    fps: float
 
 
 class SourceManifest(TypedDict):
@@ -43,7 +44,7 @@ class AccessoryPath(TypedDict):
 class Accessory(TypedDict):
     anchor: list[str | float]
     material: str
-    depth: Literal["rear", "front"]
+    surface: Literal["near", "far"]
     scale: float
     paths: list[AccessoryPath]
     vertices: NotRequired[FloatArray]
@@ -73,7 +74,8 @@ class AttachmentPose(TypedDict):
     contacts: dict[Mount, Attachment]
     head: FloatArray
     radius: float
-    sway: float
+    sway: dict[tuple[Mount, str], float]
+    surfaces: dict[str, FloatArray]
 
 
 class TextureRequest(TypedDict):

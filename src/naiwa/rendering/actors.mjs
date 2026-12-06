@@ -286,7 +286,7 @@ export async function renderActorOverlay(
         (c.atlasWidth ?? c.columns * c.w) +
         '" height="' +
         (c.atlasHeight ?? c.rows * c.h) +
-        '" href="' +
+        '" preserveAspectRatio="none" href="' +
         (c.texture ?? (await persistTexture(await atlas(file)))) +
         '"/>',
     ),
