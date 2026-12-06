@@ -1,7 +1,7 @@
 import {esc,num,T} from './profile-render-primitives.mjs';
 import {PROFILE_NATIVE_LAYOUT} from './profile-visual-contracts.mjs';
-function picture(stem,alt,href='',{inline=false}={}){
- const p='<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-mobile-dark.svg">\n  <source media="(max-width: 640px)" srcset="./assets/atelier/'+stem+'-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-desktop-dark.svg">\n  <img src="./assets/atelier/'+stem+'-desktop-light.svg" width="100%" alt="'+esc(alt)+'">\n</picture>';
+function picture(stem,alt,href='',{inline=false,width='100%'}={}){
+ const p='<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-mobile-dark.svg">\n  <source media="(max-width: 640px)" srcset="./assets/atelier/'+stem+'-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/'+stem+'-desktop-dark.svg">\n  <img src="./assets/atelier/'+stem+'-desktop-light.svg" width="'+esc(width)+'" alt="'+esc(alt)+'">\n</picture>';
  const body=href?'<a href="'+esc(href)+'">'+p+'</a>':p;
  return inline?body.replace(/\n\s*/g,'').replace('<img ','<img align="top" '):'<p align="center">\n'+(href?'<a href="'+esc(href)+'">\n'+p+'\n</a>':p)+'\n</p>';
 }

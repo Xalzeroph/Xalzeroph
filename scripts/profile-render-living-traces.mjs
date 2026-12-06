@@ -1,7 +1,7 @@
 import {resourceGlyph,resourceGlyphDefs} from './profile-trace-resources.mjs';
 import {readFileSync} from 'node:fs';
 import {hash} from './profile-platform-utils.mjs';
-import {traceEntries} from './profile-render-traces-native.mjs';
+import {traceEntries,traceBands} from './profile-render-traces-native.mjs';
 import {design,text,svg,line,rect,fitText,image,split,units,labelLines,fmt,dot} from './profile-render-primitives.mjs';
 import {giftKinds} from './profile-living-traces.mjs';
 export function observatoryArt(theme,summary,observations){
@@ -77,101 +77,85 @@ function colonyFrame(d,h,p){
  +'<rect x="'+x+'" y="'+y+'" width="'+W+'" height="'+H+'" rx="'+r+'" fill="url(#colony-warmth)"/>'
  +'<ellipse cx="'+fmt(p.x+p.w/2)+'" cy="'+fmt(p.y+p.h-g.fine/2)+'" rx="'+fmt(p.w*.57)+'" ry="'+fmt(g.close)+'" fill="url(#colony-shadow)"/>';
 }
-// One continuous panel geometry. Each visible slice has one genuine
-// GitHub destination; frame, portrait and grid are sampled in the same
-// coordinate system rather than drawn as separate cards.
+// Each logical row shares the global card geometry. Crop only at semantic
+// boundaries; one link per action tile, never over explanatory artwork.
 export function traceCardLayout(l,theme,mobile,s){
  const d=colonyTheme(theme,mobile),{w,p,t,ty,g}=d,entries=traceEntries(l,s);
- const portraitW=Math.round(ty.heading*(mobile?3.3:4.5));
- const x=p+portraitW+g.group,right=w-p,span=right-x;
- const lines=(v,size,width=span)=>split(v,width/size);
+ const portraitW=Math.round(ty.heading*(mobile?3.3:4.5)),x=p+portraitW+g.group,right=w-p,span=right-x;
+ const lines=(v,size,width=span)=>split(v,Math.max(1,width/size));
  const slices=[];let top=0;
+ const emit=(band,end,body,avatar=null)=>{
+  end=Math.ceil(Math.max(end,top+g.bodyLead+g.inline));let percent=0;
+  for(const tile of band.tiles){
+   const left=w*percent/100;percent+=tile.width;
+   slices.push({...tile,left,pixels:w*percent/100-left,top,end,body,avatar:tile.key.endsWith('-identity')?avatar:null});
+  }
+  top=end;
+ };
+ const actionBox=(left,r,y,h,label,primary=false)=>{
+  const bw=r-left,icon=primary?ty.label:0,fs=primary?ty.note:ty.note;
+  const pad=g.inline,ink=t.accent,baseline=y+(h+fs*.71)/2;
+  const content=units(label)*fs+(primary?icon+pad:0);
+  let tx=left+(bw-content)/2;
+  let art=rect(left+1,y+1,bw-2,h-2,t.pigment.light,primary?.15:.05,g.close);
+  art+='<rect x="'+fmt(left+1)+'" y="'+fmt(y+1)+'" width="'+fmt(bw-2)+'" height="'+fmt(h-2)+'" rx="'+fmt(g.close)+'" stroke="'+ink+'" stroke-opacity="'+(primary?.75:.38)+'" fill="none" stroke-width="1.4"/>';
+  if(primary){
+   const iy=y+h/2-icon/2;
+   art+='<g transform="translate('+fmt(tx)+' '+fmt(iy)+') scale('+fmt(icon/28)+')" fill="none" stroke="'+ink+'" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H22Q26 4 26 8V17Q26 21 22 21H12L6 26V21Q2 21 2 17V8Q2 4 6 4Z"/><path d="M14 8V17M9.5 12.5H18.5"/></g>';
+   tx+=icon+pad;
+  }
+  return art+text(tx,baseline,label,fs,ink,{weight:650});
+ };
  for(const e of entries){
-  let y=top+(e.key==='intro'?p:g.group),body='',avatar=null;
+  const bands=traceBands(e);
   if(e.key==='intro'){
-   y+=ty.heading;body+=text(x,y,e.title,ty.heading,t.ink,{weight:650});
+   let y=top+p+ty.heading,body=text(x,y,e.title,ty.heading,t.ink,{weight:650});
    y+=ty.note+g.inline;
    const description=lines(e.description,ty.note);
-   body+=labelLines(description,x,y,ty.note,t.muted,g.noteLead);y+=(description.length-1)*g.noteLead;
-   y+=g.close;
+   body+=labelLines(description,x,y,ty.note,t.muted,g.noteLead);y+=(description.length-1)*g.noteLead+g.close;
    body+=line(x,y,right,y,t.line,1,.34);
-   y+=g.labelLead;
-   const actionW=units(e.action)*ty.label,meta=[e.count,e.reactions].filter(Boolean).join(' · ');
-   // A narrow reading width wraps metadata, not the primary link.
-   const metaW=span-actionW-g.group;
-   const sideBySide=metaW>=units(e.count)*ty.note+g.close;
-   if(sideBySide){
-    const m=lines(meta,ty.note,metaW);
-    body+=labelLines(m,x,y,ty.note,t.muted,g.noteLead);
-    body+=text(right,y,e.action,ty.label,t.accent,{weight:620,anchor:'end'});
-    y+=(m.length-1)*g.noteLead;
-   }else{
-    const m=lines(meta,ty.note);
-    body+=labelLines(m,x,y,ty.note,t.muted,g.noteLead);y+=(m.length-1)*g.noteLead+g.labelLead;
-    body+=text(right,y,e.action,ty.label,t.accent,{weight:620,anchor:'end'});
-   }
-   // A single true editor link covers the header. These are invitations,
-   // not five fake buttons with identical destinations.
-   y+=g.labelLead+g.close;
-   body+=text(x,y,e.inviteLabel,ty.small,t.muted);
+   emit(bands[0],y+g.close,body);
+   const left=w*.60,r=w*.96,meta=[e.count,e.reactions].filter(Boolean).join(' · ');
+   const m=lines(meta,ty.note,left-x-g.inline),h=Math.max(ty.label+2*g.close,m.length*g.noteLead);
+   y=top+h/2+(ty.note-(m.length-1)*g.noteLead)*.5;
+   body=labelLines(m,x,y,ty.note,t.muted,g.noteLead)+actionBox(left,r,top,h,e.action,true);
+   emit(bands[1],top+h,body);
+   y=top+g.labelLead;body=text(x,y,e.inviteLabel,ty.small,t.muted);
    y+=g.labelLead+g.close;
    const icon=ty.label,spacing=g.close,items=e.invitations.map(a=>({...a,width:icon+g.inline+units(a.label)*ty.label}));
-   const total=items.reduce((n,a)=>n+a.width,0)+spacing*(items.length-1);
-   const columns=Math.ceil(items.length/Math.max(1,Math.ceil(total/span)));
+   const total=items.reduce((n,a)=>n+a.width,0)+spacing*(items.length-1),columns=Math.ceil(items.length/Math.max(1,Math.ceil(total/span)));
    let ix=x,n=0;
    for(const a of items){
     if(n&&(n>=columns||ix+a.width>right)){ix=x;n=0;y+=g.bodyLead+g.close;}
     body+=resourceGlyph(a.kind,ix+icon/2,y+g.fine,icon)+text(ix+icon+g.inline,y,a.label,ty.label,t.ink,{weight:540});ix+=a.width+spacing;n++;
    }
-   if(e.empty){
-    y+=g.bodyLead+g.close;
-    body+=labelLines(lines(e.empty,ty.body),x,y,ty.body,t.muted,g.bodyLead);
-    y+=(lines(e.empty,ty.body).length-1)*g.bodyLead+p;
-   }else y+=g.group;
-   y=Math.max(y,e.empty?2*p+Math.min(ty.heading*7.4,portraitW*portraitGeometry.height/portraitGeometry.width):y);
+   if(e.empty){y+=g.bodyLead+g.close;const msg=lines(e.empty,ty.body);body+=labelLines(msg,x,y,ty.body,t.muted,g.bodyLead);y+=(msg.length-1)*g.bodyLead+p;}
+   else y+=g.group;
+   emit(bands[2],Math.max(y,e.empty?2*p+Math.min(ty.heading*7.4,portraitW*portraitGeometry.height/portraitGeometry.width):y),body);
   }else if(e.key==='more'){
-   y+=ty.label;body+=text(right,y,e.action,ty.label,t.accent,{anchor:'end',weight:550});y+=p;
+   const h=ty.note+g.close*2,body=actionBox(w*.60,w*.96,top+g.close,h,e.action);
+   emit(bands[0],top+g.close+h+p,body);
   }else{
-   body+=line(x+g.inline,top,right-g.inline,top,t.line,1,.22);
-   const size=ty.heading+g.close,ax=x+size/2,ay=y+size/2;
-   avatar={actor:e.actor,login:e.login,x:ax,y:ay,size};
-   const tx=x+size+g.close,available=right-tx;
-   y+=ty.label;
-   const dateW=units(e.date)*ty.small,name='@'+e.login+(e.owner?' · '+e.owner:'');
-   const separated=units(name)*ty.label+dateW+g.group>available;
-   const names=lines(name,ty.label,separated?available:available-dateW-g.group);
-   body+=labelLines(names,tx,y,ty.label,t.ink,g.labelLead,{weight:650});
-   if(!separated)body+=text(right,y,e.date,ty.small,t.muted,{anchor:'end'});
-   y+=(names.length-1)*g.labelLead;
-   if(separated){y+=g.noteLead;body+=text(tx,y,e.date,ty.small,t.muted);}
-   y+=g.bodyLead;
-   const actionW=units(e.action)*ty.note,summaryW=available-actionW-g.group;
-   const summary=lines(e.summary,ty.body,available);
-   // The short summary and the action share a baseline whenever the real
-   // measured glyph extents allow it. A longer comment or reaction rail
-   // gets its own line, without imposing a fixed-height row.
+   const start=top+g.group,size=ty.heading+g.close,ax=x+size/2,ay=start+size/2,tx=x+size+g.close;
+   const avatar={actor:e.actor,login:e.login,x:ax,y:ay,size};
+   const name='@'+e.login+(e.owner?' · '+e.owner:''),names=lines(name,ty.label,w*.76-tx-g.inline);
+   const dates=lines(e.date,ty.small,w*.24-p-g.inline);
+   const y=start+ty.label,body=line(x+g.inline,top,right-g.inline,top,t.line,1,.22)
+    +labelLines(names,tx,y,ty.label,t.accent,g.labelLead,{weight:650})
+    +labelLines(dates,right,y,ty.small,t.muted,g.noteLead,{anchor:'end'});
+   emit(bands[0],Math.max(start+size,y+(names.length-1)*g.labelLead,y+(dates.length-1)*g.noteLead)+g.inline,body,avatar);
+   const summary=lines(e.summary,ty.body,right-tx),sy=top+ty.body;
+   emit(bands[1],sy+(summary.length-1)*g.bodyLead+g.close,labelLines(summary,tx,sy,ty.body,t.ink,g.bodyLead));
    const feedback=e.feedback.length?e.feedbackLabel+': '+e.feedback.map(f=>f.label).join(' · '):'';
-   const meta=[e.context,e.reactions,feedback].filter(Boolean).join(' · ');
-   const inline=!meta&&summaryW>=ty.body&&units(summary.at(-1))*ty.body<=summaryW;
-   body+=labelLines(summary,tx,y,ty.body,t.ink,g.bodyLead);
-   y+=(summary.length-1)*g.bodyLead;
-   if(!inline){
-    y+=g.noteLead;
-    if(meta){
-     const icon=e.feedback.length===1&&!e.context&&!e.reactions?ty.small:0;
-     const left=tx+(icon?icon+g.inline:0),reactW=right-left-actionW-g.group;
-     const separate=reactW<ty.small*4;
-     const react=lines(meta,ty.small,separate?right-left:reactW);
-     if(icon)body+=resourceGlyph(e.feedback[0].kind,tx+icon/2,y+g.fine,icon);
-     body+=labelLines(react,left,y,ty.small,e.feedback.length?t.accent:t.muted,g.noteLead);
-     y+=(react.length-1)*g.noteLead+(separate?g.noteLead:0);
-    }
-   }
-   body+=text(right,y,e.action,ty.note,t.accent,{anchor:'end'});
-   y+=g.group;
+   const meta=[e.context,e.reactions,feedback].filter(Boolean).join(' · '),left=w*.76,r=w*.96;
+   const icon=e.feedback.length===1&&!e.context&&!e.reactions?ty.small:0,mx=tx+(icon?icon+g.inline:0);
+   const rows=meta?lines(meta,ty.small,left-mx-g.inline):[],h=Math.max(ty.note+g.close,rows.length*g.noteLead);
+   const my=top+(h+ty.small-(rows.length-1)*g.noteLead)/2;
+   let response=labelLines(rows,mx,my,ty.small,e.feedback.length?t.accent:t.muted,g.noteLead);
+   if(icon)response+=resourceGlyph(e.feedback[0].kind,tx+icon/2,my+g.fine,icon);
+   response+=actionBox(left,r,top,h,e.action);
+   emit(bands[2],top+h+g.group+(e===entries.at(-1)?g.close:0),response);
   }
-  if(e===entries.at(-1)&&e.key!=='intro'&&e.key!=='more')y+=g.close;
-  const end=Math.ceil(y);slices.push({key:e.key,top,end,body,avatar});top=end;
  }
  const h=top,aspect=portraitGeometry.height/portraitGeometry.width;
  const ph=Math.min(h-2*p,ty.heading*7.4,portraitW*aspect),pw=ph/aspect;
@@ -181,12 +165,12 @@ export function traceCardLayout(l,theme,mobile,s){
 export async function traceCardArt(l,theme,mobile,s,key,layout=traceCardLayout(l,theme,mobile,s)){
  const {d,slices,h,portrait:p}=layout,{w,t,ty}=d,part=slices.find(v=>v.key===key);
  let body=resourceGlyphDefs+colonyFrame(d,h,p);
- if(p.y+p.h>part.top&&p.y<part.end)body+=image(portraitUri,p.x,p.y,p.w,p.h);
+ if(p.y+p.h>part.top&&p.y<part.end&&p.x+p.w>part.left&&p.x<part.left+part.pixels)body+=image(portraitUri,p.x,p.y,p.w,p.h);
  body+=part.body;
  if(part.avatar){
   const a=part.avatar,r=a.size/2,uri=await avatarFor(a.actor),id='visitor-avatar';
   if(uri)body+='<defs><clipPath id="'+id+'"><circle cx="'+fmt(a.x)+'" cy="'+fmt(a.y)+'" r="'+fmt(r)+'"/></clipPath></defs><g clip-path="url(#'+id+')">'+image(uri,a.x-r,a.y-r,a.size,a.size)+'</g>';
   else body+=dot(a.x,a.y,r,t.quiet)+text(a.x,a.y+ty.small*.34,a.login.slice(0,1).toUpperCase(),ty.small,t.muted,{anchor:'middle',weight:650});
  }
- return svg(w,part.end-part.top,key,'<g transform="translate(0 -'+part.top+')">'+body+'</g>');
+ return svg(part.pixels,part.end-part.top,key,'<g transform="translate('+fmt(-part.left)+' '+fmt(-part.top)+')">'+body+'</g>');
 }

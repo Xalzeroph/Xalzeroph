@@ -17,7 +17,7 @@ export function traceFeedback(world){
 }
 export function traceEntries(l,s){
  const L=(a,b)=>t(l,a,b),count=L(s.comments+' '+(s.comments===1?'comment':'comments'),s.comments+' 条留言');
- const out=[{key:'intro',title:L('Living Traces','生命印记'),description:subtitle[l],count,reactions:reactions(s.issueReactions),action:L('Leave a comment ↗','留下留言 ↗'),invitations:invitations.map(([kind,en,zh])=>({kind,label:L(en,zh)})),inviteLabel:L('Comment to interact','留言即可互动'),empty:s.recent.length?'':L('Be the first to leave a trace.','欢迎留下第一份印记。')}];
+ const out=[{key:'intro',title:L('Living Traces','生命印记'),description:subtitle[l],count,reactions:reactions(s.issueReactions),action:L('Leave a comment','留下留言'),invitations:invitations.map(([kind,en,zh])=>({kind,label:L(en,zh)})),inviteLabel:L('Comment to interact','留言即可互动'),empty:s.recent.length?'':L('Be the first to leave a trace.','欢迎留下第一份印记。')}];
  for(const c of s.recent){
   const kinds=c.kinds.filter(k=>k!=='conversation'),gifts=kinds.filter(k=>byKind.get(k)?.[3]==='gift').map(k=>label(l,k)),topics=kinds.filter(k=>byKind.get(k)?.[3]!=='gift').map(k=>label(l,k));
   const feedback=Object.entries(s.feedback?.[c.id]??{}).map(([kind,status])=>({kind,label:label(l,kind)+' · '+({placed:L('placed','已放置'),visited:L('discovered','已发现'),worn:L('worn','已穿戴'),consumed:L('consumed','已消耗')}[status])}));
@@ -25,7 +25,7 @@ export function traceEntries(l,s){
   const parts=[gifts.length?L('Gift: ','赠礼：')+gifts.join(' / '):'',...topics].filter(Boolean);
   const summary=parts.length?parts.join(' · '):L('Joined the conversation','参与交流');
   const related=[c.attachments?L(c.attachments+' attachment(s)',c.attachments+' 个附件'):'',c.tasks?.total?L(c.tasks.done+'/'+c.tasks.total+' tasks',c.tasks.done+'/'+c.tasks.total+' 项完成'):'',c.replies?.length?L('Reply to ','回复 ')+c.replies.map(id=>'#'+id).join(', '):''].filter(Boolean);
-  out.push({key:'comment-'+c.id,id:c.id,actor:c.actor,login:c.login??L('Visitor','访客'),owner:c.owner?L('Author','作者'):'',date:c.at.slice(0,10)+(c.updated!==c.at?L(' · edited',' · 已编辑'):''),summary:c.preview||[summary,...related].join(' · '),context:c.preview?[pendingGifts.length?L('Gift: ','赠礼：')+pendingGifts.join(' / '):'',...topics,...related].filter(Boolean).join(' · '):'',feedback,feedbackLabel:L('Simulated','模拟'),reactions:reactions(c.reactions),action:L('Reply ↗','回复 ↗')});
+  out.push({key:'comment-'+c.id,id:c.id,actor:c.actor,login:c.login??L('Visitor','访客'),profile:c.login?('https://github.com/'+encodeURIComponent(c.login)):'',owner:c.owner?L('Author','作者'):'',date:c.at.slice(0,10)+(c.updated!==c.at?L(' · edited',' · 已编辑'):''),summary:c.preview||[summary,...related].join(' · '),context:c.preview?[pendingGifts.length?L('Gift: ','赠礼：')+pendingGifts.join(' / '):'',...topics,...related].filter(Boolean).join(' · '):'',feedback,feedbackLabel:L('Simulated','模拟'),reactions:reactions(c.reactions),action:L('Reply ↗','回复 ↗')});
  }
  if(s.comments>s.recent.length)out.push({key:'more',action:L('View all comments ↗','查看全部留言 ↗')});
  return out;
@@ -57,12 +57,34 @@ export function traceObservations(world){
  }
  return out;
 }
+// Shared semantic tile partition. HTML percentages and SVG coordinates
+// are generated from the same rows; only explicit controls have links.
+export function traceBands(e){
+ const key=e.key;
+ const band=(name,tiles)=>({name,tiles:tiles.map(([suffix,width,action])=>({key:key+'-'+name+(suffix?'-'+suffix:''),width,action}))});
+ const full=name=>band(name,[['',100,null]]);
+ const right=(name,action,width)=>band(name,[['context',96-width,null],['action',width,action],['edge',4,null]]);
+ if(key==='intro')return [full('heading'),right('toolbar','compose',36),full('invitations')];
+ if(key==='more')return [right('footer','all',36)];
+ return [band('author',[['rail',13,null],['identity',63,e.profile?'profile':null],['date',24,null]]),full('message'),right('response','reply',20)];
+}
 export function livingTracesSection(l,I,s){
  const url=I.profileUrl+'/'+I.login+'/issues/'+s.issue;
- const slices=traceEntries(l,s).map(e=>{
-  const alt=e.key==='intro'?[e.title,e.description,e.inviteLabel,...e.invitations.map(v=>v.label),e.count,e.reactions,e.action,e.empty].filter(Boolean).join(' · '):e.key==='more'?e.action:[e.login,e.owner,e.date,e.summary,e.context,e.feedback.length?e.feedbackLabel+': '+e.feedback.map(v=>v.label).join(' · '):'',e.reactions,e.action].filter(Boolean).join(' · ');
-  const href=e.key==='intro'?url+'#issue-comment-box':e.key==='more'?url:url+'#issuecomment-'+e.id;
-  return picture('living-traces-card-'+e.key+'-'+l,alt,href,{inline:true});
- });
+ const entries=traceEntries(l,s),slices=[];
+ for(const e of entries)for(const band of traceBands(e))for(const tile of band.tiles){
+  let alt='',href='';
+  if(tile.action==='compose'){alt=e.action;href=url+'#issue-comment-box';}
+  else if(tile.action==='all'){alt=e.action;href=url;}
+  else if(tile.action==='profile'){alt='@'+e.login;href=e.profile;}
+  else if(tile.action==='reply'){alt=e.action;href=url+'#issuecomment-'+e.id;}
+  else if(band.name==='heading')alt=[e.title,e.description].join(' · ');
+  else if(band.name==='invitations')alt=[e.inviteLabel,...e.invitations.map(v=>v.label),e.empty].filter(Boolean).join(' · ');
+  else if(band.name==='toolbar'&&tile.key.endsWith('-context'))alt=[e.count,e.reactions].filter(Boolean).join(' · ');
+  else if(band.name==='author'&&tile.key.endsWith('-date'))alt=e.date;
+  else if(band.name==='author'&&tile.key.endsWith('-identity'))alt=e.login;
+  else if(band.name==='message')alt=e.summary;
+  else if(band.name==='response'&&tile.key.endsWith('-context'))alt=[e.context,e.reactions,e.feedback.length?e.feedbackLabel+': '+e.feedback.map(v=>v.label).join(' · '):''].filter(Boolean).join(' · ');
+  slices.push(picture('living-traces-card-'+tile.key+'-'+l,alt,href,{inline:true,width:tile.width+'%'}));
+ }
  return '<p id="living-traces" align="center">'+slices.join('')+'</p>';
 }
