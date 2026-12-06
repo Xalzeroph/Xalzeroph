@@ -1,0 +1,52 @@
+name: Refactor profile compiler
+on:
+  push:
+    branches: [refactor/profile-compiler]
+    paths:
+      - ".migration/**"
+      - ".github/workflows/refactor-profile.yml"
+permissions:
+  contents: write
+jobs:
+  refactor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: "22"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.10.0"
+      - name: Install migration tooling
+        run: pnpm add -D -E typescript@5.9.3 @types/node@22.18.12 @biomejs/biome@2.2.6
+      - name: Extract domain modules
+        run: node .migration/refactor.mjs
+      - name: Lock the Python development toolchain
+        run: |
+          uv add --dev ruff==0.14.10
+          uv sync --locked --all-groups
+          pnpm install --frozen-lockfile
+      - name: Format the relocated sources
+        run: |
+          pnpm exec biome format --write src huggingface
+          uv run --locked --group dev ruff format python huggingface
+          uv run --locked --group dev ruff check --select F401 --fix python huggingface
+      - name: Validate the relocated runtime
+        run: |
+          pnpm run typecheck
+          find src -type f -name '*.mjs' -print0 | xargs -0 -n 1 node --check
+          uv run --locked python -m compileall -q python
+          pnpm run profile:validate
+          pnpm run profile:plan
+          uv run --locked node --input-type=module -e "import('./src/cli/render.mjs')"
+          uv run --locked python -c "from profile_atelier.wardrobe.context import WardrobeContext; from profile_atelier.wardrobe.compiler import main; from pathlib import Path; WardrobeContext.load(Path('.'))"
+      - name: Commit refactored source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract domain modules and standardize source style"
+          git push origin HEAD:refs/heads/refactor/profile-compiler
