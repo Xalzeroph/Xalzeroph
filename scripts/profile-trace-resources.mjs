@@ -11,10 +11,10 @@ export function resourceHabitatArt(l,theme,mobile){
   +text(w-g.inline,g.inline+ty.heading,T(l,'Gifts from the conversation','来自留言的礼物'),ty.note,t.muted,{anchor:'end'})
   +line(g.inline,h-g.fine,w-g.inline,h-g.fine,t.line,1,.4));
 }
-export function resourceSites(s,inventory,history,date){
+export function resourceSites(s,inventory,history,date,activeSources={}){
  const entries=resourceKinds(inventory),g=s.geometry;
- const prior=history?.date===date?history.baseline:history?.next,exposure={};
- for(const row of Object.values(prior??{}))for(const [kind,n] of Object.entries(row))exposure[kind]=(exposure[kind]??0)+n;
+ const prior=history?.date===date?history.baseline:history?.next,exposure={},personal={};
+ for(const [identity,row] of Object.entries(prior??{}))for(const [key,record] of Object.entries(row)){if(record?.kind&&activeSources[key]===record.actor){exposure[record.kind]=(exposure[record.kind]??0)+record.days;(personal[record.kind]??={})[identity]=((personal[record.kind]??{})[identity]??0)+record.days;}}
  if(!entries.length||g.floor<g.height)return [];
  // Disjoint object footprints on a shared reachable ground rail. Actors retain the original collision reservations.
  const span=g.hi-g.lo,cell=span/entries.length;
@@ -22,18 +22,19 @@ export function resourceSites(s,inventory,history,date){
  if(!(radius>0))return [];
  return entries.map((item,i)=>{
   const x=g.lo+cell*(i+.5),reach=g.halfWidth+radius;
-  return {...item,x,y:g.floor-g.bottom,radius,perch:Math.max(g.lo+g.halfWidth,Math.min(g.hi-g.halfWidth,x-reach)),reach,index:kindIndex.get(item.kind),exposure:exposure[item.kind]??0};
+  const age=Math.max(0,(Date.parse(date)-Date.parse(item.first))/86400000);return {...item,growth:item.kind==='plant'?1-1/(1+age+item.count):null,x,y:g.floor-g.bottom,radius,perch:Math.max(g.lo+g.halfWidth,Math.min(g.hi-g.halfWidth,x-reach)),reach,index:kindIndex.get(item.kind),exposure:exposure[item.kind]??0,personal:personal[item.kind]??{}};
  });
 }
-export function chooseResourcePerch(s,lo,hi,random){
+export function chooseResourcePerch(s,lo,hi,random,identity){
  const sites=s.resources??[];
  if(!sites.length)return lo+(hi-lo)*random();
  // A regular free-space opportunity competes with real resource evidence.
  // No imposed visitation quota; repeated gifts have diminishing influence.
- let mass=1;for(const r of sites)mass+=Math.log1p(r.weight??r.count)/(1+Math.log1p(r.exposure??0));
+ const weight=r=>Math.log1p(r.weight??r.count)/(1+Math.log1p(r.exposure??0)+Math.log1p(r.personal?.[identity]??0));
+ let mass=1;for(const r of sites)mass+=weight(r);
  let u=random()*mass;
  if(u<1)return lo+(hi-lo)*random();u--;
- for(const r of sites){u-=Math.log1p(r.weight??r.count)/(1+Math.log1p(r.exposure??0));if(u<=0)return Math.max(lo,Math.min(hi,r.perch));}
+ for(const r of sites){u-=weight(r);if(u<=0)return Math.max(lo,Math.min(hi,r.perch));}
  return lo+(hi-lo)*random();
 }
 // Original lightweight material illustrations: model-space geometry scaled
@@ -51,7 +52,7 @@ export function resourceLayer(s,theme){
  const sites=s.resources??[];
  return sites.map(r=>{
   const scale=r.radius/10;
-  return '<g data-naiwa-resource="'+esc(r.kind)+'" transform="translate('+fmt(r.x)+' '+fmt(r.y)+') scale('+fmt(scale)+')" aria-hidden="true"><title>'+esc(r.kind+' · '+r.count+' gift records')+'</title><ellipse cx="0" cy="0" rx="11" ry="2.5" fill="'+(theme==='dark'?'#000':'#374151')+'" opacity=".22"/>'+art[r.kind]+'</g>';
+  return '<g data-naiwa-resource="'+esc(r.kind)+'" transform="translate('+fmt(r.x)+' '+fmt(r.y)+') scale('+fmt(scale)+')" aria-hidden="true"><title>'+esc(r.kind+' · '+r.count+' gift records')+'</title><ellipse cx="0" cy="0" rx="11" ry="2.5" fill="'+(theme==='dark'?'#000':'#374151')+'" opacity=".22"/>'+(r.kind==='plant'?art.plant.replace('<path d="M0 -6','<g transform="translate(0 -6) scale(1 '+fmt(.5+.5*r.growth)+') translate(0 6)"><path d="M0 -6')+'</g>':art[r.kind])+'</g>';
  }).join('');
 }
 // Observe real realized trajectories, not proposed or rejected routes.
@@ -74,7 +75,7 @@ export function observeResources(surfaces,members,rename=x=>x){
    if(nearest){
     const r=nearest,old=seen.get(r.kind);
     if(old){old.seconds+=v.duration;old.clips.add(v.clip);}
-    else seen.set(r.kind,{kind:r.kind,identity:member.identity,actor:member.id,surface:surface.name,source:r.source,at:v.at,seconds:v.duration,clips:new Set([v.clip])});
+    else seen.set(r.kind,{kind:r.kind,identity:member.identity,actor:member.id,surface:surface.name,source:r.source,sourceActor:r.sourceActor,at:v.at,seconds:v.duration,clips:new Set([v.clip])});
    }
   }
   for(const v of seen.values())observations.push({...v,clips:[...v.clips]});
@@ -83,17 +84,43 @@ export function observeResources(surfaces,members,rename=x=>x){
 }
 // Advance once per publication date. Recompiling the same date replaces
 // that day's evidence; withdrawn gift categories lose current memory.
-export function resourceMemory(previous,date,inventory,observations){
- const active=new Set(resourceKinds(inventory).map(r=>r.kind));
+export function resourceMemory(previous,date,activeSources,observations){
  const baseline={};
  for(const [identity,rows] of Object.entries(previous?.date===date?previous.baseline??{}:previous?.next??{})){
-  const retained=Object.fromEntries(Object.entries(rows).filter(([kind])=>active.has(kind)));
+  const retained=Object.fromEntries(Object.entries(rows).filter(([key,r])=>r&&activeSources[key]===r.actor));
   if(Object.keys(retained).length)baseline[identity]=retained;
  }
  const next=Object.fromEntries(Object.entries(baseline).map(([id,rows])=>[id,{...rows}]));
- const current=new Set();
- for(const v of observations){const key=JSON.stringify([v.identity,v.kind]);if(current.has(key))continue;current.add(key);
-  const row=next[v.identity]??={};row[v.kind]=(row[v.kind]??0)+1;
+ const current=new Map();
+ for(const v of observations){
+  const key=v.kind+':'+v.source;if(activeSources[key]!==v.sourceActor)continue;
+  const id=JSON.stringify([v.identity,key]);
+  const old=current.get(id);if(old)old.seconds+=v.seconds;
+  else current.set(id,{identity:v.identity,key,kind:v.kind,source:v.source,actor:v.sourceActor,seconds:v.seconds});
+ }
+ for(const v of current.values()){
+  const row=next[v.identity]??={},prior=row[v.key];
+  row[v.key]={kind:v.kind,source:v.source,actor:v.actor,days:(prior?.days??0)+1,seconds:(prior?.seconds??0)+v.seconds,last:date};
  }
  return {date,baseline,next};
+}
+
+// A representative clothing gift can be worn on the next published
+// period by one free explorer with actual prior encounter evidence.
+// The permanent residents retain their established role costumes.
+export function giftedWardrobe(members,history,date,inventory,wearables){
+ const prior=history?.date===date?history.baseline:history?.next;
+ const result=new Map(),used=new Set();
+ for(const [kind,role] of Object.entries(wearables)){
+  const item=inventory[kind];if(!item)continue;
+  let selected=null,evidence=null;
+  for(const m of members){
+   if(m.role||used.has(m.identity))continue;
+   const record=prior?.[m.identity]?.[kind+':'+item.source];
+   if(!record||record.actor!==item.sourceActor)continue;
+   if(!evidence||record.days>evidence.days||(record.days===evidence.days&&record.seconds>evidence.seconds)||(record.days===evidence.days&&record.seconds===evidence.seconds&&m.identity<selected.identity)){selected=m;evidence=record;}
+  }
+  if(selected){used.add(selected.identity);result.set(selected.identity,{role,kind,source:item.source,actor:item.sourceActor});}
+ }
+ return result;
 }

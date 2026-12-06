@@ -1,3 +1,4 @@
+import {PROFILE_SECTIONS} from './profile-sections.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -53,6 +54,28 @@ function resources(body){
  }
  return [...found.values()];
 }
+const residentNames=[{id:'cosmos',en:'Cosmos',zh:'主图'},...PROFILE_SECTIONS];
+function targetRoles(body){
+ const plain=body.toLowerCase();
+ return residentNames.filter(({id,en,zh})=>[id,en,zh].some(name=>{
+  name=name.toLowerCase();
+  return plain.includes(name+' frog')||plain.includes(name+' milky frog')||plain.includes(name+'奶蛙')||plain.includes(name+' 奶蛙')||plain.split(/\s+/).includes('frog:'+name);
+ })).map(v=>v.id);
+}
+function markdownFeatures(body){
+ const lines=String(body??'').replace(/\r\n/g,'\n').split('\n');
+ let fence=null,code=0,math=0,tables=0,quotes=0,headings=0;
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],f=line.match(/^\s*(\x60{3,}|~{3,})/);
+  if(f){if(!fence){fence=f[1][0];code++;}else if(f[1][0]===fence)fence=null;continue;}
+  if(fence)continue;
+  if(/^\s*>/.test(line)){quotes++;continue;}
+  if(/^\s*#{1,6}\s/.test(line))headings++;
+  if(/^\s*\|?[\s:|-]*-{3,}[\s:|-]*\|[\s:|-]*$/.test(line)&&i&&lines[i-1].includes('|'))tables++;
+  math+=(line.match(/(?<!\\)\$\$|(?<!\\)\\\[|(?<!\\)\\\(/g)??[]).length;
+ }
+ return {code,math,tables,quotes,headings};
+}
 export function classifyTrace(body){
  const words=clean(body),kinds=new Set(),links=resources(words);
  const tasks={total:0,done:0};
@@ -71,20 +94,20 @@ export function classifyTrace(body){
  const mentions=[...new Set([...words.matchAll(/(?:^|[^\w@])@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/g)].map(m=>m[1].toLowerCase()))];
  const replies=[...new Set([...String(body??'').matchAll(/#issuecomment-(\d+)/g)].map(m=>Number(m[1])))];
  const attachments=[...words.matchAll(/!\[[^\]]*\]\([^)]+\)|https:\/\/(?:github\.com\/user-attachments\/assets\/|user-images\.githubusercontent\.com\/|private-user-images\.githubusercontent\.com\/)[^\s)]+/gi)].length;
- return {kinds:[...kinds],repositories:links.filter(r=>r.type==='github.com').map(r=>r.label.toLowerCase()),links,mentions,replies,attachments,tasks};
+ return {kinds:[...kinds],repositories:links.filter(r=>r.type==='github.com').map(r=>r.label.toLowerCase()),links,mentions,replies,attachments,tasks,targets:targetRoles(visible.split(/[.!?;。！？；\n]+/u).filter(c=>!negation.test(c)).join(' ')),structure:markdownFeatures(body)};
 }
 const normalize=(comment,owner)=>comment.user.type==='Bot'?{id:comment.id,bot:true,updated:comment.updated_at}:({
  id:comment.id,actor:comment.user.id,login:comment.user.login,owner:comment.user.login===owner,
  at:comment.created_at,updated:comment.updated_at,...classifyTrace(comment.body),
  reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,comment.reactions?.[k]??0]))
 });
-export const emptyState=issue=>({issue,comments:{},reactions:{},reactionDetails:{},cursor:null,reactionPage:0,reactionDetailCursor:null});
+export const emptyState=issue=>({issue,comments:{},reactions:{},reactionDetails:{},cursor:null,reactionPage:0,reactionDetailCursor:null,audience:{}});
 export async function readTraces(ROOT=root){
  try{return JSON.parse(await fs.readFile(path.join(ROOT,stateFile),'utf8'))}
  catch(e){if(e.code==='ENOENT')return emptyState(null);throw e}
 }
 export function mergeTraces(previous,comments,issue,{complete=false,deleted=null}={}){
- const next={issue:previous.issue,comments:complete?{}:{...previous.comments},reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,issue.reactions?.[k]??0])),reactionDetails:{...(previous.reactionDetails??{})},cursor:previous.cursor,reactionPage:previous.reactionPage,reactionDetailCursor:previous.reactionDetailCursor??null};
+ const next={issue:previous.issue,comments:complete?{}:{...previous.comments},reactions:Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,issue.reactions?.[k]??0])),reactionDetails:{...(previous.reactionDetails??{})},cursor:previous.cursor,reactionPage:previous.reactionPage,reactionDetailCursor:previous.reactionDetailCursor??null,audience:previous.audience??{}};
  if(deleted!==null)delete next.comments[deleted];
  for(const c of comments){
   if(!c.user)continue;
@@ -105,7 +128,7 @@ const matchReactionDetails=(details,counts)=>{
 // increase rendering work in proportion to the number of comments.
 export function summarizeTraces(state,date){
  const actors=new Map(),visitors=new Set(),inventory=new Map(),repositories=new Map(),counts=new Map(),recent=[],knowledge=new Map(),knownActors=new Map(),relations=new Set(),reactors=new Set(),reactionRelations=new Set();
- const rows=Object.values(state.comments).filter(r=>!r.bot);
+ const rows=Object.values(state.comments).filter(r=>!r.bot),targetActors=new Map(),giftSources={},structure={code:0,math:0,tables:0,quotes:0,headings:0};
  for(const r of rows)if(r.login)knownActors.set(r.login.toLowerCase(),r.actor);
  let latest=null,commentReactions=0,ownerReplies=0,replyCount=0,mentionCount=0,attachmentCount=0,identifiedReactions=0;const tasks={total:0,done:0};
  const feedback={activity:0,social:0,explore:0,rest:0,gift:0},reactionBreakdown=Object.fromEntries(Object.keys(reactionKinds).map(k=>[k,0]));
@@ -132,12 +155,14 @@ export function summarizeTraces(state,date){
   ownerReplies+=Number(row.owner);if(!row.owner)visitors.add(row.actor);
   const freshness=1/(1+Math.max(0,Math.floor((asOf-Date.parse(row.updated))/86400000)));
   let actor=actors.get(row.actor);if(!actor)actors.set(row.actor,actor=new Map());
+  for(const key of Object.keys(structure))structure[key]+=row.structure?.[key]??0;
+  for(const role of row.targets??[]){let actors=targetActors.get(role);if(!actors)targetActors.set(role,actors=new Map());let channels=actors.get(row.actor);if(!channels)actors.set(row.actor,channels=new Map());for(const kind of row.kinds){const channel=byKind.get(kind)?.[3];if(channel)channels.set(channel,(channels.get(channel)||0)+freshness);}}
   for(const kind of row.kinds){
    counts.set(kind,(counts.get(kind)||0)+1);
    actor.set(kind,(actor.get(kind)||0)+freshness);
    if(byKind.get(kind)?.[3]==='gift'){
-    let g=inventory.get(kind);if(!g)inventory.set(kind,g={count:0,actors:new Set(),recent:0,first:row.at,last:row.updated,source:row.id});
-    g.count++;g.actors.add(row.actor);g.recent+=freshness;if(row.at<g.first)g.first=row.at;if(row.updated>g.last){g.last=row.updated;g.source=row.id;}
+    let g=inventory.get(kind);if(!g)inventory.set(kind,g={count:0,actors:new Set(),recent:0,first:row.at,last:row.updated,source:row.id,sourceActor:row.actor});
+    g.count++;g.actors.add(row.actor);g.recent+=freshness;giftSources[kind+':'+row.id]=row.actor;if(row.at<g.first)g.first=row.at;if(row.updated>g.last||(row.updated===g.last&&row.id>g.source)){g.last=row.updated;g.source=row.id;g.sourceActor=row.actor;}
    }
   }
   for(const r of row.repositories)repositories.set(r,(repositories.get(r)||0)+freshness);
@@ -165,11 +190,12 @@ export function summarizeTraces(state,date){
  for(const [k,n] of Object.entries(state.reactions)){reactionCount+=n;if(reactionKinds[k])reactionBreakdown[k]+=n;if(!issueDetailed&&reactionKinds[k]&&k!=='-1'&&k!=='confused')channels[byKind.get(reactionKinds[k])[3]]+=n;}
  const scale=1+Math.sqrt(actors.size+reactionCount+commentReactions);
  const signals=Object.fromEntries(Object.entries(channels).map(([k,n])=>[k,n/(n+scale)]));
- const record=row=>({id:row.id,actor:row.actor,login:row.login,at:row.at,updated:row.updated,kinds:row.kinds,owner:row.owner,reactions:row.reactions,attachments:row.attachments??0,replies:(row.replies??[]).filter(id=>state.comments[id]&&!state.comments[id].bot),tasks:row.tasks});
+ const targets={};for(const [role,people] of targetActors){const values={};for(const channels of people.values())for(const [key,n] of channels)values[key]=(values[key]??0)+n/(1+n);targets[role]=Object.fromEntries(Object.entries(values).map(([k,n])=>[k,n/(n+1+Math.sqrt(people.size))]));}
+ const record=row=>({id:row.id,actor:row.actor,login:row.login,at:row.at,updated:row.updated,kinds:row.kinds,owner:row.owner,reactions:row.reactions,attachments:row.attachments??0,replies:(row.replies??[]).filter(id=>state.comments[id]&&!state.comments[id].bot),tasks:row.tasks,targets:row.targets??[]});
  const resources=[];for(const item of knowledge.values()){const i=resources.findIndex(v=>newer(item.row,v.row));if(i>=0)resources.splice(i,0,item);else if(resources.length<conversationPreviewRows)resources.push(item);if(resources.length>conversationPreviewRows)resources.pop();}
- return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,tasks,knowledgeCount:knowledge.size,relationshipCount:relations.size,reactors:reactors.size,reactionRelationships:reactionRelations.size,issueReactions:state.reactions,reactionIdentityCoverage:reactionCount+commentReactions?(100*identifiedReactions/(reactionCount+commentReactions)).toFixed(1)+'%':'—',
+ return {issue:state.issue,asOf:date,visitors:visitors.size,comments:rows.length,reactionCount,commentReactions,ownerReplies,signals,reactionBreakdown,replyCount,mentionCount,attachmentCount,tasks,structure,targets,audience:summarizeAudience(state.audience),giftSources,knowledgeCount:knowledge.size,relationshipCount:relations.size,reactors:reactors.size,reactionRelationships:reactionRelations.size,issueReactions:state.reactions,reactionIdentityCoverage:reactionCount+commentReactions?(100*identifiedReactions/(reactionCount+commentReactions)).toFixed(1)+'%':'—',
   counts:Object.fromEntries(counts),repositories:Object.fromEntries(repositories),
-  inventory:Object.fromEntries([...inventory].map(([k,g])=>[k,{count:g.count,visitors:g.actors.size,weight:g.recent,first:g.first,last:g.last,source:g.source}])),
+  inventory:Object.fromEntries([...inventory].map(([k,g])=>[k,{count:g.count,visitors:g.actors.size,weight:g.recent,first:g.first,last:g.last,source:g.source,sourceActor:g.sourceActor}])),
   recent:recent.map(record),
   knowledge:resources.map(({row,...r})=>({...r,comment:row.id})),
   latest:latest?record(latest):null};
@@ -214,6 +240,41 @@ export async function reconcileReactionDetails(state,issueUrl,token,eventName,no
  for(const r of requests)if(r.status==='rejected')console.warn('::warning::Reaction target deferred: '+r.reason.message);
  return {...state,reactionDetails:details,reactionDetailCursor:cursor};
 }
+const incomingKinds={WatchEvent:'star',ForkEvent:'fork',PullRequestEvent:'pullRequest',PullRequestReviewEvent:'review',PullRequestReviewCommentEvent:'reviewComment',IssuesEvent:'issue',IssueCommentEvent:'issueComment',DiscussionEvent:'discussion',DiscussionCommentEvent:'discussionComment'};
+export function normalizeAudienceEvents(events,owner,profileRepo,issue){
+ const records=new Map();
+ for(const e of events){
+  const kind=incomingKinds[e.type],name=e.repo?.name,actor=e.actor;
+  if(!kind||e.public===false||!name||!actor?.id||!actor.login||actor.login.toLowerCase()===owner.toLowerCase()||/\[bot\]$/i.test(actor.login))continue;
+  if(name.split('/')[0].toLowerCase()!==owner.toLowerCase())continue;
+  if(name.toLowerCase()===profileRepo.toLowerCase()&&e.payload?.issue?.number===issue)continue;
+  records.set(String(e.id),{id:String(e.id),kind,actor:actor.id,repository:name.toLowerCase(),at:e.created_at});
+ }
+ return [...records.values()].sort((a,b)=>a.id.localeCompare(b.id));
+}
+export async function reconcileAudience(state,repo,token,fetchPages=pages){
+ const owner=repo.split('/')[0],base='https://api.github.com/';
+ const sources={followers:'users/'+owner+'/followers',stars:'repos/'+repo+'/stargazers',watchers:'repos/'+repo+'/subscribers',forks:'repos/'+repo+'/forks',events:'users/'+owner+'/received_events/public'};
+ const audience={...state.audience};
+ const result=await Promise.allSettled(Object.entries(sources).map(async ([kind,url])=>{
+  const rows=await fetchPages(base+url+'?per_page=100',token);
+  if(kind==='events')return [kind,normalizeAudienceEvents(rows,owner,repo,state.issue)];
+  return [kind,[...new Set(rows.filter(r=>{const u=kind==='forks'?r.owner:r;return u?.type!=='Bot'&&u?.login?.toLowerCase()!==owner.toLowerCase();}).map(r=>kind==='forks'?r.owner?.id:r.id).filter(Number.isSafeInteger))].sort((a,b)=>a-b)];
+ }));
+ for(const r of result)if(r.status==='fulfilled')audience[r.value[0]]=r.value[1];
+ else console.warn('::warning::Public audience source deferred: '+r.reason.message);
+ return {...state,audience};
+}
+export function summarizeAudience(audience={}){
+ const people=new Set(),eventCounts={},repositories={};
+ for(const key of ['followers','stars','watchers','forks'])for(const id of audience[key]??[])people.add(id);
+ const participants=new Set();
+ for(const e of audience.events??[]){
+  eventCounts[e.kind]=(eventCounts[e.kind]??0)+1;participants.add(e.actor);
+  if(e.kind!=='star'&&e.kind!=='fork')repositories[e.repository]=(repositories[e.repository]??0)+1;
+ }
+ return {followers:audience.followers?.length??null,stars:audience.stars?.length??null,watchers:audience.watchers?.length??null,forks:audience.forks?.length??null,people:people.size,participants:participants.size,events:eventCounts,repositories};
+}
 export async function syncTraces(ROOT=root){
  const state=await readTraces(ROOT),repo=process.env.GITHUB_REPOSITORY,token=process.env.GITHUB_TOKEN;
  if(!state.issue||!repo||!token)return false;
@@ -248,6 +309,7 @@ export async function syncTraces(ROOT=root){
  // Failure to resolve identities does not discard the authoritative count
  // and comment update. Stale details are ignored by the matching predicate.
  try{next=await reconcileReactionDetails(next,issueUrl,token,process.env.GITHUB_EVENT_NAME);}catch(e){console.warn('::warning::Reaction identity reconciliation deferred: '+e.message);}
+ if(process.env.GITHUB_EVENT_NAME!=='issue_comment')next=await reconcileAudience(next,repo,token);
  const before=JSON.stringify(state),after=JSON.stringify(next);
  if(before===after)return false;
  await fs.writeFile(path.join(ROOT,stateFile),after+'\n');
