@@ -1,0 +1,40 @@
+name: Publish Hugging Face profile
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Update profile"]
+    branches: [main]
+    types: [completed]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: huggingface-profile-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: "0.10.0"
+          enable-cache: true
+          cache-python: true
+          cache-dependency-glob: uv.lock
+      - name: Synchronize locked publishing dependencies
+        run: uv sync --locked --no-default-groups --group publish
+      - name: Publish generated profile
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          PROFILE_USERNAME: ${{ github.repository_owner }}
+          HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
+        run: uv run --locked --no-default-groups --group publish python huggingface/publish.py

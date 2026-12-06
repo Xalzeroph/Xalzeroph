@@ -6,16 +6,25 @@
     "node": "22.x"
   },
   "scripts": {
-    "profile:sync-traces": "node scripts/profile-living-traces.mjs --sync",
-    "profile:plan": "node scripts/profile-build-plan.mjs",
-    "profile:update": "node scripts/update-profile.mjs",
-    "profile:platform": "uv run --locked node scripts/update-profile-platform.mjs",
-    "profile:render": "uv run --locked node scripts/apply-profile-art-direction.mjs",
-    "profile:validate": "node scripts/validate-profile-snapshot.mjs && node scripts/validate-profile.mjs && node scripts/validate-profile-platform.mjs",
-    "profile:brand": "node scripts/update-brand-catalog.mjs",
-    "profile:qa": "bash scripts/render-profile-qa.sh"
+    "profile:sync-traces": "node src/domain/visitor/state.mjs --sync",
+    "profile:plan": "node src/cli/plan.mjs",
+    "profile:update": "node src/cli/update.mjs",
+    "profile:platform": "uv run --locked node src/cli/enrich.mjs",
+    "profile:render": "uv run --locked node src/cli/render.mjs",
+    "profile:validate": "node src/cli/validate-snapshot.mjs && node src/cli/validate-profile.mjs && node src/cli/validate-platform.mjs",
+    "profile:brand": "node src/cli/update-icons.mjs",
+    "profile:qa": "bash tools/visual-regression.sh",
+    "format": "biome format --write src huggingface && uv run --group dev ruff format python huggingface",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm run typecheck && biome format src huggingface && uv run --group dev ruff format --check python huggingface"
   },
   "dependencies": {
     "simple-icons": "16.39.0"
-  }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.6",
+    "@types/node": "22.18.12",
+    "typescript": "5.9.3"
+  },
+  "type": "module"
 }

@@ -1,0 +1,52 @@
+name: Profile integrity
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "README.md"
+      - "README.zh-CN.md"
+      - "profile-data.json"
+      - ".profile-state.json"
+      - ".profile-platform-state.json"
+      - "data/profile/**"
+      - "assets/atelier/**"
+      - "assets/archive/**"
+      - "src/cli/validate-*.mjs"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+      - "package.json"
+      - "tsconfig.json"
+      - "biome.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/profile-integrity.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: profile-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+      - name: Install locked JavaScript dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify committed profile
+        run: pnpm run profile:validate
