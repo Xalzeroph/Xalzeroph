@@ -13,6 +13,8 @@ type Palette = Sequence[float]
 type FrameKey = tuple[str, tuple[float, ...], str, int]
 type RegisteredFrame = tuple[Image.Image, int, int]
 type Attachment = tuple[FloatArray, FloatArray, float, FloatArray]
+type SourceFrame = tuple[str, int]
+type MountObservation = tuple[FloatArray, FloatArray, float]
 type Joint = Literal["fixed", "hinge", "flex"]
 type Surface = Literal["near", "far"]
 type Binding = tuple[Mount, str, Joint, float]
@@ -74,6 +76,12 @@ class RoleAppearance(TypedDict):
 class AppearanceCatalog(TypedDict):
     roles: dict[str, RoleAppearance]
     materials: dict[str, Material]
+
+
+class BoundaryRig(TypedDict):
+    head: FloatArray
+    radius: float
+    mounts: dict[Mount, MountObservation]
 
 
 class AttachmentPose(TypedDict):

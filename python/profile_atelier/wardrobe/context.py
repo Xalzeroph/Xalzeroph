@@ -9,9 +9,12 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .geometry import locate_body_contact, locate_limb_contact, measure_silhouette, project_body_coordinates
+from .geometry import measure_silhouette, observe_mount, project_body_coordinates
 from .optics import sample_field
-from .types import AppearanceCatalog, FrameKey, Mount, RegisteredFrame, SourceClip, SourceManifest
+from .types import (
+    AppearanceCatalog, BoundaryRig, FrameKey, Mount, RegisteredFrame, SourceClip,
+    SourceFrame, SourceManifest,
+)
 
 
 @dataclass(slots=True)
@@ -26,7 +29,8 @@ class WardrobeContext:
     pad: int
     unit: int
     reference_radii: dict[Mount, float]
-    shared_boundaries: set[tuple[str, int]]
+    shared_boundaries: dict[SourceFrame, SourceFrame]
+    boundary_rigs: dict[SourceFrame, BoundaryRig] = field(default_factory=dict)
     sources: dict[str, Image.Image] = field(default_factory=dict)
     dressed: dict[FrameKey, RegisteredFrame] = field(default_factory=dict)
 
@@ -77,16 +81,9 @@ class WardrobeContext:
             for accessory in role["accessories"]:
                 mount = tuple(accessory["anchor"])
                 if mount not in radii:
-                    if mount[0] == "head":
-                        radii[mount] = head_radius
-                    elif mount[0] == "body":
-                        radii[mount] = locate_body_contact(
-                            geometry, chart, mount[1], mount[2], head_radius
-                        )[2]
-                    else:
-                        radii[mount] = locate_limb_contact(
-                            geometry, chart, mount[1], head_radius
-                        )[2]
+                    radii[mount] = observe_mount(
+                        geometry, chart, head, head_radius, mount
+                    )[2]
                 extent = float(np.linalg.norm(accessory["vertices"], axis=1).max())
                 radius = radii[mount] * accessory["scale"]
                 thickness = style["materials"][accessory["material"]]["thickness"]
@@ -102,12 +99,18 @@ class WardrobeContext:
             for i in {0, len(clip["sequence"]) - 1}:
                 signature = features[i * stride : (i + 1) * stride]
                 boundaries.setdefault(signature, set()).add((clip["file"], clip["sequence"][i]))
-        shared_boundaries = {
-            frame
-            for group in boundaries.values()
-            if len({file for file, _ in group}) > 1
-            for frame in group
+        # A shared boundary owns one canonical anatomical rig. Choose
+        # the least expensive source atlas for equal registered descriptors.
+        source_cost = {
+            c["file"]: c["columns"] * c["rows"] * c["w"] * c["h"] * c["rasterScale"]**2
+            for c in clips.values()
         }
+        shared_boundaries = {}
+        for group in boundaries.values():
+            if len({file for file, _ in group}) < 2:
+                continue
+            owner = min(group, key=lambda frame: (source_cost[frame[0]], frame))
+            shared_boundaries.update({frame: owner for frame in group})
         return cls(
             root,
             clips,

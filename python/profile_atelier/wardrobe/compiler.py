@@ -1,7 +1,6 @@
 """Compile requested wardrobe atlases and return their metadata on stdout."""
 
-from concurrent.futures import ThreadPoolExecutor
-from functools import partial
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 import os
@@ -14,7 +13,7 @@ import cv2
 from .context import WardrobeContext
 from .encoding import encode_texture_request
 from .frames import register_attached_frame, register_native_frame, render_pose_canvas
-from .tracking import track_attachment_poses
+from .tracking import prepare_shared_rigs, track_attachment_poses
 from .types import TextureDemand, TextureMetadata, TextureRequest
 
 
@@ -32,6 +31,12 @@ def compile_requests(
             context.clips[canonical_clip_by_source[c["file"]]]["sequence"]
         ):
             canonical_clip_by_source[c["file"]] = name
+    prepare_shared_rigs(
+        context,
+        {file for file, batch in batches.items() if any(
+            request["role"] != "native" for _, request in batch
+        )},
+    )
     workers = min(
         len(demand) or 1,
         os.process_cpu_count() if hasattr(os, "process_cpu_count") else os.cpu_count() or 1,
@@ -69,8 +74,13 @@ def compile_requests(
                     }
                     for role, palette in wanted[i]:
                         register_attached_frame(context, role, name, i, pose, palette, prepared)
-            encoded = pool.map(partial(encode_texture_request, context), batch)
-            for (_, request), (key, metadata, data) in zip(batch, encoded):
+            pending = {
+                pool.submit(encode_texture_request, context, item): item[1]
+                for item in batch
+            }
+            for future in as_completed(pending):
+                request = pending.pop(future)
+                key, metadata, data = future.result()
                 if metadata is not None:
                     texture_name = "naiwa-texture-" + hashlib.sha256(data).hexdigest() + ".webp"
                     if texture_name not in written:

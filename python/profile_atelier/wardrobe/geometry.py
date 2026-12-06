@@ -206,6 +206,14 @@ def locate_limb_contact(g, chart, side, head_radius):
     return points[i], axis, radius
 
 
+def observe_mount(g, chart, head, radius, mount):
+    if mount[0] == "head":
+        anchor, axis = locate_crown_contact(g, head, radius, mount[1])
+        return anchor, axis, radius
+    if mount[0] == "body":
+        return locate_body_contact(g, chart, mount[1], mount[2], radius)
+    return locate_limb_contact(g, chart, mount[1], radius)
+
 
 def anatomical_surfaces(g, head, radius, x, y):
     """Estimate ordered visible surfaces from the registered native silhouette."""

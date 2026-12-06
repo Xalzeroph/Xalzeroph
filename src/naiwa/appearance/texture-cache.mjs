@@ -60,13 +60,17 @@ export async function createTextureCache(root, manifest, assets) {
   );
   // A new ornament or material should invalidate only the roles that
   // actually depend on it; native frogs do not depend on the catalog.
-  const textureSignature = hash(JSON.stringify([encoderHash, manifestHash, sourceDigests]));
+  // Dressed frames also depend on the reference body and canonical rigs
+  // from other native clips, not only the immediate source texture.
+  const rigSignature = hash(JSON.stringify([motionHash, manifestHash, sourceDigests]));
+  const textureSignature = hash(JSON.stringify([encoderHash, rigSignature]));
   const recipe = (request) =>
     hash(
       JSON.stringify([
         encoderHash,
         manifestHash,
         sourceHashes.get(manifest.clips[request.name].file),
+        request.role === 'native' ? null : rigSignature,
         roleHashes.get(request.role) ?? null,
         request,
       ]),

@@ -7,10 +7,8 @@ from .context import WardrobeContext
 from .frames import read_native_frame
 from .geometry import (
     measure_silhouette,
-    locate_crown_contact,
     project_body_coordinates,
-    locate_body_contact,
-    locate_limb_contact,
+    observe_mount,
     anatomical_surfaces,
 )
 from .optics import estimate_optical_flow, sample_field, sample_fields, image_gradient, local_rigid_motion
@@ -18,12 +16,15 @@ from .types import AttachmentPose, SourceClip
 
 
 def solve_head_path(geometries, pairs, pinned):
+    def boundary_candidate(k):
+        candidates = geometries[k]["candidates"]
+        return int(np.argmin(np.sum((candidates - pinned[k])**2, axis=1)))
     # Global sequence-level tracking. Candidate emissions are constrained by
     # bidirectional optical flow, so a briefly occluded eye cannot send a hat
     # from the head to the back or feet.
     score = geometries[0]["scores"].copy()
     if 0 in pinned:
-        best = int(score.argmax())
+        best = boundary_candidate(0)
         score[:] = -np.inf
         score[best] = 0.0
     parents = []
@@ -41,7 +42,7 @@ def solve_head_path(geometries, pairs, pinned):
         parents.append(parent)
         score = transition[parent, np.arange(len(q))] + b["scores"]
         if k in pinned:
-            best = int(b["scores"].argmax())
+            best = boundary_candidate(k)
             chosen = score[best]
             score[:] = -np.inf
             score[best] = chosen
@@ -64,11 +65,21 @@ def solve_motion_track(observations, displacements, errors, closed=False, noise=
     residual = observed_steps - steps[: n - 1]
     variance = max(noise, float(np.median(residual**2)))
     weights = variance / (error + noise)
-    diagonal = np.ones(n)
+    # Opposite consecutive innovations identify a transient landmark
+    # detection error rather than a coherent movement of the skin.
+    confidence = np.ones(n)
+    if n > 2:
+        innovation = (residual[:-1] - residual[1:]) / 2
+        innovation = innovation**2
+        if values.ndim > 1:
+            innovation = innovation.mean(axis=1)
+        uncertainty = variance + (error[: n - 2] + error[1 : n - 1]) / 4
+        confidence[1:-1] = 1 / (1 + innovation / uncertainty)
+    diagonal = confidence.copy()
     adjacent = weights[: n - 1].copy()
     diagonal[:-1] += adjacent
     diagonal[1:] += adjacent
-    rhs = values.copy()
+    rhs = values * confidence.reshape((n,) + (1,) * (values.ndim - 1))
     shape = (len(adjacent),) + (1,) * (values.ndim - 1)
     transport = adjacent.reshape(shape) * steps[: n - 1]
     rhs[:-1] -= transport
@@ -148,11 +159,21 @@ def transport_rig(points, geometries, pairs, closed, radius, axes=None, pinned=(
     return positions, np.column_stack((np.cos(orientation), np.sin(orientation)))
 
 
-def joint_response(points, axes, radius, fps, unit, material, joint, reach, closed):
+def joint_response(points, axes, radius, fps, unit, material, joint, reach, closed, pinned=()):
     """Integrate the damped joint exactly over each native time interval."""
     n = len(points)
     if n < 3 or joint == "fixed":
         return np.zeros(n)
+    if not closed and any(0 < k < n - 1 for k in pinned):
+        response = np.zeros(n)
+        seams = sorted({0, n - 1, *pinned})
+        for start, end in zip(seams, seams[1:]):
+            interval = slice(start, end + 1)
+            response[interval] = joint_response(
+                points[interval], axes[interval], radius, fps, unit,
+                material, joint, reach, False,
+            )
+        return response
     dt = 1 / fps
     acceleration = np.zeros_like(points)
     if closed:
@@ -189,6 +210,35 @@ def joint_response(points, axes, radius, fps, unit, material, joint, reach, clos
     return response
 
 
+def prepare_shared_rigs(context: WardrobeContext, source_files: set[str]) -> None:
+    """Materialize each shared pose once in the common logical body lattice."""
+    by_source = {clip["file"]: clip for clip in context.clips.values()}
+    owners = {
+        owner for frame, owner in context.shared_boundaries.items()
+        if frame[0] in source_files
+    }
+    grouped = {}
+    for source, index in sorted(owners):
+        grouped.setdefault(source, []).append(index)
+    for source, indices in grouped.items():
+        clip = by_source[source]
+        yy, xx = np.indices((clip["h"], clip["w"]), dtype=np.float32)
+        offset = np.array([clip["x"], clip["y"]], dtype=np.float32)
+        for index in indices:
+            g = measure_silhouette(read_native_frame(context, clip, index, 1), xx, yy)
+            head = g["candidates"][int(g["scores"].argmax())]
+            radius = max(1.0, min(g["r"] * 0.57, float(sample_field(g["dist"], head))))
+            chart = project_body_coordinates(g, head, radius)
+            mounts = {}
+            for mount in context.reference_radii:
+                anchor, axis, size = observe_mount(g, chart, head, radius, mount)
+                mounts[mount] = (anchor + offset, axis, size)
+            context.boundary_rigs[source, index] = {
+                "head": head + offset, "radius": radius, "mounts": mounts,
+            }
+        context.sources.pop(source, None)
+
+
 def track_attachment_poses(
     context: WardrobeContext, c: SourceClip, wanted: dict[int, set[tuple[str, tuple[float, ...]]]]
 ) -> Iterator[tuple[int, AttachmentPose]]:
@@ -199,10 +249,14 @@ def track_attachment_poses(
     geometries = [
         measure_silhouette(read_native_frame(context, c, i, 1), xx, yy) for i in sequence
     ]
-    pinned = tuple(
-        k for k in sorted({0, len(sequence) - 1})
-        if (c["file"], sequence[k]) in context.shared_boundaries
-    )
+    origin = np.array([c["x"], c["y"]], dtype=np.float32)
+    shared = {
+        k: context.boundary_rigs[owner]
+        for k, index in enumerate(sequence)
+        if (owner := context.shared_boundaries.get((c["file"], index))) is not None
+    }
+    pinned = tuple(shared)
+    common_heads = {k: rig["head"] - origin for k, rig in shared.items()}
     requested = set().union(*(values for values in wanted.values()))
     bindings = {}
     for role, _ in requested:
@@ -217,8 +271,11 @@ def track_attachment_poses(
         )
 
     pairs = [flow(a, b) for a, b in zip(geometries, geometries[1:])]
-    path = solve_head_path(geometries, pairs, pinned)
-    observations = [g["candidates"][p] for g, p in zip(geometries, path)]
+    path = solve_head_path(geometries, pairs, common_heads)
+    observations = [
+        common_heads.get(k, g["candidates"][p])
+        for k, (g, p) in enumerate(zip(geometries, path))
+    ]
     closed = False
     if len(sequence) > 2 and not pinned:
         def difference(a, b):
@@ -233,19 +290,20 @@ def track_attachment_poses(
         pinned=pinned,
     )
     radii = [
+        shared[k]["radius"] if k in shared else
         max(1.0, min(g["r"] * 0.57, float(sample_field(g["dist"], head))))
-        for g, head in zip(geometries, heads)
+        for k, (g, head) in enumerate(zip(geometries, heads))
     ]
     observations = {mount: [] for mount in bindings}
-    for g, head, radius in zip(geometries, heads, radii):
+    for k, (g, head, radius) in enumerate(zip(geometries, heads, radii)):
+        if k in shared:
+            for mount in bindings:
+                anchor, axis, _ = shared[k]["mounts"][mount]
+                observations[mount].append((anchor - origin, axis))
+            continue
         chart = project_body_coordinates(g, head, radius)
         for mount in bindings:
-            if mount[0] == "head":
-                anchor, axis = locate_crown_contact(g, head, radius, mount[1])
-            elif mount[0] == "body":
-                anchor, axis, _ = locate_body_contact(g, chart, mount[1], mount[2], radius)
-            else:
-                anchor, axis, _ = locate_limb_contact(g, chart, mount[1], radius)
+            anchor, axis, _ = observe_mount(g, chart, head, radius, mount)
             observations[mount].append((anchor, axis))
     trajectories = {}
     responses = {}
@@ -260,7 +318,7 @@ def track_attachment_poses(
             _, material, joint, reach = key
             responses[key] = joint_response(
                 tracked, orientations, radius, c["fps"], context.unit,
-                context.style["materials"][material], joint, reach, closed,
+                context.style["materials"][material], joint, reach, closed, pinned,
             )
     del pairs, observations
     shift = np.array([context.pad, context.pad], dtype=np.float32)

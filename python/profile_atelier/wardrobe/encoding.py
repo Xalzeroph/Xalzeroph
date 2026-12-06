@@ -130,7 +130,9 @@ def encode_texture_request(
     del originals
 
     def encode_layout(atlas, placements):
-        cells = [placements[j] for j in slots]
+        comparisons = {}
+        for slot, ref in zip(slots, reference):
+            comparisons.setdefault(placements[slot], []).append(ref)
         alpha = atlas.getchannel("A")
 
         def restored(decoded, cell):
@@ -145,11 +147,9 @@ def encode_texture_request(
         def acceptable(decoded):
             if ImageChops.difference(alpha, decoded.getchannel("A")).getbbox():
                 return False
-            decoded_cells = {}
-            for q, ref in zip(cells, reference):
-                if q not in decoded_cells:
-                    decoded_cells[q] = displayed(restored(decoded, q))
-                if distance(ref, decoded_cells[q]) > tolerance:
+            for q, references in comparisons.items():
+                cell = displayed(restored(decoded, q))
+                if any(distance(ref, cell) > tolerance for ref in references):
                     return False
             return True
 
