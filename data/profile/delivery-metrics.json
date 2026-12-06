@@ -6,71 +6,103 @@
       "viewport": "desktop",
       "theme": "light",
       "uniqueImages": 46,
-      "bytes": 30460527,
-      "animatedBytes": 30199608
+      "imageOccurrences": 428,
+      "heroBytes": 5118158,
+      "expandedBytes": 23639207,
+      "instanceDocumentBytes": 303528902,
+      "bytes": 30175253,
+      "animatedBytes": 29914334
     },
     {
       "file": "README.md",
       "viewport": "desktop",
       "theme": "dark",
       "uniqueImages": 46,
-      "bytes": 30415088,
-      "animatedBytes": 30154241
+      "imageOccurrences": 428,
+      "heroBytes": 5118157,
+      "expandedBytes": 23593823,
+      "instanceDocumentBytes": 302887633,
+      "bytes": 30129814,
+      "animatedBytes": 29868967
     },
     {
       "file": "README.md",
       "viewport": "mobile",
       "theme": "light",
       "uniqueImages": 43,
-      "bytes": 36181741,
-      "animatedBytes": 35900841
+      "imageOccurrences": 428,
+      "heroBytes": 5127447,
+      "expandedBytes": 24289155,
+      "instanceDocumentBytes": 380088329,
+      "bytes": 35546689,
+      "animatedBytes": 35265789
     },
     {
       "file": "README.md",
       "viewport": "mobile",
       "theme": "dark",
       "uniqueImages": 43,
-      "bytes": 36136300,
-      "animatedBytes": 35855472
+      "imageOccurrences": 428,
+      "heroBytes": 5127446,
+      "expandedBytes": 24243773,
+      "instanceDocumentBytes": 379447052,
+      "bytes": 35501248,
+      "animatedBytes": 35220420
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "desktop",
       "theme": "light",
       "uniqueImages": 40,
-      "bytes": 38272704,
-      "animatedBytes": 38001918
+      "imageOccurrences": 428,
+      "heroBytes": 4716759,
+      "expandedBytes": 23608772,
+      "instanceDocumentBytes": 411063233,
+      "bytes": 38344219,
+      "animatedBytes": 38073433
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "desktop",
       "theme": "dark",
       "uniqueImages": 40,
-      "bytes": 38227257,
-      "animatedBytes": 37956549
+      "imageOccurrences": 428,
+      "heroBytes": 4716758,
+      "expandedBytes": 23563384,
+      "instanceDocumentBytes": 410421944,
+      "bytes": 38298772,
+      "animatedBytes": 38028064
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "mobile",
       "theme": "light",
       "uniqueImages": 40,
-      "bytes": 34244570,
-      "animatedBytes": 33974997
+      "imageOccurrences": 428,
+      "heroBytes": 4233771,
+      "expandedBytes": 21492877,
+      "instanceDocumentBytes": 375745810,
+      "bytes": 34790662,
+      "animatedBytes": 34521089
     },
     {
       "file": "README.zh-CN.md",
       "viewport": "mobile",
       "theme": "dark",
       "uniqueImages": 40,
-      "bytes": 34199123,
-      "animatedBytes": 33929628
+      "imageOccurrences": 428,
+      "heroBytes": 4233770,
+      "expandedBytes": 21447488,
+      "instanceDocumentBytes": 375104499,
+      "bytes": 34745215,
+      "animatedBytes": 34475720
     }
   ],
   "animated": {
     "surfaces": 324,
     "documents": 40,
-    "independentBytes": 577639354,
-    "bytes": 275973254
+    "independentBytes": 541894636,
+    "bytes": 275367816
   },
   "traces": {
     "documents": 8,
