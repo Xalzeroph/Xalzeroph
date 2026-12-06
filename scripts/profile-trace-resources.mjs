@@ -11,8 +11,8 @@ export function resourceHabitatArt(l,theme,mobile){
   +text(w-g.inline,g.inline+ty.heading,T(l,'Gifts from the conversation','来自留言的礼物'),ty.note,t.muted,{anchor:'end'})
   +line(g.inline,h-g.fine,w-g.inline,h-g.fine,t.line,1,.4));
 }
-export function resourceSites(s,inventory,history,date,activeSources={}){
- const entries=resourceKinds(inventory),g=s.geometry;
+export function resourceSites(s,inventory,history,date,activeSources={},stock={}){
+ const entries=resourceKinds(inventory).flatMap(item=>{if(item.kind!=='food')return [item];const units=Object.keys(activeSources).filter(k=>k.startsWith('food:')&&!stock[k]);return units.length?[{...item,units,remaining:units.length,source:Number(units[0].slice(5)),sourceActor:activeSources[units[0]]}]:[];}),g=s.geometry;
  const prior=history?.date===date?history.baseline:history?.next,exposure={},personal={};
  for(const [identity,row] of Object.entries(prior??{}))for(const [key,record] of Object.entries(row)){if(record?.kind&&activeSources[key]===record.actor){exposure[record.kind]=(exposure[record.kind]??0)+record.days;(personal[record.kind]??={})[identity]=((personal[record.kind]??{})[identity]??0)+record.days;}}
  if(!entries.length||g.floor<g.height)return [];
@@ -37,6 +37,65 @@ export function chooseResourcePerch(s,lo,hi,random,identity){
  for(const r of sites){u-=weight(r);if(u<=0)return Math.max(lo,Math.min(hi,r.perch));}
  return lo+(hi-lo)*random();
 }
+const actions={food:{verb:'consume',clips:['destroy_sniff','idle_belly']},toy:{verb:'roll',clips:['destroy_slam','destroy_rise','laugh','original_laugh']},book:{verb:'inspect',clips:['destroy_sniff','idle_belly','idle_special']},facility:{verb:'rest',clips:['rest_prone']},plant:{verb:'tend',clips:['destroy_sniff','idle_belly']}};
+function nearestResource(surface,v){
+ if(v.from.angle!==0||v.to.angle!==0||v.from.x!==v.to.x||v.from.y!==v.to.y)return null;
+ let nearest=null,distance=Infinity;
+ for(const r of surface.resources??[]){
+  const dx=Math.abs(v.from.x-r.x),dy=Math.abs(v.from.y-surface.geometry.floor);
+  if(dx>r.reach+surface.geometry.radius||dy>surface.geometry.bottom+1||dx>=distance)continue;
+  nearest=r;distance=dx;
+ }
+ return nearest;
+}
+export function resourcePreference(surface,pose,sequence){
+ if(!pose)return 1;
+ const r=nearestResource(surface,{from:pose,to:pose});
+ if(!r||!actions[r.kind])return 1;
+ const clips=actions[r.kind].clips;
+ const match=sequence.reduce((n,v)=>n+Number(clips.includes(typeof v==='string'?v:v.clip)),0);
+ return 1+match/sequence.length*Math.log1p(r.weight??r.count);
+}
+export function resourceStock(previous,date,activeSources){
+ const prior=previous?.date===date?previous.baseline:previous?.next;
+ return Object.fromEntries(Object.entries(prior??{}).filter(([key,v])=>key.startsWith('food:')&&activeSources[key]===v.actor));
+}
+// Use the final, phase-shifted collision-scheduled intervals. No duplicate
+// action planner. The same time coordinate is used by the actor SMIL.
+export function resourceLifecycle(surfaces,members,duration,baseline,date,activeSources){
+ const byName=new Map(surfaces.filter(s=>s.resources?.length).map(s=>[s.name,s]));
+ const candidates=new Map();
+ for(const m of members)for(const part of m.plan){
+  const s=byName.get(part.name);if(!s)continue;
+  for(const v of part.segments){
+   const r=nearestResource(s,v),rule=actions[r?.kind];
+   if(!rule||!rule.clips.includes(v.clip)||Math.abs(v.from.x-r.x)>r.reach+1e-6)continue;
+   const at=((v.at-m.phase)%duration+duration)%duration;
+   // An event crossing the publication seam is not executed twice.
+   if(at+v.duration>duration+1e-7)continue;
+   const key=s.name+'|'+r.kind,rows=candidates.get(key)??[];
+   rows.push({surface:s.name,kind:r.kind,verb:rule.verb,actor:m.id,identity:m.identity,clip:v.clip,at,end:Math.min(duration,at+v.duration),source:r.source,sourceActor:r.sourceActor});
+   candidates.set(key,rows);
+  }
+ }
+ const next={...baseline},events=[];
+ for(const s of byName.values())for(const r of s.resources){
+  const rows=candidates.get(s.name+'|'+r.kind)??[];
+  rows.sort((a,b)=>a.at-b.at||a.actor-b.actor);
+  let end=-Infinity,unit=0;
+  for(const v of rows){
+   if(v.at<end)continue;
+   if(r.kind==='food'){
+    if(unit>=r.units.length)break;
+    const key=r.units[unit++];
+    v.source=Number(key.slice(5));v.sourceActor=activeSources[key];v.remaining=r.units.length-unit;
+    next[key]={actor:v.sourceActor,date,identity:v.identity};
+   }
+   events.push(v);end=v.end;
+  }
+ }
+ return {events,stock:{date,baseline,next}};
+}
 // Original lightweight material illustrations: model-space geometry scaled
 // to body envelope, not external image downloads or font-dependent emoji.
 const art={
@@ -48,11 +107,38 @@ const art={
  facility:'<path d="M-10 -11L0 -20L10 -11L8 -9H-8Z" fill="#b97767" stroke="#86594d"/><path d="M-8 -10H8V0H-8Z" fill="#d7c29a" stroke="#9d8c70"/><path d="M-2 0V-7H3V0M-6 -7H-3V-4H-6Z" fill="#7e8d8e"/>',
  keepsake:'<path d="M0 -18L3 -12L10 -11L5 -6L6 0L0 -3L-6 0L-5 -6L-10 -11L-3 -12Z" fill="#e5ba65" stroke="#ae873f"/><path d="M0 -15L1 -10L6 -10L2 -7L3 -3L0 -5" fill="none" stroke="#f8e7ae" stroke-width="1.1"/>'
 };
-export function resourceLayer(s,theme){
+export function resourceLayer(s,theme,events=[],duration=0,track=()=>''){
  const sites=s.resources??[];
- return sites.map(r=>{
+ return '<style>.naiwa-resource-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-resource-motion{display:none}.naiwa-resource-still{display:inline}}</style>'+sites.map(r=>{
   const scale=r.radius/10;
-  return '<g data-naiwa-resource="'+esc(r.kind)+'" transform="translate('+fmt(r.x)+' '+fmt(r.y)+') scale('+fmt(scale)+')" aria-hidden="true"><title>'+esc(r.kind+' · '+r.count+' gift records')+'</title><ellipse cx="0" cy="0" rx="11" ry="2.5" fill="'+(theme==='dark'?'#000':'#374151')+'" opacity=".22"/>'+(r.kind==='plant'?art.plant.replace('<path d="M0 -6','<g transform="translate(0 -6) scale(1 '+fmt(.5+.5*r.growth)+') translate(0 6)"><path d="M0 -6')+'</g>':art[r.kind])+'</g>';
+  const own=events.filter(v=>v.surface===s.name&&v.kind===r.kind),body=r.kind==='plant'?art.plant.replace('<path d="M0 -6','<g transform="translate(0 -6) scale(1 '+fmt(.5+.5*r.growth)+') translate(0 6)"><path d="M0 -6')+'</g>':art[r.kind];
+  const shadow='<ellipse cx="0" cy="0" rx="11" ry="2.5" fill="'+(theme==='dark'?'#000':'#374151')+'" opacity=".22"/>';
+  let motion='',staticBody=shadow+body;
+  if(own.length&&duration>0){
+   if(r.kind==='food'){
+    // The graphic represents all remaining units. Each consumed unit
+    // reduces aggregate inventory, with a reset only at the SVG loop seam.
+    const points=[[0,'1']];
+    for(const v of own){points.push([v.at,fmt(Math.sqrt((v.remaining+1)/r.remaining))],[v.end,fmt(Math.sqrt(v.remaining/r.remaining))]);}
+    points.push([duration,points.at(-1)[1]]);
+    motion='<g class="naiwa-resource-motion" transform="scale(1)">'+track('animateTransform','transform',points,duration,{type:'scale'})+shadow+body+'</g>';
+    staticBody=own.at(-1).remaining?'<g transform="scale('+fmt(Math.sqrt(own.at(-1).remaining/r.remaining))+')">'+shadow+body+'</g>':'';
+   }else if(r.kind==='toy'){
+    const points=[[0,'0 0']],rotations=[[0,'0 0 -8']];
+    // Roll within its own footprint, using its radius for no-slip angle.
+    for(const v of own){const mid=(v.at+v.end)/2;points.push([v.at,'0 0'],[mid,'8 0'],[v.end,'0 0']);rotations.push([v.at,'0 0 -8'],[mid,fmt(180/Math.PI)+' 0 -8'],[v.end,'0 0 -8']);}
+    points.push([duration,'0 0']);rotations.push([duration,'0 0 -8']);
+    motion='<g class="naiwa-resource-motion">'+track('animateTransform','transform',points,duration,{type:'translate'})+shadow+'<g>'+track('animateTransform','transform',rotations,duration,{type:'rotate'})+body+'</g></g>';
+   }else{
+    const points=[[0,'0']];
+    for(const v of own){points.push([v.at,'0'],[(v.at+v.end)/2,'1'],[v.end,'0']);}
+    points.push([duration,'0']);
+    const glow='<g opacity="0">'+track('animate','opacity',points,duration)+'<ellipse cx="0" cy="-8" rx="12" ry="9" fill="'+(theme==='dark'?'#c4d9a4':'#90b67b')+'" opacity=".17"/></g>';
+    motion='<g class="naiwa-resource-motion">'+glow+shadow+body+'</g>';
+   }
+  }
+  return '<g data-naiwa-resource="'+esc(r.kind)+'" transform="translate('+fmt(r.x)+' '+fmt(r.y)+') scale('+fmt(scale)+')" aria-hidden="true"><title>'+esc(r.kind+' · '+r.count+' gift records')+'</title>'+(motion?motion+'<g class="naiwa-resource-still">'+staticBody+'</g>':shadow+body)+'</g>';
+
  }).join('');
 }
 // Observe real realized trajectories, not proposed or rejected routes.
@@ -65,13 +151,7 @@ export function observeResources(surfaces,members,rename=x=>x){
   const surface=byName.get(rename(part.name));if(!surface)continue;
   const seen=new Map();
   for(const v of part.segments){
-   if(v.from.angle!==0||v.to.angle!==0||v.from.x!==v.to.x||v.from.y!==v.to.y)continue;
-   let nearest=null,distance=Infinity;
-   for(const r of surface.resources){
-    const dx=Math.abs(v.from.x-r.x),dy=Math.abs(v.from.y-surface.geometry.floor);
-    if(dx>r.reach+surface.geometry.radius||dy>surface.geometry.bottom+1||dx>=distance)continue;
-    nearest=r;distance=dx;
-   }
+   const nearest=nearestResource(surface,v);
    if(nearest){
     const r=nearest,old=seen.get(r.kind);
     if(old){old.seconds+=v.duration;old.clips.add(v.clip);}
