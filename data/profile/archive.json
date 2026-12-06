@@ -501,20 +501,26 @@
       "last": {
         "date": "2026-12-06",
         "followers": 5,
-        "following": 7,
-        "publicRepos": 14,
-        "repos": 7,
+        "following": 8,
+        "publicRepos": 15,
+        "repos": 8,
         "stars": 13,
         "forks": 4,
-        "active30": 3,
-        "contributions365": 2233,
+        "active30": 4,
+        "contributions365": 2236,
         "activeDays365": 50,
         "releases": 4,
         "externalPullRequests": 0,
         "achievementCount": 5,
         "languageCount": 13,
-        "topicCount": 141,
+        "topicCount": 144,
         "repositorySignals": {
+          ".github": {
+            "stars": 0,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0
+          },
           "Structologics": {
             "stars": 1,
             "forks": 0,
@@ -559,19 +565,19 @@
           }
         },
         "languageShares": {
-          "Python": 84.261431,
-          "Rust": 7.120916,
-          "TypeScript": 4.687207,
-          "JavaScript": 2.862569,
-          "TeX": 0.481018,
-          "Shell": 0.344117,
-          "Dockerfile": 0.066466,
-          "PowerShell": 0.061672,
-          "C#": 0.033932,
-          "CSS": 0.032007,
-          "HTML": 0.030501,
-          "Java": 0.013692,
-          "Batchfile": 0.004472
+          "Python": 84.279211,
+          "Rust": 7.112871,
+          "TypeScript": 4.681911,
+          "JavaScript": 2.859335,
+          "TeX": 0.480475,
+          "Shell": 0.343728,
+          "Dockerfile": 0.066391,
+          "PowerShell": 0.061603,
+          "C#": 0.033894,
+          "CSS": 0.031971,
+          "HTML": 0.030467,
+          "Java": 0.013677,
+          "Batchfile": 0.004467
         },
         "researchSignals": {
           "ai-agents": 39.562242,
@@ -714,13 +720,16 @@
           "solvers": 1.25,
           "verification": 1.25,
           "workflow": 1.25,
-          "writing": 1.25
+          "writing": 1.25,
+          "governance": 1.25,
+          "shared": 1.25,
+          "standards": 1.25
         }
       },
       "starDelta": 1,
       "followerDelta": 1,
       "peakStars": 13,
-      "peakContributions365": 2233
+      "peakContributions365": 2236
     }
   ],
   "years": [
@@ -888,20 +897,26 @@
       "last": {
         "date": "2026-12-06",
         "followers": 5,
-        "following": 7,
-        "publicRepos": 14,
-        "repos": 7,
+        "following": 8,
+        "publicRepos": 15,
+        "repos": 8,
         "stars": 13,
         "forks": 4,
-        "active30": 3,
-        "contributions365": 2233,
+        "active30": 4,
+        "contributions365": 2236,
         "activeDays365": 50,
         "releases": 4,
         "externalPullRequests": 0,
         "achievementCount": 5,
         "languageCount": 13,
-        "topicCount": 141,
+        "topicCount": 144,
         "repositorySignals": {
+          ".github": {
+            "stars": 0,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0
+          },
           "Structologics": {
             "stars": 1,
             "forks": 0,
@@ -946,19 +961,19 @@
           }
         },
         "languageShares": {
-          "Python": 84.261431,
-          "Rust": 7.120916,
-          "TypeScript": 4.687207,
-          "JavaScript": 2.862569,
-          "TeX": 0.481018,
-          "Shell": 0.344117,
-          "Dockerfile": 0.066466,
-          "PowerShell": 0.061672,
-          "C#": 0.033932,
-          "CSS": 0.032007,
-          "HTML": 0.030501,
-          "Java": 0.013692,
-          "Batchfile": 0.004472
+          "Python": 84.279211,
+          "Rust": 7.112871,
+          "TypeScript": 4.681911,
+          "JavaScript": 2.859335,
+          "TeX": 0.480475,
+          "Shell": 0.343728,
+          "Dockerfile": 0.066391,
+          "PowerShell": 0.061603,
+          "C#": 0.033894,
+          "CSS": 0.031971,
+          "HTML": 0.030467,
+          "Java": 0.013677,
+          "Batchfile": 0.004467
         },
         "researchSignals": {
           "ai-agents": 39.562242,
@@ -1101,7 +1116,10 @@
           "solvers": 1.25,
           "verification": 1.25,
           "workflow": 1.25,
-          "writing": 1.25
+          "writing": 1.25,
+          "governance": 1.25,
+          "shared": 1.25,
+          "standards": 1.25
         }
       },
       "starDelta": 2,

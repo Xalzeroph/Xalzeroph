@@ -2,6 +2,80 @@
   "contract": "profile-project-graph-v3",
   "nodes": [
     {
+      "id": ".github",
+      "label": ".github",
+      "language": "Python",
+      "topics": [],
+      "technologies": [
+        "Python"
+      ],
+      "dependencies": [],
+      "sourceTree": {
+        "sha": "8380a18fef64353b768496273e9832e3e7f07165",
+        "files": 36,
+        "bytes": 91903,
+        "groups": [
+          {
+            "path": ".",
+            "files": 10,
+            "bytes": 15701
+          },
+          {
+            "path": ".github",
+            "files": 9,
+            "bytes": 10863
+          },
+          {
+            "path": "governance",
+            "files": 7,
+            "bytes": 52130
+          },
+          {
+            "path": "standards",
+            "files": 5,
+            "bytes": 12377
+          },
+          {
+            "path": "templates",
+            "files": 3,
+            "bytes": 586
+          },
+          {
+            "path": "presets",
+            "files": 2,
+            "bytes": 246
+          }
+        ]
+      },
+      "references": null,
+      "manifests": [],
+      "stars": 0,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 8,
+        "completed": 8,
+        "successes": 8,
+        "failures": 0,
+        "successRate": 1,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-12-06T19:26:23Z",
+        "latestUrl": "https://github.com/Xalzeroph/.github/actions/runs/47691388448"
+      },
+      "createdAt": "2026-12-06T18:19:28Z",
+      "pushedAt": "2026-12-06T19:25:45Z",
+      "physics": {
+        "mass": 1,
+        "luminosity": 0.999965,
+        "orbitRadius": 0.613752,
+        "orbitPhase": 0.90118,
+        "spectralClass": "Python",
+        "halo": 0
+      }
+    },
+    {
       "id": "Structologics",
       "label": "Structologics",
       "language": "Python",
@@ -69,8 +143,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.984156,
-        "orbitRadius": 0.535754,
+        "luminosity": 0.983407,
+        "orbitRadius": 0.535835,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -154,8 +228,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.966511,
-        "orbitRadius": 0.511188,
+        "luminosity": 0.965776,
+        "orbitRadius": 0.511263,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
@@ -242,8 +316,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.917456,
-        "orbitRadius": 0.543123,
+        "luminosity": 0.916758,
+        "orbitRadius": 0.543202,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -581,8 +655,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.637772,
-        "orbitRadius": 0.57768,
+        "luminosity": 0.637286,
+        "orbitRadius": 0.577747,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -718,8 +792,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.528201,
-        "orbitRadius": 0.526437,
+        "luminosity": 0.527799,
+        "orbitRadius": 0.52649,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -836,8 +910,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.528193,
-        "orbitRadius": 0.472021,
+        "luminosity": 0.527791,
+        "orbitRadius": 0.472066,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
@@ -954,8 +1028,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.193171,
-        "orbitRadius": 0.653579,
+        "luminosity": 0.193024,
+        "orbitRadius": 0.653612,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -963,6 +1037,18 @@
     }
   ],
   "edges": [
+    {
+      "source": ".github",
+      "target": "MCFig",
+      "weight": 0.325455,
+      "signals": {
+        "topic": 0,
+        "technology": 1,
+        "dependency": 0,
+        "lexical": 0.0455,
+        "language": 1
+      }
+    },
     {
       "source": "MCFig",
       "target": "math_modeling-agent",
@@ -1024,6 +1110,30 @@
       }
     },
     {
+      "source": ".github",
+      "target": "Structologics",
+      "weight": 0.206316,
+      "signals": {
+        "topic": 0,
+        "technology": 0.5,
+        "dependency": 0,
+        "lexical": 0.0526,
+        "language": 1
+      }
+    },
+    {
+      "source": ".github",
+      "target": "math_modeling-agent",
+      "weight": 0.205217,
+      "signals": {
+        "topic": 0,
+        "technology": 0.5,
+        "dependency": 0,
+        "lexical": 0.0435,
+        "language": 1
+      }
+    },
+    {
       "source": "MCFig",
       "target": "vehicle-window-restoration",
       "weight": 0.173333,
@@ -1032,6 +1142,18 @@
         "technology": 0.3333,
         "dependency": 0,
         "lexical": 0.1111,
+        "language": 1
+      }
+    },
+    {
+      "source": ".github",
+      "target": "vehicle-window-restoration",
+      "weight": 0.166,
+      "signals": {
+        "topic": 0,
+        "technology": 0.3333,
+        "dependency": 0,
+        "lexical": 0.05,
         "language": 1
       }
     },
@@ -1068,6 +1190,18 @@
         "technology": 0.1667,
         "dependency": 0,
         "lexical": 0.0345,
+        "language": 1
+      }
+    },
+    {
+      "source": ".github",
+      "target": "Noetrium",
+      "weight": 0.134316,
+      "signals": {
+        "topic": 0,
+        "technology": 0.2,
+        "dependency": 0,
+        "lexical": 0.0526,
         "language": 1
       }
     },
@@ -1878,6 +2012,21 @@
     {
       "source": "math_modeling-agent",
       "target": "writing",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "governance",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "shared",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "standards",
       "score": 1.25
     }
   ],
