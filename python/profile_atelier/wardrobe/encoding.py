@@ -54,19 +54,28 @@ def alpha_partitions(alpha):
         current = np.full(n + 1, np.inf)
         parent = np.zeros(n + 1, dtype=np.int32)
 
-        def solve(lo, hi, left, right):
-            if lo > hi:
-                return
+        # Batch each level of the same divide-and-conquer search. Ragged
+        # intervals preserve the O(n log n) work and first-minimum tie rule.
+        lo, hi = np.array([levels]), np.array([n])
+        left, right = lo - 1, hi - 1
+        while len(lo):
             mid = (lo + hi) // 2
-            last = min(right, mid - 1)
-            options = previous[left:last + 1] + cost[left:last + 1, mid - 1]
-            k = left + int(np.argmin(options))
-            current[mid] = options[k - left]
-            parent[mid] = k
-            solve(lo, mid - 1, left, k)
-            solve(mid + 1, hi, k, right)
-
-        solve(levels, n, levels - 1, n - 1)
+            lengths = np.minimum(right, mid - 1) - left + 1
+            starts = np.cumsum(lengths) - lengths
+            k = np.arange(int(lengths.sum())) + np.repeat(left - starts, lengths)
+            options = previous[k] + cost[k, np.repeat(mid - 1, lengths)]
+            minima = np.minimum.reduceat(options, starts)
+            choices = np.minimum.reduceat(
+                np.where(options == np.repeat(minima, lengths), k, n), starts
+            )
+            current[mid], parent[mid] = minima, choices
+            lower, upper = lo < mid, mid < hi
+            lo, hi, left, right = (
+                np.concatenate((lo[lower], mid[upper] + 1)),
+                np.concatenate((mid[lower] - 1, hi[upper])),
+                np.concatenate((left[lower], choices[upper])),
+                np.concatenate((choices[lower], right[upper])),
+            )
         parents.append(parent)
         previous = current
         if levels not in targets:
@@ -82,7 +91,27 @@ def alpha_partitions(alpha):
         yield lut
 
 
-def compact_alpha(data, alpha, acceptable):
+def raster_identity(image):
+    return hashlib.blake2b(image.tobytes(), digest_size=32).digest()
+
+
+def cached_webp(image, cache, identity=None, **options):
+    """Share identical physical encoder inputs, independently of display DPI."""
+    key = (
+        "webp", image.mode, image.size,
+        raster_identity(image) if identity is None else identity,
+        tuple(sorted(options.items())),
+    )
+
+    def encode():
+        buffer = io.BytesIO()
+        image.save(buffer, "WEBP", **options)
+        return buffer.getvalue()
+
+    return cache.get(key, encode, len)
+
+
+def compact_alpha(data, alpha, acceptable, cache):
     """Search uniform and distribution-adaptive alpha lattices."""
     span = alpha_chunk(data)
     if span is None:
@@ -90,27 +119,34 @@ def compact_alpha(data, alpha, acceptable):
     start, end = span
     colorless = Image.new("RGBA", alpha.size)
     best = data
+    occupied = [i for i, count in enumerate(alpha.histogram()) if count]
+    tested = {}
 
     def probe(lut):
         nonlocal best
+        mapping = tuple(lut[i] for i in occupied)
+        if mapping in tested:
+            return tested[mapping]
         quantized = alpha.point(lut)
         colorless.putalpha(quantized)
-        buf = io.BytesIO()
-        colorless.save(buf, "WEBP", quality=1, alpha_quality=100, method=4, exact=False)
-        encoded = buf.getvalue()
+        encoded = cached_webp(
+            colorless, cache, identity=("alpha", raster_identity(quantized)),
+            quality=1, alpha_quality=100, method=4, exact=False,
+        )
         chunk = alpha_chunk(encoded)
         if chunk is None:
+            tested[mapping] = False
             return False
         a, b = chunk
         body = data[8:start] + encoded[a:b] + data[end:]
         candidate = b"RIFF" + struct.pack("<I", len(body)) + body
         with Image.open(io.BytesIO(candidate)) as original:
             decoded = original.convert("RGBA")
-        if not acceptable(decoded, quantized):
-            return False
-        if len(candidate) < len(best):
+        feasible = acceptable(decoded, quantized)
+        tested[mapping] = feasible
+        if feasible and len(candidate) < len(best):
             best = candidate
-        return True
+        return feasible
 
     step = 2
     while step < 256:
@@ -155,7 +191,7 @@ def translated_cells(cells, frame_slots, pw, ph):
     return canonical, [mappings[slot] for slot in frame_slots]
 
 
-def reuse_temporal_cells(cells, appearances, references, slots, distance, radius):
+def reuse_temporal_cells(cells, appearances, references, slots, within, radius):
     """Bounded nonlocal reuse of directly measured perceptual equivalents.
 
     Band means are lower bounds on their RMS distances. A matching
@@ -185,7 +221,7 @@ def reuse_temporal_cells(cells, appearances, references, slots, distance, radius
             if candidate is None:
                 continue
             representative = retained_appearances[candidate]
-            if all(distance(ref, representative) <= radius for ref in refs):
+            if all(within(ref, representative, radius) for ref in refs):
                 match = candidate
                 break
         if match is None:
@@ -252,8 +288,11 @@ def encode_texture_request(
             ImageChops.multiply(cr, a).resize(csize, Image.Resampling.BOX),
         ))
 
-    def distance(a, b):
-        return max(cv2.norm(x, y, cv2.NORM_L2) / math.sqrt(x.size) for x, y in zip(a, b))
+    def within(a, b, radius):
+        return all(
+            cv2.norm(x, y, cv2.NORM_L2) / math.sqrt(x.size) <= radius
+            for x, y in zip(a, b)
+        )
 
     def crop(frame):
         im, fx, fy = frame
@@ -313,7 +352,7 @@ def encode_texture_request(
         cells = [None] * len(originals)
         for position, index in enumerate(probe_order):
             cell, appearance_probe = probe(originals[index], fingerprints[index], target)
-            if distance(reference[index], appearance_probe) > tolerance:
+            if not within(reference[index], appearance_probe, tolerance):
                 probe_order[0], probe_order[position] = index, probe_order[0]
                 return None
             cells[index] = cell
@@ -368,14 +407,14 @@ def encode_texture_request(
         representative = None
         for cell, refs in zip(unique, references_by_slot):
             if representative is None or any(
-                distance(ref, representative) > radius for ref in refs
+                not within(ref, representative, radius) for ref in refs
             ):
                 compact.append(cell)
                 representative = displayed(cell)
                 appearances.append(representative)
             compact_slots.append(len(compact) - 1)
         compact, compact_slots = reuse_temporal_cells(
-            compact, appearances, references_by_slot, compact_slots, distance, radius,
+            compact, appearances, references_by_slot, compact_slots, within, radius,
         )
         assignment = [compact_slots[i] for i in unique_slots]
         identity = tuple(assignment)
@@ -397,6 +436,8 @@ def encode_texture_request(
         for (slot, dx, dy), ref in zip(frame_slots, reference):
             comparisons.setdefault((*placements[slot], dx, dy), []).append(ref)
         alpha = atlas.getchannel("A")
+        atlas_identity = raster_identity(atlas)
+        comparison_order = list(comparisons.items())
 
         def restored(decoded, cell):
             x, y, X, Y, ax, ay, dx, dy = cell
@@ -410,21 +451,25 @@ def encode_texture_request(
         def acceptable(decoded, expected_alpha=alpha):
             if ImageChops.difference(expected_alpha, decoded.getchannel("A")).getbbox():
                 return False
-            for q, references in comparisons.items():
+            for i, (q, references) in enumerate(comparison_order):
                 cell = displayed(restored(decoded, q))
-                if any(distance(ref, cell) > tolerance for ref in references):
+                if any(not within(ref, cell, tolerance) for ref in references):
+                    comparison_order[0], comparison_order[i] = (
+                        comparison_order[i], comparison_order[0]
+                    )
                     return False
             return True
 
-        def lossless(image):
-            buf = io.BytesIO()
-            image.save(buf, "WEBP", lossless=True, method=4, exact=False)
-            return buf.getvalue()
+        def lossless(image, identity=None):
+            return cached_webp(
+                image, probe_cache, identity=identity, lossless=True, method=4, exact=False,
+            )
 
         def candidate(quality):
-            buf = io.BytesIO()
-            atlas.save(buf, "WEBP", quality=quality, alpha_quality=100, method=4, exact=False)
-            packed = buf.getvalue()
+            packed = cached_webp(
+                atlas, probe_cache, identity=atlas_identity,
+                quality=quality, alpha_quality=100, method=4, exact=False,
+            )
             with Image.open(io.BytesIO(packed)) as original:
                 decoded = original.convert("RGBA")
             return packed if acceptable(decoded) else None
@@ -432,7 +477,7 @@ def encode_texture_request(
         # Lossless is the rate baseline. Keep the existing probes, then
         # refine the measured feasible interval towards lower codec quality.
         # Compare encoded lengths only after measuring candidate feasibility.
-        data = lossless(atlas)
+        data = lossless(atlas, atlas_identity)
         tested = {}
 
         def probe_quality(quality):
@@ -496,7 +541,7 @@ def encode_texture_request(
                 if len(packed) < len(data):
                     data = packed
                 colors //= 2
-        return compact_alpha(data, alpha, acceptable)
+        return compact_alpha(data, alpha, acceptable, probe_cache)
 
     # Compare actual encoded rate against the decoded footprint. Prefer
     # a compact layout only when the reduction in RGBA allocation pays

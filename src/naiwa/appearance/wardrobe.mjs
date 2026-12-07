@@ -7,10 +7,9 @@ export const wardrobeEncoder = new URL(
   import.meta.url,
 );
 
-export function compileWardrobeTextures(root, demand) {
-  const request = Object.fromEntries(demand);
+function runWardrobeModule(module, root, request) {
   return new Promise((resolve, reject) => {
-    const child = spawn('python', ['-m', 'profile_atelier.wardrobe.compiler', root], {
+    const child = spawn('python', ['-m', 'profile_atelier.wardrobe.' + module, root], {
       stdio: ['pipe', 'pipe', 'pipe'],
     });
     const stdout = [],
@@ -24,7 +23,7 @@ export function compileWardrobeTextures(root, demand) {
     child.stdin.on('error', reject);
     child.once('close', (code) => {
       if (code !== 0) {
-        reject(Error('Naiwa wardrobe compilation failed: ' + Buffer.concat(stderr).toString()));
+        reject(Error('Naiwa wardrobe ' + module + ' failed: ' + Buffer.concat(stderr).toString()));
         return;
       }
       try {
@@ -37,7 +36,13 @@ export function compileWardrobeTextures(root, demand) {
   });
 }
 
-export function collectTextureRequests(actors, manifest, motion, demand, palettes, pixelNeed) {
+export const compileWardrobeTextures = (root, demand) =>
+  runWardrobeModule('compiler', root, Object.fromEntries(demand));
+
+export const resolveRolePalettes = (root, palettes) =>
+  runWardrobeModule('materials', root, palettes);
+
+export function collectTextureFootage(actors, manifest, motion) {
   const groups = new Map();
   for (const actor of actors) {
     const role = actor.role ?? actor.attire ?? 'native';
@@ -54,19 +59,23 @@ export function collectTextureRequests(actors, manifest, motion, demand, palette
     for (const [j, v] of runs.entries()) add(v.clip, actions[j].sequence);
     if (actor.anchored) add('idle_belly', manifest.clips.idle_belly.sequence);
   }
+  return [...groups].flatMap(([role, sources]) =>
+    [...sources].map(([name, { names, frames }]) => ({
+      role, name, aliases: [...names], indices: [...frames].sort((a, b) => a - b),
+    })),
+  );
+}
+
+export function collectTextureRequests(footage, demand, palettes, pixelNeed) {
   const links = {};
-  for (const [role, sources] of groups) {
-    for (const [name, { names, frames }] of sources) {
-      // Each image instance needs only the frames that it actually displays.
-      // Equal requests share a content-addressed result across surfaces, themes
-      // and languages; never inflate a local atlas with another scene's frames.
-      const palette = palettes[role] ?? null,
-        indices = [...frames].sort((a, b) => a - b);
-      const request = { role, name, indices, pixelNeed, palette },
-        id = hash(JSON.stringify(request)).slice(0, 24);
-      if (!demand.has(id)) demand.set(id, request);
-      for (const alias of names) (links[role] ??= {})[alias] = id;
-    }
+  for (const { role, name, aliases, indices } of footage) {
+    // The footage and effective pigment are shared across display lattices.
+    // Only the actual pixel demand changes with device density.
+    const palette = palettes[role] ?? null;
+    const request = { role, name, indices, pixelNeed, palette },
+      id = hash(JSON.stringify(request)).slice(0, 24);
+    if (!demand.has(id)) demand.set(id, request);
+    for (const alias of aliases) (links[role] ??= {})[alias] = id;
   }
   return links;
 }

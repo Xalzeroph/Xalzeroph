@@ -62,6 +62,30 @@ def bend_coordinates(coordinates, axis, reach, angle, rigid_parts=()):
     return bent @ axis.T
 
 
+def resolve_role_palettes(roles, palettes):
+    """Resolve appearance identity at the actual integer pigment lattice."""
+    resolved = {}
+    for role, palette in palettes.items():
+        spec = roles[role]
+        if not palette or not any(
+            part["color"] == "base"
+            for accessory in spec["accessories"] for part in accessory["paths"]
+        ):
+            continue
+        base = np.asarray(spec["base"], dtype=np.float32)
+        mixed = 255 * linear_to_srgb(
+            interpolate_color(
+                srgb_to_linear(base / 255),
+                srgb_to_linear(np.asarray(palette[:3]) / 255),
+                palette[3] / (1 + palette[3]),
+            )
+        )
+        pigment = [int(round(v)) for v in mixed]
+        if pigment != spec["base"]:
+            resolved[role] = pigment
+    return resolved
+
+
 def composite_accessories(
     context: "WardrobeContext",
     im: Image.Image,
@@ -71,15 +95,7 @@ def composite_accessories(
     density: int,
 ) -> Image.Image:
     spec = context.style["roles"][role]
-    base = np.asarray(spec["base"], dtype=np.float32)
-    if palette:
-        base = 255 * linear_to_srgb(
-            interpolate_color(
-                srgb_to_linear(base / 255),
-                srgb_to_linear(np.asarray(palette[:3]) / 255),
-                palette[3] / (1 + palette[3]),
-            )
-        )
+    base = palette if palette is not None else spec["base"]
     native = np.asarray(im, dtype=np.uint8)
     alpha = native[..., 3].astype(np.float32) / 255
     rgb = SRGB8[native[..., :3]] * alpha[..., None]
@@ -308,3 +324,13 @@ def composite_accessories(
     out[changed, :3] = np.rint(linear_to_srgb(color) * 255).astype(np.uint8)
     out[changed, 3] = np.rint(np.clip(a, 0, 1) * 255).astype(np.uint8)
     return Image.fromarray(out, "RGBA")
+
+if __name__ == "__main__":
+    import json
+    import sys
+    from pathlib import Path
+
+    catalog = json.loads(
+        (Path(sys.argv[1]) / "assets/naiwa/appearance.json").read_text(encoding="utf-8")
+    )
+    json.dump(resolve_role_palettes(catalog["roles"], json.load(sys.stdin)), sys.stdout)

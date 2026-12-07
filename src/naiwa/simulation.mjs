@@ -19,7 +19,9 @@ import {
 } from './world/resources.mjs';
 import { svg as makeSvg } from '../presentation/svg/primitives.mjs';
 import { policy, appearanceCatalog, pose, precision } from './configuration.mjs';
-import { collectTextureRequests, resolveTextureRequests } from './appearance/wardrobe.mjs';
+import {
+  collectTextureFootage, collectTextureRequests, resolveTextureRequests, resolveRolePalettes,
+} from './appearance/wardrobe.mjs';
 import { activityContext, surfaceActivity } from './world/activity.mjs';
 import { priorMemory } from './behavior/memory.mjs';
 import {
@@ -45,7 +47,12 @@ export async function compileNaiwaWorld(
   traces,
   visitor,
 ) {
-  const { manifest, motion, envelope, layoutEnvelope, model, dynamics } = await prepareMotionLibrary(root);
+  const activity = activityContext(snapshot);
+  const [{ manifest, motion, envelope, layoutEnvelope, model, dynamics }, rolePalettes] =
+    await Promise.all([
+      prepareMotionLibrary(root),
+      resolveRolePalettes(root, activity.palettes),
+    ]);
   const {
     motionHash,
     appearanceHash,
@@ -71,7 +78,7 @@ export async function compileNaiwaWorld(
   };
   const worlds = [],
     newPages = [];
-  model.activity = activityContext(snapshot);
+  model.activity = activity;
   model.activity.visitor =
     visitor.asOf === model.activity.asOf ? visitor : summarizeTraces(traces, model.activity.asOf);
   const previousWorld = await fs
@@ -367,6 +374,7 @@ export async function compileNaiwaWorld(
                 .concat(maximumDensity)
             : [maximumDensity];
           const used = actorClips(actors);
+          const footage = collectTextureFootage(actors, manifest, motion);
           const events = eventsBySurface.get(s.name) ?? [];
           const surfaceHash = hash(s.svg);
           const clips = used.map((n) => [n, manifest.clips[n]]);
@@ -383,11 +391,9 @@ export async function compileNaiwaWorld(
             const intrinsic = s.entry.transport !== 'full';
             deliveryGroups.set(name, { intrinsic });
             const textureLinks = collectTextureRequests(
-              actors,
-              manifest,
-              motion,
+              footage,
               wardrobeDemand,
-              model.activity.palettes,
+              rolePalettes,
               pixelNeed,
             );
             const demandIds = [

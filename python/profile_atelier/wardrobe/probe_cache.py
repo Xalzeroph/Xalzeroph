@@ -15,7 +15,7 @@ class ProbeCache:
         self.stats = dict(hits=0, misses=0, shared=0, evictions=0, peakBytes=0)
         report[source] = self.stats
 
-    def get(self, key, compute):
+    def get(self, key, compute, measure=None):
         with self.lock:
             if key in self.entries:
                 self.stats["hits"] += 1
@@ -32,8 +32,13 @@ class ProbeCache:
             return future.result()
         try:
             value = compute()
-            image, bands = value
-            size = image.width * image.height * len(image.getbands()) + sum(b.nbytes for b in bands)
+            if measure is None:
+                image, bands = value
+                size = image.width * image.height * len(image.getbands()) + sum(
+                    b.nbytes for b in bands
+                )
+            else:
+                size = measure(value)
             with self.lock:
                 if size <= self.budget:
                     while self.entries and self.used + size > self.budget:
