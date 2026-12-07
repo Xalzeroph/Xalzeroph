@@ -3,6 +3,7 @@ import path from 'node:path';
 import { rendererSignature } from './dependency-graph.ts';
 import { hash } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
+import { rendererSignature } from './dependency-graph.ts';
 const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
 const dimensions = /^<svg[^>]*width="([\d.]+)" height="([\d.]+)" viewBox="0 0 ([\d.]+) ([\d.]+)"/;
 const motionStyle =
@@ -323,28 +324,48 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     return receipt;
   }
 
+  const signature = await rendererSignature(new URL(import.meta.url));
   let independentAnimatedBytes = 0,
     animatedBytes = 0,
     animatedDocuments = 0,
-    animatedSurfaces = 0;
+    animatedSurfaces = 0,
+    reusedAnimated = 0;
   for (const [name] of visible) {
     if (!name.endsWith('-naiwa.svg')) continue;
-    const svg = await assets.readText('assets/atelier/' + name),
-      d = svg.match(dimensions);
-    if (!d) throw Error('Invalid animated surface ' + name);
-    const w = Number(d[1]),
-      h = Number(d[2]),
-      intrinsic = deliveryGroups.get(name)?.intrinsic ?? true;
-    const row = { name, svg, w, h };
-    const result = await materializeAnimated(
-      'delivery-naiwa-' + hash(name).slice(0, 12), [row], intrinsic,
-    );
-    replacements.set(name, result.name);
-    independentAnimatedBytes += result.independentBytes;
-    animatedBytes += result.bytes;
+    const intrinsic = deliveryGroups.get(name)?.intrinsic ?? true;
+    const input = hash([signature, intrinsic, await assets.sourceHash('assets/atelier/' + name)]);
+    let record = await assets.resolveDelivery(name, input);
+    if (record) {
+      reusedAnimated++;
+    } else {
+      const svg = await assets.readText('assets/atelier/' + name),
+        d = svg.match(dimensions);
+      if (!d) throw Error('Invalid animated surface ' + name);
+      const row = { name, svg, w: Number(d[1]), h: Number(d[2]) };
+      const result = await composeAnimated([row], intrinsic, assets, texturePayload);
+      const output =
+        'delivery-naiwa-' + hash(name).slice(0, 12) + '-' + hash(result.svg).slice(0, 20) + '.svg';
+      await assets.saveContentAddressed(output, result.svg);
+      record = {
+        input,
+        output,
+        bytes: Buffer.byteLength(result.svg),
+        independentBytes: result.independentBytes,
+        textures: result.textures,
+        work: documentWork(result.svg),
+      };
+      assets.recordDelivery(name, record);
+    }
+    replacements.set(name, record.output);
+    deliverySizes.set(record.output, record.bytes);
+    work.set(record.output, record.work);
+    independentAnimatedBytes += record.independentBytes;
+    animatedBytes += record.bytes;
     animatedSurfaces++;
     animatedDocuments++;
   }
+  await assets.saveDelivery();
+  console.log('SVG delivery: reused ' + reusedAnimated + '/' + animatedDocuments + ' animated documents.');
   // All local-link tiles for one selected view use one self-contained
   // document. Native HTML anchors remain unchanged.
   let traceBytes = 0,

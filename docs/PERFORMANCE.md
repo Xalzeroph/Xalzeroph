@@ -53,3 +53,9 @@ generated metrics as evidence of millisecond page loading. Report the
 snapshot, browser, device, cache state and measured statistic with any
 latency result. Large embedded animated documents remain a significant
 delivery cost in this baseline.
+
+Unchanged animated documents now reuse their materialized delivery product
+and measured metadata. The compiler hashes the independent vector source
+rather than reconstructing embedded raster payloads. Cache reuse counts
+are emitted in the build log; actual wall-clock savings require comparable
+warm and cold builds.

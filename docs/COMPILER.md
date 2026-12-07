@@ -55,3 +55,9 @@ Source dependency traversal distinguishes authored local resources from
 mutable runtime snapshots and generated receipts. The latter are consumed
 by recipe data fingerprints, not included as source code. Acquisition and
 platform enrichment have independent invalidation and force decisions.
+
+The artifact store owns a published delivery receipt in `data/profile/delivery-cache.json`.
+An animated document is reused when its independent SVG content, delivery
+implementation signature and intrinsic sizing agree, and its materialized
+output and immutable texture dependencies exist. The receipt retains the
+exact byte and raster-work metrics used by the normal delivery report.

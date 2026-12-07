@@ -6,6 +6,20 @@ import { hash, hashFile } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeAtomic, writeIfChanged } from '../core/storage.ts';
 
+interface DeliveryRecord {
+  readonly input: string;
+  readonly output: string;
+  readonly bytes: number;
+  readonly independentBytes: number;
+  readonly textures: readonly string[];
+  readonly work: {
+    readonly animationNodes: number;
+    readonly rasterPixels: number;
+    readonly rasters: number;
+    readonly unknownRasters: number;
+  };
+}
+
 export interface ArtifactRecipe {
   readonly name: string;
   readonly input: string;
@@ -88,6 +102,30 @@ export function createAssetStore(root: string) {
     await pending;
     generated.add(name);
   };
+  // A delivery product is derived from an independent SVG and immutable texture names.
+  // Preserve its materialized output and measured metadata together.
+  const deliveryFile = path.join(root, 'data', 'profile', 'delivery-cache.json');
+  const priorDelivery = fs.readFile(deliveryFile, 'utf8')
+    .then((text) => JSON.parse(text) as Record<string, DeliveryRecord>)
+    .catch((): Record<string, DeliveryRecord> => ({}));
+  const nextDelivery = new Map<string, DeliveryRecord>();
+  const resolveDelivery = async (name: string, input: string) => {
+    const [previous, existing] = await Promise.all([priorDelivery, existingFiles]);
+    const record = previous[name];
+    if (record?.input !== input || !existing.has(record.output) ||
+        !record.textures.every((file) => existing.has(file) || generated.has(file))) return;
+    nextDelivery.set(name, record);
+    generated.add(record.output);
+    for (const file of record.textures) generated.add(file);
+    return record;
+  };
+  const recordDelivery = (name: string, record: DeliveryRecord) => {
+    nextDelivery.set(name, record);
+  };
+  const saveDelivery = () => write(
+    deliveryFile,
+    JSON.stringify(Object.fromEntries([...nextDelivery].sort(([a], [b]) => a.localeCompare(b)))) + '\n',
+  );
   const jobKey = (job: ArtifactRecipe, signature: string) =>
     hash(JSON.stringify([job.signature ?? signature, job.name, job.input]));
   const resolve = async (job: ArtifactRecipe, signature: string) => {
@@ -132,6 +170,9 @@ export function createAssetStore(root: string) {
     sourceHash,
     write,
     saveContentAddressed,
+    resolveDelivery,
+    recordDelivery,
+    saveDelivery,
     retainContentAddressed,
     png,
     dataUri,
