@@ -143,7 +143,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     const use = store.get(id);
     use.set(key, (use.get(key) || 0) + 1);
   };
-  const apply = (plan, source, kind, conversation, turn) => {
+  const apply = (plan, source, kind, conversation, turn, previous = null) => {
     const { surface, v, pieces, occupied, member, time, gesture } = plan;
     surface.segments.splice(surface.segments.indexOf(v), 1, ...pieces);
     for (const piece of occupied) locked.add(piece);
@@ -163,6 +163,11 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       sequence: gesture.sequence,
       duration: gesture.duration,
       kind,
+      response: previous
+        ? repertoire.profile(gesture).family === repertoire.profile(previous).family
+          ? 'imitate'
+          : 'complement'
+        : null,
       conversation,
       turn,
     });
@@ -188,8 +193,14 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       const expression = Math.exp(((rank - (1 - rank)) * g.activity) / policy.activityScale);
       const temperament =
         policy.dispositions.get(slot.member.identity) ?? policy.dispositions.get(null);
+      // Familiarity increases the mass of a matching native response;
+      // novelty still competes with imitation on the same action graph.
+      const familiarity = policy.familiarity.get(pairIdentity(slot.member, source)) ?? 0;
+      const imitate = reply && repertoire.profile(g).family === repertoire.profile(reply).family;
+      const response = imitate ? 1 + familiarity : 1;
       const weight =
-        (g.activity *
+        (response *
+          g.activity *
           g.duration *
           coherence *
           expression *
@@ -230,7 +241,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       const listener = e.A === speaker ? e.B : e.A;
       const span = e.A === speaker ? e.b : e.a;
       for (const slot of free(listener, span, name, until, e.hi)) {
-        if (slot.lo > until + EPS || slot.hi - slot.lo + EPS < minimum(slot)) continue;
+        if (slot.hi - slot.lo + EPS < minimum(slot)) continue;
         const latency = delay(listener, name, slot.hi - slot.lo - minimum(slot));
         const time = slot.lo + latency;
         const gesture = select(slot, speaker, slot.hi - time, prior);
@@ -246,12 +257,18 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     if (used.has(e)) continue;
     const A = free(e.A, e.a, e.surface, e.lo, e.hi);
     const B = free(e.B, e.b, e.surface, e.lo, e.hi);
-    let joint = null;
+    let joint = null, bestSlack = -Infinity;
     let i = 0, j = 0;
     while (i < A.length && j < B.length) {
       const a = A[i], b = B[j];
       const lo = Math.max(a.lo, b.lo), hi = Math.min(a.hi, b.hi);
-      if (hi - lo > EPS && (!joint || hi - lo > joint.hi - joint.lo)) joint = { a, b, lo, hi };
+      // A long shared pause is useless if it cannot contain both native
+      // gestures. Rank the usable slack, not the raw overlap.
+      const slack = hi - lo - minimum(a) - minimum(b);
+      if (slack >= -EPS && slack > bestSlack) {
+        joint = { a, b, lo, hi };
+        bestSlack = slack;
+      }
       if (a.hi < b.hi - EPS) i++;
       else if (b.hi < a.hi - EPS) j++;
       else { i++; j++; }
@@ -269,7 +286,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       if (first && second) {
         const id = conversation++;
         apply(first, secondSlot.member, 'initiate', id, 0);
-        apply(second, firstSlot.member, 'respond', id, 1);
+        apply(second, firstSlot.member, 'respond', id, 1, first.gesture);
         used.add(e);
         const participants = new Set([firstSlot.member, secondSlot.member]);
         let speaker = secondSlot.member;
@@ -295,7 +312,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
             const score = Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
             if (score > best) { selected = candidate; best = score; }
           }
-          apply(selected.plan, speaker, 'respond', id, turn++);
+          apply(selected.plan, speaker, 'respond', id, turn++, previous.gesture);
           used.add(selected.e);
           participants.add(selected.listener);
           speaker = selected.listener;
