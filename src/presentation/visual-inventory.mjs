@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROFILE_RENDER_CONTRACT } from './visual-policy.mjs';
 import { profileAssetReferences } from '../compiler/svg-delivery.mjs';
+import { mapConcurrent } from '../core/concurrency.ts';
+import { writeJson } from '../core/storage.ts';
 export async function writeProfileVisualInventory(
   ROOT = fileURLToPath(new URL('../../', import.meta.url)),
   reused = new Set(),
@@ -32,12 +34,11 @@ export async function writeProfileVisualInventory(
         previous = new Map(report.surfaces.map((v) => [v.file, v]));
     } catch {}
   }
-  const surfaces = [];
-  for (const [file, locales] of [...refs].sort(([a], [b]) => a.localeCompare(b))) {
-    if (reused.has(file) && previous.has(file)) {
-      surfaces.push({ ...previous.get(file), locales: [...locales] });
-      continue;
-    }
+  const surfaces = await mapConcurrent(
+    [...refs].sort(([a], [b]) => a.localeCompare(b)),
+    async ([file, locales]) => {
+    if (reused.has(file) && previous.has(file))
+      return { ...previous.get(file), locales: [...locales] };
     const source = await fs.readFile(path.join(ROOT, file), 'utf8');
     const vb =
       source
@@ -48,19 +49,24 @@ export async function writeProfileVisualInventory(
     const root = source.match(/<svg\b[^>]*>/)?.[0] || '';
     const width = vb[2] || Number(root.match(/\bwidth="([\d.]+)"/)?.[1] || 0),
       height = vb[3] || Number(root.match(/\bheight="([\d.]+)"/)?.[1] || 0);
-    surfaces.push({
+    let animationCount = 0, textCount = 0, shapeCount = 0;
+    for (const [, tag] of source.matchAll(/<(animate|animateTransform|animateMotion|text|path|circle|ellipse|rect|line|polyline|polygon)\b/g)) {
+      if (tag === 'text') textCount++;
+      else if (tag.startsWith('animate')) animationCount++;
+      else shapeCount++;
+    }
+    return {
       file,
       locales: [...locales],
       width,
       height,
       aspect: height ? Number((width / height).toFixed(4)) : null,
-      animationCount: (source.match(/<(?:animate|animateTransform|animateMotion)\b/g) || []).length,
-      textCount: (source.match(/<text\b/g) || []).length,
-      shapeCount: (source.match(/<(?:path|circle|ellipse|rect|line|polyline|polygon)\b/g) || [])
-        .length,
+      animationCount,
+      textCount,
+      shapeCount,
       reducedMotion: /prefers-reduced-motion\s*:\s*reduce/.test(source),
-    });
-  }
+    };
+  });
   const report = {
     contract: 'profile-visual-qa-v2',
     renderContract: PROFILE_RENDER_CONTRACT,
@@ -72,9 +78,7 @@ export async function writeProfileVisualInventory(
     },
     surfaces,
   };
-  const content = JSON.stringify(report, null, 2) + '\n';
-  if ((await fs.readFile(reportFile, 'utf8').catch(() => null)) !== content)
-    await fs.writeFile(reportFile, content);
+  await writeJson(reportFile, report);
   return report;
 }
 

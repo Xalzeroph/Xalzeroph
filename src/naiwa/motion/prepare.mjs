@@ -11,19 +11,19 @@ import { motionModel } from './model.mjs';
 
 /** Decode native motion descriptors and derive rest transitions. */
 export async function prepareMotionLibrary(root) {
-  const manifest = JSON.parse(
-    await fs.readFile(path.join(root, 'assets/naiwa/manifest.json'), 'utf8'),
-  );
-  const motion = JSON.parse(await fs.readFile(path.join(root, 'assets/naiwa/motion.json'), 'utf8'));
   const contactExtractor = new URL(
     '../../../python/profile_atelier/wardrobe/contact.py',
     import.meta.url,
   );
-  const { stdout } = await promisify(execFile)(
-    'python',
-    ['-m', 'profile_atelier.wardrobe.contact', root],
-    { cwd: fileURLToPath(new URL('../..', contactExtractor)) },
-  );
+  const [manifest, motion, { stdout }] = await Promise.all([
+    fs.readFile(path.join(root, 'assets/naiwa/manifest.json'), 'utf8').then(JSON.parse),
+    fs.readFile(path.join(root, 'assets/naiwa/motion.json'), 'utf8').then(JSON.parse),
+    promisify(execFile)(
+      'python',
+      ['-m', 'profile_atelier.wardrobe.contact', root],
+      { cwd: fileURLToPath(new URL('../..', contactExtractor)) },
+    ),
+  ]);
   const { frames, crawlHull } = JSON.parse(stdout);
   manifest.frames = frames;
   manifest.clips.crawl.contactHull = crawlHull;

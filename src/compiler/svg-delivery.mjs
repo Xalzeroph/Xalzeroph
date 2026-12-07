@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { hash } from '../core/hash.ts';
+import { mapConcurrent } from '../core/concurrency.ts';
 const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
 const dimensions = /^<svg[^>]*width="([\d.]+)" height="([\d.]+)" viewBox="0 0 ([\d.]+) ([\d.]+)"/;
 const motionStyle =
@@ -329,35 +330,25 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   const names = [...visible.keys()]
     .filter((n) => !n.endsWith('-naiwa.svg') && !replacements.has(n))
     .sort();
-  // Keep only sheet candidates in memory after each read batch.
-  const ioWidth = Math.max(1, Math.trunc(Number(process.env.UV_THREADPOOL_SIZE) || 4));
-  for (let offset = 0; offset < names.length; offset += ioWidth) {
-    const rows = await Promise.all(
-      names.slice(offset, offset + ioWidth).map(async (name) => ({
-        name,
-        svg: await assets.readText('assets/atelier/' + name),
-      })),
-    );
-    for (const { name, svg } of rows) {
-      const d = svg.match(dimensions);
-      measure(name, svg);
-      if (!d || d[1] !== d[3] || d[2] !== d[4]) continue;
-      const w = Number(d[1]),
-        h = Number(d[2]),
-        body = svg.slice(svg.indexOf('>') + 1).replace(motionStyle, '');
-      if (
-        !Number.isSafeInteger(w) ||
-        !Number.isSafeInteger(h) ||
-        w <= 0 ||
-        h <= 0 ||
-        /<(?:animate\w*|image|defs|filter|svg|style|script|use|foreignObject)\b|\bid\s*=/.test(body)
-      )
-        continue;
-      const mask = visible.get(name),
-        key = w + 'x' + h + '-' + mask.toString(16);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push({ name, svg, w, h });
-    }
+  // Retain only eligible sheet candidates. Completion order does not change
+  // their authored ordering or the content-addressed output identity.
+  const candidates = await mapConcurrent(names, async (name) => {
+    const svg = await assets.readText('assets/atelier/' + name);
+    const d = svg.match(dimensions);
+    measure(name, svg);
+    if (!d || d[1] !== d[3] || d[2] !== d[4]) return null;
+    const w = Number(d[1]), h = Number(d[2]);
+    const body = svg.slice(svg.indexOf('>') + 1).replace(motionStyle, '');
+    if (
+      !Number.isSafeInteger(w) || !Number.isSafeInteger(h) || w <= 0 || h <= 0 ||
+      /<(?:animate\w*|image|defs|filter|svg|style|script|use|foreignObject)\b|\bid\s*=/.test(body)
+    ) return null;
+    return { name, svg, w, h, key: w + 'x' + h + '-' + visible.get(name).toString(16) };
+  });
+  for (const row of candidates) {
+    if (!row) continue;
+    if (!groups.has(row.key)) groups.set(row.key, []);
+    groups.get(row.key).push(row);
   }
   let merged = 0,
     sheets = 0;

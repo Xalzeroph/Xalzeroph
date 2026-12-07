@@ -4,6 +4,8 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { hashFile } from '../core/hash.ts';
+import { mapConcurrent } from '../core/concurrency.ts';
+import { writeJson } from '../core/storage.ts';
 
 const encoder = new URL('../../python/profile_atelier/textures/raster.py', import.meta.url);
 const run = promisify(execFile);
@@ -47,7 +49,7 @@ export async function prepareRasterDelivery(
       .readFile(manifest, 'utf8')
       .then((text) => JSON.parse(text) as RasterManifest)
       .catch((): RasterManifest => ({})),
-    Promise.all(names.map(async (name) => [name, await readHash(name)] as const)),
+    mapConcurrent(names, async (name) => [name, await readHash(name)] as const),
   ]);
   const next: RasterIndex = {};
   const dirty: string[] = [];
@@ -70,17 +72,10 @@ export async function prepareRasterDelivery(
     for (const [name, value] of Object.entries(prior.files ?? {}))
       if (!active.has(name) && value.file !== name)
         await fs.unlink(path.join(directory, value.file)).catch(() => {});
-    await fs.writeFile(
-      manifest,
-      JSON.stringify(
-        {
-          encoder: encoderHash,
-          files: Object.fromEntries(names.map((name) => [name, next[name]])),
-        },
-        null,
-        2,
-      ) + '\n',
-    );
+    await writeJson(manifest, {
+      encoder: encoderHash,
+      files: Object.fromEntries(names.map((name) => [name, next[name]])),
+    });
   }
   return next;
 }

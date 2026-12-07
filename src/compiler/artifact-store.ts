@@ -1,26 +1,10 @@
 import path from 'node:path';
 import fs from 'node:fs/promises';
-import { createReadStream } from 'node:fs';
 import { prepareRasterDelivery } from './raster-delivery.ts';
 import type { RasterIndex } from './raster-delivery.ts';
 import { hash, hashFile } from '../core/hash.ts';
-import { availableParallelism } from 'node:os';
-
-/** Compare existing bytes without allocating a second complete artifact. */
-async function matchesFile(file: string, bytes: Buffer): Promise<boolean> {
-  try {
-    if ((await fs.stat(file)).size !== bytes.length) return false;
-    let offset = 0;
-    for await (const chunk of createReadStream(file)) {
-      if (!chunk.equals(bytes.subarray(offset, offset + chunk.length))) return false;
-      offset += chunk.length;
-    }
-    return offset === bytes.length;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return false;
-    throw error;
-  }
-}
+import { mapConcurrent } from '../core/concurrency.ts';
+import { writeIfChanged } from '../core/storage.ts';
 
 export interface ArtifactRecipe {
   readonly name: string;
@@ -42,13 +26,7 @@ export function createAssetStore(root: string) {
     if (!sourceDigests.has(file)) sourceDigests.set(file, hashFile(path.join(root, file)));
     return sourceDigests.get(file)!;
   };
-  const write = async (file: string, content: string | Uint8Array) => {
-    const bytes =
-      typeof content === 'string'
-        ? Buffer.from(content, 'utf8')
-        : Buffer.from(content.buffer, content.byteOffset, content.byteLength);
-    if (!(await matchesFile(file, bytes))) await fs.writeFile(file, bytes);
-  };
+  const write = writeIfChanged;
   const save = async (name: string, s: string) => {
     generated.add(name);
     await write(path.join(directory, name), s);
@@ -73,12 +51,12 @@ export function createAssetStore(root: string) {
     return pngCache.get(name)!;
   };
   const prune = async () => {
-    for (const file of await fs.readdir(directory))
-      if (
+    const obsolete = (await fs.readdir(directory)).filter(
+      (file) =>
         (file.endsWith('.svg') || /^naiwa-texture-[a-f0-9]+\.webp$/.test(file)) &&
-        !generated.has(file)
-      )
-        await fs.unlink(path.join(directory, file));
+        !generated.has(file),
+    );
+    await mapConcurrent(obsolete, (file) => fs.unlink(path.join(directory, file)));
   };
   // Reuse only an artifact whose recipe and renderer closure are unchanged.
   const cacheFile = path.join(root, 'data', 'profile', 'render-cache.json');
@@ -131,22 +109,9 @@ export function createAssetStore(root: string) {
       } else pending.push(job);
     }
     for (const job of pending) job.prepare?.();
-    let cursor = 0,
-      rendered = 0;
-    async function worker() {
-      while (cursor < pending.length) {
-        const { name, render } = pending[cursor++];
-        await save(name, await render());
-        rendered++;
-      }
-    }
-    const ioParallelism = Math.max(1, Math.trunc(Number(process.env.UV_THREADPOOL_SIZE) || 4));
-    await Promise.all(
-      Array.from(
-        { length: Math.min(pending.length, availableParallelism(), ioParallelism) },
-        worker,
-      ),
-    );
+    await mapConcurrent(pending, async ({ name, render }) => {
+      await save(name, await render());
+    });
     await write(
       cacheFile,
       JSON.stringify(
@@ -155,7 +120,7 @@ export function createAssetStore(root: string) {
         2,
       ) + '\n',
     );
-    return { reused, rendered };
+    return { reused, rendered: pending.length };
   };
   return {
     readText,

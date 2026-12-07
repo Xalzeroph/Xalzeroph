@@ -9,7 +9,11 @@ export const clamp = (value: unknown, min = 0, max = 1): number =>
 type Samples = readonly unknown[] | null | undefined;
 
 export function normalizedEntropy(values: Samples): number {
-  const positive = (values ?? []).map(finite).filter((value) => value > 0);
+  const positive: number[] = [];
+  for (const sample of values ?? []) {
+    const value = finite(sample);
+    if (value > 0) positive.push(value);
+  }
   if (positive.length <= 1) return 0;
   const total = positive.reduce((sum, value) => sum + value, 0);
   if (total <= 0) return 0;
@@ -30,7 +34,11 @@ export function gini(values: Samples): number {
 }
 
 export function coefficientOfVariation(values: Samples): number {
-  const nonnegative = (values ?? []).map(finite).filter((value) => value >= 0);
+  const nonnegative: number[] = [];
+  for (const sample of values ?? []) {
+    const value = finite(sample);
+    if (value >= 0) nonnegative.push(value);
+  }
   if (!nonnegative.length) return 0;
   const mean = nonnegative.reduce((sum, value) => sum + value, 0) / nonnegative.length;
   if (mean <= 0) return 0;
@@ -42,10 +50,7 @@ export function coefficientOfVariation(values: Samples): number {
 }
 
 export function median(values: Samples): number {
-  const ordered = (values ?? [])
-    .map(finite)
-    .filter(Number.isFinite)
-    .sort((a, b) => a - b);
+  const ordered = (values ?? []).map(finite).sort((a, b) => a - b);
   if (!ordered.length) return 0;
   const middle = Math.floor(ordered.length / 2);
   return ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2;

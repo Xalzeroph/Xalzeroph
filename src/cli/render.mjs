@@ -8,6 +8,7 @@ import {
 } from '../presentation/components/visitor-markup.mjs';
 import { fileURLToPath } from 'node:url';
 import { hash } from '../core/hash.ts';
+import { parseHistory } from '../core/storage.ts';
 import { contributionScene } from '../domain/contribution/route.ts';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { writeProfileVisualInventory } from '../presentation/visual-inventory.mjs';
@@ -52,12 +53,7 @@ export async function buildProfile(root) {
     ]);
   const model = createRenderModel(
     snapshot,
-    history
-      .trim()
-      .split(/\r?\n/)
-      .filter(Boolean)
-      .map(JSON.parse)
-      .sort((a, b) => a.date.localeCompare(b.date)),
+    parseHistory(history, true).sort((a, b) => a.date.localeCompare(b.date)),
   );
   const traces = await readTraces(root);
   model.livingTraces = summarizeTraces(traces, snapshot.platform.temporal.date);

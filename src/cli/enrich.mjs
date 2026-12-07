@@ -4,7 +4,7 @@ import {
   PROFILE_HISTORY_LIMIT_DAYS,
   PROFILE_PLATFORM_CONTRACT,
 } from '../domain/profile/limits.mjs';
-import { readJson, readText, parseHistory } from '../core/storage.ts';
+import { readJson, readText, parseHistory, writeIfChanged, writeJson } from '../core/storage.ts';
 import { hash } from '../core/hash.ts';
 import { fetchRepositoryManifests, fetchHubPortfolio } from '../sources/repository-analysis.mjs';
 import {
@@ -63,10 +63,14 @@ if (
   );
   process.exit(0);
 }
-await fs.mkdir(DATA_DIR, { recursive: true });
-await fs.mkdir(ARCHIVE_ASSET_DIR, { recursive: true });
-const cache = await readJson(fs, SOURCE_CACHE_FILE, { version: 1, repositories: {}, requests: {} }),
-  username = String(
+const [cache, previousHistory, eventState] = await Promise.all([
+  readJson(fs, SOURCE_CACHE_FILE, { version: 1, repositories: {}, requests: {} }),
+  readText(fs, HISTORY_FILE, ''),
+  readJson(fs, EVENTS_FILE, { events: [] }),
+  fs.mkdir(DATA_DIR, { recursive: true }),
+  fs.mkdir(ARCHIVE_ASSET_DIR, { recursive: true }),
+]);
+const username = String(
     profile?.identity?.login ||
       process.env.PROFILE_USERNAME ||
       process.env.GITHUB_REPOSITORY_OWNER ||
@@ -80,11 +84,11 @@ const { results: manifestInfo, cache: nextCache } = await fetchRepositoryManifes
 });
 const snapshot = buildProfileSnapshot(profile),
   history = updateProfileHistory(
-    parseHistory(await readText(fs, HISTORY_FILE, '')),
+    parseHistory(previousHistory),
     snapshot,
     PROFILE_HISTORY_LIMIT_DAYS,
   ),
-  previousEvents = (await readJson(fs, EVENTS_FILE, { events: [] })).events || [],
+  previousEvents = eventState.events || [],
   events = buildProfileEvents(
     previousState.snapshot || null,
     snapshot,
@@ -157,32 +161,29 @@ const generatedAt = profileState.generatedAt || new Date().toISOString(),
     domainSlices: domainSlices(profile),
     generatedAt,
   };
-await Promise.all([
-  fs.writeFile(DATA_FILE, JSON.stringify(profile, null, 2) + '\n'),
-  fs.writeFile(HISTORY_FILE, history.map((x) => JSON.stringify(x)).join('\n') + '\n'),
-  fs.writeFile(
-    EVENTS_FILE,
-    JSON.stringify({ contract: 'profile-event-stream-v1', events }, null, 2) + '\n',
-  ),
-  fs.writeFile(ANALYTICS_FILE, JSON.stringify(analytics, null, 2) + '\n'),
-  fs.writeFile(GRAPH_FILE, JSON.stringify(graph, null, 2) + '\n'),
-  fs.writeFile(CHANGE_GRAPH_FILE, JSON.stringify(changeGraph, null, 2) + '\n'),
-  fs.writeFile(ARCHIVE_FILE, JSON.stringify(archive, null, 2) + '\n'),
-  fs.writeFile(SOURCE_CACHE_FILE, JSON.stringify(nextCache, null, 2) + '\n'),
-  fs.writeFile(PLATFORM_STATE_FILE, JSON.stringify(platformState, null, 2) + '\n'),
-]);
-if (currentMonth)
+const outputs = [
+  writeJson(DATA_FILE, profile),
+  writeIfChanged(HISTORY_FILE, history.map((x) => JSON.stringify(x)).join('\n') + '\n'),
+  writeJson(EVENTS_FILE, { contract: 'profile-event-stream-v1', events }),
+  writeJson(ANALYTICS_FILE, analytics),
+  writeJson(GRAPH_FILE, graph),
+  writeJson(CHANGE_GRAPH_FILE, changeGraph),
+  writeJson(ARCHIVE_FILE, archive),
+  writeJson(SOURCE_CACHE_FILE, nextCache),
+];
+for (const [period, prefix, title] of [
+  [currentMonth, 'profile-month-', 'MONTHLY SNAPSHOT'],
+  [currentYear, 'profile-year-', 'YEAR IN CODE'],
+]) {
+  if (!period) continue;
   for (const theme of ['dark', 'light'])
-    await fs.writeFile(
-      new URL(`profile-month-${currentMonth.period}-${theme}.svg`, ARCHIVE_ASSET_DIR),
-      archiveSvg(currentMonth.period, 'MONTHLY SNAPSHOT', currentMonth, theme),
-    );
-if (currentYear)
-  for (const theme of ['dark', 'light'])
-    await fs.writeFile(
-      new URL(`profile-year-${currentYear.period}-${theme}.svg`, ARCHIVE_ASSET_DIR),
-      archiveSvg(currentYear.period, 'YEAR IN CODE', currentYear, theme),
-    );
+    outputs.push(writeIfChanged(
+      new URL(prefix + period.period + '-' + theme + '.svg', ARCHIVE_ASSET_DIR),
+      archiveSvg(period.period, title, period, theme),
+    ));
+}
+await Promise.all(outputs);
+await writeJson(PLATFORM_STATE_FILE, platformState);
 console.log(
   JSON.stringify(
     {

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { parseHistory } from '../core/storage.ts';
 import { PROFILE_PLATFORM_CONTRACT } from '../domain/profile/limits.mjs';
 const read = (file) =>
   JSON.parse(fs.readFileSync(new URL('../../' + file, import.meta.url), 'utf8'));
@@ -11,12 +12,10 @@ const graph = read('data/profile/graph.json');
 const events = read('data/profile/events.json');
 const changes = read('data/profile/change-graph.json');
 const archive = read('data/profile/archive.json');
-const history = fs
-  .readFileSync(new URL('../../data/profile/history.jsonl', import.meta.url), 'utf8')
-  .trim()
-  .split(/\r?\n/)
-  .filter(Boolean)
-  .map(JSON.parse);
+const history = parseHistory(
+  fs.readFileSync(new URL('../../data/profile/history.jsonl', import.meta.url), 'utf8'),
+  true,
+);
 
 if (data?.platform?.contract !== PROFILE_PLATFORM_CONTRACT)
   fail.push('profile-data platform contract mismatch');

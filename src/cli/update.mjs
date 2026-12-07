@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import { PROFILE_RENDER_CONTRACT } from '../presentation/visual-policy.mjs';
 import { PROFILE_DATA_SCHEMA_VERSION } from '../presentation/composition-policy.mjs';
 import { createProfileSourceClient } from '../sources/client.mjs';
-import { readJson } from '../core/storage.ts';
+import { readJson, writeJson } from '../core/storage.ts';
 import { collectGithubIdentity, collectGithubAchievements } from '../sources/github/identity.mjs';
 import { collectGithubActivity } from '../sources/github/activity.mjs';
 import {
@@ -89,12 +89,7 @@ if (
   );
   const details = await collectRepositoryDetails(client, username, repositories);
   const { profileData, stateFields, summary } = deriveProfileData(input, details, snapshot);
-  await Promise.all([
-    fs.writeFile(DATA, JSON.stringify(profileData, null, 2) + '\n'),
-    fs.writeFile(
-      STATE,
-      JSON.stringify({ version: STATE_SCHEMA_VERSION, ...stateFields }, null, 2) + '\n',
-    ),
-  ]);
+  await writeJson(DATA, profileData);
+  await writeJson(STATE, { version: STATE_SCHEMA_VERSION, ...stateFields });
   console.log(JSON.stringify(summary, null, 2));
 }

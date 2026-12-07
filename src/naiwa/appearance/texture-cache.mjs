@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { hash, hashBytes } from '../../core/hash.ts';
+import { mapConcurrent } from '../../core/concurrency.ts';
 import { rendererSignature } from '../../compiler/dependency-graph.ts';
 import { appearanceCatalog } from '../configuration.mjs';
 import { compileWardrobeTextures, wardrobeEncoder } from './wardrobe.mjs';
@@ -38,16 +39,15 @@ export async function createTextureCache(root, manifest, assets) {
   // A texture is owned by its encoder recipe, not its destination surface.
   // Persistent metadata references the existing content-addressed rasters.
   const textureSources = [...new Set(Object.values(manifest.clips).map((c) => c.file))].sort();
+  const modules = new Map();
   const [encoderHash, nativeHash, trackingHash, frameHash, lockHash, manifestHash, sourceDigests] = await Promise.all([
-    rendererSignature(new URL('./encoding.py', wardrobeEncoder)),
-    rendererSignature(new URL('./native.py', wardrobeEncoder)),
-    rendererSignature(new URL('./tracking.py', wardrobeEncoder)),
-    rendererSignature(new URL('./frames.py', wardrobeEncoder)),
+    rendererSignature(new URL('./encoding.py', wardrobeEncoder), undefined, modules),
+    rendererSignature(new URL('./native.py', wardrobeEncoder), undefined, modules),
+    rendererSignature(new URL('./tracking.py', wardrobeEncoder), undefined, modules),
+    rendererSignature(new URL('./frames.py', wardrobeEncoder), undefined, modules),
     assets.sourceHash('uv.lock'),
     assets.sourceHash('assets/naiwa/manifest.json'),
-    Promise.all(
-      textureSources.map(async (file) => [file, await assets.sourceHash('assets/naiwa/' + file)]),
-    ),
+    mapConcurrent(textureSources, async (file) => [file, await assets.sourceHash('assets/naiwa/' + file)]),
   ]);
   const sourceHashes = new Map(sourceDigests);
   const roleHashes = new Map(
@@ -75,19 +75,27 @@ export async function createTextureCache(root, manifest, assets) {
   const textureSignature = hash(JSON.stringify([
     encoderHash, nativeHash, trackingHash, frameHash, lockHash, rigSignature,
   ]));
+  const frameRecipes = new WeakMap();
   const frameRecipe = (request) => {
+    if (frameRecipes.has(request)) return frameRecipes.get(request);
     const clip = manifest.clips[request.name];
     // Frame IDs refer to a physical atlas, not a playback alias or destination.
     const source = [clip.file, clip.x, clip.y, clip.w, clip.h, clip.columns, clip.rows, clip.rasterScale,
       sourceHashes.get(clip.file), nativeHash, lockHash];
-    return hash(JSON.stringify(request.role === 'native' ? source : [
+    const digest = hash(JSON.stringify(request.role === 'native' ? source : [
       source, trackingHash, frameHash, rigSignature, roleHashes.get(request.role),
       request.role, request.palette,
     ]));
+    frameRecipes.set(request, digest);
+    return digest;
   };
-  const recipe = (request) => hash(JSON.stringify([
-    encoderHash, frameRecipe(request), request.indices, request.pixelNeed,
-  ]));
+  const recipes = new WeakMap();
+  const recipe = (request) => {
+    if (!recipes.has(request)) recipes.set(request, hash(JSON.stringify([
+      encoderHash, frameRecipe(request), request.indices, request.pixelNeed,
+    ])));
+    return recipes.get(request);
+  };
   async function materializeRequestedAtlases() {
     const cacheFile = 'data/profile/wardrobe-cache.json';
     const live = new Map([...wardrobeDemand.values()].map((request) => [

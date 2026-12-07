@@ -3,7 +3,7 @@ import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { profileAssetReferences } from '../compiler/svg-delivery.mjs';
 const root = new URL('../../', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('profile-data.json', root), 'utf8'));
-const exists = (rel) => fs.existsSync(new URL(rel, root));
+const checkedAssets = new Set();
 for (const [file, lang] of [
   ['README.md', 'en'],
   ['README.zh-CN.md', 'zh'],
@@ -17,8 +17,11 @@ for (const [file, lang] of [
   ].map((m) => m[1]);
   if (JSON.stringify(actual) !== JSON.stringify(names))
     throw Error(file + ': incorrect section ownership');
-  for (const { file: asset } of profileAssetReferences(s))
-    if (!exists(asset)) throw Error(file + ': missing ' + asset);
+  for (const { file: asset } of profileAssetReferences(s)) {
+    if (checkedAssets.has(asset)) continue;
+    if (!fs.existsSync(new URL(asset, root))) throw Error(file + ': missing ' + asset);
+    checkedAssets.add(asset);
+  }
   for (const r of data.repositories.source)
     if (!s.includes(r.url)) throw Error(file + ': missing repository ' + r.name);
   for (const social of data.identity.social || [])
