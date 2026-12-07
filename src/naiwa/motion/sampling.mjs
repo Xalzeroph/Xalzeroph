@@ -93,6 +93,8 @@ function loopPhase(runs, j, c, motion) {
     n = hi - lo + 1;
   const count = Math.max(1, Math.round(v.duration * c.fps));
   if (n === 1) return { count, start: lo, lo, n };
+  const direction = v.reverse ? -1 : 1;
+  const indexAt = (i) => lo + ((i % n) + n) % n;
   const before = runs[j - 1],
     after = runs[j + 1];
   const target = (other, end) => {
@@ -109,7 +111,7 @@ function loopPhase(runs, j, c, motion) {
   const A =
     before && Math.abs(before.at + before.duration - v.at) < 1e-5 ? target(before, true) : null;
   const B = after && Math.abs(v.at + v.duration - after.at) < 1e-5 ? target(after, false) : null;
-  const vf = motion.clips[v.clip].forward;
+  const vf = motion.clips[v.clip][v.reverse ? 'backward' : 'forward'];
   const aCost = A ? distanceProfile(features, A.f, A.mirror) : null,
     bCost = B ? distanceProfile(features, B.f, B.mirror) : null;
   const aMotion = A ? distanceProfile(vf, A.velocity, A.mirror) : null,
@@ -118,7 +120,7 @@ function loopPhase(runs, j, c, motion) {
     start = lo;
   for (let i = 0; i < n; i++) {
     const first = lo + i,
-      last = lo + ((i + count - 1) % n);
+      last = indexAt(i + direction * (count - 1));
     const cost =
       (aCost?.[first] ?? 0) +
       (bCost?.[last] ?? 0) +
@@ -133,7 +135,7 @@ function loopPhase(runs, j, c, motion) {
 
 // Sample the native motion clock directly. Appearance-driven frame holding
 // made contact motion stall and then jump, even on a regular native timeline.
-function sampleAction(sequence, count, duration) {
+function sampleAction(sequence, count, duration, cyclic) {
   const ticks = Math.max(1, Math.min(count, Math.floor(duration * policy.textureFps)));
   if (ticks === count) return { sequence, count, offsets: null };
   // Preserve complete repeated cycles when their clocks are commensurate.
@@ -142,8 +144,11 @@ function sampleAction(sequence, count, duration) {
     ? count / sequence.length : 1;
   const nativeCount = count / repeats;
   const tickCount = ticks / repeats;
+  const completeCycle = cyclic && count % sequence.length === 0 && nativeCount % sequence.length === 0;
   const offsets = Array.from({ length: tickCount }, (_, k) =>
-    tickCount === 1 ? 0 : Math.round(k * (nativeCount - 1) / (tickCount - 1)),
+    completeCycle
+      ? Math.floor(k * nativeCount / tickCount)
+      : tickCount === 1 ? 0 : Math.round(k * (nativeCount - 1) / (tickCount - 1)),
   );
   return {
     sequence: offsets.map((i) => sequence[i % sequence.length]),
@@ -157,19 +162,20 @@ function sampleAction(sequence, count, duration) {
 function sampledRun(runs, j, c, motion) {
   const v = runs[j],
     seq = c.sequence;
-  let sequence, count;
+  let sequence, count, cyclic = false;
   // A single registered frame is held for the complete segment duration.
   // It has no loop phase or texture animation to sample.
   if (c.unique === 1) {
     return { at: v.at, duration: v.duration, sequence: [seq[0]], count: 1, offsets: null, j };
   }
-  if (v.loop && !v.reverse) {
+  if (v.loop) {
     const phase = loopPhase(runs, j, c, motion),
       { start, lo, n } = phase;
     count = n === 1 ? 1 : phase.count;
+    cyclic = count % n === 0;
     sequence = Array.from(
       { length: Math.min(n, count) },
-      (_, i) => seq[lo + ((start - lo + i) % n)],
+      (_, i) => seq[lo + (((start - lo + (v.reverse ? -i : i)) % n) + n) % n],
     );
   } else {
     sequence = v.reverse ? seq.toReversed() : seq;
@@ -178,7 +184,7 @@ function sampledRun(runs, j, c, motion) {
   return {
     at: v.at,
     duration: v.duration,
-    ...sampleAction(sequence, count, v.duration),
+    ...sampleAction(sequence, count, v.duration, cyclic),
     j,
   };
 }
