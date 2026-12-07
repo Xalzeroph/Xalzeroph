@@ -2,6 +2,7 @@ import { giftKinds } from '../../domain/visitor/semantics.mjs';
 export { resourceGlyph, resourceGlyphDefs, resourceLayer } from '../rendering/resources.mjs';
 import { hash } from '../../core/hash.ts';
 import { maximumAssignment } from '../../core/assignment.mjs';
+import { rollingSite, connectBallTurns } from '../motion/object.mjs';
 const kindIndex = new Map(giftKinds.map((c, i) => [c[0], i]));
 export const resourceKinds = (inventory) =>
   giftKinds
@@ -88,7 +89,7 @@ function layoutResources(s, inventory, date, activeSources, units, { exposure, p
     return {
       ...item,
       growth: item.kind === 'plant' ? 1 - 1 / (1 + age + item.count) : null,
-      ...positions[i],
+      ...(item.kind === 'toy' ? rollingSite(positions[i], g, i, entries.length) : positions[i]),
       index: kindIndex.get(item.kind),
       exposure: exposure[item.kind] ?? 0,
       personal: personal[item.kind] ?? {},
@@ -340,6 +341,7 @@ export function resourceTurns(events, duration) {
         surface: next.surface, kind: next.kind, from: previous.actor, to: next.actor,
         at: next.at, wait: Math.max(0, wait),
         alternating: next.direction !== previous.direction,
+        handoff: previous.kind === 'toy' && previous.passTo === next.actor,
       });
     }
   }
@@ -510,7 +512,8 @@ export function resourceLifecycle(
     for (const r of s.resources) {
       const rows = candidates.get(s.name + '|' + r.kind) ?? [];
       let unit = 0;
-      for (const v of selectResourceInteractions(rows, duration, r, date)) {
+      const selected = selectResourceInteractions(rows, duration, r, date);
+      for (const v of r.kind === 'toy' ? connectBallTurns(selected, duration) : selected) {
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];

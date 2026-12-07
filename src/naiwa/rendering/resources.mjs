@@ -1,4 +1,5 @@
 import { fmt, esc } from '../../presentation/svg/primitives.mjs';
+import { BALL_RADIUS as ballRadius, RESOURCE_UNIT, ballPositionTrack } from '../motion/object.mjs';
 
 // Original lightweight material illustrations: model-space geometry scaled
 // to body envelope, not external image downloads or font-dependent emoji.
@@ -31,7 +32,6 @@ const materialDefs =
     )
     .join('') +
   '</defs>';
-const ballRadius = 8;
 const doorPanel = '<path d="M0 0V-7H5V0Z" fill="#7e8d8e"/>';
 const facilityDoor = '<g transform="translate(-2 0)">' + doorPanel + '</g>';
 const keepsakeOutline = 'M0 -18L3 -12L10 -11L5 -6L6 0L0 -3L-6 0L-5 -6L-10 -11L-3 -12Z';
@@ -105,7 +105,7 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
     '<style>.naiwa-resource-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-resource-motion{display:none}.naiwa-resource-still{display:inline}}</style>' +
     sites
       .map((r) => {
-        const scale = r.radius / 10;
+        const scale = r.radius / RESOURCE_UNIT;
         const own = byKind.get(r.kind) ?? [],
           body =
             r.kind === 'plant'
@@ -149,10 +149,14 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
                 '</g>'
               : '';
           } else if (r.kind === 'toy') {
-            const displacement = responseTrack(own, duration, (v) => fmt(ballRadius * v) + ' 0');
-            const rotation = responseTrack(own, duration, (v) =>
-              fmt(v * 180 / Math.PI) + ' 0 ' + -ballRadius,
-            );
+            // The world supplies one closed position track. Rolling without
+            // slip couples rotation to the exact same ground displacement.
+            const positions = ballPositionTrack(own, duration);
+            const distance = r.travel / scale;
+            const displacement = positions.map(([t, v]) => [t, fmt(distance * v) + ' 0']);
+            const rotation = positions.map(([t, v]) => [
+              t, fmt(distance * v / ballRadius * 180 / Math.PI) + ' 0 ' + -ballRadius,
+            ]);
             motion =
               '<g class="naiwa-resource-motion">' +
               track('animateTransform', 'transform', displacement, duration, { type: 'translate' }) +
