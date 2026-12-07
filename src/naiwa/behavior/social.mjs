@@ -3,6 +3,7 @@ import { EPS, mod, compare } from '../planning/reservations.mjs';
 export function applySocialGestures(members, total, clips, policy, socialGraph, random) {
   const { idle, repertoire } = policy;
   const encounters = [],
+    journeys = [],
     reactions = [],
     locked = new WeakSet(),
     windows = [];
@@ -10,7 +11,18 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     for (let j = 0; j < i; j++) {
       const A = members[i],
         B = members[j];
-      for (const e of compare(A.reservations, B.reservations, policy)?.encounters ?? []) {
+      const pair = compare(A.reservations, B.reservations, policy);
+      for (const e of pair?.journeys ?? []) {
+        if (e.hi - e.lo < policy.contactTime) continue;
+        journeys.push({
+          leader: (e.leader === 0 ? A : B).id,
+          follower: (e.leader === 0 ? B : A).id,
+          surface: e.surface,
+          at: e.lo,
+          duration: e.hi - e.lo,
+        });
+      }
+      for (const e of pair?.encounters ?? []) {
         encounters.push({
           actors: [A.id, B.id],
           surface: e.surface,
@@ -334,5 +346,5 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       }
     }
   }
-  return { encounters, reactions, relations, next };
+  return { encounters, journeys, reactions, relations, next };
 }

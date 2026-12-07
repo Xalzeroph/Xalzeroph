@@ -259,6 +259,7 @@ export async function compileNaiwaWorld(
         }));
         const encounters = colony.encounters.map((e) => ({ ...e, surface: rename(e.surface) }));
         const reactions = colony.reactions.map((e) => ({ ...e, surface: rename(e.surface) }));
+        const journeys = colony.journeys.map((e) => ({ ...e, surface: rename(e.surface) }));
         const resourceVisits = observeResources(surfaces, members);
         const attire = canonical
           ? giftedWardrobe(
@@ -487,6 +488,7 @@ export async function compileNaiwaWorld(
           duration: precision(duration),
           socialScore: precision(socialSeconds),
           encounters,
+          journeys,
           reactions,
           relationships: colony.relationships,
           coverage: colony.coverage,

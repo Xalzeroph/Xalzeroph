@@ -37,6 +37,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
       members: [],
       socialSeconds: 0,
       encounters: [],
+      journeys: [],
       reactions: [],
       distribution: { surfaceSecondsByOccupancy: [] },
     };
@@ -97,7 +98,8 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
         const r = reservations(route, phase, total, policy);
         let social = 0,
           exchange = 0,
-          shared = 0;
+          shared = 0,
+          following = 0;
         for (const member of members) {
           const c = compare(
             r,
@@ -110,6 +112,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
           social += c.social;
           exchange += c.exchange;
           shared += c.shared;
+          following += c.following;
         }
         const initial = initialSurface(r, indices);
         let initialCrowding = 0;
@@ -119,7 +122,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
         const score =
           (initial ? repulsion : -repulsion) -
           repulsion * (shared / total + initialCrowding) +
-          (social + exchange) / policy.gestureDuration;
+          (social + exchange + following) / policy.gestureDuration;
         return { phase, reservations: r, social, initial, start: initial?.name ?? null, score };
       };
       let best = null;
@@ -166,7 +169,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
       }
     }
   }
-  const { encounters, reactions, relations, next } = applySocialGestures(
+  const { encounters, journeys, reactions, relations, next } = applySocialGestures(
     members, total, clips, policy, socialGraph, random,
   );
   // Social gestures have priority. Ordinary expression observes these
@@ -187,6 +190,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
     socialSeconds,
     radius,
     encounters,
+    journeys,
     reactions,
     coverage,
     idle: idleStatistics,

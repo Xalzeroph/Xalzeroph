@@ -189,6 +189,89 @@ export function contact(a, b, policy) {
     exchange: policy.idle.has(a.clip) && policy.idle.has(b.clip),
   };
 }
+// A following pair shares a horizontal rail, direction and visible time.
+// The gap is measured between the oriented body envelopes, not centers alone.
+function followingRanges(a, b, policy) {
+  const da = a.x1 - a.x0, db = b.x1 - b.x0;
+  if (a.clip !== 'crawl' || b.clip !== 'crawl' || da * db <= 0 ||
+      Math.abs(da) <= EPS || Math.abs(db) <= EPS ||
+      Math.abs(a.y1 - a.y0) > EPS || Math.abs(b.y1 - b.y0) > EPS ||
+      Math.abs(a.y0 - b.y0) > EPS || !a.visible || !b.visible) return [];
+  const reach = policy.socialReach * (a.size + b.size) / 2;
+  if (!(reach > 0)) return [];
+  const right = Math.max(0, a.box[2] - b.box[0]);
+  const left = Math.max(0, b.box[2] - a.box[0]);
+  return [
+    { lo: right, hi: right + reach, leader: da > 0 ? 1 : 0 },
+    { lo: -left - reach, hi: -left, leader: da > 0 ? 0 : 1 },
+  ];
+}
+
+function followingWindows(a, b, from, to, policy) {
+  const x = pAt(b, from)[0] - pAt(a, from)[0];
+  const dx = pAt(b, to)[0] - pAt(a, to)[0] - x;
+  const windows = [];
+  for (const range of followingRanges(a, b, policy)) {
+    let lo = 0, hi = 1;
+    if (Math.abs(dx) <= EPS) {
+      if (x < range.lo || x > range.hi) continue;
+    } else {
+      const u = (range.lo - x) / dx, v = (range.hi - x) / dx;
+      lo = Math.max(lo, Math.min(u, v));
+      hi = Math.min(hi, Math.max(u, v));
+    }
+    if (hi > lo) windows.push({
+      lo: lerp(from, to, lo), hi: lerp(from, to, hi), leader: range.leader,
+    });
+  }
+  return windows;
+}
+
+// Clip the visible time-pair rectangle by the relative spatial gap.
+// Slicing its projection at phase=tA-tB gives exact following seconds.
+export function followingCells(a, b, policy) {
+  const cells = [];
+  for (const range of followingRanges(a, b, policy)) {
+    let polygon = [
+      [a.visible[0], b.visible[0]], [a.visible[1], b.visible[0]],
+      [a.visible[1], b.visible[1]], [a.visible[0], b.visible[1]],
+    ];
+    const gap = ([u, v]) => pAt(b, v)[0] - pAt(a, u)[0];
+    for (const [bound, sign] of [[range.lo, 1], [range.hi, -1]]) {
+      const next = [];
+      for (let i = 0; i < polygon.length; i++) {
+        const u = polygon[i], v = polygon[(i + 1) % polygon.length];
+        const d = sign * (gap(u) - bound), e = sign * (gap(v) - bound);
+        if (d >= 0) next.push(u);
+        if ((d >= 0) !== (e >= 0)) {
+          const t = d / (d - e);
+          next.push([lerp(u[0], v[0], t), lerp(u[1], v[1], t)]);
+        }
+      }
+      polygon = next;
+      if (!polygon.length) break;
+    }
+    if (polygon.length < 3) continue;
+    const projected = polygon.map(([u, v]) => [u - v, v]);
+    const cuts = [...new Set(projected.map(([x]) => x))].sort((x, y) => x - y);
+    for (let i = 1; i < cuts.length; i++) {
+      const lo = cuts[i - 1], hi = cuts[i];
+      if (hi - lo <= EPS) continue;
+      const mid = (lo + hi) / 2, edges = [];
+      for (let j = 0; j < projected.length; j++) {
+        const u = projected[j], v = projected[(j + 1) % projected.length];
+        if (mid <= Math.min(u[0], v[0]) || mid >= Math.max(u[0], v[0])) continue;
+        const at = (x) => lerp(u[1], v[1], (x - u[0]) / (v[0] - u[0]));
+        edges.push([at(lo), at(hi)]);
+      }
+      if (edges.length !== 2) continue;
+      cells.push([lo, hi, Math.abs(edges[0][0] - edges[1][0]),
+        Math.abs(edges[0][1] - edges[1][1])]);
+    }
+  }
+  return cells;
+}
+
 export const socialFactor = (name, policy) =>
   Math.exp(
     (policy.surfaceActivity.get(name) ?? policy.activity.rank) -
@@ -207,8 +290,9 @@ export const exchangeLengths = (a, b, policy) => {
 export function compare(A, B, policy, relationship = 1, collectEncounters = true) {
   let social = 0,
     exchange = 0,
-    shared = 0;
+    shared = 0, following = 0;
   const encounters = collectEncounters ? [] : null;
+  const journeys = collectEncounters ? [] : null;
   for (const [surface, as] of A) {
     const bs = B.get(surface);
     if (!bs) continue;
@@ -228,6 +312,15 @@ export function compare(A, B, policy, relationship = 1, collectEncounters = true
           const overlap = Math.max(0, to - from);
           shared += overlap;
           if (overlap > 0) {
+            for (const window of followingWindows(a, b, from, to, policy)) {
+              following += (window.hi - window.lo) * factor;
+              if (collectEncounters) {
+                const previous = journeys.at(-1);
+                if (previous?.surface === surface && previous.leader === window.leader &&
+                    Math.abs(previous.hi - window.lo) <= EPS) previous.hi = window.hi;
+                else journeys.push({ ...window, surface });
+              }
+            }
             const c = contact(a, b, policy);
             if (c) {
               social += overlap * c.weight * factor;
@@ -249,7 +342,7 @@ export function compare(A, B, policy, relationship = 1, collectEncounters = true
       }
     }
   }
-  return { social, exchange, shared, encounters };
+  return { social, exchange, shared, following, encounters, journeys };
 }
 // Clip the two-segment time square by the four relative AABB inequalities.
 // The extrema of its phase projection are attained at polygon vertices.

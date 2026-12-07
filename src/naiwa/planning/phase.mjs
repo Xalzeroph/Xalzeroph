@@ -7,6 +7,7 @@ import {
   pairFactor,
   contact,
   exchangeLengths,
+  followingCells,
   unsafePhase,
 } from './reservations.mjs';
 import { visibleFamilies, visibleModes } from '../behavior/synchrony.mjs';
@@ -18,7 +19,7 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
   // A periodic overlap of two time intervals is a piecewise-affine
   // trapezoid. Accumulate its slope jumps once, instead of reconstructing
   // all shifted reservations at every candidate phase.
-  const slopes = new Map(),
+  const slopes = new Map(), jumps = new Map(),
     centerEvents = new Map();
   let value = 0,
     slope = 0;
@@ -41,6 +42,26 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
       // Right-hand derivative at the origin, including the periodic copy.
       if (x <= 0) slope += d;
       if (x === -total) slope += d;
+    }
+  };
+  // A clipped convex time-pair polygon yields affine pieces. Unlike a
+  // full interval overlap, a piece can have a jump at a spatial boundary.
+  const piece = (lo, hi, left, right, weight) => {
+    const derivative = weight * (right - left) / (hi - lo);
+    for (const shift of [-total, 0, total]) {
+      const from = lo + shift, to = hi + shift;
+      const a = Math.max(0, from), b = Math.min(total, to);
+      if (b - a <= EPS) continue;
+      const y = (t) => left * weight + (t - from) * derivative;
+      if (a === 0) { value += y(0); slope += derivative; }
+      else {
+        jumps.set(a, (jumps.get(a) ?? 0) + y(a));
+        slopes.set(a, (slopes.get(a) ?? 0) + derivative);
+      }
+      if (b < total) {
+        jumps.set(b, (jumps.get(b) ?? 0) - y(b));
+        slopes.set(b, (slopes.get(b) ?? 0) - derivative);
+      }
     }
   };
   let rank = 0;
@@ -101,6 +122,8 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
                 }
             }
             overlap(a.visible, b.visible, weight);
+            for (const [lo, hi, left, right] of followingCells(a, b, policy))
+              piece(lo, hi, left, right, factor / policy.gestureDuration);
           }
           // Swept AABB broad phase eliminates spatially disjoint segments.
           if (
@@ -158,6 +181,7 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
       const cut = cuts[cursor++];
       value += (cut - position) * slope;
       position = cut;
+      value += jumps.get(cut) || 0;
       slope += slopes.get(cut) || 0;
       const updates = centerEvents.get(cut);
       if (updates) {
