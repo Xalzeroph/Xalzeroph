@@ -46,5 +46,21 @@ export function createRepertoire(clips, stats) {
     }
     return result;
   };
-  return { source, profile, balance, exposure };
+  const observe = (evidence, name, seconds) => {
+    const native = source(name);
+    const amount = seconds / clips[native].duration;
+    evidence.set(native, (evidence.get(native) ?? 0) + amount);
+  };
+  const observeGroup = (evidence, group) => {
+    for (const item of group.sequence) {
+      const name = typeof item === 'string' ? item : item.clip;
+      observe(evidence, name, clips[name].duration);
+    }
+  };
+  const novelty = (group, ...evidence) => {
+    const { family } = profile(group);
+    const total = evidence.reduce((sum, row) => sum + (row.get(family) ?? 0), 0);
+    return 1 / (1 + Math.log1p(total));
+  };
+  return { source, profile, balance, exposure, observe, observeGroup, novelty };
 }

@@ -100,6 +100,17 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
   const memory = policy.memory,
     advance = policy.advanceMemory;
   const baseline = memory.baseline;
+  // Include the already planned motion when choosing reciprocal gestures.
+  // The observation is local to this candidate animation, not durable history.
+  const nativeUse = new Map(members.map((member) => {
+    const evidence = new Map();
+    for (const surface of member.plan)
+      for (const v of surface.segments) repertoire.observe(evidence, v.clip, v.duration);
+    return [member.id, evidence];
+  }));
+  const nativeHistory = new Map(members.map((member) => [
+    member.id, repertoire.exposure(baseline.actions?.[member.identity]),
+  ]));
   // A temporarily absent explorer retains its decayed identity history.
   const copy = (rows) =>
     Object.fromEntries(Object.entries(rows).map(([id, values]) => [id, { ...values }]));
@@ -137,6 +148,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     surface.segments.splice(surface.segments.indexOf(v), 1, ...pieces);
     for (const piece of occupied) locked.add(piece);
     const key = JSON.stringify(gesture.sequence);
+    repertoire.observeGroup(nativeUse.get(member.id), gesture);
     remember(individual, member.id, key);
     remember(relations, relation(member, source), key);
     record(next.individual, member.identity, key);
@@ -181,7 +193,8 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
           g.duration *
           coherence *
           expression *
-          Math.exp((temperament.activity * g.activity) / policy.activityScale)) /
+          Math.exp((temperament.activity * g.activity) / policy.activityScale) *
+          repertoire.novelty(g, nativeHistory.get(slot.member.id), nativeUse.get(slot.member.id))) /
         ((1 + exposure) ** temperament.curiosity * multiplicity(g));
       const score = Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
       if (score > best) {

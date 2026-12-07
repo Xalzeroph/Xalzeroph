@@ -48,3 +48,8 @@ normalizes their sampling mass by the number of available variants. Route,
 idle and social selection share this policy. Native frame coverage reports
 unique scheduled source frames separately from executed clip identifiers;
 reversal, repetition and subdivision do not inflate this coverage.
+
+Behavior selection tracks native-duration exposure in the planned cycle as well
+as durable history. Idle expression traverses the actor's complete ordered
+timeline, carrying energy through movement, transfers, rest and inserted
+social gestures. All fatigue updates use the same exponential recovery law.

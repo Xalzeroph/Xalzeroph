@@ -1,133 +1,121 @@
 import { EPS } from '../planning/reservations.mjs';
+import { weightedChoice } from '../planning/random.ts';
+import { energyAfter } from './memory.mjs';
+import { resourcePreference } from '../world/resources.mjs';
 
 export function expressIdle(members, total, clips, policy, socialGraph, random) {
   const { idle, repertoire } = policy;
   const { baseline } = policy.memory;
-  // Convert long remaining stationary windows into complete native motion
-  // cycles. Reserve one native frame at the home seam and never alter turns.
-  let idleBefore = 0,
-    idleAfter = 0,
-    filled = 0,
-    proneBefore = 0,
-    proneAfter = 0;
+  // Reuse the original reservations. Only upright, stationary intervals
+  // admit complete gesture cycles; prone rest remains a fixed pose.
+  const catalog = new Map([...socialGraph].map(([clip, groups]) => {
+    const available = groups.filter((g) => g.activity > 0);
+    return [clip, { available, shortest: Math.min(...available.map((g) => g.duration)) }];
+  }));
+  let idleBefore = 0, idleAfter = 0, filled = 0, proneBefore = 0, proneAfter = 0;
   for (const member of members) {
-    const use = new Map();
-    const temperament = policy.dispositions.get(member.identity) ?? policy.dispositions.get(null);
-    for (const surface of member.plan) {
-      const out = [];
-      for (const v of surface.segments) {
-        // Prone rest is a fixed registered pose, never an expression window.
-        if (v.clip === 'rest_prone') {
-          idleBefore += v.duration;
-          idleAfter += v.duration;
-          proneBefore += v.duration;
-          proneAfter += v.duration;
-          out.push(v);
-          continue;
-        }
-        if (
-          !idle.has(v.clip) ||
-          v.from.x !== v.to.x ||
-          v.from.y !== v.to.y ||
-          v.from.angle !== v.to.angle ||
-          v.from.face !== v.to.face ||
-          v.from.angle !== 0
-        ) {
-          out.push(v);
-          continue;
-        }
+    const use = new Map(), nativeUse = new Map(),
+      history = repertoire.exposure(baseline.actions?.[member.identity]),
+      temperament = policy.dispositions.get(member.identity) ?? policy.dispositions.get(null);
+    const output = new Map(member.plan.map((surface) => [surface, []]));
+    // A route can revisit a surface. Process the actual actor clock rather
+    // than restarting its energy independently on every surface or idle slot.
+    const timeline = member.plan.flatMap((surface) =>
+      surface.segments.map((v) => ({ surface, v })),
+    ).sort((a, b) => a.v.at - b.v.at);
+    let clock = 0, energy = temperament.energy;
+    const advance = (clip, duration, moving = false) => {
+      energy = energyAfter(
+        energy, duration, moving ? 1 : policy.clipActivity.get(clip), policy.restTime,
+      );
+      repertoire.observe(nativeUse, clip, duration);
+    };
+    for (const { surface, v } of timeline) {
+      const out = output.get(surface);
+      if (v.at > clock + EPS)
+        energy = energyAfter(energy, v.at - clock, 1, policy.restTime);
+      clock = v.at + v.duration;
+      const moving = v.from.x !== v.to.x || v.from.y !== v.to.y;
+      if (v.clip === 'rest_prone') {
         idleBefore += v.duration;
-        const available = (socialGraph.get(v.clip) ?? [])
-          .filter((g) => g.activity > 0)
-          .map((g) => ({ gesture: g, key: JSON.stringify(g.sequence) }));
-        const edge = member.home === surface.name ? clips[v.clip].duration : 0;
-        const rank = policy.surfaceActivity.get(surface.name) ?? policy.activity.rank;
-        const lead = Math.min(
-          v.duration,
-          v.at < EPS ? edge : 0,
-        );
-        const tail = v.at + v.duration >= total - EPS ? Math.min(edge, v.duration - lead) : 0;
-        let at = v.at;
-        const end = v.at + v.duration - tail;
-        const hold = (d) => {
-          if (d > EPS) {
-            out.push({ ...v, at, duration: d });
-            idleAfter += d;
-            at += d;
-          }
-        };
-        hold(lead);
-        // A stationary interval is a renewal process, not a gesture packing
-        // problem. Sample actual quiet time between expressive movements.
-        const signal = policy.surfaceSignals.get(surface.name);
-        const arousal = Math.exp(
-          2 * rank - 1 + temperament.activity + signal.attention - signal.maintenance,
-        );
-        let energy = temperament.energy;
-        while (end - at > EPS && available.length) {
-          const remaining = end - at;
-          let shortest = Infinity;
-          for (const { gesture } of available) shortest = Math.min(shortest, gesture.duration);
-          if (remaining + EPS < shortest) break;
-          // Recovery during the wait increases the effective activation rate.
-          // Sample an integrated exponential hazard rather than freezing fatigue.
-          const mass = -Math.log(Math.max(Number.EPSILON, random())) / arousal;
-          const horizon = Math.max(0, (remaining - shortest) / policy.restTime);
-          const hazard = (t) => t + (1 - energy) * Math.expm1(-t);
-          if (hazard(horizon) < mass) break;
-          let lo = mass, hi = Math.min(horizon, mass + 1 - energy);
-          while ((hi - lo) * policy.restTime > 1 / clips[v.clip].fps) {
-            const mid = (lo + hi) / 2;
-            if (hazard(mid) < mass) lo = mid;
-            else hi = mid;
-          }
-          const wait = Math.min(remaining - shortest, hi * policy.restTime);
-          hold(wait);
-          energy = 1 - (1 - energy) * Math.exp(-wait / policy.restTime);
-          let selected = null,
-            score = -Infinity;
-          const feasible = available.filter(({ gesture }) => gesture.duration <= end - at + EPS);
-          const multiplicity = repertoire.balance(feasible.map(({ gesture }) => gesture));
-          for (const candidate of feasible) {
-            const { gesture: g, key } = candidate;
-            const history = baseline.individual[member.identity]?.[key] || 0;
-            const effort = g.activity / policy.activityScale;
-            const weight =
-              Math.exp((2 * rank - 1 + temperament.activity) * effort) /
-              ((1 + history + (use.get(key) || 0)) ** temperament.curiosity *
-                (1 + effort * (1 - energy)) * multiplicity(g));
-            const sample =
-              Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
-            if (sample > score) {
-              score = sample;
-              selected = candidate;
-            }
-          }
-          if (!selected) break;
-          const { gesture, key } = selected;
-          for (const item of gesture.sequence) {
-            const clip = typeof item === 'string' ? item : item.clip,
-              duration = clips[clip].duration;
-            out.push({
-              ...v,
-              clip,
-              at,
-              duration,
-              loop: false,
-              reverse: typeof item === 'object' && item.reverse,
-            });
-            at += duration;
-            filled += duration;
-          }
-          const effort = Math.min(1, gesture.activity / policy.activityScale);
-          energy = 1 - effort + (energy - 1 + effort) *
-            Math.exp(-gesture.duration / policy.restTime);
-          use.set(key, (use.get(key) || 0) + 1);
-        }
-        hold(v.at + v.duration - at);
+        idleAfter += v.duration;
+        proneBefore += v.duration;
+        proneAfter += v.duration;
+        out.push(v);
+        advance(v.clip, v.duration);
+        continue;
       }
-      surface.segments = out;
+      if (
+        !idle.has(v.clip) || moving ||
+        v.from.angle !== 0 || v.to.angle !== 0 || v.from.face !== v.to.face
+      ) {
+        out.push(v);
+        advance(v.clip, v.duration, moving);
+        continue;
+      }
+      idleBefore += v.duration;
+      const { available, shortest } = catalog.get(v.clip);
+      const edge = member.home === surface.name ? clips[v.clip].duration : 0;
+      const lead = Math.min(v.duration, v.at < EPS ? edge : 0);
+      const tail = v.at + v.duration >= total - EPS ? Math.min(edge, v.duration - lead) : 0;
+      let at = v.at;
+      const end = v.at + v.duration - tail;
+      const hold = (d) => {
+        if (d <= EPS) return;
+        out.push({ ...v, at, duration: d });
+        idleAfter += d;
+        at += d;
+        advance(v.clip, d);
+      };
+      hold(lead);
+      const rank = policy.surfaceActivity.get(surface.name) ?? policy.activity.rank,
+        signal = policy.surfaceSignals.get(surface.name);
+      const arousal = Math.exp(
+        2 * rank - 1 + temperament.activity + signal.attention - signal.maintenance,
+      );
+      while (end - at + EPS >= shortest && available.length) {
+        const remaining = end - at;
+        const mass = -Math.log(Math.max(Number.EPSILON, random())) / arousal;
+        const horizon = Math.max(0, (remaining - shortest) / policy.restTime);
+        // The integrated hazard increases as the actor recovers.
+        const hazard = (t) => t + (1 - energy) * Math.expm1(-t);
+        if (hazard(horizon) < mass) break;
+        let lo = mass, hi = Math.min(horizon, mass + 1 - energy);
+        while ((hi - lo) * policy.restTime > 1 / clips[v.clip].fps) {
+          const mid = (lo + hi) / 2;
+          if (hazard(mid) < mass) lo = mid;
+          else hi = mid;
+        }
+        hold(Math.min(remaining - shortest, hi * policy.restTime));
+        const feasible = available.filter((g) => g.duration <= end - at + EPS);
+        const multiplicity = repertoire.balance(feasible);
+        const gesture = weightedChoice(feasible, (g) => {
+          const key = JSON.stringify(g.sequence);
+          const exposure = (baseline.individual[member.identity]?.[key] || 0) + (use.get(key) || 0);
+          const effort = g.activity / policy.activityScale;
+          return Math.exp((2 * rank - 1 + temperament.activity) * effort) *
+            repertoire.novelty(g, history, nativeUse) *
+            resourcePreference(surface, v.from, g.sequence) /
+            ((1 + exposure) ** temperament.curiosity * (1 + effort * (1 - energy)) * multiplicity(g));
+        }, random);
+        if (!gesture) break;
+        for (const item of gesture.sequence) {
+          const clip = typeof item === 'string' ? item : item.clip,
+            duration = clips[clip].duration;
+          out.push({
+            ...v, clip, at, duration, loop: false,
+            reverse: typeof item === 'object' && item.reverse,
+          });
+          at += duration;
+          filled += duration;
+          advance(clip, duration);
+        }
+        const key = JSON.stringify(gesture.sequence);
+        use.set(key, (use.get(key) || 0) + 1);
+      }
+      hold(v.at + v.duration - at);
     }
+    for (const [surface, segments] of output) surface.segments = segments;
   }
   return { before: idleBefore, after: idleAfter, filled, proneBefore, proneAfter };
 }

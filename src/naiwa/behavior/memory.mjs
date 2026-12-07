@@ -139,6 +139,10 @@ export function priorMemory(previous, activity) {
   };
 }
 
+// Energy is the solution of dE/dt = (1 - effort - E) / recoveryTime.
+export const energyAfter = (energy, seconds, effort, recoveryTime) =>
+  energy + (1 - effort - energy) * -Math.expm1(-seconds / recoveryTime);
+
 export function behavior(random, model, identity) {
   const disposition = model.dispositions.get(identity) ?? model.dispositions.get(null);
   const { repertoire } = model;
@@ -155,9 +159,7 @@ export function behavior(random, model, identity) {
     last = null;
   const update = (seconds, clip, moving) => {
     const effort = moving ? 1 : Math.min(1, model.stats.get(clip).activity / model.activityScale);
-    const target = 1 - effort,
-      decay = Math.exp(-seconds / model.restTime);
-    energy = target + (energy - target) * decay;
+    energy = energyAfter(energy, seconds, effort, model.restTime);
     time.set(clip, (time.get(clip) || 0) + seconds);
     if (seconds + 1e-7 >= model.stats.get(clip).duration)
       completed.set(clip, (completed.get(clip) || 0) + 1);
@@ -169,8 +171,11 @@ export function behavior(random, model, identity) {
     );
     const sequence = [],
       used = new Set(),
-      pending = new Map();
-    let elapsed = 0;
+      pending = new Map(),
+      nativeUse = new Map();
+    for (const [name, seconds] of time) repertoire.observe(nativeUse, name, seconds);
+    let elapsed = 0,
+      prospectiveEnergy = energy;
     do {
       const choices = groups.filter(
         (g) =>
@@ -182,7 +187,7 @@ export function behavior(random, model, identity) {
       const candidate = weightedChoice(
         choices,
         (g) => {
-          const fatigue = 1 + (g.activity / model.activityScale) * (1 - energy);
+          const fatigue = 1 + (g.activity / model.activityScale) * (1 - prospectiveEnergy);
           const dose = g.activity * g.duration;
           const exposure =
             dose > 0
@@ -195,7 +200,7 @@ export function behavior(random, model, identity) {
                   );
                 }, 0) / dose
               : 0;
-          const { names, family } = repertoire.profile(g);
+          const { names } = repertoire.profile(g);
           const coverage =
             names.reduce((sum, name) => {
               const own =
@@ -205,9 +210,8 @@ export function behavior(random, model, identity) {
               const colony = model.colonyActions.get(name) || 0;
               return sum + 1 / (1 + own) + 1 / (1 + colony);
             }, 0) / names.length;
-          const familyExposure = (ownHistory.get(family) ?? 0) + (colonyHistory.get(family) ?? 0);
-          const novelty = (1 + coverage) /
-            ((1 + exposure) ** disposition.curiosity * (1 + Math.log1p(familyExposure)));
+          const novelty = (1 + coverage) * repertoire.novelty(g, ownHistory, colonyHistory, nativeUse) /
+            (1 + exposure) ** disposition.curiosity;
           const continuity =
             last === null
               ? 1
@@ -238,8 +242,13 @@ export function behavior(random, model, identity) {
       if (!candidate) break;
       for (const v of candidate.sequence) {
         const name = nameOf(v);
-        pending.set(name, (pending.get(name) || 0) + model.stats.get(name).duration);
+        const stat = model.stats.get(name);
+        pending.set(name, (pending.get(name) || 0) + stat.duration);
+        prospectiveEnergy = energyAfter(
+          prospectiveEnergy, stat.duration, Math.min(1, stat.activity / model.activityScale), model.restTime,
+        );
       }
+      repertoire.observeGroup(nativeUse, candidate);
       sequence.push(...candidate.sequence);
       used.add(candidate.index);
       elapsed += candidate.duration;
