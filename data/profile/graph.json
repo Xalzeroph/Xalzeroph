@@ -69,8 +69,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.977553,
-        "orbitRadius": 0.536471,
+        "luminosity": 0.977496,
+        "orbitRadius": 0.536477,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -154,8 +154,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.960027,
-        "orbitRadius": 0.511856,
+        "luminosity": 0.95997,
+        "orbitRadius": 0.511862,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
@@ -242,8 +242,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.911301,
-        "orbitRadius": 0.543818,
+        "luminosity": 0.911247,
+        "orbitRadius": 0.543824,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -581,8 +581,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.633493,
-        "orbitRadius": 0.578264,
+        "luminosity": 0.633455,
+        "orbitRadius": 0.578269,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -718,8 +718,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.524657,
-        "orbitRadius": 0.526901,
+        "luminosity": 0.524626,
+        "orbitRadius": 0.526905,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -836,8 +836,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.52465,
-        "orbitRadius": 0.472422,
+        "luminosity": 0.524618,
+        "orbitRadius": 0.472425,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
@@ -954,8 +954,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.191875,
-        "orbitRadius": 0.653873,
+        "luminosity": 0.191863,
+        "orbitRadius": 0.653876,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
