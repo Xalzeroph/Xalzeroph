@@ -62,5 +62,10 @@ export function createRepertoire(clips, stats) {
     const total = evidence.reduce((sum, row) => sum + (row.get(family) ?? 0), 0);
     return 1 / (1 + Math.log1p(total));
   };
-  return { source, profile, balance, exposure, observe, observeGroup, novelty };
+  // Separate recognizable postures from the particular native footage.
+  const mode = (name, moving = false) =>
+    moving || source(name) === 'crawl' ? 'locomotion' :
+      name === 'rest_prone' ? 'prone' :
+        clips[name].unique === 1 ? 'quiet' : 'expression';
+  return { source, mode, profile, balance, exposure, observe, observeGroup, novelty };
 }

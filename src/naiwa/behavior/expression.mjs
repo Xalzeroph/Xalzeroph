@@ -1,7 +1,6 @@
 import { EPS, reservations } from '../planning/reservations.mjs';
 import { peerDensity } from './synchrony.mjs';
-import { shuffle } from '../planning/random.ts';
-import { weightedChoice } from '../planning/random.ts';
+import { shuffle, weightedChoice } from '../planning/random.ts';
 import { actorTimeline, cycleEnergy, energyAfter } from './memory.mjs';
 import { resourcePreference } from '../world/resources.mjs';
 
@@ -72,13 +71,13 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
       hold(lead);
       const rank = policy.surfaceActivity.get(surface.name) ?? policy.activity.rank,
         signal = policy.surfaceSignals.get(surface.name);
-      const quietPeers = overlap(repertoire.source(v.clip), at, end - at) /
-        Math.max(EPS, end - at);
-      const arousal = Math.exp(
+      const intrinsicArousal = Math.exp(
         2 * rank - 1 + temperament.activity + signal.attention - signal.maintenance,
-      ) * (1 + quietPeers);
+      );
       while (end - at + EPS >= shortest && available.length) {
         const remaining = end - at;
+        const quietPeers = overlap.similarity(v.clip, at, remaining) / remaining;
+        const arousal = intrinsicArousal * (1 + quietPeers);
         const mass = -Math.log(Math.max(Number.EPSILON, random())) / arousal;
         const horizon = Math.max(0, (remaining - shortest) / policy.restTime);
         // The integrated hazard increases as the actor recovers.
@@ -101,10 +100,14 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           for (const item of g.sequence) {
             const clip = typeof item === 'string' ? item : item.clip;
             const duration = clips[clip].duration;
-            simultaneous += overlap(repertoire.source(clip), cursor, duration);
+            simultaneous += overlap.similarity(clip, cursor, duration);
             cursor += duration;
           }
-          const diversity = Math.exp(-simultaneous / g.duration);
+          // Compare against the quiet interval that the gesture replaces.
+          // Do not penalize a gesture solely for sharing a common posture
+          // when remaining idle would be even more synchronized.
+          const quietCost = overlap.similarity(v.clip, at, g.duration);
+          const diversity = Math.exp((quietCost - simultaneous) / g.duration);
           return diversity * Math.exp((2 * rank - 1 + temperament.activity) * effort) *
             repertoire.novelty(g, history, nativeUse) *
             resourcePreference(surface, v.from, g.sequence, repertoire, (name) => clips[name].duration) /

@@ -70,3 +70,12 @@ prone holds and collision reservations remain authoritative. The world report
 records same-family visible pair-seconds before and after idle expression.
 GitHub loads separate SVGs independently, so this is nominal synchronization;
 no browser-wide clock is assumed.
+
+Synchrony distinguishes native motion family from broad visual mode (locomotion,
+quiet, prone, expression). Both phase and ordinary gesture choice use their
+mean overlap. Gesture selection compares replacement cost with the quiet
+interval it replaces. The nominal pair exposure report also includes an
+analytical independent-uniform-clock expectation computed from each actor's
+visible time marginals. This expectation is a model of independent loading,
+not a measured visitor session. The report's per-category integration runs
+in one event sweep rather than scanning all categories at every breakpoint.

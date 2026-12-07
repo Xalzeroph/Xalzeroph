@@ -1,36 +1,40 @@
 import { EPS, mod } from '../planning/reservations.mjs';
 
-// The reservation clock already includes phase, clipping and seam splitting.
-// Merge same-family intervals per actor before computing population overlap.
-const familyCache = new WeakMap();
-export function visibleFamilies(reservations, repertoire) {
-  let result = familyCache.get(reservations);
+// Both descriptions share the same clipped, phase-shifted reservation clock.
+const familyCache = new WeakMap(), modeCache = new WeakMap();
+function visibleIntervals(reservations, cache, classify) {
+  let result = cache.get(reservations);
   if (result) return result;
   result = new Map();
   for (const spans of reservations.values())
     for (const span of spans) {
       if (!span.visible) continue;
-      const family = repertoire.source(span.clip);
-      if (!result.has(family)) result.set(family, []);
-      result.get(family).push(span.visible);
+      const key = classify(span);
+      if (!result.has(key)) result.set(key, []);
+      result.get(key).push(span.visible);
     }
-  for (const [family, spans] of result) {
+  for (const [key, spans] of result) {
     const merged = [];
     for (const [a, b] of spans.sort((x, y) => x[0] - y[0])) {
       const previous = merged.at(-1);
       if (previous && a <= previous[1] + EPS) previous[1] = Math.max(previous[1], b);
       else merged.push([a, b]);
     }
-    result.set(family, merged);
+    result.set(key, merged);
   }
-  familyCache.set(reservations, result);
+  cache.set(reservations, result);
   return result;
 }
 
-const add = (events, time, delta) => events.set(time, (events.get(time) ?? 0) + delta);
+export const visibleFamilies = (reservations, repertoire) =>
+  visibleIntervals(reservations, familyCache, (span) => repertoire.source(span.clip));
+export const visibleModes = (reservations, repertoire) =>
+  visibleIntervals(reservations, modeCache, (span) => repertoire.mode(span.clip, !span.stationary));
 
-// Integrate the piecewise-constant count of other visible actors of each
-// family. One prefix integral supports every candidate time interval.
+const add = (events, time, delta) => events.set(time, (events.get(time) ?? 0) + delta);
+const pairCount = (n) => n * (n - 1) / 2;
+
+// Integrate the piecewise-constant peer count once per motion category.
 function integral(events) {
   const times = [...events.keys()].sort((a, b) => a - b);
   const areas = new Float64Array(times.length), levels = new Int32Array(times.length);
@@ -51,56 +55,89 @@ function integral(events) {
 }
 
 export function peerDensity(members, member, total, repertoire) {
-  const events = new Map();
-  for (const peer of members) {
-    if (peer === member) continue;
-    for (const [family, spans] of visibleFamilies(peer.reservations, repertoire)) {
-      if (!events.has(family)) events.set(family, new Map());
-      const row = events.get(family);
-      for (const [a, b] of spans) { add(row, a, 1); add(row, b, -1); }
+  const build = (describe) => {
+    const events = new Map();
+    for (const peer of members) {
+      if (peer === member) continue;
+      for (const [key, spans] of describe(peer.reservations, repertoire)) {
+        if (!events.has(key)) events.set(key, new Map());
+        const row = events.get(key);
+        for (const [a, b] of spans) { add(row, a, 1); add(row, b, -1); }
+      }
     }
-  }
-  const areas = new Map([...events].map(([family, row]) => [family, integral(row)]));
-  const overlap = (family, local, duration) => {
-    const area = areas.get(family);
-    if (!area || duration <= 0) return 0;
-    const start = mod(local - member.phase, total), end = start + duration;
-    return end <= total
-      ? area(end) - area(start)
-      : area(total) - area(start) + area(end - total);
+    const areas = new Map([...events].map(([key, row]) => [key, integral(row)]));
+    return (key, local, duration) => {
+      const area = areas.get(key);
+      if (!area || duration <= 0) return 0;
+      const start = mod(local - member.phase, total), end = start + duration;
+      return Math.max(0, end <= total
+        ? area(end) - area(start)
+        : area(total) - area(start) + area(end - total));
+    };
   };
-  return overlap;
+  const family = build(visibleFamilies), mode = build(visibleModes);
+  return {
+    family,
+    mode,
+    similarity: (clip, local, duration) =>
+      (family(repertoire.source(clip), local, duration) +
+        mode(repertoire.mode(clip), local, duration)) / 2,
+  };
 }
 
-// Time-integrated same-family pair exposure, rather than a snapshot at
-// an arbitrary frame. Intended social gestures are included in the report
-// but never rewritten by the ordinary expression scheduler.
-export function synchrony(members, repertoire) {
-  const events = [];
-  for (const member of members)
-    for (const [family, spans] of visibleFamilies(member.reservations, repertoire))
-      for (const [a, b] of spans) events.push([a, family, 1], [b, family, -1]);
+// An event contributes to only its own category integral. The total
+// pair exposure and every per-category integral are computed in one sweep.
+function summarize(members, repertoire, total, describe) {
+  const events = [], independent = new Map();
+  let priorVisible = 0, independentPairs = 0, independentSame = 0;
+  for (const member of members) {
+    let duration = 0;
+    for (const [key, spans] of describe(member.reservations, repertoire)) {
+      let seconds = 0;
+      for (const [a, b] of spans) {
+        events.push([a, key, 1], [b, key, -1]);
+        seconds += b - a;
+      }
+      independentSame += seconds * (independent.get(key) ?? 0) / total;
+      independent.set(key, (independent.get(key) ?? 0) + seconds);
+      duration += seconds;
+    }
+    independentPairs += duration * priorVisible / total;
+    priorVisible += duration;
+  }
   events.sort((a, b) => a[0] - b[0]);
-  const counts = new Map(), seconds = new Map();
+  const rows = new Map();
   let last = 0, visible = 0, samePairs = 0, pairSeconds = 0, samePairSeconds = 0;
-  const pairs = (n) => n * (n - 1) / 2;
-  for (const [time, family, delta] of events) {
+  for (const [time, key, delta] of events) {
     const dt = time - last;
-    pairSeconds += pairs(visible) * dt;
+    pairSeconds += pairCount(visible) * dt;
     samePairSeconds += samePairs * dt;
-    if (dt > 0)
-      for (const [name, n] of counts)
-        if (n > 1) seconds.set(name, (seconds.get(name) ?? 0) + pairs(n) * dt);
-    const count = counts.get(family) ?? 0, next = count + delta;
-    samePairs += pairs(next) - pairs(count);
-    if (next) counts.set(family, next);
-    else counts.delete(family);
+    let row = rows.get(key);
+    if (!row) rows.set(key, row = { count: 0, last: time, seconds: 0 });
+    row.seconds += pairCount(row.count) * (time - row.last);
+    samePairs += pairCount(row.count + delta) - pairCount(row.count);
+    row.count += delta;
+    row.last = time;
     visible += delta;
     last = time;
   }
   return {
-    pairSeconds, samePairSeconds,
+    pairSeconds,
+    samePairSeconds,
     sameFamilyFraction: pairSeconds ? samePairSeconds / pairSeconds : null,
-    byFamily: Object.fromEntries([...seconds].sort(([a], [b]) => a.localeCompare(b))),
+    byFamily: Object.fromEntries([...rows].filter(([, row]) => row.seconds > 0)
+      .sort(([a], [b]) => a.localeCompare(b)).map(([key, row]) => [key, row.seconds])),
+    independentClock: {
+      pairSeconds: independentPairs,
+      samePairSeconds: independentSame,
+      fraction: independentPairs ? independentSame / independentPairs : null,
+    },
+  };
+}
+
+export function synchrony(members, repertoire, total) {
+  return {
+    ...summarize(members, repertoire, total, visibleFamilies),
+    modes: summarize(members, repertoire, total, visibleModes),
   };
 }
