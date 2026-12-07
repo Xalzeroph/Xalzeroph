@@ -252,11 +252,7 @@ export const createProfileSourceClient = ({
 
 // Public inventory supplements original research statistics without conflating
 // the ownership of a fork with authorship of its upstream project.
-export async function fetchSupplementalRepositories(repos, username, fetchJson) {
-  const infrastructureNames = new Set([
-    username.toLowerCase(),
-    (username + '.github.io').toLowerCase(),
-  ]);
+export async function fetchSupplementalRepositories(repos, infrastructureNames, fetchJson) {
   const entries = await Promise.all(
     repos
       .filter((r) => !r.private && (r.fork || infrastructureNames.has(r.name.toLowerCase())))
@@ -278,7 +274,9 @@ export async function fetchSupplementalRepositories(repos, username, fetchJson) 
           forks: Number(r.forks_count || 0),
           archived: Boolean(r.archived),
           defaultBranch: r.default_branch || '',
-          repositoryClass: r.fork ? 'forked' : 'infrastructure',
+          repositoryClass: infrastructureNames.has(r.name.toLowerCase())
+            ? 'infrastructure'
+            : 'forked',
           upstream: detail.parent
             ? { name: detail.parent.full_name, url: detail.parent.html_url }
             : null,

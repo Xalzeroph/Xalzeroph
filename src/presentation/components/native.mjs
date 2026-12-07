@@ -647,10 +647,8 @@ export function createNativeRenderer(model) {
           forks: v.forks,
         },
     );
-    const pinnedUrls = new Set(pins.map((v) => v.url));
-    const repositoriesByClass = new Map(
-      grouped(repos.filter((v) => !pinnedUrls.has(v.url)), (v) => v.repositoryClass),
-    );
+    // Pins are a featured view of the catalog, not a repository class.
+    const repositoriesByClass = new Map(grouped(repos, (v) => v.repositoryClass));
     if (repos.length || pins.length) {
       rows.push(editorialHeading(3, t('Repositories', '代码仓库'), { count: repos.length }));
       if (pins.length)

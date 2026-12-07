@@ -2,12 +2,14 @@ import { fetchSupplementalRepositories } from '../client.mjs';
 export async function collectRepositoryInventory(client, username) {
   const { fetchRepositoryIndex, fetchJson } = client;
   const repos = await fetchRepositoryIndex();
-  const exclude = new Set([username, `${username}.github.io`]);
+  // Profile presentation and account-level automation are infrastructure,
+  // not original research projects. Share this partition with every collector.
+  const exclude = new Set([username.toLowerCase(), `${username.toLowerCase()}.github.io`, '.github']);
 
-  const supplementalTask = fetchSupplementalRepositories(repos, username, fetchJson);
+  const supplementalTask = fetchSupplementalRepositories(repos, exclude, fetchJson);
 
   const snapshotRows = repos
-    .filter((repo) => !repo.private && !exclude.has(repo.name))
+    .filter((repo) => !repo.private && !exclude.has(repo.name.toLowerCase()))
     .map((repo) => ({
       name: repo.name,
       full_name: repo.full_name,
@@ -71,7 +73,7 @@ export async function collectRepositoryInventory(client, username) {
 export async function collectRepositoryDetails(client, username, { repos, exclude }) {
   const { fetchJson } = client;
   const sourceBase = repos.filter(
-    (repo) => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name),
+    (repo) => !repo.private && !repo.fork && !repo.archived && !exclude.has(repo.name.toLowerCase()),
   );
 
   // Pipeline each repository independently; a slow detail no longer delays
@@ -81,7 +83,7 @@ export async function collectRepositoryDetails(client, username, { repos, exclud
       sourceBase.map(async (repo) => {
         const base = `https://api.github.com/repos/${encodeURIComponent(username)}/`;
         const detail = await fetchJson(base + encodeURIComponent(repo.name)).catch(() => repo);
-        if (detail.private || detail.fork || detail.archived || exclude.has(detail.name))
+        if (detail.private || detail.fork || detail.archived || exclude.has(detail.name.toLowerCase()))
           return null;
         const languages = await fetchJson(
           base + encodeURIComponent(detail.name) + '/languages',

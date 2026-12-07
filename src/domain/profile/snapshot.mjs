@@ -669,7 +669,7 @@ export function deriveProfileData(input, details, snapshot) {
         license: repo.license?.spdx_id || '',
       })),
       archived: repos
-        .filter((repo) => !repo.private && !repo.fork && repo.archived && !exclude.has(repo.name))
+        .filter((repo) => !repo.private && !repo.fork && repo.archived && !exclude.has(repo.name.toLowerCase()))
         .map((repo) => ({
           name: repo.name,
           url: repo.html_url,
