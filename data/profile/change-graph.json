@@ -7,23 +7,23 @@
       "changed": false
     },
     "portfolio": {
-      "hash": "679fc688cdba3b2cc944cdd1dc0f6b6c99f89347e00cea3e8e90ff6962b0d109",
-      "previousHash": "c5cf58f10184eac150ff8e2465e97ddd15747899689e00a9c8ea17ac78eb6c02",
+      "hash": "d9f2c5c75ddf0093cfbd6c21d30e110d1d168a1f0fbda94796c19f243aa26f75",
+      "previousHash": "679fc688cdba3b2cc944cdd1dc0f6b6c99f89347e00cea3e8e90ff6962b0d109",
       "changed": true
     },
     "research": {
       "hash": "2d347451427fa54c0084f804ff1dbc94a29f7b11a085b65a6ff06f1b3a6e0553",
-      "previousHash": "beae87d2de5c32e346fb4ad16d27ad1e8f2e78be89071daa8b777c3d40d1711b",
-      "changed": true
+      "previousHash": "2d347451427fa54c0084f804ff1dbc94a29f7b11a085b65a6ff06f1b3a6e0553",
+      "changed": false
     },
     "openSource": {
       "hash": "786310220be5cf49079d401c2116328f42b46cf067cd44d88aeb192b20b9f9db",
-      "previousHash": "fb7871b0f75a2ac79c18f90eac5108a000b01a67e33e0ae49a797871148ba698",
-      "changed": true
+      "previousHash": "786310220be5cf49079d401c2116328f42b46cf067cd44d88aeb192b20b9f9db",
+      "changed": false
     },
     "activity": {
-      "hash": "415e8920384e30ebe9e3e22f009d3bc6eb8dbc2e70210514b3ded39a9c496cc9",
-      "previousHash": "5707eb0bcbd71fc1f8a1b2b9f2ec5237efb0ac30595bb214db6ebb1b6e0aab9f",
+      "hash": "8363ecabc4954dc8d197edb8c60379257315df0d5018bce6f51c7bff0ed512da",
+      "previousHash": "415e8920384e30ebe9e3e22f009d3bc6eb8dbc2e70210514b3ded39a9c496cc9",
       "changed": true
     },
     "adoption": {
@@ -37,15 +37,13 @@
       "changed": false
     },
     "navigation": {
-      "hash": "5bc2d8079fd1d9d307bffac1b1c35fbc4d0aaafd1b3d7b718b8f05b946e50063",
-      "previousHash": "fa794d212000dc28d36d0b740e0578e26f12199d6a35b7a7641cca7e184d3734",
+      "hash": "a62eeba07528a2cfb78ded3e37783a9ec4fd27e7feb3eeeaaea181b4a9234225",
+      "previousHash": "5bc2d8079fd1d9d307bffac1b1c35fbc4d0aaafd1b3d7b718b8f05b946e50063",
       "changed": true
     }
   },
   "changedDomains": [
     "portfolio",
-    "research",
-    "openSource",
     "activity",
     "navigation"
   ]
