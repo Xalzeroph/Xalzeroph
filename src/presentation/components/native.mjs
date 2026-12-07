@@ -1,5 +1,5 @@
 import { hash } from '../../core/hash.ts';
-import { eventIcon, resourceIcon, iconTone } from '../icons/semantics.mjs';
+import { resourceIcon, iconTone } from '../icons/semantics.mjs';
 import { octicon } from '../icons/render.mjs';
 import { HUB_TYPES } from '../hub-model.mjs';
 import { PROFILE_RESOURCE_DENSITY, PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
@@ -291,7 +291,7 @@ export function createNativeRenderer(model) {
         icon: 'clock',
         rows: rows.map((v) => {
           const r = eventRecord(v, l);
-          return { ...r, when: r.meta[0], meta: r.meta.slice(1), icon: eventIcon(v.type) };
+          return { ...r, when: r.meta[0], meta: r.meta.slice(1) };
         }),
       })),
       l,

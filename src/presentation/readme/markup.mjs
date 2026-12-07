@@ -152,7 +152,9 @@ function nativeTable(columns, groups, { header = true, id } = {}) {
   );
 }
 function recordCells(v, kind) {
-  const title = '<strong>' + semanticItem(v.icon, v.title, v.href) + '</strong>';
+  // A timeline already names each event type. Keep the record link and
+  // textual classification together instead of repeating the type as artwork.
+  const title = '<strong>' + (kind === 'timeline' ? anchor(v.title, v.href) : semanticItem(v.icon, v.title, v.href)) + '</strong>';
   const related = v.related.map(
     (r) => anchor(r.title, r.href) + (r.meta?.length ? ' · ' + r.meta.map(esc).join(' · ') : ''),
   );
@@ -167,7 +169,7 @@ function recordCells(v, kind) {
   if (kind === 'workflow')
     return [[main, inlineFields([status, when])].filter(Boolean).join('<br>'),
       [v.bar, context].filter(Boolean).join('<br>')];
-  if (kind === 'timeline') return [when, [main, context].filter(Boolean).join('<br>')];
+  if (kind === 'timeline') return [when, [main, context].filter(Boolean).join(' · ')];
   return [main, context];
 }
 function recordTable(groups, l, kind = 'generic') {
