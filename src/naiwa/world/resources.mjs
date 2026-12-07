@@ -189,6 +189,7 @@ function nearestResource(surface, v, contact = false) {
       dy = Math.abs(v.from.y - surface.geometry.floor);
     if (
       dx > r.reach + (contact ? 1e-6 : surface.geometry.radius) ||
+      (r.kind === 'toy' && contact && dx < r.clearance - 1e-6) ||
       dy > 1 ||
       dx >= distance
     )
@@ -401,6 +402,7 @@ function resourceIntents(m, duration, repertoire, byName, commit = true) {
           localStart: v.at,
           localEnd: v.at,
           direction,
+          ...(r.kind === 'toy' ? { clearance: Math.max(0, Math.abs(r.x - v.from.x) - r.clearance) } : {}),
           forward: false,
           source: r.source,
           sourceActor: r.sourceActor,
@@ -513,7 +515,7 @@ export function resourceLifecycle(
       const rows = candidates.get(s.name + '|' + r.kind) ?? [];
       let unit = 0;
       const selected = selectResourceInteractions(rows, duration, r, date);
-      for (const v of r.kind === 'toy' ? connectBallTurns(selected, duration) : selected) {
+      for (const v of r.kind === 'toy' ? connectBallTurns(selected, duration, r) : selected) {
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];

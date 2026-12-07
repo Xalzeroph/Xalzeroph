@@ -151,18 +151,17 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
           } else if (r.kind === 'toy') {
             // The world supplies one closed position track. Rolling without
             // slip couples rotation to the exact same ground displacement.
-            const positions = ballPositionTrack(own, duration);
-            const distance = r.travel / scale;
-            const displacement = positions.map(([t, v]) => [t, fmt(distance * v) + ' 0']);
-            const rotation = positions.map(([t, v]) => [
-              t, fmt(distance * v / ballRadius * 180 / Math.PI) + ' 0 ' + -ballRadius,
+            const { points, splines } = ballPositionTrack(own, duration);
+            const displacement = points.map(([t, v]) => [t, fmt(v / scale) + ' 0']);
+            const rotation = points.map(([t, v]) => [
+              t, fmt(v / scale / ballRadius * 180 / Math.PI) + ' 0 ' + -ballRadius,
             ]);
             motion =
               '<g class="naiwa-resource-motion">' +
-              track('animateTransform', 'transform', displacement, duration, { type: 'translate' }) +
+              track('animateTransform', 'transform', displacement, duration, { type: 'translate', splines }) +
               shadow +
               '<g>' +
-              track('animateTransform', 'transform', rotation, duration, { type: 'rotate' }) +
+              track('animateTransform', 'transform', rotation, duration, { type: 'rotate', splines }) +
               body +
               '</g></g>';
           } else if (r.kind === 'plant') {

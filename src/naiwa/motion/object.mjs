@@ -19,7 +19,7 @@ export function rollingSite(site, geometry, index, count) {
   ));
   const reach = clearance + travel;
   return {
-    ...site, reach, travel,
+    ...site, reach, travel, clearance,
     perches: perches.map(({ gaze }) => ({
       gaze, perch: Math.max(railLo, Math.min(railHi, x - gaze * reach)),
     })),
@@ -30,40 +30,91 @@ export function rollingSite(site, geometry, index, count) {
 // a receiving gesture no later than the shorter native interaction time.
 // The circular chain gives the ball one persistent position, not one
 // independent animation per actor.
-export function connectBallTurns(events, duration) {
+export function connectBallTurns(events, duration, resource) {
   const n = events.length;
+  // An actor may stop closer than its preferred perch. Intersect the
+  // rolling corridor with every actual participating body's clearance.
+  let left = resource.travel, right = resource.travel;
+  for (const event of events) {
+    if (event.direction > 0) left = Math.min(left, event.clearance);
+    if (event.direction < 0) right = Math.min(right, event.clearance);
+  }
+  const endpoint = (direction) => direction > 0 ? right : direction < 0 ? -left : 0;
   const links = events.map((event, i) => {
     const next = events[(i + 1) % n];
     const wait = next.at + (i + 1 === n ? duration : 0) - event.end;
-    return n > 1 && event.actor !== next.actor && event.direction !== 0 &&
+    return n > 1 && event.actor !== next.actor && endpoint(event.direction) !== 0 &&
       next.direction === -event.direction && wait >= -1e-7 &&
       wait <= Math.min(event.end - event.at, next.end - next.at);
   });
   return events.map((event, i) => ({
     ...event,
-    ballFrom: links[(i + n - 1) % n] ? -event.direction : 0,
-    ballTo: links[i] ? event.direction : 0,
+    ballFrom: links[(i + n - 1) % n] ? endpoint(-event.direction) : 0,
+    ballTo: links[i] ? endpoint(event.direction) : 0,
+    ballPeak: endpoint(event.direction),
     passTo: links[i] ? events[(i + 1) % n].actor : null,
   }));
 }
 
-// Compile continuous piecewise-linear displacement on one circular clock.
-// A free ball holds the previous endpoint until the next native gesture.
+const smooth = (u) => u * u * (3 - 2 * u);
+const derivative = (u) => 6 * u * (1 - u);
+const linear = [1 / 3, 1 / 3, 2 / 3, 2 / 3];
+
+// Split the exact cubic at the playback seam. A restricted smoothstep
+// remains cubic; its endpoint tangents determine its normalized spline.
+function restrictedCurve(a, b, x, y, lo, hi) {
+  const u = (lo - a) / (b - a), v = (hi - a) / (b - a);
+  const f = smooth(u), g = smooth(v), d = g - f;
+  const from = x + (y - x) * f, to = x + (y - x) * g;
+  const clamp = (q) => Math.max(0, Math.min(1, q));
+  const spline = x === y || d <= 0 ? linear : [
+    1 / 3, clamp(derivative(u) * (v - u) / (3 * d)),
+    2 / 3, clamp(1 - derivative(v) * (v - u) / (3 * d)),
+  ];
+  return { lo, hi, from, to, spline };
+}
+
+// Each native turn starts and ends at rest. Uninterrupted transfers
+// use a single smooth trajectory; isolated play has a smooth reversal.
 export function ballPositionTrack(events, duration) {
-  if (!events.length) return [[0, 0], [duration, 0]];
-  const points = [];
-  let seam = events.at(-1).ballTo;
+  if (!events.length) return { points: [[0, 0], [duration, 0]], splines: [linear] };
+  const pieces = [];
+  const add = (a, b, x, y) => {
+    if (!(b > a)) return;
+    for (const shift of [-duration, 0]) {
+      const start = a + shift, end = b + shift;
+      const lo = Math.max(0, start), hi = Math.min(duration, end);
+      if (hi > lo) pieces.push(restrictedCurve(start, end, x, y, lo, hi));
+    }
+  };
   for (const v of events) {
-    const from = v.ballFrom, to = v.ballTo;
-    const mid = (v.at + v.end) / 2;
-    const peak = from === 0 && to === 0 ? v.direction : (from + to) / 2;
-    const knots = [[v.at, from], [mid, peak], [v.end, to]];
-    for (const [t, x] of knots) points.push([t > duration ? t - duration : t, x]);
-    if (v.end > duration) {
-      const [a, b] = duration <= mid ? [knots[0], knots[1]] : [knots[1], knots[2]];
-      seam = a[1] + (b[1] - a[1]) * (duration - a[0]) / (b[0] - a[0]);
+    const { at, end, ballFrom: from, ballTo: to, ballPeak: peak } = v;
+    if (from === 0 && to === 0 && peak !== 0) {
+      const mid = (at + end) / 2;
+      add(at, mid, from, peak);
+      add(mid, end, peak, to);
+    } else add(at, end, from, to);
+  }
+  pieces.sort((a, b) => a.lo - b.lo);
+  if (!pieces.length) return { points: [[0, 0], [duration, 0]], splines: [linear] };
+  const points = [[0, pieces[0].from]], splines = [];
+  for (const piece of pieces) {
+    const last = points.at(-1);
+    if (piece.lo > last[0]) {
+      points.push([piece.lo, piece.from]);
+      splines.push(linear);
+    }
+    if (piece.hi > points.at(-1)[0]) {
+      points.push([piece.hi, piece.to]);
+      splines.push(piece.spline);
     }
   }
-  points.sort((a, b) => a[0] - b[0]);
-  return [[0, seam], ...points, [duration, seam]];
+  if (points.at(-1)[0] < duration) {
+    points.push([duration, points[0][1]]);
+    splines.push(linear);
+  }
+  // The two evaluations at the periodic split differ only by floating
+  // point rounding; serialize one common seam value.
+  points.at(-1)[1] = points[0][1];
+  return { points, splines };
 }

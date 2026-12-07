@@ -10,6 +10,7 @@ interface TrackOptions {
   readonly type?: string;
   readonly discrete?: boolean;
   readonly ease?: boolean;
+  readonly splines?: readonly (readonly number[])[];
 }
 
 /** Resolve coincident events by last occurrence; ordered tracks remain linear. */
@@ -89,16 +90,32 @@ export function compileAnimationTrack<T extends TrackValue>(
   attribute: string,
   entries: Iterable<Keyframe<T>>,
   duration: number,
-  { type = '', discrete = false, ease = false }: TrackOptions = {},
+  { type = '', discrete = false, ease = false, splines }: TrackOptions = {},
 ): string {
-  const normalized = normalizeKeyframes(entries, duration, discrete);
-  const keyframes = !discrete && !ease && (type === 'translate' || type === 'rotate')
+  // Explicit spline channels arrive as ordered, closed native tracks.
+  // Keep hold endpoints; collapsing them would change the curve timing.
+  const curves: string[] = [];
+  const normalized: Array<[number, T]> = splines ? [] : normalizeKeyframes(entries, duration, discrete);
+  if (splines) {
+    let i = 0;
+    for (const [time, value] of entries) {
+      const phase = roundDecimal(Math.max(0, Math.min(1, time / duration)), 8);
+      const previous = normalized.at(-1);
+      if (previous && previous[0] === phase) previous[1] = value;
+      else {
+        if (previous) curves.push(splines[i - 1].map(x => roundDecimal(x, 8)).join(' '));
+        normalized.push([phase, value]);
+      }
+      i++;
+    }
+  }
+  const keyframes = !discrete && !ease && !splines && (type === 'translate' || type === 'rotate')
     ? compactLinear(normalized)
     : normalized;
   if (keyframes.length < 2 || keyframes.every(frame => frame[1] === keyframes[0][1])) return '';
   const transform = type ? ' type="' + type + '"' : '';
-  const mode = discrete ? 'discrete' : ease ? 'spline' : 'linear';
-  const spline = ease
+  const mode = discrete ? 'discrete' : ease || splines ? 'spline' : 'linear';
+  const spline = splines ? ' keySplines="' + curves.join(';') + '"' : ease
     ? ' keySplines="' + Array(keyframes.length - 1).fill('.33 .07 .67 .93').join(';') + '"'
     : '';
   return (
