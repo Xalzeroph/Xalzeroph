@@ -359,6 +359,22 @@ export const buildWorkPortfolio = (profile, hub) => {
       description: p.subtitle || '',
       url: p.url || (p.doi ? 'https://doi.org/' + p.doi : ''),
       date: p.date || '',
+      academic: {
+        venue: p.journal || '',
+        shortVenue: p.shortVenue || '',
+        publisher: p.publisher || '',
+        type: p.type || '',
+        authors: p.authors || [],
+        identifiers: p.identifiers || [],
+        volume: p.volume || '',
+        issue: p.issue || '',
+        pages: p.pages || '',
+        articleNumber: p.articleNumber || '',
+        abstract: p.abstract || '',
+        citationCount: p.citationCount ?? null,
+        citationSource: p.registry || '',
+        links: p.links || [],
+      },
       metadata: [p.journal, p.type, p.year].filter(Boolean),
     });
   for (const p of [

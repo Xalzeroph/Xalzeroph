@@ -505,8 +505,78 @@ export function createNativeRenderer(model) {
     const art = responsiveArt(key, alt);
     return '<div>' + semanticLink(art, href) + '</div>';
   }
+  const academicTypes = {
+    'conference-paper': ['Conference paper', '会议论文'],
+    'proceedings-article': ['Conference paper', '会议论文'],
+    'journal-article': ['Journal article', '期刊论文'],
+    'preprint': ['Preprint', '预印本'],
+    'posted-content': ['Preprint', '预印本'],
+    'book': ['Book', '学术专著'],
+    'book-chapter': ['Book chapter', '书籍章节'],
+    'dissertation': ['Thesis', '学位论文'],
+    'report': ['Report', '研究报告'],
+    'dataset': ['Dataset', '数据集'],
+    'software': ['Software', '软件'],
+  };
+  const academicLinks = {
+    pdf: ['file', 'PDF', 'PDF'],
+    doi: ['link-external', 'DOI', 'DOI'],
+    bibtex: ['file', 'BibTeX', 'BibTeX'],
+    code: ['repo', 'Code', '代码'],
+    dataset: ['database', 'Dataset', '数据集'],
+    supplement: ['package', 'Supplement', '补充材料'],
+    related: ['link-external', 'Related work', '关联成果'],
+  };
+  function academicMarkup(v, l) {
+    const t = (en, zh) => T(l, en, zh);
+    const a = v.academic;
+    const authors = (a.authors || []).map((person) => {
+      const name = esc(person.name);
+      return person.self ? '<strong>' + name + '</strong>' : name;
+    });
+    const venue = a.shortVenue || a.venue || a.publisher;
+    const year = String(v.date || '').slice(0, 4);
+    const type = a.type ? t(...(academicTypes[a.type] || [a.type.replace(/[-_]/g, ' '), a.type.replace(/[-_]/g, ' ')])) : '';
+    const detailsLine = [
+      year && !venue.includes(year) ? year : '',
+      type,
+      a.volume ? t('Vol. ', '卷 ') + a.volume : '',
+      a.issue ? t('No. ', '期 ') + a.issue : '',
+      a.pages ? t('pp. ', '页 ') + a.pages : '',
+      a.articleNumber ? t('Article ', '文章编号 ') + a.articleNumber : '',
+    ].filter(Boolean).map(esc).join(' · ');
+    const links = new Map();
+    for (const link of a.links || []) if (link.url && link.url !== v.url) links.set(link.url, link);
+    if (v.doi && !links.has('https://doi.org/' + v.doi) && v.url !== 'https://doi.org/' + v.doi)
+      links.set('https://doi.org/' + v.doi, { role: 'doi', url: 'https://doi.org/' + v.doi });
+    const actions = [...links.values()].map((link) => {
+      const [icon, en, zh] = academicLinks[link.role] || academicLinks.related;
+      return semanticItem(icon, t(en, zh), link.url);
+    });
+    if (a.citationCount != null && a.citationSource === 'crossref')
+      actions.push(semanticItem('graph', num(a.citationCount) + ' ' + t('citations', '次引用'), '', t('Crossref citation count', 'Crossref 引用数')));
+    const identifiers = (a.identifiers || []).filter((id) => id.type !== 'doi' && id.value);
+    for (const id of identifiers) {
+      if (id.url && id.url !== v.url && !links.has(id.url))
+        actions.push(semanticItem('link-external', id.type.toUpperCase(), id.url, id.value));
+      else if (!id.url) actions.push(esc(id.type.toUpperCase() + ': ' + id.value));
+    }
+    return [
+      '<div><strong>' + semanticItem(resourceIcon(v), v.title, v.url) + '</strong></div>',
+      authors.length ? '<div><sub>' + authors.join(', ') + '</sub></div>' : '',
+      venue || detailsLine ? '<div>' + [
+        venue ? '<strong>' + esc(venue) + '</strong>' : '',
+        detailsLine ? '<sub>' + detailsLine + '</sub>' : '',
+      ].filter(Boolean).join(' · ') + '</div>' : '',
+      v.description ? '<div>' + esc(v.description) + '</div>' : '',
+      actions.length ? '<div>' + inlineFields(actions) + '</div>' : '',
+      a.abstract ? details(t('Abstract', '摘要'), '<p>' + esc(a.abstract) + '</p>') : '',
+      surfaceWidth('right'),
+    ].filter(Boolean).join('\n');
+  }
   // Keep the description directly below its heading, even when disclosed.
   function resourceMarkup(v, l, links) {
+    if (v.kind === 'publication') return academicMarkup(v, l);
     const t = (en, zh) => T(l, en, zh),
       repo = isRepo(v),
       hub = isHubWork(v);
@@ -552,13 +622,7 @@ export function createNativeRenderer(model) {
     }
     if (v.license)
       fields.push(semanticItem('law', v.license, repo && v.license !== 'NOASSERTION' ? 'https://spdx.org/licenses/' + encodeURIComponent(v.license) + '.html' : ''));
-    if (v.kind === 'publication' && v.doi) {
-      const doiUrl = 'https://doi.org/' + v.doi;
-      fields.push(semanticItem('link-external', 'DOI: ' + v.doi, v.url === doiUrl ? '' : doiUrl));
-    }
-    fields.push(...new Set((v.metadata || []).filter((value) =>
-      value && !(v.kind === 'publication' && v.date && String(value) === String(v.date).slice(0, 4)),
-    ).map(esc)));
+    fields.push(...new Set((v.metadata || []).filter(Boolean).map(esc)));
     if (v.kind === 'project' && now.building?.repository === v.title)
       fields.push(semanticItem('clock', t('Last push', '最近推送') + ' ' + date(now.building.pushedAt)));
     if (v.date && !repo) fields.push(semanticItem('clock', date(v.date)));

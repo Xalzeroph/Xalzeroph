@@ -181,7 +181,7 @@ export const createProfileSourceClient = ({
     return pending;
   };
 
-  const fetchPublicJson = async (url, extraHeaders = {}) => {
+  const fetchPublicJson = async (url, extraHeaders = {}, options = {}) => {
     const response = await request(
       url,
       {
@@ -191,12 +191,12 @@ export const createProfileSourceClient = ({
           ...extraHeaders,
         },
       },
-      { label: 'Public API' },
+      { label: 'Public API', ...options },
     );
     return response.json();
   };
 
-  const fetchPublicText = async (url, extraHeaders = {}) => {
+  const fetchPublicText = async (url, extraHeaders = {}, options = {}) => {
     const response = await request(
       url,
       {
@@ -206,7 +206,7 @@ export const createProfileSourceClient = ({
           ...extraHeaders,
         },
       },
-      { label: 'Public page' },
+      { label: 'Public page', ...options },
     );
     return response.text();
   };
