@@ -124,7 +124,7 @@ export async function collectPublications(client, orcidId, previousProfileData) 
     v.title
       .normalize('NFKC')
       .toLowerCase()
-      .replace(/[^\\p{L}\\p{N}]+/gu, ' ')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim();
   for (const v of [
     ...liveOrcidWorks,
