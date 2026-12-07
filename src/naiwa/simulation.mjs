@@ -36,6 +36,18 @@ import {
 import { actorClips, renderActorOverlay } from './rendering/actors.mjs';
 import { compileAnimationTrack } from './motion/timeline.ts';
 
+export async function prepareNaiwaWorld(root) {
+  const [library, previousWorld] = await Promise.all([
+    prepareMotionLibrary(root),
+    fs.readFile(path.join(root, 'data/profile/naiwa-world.json'), 'utf8')
+      .then(JSON.parse, (error) => {
+        if (error.code === 'ENOENT') return { worlds: [] };
+        throw error;
+      }),
+  ]);
+  return { library, previousWorld };
+}
+
 export async function compileNaiwaWorld(
   root,
   pages,
@@ -46,13 +58,11 @@ export async function compileNaiwaWorld(
   snapshot,
   traces,
   visitor,
+  prepared,
 ) {
   const activity = activityContext(snapshot);
-  const [{ manifest, motion, envelope, layoutEnvelope, model, dynamics }, rolePalettes] =
-    await Promise.all([
-      prepareMotionLibrary(root),
-      resolveRolePalettes(root, activity.palettes),
-    ]);
+  const { library: { manifest, motion, envelope, layoutEnvelope, model, dynamics }, previousWorld } = prepared;
+  const rolePalettes = await resolveRolePalettes(root, activity.palettes);
   const catalog = createTexturePages(manifest);
   const maximumDensity = appearanceCatalog.raster.devicePixelRatio;
   const displayDensities = Array.from({ length: Math.ceil(maximumDensity) - 1 }, (_, i) => i + 1)
@@ -88,12 +98,6 @@ export async function compileNaiwaWorld(
   model.activity = activity;
   model.activity.visitor =
     visitor.asOf === model.activity.asOf ? visitor : summarizeTraces(traces, model.activity.asOf);
-  const previousWorld = await fs
-    .readFile(path.join(root, 'data/profile/naiwa-world.json'), 'utf8')
-    .then(JSON.parse, (error) => {
-      if (error.code === 'ENOENT') return { worlds: [] };
-      throw error;
-    });
   const worldKey = (file, viewport, theme) => JSON.stringify([file, viewport, theme]);
   const previousByView = new Map(previousWorld.worlds.map((w) => [
     worldKey(w.file, w.viewport, w.theme), w,

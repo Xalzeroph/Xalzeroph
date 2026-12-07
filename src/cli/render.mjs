@@ -23,7 +23,7 @@ import { createPanelRenderer } from '../presentation/components/panels.mjs';
 import { createNativeRenderer } from '../presentation/components/native.mjs';
 import { compileReadme } from '../presentation/readme/document.mjs';
 import { createRenderPlan, registerTraceCardJobs } from '../compiler/render-plan.mjs';
-import { compileNaiwaWorld } from '../naiwa/simulation.mjs';
+import { compileNaiwaWorld, prepareNaiwaWorld } from '../naiwa/simulation.mjs';
 import { compileSvgDelivery, publishDeliveryUrls } from '../compiler/svg-delivery.mjs';
 // Composition root: one snapshot, one artifact plan, and one asset executor.
 export async function buildProfile(root) {
@@ -46,7 +46,7 @@ export async function buildProfile(root) {
     console.log(JSON.stringify({ stage: name, seconds: (now - last) / 1000 }));
     last = now;
   };
-  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images, planSignature, producerDigests, runtime, traces] =
+  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images, planSignature, producerDigests, runtime, traces, preparedWorld] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
@@ -77,6 +77,7 @@ export async function buildProfile(root) {
         assets.sourceHash('uv.lock'),
       ]),
       readTraces(root),
+      prepareNaiwaWorld(root),
     ]);
   const signatures = Object.fromEntries(producerDigests.map(([name, digest]) =>
     [name, hash([planSignature, digest, runtime])],
@@ -120,6 +121,7 @@ export async function buildProfile(root) {
     snapshot,
     traces,
     model.livingTraces,
+    preparedWorld,
   );
   stage('simulation-plan');
   const life = colonyLife(simulation.world, model.livingTraces);
@@ -166,7 +168,7 @@ export async function buildProfile(root) {
         });
   const { reused, rendered } = await assets.execute(jobs, signature);
   stage('asset-materialization');
-  const delivery = await compileSvgDelivery(root, pages, assets, simulation.deliveryGroups);
+  const delivery = await compileSvgDelivery(root, pages, assets, simulation.deliveryGroups, modules);
   stage('svg-delivery');
   pages = publishDeliveryUrls(root, delivery.pages, snapshot.identity);
   await Promise.all([

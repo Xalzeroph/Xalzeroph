@@ -130,7 +130,7 @@ jobs:
           SOURCE_CHANGED: ${{ steps.plan.outputs.renderChanged }}
           TRACES_CHANGED: ${{ steps.traces.outputs.changed }}
         run: |
-          if [ "$SOURCE_CHANGED" = "true" ] || [ "$TRACES_CHANGED" = "true" ] || ! git diff --quiet HEAD -- profile-data.json .profile-state.json .profile-platform-state.json data/profile/ assets/archive/; then
+          if [ "$SOURCE_CHANGED" = "true" ] || [ "$TRACES_CHANGED" = "true" ] || [ -n "$(git status --porcelain --untracked-files=all -- profile-data.json .profile-state.json .profile-platform-state.json data/profile/ assets/archive/)" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             echo "build=false" >> "$GITHUB_OUTPUT"
@@ -202,21 +202,6 @@ jobs:
         if: steps.materialization.outputs.build == 'true'
         run: pnpm run profile:validate
 
-      # Save reusable products even when publication later detects a newer main.
-      - name: Save content-addressed Naiwa delivery
-        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-delivery/index.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json'))))"
-        uses: actions/cache/save@v4
-        with:
-          path: .cache/naiwa-delivery
-          key: naiwa-delivery-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-delivery/index.json') }}
-
-      - name: Save registered Naiwa frames
-        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-frames/index.json') != '' && steps.naiwa-frames.outputs.cache-matched-key != format('naiwa-frames-{0}-{1}', runner.os, hashFiles('.cache/naiwa-frames/index.json'))))"
-        uses: actions/cache/save@v4
-        with:
-          path: .cache/naiwa-frames
-          key: naiwa-frames-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-frames/index.json') }}
-
       - name: Upload generated profile preview
         if: github.event_name == 'pull_request' && steps.materialization.outputs.build == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -247,6 +232,21 @@ jobs:
           PROFILE_OWNER: ${{ github.repository_owner }}
           PROFILE_OWNER_ID: ${{ github.repository_owner_id }}
         run: bash tools/publish-profile.sh
+
+      # Publish validated pages before cache uploads; failures still retain reusable products.
+      - name: Save content-addressed Naiwa delivery
+        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-delivery/index.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json'))))"
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/naiwa-delivery
+          key: naiwa-delivery-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-delivery/index.json') }}
+
+      - name: Save registered Naiwa frames
+        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-frames/index.json') != '' && steps.naiwa-frames.outputs.cache-matched-key != format('naiwa-frames-{0}-{1}', runner.os, hashFiles('.cache/naiwa-frames/index.json'))))"
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/naiwa-frames
+          key: naiwa-frames-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-frames/index.json') }}
 
   publish:
     needs: update

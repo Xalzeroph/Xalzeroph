@@ -34,10 +34,12 @@ already active operations before propagating the original error.
 embeds raster textures and rewrites the final public references. It keeps
 animated documents independent where their browser clocks must remain
 independent, and merges eligible static images without changing their
-viewports. The artifact store owns all animated delivery receipts,
-including grouped visitor cards. A hit retains the standalone delivery
-document, its texture dependencies and exact measured metadata without
-rebuilding or reading the final SVG. Only current receipts are retained;
+viewports. The artifact store owns source descriptors and all delivery receipts.
+An unchanged source retains its measured geometry, grouping eligibility
+and texture identities without repeating XML inspection. Static sheets
+and animated documents share the same receipt mechanism; a delivery
+hit retains the materialized document, its texture dependencies and
+exact measured metadata without rebuilding or reading the final SVG. Only current receipts are retained;
 obsolete delivery documents follow normal artifact pruning. SVG delivery
 and the visual inventory share a single document inspection. Work and
 visual metadata are stored with the delivery receipt, and the inventory
