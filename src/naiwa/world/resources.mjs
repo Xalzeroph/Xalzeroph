@@ -2,7 +2,7 @@ import { giftKinds } from '../../domain/visitor/semantics.mjs';
 export { resourceGlyph, resourceGlyphDefs, resourceLayer } from '../rendering/resources.mjs';
 import { hash } from '../../core/hash.ts';
 import { maximumAssignment } from '../../core/assignment.mjs';
-import { rollingSite, connectBallTurns } from '../motion/object.mjs';
+import { rollingSite, connectBallTurns, alignBallTurns } from '../motion/object.mjs';
 const kindIndex = new Map(giftKinds.map((c, i) => [c[0], i]));
 export const resourceKinds = (inventory) =>
   giftKinds
@@ -371,6 +371,7 @@ function resourceIntents(m, duration, repertoire, byName, commit = true) {
         if (forward && (event.kind !== 'food' || end <= duration + 1e-7)) {
           intents.push({
             ...event, at, end: event.kind === 'food' ? Math.min(duration, end) : end, direction,
+            ...(event.kind === 'toy' ? { localAt: localStart } : {}),
           });
         }
         pending = null;
@@ -498,6 +499,8 @@ export function resourceLifecycle(
   date,
   activeSources,
   repertoire,
+  manifest,
+  motion,
   commit = true,
 ) {
   const byName = new Map(surfaces.filter((s) => s.resources?.length).map((s) => [s.name, s]));
@@ -515,9 +518,9 @@ export function resourceLifecycle(
       const rows = candidates.get(s.name + '|' + r.kind) ?? [];
       let unit = 0;
       const selected = selectResourceInteractions(rows, duration, r, date);
-      for (const v of r.kind === 'toy' ? connectBallTurns(
+      for (const v of r.kind === 'toy' ? alignBallTurns(connectBallTurns(
         selected, duration, r, members.map((m) => m.reservations.get(s.name) ?? []),
-      ) : selected) {
+      ), members, duration, manifest, motion) : selected) {
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];

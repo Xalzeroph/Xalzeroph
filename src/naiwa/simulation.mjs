@@ -286,6 +286,8 @@ export async function compileNaiwaWorld(
                 model.activity.asOf,
                 model.activity.visitor.giftSources,
                 model.repertoire,
+                manifest,
+                motion,
                 canonical,
               );
         if (canonical) {

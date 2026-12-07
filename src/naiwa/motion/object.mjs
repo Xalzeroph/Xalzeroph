@@ -1,3 +1,6 @@
+import { visualFacing } from './geometry.mjs';
+import { sampleMotionFootage, footageFrames } from './sampling.mjs';
+
 // The model-space ball is shared by habitat geometry and the SVG artwork.
 export const RESOURCE_UNIT = 10;
 export const BALL_RADIUS = 8;
@@ -111,6 +114,60 @@ export function connectBallTurns(events, duration, resource, reservations) {
   }));
 }
 
+// Find the strongest outward silhouette excursion on the exact displayed
+// native frame clock. This is a registered image-space reach observation,
+// not an inferred articulated hand or a synthetic skeleton.
+export function reachTiming(samples, start, end) {
+  let low = Infinity, lowTime = start, best = 0, onset = start, peak = start;
+  for (const [time, reach] of samples) {
+    if (reach <= low) { low = reach; lowTime = time; }
+    else if (reach - low > best) {
+      best = reach - low; onset = lowTime; peak = time;
+    }
+  }
+  return best > 0 && peak > onset && peak < end
+    ? { onset, peak, source: 'native-silhouette', extension: best }
+    : { onset: start, peak: (start + end) / 2, source: 'gesture', extension: 0 };
+}
+
+export function alignBallTurns(events, members, duration, manifest, motion) {
+  const actors = new Map(members.map((m) => [m.id, m]));
+  return events.map((event) => {
+    const member = actors.get(event.actor);
+    const part = member.plan.find((s) => s.name === event.surface);
+    const { runs, actions } = sampleMotionFootage(part.segments, manifest, motion);
+    const local = event.localAt, end = local + event.end - event.at;
+    const samples = [];
+    // Binary search the chronological sampled runs, then inspect only the
+    // displayed frames of this native interaction.
+    let lo = 0, hi = actions.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (actions[mid].at + actions[mid].duration <= local) lo = mid + 1;
+      else hi = mid;
+    }
+    for (let i = lo; i < actions.length && actions[i].at < end; i++) {
+      const action = actions[i], run = runs[action.j], clip = manifest.clips[run.clip];
+      const frames = manifest.frames[clip.file];
+      const direction = event.direction * visualFacing(run);
+      for (const [time, frame] of footageFrames(action)) {
+        if (time < local || time >= end) continue;
+        const bounds = frames[frame].bounds;
+        samples.push([time, direction > 0 ? bounds[2] : -bounds[0]]);
+      }
+    }
+    const timing = reachTiming(samples, local, end);
+    const { localAt, ...rest } = event;
+    return {
+      ...rest,
+      pushAt: event.at + timing.onset - local,
+      reachAt: event.at + timing.peak - local,
+      timingSource: timing.source,
+      silhouetteExtension: timing.extension,
+    };
+  });
+}
+
 const smooth = (u) => u * u * (3 - 2 * u);
 const derivative = (u) => 6 * u * (1 - u);
 const linear = [1 / 3, 1 / 3, 2 / 3, 2 / 3];
@@ -143,12 +200,15 @@ export function ballPositionTrack(events, duration) {
     }
   };
   for (const v of events) {
-    const { at, end, ballFrom: from, ballTo: to, ballPeak: peak } = v;
+    const { at, end, ballFrom: from, ballTo: to, ballPeak: peak, pushAt, reachAt } = v;
+    add(at, pushAt, from, from);
     if (from === 0 && to === 0 && peak !== 0) {
-      const mid = (at + end) / 2;
-      add(at, mid, from, peak);
-      add(mid, end, peak, to);
-    } else add(at, end, from, to);
+      add(pushAt, reachAt, from, peak);
+      add(reachAt, end, peak, to);
+    } else {
+      add(pushAt, reachAt, from, to);
+      add(reachAt, end, to, to);
+    }
   }
   pieces.sort((a, b) => a.lo - b.lo);
   if (!pieces.length) return { points: [[0, 0], [duration, 0]], splines: [linear] };
