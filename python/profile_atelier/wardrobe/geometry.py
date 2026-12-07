@@ -198,7 +198,7 @@ def project_body_coordinates(g, head, head_radius):
     return points, v, u, thickness, axis, start, end, {}
 
 
-def locate_body_contact(g, chart, t, side, head_radius):
+def locate_body_contact(g, chart, t, side, head_radius, medial=False):
     points, v, u, thickness, axis, start, end, sections = chart
     if t not in sections:
         target = start + t * (end - start)
@@ -217,7 +217,17 @@ def locate_body_contact(g, chart, t, side, head_radius):
         ) ** 2
         sections[t] = (lo, hi, candidates, longitudinal)
     lo, hi, candidates, longitudinal = sections[t]
-    transverse = (lo + hi) / 2 + side * (hi - lo) / 2
+    if medial:
+        # The foreground silhouette includes arms. A chest attachment
+        # belongs to the torso's medial disk, not the outer limb contour.
+        support = thickness[candidates]**2 * np.exp(
+            -longitudinal / max(1.0, head_radius**2)
+        )
+        center = float(np.average(u[candidates], weights=support))
+        half_width = float(np.average(thickness[candidates], weights=support))
+        transverse = np.clip(center + side * half_width, lo, hi)
+    else:
+        transverse = (lo + hi) / 2 + side * (hi - lo) / 2
     # Project to actual skin. Prefer a substantial local contact over a
     # thin distal silhouette, while preserving the requested side.
     error = longitudinal + (u[candidates] - transverse) ** 2
@@ -349,7 +359,7 @@ def observe_mount(g, chart, head, radius, mount):
         anchor, axis = locate_crown_contact(g, head, radius, mount[1])
         return anchor, axis, radius
     if mount[0] == "body":
-        return locate_body_contact(g, chart, mount[1], mount[2], radius)
+        return locate_body_contact(g, chart, mount[1], mount[2], radius, medial=True)
     return locate_limb_contact(g, chart, mount[1], radius)
 
 
@@ -366,7 +376,7 @@ def anatomical_surfaces(g, head, radius, x, y):
     outer = (
         smoothstep(0.55, 1.25, np.abs(across) / g["r"])
         * smoothstep(0.75, 0.2, thickness)
-        * posterior
+        * posterior * g["alpha"]
     )
     interior = (
         g["alpha"] * smoothstep(0.15, 0.45, thickness)
@@ -377,8 +387,23 @@ def anatomical_surfaces(g, head, radius, x, y):
     noise = max(1 / 255, math.sqrt(float(
         np.sum(interior * contrast**2) / max(float(interior.sum()), 1e-6)
     )))
-    hands = smoothstep(noise, 2 * noise, contrast) * interior
-    limb_support = np.maximum(outer, hands)
+    # Dark fingertips and arm seams are visible evidence of a foreground
+    # anatomical component. Close their gaps at native skin scale, then
+    # propagate the evidence over the connected local limb patch.
+    support = g["alpha"] * posterior
+    hands = smoothstep(noise, 2 * noise, contrast) * support
+    extent = max(1, round(g["r"] / 5))
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * extent + 1, 2 * extent + 1))
+    hands = cv2.morphologyEx(hands, cv2.MORPH_CLOSE, kernel)
+    hands = np.maximum(hands, cv2.GaussianBlur(hands, (0, 0), extent / 2))
+    # The fingers and their enclosing seams delimit a thicker foreground
+    # limb than the dark pixels alone. Use the native anatomical ruler
+    # to extend strong evidence across the adjacent bright arm surface.
+    distance = cv2.distanceTransform((hands < 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    raised = float(np.max(hands * np.exp(-(dx**2 + dy**2) / (2 * radius**2))))
+    reach = max(1.0, radius * (1 + raised) / 2)
+    connected = smoothstep(reach, 0, distance)
+    limb_support = np.maximum(outer, np.maximum(hands, connected) * support)
     face = body + head_support
     limb = body + limb_support
     return {

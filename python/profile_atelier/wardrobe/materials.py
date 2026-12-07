@@ -161,13 +161,19 @@ def composite_accessories(
         )
         # Preserve authored detail order within each spatial surface. A strap,
         # temple or rear brim may occupy a different surface from its parent.
-        groups = {}
+        groups = []
         for k, part in enumerate(accessory["paths"]):
             key = (part.get("surface", accessory["surface"]),
                    part.get("material", accessory["material"]),
                    part.get("ocularSide") if face_view is not None else None)
-            groups.setdefault(key, []).append(k)
-        for (surface, material, ocular_side), indices in groups.items():
+            if groups and groups[-1][0] == key:
+                groups[-1][1].append(k)
+            else:
+                groups.append((key, [k]))
+        # The host's contact depth determines the physical layer. Material
+        # changes affect shading, not which part paints over its neighbor.
+        host_offset = materials[accessory["material"]]["thickness"] * accessory["scale"]
+        for (surface, material, ocular_side), indices in groups:
             mat = materials[material]
             sigma = max(0.6, mat["thickness"] * r)
             layer = Image.new("RGBA", ((X - x) * supersample, (Y - y) * supersample))
@@ -221,7 +227,7 @@ def composite_accessories(
             q = np.s_[y:Y, x:X]
             native_depth = body_depth[q]
             pixel_depth = 1 / max(1.0, contact_radius * density)
-            offset = mat["thickness"] * accessory["scale"]
+            offset = host_offset
             if surface == "far":
                 # Rear pieces must never bleed through an opaque native pixel.
                 depth = np.full_like(mask, -offset)
@@ -240,12 +246,18 @@ def composite_accessories(
             else:
                 # Near pieces remain fully visible on their own surface;
                 # a distinct anatomical layer may occlude them.
-                visibility = smoothstep(-pixel_depth, pixel_depth, depth - native_depth + pixel_depth)
+                # Resolve the foreground anatomical layer before painting.
+                # The transition covers the raster footprint, not an extra
+                # positive depth bias that lets a badge cover a hand.
+                gap = native_depth - surfaces[surface_name][q]
+                visibility = 1 - smoothstep(offset, offset + pixel_depth / 2, gap)
+                if mount[0] == "head":
+                    visibility *= smoothstep(-pixel_depth, 0, depth - native_depth)
             front = mask * visibility
             back = np.divide(mask - front, 1 - front, out=np.zeros_like(front), where=front < 1)
             bounds = (x, y, X, Y)
-            add_layer(bounds, back, pigment, np.minimum(depth, native_depth - pixel_depth))
-            add_layer(bounds, front, pigment, np.maximum(depth, native_depth + pixel_depth))
+            add_layer(bounds, back, pigment, np.minimum(depth, np.nextafter(native_depth, -np.inf)))
+            add_layer(bounds, front, pigment, np.maximum(depth, np.nextafter(native_depth, np.inf)))
             if surface == "near":
                 # Only the portion actually in front of the skin can cast
                 # a contact shadow. Blur the visible source, not hidden ink.
