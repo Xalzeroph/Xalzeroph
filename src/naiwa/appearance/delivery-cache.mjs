@@ -20,23 +20,21 @@ async function materialize(source, destination) {
   }
 }
 
-/** Recover live recipes and retain a bounded working set of valid history. */
-export async function openDeliveryCache(root, live, families) {
+/** Recover live pages and retain the finite valid physical asset catalog. */
+export async function openDeliveryCache(root, live, valid) {
   const directory = path.join(root, '.cache/naiwa-delivery');
   const atlas = path.join(root, 'assets/atelier');
   const index = path.join(directory, 'index.json');
-  const historyIndex = path.join(directory, 'history.json');
   await fs.mkdir(directory, { recursive: true });
-  const [published, cached, historyIndexData, existing, stored] = await Promise.all([
+  const [published, cached, existing, stored] = await Promise.all([
     readIndex(path.join(root, 'data/profile/wardrobe-cache.json')),
     readIndex(index),
-    readIndex(historyIndex),
     fs.readdir(atlas).then((files) => new Set(files)),
     fs.readdir(directory).then((files) => new Set(files)),
   ]);
   const journal = Object.fromEntries(
     await mapConcurrent(
-      [...live.keys()].filter((key) => stored.has('recipe-' + key + '.json')),
+      [...valid.keys()].filter((key) => stored.has('recipe-' + key + '.json')),
       async (key) => [key, await readIndex(path.join(directory, 'recipe-' + key + '.json'))],
     ),
   );
@@ -68,40 +66,13 @@ export async function openDeliveryCache(root, live, families) {
       await mapConcurrent([...files].filter((file) => !stored.has(file)), (file) =>
         materialize(path.join(atlas, file), path.join(directory, file)),
       );
-      const latest = Object.values(historyIndexData).reduce((generation, entry) =>
-        Math.max(generation, entry.generation), 0);
-      const lastActive = Object.keys(historyIndexData).filter((key) => historyIndexData[key].generation === latest);
-      const generation = lastActive.length === ready.size && lastActive.every((key) => ready.has(key))
-        ? latest : latest + 1;
       const retained = { ...entries };
-      const history = Object.fromEntries([...ready].map(([key]) => [
-        key, { family: live.get(key), generation },
-      ]));
-      const candidates = Object.entries(cached).filter(([key, value]) =>
-        !live.has(key) && families.has(historyIndexData[key]?.family) &&
-        (value === null || stored.has(value?.texture)),
-      ).sort(([a], [b]) => historyIndexData[b].generation - historyIndexData[a].generation || a.localeCompare(b));
-      // Allocate one measured active working set to historical variants,
-      // including index metadata. Count each raster only once.
-      const measuredFiles = [...new Set([
-        ...files, ...candidates.flatMap(([, value]) => value ? [value.texture] : []),
-      ])];
-      const sizes = new Map(await mapConcurrent(measuredFiles, async (file) => [
-        file, (await fs.stat(path.join(directory, file))).size,
-      ]));
-      const bytes = (key, value, record) => Buffer.byteLength(JSON.stringify([key, value, record]));
-      let allowance = [...files].reduce((total, file) => total + sizes.get(file), 0) +
-        Object.entries(retained).reduce((total, [key, value]) => total + bytes(key, value, history[key]), 0);
       let historicalCount = 0;
-      for (const [key, value] of candidates) {
-        const texture = value?.texture;
-        const record = historyIndexData[key];
-        const cost = bytes(key, value, record) + (texture && !files.has(texture) ? sizes.get(texture) : 0);
-        if (cost > allowance) continue;
-        allowance -= cost;
+      for (const [key, value] of Object.entries({ ...cached, ...journal })) {
+        if (ready.has(key) || !valid.has(key) ||
+            (value !== null && !stored.has(value?.texture))) continue;
         retained[key] = value;
-        history[key] = record;
-        if (texture) files.add(texture);
+        if (value) files.add(value.texture);
         historicalCount++;
       }
       const persistIndex = (file, records) => writeIfChanged(
@@ -110,13 +81,10 @@ export async function openDeliveryCache(root, live, families) {
           Object.entries(records).sort(([a], [b]) => a.localeCompare(b)),
         )) + '\n',
       );
-      await Promise.all([
-        persistIndex(index, retained),
-        persistIndex(historyIndex, history),
-      ]);
+      await persistIndex(index, retained);
       const current = await fs.readdir(directory);
       await mapConcurrent(
-        current.filter((file) => file !== 'index.json' && file !== 'history.json' && !files.has(file)),
+        current.filter((file) => file !== 'index.json' && !files.has(file)),
         (file) => fs.rm(path.join(directory, file), { force: true }),
       );
       console.log(JSON.stringify({ naiwaDeliveryHistory: historicalCount }));

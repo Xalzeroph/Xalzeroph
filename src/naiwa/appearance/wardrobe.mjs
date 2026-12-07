@@ -42,49 +42,77 @@ export const compileWardrobeTextures = (root, demand) =>
 export const resolveRolePalettes = (root, palettes) =>
   runWardrobeModule('materials', root, palettes);
 
+// Stable pages belong to physical source frames, never to a playback program.
+export function createTexturePages(manifest) {
+  const sources = new Map();
+  for (const [name, clip] of Object.entries(manifest.clips)) {
+    const current = sources.get(clip.file);
+    if (!current || clip.sequence.length > current.clip.sequence.length)
+      sources.set(clip.file, { name, clip });
+  }
+  const catalog = new Map();
+  for (const [file, { name, clip }] of sources) {
+    const indices = [...new Set(clip.sequence)].sort((a, b) => a - b);
+    // Balance page count and worst-case unused frames for sparse playback.
+    const size = Math.ceil(Math.sqrt(indices.length)), pages = new Map();
+    for (let i = 0; i < indices.length; i += size) {
+      const page = { name, indices: indices.slice(i, i + size) };
+      for (const index of page.indices) pages.set(index, page);
+    }
+    catalog.set(file, { name, pages });
+  }
+  return catalog;
+}
+
 export function collectTextureFootage(actors, manifest, motion) {
   const groups = new Map();
   for (const actor of actors) {
     const role = actor.role ?? actor.attire ?? 'native';
     if (!groups.has(role)) groups.set(role, new Map());
-    const sources = groups.get(role),
-      { runs, actions } = sampleMotionFootage(actor.segments, manifest, motion);
+    const clips = groups.get(role);
+    const { runs, actions } = sampleMotionFootage(actor.segments, manifest, motion);
     const add = (name, frames) => {
-      const source = manifest.clips[name].source ?? name;
-      if (!sources.has(source)) sources.set(source, { names: new Set(), frames: new Set() });
-      const entry = sources.get(source);
-      entry.names.add(name);
-      for (const frame of frames) entry.frames.add(frame);
+      if (!clips.has(name)) clips.set(name, new Set());
+      for (const frame of frames) clips.get(name).add(frame);
     };
-    for (const [j, v] of runs.entries()) add(v.clip, actions[j].sequence);
+    for (const [j, run] of runs.entries()) add(run.clip, actions[j].sequence);
     if (actor.anchored) add('idle_belly', manifest.clips.idle_belly.sequence);
   }
-  return [...groups].flatMap(([role, sources]) =>
-    [...sources].map(([name, { names, frames }]) => ({
-      role, name, aliases: [...names], indices: [...frames].sort((a, b) => a - b),
-    })),
+  return [...groups].flatMap(([role, clips]) =>
+    [...clips].map(([name, indices]) => ({ role, name, indices })),
   );
 }
 
-export function collectTextureRequests(footage, demand, palettes, pixelNeed) {
+export function collectTextureRequests(footage, demand, palettes, pixelNeed, manifest, catalog) {
   const links = {};
-  for (const { role, name, aliases, indices } of footage) {
-    // The footage and effective pigment are shared across display lattices.
-    // Only the actual pixel demand changes with device density.
-    const palette = palettes[role] ?? null;
-    const request = { role, name, indices, pixelNeed, palette },
-      id = hash(JSON.stringify(request)).slice(0, 24);
-    if (!demand.has(id)) demand.set(id, request);
-    for (const alias of aliases) (links[role] ??= {})[alias] = id;
+  for (const { role, name, indices } of footage) {
+    const { pages } = catalog.get(manifest.clips[name].file);
+    const needed = new Set([...indices].map((index) => pages.get(index)));
+    const ids = [];
+    for (const page of needed) {
+      const request = {
+        role, name: page.name, indices: page.indices, pixelNeed, palette: palettes[role] ?? null,
+      };
+      const id = hash(JSON.stringify(request)).slice(0, 24);
+      if (!demand.has(id)) demand.set(id, request);
+      ids.push(id);
+    }
+    (links[role] ??= {})[name] = ids.sort();
   }
   return links;
 }
 
-export function resolveTextureRequests(links, delivery) {
+export function resolveTextureRequests(links, delivery, demand, manifest) {
   return Object.fromEntries(
     Object.entries(links).map(([role, clips]) => [
       role,
-      Object.fromEntries(Object.entries(clips).map(([name, id]) => [name, delivery[id]])),
+      Object.fromEntries(Object.entries(clips).map(([name, ids]) => [
+        name, new Map(ids.flatMap((id) =>
+          demand.get(id).indices.map((index) => [
+            index, delivery[id] ?? manifest.clips[name],
+          ]),
+        )),
+      ])),
     ]),
   );
 }

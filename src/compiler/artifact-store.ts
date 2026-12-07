@@ -34,6 +34,7 @@ export interface ArtifactRecipe {
   readonly input: string;
   readonly signature?: string;
   readonly prepare?: () => void;
+  readonly dependency?: () => Promise<unknown>;
   render: () => string | Promise<string>;
 }
 
@@ -162,9 +163,31 @@ export function createAssetStore(root: string) {
       } else pending.push(job);
     }
     for (const job of pending) job.prepare?.();
-    await mapConcurrent(pending, async ({ name, render }) => {
-      await save(name, await render());
-    });
+    // Start shared producers once after all demand has been registered.
+    // Independent recipes occupy the existing I/O pool while the expensive
+    // native producer runs; dependent recipes wait for that same promise.
+    const dependencies = new Map<() => Promise<unknown>, Promise<unknown>>();
+    const independent: ArtifactRecipe[] = [], dependent: ArtifactRecipe[] = [];
+    for (const job of pending) {
+      if (!job.dependency) {
+        independent.push(job);
+        continue;
+      }
+      dependent.push(job);
+      if (!dependencies.has(job.dependency)) {
+        const promise = Promise.resolve().then(job.dependency);
+        void promise.catch(() => {});
+        dependencies.set(job.dependency, promise);
+      }
+    }
+    try {
+      await mapConcurrent([...independent, ...dependent], async ({ name, render, dependency }) => {
+        if (dependency) await dependencies.get(dependency);
+        await save(name, await render());
+      });
+    } finally {
+      await Promise.allSettled(dependencies.values());
+    }
     await write(
       cacheFile,
       JSON.stringify(

@@ -10,7 +10,7 @@ import { hash } from '../core/hash.ts';
 import { PROFILE_SECTIONS, ACTIVITY_RESIDENT } from '../domain/profile/sections.ts';
 import { panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
-export function createRenderPlan({ model, identity, panels, native, rails, sources }) {
+export function createRenderPlan({ model, identity, panels, native, rails, sources, signatures }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
   const jobs = [];
   const names = new Map(R.map((v) => [v.name, v.fullName.toLowerCase()]));
@@ -35,11 +35,11 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     }
     return [...result].sort();
   };
-  const add = (name, input, render, repositories = []) =>
-    jobs.push({ name, input: hash(JSON.stringify(input)), render, repositories });
+  const add = (signature, name, input, render, repositories = []) =>
+    jobs.push({ name, signature, input: hash(JSON.stringify(input)), render, repositories });
   // A recipe is parameterized by data dependencies and display variants.
   // The filename is also part of the key, so variants never alias.
-  function surface(stem, data, render, domain = null, external = null, resident = null) {
+  function surface(signature, stem, data, render, domain = null, external = null, resident = null) {
     const key = hash(JSON.stringify(data)),
       repositories = references(data);
     for (const theme of THEMES) {
@@ -52,6 +52,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
           );
           jobs.push({
             name,
+            signature,
             input,
             repositories,
             resident,
@@ -63,7 +64,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
         }
     }
   }
-  surface(
+  surface(signatures.brand,
     'hero',
     [I.login, I.name, I.bio, sources.header],
     (l, t, m) => identity.hero(l, m, t),
@@ -71,24 +72,24 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     sources['hero-art'],
   );
   for (const [i, section] of PROFILE_SECTIONS.entries())
-    surface(
+    surface(signatures.brand,
       (l) => 'chapter-' + l + '-' + section.id,
       [section, i, sources.icons],
       (l, t, m) => identity.chapterArt(l, t, m, section, i),
     );
-  surface('identity-meaning', null, identity.identityMeaning);
-  surface('theory', sources.anchors, panels.theoryAtlas, 'knowledge', sources.theory);
+  surface(signatures.brand, 'identity-meaning', null, identity.identityMeaning);
+  surface(signatures.panels, 'theory', sources.anchors, panels.theoryAtlas, 'knowledge', sources.theory);
   for (const [i, node] of topologyNodes.entries())
-    surface(
+    surface(signatures.panels,
       (l) => 'source-topology-' + l + '-' + (i + 1),
       [node.id, node.references],
       (l, t, m) => panels.sourceReferencePanel(l, t, m, node),
       'systems',
     );
-  surface('history-overview', [observedHistory, R, D.releases], panels.historyOverview, 'evolution');
-  surface('topic-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'topics'), 'knowledge');
-  surface('community-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'community'), 'impact');
-  surface(
+  surface(signatures.panels, 'history-overview', [observedHistory, R, D.releases], panels.historyOverview, 'evolution');
+  surface(signatures.panels, 'topic-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'topics'), 'knowledge');
+  surface(signatures.panels, 'community-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'community'), 'impact');
+  surface(signatures.panels,
     'impact-overview',
     [
       D.repositories.totals,
@@ -100,13 +101,13 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     panels.impactOverview,
     'impact',
   );
-  surface(
+  surface(signatures.panels,
     'typed-relations',
     [P.projectGraph.dependencyDeclarations, P.projectGraph.repositoryDependencies],
     panels.typedRelations,
     'relations',
   );
-  surface(
+  surface(signatures.panels,
     'knowledge',
     [
       R,
@@ -118,13 +119,13 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     (l, t, m) => panels.dataPanel('knowledge', l, t, m, 'knowledge'),
     'knowledge',
   );
-  surface(
+  surface(signatures.panels,
     'relations',
     [C.repositories, C.contributorPortfolio],
     (l, t, m) => panels.dataPanel('collaboration', l, t, m, 'relations'),
     'relations',
   );
-  surface(
+  surface(signatures.panels,
     'evolution',
     [D.contributions.current, D.contributions.previous],
     (l, t, m) => panels.dataPanel('evolution', l, t, m, 'evolution'),
@@ -132,50 +133,50 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     null,
     ACTIVITY_RESIDENT,
   );
-  surface('activity-comparison', [D.contributions.current, D.contributions.previous], panels.activityComparison, 'evolution');
-  surface('star-history', D.stars.history, (l, t, m) => panels.impact(l, t, m, true), 'impact');
-  surface(
+  surface(signatures.panels, 'activity-comparison', [D.contributions.current, D.contributions.previous], panels.activityComparison, 'evolution');
+  surface(signatures.panels, 'star-history', D.stars.history, (l, t, m) => panels.impact(l, t, m, true), 'impact');
+  surface(signatures.panels,
     'impact',
     [D.repositories.totals, R, P.analytics.adoption.subscribers],
     panels.impact,
     'impact',
   );
-  surface(
+  surface(signatures.panels,
     'source-composition',
     [D.languages, D.visualModel.languageColorAuthority?.colors],
     panels.sourceCompositionArt,
     'systems',
     sources.composition,
   );
-  surface(
+  surface(signatures.panels,
     'works',
     [P.works.items, I.publicRepos, D.repositories.totals, P.analytics.shipping.releases365],
     panels.worksArt,
     'systems',
     sources.works,
   );
-  surface('footer', null, identity.footer);
-  surface('health', P.analytics.workflowHealth, panels.healthArt, 'health');
+  surface(signatures.brand, 'footer', null, identity.footer);
+  surface(signatures.panels, 'health', P.analytics.workflowHealth, panels.healthArt, 'health');
   const maxTopic = Math.max(1, ...D.researchSignals.map((v) => v.score));
   for (const id of detailIds)
     for (const [i, rows] of detailPages(id).entries())
-      surface(
+      surface(signatures.panels,
         (l) => detailStem(id, l, i),
         [rows, id === 'knowledge' ? maxTopic : null],
         (l, t, m) => panels.detailArt(id, rows, l, t, m),
         id === 'knowledge' ? 'knowledge' : 'systems',
       );
   for (const theme of THEMES) {
-    for (const producer of [nativeIconAssets, rails.assets])
-      for (const [name, input, render] of producer(theme)) add(name, input, render);
-    for (const [name, input, render] of native.semanticAssets(theme)) add(name, input, render);
+    for (const [signature, producer] of [[signatures.icons, nativeIconAssets], [signatures.rails, rails.assets]])
+      for (const [name, input, render] of producer(theme)) add(signature, name, input, render);
+    for (const [name, input, render] of native.semanticAssets(theme)) add(signatures.native, name, input, render);
   }
   return jobs;
 }
 
 // The original visual grid is authoritative. Only an unlinked, full-width
 // bottom-edge viewport is an actor habitat; all other tiles are static.
-export function registerTraceCardJobs(jobs, summary) {
+export function registerTraceCardJobs(jobs, summary, signature) {
   const recipes = new Map();
   const populate = (state) => {
     if (!state?.issue) return;
@@ -186,7 +187,7 @@ export function registerTraceCardJobs(jobs, summary) {
           const layout = traceCardLayout(locale, theme, mobile, state);
           for (const part of layout.slices) {
             const name = variantName('living-traces-card-' + part.key + '-' + locale, viewport, theme);
-            const recipe = recipes.get(name) ?? { name };
+            const recipe = recipes.get(name) ?? { name, signature };
             if (!recipes.has(name)) {
               recipes.set(name, recipe);
               jobs.push(recipe);

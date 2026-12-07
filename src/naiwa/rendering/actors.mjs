@@ -108,29 +108,13 @@ const frameWindow = (c) => {
   return { x, y, w, h };
 };
 
-function clipTracks(runs, indices, total, selected, actorMotion, delivery, frames, clipId) {
-  const actions = [],
-    visible = [],
-    orientations = [];
-  for (const j of indices) {
-    const v = runs[j];
-    visible.push([v.at, 'inline'], [v.at + v.duration, 'none']);
-    orientations.push([v.at, visualFacing(v) + ' 1']);
-    actions.push(selected[j]);
-  }
-  if (!actions.length) return '';
-  const initial = visible.some((v) => v[0] === 0 && v[1] === 'inline');
+function clipTracks({ delivery, frames, samples, visible, orientations }, total, actorMotion, clipId) {
+  const initial = visible[0][0] === 0 && visible[0][1] === 'inline';
   if (!initial) visible.push([0, 'none']);
-  const index = actions[0].sequence[0];
-  // A single absolute periodic track is authoritative. Independent
-  // end-event chains can stop advancing in SVG image documents after a
-  // suspended/offscreen interval. The texture phase is derived from the same
-  // clock as motion and visibility, without event delivery or accumulated drift.
-  const initialCell = frameCell(delivery, index, frames);
+  const initialCell = frameCell(delivery, samples[0][1], frames);
   const cells = new Map();
-  for (const v of actions)
-    for (const frame of v.sequence)
-      if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame, frames));
+  for (const [, frame] of samples)
+    if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame, frames));
   const position = framePosition(initialCell),
     bounds = framePath(initialCell);
   const serialized = new Map(
@@ -142,9 +126,8 @@ function clipTracks(runs, indices, total, selected, actorMotion, delivery, frame
   const positionChanges = [...serialized.values()].some((cell) => cell.position !== position),
     boundsChange = [...serialized.values()].some((cell) => cell.bounds !== bounds);
   function* entries(select) {
-    for (const action of actions)
-      for (const [at, frame] of footageFrames(action))
-        yield [at, serialized.get(frame)[select]];
+    for (const [at, frame] of samples)
+      yield [at, serialized.get(frame)[select]];
   }
   const texture = positionChanges
     ? compileAnimationTrack('animateTransform', 'transform', entries('position'), total, {
@@ -215,25 +198,37 @@ export const actorClips = (actors) => [
 // not on the artwork or appearance. Compile it once for equivalent views.
 function compileActorProgram(size, actors, duration, manifest, motion, wardrobe) {
   const scale = size / manifest.unit;
-  const shadows = [];
+  const shadows = [], textures = new Map();
   const body = actors
     .map((a) => {
       const { runs, actions } = sampleMotionFootage(a.segments, manifest, motion),
         m = motionTracks(a.segments, duration),
         used = new Map();
-      for (const [j, v] of runs.entries()) {
-        const delivery = wardrobe[a.role ?? a.attire ?? 'native']?.[v.clip] ?? manifest.clips[v.clip],
-          key = delivery.file;
-        if (!used.has(key))
-          used.set(key, {
-            delivery,
-            frames: manifest.frames[manifest.clips[v.clip].file],
-            indices: [],
-          });
-        used.get(key).indices.push(j);
+      const role = a.role ?? a.attire ?? 'native';
+      for (const [j, run] of runs.entries()) {
+        const clip = manifest.clips[run.clip];
+        const pages = wardrobe[role]?.[run.clip];
+        let current = null;
+        for (const [at, frame] of footageFrames(actions[j])) {
+          const delivery = pages?.get(frame) ?? clip, key = delivery.file;
+          let group = used.get(key);
+          if (!group) {
+            group = { delivery, frames: manifest.frames[clip.file], samples: [], visible: [], orientations: [] };
+            used.set(key, group);
+            textures.set(key, delivery);
+          }
+          if (current !== group) {
+            if (current) current.visible.push([at, 'none']);
+            group.visible.push([at, 'inline']);
+            group.orientations.push([at, visualFacing(run) + ' 1']);
+            current = group;
+          }
+          group.samples.push([at, frame]);
+        }
+        if (current) current.visible.push([run.at + run.duration, 'none']);
       }
-      const tracks = [...used].map(([key, { delivery, frames, indices }]) =>
-        clipTracks(runs, indices, duration, actions, m, delivery, frames,
+      const tracks = [...used].map(([key, group]) =>
+        clipTracks(group, duration, m,
           'naiwa-clip-' + hash(JSON.stringify([a.id, key])).slice(0, 24)),
       );
       const wrap = (attrs, content) => (
@@ -266,14 +261,16 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
   const anchored = actors.find((a) => a.anchored);
   let still = '', stillShadow = '';
   if (anchored) {
-    const c = wardrobe[anchored.role]?.idle_belly ?? manifest.clips.idle_belly,
+    const idleFrame = manifest.clips.idle_belly.sequence[0];
+    const c = wardrobe[anchored.role ?? anchored.attire ?? 'native']?.idle_belly?.get(idleFrame) ?? manifest.clips.idle_belly,
       p = anchored.segments[0].from,
       cell = frameCell(
         c,
-        manifest.clips.idle_belly.sequence[0],
+        idleFrame,
         manifest.frames[manifest.clips.idle_belly.file],
       );
     const transform = 'translate(' + fmt(p.x) + ' ' + fmt(p.y) + ') scale(' + scale + ')';
+    textures.set(c.file, c);
     const idle = manifest.clips.idle_belly;
     const shadow = shadowEllipse(manifest.frames[idle.file][idle.sequence[0]], idle.rasterScale);
     stillShadow = '<g class="naiwa-still" transform="' + transform + '">' +
@@ -289,7 +286,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         ')"/>',
     ) + '</g>';
   }
-  return { body, shadows: shadows.join(''), still, stillShadow };
+  return { body, shadows: shadows.join(''), still, stillShadow, textures };
 }
 
 export async function renderActorOverlay(
@@ -311,18 +308,14 @@ export async function renderActorOverlay(
     actors,
     Object.entries(wardrobe).map(([role, clips]) => [
       role,
-      Object.entries(clips).map(([name, c]) => [name, c?.file ?? null]),
+      Object.entries(clips).map(([name, frames]) => [
+        name, [...new Set([...frames.values()].map((c) => c.file))].sort(),
+      ]),
     ]),
   ]);
   if (!programs.has(key))
     programs.set(key, compileActorProgram(s.size, actors, duration, manifest, motion, wardrobe));
-  const { body, shadows, still, stillShadow } = programs.get(key);
-  const textures = new Map();
-  for (const a of actors)
-    for (const n of actorClips([a])) {
-      const c = wardrobe[a.role ?? a.attire ?? 'native']?.[n] ?? manifest.clips[n];
-      textures.set(c.file, c);
-    }
+  const { body, shadows, still, stillShadow, textures } = programs.get(key);
   const images = await Promise.all(
     [...textures].map(
       async ([file, c]) =>

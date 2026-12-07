@@ -20,7 +20,7 @@ import {
 import { svg as makeSvg } from '../presentation/svg/primitives.mjs';
 import { policy, appearanceCatalog, pose, precision } from './configuration.mjs';
 import {
-  collectTextureFootage, collectTextureRequests, resolveTextureRequests, resolveRolePalettes,
+  createTexturePages, collectTextureFootage, collectTextureRequests, resolveTextureRequests, resolveRolePalettes,
 } from './appearance/wardrobe.mjs';
 import { activityContext, surfaceActivity } from './world/activity.mjs';
 import { priorMemory } from './behavior/memory.mjs';
@@ -53,6 +53,13 @@ export async function compileNaiwaWorld(
       prepareMotionLibrary(root),
       resolveRolePalettes(root, activity.palettes),
     ]);
+  const catalog = createTexturePages(manifest);
+  const maximumDensity = appearanceCatalog.raster.devicePixelRatio;
+  const displayDensities = Array.from({ length: Math.ceil(maximumDensity) - 1 }, (_, i) => i + 1)
+    .concat(maximumDensity);
+  const pixelNeeds = new Set(VIEWPORTS.flatMap((viewport) =>
+    displayDensities.map((density) => policy.readingPixels[viewport] * density / manifest.unit),
+  ));
   const {
     motionHash,
     appearanceHash,
@@ -62,7 +69,7 @@ export async function compileNaiwaWorld(
     atlas,
     persistTexture,
     resolveWardrobe,
-  } = await createTextureCache(root, manifest, assets);
+  } = await createTextureCache(root, manifest, assets, catalog, rolePalettes, pixelNeeds);
   const programs = new Map();
   const deliveryGroups = new Map();
   const byName = new Map(jobs.map((j) => [j.name, j])),
@@ -95,7 +102,7 @@ export async function compileNaiwaWorld(
   const sharedMemory = priorMemory(priorWorld?.memory, model.activity);
   const priorResourceHistory = priorWorld?.resourceHistory;
   const revision = hash(
-    JSON.stringify([model.activity, baseSignature, naiwaSignature, pages[0][1].markup]),
+    JSON.stringify([model.activity, motionHash, pages[0][1].markup]),
   );
   const sharedStock = resourceStock(
     priorWorld?.resourceStock,
@@ -366,13 +373,7 @@ export async function compileNaiwaWorld(
                 to: v.to,
               })),
             });
-          const maximumDensity = appearanceCatalog.raster.devicePixelRatio;
-          // All animated habitats use the device's physical display lattice.
-          // Resource-only SVGs have no density-dependent raster demand.
-          const densities = actors.length
-            ? Array.from({ length: Math.ceil(maximumDensity) - 1 }, (_, i) => i + 1)
-                .concat(maximumDensity)
-            : [maximumDensity];
+          const densities = actors.length ? displayDensities : [maximumDensity];
           const used = actorClips(actors);
           const footage = collectTextureFootage(actors, manifest, motion);
           const events = eventsBySurface.get(s.name) ?? [];
@@ -395,9 +396,11 @@ export async function compileNaiwaWorld(
               wardrobeDemand,
               rolePalettes,
               pixelNeed,
+              manifest,
+              catalog,
             );
             const demandIds = [
-              ...new Set(Object.values(textureLinks).flatMap((clips) => Object.values(clips))),
+              ...new Set(Object.values(textureLinks).flatMap((clips) => Object.values(clips).flat())),
             ].sort();
             jobs.push({
               name,
@@ -419,6 +422,7 @@ export async function compileNaiwaWorld(
                   events,
                 ]),
               ),
+              dependency: demandIds.length ? resolveWardrobe : undefined,
               prepare: () => {
                 for (const id of demandIds)
                   activeWardrobeDemand.set(id, wardrobeDemand.get(id));
@@ -444,7 +448,7 @@ export async function compileNaiwaWorld(
                       motion,
                       programs,
                       Object.keys(textureLinks).length
-                        ? resolveTextureRequests(textureLinks, await resolveWardrobe())
+                        ? resolveTextureRequests(textureLinks, await resolveWardrobe(), wardrobeDemand, manifest)
                         : {},
                       persistTexture,
                     )
@@ -584,7 +588,7 @@ export async function compileNaiwaWorld(
     parts.push(markup.slice(cursor));
     newPages.push([file, parts.join('')]);
   }
-  // Exact frame-set recipes are already canonical before cache lookup.
+  // Stable physical pages are independent of the playback program.
   for (const job of jobs)
     if (job.textureDemand)
       job.input = hash(

@@ -30,7 +30,23 @@ export async function buildProfile(root) {
   const assets = createAssetStore(root);
   const simulationModule = new URL('../naiwa/simulation.mjs', import.meta.url);
   const modules = new Map();
-  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images] =
+  const producerEntries = {
+    brand: new URL('../presentation/components/brand.mjs', import.meta.url),
+    panels: new URL('../presentation/components/panels.mjs', import.meta.url),
+    native: new URL('../presentation/components/native.mjs', import.meta.url),
+    rails: new URL('../presentation/icons/rails.mjs', import.meta.url),
+    icons: new URL('../presentation/icons/render.mjs', import.meta.url),
+    traces: new URL('../presentation/components/visitor-art.mjs', import.meta.url),
+  };
+  const planEntry = new URL('../compiler/render-plan.mjs', import.meta.url);
+  const excluded = new Set(Object.values(producerEntries).map((url) => url.href));
+  let last = performance.now();
+  const stage = (name) => {
+    const now = performance.now();
+    console.log(JSON.stringify({ stage: name, seconds: (now - last) / 1000 }));
+    last = now;
+  };
+  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images, planSignature, producerDigests, runtime] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
@@ -51,7 +67,20 @@ export async function buildProfile(root) {
           ),
         ]),
       ),
+      rendererSignature(planEntry, excluded, modules),
+      Promise.all(Object.entries(producerEntries).map(async ([name, url]) =>
+        [name, await rendererSignature(url, undefined, modules)],
+      )),
+      Promise.all([
+        rendererSignature(new URL('../compiler/artifact-store.ts', import.meta.url), undefined, modules),
+        assets.sourceHash('pnpm-lock.yaml'),
+        assets.sourceHash('uv.lock'),
+      ]),
     ]);
+  const signatures = Object.fromEntries(producerDigests.map(([name, digest]) =>
+    [name, hash([planSignature, digest, runtime])],
+  ));
+  stage('inputs');
   const model = createRenderModel(
     snapshot,
     parseHistory(history, true).sort((a, b) => a.date.localeCompare(b.date)),
@@ -78,8 +107,9 @@ export async function buildProfile(root) {
     anchors,
     ...Object.fromEntries(images),
   };
-  const jobs = createRenderPlan({ model, identity, panels, native, rails, sources });
-  const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces);
+  const jobs = createRenderPlan({ model, identity, panels, native, rails, sources, signatures });
+  const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces, signatures.traces);
+  stage('document-plan');
   const simulation = await compileNaiwaWorld(
     root,
     documents,
@@ -91,6 +121,7 @@ export async function buildProfile(root) {
     traces,
     model.livingTraces,
   );
+  stage('simulation-plan');
   const life = colonyLife(simulation.world, model.livingTraces);
   const presented = { ...model.livingTraces, feedback: traceFeedback(simulation.world) };
   finalizeTraceCards(presented);
@@ -123,17 +154,20 @@ export async function buildProfile(root) {
   // Resolve dependency fingerprints only after the feedback art is final.
   for (const job of jobs)
     if (job.sourceRecipe)
-      job.input = hash(JSON.stringify([job.input, signature, job.sourceRecipe.input]));
+      job.input = hash(JSON.stringify([job.input, job.sourceRecipe.signature ?? signature, job.sourceRecipe.input]));
   if (traces.issue)
     for (const l of LOCALES)
       for (const theme of THEMES)
         jobs.push({
           name: 'living-traces-life-' + l + '-' + theme + '.svg',
+          signature: signatures.traces,
           input: hash(JSON.stringify([l, theme, life])),
           render: () => colonyLifeArt(l, theme, life),
         });
   const { reused, rendered } = await assets.execute(jobs, signature);
+  stage('asset-materialization');
   const delivery = await compileSvgDelivery(root, pages, assets, simulation.deliveryGroups);
+  stage('svg-delivery');
   pages = publishDeliveryUrls(root, delivery.pages, snapshot.identity);
   await Promise.all([
     assets.write(
@@ -173,6 +207,7 @@ export async function buildProfile(root) {
   ]);
   await writeProfileVisualInventory(root, delivery.inspections, pages);
   await assets.prune();
+  stage('publication-products');
   const result = {
     snapshot: snapshot.snapshotHash,
     chapters: PROFILE_SECTIONS.length,

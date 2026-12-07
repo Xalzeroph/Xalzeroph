@@ -65,6 +65,7 @@ async function plan() {
     collect,
     enrich,
     build,
+    renderChanged,
     forceCollect: collectChanged || event === 'pull_request',
     forceEnrich: platformChanged || event === 'pull_request',
     inputs,
@@ -78,6 +79,7 @@ if (process.env.GITHUB_OUTPUT)
     'collect=' + result.collect + '\n' +
     'enrich=' + result.enrich + '\n' +
     'build=' + result.build + '\n' +
+    'renderChanged=' + result.renderChanged + '\n' +
     'forceCollect=' + result.forceCollect + '\n' +
     'forceEnrich=' + result.forceEnrich + '\n' +
     'inputs=' + JSON.stringify(result.inputs) + '\n',

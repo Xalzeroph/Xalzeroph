@@ -90,7 +90,7 @@ jobs:
         run: pnpm run profile:plan
 
       - name: Check source types
-        if: steps.plan.outputs.build == 'true'
+        if: steps.plan.outputs.renderChanged == 'true'
         run: |
           pnpm run typecheck
           node --input-type=module -e "await import('./src/cli/render.mjs')"
@@ -124,8 +124,20 @@ jobs:
           FORCE_PROFILE_PLATFORM: ${{ steps.plan.outputs.forceEnrich }}
         run: pnpm run profile:platform
 
+      - name: Admit changed materialization
+        id: materialization
+        env:
+          SOURCE_CHANGED: ${{ steps.plan.outputs.renderChanged }}
+          TRACES_CHANGED: ${{ steps.traces.outputs.changed }}
+        run: |
+          if [ "$SOURCE_CHANGED" = "true" ] || [ "$TRACES_CHANGED" = "true" ] || ! git diff --quiet HEAD -- profile-data.json .profile-state.json .profile-platform-state.json data/profile/ assets/archive/; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Plan changed three-dimensional scenes
-        if: steps.plan.outputs.build == 'true'
+        if: steps.materialization.outputs.build == 'true'
         id: atelier-plan
         run: echo "render=$(uv run --locked python python/profile_atelier/scenes/atelier.py --plan .)" >> "$GITHUB_OUTPUT"
 
@@ -148,14 +160,14 @@ jobs:
         run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python python/profile_atelier/scenes/atelier.py -- "$PWD"'
 
       - name: Recover high-density Naiwa atlases from pinned source frames
-        if: steps.plan.outputs.build == 'true'
+        if: steps.materialization.outputs.build == 'true'
         run: |
           if [ "$(uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa --plan)" = "true" ]; then
             uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa
           fi
 
       - name: Restore native Naiwa analysis
-        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
+        if: steps.materialization.outputs.build == 'true'
         uses: actions/cache@v4
         with:
           path: .cache/naiwa
@@ -164,7 +176,7 @@ jobs:
 
       - name: Restore content-addressed Naiwa delivery
         id: naiwa-delivery
-        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
+        if: steps.materialization.outputs.build == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .cache/naiwa-delivery
@@ -173,7 +185,7 @@ jobs:
 
       - name: Restore registered Naiwa frames
         id: naiwa-frames
-        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
+        if: steps.materialization.outputs.build == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .cache/naiwa-frames
@@ -182,21 +194,21 @@ jobs:
 
       - name: Compose bilingual structural atelier
         id: compose
-        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
+        if: steps.materialization.outputs.build == 'true'
         timeout-minutes: 150
         run: pnpm run profile:render
 
       - name: Validate generated profile before publication
-        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
+        if: steps.materialization.outputs.build == 'true'
         run: pnpm run profile:validate
 
       # Save reusable products even when publication later detects a newer main.
       - name: Save content-addressed Naiwa delivery
-        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-delivery/index.json', '.cache/naiwa-delivery/history.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json', '.cache/naiwa-delivery/history.json'))))"
+        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-delivery/index.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json'))))"
         uses: actions/cache/save@v4
         with:
           path: .cache/naiwa-delivery
-          key: naiwa-delivery-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-delivery/index.json', '.cache/naiwa-delivery/history.json') }}
+          key: naiwa-delivery-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-delivery/index.json') }}
 
       - name: Save registered Naiwa frames
         if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-frames/index.json') != '' && steps.naiwa-frames.outputs.cache-matched-key != format('naiwa-frames-{0}-{1}', runner.os, hashFiles('.cache/naiwa-frames/index.json'))))"
@@ -206,7 +218,7 @@ jobs:
           key: naiwa-frames-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-frames/index.json') }}
 
       - name: Upload generated profile preview
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && steps.materialization.outputs.build == 'true'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: profile-generated-preview
@@ -223,14 +235,14 @@ jobs:
           retention-days: 7
 
       - name: Record successfully built inputs
-        if: github.event_name != 'pull_request' && (steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true')
+        if: github.event_name != 'pull_request' && (steps.materialization.outputs.build == 'true')
         env:
           BUILD_INPUTS: ${{ steps.plan.outputs.inputs }}
         run: printf '%s\n' "$BUILD_INPUTS" > data/profile/build-inputs.json
 
       - name: Commit generated profile
         id: publish
-        if: github.event_name != 'pull_request' && (steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true')
+        if: github.event_name != 'pull_request' && (steps.materialization.outputs.build == 'true')
         env:
           PROFILE_OWNER: ${{ github.repository_owner }}
           PROFILE_OWNER_ID: ${{ github.repository_owner_id }}

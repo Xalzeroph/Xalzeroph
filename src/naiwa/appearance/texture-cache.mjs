@@ -8,7 +8,7 @@ import { compileWardrobeTextures, wardrobeEncoder } from './wardrobe.mjs';
 import { openDeliveryCache } from './delivery-cache.mjs';
 
 /** Source atlas ownership, recipe identity and batched encoding demand. */
-export async function createTextureCache(root, manifest, assets) {
+export async function createTextureCache(root, manifest, assets, catalog, palettes, pixelNeeds) {
   const [motionHash, appearanceHash] = await Promise.all([
     assets.sourceHash('assets/naiwa/motion.json'),
     assets.sourceHash('assets/naiwa/appearance.json'),
@@ -98,10 +98,19 @@ export async function createTextureCache(root, manifest, assets) {
   };
   async function materializeRequestedAtlases() {
     const cacheFile = 'data/profile/wardrobe-cache.json';
-    const live = new Map([...wardrobeDemand.values()].map((request) => [
-      recipe(request), hash(JSON.stringify([encoderHash, frameRecipe(request)])),
-    ]));
-    const cache = await openDeliveryCache(root, live, new Set(live.values()));
+    const live = new Set([...wardrobeDemand.values()].map(recipe));
+    const valid = new Set(), groups = new Set();
+    for (const { name, pages } of catalog.values())
+      for (const role of ['native', ...Object.keys(appearanceCatalog.roles)]) {
+        const request = { name, role, palette: palettes[role] ?? null };
+        if (role !== 'native') groups.add(frameRecipe(request));
+        const physicalPages = new Set(pages.values());
+        for (const pixelNeed of pixelNeeds) {
+          for (const page of physicalPages)
+            valid.add(recipe({ ...request, pixelNeed, indices: page.indices }));
+        }
+      }
+    const cache = await openDeliveryCache(root, live, valid);
     const { ready } = cache;
     const pending = new Map();
     const active = new Map([...activeWardrobeDemand].map(([id, request]) => [id, recipe(request)]));
@@ -120,11 +129,9 @@ export async function createTextureCache(root, manifest, assets) {
       path.join(root, cacheFile),
       await cache.snapshot(),
     );
-    // Keep only frame groups referenced by the current complete demand.
+    // Retire obsolete physical families, not temporarily inactive motion.
     const directory = path.join(root, '.cache/naiwa-frames');
     await fs.mkdir(directory, { recursive: true });
-    const groups = new Set([...wardrobeDemand.values()]
-      .filter((request) => request.role !== 'native').map(frameRecipe));
     const entries = (await fs.readdir(directory, { withFileTypes: true }))
       .filter((entry) => entry.isDirectory());
     const index = (await mapConcurrent(entries, async ({ name }) => {

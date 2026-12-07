@@ -3,6 +3,7 @@
 from collections import OrderedDict
 from concurrent.futures import Future
 from threading import Lock
+from time import perf_counter
 
 
 class ProbeCache:
@@ -12,7 +13,7 @@ class ProbeCache:
         self.entries = OrderedDict()
         self.pending = {}
         self.lock = Lock()
-        self.stats = dict(hits=0, misses=0, shared=0, evictions=0, peakBytes=0)
+        self.stats = dict(hits=0, misses=0, shared=0, evictions=0, peakBytes=0, operators={})
         report[source] = self.stats
 
     def get(self, key, compute, measure):
@@ -31,9 +32,14 @@ class ProbeCache:
         if not owner:
             return future.result()
         try:
+            started = perf_counter()
             value = compute()
+            elapsed = perf_counter() - started
             size = measure(value)
             with self.lock:
+                operator = self.stats["operators"].setdefault(key[0], {"calls": 0, "seconds": 0.0})
+                operator["calls"] += 1
+                operator["seconds"] += elapsed
                 if size <= self.budget:
                     while self.entries and self.used + size > self.budget:
                         _, (_, old_size) = self.entries.popitem(last=False)

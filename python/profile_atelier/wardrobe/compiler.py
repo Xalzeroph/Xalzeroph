@@ -73,7 +73,13 @@ def source_workload(context, clip, batch, workers):
         math.ceil(width * request["pixelNeed"]) * math.ceil(height * request["pixelNeed"]) * 4
         for _, request in batch
     ]
-    probe_budget = max(atlas, canvas + max(displayed))
+    # A probe working set must cover the concurrently encoded pages, not
+    # just a single source atlas. Reserve native crops, resamples and display
+    # rasters together with the existing source-level admission accounting.
+    probe_budget = max(atlas, sum(nlargest(workers, (
+        len(request["indices"]) * (2 * canvas + display)
+        for (_, request), display in zip(batch, displayed)
+    ))))
     registration = len(distinct) * canvas
     analysis = len(clip["sequence"]) * clip["w"] * clip["h"] * (2 + 7 * 4)
     encoding = [
