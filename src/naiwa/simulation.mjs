@@ -163,7 +163,7 @@ export async function compileNaiwaWorld(
               activity: surfaceActivity(entry, markup, model.activity, byName),
               input: v ? byName.get(v.name).input : hash(svg),
               sourceRecipe: sourceRecipe?.geometrySvg ? sourceRecipe : null,
-              geometry: habitatGeometry(svg, w, h, size, envelope, manifest.unit, ledge, entry.traceBand),
+              geometry: habitatGeometry(svg, w, h, size, envelope, manifest.unit, ledge),
             };
           }),
         );
@@ -175,13 +175,7 @@ export async function compileNaiwaWorld(
           viewport,
           theme,
         );
-        const surfaces = projectedSurfaces.filter(
-          (s) =>
-            s.layoutSlot &&
-            (!s.entry.traceBand ||
-              (s.geometry.floor >= s.geometry.height &&
-                s.geometry.hi - s.geometry.lo >= 2 * s.geometry.halfWidth)),
-        );
+        const surfaces = projectedSurfaces.filter((s) => s.layoutSlot);
         const canonical = authority === null,
           reference = file === pages[0][0] && viewport === VIEWPORTS[0];
         const stock = reference ? sharedStock : authority.resourceStock.next;

@@ -2,11 +2,10 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
-import { octicon } from '../icons/render.mjs';
 import { resourceGlyph, resourceGlyphDefs } from '../../naiwa/world/resources.mjs';
 import { readFileSync } from 'node:fs';
 import { hash } from '../../core/hash.ts';
-import { traceEntries, traceBands } from './visitor-markup.mjs';
+import { traceEntries } from './visitor-markup.mjs';
 import {
   design,
   text,
@@ -323,8 +322,7 @@ function colonyFrame(d, h, p) {
     '" fill="url(#colony-shadow)"/>'
   );
 }
-// Each logical row shares the global card geometry. Crop only at semantic
-// boundaries; one link per action tile, never over explanatory artwork.
+// The complete scene owns its frame, portrait, and comment rows.
 export function traceCardLayout(l, theme, mobile, s) {
   const d = colonyTheme(theme, mobile),
     { w, p, t, ty, g } = d,
@@ -334,61 +332,14 @@ export function traceCardLayout(l, theme, mobile, s) {
     right = w - p,
     span = right - x;
   const lines = (v, size, width = span) => split(v, Math.max(1, width / size));
-  const slices = [];
+  const rows = [];
   let top = 0;
-  const emit = (band, end, body, avatar = null) => {
+  const emit = (end, body, avatar = null) => {
     end = Math.ceil(Math.max(end, top + g.bodyLead + g.inline));
-    let percent = 0;
-    for (const tile of band.tiles) {
-      const left = (w * percent) / 100;
-      percent += tile.width;
-      slices.push({
-        ...tile,
-        left,
-        pixels: (w * percent) / 100 - left,
-        top,
-        end,
-        body,
-        avatar: tile.key.endsWith('-identity') ? avatar : null,
-      });
-    }
+    rows.push({ body, avatar });
     top = end;
   };
-  const actionBox = (left, r, y, h, label, primary = false) => {
-    const bw = r - left,
-      icon = primary ? ty.label : 0,
-      fs = primary ? ty.note : ty.note;
-    const pad = g.inline,
-      ink = t.accent,
-      baseline = y + (h + fs * 0.71) / 2;
-    const content = units(label) * fs + (primary ? icon + pad : 0);
-    let tx = left + (bw - content) / 2;
-    let art = rect(left + 1, y + 1, bw - 2, h - 2, t.pigment.light, primary ? 0.15 : 0.05, g.close);
-    art +=
-      '<rect x="' +
-      fmt(left + 1) +
-      '" y="' +
-      fmt(y + 1) +
-      '" width="' +
-      fmt(bw - 2) +
-      '" height="' +
-      fmt(h - 2) +
-      '" rx="' +
-      fmt(g.close) +
-      '" stroke="' +
-      ink +
-      '" stroke-opacity="' +
-      (primary ? 0.75 : 0.38) +
-      '" fill="none" stroke-width="1.4"/>';
-    if (primary) {
-      const iy = y + h / 2 - icon / 2;
-      art += octicon('comment', tx, iy, icon, ink);
-      tx += icon + pad;
-    }
-    return art + text(tx, baseline, label, fs, ink, { weight: 650 });
-  };
   for (const e of entries) {
-    const bands = traceBands(e);
     if (e.key === 'intro') {
       let y = top + p + ty.heading,
         body = text(x, y, e.title, ty.heading, t.ink, { weight: 650 });
@@ -397,17 +348,12 @@ export function traceCardLayout(l, theme, mobile, s) {
       body += labelLines(description, x, y, ty.note, t.muted, g.noteLead);
       y += (description.length - 1) * g.noteLead + g.close;
       body += line(x, y, right, y, t.line, 1, 0.34);
-      emit(bands[0], y + g.close, body);
-      const left = w * 0.6,
-        r = w * 0.96,
-        meta = [e.count, e.reactions].filter(Boolean).join(' · ');
-      const m = lines(meta, ty.note, left - x - g.inline),
-        h = Math.max(ty.label + 2 * g.close, m.length * g.noteLead);
-      y = top + h / 2 + (ty.note - (m.length - 1) * g.noteLead) * 0.5;
-      body =
-        labelLines(m, x, y, ty.note, t.muted, g.noteLead) +
-        actionBox(left, r, top, h, e.action, true);
-      emit(bands[1], top + h, body);
+      emit(y + g.close, body);
+      const meta = [e.count, e.reactions].filter(Boolean).join(' · ');
+      const m = lines(meta, ty.note);
+      y = top + ty.note + g.inline;
+      emit(y + (m.length - 1) * g.noteLead + g.close,
+        labelLines(m, x, y, ty.note, t.muted, g.noteLead));
       y = top + g.labelLead;
       body = text(x, y, e.inviteLabel, ty.small, t.muted);
       y += g.labelLead + g.close;
@@ -440,7 +386,6 @@ export function traceCardLayout(l, theme, mobile, s) {
         y += (msg.length - 1) * g.bodyLead + p;
       } else y += g.group;
       emit(
-        bands[2],
         Math.max(
           y,
           e.empty
@@ -453,11 +398,7 @@ export function traceCardLayout(l, theme, mobile, s) {
         ),
         body,
       );
-    } else if (e.key === 'more') {
-      const h = ty.note + g.close * 2,
-        body = actionBox(w * 0.6, w * 0.96, top + g.close, h, e.action);
-      emit(bands[0], top + g.close + h + p, body);
-    } else {
+    } else if (e.id != null) {
       const start = top + g.group,
         size = ty.heading + g.close,
         ax = x + size / 2,
@@ -473,7 +414,6 @@ export function traceCardLayout(l, theme, mobile, s) {
           labelLines(names, tx, y, ty.label, t.accent, g.labelLead, { weight: 650 }) +
           labelLines(dates, right, y, ty.small, t.muted, g.noteLead, { anchor: 'end' });
       emit(
-        bands[0],
         Math.max(
           start + size,
           y + (names.length - 1) * g.labelLead,
@@ -485,94 +425,55 @@ export function traceCardLayout(l, theme, mobile, s) {
       const summary = lines(e.summary, ty.body, right - tx),
         sy = top + ty.body;
       emit(
-        bands[1],
         sy + (summary.length - 1) * g.bodyLead + g.close,
         labelLines(summary, tx, sy, ty.body, t.ink, g.bodyLead),
       );
-      const feedback = e.feedback.length
-        ? e.feedbackLabel + ': ' + e.feedback.map((f) => f.label).join(' · ')
-        : '';
-      const meta = [e.context, e.reactions, feedback].filter(Boolean).join(' · '),
-        left = w * 0.76,
-        r = w * 0.96;
-      const icon = e.feedback.length === 1 && !e.context && !e.reactions ? ty.small : 0,
-        mx = tx + (icon ? icon + g.inline : 0);
-      const rows = meta ? lines(meta, ty.small, left - mx - g.inline) : [],
-        h = Math.max(ty.note + g.close, rows.length * g.noteLead);
-      const my = top + (h + ty.small - (rows.length - 1) * g.noteLead) / 2;
-      let response = labelLines(
-        rows,
-        mx,
-        my,
-        ty.small,
-        e.feedback.length ? t.accent : t.muted,
-        g.noteLead,
-      );
-      if (icon) response += resourceGlyph(e.feedback[0].kind, tx + icon / 2, my + icon * 0.15, icon);
-      response += actionBox(left, r, top, h, e.action);
-      emit(bands[2], top + h + g.group + (e === entries.at(-1) ? g.close : 0), response);
+      const meta = [e.context, e.reactions].filter(Boolean).join(' · ');
+      const contextRows = meta ? lines(meta, ty.small, right - tx) : [];
+      if (contextRows.length) {
+        const y = top + ty.small;
+        emit(y + (contextRows.length - 1) * g.noteLead + g.close,
+          labelLines(contextRows, tx, y, ty.small, t.muted, g.noteLead));
+      }
     }
   }
-  const h = top,
+  const h = top + g.group,
     aspect = portraitGeometry.height / portraitGeometry.width;
   const ph = Math.min(h - 2 * p, ty.heading * 7.4, portraitW * aspect),
     pw = ph / aspect;
   const px = p + (portraitW - pw) / 2,
     py = Math.min((h - ph) / 2, p + g.close);
-  return { d, slices, h, portrait: { x: px, y: py, w: pw, h: ph } };
+  return { d, rows, h, portrait: { x: px, y: py, w: pw, h: ph } };
 }
-export async function traceCardArt(
-  l,
-  theme,
-  mobile,
-  s,
-  key,
-  layout = traceCardLayout(l, theme, mobile, s),
-) {
-  const { d, slices, h, portrait: p } = layout,
-    { w, t, ty } = d,
-    part = slices.find((v) => v.key === key);
-  let body = resourceGlyphDefs + colonyFrame(d, h, p);
-  if (
-    p.y + p.h > part.top &&
-    p.y < part.end &&
-    p.x + p.w > part.left &&
-    p.x < part.left + part.pixels
-  )
-    body += image(await portraitDelivery(mobile, layout), p.x, p.y, p.w, p.h);
-  body += part.body;
-  if (part.avatar) {
-    const a = part.avatar,
-      r = a.size / 2,
-      uri = await avatarFor(a.actor),
-      id = 'visitor-avatar';
+export function traceCardGeometry(layout) {
+  const { d, h, portrait } = layout;
+  return svg(d.w, h, '', colonyFrame(d, h, portrait));
+}
+
+export async function traceCardArt(l, theme, mobile, s, layout = traceCardLayout(l, theme, mobile, s)) {
+  const { d, rows, h, portrait: p } = layout;
+  const { w, t, ty } = d;
+  const [portraitImage, ...avatars] = await Promise.all([
+    portraitDelivery(mobile, layout),
+    ...rows.map((row) => row.avatar ? avatarFor(row.avatar.actor) : null),
+  ]);
+  let body = resourceGlyphDefs + colonyFrame(d, h, p) +
+    image(portraitImage, p.x, p.y, p.w, p.h);
+  for (const [i, row] of rows.entries()) {
+    body += row.body;
+    const a = row.avatar;
+    if (!a) continue;
+    const r = a.size / 2;
+    const uri = avatars[i];
+    const id = 'visitor-avatar-' + i;
     if (uri)
-      body +=
-        '<defs><clipPath id="' +
-        id +
-        '"><circle cx="' +
-        fmt(a.x) +
-        '" cy="' +
-        fmt(a.y) +
-        '" r="' +
-        fmt(r) +
-        '"/></clipPath></defs><g clip-path="url(#' +
-        id +
-        ')">' +
-        image(uri, a.x - r, a.y - r, a.size, a.size) +
-        '</g>';
+      body += '<defs><clipPath id="' + id + '"><circle cx="' + fmt(a.x) +
+        '" cy="' + fmt(a.y) + '" r="' + fmt(r) + '"/></clipPath></defs><g clip-path="url(#' +
+        id + ')">' + image(uri, a.x - r, a.y - r, a.size, a.size) + '</g>';
     else
-      body +=
-        dot(a.x, a.y, r, t.quiet) +
-        text(a.x, a.y + ty.small * 0.34, a.login.slice(0, 1).toUpperCase(), ty.small, t.muted, {
-          anchor: 'middle',
-          weight: 650,
-        });
+      body += dot(a.x, a.y, r, t.quiet) +
+        text(a.x, a.y + ty.small * 0.34, a.login.slice(0, 1).toUpperCase(),
+          ty.small, t.muted, { anchor: 'middle', weight: 650 });
   }
-  return svg(
-    part.pixels,
-    part.end - part.top,
-    key,
-    '<g transform="translate(' + fmt(-part.left) + ' ' + fmt(-part.top) + ')">' + body + '</g>',
-  );
+  return svg(w, h, traceEntries(l, s)[0].title, body);
 }

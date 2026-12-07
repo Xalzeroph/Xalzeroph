@@ -1,6 +1,7 @@
 import {
   traceCardLayout,
   traceCardArt,
+  traceCardGeometry,
   portraitInput,
 } from '../presentation/components/visitor-art.mjs';
 import { LOCALES, THEMES, VIEWPORTS, variantName } from '../presentation/layout/variants.mjs';
@@ -168,32 +169,20 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
 // Register the immutable full-width habitat geometry before simulation.
 // Feedback changes the response tiles and the artwork, not the local
 // dimensions of heading, invitation or message bands.
-export function registerTraceCardJobs(jobs, summary) {
-  const recipes = new Map();
-  const populate = (state) => {
-    if (!state?.issue) return;
-    for (const theme of THEMES)
-      for (const viewport of VIEWPORTS)
-        for (const locale of LOCALES) {
-          const mobile = viewport === 'mobile';
-          const layout = traceCardLayout(locale, theme, mobile, state);
-          for (const part of layout.slices) {
-            const name = variantName('living-traces-card-' + part.key + '-' + locale, viewport, theme);
-            const recipe = recipes.get(name) ?? { name };
-            if (!recipes.has(name)) {
-              recipes.set(name, recipe);
-              jobs.push(recipe);
-            }
-            if (part.width === 100)
-              recipe.geometrySvg = svg(part.pixels, part.end - part.top, part.key, '');
-            recipe.input = hash(JSON.stringify([portraitInput, layout.h, layout.portrait, part]));
-            // A base tile and its actor overlay share the same late-bound art.
-            let rendered;
-            recipe.render = () =>
-              (rendered ??= traceCardArt(locale, theme, mobile, state, part.key, layout));
-          }
-        }
-  };
-  populate(summary);
-  return populate;
+export function registerTraceCardJobs(jobs, state) {
+  if (!state?.issue) return;
+  for (const theme of THEMES)
+    for (const viewport of VIEWPORTS)
+      for (const locale of LOCALES) {
+        const mobile = viewport === 'mobile';
+        const layout = traceCardLayout(locale, theme, mobile, state);
+        const name = variantName('living-traces-card-' + locale, viewport, theme);
+        let rendered;
+        jobs.push({
+          name,
+          geometrySvg: traceCardGeometry(layout),
+          input: hash(JSON.stringify([portraitInput, layout])),
+          render: () => (rendered ??= traceCardArt(locale, theme, mobile, state, layout)),
+        });
+      }
 }

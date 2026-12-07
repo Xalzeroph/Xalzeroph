@@ -128,10 +128,8 @@ export function visibleSurfaces(markup, byName, seed) {
       /\bwidth="100%"/.test(img) &&
       !/\bheight="/.test(img) &&
       new Set(variants.map((v) => v.name)).size === variants.length;
-    // A card's slices are not independent frames. Only a full-width slice
-    // containing the actual bottom edge can support a walking actor.
-    const traceBand = variants.every((v) => v.name.startsWith('living-traces-card-'));
-    if (traceBand && (!wide || !markup.startsWith('</p>', end))) continue;
+    const traceCard = variants.every((v) => v.name.startsWith('living-traces-card-'));
+    if (traceCard && !wide) continue;
     if (wide && !depth && !tables.length) {
       full.push({
         at,
@@ -139,8 +137,7 @@ export function visibleSurfaces(markup, byName, seed) {
         variants,
         depth,
         transport: 'full',
-        primary: !traceBand,
-        traceBand,
+        primary: !traceCard,
         markup: tag,
         territory,
         scope,
@@ -294,9 +291,16 @@ export function surfaceMarkup(entry, variants) {
 
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
-export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, bottomSlice = false) {
+export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
   const role = svg.match(/data-frame-role="([^"]+)"/)?.[1];
-  const { inset, cut } = frameContour(w, h, role, true);
+  // Rounded rectangular scenes supply their own contour rather than
+  // inheriting the bevel geometry of the other panel families.
+  const rect = svg.match(/<rect\b[^>]*data-frame-role="[^"]+"[^>]*>/)?.[0];
+  const numeric = (key) => Number(rect?.match(new RegExp('\\b' + key + '="([\\d.]+)"'))?.[1] || 0);
+  const stroke = numeric('stroke-width') / 2;
+  const { inset, cut } = rect
+    ? { inset: numeric('x') + stroke, cut: Math.max(0, numeric('rx') - stroke) }
+    : frameContour(w, h, role, true);
   const floor = ledge ?? h - inset,
     scale = size / unit;
   const halfWidth = envelope.halfWidth * scale,
@@ -318,7 +322,7 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, bottomSl
     hi,
     ledge,
     ceiling: inset,
-    framed: Boolean(role) && !bottomSlice,
+    framed: Boolean(role),
   };
 }
 
