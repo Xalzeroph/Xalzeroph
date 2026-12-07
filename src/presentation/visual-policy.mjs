@@ -11,7 +11,7 @@ export const PROFILE_RESOURCE_DENSITY = Object.freeze({
 // Primer-compatible inline line boxes and semantic artwork geometry.
 export const PROFILE_NATIVE_LAYOUT = Object.freeze({
   iconSize: 16,
-  inlineGlyphLift: 0,
+  achievementSize: 56,
   brandGlyphSize: 20,
   navigationGlyphSize: 18,
   brandRail: Object.freeze({ height: 34, padding: 9, gap: 7, fontSize: 15, radius: 7 }),

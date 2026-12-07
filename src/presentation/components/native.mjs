@@ -1,4 +1,6 @@
 import { hash } from '../../core/hash.ts';
+import { eventIcon, resourceIcon, iconTone } from '../icons/semantics.mjs';
+import { octicon } from '../icons/render.mjs';
 import { HUB_TYPES } from '../hub-model.mjs';
 import { PROFILE_RESOURCE_DENSITY, PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 import {
@@ -16,7 +18,6 @@ import {
   units,
   domainTheme,
   nativePalette,
-  iconTone,
 } from '../svg/primitives.mjs';
 import {
   picture,
@@ -36,7 +37,7 @@ import {
   recordList,
 } from '../readme/markup.mjs';
 import { grouped, detailStem, detailLabel, workTypes } from '../model.mjs';
-export function createNativeRenderer(model, icons) {
+export function createNativeRenderer(model) {
   const {
       D,
       I,
@@ -56,8 +57,7 @@ export function createNativeRenderer(model, icons) {
       resourceLanguages,
       healthRows,
       contributorRows,
-    } = model,
-    { octicon } = icons;
+    } = model;
   const barAssets = new Map();
   function dataBar(domain, segments, alt) {
     const key =
@@ -281,23 +281,13 @@ export function createNativeRenderer(model, icons) {
       : '';
   }
   function eventTimeline(l) {
-    const icons = {
-      ExternalPRMerged: 'git-merge',
-      ReleasePublished: 'tag',
-      RepositoryCreated: 'repo',
-      StarMilestone: 'star',
-      ForkMilestone: 'repo-forked',
-      SubscriberMilestone: 'repo',
-      AchievementUnlocked: 'star',
-      TopicEntered: 'package',
-    };
     return recordTable(
       grouped(uniqueEvents, (v) => date(v.occurredAt).slice(0, 7)).map(([month, rows]) => ({
         heading: month,
         icon: 'clock',
         rows: rows.map((v) => {
           const r = eventRecord(v, l);
-          return { ...r, when: r.meta[0], meta: r.meta.slice(1), icon: icons[v.type] || 'clock' };
+          return { ...r, when: r.meta[0], meta: r.meta.slice(1), icon: eventIcon(v.type) };
         }),
       })),
       l,
@@ -521,16 +511,7 @@ export function createNativeRenderer(model, icons) {
     const t = (en, zh) => T(l, en, zh),
       repo = isRepo(v),
       hub = isHubWork(v);
-    const glyph =
-      v.kind === 'publication'
-        ? 'book'
-        : v.kind === 'writing'
-          ? 'file'
-        : repo
-          ? v.repositoryClass === 'forked'
-            ? 'repo-forked'
-            : 'repo'
-          : ({ model: 'cpu', dataset: 'database', space: 'browser' }[v.kind] || 'package');
+    const glyph = resourceIcon(v);
     const state = repo
       ? [
           v.repositoryClass === 'forked' ? t('Fork', '派生') : t('Public', '公开'),
@@ -628,7 +609,7 @@ export function createNativeRenderer(model, icons) {
               esc(a.url) +
               '"><img src="' +
               esc(a.imageUrl) +
-              '" width="56" height="56" alt="' +
+              '" width="' + PROFILE_NATIVE_LAYOUT.achievementSize + '" height="' + PROFILE_NATIVE_LAYOUT.achievementSize + '" alt="' +
               esc(a.name + ' ×' + (a.multiplier || 1)) +
               '" title="' +
               esc(a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : '')) +
@@ -848,7 +829,7 @@ export function createNativeRenderer(model, icons) {
             language,
             dot(
               PROFILE_NATIVE_LAYOUT.iconSize / 2,
-              PROFILE_NATIVE_LAYOUT.iconSize / 2 - PROFILE_NATIVE_LAYOUT.inlineGlyphLift,
+              PROFILE_NATIVE_LAYOUT.iconSize / 2,
               PROFILE_NATIVE_LAYOUT.languageDotRadius,
               color,
             ),

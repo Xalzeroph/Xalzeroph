@@ -14,7 +14,8 @@ import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { writeProfileVisualInventory } from '../presentation/visual-inventory.mjs';
 import { createRenderModel } from '../presentation/model.mjs';
 import { createAssetStore } from '../compiler/artifact-store.ts';
-import { createIconRenderer, octiconPaths as octicons } from '../presentation/icons/render.mjs';
+import { octiconPaths } from '../presentation/icons/render.mjs';
+import { createIdentityRails } from '../presentation/icons/rails.mjs';
 import { rendererSignature } from '../compiler/dependency-graph.ts';
 import { createBrandRenderer } from '../presentation/components/brand.mjs';
 import { createPanelRenderer } from '../presentation/components/panels.mjs';
@@ -56,10 +57,10 @@ export async function buildProfile(root) {
   );
   const traces = await readTraces(root);
   model.livingTraces = summarizeTraces(traces, snapshot.platform.temporal.date);
-  const icons = createIconRenderer(),
-    identity = createBrandRenderer(model, astronomy, icons, assets),
+  const rails = createIdentityRails(model.I),
+    identity = createBrandRenderer(model, astronomy, rails, assets),
     panels = createPanelRenderer(model, assets),
-    native = createNativeRenderer(model, icons);
+    native = createNativeRenderer(model);
   const contributionRoute = contributionScene(
     snapshot.contributions.current.days,
     snapshot.contributions.current.from,
@@ -73,11 +74,11 @@ export async function buildProfile(root) {
   ]);
   const sources = {
     header: hash(astronomy),
-    icons: hash(JSON.stringify(octicons)),
+    icons: hash(JSON.stringify(octiconPaths)),
     anchors,
     ...Object.fromEntries(images),
   };
-  const jobs = createRenderPlan({ model, identity, panels, native, icons, octicons, sources });
+  const jobs = createRenderPlan({ model, identity, panels, native, rails, sources });
   const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces);
   const simulation = await compileNaiwaWorld(
     root,

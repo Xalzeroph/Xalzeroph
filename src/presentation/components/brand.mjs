@@ -1,7 +1,6 @@
-import crypto from 'node:crypto';
-import { nativeBrandColor, resolveEditorialBrand, socialBrand } from '../icons/catalog.mjs';
+import { octicon } from '../icons/render.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
-import { PROFILE_NATIVE_LAYOUT, PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
+import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
 import {
   esc,
   T,
@@ -23,7 +22,7 @@ import {
   labelLines,
   surfaceFrame,
 } from '../svg/primitives.mjs';
-import { picture, centered, railMarkup, details } from '../readme/markup.mjs';
+import { picture, centered, details } from '../readme/markup.mjs';
 // Reuse the existing mature animated astronomical field. Select only astronomical objects
 // and their definitions; the earlier identity layout is no longer a second presentation.
 function topLevel(source) {
@@ -274,9 +273,9 @@ function blackHoleOrbit(hole) {
     )
     .replace(/<\/g>$/, group(true) + '</g>');
 }
-export function createBrandRenderer(model, astronomy, icons, assets) {
-  const { I } = model,
-    { octicon } = icons;
+export function createBrandRenderer(model, astronomy, rails, assets) {
+  const { I } = model;
+  const { identityRail, languageRail, navRail } = rails;
   const old = topLevel(astronomy);
   const cosmicDefs = old.find((x) => x.startsWith('<defs')) || '<defs/>';
   const cosmic = old
@@ -427,95 +426,6 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
     b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '"/>';
     return svg(w, h, 'One world of mathematical structures', b);
   }
-  // Render native artwork in one optical slot; unknown providers retain a generic globe.
-  function brandMark(brand, x, y, size, color) {
-    if (brand.nativeSvg)
-      return brand.nativeSvg.replace(
-        /<svg\b[^>]*>/,
-        (root) => root.replace(/\s(?:width|height)="[^"]*"/g, '').replace(
-        '<svg ',
-        '<svg x="' + fmt(x) + '" y="' + fmt(y) + '" width="' + fmt(size) +
-          '" height="' + fmt(size) + '" ',
-        ),
-      );
-    if (brand.path)
-      return (
-        '<g transform="translate(' +
-        fmt(x) +
-        ' ' +
-        fmt(y) +
-        ') scale(' +
-        size / 24 +
-        ')"><path d="' +
-        esc(brand.path) +
-        '" fill="' +
-        color +
-        '"/></g>'
-      );
-    return octicon('globe', x, y, size, color);
-  }
-  const identityLinks = [
-    { label: 'Personal Website', url: I.blog, kind: 'website' },
-    { label: 'GitHub', url: I.profileUrl, kind: 'github' },
-    { label: 'ORCID', url: I.orcid?.url, kind: 'orcid' },
-    ...(I.social || []).map((v) => ({
-      ...v,
-      kind: 'social',
-      label: v.label || socialBrand(v.provider, v.url).label,
-    })),
-  ].filter((v) => v.url);
-  const uniqueLinks = [...new Map(identityLinks.map((v) => [v.url, v])).values()].map((v) => ({
-    ...v,
-    artwork: resolveEditorialBrand(v.kind, v.url),
-  }));
-  const linkKey = (v) =>
-    'link-' +
-    crypto
-      .createHash('sha256')
-      .update(v.url + '\0' + v.label)
-      .digest('hex')
-      .slice(0, 16);
-  function linkBadge(v, theme) {
-    const t = themes[theme],
-      { brandGlyphSize: size, brandRail: rail } = PROFILE_NATIVE_LAYOUT,
-      h = rail.height,
-      labelX = rail.padding + size + rail.gap,
-      w = Math.ceil(labelX + units(v.label) * rail.fontSize + rail.padding);
-    const accent = nativeBrandColor(v.artwork, t, theme);
-    let b =
-      '<rect x=".7" y=".7" width="' +
-      (w - 1.4) +
-      '" height="' +
-      fmt(h - 1.4) +
-      '" rx="' +
-      rail.radius +
-      '" fill="' +
-      t.quiet +
-      '" fill-opacity="' +
-      (theme === 'dark' ? '.24' : '.38') +
-      '" stroke="' +
-      t.line +
-      '" stroke-opacity=".32"/>';
-    b += brandMark(v.artwork, rail.padding, (h - size) / 2, size, accent);
-    b += fitText(labelX, h / 2 + rail.fontSize * 0.35, v.label, rail.fontSize, t.ink, w - labelX - rail.padding, { weight: 600 });
-    return svg(w, h, v.label, b);
-  }
-  function identityRail() {
-    return railMarkup(
-      uniqueLinks,
-      (v) =>
-        '<a href="' +
-        esc(v.url) +
-        '"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/' +
-        linkKey(v) +
-        '-dark.svg"><img src="./assets/atelier/' +
-        linkKey(v) +
-        '-light.svg" height="' + PROFILE_NATIVE_LAYOUT.brandRail.height + '" align="absmiddle" alt="' +
-        esc(v.label) +
-        '"></picture></a>',
-    );
-  }
-
   function footer(l, theme, mobile) {
     const w = mobile ? 680 : 1200,
       h = mobile ? 104 : 88,
@@ -565,49 +475,6 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
     );
     return svg(w, h, T(l, 'Identity', '身份'), b);
   }
-  const navKey = (l, id) => 'nav-' + l + '-' + id;
-  function navigationBadge(l, id, label, theme) {
-    const t = domainTheme(theme, PROFILE_SECTIONS.find((v) => v.id === id)?.domain || id),
-      { navigationGlyphSize: size, navigationRail: rail } = PROFILE_NATIVE_LAYOUT,
-      h = rail.height,
-      labelX = rail.padding + size + rail.gap,
-      w = Math.ceil(labelX + units(label) * rail.fontSize + rail.endPadding);
-    const glyph = {
-      works: 'repo',
-      contributions: 'git-branch',
-      impact: 'graph',
-      evolution: 'pulse',
-      about: 'person',
-      english: 'globe',
-      chinese: 'globe',
-    }[id];
-    let b = octicon(glyph, rail.padding, (h - size) / 2, size, t.accent);
-    b += fitText(labelX, h / 2 + rail.fontSize * 0.35, label, rail.fontSize, t.ink, w - labelX - rail.endPadding, { weight: 550 });
-    b += line(4, h - 1, w - 4, h - 1, t.line, 0.6, 0.45);
-    return svg(w, h, label, b);
-  }
-  function navigationPicture(l, id, label, href) {
-    const k = navKey(l, id);
-    return (
-      '<a href="' +
-      esc(href) +
-      '"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/' +
-      k +
-      '-dark.svg"><img src="./assets/atelier/' +
-      k +
-      '-light.svg" height="' + PROFILE_NATIVE_LAYOUT.navigationRail.height + '" align="absmiddle" alt="' +
-      esc(label) +
-      '"></picture></a>'
-    );
-  }
-  const languageRail = () =>
-    '<p align="center">' +
-    navigationPicture('en', 'english', 'English', './README.md') +
-    ' &nbsp; ' +
-    navigationPicture('zh', 'chinese', '中文', './README.zh-CN.md') +
-    '</p>';
-  const navRail = (l) =>
-    railMarkup(PROFILE_SECTIONS, (v) => navigationPicture(l, v.id, v[l], '#' + v.id));
   function identityMeaning(l, theme, mobile) {
     const d = design(theme, mobile, 'identity'),
       { w, p, t, ty, inner } = d,
@@ -922,12 +789,7 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
   }
   return {
     hero,
-    uniqueLinks,
-    linkKey,
-    linkBadge,
     footer,
-    navKey,
-    navigationBadge,
     languageRail,
     navRail,
     identityMeaning,

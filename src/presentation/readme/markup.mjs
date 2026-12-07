@@ -1,4 +1,5 @@
 import { esc, num, T } from '../svg/primitives.mjs';
+import { nativeIconKey } from '../icons/semantics.mjs';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 function picture(stem, alt, href = '', { inline = false, width = '100%' } = {}) {
   const p =
@@ -43,9 +44,8 @@ const nativeArt = (key, alt, width, height, align = 'absmiddle') =>
   key +
   '-dark.svg"><img src="./assets/atelier/' +
   key +
-  '-light.svg" width="' +
-  width +
-  '"' +
+  '-light.svg"' +
+  (width == null ? '' : ' width="' + width + '"') +
   (height ? ' height="' + height + '"' : '') +
   ' align="' +
   align +
@@ -53,7 +53,7 @@ const nativeArt = (key, alt, width, height, align = 'absmiddle') =>
   esc(alt) +
   '"></picture>';
 const nativeIcon = (name, size = PROFILE_NATIVE_LAYOUT.iconSize) =>
-  nativeArt('native-' + name, '', size, size);
+  nativeArt(nativeIconKey(name), '', size, size);
 const record = (title, href, meta = [], description = '', related = [], icon = 'file') => ({
   title,
   href,

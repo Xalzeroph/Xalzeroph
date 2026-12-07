@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { fmt, svg, nativePalette, iconTone } from '../svg/primitives.mjs';
+import { iconTone, nativeIconKey } from './semantics.mjs';
+import { fmt, svg, nativePalette } from '../svg/primitives.mjs';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 
 export const octiconPaths = JSON.parse(
@@ -20,22 +21,12 @@ export const octicon = (name, x, y, size, color) =>
   octiconPaths[name] +
   '</g>';
 
-export function createIconRenderer() {
-  const nativeIconName = (name, theme) => 'native-' + name + '-' + theme + '.svg';
-  const nativeIconArt = (name, theme) => {
-    const { iconSize } = PROFILE_NATIVE_LAYOUT;
-    return svg(
-      iconSize,
-      iconSize,
-      name,
-      octicon(
-        name,
-        0,
-        0,
-        iconSize,
-        nativePalette[theme][iconTone[name] || 'muted'],
-      ),
-    );
-  };
-  return { octicon, nativeIconName, nativeIconArt };
+export function* nativeIconAssets(theme) {
+  const { iconSize } = PROFILE_NATIVE_LAYOUT;
+  for (const [name, path] of Object.entries(octiconPaths))
+    yield [
+      nativeIconKey(name) + '-' + theme + '.svg',
+      [path, iconSize, nativePalette[theme][iconTone[name] || 'muted']],
+      () => svg(iconSize, iconSize, name, octicon(name, 0, 0, iconSize, nativePalette[theme][iconTone[name] || 'muted'])),
+    ];
 }

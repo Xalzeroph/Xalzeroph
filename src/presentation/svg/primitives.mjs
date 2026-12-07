@@ -371,14 +371,7 @@ const nativePalette = {
     pending: '#d29922',
   },
 };
-const iconTone = {
-  'git-pull-request': 'success',
-  'git-merge': 'merged',
-  'git-pull-request-closed': 'danger',
-  'check-circle-fill': 'success',
-  'x-circle-fill': 'danger',
-  clock: 'pending',
-};
+
 
 export const frameOutline = (a, b, c, d, k) =>
   'M' +
@@ -558,7 +551,6 @@ export {
   sectionMetric,
   fitText,
   nativePalette,
-  iconTone,
   surfaceFrame,
   panelFrame,
 };

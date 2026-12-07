@@ -3,11 +3,12 @@ import {
   traceCardArt,
   portraitInput,
 } from '../presentation/components/visitor-art.mjs';
+import { nativeIconAssets } from '../presentation/icons/render.mjs';
 import { hash } from '../core/hash.ts';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { themes, panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
-export function createRenderPlan({ model, identity, panels, native, icons, octicons, sources }) {
+export function createRenderPlan({ model, identity, panels, native, rails, sources }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
   const jobs = [];
   const names = new Map(R.map((v) => [v.name, v.fullName.toLowerCase()]));
@@ -159,24 +160,8 @@ export function createRenderPlan({ model, identity, panels, native, icons, octic
         id === 'knowledge' ? 'knowledge' : 'systems',
       );
   for (const theme of Object.keys(themes)) {
-    for (const name of Object.keys(octicons))
-      add(icons.nativeIconName(name, theme), octicons[name], () =>
-        icons.nativeIconArt(name, theme),
-      );
-    for (const v of identity.uniqueLinks)
-      add(identity.linkKey(v) + '-' + theme + '.svg', v, () => identity.linkBadge(v, theme));
-    for (const l of ['en', 'zh'])
-      for (const section of PROFILE_SECTIONS)
-        add(identity.navKey(l, section.id) + '-' + theme + '.svg', [section, sources.icons], () =>
-          identity.navigationBadge(l, section.id, section[l], theme),
-        );
-    for (const [l, id, label] of [
-      ['en', 'english', 'English'],
-      ['zh', 'chinese', '中文'],
-    ])
-      add(identity.navKey(l, id) + '-' + theme + '.svg', [label, sources.icons], () =>
-        identity.navigationBadge(l, id, label, theme),
-      );
+    for (const producer of [nativeIconAssets, rails.assets])
+      for (const [name, input, render] of producer(theme)) add(name, input, render);
     for (const [name, input, render] of native.semanticAssets(theme)) add(name, input, render);
   }
   return jobs;
