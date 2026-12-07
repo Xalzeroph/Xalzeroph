@@ -6,3 +6,5 @@
 - GitHub, Patreon and X: existing locked Simple Icons brand paths, in black or reversed white.
 
 Third-party marks remain the property of their respective owners.
+
+- Interface glyphs: [GitHub Primer Octicons, 16-unit artwork](https://github.com/primer/octicons/tree/3373ca66d742139a82ba6cac8e25bde287b79c15/icons); see octicons.LICENSE. The semantic catalog is shared by navigation, metadata, resource headings and visitor controls.

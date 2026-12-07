@@ -14,7 +14,7 @@ import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { writeProfileVisualInventory } from '../presentation/visual-inventory.mjs';
 import { createRenderModel } from '../presentation/model.mjs';
 import { createAssetStore } from '../compiler/artifact-store.ts';
-import { createIconRenderer } from '../presentation/icons/render.mjs';
+import { createIconRenderer, octiconPaths as octicons } from '../presentation/icons/render.mjs';
 import { rendererSignature } from '../compiler/dependency-graph.ts';
 import { createBrandRenderer } from '../presentation/components/brand.mjs';
 import { createPanelRenderer } from '../presentation/components/panels.mjs';
@@ -28,12 +28,11 @@ export async function buildProfile(root) {
   const assets = createAssetStore(root);
   const simulationModule = new URL('../naiwa/simulation.mjs', import.meta.url);
   const modules = new Map();
-  const [snapshot, history, astronomy, octicons, signature, naiwaSignature, anchors, images] =
+  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
       assets.readText('assets/profile-header-dark.svg'),
-      assets.readJson('assets/icons/octicons.json'),
       rendererSignature(new URL(import.meta.url), new Set([simulationModule.href]), modules),
       rendererSignature(simulationModule, undefined, modules),
       assets.sourceHash('assets/atelier/theory-anchors.json'),
@@ -57,7 +56,7 @@ export async function buildProfile(root) {
   );
   const traces = await readTraces(root);
   model.livingTraces = summarizeTraces(traces, snapshot.platform.temporal.date);
-  const icons = createIconRenderer(octicons),
+  const icons = createIconRenderer(),
     identity = createBrandRenderer(model, astronomy, icons, assets),
     panels = createPanelRenderer(model, assets),
     native = createNativeRenderer(model, icons);

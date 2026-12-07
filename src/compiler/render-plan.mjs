@@ -167,14 +167,14 @@ export function createRenderPlan({ model, identity, panels, native, icons, octic
       add(identity.linkKey(v) + '-' + theme + '.svg', v, () => identity.linkBadge(v, theme));
     for (const l of ['en', 'zh'])
       for (const section of PROFILE_SECTIONS)
-        add(identity.navKey(l, section.id) + '-' + theme + '.svg', section, () =>
+        add(identity.navKey(l, section.id) + '-' + theme + '.svg', [section, sources.icons], () =>
           identity.navigationBadge(l, section.id, section[l], theme),
         );
     for (const [l, id, label] of [
       ['en', 'english', 'English'],
       ['zh', 'chinese', '中文'],
     ])
-      add(identity.navKey(l, id) + '-' + theme + '.svg', label, () =>
+      add(identity.navKey(l, id) + '-' + theme + '.svg', [label, sources.icons], () =>
         identity.navigationBadge(l, id, label, theme),
       );
     for (const [name, input, render] of native.semanticAssets(theme)) add(name, input, render);

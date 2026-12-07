@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { nativeBrandColor, resolveEditorialBrand, socialBrand } from '../icons/catalog.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
-import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
+import { PROFILE_NATIVE_LAYOUT, PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
 import {
   esc,
   T,
@@ -500,7 +500,8 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
       '" stroke="' +
       t.line +
       '" stroke-opacity=".32"/>';
-    b += brandMark(v.artwork, 10, 8, 18, accent);
+    const size = PROFILE_NATIVE_LAYOUT.brandGlyphSize;
+    b += brandMark(v.artwork, 19 - size / 2, (h - size) / 2, size, accent);
     b += fitText(36, 22.5, v.label, 15, t.ink, w - 46, { weight: 600 });
     return svg(w, h, v.label, b);
   }
@@ -574,25 +575,17 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
     const t = domainTheme(theme, PROFILE_SECTIONS.find((v) => v.id === id)?.domain || id),
       w = Math.ceil(43 + units(label) * 15),
       h = 29,
-      x = 14,
-      y = 14.5,
-      c = t.accent;
-    const paths = {
-      about: 'M7 8a4 4 0 1 0 8 0a4 4 0 1 0 -8 0 M3 22c0-8 16-8 16 0',
-      knowledge: 'M3 16L12 4L21 16L3 16 M12 4V22 M3 16L12 22L21 16',
-      works: 'M2 8L12 2L22 8L12 14Z M2 8V18L12 24L22 18V8 M12 14V24',
-      contributions: 'M4 5L20 19M4 19L20 5M4 5V19M20 5V19',
-      evolution: 'M3 21H22M3 21V3M4 17L10 12L15 15L22 5',
-      impact: 'M3 21V14H7V21M10 21V8H14V21M17 21V3H21V21',
-      english: 'M5 3V21M5 3H20M5 12H16M5 21H20',
-      chinese: 'M3 5H21V17H3ZM12 1V23',
-    };
-    let b =
-      '<g transform="translate(6 5) scale(.78)" fill="none" stroke="' +
-      c +
-      '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="' +
-      paths[id] +
-      '"/></g>';
+      size = PROFILE_NATIVE_LAYOUT.navigationGlyphSize;
+    const glyph = {
+      works: 'repo',
+      contributions: 'git-branch',
+      impact: 'graph',
+      evolution: 'pulse',
+      about: 'person',
+      english: 'globe',
+      chinese: 'globe',
+    }[id];
+    let b = octicon(glyph, 15 - size / 2, (h - size) / 2, size, t.accent);
     b += text(30, 20, label, 15, t.ink, { weight: 550 });
     b += line(4, h - 1, w - 4, h - 1, t.line, 0.6, 0.45);
     return svg(w, h, label, b);

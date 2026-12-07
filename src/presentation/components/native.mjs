@@ -388,7 +388,7 @@ export function createNativeRenderer(model, icons) {
         });
       if (v.homepage && v.homepage !== v.url)
         links.push({
-          icon: 'file',
+          icon: 'link-external',
           label: t('Website / docs', '网站／文档'),
           title: v.homepage,
           url: v.homepage,
@@ -522,13 +522,15 @@ export function createNativeRenderer(model, icons) {
       repo = isRepo(v),
       hub = isHubWork(v);
     const glyph =
-      v.kind === 'publication' || v.kind === 'writing'
-        ? 'file'
+      v.kind === 'publication'
+        ? 'book'
+        : v.kind === 'writing'
+          ? 'file'
         : repo
           ? v.repositoryClass === 'forked'
             ? 'repo-forked'
             : 'repo'
-          : 'package';
+          : ({ model: 'cpu', dataset: 'database', space: 'browser' }[v.kind] || 'package');
     const state = repo
       ? [
           v.repositoryClass === 'forked' ? t('Fork', '派生') : t('Public', '公开'),
@@ -558,9 +560,10 @@ export function createNativeRenderer(model, icons) {
     if (repo && v.forks != null)
       fields.push(inlineIconLink('repo-forked', num(v.forks), v.url + '/forks'));
     if (hub && v.downloads != null)
-      fields.push(esc(num(v.downloads) + ' ' + t('downloads', '下载')));
-    if (hub && v.likes != null) fields.push(esc(num(v.likes) + ' ' + t('likes', '点赞')));
-    if (v.license) fields.push(esc(v.license));
+      fields.push(nativeIcon('download') + '&nbsp;' + esc(num(v.downloads) + ' ' + t('downloads', '下载')));
+    if (hub && v.likes != null)
+      fields.push(nativeIcon('heart') + '&nbsp;' + esc(num(v.likes) + ' ' + t('likes', '点赞')));
+    if (v.license) fields.push(nativeIcon('law') + '&nbsp;' + esc(v.license));
     fields.push(...(v.metadata || []).filter(Boolean).map(esc));
     if (v.kind === 'project' && now.building?.repository === v.title)
       fields.push(esc(t('Last push', '最近推送') + ' ' + date(now.building.pushedAt)));

@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
+import { octicon } from '../icons/render.mjs';
 import { resourceGlyph, resourceGlyphDefs } from '../../naiwa/world/resources.mjs';
 import { readFileSync } from 'node:fs';
 import { hash } from '../../core/hash.ts';
@@ -109,7 +110,7 @@ export function colonyLifeArt(l, theme, life) {
         ...(gift.pending ? [gift.pending + ' ' + L('recognized', '已识别')] : []),
       ].join(' · ');
       y += g.bodyLead;
-      b += resourceGlyph(gift.kind, p + ty.heading / 2, y + g.fine, ty.heading);
+      b += resourceGlyph(gift.kind, p + ty.heading / 2, y + ty.heading * 0.15, ty.heading);
       const x = p + ty.heading + g.close;
       b += text(x, y, name + ' · ' + gift.count, bodySize, t.ink, { weight: 600 });
       if (detail) {
@@ -381,16 +382,7 @@ export function traceCardLayout(l, theme, mobile, s) {
       '" fill="none" stroke-width="1.4"/>';
     if (primary) {
       const iy = y + h / 2 - icon / 2;
-      art +=
-        '<g transform="translate(' +
-        fmt(tx) +
-        ' ' +
-        fmt(iy) +
-        ') scale(' +
-        fmt(icon / 28) +
-        ')" fill="none" stroke="' +
-        ink +
-        '" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4H22Q26 4 26 8V17Q26 21 22 21H12L6 26V21Q2 21 2 17V8Q2 4 6 4Z"/><path d="M14 8V17M9.5 12.5H18.5"/></g>';
+      art += octicon('comment', tx, iy, icon, ink);
       tx += icon + pad;
     }
     return art + text(tx, baseline, label, fs, ink, { weight: 650 });
@@ -436,7 +428,7 @@ export function traceCardLayout(l, theme, mobile, s) {
           y += g.bodyLead + g.close;
         }
         body +=
-          resourceGlyph(a.kind, ix + icon / 2, y + g.fine, icon) +
+          resourceGlyph(a.kind, ix + icon / 2, y + icon * 0.15, icon) +
           text(ix + icon + g.inline, y, a.label, ty.label, t.ink, { weight: 540 });
         ix += a.width + spacing;
         n++;
@@ -516,7 +508,7 @@ export function traceCardLayout(l, theme, mobile, s) {
         e.feedback.length ? t.accent : t.muted,
         g.noteLead,
       );
-      if (icon) response += resourceGlyph(e.feedback[0].kind, tx + icon / 2, my + g.fine, icon);
+      if (icon) response += resourceGlyph(e.feedback[0].kind, tx + icon / 2, my + icon * 0.15, icon);
       response += actionBox(left, r, top, h, e.action);
       emit(bands[2], top + h + g.group + (e === entries.at(-1) ? g.close : 0), response);
     }
