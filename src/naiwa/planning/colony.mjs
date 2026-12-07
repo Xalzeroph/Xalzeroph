@@ -34,6 +34,9 @@ export function planColony({
     target = demography.count;
   const meetingSites = new Map(
     surfaces
+      // Authored non-chapter homes belong to their resident alone.
+      // Chapter homes remain eligible for shared social visits.
+      .filter((s) => !s.home || s.entry.chapter)
       .map((s) => [s.name, gatheringSites(s, model.socialReach * s.size)])
       .filter(([, sites]) => sites),
   );
