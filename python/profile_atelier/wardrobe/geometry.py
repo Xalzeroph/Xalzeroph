@@ -3,7 +3,7 @@
 import cv2
 import math
 import numpy as np
-from .optics import sample_field
+from .optics import sample_field, sample_fields
 
 
 def smoothstep(a, b, x):
@@ -11,9 +11,12 @@ def smoothstep(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-def weighted_centroid(x, y, w):
-    n = max(float(w.sum()), np.finfo(np.float32).eps)
-    return np.array([(x * w).sum() / n, (y * w).sum() / n], np.float32)
+def weighted_centroid(x, y, w, axis=None):
+    mass = np.maximum(w.sum(axis=axis), np.finfo(np.float32).eps)
+    return np.stack(
+        ((x * w).sum(axis=axis) / mass, (y * w).sum(axis=axis) / mass),
+        axis=-1,
+    ).astype(np.float32, copy=False)
 
 
 def measure_silhouette(im, x, y):
@@ -43,36 +46,47 @@ def measure_silhouette(im, x, y):
     )
     # Sample overlapping potential head lobes. Thick silhouette support,
     # radial separation, and compact eye contrast distinguish head from limbs.
-    candidates = []
-    scores = []
-    evidence = []
     n = max(7, math.ceil(math.pi * r / (r / 3)))
+    targets = []
     for angle in np.linspace(-math.pi * 1.08, math.pi * 0.08, n):
         d = np.array([math.cos(angle), math.sin(angle)], np.float32)
-        target = torso + d * r * (1.15 + 0.35 * aspect * abs(d[0]))
-        region = (
-            np.exp(-((x - target[0]) ** 2 + (y - target[1]) ** 2) / max(1.0, (0.48 * r) ** 2))
-            * alpha
-            * smoothstep(0.45, 0.85, rho)
-            * smoothstep(0, 0.3, dist / r)
+        targets.append(torso + d * r * (1.15 + 0.35 * aspect * abs(d[0])))
+    targets = np.asarray(targets)
+    # Evaluate the candidate lattice in one native array operation. The
+    # candidate axis is independent; the source pixel reductions are unchanged.
+    region = (
+        np.exp(
+            -((x - targets[:, 0, None, None]) ** 2 + (y - targets[:, 1, None, None]) ** 2)
+            / max(1.0, (0.48 * r) ** 2)
         )
-        h = weighted_centroid(x, y, region)
-        localeyes = eyes * np.exp(-((x - h[0]) ** 2 + (y - h[1]) ** 2) / max(1.0, (0.65 * r) ** 2))
-        strength = float(localeyes.sum())
+        * alpha
+        * smoothstep(0.45, 0.85, rho)
+        * smoothstep(0, 0.3, dist / r)
+    )
+    candidates = weighted_centroid(x, y, region, axis=(1, 2))
+    localeyes = eyes * np.exp(
+        -((x - candidates[:, 0, None, None]) ** 2 + (y - candidates[:, 1, None, None]) ** 2)
+        / max(1.0, (0.65 * r) ** 2)
+    )
+    strengths = localeyes.sum(axis=(1, 2))
+    centers = weighted_centroid(x, y, localeyes, axis=(1, 2))
+    # Preserve the scalar landmark update and its rounding behavior.
+    for i, (strength, e) in enumerate(zip(strengths, centers)):
+        strength = float(strength)
         if strength > 1e-7:
-            e = weighted_centroid(x, y, localeyes)
             v = torso - e
             e += v / max(float(np.linalg.norm(v)), 1.0) * r * 0.13
             w = strength / (strength + 0.2)
-            h = h * (1 - w) + e * w
+            candidates[i] = candidates[i] * (1 - w) + e * w
+    scores = []
+    evidence = [float(strength) for strength in strengths]
+    for h, thick, strength in zip(candidates, sample_fields(dist, candidates), evidence):
         v = (h - torso) / r
         separation = float(np.linalg.norm(v))
-        thick = float(sample_field(dist, h)) / r
+        thick = float(thick) / r
         shape = max(1e-4, (separation - 0.45) * max(thick, 0.0))
         orientation = (1 - aspect) * (-v[1]) + aspect * abs(v[0])
         scores.append(math.log(shape + 0.03) + orientation + 2 * math.log1p(strength * 5))
-        candidates.append(h)
-        evidence.append(strength)
     gray = np.rint(np.clip((0.75 * lum + 0.25) * alpha, 0, 1) * 255).astype(np.uint8)
     # Internal hands and overlapping limbs need not touch the silhouette.
     # Estimate their dark contrast against a broad local skin/background
@@ -120,24 +134,28 @@ def locate_crown_contact(g, head, r, offset=0.0):
         g["alpha"], locations.astype(np.float32), None, cv2.INTER_LINEAR,
         borderMode=cv2.BORDER_CONSTANT,
     )
-    contour = []
-    columns = []
-    for u, row in zip(transverse, samples):
-        hits = np.flatnonzero(row > 0.2)
-        if not len(hits):
-            continue
-        j = int(hits[np.argmin(np.abs(longitudinal[hits]))])
-        while j and row[j - 1] > 0.2:
-            j -= 1
-        edge = float(longitudinal[j])
-        if j:
-            edge -= (row[j] - 0.2) / (row[j] - row[j - 1])
-        columns.append(u)
-        contour.append(edge)
-    if not columns:
+    occupied = samples > 0.2
+    rows = np.flatnonzero(occupied.any(axis=1))
+    if not len(rows):
         return head.copy(), axis
-    u = np.asarray(columns)
-    v = np.asarray(contour)
+    hit = occupied[rows]
+    indices = np.arange(samples.shape[1])
+    nearest = np.argmin(np.where(hit, np.abs(longitudinal), np.inf), axis=1)
+    # The start of the selected contiguous run follows its last empty cell.
+    # Batched reductions replace both the row loop and its backward scan.
+    starts = np.max(
+        np.where(~hit & (indices < nearest[:, None]), indices + 1, 0), axis=1,
+    )
+    u = transverse[rows]
+    v = longitudinal[starts].copy()
+    interior = starts > 0
+    rr, j = rows[interior], starts[interior]
+    a, b = samples[rr, j], samples[rr, j - 1]
+    v[interior] -= (a - 0.2) / (a - b)
+    # A boundary sample previously entered the contour as a Python float.
+    # Retain the resulting dtype as well as the interpolated sample values.
+    if not interior.all():
+        v = v.astype(np.float64)
     target = float(np.clip(offset * r, u[0], u[-1]))
     weights = np.exp(-((u - target) / max(1.0, r * 0.4))**2)
     dx = u - np.average(u, weights=weights)
