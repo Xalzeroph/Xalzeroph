@@ -43,6 +43,7 @@ export function createAssetStore(root: string) {
   const write = writeIfChanged;
   const save = async (name: string, s: string) => {
     await write(path.join(directory, name), s);
+    sourceDigests.delete('assets/atelier/' + name);
     generated.add(name);
   };
   const pngCache = new Map<string, Promise<string>>();
@@ -173,7 +174,6 @@ export function createAssetStore(root: string) {
     resolveDelivery,
     recordDelivery,
     saveDelivery,
-    retainContentAddressed,
     png,
     dataUri,
     prune,

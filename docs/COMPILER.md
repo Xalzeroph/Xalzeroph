@@ -34,16 +34,16 @@ already active operations before propagating the original error.
 embeds raster textures and rewrites the final public references. It keeps
 animated documents independent where their browser clocks must remain
 independent, and merges eligible static images without changing their
-viewports. Animated delivery receipts are keyed by the renderer closure
-and complete independent programs, whose texture names identify
-immutable raster content. A hit retains the standalone delivery document
-and its texture dependencies without rebuilding or reading the final SVG.
-Only current receipts are retained; obsolete delivery documents follow the
-normal artifact pruning path.
+viewports. The artifact store owns all animated delivery receipts,
+including grouped visitor cards. A hit retains the standalone delivery
+document, its texture dependencies and exact measured metadata without
+rebuilding or reading the final SVG. Only current receipts are retained;
+obsolete delivery documents follow normal artifact pruning.
 
 ## State boundaries
 
 - `render-cache.json`: recipe fingerprints within `data/profile/`.
+- `delivery-cache.json`: source-program identities and materialized delivery metadata.
 - `build-inputs.json`: published stage input identities.
 - `assets/atelier/`: materialized visual products and raster encodings.
 - `.cache/`: disposable local and CI acceleration caches.
@@ -55,9 +55,3 @@ Source dependency traversal distinguishes authored local resources from
 mutable runtime snapshots and generated receipts. The latter are consumed
 by recipe data fingerprints, not included as source code. Acquisition and
 platform enrichment have independent invalidation and force decisions.
-
-The artifact store owns a published delivery receipt in `data/profile/delivery-cache.json`.
-An animated document is reused when its independent SVG content, delivery
-implementation signature and intrinsic sizing agree, and its materialized
-output and immutable texture dependencies exist. The receipt retains the
-exact byte and raster-work metrics used by the normal delivery report.
