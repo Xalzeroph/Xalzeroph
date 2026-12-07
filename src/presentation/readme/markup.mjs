@@ -36,7 +36,7 @@ const nativeArt = (key, alt, width, height, align = 'absmiddle') => {
   return '<picture>' + pictureSources(name, false) + '<img src="' +
     atelierUrl(name('desktop', 'light')) + '"' +
     (width == null ? '' : ' width="' + width + '"') +
-    (height ? ' height="' + height + '"') +
+    (height ? ' height="' + height + '"' : '') +
     ' align="' + align + '" alt="' + esc(alt) + '"></picture>';
 };
 const responsiveArt = (key, alt, align = 'absmiddle') => {
