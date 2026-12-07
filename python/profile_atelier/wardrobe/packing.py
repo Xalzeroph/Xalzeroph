@@ -7,6 +7,46 @@ from PIL import Image
 from .types import Placement
 
 
+def shelf_layout(sizes, crops, ordered, limit, reuse):
+    """Height-ordered shelf packing with logarithmic first-fit queries."""
+    n = len(sizes)
+    placements = [None] * n
+    shelves = []
+    top = right = 0
+    # Leaf i stores the free width on shelf i; internal nodes store maxima.
+    # Search the earliest fitting shelf without a linear scan.
+    leaves = 1 << (n - 1).bit_length()
+    free = [0] * (2 * leaves)
+    for i in ordered:
+        w, h = sizes[i]
+        if reuse and free[1] >= w:
+            node = 1
+            while node < leaves:
+                node *= 2
+                if free[node] < w:
+                    node += 1
+            j = node - leaves
+        elif not reuse and shelves and shelves[-1][1] + w <= limit:
+            j = len(shelves) - 1
+        else:
+            j = len(shelves)
+            shelves.append([top, 0])
+            top += h
+        y0, x0 = shelves[j]
+        x, y, X, Y = crops[i]
+        placements[i] = (x, y, X, Y, x0 + 2, y0 + 2)
+        cursor = x0 + w
+        shelves[j][1] = cursor
+        right = max(right, cursor)
+        if reuse:
+            node = leaves + j
+            free[node] = limit - cursor
+            while node > 1:
+                node //= 2
+                free[node] = max(free[node * 2], free[node * 2 + 1])
+    return right, top, placements
+
+
 def pack_texture_cells(
     unique: Sequence[Image.Image], pw: int, ph: int
 ) -> Iterator[tuple[int, int, list[Placement]]]:
@@ -51,27 +91,12 @@ def pack_texture_cells(
         for w in (math.sqrt(total), math.sqrt(total) + longest, best[0], longest)
     }
     for limit in sorted(widths):
-        cursor = 0
-        top = 0
-        shelf = 0
-        right = 0
-        placements = [None] * n
-        for i in ordered:
-            w, h = sizes[i]
-            if cursor + w > limit:
-                top += shelf
-                cursor = 0
-                shelf = 0
-            x, y, X, Y = crops[i]
-            placements[i] = (x, y, X, Y, cursor + 2, top + 2)
-            cursor += w
-            shelf = max(shelf, h)
-            right = max(right, cursor)
-        height = top + shelf
-        if height > 16383 or right > 16383 or max(right, height) > max(best[0], best[1]):
-            continue
-        if (right * height, max(right, height)) < (best[0] * best[1], max(best[0], best[1])):
-            best = (right, height, placements)
+        for reuse in (False, True):
+            right, height, placements = shelf_layout(sizes, crops, ordered, limit, reuse)
+            if height > 16383 or right > 16383 or max(right, height) > max(best[0], best[1]):
+                continue
+            if (right * height, max(right, height)) < (best[0] * best[1], max(best[0], best[1])):
+                best = (right, height, placements)
 
     yield best
     if best is not regular:
