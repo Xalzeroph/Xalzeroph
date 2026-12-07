@@ -108,81 +108,36 @@ const frameWindow = (c) => {
   return { x, y, w, h };
 };
 
-function clipTracks({ delivery, frames, samples, visible, orientations }, total, actorMotion, clipId) {
+const textureRef = (delivery) => '#naiwa-atlas-' + delivery.file.replace(/\.webp$/, '');
+
+function textureTrack(samples, visible, total, actorMotion, clipId) {
   const initial = visible[0][0] === 0 && visible[0][1] === 'inline';
   if (!initial) visible.push([0, 'none']);
-  const initialCell = frameCell(delivery, samples[0][1], frames);
-  const cells = new Map();
-  for (const [, frame] of samples)
-    if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame, frames));
-  const position = framePosition(initialCell),
-    bounds = framePath(initialCell);
-  const serialized = new Map(
-    [...cells].map(([frame, cell]) => [
-      frame,
-      { position: framePosition(cell), bounds: framePath(cell) },
-    ]),
-  );
-  const positionChanges = [...serialized.values()].some((cell) => cell.position !== position),
-    boundsChange = [...serialized.values()].some((cell) => cell.bounds !== bounds);
-  function* entries(select) {
-    for (const [at, frame] of samples)
-      yield [at, serialized.get(frame)[select]];
-  }
-  const texture = positionChanges
-    ? compileAnimationTrack('animateTransform', 'transform', entries('position'), total, {
-        type: 'translate',
-        discrete: true,
-      })
-    : '';
-  const initialDisplay = initial ? 'inline' : 'none',
-    display = compileAnimationTrack('animate', 'display', visible, total, { discrete: true });
+  const first = samples[0][1];
+  const initialDisplay = initial ? 'inline' : 'none';
+  const display = compileAnimationTrack('animate', 'display', visible, total, { discrete: true });
   const shared = initialDisplay === actorMotion.initial && display === actorMotion.display;
-  const ref = '#naiwa-atlas-' + delivery.file.replace(/\.webp$/, '');
-  const use =
-    '<use href="' +
-    ref +
-    '" xlink:href="' +
-    ref +
-    '" transform="translate(' +
-    framePosition(initialCell) +
-    ')">' +
-    texture +
-    '</use>';
-  // Fixed bounds retain the cheaper native viewport. Variable bounds
-  // use one discrete clip path on the same absolute texture clock.
-  const clipping = boundsChange
-    ? compileAnimationTrack('animate', 'd', entries('bounds'), total, { discrete: true })
-    : '';
-  const soleCell = !delivery.cells
-    ? delivery.columns * delivery.rows === 1
-    : delivery.cells.length === 1 &&
-      Math.abs(delivery.atlasWidth - initialCell[2]) < 1e-6 &&
-      Math.abs(delivery.atlasHeight - initialCell[3]) < 1e-6;
+  const track = (element, attribute, field, options) => compileAnimationTrack(
+    element, attribute, samples.map(([at, sample]) => [at, sample[field]]), total,
+    { discrete: true, ...options },
+  );
+  // A single actor owns one internal texture reference, one coordinate
+  // channel, one clip and one mirror. All change on the same native clock.
+  const ref = track('animate', 'href', 'ref');
+  const position = track('animateTransform', 'transform', 'position', { type: 'translate' });
+  const mirror = track('animateTransform', 'transform', 'facing', { type: 'scale' });
+  const clipping = track('animate', 'd', 'bounds');
+  const use = '<use href="' + first.ref + '" xlink:href="' + first.ref +
+    '" transform="translate(' + first.position + ')">' + ref + position + '</use>';
   const frame = clipping
-    ? '<defs><clipPath id="' +
-      clipId +
-      '" clipPathUnits="userSpaceOnUse"><path d="' +
-      bounds +
-      '">' +
-      clipping +
-      '</path></clipPath></defs><g clip-path="url(#' +
-      clipId +
-      ')">' +
-      use +
-      '</g>'
-    : soleCell
+    ? '<defs><clipPath id="' + clipId + '" clipPathUnits="userSpaceOnUse"><path d="' +
+      first.bounds + '">' + clipping + '</path></clipPath></defs><g clip-path="url(#' +
+      clipId + ')">' + use + '</g>'
+    : samples.every(([, sample]) => sample.unclipped)
       ? use
-      : frameViewport(frameWindow(initialCell), use);
-  // A mirror is a discrete state of the same texture, not a second image
-  // program. Keep orientation, clipping and sampling on one absolute clock.
-  const mirror = compileAnimationTrack('animateTransform', 'transform', orientations, total, {
-    type: 'scale', discrete: true,
-  });
-  const group = '<g' +
-    (shared ? '' : ' display="' + initialDisplay + '"') +
-    ' transform="scale(' + orientations[0][1] + ')">' + (shared ? '' : display) + mirror;
-  return group + frame + '</g>';
+      : frameViewport(frameWindow(first.cell), use);
+  return '<g' + (shared ? '' : ' display="' + initialDisplay + '"') +
+    ' transform="scale(' + first.facing + ')">' + (shared ? '' : display) + mirror + frame + '</g>';
 }
 
 export const actorClips = (actors) => [
@@ -204,39 +159,45 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
       const { runs, actions } = sampleMotionFootage(a.segments, manifest, motion),
         m = motionTracks(a.segments, duration),
         used = new Map(),
-        shade = [];
+        samples = [], visible = [], shade = [];
       const role = a.role ?? a.attire ?? 'native';
       for (const [j, run] of runs.entries()) {
         const clip = manifest.clips[run.clip];
         const pages = wardrobe[role]?.[run.clip],
           frames = manifest.frames[clip.file],
           facing = visualFacing(run);
-        let current = null;
-        // Texture visibility and the shadow follow exactly the same
-        // footage samples. Visit each native sample only once.
+        let started = false;
         for (const [at, frame] of footageFrames(actions[j])) {
+          if (!started) {
+            visible.push([at, 'inline']);
+            started = true;
+          }
           shade.push([at, shadowEllipse(frames[frame], clip.rasterScale, facing)]);
-          const delivery = pages?.get(frame) ?? clip, key = delivery.file;
-          let group = used.get(key);
-          if (!group) {
-            group = { delivery, frames, samples: [], visible: [], orientations: [] };
-            used.set(key, group);
-            textures.set(key, delivery);
+          const delivery = pages?.get(frame) ?? clip;
+          let cells = used.get(delivery);
+          if (!cells) {
+            cells = new Map();
+            used.set(delivery, cells);
+            textures.set(delivery.file, delivery);
           }
-          if (current !== group) {
-            if (current) current.visible.push([at, 'none']);
-            group.visible.push([at, 'inline']);
-            group.orientations.push([at, facing + ' 1']);
-            current = group;
+          if (!cells.has(frame)) {
+            const cell = frameCell(delivery, frame, frames);
+            const unclipped = !delivery.cells
+              ? delivery.columns * delivery.rows === 1
+              : delivery.cells.length === 1 &&
+                Math.abs(delivery.atlasWidth - cell[2]) < 1e-6 &&
+                Math.abs(delivery.atlasHeight - cell[3]) < 1e-6;
+            cells.set(frame, {
+              cell, ref: textureRef(delivery), position: framePosition(cell),
+              bounds: framePath(cell), unclipped,
+            });
           }
-          group.samples.push([at, frame]);
+          samples.push([at, { ...cells.get(frame), facing: facing + ' 1' }]);
         }
-        if (current) current.visible.push([run.at + run.duration, 'none']);
+        if (started) visible.push([run.at + run.duration, 'none']);
       }
-      const tracks = [...used].map(([key, group]) =>
-        clipTracks(group, duration, m,
-          'naiwa-clip-' + hash(JSON.stringify([a.id, key])).slice(0, 24)),
-      );
+      const track = textureTrack(samples, visible, duration, m,
+        'naiwa-clip-' + hash(JSON.stringify(a.id)).slice(0, 24));
       const wrap = (attrs, content) => (
         '<g' + attrs + ' display="' + m.initial + '">' + m.display +
         '<g transform="translate(' + m.p + ')">' + m.translate +
@@ -251,7 +212,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         (a.attire ? ' data-naiwa-attire="' + a.attire + '"' : '') +
         (a.anchored ? ' data-naiwa-anchored="true"' : '');
       shadows.push(wrap('', shadowMarkup(shade, duration)));
-      return wrap(attrs, tracks.join(''));
+      return wrap(attrs, track);
     })
     .join('');
   // Reduced-motion readers see the resident at its authored initial anchor.

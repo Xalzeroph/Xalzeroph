@@ -127,3 +127,14 @@ logical pose coordinates, frame clock and clip rectangles remain unchanged.
 Projection receipts live in the existing delivery store and retain the
 physical parent while a current surface uses the projected product. This
 reduces visitor payload without invalidating the physical encoder cache.
+
+## Actor-local animation program
+
+Every actor now owns a single discrete internal texture reference channel,
+translation channel and frame clip, rather than one animated visibility and
+geometry tree per physical atlas page. All channels use the original native
+clock and frame samples. The delivery linker qualifies references in SMIL
+`href` values alongside ordinary fragment references, so independent and
+shared documents retain the same resource identities. No external resource
+or script is required by the SVG. This reduces browser animation nodes and
+program bytes without changing the physical textures or sampling cadence.

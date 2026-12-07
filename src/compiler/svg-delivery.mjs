@@ -67,6 +67,11 @@ function qualifyScene(svg, prefix, textureIds) {
   return svg
     .replace(/(\bid=")([^"]+)"/g, (_, a, id) => a + lookup(id) + '"')
     .replace(/((?:\bxlink:)?\bhref="#)([^"]+)"/g, (_, a, id) => a + lookup(id) + '"')
+    .replace(/<animate\b[^>]*\battributeName="href"[^>]*>/g, (tag) =>
+      tag.replace(/\bvalues="([^"]*)"/g, (_, values) =>
+        'values="' + values.split(';').map(value =>
+          value.startsWith('#') ? '#' + lookup(value.slice(1)) : value,
+        ).join(';') + '"'))
     .replace(/url\(#([^)]+)\)/g, (_, id) => 'url(#' + lookup(id) + ')')
     .replace(
       /(\b(?:begin|end)=")([^"]*)"/g,
