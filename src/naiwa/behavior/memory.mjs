@@ -244,10 +244,12 @@ export function behavior(random, model, identity) {
   const wantsRest = (surface) => {
     const capacity =
       Math.max(0, surface.geometry.hi - surface.geometry.lo) / (2 * surface.geometry.radius);
-    return random() < ((1 - energy) * capacity) / (1 + capacity);
+    const arousal = Math.exp(2 * surface.activity.rank - 1 + disposition.activity);
+    // Fatigue competes with the opportunity to explore the available rail.
+    return random() < (1 - energy) / (1 + arousal * capacity);
   };
   const dwell = (surface) =>
-    weightedChoice(
+    (1 - energy) * weightedChoice(
       model.restSamples,
       (t) =>
         Math.exp(

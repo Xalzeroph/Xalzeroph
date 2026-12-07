@@ -79,6 +79,9 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
     let moving = 0,
       stationary = 0,
       longest = 0,
+      prone = 0,
+      longestProne = 0,
+      proneRun = 0,
       run = 0,
       end = -Infinity,
       last = null;
@@ -96,6 +99,11 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
         run = (last === s.name && Math.abs(end - v.at) < EPS ? run : 0) + v.duration;
         longest = Math.max(longest, run);
       }
+      if (v.clip === 'rest_prone') {
+        prone += v.duration;
+        proneRun = (last === s.name && Math.abs(end - v.at) < EPS ? proneRun : 0) + v.duration;
+        longestProne = Math.max(longestProne, proneRun);
+      } else proneRun = 0;
       end = v.at + v.duration;
       last = s.name;
     }
@@ -106,6 +114,8 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
       moving,
       stationary,
       longestStationary: longest,
+      prone,
+      longestProne,
       extraVisits: member.extraVisits ?? 0,
       excursions: member.excursions ?? 0,
       residual: member.slack ?? 0,

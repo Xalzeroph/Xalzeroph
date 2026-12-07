@@ -77,6 +77,18 @@ export function planMotionTimeline(
     add(s, 'rest_prone', p, p, Math.max(clips.rest_prone.duration, duration), true);
     play(s, 'rise_from_rest', p);
   };
+  // Returning to an anchor is a spatial constraint, not a time quota.
+  // Recover only when the agent is tired; otherwise use native upright gestures.
+  const settle = (s, p) => {
+    if (agent.wantsRest(s)) {
+      lie(s, p, agent.dwell(s));
+      return;
+    }
+    const actions = agent.choose(s, agent.dwell(s), model.graph.social.get('idle_belly'), p);
+    for (const item of actions)
+      play(s, typeof item === 'string' ? item : item.clip, p, typeof item === 'object' && item.reverse);
+    play(s, 'idle_belly', p);
+  };
   const travel = (s, from, to) => {
     const d = Math.hypot(to.x - from.x, to.y - from.y);
     if (d <= 1e-7) return;
@@ -171,11 +183,7 @@ export function planMotionTimeline(
   };
   const residentPatrol = (destinations) => {
     const s = index.get(residentHome.name),
-      idle = { ...s.home, face: 1 },
-      start = clock;
-    // Renewal balance: a resident spends at least as much time at its
-    // anchor as on the entire preceding excursion, including transfers.
-    const restAtHome = () => lie(s, idle, Math.max(agent.dwell(s), clock - start));
+      idle = { ...s.home, face: 1 };
     play(s, 'idle_belly', idle);
     const leg = (target, enter) => {
       const g = s.geometry,
@@ -232,7 +240,7 @@ export function planMotionTimeline(
     const entry = pose(side > 0 ? s.w - g.inset : g.inset, s.h + g.radius, side > 0 ? -90 : 90, -1);
     transfer(previous, s, exit, entry);
     leg(previous, true);
-    restAtHome();
+    settle(s, idle);
   };
   const localPatrol = () => {
     const s = plan[0],
@@ -274,7 +282,7 @@ export function planMotionTimeline(
     if (!departed)
       for (const v of agent.choose(s))
         play(s, typeof v === 'string' ? v : v.clip, idle, typeof v === 'object' && v.reverse);
-    lie(s, idle, agent.dwell(s));
+    settle(s, idle);
   };
   const residentVisits = new Map();
   if (residentHome && walkPlan.length > 1) {
@@ -343,8 +351,7 @@ export function planMotionTimeline(
       };
       // Renewal uses the same agent state and motion operators. Revisits
       // compete with new habitats rather than copying a previous animation.
-      const minimum = clips.idle_belly.duration + clips.lie_down.duration +
-        clips.rest_prone.duration + clips.rise_from_rest.duration;
+      const minimum = clips.crawl_down.duration + clips.crawl_up.duration + model.gaitPeriod;
       while (total - clock >= minimum) {
         const target = weightedChoice(
           domain,
@@ -356,13 +363,10 @@ export function planMotionTimeline(
       }
       const slack = Math.max(0, total - clock);
       if (slack > 1e-7) {
-        const slot = home.segments.findLast((v) => v.clip === 'rest_prone');
-        const end = slot.at + slot.duration;
-        for (const v of home.segments)
-          if (v !== slot && v.at >= end - 1e-7) v.at += slack;
-        slot.duration += slack;
-        slot.loop = true;
-        clock = total;
+        // The remaining interval stays upright and is available to the
+        // expression scheduler. It is not an artificial prone-rest extension.
+        const idle = { ...home.home, face: 1 };
+        add(home, 'idle_belly', idle, idle, slack, true);
       }
       return { duration: total, perches, excursions, extraVisits, slack };
     }
@@ -551,16 +555,16 @@ export function planMotionTimeline(
     const residual = Math.max(0, remaining);
     if (residual > 1e-7) {
       const slot = slots[0];
-      if (slot) {
-        const { v } = slot;
-        insert(v.at + v.duration, residual, v);
-        v.duration += residual;
-        v.loop = true;
-      } else if (portals.length) {
+      if (portals.length) {
         const p = portals.at(-1);
         p.duration += residual;
         clock += residual;
         remaining = 0;
+      } else if (slot) {
+        const { v } = slot;
+        insert(v.at + v.duration, residual, v);
+        v.duration += residual;
+        v.loop = true;
       } else throw Error('No legal terminal pose or portal');
     }
     for (const s of plan) s.segments.sort((a, b) => a.at - b.at);

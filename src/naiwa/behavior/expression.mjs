@@ -14,8 +14,7 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
     const use = new Map();
     const temperament = policy.dispositions.get(member.identity) ?? policy.dispositions.get(null);
     for (const surface of member.plan) {
-      const out = [],
-        sources = new Set(surface.segments.map((v) => clips[v.clip].source ?? v.clip));
+      const out = [];
       for (const v of surface.segments) {
         if (
           !idle.has(v.clip) ||
@@ -31,12 +30,7 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
         idleBefore += v.duration;
         if (v.clip === 'rest_prone') proneBefore += v.duration;
         const available = (socialGraph.get(v.clip) ?? [])
-          .filter((g) =>
-            g.sequence.every((item) => {
-              const name = typeof item === 'string' ? item : item.clip;
-              return clips[name].unique > 1 && sources.has(clips[name].source ?? name);
-            }),
-          )
+          .filter((g) => g.activity > 0)
           .map((g) => ({ gesture: g, key: JSON.stringify(g.sequence) }));
         const edge = member.home === surface.name ? clips[v.clip].duration : 0;
         const rank = policy.surfaceActivity.get(surface.name) ?? policy.activity.rank;
@@ -44,7 +38,7 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           v.duration,
           Math.max(
             v.at < EPS ? edge : 0,
-            v.clip === 'rest_prone' ? policy.restTime * Math.exp(0.5 - rank) : 0,
+            v.clip === 'rest_prone' ? clips.rest_prone.duration : 0,
           ),
         );
         const tail = v.at + v.duration >= total - EPS ? Math.min(edge, v.duration - lead) : 0;
@@ -67,11 +61,23 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
         );
         let energy = temperament.energy;
         while (end - at > EPS && available.length) {
-          const wait = Math.min(
-            end - at,
-            (-Math.log(Math.max(Number.EPSILON, random())) * policy.restTime) /
-              (arousal * Math.max(Number.EPSILON, energy)),
-          );
+          const remaining = end - at;
+          let shortest = Infinity;
+          for (const { gesture } of available) shortest = Math.min(shortest, gesture.duration);
+          if (remaining + EPS < shortest) break;
+          // Recovery during the wait increases the effective activation rate.
+          // Sample an integrated exponential hazard rather than freezing fatigue.
+          const mass = -Math.log(Math.max(Number.EPSILON, random())) / arousal;
+          const horizon = Math.max(0, (remaining - shortest) / policy.restTime);
+          const hazard = (t) => t + (1 - energy) * Math.expm1(-t);
+          if (hazard(horizon) < mass) break;
+          let lo = mass, hi = Math.min(horizon, mass + 1 - energy);
+          while ((hi - lo) * policy.restTime > 1 / clips[v.clip].fps) {
+            const mid = (lo + hi) / 2;
+            if (hazard(mid) < mass) lo = mid;
+            else hi = mid;
+          }
+          const wait = Math.min(remaining - shortest, hi * policy.restTime);
           hold(wait);
           energy = 1 - (1 - energy) * Math.exp(-wait / policy.restTime);
           let selected = null,
