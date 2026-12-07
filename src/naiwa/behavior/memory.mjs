@@ -214,10 +214,13 @@ export function behavior(random, model, identity) {
               (targeted.gift ?? 0) -
               (targeted.rest ?? 0)
             : 0;
+          // Attention favors investigation; an unresolved issue or failed
+          // run is not a celebration signal.
+          const effort = g.activity / model.activityScale;
           const expression = Math.exp(
-            ((2 * rank - 1 + disposition.activity + surface.activity.workflowPressure + direction) *
-              g.activity) /
-              model.activityScale,
+            (2 * rank - 1 + disposition.activity + surface.activity.workflowPressure + direction) *
+              effort +
+              (surface.activity.attention + surface.activity.maintenance) * (1 - effort),
           );
           return (
             (novelty * continuity * expression * resourcePreference(surface, pose, g.sequence)) /

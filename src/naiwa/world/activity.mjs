@@ -31,6 +31,16 @@ export function activityContext(snapshot) {
     };
   };
   const rank = (values, x) => empirical(values, x).rank;
+  const now = Date.parse(asOf);
+  const ageOf = (timestamp) => {
+    const time = Date.parse(timestamp);
+    return Number.isFinite(time) ? Math.max(0, (now - time) / 86400000) : Infinity;
+  };
+  const cadenceOf = (days) => {
+    const gaps = days.slice(1).map((d, i) => (d - days[i]) / 86400000);
+    return gaps.length ? gaps.reduce((n, d) => n + d, 0) / gaps.length : null;
+  };
+  const combine = (a, b) => a + (1 - a) * b;
   const daily = completed.map(([, n]) => n),
     active = daily.filter((n) => n > 0);
   const weekday = new Date(asOf + 'T00:00:00Z').getUTCDay();
@@ -57,6 +67,14 @@ export function activityContext(snapshot) {
     ['AchievementUnlocked', 'impact'],
     ['TopicEntered', 'about'],
   ]);
+  // Decay on observed cadence, not on workflow invocations. A partial
+  // contribution day is evidence of work already done, never a forecast.
+  const activeDates = completed.filter(([, n]) => n > 0).map(([day]) => Date.parse(day));
+  const cadence = cadenceOf(activeDates) ?? completed.length / Math.max(1, active.length);
+  const freshness = (timestamp) =>
+    Math.exp(-ageOf(timestamp) / Math.max(Number.EPSILON, cadence));
+  const today = snapshot.contributions.current.days.find(([day]) => day === asOf)?.[1] ?? 0;
+  const intraday = { date: asOf, count: today, rank: today > 0 ? rank(daily, today) : 0 };
   const observations = new Map(PROFILE_SECTIONS.map((s) => [s.id, new Map()]));
   const sharedEvents = new Map(),
     sharedByRepository = new Map();
@@ -131,13 +149,30 @@ export function activityContext(snapshot) {
   }
   // Join the existing event archive by repository identity, not display text.
   const repositoryEvents = new Map();
+  const sectionPulse = Object.fromEntries(PROFILE_SECTIONS.map((s) => [s.id, 0]));
+  const eventPulses = {};
+  const repositoryPulses = {};
+  const seenEvents = new Set();
   for (const event of snapshot.platform.events) {
+    if (seenEvents.has(event.id)) continue;
+    seenEvents.add(event.id);
+    const timestamp = event.dateKind === 'occurred' ? event.occurredAt : event.observedAt;
+    if (timestamp.slice(0, 10) > asOf) continue;
+    const pulse = freshness(timestamp);
+    const channel = ownership.get(event.type);
+    if (channel) sectionPulse[channel] = Math.max(sectionPulse[channel], pulse);
+    const previous = eventPulses[event.type];
+    if (!previous || pulse > previous.strength)
+      eventPulses[event.type] = { id: event.id, date: timestamp, strength: pulse };
     const raw =
       event.repository ?? event.release?.split('@')[0] ?? event.pullRequest?.split('#')[0];
     if (!raw) continue;
     const id = repos.get(raw) ?? raw.toLowerCase();
     if (!Object.hasOwn(repositories, id)) continue;
-    const day = (event.dateKind === 'occurred' ? event.occurredAt : event.observedAt).slice(0, 10);
+    const signal = (repositoryPulses[id] ??= { attention: 0, social: 0 });
+    signal.attention = Math.max(signal.attention, pulse);
+    if (isShared(event) || channel === 'impact') signal.social = Math.max(signal.social, pulse);
+    const day = timestamp.slice(0, 10);
     if (day >= asOf) continue;
     if (!repositoryEvents.has(id)) repositoryEvents.set(id, new Map());
     const series = repositoryEvents.get(id);
@@ -165,11 +200,10 @@ export function activityContext(snapshot) {
     ),
   };
   const workflow = {};
-  const activeDates = completed.filter(([, n]) => n > 0).map(([day]) => Date.parse(day));
   const activeGaps = activeDates.slice(1).map((day, i) => (day - activeDates[i]) / 86400000);
   for (const row of snapshot.platform.analytics.workflowHealth.byRepository) {
     const id = repos.get(row.repository);
-    if (!id || !row.completed || !row.latestAt) continue;
+    if (!id || !row.latestAt) continue;
     const age = Math.max(0, (Date.parse(asOf) - Date.parse(row.latestAt)) / 86400000);
     // A stale latest run has no claim to be a current failure. The
     // empirical survival function shrinks its effect toward neutrality.
@@ -179,8 +213,12 @@ export function activityContext(snapshot) {
     const reliability = row.completed / (row.completed + 1);
     const outcome =
       row.latestConclusion === 'success' ? 1 : row.latestConclusion === 'failure' ? -1 : 0;
+    const running = Boolean(row.latestStatus && row.latestStatus !== 'completed');
     const pressure = row.latestStatus === 'completed' ? outcome * freshness * reliability : 0;
     workflow[id] = {
+      latestStatus: row.latestStatus,
+      attention: running ? 1 : Math.abs(pressure),
+      maintenance: outcome < 0 ? -pressure : 0,
       age,
       freshness,
       reliability,
@@ -189,6 +227,26 @@ export function activityContext(snapshot) {
       source: 'platform.analytics.workflowHealth',
     };
   }
+  const githubRepositories = {};
+  const ownRepositories = new Map(
+    snapshot.repositories.source.map((r) => [r.fullName.toLowerCase(), r]),
+  );
+  for (const id of Object.keys(repositories)) {
+    const repo = ownRepositories.get(id);
+    const events = repositoryPulses[id] ?? { attention: 0, social: 0 };
+    const push = repo ? freshness(repo.pushedAt) : 0;
+    const issues = repo?.hasIssues ? (repo.openIssues ?? 0) : 0;
+    const issueLoad = issues / (1 + issues);
+    const run = workflow[id];
+    githubRepositories[id] = {
+      push,
+      issues,
+      maintenance: combine(issueLoad, run?.maintenance ?? 0),
+      attention: combine(combine(push, events.attention), run?.attention ?? 0),
+      social: events.social,
+    };
+  }
+  sectionPulse.evolution = Math.max(sectionPulse.evolution, intraday.rank);
   const links = {};
   for (const e of snapshot.platform.projectGraph.edges) {
     const a = repos.get(e.source),
@@ -256,6 +314,13 @@ export function activityContext(snapshot) {
     workflow,
     links,
     palettes,
+    github: {
+      cadence,
+      intraday,
+      sections: sectionPulse,
+      events: eventPulses,
+      repositories: githubRepositories,
+    },
   };
 }
 
@@ -299,7 +364,23 @@ export function surfaceActivity(entry, markup, context, byName) {
     social += signal.rank * weight;
     sharedEvidence += weight;
   }
-  for (const id of refs) workflowPressure += (context.workflow[id]?.pressure ?? 0) / refs.size;
+  let attention = context.github.sections[entry.scope] ?? 0,
+    maintenance = 0,
+    repositoryAttention = 0,
+    repositorySocial = 0;
+  for (const id of refs) {
+    workflowPressure += (context.workflow[id]?.pressure ?? 0) / refs.size;
+    const signal = context.github.repositories[id];
+    if (!signal) continue;
+    repositoryAttention += signal.attention / refs.size;
+    repositorySocial += signal.social / refs.size;
+    maintenance += signal.maintenance / refs.size;
+  }
+  attention = attention + (1 - attention) * repositoryAttention;
+  if (repositorySocial) {
+    social += repositorySocial;
+    sharedEvidence += repositorySocial;
+  }
   const visitor = context.visitor,
     habitat = entry.scope === 'preface';
   const linked = visitor && [...refs].reduce((n, id) => n + (visitor.repositories[id] ?? 0), 0);
@@ -342,6 +423,8 @@ export function surfaceActivity(entry, markup, context, byName) {
     sharedRank: social / sharedEvidence,
     sharedEvidence: sharedEvidence - 1,
     workflowPressure,
+    attention,
+    maintenance,
   };
 }
 
@@ -361,7 +444,9 @@ export function affinity(a, b, context) {
 export const visibilityPrior = (s) => 2 ** -s.entry.depth;
 
 export const interest = (s, previous, context) =>
-  visibilityPrior(s) * Math.exp(s.activity.rank - 0.5 + affinity(previous, s, context));
+  visibilityPrior(s) *
+  Math.exp(s.activity.rank - 0.5 + affinity(previous, s, context)) *
+  (1 + s.activity.attention + s.activity.maintenance);
 
 // A semantic habitat is independent of render offset, locale text and theme.
 export const habitatKeys = (s) =>

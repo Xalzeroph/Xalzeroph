@@ -646,6 +646,7 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
               ),
               surfaceSocial: new Map(surfaces.map((s) => [s.name, s.activity.sharedRank])),
               surfaceActivity: new Map(surfaces.map((s) => [s.name, s.activity.rank])),
+              surfaceSignals: new Map(surfaces.map((s) => [s.name, s.activity])),
               habitatKeys: new Map(surfaces.map((s) => [s.name, habitatKeys(s)])),
             },
             surfaces,

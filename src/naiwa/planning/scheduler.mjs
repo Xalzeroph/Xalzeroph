@@ -964,7 +964,10 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
         hold(lead);
         // A stationary interval is a renewal process, not a gesture packing
         // problem. Sample actual quiet time between expressive movements.
-        const arousal = Math.exp(2 * rank - 1 + temperament.activity);
+        const signal = policy.surfaceSignals.get(surface.name);
+        const arousal = Math.exp(
+          2 * rank - 1 + temperament.activity + signal.attention - signal.maintenance,
+        );
         let energy = temperament.energy;
         while (end - at > EPS && available.length) {
           const wait = Math.min(
