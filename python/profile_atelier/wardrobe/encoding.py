@@ -10,6 +10,32 @@ from .packing import assemble_texture_cells, pack_texture_cells
 from .types import EncodedTexture, RegisteredFrame, SourceClip, TextureRequest
 
 
+def translated_cells(cells, frame_slots, pw, ph):
+    """Share identical visible patches without changing their frame origins."""
+    patches = []
+    mappings = []
+    known = {}
+    for cell in cells:
+        box = cell.getchannel("A").getbbox() or (0, 0, 1, 1)
+        patch = cell.crop(box)
+        fingerprint = (patch.size, hashlib.blake2b(patch.tobytes(), digest_size=32).digest())
+        slot = known.get(fingerprint)
+        if slot is None:
+            slot = len(patches)
+            known[fingerprint] = slot
+            patches.append(patch)
+        gx, gy = min(2, pw - patch.width), min(2, ph - patch.height)
+        mappings.append((slot, box[0] - gx, box[1] - gy))
+    if len(patches) == len(cells):
+        return None
+    canonical = []
+    for patch in patches:
+        frame = Image.new("RGBA", (pw, ph))
+        frame.paste(patch, (min(2, pw - patch.width), min(2, ph - patch.height)))
+        canonical.append(frame)
+    return canonical, [mappings[slot] for slot in frame_slots]
+
+
 def encode_texture_request(
     item: tuple[str, TextureRequest],
     frames: list[RegisteredFrame],
@@ -176,25 +202,34 @@ def encode_texture_request(
             compact.append(cell)
             representative = displayed(cell)
         compact_slots.append(len(compact) - 1)
-    representations = [(unique, unique_slots)]
+    base_representations = [(unique, unique_slots)]
     if len(compact) < len(unique):
-        representations.insert(
+        base_representations.insert(
             0, (compact, [compact_slots[i] for i in unique_slots])
         )
+    # Exact translation reuse is independent of the temporal approximation.
+    # Evaluate smaller physical atlases first, retaining the unshifted
+    # representation as a rate baseline. Logical frames retain their offsets.
+    representations = []
+    for cells, frame_slots in base_representations:
+        translated = translated_cells(cells, frame_slots, pw, ph)
+        if translated is not None:
+            representations.append(translated)
+        representations.append((cells, [(slot, 0, 0) for slot in frame_slots]))
 
     def encode_layout(atlas, placements, frame_slots):
         comparisons = {}
-        for slot, ref in zip(frame_slots, reference):
-            comparisons.setdefault(placements[slot], []).append(ref)
+        for (slot, dx, dy), ref in zip(frame_slots, reference):
+            comparisons.setdefault((*placements[slot], dx, dy), []).append(ref)
         alpha = atlas.getchannel("A")
 
         def restored(decoded, cell):
-            x, y, X, Y, ax, ay = cell
+            x, y, X, Y, ax, ay, dx, dy = cell
             patch = decoded.crop((ax, ay, ax + X - x, ay + Y - y))
-            if (x, y, X, Y) == (0, 0, pw, ph):
+            if (x + dx, y + dy, X + dx, Y + dy) == (0, 0, pw, ph):
                 return patch
             frame = Image.new("RGBA", (pw, ph))
-            frame.paste(patch, (x, y))
+            frame.paste(patch, (x + dx, y + dy))
             return frame
 
         def acceptable(decoded):
@@ -285,7 +320,9 @@ def encode_texture_request(
                 best = (cost, data, atlas.size, placements, frame_slots)
             del atlas
     _, data, atlas_size, placements, frame_slots = best
-    slots = [frame_slots[i] for i in master_slots]
+    geometry = list(dict.fromkeys(frame_slots))
+    geometry_slots = {cell: i for i, cell in enumerate(geometry)}
+    slots = [geometry_slots[frame_slots[i]] for i in master_slots]
     if role == "native" and density == master:
         if (
             len(data) >= original_size
@@ -296,17 +333,17 @@ def encode_texture_request(
     sx, sy = w / pw, h / ph
     # Frame geometry and atlas translation share one exact logical
     # lattice. The renderer needs only these six numbers per distinct cell.
-    cell_geometry = [
-        [
-            x + cx * sx,
-            y + cy * sy,
+    cell_geometry = []
+    for slot, dx, dy in geometry:
+        cx, cy, X, Y, ax, ay = placements[slot]
+        cell_geometry.append([
+            x + (cx + dx) * sx,
+            y + (cy + dy) * sy,
             (X - cx) * sx,
             (Y - cy) * sy,
-            x + (cx - ax) * sx,
-            y + (cy - ay) * sy,
-        ]
-        for cx, cy, X, Y, ax, ay in placements
-    ]
+            x + (cx + dx - ax) * sx,
+            y + (cy + dy - ay) * sy,
+        ])
     return (
         key,
         {
