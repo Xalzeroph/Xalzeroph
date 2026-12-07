@@ -921,19 +921,10 @@ export function createPanelRenderer(model, assets) {
       A = P.analytics;
     const rows = [
       [
-        T(l, 'Adoption', '采用'),
-        [
-          [D.repositories.totals.stars, 'Stars', '星标'],
-          [D.repositories.totals.forks, 'Forks', '派生'],
-          [A.adoption.subscribers, 'Watchers', '订阅'],
-        ],
-      ],
-      [
-        T(l, 'Recognition', '认可'),
+        T(l, 'Community', '社区'),
         [
           [I.followers, 'Followers', '关注者'],
           [I.following, 'Following', '正在关注'],
-          [D.achievements.length, 'Achievements', '成就类型'],
         ],
       ],
     ];
@@ -948,7 +939,7 @@ export function createPanelRenderer(model, assets) {
       b += seam(d, y);
       y += ty.heading + g.close;
     }
-    return svg(w, Math.ceil(y - g.headingLead + g.close), T(l, 'Impact overview', '影响力概览'), b);
+    return svg(w, Math.ceil(y - g.headingLead + g.close), T(l, 'Community', '社区'), b);
   }
 
   const dataPanel = (kind, l, theme, mobile, domain) =>

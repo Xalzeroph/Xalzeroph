@@ -24,6 +24,9 @@ import {
   centered,
   details,
   anchor,
+  semanticLink,
+  semanticItem,
+  inlineFields,
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,
@@ -225,7 +228,7 @@ export function createNativeRenderer(model) {
           ? '<p><strong>' +
             nativeIcon('package') +
             ' &nbsp;' +
-            esc(r.name + ' · ' + T(l, 'Dependency files', '依赖文件')) +
+            anchor(T(l, 'Dependency files', '依赖文件'), sourceTreeUrl(r)) +
             '</strong></p><ul>' +
             manifests
               .map(
@@ -267,7 +270,7 @@ export function createNativeRenderer(model) {
               heading: repo,
               icon: 'tag',
               rows: rows.map((v) => ({
-                ...record(v.name || repo + ' ' + v.tag, v.url, [v.tag], '', [], 'tag'),
+                ...record(v.name || v.tag, v.url, v.name && v.name !== v.tag ? [v.tag] : [], '', [], 'tag'),
                 when: date(v.published_at),
                 status: {
                   label: v.prerelease ? T(l, 'Pre-release', '预发布') : T(l, 'Release', '正式发布'),
@@ -305,15 +308,11 @@ export function createNativeRenderer(model) {
             : sourceTreeUrl(r) + '/' + v.path.split('/').map(encodeURIComponent).join('/');
       const fraction = tree.files ? v.files / tree.files : 0,
         percent = (100 * fraction).toFixed(1) + '%';
-      const share =
-        dataBar('systems', [{ fraction, tone: 'accent' }], num(v.files) + ' / ' + num(tree.files)) +
-        '&nbsp;' +
-        percent;
       return [
-        nativeIcon(v.path === '.' ? 'file' : 'file-directory') + '&nbsp;' + anchor(name, href),
+        semanticItem(v.path === '.' ? 'file' : 'file-directory', name, href),
         num(v.files),
         num(v.bytes),
-        share,
+        percent,
       ];
     });
     rows.push([
@@ -338,10 +337,10 @@ export function createNativeRenderer(model) {
           t('Repository files and sizes', '仓库文件与大小'),
           nativeTable(
             [
-              { label: t('Repository / path', '仓库／路径'), width: '43%', valign: 'top' },
+              { label: t('Repository / path', '仓库／路径'), width: '50%', valign: 'top' },
               { label: t('Files', '文件数'), width: '13%', align: 'right' },
-              { label: t('Bytes', '字节数'), width: '19%', align: 'right' },
-              { label: t('File share', '文件占比'), width: '25%', align: 'right' },
+              { label: t('Bytes', '字节数'), width: '22%', align: 'right' },
+              { label: t('File share', '文件占比'), width: '15%', align: 'right' },
             ],
             groups,
           ),
@@ -354,6 +353,7 @@ export function createNativeRenderer(model) {
     if (v.upstream) {
       links.push({
         icon: 'repo-forked',
+        role: 'upstream',
         label: t('Forked from', '派生自'),
         title: v.upstream.name,
         url: v.upstream.url,
@@ -372,18 +372,27 @@ export function createNativeRenderer(model) {
       if (release)
         links.push({
           icon: 'tag',
+          role: 'metric',
           label: t('Latest release', '最新版本'),
           title: release.tag,
           url: release.url,
           meta: date(release.published_at),
         });
-      if (v.homepage && v.homepage !== v.url)
-        links.push({
-          icon: 'link-external',
-          label: t('Website / docs', '网站／文档'),
-          title: v.homepage,
-          url: v.homepage,
-        });
+      if (v.homepage && v.homepage !== v.url) {
+        const target = URL.canParse(v.homepage) ? new URL(v.homepage) : null;
+        const route = target?.pathname.split('/').filter(Boolean) ?? [];
+        const hub = target?.hostname === 'huggingface.co';
+        const label = hub && route[0] === 'datasets'
+          ? t('Dataset', '数据集')
+          : hub && route[0] === 'spaces'
+            ? t('Space', '交互空间')
+            : route.includes('docs') || target?.hostname.startsWith('docs.') || route.includes('documentation')
+              ? t('Docs', '文档')
+              : hub && route.length === 2
+                ? t('Model', '模型')
+                : t('Website', '网站');
+        links.push({ icon: 'link-external', role: 'metric', label, title: label, url: v.homepage });
+      }
     }
     return links;
   };
@@ -416,12 +425,8 @@ export function createNativeRenderer(model) {
   // No linked image, detached action rail, fixed card height or layout table.
   const languageKey = (language) =>
     'language-dot-' + hash(language).slice(0, 16);
-  const resourceMetadataItem = (art, label, href = '', title = '') => {
-    const content = art + '&nbsp;' + esc(label);
-    return href
-      ? '<a href="' + esc(href) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + content + '</a>'
-      : content;
-  };
+  const resourceMetadataItem = (art, label, href = '', title = '') =>
+    semanticLink(art + '&nbsp;' + esc(label), href, title);
   const isRepo = (v) => v.kind === 'project' || v.kind === 'contribution';
   const isHubWork = (v) => ['model', 'dataset', 'space'].includes(v.kind);
   // Resource headings share a single optical coordinate system. GitHub's native
@@ -498,7 +503,7 @@ export function createNativeRenderer(model) {
     resourceTitles.set(key, { glyph, label, state });
     const alt = label + (state ? ' · ' + state : '');
     const art = responsiveArt(key, alt);
-    return '<div>' + (href ? '<a href="' + esc(href) + '">' + art + '</a>' : art) + '</div>';
+    return '<div>' + semanticLink(art, href) + '</div>';
   }
   // Keep the description directly below its heading, even when disclosed.
   function resourceMarkup(v, l, links) {
@@ -508,7 +513,7 @@ export function createNativeRenderer(model) {
     const glyph = resourceIcon(v);
     const state = repo
       ? [
-          v.repositoryClass === 'forked' ? t('Fork', '派生') : t('Public', '公开'),
+          t('Public', '公开'),
           v.archived ? t('Archived', '已归档') : '',
         ]
           .filter(Boolean)
@@ -545,26 +550,38 @@ export function createNativeRenderer(model) {
       if (v.likes != null)
         fields.push(resourceMetadataItem(nativeIcon('heart'), num(v.likes) + ' ' + t('likes', '点赞')));
     }
-    if (v.license) fields.push(resourceMetadataItem(nativeIcon('law'), v.license));
-    fields.push(...(v.metadata || []).filter(Boolean).map(esc));
+    if (v.license)
+      fields.push(semanticItem('law', v.license, repo && v.license !== 'NOASSERTION' ? 'https://spdx.org/licenses/' + encodeURIComponent(v.license) + '.html' : ''));
+    if (v.kind === 'publication' && v.doi) {
+      const doiUrl = 'https://doi.org/' + v.doi;
+      fields.push(semanticItem('link-external', 'DOI: ' + v.doi, v.url === doiUrl ? '' : doiUrl));
+    }
+    fields.push(...new Set((v.metadata || []).filter((value) =>
+      value && !(v.kind === 'publication' && v.date && String(value) === String(v.date).slice(0, 4)),
+    ).map(esc)));
     if (v.kind === 'project' && now.building?.repository === v.title)
-      fields.push(esc(t('Last push', '最近推送') + ' ' + date(now.building.pushedAt)));
-    if (v.date && !repo) fields.push(esc(date(v.date)));
-    const related = links.map(
-      (x) =>
-        nativeIcon(x.icon) +
-        '&nbsp;' +
-        esc(x.label) +
-        ' ' +
-        anchor(x.title, x.url) +
-        (x.meta ? ' · ' + esc(x.meta) : ''),
-    );
+      fields.push(semanticItem('clock', t('Last push', '最近推送') + ' ' + date(now.building.pushedAt)));
+    if (v.date && !repo) fields.push(semanticItem('clock', date(v.date)));
+    const upstream = links.find((x) => x.role === 'upstream');
+    const sourceBlock = upstream
+      ? '<div><sub>' + esc(upstream.label) + ' ' + anchor(upstream.title, upstream.url) + '</sub></div>'
+      : '';
+    const related = [];
+    for (const x of links) {
+      if (x.role === 'upstream') continue;
+      if (x.role === 'metric') {
+        fields.push(semanticItem(x.icon, x.title, x.url, [x.label, x.meta].filter(Boolean).join(' · ')));
+      } else {
+        related.push(semanticItem(x.icon, x.title, x.url, x.label) +
+          ' <sub>' + esc([x.label, x.meta].filter(Boolean).join(' · ')) + '</sub>');
+      }
+    }
     let description = String(v.description || '')
       .replace(/\s+/g, ' ')
       .trim();
     const descLines = split(description, PROFILE_RESOURCE_DENSITY.descriptionLineUnits);
     const compact = descLines.length <= PROFILE_RESOURCE_DENSITY.descriptionVisibleLines;
-    const metadata = fields.join(' &#8194; ');
+    const metadata = inlineFields(fields);
     const disclosure = !compact
       ? '<details><summary>' +
         esc(descLines.slice(0, PROFILE_RESOURCE_DENSITY.descriptionVisibleLines).join(' ')) +
@@ -583,7 +600,7 @@ export function createNativeRenderer(model) {
     const relatedBlock = related.length ? '<div>' + related.join('<br>\n') + '</div>' : '';
     // Float the transparent intrinsic-width anchor so it does not create a
     // trailing text line. All content remains in its original card.
-    return [title, descriptionBlock, metadataBlock, relatedBlock, surfaceWidth('right')]
+    return [title, sourceBlock, descriptionBlock, metadataBlock, relatedBlock, surfaceWidth('right')]
       .filter(Boolean)
       .join('\n');
   }
@@ -596,30 +613,14 @@ export function createNativeRenderer(model) {
       .join('\n\n');
   }
   function achievementGrid() {
-    return (
-      centered(
-        D.achievements
-          .map(
-            (a) =>
-              '<a href="' +
-              esc(a.url) +
-              '"><img src="' +
-              esc(a.imageUrl) +
-              '" width="' + PROFILE_NATIVE_LAYOUT.achievementSize + '" height="' + PROFILE_NATIVE_LAYOUT.achievementSize + '" alt="' +
-              esc(a.name + ' ×' + (a.multiplier || 1)) +
-              '" title="' +
-              esc(a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : '')) +
-              '"></a>',
-          )
-          .join(' &nbsp; '),
-      ) +
-      '\n\n' +
-      centered(
-        D.achievements
-          .map((a) => anchor(a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : ''), a.url))
-          .join(' &nbsp; · &nbsp; '),
-      )
-    );
+    return D.achievements.length
+      ? centered(inlineFields(D.achievements.map((a) => {
+          const label = a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : '');
+          const art = '<img src="' + esc(a.imageUrl) + '" width="' + PROFILE_NATIVE_LAYOUT.achievementSize +
+            '" height="' + PROFILE_NATIVE_LAYOUT.achievementSize + '" align="absmiddle" alt="">';
+          return semanticLink(art + '&nbsp;' + esc(label), a.url, label);
+        })))
+      : '';
   }
   function workCatalog(l) {
     const t = (a, b) => T(l, a, b),
@@ -682,39 +683,18 @@ export function createNativeRenderer(model) {
         profile = 'https://huggingface.co/' + encodeURIComponent(author);
       rows.push(editorialHeading(3, 'Hugging Face', { href: profile }));
       const categories = HUB_TYPES;
-      rows.push(
-        '<p align="left">' +
-          categories
-            .map(([kind, en, zh, endpoint]) => {
-              const n = (byKind.get(kind) || []).length,
-                unavailable = P.works.hub.unavailable.includes(kind);
-              return (
-                '<strong>' +
-                anchor(
-                  t(en, zh) + ' · ' + (unavailable ? '—' : num(n)),
-                  'https://huggingface.co/' + endpoint + '?author=' + encodeURIComponent(author),
-                ) +
-                '</strong>'
-              );
-            })
-            .join(' &nbsp; · &nbsp; ') +
-          '</p>',
-      );
+      const empty = [];
       for (const [kind, en, zh, endpoint] of categories) {
         const group = byKind.get(kind) || [];
+        const href = 'https://huggingface.co/' + endpoint + '?author=' + encodeURIComponent(author);
         if (group.length)
-          rows.push(
-            groupFrame(
-              label(
-                t(en, zh),
-                group.length,
-                'https://huggingface.co/' + endpoint + '?author=' + encodeURIComponent(author),
-              ) +
-                '\n\n' +
-                resourceCollection(group, l, relatedWorkLinks),
-            ),
-          );
+          rows.push(groupFrame(label(t(en, zh), group.length, href) + '\n\n' +
+            resourceCollection(group, l, relatedWorkLinks)));
+        else
+          empty.push(anchor(t(en, zh), href) + ' · ' +
+            (P.works.hub.unavailable.includes(kind) ? '—' : num(0)));
       }
+      if (empty.length) rows.push('<p><sub>' + inlineFields(empty) + '</sub></p>');
     }
     return rows.join('\n\n');
   }

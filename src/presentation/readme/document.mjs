@@ -6,6 +6,8 @@ import {
   centered,
   details,
   anchor,
+  semanticLink,
+  inlineFields,
   sourceTreeUrl,
   groupFrame,
   chapterFrame,
@@ -86,8 +88,8 @@ export function renderReadme(l, brand, model, native, identity) {
       achievements ? editorialHeading(3, t('Achievements', '成就')) : '',
       achievements ? groupFrame(achievements) : '',
       details(
-        t('Impact overview', '影响力概览'),
-        picture('impact-overview-' + l, t('Impact overview', '影响力概览')),
+        t('Community', '社区'),
+        picture('impact-overview-' + l, t('Community', '社区')),
       ),
       picture('health-' + l, t('Workflow status', '工作流状态')),
       healthRows.length ? editorialHeading(3, t('Workflow runs', '工作流运行记录')) : '',
@@ -123,7 +125,7 @@ export function renderReadme(l, brand, model, native, identity) {
   return (
     [
       brand.hero,
-      languageRail(),
+      languageRail(l),
       brand.links,
       model.livingTraces?.issue ? livingTracesSection(l, I, model.livingTraces) : '',
       navRail(l),
@@ -132,23 +134,14 @@ export function renderReadme(l, brand, model, native, identity) {
         heading(i + 1, s[l], l, s.id),
         chapterFrame(sections[s.id]),
       ]),
-      '<p align="center"><a href="' +
-        I.profileUrl +
-        '/' +
-        I.login +
-        '/actions/workflows/update-profile.yml"><img src="' +
-        I.profileUrl +
-        '/' +
-        I.login +
-        '/actions/workflows/update-profile.yml/badge.svg?branch=main" height="22" alt="Profile updater"></a></p>',
-      centered(
-        '<sub>' +
-          anchor(
-            t('Automatically updated from public data.', '基于公开数据自动更新。'),
-            './profile-data.json',
-          ) +
-          '</sub>',
-      ),
+      centered(inlineFields([
+        semanticLink('<img src="' + esc(I.profileUrl + '/' + I.login +
+          '/actions/workflows/update-profile.yml/badge.svg?branch=main') +
+          '" height="22" align="absmiddle" alt="Profile updater">', I.profileUrl + '/' + I.login +
+          '/actions/workflows/update-profile.yml'),
+        '<sub>' + anchor(t('Automatically updated from public data.', '基于公开数据自动更新。'),
+          './profile-data.json') + '</sub>',
+      ])),
       brand.footer,
     ]
       .filter(Boolean)

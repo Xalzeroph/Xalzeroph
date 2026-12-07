@@ -22,8 +22,12 @@ function railMarkup(items, render) {
 const details = (name, body) =>
   '<details>\n<summary><b>' + esc(name) + '</b></summary>\n\n' + body + '\n\n</details>';
 // Native links stay on their actual semantic objects. Aggregate artwork never acts as a fake multi-link surface.
-const anchor = (label, href) =>
-  href ? '<a href="' + esc(href) + '">' + esc(label) + '</a>' : esc(label);
+const semanticLink = (content, href, title = '') =>
+  href
+    ? '<a href="' + esc(href) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + content + '</a>'
+    : content;
+const anchor = (label, href) => semanticLink(esc(label), href);
+const inlineFields = (items) => items.filter(Boolean).join(' &#8194; ');
 const sourceTreeUrl = (r) => r.url + '/tree/' + encodeURIComponent(r.defaultBranch);
 const sourceFileUrl = (r, file) =>
   r.url +
@@ -47,6 +51,8 @@ const responsiveArt = (key, alt, align = 'absmiddle') => {
 };
 const nativeIcon = (name, size = PROFILE_NATIVE_LAYOUT.iconSize) =>
   nativeArt(nativeIconKey(name), '', size, size);
+const semanticItem = (icon, label, href = '', title = '') =>
+  semanticLink(nativeIcon(icon) + '&nbsp;' + esc(label), href, title);
 const record = (title, href, meta = [], description = '', related = [], icon = 'file') => ({
   title,
   href,
@@ -146,26 +152,22 @@ function nativeTable(columns, groups, { header = true, id } = {}) {
   );
 }
 function recordCells(v, kind) {
-  const title = nativeIcon(v.icon) + '&nbsp;<strong>' + anchor(v.title, v.href) + '</strong>';
+  const title = '<strong>' + semanticItem(v.icon, v.title, v.href) + '</strong>';
   const related = v.related.map(
     (r) => anchor(r.title, r.href) + (r.meta?.length ? ' · ' + r.meta.map(esc).join(' · ') : ''),
   );
   const main = [title, v.description ? esc(v.description) : '', ...related]
     .filter(Boolean)
     .join('<br>\n');
-  const context = v.meta.map(esc).join(' · '),
-    status = v.status ? statusBadge(v.status.label, v.status.tone) : '';
-  if (kind === 'pr')
-    return [[main, context].filter(Boolean).join('<br>'), status, esc(v.when || '')];
-  if (kind === 'release')
-    return [[main, context].filter(Boolean).join('<br>'), status, esc(v.when || '')];
+  const context = v.meta.map(esc).join(' · ');
+  const status = v.status ? esc(v.status.label) : '';
+  const when = esc(v.when || '');
+  if (kind === 'pr' || kind === 'release')
+    return [[main, inlineFields([context, status])].filter(Boolean).join('<br>'), when];
   if (kind === 'workflow')
-    return [
-      main,
-      [status, esc(v.when || '')].filter(Boolean).join('<br>'),
-      [v.bar, context].filter(Boolean).join('<br>'),
-    ];
-  if (kind === 'timeline') return [esc(v.when || ''), main, context];
+    return [[main, inlineFields([status, when])].filter(Boolean).join('<br>'),
+      [v.bar, context].filter(Boolean).join('<br>')];
+  if (kind === 'timeline') return [when, [main, context].filter(Boolean).join('<br>')];
   return [main, context];
 }
 function recordTable(groups, l, kind = 'generic') {
@@ -180,33 +182,29 @@ function recordTable(groups, l, kind = 'generic') {
     pr: {
       domain: 'relations',
       columns: [
-        column('Pull request', '合并请求', '65%', 'left', 'top'),
-        column('Status', '状态', '17%'),
-        column('Date', '日期', '18%'),
+        column('Pull request', '合并请求', '78%', 'left', 'top'),
+        column('Date', '日期', '22%'),
       ],
     },
     release: {
       domain: 'systems',
       columns: [
-        column('Release', '版本', '60%', 'left', 'top'),
-        column('Status', '状态', '22%'),
-        column('Published', '发布日期', '18%'),
+        column('Release', '版本', '78%', 'left', 'top'),
+        column('Published', '发布日期', '22%'),
       ],
     },
     workflow: {
       domain: 'health',
       columns: [
-        column('Repository / workflow', '仓库／工作流', '43%', 'left', 'top'),
-        column('Latest run', '最近运行', '22%'),
-        column('Run results', '运行结果', '35%'),
+        column('Repository / latest run', '仓库／最近运行', '58%', 'left', 'top'),
+        column('Run results', '运行结果', '42%'),
       ],
     },
     timeline: {
       domain: 'evolution',
       columns: [
         column('Date', '日期', '22%'),
-        column('Event', '事件', '53%', 'left', 'top'),
-        column('Type', '类别', '25%'),
+        column('Event', '事件', '78%', 'left', 'top'),
       ],
     },
     generic: {
@@ -237,6 +235,9 @@ export {
   railMarkup,
   details,
   anchor,
+  semanticLink,
+  semanticItem,
+  inlineFields,
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,

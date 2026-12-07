@@ -22,7 +22,7 @@ import {
   labelLines,
   surfaceFrame,
 } from '../svg/primitives.mjs';
-import { picture, centered, details } from '../readme/markup.mjs';
+import { picture, centered, details, inlineFields, semanticItem } from '../readme/markup.mjs';
 // Reuse the existing mature animated astronomical field. Select only astronomical objects
 // and their definitions; the earlier identity layout is no longer a second presentation.
 function topLevel(source) {
@@ -575,16 +575,12 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
             '数学结构是认识自然与构建工程系统的共同语言。科学发现并描述结构，工程运用结构来设计和构建系统。',
           ),
         ),
-        [I.location, I.company, I.hireable ? t('Open to work', '开放合作') : null].filter(Boolean)
-          .length
-          ? centered(
-              '<sub>' +
-                [I.location, I.company, I.hireable ? t('Open to work', '开放合作') : null]
-                  .filter(Boolean)
-                  .map(esc)
-                  .join(' · ') +
-                '</sub>',
-            )
+        I.location || I.company || I.hireable
+          ? centered('<sub>' + inlineFields([
+              I.location ? semanticItem('globe', I.location) : '',
+              I.company ? semanticItem('person', I.company) : '',
+              I.hireable ? semanticItem('check-circle-fill', t('Open to work', '开放合作')) : '',
+            ]) + '</sub>')
           : '',
         details(
           t('X / ZERO / ALEPH', 'X / ZERO / ALEPH'),
