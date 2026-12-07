@@ -18,6 +18,7 @@
     "profile:update": "node src/cli/update.mjs",
     "profile:platform": "uv run --locked node src/cli/enrich.mjs",
     "profile:render": "uv run --locked node src/cli/render.mjs",
+    "profile:build": "uv run --locked python -m profile_atelier.build all",
     "profile:validate": "node src/cli/validate-snapshot.mjs && node src/cli/validate-profile.mjs && node src/cli/validate-platform.mjs",
     "profile:brand": "node src/cli/update-icons.mjs",
     "profile:qa": "bash tools/visual-regression.sh",

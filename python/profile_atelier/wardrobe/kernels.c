@@ -69,3 +69,26 @@ API void joint_pass(size_t n, const double *transition, const double *drive,
     }
     state[0] = a; state[1] = b;
 }
+
+
+/* The sorted depth order is per pixel. Fuse all layer gathers and the
+ * Porter-Duff recurrence without constructing intermediate image planes. */
+#define COMPOSE(NAME, A, T) \
+API void NAME(size_t layers, size_t pixels, const ptrdiff_t *order, \
+              const A *alpha, const T *color, A *oa, T *oc) { \
+    for (size_t p = 0; p < pixels; ++p) { \
+        A a = 0; T r = 0, g = 0, b = 0; \
+        for (size_t i = 0; i < layers; ++i) { \
+            size_t q = (size_t)order[i * pixels + p] * pixels + p; \
+            A op = alpha[q], remain = (A)1 - op; \
+            r = color[3 * q] + r * remain; \
+            g = color[3 * q + 1] + g * remain; \
+            b = color[3 * q + 2] + b * remain; \
+            a = op + a * remain; \
+        } \
+        oa[p] = a; oc[3 * p] = r; oc[3 * p + 1] = g; oc[3 * p + 2] = b; \
+    } \
+}
+COMPOSE(compose_ff, float, float)
+COMPOSE(compose_fd, float, double)
+COMPOSE(compose_dd, double, double)

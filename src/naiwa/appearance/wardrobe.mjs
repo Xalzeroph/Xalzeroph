@@ -11,6 +11,9 @@ function runWardrobeModule(module, root, request) {
   return new Promise((resolve, reject) => {
     const child = spawn('python', ['-m', 'profile_atelier.wardrobe.' + module, root], {
       stdio: ['pipe', 'pipe', 'pipe'],
+      // The native compiler owns parallelism. Prevent BLAS from creating
+      // another CPU-sized pool inside each independent numerical task.
+      env: { ...process.env, OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1', MKL_NUM_THREADS: '1' },
     });
     const stdout = [],
       stderr = [];

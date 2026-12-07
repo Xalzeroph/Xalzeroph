@@ -100,7 +100,9 @@ def cached_webp(image, cache, identity=None, **options):
 
     def encode():
         buffer = io.BytesIO()
-        image.save(buffer, "WEBP", **options)
+        # Pillow's save mutates encoderinfo on the image object. Each
+        # native encoding owns its image even when physical pixels are shared.
+        image.copy().save(buffer, "WEBP", **options)
         return buffer.getvalue()
 
     return cache.get(key, encode, len)
@@ -233,6 +235,7 @@ def encode_texture_request(
     c: SourceClip,
     original_size: int,
     probe_cache,
+    pool,
 ) -> EncodedTexture:
     key, request = item
     role, name, indices = request["role"], request["name"], request["indices"]
@@ -448,7 +451,6 @@ def encode_texture_request(
             comparisons.setdefault((*placements[slot], dx, dy), []).append(ref)
         alpha = atlas.getchannel("A")
         atlas_identity = raster_identity(atlas)
-        comparison_order = list(comparisons.items())
 
         def restored(decoded, cell):
             x, y, X, Y, ax, ay, dx, dy = cell
@@ -459,105 +461,126 @@ def encode_texture_request(
             frame.paste(patch, (x + dx, y + dy))
             return frame
 
-        def acceptable(decoded, identity, expected_alpha=alpha):
-            if ImageChops.difference(expected_alpha, decoded.getchannel("A")).getbbox():
-                return False
-            for i, (q, references) in enumerate(comparison_order):
-                physical = (identity, q, pw, ph)
-                frame = probe_cache.get(
-                    ("restore", *physical), lambda: restored(decoded, q), image_bytes,
-                )
-                cell = probe_cache.get(
-                    ("restored-display", *physical, display),
-                    lambda: displayed(frame), band_bytes,
-                )
-                if any(not within(ref, cell, tolerance) for ref in references):
-                    comparison_order[0], comparison_order[i] = (
-                        comparison_order[i], comparison_order[0]
-                    )
+        def acceptance():
+            comparison_order = list(comparisons.items())
+
+            def acceptable(decoded, identity, expected_alpha=alpha):
+                if ImageChops.difference(expected_alpha, decoded.getchannel("A")).getbbox():
                     return False
-            return True
+                for i, (q, references) in enumerate(comparison_order):
+                    physical = (identity, q, pw, ph)
+                    frame = probe_cache.get(
+                        ("restore", *physical), lambda: restored(decoded, q), image_bytes,
+                    )
+                    cell = probe_cache.get(
+                        ("restored-display", *physical, display),
+                        lambda: displayed(frame), band_bytes,
+                    )
+                    if any(not within(ref, cell, tolerance) for ref in references):
+                        comparison_order[0], comparison_order[i] = (
+                            comparison_order[i], comparison_order[0]
+                        )
+                        return False
+                return True
+
+            return acceptable
 
         def lossless(image, identity=None):
             return cached_webp(
                 image, probe_cache, identity=identity, lossless=True, method=4, exact=False,
             )
 
-        def candidate(quality):
+        def candidate(quality, acceptable):
             packed = cached_webp(
                 atlas, probe_cache, identity=atlas_identity,
                 quality=quality, alpha_quality=100, method=4, exact=False,
             )
             return packed if acceptable(*decoded_webp(packed, probe_cache)) else None
 
-        # Lossless is the rate baseline. Keep the existing probes, then
-        # refine the measured feasible interval towards lower codec quality.
-        # Compare encoded lengths only after measuring candidate feasibility.
-        data = lossless(atlas, atlas_identity)
-        tested = {}
+        def search_quality():
+            # Lossless is the rate baseline. Keep the existing probes, then
+            # refine the measured feasible interval towards lower codec quality.
+            # Compare encoded lengths only after measuring candidate feasibility.
+            data = None
+            acceptable = acceptance()
+            tested = {}
 
-        def probe_quality(quality):
-            nonlocal data
-            if quality not in tested:
-                packed = candidate(quality)
-                tested[quality] = packed is not None
-                if packed is not None and len(packed) < len(data):
-                    data = packed
-            return tested[quality]
+            def probe_quality(quality):
+                nonlocal data
+                if quality not in tested:
+                    packed = candidate(quality, acceptable)
+                    tested[quality] = packed is not None
+                    if packed is not None and (data is None or len(packed) < len(data)):
+                        data = packed
+                return tested[quality]
 
-        feasible = None
-        rejected = -1
-        for quality in (65, 78, 88, 95):
-            if probe_quality(quality):
-                feasible = quality
-                break
-            rejected = quality
-        if feasible == 65:
-            if probe_quality(40):
-                feasible = 40
-                rejected = -1
-            elif probe_quality(55):
-                feasible, rejected = 55, 40
-            else:
-                rejected = 55
-        if feasible is not None:
-            # The encoder's quality parameter is an integer in [0, 100].
-            # Search on measured acceptance, not an assumed distortion
-            # guarantee. Every retained encoding has passed acceptable().
-            while feasible - rejected > 1:
-                quality = (feasible + rejected) // 2
+            feasible = None
+            rejected = -1
+            for quality in (65, 78, 88, 95):
                 if probe_quality(quality):
                     feasible = quality
-                else:
-                    rejected = quality
-        # Train the palette on actual visible colors. Transparent packing
-        # gutters contain no appearance information and must not consume
-        # the palette budget. Use the same decoded-frame error criterion.
-        rgb = atlas.convert("RGB")
-        support = np.asarray(alpha) > 0
-        visible = np.asarray(rgb)[support]
-        if len(visible):
-            training = Image.fromarray(visible.reshape(1, -1, 3), "RGB")
-            # Explore the indexed-color hierarchy below the actual source
-            # cardinality. Every retained candidate satisfies the same
-            # per-frame display error bound and preserves the full alpha plane.
-            source_colors = training.getcolors(256)
-            colors = 256 if source_colors is None else (
-                1 << (max(1, len(source_colors) - 1).bit_length() - 1)
-            )
-            while colors >= 2:
-                trained = training.quantize(
-                    colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
-                )
-                palette = rgb.quantize(palette=trained, dither=Image.Dither.NONE).convert("RGBA")
-                palette.putalpha(alpha)
-                if not acceptable(palette, ("pixels", raster_identity(palette))):
                     break
-                packed = lossless(palette)
-                if len(packed) < len(data):
-                    data = packed
-                colors //= 2
-        return compact_alpha(data, alpha, acceptable, probe_cache)
+                rejected = quality
+            if feasible == 65:
+                if probe_quality(40):
+                    feasible = 40
+                    rejected = -1
+                elif probe_quality(55):
+                    feasible, rejected = 55, 40
+                else:
+                    rejected = 55
+            if feasible is not None:
+                # The encoder's quality parameter is an integer in [0, 100].
+                # Search on measured acceptance, not an assumed distortion
+                # guarantee. Every retained encoding has passed acceptable().
+                while feasible - rejected > 1:
+                    quality = (feasible + rejected) // 2
+                    if probe_quality(quality):
+                        feasible = quality
+                    else:
+                        rejected = quality
+            return data
+
+        def search_palette():
+            data = None
+            acceptable = acceptance()
+            # Train the palette on actual visible colors. Transparent packing
+            # gutters contain no appearance information and must not consume
+            # the palette budget. Use the same decoded-frame error criterion.
+            rgb = atlas.convert("RGB")
+            support = np.asarray(alpha) > 0
+            visible = np.asarray(rgb)[support]
+            if len(visible):
+                training = Image.fromarray(visible.reshape(1, -1, 3), "RGB")
+                # Explore the indexed-color hierarchy below the actual source
+                # cardinality. Every retained candidate satisfies the same
+                # per-frame display error bound and preserves the full alpha plane.
+                source_colors = training.getcolors(256)
+                colors = 256 if source_colors is None else (
+                    1 << (max(1, len(source_colors) - 1).bit_length() - 1)
+                )
+                while colors >= 2:
+                    trained = training.quantize(
+                        colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
+                    )
+                    palette = rgb.quantize(palette=trained, dither=Image.Dither.NONE).convert("RGBA")
+                    palette.putalpha(alpha)
+                    if not acceptable(palette, ("pixels", raster_identity(palette))):
+                        break
+                    packed = lossless(palette)
+                    if data is None or len(packed) < len(data):
+                        data = packed
+                    colors //= 2
+            return data
+
+        # These searches are independent. Preserve original tie precedence
+        # and each adaptive branch's stopping rule; never speculate on a
+        # dependent quality probe just to fill a worker slot.
+        candidates = pool.map(lambda search: search(), (
+            lambda: lossless(atlas, atlas_identity), search_quality, search_palette,
+        ))
+        data = min((value for value in candidates if value is not None), key=len)
+        return compact_alpha(data, alpha, acceptance(), probe_cache)
 
     # Compare actual encoded rate against the decoded footprint. Prefer
     # a compact layout only when the reduction in RGBA allocation pays

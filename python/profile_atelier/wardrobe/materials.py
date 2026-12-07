@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw
 from .geometry import smoothstep
 from .constraints import surface_path
 from .optics import image_gradient
+from .numerics import composite_layers
 from .types import AttachmentPose, Palette
 
 if TYPE_CHECKING:
@@ -316,15 +317,7 @@ def composite_accessories(
             opacities = np.stack(opacities)
             colors = np.stack(colors)
             order = np.argsort(depths, axis=0, kind="stable")
-            yy, xx = np.indices(depths.shape[1:])
-            out_alpha = np.zeros_like(opacities[0])
-            out_rgb = np.zeros_like(colors[0])
-            for index in order:
-                opacity = opacities[index, yy, xx]
-                out_rgb = colors[index, yy, xx] + out_rgb * (1 - opacity[..., None])
-                out_alpha = opacity + out_alpha * (1 - opacity)
-            alpha[tile] = out_alpha
-            rgb[tile] = out_rgb
+            alpha[tile], rgb[tile] = composite_layers(order, opacities, colors)
     # Preserve the native bytes exactly wherever no accessory contributes.
     out = native.copy()
     a = alpha[changed]

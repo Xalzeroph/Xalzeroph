@@ -61,3 +61,24 @@ Source dependency traversal distinguishes authored local resources from
 mutable runtime snapshots and generated receipts. The latter are consumed
 by recipe data fingerprints, not included as source code. Acquisition and
 platform enrichment have independent invalidation and force decisions.
+
+## Resource scheduling and measured replay
+
+The production build driver (`pnpm run profile:build --blender PATH`)
+uses the existing acquisition, native asset and rendering commands. Native
+asset preparation, source checks and data acquisition are independent DAG
+nodes; enrichment depends on acquisition. CPU admission is shared with
+cooperative nested wardrobe work, and source raster working sets participate
+in memory admission. The renderer's adaptive decisions stay ordered while
+independent codec branches use idle slots. Local workspaces reuse their
+existing environments and caches. A dedicated trusted host is required for
+a continuously running service; no personal self-hosted runner is attached
+to the public repository by this configuration.
+
+The `--replay` flag measures a second fresh-process composition with the
+same incoming world and warm assets. CI source-change builds report this
+measurement; manual `cold-warm` dispatches additionally skip restored
+compiler caches and remove compiler receipts in the disposable runner.
+The replay measures composition rather than runner startup or Git network
+publication. It reports product identity and elapsed time without treating
+a theoretical target as a measured result.

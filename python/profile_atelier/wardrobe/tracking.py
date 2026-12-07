@@ -147,17 +147,17 @@ def solve_motion_track(
 
 def transport_rig(
     points, geometries, pairs, closed, radius, axes=None, pinned=(),
-    observation_confidence=None,
+    observation_confidence=None, *, pool,
 ):
     """Register translation and rotation from the same material patch."""
     points = np.asarray(points, dtype=np.float64)
-    displacements, rotations, errors = [], [], []
     angles = None if axes is None else np.unwrap(np.arctan2(
         np.asarray(axes)[:, 1], np.asarray(axes)[:, 0]
     ))
     fixed_radius = np.isscalar(radius)
     shared_patch = rigid_patch(radius) if fixed_radius else None
-    for k, (forward, backward) in enumerate(pairs):
+    def fit_edge(item):
+        k, (forward, backward) = item
         j = (k + 1) % len(points)
         r = radius if fixed_radius else (radius[k] + radius[j]) / 2
         patch = shared_patch if fixed_radius else rigid_patch(r)
@@ -167,13 +167,14 @@ def transport_rig(
         b, ba, be = local_rigid_motion(
             backward, forward, geometries[j], geometries[k], points[j], r, patch
         )
-        displacements.append((f - b) / 2)
         error = (fe + be + float(np.sum((f + b)**2))) / 3
-        errors.append(error)
         delta = (fa - ba) / 2
         if angles is not None and j == 0:
             delta += 2 * math.pi * round((angles[0] - angles[k] - delta) / (2 * math.pi))
-        rotations.append(delta)
+        return (f - b) / 2, delta, error
+
+    edges = pool.map(fit_edge, enumerate(pairs))
+    displacements, rotations, errors = zip(*edges) if edges else ((), (), ())
     position_precision = angle_precision = None
     if observation_confidence is not None:
         translation, rotation = np.asarray(observation_confidence).T
@@ -268,13 +269,13 @@ def prepare_shared_rigs(context: WardrobeContext, source_files: set[str]) -> Non
 
 
 def track_attachment_poses(
-    context: WardrobeContext, c: SourceClip, wanted: dict[int, set[tuple[str, tuple[float, ...]]]]
+    context: WardrobeContext, c: SourceClip, wanted: dict[int, set[tuple[str, tuple[float, ...]]]], pool
 ) -> Iterator[tuple[int, AttachmentPose]]:
     # Track the native raster, not the much larger accessory canvas.
     # All pose coordinates are translated exactly once at publication.
     sequence = list(dict.fromkeys(c["sequence"]))
     yy, xx = np.indices((c["h"], c["w"]), dtype=np.float32)
-    geometries, pairs = analyze_source(context, c, sequence, xx, yy)
+    geometries, pairs = analyze_source(context, c, sequence, xx, yy, pool)
     origin = np.array([c["x"], c["y"]], dtype=np.float32)
     shared = {
         k: context.boundary_rigs[owner]
@@ -315,7 +316,7 @@ def track_attachment_poses(
             pairs.append(flow(geometries[-1], geometries[0]))
     heads = transport_rig(
         observations, geometries, pairs, closed, [g["r"] * 0.57 for g in geometries],
-        pinned=pinned,
+        pinned=pinned, pool=pool,
     )
     radii = [
         shared[k]["radius"] if k in shared else
@@ -371,6 +372,7 @@ def track_attachment_poses(
         tracked, orientations = transport_rig(
             anchors, geometries, pairs, closed, radius, axes, pinned=pinned,
             observation_confidence=face_confidence if mount[0] == "face" else None,
+            pool=pool,
         )
         tracked = np.asarray([
             point if k in shared else project_skin_contact(g, point, anchors[k])

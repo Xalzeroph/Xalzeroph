@@ -16,34 +16,17 @@ from time import perf_counter
 import cv2
 import numpy as np
 
-from ..runtime import worker_capacity
+from ..runtime import WorkPool, memory_capacity, worker_capacity
 from .context import WardrobeContext
 from .encoding import encode_texture_request
 from .frame_cache import restore_frame, store_frame
-from .frames import frame_key, register_attached_frame, register_native_frame, render_pose_canvas
+from .frames import frame_key, render_attached_frame, register_native_frame, render_pose_canvas
 from .materials import prepare_body
 from .native import canonical_source_clips
 from .pipeline import run_pipeline
 from .probe_cache import ProbeCache
 from .tracking import prepare_shared_rigs, track_attachment_poses
 from .types import TextureDemand, TextureMetadata, TextureRequest
-
-
-def memory_capacity():
-    limits = []
-    if hasattr(os, "sysconf"):
-        try:
-            limits.append(os.sysconf("SC_AVPHYS_PAGES") * os.sysconf("SC_PAGE_SIZE"))
-        except (OSError, ValueError):
-            pass
-    try:
-        maximum = Path("/sys/fs/cgroup/memory.max").read_text().strip()
-        if maximum != "max":
-            current = int(Path("/sys/fs/cgroup/memory.current").read_text())
-            limits.append(max(0, int(maximum) - current))
-    except OSError:
-        pass
-    return min((limit for limit in limits if limit >= 0), default=math.inf)
 
 
 def source_workload(context, clip, batch, workers):
@@ -77,14 +60,15 @@ def source_workload(context, clip, batch, workers):
     # Ready requests reference registered cells already accounted for above.
     # Only running encoders allocate private working rasters. The shared
     # pool can run at most this many, regardless of the queue length.
-    concurrent_encoding = sum(nlargest(workers, encoding))
+    # Candidate branches may occupy additional idle slots on the same source.
+    concurrent_encoding = sum(nlargest(workers, (size for size in encoding for _ in range(3))))
     return (
         registration + analysis + atlas + probe_budget + concurrent_encoding,
         probe_budget, sum(encoding),
     )
 
 
-def source_requests(context, file, batch, name, probes, ensure_rigs):
+def source_requests(context, file, batch, name, probes, ensure_rigs, pool):
     """Yield encoding work as its unique registered frame dependencies resolve."""
     context = replace(context, sources={}, dressed={})
     began = perf_counter()
@@ -152,7 +136,7 @@ def source_requests(context, file, batch, name, probes, ensure_rigs):
     if wanted:
         ensure_rigs(file)
         clip = context.clips[name]
-        for index, pose in track_attachment_poses(context, clip, wanted):
+        for index, pose in track_attachment_poses(context, clip, wanted, pool):
             density = clip["rasterScale"]
             prepared = render_pose_canvas(context, clip, index, density)
             frame, _, _ = prepared
@@ -164,10 +148,18 @@ def source_requests(context, file, batch, name, probes, ensure_rigs):
             ).transpose(2, 0, 1).copy()
             pose["surfaces"] = dict(zip(fields, resized))
             body = prepare_body(frame)
-            for role, palette in wanted[index]:
-                register_attached_frame(context, role, name, index, pose, palette, prepared, body)
+            def dress(appearance):
+                role, palette = appearance
+                frame = render_attached_frame(context, role, name, pose, palette, prepared, body)
+                store_frame(recipes[role, palette], index, frame)
+                return role, palette, frame
+
+            # The base and pose tensors are immutable for the entire batch.
+            # Role-specific rasterization remains independent; registration
+            # and dependency release have a single owner.
+            for role, palette, frame in pool.map(dress, sorted(wanted[index])):
                 key = frame_key(context, role, name, index, palette)
-                store_frame(recipes[role, palette], index, context.dressed[key])
+                context.dressed[key] = frame
                 rendered += 1
                 frame_ready(key)
                 yield from ready
@@ -225,7 +217,7 @@ def compile_requests(
         # Preserve arrival order between distinct physical page families.
         batches.setdefault(file, {}).setdefault(page, []).append((key, request))
     canonical = canonical_source_clips(context.clips)
-    workers = min(len(demand) or 1, worker_capacity())
+    workers = worker_capacity()
     budget = memory_capacity()
     rig_lock = Lock()
 
@@ -235,41 +227,42 @@ def compile_requests(
         with rig_lock:
             prepare_shared_rigs(context, {file})
 
-    plans = []
-    probe_reports = {}
-    for file, pages in batches.items():
-        batch = [item for variants in pages.values() for item in variants]
-        name = canonical[file]
-        memory, probe_budget, cost = source_workload(context, context.clips[name], batch, workers)
-        probes = ProbeCache(probe_budget, report=probe_reports, source=file)
-        plans.append((cost, memory, source_requests(
-            context, file, batch, name, probes, ensure_rigs,
-        )))
-    plans.sort(key=lambda plan: plan[0], reverse=True)
-    print(json.dumps({
-        "naiwaWorkers": workers, "sources": len(plans),
-        "memoryAdmissionBytes": budget if math.isfinite(budget) else None,
-        "sourceReservationBytes": [memory for _, memory, _ in plans],
-    }), file=sys.stderr, flush=True)
-    destination = context.root / "assets" / "atelier"
-    cache = context.root / ".cache" / "naiwa-delivery"
-    cache.mkdir(parents=True, exist_ok=True)
-    result: dict[str, TextureMetadata | None] = {}
-    encoding_seconds = 0.0
+    with WorkPool(workers) as pool:
+        plans = []
+        probe_reports = {}
+        for file, pages in batches.items():
+            batch = [item for variants in pages.values() for item in variants]
+            name = canonical[file]
+            memory, probe_budget, cost = source_workload(context, context.clips[name], batch, workers)
+            probes = ProbeCache(probe_budget, report=probe_reports, source=file)
+            plans.append((cost, memory, source_requests(
+                context, file, batch, name, probes, ensure_rigs, pool,
+            )))
+        plans.sort(key=lambda plan: plan[0], reverse=True)
+        print(json.dumps({
+            "naiwaWorkers": workers, "sources": len(plans),
+            "memoryAdmissionBytes": budget if math.isfinite(budget) else None,
+            "sourceReservationBytes": [memory for _, memory, _ in plans],
+        }), file=sys.stderr, flush=True)
+        destination = context.root / "assets" / "atelier"
+        cache = context.root / ".cache" / "naiwa-delivery"
+        cache.mkdir(parents=True, exist_ok=True)
+        result: dict[str, TextureMetadata | None] = {}
+        encoding_seconds = 0.0
 
-    def encode(task):
-        started = perf_counter()
-        key, metadata, data = encode_texture_request(*task)
-        seconds = perf_counter() - started
-        persist_delivery(destination, cache, key, metadata, data)
-        return key, metadata, seconds
+        def encode(task):
+            started = perf_counter()
+            key, metadata, data = encode_texture_request(*task, pool)
+            seconds = perf_counter() - started
+            persist_delivery(destination, cache, key, metadata, data)
+            return key, metadata, seconds
 
-    for key, metadata, seconds in run_pipeline(
-        [(memory, source) for _, memory, source in plans],
-        encode, workers, budget,
-    ):
-        encoding_seconds += seconds
-        result[key] = metadata
+        for key, metadata, seconds in run_pipeline(
+            [(memory, source) for _, memory, source in plans],
+            encode, pool, budget,
+        ):
+            encoding_seconds += seconds
+            result[key] = metadata
     print(json.dumps({
         "naiwaEncodingTaskSeconds": round(encoding_seconds, 3),
         "naiwaProbeStats": probe_reports,

@@ -1,12 +1,13 @@
 """Cooperative source registration and encoding on one bounded worker pool."""
 
 from collections import deque
-from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from concurrent.futures import FIRST_COMPLETED, wait
 from heapq import heapify, heappop
 
 
-def run_pipeline(sources, encode, workers, memory_budget):
+def run_pipeline(sources, encode, pool, memory_budget):
     """Advance independent source iterators and encode ready requests."""
+    workers = pool.workers
     plans = list(sources)
     priority = list(range(len(plans)))
     footprint = [(size, rank) for rank, (size, _) in enumerate(plans)]
@@ -42,42 +43,41 @@ def run_pipeline(sources, encode, workers, memory_budget):
             reserved -= size
             del active[source]
 
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        while waiting or running or resumable or ready:
-            while len(running) < workers:
-                if ready:
-                    source, item = ready.popleft()
-                    future = pool.submit(encode, item)
-                    running[future] = (source, True)
-                elif resumable:
-                    source = resumable.popleft()
-                    future = pool.submit(next, source, None)
-                    running[future] = (source, False)
-                elif waiting:
-                    plan = admit()
-                    if plan is None:
-                        break
-                    size, source = plan
-                    active[source] = [size, 0, False]
-                    reserved += size
-                    future = pool.submit(next, source, None)
-                    running[future] = (source, False)
-                else:
+    while waiting or running or resumable or ready:
+        while len(running) < workers:
+            if ready:
+                source, item = ready.popleft()
+                future = pool.submit(encode, item)
+                running[future] = (source, True)
+            elif resumable:
+                source = resumable.popleft()
+                future = pool.submit(next, source, None)
+                running[future] = (source, False)
+            elif waiting:
+                plan = admit()
+                if plan is None:
                     break
-            if not running:
+                size, source = plan
+                active[source] = [size, 0, False]
+                reserved += size
+                future = pool.submit(next, source, None)
+                running[future] = (source, False)
+            else:
                 break
-            done, _ = wait(running, return_when=FIRST_COMPLETED)
-            for future in done:
-                source, encoding = running.pop(future)
-                result = future.result()
-                if encoding:
-                    active[source][1] -= 1
-                    retire(source)
-                    yield result
-                elif result is None:
-                    active[source][2] = True
-                    retire(source)
-                else:
-                    active[source][1] += 1
-                    ready.append((source, result))
-                    resumable.append(source)
+        if not running:
+            break
+        done, _ = wait(running, return_when=FIRST_COMPLETED)
+        for future in done:
+            source, encoding = running.pop(future)
+            result = future.result()
+            if encoding:
+                active[source][1] -= 1
+                retire(source)
+                yield result
+            elif result is None:
+                active[source][2] = True
+                retire(source)
+            else:
+                active[source][1] += 1
+                ready.append((source, result))
+                resumable.append(source)

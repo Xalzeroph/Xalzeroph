@@ -68,6 +68,16 @@ def kernels():
         library.alpha_partition_row.restype = None
         library.joint_pass.argtypes = [ctypes.c_size_t, *([array] * 5), ctypes.c_int]
         library.joint_pass.restype = None
+        float32 = np.ctypeslib.ndpointer(dtype=np.float32, flags="C_CONTIGUOUS")
+        index = np.ctypeslib.ndpointer(dtype=np.intp, flags="C_CONTIGUOUS")
+        for name, opacity, color in (
+            ("compose_ff", float32, float32),
+            ("compose_fd", float32, array),
+            ("compose_dd", array, array),
+        ):
+            kernel = getattr(library, name)
+            kernel.argtypes = [ctypes.c_size_t, ctypes.c_size_t, index, opacity, color, opacity, color]
+            kernel.restype = None
         _library = library
         return library
 
@@ -112,3 +122,19 @@ def integrate_joint(transition, drive, force, closed):
         )
     kernel(len(force), transition, drive, force, state, response, 1)
     return response
+
+
+def composite_layers(order, opacities, colors):
+    order = np.ascontiguousarray(order, dtype=np.intp)
+    opacities = np.ascontiguousarray(opacities)
+    color_dtype = np.result_type(opacities, colors)
+    colors = np.ascontiguousarray(colors, dtype=color_dtype)
+    alpha = np.empty_like(opacities[0])
+    rgb = np.empty(colors.shape[1:], dtype=color_dtype)
+    kind = ("f" if opacities.dtype == np.float32 else "d") + (
+        "f" if color_dtype == np.float32 else "d"
+    )
+    getattr(kernels(), "compose_" + kind)(
+        len(opacities), alpha.size, order, opacities, colors, alpha, rgb,
+    )
+    return alpha, rgb

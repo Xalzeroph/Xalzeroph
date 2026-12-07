@@ -42,29 +42,26 @@ def register_native_frame(
         )
 
 
-def register_attached_frame(
+def render_attached_frame(
     context: WardrobeContext,
     role: str,
     name: str,
-    index: int,
     pose: AttachmentPose,
     palette: Palette | None,
     prepared: RegisteredFrame,
     body,
-) -> None:
-    key = frame_key(context, role, name, index, palette)
-    if key not in context.dressed:
-        frame, x, y = prepared
-        density = context.clips[name]["rasterScale"]
-        composed = composite_accessories(context, frame, body, role, pose, palette, density)
-        bounds = composed.getchannel("A").getbbox()
-        if bounds:
-            # Retain only occupied logical cells. The contact origin and
-            # exact native sampling grid remain unchanged.
-            l, t, r, b = bounds
-            l, t = l // density, t // density
-            r, b = (r + density - 1) // density, (b + density - 1) // density
-            composed = composed.crop(tuple(v * density for v in (l, t, r, b)))
-            x, y = x + l, y + t
-        context.dressed[key] = (composed, x, y)
+) -> RegisteredFrame:
+    frame, x, y = prepared
+    density = context.clips[name]["rasterScale"]
+    composed = composite_accessories(context, frame, body, role, pose, palette, density)
+    bounds = composed.getchannel("A").getbbox()
+    if bounds:
+        # Retain only occupied logical cells. The contact origin and
+        # exact native sampling grid remain unchanged.
+        l, t, r, b = bounds
+        l, t = l // density, t // density
+        r, b = (r + density - 1) // density, (b + density - 1) // density
+        composed = composed.crop(tuple(v * density for v in (l, t, r, b)))
+        x, y = x + l, y + t
+    return composed, x, y
 

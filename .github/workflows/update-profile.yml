@@ -4,6 +4,12 @@ on:
   issue_comment:
     types: [created, edited, deleted]
   workflow_dispatch:
+    inputs:
+      benchmark:
+        description: Compiler cache mode for a measured replay
+        type: choice
+        options: [none, warm-replay, cold-warm]
+        default: none
   schedule:
     - cron: "17 * * * *"
   push:
@@ -89,20 +95,6 @@ jobs:
         id: plan
         run: pnpm run profile:plan
 
-      - name: Check source types
-        if: steps.plan.outputs.renderChanged == 'true'
-        run: |
-          pnpm run typecheck
-          node --input-type=module -e "await import('./src/cli/render.mjs')"
-
-      - name: Acquire normalize and render public profile state
-        if: steps.plan.outputs.collect == 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PROFILE_USERNAME: ${{ github.repository_owner }}
-          FORCE_PROFILE_REFRESH: ${{ steps.plan.outputs.forceCollect }}
-        run: pnpm run profile:update
-
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         with:
@@ -115,22 +107,32 @@ jobs:
         if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         run: uv sync --locked
 
-      - name: Derive history events graph metrics and archive
-        if: steps.plan.outputs.enrich == 'true'
+      - name: Prepare independent acquisition, native assets and source checks
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
           HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
+          FORCE_PROFILE_REFRESH: ${{ steps.plan.outputs.forceCollect }}
           FORCE_PROFILE_PLATFORM: ${{ steps.plan.outputs.forceEnrich }}
-        run: pnpm run profile:platform
+          COLLECT: ${{ steps.plan.outputs.collect }}
+          ENRICH: ${{ steps.plan.outputs.enrich }}
+          TYPES: ${{ steps.plan.outputs.renderChanged }}
+        run: |
+          args=()
+          if [ "$COLLECT" = true ]; then args+=(--collect); fi
+          if [ "$ENRICH" = true ]; then args+=(--enrich); fi
+          if [ "$TYPES" = true ]; then args+=(--types); fi
+          uv run --locked python -m profile_atelier.build prepare "${args[@]}"
 
       - name: Admit changed materialization
         id: materialization
         env:
           SOURCE_CHANGED: ${{ steps.plan.outputs.renderChanged }}
           TRACES_CHANGED: ${{ steps.traces.outputs.changed }}
+          BENCHMARK: ${{ inputs.benchmark }}
         run: |
-          if [ "$SOURCE_CHANGED" = "true" ] || [ "$TRACES_CHANGED" = "true" ] || [ -n "$(git status --porcelain --untracked-files=all -- profile-data.json .profile-state.json .profile-platform-state.json data/profile/ assets/archive/)" ]; then
+          if [ "$BENCHMARK" = "cold-warm" ] || [ "$BENCHMARK" = "warm-replay" ] || [ "$SOURCE_CHANGED" = "true" ] || [ "$TRACES_CHANGED" = "true" ] || [ -n "$(git status --porcelain --untracked-files=all -- profile-data.json .profile-state.json .profile-platform-state.json data/profile/ assets/archive/ assets/naiwa/)" ]; then
             echo "build=true" >> "$GITHUB_OUTPUT"
           else
             echo "build=false" >> "$GITHUB_OUTPUT"
@@ -159,15 +161,8 @@ jobs:
         if: steps.atelier-plan.outputs.render == 'true'
         run: uv run --locked python python/profile_atelier/scenes/atelier.py --render "$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" "$PWD"
 
-      - name: Recover high-density Naiwa atlases from pinned source frames
-        if: steps.materialization.outputs.build == 'true'
-        run: |
-          if [ "$(uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa --plan)" = "true" ]; then
-            uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa
-          fi
-
       - name: Restore native Naiwa analysis
-        if: steps.materialization.outputs.build == 'true'
+        if: steps.materialization.outputs.build == 'true' && inputs.benchmark != 'cold-warm'
         uses: actions/cache@v4
         with:
           path: .cache/naiwa
@@ -176,7 +171,7 @@ jobs:
 
       - name: Restore content-addressed Naiwa delivery
         id: naiwa-delivery
-        if: steps.materialization.outputs.build == 'true'
+        if: steps.materialization.outputs.build == 'true' && inputs.benchmark != 'cold-warm'
         uses: actions/cache/restore@v4
         with:
           path: .cache/naiwa-delivery
@@ -185,7 +180,7 @@ jobs:
 
       - name: Restore registered Naiwa frames
         id: naiwa-frames
-        if: steps.materialization.outputs.build == 'true'
+        if: steps.materialization.outputs.build == 'true' && inputs.benchmark != 'cold-warm'
         uses: actions/cache/restore@v4
         with:
           path: .cache/naiwa-frames
@@ -196,7 +191,21 @@ jobs:
         id: compose
         if: steps.materialization.outputs.build == 'true'
         timeout-minutes: 150
-        run: pnpm run profile:render
+        env:
+          BENCHMARK: ${{ inputs.benchmark }}
+          SOURCE_CHANGED: ${{ steps.plan.outputs.renderChanged }}
+        run: |
+          args=()
+          if [ "$BENCHMARK" = cold-warm ]; then
+            # This is the disposable hosted-runner workspace only.
+            rm -rf .cache/naiwa .cache/naiwa-delivery .cache/naiwa-frames .cache/naiwa-kernels
+            rm -f data/profile/{wardrobe,render,delivery}-cache.json assets/atelier/raster-encodings.json
+            find assets/atelier -maxdepth 1 -type f \( -name '*.svg' -o -name 'naiwa-texture-*.webp' \) -delete
+          fi
+          if [ "$BENCHMARK" = cold-warm ] || [ "$BENCHMARK" = warm-replay ] || { [ "$GITHUB_EVENT_NAME" = push ] && [ "$SOURCE_CHANGED" = true ]; }; then
+            args+=(--replay)
+          fi
+          uv run --locked python -m profile_atelier.build compose "${args[@]}"
 
       - name: Validate generated profile before publication
         if: steps.materialization.outputs.build == 'true'

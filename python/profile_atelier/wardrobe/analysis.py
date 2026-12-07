@@ -13,7 +13,7 @@ from .geometry import measure_silhouette
 from .optics import estimate_optical_flow
 
 
-def analyze_source(context, clip, sequence, xx, yy):
+def analyze_source(context, clip, sequence, xx, yy, pool):
     root = context.root / ".cache" / "naiwa"
     root.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256()
@@ -36,10 +36,12 @@ def analyze_source(context, clip, sequence, xx, yy):
             pairs = list(zip(data["forward"], data["backward"]))
         return geometries, pairs
 
-    geometries = [
-        measure_silhouette(read_native_frame(context, clip, i, 1), xx, yy)
-        for i in sequence
-    ]
+    # Decode the immutable atlas once before independent native frame jobs.
+    first = read_native_frame(context, clip, sequence[0], 1)
+    geometries = [measure_silhouette(first, xx, yy), *pool.map(
+        lambda i: measure_silhouette(read_native_frame(context, clip, i, 1), xx, yy),
+        sequence[1:],
+    )]
     # Optical flow is a pure function of the two grayscale rasters.
     # Repeated or reversed frame pairs share their physical result.
     gray_ids = {}
@@ -52,18 +54,12 @@ def analyze_source(context, clip, sequence, xx, yy):
             gray_ids[identity] = len(gray)
             gray.append(image)
         sequence_ids.append(gray_ids[identity])
-    flows = {}
-
-    def flow(a, b):
-        key = (a, b)
-        if key not in flows:
-            flows[key] = estimate_optical_flow(gray[a], gray[b])
-        return flows[key]
-
-    pairs = [
-        (flow(a, b), flow(b, a))
-        for a, b in zip(sequence_ids, sequence_ids[1:])
-    ]
+    edges = list(zip(sequence_ids, sequence_ids[1:]))
+    directed = list(dict.fromkeys(edge for a, b in edges for edge in ((a, b), (b, a))))
+    flows = dict(zip(directed, pool.map(
+        lambda edge: estimate_optical_flow(gray[edge[0]], gray[edge[1]]), directed,
+    )))
+    pairs = [(flows[a, b], flows[b, a]) for a, b in edges]
     fields = {
         name: np.asarray([g[name] for g in geometries])
         for name in geometries[0]
