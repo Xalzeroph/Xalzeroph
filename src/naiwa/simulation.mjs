@@ -176,7 +176,13 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
           viewport,
           theme,
         );
-        const surfaces = projectedSurfaces.filter((s) => s.layoutSlot);
+        const surfaces = projectedSurfaces.filter(
+          (s) =>
+            s.layoutSlot &&
+            (!s.entry.traceBand ||
+              (s.geometry.floor >= s.geometry.height &&
+                s.geometry.hi - s.geometry.lo >= 2 * s.geometry.halfWidth)),
+        );
         const canonical = authority === null,
           reference = file === pages[0][0] && viewport === viewports[0];
         const stock = reference ? sharedStock : authority.resourceStock.next;
@@ -586,18 +592,25 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
               repairs,
             };
           });
-          const horizon = Math.max(
-            manifest.clips.idle_special.duration + model.restTime,
-            ...routes.map((r) => Math.max(r.duration, r.alternative?.duration ?? 0)),
-          );
           const residents = homes.map((home) => {
             const stream = randomStream(seed + '|resident|' + home.role),
-              { geometry: g, home: spawn, w } = home;
-            const domain = surfaces.filter((s) => s !== home && !s.home && s.scope === home.scope);
-            const walk = explore(domain, home, stream, horizon, home.role);
-            if (walk.length)
+              { geometry: g, home: spawn } = home;
+            // An unopened details element cannot display its resident. Public
+            // patrols use the chapter's expanded, physically reachable habitat.
+            const domain = surfaces.filter(
+              (s) => s !== home && !s.home && s.scope === home.scope && !s.entry.depth,
+            );
+            const target = weightedChoice(
+              domain,
+              (s) =>
+                interest(s, home, model.activity) /
+                ((work.get(s) + 2 * gapDuration(home.entry, s.entry) + model.restTime) *
+                  (1 + exposure(visitsFor(home.role), s)) ** disposition(home.role).curiosity),
+              stream,
+            );
+            if (target)
               return planMotionTimeline(
-                [home, ...walk],
+                [home, target],
                 gapDuration,
                 manifest.clips,
                 stream,

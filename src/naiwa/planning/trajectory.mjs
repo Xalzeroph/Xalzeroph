@@ -148,7 +148,9 @@ export function planMotionTimeline(
   if (residentHome && walkPlan.length > 1) {
     const s = index.get(residentHome.name),
       idle = { ...s.home, face: 1 };
-    const restAtHome = () => lie(s, idle, agent.dwell(s));
+    // Renewal balance: a resident spends at least as much time at its
+    // anchor as on the entire preceding excursion, including transfers.
+    const restAtHome = () => lie(s, idle, Math.max(agent.dwell(s), clock));
     play(s, 'idle_belly', idle);
     const leg = (target, enter) => {
       const g = s.geometry,
@@ -267,6 +269,38 @@ export function planMotionTimeline(
       excursions = 0,
       extraVisits = 0;
     if (remaining <= 1e-7) return { duration: clock, perches, excursions, extraVisits, slack: 0 };
+    if (residentHome) {
+      // Tile a closed patrol inside the colony's reservation period rather
+      // than extending its final absence. All copies use the original
+      // motion operators' output and return to the same native frontal pose.
+      const period = clock,
+        copies = Math.floor((total + 1e-7) / period),
+        originalPerches = perches,
+        originalPortals = [...portals],
+        home = index.get(residentHome.name);
+      for (const s of plan) {
+        const original = [...s.segments];
+        for (let i = 1; i < copies; i++)
+          for (const v of original) s.segments.push({ ...v, at: v.at + i * period });
+      }
+      for (let i = 1; i < copies; i++)
+        for (const p of originalPortals) portals.push({ ...p, at: p.at + i * period });
+      clock = copies * period;
+      perches = copies * originalPerches;
+      const slack = Math.max(0, total - clock);
+      if (slack > 1e-7) {
+        // Hold the actual final prone pose, before the native rise, so the
+        // cyclic seam and the next patrol remain unchanged.
+        const slot = home.segments.findLast((v) => v.clip === 'rest_prone');
+        const end = slot.at + slot.duration;
+        for (const v of home.segments)
+          if (v !== slot && v.at >= end - 1e-7) v.at += slack;
+        slot.duration += slack;
+        slot.loop = true;
+        clock = total;
+      }
+      return { duration: total, perches, excursions: copies - 1, extraVisits: 0, slack };
+    }
     const insert = (at, amount, except = null) => {
       for (const s of plan)
         for (const v of s.segments) if (v !== except && v.at >= at - 1e-7) v.at += amount;
@@ -296,7 +330,7 @@ export function planMotionTimeline(
       return result;
     };
     // Use the terminal off-canvas transfer to extend the open walk to a
-    // new reachable habitat. Resident routes still return to home once.
+    // new reachable habitat. Residents are completed above at their home.
     const visited = new Map(plan.map((s) => [s.name, Number(s.segments.length > 0)]));
     const minimum = clips.crawl_up.duration + clips.crawl_down.duration + model.gaitPeriod;
     while (portals.length && remaining > minimum) {
@@ -404,12 +438,7 @@ export function planMotionTimeline(
       if (!candidates.length) break;
       const opt = weightedChoice(
         candidates,
-        (x) =>
-          ((x.s.name === residentHome?.name && options.some((y) => y.s.name !== residentHome?.name)
-            ? 0
-            : 1) *
-            x.range) /
-          (1 + x.used),
+        (x) => x.range / (1 + x.used),
         random,
       );
       if (!opt) break;
@@ -456,7 +485,7 @@ export function planMotionTimeline(
     // Explorers can instead remain in their existing off-canvas transfer.
     const residual = Math.max(0, remaining);
     if (residual > 1e-7) {
-      const slot = slots.find((x) => x.s.name !== residentHome?.name) ?? slots[0];
+      const slot = slots[0];
       if (slot) {
         const { v } = slot;
         insert(v.at + v.duration, residual, v);

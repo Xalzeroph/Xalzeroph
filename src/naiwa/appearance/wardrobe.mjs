@@ -40,7 +40,7 @@ export function compileWardrobeTextures(root, demand) {
 export function collectTextureRequests(actors, manifest, motion, demand, palettes, pixelNeed) {
   const groups = new Map();
   for (const actor of actors) {
-    const role = actor.attire ?? actor.role ?? 'native';
+    const role = actor.role ?? actor.attire ?? 'native';
     if (!groups.has(role)) groups.set(role, new Map());
     const sources = groups.get(role),
       { runs, actions } = sampleMotionFootage(actor.segments, manifest, motion);

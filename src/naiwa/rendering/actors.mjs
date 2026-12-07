@@ -169,7 +169,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         used = new Map();
       for (const [j, v] of runs.entries()) {
         const facing = visualFacing(v),
-          delivery = wardrobe[a.attire ?? a.role ?? 'native']?.[v.clip] ?? manifest.clips[v.clip],
+          delivery = wardrobe[a.role ?? a.attire ?? 'native']?.[v.clip] ?? manifest.clips[v.clip],
           key = delivery.file + '|' + facing;
         if (!used.has(key)) used.set(key, { facing, delivery, indices: [] });
         used.get(key).indices.push(j);
@@ -277,7 +277,7 @@ export async function renderActorOverlay(
   const textures = new Map();
   for (const a of actors)
     for (const n of actorClips([a])) {
-      const c = wardrobe[a.attire ?? a.role ?? 'native']?.[n] ?? manifest.clips[n];
+      const c = wardrobe[a.role ?? a.attire ?? 'native']?.[n] ?? manifest.clips[n];
       textures.set(c.file, c);
     }
   const images = await Promise.all(

@@ -136,7 +136,7 @@ export function visibleSurfaces(markup, byName, seed) {
       img = tag.match(/<img\b[^>]*>/)?.[0] || '';
     if (
       !variants ||
-      variants.some((v) => v.name.startsWith('living-traces-card-') || !byName.has(v.name)) ||
+      variants.some((v) => !byName.has(v.name)) ||
       !/\balt="[^"]+"/.test(img)
     )
       continue;
@@ -147,6 +147,10 @@ export function visibleSurfaces(markup, byName, seed) {
       /\bwidth="100%"/.test(img) &&
       !/\bheight="/.test(img) &&
       new Set(variants.map((v) => v.name)).size === variants.length;
+    // Living Traces keeps its native links and dimensions. Only full-width
+    // bands are candidate habitats; small clickable tiles remain controls.
+    const traceBand = variants.every((v) => v.name.startsWith('living-traces-card-'));
+    if (traceBand && !wide) continue;
     if (wide && !depth && !tables.length) {
       full.push({
         at,
@@ -154,7 +158,8 @@ export function visibleSurfaces(markup, byName, seed) {
         variants,
         depth,
         transport: 'full',
-        primary: true,
+        primary: !traceBand,
+        traceBand,
         markup: tag,
         territory,
         scope,
