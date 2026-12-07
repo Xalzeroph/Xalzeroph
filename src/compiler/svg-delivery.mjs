@@ -308,7 +308,14 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   const signature = await rendererSignature(new URL(import.meta.url));
   const reused = new Set();
   let reusedBytes = 0, compiledDocuments = 0;
-  const texturePayloads = new Map();
+  const texturePayloads = new Map(), textureLengths = new Map();
+  const textureLength = (file) => {
+    if (!textureLengths.has(file))
+      textureLengths.set(file, assets.byteSize('assets/atelier/' + file).then(
+        (bytes) => 'data:image/webp;base64,'.length + 4 * Math.ceil(bytes / 3),
+      ));
+    return textureLengths.get(file);
+  };
   const texturePayload = (file) => {
     if (!texturePayloads.has(file))
       texturePayloads.set(file, assets.dataUri('assets/atelier/' + file, 'image/webp'));
@@ -360,27 +367,33 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   const animatedGroups = new Map();
   // Plan from the independent source programs before materializing sheets.
   // Matching complete raster identities avoids allocating foreign atlases.
+  const readAnimated = async (name, intrinsic, fingerprint) => {
+    const file = 'assets/atelier/' + name;
+    const svg = await assets.readText(file), d = svg.match(dimensions);
+    if (!d) throw Error('Invalid animated surface ' + name);
+    const w = Number(d[1]), h = Number(d[2]);
+    const textures = [...new Set([...svg.matchAll(textureTag)].map(
+      ([, , width, height, file]) => [file, width, height].join('|'),
+    ))].sort();
+    const row = { name, svg, w, h, intrinsic, fingerprint: fingerprint ?? hash(svg), textures,
+      vectorBytes: Buffer.byteLength(svg) };
+    inspections.set(file, inspectSvg(svg).visual);
+    return row;
+  };
   const animatedRows = await mapConcurrent(
     [...visible.keys()].filter((name) => name.endsWith('-naiwa.svg')),
     async (name) => {
-      const file = 'assets/atelier/' + name;
-      const svg = await assets.readText(file), d = svg.match(dimensions);
-      if (!d) throw Error('Invalid animated surface ' + name);
-      const w = Number(d[1]), h = Number(d[2]);
       const intrinsic = deliveryGroups.get(name)?.intrinsic ?? true;
-      const textures = [...new Set([...svg.matchAll(textureTag)].map(
-        ([, , width, height, file]) => [file, width, height].join('|'),
-      ))].sort();
-      const row = { name, svg, w, h, intrinsic, fingerprint: await assets.sourceHash(file), textures,
-        vectorBytes: Buffer.byteLength(svg) };
-      inspections.set(file, inspectSvg(svg).visual);
-      return row;
+      // Independent surfaces never participate in grouping. On a receipt
+      // hit their source can be streamed into the digest without parsing SVG.
+      if (heroes.has(name) || name.startsWith('living-traces-card-') || !intrinsic)
+        return { name, intrinsic, fingerprint: await assets.sourceHash('assets/atelier/' + name) };
+      return readAnimated(name, intrinsic);
     },
   );
   const independent = [];
   for (const row of animatedRows) {
-    if (heroes.has(row.name) || row.name.startsWith('living-traces-card-') ||
-        !row.intrinsic || !row.textures.length || /data:image\//.test(row.svg)) {
+    if (row.svg === undefined || !row.textures.length || /data:image\//.test(row.svg)) {
       independent.push([row]);
       continue;
     }
@@ -395,8 +408,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       continue;
     }
     const rasterBytes = (await Promise.all(rows[0].textures.map(
-      (texture) => texturePayload(texture.split('|')[0]),
-    ))).reduce((sum, uri) => sum + uri.length, 0);
+      (texture) => textureLength(texture.split('|')[0]),
+    ))).reduce((sum, bytes) => sum + bytes, 0);
     const vectorBytes = rows.reduce((sum, row) => sum + row.vectorBytes, 0);
     const extra = new Map();
     for (const row of rows)
@@ -408,12 +421,16 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     else
       for (const row of rows) independent.push([row]);
   }
-  for (const rows of independent) {
+  const materialized = await mapConcurrent(independent, async (rows) => {
     const stem = 'delivery-naiwa-' + hash(rows.map(({ name }) => name).join('|')).slice(0, 12);
-    const record = await materializeAnimated(
+    return materializeAnimated(
       stem, rows.map(({ name, fingerprint }) => [name, fingerprint]),
-      rows[0].intrinsic, () => rows,
+      rows[0].intrinsic, () => Promise.all(rows.map((row) => row.svg === undefined
+        ? readAnimated(row.name, row.intrinsic, row.fingerprint) : row)),
     );
+  });
+  for (const [i, rows] of independent.entries()) {
+    const record = materialized[i];
     for (const row of rows)
       replacements.set(row.name, rows.length === 1 ? record.output :
         record.output + '#' + row.name.slice(0, -4));
@@ -444,6 +461,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     traceDocuments++;
   }
   texturePayloads.clear();
+  textureLengths.clear();
   const names = [...visible.keys()]
     .filter((n) => !n.endsWith('-naiwa.svg') && !replacements.has(n))
     .sort();

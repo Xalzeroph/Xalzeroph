@@ -76,6 +76,7 @@ export function planColony({
   const disposition = (id) => model.dispositions.get(id) ?? model.dispositions.get(null);
   const explorerDomain = surfaces.filter((surface) => !surface.home);
   const primary = explorerDomain.filter((surface) => surface.entry.primary);
+  const primarySet = new Set(primary);
   const optional = explorerDomain.filter((surface) => !surface.entry.primary);
   const habitatVisits = new Map();
   for (const visits of Object.values(memory.baseline.visits))
@@ -359,7 +360,7 @@ export function planColony({
         (a, b) => (load.get(a.name) || 0) - (load.get(b.name) || 0),
       );
       const others = surfaces
-        .filter((s) => !s.home && !primary.includes(s))
+        .filter((s) => !s.home && !primarySet.has(s))
         .sort((a, b) => (load.get(a.name) || 0) - (load.get(b.name) || 0));
       for (let n = local.length; n > 0; n--) {
         const route = planMotionTimeline(

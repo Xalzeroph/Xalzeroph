@@ -32,7 +32,7 @@ export async function createTextureCache(root, manifest, assets) {
     if (!textureFiles.has(name))
       textureFiles.set(
         name,
-        assets.write(path.join(root, 'assets', 'atelier', name), data).then(() => name),
+        assets.saveContentAddressed(name, data).then(() => name),
       );
     return textureFiles.get(name);
   };

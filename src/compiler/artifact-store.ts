@@ -43,6 +43,7 @@ export function createAssetStore(root: string) {
   const generated = new Set<string>();
   const sourceDigests = new Map<string, Promise<string>>();
   const readText = (file: string) => fs.readFile(path.join(root, file), 'utf8');
+  const byteSize = async (file: string) => (await fs.stat(path.join(root, file))).size;
   const readJson = async <T = unknown>(file: string): Promise<T> =>
     JSON.parse(await readText(file)) as T;
   const sourceHash = (file: string): Promise<string> => {
@@ -97,7 +98,7 @@ export function createAssetStore(root: string) {
     generated.add(name);
     return true;
   };
-  const saveContentAddressed = async (name: string, content: string) => {
+  const saveContentAddressed = async (name: string, content: string | Uint8Array) => {
     if (await retainContentAddressed(name)) return;
     const existing = await existingFiles;
     let pending = contentWrites.get(name);
@@ -176,6 +177,7 @@ export function createAssetStore(root: string) {
   };
   return {
     readText,
+    byteSize,
     readJson,
     sourceHash,
     write,

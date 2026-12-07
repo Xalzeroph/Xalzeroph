@@ -5,6 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { planColony } from './planning/colony.mjs';
 import { hash } from '../core/hash.ts';
+import { mapConcurrent } from '../core/concurrency.ts';
 import { summarizeTraces } from '../domain/visitor/summary.mjs';
 import {
   resourceStock,
@@ -79,6 +80,10 @@ export async function compileNaiwaWorld(
       if (error.code === 'ENOENT') return { worlds: [] };
       throw error;
     });
+  const worldKey = (file, viewport, theme) => JSON.stringify([file, viewport, theme]);
+  const previousByView = new Map(previousWorld.worlds.map((w) => [
+    worldKey(w.file, w.viewport, w.theme), w,
+  ]));
   const priorWorld = previousWorld.worlds[0];
   const sharedMemory = priorMemory(priorWorld?.memory, model.activity);
   const priorResourceHistory = priorWorld?.resourceHistory;
@@ -106,6 +111,10 @@ export async function compileNaiwaWorld(
       hash(file + '|' + e.at + '|' + (e.sourceAt ?? e.markup)).slice(0, 20),
     ]));
     const nodeId = (e) => ids.get(e);
+    // Repository signals and disclosure ownership do not depend on the display view.
+    const activities = new Map(entries.map((entry) => [
+      entry, surfaceActivity(entry, markup, model.activity, byName),
+    ]));
     // Document adjacency connects every candidate, including dormant
     // projections. The portal relation is complete and implicit (O(V)).
     const graph = {
@@ -123,8 +132,7 @@ export async function compileNaiwaWorld(
     };
     for (const viewport of VIEWPORTS)
       for (const theme of THEMES) {
-        const projectedSurfaces = await Promise.all(
-          entries.map(async (entry) => {
+        const projectedSurfaces = await mapConcurrent(entries, async (entry) => {
             const v = entry.variants?.find((v) => v.viewport === viewport && v.theme === theme);
             const sourceRecipe = v ? byName.get(v.name) : null;
             const original = sourceRecipe?.geometrySvg ?? (v ? await base(v.name) : null);
@@ -137,10 +145,7 @@ export async function compileNaiwaWorld(
               home: chapterHome,
             } = projectSurface(entry, original, viewport, layoutEnvelope, manifest.unit, theme);
             const name =
-              entry.transport === 'full' &&
-              entry.variants.every(
-                (x) => entry.variants.filter((y) => y.name === x.name).length === 1,
-              )
+              entry.transport === 'full'
                 ? v.name
                 : projectedName(entry, file, viewport, theme, [w, h, size, ledge]);
             const anchor = svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
@@ -161,17 +166,14 @@ export async function compileNaiwaWorld(
               role,
               territory: entry.territory,
               scope: entry.scope,
-              activity: surfaceActivity(entry, markup, model.activity, byName),
+              activity: activities.get(entry),
               input: v ? byName.get(v.name).input : hash(svg),
               sourceRecipe: sourceRecipe?.geometrySvg ? sourceRecipe : null,
               geometry: habitatGeometry(svg, w, h, size, envelope, manifest.unit, ledge, entry.partialFrame),
             };
-          }),
-        );
+        });
         inheritedLayoutSlots(
-          previousWorld.worlds.find(
-            (w) => w.file === file && w.viewport === viewport && w.theme === theme,
-          ),
+          previousByView.get(worldKey(file, viewport, theme)),
           projectedSurfaces,
           viewport,
           theme,
@@ -311,7 +313,13 @@ export async function compileNaiwaWorld(
           };
         }
         const all = [],
-          actorsBySurface = new Map();
+          actorsBySurface = new Map(),
+          eventsBySurface = new Map();
+        for (const event of lifecycle.events) {
+          const rows = eventsBySurface.get(event.surface);
+          if (rows) rows.push(event);
+          else eventsBySurface.set(event.surface, [event]);
+        }
         for (const a of members)
           for (const p of a.plan) {
             if (!p.segments.length) continue;
@@ -359,7 +367,9 @@ export async function compileNaiwaWorld(
                 .concat(maximumDensity)
             : [maximumDensity];
           const used = actorClips(actors);
-          const events = lifecycle.events.filter((v) => v.surface === s.name);
+          const events = eventsBySurface.get(s.name) ?? [];
+          const surfaceHash = hash(s.svg);
+          const clips = used.map((n) => [n, manifest.clips[n]]);
           if (!replacements.has(s.entry)) replacements.set(s.entry, []);
           for (const density of densities) {
             const name = s.name.replace(/\.svg$/, (density < maximumDensity
@@ -390,12 +400,12 @@ export async function compileNaiwaWorld(
               sourceRecipe: s.sourceRecipe,
               input: hash(
                 JSON.stringify([
-                  hash(s.svg),
+                  surfaceHash,
                   manifest.unit,
                   motionHash,
                   appearanceHash,
                   textureSignature,
-                  used.map((n) => [n, manifest.clips[n]]),
+                  clips,
                   actors,
                   duration,
                   textureLinks,
@@ -404,9 +414,8 @@ export async function compileNaiwaWorld(
                 ]),
               ),
               prepare: () => {
-                for (const clips of Object.values(textureLinks))
-                  for (const id of Object.values(clips))
-                    activeWardrobeDemand.set(id, wardrobeDemand.get(id));
+                for (const id of demandIds)
+                  activeWardrobeDemand.set(id, wardrobeDemand.get(id));
               },
               render: async () => {
                 const art = s.sourceRecipe ? await base(s.sourceRecipe.name) : s.svg;
@@ -438,7 +447,8 @@ export async function compileNaiwaWorld(
             });
           }
         }
-        const activeNodes = new Set(surfaces.map((s) => nodeId(s.entry)));
+        const activeNodes = new Set(surfaces.map((s) => nodeId(s.entry))),
+          memberIds = new Set(members.map((m) => m.identity));
         worlds.push({
           file,
           viewport,
@@ -453,7 +463,7 @@ export async function compileNaiwaWorld(
           resourceActions: lifecycle.events,
           resourceTurns: resourceTurns(lifecycle.events, duration),
           giftedWardrobe: [...attire]
-            .filter(([identity]) => members.some((m) => m.identity === identity))
+            .filter(([identity]) => memberIds.has(identity))
             .map(([identity, v]) => ({ identity, ...v })),
           resourceVisits,
           resources: surfaces.flatMap((s) =>
@@ -551,12 +561,15 @@ export async function compileNaiwaWorld(
             continue;
           }
           const name = 'naiwa-unvisited.svg';
-          if (!jobs.some((j) => j.name === name))
-            jobs.push({
+          if (!byName.has(name)) {
+            const recipe = {
               name,
               input: hash('empty-habitat'),
               render: async () => makeSvg(1, 1, '', ''),
-            });
+            };
+            byName.set(name, recipe);
+            jobs.push(recipe);
+          }
           variants.push({ name, viewport, theme });
         }
       parts.push(markup.slice(cursor, entry.at), surfaceMarkup(entry, variants));
