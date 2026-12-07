@@ -1,4 +1,4 @@
-import { VIEWPORTS, THEMES, selectPicture, pictureSources, pictureDensitySources, variantKey, atelierUrl } from '../../presentation/layout/variants.mjs';
+import { VIEWPORTS, THEMES, selectPicture, pictureSources, pictureDensitySources, variantKey, atelierUrl, closedDetails } from '../../presentation/layout/variants.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { hash } from '../../core/hash.ts';
 import { frameContour, PROFILE_NATIVE_LAYOUT } from '../../presentation/visual-policy.mjs';
@@ -25,7 +25,9 @@ export function visibleSurfaces(markup, byName, seed) {
     territory = null,
     scope = 'preface',
     quoteDepth = 0,
-    chapterDepth = null;
+    chapterDepth = null,
+    hidden = 0;
+  const folds = [];
   const sections = new Map(PROFILE_SECTIONS.map((s) => [s.id, s]));
   const full = [],
     groups = new Map(),
@@ -72,10 +74,14 @@ export function visibleSurfaces(markup, byName, seed) {
       continue;
     }
     if (tag.startsWith('</details')) {
+      if (folds.pop()) hidden--;
       depth--;
       continue;
     }
     if (tag.startsWith('<details')) {
+      const closed = closedDetails(tag);
+      folds.push(closed);
+      if (closed) hidden++;
       depth++;
       continue;
     }
@@ -88,17 +94,17 @@ export function visibleSurfaces(markup, byName, seed) {
       continue;
     }
     if (tag.startsWith('<table')) {
-      tables.push({ depth, at, cell: null, editorial: tag.includes('id="living-traces"') });
+      tables.push({ depth, at, cell: null, hidden: hidden > 0 });
       continue;
     }
     if (tag.startsWith('<td')) {
       const t = tables.at(-1);
-      if (t && !t.cell) t.cell = end;
+      if (t && !t.cell && !hidden) t.cell = end;
       continue;
     }
     if (tag === '</table>') {
       const t = tables.pop();
-      if (t?.cell != null && !t.editorial)
+      if (t?.cell != null && !t.hidden && !hidden)
         collect({
           at: t.cell,
           end: t.cell,
@@ -112,13 +118,12 @@ export function visibleSurfaces(markup, byName, seed) {
     }
     // A native table is the sole habitat for its contents. Nested pictures
     // retain their authored geometry, links and baseline alignment.
-    const editorial = tables.at(-1)?.editorial;
-    if (tables.length && !editorial) continue;
+    if (hidden || tables.length) continue;
     const variants = pictureVariants(tag),
       img = tag.match(/<img\b[^>]*>/)?.[0] || '';
     if (
       !variants ||
-      variants.some((v) => !byName.has(v.name)) ||
+      variants.some((v) => !byName.has(v.name) || byName.get(v.name).habitat === false) ||
       !/\balt="[^"]+"/.test(img)
     )
       continue;
@@ -129,16 +134,16 @@ export function visibleSurfaces(markup, byName, seed) {
       /\bwidth="100%"/.test(img) &&
       !/\bheight="/.test(img) &&
       new Set(variants.map((v) => v.name)).size === variants.length;
-    const traceCard = variants.every((v) => v.name.startsWith('living-traces-card-'));
-    if ((traceCard && !wide) || (editorial && !traceCard)) continue;
-    if (wide && !depth && (!tables.length || editorial)) {
+    const partialFrame = variants.every((v) => byName.get(v.name).partialFrame);
+    if (wide && !tables.length) {
       full.push({
         at,
         end,
         variants,
         depth,
         transport: 'full',
-        primary: !traceCard,
+        primary: !partialFrame,
+        partialFrame,
         markup: tag,
         territory,
         scope,
@@ -155,8 +160,7 @@ export function visibleSurfaces(markup, byName, seed) {
     );
     if (match && match[1] === e.territory) e.chapter = sections.get(e.territory);
   }
-  // All semantic candidates are reachable. Actual delivery is derived only
-  // after routes have been scheduled; no habitat count or folded quota.
+  // Only default-visible semantic candidates form the reachable world.
   return { entries: candidates, candidates, eligible: candidates.length };
 }
 
@@ -292,7 +296,7 @@ export function surfaceMarkup(entry, variants) {
 
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
-export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
+export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, partialFrame = false) {
   const role = svg.match(/data-frame-role="([^"]+)"/)?.[1];
   // Rounded rectangular scenes supply their own contour rather than
   // inheriting the bevel geometry of the other panel families.
@@ -323,7 +327,7 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
     hi,
     ledge,
     ceiling: inset,
-    framed: Boolean(role),
+    framed: Boolean(role) && !partialFrame,
   };
 }
 

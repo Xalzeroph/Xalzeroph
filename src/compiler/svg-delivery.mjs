@@ -1,4 +1,4 @@
-import { DISPLAY_VIEWS, selectPicture } from '../presentation/layout/variants.mjs';
+import { DISPLAY_VIEWS, selectPicture, closedDetails } from '../presentation/layout/variants.mjs';
 import { execFileSync } from 'node:child_process';
 import { hash } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
@@ -35,7 +35,7 @@ function visibility(pages) {
         continue;
       }
       if (s.startsWith('<details')) {
-        const closed = !/\bopen(?:\s|=|>)/.test(s);
+        const closed = closedDetails(s);
         folded.push(closed);
         if (closed) hidden++;
         continue;

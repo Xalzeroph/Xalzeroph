@@ -5,7 +5,7 @@ import { colonyLifeArt } from '../presentation/components/visitor-art.mjs';
 import {
   colonyLife,
   traceFeedback,
-  traceControls,
+  livingTracesSection,
 } from '../presentation/components/visitor-markup.mjs';
 import { fileURLToPath } from 'node:url';
 import { hash } from '../core/hash.ts';
@@ -79,7 +79,7 @@ export async function buildProfile(root) {
     ...Object.fromEntries(images),
   };
   const jobs = createRenderPlan({ model, identity, panels, native, rails, sources });
-  registerTraceCardJobs(jobs, model.livingTraces);
+  const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces);
   const simulation = await compileNaiwaWorld(
     root,
     pages,
@@ -93,17 +93,34 @@ export async function buildProfile(root) {
   );
   const life = colonyLife(simulation.world, model.livingTraces);
   const presented = { ...model.livingTraces, feedback: traceFeedback(simulation.world) };
-  // Keep the planned scene immutable. Only native feedback and controls
-  // depend on the completed simulation, so the habitat cannot drift.
+  finalizeTraceCards(presented);
+  // Keep the simulator's selected image sources. Only feedback text and
+  // the original native comment controls are recomposed at publication.
   pages = traces.issue
     ? simulation.pages.map(([file, content]) => {
-        const locale = PROFILE_PAGES.find((page) => page.file === file).locale;
-        return [file, content.replace(
-          /<p id="living-traces-controls"[^>]*>[\s\S]*?<\/p>/,
-          () => traceControls(locale, model.I, presented),
-        )];
+        const l = PROFILE_PAGES.find((page) => page.file === file).locale;
+        const pattern = /<picture\b[^>]*>[\s\S]*?<\/picture>/g;
+        return [
+          file,
+          content.replace(/<p id="living-traces"[^>]*>[\s\S]*?<\/p>/, (section) => {
+            const planned = new Map(
+              [...section.matchAll(pattern)].map(([picture]) => [
+                picture.match(/<img\b[^>]*\bsrc="([^"]+)"/)[1].replace(/-naiwa\.svg$/, '.svg'),
+                picture,
+              ]),
+            );
+            return livingTracesSection(l, model.I, presented).replace(pattern, (picture) => {
+              const source = picture.match(/<img\b[^>]*\bsrc="([^"]+)"/)[1];
+              const selected = planned.get(source);
+              return selected
+                ? selected.replace(/\balt="[^"]*"/, picture.match(/\balt="[^"]*"/)[0])
+                : picture;
+            });
+          }),
+        ];
       })
     : simulation.pages;
+  // Resolve dependency fingerprints only after the feedback art is final.
   for (const job of jobs)
     if (job.sourceRecipe)
       job.input = hash(JSON.stringify([job.input, signature, job.sourceRecipe.input]));

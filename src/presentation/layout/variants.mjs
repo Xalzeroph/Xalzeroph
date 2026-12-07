@@ -66,3 +66,7 @@ export function selectPicture(markup, views = DISPLAY_VIEWS) {
     })?.[2] ?? fallback,
   }));
 }
+
+// A details element is open by attribute presence, not its string value.
+export const closedDetails = (tag) =>
+  !/\sopen(?=\s|=|\/?>)/i.test(tag);

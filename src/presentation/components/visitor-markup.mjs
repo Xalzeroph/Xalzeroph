@@ -1,6 +1,5 @@
 import { T, esc } from '../svg/primitives.mjs';
-import { picture, nativeArt, semanticLink, semanticItem, inlineFields } from '../readme/markup.mjs';
-import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
+import { picture } from '../readme/markup.mjs';
 import { interactionCatalog, reactionLabels, subtitle } from '../../domain/visitor/state.mjs';
 const t = (l, en, zh) => T(l, en, zh);
 const byKind = new Map(interactionCatalog.map((c) => [c[0], c]));
@@ -117,46 +116,87 @@ export function traceEntries(l, s) {
     out.push({ key: 'more', action: L('View all comments ↗', '查看全部留言 ↗') });
   return out;
 }
-// A single image owns the scene; native links retain independent destinations.
-export function traceControls(l, I, s) {
-  const url = I.profileUrl + '/' + I.login + '/issues/' + s.issue;
-  const entries = traceEntries(l, s);
-  const controls = [
-    inlineFields([
-      semanticLink(
-        nativeArt('living-traces-comment-' + l, entries[0].action, null, PROFILE_NATIVE_LAYOUT.brandRail.height),
-        url + '#issue-comment-box',
-      ),
-      semanticItem('link-external', t(l, 'View discussion', '查看讨论'), url),
+// Shared semantic tile partition. HTML percentages and SVG coordinates
+// are generated from the same rows; only explicit controls have links.
+export function traceBands(e) {
+  const key = e.key;
+  const band = (name, tiles) => ({
+    name,
+    tiles: tiles.map(([suffix, width, action]) => ({
+      key: key + '-' + name + (suffix ? '-' + suffix : ''),
+      width,
+      action,
+    })),
+  });
+  const full = (name) => band(name, [['', 100, null]]);
+  const right = (name, action, width) =>
+    band(name, [
+      ['context', 96 - width, null],
+      ['action', width, action],
+      ['edge', 4, null],
+    ]);
+  if (key === 'intro')
+    return [full('heading'), right('toolbar', 'compose', 36), full('invitations')];
+  if (key === 'more') return [right('footer', 'all', 36)];
+  return [
+    band('author', [
+      ['rail', 13, null],
+      ['identity', 63, e.profile ? 'profile' : null],
+      ['date', 24, null],
     ]),
+    full('message'),
+    right('response', 'reply', 20),
   ];
-  for (const e of entries) {
-    if (e.id == null) continue;
-    const identity = e.profile
-      ? semanticItem('person', '@' + e.login, e.profile)
-      : esc(e.login);
-    const response = semanticItem('comment', e.action, url + '#issuecomment-' + e.id);
-    const feedback = e.feedback.length
-      ? esc(e.feedbackLabel + ': ' + e.feedback.map((v) => v.label).join(' · '))
-      : '';
-    controls.push(inlineFields([identity, response, feedback]));
-  }
-  return '<p id="living-traces-controls" align="right">' + controls.join('<br>') + '</p>';
 }
-
 export function livingTracesSection(l, I, s) {
-  const entries = traceEntries(l, s);
-  const intro = entries[0];
-  const alt = [
-    intro.title, intro.description, intro.count, intro.reactions, intro.inviteLabel,
-    ...intro.invitations.map((v) => v.label), intro.empty,
-    ...entries.filter((e) => e.id != null).flatMap((e) => [
-      e.login, e.date, e.summary, e.context, e.reactions,
-    ]),
-  ].filter(Boolean).join(' · ');
-  return '<table id="living-traces" align="center" width="100%"><tbody><tr><td width="100%">\n' +
-    '<p align="center">' + picture('living-traces-card-' + l, alt, '', { inline: true }) +
-    '</p>\n' + traceControls(l, I, s) + '\n</td></tr></tbody></table>';
+  const url = I.profileUrl + '/' + I.login + '/issues/' + s.issue;
+  const entries = traceEntries(l, s),
+    slices = [];
+  for (const e of entries)
+    for (const band of traceBands(e))
+      for (const tile of band.tiles) {
+        let alt = '',
+          href = '';
+        if (tile.action === 'compose') {
+          alt = e.action;
+          href = url + '#issue-comment-box';
+        } else if (tile.action === 'all') {
+          alt = e.action;
+          href = url;
+        } else if (tile.action === 'profile') {
+          alt = '@' + e.login;
+          href = e.profile;
+        } else if (tile.action === 'reply') {
+          alt = e.action;
+          href = url + '#issuecomment-' + e.id;
+        } else if (band.name === 'heading') alt = [e.title, e.description].join(' · ');
+        else if (band.name === 'invitations')
+          alt = [e.inviteLabel, ...e.invitations.map((v) => v.label), e.empty]
+            .filter(Boolean)
+            .join(' · ');
+        else if (band.name === 'toolbar' && tile.key.endsWith('-context'))
+          alt = [e.count, e.reactions].filter(Boolean).join(' · ');
+        else if (band.name === 'author' && tile.key.endsWith('-date')) alt = e.date;
+        else if (band.name === 'author' && tile.key.endsWith('-identity')) alt = e.login;
+        else if (band.name === 'message') alt = e.summary;
+        else if (band.name === 'response' && tile.key.endsWith('-context'))
+          alt = [
+            e.context,
+            e.reactions,
+            e.feedback.length
+              ? e.feedbackLabel + ': ' + e.feedback.map((v) => v.label).join(' · ')
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' · ');
+        slices.push(
+          picture('living-traces-card-' + tile.key + '-' + l, alt, href, {
+            inline: true,
+            width: tile.width + '%',
+          }),
+        );
+      }
+  return '<p id="living-traces" align="center">' + slices.join('') + '</p>';
 }
 
 export function colonyLife(world, summary) {
