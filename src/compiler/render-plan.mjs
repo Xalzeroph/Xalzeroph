@@ -7,7 +7,7 @@ import {
 import { LOCALES, THEMES, VIEWPORTS, variantName } from '../presentation/layout/variants.mjs';
 import { nativeIconAssets } from '../presentation/icons/render.mjs';
 import { hash } from '../core/hash.ts';
-import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
+import { PROFILE_SECTIONS, ACTIVITY_RESIDENT } from '../domain/profile/sections.ts';
 import { panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
 export function createRenderPlan({ model, identity, panels, native, rails, sources }) {
@@ -39,7 +39,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     jobs.push({ name, input: hash(JSON.stringify(input)), render, repositories });
   // A recipe is parameterized by data dependencies and display variants.
   // The filename is also part of the key, so variants never alias.
-  function surface(stem, data, render, domain = null, external = null) {
+  function surface(stem, data, render, domain = null, external = null, resident = null) {
     const key = hash(JSON.stringify(data)),
       repositories = references(data);
     for (const theme of THEMES) {
@@ -54,6 +54,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             name,
             input,
             repositories,
+            resident,
             render: async () => {
               const content = await render(locale, theme, mobile);
               return domain ? panelFrame(content, theme, domain) : content;
@@ -84,7 +85,9 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
       (l, t, m) => panels.sourceReferencePanel(l, t, m, node),
       'systems',
     );
-  surface('history-overview', observedHistory, panels.historyOverview, 'evolution');
+  surface('history-overview', [observedHistory, R, D.releases], panels.historyOverview, 'evolution');
+  surface('topic-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'topics'), 'knowledge');
+  surface('community-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'community'), 'impact');
   surface(
     'impact-overview',
     [
@@ -123,13 +126,17 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   );
   surface(
     'evolution',
-    [D.contributions.current, D.contributions.previous, D.releases, R, P.events],
+    [D.contributions.current, D.contributions.previous],
     (l, t, m) => panels.dataPanel('evolution', l, t, m, 'evolution'),
     'evolution',
+    null,
+    ACTIVITY_RESIDENT,
   );
+  surface('activity-comparison', [D.contributions.current, D.contributions.previous], panels.activityComparison, 'evolution');
+  surface('star-history', D.stars.history, (l, t, m) => panels.impact(l, t, m, true), 'impact');
   surface(
     'impact',
-    [D.repositories.totals, D.stars.history, R, P.analytics.adoption.subscribers],
+    [D.repositories.totals, R, P.analytics.adoption.subscribers],
     panels.impact,
     'impact',
   );

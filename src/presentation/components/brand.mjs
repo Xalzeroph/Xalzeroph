@@ -1,5 +1,4 @@
 import { octicon } from '../icons/render.mjs';
-import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
 import {
   esc,
@@ -22,7 +21,7 @@ import {
   labelLines,
   surfaceFrame,
 } from '../svg/primitives.mjs';
-import { picture, centered, details, inlineFields, semanticItem } from '../readme/markup.mjs';
+import { picture, centered, inlineFields, semanticItem } from '../readme/markup.mjs';
 // Reuse the existing mature animated astronomical field. Select only astronomical objects
 // and their definitions; the earlier identity layout is no longer a second presentation.
 function topLevel(source) {
@@ -568,7 +567,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     return {
       hero: picture('hero-' + l, I.login + ' — ' + I.bio),
       links: identityRail(),
-      about: [
+      profile: [
         centered(
           t(
             'Mathematical structures provide a common language for nature and engineering. Science discovers and describes these structures; engineering uses them to design and build systems.',
@@ -582,15 +581,11 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
               I.hireable ? semanticItem('check-circle-fill', t('Open to work', '开放合作')) : '',
             ]) + '</sub>')
           : '',
-        details(
-          t('X / ZERO / ALEPH', 'X / ZERO / ALEPH'),
-          picture('identity-meaning-' + l, t('X / ZERO / ALEPH', 'X / ZERO / ALEPH')) +
-            '\n\n' +
-            centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')),
-        ),
       ]
         .filter(Boolean)
         .join('\n\n'),
+      philosophy: picture('identity-meaning-' + l, t('X / ZERO / ALEPH', 'X / ZERO / ALEPH')) +
+        '\n\n' + centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')),
       footer: picture(
         'footer-' + l,
         t('From the unknown, through zero, toward infinity.', '从未知，经零，走向无穷。'),
@@ -661,34 +656,6 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
         b += L(a, 0.78 - h, a + 0.32, 0.78 - h, 0.85);
       }
       b += O('star', 0.34, -0.95, 0.62);
-    } else if (id === 'evolution') {
-      // Contribution calendar cells with a chronological path and activity peaks.
-      const cells = [
-        [0, 0, 1, 0, 0],
-        [1, 2, 0, 1, 0],
-        [0, 1, 2, 2, 1],
-        [1, 0, 1, 2, 3],
-      ];
-      for (let j = 0; j < cells.length; j++)
-        for (let i = 0; i < cells[j].length; i++)
-          b += B(
-            -0.97 + i * 0.38,
-            -0.83 + j * 0.37,
-            0.29,
-            0.29,
-            t.accent,
-            0.08 + cells[j][i] * 0.19,
-            0.045,
-          );
-      b += pathMark('M-.90 .84L-.51 .60L-.13 .72L.25 .29L.63 -.08L.94 -.57');
-      for (const [a, z] of [
-        [-0.9, 0.84],
-        [-0.13, 0.72],
-        [0.25, 0.29],
-        [0.94, -0.57],
-      ])
-        b += C(a, z, 0.065, t.accent);
-      b += L(0.94, -0.57, 0.64, -0.57) + L(0.94, -0.57, 0.94, -0.27);
     } else if (id === 'about') {
       // Mathematical foundations, knowledge strata, and the X / ZERO / ALEPH identity.
       for (const [i, z] of [0.56, 0.1, -0.36].entries()) {
@@ -707,10 +674,9 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   function chapterArt(l, theme, mobile, section, index) {
     const { w, p, t, ty, g } = design(theme, mobile, section.domain);
     const captions = {
-      works: ['Papers · repositories · models · datasets', '论文 · 仓库 · 模型 · 数据集'],
+      works: ['Papers · repositories · resources · activity', '论文 · 仓库 · 资源 · 活动'],
       contributions: ['Open-source projects · pull requests', '开源项目 · PR'],
-      impact: ['Stars · achievements · workflows', '星标 · 成就 · 工作流'],
-      evolution: ['Activity · releases · milestones', '贡献 · 版本 · 里程碑'],
+      impact: ['Citations · reception · recognition', '引用 · 传播 · 认可'],
       about: ['Name · mathematics · research interests', '姓名 · 数学 · 研究方向'],
     };
     const h = mobile ? 166 : 150,

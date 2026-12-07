@@ -30,7 +30,8 @@ export const buildProfileAnalytics = (profile, history, manifestInfo) => {
   const weightedAge =
     repos.reduce((s, r, i) => s + ages[i] * Math.log1p(finite(r.stars) + finite(r.forks) + 1), 0) /
     totalRepoWeight;
-  const external = finite(profile?.contributions?.collaboration?.contributorPortfolio?.searchTotal),
+  const external = (profile?.contributions?.collaboration?.contributorPortfolio?.projects || [])
+    .reduce((sum, project) => sum + finite(project.mergedPullRequests), 0),
     contributionTotal = finite(
       profile?.contributions?.current?.summary?.totalContributions ||
         profile?.contributions?.current?.summary?.total,

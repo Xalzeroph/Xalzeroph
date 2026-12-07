@@ -1,4 +1,4 @@
-import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
+import { PROFILE_SECTIONS, EVENT_SECTIONS, eventGroup } from '../../domain/profile/sections.ts';
 
 // Event-driven semi-Markov control. Activity is observable in the source
 // descriptors; time allocation is balanced against empirical clip duration.
@@ -75,16 +75,7 @@ export function activityContext(snapshot) {
     weekdayCadence,
     samples: completed.length,
   };
-  const ownership = new Map([
-    ['RepositoryCreated', 'works'],
-    ['ReleasePublished', 'works'],
-    ['ExternalPRMerged', 'contributions'],
-    ['StarMilestone', 'impact'],
-    ['ForkMilestone', 'impact'],
-    ['SubscriberMilestone', 'impact'],
-    ['AchievementUnlocked', 'impact'],
-    ['TopicEntered', 'about'],
-  ]);
+  const ownership = (type) => EVENT_SECTIONS[eventGroup(type)];
   // Decay on observed cadence, not on workflow invocations. A partial
   // contribution day is evidence of work already done, never a forecast.
   const activeDates = completed.filter(([, n]) => n > 0).map(([day]) => Date.parse(day));
@@ -98,7 +89,7 @@ export function activityContext(snapshot) {
     sharedByRepository = new Map();
   const isShared = (e) => e.type === 'ReleasePublished' || e.type === 'ExternalPRMerged';
   for (const event of snapshot.platform.events) {
-    const channel = ownership.get(event.type);
+    const channel = ownership(event.type);
     if (!channel) continue;
     const day = (event.dateKind === 'occurred' ? event.occurredAt : event.observedAt).slice(0, 10);
     if (day >= asOf) continue;
@@ -148,9 +139,7 @@ export function activityContext(snapshot) {
   const sections = Object.fromEntries(
     PROFILE_SECTIONS.map((s) => [
       s.id,
-      s.id === 'evolution'
-        ? { ...global, source: 'contributions.current.days' }
-        : eventSignal(observations.get(s.id)),
+      eventSignal(observations.get(s.id)),
     ]),
   );
   // Reuse the existing repository momentum authority; ranks remove units.
@@ -193,7 +182,7 @@ export function activityContext(snapshot) {
     const timestamp = event.dateKind === 'occurred' ? event.occurredAt : event.observedAt;
     if (timestamp.slice(0, 10) > asOf) continue;
     const pulse = freshness(timestamp);
-    const channel = ownership.get(event.type);
+    const channel = ownership(event.type);
     if (channel) sectionPulse[channel] = Math.max(sectionPulse[channel], pulse);
     const previous = eventPulses[event.type];
     if (!previous || pulse > previous.strength)
@@ -280,7 +269,8 @@ export function activityContext(snapshot) {
       social: events.social,
     };
   }
-  sectionPulse.evolution = Math.max(sectionPulse.evolution, intraday.rank);
+  sectionPulse.works = Math.max(sectionPulse.works, intraday.rank);
+  sectionPulse.evolution = intraday.rank;
   const links = {};
   for (const e of snapshot.platform.projectGraph.edges) {
     const a = repos.get(e.source),

@@ -33,9 +33,7 @@ import {
   responsiveArt,
   nativeIcon,
   record,
-  groupFrame,
   surfaceWidth,
-  editorialHeading,
   nativeTable,
   recordTable,
   recordList,
@@ -45,6 +43,7 @@ export function createNativeRenderer(model) {
   const {
       D,
       I,
+      C,
       R,
       P,
       graph,
@@ -199,21 +198,16 @@ export function createNativeRenderer(model) {
   function detailPanel(id, l) {
     if (id === 'prs')
       return prs.length
-        ? details(
-            detailLabel(l, id),
-            recordTable(
-              grouped(prs, (v) => v.repository).map(([repo, items]) => ({
-                heading: repo + ' · ' + num(items.length),
-                icon: 'git-pull-request',
-                rows: items.map((v) => prRecord(v, l)),
-              })),
-              l,
-              'pr',
-            ),
+        ? recordTable(
+            grouped(prs, (v) => v.repository).map(([repo, items]) => ({
+              heading: repo + ' · ' + num(items.length),
+              icon: 'git-pull-request',
+              rows: items.map((v) => prRecord(v, l)),
+            })),
+            l,
+            'pr',
           )
         : '';
-    if (id === 'events')
-      return uniqueEvents.length ? details(detailLabel(l, id), eventTimeline(l)) : '';
     const pages = detailPages(id);
     if (!pages.length) return '';
     const body = pages
@@ -254,13 +248,11 @@ export function createNativeRenderer(model) {
         );
       })
       .join('\n\n');
-    return details(detailLabel(l, id), body);
+    return body;
   }
   function releasePanel(l) {
     return D.releases.length
-      ? details(
-          T(l, 'Release history', '版本发布历史') + ' · ' + num(D.releases.length),
-          recordTable(
+      ? recordTable(
             grouped(
               D.releases
                 .slice()
@@ -280,13 +272,12 @@ export function createNativeRenderer(model) {
             })),
             l,
             'release',
-          ),
-        )
+          )
       : '';
   }
-  function eventTimeline(l) {
+  function eventTimeline(l, events = uniqueEvents) {
     return recordTable(
-      grouped(uniqueEvents, (v) => date(v.occurredAt).slice(0, 7)).map(([month, rows]) => ({
+      grouped(events, (v) => date(v.occurredAt).slice(0, 7)).map(([month, rows]) => ({
         heading: month,
         icon: 'clock',
         rows: rows.map((v) => {
@@ -333,9 +324,7 @@ export function createNativeRenderer(model) {
         sourcePartitionGroup(r, graph.get(r.name).sourceTree, l),
       );
     return groups.length
-      ? details(
-          t('Repository files and sizes', '仓库文件与大小'),
-          nativeTable(
+      ? nativeTable(
             [
               { label: t('Repository / path', '仓库／路径'), width: '50%', valign: 'top' },
               { label: t('Files', '文件数'), width: '13%', align: 'right' },
@@ -343,8 +332,7 @@ export function createNativeRenderer(model) {
               { label: t('File share', '文件占比'), width: '15%', align: 'right' },
             ],
             groups,
-          ),
-        )
+          )
       : '';
   }
   const relatedWorkLinks = (v, l) => {
@@ -417,8 +405,7 @@ export function createNativeRenderer(model) {
           : T(l, 'Publications are synced from public records.', '论文列表同步自公开学术记录。');
     const label = T(l, 'View ORCID record', '查看 ORCID 记录');
     return (
-      (count ? '' : editorialHeading(3, T(l, 'Publications', '论文')) + '\n\n') +
-      groupFrame('<p align="left">' + esc(msg) + ' · ' + anchor(label, source.url) + '</p>')
+      '<p align="left">' + esc(msg) + ' · ' + anchor(label, source.url) + '</p>'
     );
   }
   // Compact native resource entries: each record owns all its links and metadata.
@@ -688,80 +675,35 @@ export function createNativeRenderer(model) {
       : '';
   }
   function workCatalog(l) {
-    const t = (a, b) => T(l, a, b),
-      byKind = worksByKind;
-    const label = (name, count, href = '') => editorialHeading(4, name, { count, href });
-    const rows = [];
-    for (const kind of ['publication', 'writing']) {
-      const group = byKind.get(kind) || [];
-      if (group.length) {
-        const type = workTypes.find((v) => v[0] === kind);
-        rows.push(
-          editorialHeading(3, t(type[1], type[2])),
-          groupFrame(resourceCollection(group, l, relatedWorkLinks)),
-        );
-      }
-    }
-    const repos = byKind.get('project') || [];
-    const catalogByUrl = new Map(repos.map((v) => [v.url, v]));
+    const collection = (items) => resourceCollection(items, l, relatedWorkLinks);
+    const repos = worksByKind.get('project') || [];
+    const byUrl = new Map(repos.map((v) => [v.url, v]));
     const pins = (I.pinnedRepositories || []).map(
-      (v) =>
-        catalogByUrl.get(v.url) || {
-          kind: 'project',
-          title: v.nameWithOwner,
-          url: v.url,
-          description: v.description,
-          repositoryClass: v.isFork ? 'forked' : 'original',
-          archived: v.archived,
-          language: v.language,
-          license: v.license,
-          stars: v.stars,
-          forks: v.forks,
-        },
+      (v) => byUrl.get(v.url) || {
+        kind: 'project',
+        title: v.nameWithOwner,
+        url: v.url,
+        description: v.description,
+        repositoryClass: v.isFork ? 'forked' : 'original',
+        archived: v.archived,
+        language: v.language,
+        license: v.license,
+        stars: v.stars,
+        forks: v.forks,
+      },
     );
-    // Pins are a featured view of the catalog, not a repository class.
-    const repositoriesByClass = new Map(grouped(repos, (v) => v.repositoryClass));
-    if (repos.length || pins.length) {
-      rows.push(editorialHeading(3, t('Repositories', '代码仓库'), { count: repos.length }));
-      if (pins.length)
-        rows.push(
-          groupFrame(
-            label(t(...pinnedRepositoryLabel), pins.length) +
-              '\n\n' +
-              resourceCollection(pins, l, relatedWorkLinks),
-          ),
-        );
-      for (const [cls, en, zh] of repositoryTypes) {
-        const group = repositoriesByClass.get(cls) ?? [];
-        if (!group.length) continue;
-        rows.push(
-          groupFrame(
-            label(t(en, zh), group.length) +
-              '\n\n' +
-              resourceCollection(group, l, relatedWorkLinks),
-          ),
-        );
-      }
-    }
-    if (P.works.hub.author) {
-      const author = P.works.hub.author,
-        profile = 'https://huggingface.co/' + encodeURIComponent(author);
-      rows.push(editorialHeading(3, 'Hugging Face', { href: profile }));
-      const categories = HUB_TYPES;
-      const empty = [];
-      for (const [kind, en, zh, endpoint] of categories) {
-        const group = byKind.get(kind) || [];
-        const href = 'https://huggingface.co/' + endpoint + '?author=' + encodeURIComponent(author);
-        if (group.length)
-          rows.push(groupFrame(label(t(en, zh), group.length, href) + '\n\n' +
-            resourceCollection(group, l, relatedWorkLinks)));
-        else
-          empty.push(anchor(t(en, zh), href) + ' · ' +
-            (P.works.hub.unavailable.includes(kind) ? '—' : num(0)));
-      }
-      if (empty.length) rows.push('<p><sub>' + inlineFields(empty) + '</sub></p>');
-    }
-    return rows.join('\n\n');
+    const byClass = new Map(grouped(repos, (v) => v.repositoryClass));
+    const category = (label, items) => ({ label, count: items.length, body: collection(items) });
+    return {
+      papers: collection(worksByKind.get('publication') || []),
+      writing: collection(worksByKind.get('writing') || []),
+      repositories: [
+        category(pinnedRepositoryLabel, pins),
+        ...repositoryTypes.map(([cls, en, zh]) => category([en, zh], byClass.get(cls) || [])),
+      ],
+      resources: HUB_TYPES.map(([kind, en, zh]) =>
+        category([en, zh], worksByKind.get(kind) || [])),
+    };
   }
 
   const healthPanel = (l) =>
@@ -827,27 +769,72 @@ export function createNativeRenderer(model) {
   }
   function contributorPanel(l) {
     const items = contributorRows.map((v) => contributorWork(v, l));
-    const n = D.now.contributing;
-    const unmatched =
-      n && !contributorByRepo.has(n.repository.toLowerCase()) && !prs.some((v) => v.url === n.url)
-        ? recordList(
-            [prRecord(n, l)],
-            l,
-            T(l, 'Latest recorded PR', '最近记录的 PR'),
-            'git-pull-request',
-            'pr',
-          )
-        : '';
-    return [
-      items.length
-        ? editorialHeading(3, T(l, 'Contributed repositories', '参与贡献的仓库')) +
-          '\n\n' +
-          groupFrame(resourceCollection(items, l, contributorLinks))
-        : '',
-      unmatched,
-    ]
-      .filter(Boolean)
-      .join('\n\n');
+    const others = C.repositories.filter((v) => !contributorByRepo.has(v.repository.toLowerCase()));
+    const latest = prs[0] ?? D.now.contributing;
+    return {
+      accepted: resourceCollection(items, l, contributorLinks),
+      other: others.length ? recordList(
+        others.map((v) => record(v.repository, v.url, [
+          v.language,
+          num(v.commits) + ' ' + T(l, 'commits', '提交'),
+          num(v.pullRequests) + ' PR',
+          num(v.reviews) + ' ' + T(l, 'reviews', '审查'),
+        ], '', [], 'repo')),
+        l, '', 'repo',
+      ) : '',
+      latest: latest ? recordList([prRecord(latest, l)], l, '', 'git-pull-request', 'pr') : '',
+    };
+  }
+
+  function receptionPanel(l, kind) {
+    const items = worksByKind.get(kind) || [];
+    const rows = items.flatMap((v) => {
+      const a = v.academic || {};
+      const values = kind === 'publication'
+        ? (a.citationSource ? [[a.citationCount, a.citationSource + ' citations', a.citationSource + ' 引用']] : [])
+        : [[v.downloads, 'downloads', '下载'], [v.likes, 'likes', '点赞']];
+      const meta = values.filter(([value]) => value != null)
+        .map(([value, en, zh]) => num(value) + ' ' + T(l, en, zh));
+      return meta.length ? [record(v.title, v.url, meta)] : [];
+    });
+    return rows.length ? recordList(rows, l) : '';
+  }
+
+  function contributionAnalysis(l, dimension) {
+    const groups = new Map();
+    for (const pr of prs) {
+      const key = dimension === 'states'
+        ? (pr.mergedAt ? 'MERGED' : pr.state)
+        : String(pr.createdAt || '').slice(0, 7);
+      if (key) groups.set(key, (groups.get(key) || 0) + 1);
+    }
+    const names = { MERGED: ['Merged', '已合并'], OPEN: ['Open', '开放'], CLOSED: ['Closed without merge', '关闭未合并'] };
+    const rows = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([key, count]) => {
+      const label = names[key] ? T(l, ...names[key]) : key;
+      return [esc(label), num(count), dimension === 'states'
+        ? dataBar('relations', [{ fraction: count / prs.length, tone: key === 'MERGED' ? 'success' : key === 'OPEN' ? 'pending' : 'muted' }], num(count))
+        : ''];
+    });
+    return rows.length ? nativeTable([
+      { label: T(l, dimension === 'states' ? 'State' : 'Month', dimension === 'states' ? '状态' : '月份'), width: '50%' },
+      { label: 'PR', align: 'right' },
+      ...(dimension === 'states' ? [{ label: T(l, 'Share', '占比') }] : []),
+    ], [{ rows }]) : '';
+  }
+
+  function portfolioDistribution(l, kinds) {
+    const items = kinds.flatMap((kind) => worksByKind.get(kind) || []);
+    if (items.length < 2) return '';
+    const groups = grouped(items, (v) => v.kind === 'publication' ? v.academic?.type || 'publication' : v.kind);
+    const rows = groups.map(([key, values]) => [
+      esc(key.replace(/-/g, ' ')), num(values.length),
+      dataBar('systems', [{ fraction: values.length / items.length, tone: 'success' }], num(values.length)),
+    ]);
+    return nativeTable([
+      { label: T(l, 'Type', '类型'), width: '50%' },
+      { label: T(l, 'Count', '数量'), align: 'right' },
+      { label: T(l, 'Share', '占比') },
+    ], [{ rows }]);
   }
 
   function* semanticAssets(theme) {
@@ -895,6 +882,10 @@ export function createNativeRenderer(model) {
     workCatalog,
     healthPanel,
     contributorPanel,
+    eventTimeline,
+    receptionPanel,
+    contributionAnalysis,
+    portfolioDistribution,
     semanticAssets,
   };
 }

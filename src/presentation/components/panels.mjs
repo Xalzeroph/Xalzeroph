@@ -20,7 +20,7 @@ import {
   image,
 } from '../svg/primitives.mjs';
 import { grouped, detailLabel, repositoryTypes } from '../model.mjs';
-import { renderDataPanel } from './analytics.mjs';
+import { renderDataPanel, activityComparison } from './analytics.mjs';
 export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory, workGroups } = model,
     { png, readJson } = assets;
@@ -117,7 +117,7 @@ export function createPanelRenderer(model, assets) {
     return svg(w, Math.ceil(y + g.close), T(l, 'Public works', '公开成果'), b);
   }
 
-  async function impact(l, theme, mobile) {
+  async function impact(l, theme, mobile, timeline = false) {
     const d = design(theme, mobile, 'impact'),
       { w, p, t, ty, g, inner } = d,
       tot = D.repositories.totals,
@@ -129,6 +129,7 @@ export function createPanelRenderer(model, assets) {
     ];
     let y = ty.number + g.close,
       b = '';
+    if (!timeline) {
     metrics.forEach(
       ([en, zh, v], i) =>
         (b += sectionMetric(d, p + (inner * (i + 0.5)) / 3, y, num(v), T(l, en, zh))),
@@ -240,8 +241,9 @@ export function createPanelRenderer(model, assets) {
       }
       y = base + ty.label + g.close + g.noteLead + g.group;
     }
-    if (history.length) {
-      y = nextHeading(d, y - g.group, ty.small);
+    }
+    if (timeline && history.length) {
+      y = ty.heading + g.close;
       const h = measureText(
         d,
         l,
@@ -293,7 +295,7 @@ export function createPanelRenderer(model, assets) {
     return svg(
       w,
       Math.ceil(y + g.close),
-      T(l, 'Repository activity and star history', '仓库影响与星标历史'),
+      timeline ? T(l, 'Star history', '星标历史') : T(l, 'Repository impact', '仓库影响'),
       b,
     );
   }
@@ -831,27 +833,28 @@ export function createPanelRenderer(model, assets) {
     }
     return svg(w, Math.ceil(y + g.close), T(l, 'Module references', '模块引用关系'), b);
   }
-  function historyOverview(l, theme, mobile) {
-    const d = design(theme, mobile, 'evolution'),
+  function historyOverview(l, theme, mobile, kind = 'repositories') {
+    const domain = kind === 'community' ? 'impact' : kind === 'topics' ? 'knowledge' : 'evolution';
+    const title = kind === 'community' ? T(l, 'Community history', '社区历史') : kind === 'topics' ? T(l, 'Research topic history', '研究主题历史') : T(l, 'Project history', '项目发展历史');
+    const d = design(theme, mobile, domain),
       { w, p, t, ty, g, inner } = d;
     const m = measureText(
       d,
       l,
       ty.heading + g.close,
-      T(l, 'Project history', '项目发展历史'),
+      title,
       T(l, 'Recorded values on a shared timeline.', '同一时间轴上的实际记录。'),
     );
     let y = m.y,
       b = m.b;
-    const fields = [
-      ['repos', 'Source repositories', '源码仓库'],
-      ['topicCount', 'Research topics', '研究主题'],
-      ['releases', 'Releases', '版本发布'],
-      ['externalPullRequests', 'Recorded external PRs', '已记录的外部 PR'],
-    ];
+    const fields = kind === 'community'
+      ? [['followers', 'Followers', '关注者']]
+      : kind === 'topics'
+        ? [['topicCount', 'Research topics', '研究主题'], ['languageCount', 'Languages', '编程语言']]
+        : [['repos', 'Source repositories', '源码仓库'], ['releases', 'Releases', '版本发布']];
     const history = observedHistory.filter((v) => Number.isFinite(Date.parse(v.date)));
     if (!history.length)
-      return svg(w, Math.ceil(y + g.close), T(l, 'Project history', '项目发展历史'), b);
+      return svg(w, Math.ceil(y + g.close), title, b);
     const first = Date.parse(history[0].date),
       last = Date.parse(history.at(-1).date),
       span = Math.max(1, last - first);
@@ -906,7 +909,63 @@ export function createPanelRenderer(model, assets) {
         anchor: 'end',
       });
     y = axis + ty.note + g.group + g.close;
-    return svg(w, Math.ceil(y), T(l, 'Project history', '项目发展历史'), b);
+    if (kind !== 'repositories' || !R.length) return svg(w, Math.ceil(y), title, b);
+    y += g.section;
+    const lifecycleHeader = measureText(
+      d,
+      l,
+      y,
+      T(l, 'Repository history and releases', '仓库历史与版本发布'),
+      T(l, 
+        'Creation dates, latest pushes and releases on the same timeline.',
+        '同一时间轴上的仓库创建、最近推送与版本发布。',
+      ),
+    );
+    b += lifecycleHeader.b;
+    y = lifecycleHeader.y + g.close;
+    const dates = [...R.flatMap((r) => [r.createdAt, r.pushedAt]), ...D.releases.map((v) => v.published_at)].map(Date.parse).filter(Number.isFinite);
+    const start = Math.min(...dates), end = Math.max(...dates);
+    const lifetime = Math.max(1, end - start);
+    const timelineX = (dt) => left + (right - left) * ((Date.parse(dt) - start) / lifetime),
+      releases = new Map();
+    for (const r of D.releases) {
+      if (!releases.has(r.repo)) releases.set(r.repo, []);
+      releases.get(r.repo).push(r);
+    }
+    const rows = [...R].sort((a, c) => a.createdAt.localeCompare(c.createdAt));
+    for (const r of rows) {
+      const ls = split(r.name, inner / ty.label);
+      b += labelLines(ls, p, y + ty.label, ty.label, t.ink, g.labelLead, { weight: 550 });
+      y += ls.length * g.labelLead + g.close;
+      b += line(left, y, right, y, t.line, 1, 0.24);
+      if (Number.isFinite(Date.parse(r.pushedAt)) && Number.isFinite(Date.parse(r.createdAt))) {
+        const a = timelineX(r.createdAt),
+          z = timelineX(r.pushedAt);
+        b += line(a, y, z, y, t.accent, 3, 0.9) + dot(a, y, 3.4, t.accent) + dot(z, y, 3.4, t.accent);
+      }
+      for (const v of releases.get(r.name) || []) {
+        const qd = Date.parse(v.published_at);
+        if (!Number.isFinite(qd)) continue;
+        const x = timelineX(v.published_at);
+        b +=
+          '<path d="M' +
+          fmt(x) +
+          ' ' +
+          fmt(y - 6) +
+          'l5 6 -5 6 -5 -6Z" fill="' +
+          t.alt +
+          '"><title>' +
+          esc(v.tag + ' · ' + String(v.published_at).slice(0, 10)) +
+          '</title></path>';
+      }
+      y += ty.note + g.close;
+      b +=
+        text(left, y, String(r.createdAt).slice(0, 10), ty.note, t.muted) +
+        text(right, y, String(r.pushedAt).slice(0, 10), ty.note, t.muted, { anchor: 'end' });
+      y += g.group;
+    }
+
+    return svg(w, Math.ceil(y), title, b);
   }
 
   function impactOverview(l, theme, mobile) {
@@ -947,6 +1006,7 @@ export function createPanelRenderer(model, assets) {
     theoryAtlas,
     sourceReferencePanel,
     historyOverview,
+    activityComparison: (l, t, m) => activityComparison(D, l, t, m, design(t, m, 'evolution')),
     impactOverview,
     dataPanel,
   };

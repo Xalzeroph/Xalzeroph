@@ -145,7 +145,7 @@ export async function compileNaiwaWorld(
             const anchor = svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
             const home =
               chapterHome ?? (anchor ? pose(Number(anchor[1]), Number(anchor[2]), 0, 1) : null);
-            const role = entry.chapter?.id ?? (anchor ? 'cosmos' : null);
+            const role = entry.resident?.id ?? (anchor ? 'cosmos' : null);
             return {
               entry,
               name,

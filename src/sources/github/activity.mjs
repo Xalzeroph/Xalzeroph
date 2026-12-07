@@ -1,7 +1,7 @@
 // The source adapter owns GraphQL windows and PR search pagination.
 // Namespace-dependent normalization waits for identity, not network startup.
 export async function collectGithubActivity(client, username, identityTask) {
-  const { graphql, fetchJson } = client;
+  const { graphql, fetchJson, fetchPublicJson } = client;
   const today = new Date();
   const contributionTo = new Date(
     Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), 23, 59, 59),
@@ -115,52 +115,32 @@ export async function collectGithubActivity(client, username, identityTask) {
   const collaborationSearchQuery = [
     'author:' + username,
     'is:pr',
+    '-user:' + username,
     'created:>=' + contributionFrom.toISOString().slice(0, 10),
   ].join(' ');
 
-  const collaborationTask = fetchJson(
-    'https://api.github.com/search/issues?q=' +
-      encodeURIComponent(collaborationSearchQuery) +
-      '&sort=updated&order=desc&per_page=100',
-    { Accept: 'application/vnd.github+json' },
-  ).catch(() => ({ items: [] }));
+  const contributorSearchQuery = ['author:' + username, 'is:pr', 'is:merged', '-user:' + username].join(' ');
 
-  const contributorSearchQuery = ['author:' + username, 'is:pr', 'is:merged'].join(' ');
-
-  const contributorSearchPageUrl = (page) =>
-    'https://api.github.com/search/issues?q=' +
-    encodeURIComponent(contributorSearchQuery) +
-    '&sort=updated&order=desc&per_page=100&page=' +
-    page;
-
-  const contributorTask = (async () => {
-    const firstContributorSearchPage = await fetchJson(contributorSearchPageUrl(1), {
-      Accept: 'application/vnd.github+json',
-    });
-    const contributorSearchTotal = Number(firstContributorSearchPage?.total_count || 0);
-    const contributorSearchTarget = Math.min(contributorSearchTotal, 1000);
-    const contributorSearchPageCount = Math.min(
-      10,
-      Math.max(1, Math.ceil(contributorSearchTarget / 100)),
-    );
-    const remainingContributorSearchPages =
-      contributorSearchPageCount > 1
-        ? await Promise.all(
-            Array.from({ length: contributorSearchPageCount - 1 }, (_, index) =>
-              fetchJson(contributorSearchPageUrl(index + 2), {
-                Accept: 'application/vnd.github+json',
-              }),
-            ),
-          )
-        : [];
-    const contributorSearchItems = [
-      ...(Array.isArray(firstContributorSearchPage?.items) ? firstContributorSearchPage.items : []),
-      ...remainingContributorSearchPages.flatMap((payload) =>
-        Array.isArray(payload?.items) ? payload.items : [],
-      ),
-    ].slice(0, contributorSearchTarget);
-    return { contributorSearchTotal, contributorSearchItems };
-  })();
+  // Public cross-repository search must not inherit a repository-scoped Actions token.
+  // Use the same paced client for both public searches, including all indexed pages.
+  async function searchPullRequests(query) {
+    const url = (page) => 'https://api.github.com/search/issues?q=' +
+      encodeURIComponent(query) + '&sort=updated&order=desc&per_page=100&page=' + page;
+    const getPage = async (page) => {
+      const result = await fetchPublicJson(url(page), { Accept: 'application/vnd.github+json' });
+      if (result.incomplete_results) throw new Error('Incomplete public PR search: ' + query);
+      return result;
+    };
+    const first = await getPage(1);
+    const total = first.total_count;
+    const pages = Math.ceil(Math.min(total, 1000) / 100);
+    const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) },
+      (_, index) => getPage(index + 2)));
+    return { total, items: [first, ...rest].flatMap((v) => v.items) };
+  }
+  const collaborationTask = searchPullRequests(collaborationSearchQuery);
+  const contributorTask = searchPullRequests(contributorSearchQuery).then(({ total, items }) =>
+    ({ contributorSearchTotal: total, contributorSearchItems: items }));
 
   const [
     { isInternalNamespace },

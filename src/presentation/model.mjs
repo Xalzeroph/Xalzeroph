@@ -22,7 +22,7 @@ const detailTitles = {
 const detailStem = (id, l, i) => 'detail-' + id + '-' + l + '-' + (i + 1);
 const detailLabel = (l, id) => T(l, ...detailTitles[id]);
 const workTypes = [
-  ['publication', 'Publications', '论文'],
+  ['publication', 'Papers', '论文'],
   ['project', 'Repositories', '代码仓库'],
   ...HUB_TYPES.map(([kind, en, zh]) => [kind, en, zh]),
   ['writing', 'Writing', '文章'],

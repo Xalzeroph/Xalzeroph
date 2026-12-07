@@ -159,6 +159,8 @@ export function visibleSurfaces(markup, byName, seed) {
       /^chapter-[^-]+-(.+?)-(?:desktop|mobile)-(?:dark|light)\.svg$/,
     );
     if (match && match[1] === e.territory) e.chapter = sections.get(e.territory);
+    e.resident = e.chapter ?? byName.get(e.variants?.[0]?.name)?.resident;
+    if (e.resident && !e.chapter) e.scope = e.resident.id;
   }
   // Only default-visible semantic candidates form the reachable world.
   return { entries: candidates, candidates, eligible: candidates.length };
@@ -235,11 +237,11 @@ export function projectSurface(entry, svg, viewport, envelope, unit, theme) {
               ? (d.w * Number(height)) / d.h
               : d.w;
     const size = (d.w * pixels) / displayWidth;
-    if (entry.chapter) {
+    if (entry.resident) {
       // Authored dimensions and the existing central home are immutable.
       // Content is background: text, glyphs and artwork never block movement.
       const { w, h } = d,
-        { inset } = frameContour(w, h, 'chapter', true);
+        { inset } = frameContour(w, h, entry.chapter ? 'chapter' : 'panel', true);
       return {
         svg,
         w,

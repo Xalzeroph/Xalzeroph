@@ -1,4 +1,4 @@
-import { PROFILE_SECTIONS } from '../profile/sections.ts';
+import { PROFILE_RESIDENTS } from '../profile/sections.ts';
 
 const catalog = [
   ['conversation', '💬', 'Conversation / 交流', 'social', null],
@@ -175,7 +175,7 @@ function resources(body) {
   }
   return [...found.values()];
 }
-const residentNames = [{ id: 'cosmos', en: 'Cosmos', zh: '主图' }, ...PROFILE_SECTIONS];
+const residentNames = PROFILE_RESIDENTS;
 function targetRoles(body) {
   const plain = body.toLowerCase();
   const tokens = new Set(plain.split(/\s+/));

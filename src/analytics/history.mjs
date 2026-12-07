@@ -68,9 +68,8 @@ export const buildProfileSnapshot = (profile) => {
       contributions365: finite(contributions.totalContributions || contributions.total),
       activeDays365: finite(contributions.activeDays),
       releases: releases.length,
-      externalPullRequests: finite(
-        profile?.contributions?.collaboration?.contributorPortfolio?.searchTotal,
-      ),
+      externalPullRequests: (profile?.contributions?.collaboration?.contributorPortfolio?.projects || [])
+        .reduce((sum, project) => sum + finite(project.mergedPullRequests), 0),
     },
     achievements,
     releases,

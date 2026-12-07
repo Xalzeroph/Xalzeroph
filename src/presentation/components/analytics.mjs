@@ -64,10 +64,10 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     const portfolio = D.contributions.collaboration.contributorPortfolio;
     const scope = [
       [rows.length, 'Repositories', '协作仓库'],
-      [portfolio.indexedMergedPullRequests, 'Recorded merged PRs', '已记录的合并 PR'],
+      [portfolio.projects.reduce((sum, project) => sum + project.mergedPullRequests, 0), 'Recorded external merged PRs', '已记录的外部合并 PR'],
     ];
     if (portfolio.truncated)
-      scope.push([portfolio.searchTotal, 'Merged PRs found', '检索到的合并 PR']);
+      scope.push([portfolio.searchTotal, 'Merged PR search results', '合并 PR 检索结果']);
     y += ty.number;
     scope.forEach(
       ([v, en, zh], i) =>
@@ -758,18 +758,30 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     { anchor: 'middle' },
   );
   y += ty.heading + g.section;
-  m = measureText(
+  return finish(title, y, b);
+}
+
+export function activityComparison(D, l, theme, mobile, d) {
+  const { w, p, t, ty, g } = d;
+  const tr = (en, zh) => T(l, en, zh), n = (v) => Number(v) || 0;
+  const cur = D.contributions.current, prev = D.contributions.previous;
+  const days = cur.days, previous = prev.days;
+  const offset = (new Date(days[0]?.[0] || cur.from).getUTCDay() + 6) % 7;
+  const previousOffset = (new Date(previous[0]?.[0] || prev.from).getUTCDay() + 6) % 7;
+  const weeks = Math.ceil((days.length + offset) / 7);
+  const maxBoth = Math.max(1, ...days.map((v) => n(v[1])), ...previous.map((v) => n(v[1])));
+  const m = measureText(
     d,
     l,
-    y,
+    ty.heading + g.close,
     tr('Contribution calendars', '贡献日历'),
     tr(
       'Both periods use actual weekdays and the same color scale.',
       '两个周期按实际星期排列，使用同一色阶。',
     ),
   );
-  b += m.b;
-  y = m.y + ty.label;
+  let b = m.b;
+  let y = m.y + ty.label;
   const columns = Math.max(weeks, Math.ceil((previous.length + previousOffset) / 7)),
     left = p + ty.note * 2.1,
     right = w - p,
@@ -824,98 +836,5 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       text(right, y, series.at(-1)?.[0] || '', ty.note, t.muted, { anchor: 'end' });
     y += g.group + ty.label;
   }
-  y += g.section;
-  m = measureText(
-    d,
-    l,
-    y,
-    tr('Repository history and releases', '仓库历史与版本发布'),
-    tr(
-      'Creation dates, latest pushes and releases on the same timeline.',
-      '同一时间轴上的仓库创建、最近推送与版本发布。',
-    ),
-  );
-  b += m.b;
-  y = m.y + g.close;
-  const X = (dt) =>
-      left + (right - left) * Math.max(0, Math.min(1, (Date.parse(dt) - first) / span)),
-    releases = new Map();
-  for (const r of D.releases) {
-    if (!releases.has(r.repo)) releases.set(r.repo, []);
-    releases.get(r.repo).push(r);
-  }
-  const rows = [...D.repositories.source].sort((a, c) => a.createdAt.localeCompare(c.createdAt));
-  for (const r of rows) {
-    const ls = split(r.name, inner / ty.label);
-    b += labelLines(ls, p, y + ty.label, ty.label, t.ink, g.labelLead, { weight: 550 });
-    y += ls.length * g.labelLead + g.close;
-    b += line(left, y, right, y, t.line, 1, 0.24);
-    if (Date.parse(r.pushedAt) >= first && Date.parse(r.createdAt) <= last + dayMs) {
-      const a = X(r.createdAt),
-        z = X(r.pushedAt);
-      b += line(a, y, z, y, t.accent, 3, 0.9) + dot(a, y, 3.4, t.accent) + dot(z, y, 3.4, t.accent);
-    }
-    for (const v of releases.get(r.name) || []) {
-      const qd = Date.parse(v.published_at);
-      if (qd < first || qd > last + dayMs) continue;
-      const x = X(v.published_at);
-      b +=
-        '<path d="M' +
-        fmt(x) +
-        ' ' +
-        fmt(y - 6) +
-        'l5 6 -5 6 -5 -6Z" fill="' +
-        t.alt +
-        '"><title>' +
-        esc(v.tag + ' · ' + when(v.published_at)) +
-        '</title></path>';
-    }
-    y += ty.note + g.close;
-    b +=
-      text(left, y, when(r.createdAt), ty.note, t.muted) +
-      text(right, y, when(r.pushedAt), ty.note, t.muted, { anchor: 'end' });
-    y += g.group;
-  }
-  y += ty.heading + g.section;
-  m = measureText(
-    d,
-    l,
-    y,
-    tr('Events over time', '事件时间分布'),
-    tr(
-      'Recorded events only; not a complete push history.',
-      '仅展示已记录事件，不代表完整推送历史。',
-    ),
-  );
-  b += m.b;
-  y = m.y;
-  const events = new Map();
-  for (const e of D.platform.events) {
-    const qd = Date.parse(e.occurredAt);
-    if (qd >= first && qd <= last + dayMs) {
-      const k = Math.min(weeks - 1, Math.max(0, Math.floor(((qd - first) / dayMs + offset) / 7)));
-      events.set(k, (events.get(k) || 0) + 1);
-    }
-  }
-  const peak = Math.max(1, ...events.values()),
-    height = ty.title * 1.5,
-    ew = (right - left) / weeks;
-  for (const [i, v] of events)
-    b += rect(
-      left + i * ew,
-      y + height - (height * v) / peak,
-      Math.max(1, ew - 1),
-      (height * v) / peak,
-      t.alt,
-      0.9,
-      1,
-    );
-  y += height;
-  b += line(left, y, right, y, t.line, 1, 0.5);
-  y += ty.note + g.close;
-  b +=
-    text(left, y, days[0]?.[0] || '', ty.note, t.muted) +
-    text(right, y, days.at(-1)?.[0] || '', ty.note, t.muted, { anchor: 'end' });
-  y += g.group;
-  return finish(title, y, b);
+  return svg(w, Math.ceil(y + g.close), tr('Contribution calendars', '贡献日历'), b);
 }
