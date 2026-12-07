@@ -2,7 +2,7 @@ import { EPS, reservations } from '../planning/reservations.mjs';
 import { peerDensity } from './synchrony.mjs';
 import { shuffle, weightedChoice } from '../planning/random.ts';
 import { actorTimeline, cycleEnergy, energyAfter } from './memory.mjs';
-import { resourcePreference } from '../world/resources.mjs';
+import { resourcePreference, resourceOpportunityIndex } from '../world/resources.mjs';
 
 export function expressIdle(members, total, clips, policy, socialGraph, random) {
   const { idle, repertoire } = policy;
@@ -15,9 +15,11 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
   }));
   let idleBefore = 0, idleAfter = 0, filled = 0, proneBefore = 0, proneAfter = 0,
     quietChoices = 0, gestureChoices = 0;
+  const resources = resourceOpportunityIndex(members, total, repertoire, policy.gaitPeriod);
   // Seeded order prevents a stable identity from always receiving first choice.
   for (const member of shuffle(members, random)) {
-    const overlap = peerDensity(members, member, total, repertoire);
+    const overlap = peerDensity(members, member, total, repertoire),
+      resourceOpportunity = resources.forMember(member);
     const use = new Map(), nativeUse = new Map(),
       history = repertoire.exposure(baseline.actions?.[member.identity]),
       temperament = policy.dispositions.get(member.identity) ?? policy.dispositions.get(null);
@@ -112,7 +114,8 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           const diversity = Math.exp((quietCost - simultaneous) / g.duration);
           const weight = Math.exp((2 * rank - 1 + temperament.activity) * effort) *
             repertoire.novelty(g, history, nativeUse) *
-            resourcePreference(surface, v.from, g.sequence, repertoire, (name) => clips[name].duration) /
+            resourcePreference(surface, v.from, g.sequence, repertoire, (name) => clips[name].duration,
+              resourceOpportunity(surface, at)) /
             ((1 + exposure) ** temperament.curiosity * (1 + effort * (1 - energy)) * multiplicity(g));
           baseMass += weight;
           return { gesture: g, weight: weight * diversity };
@@ -147,6 +150,7 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
     }
     for (const [surface, segments] of output) surface.segments = segments;
     member.reservations = reservations(member, member.phase, total, policy);
+    resources.refresh(member);
   }
   return { before: idleBefore, after: idleAfter, filled, proneBefore, proneAfter, quietChoices, gestureChoices };
 }

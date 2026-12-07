@@ -203,20 +203,28 @@ function nearestResource(surface, v, contact = false) {
 const motionName = (item) => typeof item === 'string' ? item : item.clip;
 const matchesResource = (rule, name, repertoire) => rule.clips.includes(repertoire.source(name));
 
-export function resourcePreference(surface, pose, sequence, repertoire, clipDuration) {
+export function resourcePreference(surface, pose, sequence, repertoire, clipDuration, opportunity) {
   if (!pose) return 1;
   const r = nearestResource(surface, { from: pose, to: pose }, true);
   const rule = actions[r?.kind];
   if (!rule) return 1;
   let duration = 0;
-  let matched = 0;
+  let matched = 0, accessible = 0;
   for (const item of sequence) {
     const name = motionName(item);
     const seconds = clipDuration(name);
+    if (matchesResource(rule, name, repertoire)) {
+      matched += seconds;
+      accessible += seconds * (opportunity?.(r, duration, seconds, Math.sign(r.x - pose.x)) ?? 1);
+    }
     duration += seconds;
-    if (matchesResource(rule, name, repertoire)) matched += seconds;
   }
-  return duration ? 1 + (matched / duration) * Math.log1p(r.weight ?? r.count) : 1;
+  if (!matched) return 1;
+  const access = accessible / matched;
+  // Non-resource motions retain their neutral mass. Conflicting intended
+  // uses lose their attraction, while feasible replies may gain it.
+  return (1 + (accessible / duration) * Math.log1p(r.weight ?? r.count)) *
+    (1 - (matched / duration) * (1 - Math.min(1, access)));
 }
 export function resourceStock(previous, date, activeSources, revision) {
   // An identical publication replays its original day baseline. A changed
@@ -340,21 +348,12 @@ export function resourceTurns(events, duration) {
 
 // Use the final, phase-shifted collision-scheduled intervals. No duplicate
 // action planner. The same time coordinate is used by the actor SMIL.
-export function resourceLifecycle(
-  surfaces,
-  members,
-  duration,
-  baseline,
-  date,
-  activeSources,
-  repertoire,
-  commit = true,
-) {
-  const byName = new Map(surfaces.filter((s) => s.resources?.length).map((s) => [s.name, s]));
-  const candidates = new Map();
-  for (const m of members)
-    for (const part of m.plan) {
-      const s = byName.get(part.name);
+// Native intent extraction is shared by prospective planning and final
+// object arbitration. A pose alone never creates a use event.
+function resourceIntents(m, duration, repertoire, byName, commit = true) {
+  const intents = [];
+  for (const part of m.plan) {
+      const s = byName ? byName.get(part.name) : part;
       if (!s) continue;
       let pending = null;
       const flush = () => {
@@ -367,9 +366,7 @@ export function resourceLifecycle(
         // Consumables have a one-way inventory clock. Reusable objects
         // can finish an interaction after the animation's periodic seam.
         if (forward && (event.kind !== 'food' || end <= duration + 1e-7)) {
-          const key = s.name + '|' + event.kind;
-          if (!candidates.has(key)) candidates.set(key, []);
-          candidates.get(key).push({
+          intents.push({
             ...event, at, end: event.kind === 'food' ? Math.min(duration, end) : end, direction,
           });
         }
@@ -410,6 +407,102 @@ export function resourceLifecycle(
         pending.forward ||= !v.reverse;
       }
       flush();
+    }
+  return intents;
+}
+
+// A local prospective view of peer intents. It is refreshed after each
+// actor's native schedule changes; final arbitration retains ownership of
+// consumables and the committed set of interactions.
+export function resourceOpportunityIndex(members, total, repertoire, gait) {
+  const byMember = new Map(members.map((m) => [m, resourceIntents(m, total, repertoire)]));
+  const lower = (a, x) => {
+    let lo = 0, hi = a.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (a[mid] < x) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  };
+  const keyOf = (surface, kind) => JSON.stringify([surface, kind]);
+  return {
+    refresh(member) {
+      byMember.set(member, resourceIntents(member, total, repertoire));
+    },
+    forMember(member) {
+      const grouped = new Map();
+      for (const [peer, intents] of byMember) {
+        if (peer === member) continue;
+        for (const event of intents) {
+          const key = keyOf(event.surface, event.kind);
+          if (!grouped.has(key)) grouped.set(key, []);
+          grouped.get(key).push(event);
+        }
+      }
+      const index = new Map();
+      for (const [key, events] of grouped) {
+        const spans = [], ends = new Map();
+        for (const event of events) {
+          for (const shift of [-total, 0, total]) {
+            spans.push([event.at + shift, event.end + shift]);
+            if (!ends.has(event.direction)) ends.set(event.direction, []);
+            ends.get(event.direction).push(event.end + shift);
+          }
+        }
+        spans.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+        const union = [];
+        for (const span of spans) {
+          const last = union.at(-1);
+          if (last && span[0] <= last[1]) last[1] = Math.max(last[1], span[1]);
+          else union.push(span);
+        }
+        const starts = union.map((v) => v[0]);
+        const prefix = new Float64Array(union.length + 1);
+        for (let i = 0; i < union.length; i++) prefix[i + 1] = prefix[i] + union[i][1] - union[i][0];
+        for (const row of ends.values()) row.sort((a, b) => a - b);
+        const area = (t) => {
+          const i = lower(starts, t) - 1;
+          return i < 0 ? 0 : prefix[i] + Math.min(union[i][1] - union[i][0], t - union[i][0]);
+        };
+        index.set(key, { area, ends });
+      }
+      return (surface, local) => (resource, offset, seconds, direction) => {
+        if (!(seconds > 0)) return 1;
+        const row = index.get(keyOf(surface.name, resource.kind));
+        if (!row) return 1;
+        const start = ((local + offset - member.phase) % total + total) % total;
+        const end = start + seconds;
+        const free = Math.max(0, Math.min(1, 1 - (row.area(end) - row.area(start)) / seconds));
+        if (resource.kind === 'food') return free;
+        // Opposite-side interaction after a real peer use is an opportunity
+        // to reciprocate. The response fades on the native gait timescale.
+        const prior = row.ends.get(-direction);
+        const j = prior ? lower(prior, start + Number.EPSILON * Math.max(1, start)) - 1 : -1;
+        const reply = direction && j >= 0 ? Math.exp(-Math.max(0, start - prior[j]) / gait) : 0;
+        return free * (1 + reply);
+      };
+    },
+  };
+}
+
+export function resourceLifecycle(
+  surfaces,
+  members,
+  duration,
+  baseline,
+  date,
+  activeSources,
+  repertoire,
+  commit = true,
+) {
+  const byName = new Map(surfaces.filter((s) => s.resources?.length).map((s) => [s.name, s]));
+  const candidates = new Map();
+  for (const m of members)
+    for (const event of resourceIntents(m, duration, repertoire, byName, commit)) {
+      const key = event.surface + '|' + event.kind;
+      if (!candidates.has(key)) candidates.set(key, []);
+      candidates.get(key).push(event);
     }
   const next = { ...baseline },
     events = [];

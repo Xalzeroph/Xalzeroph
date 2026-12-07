@@ -1,5 +1,6 @@
 import { EPS, mod, compare } from '../planning/reservations.mjs';
 import { pairIdentity, observePair } from './memory.mjs';
+import { resourcePreference } from '../world/resources.mjs';
 
 export function applySocialGestures(members, total, clips, policy, socialGraph, random) {
   const { idle, repertoire } = policy;
@@ -222,7 +223,8 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
           coherence *
           expression *
           Math.exp((temperament.activity * g.activity) / policy.activityScale) *
-          repertoire.novelty(g, nativeHistory.get(slot.member.id), nativeUse.get(slot.member.id))) /
+          repertoire.novelty(g, nativeHistory.get(slot.member.id), nativeUse.get(slot.member.id)) *
+          resourcePreference(slot.surface, slot.v.from, g.sequence, repertoire, (name) => clips[name].duration)) /
         ((1 + exposure) ** temperament.curiosity * multiplicity(g));
       const score = Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
       if (score > best) {
