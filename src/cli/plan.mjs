@@ -55,20 +55,31 @@ async function plan() {
     ),
   };
   const event = process.env.GITHUB_EVENT_NAME;
-  const sourceChanged = inputs.collect !== previous.collect || inputs.platform !== previous.platform;
+  const collectChanged = inputs.collect !== previous.collect;
+  const platformChanged = inputs.platform !== previous.platform;
   const renderChanged = inputs.render !== previous.render;
-  const refresh = sourceChanged || !['push', 'issue_comment'].includes(event);
-  const build = refresh || renderChanged;
-  return { refresh, build, force: sourceChanged || event === 'pull_request', inputs };
+  const collect = collectChanged || !['push', 'issue_comment'].includes(event);
+  const enrich = collect || platformChanged;
+  const build = enrich || renderChanged;
+  return {
+    collect,
+    enrich,
+    build,
+    forceCollect: collectChanged || event === 'pull_request',
+    forceEnrich: platformChanged || event === 'pull_request',
+    inputs,
+  };
 }
 
 const result = await plan();
 if (process.env.GITHUB_OUTPUT)
   await fs.appendFile(
     process.env.GITHUB_OUTPUT,
-    'refresh=' + result.refresh + '\n' +
+    'collect=' + result.collect + '\n' +
+    'enrich=' + result.enrich + '\n' +
     'build=' + result.build + '\n' +
-    'force=' + result.force + '\n' +
+    'forceCollect=' + result.forceCollect + '\n' +
+    'forceEnrich=' + result.forceEnrich + '\n' +
     'inputs=' + JSON.stringify(result.inputs) + '\n',
   );
 console.log(JSON.stringify(result));

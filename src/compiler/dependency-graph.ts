@@ -9,6 +9,10 @@ interface SourceModule {
 
 export type ModuleCache = Map<string, Promise<SourceModule>>;
 
+const sourceRoots = ['src/', 'python/', 'assets/'].map(
+  (directory) => new URL('../../' + directory, import.meta.url).href,
+);
+
 async function readModule(url: URL): Promise<SourceModule> {
   const source = await readFile(url, 'utf8');
   const dependencies = new Set<string>();
@@ -42,7 +46,9 @@ async function readModule(url: URL): Promise<SourceModule> {
           ts.isStringLiteral(resource) &&
           base.getText(tree) === 'import.meta.url' &&
           /^\.\.?\//.test(resource.text) &&
-          /\.(?:json|py)$/.test(resource.text)
+          /\.(?:json|py)$/.test(resource.text) &&
+          // Runtime snapshot and receipt locations are not source modules.
+          sourceRoots.some((root) => new URL(resource.text, url).href.startsWith(root))
         )
           dependencies.add(resource.text);
       }

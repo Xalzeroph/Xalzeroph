@@ -41,3 +41,8 @@ viewports.
 
 A cache is an acceleration mechanism, not the public source of truth.
 The generated Git tree becomes authoritative only after publication.
+
+Source dependency traversal distinguishes authored local resources from
+mutable runtime snapshots and generated receipts. The latter are consumed
+by recipe data fingerprints, not included as source code. Acquisition and
+platform enrichment have independent invalidation and force decisions.

@@ -50,3 +50,8 @@ not recreate or overwrite it implicitly.
 Use GitHub's workflow dispatch for manual reconciliation after resolving
 a source or environment issue. Do not manually edit generated fingerprints
 to mark an incomplete build as successful.
+
+Stage-specific input reconciliation prevents a change confined to platform
+analysis from forcing source collection. Runtime snapshot changes are not
+source-code changes. Workflow action identities are pinned where verified;
+see the [GitHub secure-use guidance](https://docs.github.com/en/actions/reference/security/secure-use).
