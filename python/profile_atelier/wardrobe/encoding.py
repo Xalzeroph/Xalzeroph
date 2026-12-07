@@ -24,21 +24,75 @@ def alpha_chunk(data):
     return None
 
 
+def alpha_partitions(alpha):
+    """Optimal weighted scalar quantization on the occupied alpha alphabet.
+
+    The interval costs are computed from prefix moments. The dynamic
+    program uses monotone interval minima, so each row needs O(n log n)
+    comparisons rather than O(n²). Endpoints retain their original support.
+    """
+    histogram = np.asarray(alpha.histogram()[1:255], dtype=np.int64)
+    values = np.flatnonzero(histogram) + 1
+    n = len(values)
+    if n < 2:
+        return
+    weights = histogram[values - 1]
+    count = np.concatenate(([0], np.cumsum(weights)))
+    total = np.concatenate(([0], np.cumsum(weights * values)))
+    square = np.concatenate(([0], np.cumsum(weights * values * values)))
+    mass = count[None, 1:] - count[:-1, None]
+    first = total[None, 1:] - total[:-1, None]
+    second = square[None, 1:] - square[:-1, None]
+    center = np.floor_divide(first + mass // 2, np.maximum(1, mass))
+    cost = second - 2 * center * first + center * center * mass
+    # Positive weights and convex squared error give a Monge interval cost.
+    previous = np.full(n + 1, np.inf)
+    previous[0] = 0
+    parents = []
+    targets = {1 << i for i in range((n - 1).bit_length())}
+    for levels in range(1, max(targets) + 1):
+        current = np.full(n + 1, np.inf)
+        parent = np.zeros(n + 1, dtype=np.int32)
+
+        def solve(lo, hi, left, right):
+            if lo > hi:
+                return
+            mid = (lo + hi) // 2
+            last = min(right, mid - 1)
+            options = previous[left:last + 1] + cost[left:last + 1, mid - 1]
+            k = left + int(np.argmin(options))
+            current[mid] = options[k - left]
+            parent[mid] = k
+            solve(lo, mid - 1, left, k)
+            solve(mid + 1, hi, k, right)
+
+        solve(levels, n, levels - 1, n - 1)
+        parents.append(parent)
+        previous = current
+        if levels not in targets:
+            continue
+        lut = list(range(256))
+        j = n
+        for row in reversed(parents):
+            i = int(row[j])
+            v = int(center[i, j - 1])
+            for value in values[i:j]:
+                lut[int(value)] = v
+            j = i
+        yield lut
+
+
 def compact_alpha(data, alpha, acceptable):
-    """Search the alpha lattice independently of the already encoded RGB stream."""
+    """Search uniform and distribution-adaptive alpha lattices."""
     span = alpha_chunk(data)
     if span is None:
         return data
     start, end = span
     colorless = Image.new("RGBA", alpha.size)
     best = data
-    step = 2
-    while step < 256:
-        # Exact clear/opaque endpoints preserve occupancy and the isolation gutters.
-        lut = [0] + [
-            max(1, min(254, ((value + step // 2) // step) * step))
-            for value in range(1, 255)
-        ] + [255]
+
+    def probe(lut):
+        nonlocal best
         quantized = alpha.point(lut)
         colorless.putalpha(quantized)
         buf = io.BytesIO()
@@ -46,17 +100,32 @@ def compact_alpha(data, alpha, acceptable):
         encoded = buf.getvalue()
         chunk = alpha_chunk(encoded)
         if chunk is None:
-            break
+            return False
         a, b = chunk
         body = data[8:start] + encoded[a:b] + data[end:]
         candidate = b"RIFF" + struct.pack("<I", len(body)) + body
         with Image.open(io.BytesIO(candidate)) as original:
             decoded = original.convert("RGBA")
         if not acceptable(decoded, quantized):
-            break
+            return False
         if len(candidate) < len(best):
             best = candidate
+        return True
+
+    step = 2
+    while step < 256:
+        lut = [0] + [
+            max(1, min(254, ((value + step // 2) // step) * step))
+            for value in range(1, 255)
+        ] + [255]
+        if not probe(lut):
+            break
         step *= 2
+    # A coarser adaptive lattice can preserve frequent edge values with
+    # less distortion. Start coarse and stop at the first feasible rate.
+    for lut in alpha_partitions(alpha):
+        if probe(lut):
+            break
     return best
 
 
