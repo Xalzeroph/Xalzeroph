@@ -141,6 +141,27 @@ export function priorMemory(previous, activity) {
   };
 }
 
+// Pair evidence is stored in gait-normalized time, alongside the native
+// gesture repertoire. Familiarity is the posterior mass of joint activity
+// among shared visible opportunities, with one neutral prior observation.
+export const pairIdentity = (a, b) => [a, b].sort().join('|');
+
+export function pairFamiliarity(rows) {
+  return new Map(Object.entries(rows).map(([id, row]) => {
+    const shared = row['@shared'] ?? 0;
+    const engaged = (row['@contact'] ?? 0) + (row['@following'] ?? 0);
+    return [id, (Math.min(shared, engaged)) / (1 + shared)];
+  }));
+}
+
+export function observePair(row, evidence, gait) {
+  for (const [key, seconds] of [
+    ['@shared', evidence.shared],
+    ['@contact', evidence.contactSeconds],
+    ['@following', evidence.followingSeconds],
+  ]) row[key] = (row[key] ?? 0) + seconds / gait;
+}
+
 // Energy is the solution of dE/dt = (1 - effort - E) / recoveryTime.
 export const energyAfter = (energy, seconds, effort, recoveryTime) =>
   energy + (1 - effort - energy) * -Math.expm1(-seconds / recoveryTime);

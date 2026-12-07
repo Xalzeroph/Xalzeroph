@@ -1,4 +1,5 @@
 import { clipBounds, sweptBox, visualFacing } from '../motion/geometry.mjs';
+import { pairIdentity } from '../behavior/memory.mjs';
 
 // Periodic continuous-time reservation search. Independent image clocks
 // remain a GitHub limitation; a single SVG shares one clock for all actors.
@@ -281,7 +282,7 @@ export const socialFactor = (name, policy) =>
   );
 export const pairFactor = (a, b, policy) =>
   Math.exp((policy.dispositions.get(a)?.social ?? 0) + (policy.dispositions.get(b)?.social ?? 0)) *
-  (1 + (policy.familiarity.get([a, b].sort().join('|')) ?? 0));
+  (1 + (policy.familiarity.get(pairIdentity(a, b)) ?? 0));
 export const exchangeLengths = (a, b, policy) => {
   const A = policy.minGesture.get(a.clip) ?? Infinity,
     B = policy.minGesture.get(b.clip) ?? Infinity;
@@ -290,7 +291,7 @@ export const exchangeLengths = (a, b, policy) => {
 export function compare(A, B, policy, relationship = 1, collectEncounters = true) {
   let social = 0,
     exchange = 0,
-    shared = 0, following = 0;
+    shared = 0, following = 0, contactSeconds = 0, followingSeconds = 0;
   const encounters = collectEncounters ? [] : null;
   const journeys = collectEncounters ? [] : null;
   for (const [surface, as] of A) {
@@ -313,7 +314,9 @@ export function compare(A, B, policy, relationship = 1, collectEncounters = true
           shared += overlap;
           if (overlap > 0) {
             for (const window of followingWindows(a, b, from, to, policy)) {
-              following += (window.hi - window.lo) * factor;
+              const seconds = window.hi - window.lo;
+              followingSeconds += seconds;
+              following += seconds * factor;
               if (collectEncounters) {
                 const previous = journeys.at(-1);
                 if (previous?.surface === surface && previous.leader === window.leader &&
@@ -323,6 +326,7 @@ export function compare(A, B, policy, relationship = 1, collectEncounters = true
             }
             const c = contact(a, b, policy);
             if (c) {
+              contactSeconds += overlap;
               social += overlap * c.weight * factor;
               if (c.exchange)
                 exchange +=
@@ -342,7 +346,7 @@ export function compare(A, B, policy, relationship = 1, collectEncounters = true
       }
     }
   }
-  return { social, exchange, shared, following, encounters, journeys };
+  return { social, exchange, shared, following, contactSeconds, followingSeconds, encounters, journeys };
 }
 // Clip the two-segment time square by the four relative AABB inequalities.
 // The extrema of its phase projection are attained at polygon vertices.

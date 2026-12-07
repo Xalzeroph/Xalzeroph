@@ -1,4 +1,5 @@
 import { EPS, mod, compare } from '../planning/reservations.mjs';
+import { pairIdentity, observePair } from './memory.mjs';
 
 export function applySocialGestures(members, total, clips, policy, socialGraph, random) {
   const { idle, repertoire } = policy;
@@ -6,12 +7,13 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     journeys = [],
     reactions = [],
     locked = new WeakSet(),
-    windows = [];
+    windows = [], pairEvidence = [];
   for (let i = 0; i < members.length; i++)
     for (let j = 0; j < i; j++) {
       const A = members[i],
         B = members[j];
       const pair = compare(A.reservations, B.reservations, policy);
+      if (pair?.shared > EPS) pairEvidence.push({ A, B, ...pair });
       for (const e of pair?.journeys ?? []) {
         if (e.hi - e.lo < policy.contactTime) continue;
         journeys.push({
@@ -135,7 +137,10 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
         actions: copy(baseline.actions ?? {}),
       }
     : baseline;
-  const pairIdentity = (a, b) => [a.identity, b.identity].sort().join('|');
+  const identityOf = (a, b) => pairIdentity(a.identity, b.identity);
+  if (advance)
+    for (const { A, B, ...evidence } of pairEvidence)
+      observePair((next.pairs[identityOf(A, B)] ??= {}), evidence, policy.gaitPeriod);
   if (advance)
     for (const member of members) {
       const seen = new Set(
@@ -164,7 +169,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     remember(individual, member.id, key);
     remember(relations, relation(member, source), key);
     record(next.individual, member.identity, key);
-    record(next.pairs, pairIdentity(member, source), key);
+    record(next.pairs, identityOf(member, source), key);
     reactions.push({
       actor: member.id,
       source: source.id,
@@ -197,7 +202,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
           (actorUse?.get(key) || 0) +
           (pairUse?.get(key) || 0) +
           (baseline.individual[slot.member.identity]?.[key] || 0) +
-          (baseline.pairs[pairIdentity(slot.member, source)]?.[key] || 0);
+          (baseline.pairs[identityOf(slot.member, source)]?.[key] || 0);
       const coherence = reply
         ? Math.min(g.activity, reply.activity) / Math.max(g.activity, reply.activity)
         : 1;
@@ -207,7 +212,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
         policy.dispositions.get(slot.member.identity) ?? policy.dispositions.get(null);
       // Familiarity increases the mass of a matching native response;
       // novelty still competes with imitation on the same action graph.
-      const familiarity = policy.familiarity.get(pairIdentity(slot.member, source)) ?? 0;
+      const familiarity = policy.familiarity.get(identityOf(slot.member, source)) ?? 0;
       const imitate = reply && repertoire.profile(g).family === repertoire.profile(reply).family;
       const response = imitate ? 1 + familiarity : 1;
       const weight =
@@ -346,5 +351,14 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       }
     }
   }
-  return { encounters, journeys, reactions, relations, next };
+  const relationships = pairEvidence.map(({ A, B, shared, contactSeconds, followingSeconds }) => {
+    const use = relations.get(relation(A, B));
+    return {
+      actors: [B.id, A.id],
+      shared, contact: contactSeconds, following: followingSeconds,
+      gestures: use?.size ?? 0,
+      interactions: use ? [...use.values()].reduce((a, b) => a + b, 0) : 0,
+    };
+  });
+  return { encounters, journeys, reactions, relationships, next };
 }

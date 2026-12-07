@@ -1,4 +1,4 @@
-import { learnedDispositions } from '../behavior/memory.mjs';
+import { learnedDispositions, pairFamiliarity } from '../behavior/memory.mjs';
 import { bodyEnvelope } from '../motion/geometry.mjs';
 import { applySocialGestures } from '../behavior/social.mjs';
 import { expressIdle } from '../behavior/expression.mjs';
@@ -65,12 +65,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
     socialReach: reach / unit,
     contactTime: 1 / Math.max(...Object.values(clips).map((c) => c.fps)),
     gestureDuration,
-    familiarity: new Map(
-      Object.entries(policy.memory.baseline.pairs).map(([id, history]) => {
-        const contacts = Object.values(history).reduce((sum, n) => sum + n, 0);
-        return [id, contacts / (1 + contacts)];
-      }),
-    ),
+    familiarity: pairFamiliarity(policy.memory.baseline.pairs),
   };
   for (const r of routes) closeRoute(r, total);
   const members = [];
@@ -169,7 +164,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
       }
     }
   }
-  const { encounters, journeys, reactions, relations, next } = applySocialGestures(
+  const { encounters, journeys, reactions, relationships, next } = applySocialGestures(
     members, total, clips, policy, socialGraph, random,
   );
   // Social gestures have priority. Ordinary expression observes these
@@ -179,7 +174,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
   const synchronyBefore = synchrony(members, policy.repertoire, total);
   const idleStatistics = expressIdle(members, total, clips, policy, socialGraph, random);
   const synchronyAfter = synchrony(members, policy.repertoire, total);
-  const coverage = summarizeBehavior(members, encounters, clips, policy, next, total);
+  const coverage = summarizeBehavior(members, encounters, journeys, clips, policy, next, total);
   const { memory, advanceMemory: advance } = policy;
   const learned = advance ? learnedDispositions(next.traits) : policy.dispositions;
   return {
@@ -197,10 +192,6 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
     synchrony: { before: synchronyBefore, after: synchronyAfter },
     memory: { ...memory, next },
     distribution: occupancy(members, total),
-    relationships: [...relations].map(([pair, use]) => ({
-      actors: pair.split('|').map(Number),
-      gestures: use.size,
-      interactions: [...use.values()].reduce((a, b) => a + b, 0),
-    })),
+    relationships,
   };
 }

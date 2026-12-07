@@ -77,10 +77,10 @@ function periodicRun(total) {
   };
 }
 
-export function summarizeBehavior(members, encounters, clips, policy, next, total) {
+export function summarizeBehavior(members, encounters, journeys, clips, policy, next, total) {
   const { advanceMemory: advance, memory: { baseline }, repertoire } = policy;
   const contactByActor = new Map();
-  for (const e of encounters)
+  for (const e of [...encounters, ...journeys.map((v) => ({ ...v, actors: [v.leader, v.follower] }))])
     for (const id of e.actors) {
       let spans = contactByActor.get(id);
       if (!spans) contactByActor.set(id, (spans = []));
