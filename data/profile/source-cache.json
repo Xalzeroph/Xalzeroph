@@ -3,6 +3,7 @@
   "repositories": {
     "MCFig": {
       "fingerprint": "2026-12-02T15:14:16Z|main",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
       "result": {
         "technologies": [
           "Python"
@@ -63,6 +64,7 @@
     },
     "vehicle-window-restoration": {
       "fingerprint": "2026-11-26T09:13:25Z|main",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
       "result": {
         "technologies": [
           "NumPy",
@@ -163,6 +165,7 @@
     },
     "Charterion": {
       "fingerprint": "2026-09-21T03:03:11Z|main",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
       "result": {
         "technologies": [
           "Node.js",
@@ -292,6 +295,7 @@
     },
     "AnchorBell": {
       "fingerprint": "2026-09-21T03:05:43Z|main",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
       "result": {
         "technologies": [
           "Rust"
@@ -476,6 +480,7 @@
     },
     "Noetrium": {
       "fingerprint": "2026-10-13T17:59:08Z|main",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
       "result": {
         "technologies": [
           "Docker",
@@ -906,6 +911,7 @@
     },
     "math_modeling-agent": {
       "fingerprint": "2026-05-23T10:05:48Z|master",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
       "result": {
         "technologies": [
           "NumPy",
@@ -1066,6 +1072,7 @@
     },
     "Structologics": {
       "fingerprint": "2026-12-04T19:20:31Z|main",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
       "result": {
         "technologies": [
           "PyTorch",
@@ -1146,6 +1153,112 @@
           "latestUrl": ""
         }
       }
+    },
+    "DSPStudio": {
+      "fingerprint": "2026-12-07T16:57:40Z|main",
+      "referenceSignature": "527e7d9b959966343c57d418c9535c10dd033d29408da7c8c60ac1c9c5ff471b",
+      "result": {
+        "technologies": [
+          "NumPy",
+          "PyTorch",
+          "Python"
+        ],
+        "dependencies": [
+          "av",
+          "matplotlib",
+          "numpy",
+          "pyqtgraph",
+          "pyside6",
+          "scipy",
+          "torch"
+        ],
+        "manifests": [
+          {
+            "path": "pyproject.toml",
+            "sha": "53c128248282d1a43c9e06f8944b981890bf5f10",
+            "size": 879,
+            "ecosystem": "pypi",
+            "package": "dspstudio",
+            "parsed": true
+          }
+        ],
+        "declarations": [
+          {
+            "ecosystem": "pypi",
+            "name": "av",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "matplotlib",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "numpy",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pyqtgraph",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pyside6",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scipy",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "torch",
+            "path": "pyproject.toml"
+          }
+        ],
+        "sourceTree": {
+          "sha": "062e8412e8235212d754403dd60b6411526feeca",
+          "files": 39,
+          "bytes": 1739213,
+          "groups": [
+            {
+              "path": "src",
+              "files": 25,
+              "bytes": 135784
+            },
+            {
+              "path": "docs",
+              "files": 8,
+              "bytes": 1533249
+            },
+            {
+              "path": ".",
+              "files": 5,
+              "bytes": 69383
+            },
+            {
+              "path": ".github",
+              "files": 1,
+              "bytes": 797
+            }
+          ]
+        },
+        "references": null,
+        "workflowHealth": {
+          "sample": 3,
+          "completed": 3,
+          "successes": 3,
+          "failures": 0,
+          "successRate": 1,
+          "latestStatus": "completed",
+          "latestConclusion": "success",
+          "latestAt": "2026-12-07T16:58:27Z",
+          "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47872856529"
+        }
+      }
     }
   },
   "requests": {
@@ -1172,7 +1285,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/main?recursive=1": {
-      "etag": "W/\"5a69999f5b39cba6d67aa54042338122cacab371f47529207f292cf485ae9b8c\"",
+      "etag": "W/\"d2d8c2f3f6f50e69810d5ade6e6fdb6fe073dfc60d216788f8b28a85ae041b4b\"",
       "payload": {
         "sha": "61e1d261cd4529868e6c0601ac5f7612e4a93436",
         "url": "https://api.github.com/repos/Xalzeroph/AnchorBell/git/trees/61e1d261cd4529868e6c0601ac5f7612e4a93436",
@@ -3581,7 +3694,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/main?recursive=1": {
-      "etag": "W/\"3f8d50632ab9651a1cbfc5321536bae6db83502304d23d16dabccd2a5f978858\"",
+      "etag": "W/\"a55f9be41835f8e2eb85df44e44c286e61634eec28414942ce9fbab27c59452e\"",
       "payload": {
         "sha": "afde4a493fa11311e56b4cf164f56c37940869f4",
         "url": "https://api.github.com/repos/Xalzeroph/Charterion/git/trees/afde4a493fa11311e56b4cf164f56c37940869f4",
@@ -5957,6 +6070,402 @@
         "truncated": false
       }
     },
+    "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/53c128248282d1a43c9e06f8944b981890bf5f10": {
+      "etag": "W/\"241be9c33270cf08ed5a7c8110c4da7fc389aee9c0ac407a2844a54f910dc5bf\"",
+      "payload": {
+        "sha": "53c128248282d1a43c9e06f8944b981890bf5f10",
+        "node_id": "B_kwDOWKWL1toAKDUzYzEyODI0ODI4MmQxYTQzYzllMDZmODk0NGI5ODE4OTBiZjVmMTA",
+        "size": 879,
+        "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/53c128248282d1a43c9e06f8944b981890bf5f10",
+        "content": "W3Byb2plY3RdCm5hbWUgPSAiZHNwc3R1ZGlvIgp2ZXJzaW9uID0gIjAuMS4w\nIgpkZXNjcmlwdGlvbiA9ICJBbiBvZmZsaW5lIHZpZGVvIERTUCBsYWJvcmF0\nb3J5IGZvciBtdWx0aXJhdGUgcHJvY2Vzc2luZywgc3BlY3RyYWwgYW5hbHlz\naXMgYW5kIGRlbm9pc2luZy4iCnJlYWRtZSA9ICJSRUFETUUubWQiCmF1dGhv\ncnMgPSBbCiAgICB7IG5hbWUgPSAiWGFsemVyb3BoIiwgZW1haWwgPSAiMjAz\nMDg2NDMwK1hhbHplcm9waEB1c2Vycy5ub3JlcGx5LmdpdGh1Yi5jb20iIH0K\nXQpyZXF1aXJlcy1weXRob24gPSAiPj0zLjEyLDwzLjEzIgpkZXBlbmRlbmNp\nZXMgPSBbCiAgICAiYXY+PTE5LjAuMiIsCiAgICAibnVtcHk+PTIuNS41IiwK\nICAgICJtYXRwbG90bGliIiwKICAgICJweXF0Z3JhcGg+PTAuMTQuMCIsCiAg\nICAicHlzaWRlNj49Ni4xMi4xIiwKICAgICJzY2lweT49MS4xOC4xIiwKXQoK\nW3Byb2plY3Qub3B0aW9uYWwtZGVwZW5kZW5jaWVzXQpuZXVyYWwgPSBbInRv\ncmNoPT0yLjYuMCtjcHUiXQoKW3Byb2plY3Quc2NyaXB0c10KZHNwc3R1ZGlv\nID0gImRzcHN0dWRpbzptYWluIgoKW2J1aWxkLXN5c3RlbV0KcmVxdWlyZXMg\nPSBbInV2X2J1aWxkPj0wLjEyLjE3LDwwLjEzLjAiXQpidWlsZC1iYWNrZW5k\nID0gInV2X2J1aWxkIgoKW3Rvb2wudXYuc291cmNlc10KdG9yY2ggPSB7IGlu\nZGV4ID0gInB5dG9yY2gtY3B1IiB9CgpbW3Rvb2wudXYuaW5kZXhdXQpuYW1l\nID0gInB5dG9yY2gtY3B1Igp1cmwgPSAiaHR0cHM6Ly9kb3dubG9hZC5weXRv\ncmNoLm9yZy93aGwvY3B1IgpleHBsaWNpdCA9IHRydWUKClt0b29sLnV2XQpl\nbnZpcm9ubWVudHMgPSBbInN5c19wbGF0Zm9ybSA9PSAnd2luMzInIG9yIHN5\nc19wbGF0Zm9ybSA9PSAnbGludXgnIl0K\n",
+        "encoding": "base64"
+      }
+    },
+    "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/main?recursive=1": {
+      "etag": "W/\"75d547857e64576c8e17afae0cbbf7cc5a4914bba156ef55e28f0196a2991d22\"",
+      "payload": {
+        "sha": "062e8412e8235212d754403dd60b6411526feeca",
+        "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/062e8412e8235212d754403dd60b6411526feeca",
+        "tree": [
+          {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a22223d7c76b55af6e06f09b969e466703813b21",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/a22223d7c76b55af6e06f09b969e466703813b21"
+          },
+          {
+            "path": ".github/workflows",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9a8d2fd283c547f441b8eec58843717fe8979ce1",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/9a8d2fd283c547f441b8eec58843717fe8979ce1"
+          },
+          {
+            "path": ".github/workflows/ci.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5154a9e35c55bb33bd667f6a8f20796857676647",
+            "size": 797,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/5154a9e35c55bb33bd667f6a8f20796857676647"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a508d444b068715514fafeca5b53faeb43010dff",
+            "size": 241,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/a508d444b068715514fafeca5b53faeb43010dff"
+          },
+          {
+            "path": ".python-version",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e4fba2183587225f216eeada4c78dfab6b2e65f5",
+            "size": 5,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/e4fba2183587225f216eeada4c78dfab6b2e65f5"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c3783c67b03d82ac467619025d697529c8e3601e",
+            "size": 17756,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/c3783c67b03d82ac467619025d697529c8e3601e"
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "61c48053b1cdb02644f96b4abee8fc19b624376f",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/61c48053b1cdb02644f96b4abee8fc19b624376f"
+          },
+          {
+            "path": "docs/cat-inputs.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "de7b98ae4a85a8fec975583a91f8e836fb247a4d",
+            "size": 2600,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/de7b98ae4a85a8fec975583a91f8e836fb247a4d"
+          },
+          {
+            "path": "docs/course-guide.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a9ed703018c1104cf876a2359042ba575aaf0364",
+            "size": 4791,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/a9ed703018c1104cf876a2359042ba575aaf0364"
+          },
+          {
+            "path": "docs/filter-analysis.png",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e9294121a63028fd659272cea24d3478aa6c69f1",
+            "size": 354715,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/e9294121a63028fd659272cea24d3478aa6c69f1"
+          },
+          {
+            "path": "docs/interface.png",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "977d6a3a071813b9615cd0e896205cf59e3e2408",
+            "size": 333641,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/977d6a3a071813b9615cd0e896205cf59e3e2408"
+          },
+          {
+            "path": "docs/performance.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0d59a4887c1873957c817e526a5df273b541d566",
+            "size": 2238,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/0d59a4887c1873957c817e526a5df273b541d566"
+          },
+          {
+            "path": "docs/quality-analysis.png",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b6a4cd228669b0685e716e6c8db40787d12e7b7a",
+            "size": 506097,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/b6a4cd228669b0685e716e6c8db40787d12e7b7a"
+          },
+          {
+            "path": "docs/results.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "679e6fff262d551328c97bdbc46fdc910fa5ef8e",
+            "size": 2667,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/679e6fff262d551328c97bdbc46fdc910fa5ef8e"
+          },
+          {
+            "path": "docs/spatiotemporal-analysis.png",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "10618da967690ec2ea70617bf57e0415920ec655",
+            "size": 326500,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/10618da967690ec2ea70617bf57e0415920ec655"
+          },
+          {
+            "path": "pyproject.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "53c128248282d1a43c9e06f8944b981890bf5f10",
+            "size": 879,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/53c128248282d1a43c9e06f8944b981890bf5f10"
+          },
+          {
+            "path": "src",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "914c3ad3056316ef6273b601c6c4dff314c6e84b",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/914c3ad3056316ef6273b601c6c4dff314c6e84b"
+          },
+          {
+            "path": "src/dspstudio",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4efb1b50da498b0b95780ffa18d4130ea6103989",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/4efb1b50da498b0b95780ffa18d4130ea6103989"
+          },
+          {
+            "path": "src/dspstudio/__init__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f99ca2accf47710077bd53b3f6b21804df914547",
+            "size": 139,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/f99ca2accf47710077bd53b3f6b21804df914547"
+          },
+          {
+            "path": "src/dspstudio/__main__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "868d99efc3c4a317b869b9bfc30a0ccf857ca73e",
+            "size": 58,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/868d99efc3c4a317b869b9bfc30a0ccf857ca73e"
+          },
+          {
+            "path": "src/dspstudio/aliasing.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "20d5cf27f4a4cba3aa58281c1a6bd1aefdea69d5",
+            "size": 3410,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/20d5cf27f4a4cba3aa58281c1a6bd1aefdea69d5"
+          },
+          {
+            "path": "src/dspstudio/cli.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a583cde7157c38961024b0e0a9bee299e380d1b6",
+            "size": 5375,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/a583cde7157c38961024b0e0a9bee299e380d1b6"
+          },
+          {
+            "path": "src/dspstudio/core",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f682f3560a0c1a863111b7cee1db4d2a439f76e6",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/f682f3560a0c1a863111b7cee1db4d2a439f76e6"
+          },
+          {
+            "path": "src/dspstudio/core/__init__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "07a8e73512ab580f56ceaeb1254d3116f78867ee",
+            "size": 91,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/07a8e73512ab580f56ceaeb1254d3116f78867ee"
+          },
+          {
+            "path": "src/dspstudio/core/axis.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6f8c5cab2683091f4317934aecf1330a6438442b",
+            "size": 734,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/6f8c5cab2683091f4317934aecf1330a6438442b"
+          },
+          {
+            "path": "src/dspstudio/core/config.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5a6478e7f089c3a9cca8ed6f0a720a933d124d0",
+            "size": 2147,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/a5a6478e7f089c3a9cca8ed6f0a720a933d124d0"
+          },
+          {
+            "path": "src/dspstudio/demo.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7b9f5354068a6cf1e8d216ec9aa3f7456e243f21",
+            "size": 1496,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/7b9f5354068a6cf1e8d216ec9aa3f7456e243f21"
+          },
+          {
+            "path": "src/dspstudio/dsp",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ba7c0d08bd420d4603545631f30b2594320556f8",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/ba7c0d08bd420d4603545631f30b2594320556f8"
+          },
+          {
+            "path": "src/dspstudio/dsp/__init__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b73f3a315b12b4977fad9e3a6808454c7793b220",
+            "size": 62,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/b73f3a315b12b4977fad9e3a6808454c7793b220"
+          },
+          {
+            "path": "src/dspstudio/dsp/analysis.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e874ccb9821bcff44a673e3c4de1efb18ca0a2cf",
+            "size": 3181,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/e874ccb9821bcff44a673e3c4de1efb18ca0a2cf"
+          },
+          {
+            "path": "src/dspstudio/dsp/denoise.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1061b448d0e1d540d4be18e548ca57a0f3b4f308",
+            "size": 4335,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/1061b448d0e1d540d4be18e548ca57a0f3b4f308"
+          },
+          {
+            "path": "src/dspstudio/dsp/sampling.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e925770e7eb37b8b791ed3d17f8c433e2c454f14",
+            "size": 7032,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/e925770e7eb37b8b791ed3d17f8c433e2c454f14"
+          },
+          {
+            "path": "src/dspstudio/dsp/temporal.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b42d99d74c2910c2ce6abbc8d1f550bd9aaddf1e",
+            "size": 2705,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/b42d99d74c2910c2ce6abbc8d1f550bd9aaddf1e"
+          },
+          {
+            "path": "src/dspstudio/experiments.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3c55404739521871275ea7dcb30cd3caf1ca668c",
+            "size": 2060,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/3c55404739521871275ea7dcb30cd3caf1ca668c"
+          },
+          {
+            "path": "src/dspstudio/media",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "accb57abfb0a8c89d5e0893950eef78517cd75de",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/accb57abfb0a8c89d5e0893950eef78517cd75de"
+          },
+          {
+            "path": "src/dspstudio/media/__init__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3ad9267c6d37623f7ae7fe11973718375de7ef5d",
+            "size": 39,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/3ad9267c6d37623f7ae7fe11973718375de7ef5d"
+          },
+          {
+            "path": "src/dspstudio/media/video.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ae227269b5a3ffb21da56cd8df4590a35f081ceb",
+            "size": 7104,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/ae227269b5a3ffb21da56cd8df4590a35f081ceb"
+          },
+          {
+            "path": "src/dspstudio/neural.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "06aa7e8130ce8e8cf0a5bb677efce51de10c5c68",
+            "size": 5494,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/06aa7e8130ce8e8cf0a5bb677efce51de10c5c68"
+          },
+          {
+            "path": "src/dspstudio/pipeline.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f3543a91e614414fb87dcb45cd626c3f2d4ebb59",
+            "size": 14200,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/f3543a91e614414fb87dcb45cd626c3f2d4ebb59"
+          },
+          {
+            "path": "src/dspstudio/presentation.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "be59964514f6cc936a5255b04bce0d880ccef9af",
+            "size": 1942,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/be59964514f6cc936a5255b04bce0d880ccef9af"
+          },
+          {
+            "path": "src/dspstudio/reporting.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5dcf3e358da758e6762a099fc31a5c07b21e9f26",
+            "size": 10974,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/5dcf3e358da758e6762a099fc31a5c07b21e9f26"
+          },
+          {
+            "path": "src/dspstudio/spatiotemporal.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76f90bff65a06c28e94097f58bee691dd1842827",
+            "size": 4505,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/76f90bff65a06c28e94097f58bee691dd1842827"
+          },
+          {
+            "path": "src/dspstudio/ui",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bc6511b4168104e62282246307721544cbf0b596",
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/trees/bc6511b4168104e62282246307721544cbf0b596"
+          },
+          {
+            "path": "src/dspstudio/ui/__init__.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7a7da4830e1217077844de7a0f92708d16dfc9f8",
+            "size": 28,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/7a7da4830e1217077844de7a0f92708d16dfc9f8"
+          },
+          {
+            "path": "src/dspstudio/ui/theme.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "49efb6491b8c620a77e17eaa3ef27f1eb4aacea5",
+            "size": 4561,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/49efb6491b8c620a77e17eaa3ef27f1eb4aacea5"
+          },
+          {
+            "path": "src/dspstudio/ui/window.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8527feba21477a9b38c52c30d502a371c6e4e10c",
+            "size": 48921,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/8527feba21477a9b38c52c30d502a371c6e4e10c"
+          },
+          {
+            "path": "src/dspstudio/ui/workers.py",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2c5e6e94145d26573ff822e327e075a854f8a5e7",
+            "size": 5191,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/2c5e6e94145d26573ff822e327e075a854f8a5e7"
+          },
+          {
+            "path": "uv.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b47b44c6ff6770573d4e2a44dcfd83a1a237f852",
+            "size": 50502,
+            "url": "https://api.github.com/repos/Xalzeroph/DSPStudio/git/blobs/b47b44c6ff6770573d4e2a44dcfd83a1a237f852"
+          }
+        ],
+        "truncated": false
+      }
+    },
     "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/blobs/bb643b9573fd1fdfd6ad7a9280f35e79cfb3523b": {
       "etag": "W/\"d3a114c9b543c458fffa0ed5506b53ecfb95db8e72736abc75b805eba9a6e733\"",
       "payload": {
@@ -5969,7 +6478,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/master?recursive=1": {
-      "etag": "W/\"3cf6234dfd06f6bb06f6b625891b3dc77f0b837c67d576b3071ee7ab26e38458\"",
+      "etag": "W/\"2fc3c0dac49e549c953e7c07b44373128f120e82588267e48f31edda41a19c7e\"",
       "payload": {
         "sha": "7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
         "url": "https://api.github.com/repos/Xalzeroph/math_modeling-agent/git/trees/7a419ef16dbecb8cbd701b43ff2dcbf70362208f",
@@ -17821,7 +18330,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/main?recursive=1": {
-      "etag": "W/\"13bffe3f346decb1b4f5e9e176066cdfea1792f5b1627521df78fed3635b9876\"",
+      "etag": "W/\"61254edcdfa318209657ae6ed65e490cd056108dc6ef679d888c7de3dbe1215b\"",
       "payload": {
         "sha": "56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
         "url": "https://api.github.com/repos/Xalzeroph/MCFig/git/trees/56bf23f153a003a8de4b16d82d2dc31ecfa1e95a",
@@ -18540,7 +19049,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/main?recursive=1": {
-      "etag": "W/\"7bb0f8afc3545b92b6581bcb997d2dc1180228e3a1d48580404ef2f0b174fc8a\"",
+      "etag": "W/\"edb97507956dc8e8e6103f5bc96530ce314150f4eb498d2c56b7dbbac522f30e\"",
       "payload": {
         "sha": "21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
         "url": "https://api.github.com/repos/Xalzeroph/Noetrium/git/trees/21ae1b45acd41bfb37c2f41bb3692c320c7eb21f",
@@ -55679,7 +56188,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/main?recursive=1": {
-      "etag": "W/\"ea0b2fc60074c0a23f03c62141c02e8704af14f132ebb8a28b99b3d647672459\"",
+      "etag": "W/\"139fc57d3d2e122c53e0245d3cc3309b4b989d7f13462a902088513327db093e\"",
       "payload": {
         "sha": "d509073c5dba881df39c6dd9dbd2a37fc0702529",
         "url": "https://api.github.com/repos/Xalzeroph/Structologics/git/trees/d509073c5dba881df39c6dd9dbd2a37fc0702529",
@@ -55836,7 +56345,7 @@
       }
     },
     "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/main?recursive=1": {
-      "etag": "W/\"39b390dd97682eb48d87f13f57b5b1aa06bee631816d9b343dca139d1527bfe4\"",
+      "etag": "W/\"1d1ba98aa1ba77e53f82618c43a0b5c97c9e47259d5403747f2ca4baed95561d\"",
       "payload": {
         "sha": "f434d771477c467da6baafee136aa107df998e07",
         "url": "https://api.github.com/repos/Xalzeroph/vehicle-window-restoration/git/trees/f434d771477c467da6baafee136aa107df998e07",

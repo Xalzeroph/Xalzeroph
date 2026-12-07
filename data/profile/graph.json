@@ -2,6 +2,89 @@
   "contract": "profile-project-graph-v3",
   "nodes": [
     {
+      "id": "DSPStudio",
+      "label": "DSPStudio",
+      "language": "Python",
+      "topics": [],
+      "technologies": [
+        "NumPy",
+        "PyTorch",
+        "Python"
+      ],
+      "dependencies": [
+        "av",
+        "matplotlib",
+        "numpy",
+        "pyqtgraph",
+        "pyside6",
+        "scipy",
+        "torch"
+      ],
+      "sourceTree": {
+        "sha": "062e8412e8235212d754403dd60b6411526feeca",
+        "files": 39,
+        "bytes": 1739213,
+        "groups": [
+          {
+            "path": "src",
+            "files": 25,
+            "bytes": 135784
+          },
+          {
+            "path": "docs",
+            "files": 8,
+            "bytes": 1533249
+          },
+          {
+            "path": ".",
+            "files": 5,
+            "bytes": 69383
+          },
+          {
+            "path": ".github",
+            "files": 1,
+            "bytes": 797
+          }
+        ]
+      },
+      "references": null,
+      "manifests": [
+        {
+          "path": "pyproject.toml",
+          "sha": "53c128248282d1a43c9e06f8944b981890bf5f10",
+          "size": 879,
+          "ecosystem": "pypi",
+          "package": "dspstudio",
+          "parsed": true
+        }
+      ],
+      "stars": 0,
+      "forks": 0,
+      "subscribers": 0,
+      "openIssues": 0,
+      "workflowHealth": {
+        "sample": 3,
+        "completed": 3,
+        "successes": 3,
+        "failures": 0,
+        "successRate": 1,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-12-07T16:58:27Z",
+        "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47872856529"
+      },
+      "createdAt": "2026-12-07T15:35:09Z",
+      "pushedAt": "2026-12-07T16:57:40Z",
+      "physics": {
+        "mass": 1,
+        "luminosity": 0.999883,
+        "orbitRadius": 0.613762,
+        "orbitPhase": 0.99702,
+        "spectralClass": "Python",
+        "halo": 0
+      }
+    },
+    {
       "id": "Structologics",
       "label": "Structologics",
       "language": "Python",
@@ -69,8 +152,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.97728,
-        "orbitRadius": 0.536501,
+        "luminosity": 0.976002,
+        "orbitRadius": 0.53664,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -154,8 +237,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.959758,
-        "orbitRadius": 0.511884,
+        "luminosity": 0.958504,
+        "orbitRadius": 0.512013,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
@@ -242,8 +325,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.911046,
-        "orbitRadius": 0.543847,
+        "luminosity": 0.909855,
+        "orbitRadius": 0.543981,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -581,8 +664,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.633315,
-        "orbitRadius": 0.578288,
+        "luminosity": 0.632488,
+        "orbitRadius": 0.578401,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -718,8 +801,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.52451,
-        "orbitRadius": 0.52692,
+        "luminosity": 0.523825,
+        "orbitRadius": 0.52701,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -836,8 +919,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.524503,
-        "orbitRadius": 0.472438,
+        "luminosity": 0.523817,
+        "orbitRadius": 0.472516,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
@@ -954,8 +1037,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.191821,
-        "orbitRadius": 0.653886,
+        "luminosity": 0.19157,
+        "orbitRadius": 0.653943,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -963,6 +1046,30 @@
     }
   ],
   "edges": [
+    {
+      "source": "DSPStudio",
+      "target": "vehicle-window-restoration",
+      "weight": 0.356667,
+      "signals": {
+        "topic": 0,
+        "technology": 1,
+        "dependency": 0.1667,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
+      "source": "DSPStudio",
+      "target": "math_modeling-agent",
+      "weight": 0.278824,
+      "signals": {
+        "topic": 0,
+        "technology": 0.6667,
+        "dependency": 0.1765,
+        "lexical": 0,
+        "language": 1
+      }
+    },
     {
       "source": "MCFig",
       "target": "math_modeling-agent",
@@ -1000,6 +1107,18 @@
       }
     },
     {
+      "source": "DSPStudio",
+      "target": "Structologics",
+      "weight": 0.258333,
+      "signals": {
+        "topic": 0,
+        "technology": 0.6667,
+        "dependency": 0.0833,
+        "lexical": 0,
+        "language": 1
+      }
+    },
+    {
       "source": "Structologics",
       "target": "MCFig",
       "weight": 0.228889,
@@ -1032,6 +1151,18 @@
         "technology": 0.3333,
         "dependency": 0,
         "lexical": 0.1111,
+        "language": 1
+      }
+    },
+    {
+      "source": "DSPStudio",
+      "target": "MCFig",
+      "weight": 0.16,
+      "signals": {
+        "topic": 0,
+        "technology": 0.3333,
+        "dependency": 0,
+        "lexical": 0,
         "language": 1
       }
     },
@@ -1879,9 +2010,49 @@
       "source": "math_modeling-agent",
       "target": "writing",
       "score": 1.25
+    },
+    {
+      "source": "DSPStudio",
+      "target": "dspstudio",
+      "score": 1.25
     }
   ],
   "dependencyDeclarations": [
+    {
+      "source": "DSPStudio",
+      "target": "pypi:av",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:matplotlib",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:numpy",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:pyqtgraph",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:pyside6",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:scipy",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:torch",
+      "manifest": "pyproject.toml"
+    },
     {
       "source": "Structologics",
       "target": "pypi:datasets",

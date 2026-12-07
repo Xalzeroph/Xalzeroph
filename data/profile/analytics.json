@@ -6,27 +6,27 @@
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 6.739726,
+    "contributionDensity": 6.772603,
     "activeDayRatio": 0,
     "burstiness": 0,
-    "activeRepositoryRatio": 0.428571,
-    "medianRepositoryInactivityDays": 54.814
+    "activeRepositoryRatio": 0.5,
+    "medianRepositoryInactivityDays": 33.154
   },
   "diversity": {
-    "languageEntropy": 0.250155,
-    "researchTopicEntropy": 0.912469,
-    "technologyEntropy": 0.924799
+    "languageEntropy": 0.249195,
+    "researchTopicEntropy": 0.912052,
+    "technologyEntropy": 0.906861
   },
   "portfolio": {
-    "starGini": 0.351648,
+    "starGini": 0.432692,
     "topRepositoryStarShare": 0.384615,
-    "weightedAgeDays": 81.124,
-    "repositories": 7,
+    "weightedAgeDays": 75.861,
+    "repositories": 8,
     "nextStarMilestone": 25,
     "epochs": [
       {
         "year": "2026",
-        "count": 7
+        "count": 8
       }
     ]
   },
@@ -34,23 +34,35 @@
     "stars": 13,
     "subscribers": 0,
     "openIssues": 2,
-    "starsPerRepositoryYear": 1.857143
+    "starsPerRepositoryYear": 1.625
   },
   "shipping": {
     "releasesPerMonth": 0.333333,
     "releases365": 4
   },
   "collaboration": {
-    "externalityRatio": 0,
-    "indexedExternalPullRequests": 0
+    "externalityRatio": 0.002019,
+    "indexedExternalPullRequests": 5
   },
   "workflowHealth": {
-    "repositoriesObserved": 3,
-    "completed": 26,
-    "successes": 19,
+    "repositoriesObserved": 4,
+    "completed": 29,
+    "successes": 22,
     "failures": 6,
-    "successRate": 0.730769,
+    "successRate": 0.758621,
     "byRepository": [
+      {
+        "repository": "DSPStudio",
+        "sample": 3,
+        "completed": 3,
+        "successes": 3,
+        "failures": 0,
+        "successRate": 1,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-12-07T16:58:27Z",
+        "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47872856529"
+      },
       {
         "repository": "Noetrium",
         "sample": 6,
@@ -92,18 +104,18 @@
   "technologies": [
     {
       "name": "Python",
-      "count": 5
-    },
-    {
-      "name": "Node.js",
-      "count": 2
+      "count": 6
     },
     {
       "name": "NumPy",
-      "count": 2
+      "count": 3
     },
     {
       "name": "PyTorch",
+      "count": 3
+    },
+    {
+      "name": "Node.js",
       "count": 2
     },
     {
@@ -126,31 +138,35 @@
   "repositoryMomentum": [
     {
       "repository": "Structologics",
-      "score": 0.680008
+      "score": 0.679306
     },
     {
       "repository": "MCFig",
-      "score": 0.66192
+      "score": 0.661231
     },
     {
       "repository": "vehicle-window-restoration",
-      "score": 0.654042
+      "score": 0.653387
+    },
+    {
+      "repository": "DSPStudio",
+      "score": 0.622518
     },
     {
       "repository": "Charterion",
-      "score": 0.52541
+      "score": 0.525033
     },
     {
       "repository": "Noetrium",
-      "score": 0.522808
+      "score": 0.522353
     },
     {
       "repository": "AnchorBell",
-      "score": 0.487377
+      "score": 0.487
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.256436
+      "score": 0.256298
     }
   ]
 }

@@ -24,9 +24,9 @@
       "type": "ExternalPRMerged",
       "key": "isaac-sim/IsaacLab#7902",
       "occurredAt": "2026-09-21",
-      "pullRequest": "isaac-sim/IsaacLab#7902",
       "dateKind": "occurred",
-      "observedAt": "2026-12-02"
+      "observedAt": "2026-12-02",
+      "pullRequest": "isaac-sim/IsaacLab#7902"
     },
     {
       "id": "ead6fb1f303436617dc9",
@@ -42,9 +42,9 @@
       "type": "ExternalPRMerged",
       "key": "HKUDS/nanobot#5868",
       "occurredAt": "2026-09-22",
-      "pullRequest": "HKUDS/nanobot#5868",
       "dateKind": "occurred",
-      "observedAt": "2026-09-22"
+      "observedAt": "2026-09-22",
+      "pullRequest": "HKUDS/nanobot#5868"
     },
     {
       "id": "07475ca8f6473f98ca43",
@@ -456,9 +456,9 @@
       "type": "ExternalPRMerged",
       "key": "HKUDS/nanobot#5867",
       "occurredAt": "2026-09-22",
-      "pullRequest": "HKUDS/nanobot#5867",
       "dateKind": "occurred",
-      "observedAt": "2026-09-22"
+      "observedAt": "2026-09-22",
+      "pullRequest": "HKUDS/nanobot#5867"
     },
     {
       "id": "de5ebede56094cb6726e",
@@ -521,9 +521,9 @@
       "type": "ExternalPRMerged",
       "key": "OpenHands/OpenHands#17544",
       "occurredAt": "2026-10-20",
-      "pullRequest": "OpenHands/OpenHands#17544",
       "dateKind": "occurred",
-      "observedAt": "2026-12-02"
+      "observedAt": "2026-12-02",
+      "pullRequest": "OpenHands/OpenHands#17544"
     },
     {
       "id": "0e6021f6098d69830085",
@@ -1348,6 +1348,15 @@
       "topic": "reusable-workflows"
     },
     {
+      "id": "0d0e71a35b380c76c6d6",
+      "type": "RepositoryCreated",
+      "key": "DSPStudio",
+      "occurredAt": "2026-12-07",
+      "dateKind": "occurred",
+      "observedAt": "2026-12-07",
+      "repository": "DSPStudio"
+    },
+    {
       "id": "0ef1178043ccdb7714bd",
       "type": "TopicEntered",
       "key": "files",
@@ -1355,6 +1364,15 @@
       "dateKind": "observed",
       "observedAt": "2026-12-07",
       "topic": "files"
+    },
+    {
+      "id": "2355fa4ba691f3189df1",
+      "type": "TopicEntered",
+      "key": "dspstudio",
+      "occurredAt": "2026-12-07",
+      "dateKind": "observed",
+      "observedAt": "2026-12-07",
+      "topic": "dspstudio"
     },
     {
       "id": "243b92069a2588ad6bd4",

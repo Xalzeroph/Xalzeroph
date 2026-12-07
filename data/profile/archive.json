@@ -501,20 +501,26 @@
       "last": {
         "date": "2026-12-07",
         "followers": 5,
-        "following": 8,
-        "publicRepos": 14,
-        "repos": 7,
+        "following": 9,
+        "publicRepos": 16,
+        "repos": 8,
         "stars": 13,
         "forks": 4,
-        "active30": 3,
-        "contributions365": 2460,
+        "active30": 4,
+        "contributions365": 2472,
         "activeDays365": 51,
         "releases": 4,
-        "externalPullRequests": 0,
+        "externalPullRequests": 5,
         "achievementCount": 5,
         "languageCount": 13,
-        "topicCount": 141,
+        "topicCount": 142,
         "repositorySignals": {
+          "DSPStudio": {
+            "stars": 0,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0
+          },
           "Structologics": {
             "stars": 1,
             "forks": 0,
@@ -559,19 +565,19 @@
           }
         },
         "languageShares": {
-          "Python": 84.261431,
-          "Rust": 7.120916,
-          "TypeScript": 4.687207,
-          "JavaScript": 2.862569,
-          "TeX": 0.481018,
-          "Shell": 0.344117,
-          "Dockerfile": 0.066466,
-          "PowerShell": 0.061672,
-          "C#": 0.033932,
-          "CSS": 0.032007,
-          "HTML": 0.030501,
-          "Java": 0.013692,
-          "Batchfile": 0.004472
+          "Python": 84.343748,
+          "Rust": 7.083671,
+          "TypeScript": 4.662691,
+          "JavaScript": 2.847597,
+          "TeX": 0.478502,
+          "Shell": 0.342317,
+          "Dockerfile": 0.066118,
+          "PowerShell": 0.06135,
+          "C#": 0.033754,
+          "CSS": 0.03184,
+          "HTML": 0.030342,
+          "Java": 0.01362,
+          "Batchfile": 0.004449
         },
         "researchSignals": {
           "ai-agents": 39.562242,
@@ -714,13 +720,14 @@
           "solvers": 1.25,
           "verification": 1.25,
           "workflow": 1.25,
-          "writing": 1.25
+          "writing": 1.25,
+          "dspstudio": 1.25
         }
       },
       "starDelta": 1,
       "followerDelta": 1,
       "peakStars": 13,
-      "peakContributions365": 2460
+      "peakContributions365": 2472
     }
   ],
   "years": [
@@ -888,20 +895,26 @@
       "last": {
         "date": "2026-12-07",
         "followers": 5,
-        "following": 8,
-        "publicRepos": 14,
-        "repos": 7,
+        "following": 9,
+        "publicRepos": 16,
+        "repos": 8,
         "stars": 13,
         "forks": 4,
-        "active30": 3,
-        "contributions365": 2460,
+        "active30": 4,
+        "contributions365": 2472,
         "activeDays365": 51,
         "releases": 4,
-        "externalPullRequests": 0,
+        "externalPullRequests": 5,
         "achievementCount": 5,
         "languageCount": 13,
-        "topicCount": 141,
+        "topicCount": 142,
         "repositorySignals": {
+          "DSPStudio": {
+            "stars": 0,
+            "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0
+          },
           "Structologics": {
             "stars": 1,
             "forks": 0,
@@ -946,19 +959,19 @@
           }
         },
         "languageShares": {
-          "Python": 84.261431,
-          "Rust": 7.120916,
-          "TypeScript": 4.687207,
-          "JavaScript": 2.862569,
-          "TeX": 0.481018,
-          "Shell": 0.344117,
-          "Dockerfile": 0.066466,
-          "PowerShell": 0.061672,
-          "C#": 0.033932,
-          "CSS": 0.032007,
-          "HTML": 0.030501,
-          "Java": 0.013692,
-          "Batchfile": 0.004472
+          "Python": 84.343748,
+          "Rust": 7.083671,
+          "TypeScript": 4.662691,
+          "JavaScript": 2.847597,
+          "TeX": 0.478502,
+          "Shell": 0.342317,
+          "Dockerfile": 0.066118,
+          "PowerShell": 0.06135,
+          "C#": 0.033754,
+          "CSS": 0.03184,
+          "HTML": 0.030342,
+          "Java": 0.01362,
+          "Batchfile": 0.004449
         },
         "researchSignals": {
           "ai-agents": 39.562242,
@@ -1101,7 +1114,8 @@
           "solvers": 1.25,
           "verification": 1.25,
           "workflow": 1.25,
-          "writing": 1.25
+          "writing": 1.25,
+          "dspstudio": 1.25
         }
       },
       "starDelta": 2,
