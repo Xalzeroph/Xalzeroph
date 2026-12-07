@@ -89,7 +89,9 @@ jobs:
 
       - name: Check source types
         if: steps.plan.outputs.build == 'true'
-        run: pnpm run typecheck
+        run: |
+          pnpm run typecheck
+          node --input-type=module -e "await import('./src/cli/render.mjs')"
 
       - name: Acquire normalize and render public profile state
         if: steps.plan.outputs.refresh == 'true'
@@ -233,6 +235,6 @@ jobs:
 
   publish:
     needs: update
-    if: needs.update.outputs.published == 'true'
+    if: needs.update.result == 'success' && (needs.update.outputs.published == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     uses: ./.github/workflows/publish-huggingface.yml
     secrets: inherit

@@ -10,7 +10,15 @@ const receiptFile = path.join(root, 'data/profile/build-inputs.json');
 const git = (...args) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 const relative = (url) => path.relative(root, fileURLToPath(url)).split(path.sep).join('/');
-const runtime = ['package.json', 'pnpm-lock.yaml', 'pyproject.toml', 'uv.lock', '.python-version', 'tsconfig.json', 'biome.json'];
+const runtime = [
+  'package.json',
+  'pnpm-lock.yaml',
+  'pyproject.toml',
+  'uv.lock',
+  '.python-version',
+  'tsconfig.json',
+  'biome.json',
+];
 
 async function plan() {
   const modules = new Map();
@@ -32,8 +40,19 @@ async function plan() {
   const inputs = {
     collect: hash([collect, environment]),
     platform: hash([platform, environment, tree('python/profile_atelier/source')]),
-    render: hash(tree('src', 'python', 'tools', 'assets/naiwa', 'assets/icons',
-      'assets/profile-header-dark.svg', 'huggingface', '.github/workflows', ...runtime)),
+    render: hash(
+      tree(
+        'src',
+        'python',
+        'tools',
+        'assets/naiwa',
+        'assets/icons',
+        'assets/profile-header-dark.svg',
+        'huggingface',
+        '.github/workflows',
+        ...runtime,
+      ),
+    ),
   };
   const event = process.env.GITHUB_EVENT_NAME;
   const sourceChanged = inputs.collect !== previous.collect || inputs.platform !== previous.platform;

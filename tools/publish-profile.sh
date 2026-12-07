@@ -16,9 +16,12 @@ git config user.name "$PROFILE_OWNER"
 git config user.email "$PROFILE_OWNER_ID+$PROFILE_OWNER@users.noreply.github.com"
 git -c diff.renames=false commit --quiet -m "Update profile data"
 publish() {
-  git push origin HEAD:refs/heads/main
+  local expected=$1
+  # The candidate is always a direct child of the observed branch head.
+  # An explicit lease also rejects deletion or a concurrent history rewrite.
+  git push --force-with-lease="refs/heads/main:$expected" origin HEAD:refs/heads/main
 }
-if ! publish; then
+if ! publish "$base"; then
   # Only fetch on conflict. A missing branch is not silently recreated.
   git fetch --no-tags origin refs/heads/main
   remote=$(git rev-parse FETCH_HEAD)
@@ -32,7 +35,7 @@ if ! publish; then
     exit 0
   fi
   git rebase --onto "$remote" "$base"
-  if ! publish; then
+  if ! publish "$remote"; then
     git fetch --no-tags origin refs/heads/main
     if [ "$(git rev-parse FETCH_HEAD)" != "$remote" ]; then
       echo "Publication superseded by a concurrent writer."

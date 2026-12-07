@@ -360,9 +360,11 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
               console.warn(
                 'Static reference scan unavailable:',
                 repo.name,
-                e.message.split('\n')[0],
+                String(e.stderr || e.message).trim().split('\n').at(-1),
               );
-              return null;
+              return previous?.result?.sourceTree?.sha === sourceTree.sha
+                ? previous.result.references ?? null
+                : null;
             })
         : Promise.resolve(null);
       const technologies = new Set(repo.language ? [repo.language] : []),
