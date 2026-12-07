@@ -12,6 +12,15 @@ interface DeliveryRecord {
   readonly bytes: number;
   readonly independentBytes: number;
   readonly textures: readonly string[];
+  readonly visual: {
+    readonly width: number;
+    readonly height: number;
+    readonly aspect: number | null;
+    readonly animationCount: number;
+    readonly textCount: number;
+    readonly shapeCount: number;
+    readonly reducedMotion: boolean;
+  };
   readonly work: {
     readonly animationNodes: number;
     readonly rasterPixels: number;

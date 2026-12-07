@@ -38,7 +38,11 @@ viewports. The artifact store owns all animated delivery receipts,
 including grouped visitor cards. A hit retains the standalone delivery
 document, its texture dependencies and exact measured metadata without
 rebuilding or reading the final SVG. Only current receipts are retained;
-obsolete delivery documents follow normal artifact pruning.
+obsolete delivery documents follow normal artifact pruning. SVG delivery
+and the visual inventory share a single document inspection. Work and
+visual metadata are stored with the delivery receipt, and the inventory
+consumes the already measured values and authored pages rather than
+reopening materialized documents.
 
 ## State boundaries
 

@@ -218,7 +218,7 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
 // Count the physical decode footprint from embedded image headers, without
 // decoding the raster or allocating the full base64 payload. These are
 // workload indicators, not a browser memory or frame-time measurement.
-function documentWork(svg) {
+export function inspectSvg(svg) {
   let pixels = 0,
     unknownRasters = 0,
     rasters = 0;
@@ -248,13 +248,34 @@ function documentWork(svg) {
     else unknownRasters++;
   }
   let animationNodes = 0;
-  for (const _ of svg.matchAll(/<(?:animate|animateTransform|animateMotion|set)\b/g))
-    animationNodes++;
+  let animationCount = 0;
+  let textCount = 0;
+  let shapeCount = 0;
+  for (const [, tag] of svg.matchAll(
+    /<(animate|animateTransform|animateMotion|set|text|path|circle|ellipse|rect|line|polyline|polygon)\b/g,
+  )) {
+    if (tag === 'set') animationNodes++;
+    else if (tag.startsWith('animate')) {
+      animationNodes++;
+      animationCount++;
+    } else if (tag === 'text') textCount++;
+    else shapeCount++;
+  }
+  const viewBox = svg.match(/viewBox="([^"]+)"/)?.[1]?.trim().split(/\s+/).map(Number) || [];
+  const root = svg.match(/<svg\b[^>]*>/)?.[0] || '';
+  const width = viewBox[2] || Number(root.match(/\bwidth="([\d.]+)"/)?.[1] || 0);
+  const height = viewBox[3] || Number(root.match(/\bheight="([\d.]+)"/)?.[1] || 0);
   return {
-    animationNodes,
-    rasterPixels: pixels,
-    rasters,
-    unknownRasters,
+    work: { animationNodes, rasterPixels: pixels, rasters, unknownRasters },
+    visual: {
+      width,
+      height,
+      aspect: height ? Number((width / height).toFixed(4)) : null,
+      animationCount,
+      textCount,
+      shapeCount,
+      reducedMotion: /prefers-reduced-motion\s*:\s*reduce/.test(svg),
+    },
   };
 }
 export async function compileSvgDelivery(root, pages, assets, deliveryGroups = new Map()) {
@@ -265,11 +286,14 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   // Never attach another scene's timeline or atlas to a local image.
   const deliverySizes = new Map(),
     work = new Map(),
+    inspections = new Map(),
     traceGroups = new Map();
   const measure = (name, svg) => {
     const bytes = Buffer.byteLength(svg);
     deliverySizes.set(name, bytes);
-    work.set(name, documentWork(svg));
+    const inspection = inspectSvg(svg);
+    work.set(name, inspection.work);
+    inspections.set('assets/atelier/' + name, inspection.visual);
     return bytes;
   };
   // The artifact store owns the sole receipt for every delivery product.
@@ -298,13 +322,14 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         bytes: Buffer.byteLength(result.svg),
         independentBytes: result.independentBytes,
         textures: result.textures,
-        work: documentWork(result.svg),
+        ...inspectSvg(result.svg),
       };
       assets.recordDelivery(stem, record);
       compiledDocuments++;
     }
     deliverySizes.set(record.output, record.bytes);
     work.set(record.output, record.work);
+    inspections.set('assets/atelier/' + record.output, record.visual);
     return record;
   }
   let independentAnimatedBytes = 0,
@@ -342,6 +367,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     const svg = await assets.readText('assets/atelier/' + name),
       d = svg.match(dimensions);
     if (!d) continue;
+    measure(name, svg);
     if (!traceGroups.has(mask)) traceGroups.set(mask, []);
     traceGroups.get(mask).push({ name, svg, w: Number(d[1]), h: Number(d[2]) });
   }
@@ -495,7 +521,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   }));
   return {
     pages: rewritten,
-    reused,
+    inspections,
     merged,
     sheets,
     metrics,
