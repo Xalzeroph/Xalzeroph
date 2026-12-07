@@ -72,6 +72,7 @@ export function planColony({
   for (const counts of Object.values(model.priorActions))
     for (const [clip, n] of Object.entries(counts))
       model.colonyActions.set(clip, (model.colonyActions.get(clip) || 0) + n);
+  model.colonyNativeHistory = model.repertoire.exposure(model.colonyActions);
   const disposition = (id) => model.dispositions.get(id) ?? model.dispositions.get(null);
   const explorerDomain = surfaces.filter((surface) => !surface.home);
   const primary = explorerDomain.filter((surface) => surface.entry.primary);

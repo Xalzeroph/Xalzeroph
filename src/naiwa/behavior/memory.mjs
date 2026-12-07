@@ -7,11 +7,13 @@ export function explorerIdentities(sets, activity, history, roster = null) {
   // while assignment describes the next route, not a new individual.
   const profiles = sets.map((set) => {
     const evidence = new Map();
-    for (const s of set)
-      for (const key of habitatKeys(s)) {
+    for (const s of set) {
+      const keys = habitatKeys(s);
+      for (const key of keys) {
         const weight = key.startsWith('repo:') ? 1 + (activity.repositories[key.slice(5)] ?? 0) : 1;
-        evidence.set(key, (evidence.get(key) || 0) + weight / habitatKeys(s).length);
+        evidence.set(key, (evidence.get(key) || 0) + weight / keys.length);
       }
+    }
     return evidence;
   });
   const old = (
@@ -43,7 +45,7 @@ export function explorerIdentities(sets, activity, history, roster = null) {
     // Rectangular minimum-cost assignment by shortest augmenting paths.
     // Dummy columns allow a genuinely new identity when overlap is zero.
     const n = sets.length,
-      m = old.length + (roster ? 0 : n),
+      m = roster ? Math.max(old.length, n) : old.length + n,
       u = new Float64Array(n + 1),
       v = new Float64Array(m + 1),
       p = new Int32Array(m + 1),
@@ -182,11 +184,13 @@ export function behavior(random, model, identity) {
   const disposition = model.dispositions.get(identity) ?? model.dispositions.get(null);
   const { repertoire } = model;
   const ownHistory = repertoire.exposure(model.priorActions[identity]);
-  const colonyHistory = repertoire.exposure(Object.fromEntries(model.colonyActions));
+  const colonyHistory = new Map(model.colonyNativeHistory);
+  for (const [family, count] of ownHistory)
+    colonyHistory.set(family, Math.max(0, (colonyHistory.get(family) ?? 0) - count));
   // Measure actual played clips, rather than treating all stationary
   // gestures as recovery or counting overlapping action bundles separately.
   const time = new Map(),
-    completed = new Map(),
+    nativeTime = new Map(),
     nameOf = (v) => (typeof v === 'string' ? v : v.clip);
   let energy =
       (disposition.energy * (model.priorTraits[identity]?.cycles ?? 0) + random()) /
@@ -196,8 +200,7 @@ export function behavior(random, model, identity) {
     const effort = moving ? 1 : Math.min(1, model.stats.get(clip).activity / model.activityScale);
     energy = energyAfter(energy, seconds, effort, model.restTime);
     time.set(clip, (time.get(clip) || 0) + seconds);
-    if (seconds + 1e-7 >= model.stats.get(clip).duration)
-      completed.set(clip, (completed.get(clip) || 0) + 1);
+    repertoire.observe(nativeTime, clip, seconds);
   };
   const choose = (surface, budget = Infinity, groups = model.groups, pose = null) => {
     const horizon = Math.min(
@@ -207,8 +210,7 @@ export function behavior(random, model, identity) {
     const sequence = [],
       used = new Set(),
       pending = new Map(),
-      nativeUse = new Map();
-    for (const [name, seconds] of time) repertoire.observe(nativeUse, name, seconds);
+      nativeUse = new Map(nativeTime);
     let elapsed = 0,
       prospectiveEnergy = energy;
     do {
@@ -240,9 +242,10 @@ export function behavior(random, model, identity) {
             names.reduce((sum, name) => {
               const own =
                 (model.priorActions[identity]?.[name] || 0) +
-                (completed.get(name) || 0) +
-                (pending.get(name) || 0) / model.stats.get(name).duration;
-              const colony = model.colonyActions.get(name) || 0;
+                ((time.get(name) || 0) + (pending.get(name) || 0)) /
+                  model.stats.get(name).duration;
+              const colony = Math.max(0,
+                (model.colonyActions.get(name) || 0) - (model.priorActions[identity]?.[name] || 0));
               return sum + 1 / (1 + own) + 1 / (1 + colony);
             }, 0) / names.length;
           const novelty = (1 + coverage) * repertoire.novelty(g, ownHistory, colonyHistory, nativeUse) /
@@ -314,14 +317,14 @@ export function behavior(random, model, identity) {
         ),
       random,
     );
-  const checkpoint = () => ({ energy, last, time: new Map(time), completed: new Map(completed) });
+  const checkpoint = () => ({ energy, last, time: new Map(time), nativeTime: new Map(nativeTime) });
   const restore = (state) => {
     energy = state.energy;
     last = state.last;
     time.clear();
-    completed.clear();
+    nativeTime.clear();
     for (const [k, v] of state.time) time.set(k, v);
-    for (const [k, v] of state.completed) completed.set(k, v);
+    for (const [k, v] of state.nativeTime) nativeTime.set(k, v);
   };
   return { update, choose, wantsRest, dwell, checkpoint, restore };
 }
@@ -348,9 +351,15 @@ export function learnedDispositions(rows) {
   };
   const result = new Map([[null, neutral]]);
   for (const [id, row] of Object.entries(rows)) {
-    const difference = (a, b) => ratio(row, a, b) - ratio(aggregate, a, b);
+    // A subject cannot be its own peer. Borrow one prior observation
+    // from the rest of the colony; sparse histories converge to that prior.
+    const peer = (a, b) =>
+      (1 + aggregate[a] - (row[a] ?? 0)) / (2 + aggregate[b] - (row[b] ?? 0));
+    const estimate = (a, b) =>
+      ((row[a] ?? 0) + peer(a, b)) / (1 + (row[b] ?? 0));
+    const difference = (a, b) => estimate(a, b) - peer(a, b);
     result.set(id, {
-      energy: ratio(row, 'energy', 'cycles'),
+      energy: estimate('energy', 'cycles'),
       activity: difference('motion', 'elapsed'),
       social: difference('contact', 'visible'),
       curiosity: Math.exp(difference('novel', 'visits')),

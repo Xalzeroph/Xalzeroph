@@ -163,7 +163,7 @@ export function summarizeBehavior(members, encounters, clips, policy, next, tota
         visible: visible / gait,
         novel: [...seen].reduce((sum, key) => sum + 1 / (1 + (history[key] || 0)), 0),
         visits: seen.size,
-        energy: energy.start,
+        energy: energy.mean,
         cycles: 1,
       };
       for (const [key, value] of Object.entries(stats)) row[key] = (row[key] || 0) + value;

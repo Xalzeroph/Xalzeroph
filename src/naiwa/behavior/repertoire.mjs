@@ -37,7 +37,7 @@ export function createRepertoire(clips, stats) {
   // as an independent full source performance in long-term memory.
   const exposure = (rows) => {
     const result = new Map();
-    for (const [name, count] of Object.entries(rows ?? {})) {
+    for (const [name, count] of rows instanceof Map ? rows : Object.entries(rows ?? {})) {
       const clip = clips[name];
       if (!clip) continue;
       const native = source(name);
@@ -58,9 +58,17 @@ export function createRepertoire(clips, stats) {
     }
   };
   const novelty = (group, ...evidence) => {
-    const { family } = profile(group);
-    const total = evidence.reduce((sum, row) => sum + (row.get(family) ?? 0), 0);
-    return 1 / (1 + Math.log1p(total));
+    const { family, dose } = profile(group);
+    let weighted = 0, activity = 0;
+    for (const [name, mass] of dose) {
+      const exposure = evidence.reduce((sum, row) => sum + (row.get(name) ?? 0), 0);
+      weighted += mass * Math.log1p(exposure);
+      activity += mass;
+    }
+    // Every expressive source contributes in proportion to its motion dose.
+    // Splitting a native clip into aliases cannot change this evidence.
+    return 1 / (1 + (activity ? weighted / activity :
+      Math.log1p(evidence.reduce((sum, row) => sum + (row.get(family) ?? 0), 0))));
   };
   // Separate recognizable postures from the particular native footage.
   const mode = (name, moving = false) =>
