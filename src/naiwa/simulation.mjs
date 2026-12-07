@@ -566,6 +566,7 @@ export async function compileNaiwaWorld(
         motionGraph: {
           native: model.graph.native,
           nodes: model.graph.nodes,
+          motifs: model.graph.motifs,
           tolerance: model.graph.tolerance,
           transitionLimit: model.graph.transitionLimit,
           social: Object.fromEntries(model.graph.social),

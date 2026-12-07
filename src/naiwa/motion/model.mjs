@@ -1,9 +1,10 @@
 import { featureDistance } from './sampling.mjs';
 import { median } from '../../core/statistics.ts';
+import { locomotion } from './motifs.mjs';
 
-// Motion graph over complete native clips. Derive transitions from registered
-// endpoints and natural frame-to-frame distances, with no authored bundles.
-function buildMotionGraph(clips, motion, stats) {
+// Complete actions and stable native submotions share one motion graph.
+// Rest transitions remain under the fatigue scheduler's authority.
+function buildMotionGraph(clips, motion, stats, thresholds) {
   const d = (a, b) => featureDistance(a, b) / a.length;
   const endpoint = (name, reverse = false) => {
     const f = motion.clips[name].features;
@@ -14,22 +15,20 @@ function buildMotionGraph(clips, motion, stats) {
       end: f[reverse ? 0 : f.length - 1],
       duration: clips[name].duration,
       activity: stats.get(name).activity,
+      motif: clips[name].motif,
     };
   };
   const rest = Object.keys(clips)
     .filter((n) => clips[n].unique === 1 && !clips[n].source)
     .map((n) => endpoint(n));
   const native = Object.keys(clips)
-    .filter((n) => !clips[n].source && !['crawl', 'crawl_up', 'crawl_down'].includes(n))
+    .filter((n) => !clips[n].derived && !locomotion.has(n))
     .map((n) => endpoint(n));
-  const steps = Object.values(motion.clips)
-    .flatMap((c) => c.features.slice(1).map((v, i) => d(v, c.features[i])))
-    .filter((x) => x > 0)
-    .sort((a, b) => a - b);
-  const tolerance = median(steps),
-    transitionLimit = steps[Math.floor((steps.length - 1) * 0.9)];
+  const { tolerance, transitionLimit } = thresholds;
   const isRest = (f) => rest.some((r) => d(f, r.start) <= tolerance);
-  const nodes = [...native];
+  const motifs = Object.keys(clips).filter((name) => clips[name].motif);
+  const nodes = [...native, ...motifs.map((name) => endpoint(name))];
+  const targets = nodes.length;
   for (const n of native)
     if (
       isRest(n.start) &&
@@ -38,19 +37,29 @@ function buildMotionGraph(clips, motion, stats) {
       !native.some((v) => d(n.end, v.start) <= tolerance && d(n.start, v.end) <= tolerance)
     )
       nodes.push(endpoint(n.name, true));
+  for (const name of motifs)
+    if (clips[name].motif.reversible) nodes.push(endpoint(name, true));
   const prefer = (a, b) =>
     a.seam < b.seam - Number.EPSILON ||
     (Math.abs(a.seam - b.seam) <= Number.EPSILON && a.time < b.time);
   // Dense endpoint geometry is invariant across all rest anchors. Resolve
   // each high-dimensional edge once, then solve scalar shortest paths.
-  const edges = nodes.map((a) => Float64Array.from(nodes, (b) => d(a.end, b.start)));
+  const edges = nodes.map((a) =>
+    Float64Array.from(nodes, (b) => {
+      const seam = d(a.end, b.start);
+      return (a.motif || b.motif) && seam > tolerance ? Infinity : seam;
+    }),
+  );
   const pathCache = [new WeakMap(), new WeakMap()];
   function paths(anchor, reverse) {
     const cache = pathCache[Number(reverse)];
     if (cache.has(anchor)) return cache.get(anchor);
     const result = nodes.map((n) => {
       const seam = reverse ? d(n.end, anchor) : d(anchor, n.start);
-      return { seam: seam <= transitionLimit ? seam : Infinity, time: n.duration };
+      return {
+        seam: seam <= (n.motif ? tolerance : transitionLimit) ? seam : Infinity,
+        time: n.duration,
+      };
     });
     const done = new Uint8Array(nodes.length),
       parent = new Int32Array(nodes.length).fill(-1);
@@ -84,11 +93,22 @@ function buildMotionGraph(clips, motion, stats) {
     const enter = paths(start, false),
       leave = paths(end, true),
       found = new Map();
-    for (let k = 0; k < native.length; k++) {
+    for (let k = 0; k < targets; k++) {
       if (!Number.isFinite(enter[k].seam + leave[k].seam)) continue;
       const chain = [...enter[k].chain, ...leave[k].chain.slice(1)];
       const sequence = chain.map((n) => (n.reverse ? { clip: n.name, reverse: true } : n.name));
-      const key = JSON.stringify(sequence),
+      // Two paths containing the same native frame trajectory are one
+      // action, even when one was expressed using smaller primitives.
+      const frames = [];
+      for (const n of chain) {
+        const clip = clips[n.name];
+        const order = n.reverse ? [...clip.sequence].reverse() : clip.sequence;
+        for (const frame of order) {
+          const token = clip.file + ':' + frame;
+          if (frames.at(-1) !== token) frames.push(token);
+        }
+      }
+      const key = frames.join('|'),
         duration = chain.reduce((t, n) => t + n.duration, 0);
       const activity = chain.reduce((t, n) => t + n.duration * n.activity, 0) / duration;
       const maxSeam = Math.max(
@@ -96,7 +116,11 @@ function buildMotionGraph(clips, motion, stats) {
         d(chain.at(-1).end, end),
         ...chain.slice(1).map((n, i) => d(chain[i].end, n.start)),
       );
-      if (maxSeam <= transitionLimit && !found.has(key))
+      if (
+        maxSeam <= transitionLimit &&
+        (!nodes[k].motif || maxSeam <= tolerance) &&
+        (!found.has(key) || sequence.length < found.get(key).sequence.length)
+      )
         found.set(key, {
           sequence,
           duration,
@@ -108,7 +132,9 @@ function buildMotionGraph(clips, motion, stats) {
     return [...found.values()].map((g, index) => ({ ...g, index }));
   };
   const gestures = groups(endpoint('crawl_up').end, endpoint('crawl_down').start);
-  const low = median([...stats.values()].filter((v) => v.activity > 0).map((v) => v.activity));
+  const low = median([...stats.entries()]
+    .filter(([name, v]) => !clips[name].motif && v.activity > 0)
+    .map(([, v]) => v.activity));
   const loopable = new Set(
     native.filter((n) => n.activity <= low && d(n.start, n.end) <= tolerance).map((n) => n.name),
   );
@@ -126,10 +152,11 @@ function buildMotionGraph(clips, motion, stats) {
     transitionLimit,
     nodes: nodes.length,
     native: native.map((n) => n.name),
+    motifs: motifs.map((name) => clips[name].motif),
   };
 }
 
-export function motionModel(clips, motion, unit) {
+export function motionModel(clips, motion, unit, thresholds) {
   const stats = new Map();
   for (const [name, c] of Object.entries(clips)) {
     const f = motion.clips[name].features;
@@ -175,10 +202,12 @@ export function motionModel(clips, motion, unit) {
   // The clip is in-place. One body-envelope length per inferred gait cycle
   // is an explicit locomotion model, not measured external translation.
   const bodySpeed = clips.crawl.w / unit / gaitPeriod;
-  const graph = buildMotionGraph(clips, motion, stats),
+  const graph = buildMotionGraph(clips, motion, stats, thresholds),
     groups = graph.gestures;
   const lowActivity = median(
-    [...stats.values()].filter((v) => v.activity > 0).map((v) => v.activity),
+    [...stats.entries()]
+      .filter(([name, v]) => !clips[name].motif && v.activity > 0)
+      .map(([, v]) => v.activity),
   );
   const restSamples = [...stats.entries()]
     .filter(([n, v]) => !clips[n].source && v.activity > 0 && v.activity <= lowActivity)

@@ -7,6 +7,7 @@ import { atlasBounds, bodyEnvelope } from './geometry.mjs';
 import { featureDistance, loopWindow } from './sampling.mjs';
 import { policy } from '../configuration.mjs';
 import { motionModel } from './model.mjs';
+import { motionMotifs, motionThresholds } from './motifs.mjs';
 
 /** Decode native motion descriptors and derive rest transitions. */
 export async function prepareMotionLibrary(root) {
@@ -36,6 +37,8 @@ export async function prepareMotionLibrary(root) {
         ),
       );
     }
+  const thresholds = motionThresholds(motion);
+  const motifs = motionMotifs(manifest, motion, thresholds);
   // Select a low, elongated and settled native silhouette, not merely a low centroid.
   const down = manifest.clips.crawl_down,
     desc = motion.clips.crawl_down,
@@ -74,29 +77,40 @@ export async function prepareMotionLibrary(root) {
       settled = i;
     }
   }
-  const derive = (name, order) => {
-    const sequence = order.map((i) => down.sequence[i]);
+  const derive = (name, source, order, motif) => {
+    const owner = manifest.clips[source];
+    const descriptor = motion.clips[source];
+    const sequence = order.map((i) => owner.sequence[i]);
     manifest.clips[name] = {
-      ...down,
-      source: 'crawl_down',
+      ...owner,
+      source: owner.source ?? source,
+      derived: true,
+      motif,
       sequence,
       frames: sequence.length,
       unique: new Set(sequence).size,
     };
     motion.clips[name] = {
-      features: order.map((i) => desc.features[i]),
+      features: order.map((i) => descriptor.features[i]),
       knots: order.map((_, i) => i),
       frames: order.length,
     };
   };
   const descent = Array.from({ length: settled + 1 }, (_, i) => i);
-  derive('lie_down', descent);
-  derive('rest_prone', [settled]);
-  derive('rise_from_rest', [...descent].reverse());
-  for (const c of Object.values(motion.clips)) {
+  derive('lie_down', 'crawl_down', descent);
+  derive('rest_prone', 'crawl_down', [settled]);
+  derive('rise_from_rest', 'crawl_down', [...descent].reverse());
+  for (const motif of motifs)
+    derive(
+      motif.name,
+      motif.source,
+      Array.from({ length: motif.to - motif.from + 1 }, (_, i) => motif.from + i),
+      motif,
+    );
+  for (const [name, c] of Object.entries(motion.clips)) {
     const f = c.features,
       n = f.length;
-    c.loop = loopWindow(f);
+    c.loop = manifest.clips[name].motif ? { lo: 0, hi: n - 1 } : loopWindow(f);
     c.forward = f.map((v, i) =>
       Int8Array.from(v, (x, j) => f[Math.min(n - 1, i + 1)][j] - f[Math.max(0, i - 1)][j]),
     );
@@ -119,7 +133,7 @@ export async function prepareMotionLibrary(root) {
     c.duration = c.sequence.length / c.fps;
   }
   const envelope = bodyEnvelope(manifest.clips, manifest.unit);
-  const model = motionModel(manifest.clips, motion, manifest.unit);
+  const model = motionModel(manifest.clips, motion, manifest.unit, thresholds);
   const dynamics = {
     ...policy,
     bodySpeed: model.bodySpeed,
