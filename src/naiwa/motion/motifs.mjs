@@ -52,9 +52,8 @@ export function motionMotifs(manifest, motion, { tolerance, transitionLimit }) {
     if (!quiet.length) continue;
     // Infer the duration of a stable pause from the source footage itself.
     const span = Math.max(2, median(quiet.map(([a, b]) => b - a)));
-    const cuts = [0];
+    const cuts = [0], settled = [];
     for (const [a, b] of quiet) {
-      if (b - a < span) continue;
       let best = a;
       let speed = Infinity;
       for (let k = a; k <= b; k++) {
@@ -67,7 +66,9 @@ export function motionMotifs(manifest, motion, { tolerance, transitionLimit }) {
           speed = current;
         }
       }
+      settled.push(best);
       if (
+        b - a >= span &&
         best > 0 && best < features.length - 1 &&
         distance(features[best], features[cuts.at(-1)]) > transitionLimit
       ) cuts.push(best);
@@ -75,10 +76,31 @@ export function motionMotifs(manifest, motion, { tolerance, transitionLimit }) {
     if (cuts.length > 1 && distance(features[cuts.at(-1)], features.at(-1)) <= transitionLimit)
       cuts.pop();
     cuts.push(features.length - 1);
-    if (cuts.length < 3) continue;
-    for (let j = 1; j < cuts.length; j++) {
-      const from = cuts[j - 1];
-      const to = cuts[j];
+    const intervals = new Map();
+    if (cuts.length >= 3)
+      for (let j = 1; j < cuts.length; j++)
+        intervals.set(cuts[j - 1] + '|' + cuts[j], [cuts[j - 1], cuts[j]]);
+    // Distinct-pose partitioning misses an excursion that returns to its
+    // original pose. Recover the shortest nontrivial return between stable
+    // pauses without introducing interpolated or duplicated source footage.
+    let consumed = -1;
+    for (let i = 0; i < settled.length; i++) {
+      const from = settled[i];
+      if (from < consumed) continue;
+      let peak = 0;
+      for (let j = i + 1; j < settled.length; j++) {
+        const to = settled[j];
+        for (let k = settled[j - 1] + 1; k <= to; k++)
+          peak = Math.max(peak, distance(features[from], features[k]));
+        if (peak <= transitionLimit || distance(features[from], features[to]) > tolerance)
+          continue;
+        if (from !== 0 || to !== features.length - 1)
+          intervals.set(from + '|' + to, [from, to]);
+        consumed = to;
+        break;
+      }
+    }
+    for (const [from, to] of intervals.values()) {
       // Fast expressive motion remains forward-only. A slow excursion
       // may return through its original frames when both endpoints settle.
       const reversible =

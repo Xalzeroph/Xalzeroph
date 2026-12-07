@@ -50,14 +50,14 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
       return (a.motif || b.motif) && seam > tolerance ? Infinity : seam;
     }),
   );
-  const pathCache = [new WeakMap(), new WeakMap()];
-  function paths(anchor, reverse) {
-    const cache = pathCache[Number(reverse)];
+  const pathCache = Array.from({ length: 4 }, () => new WeakMap());
+  function paths(anchor, reverse, strict = false) {
+    const cache = pathCache[Number(reverse) + 2 * Number(strict)];
     if (cache.has(anchor)) return cache.get(anchor);
     const result = nodes.map((n) => {
       const seam = reverse ? d(n.end, anchor) : d(anchor, n.start);
       return {
-        seam: seam <= (n.motif ? tolerance : transitionLimit) ? seam : Infinity,
+        seam: seam <= (strict || n.motif ? tolerance : transitionLimit) ? seam : Infinity,
         time: n.duration,
       };
     });
@@ -72,7 +72,8 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
       for (let v = 0; v < nodes.length; v++)
         if (!done[v]) {
           const edge = reverse ? edges[v][u] : edges[u][v];
-          if (edge > transitionLimit) continue;
+          if (edge > transitionLimit || (strict && !(reverse ? smooth[v][u] : smooth[u][v])))
+            continue;
           const next = { seam: result[u].seam + edge, time: result[u].time + nodes[v].duration };
           if (prefer(next, result[v])) {
             result[v] = next;
@@ -114,8 +115,11 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
     const found = new Map();
     const entry = nodes.map((n) => d(start, n.start));
     const exit = nodes.map((n) => d(n.end, end));
-    const prefixes = enter.map((p) => p.chain.map((n) => index.get(n)));
-    const suffixes = leave.map((p) => p.chain.map((n) => index.get(n)));
+    const strictEnter = paths(start, false, true);
+    const strictLeave = paths(end, true, true);
+    const indices = (path) => path.chain.map((n) => index.get(n));
+    const prefixes = strictEnter.map(indices);
+    const suffixes = strictLeave.map(indices);
     const add = (ids, strict) => {
       let seam = entry[ids[0]] + exit[ids.at(-1)];
       let maxSeam = Math.max(entry[ids[0]], exit[ids.at(-1)]);
@@ -146,18 +150,21 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
         found.set(key, { sequence, duration, activity, seam, maxSeam });
     };
     for (let k = 0; k < targets; k++) {
-      if (!Number.isFinite(enter[k].seam + leave[k].seam)) continue;
-      add([...prefixes[k], ...suffixes[k].slice(1)], !!nodes[k].motif);
+      const strict = !!nodes[k].motif;
+      const a = (strict ? strictEnter : enter)[k];
+      const b = (strict ? strictLeave : leave)[k];
+      if (!Number.isFinite(a.seam + b.seam)) continue;
+      add([...indices(a), ...indices(b).slice(1)], strict);
     }
     // Enumerate smooth interior splices between reachable prefixes and
     // suffixes. Each added gesture is a single excursion from its anchor,
     // rather than a chain of already complete gestures or repeated states.
     const prefixOk = prefixes.map((chain, i) =>
-      Number.isFinite(enter[i].seam) &&
+      Number.isFinite(strictEnter[i].seam) &&
       chain.every((id, k) => k === 0 || entry[id] > tolerance),
     );
     const suffixOk = suffixes.map((chain, i) =>
-      Number.isFinite(leave[i].seam) &&
+      Number.isFinite(strictLeave[i].seam) &&
       chain.every((id, k) => k === chain.length - 1 || exit[id] > tolerance),
     );
     for (let u = 0; u < nodes.length; u++) {
