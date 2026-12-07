@@ -157,12 +157,34 @@ def encode_texture_request(
             seen[digest] = slot
             unique.append(cell)
         unique_slots.append(slot)
-    slots = [unique_slots[i] for i in master_slots]
     del originals, selected
 
-    def encode_layout(atlas, placements):
+    # A source clock can contain visually equivalent neighboring samples.
+    # Retain its complete logical frame index while sharing the physical
+    # atlas cell. Bound the additional temporal approximation by half the
+    # existing display-domain error envelope (triangle inequality).
+    references_by_slot = [[] for _ in unique]
+    for slot, ref in zip(unique_slots, reference):
+        references_by_slot[slot].append(ref)
+    compact = []
+    compact_slots = []
+    representative = None
+    for cell, refs in zip(unique, references_by_slot):
+        if representative is None or any(
+            distance(ref, representative) > tolerance / 2 for ref in refs
+        ):
+            compact.append(cell)
+            representative = displayed(cell)
+        compact_slots.append(len(compact) - 1)
+    representations = [(unique, unique_slots)]
+    if len(compact) < len(unique):
+        representations.insert(
+            0, (compact, [compact_slots[i] for i in unique_slots])
+        )
+
+    def encode_layout(atlas, placements, frame_slots):
         comparisons = {}
-        for slot, ref in zip(unique_slots, reference):
+        for slot, ref in zip(frame_slots, reference):
             comparisons.setdefault(placements[slot], []).append(ref)
         alpha = atlas.getchannel("A")
 
@@ -240,22 +262,23 @@ def encode_texture_request(
     # for any extra inline bytes. The objective is representation bytes,
     # not a fabricated estimate of browser latency.
     best = None
-    for layout in pack_texture_cells(unique, pw, ph):
-        aw, ah, placements = layout
-        area = aw * ah
-        # Decoded memory alone is a lower bound on total delivery cost.
-        # A dominated layout cannot win even with zero compressed bytes.
-        if best is not None and 4 * area >= best[0][0]:
-            continue
-        atlas = assemble_texture_cells(unique, layout)
-        data = encode_layout(atlas, placements)
-        wire = ((len(data) + 2) // 3) * 4
-        cost = (wire + 4 * area, wire, area)
-        if best is None or cost < best[0]:
-            best = (cost, data, atlas.size, placements)
-        del atlas
-    del unique
-    _, data, atlas_size, placements = best
+    for cells, frame_slots in representations:
+        for layout in pack_texture_cells(cells, pw, ph):
+            aw, ah, placements = layout
+            area = aw * ah
+            # Decoded memory alone is a lower bound on total delivery cost.
+            # A dominated layout cannot win even with zero compressed bytes.
+            if best is not None and 4 * area >= best[0][0]:
+                continue
+            atlas = assemble_texture_cells(cells, layout)
+            data = encode_layout(atlas, placements, frame_slots)
+            wire = ((len(data) + 2) // 3) * 4
+            cost = (wire + 4 * area, wire, area)
+            if best is None or cost < best[0]:
+                best = (cost, data, atlas.size, placements, frame_slots)
+            del atlas
+    _, data, atlas_size, placements, frame_slots = best
+    slots = [frame_slots[i] for i in master_slots]
     if role == "native" and density == master:
         if (
             len(data) >= original_size

@@ -349,7 +349,9 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     traceIndependentBytes = 0,
     traceDocuments = 0;
   for (const [name, mask] of visible) {
-    if (!name.startsWith('living-traces-card-')) continue;
+    // Animated cards already own an independent document above. Keep
+    // lightweight controls from downloading and parsing their raster atlases.
+    if (!name.startsWith('living-traces-card-') || replacements.has(name)) continue;
     const svg = await assets.readText('assets/atelier/' + name),
       d = svg.match(dimensions);
     if (!d) continue;
