@@ -1,5 +1,5 @@
 {
-  "snapshot": "0b0200e78c299713effbbd8193f45a716015e22ca4928a3af0309970ba8576dd",
+  "snapshot": "2268966e46e33b7bc64b3796d18750f0f1e1d4f4f8b1be2257ca6b2f4d0a10a5",
   "views": [
     {
       "instanceAnimationNodes": 2881,
@@ -20,11 +20,11 @@
       "uniqueImages": 69,
       "imageOccurrences": 495,
       "heroBytes": 4680335,
-      "expandedBytes": 47695027,
-      "instanceDocumentBytes": 62684287,
+      "expandedBytes": 47695479,
+      "instanceDocumentBytes": 62684739,
       "sharedDocumentBytes": 10991708,
-      "bytes": 51692579,
-      "animatedBytes": 51288191
+      "bytes": 51693031,
+      "animatedBytes": 51288643
     },
     {
       "instanceAnimationNodes": 2881,
@@ -45,11 +45,11 @@
       "uniqueImages": 69,
       "imageOccurrences": 495,
       "heroBytes": 4680335,
-      "expandedBytes": 47648225,
-      "instanceDocumentBytes": 62629115,
+      "expandedBytes": 47648677,
+      "instanceDocumentBytes": 62629567,
       "sharedDocumentBytes": 10983386,
-      "bytes": 51645729,
-      "animatedBytes": 51241411
+      "bytes": 51646181,
+      "animatedBytes": 51241863
     },
     {
       "instanceAnimationNodes": 4139,
@@ -70,11 +70,11 @@
       "uniqueImages": 70,
       "imageOccurrences": 495,
       "heroBytes": 3173990,
-      "expandedBytes": 55480704,
-      "instanceDocumentBytes": 75219744,
+      "expandedBytes": 55480760,
+      "instanceDocumentBytes": 75219800,
       "sharedDocumentBytes": 11881208,
-      "bytes": 63338536,
-      "animatedBytes": 62989648
+      "bytes": 63338592,
+      "animatedBytes": 62989704
     },
     {
       "instanceAnimationNodes": 4139,
@@ -95,11 +95,11 @@
       "uniqueImages": 70,
       "imageOccurrences": 495,
       "heroBytes": 3173990,
-      "expandedBytes": 55433904,
-      "instanceDocumentBytes": 75164592,
+      "expandedBytes": 55433960,
+      "instanceDocumentBytes": 75164648,
       "sharedDocumentBytes": 11872904,
-      "bytes": 63291688,
-      "animatedBytes": 62942870
+      "bytes": 63291744,
+      "animatedBytes": 62942926
     },
     {
       "instanceAnimationNodes": 2639,
@@ -120,11 +120,11 @@
       "uniqueImages": 65,
       "imageOccurrences": 494,
       "heroBytes": 3817942,
-      "expandedBytes": 48725682,
-      "instanceDocumentBytes": 63272772,
+      "expandedBytes": 48726134,
+      "instanceDocumentBytes": 63273224,
       "sharedDocumentBytes": 9614051,
-      "bytes": 53658721,
-      "animatedBytes": 53264893
+      "bytes": 53659173,
+      "animatedBytes": 53265345
     },
     {
       "instanceAnimationNodes": 2639,
@@ -145,11 +145,11 @@
       "uniqueImages": 65,
       "imageOccurrences": 494,
       "heroBytes": 3817942,
-      "expandedBytes": 48678874,
-      "instanceDocumentBytes": 63217608,
+      "expandedBytes": 48679326,
+      "instanceDocumentBytes": 63218060,
       "sharedDocumentBytes": 9605743,
-      "bytes": 53611865,
-      "animatedBytes": 53218116
+      "bytes": 53612317,
+      "animatedBytes": 53218568
     },
     {
       "instanceAnimationNodes": 2991,
@@ -170,11 +170,11 @@
       "uniqueImages": 66,
       "imageOccurrences": 494,
       "heroBytes": 4918700,
-      "expandedBytes": 55210112,
-      "instanceDocumentBytes": 74163250,
+      "expandedBytes": 55210168,
+      "instanceDocumentBytes": 74163306,
       "sharedDocumentBytes": 10495638,
-      "bytes": 63667612,
-      "animatedBytes": 63317204
+      "bytes": 63667668,
+      "animatedBytes": 63317260
     },
     {
       "instanceAnimationNodes": 2991,
@@ -195,19 +195,19 @@
       "uniqueImages": 66,
       "imageOccurrences": 494,
       "heroBytes": 4918700,
-      "expandedBytes": 55163304,
-      "instanceDocumentBytes": 74108084,
+      "expandedBytes": 55163360,
+      "instanceDocumentBytes": 74108140,
       "sharedDocumentBytes": 10487328,
-      "bytes": 63620756,
-      "animatedBytes": 63270426
+      "bytes": 63620812,
+      "animatedBytes": 63270482
     }
   ],
   "animated": {
     "surfaces": 288,
     "documents": 198,
     "sharedSurfaces": 114,
-    "independentBytes": 490968698,
-    "bytes": 461532759
+    "independentBytes": 490970730,
+    "bytes": 461534791
   },
   "traces": {
     "documents": 8,

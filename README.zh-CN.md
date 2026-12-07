@@ -494,7 +494,7 @@
 <blockquote>
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html#spatial">
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-e9a494c3bd30-b537879c049ea92c5635.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-140da5a69226-83bf58fada63eae3b706.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-0eb85000472c-0710809a2808ecbd4b92.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-31aeaac933a5-76c9aa8327bfc7d4c8d5.svg" width="100%" alt="三维贡献历史 · 交互视图"></picture>
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-e9a494c3bd30-e5c1f97178e3a6ac4eac.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-140da5a69226-eca2f12934b2f3fed3b5.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-0eb85000472c-0190e22c0caad8af6e10.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-31aeaac933a5-9688425e0af9c139d81f.svg" width="100%" alt="三维贡献历史 · 交互视图"></picture>
 </a>
 </p>
 
