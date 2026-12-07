@@ -1,6 +1,7 @@
 import { giftKinds } from '../../domain/visitor/semantics.mjs';
 export { resourceGlyph, resourceGlyphDefs, resourceLayer } from '../rendering/resources.mjs';
 import { hash } from '../../core/hash.ts';
+import { maximumAssignment } from '../../core/assignment.mjs';
 const kindIndex = new Map(giftKinds.map((c, i) => [c[0], i]));
 export const resourceKinds = (inventory) =>
   giftKinds
@@ -408,38 +409,41 @@ export function resourceMemory(previous, date, activeSources, observations) {
 // Permanent residents retain their own ornaments.
 export function giftedWardrobe(members, history, date, inventory, wearables) {
   const prior = history?.date === date ? history.baseline : history?.next;
-  const result = new Map(),
-    used = new Set();
-  for (const [kind, styles] of Object.entries(wearables)) {
+  const actors = members.filter((m) => !m.role).sort((a, b) => a.identity.localeCompare(b.identity));
+  const gifts = Object.entries(wearables)
+    .filter(([kind, styles]) => inventory[kind] && styles.length)
+    .sort(([a], [b]) => a.localeCompare(b));
+  const evidence = gifts.map(([kind]) => {
     const item = inventory[kind];
-    if (!item) continue;
-    let selected = null,
-      evidence = null;
-    for (const m of members) {
-      if (m.role || used.has(m.identity)) continue;
-      const record = prior?.[m.identity]?.[kind + ':' + item.source];
-      if (!record || record.actor !== item.sourceActor) continue;
-      if (
-        !evidence ||
-        record.days > evidence.days ||
-        (record.days === evidence.days && record.seconds > evidence.seconds) ||
-        (record.days === evidence.days &&
-          record.seconds === evidence.seconds &&
-          m.identity < selected.identity)
-      ) {
-        selected = m;
-        evidence = record;
-      }
+    return actors.map(({ identity }) => {
+      const record = prior?.[identity]?.[kind + ':' + item.source];
+      return record?.actor === item.sourceActor ? record : null;
+    });
+  });
+  let maxDays = 0, maxSeconds = 0;
+  for (const row of evidence)
+    for (const record of row) if (record) {
+      maxDays = Math.max(maxDays, record.days);
+      maxSeconds = Math.max(maxSeconds, record.seconds);
     }
-    if (selected) {
-      const role =
-        styles[
-          parseInt(hash(JSON.stringify([kind, item.source, item.sourceActor])).slice(0, 12), 16) %
-            styles.length
-        ];
-      used.add(selected.identity);
-      result.set(selected.identity, { role, kind, source: item.source, actor: item.sourceActor });
-    }
+  // First maximize the number of equipped gifts, then total visit days,
+  // then total contact time. One gift and one wearable per explorer.
+  const count = Math.min(actors.length, gifts.length);
+  const cardinality = 1 + count * (maxDays + 1);
+  const weights = evidence.map((row) => row.map((record) => record
+    ? cardinality + record.days + record.seconds / ((1 + maxSeconds) * (1 + count))
+    : 0));
+  const assigned = maximumAssignment(weights, actors.length + gifts.length);
+  const result = new Map();
+  for (let i = 0; i < gifts.length; i++) {
+    const j = assigned[i];
+    if (j < 0 || j >= actors.length || !evidence[i][j]) continue;
+    const [kind, styles] = gifts[i], item = inventory[kind];
+    const role = styles[
+      parseInt(hash(JSON.stringify([kind, item.source, item.sourceActor])).slice(0, 12), 16) %
+        styles.length
+    ];
+    result.set(actors[j].identity, { role, kind, source: item.source, actor: item.sourceActor });
   }
   return result;
 }

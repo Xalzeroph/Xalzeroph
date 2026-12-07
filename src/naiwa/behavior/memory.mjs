@@ -1,6 +1,7 @@
 import { resourcePreference } from '../world/resources.mjs';
 import { habitatKeys } from '../world/activity.mjs';
 import { weightedChoice } from '../planning/random.ts';
+import { maximumAssignment } from '../../core/assignment.mjs';
 
 export function explorerIdentities(sets, activity, history, roster = null) {
   // Normalize each assigned habitat profile. History describes experience,
@@ -42,51 +43,12 @@ export function explorerIdentities(sets, activity, history, roster = null) {
           : 0,
       );
     });
-    // Rectangular minimum-cost assignment by shortest augmenting paths.
-    // Dummy columns allow a genuinely new identity when overlap is zero.
-    const n = sets.length,
-      m = roster ? Math.max(old.length, n) : old.length + n,
-      u = new Float64Array(n + 1),
-      v = new Float64Array(m + 1),
-      p = new Int32Array(m + 1),
-      way = new Int32Array(m + 1);
-    for (let i = 1; i <= n; i++) {
-      p[0] = i;
-      let j0 = 0;
-      const d = new Float64Array(m + 1).fill(Infinity),
-        used = new Uint8Array(m + 1);
-      do {
-        used[j0] = 1;
-        const i0 = p[j0];
-        let delta = Infinity,
-          j1 = 0;
-        for (let j = 1; j <= m; j++)
-          if (!used[j]) {
-            const cost = -(weights[i0 - 1][j - 1] ?? 0) - u[i0] - v[j];
-            if (cost < d[j]) {
-              d[j] = cost;
-              way[j] = j0;
-            }
-            if (d[j] < delta) {
-              delta = d[j];
-              j1 = j;
-            }
-          }
-        for (let j = 0; j <= m; j++)
-          if (used[j]) {
-            u[p[j]] += delta;
-            v[j] -= delta;
-          } else d[j] -= delta;
-        j0 = j1;
-      } while (p[j0]);
-      do {
-        const j1 = way[j0];
-        p[j0] = p[j1];
-        j0 = j1;
-      } while (j0);
+    const assignment = maximumAssignment(weights, roster ? old.length : old.length + sets.length);
+    for (let i = 0; i < assignment.length; i++) {
+      const j = assignment[i];
+      if (j >= 0 && j < old.length && (roster || weights[i][j] > 0))
+        assigned[i] = old[j][0];
     }
-    for (let j = 1; j <= old.length; j++)
-      if (p[j] && (roster || weights[p[j] - 1][j - 1] > 0)) assigned[p[j] - 1] = old[j - 1][0];
   }
   const counts = new Map();
   return profiles.map((profile, i) => {
