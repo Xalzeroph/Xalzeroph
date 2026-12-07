@@ -128,10 +128,10 @@ export function visibleSurfaces(markup, byName, seed) {
       /\bwidth="100%"/.test(img) &&
       !/\bheight="/.test(img) &&
       new Set(variants.map((v) => v.name)).size === variants.length;
-    // Living Traces keeps its native links and dimensions. Only full-width
-    // bands are candidate habitats; small clickable tiles remain controls.
+    // A card's slices are not independent frames. Only a full-width slice
+    // containing the actual bottom edge can support a walking actor.
     const traceBand = variants.every((v) => v.name.startsWith('living-traces-card-'));
-    if (traceBand && !wide) continue;
+    if (traceBand && (!wide || !markup.startsWith('</p>', end))) continue;
     if (wide && !depth && !tables.length) {
       full.push({
         at,
@@ -294,7 +294,7 @@ export function surfaceMarkup(entry, variants) {
 
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
-export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
+export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, bottomSlice = false) {
   const role = svg.match(/data-frame-role="([^"]+)"/)?.[1];
   const { inset, cut } = frameContour(w, h, role, true);
   const floor = ledge ?? h - inset,
@@ -318,7 +318,7 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
     hi,
     ledge,
     ceiling: inset,
-    framed: Boolean(role),
+    framed: Boolean(role) && !bottomSlice,
   };
 }
 

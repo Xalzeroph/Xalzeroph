@@ -396,36 +396,19 @@ export function planColony({
   const residents = homes.map((home) => {
     const stream = randomStream(seed + '|resident|' + home.role),
       { geometry: g, home: spawn } = home;
-    // An unopened details element cannot display its resident. Public
-    // patrols use the chapter's expanded, physically reachable habitat.
-    const domain = surfaces.filter(
-      (s) => s !== home && !s.home && s.scope === home.scope && !s.entry.depth,
-    );
-    const residentWeight = (s) =>
-      (interest(s, home, model.activity) * (1 + Math.log1p(slotCounts.get(s.name) || 0))) /
-      ((work.get(s) + 2 * gapDuration(home.entry, s.entry) + model.restTime) *
-        (1 + exposure(visitsFor(home.role), s)) ** disposition(home.role).curiosity);
-    const target = weightedChoice(domain, residentWeight, stream);
-    const meetings = new Map();
-    for (const s of domain) {
-      const sites = meetingSites.get(s.name);
-      const count = slotCounts.get(s.name) || 0;
-      if (hub.has(s.name) && sites && count < sites.length)
-        meetings.set(s.name, sites[count]);
-    }
     const localRegion = {
       spawn,
       lo: Math.min(spawn.x, g.lo + g.halfWidth),
       hi: Math.max(spawn.x, g.hi - g.halfWidth),
     };
     return planMotionTimeline(
-      [{ ...home, region: localRegion }, ...(target ? [target] : [])],
+      [{ ...home, region: localRegion }],
       gapDuration,
       manifest.clips,
       stream,
       hub,
       model,
-      { startPhase: 0, residentHome: home, domain, residentWeight, meetings },
+      { startPhase: 0, residentHome: home },
     );
   });
   routes.unshift(...residents);

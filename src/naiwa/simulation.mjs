@@ -163,7 +163,7 @@ export async function compileNaiwaWorld(
               activity: surfaceActivity(entry, markup, model.activity, byName),
               input: v ? byName.get(v.name).input : hash(svg),
               sourceRecipe: sourceRecipe?.geometrySvg ? sourceRecipe : null,
-              geometry: habitatGeometry(svg, w, h, size, envelope, manifest.unit, ledge),
+              geometry: habitatGeometry(svg, w, h, size, envelope, manifest.unit, ledge, entry.traceBand),
             };
           }),
         );

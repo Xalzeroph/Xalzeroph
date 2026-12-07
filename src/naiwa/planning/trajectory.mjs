@@ -44,7 +44,6 @@ export function planMotionTimeline(
     residentHome = null,
     identity = residentHome?.role,
     domain = surfaces,
-    residentWeight = () => 1,
   } = {},
 ) {
   let clock = 0,
@@ -182,67 +181,6 @@ export function planMotionTimeline(
       }
     }
   };
-  const residentPatrol = (destinations) => {
-    const s = index.get(residentHome.name),
-      idle = { ...s.home, face: 1 };
-    play(s, 'idle_belly', idle);
-    const leg = (target, enter) => {
-      const g = s.geometry,
-        side = target.entry.at > s.entry.at ? 1 : -1;
-      const x = side > 0 ? s.w - g.inset : g.inset,
-        fx = side > 0 ? g.hi : g.lo,
-        angle = side > 0 ? -90 : 90;
-      const floor = idle.y,
-        wall = pose(x, floor - g.cut, angle, -1),
-        outside = pose(x, s.h + g.radius, angle, -1);
-      const edge = pose(fx, floor, 0, -1),
-        face = enter ? -side : side;
-      const inner = pose(fx, floor, 0, face),
-        center = { ...idle, face };
-      if (enter) {
-        visit(s, [
-          { kind: 'move', from: outside, to: wall },
-          { kind: 'corner', from: wall, to: edge },
-          ...(edge.face !== inner.face ? [{ kind: 'corner', from: edge, to: inner }] : []),
-          { kind: 'move', from: inner, to: center },
-        ]);
-        add(s, 'crawl_up', center, idle, clips.crawl_up.duration);
-        return outside;
-      }
-      add(s, 'crawl_down', idle, center, clips.crawl_down.duration);
-      visit(s, [
-        { kind: 'move', from: center, to: inner },
-        ...(inner.face !== edge.face ? [{ kind: 'corner', from: inner, to: edge }] : []),
-        { kind: 'corner', from: edge, to: wall },
-        { kind: 'move', from: wall, to: outside },
-      ]);
-      return outside;
-    };
-    const visits = destinations.map((v) => ({
-      s: v,
-      ...directedRoute(v, random() < 0.5, random, meetings.get(v.name), identity),
-    }));
-    const transfer = (a, b, exit, entry) => {
-      const duration = gapDuration(a.entry, b.entry);
-      portals.push({ from: a.name, to: b.name, exit, entry, at: clock, duration });
-      agent.update(duration, 'crawl', true);
-      clock += duration;
-    };
-    let previous = s,
-      exit = leg(visits[0].s, false);
-    for (const v of visits) {
-      transfer(previous, v.s, exit, v.start);
-      visit(v.s, v.nodes);
-      previous = v.s;
-      exit = v.end;
-    }
-    const g = s.geometry,
-      side = previous.entry.at > s.entry.at ? 1 : -1;
-    const entry = pose(side > 0 ? s.w - g.inset : g.inset, s.h + g.radius, side > 0 ? -90 : 90, -1);
-    transfer(previous, s, exit, entry);
-    leg(previous, true);
-    settle(s, idle);
-  };
   const localPatrol = () => {
     const s = plan[0],
       { spawn, lo, hi } = s.region,
@@ -286,11 +224,7 @@ export function planMotionTimeline(
         play(s, typeof v === 'string' ? v : v.clip, idle, typeof v === 'object' && v.reverse);
     settle(s, idle);
   };
-  const residentVisits = new Map();
-  if (residentHome && walkPlan.length > 1) {
-    residentPatrol(walkPlan.slice(1));
-    for (const s of walkPlan.slice(1)) residentVisits.set(s.name, 1);
-  } else if (plan.length === 1 && plan[0].region) localPatrol();
+  if (residentHome) localPatrol();
   else {
     for (const { s, nodes, gap, portal } of circuit(
       walkPlan,
@@ -318,50 +252,21 @@ export function planMotionTimeline(
     if (remaining <= 1e-7) return { duration: clock, perches, excursions, extraVisits, slack: 0 };
     if (residentHome) {
       const home = index.get(residentHome.name);
-      const renew = (target) => {
-        const before = clock,
-          previousPerches = perches,
-          portalCount = portals.length,
-          homeCount = home.segments.length,
-          state = agent.checkpoint();
-        const fresh = target && !index.has(target.name);
-        const destination = target && getSurface(target);
-        const destinationCount = destination?.segments.length;
-        if (destination) residentPatrol([destination]);
-        else localPatrol();
-        if (clock <= total + 1e-7) {
-          if (target) {
-            residentVisits.set(target.name, (residentVisits.get(target.name) || 0) + 1);
-            extraVisits++;
-          }
-          excursions++;
-          return true;
-        }
-        // Reject only the unfinished excursion; the completed history and
-        // native home pose remain intact.
-        clock = before;
-        perches = previousPerches;
-        portals.length = portalCount;
-        home.segments.length = homeCount;
-        if (destination) destination.segments.length = destinationCount;
-        if (fresh) {
-          index.delete(destination.name);
-          plan.pop();
-        }
-        agent.restore(state);
-        return false;
-      };
-      // Renewal uses the same agent state and motion operators. Revisits
-      // compete with new habitats rather than copying a previous animation.
       const minimum = clips.crawl_down.duration + clips.crawl_up.duration + model.gaitPeriod;
       while (total - clock >= minimum) {
-        const target = weightedChoice(
-          domain,
-          (s) => residentWeight(s) / (1 + (residentVisits.get(s.name) || 0)),
-          random,
-        );
-        if (target && renew(target)) continue;
-        if (!home.region || !renew(null)) break;
+        const before = clock,
+          previousPerches = perches,
+          homeCount = home.segments.length,
+          state = agent.checkpoint();
+        localPatrol();
+        if (clock > total + 1e-7 || clock <= before) {
+          clock = before;
+          perches = previousPerches;
+          home.segments.length = homeCount;
+          agent.restore(state);
+          break;
+        }
+        excursions++;
       }
       const slack = Math.max(0, total - clock);
       if (slack > 1e-7) {
