@@ -457,7 +457,7 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
     );
   }
   const identityLinks = [
-    { label: 'Website', url: I.blog, kind: 'website' },
+    { label: 'Personal Website', url: I.blog, kind: 'website' },
     { label: 'GitHub', url: I.profileUrl, kind: 'github' },
     { label: 'ORCID', url: I.orcid?.url, kind: 'orcid' },
     ...(I.social || []).map((v) => ({
