@@ -1,5 +1,4 @@
 import { DISPLAY_VIEWS, selectPicture } from '../presentation/layout/variants.mjs';
-import { PROFILE_TYPOGRAPHY } from '../presentation/visual-policy.mjs';
 import { execFileSync } from 'node:child_process';
 import { hash } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
@@ -272,32 +271,19 @@ export function inspectSvg(svg) {
     },
   };
 }
-// Reserve each art-directed image box before its lazy request becomes
-// eligible. Source dimensions follow the selected responsive variant.
+// Reserve the native image box before fetching its SVG. Do not impose a
+// desktop size on a responsive projection or override authored dimensions.
 function reserveIntrinsicSize(picture, inspections) {
-  const tag = picture.match(/<img\b[^>]*>/)?.[0];
-  if (!tag || /\bheight="/.test(tag)) return picture;
-  const authoredWidth = tag.match(/\bwidth="([^"]+)"/)?.[1];
-  if (authoredWidth && authoredWidth !== '100%') return picture;
   const variants = selectPicture(picture);
-  if (!variants) return picture;
-  const lookup = (name) => inspections.get('assets/atelier/' + name);
-  const size = (d) => Number.isSafeInteger(d?.width) && d.width > 0 &&
-    Number.isSafeInteger(d?.height) && d.height > 0;
-  const fallback = lookup(tag.match(/\bsrc="\.\/assets\/atelier\/([^"]+)"/)?.[1]);
-  if (!size(fallback)) return picture;
-  const sources = [...picture.matchAll(/<source\b[^>]*\bsrcset="\.\/assets\/atelier\/([^"]+)"[^>]*>/g)];
-  if (!sources.every(([, name]) => size(lookup(name)))) return picture;
-  // Percentage tiles retain their authored width. Full-width artwork can
-  // use intrinsic sizing only when every selected canvas spans its column.
-  if (authoredWidth && !variants.every(({ viewport, name }) =>
-    lookup(name)?.width >= PROFILE_TYPOGRAPHY.renderedWidth[viewport])) return picture;
-  const dimensions = (d) => ' width="' + d.width + '" height="' + d.height + '"';
-  return picture
-    .replace(/<source\b[^>]*\bsrcset="\.\/assets\/atelier\/([^"]+)"[^>]*>/g,
-      (source, name) => source.replace(/^<source\b/, '<source' + dimensions(lookup(name))))
-    .replace(tag, tag.replace(/\swidth="100%"/, '')
-      .replace(/^<img\b/, '<img' + dimensions(fallback)));
+  const tag = picture.match(/<img\b[^>]*>/)?.[0];
+  if (!variants || !tag || /\b(?:width|height)="/.test(tag)) return picture;
+  const dimensions = variants.map(({ name }) => inspections.get('assets/atelier/' + name));
+  const first = dimensions[0];
+  if (!first || !first.width || !first.height ||
+      !dimensions.every((d) => d?.width === first.width && d.height === first.height))
+    return picture;
+  return picture.replace(tag, tag.replace(/^<img\b/,
+    '<img width="' + first.width + '" height="' + first.height + '"'));
 }
 
 export async function compileSvgDelivery(root, pages, assets, deliveryGroups = new Map()) {
