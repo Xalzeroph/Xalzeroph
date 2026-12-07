@@ -140,7 +140,7 @@ export function createAssetStore(root: string) {
         rendered++;
       }
     }
-    const ioParallelism = Number(process.env.UV_THREADPOOL_SIZE) || 4;
+    const ioParallelism = Math.max(1, Math.trunc(Number(process.env.UV_THREADPOOL_SIZE) || 4));
     await Promise.all(
       Array.from(
         { length: Math.min(pending.length, availableParallelism(), ioParallelism) },

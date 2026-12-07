@@ -58,17 +58,14 @@ jobs:
     if: github.event_name != 'issue_comment' || (!github.event.issue.pull_request && github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.body, '<!-- living-traces -->'))
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          fetch-depth: 2
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+          fetch-depth: 1
           persist-credentials: ${{ github.event_name != 'pull_request' }}
-
-      - name: Sync latest main for writer runs
-        if: github.event_name != 'pull_request'
-        run: |
-          git fetch origin main
-          git checkout -B main origin/main
 
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7.0.0
@@ -90,16 +87,20 @@ jobs:
         id: plan
         run: pnpm run profile:plan
 
+      - name: Check source types
+        if: steps.plan.outputs.build == 'true'
+        run: pnpm run typecheck
+
       - name: Acquire normalize and render public profile state
         if: steps.plan.outputs.refresh == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
-          FORCE_PROFILE_REFRESH: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+          FORCE_PROFILE_REFRESH: ${{ steps.plan.outputs.force }}
         run: pnpm run profile:update
 
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         with:
           version: "0.10.0"
           enable-cache: true
@@ -107,7 +108,7 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Synchronize locked Python environment
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         run: uv sync --locked
 
       - name: Derive history events graph metrics and archive
@@ -116,11 +117,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
           HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
-          FORCE_PROFILE_PLATFORM: ${{ github.event_name == 'push' || github.event_name == 'pull_request' }}
+          FORCE_PROFILE_PLATFORM: ${{ steps.plan.outputs.force }}
         run: pnpm run profile:platform
 
       - name: Plan changed three-dimensional scenes
-        if: github.event_name != 'issue_comment'
+        if: steps.plan.outputs.build == 'true'
         id: atelier-plan
         run: echo "render=$(uv run --locked python python/profile_atelier/scenes/atelier.py --plan .)" >> "$GITHUB_OUTPUT"
 
@@ -143,14 +144,14 @@ jobs:
         run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python python/profile_atelier/scenes/atelier.py -- "$PWD"'
 
       - name: Recover high-density Naiwa atlases from pinned source frames
-        if: github.event_name != 'issue_comment'
+        if: steps.plan.outputs.build == 'true'
         run: |
           if [ "$(uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa --plan)" = "true" ]; then
             uv run --locked python python/profile_atelier/naiwa/source_assets.py assets/naiwa
           fi
 
       - name: Restore native Naiwa analysis
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         uses: actions/cache@v4
         with:
           path: .cache/naiwa
@@ -159,7 +160,7 @@ jobs:
 
       - name: Restore content-addressed Naiwa delivery
         id: naiwa-delivery
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .cache/naiwa-delivery
@@ -168,7 +169,7 @@ jobs:
 
       - name: Restore registered Naiwa frames
         id: naiwa-frames
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         uses: actions/cache/restore@v4
         with:
           path: .cache/naiwa-frames
@@ -177,11 +178,11 @@ jobs:
 
       - name: Compose bilingual structural atelier
         id: compose
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         run: pnpm run profile:render
 
       - name: Validate generated profile before publication
-        if: github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true'
+        if: steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true'
         run: pnpm run profile:validate
 
       # Save reusable products even when publication later detects a newer main.
@@ -216,46 +217,22 @@ jobs:
           include-hidden-files: true
           retention-days: 7
 
+      - name: Record successfully built inputs
+        if: github.event_name != 'pull_request' && (steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true')
+        env:
+          BUILD_INPUTS: ${{ steps.plan.outputs.inputs }}
+        run: printf '%s\n' "$BUILD_INPUTS" > data/profile/build-inputs.json
+
       - name: Commit generated profile
-        if: github.event_name != 'pull_request' && (github.event_name != 'issue_comment' || steps.traces.outputs.changed == 'true')
-        run: |
-          if [ -z "$(git status --porcelain -- README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json)" ]; then
-            echo "Repository snapshot unchanged; nothing to commit."
-            exit 0
-          fi
+        id: publish
+        if: github.event_name != 'pull_request' && (steps.plan.outputs.build == 'true' || steps.traces.outputs.changed == 'true')
+        env:
+          PROFILE_OWNER: ${{ github.repository_owner }}
+          PROFILE_OWNER_ID: ${{ github.repository_owner_id }}
+        run: bash tools/publish-profile.sh
 
-          git fetch origin main
-          current_head="$(git rev-parse HEAD)"
-          remote_head="$(git rev-parse origin/main)"
-          if [ "$remote_head" != "$current_head" ]; then
-            echo "main advanced from $current_head to $remote_head while this run was rendering."
-            echo "Skipping a stale generated commit; the newer writer run owns publication."
-            exit 0
-          fi
-
-          git config user.name "${{ github.repository_owner }}"
-          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
-
-          git add README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json
-          if git diff --cached --quiet; then
-            echo "Repository snapshot unchanged after staging; nothing to commit."
-            exit 0
-          fi
-
-          # Generated assets are content-addressed. Rename similarity
-          # detection is only a human-readable summary, not tree semantics.
-          git -c diff.renames=false commit --quiet -m "Update profile data"
-          echo "Generated profile commit: $(git rev-parse HEAD)"
-          # Publication remains a normal fast-forward push. If the source
-          # branch advances during the network transfer, the newer writer
-          # owns publication; never force-push generated data over it.
-          if git push origin HEAD:main; then
-            exit 0
-          fi
-          git fetch origin main
-          remote_head="$(git rev-parse origin/main)"
-          if [ "$remote_head" != "$current_head" ]; then
-            echo "main advanced during publication; newer writer owns generated output."
-            exit 0
-          fi
-          exit 1
+  publish:
+    needs: update
+    if: needs.update.outputs.published == 'true'
+    uses: ./.github/workflows/publish-huggingface.yml
+    secrets: inherit

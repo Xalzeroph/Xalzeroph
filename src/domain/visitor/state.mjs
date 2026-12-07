@@ -57,7 +57,21 @@ export function mergeTraces(previous, comments, issue, { complete = false, delet
   if (deleted !== null) delete next.comments[deleted];
   for (const c of comments) {
     if (!c.user) continue;
-    if (next.comments[c.id]?.updated > c.updated_at) continue;
+    const previousComment = next.comments[c.id];
+    if (previousComment?.updated > c.updated_at) continue;
+    if (
+      previousComment?.updated === c.updated_at &&
+      previousComment.bot === true &&
+      c.user.type === 'Bot'
+    ) continue;
+    if (
+      previousComment?.updated === c.updated_at &&
+      Object.hasOwn(previousComment, 'preview') &&
+      previousComment.login === c.user.login &&
+      previousComment.actor === c.user.id &&
+      previousComment.owner === (c.user.login === issue.user.login) &&
+      Object.keys(reactionKinds).every((k) => previousComment.reactions?.[k] === (c.reactions?.[k] ?? 0))
+    ) continue;
     next.comments[c.id] = normalize(c, issue.user.login);
     if (!next.cursor || c.updated_at > next.cursor) next.cursor = c.updated_at;
   }

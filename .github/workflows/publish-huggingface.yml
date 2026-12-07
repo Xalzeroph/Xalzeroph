@@ -2,10 +2,7 @@ name: Publish Hugging Face profile
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Update profile"]
-    branches: [main]
-    types: [completed]
+  workflow_call:
 
 permissions:
   contents: read
@@ -16,7 +13,6 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

@@ -1,16 +1,30 @@
+import { createProfileSourceClient } from '../../sources/client.mjs';
+
+let client;
+let credential;
+
 export function endpoint(repo, issue) {
   return 'https://api.github.com/repos/' + repo + '/issues/' + issue;
 }
 export async function readApi(url, token) {
-  const r = await fetch(url, {
-    headers: {
-      Authorization: 'Bearer ' + token,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
+  if (!client || credential !== token) {
+    client = createProfileSourceClient({
+      username: process.env.GITHUB_REPOSITORY_OWNER || new URL(url).pathname.split('/')[2],
+      token,
+    });
+    credential = token;
+  }
+  const r = await client.request(
+    url,
+    {
+      headers: {
+        Authorization: 'Bearer ' + token,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
     },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!r.ok) throw Error('Living Traces GitHub API ' + r.status + ' ' + r.statusText);
+    { timeoutMs: 20000, label: 'Living Traces GitHub API' },
+  );
   return { body: await r.json(), link: r.headers.get('link') };
 }
 export async function pages(url, token) {

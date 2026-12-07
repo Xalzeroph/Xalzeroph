@@ -13,14 +13,6 @@ on:
       - "data/profile/**"
       - "assets/atelier/**"
       - "assets/archive/**"
-      - "src/**"
-      - "pyproject.toml"
-      - "uv.lock"
-      - ".python-version"
-      - "package.json"
-      - "tsconfig.json"
-      - "biome.json"
-      - "pnpm-lock.yaml"
       - ".github/workflows/profile-integrity.yml"
 
 permissions:

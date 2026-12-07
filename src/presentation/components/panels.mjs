@@ -25,6 +25,7 @@ import { renderDataPanel } from './analytics.mjs';
 export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory, workGroups } = model,
     { png, readJson } = assets;
+  let starHistory;
   async function worksArt(l, theme, mobile) {
     const d = design(theme, mobile, 'systems'),
       { w, p, t, ty, g, inner } = d,
@@ -127,7 +128,7 @@ export function createPanelRenderer(model, assets) {
     const d = design(theme, mobile, 'impact'),
       { w, p, t, ty, g, inner } = d,
       tot = D.repositories.totals,
-      history = D.stars.history.slice().sort((a, b) => a.date.localeCompare(b.date));
+      history = (starHistory ??= D.stars.history.slice().sort((a, b) => a.date.localeCompare(b.date)));
     const metrics = [
       ['Stars', '星标', tot.stars],
       ['Forks', '派生', tot.forks],

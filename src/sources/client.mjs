@@ -1,3 +1,5 @@
+import { availableParallelism } from 'node:os';
+
 const DEFAULT_RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
 const sleep = (milliseconds) =>
@@ -53,6 +55,31 @@ export const createProfileSourceClient = ({
     searchTail = turn.catch(() => {});
     return turn;
   };
+  // Event-driven admission; shrink on throttling and recover on successful requests.
+  const ceiling = availableParallelism();
+  let window = ceiling;
+  let active = 0;
+  let successes = 0;
+  const waiting = [];
+  let first = 0;
+  const drain = () => {
+    while (active < window && first < waiting.length) {
+      active++;
+      waiting[first++]();
+    }
+    if (first === waiting.length) {
+      waiting.length = 0;
+      first = 0;
+    }
+  };
+  const enter = () => new Promise((resolve) => {
+    waiting.push(resolve);
+    drain();
+  });
+  const leave = () => {
+    active--;
+    drain();
+  };
   const request = async (url, init = {}, options = {}) => {
     const retryableStatus = options.retryableStatus
       ? new Set(options.retryableStatus)
@@ -65,14 +92,19 @@ export const createProfileSourceClient = ({
 
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       let response;
+      if (github) await enter();
       try {
         if (github) await acquire(search);
-        response = await fetch(url, init);
+        const signal = options.timeoutMs
+          ? AbortSignal.timeout(options.timeoutMs)
+          : init.signal;
+        response = await fetch(url, signal ? { ...init, signal } : init);
         if (search) {
           const limit = Number(response.headers.get('x-ratelimit-limit'));
           if (limit > 0) searchInterval = Math.ceil(60_000 / limit);
         }
       } catch (error) {
+        if (github) leave();
         lastError = error;
         if (attempt >= attempts - 1) throw error;
         await sleep(Math.min(8_000, baseDelayMs * 2 ** attempt));
@@ -83,8 +115,16 @@ export const createProfileSourceClient = ({
         response.ok ||
         (options.allowNotFound && response.status === 404) ||
         options.acceptStatus?.includes(response.status)
-      )
+      ) {
+        if (github) {
+          if (++successes >= window) {
+            successes = 0;
+            window = Math.min(ceiling, window + 1);
+          }
+          leave();
+        }
         return response;
+      }
 
       const body = await response.text().catch(() => '');
       const limited =
@@ -93,14 +133,18 @@ export const createProfileSourceClient = ({
           (Boolean(response.headers.get('retry-after')) ||
             response.headers.get('x-ratelimit-remaining') === '0' ||
             /(?:secondary rate limit|rate limit exceeded|abuse detection)/i.test(body)));
-      if ((retryableStatus.has(response.status) || limited) && attempt < attempts - 1) {
-        const delay = retryDelayMs(response, attempt, baseDelayMs, limited);
-        if (github && limited) {
+      const delay = retryDelayMs(response, attempt, baseDelayMs, limited);
+      if (github) {
+        if (limited) {
+          window = Math.max(1, Math.floor(window / 2));
+          successes = 0;
           cooldownUntil = Math.max(cooldownUntil, Date.now() + delay);
-          console.warn(
-            'GitHub rate limit; respecting cooldown of ' + Math.ceil(delay / 1000) + 's.',
-          );
-        } else await sleep(delay);
+          console.warn('GitHub rate limit; respecting cooldown of ' + Math.ceil(delay / 1000) + 's.');
+        }
+        leave();
+      }
+      if ((retryableStatus.has(response.status) || limited) && attempt < attempts - 1) {
+        if (!(github && limited)) await sleep(delay);
         continue;
       }
 
@@ -113,7 +157,7 @@ export const createProfileSourceClient = ({
     );
   };
 
-  const fetchJson = async (url, { allowNotFound = false, ...init } = {}) => {
+  const fetchJsonOnce = async (url, { allowNotFound = false, ...init } = {}) => {
     const response = await request(
       url,
       {
@@ -123,6 +167,18 @@ export const createProfileSourceClient = ({
       { label: 'GitHub API', allowNotFound },
     );
     return response.status === 404 ? null : response.json();
+  };
+
+  const pendingJson = new Map();
+  const fetchJson = (url, options = {}) => {
+    // Identical ordinary GETs share only their in-flight response, never stale data.
+    if (Object.keys(options).length) return fetchJsonOnce(url, options);
+    let pending = pendingJson.get(url);
+    if (!pending) {
+      pending = fetchJsonOnce(url).finally(() => pendingJson.delete(url));
+      pendingJson.set(url, pending);
+    }
+    return pending;
   };
 
   const fetchPublicJson = async (url, extraHeaders = {}) => {
