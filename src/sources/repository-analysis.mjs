@@ -1,4 +1,5 @@
 import { finite } from '../core/statistics.ts';
+import { hash, hashFile } from '../core/hash.ts';
 import { createProfileSourceClient } from './client.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -202,6 +203,10 @@ const extractManifest = (path, text, toml) => {
 };
 
 export const fetchRepositoryManifests = async ({ username, repositories, cache, token = '' }) => {
+  const referenceSignature = hash(await Promise.all([
+    hashFile(referenceAnalyzer),
+    hashFile(new URL('../../uv.lock', import.meta.url)),
+  ]));
   const previousCache = cache?.version === 3 ? cache : {};
   const next = {
     version: 3,
@@ -314,9 +319,10 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
       const reuse = async () => {
         const result = { ...previous.result, workflowHealth: await workflowTask };
         results[repo.name] = result;
-        next.repositories[repo.name] = { fingerprint, result };
+        next.repositories[repo.name] = { fingerprint, referenceSignature, result };
       };
-      const reusable = previous?.result?.sourceTree && previous.result?.references;
+      const reusable = previous?.referenceSignature === referenceSignature &&
+        previous.result?.sourceTree && previous.result?.references;
       if (reusable && previous.fingerprint === fingerprint) {
         await reuse();
         return;
@@ -362,7 +368,8 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
                 repo.name,
                 String(e.stderr || e.message).trim().split('\n').at(-1),
               );
-              return previous?.result?.sourceTree?.sha === sourceTree.sha
+              return previous?.referenceSignature === referenceSignature &&
+                previous.result?.sourceTree?.sha === sourceTree.sha
                 ? previous.result.references ?? null
                 : null;
             })
@@ -433,7 +440,7 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
         workflowHealth,
       };
       results[repo.name] = result;
-      next.repositories[repo.name] = { fingerprint, result };
+      next.repositories[repo.name] = { fingerprint, referenceSignature, result };
     }),
   );
   for (const name of Object.keys(next.repositories))

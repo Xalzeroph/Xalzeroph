@@ -22,6 +22,8 @@ GRAMMARS = {
     ".cjs": js.language,
     ".ts": ts.language_typescript,
     ".tsx": ts.language_tsx,
+    ".mts": ts.language_typescript,
+    ".cts": ts.language_typescript,
     ".rs": rs.language,
 }
 EXTENSIONS = {*GRAMMARS, ".py", ".pyi"}
@@ -74,7 +76,7 @@ def literal(node, data):
 def scan(root, tree):
     paths = set(
         p
-        for p in git(root, "ls-tree", "-r", "--name-only", "-z", "HEAD")
+        for p in git(root, "ls-tree", "-r", "--name-only", "-z", tree)
         .decode("utf-8", "surrogateescape")
         .split("\0")
         if p
@@ -132,11 +134,16 @@ def scan(root, tree):
     def py_relative(src, level, name):
         base = PurePosixPath(src).parent
         for _ in range(level - 1):
+            if base == PurePosixPath("."):
+                return None
             base = base.parent
         prefix = clean(str(base / name.replace(".", "/")))
+        candidates = [clean(posixpath.join(prefix, "__init__.py"))]
+        if name:
+            candidates.append(prefix + ".py")
         return resolve(
             paths,
-            [prefix + ".py", prefix + "/__init__.py", prefix + ".pyi", prefix + "/__init__.pyi"],
+            candidates + [p + "i" for p in candidates if p not in paths],
         )
 
     def js_target(src, name):
@@ -145,7 +152,7 @@ def scan(root, tree):
         prefix = clean(posixpath.join(posixpath.dirname(src), name))
         if prefix in paths:
             return prefix
-        exts = (".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs")
+        exts = (".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts")
         if prefix.endswith((".js", ".jsx", ".mjs", ".cjs")):
             stem = str(PurePosixPath(prefix).with_suffix(""))
             return resolve(paths, [stem + ".ts", stem + ".tsx", stem + ".mts", stem + ".cts"])
@@ -172,6 +179,9 @@ def scan(root, tree):
         elif items[0] == "super":
             root = root.parent
         items = items[1:]
+        while items and items[0] == "super":
+            root = root.parent
+            items = items[1:]
         while items:
             if not all(v.isidentifier() for v in items):
                 items.pop()
@@ -191,7 +201,7 @@ def scan(root, tree):
             else "Rust"
             if ext == ".rs"
             else "TypeScript"
-            if ext in (".ts", ".tsx")
+            if ext in (".ts", ".tsx", ".mts", ".cts")
             else "JavaScript"
         )
         counts[lang]["files"] += 1
@@ -214,7 +224,7 @@ def scan(root, tree):
                             target = (
                                 py_relative(src, n.level, name) if n.level else python_target(name)
                             )
-                            if target is None and prefix:
+                            if target is None and (prefix or n.level):
                                 target = (
                                     py_relative(src, n.level, prefix)
                                     if n.level
@@ -225,8 +235,9 @@ def scan(root, tree):
                 syntax = PARSERS[ext].parse(data).root_node
                 if syntax.has_error:
                     counts[lang]["unparsed"] += 1
-                    continue
                 for n in walk(syntax):
+                    if n.has_error:
+                        continue
                     if lang == "Rust":
                         if n.type == "mod_item" and n.child_by_field_name("body") is None:
                             name = n.child_by_field_name("name")

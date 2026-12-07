@@ -22,7 +22,7 @@ function visibility(pages) {
     DISPLAY_VIEWS.map(view => ({ ...view, density })))];
   const visible = new Map(),
     selections = new Map(),
-    mark = (name, bit) => visible.set(name, (visible.get(name) || 0) | bit);
+    mark = (name, index) => visible.set(name, (visible.get(name) ?? 0n) | (1n << BigInt(index)));
   for (const [index, [, markup]] of pages.entries()) {
     const folded = [];
     let hidden = 0;
@@ -43,10 +43,10 @@ function visibility(pages) {
       const variants = selectPicture(s, views);
       if (!variants) continue;
       for (const [i, { name }] of variants.entries()) {
-        const bit = 1 << (index * views.length + i);
-        mark(name, bit);
-        if (!selections.has(bit)) selections.set(bit, []);
-        selections.get(bit).push({ name, expanded: hidden === 0 });
+        const viewIndex = index * views.length + i;
+        mark(name, viewIndex);
+        if (!selections.has(viewIndex)) selections.set(viewIndex, []);
+        selections.get(viewIndex).push({ name, expanded: hidden === 0 });
       }
     }
   }
@@ -431,13 +431,16 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   let traceBytes = 0,
     traceIndependentBytes = 0,
     traceDocuments = 0;
-  for (const name of visible.keys()) {
-    if (!name.startsWith('living-traces-card-') || replacements.has(name)) continue;
-    const svg = await assets.readText('assets/atelier/' + name);
-    const bytes = measure(name, svg);
+  const traceNames = [...visible.keys()].filter(
+    (name) => name.startsWith('living-traces-card-') && !replacements.has(name),
+  );
+  const traceSizes = await mapConcurrent(traceNames, async (name) =>
+    measure(name, await assets.readText('assets/atelier/' + name)),
+  );
+  for (const [i, name] of traceNames.entries()) {
     replacements.set(name, name);
-    traceBytes += bytes;
-    traceIndependentBytes += bytes;
+    traceBytes += traceSizes[i];
+    traceIndependentBytes += traceSizes[i];
     traceDocuments++;
   }
   texturePayloads.clear();
@@ -466,10 +469,9 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   }
   let merged = 0,
     sheets = 0;
-  await Promise.all(
-    [...groups]
-      .filter(([, v]) => v.length > 1)
-      .map(async ([key, rows]) => {
+  await mapConcurrent(
+    [...groups].filter(([, v]) => v.length > 1),
+    async ([key, rows]) => {
         const { w, h } = rows[0],
           cols = Math.ceil(Math.sqrt((rows.length * h) / w));
         const body = rows
@@ -516,7 +518,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         measure(name, svg);
         merged += rows.length;
         sheets++;
-      }),
+    },
   );
   const rewritten = pages.map(([file, markup]) => [
     file,
@@ -533,7 +535,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   const metrics = [];
   for (const [index, [file]] of pages.entries())
     for (const [i, { viewport, theme, density }] of views.entries()) {
-      const selected = selections.get(1 << (index * views.length + i)) ?? [],
+      const selected = selections.get(index * views.length + i) ?? [],
         document = (name) => (replacements.get(name) ?? name).split('#')[0];
       const names = new Set(selected.map((v) => document(v.name))),
         expanded = new Set(selected.filter((v) => v.expanded).map((v) => document(v.name)));
@@ -597,15 +599,21 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   };
 }
 
-// Only the opening artwork is eager. Subsequent images use the browser's
-// native lazy-loading scheduler and cannot compete at high fetch priority.
+// The opening artwork owns high priority. The visitor surface follows the
+// browser's viewport scheduler without competing with the hero or being
+// demoted behind the rest of the profile.
 function prioritizeProfileImages(markup) {
   let first = true;
-  return markup.replace(/<img\b[^>]*>/g, (tag) => {
+  let inTraces = false;
+  return markup.replace(/<p\b[^>]*>|<\/p>|<img\b[^>]*>/g, (tag) => {
+    if (!tag.startsWith('<img')) {
+      inTraces = tag.startsWith('<p') && /\bid="living-traces"/.test(tag);
+      return tag;
+    }
     if (!tag.includes('/assets/atelier/')) return tag;
     const attributes = first
       ? ' loading="eager" fetchpriority="high"'
-      : ' loading="lazy" fetchpriority="low" decoding="async"';
+      : ' loading="lazy" fetchpriority="' + (inTraces ? 'auto' : 'low') + '" decoding="async"';
     first = false;
     return tag.replace(/^<img\b/, '<img' + attributes);
   });
