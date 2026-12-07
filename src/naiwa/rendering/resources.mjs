@@ -32,6 +32,9 @@ const materialDefs =
     .join('') +
   '</defs>';
 const ballRadius = 8;
+const doorPanel = '<path d="M0 0V-7H5V0Z" fill="#7e8d8e"/>';
+const facilityDoor = '<g transform="translate(-2 0)">' + doorPanel + '</g>';
+const keepsakeOutline = 'M0 -18L3 -12L10 -11L5 -6L6 0L0 -3L-6 0L-5 -6L-10 -11L-3 -12Z';
 const art = {
   food: '<path d="M-8 -13Q0 -16 8 -13Q11 -7 0 0Q-11 -7 -8 -13Z" fill="url(#gift-berry)" stroke="#ac4942"/><path d="M0 -15L-5 -18L-4 -12L0 -13L5 -18L4 -12Z" fill="url(#gift-leaf)"/><g fill="#ffe6a0"><circle cx="-3" cy="-9" r=".8"/><circle cx="3" cy="-9" r=".8"/><circle cx="0" cy="-5" r=".8"/></g>',
   plant:
@@ -41,9 +44,9 @@ const art = {
   clothing:
     '<path d="M-8 -3Q-4 -5 -4 -13Q0 -16 4 -13Q4 -5 8 -3L9 0H-9Z" fill="url(#gift-cloth)" stroke="#665680"/><path d="M-5 -5Q0 -2 5 -5V-8Q0 -5 -5 -8Z" fill="#d5bc7c"/><path d="M-2 -13L-2 -7" stroke="#cdb6dc" stroke-width="1.2"/>',
   facility:
-    '<path d="M-10 -11L0 -20L10 -11L8 -9H-8Z" fill="url(#gift-roof)" stroke="#86594d"/><path d="M-8 -10H8V0H-8Z" fill="url(#gift-wood)" stroke="#9d8c70"/><path d="M-2 0V-7H3V0M-6 -7H-3V-4H-6Z" fill="#7e8d8e"/>',
+    '<path d="M-10 -11L0 -20L10 -11L8 -9H-8Z" fill="url(#gift-roof)" stroke="#86594d"/><path d="M-8 -10H8V0H-8Z" fill="url(#gift-wood)" stroke="#9d8c70"/><path d="M-6 -7H-3V-4H-6Z" fill="#7e8d8e"/>' + facilityDoor,
   keepsake:
-    '<path d="M0 -18L3 -12L10 -11L5 -6L6 0L0 -3L-6 0L-5 -6L-10 -11L-3 -12Z" fill="url(#gift-gold)" stroke="#ae873f"/><path d="M0 -15L1 -10L6 -10L2 -7L3 -3L0 -5" fill="none" stroke="#f8e7ae" stroke-width="1.1"/>',
+    '<path d="' + keepsakeOutline + '" fill="url(#gift-gold)" stroke="#ae873f"/><path d="M0 -15L1 -10L6 -10L2 -7L3 -3L0 -5" fill="none" stroke="#f8e7ae" stroke-width="1.1"/>',
 };
 // The interaction rail uses the exact same object geometry and material
 // palette as the habitat, not a separate icon illustration system.
@@ -174,17 +177,37 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
               '<path d="M0 -13L9 -11V-3L0 -1Z" fill="url(#gift-paper)" stroke="#a59b8c" stroke-width=".35"/>' +
               '<path d="M2 -9L7 -8M2 -6L7 -5" fill="none" stroke="#a59b8c" stroke-width=".8"/></g>';
             motion = '<g class="naiwa-resource-motion">' + shadow + body + page + '</g>';
-          } else {
-            // A passive keepsake, garment or shelter responds through its
-            // material highlight without translating the grounded object.
-            const points = responseTrack(own, duration, (v) => fmt(Math.abs(v)));
-            const glow =
-              '<g opacity="0">' +
-              track('animate', 'opacity', points, duration) +
-              '<ellipse cx="0" cy="-8" rx="12" ry="9" fill="' +
-              (theme === 'dark' ? '#c4d9a4' : '#90b67b') +
-              '" opacity=".17"/></g>';
-            motion = '<g class="naiwa-resource-motion">' + glow + shadow + body + '</g>';
+          } else if (r.kind === 'clothing') {
+            // Shear about the ground contact: the hem remains planted while
+            // the upper fabric follows the direction of the inspecting actor.
+            const drape = responseTrack(own, duration, (v) =>
+              fmt(-v * Math.atan2(2, 13) * 180 / Math.PI),
+            );
+            motion = '<g class="naiwa-resource-motion">' + shadow + '<g>' +
+              track('animateTransform', 'transform', drape, duration, { type: 'skewX' }) +
+              body + '</g></g>';
+          } else if (r.kind === 'facility') {
+            // A hinged door reveals the interior without translating the
+            // shelter or disturbing its ground contact.
+            const opening = responseTrack(own, duration, (v) => fmt(1 - Math.abs(v)) + ' 1');
+            const door = '<g transform="translate(-2 0)">' +
+              '<path d="M0 0V-7H5V0Z" fill="#66594c"/><g>' +
+              track('animateTransform', 'transform', opening, duration, { type: 'scale' }) +
+              doorPanel + '</g></g>';
+            motion = '<g class="naiwa-resource-motion">' + shadow +
+              body.replace(facilityDoor, door) + '</g>';
+          } else if (r.kind === 'keepsake') {
+            // A moving specular reflection follows the direction of
+            // inspection, confined to the actual metal silhouette.
+            const sweep = responseTrack(own, duration, (v) => fmt(5 * v) + ' 0');
+            const opacity = responseTrack(own, duration, (v) => fmt(Math.abs(v)));
+            const highlight = '<defs><clipPath id="gift-keepsake-highlight"><path d="' +
+              keepsakeOutline + '"/></clipPath></defs>' +
+              '<g clip-path="url(#gift-keepsake-highlight)" opacity="0">' +
+              track('animate', 'opacity', opacity, duration) + '<g>' +
+              track('animateTransform', 'transform', sweep, duration, { type: 'translate' }) +
+              '<path d="M-3 -19H-1L8 1H6Z" fill="#fff5d5" opacity=".65"/></g></g>';
+            motion = '<g class="naiwa-resource-motion">' + shadow + body + highlight + '</g>';
           }
         }
         return (
