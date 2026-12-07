@@ -1,4 +1,4 @@
-import { visualFacing } from '../planning/scheduler.mjs';
+import { visualFacing } from './geometry.mjs';
 import { policy } from '../configuration.mjs';
 
 function mergeClipRuns(segments) {

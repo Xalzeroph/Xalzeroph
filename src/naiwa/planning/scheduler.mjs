@@ -1,67 +1,15 @@
+import { learnedDispositions } from '../behavior/memory.mjs';
+import { radiusOf, visualFacing } from '../motion/geometry.mjs';
+
 // Periodic continuous-time reservation search. Independent image clocks
 // remain a GitHub limitation; a single SVG shares one clock for all actors.
 const EPS = 1e-7;
 const mod = (v, t) => ((v % t) + t) % t;
 const lerp = (a, b, u) => a + (b - a) * u;
-export function learnedDispositions(rows) {
-  const aggregate = {
-    motion: 0,
-    elapsed: 0,
-    contact: 0,
-    visible: 0,
-    novel: 0,
-    visits: 0,
-    energy: 0,
-    cycles: 0,
-  };
-  for (const row of Object.values(rows))
-    for (const key of Object.keys(aggregate)) aggregate[key] += row[key] ?? 0;
-  const ratio = (row, a, b) => (1 + (row[a] ?? 0)) / (2 + (row[b] ?? 0));
-  const neutral = {
-    energy: ratio(aggregate, 'energy', 'cycles'),
-    activity: 0,
-    social: 0,
-    curiosity: 1,
-  };
-  const result = new Map([[null, neutral]]);
-  for (const [id, row] of Object.entries(rows)) {
-    const difference = (a, b) => ratio(row, a, b) - ratio(aggregate, a, b);
-    result.set(id, {
-      energy: ratio(row, 'energy', 'cycles'),
-      activity: difference('motion', 'elapsed'),
-      social: difference('contact', 'visible'),
-      curiosity: Math.exp(difference('novel', 'visits')),
-    });
-  }
-  return result;
-}
 const pAt = (s, t) => [
   lerp(s.x0, s.x1, (t - s.a) / (s.b - s.a)),
   lerp(s.y0, s.y1, (t - s.a) / (s.b - s.a)),
 ];
-export function radiusOf(clips, unit) {
-  return (
-    Math.max(
-      ...Object.values(clips).map((c) =>
-        Math.hypot(
-          Math.max(Math.abs(c.x), Math.abs(c.x + c.w)),
-          Math.max(Math.abs(c.y), Math.abs(c.y + c.h)),
-        ),
-      ),
-    ) / unit
-  );
-}
-// One orientation authority shared by rendering and collision geometry.
-export const visualFacing = (v) =>
-  v.clip === 'crawl' ||
-  v.clip === 'crawl_up' ||
-  v.clip === 'rest_prone' ||
-  v.clip === 'prone_stir' ||
-  v.clip === 'rise_from_rest'
-    ? v.from.face
-    : v.clip === 'crawl_down' || v.clip === 'lie_down'
-      ? v.to.face
-      : 1;
 function clipEnvelopes(clips, unit, socialGraph) {
   const values = Object.values(clips),
     left = Math.min(...values.map((c) => c.x)),

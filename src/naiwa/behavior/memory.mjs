@@ -273,3 +273,36 @@ export function behavior(random, model, identity) {
   };
   return { update, choose, wantsRest, dwell, checkpoint, restore };
 }
+
+export function learnedDispositions(rows) {
+  const aggregate = {
+    motion: 0,
+    elapsed: 0,
+    contact: 0,
+    visible: 0,
+    novel: 0,
+    visits: 0,
+    energy: 0,
+    cycles: 0,
+  };
+  for (const row of Object.values(rows))
+    for (const key of Object.keys(aggregate)) aggregate[key] += row[key] ?? 0;
+  const ratio = (row, a, b) => (1 + (row[a] ?? 0)) / (2 + (row[b] ?? 0));
+  const neutral = {
+    energy: ratio(aggregate, 'energy', 'cycles'),
+    activity: 0,
+    social: 0,
+    curiosity: 1,
+  };
+  const result = new Map([[null, neutral]]);
+  for (const [id, row] of Object.entries(rows)) {
+    const difference = (a, b) => ratio(row, a, b) - ratio(aggregate, a, b);
+    result.set(id, {
+      energy: ratio(row, 'energy', 'cycles'),
+      activity: difference('motion', 'elapsed'),
+      social: difference('contact', 'visible'),
+      curiosity: Math.exp(difference('novel', 'visits')),
+    });
+  }
+  return result;
+}

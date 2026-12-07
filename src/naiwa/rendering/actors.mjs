@@ -1,4 +1,4 @@
-import { visualFacing } from '../planning/scheduler.mjs';
+import { visualFacing } from '../motion/geometry.mjs';
 import { fmt } from '../../presentation/svg/primitives.mjs';
 import { hash } from '../../core/hash.ts';
 import { compileAnimationTrack, motionTracks, roundSeconds } from '../motion/timeline.ts';

@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { radiusOf } from '../planning/scheduler.mjs';
+import { radiusOf } from './geometry.mjs';
 import { featureDistance, loopWindow } from './sampling.mjs';
 import { median } from '../../core/statistics.ts';
 import { policy } from '../configuration.mjs';
