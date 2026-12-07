@@ -416,8 +416,12 @@ export function createNativeRenderer(model) {
   // No linked image, detached action rail, fixed card height or layout table.
   const languageKey = (language) =>
     'language-dot-' + hash(language).slice(0, 16);
-  const inlineIconLink = (icon, label, href) =>
-    '<a href="' + esc(href) + '">' + nativeIcon(icon) + '&nbsp;' + esc(label) + '</a>';
+  const resourceMetadataItem = (art, label, href = '', title = '') => {
+    const content = art + '&nbsp;' + esc(label);
+    return href
+      ? '<a href="' + esc(href) + '"' + (title ? ' title="' + esc(title) + '"' : '') + '>' + content + '</a>'
+      : content;
+  };
   const isRepo = (v) => v.kind === 'project' || v.kind === 'contribution';
   const isHubWork = (v) => ['model', 'dataset', 'space'].includes(v.kind);
   // Resource headings share a single optical coordinate system. GitHub's native
@@ -513,37 +517,39 @@ export function createNativeRenderer(model) {
         ? T(l, ...workTypes.find((x) => x[0] === v.kind).slice(1))
         : '';
     const title = resourceHeading(glyph, v.title, v.url, state);
-    const sep = ' &nbsp; · &nbsp; ',
-      fields = [];
+    const fields = [];
     if (v.language)
       fields.push(
-        nativeArt(
-          languageKey(v.language),
-          '',
-          PROFILE_NATIVE_LAYOUT.iconSize,
-          PROFILE_NATIVE_LAYOUT.iconSize,
-        ) +
-          '&nbsp;' +
-          esc(v.language),
+        resourceMetadataItem(
+          nativeArt(
+            languageKey(v.language),
+            '',
+            PROFILE_NATIVE_LAYOUT.iconSize,
+            PROFILE_NATIVE_LAYOUT.iconSize,
+          ),
+          v.language,
+        ),
       );
-    if (repo && v.stars != null)
-      fields.push(inlineIconLink('star', num(v.stars), v.url + '/stargazers'));
-    if (repo && v.forks != null)
-      fields.push(inlineIconLink('repo-forked', num(v.forks), v.url + '/forks'));
-    if (hub && v.downloads != null)
-      fields.push(nativeIcon('download') + '&nbsp;' + esc(num(v.downloads) + ' ' + t('downloads', '下载')));
-    if (hub && v.likes != null)
-      fields.push(nativeIcon('heart') + '&nbsp;' + esc(num(v.likes) + ' ' + t('likes', '点赞')));
-    if (v.license) fields.push(nativeIcon('law') + '&nbsp;' + esc(v.license));
+    const metric = (icon, value, label, href = '') => {
+      if (value == null) return;
+      fields.push(resourceMetadataItem(nativeIcon(icon), num(value), href, label));
+    };
+    // Match native repository cards: the metric itself opens its source.
+    if (repo) {
+      metric('star', v.stars, t('Stargazers', '星标用户'), v.url ? v.url + '/stargazers' : '');
+      metric('repo-forked', v.forks, t('Forks', '派生仓库'), v.url ? v.url + '/forks' : '');
+    }
+    if (hub) {
+      if (v.downloads != null)
+        fields.push(resourceMetadataItem(nativeIcon('download'), num(v.downloads) + ' ' + t('downloads', '下载')));
+      if (v.likes != null)
+        fields.push(resourceMetadataItem(nativeIcon('heart'), num(v.likes) + ' ' + t('likes', '点赞')));
+    }
+    if (v.license) fields.push(resourceMetadataItem(nativeIcon('law'), v.license));
     fields.push(...(v.metadata || []).filter(Boolean).map(esc));
     if (v.kind === 'project' && now.building?.repository === v.title)
       fields.push(esc(t('Last push', '最近推送') + ' ' + date(now.building.pushedAt)));
     if (v.date && !repo) fields.push(esc(date(v.date)));
-    // Keep counts and actions distinct. Star requires the visitor's authenticated
-    // GitHub UI; the fork link enters GitHub's own creation flow.
-    const actions = repo
-      ? [anchor(t('Star on GitHub', '添加星标'), v.url), anchor(t('Fork', 'Fork'), v.url + '/fork')]
-      : [];
     const related = links.map(
       (x) =>
         nativeIcon(x.icon) +
@@ -558,7 +564,7 @@ export function createNativeRenderer(model) {
       .trim();
     const descLines = split(description, PROFILE_RESOURCE_DENSITY.descriptionLineUnits);
     const compact = descLines.length <= PROFILE_RESOURCE_DENSITY.descriptionVisibleLines;
-    const metadata = [...fields, ...actions].join(sep);
+    const metadata = fields.join(' &#8194; ');
     const disclosure = !compact
       ? '<details><summary>' +
         esc(descLines.slice(0, PROFILE_RESOURCE_DENSITY.descriptionVisibleLines).join(' ')) +
