@@ -203,24 +203,30 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
     .map((a) => {
       const { runs, actions } = sampleMotionFootage(a.segments, manifest, motion),
         m = motionTracks(a.segments, duration),
-        used = new Map();
+        used = new Map(),
+        shade = [];
       const role = a.role ?? a.attire ?? 'native';
       for (const [j, run] of runs.entries()) {
         const clip = manifest.clips[run.clip];
-        const pages = wardrobe[role]?.[run.clip];
+        const pages = wardrobe[role]?.[run.clip],
+          frames = manifest.frames[clip.file],
+          facing = visualFacing(run);
         let current = null;
+        // Texture visibility and the shadow follow exactly the same
+        // footage samples. Visit each native sample only once.
         for (const [at, frame] of footageFrames(actions[j])) {
+          shade.push([at, shadowEllipse(frames[frame], clip.rasterScale, facing)]);
           const delivery = pages?.get(frame) ?? clip, key = delivery.file;
           let group = used.get(key);
           if (!group) {
-            group = { delivery, frames: manifest.frames[clip.file], samples: [], visible: [], orientations: [] };
+            group = { delivery, frames, samples: [], visible: [], orientations: [] };
             used.set(key, group);
             textures.set(key, delivery);
           }
           if (current !== group) {
             if (current) current.visible.push([at, 'none']);
             group.visible.push([at, 'inline']);
-            group.orientations.push([at, visualFacing(run) + ' 1']);
+            group.orientations.push([at, facing + ' 1']);
             current = group;
           }
           group.samples.push([at, frame]);
@@ -244,15 +250,6 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         (a.role ? ' data-naiwa-role="' + a.role + '"' : '') +
         (a.attire ? ' data-naiwa-attire="' + a.attire + '"' : '') +
         (a.anchored ? ' data-naiwa-anchored="true"' : '');
-      // A single shadow track spans every native action and orientation.
-      const shade = [];
-      for (const [j, run] of runs.entries()) {
-        const clip = manifest.clips[run.clip];
-        const frames = manifest.frames[clip.file];
-        const facing = visualFacing(run);
-        for (const [at, frame] of footageFrames(actions[j]))
-          shade.push([at, shadowEllipse(frames[frame], clip.rasterScale, facing)]);
-      }
       shadows.push(wrap('', shadowMarkup(shade, duration)));
       return wrap(attrs, tracks.join(''));
     })

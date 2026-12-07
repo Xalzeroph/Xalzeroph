@@ -1,6 +1,6 @@
 import { DISPLAY_VIEWS, selectPicture, closedDetails } from '../presentation/layout/variants.mjs';
 import { execFileSync } from 'node:child_process';
-import { hash } from '../core/hash.ts';
+import { hash, hashBytes } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { rendererSignature } from './dependency-graph.ts';
 const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
@@ -344,12 +344,15 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       reusedBytes += record.bytes;
     } else {
       const result = await composeAnimated(await readRows(), intrinsic, assets, texturePayload);
-      const output = stem + '-' + hash(result.svg).slice(0, 20) + '.svg';
-      await assets.saveContentAddressed(output, result.svg);
+      // SHA-256, byte accounting and atomic publication consume the same
+      // UTF-8 buffer; never re-encode a multi-megabyte SVG for each operation.
+      const bytes = Buffer.from(result.svg, 'utf8');
+      const output = stem + '-' + hashBytes(bytes).slice(0, 20) + '.svg';
+      await assets.saveContentAddressed(output, bytes);
       record = {
         input,
         output,
-        bytes: Buffer.byteLength(result.svg),
+        bytes: bytes.length,
         independentBytes: result.independentBytes,
         textures: result.textures,
         ...result.inspection,

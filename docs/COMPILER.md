@@ -107,3 +107,10 @@ SVG. Workload inspection uses the same vector program and the exact first
 existing raster-header parser. This preserves the delivered bytes and
 reported dimensions/counts without scanning the compressed pixel payload
 for SVG elements.
+
+The physical recipe catalog interns frame identities by source and appearance,
+and page identities by stable frame-index array and display lattice. Resolved
+frame tables are owned by the immutable delivery result, so equivalent views
+reuse them without allocating duplicate maps. Texture and shadow tracks consume
+the same footage traversal. Animated publication hashes and writes one UTF-8
+buffer; output filenames and serialized SVG bytes are unchanged.

@@ -75,9 +75,17 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
   const textureSignature = hash(JSON.stringify([
     encoderHash, nativeHash, trackingHash, frameHash, lockHash, rigSignature,
   ]));
-  const frameRecipes = new WeakMap();
+  // Canonical requests for distinct pages share the same physical frame
+  // recipe. Intern at the source/appearance level, not by request object.
+  const frameRecipes = new Map();
   const frameRecipe = (request) => {
-    if (frameRecipes.has(request)) return frameRecipes.get(request);
+    let family = frameRecipes.get(request.name);
+    if (!family) {
+      family = new Map();
+      frameRecipes.set(request.name, family);
+    }
+    const appearance = JSON.stringify([request.role, request.palette]);
+    if (family.has(appearance)) return family.get(appearance);
     const clip = manifest.clips[request.name];
     // Frame IDs refer to a physical atlas, not a playback alias or destination.
     const source = [clip.file, clip.x, clip.y, clip.w, clip.h, clip.columns, clip.rows, clip.rasterScale,
@@ -86,11 +94,21 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
       source, trackingHash, frameHash, rigSignature, roleHashes.get(request.role),
       request.role, request.palette,
     ]));
-    frameRecipes.set(request, digest);
+    family.set(appearance, digest);
     return digest;
   };
-  const pageRecipe = (frame, indices, pixelNeed) =>
-    hash(JSON.stringify([encoderHash, frame, indices, pixelNeed]));
+  const pageRecipes = new WeakMap();
+  const pageRecipe = (frame, indices, pixelNeed) => {
+    let family = pageRecipes.get(indices);
+    if (!family) {
+      family = new Map();
+      pageRecipes.set(indices, family);
+    }
+    const key = JSON.stringify([frame, pixelNeed]);
+    if (!family.has(key))
+      family.set(key, hash(JSON.stringify([encoderHash, frame, indices, pixelNeed])));
+    return family.get(key);
+  };
   const recipes = new WeakMap();
   const recipe = (request) => {
     if (!recipes.has(request)) recipes.set(request,

@@ -112,17 +112,32 @@ export function collectTextureRequests(footage, demand, palettes, pixelNeed, man
   return links;
 }
 
+// A resolved delivery owns immutable per-clip frame tables. The WeakMap
+// releases them with that build, rather than keeping a global asset cache.
+const frameTables = new WeakMap();
+
 export function resolveTextureRequests(links, delivery, demand, manifest) {
+  let tables = frameTables.get(delivery);
+  if (!tables) {
+    tables = new Map();
+    frameTables.set(delivery, tables);
+  }
   return Object.fromEntries(
     Object.entries(links).map(([role, clips]) => [
       role,
-      Object.fromEntries(Object.entries(clips).map(([name, ids]) => [
-        name, new Map(ids.flatMap((id) =>
-          demand.get(id).indices.map((index) => [
-            index, delivery[id] ?? manifest.clips[name],
-          ]),
-        )),
-      ])),
+      Object.fromEntries(Object.entries(clips).map(([name, ids]) => {
+        const key = JSON.stringify([name, ids]);
+        let frames = tables.get(key);
+        if (!frames) {
+          frames = new Map();
+          for (const id of ids) {
+            const texture = delivery[id] ?? manifest.clips[name];
+            for (const index of demand.get(id).indices) frames.set(index, texture);
+          }
+          tables.set(key, frames);
+        }
+        return [name, frames];
+      })),
     ]),
   );
 }
