@@ -3,27 +3,27 @@
   "domains": {
     "identity": {
       "hash": "4239e0713e68dfbc03f436eb8fdcac1dbe676832379540c123500c2fb2b1519b",
-      "previousHash": "9ecf9e29ea8f35b7dd28e05135c050115211cafbe1d4939147898a352f9d19d2",
-      "changed": true
+      "previousHash": "4239e0713e68dfbc03f436eb8fdcac1dbe676832379540c123500c2fb2b1519b",
+      "changed": false
     },
     "portfolio": {
-      "hash": "c5cf58f10184eac150ff8e2465e97ddd15747899689e00a9c8ea17ac78eb6c02",
-      "previousHash": "2d9e64a276805a5fd614dbf04c298343dcbcc9d213f9eebc777a8dd35a4385fd",
+      "hash": "679fc688cdba3b2cc944cdd1dc0f6b6c99f89347e00cea3e8e90ff6962b0d109",
+      "previousHash": "c5cf58f10184eac150ff8e2465e97ddd15747899689e00a9c8ea17ac78eb6c02",
       "changed": true
     },
     "research": {
-      "hash": "beae87d2de5c32e346fb4ad16d27ad1e8f2e78be89071daa8b777c3d40d1711b",
-      "previousHash": "9293c778c5a1919ed7257eaff478b7727572947d28707becda4c1129b0d8a6db",
+      "hash": "2d347451427fa54c0084f804ff1dbc94a29f7b11a085b65a6ff06f1b3a6e0553",
+      "previousHash": "beae87d2de5c32e346fb4ad16d27ad1e8f2e78be89071daa8b777c3d40d1711b",
       "changed": true
     },
     "openSource": {
-      "hash": "fb7871b0f75a2ac79c18f90eac5108a000b01a67e33e0ae49a797871148ba698",
-      "previousHash": "2b3c8527465216e6e0125f669f7c056ab3e8b31fbc1c5dfdc9c57023f154d5ea",
+      "hash": "786310220be5cf49079d401c2116328f42b46cf067cd44d88aeb192b20b9f9db",
+      "previousHash": "fb7871b0f75a2ac79c18f90eac5108a000b01a67e33e0ae49a797871148ba698",
       "changed": true
     },
     "activity": {
-      "hash": "5707eb0bcbd71fc1f8a1b2b9f2ec5237efb0ac30595bb214db6ebb1b6e0aab9f",
-      "previousHash": "67105faf196c7aebfbf5c00e05599a02fc324acfa0a49fe677275c9c05834934",
+      "hash": "415e8920384e30ebe9e3e22f009d3bc6eb8dbc2e70210514b3ded39a9c496cc9",
+      "previousHash": "5707eb0bcbd71fc1f8a1b2b9f2ec5237efb0ac30595bb214db6ebb1b6e0aab9f",
       "changed": true
     },
     "adoption": {
@@ -37,13 +37,12 @@
       "changed": false
     },
     "navigation": {
-      "hash": "fa794d212000dc28d36d0b740e0578e26f12199d6a35b7a7641cca7e184d3734",
-      "previousHash": "058b7c1fa9db181c41545d6ce785115e204dc861c552df0c5d602469ac1313e1",
+      "hash": "5bc2d8079fd1d9d307bffac1b1c35fbc4d0aaafd1b3d7b718b8f05b946e50063",
+      "previousHash": "fa794d212000dc28d36d0b740e0578e26f12199d6a35b7a7641cca7e184d3734",
       "changed": true
     }
   },
   "changedDomains": [
-    "identity",
     "portfolio",
     "research",
     "openSource",
