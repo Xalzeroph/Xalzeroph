@@ -295,8 +295,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   // also pays for the extra vector program parsed by each instance.
   const deliverySizes = new Map(),
     work = new Map(),
-    inspections = new Map(),
-    traceGroups = new Map();
+    inspections = new Map();
   const measure = (name, svg) => {
     const bytes = Buffer.byteLength(svg);
     deliverySizes.set(name, bytes);
@@ -380,7 +379,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   );
   const independent = [];
   for (const row of animatedRows) {
-    if (heroes.has(row.name) || !row.intrinsic || !row.textures.length || /data:image\//.test(row.svg)) {
+    if (heroes.has(row.name) || row.name.startsWith('living-traces-card-') ||
+        !row.intrinsic || !row.textures.length || /data:image\//.test(row.svg)) {
       independent.push([row]);
       continue;
     }
@@ -423,34 +423,21 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     animatedDocuments++;
     if (rows.length > 1) sharedAnimatedSurfaces += rows.length;
   }
-  // Lightweight local-link tiles share their self-contained document.
-  // Native HTML anchors remain unchanged.
+  // Each clickable trace tile is a distinct image viewport. A GitHub image
+  // proxy or client can drop SVG fragments, which would replace every tile
+  // with the sheet's first slice and repeat the same portrait/body region.
+  // Publish the already self-contained tiles independently; do not re-embed
+  // or duplicate their raster bytes in a second delivery document.
   let traceBytes = 0,
     traceIndependentBytes = 0,
     traceDocuments = 0;
-  for (const [name, mask] of visible) {
-    // Animated cards already own an independent document above. Keep
-    // lightweight controls from downloading and parsing their raster atlases.
+  for (const name of visible.keys()) {
     if (!name.startsWith('living-traces-card-') || replacements.has(name)) continue;
-    const svg = await assets.readText('assets/atelier/' + name),
-      d = svg.match(dimensions);
-    if (!d) continue;
-    measure(name, svg);
-    if (!traceGroups.has(mask)) traceGroups.set(mask, []);
-    traceGroups.get(mask).push({ name, svg, w: Number(d[1]), h: Number(d[2]) });
-  }
-  for (const [mask, rows] of traceGroups) {
-    const result = await materializeAnimated(
-      'delivery-traces-' + mask.toString(16),
-      rows.map(({ name, svg }) => [name, hash(svg)]),
-      false,
-      () => rows,
-    );
-    const name = result.output;
-    for (const row of rows)
-      replacements.set(row.name, rows.length === 1 ? name : name + '#' + row.name.slice(0, -4));
-    traceBytes += result.bytes;
-    traceIndependentBytes += result.independentBytes;
+    const svg = await assets.readText('assets/atelier/' + name);
+    const bytes = measure(name, svg);
+    replacements.set(name, name);
+    traceBytes += bytes;
+    traceIndependentBytes += bytes;
     traceDocuments++;
   }
   texturePayloads.clear();
