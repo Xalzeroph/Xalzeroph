@@ -266,6 +266,21 @@ export function inspectSvg(svg) {
     },
   };
 }
+// Reserve the native image box before fetching its SVG. Do not impose a
+// desktop size on a responsive projection or override authored dimensions.
+function reserveIntrinsicSize(picture, inspections) {
+  const variants = selectPicture(picture);
+  const tag = picture.match(/<img\b[^>]*>/)?.[0];
+  if (!variants || !tag || /\b(?:width|height)="/.test(tag)) return picture;
+  const dimensions = variants.map(({ name }) => inspections.get('assets/atelier/' + name));
+  const first = dimensions[0];
+  if (!first || !first.width || !first.height ||
+      !dimensions.every((d) => d?.width === first.width && d.height === first.height))
+    return picture;
+  return picture.replace(tag, tag.replace(/^<img\b/,
+    '<img width="' + first.width + '" height="' + first.height + '"'));
+}
+
 export async function compileSvgDelivery(root, pages, assets, deliveryGroups = new Map()) {
   const { visible, selections } = visibility(pages),
     groups = new Map(),
@@ -318,6 +333,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     deliverySizes.set(record.output, record.bytes);
     work.set(record.output, record.work);
     inspections.set('assets/atelier/' + record.output, record.visual);
+    if (fingerprints.length === 1)
+      inspections.set('assets/atelier/' + fingerprints[0][0], record.visual);
     return record;
   }
   let independentAnimatedBytes = 0,
@@ -455,9 +472,13 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   );
   const rewritten = pages.map(([file, markup]) => [
     file,
-    markup.replace(sourcePattern, (all, name) =>
-      replacements.has(name) ? all.replace(name, replacements.get(name)) : all,
-    ),
+    markup
+      .replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/g, (picture) =>
+        reserveIntrinsicSize(picture, inspections),
+      )
+      .replace(sourcePattern, (all, name) =>
+        replacements.has(name) ? all.replace(name, replacements.get(name)) : all,
+      ),
   ]);
   // Report exact uncompressed unique resources per selectable view.
   // No claim about network time: HTTP compression/cache are independent.
