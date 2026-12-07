@@ -70,12 +70,29 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
       for (const [key, value] of Object.entries(stats)) row[key] = (row[key] || 0) + value;
     }
   const coverage = new Set(),
+    nativeCoverage = new Map(),
     actorCoverage = [];
+  const nativeSource = (name) => clips[name].motif?.source ?? name;
+  const recordFrames = (target, name) => {
+    const source = nativeSource(name);
+    // Rest and recovery remain independent derived behaviors, not new
+    // expressive source footage. A motif contributes its original frames.
+    if (clips[name].derived && !clips[name].motif) return;
+    let frames = target.get(source);
+    if (!frames) target.set(source, (frames = new Set()));
+    for (const frame of clips[name].sequence) frames.add(frame);
+  };
+  const frameCoverage = (rows) => Object.fromEntries(
+    [...rows].sort(([a], [b]) => a.localeCompare(b)).map(([name, frames]) => [
+      name, { covered: frames.size, available: clips[name].unique },
+    ]),
+  );
   for (const member of members) {
     const segments = member.plan
         .flatMap((s) => s.segments.map((v) => ({ s, v })))
         .sort((a, b) => a.v.at - b.v.at),
-      actions = new Set();
+      actions = new Set(),
+      nativeFrames = new Map();
     let moving = 0,
       stationary = 0,
       longest = 0,
@@ -89,6 +106,8 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
       if (v.duration + EPS >= clips[v.clip].duration) {
         actions.add(v.clip);
         coverage.add(v.clip);
+        recordFrames(nativeFrames, v.clip);
+        recordFrames(nativeCoverage, v.clip);
       }
       const moves = v.from.x !== v.to.x || v.from.y !== v.to.y;
       if (moves) {
@@ -111,6 +130,7 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
       id: member.id,
       identity: member.identity,
       actions: [...actions].sort(),
+      nativeFrameCoverage: frameCoverage(nativeFrames),
       moving,
       stationary,
       longestStationary: longest,
@@ -121,5 +141,9 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
       residual: member.slack ?? 0,
     });
   }
-  return { actions: [...coverage].sort(), actors: actorCoverage };
+  return {
+    actions: [...coverage].sort(),
+    nativeFrameCoverage: frameCoverage(nativeCoverage),
+    actors: actorCoverage,
+  };
 }

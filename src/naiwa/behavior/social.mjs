@@ -1,7 +1,7 @@
 import { EPS, mod, compare } from '../planning/reservations.mjs';
 
 export function applySocialGestures(members, total, clips, policy, socialGraph, random) {
-  const { idle } = policy;
+  const { idle, repertoire } = policy;
   const encounters = [],
     reactions = [],
     locked = new WeakSet(),
@@ -148,8 +148,9 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       chosen;
     const actorUse = individual.get(slot.member.id),
       pairUse = relations.get(relation(slot.member, source));
-    for (const g of socialGraph.get(slot.v.clip) ?? []) {
-      if (g.duration > window + EPS) continue;
+    const feasible = (socialGraph.get(slot.v.clip) ?? []).filter((g) => g.duration <= window + EPS);
+    const multiplicity = repertoire.balance(feasible);
+    for (const g of feasible) {
       const key = JSON.stringify(g.sequence),
         exposure =
           (actorUse?.get(key) || 0) +
@@ -169,7 +170,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
           coherence *
           expression *
           Math.exp((temperament.activity * g.activity) / policy.activityScale)) /
-        (1 + exposure) ** temperament.curiosity;
+        ((1 + exposure) ** temperament.curiosity * multiplicity(g));
       const score = Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
       if (score > best) {
         best = score;

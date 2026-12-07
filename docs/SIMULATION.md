@@ -41,3 +41,10 @@ Prone rest is a single registered native frame held for its entire scheduled
 interval. Entry and recovery use explicit native transitions; expressive and
 social cycles use upright meeting reservations instead. Derived rest transitions
 are not part of the generic gesture graph.
+
+Native-motion discovery and behavior selection are separate responsibilities.
+The repertoire groups eligible action paths by dominant native motion and
+normalizes their sampling mass by the number of available variants. Route,
+idle and social selection share this policy. Native frame coverage reports
+unique scheduled source frames separately from executed clip identifiers;
+reversal, repetition and subdivision do not inflate this coverage.

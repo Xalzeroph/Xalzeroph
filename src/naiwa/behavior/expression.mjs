@@ -1,7 +1,7 @@
 import { EPS } from '../planning/reservations.mjs';
 
 export function expressIdle(members, total, clips, policy, socialGraph, random) {
-  const { idle } = policy;
+  const { idle, repertoire } = policy;
   const { baseline } = policy.memory;
   // Convert long remaining stationary windows into complete native motion
   // cycles. Reserve one native frame at the home seam and never alter turns.
@@ -86,15 +86,16 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           energy = 1 - (1 - energy) * Math.exp(-wait / policy.restTime);
           let selected = null,
             score = -Infinity;
-          for (const candidate of available) {
+          const feasible = available.filter(({ gesture }) => gesture.duration <= end - at + EPS);
+          const multiplicity = repertoire.balance(feasible.map(({ gesture }) => gesture));
+          for (const candidate of feasible) {
             const { gesture: g, key } = candidate;
-            if (g.duration > end - at + EPS) continue;
             const history = baseline.individual[member.identity]?.[key] || 0;
             const effort = g.activity / policy.activityScale;
             const weight =
               Math.exp((2 * rank - 1 + temperament.activity) * effort) /
               ((1 + history + (use.get(key) || 0)) ** temperament.curiosity *
-                (1 + effort * (1 - energy)));
+                (1 + effort * (1 - energy)) * multiplicity(g));
             const sample =
               Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
             if (sample > score) {

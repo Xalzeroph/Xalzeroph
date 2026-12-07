@@ -141,6 +141,9 @@ export function priorMemory(previous, activity) {
 
 export function behavior(random, model, identity) {
   const disposition = model.dispositions.get(identity) ?? model.dispositions.get(null);
+  const { repertoire } = model;
+  const ownHistory = repertoire.exposure(model.priorActions[identity]);
+  const colonyHistory = repertoire.exposure(Object.fromEntries(model.colonyActions));
   // Measure actual played clips, rather than treating all stationary
   // gestures as recovery or counting overlapping action bundles separately.
   const time = new Map(),
@@ -175,6 +178,7 @@ export function behavior(random, model, identity) {
           !used.has(g.index) &&
           g.duration <= (sequence.length ? horizon - elapsed : budget),
       );
+      const multiplicity = repertoire.balance(choices);
       const candidate = weightedChoice(
         choices,
         (g) => {
@@ -191,7 +195,7 @@ export function behavior(random, model, identity) {
                   );
                 }, 0) / dose
               : 0;
-          const names = [...new Set(g.sequence.map(nameOf))];
+          const { names, family } = repertoire.profile(g);
           const coverage =
             names.reduce((sum, name) => {
               const own =
@@ -201,7 +205,9 @@ export function behavior(random, model, identity) {
               const colony = model.colonyActions.get(name) || 0;
               return sum + 1 / (1 + own) + 1 / (1 + colony);
             }, 0) / names.length;
-          const novelty = (1 + coverage) / (1 + exposure) ** disposition.curiosity;
+          const familyExposure = (ownHistory.get(family) ?? 0) + (colonyHistory.get(family) ?? 0);
+          const novelty = (1 + coverage) /
+            ((1 + exposure) ** disposition.curiosity * (1 + Math.log1p(familyExposure)));
           const continuity =
             last === null
               ? 1
@@ -224,7 +230,7 @@ export function behavior(random, model, identity) {
           );
           return (
             (novelty * continuity * expression * resourcePreference(surface, pose, g.sequence)) /
-            (fatigue * (1 + g.seam / model.graph.tolerance))
+            (fatigue * (1 + g.seam / model.graph.tolerance) * multiplicity(g))
           );
         },
         random,

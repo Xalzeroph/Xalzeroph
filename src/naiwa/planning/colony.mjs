@@ -1,4 +1,5 @@
 import { learnedDispositions, explorerIdentities } from '../behavior/memory.mjs';
+import { createRepertoire } from '../behavior/repertoire.mjs';
 import { affinity, exposure, habitatKeys, interest, visibilityPrior } from '../world/activity.mjs';
 import { directedRoute, gatheringSites } from '../world/habitat.mjs';
 import { derivePopulation } from '../population/demography.ts';
@@ -65,6 +66,7 @@ export function planColony({
   model.dispositions = learnedDispositions(memory.baseline.traits);
   model.priorTraits = memory.baseline.traits;
   model.priorActions = memory.baseline.actions;
+  model.repertoire = createRepertoire(manifest.clips, model.stats);
   model.colonyActions = new Map();
   for (const counts of Object.values(model.priorActions))
     for (const [clip, n] of Object.entries(counts))
@@ -435,6 +437,7 @@ export function planColony({
       memory,
       advanceMemory: canonical,
       dispositions: model.dispositions,
+      repertoire: model.repertoire,
       clipActivity: new Map(
         [...model.stats].map(([name, v]) => [
           name,
