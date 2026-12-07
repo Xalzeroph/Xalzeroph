@@ -59,7 +59,7 @@ export function createTexturePages(manifest) {
     // Balance page count and worst-case unused frames for sparse playback.
     const size = Math.ceil(Math.sqrt(indices.length)), pages = new Map();
     for (let i = 0; i < indices.length; i += size) {
-      const page = { name, indices: indices.slice(i, i + size) };
+      const page = { name, indices: indices.slice(i, i + size), requests: new Map() };
       for (const index of page.indices) pages.set(index, page);
     }
     catalog.set(file, { name, pages });
@@ -92,11 +92,18 @@ export function collectTextureRequests(footage, demand, palettes, pixelNeed, man
     const { pages } = catalog.get(manifest.clips[name].file);
     const needed = new Set([...indices].map((index) => pages.get(index)));
     const ids = [];
+    const palette = palettes[role] ?? null;
+    const appearance = JSON.stringify([role, pixelNeed, palette]);
     for (const page of needed) {
-      const request = {
-        role, name: page.name, indices: page.indices, pixelNeed, palette: palettes[role] ?? null,
-      };
-      const id = hash(JSON.stringify(request)).slice(0, 24);
+      // All playback aliases, surfaces and themes share the same physical
+      // request identity. The page is build-local, so no stale global cache.
+      let entry = page.requests.get(appearance);
+      if (!entry) {
+        const request = { role, name: page.name, indices: page.indices, pixelNeed, palette };
+        entry = { id: hash(JSON.stringify(request)).slice(0, 24), request };
+        page.requests.set(appearance, entry);
+      }
+      const { id, request } = entry;
       if (!demand.has(id)) demand.set(id, request);
       ids.push(id);
     }

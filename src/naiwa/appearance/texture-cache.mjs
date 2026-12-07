@@ -89,27 +89,28 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     frameRecipes.set(request, digest);
     return digest;
   };
+  const pageRecipe = (frame, indices, pixelNeed) =>
+    hash(JSON.stringify([encoderHash, frame, indices, pixelNeed]));
   const recipes = new WeakMap();
   const recipe = (request) => {
-    if (!recipes.has(request)) recipes.set(request, hash(JSON.stringify([
-      encoderHash, frameRecipe(request), request.indices, request.pixelNeed,
-    ])));
+    if (!recipes.has(request)) recipes.set(request,
+      pageRecipe(frameRecipe(request), request.indices, request.pixelNeed));
     return recipes.get(request);
   };
   async function materializeRequestedAtlases() {
     const cacheFile = 'data/profile/wardrobe-cache.json';
     const live = new Set([...wardrobeDemand.values()].map(recipe));
     const valid = new Set(), groups = new Set();
-    for (const { name, pages } of catalog.values())
+    for (const { name, pages } of catalog.values()) {
+      const physicalPages = new Set(pages.values());
       for (const role of ['native', ...Object.keys(appearanceCatalog.roles)]) {
-        const request = { name, role, palette: palettes[role] ?? null };
-        if (role !== 'native') groups.add(frameRecipe(request));
-        const physicalPages = new Set(pages.values());
-        for (const pixelNeed of pixelNeeds) {
+        const frame = frameRecipe({ name, role, palette: palettes[role] ?? null });
+        if (role !== 'native') groups.add(frame);
+        for (const pixelNeed of pixelNeeds)
           for (const page of physicalPages)
-            valid.add(recipe({ ...request, pixelNeed, indices: page.indices }));
-        }
+            valid.add(pageRecipe(frame, page.indices, pixelNeed));
       }
+    }
     const cache = await openDeliveryCache(root, live, valid);
     const { ready } = cache;
     const pending = new Map();

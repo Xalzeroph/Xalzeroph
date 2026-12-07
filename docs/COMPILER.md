@@ -100,3 +100,10 @@ budget. Operator statistics expose hits, shared work, evictions and computed
 bytes; heap compaction bounds stale priority records. Cache policy is not
 part of physical texture identity, so changing admission or eviction does
 not invalidate completed encodings.
+
+Animated delivery assembles immutable raster payloads only into the final
+SVG. Workload inspection uses the same vector program and the exact first
+64 Base64 characters of each embedded definition, sufficient for the
+existing raster-header parser. This preserves the delivered bytes and
+reported dimensions/counts without scanning the compressed pixel payload
+for SVG elements.

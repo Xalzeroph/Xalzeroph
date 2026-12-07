@@ -151,61 +151,42 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
     [...references].map(async ([file, count]) => (await payloads.get(file)).length * count),
   );
   independentBytes += sizes.reduce((sum, size) => sum + size, 0);
+  // Keep raster payloads separate from their markup until assembly.
+  // The inspection projection contains the exact header prefix consumed
+  // by inspectSvg; Base64 tails cannot contain markup or additional headers.
   const definitions = await Promise.all(
-    [...shared.values()].map(
-      async (ref) =>
-        '<image id="' +
-        ref.id +
-        '" width="' +
-        ref.width +
-        '" height="' +
-        ref.height +
-        '" preserveAspectRatio="none" href="' +
-        (await payloads.get(ref.file)) +
-        '"/>',
-    ),
+    [...shared.values()].map(async (ref) => ({
+      prefix: '<image id="' + ref.id + '" width="' + ref.width + '" height="' +
+        ref.height + '" preserveAspectRatio="none" href="',
+      uri: await payloads.get(ref.file),
+    })),
   );
   for (const image of inlineImages.values())
-    definitions.push(
-      '<image id="' +
-        image.id +
-        '" width="' +
-        image.width +
-        '" height="' +
-        image.height +
-        '" href="' +
-        image.uri +
-        '"/>',
-    );
-  if (single) {
-    // The original SVG is already an independent viewport. There is no
-    // fragment selection, nested root, CSS :has or unrelated scene to parse.
-    const svg =
-      scenes[0].replace(
-        /^<svg\b[^>]*>/,
-        (tag) => tag + '<defs>' + definitions.join('') + '</defs>',
-      ) + '\n';
-    return { svg, independentBytes, textures: [...references.keys()].sort() };
-  }
+    definitions.push({
+      prefix: '<image id="' + image.id + '" width="' + image.width +
+        '" height="' + image.height + '" href="',
+      uri: image.uri,
+    });
   const { w, h } = rows[0],
     size = intrinsic ? ' width="' + w + '" height="' + h + '"' : '';
-  // A fragment overrides the intrinsic aspect ratio for width=100%.
-  // Fixed-size native images instead retain an explicit root size.
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"' +
-    size +
-    ' viewBox="0 0 ' +
-    w +
-    ' ' +
-    h +
-    '" text-rendering="geometricPrecision">' +
-    sceneVisibilityStyle +
-    '<defs>' +
-    definitions.join('') +
-    '</defs>' +
-    scenes.join('') +
-    '</svg>\n';
-  return { svg, independentBytes, textures: [...references.keys()].sort() };
+  const body = scenes.join('');
+  const assemble = (headerOnly) => {
+    const defs = '<defs>' + definitions.map(({ prefix, uri }) =>
+      prefix + (headerOnly ? uri.slice(0, uri.indexOf(',') + 1 + 64) : uri) + '"/>',
+    ).join('') + '</defs>';
+    // Preserve the exact independent root and grouped viewBox semantics.
+    if (single) return body.replace(/^<svg\b[^>]*>/, (tag) => tag + defs) + '\n';
+    return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"' +
+      size + ' viewBox="0 0 ' + w + ' ' + h +
+      '" text-rendering="geometricPrecision">' +
+      sceneVisibilityStyle + defs + body + '</svg>\n';
+  };
+  return {
+    svg: assemble(false),
+    inspection: inspectSvg(assemble(true)),
+    independentBytes,
+    textures: [...references.keys()].sort(),
+  };
 }
 
 // Count the physical decode footprint from embedded image headers, without
@@ -371,7 +352,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         bytes: Buffer.byteLength(result.svg),
         independentBytes: result.independentBytes,
         textures: result.textures,
-        ...inspectSvg(result.svg),
+        ...result.inspection,
       };
       assets.recordDelivery(stem, record);
       compiledDocuments++;
