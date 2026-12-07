@@ -184,78 +184,6 @@ const rect = (x, y, w, h, color, op = 1, r = 0) =>
   '"/>';
 const labelLines = (words, x, y, ty, color, step, opt = {}) =>
   words.map((v, i) => text(x, y + i * step, v, ty, color, opt)).join('');
-function seam(d, y) {
-  const { w, p, t } = d,
-    mid = w / 2;
-  const { seam: st } = PROFILE_FRAME_STYLE,
-    r = st.nodeRadius,
-    k = Math.min(p, mid * 0.15),
-    end = w - p;
-  const path =
-    'M' +
-    p +
-    ' ' +
-    y +
-    ' H' +
-    fmt(mid - k) +
-    ' Q' +
-    fmt(mid - k * 0.45) +
-    ' ' +
-    y +
-    ' ' +
-    fmt(mid - r * 2) +
-    ' ' +
-    fmt(y - r) +
-    ' L' +
-    mid +
-    ' ' +
-    fmt(y - r * 2) +
-    ' L' +
-    fmt(mid + r * 2) +
-    ' ' +
-    fmt(y - r) +
-    ' Q' +
-    fmt(mid + k * 0.45) +
-    ' ' +
-    y +
-    ' ' +
-    fmt(mid + k) +
-    ' ' +
-    y +
-    ' H' +
-    end;
-  return (
-    '<g fill="none" stroke-linejoin="round"><path d="' +
-    path +
-    '" stroke="' +
-    t.line +
-    '" stroke-width="' +
-    st.stroke +
-    '" opacity="' +
-    st.opacity +
-    '"/><path d="M' +
-    fmt(mid - r) +
-    ' ' +
-    y +
-    ' L' +
-    mid +
-    ' ' +
-    fmt(y - r) +
-    ' L' +
-    fmt(mid + r) +
-    ' ' +
-    y +
-    ' L' +
-    mid +
-    ' ' +
-    fmt(y + r) +
-    'Z" stroke="' +
-    t.accent +
-    '" stroke-width="' +
-    st.stroke +
-    '" opacity=".85"/></g>'
-  );
-}
 // Transition from the preceding text baseline to the next heading baseline.
 // Include the previous descender and the full next line box, rather than confusing a baseline with a box edge.
 function nextHeading(d, lastBaseline, lastSize = d.ty.note, gap = d.g.section) {
@@ -544,7 +472,6 @@ export {
   dot,
   rect,
   labelLines,
-  seam,
   nextHeading,
   measureText,
   isometricCube,

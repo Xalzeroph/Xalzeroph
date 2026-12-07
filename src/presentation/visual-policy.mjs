@@ -56,7 +56,6 @@ export const PROFILE_FRAME_STYLE = Object.freeze({
     tint: 0.095,
     quiet: 0.12,
   }),
-  seam: Object.freeze({ nodeRadius: 3, stroke: 0.85, opacity: 0.44 }),
 });
 
 // The painted outline and the supporting inner edge share one contour.

@@ -18,7 +18,6 @@ import {
   isometricCube,
   design,
   image,
-  seam,
 } from '../svg/primitives.mjs';
 import { grouped, detailLabel, repositoryTypes } from '../model.mjs';
 import { renderDataPanel } from './analytics.mjs';
@@ -95,7 +94,6 @@ export function createPanelRenderer(model, assets) {
       });
     });
     y += Math.ceil(groups.length / cols) * step;
-    b += seam(d, y);
     y += ty.number + g.group;
     const inventory = [
       [I.publicRepos, 'Public repositories', '公开仓库'],
@@ -136,7 +134,6 @@ export function createPanelRenderer(model, assets) {
         (b += sectionMetric(d, p + (inner * (i + 0.5)) / 3, y, num(v), T(l, en, zh))),
     );
     y += ty.label + g.close + g.group;
-    b += seam(d, y);
     y += ty.heading + g.group;
     // Exact counts, encoded by axonometric solid columns with distinct shapes.
     const head = measureText(
@@ -415,7 +412,6 @@ export function createPanelRenderer(model, assets) {
         y += height + g.fine;
       }
       y += g.close;
-      b += seam(d, y);
       y += g.group;
     }
     return svg(w, Math.ceil(y), detailLabel(l, 'knowledge'), b);
@@ -606,7 +602,6 @@ export function createPanelRenderer(model, assets) {
       y += ty.label + g.close;
       b += labelLines(labs, p, y + ty.note, ty.note, t.muted, g.noteLead);
       y += labs.length * g.noteLead + g.close;
-      b += seam(d, y);
       y += g.group;
     }
     for (const edge of P.projectGraph.repositoryDependencies) {
@@ -821,7 +816,6 @@ export function createPanelRenderer(model, assets) {
         );
         y += ty.note + g.close;
       }
-      b += seam(d, y);
       y += g.group;
     }
     if (!node.references) {
@@ -936,7 +930,6 @@ export function createPanelRenderer(model, assets) {
       for (const [i, [v, en, zh]] of items.entries())
         b += sectionMetric(d, p + (inner * (i + 0.5)) / items.length, y, num(v), T(l, en, zh));
       y += ty.label + g.close + g.close;
-      b += seam(d, y);
       y += ty.heading + g.close;
     }
     return svg(w, Math.ceil(y - g.headingLead + g.close), T(l, 'Community', '社区'), b);
