@@ -402,7 +402,7 @@
 
 <a name="impact"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-2e57393cd28b-97c3e3c34b975b6afe4c.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-07f42d139c72-c86e147e23cd90635819.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-e0afb1c26abc-9ee3aaa9c7086ce7b760.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-05012d9b982b-2decf201ae2fae80798f.svg" width="100%" alt="03 · Impact"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-2e57393cd28b-54791079be8008c78cb7.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-07f42d139c72-f22c1e687e953d8d7460.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-e0afb1c26abc-9ee3aaa9c7086ce7b760.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-05012d9b982b-2decf201ae2fae80798f.svg" width="100%" alt="03 · Impact"></picture></h2>
 
 <blockquote>
 <p align="center">
@@ -446,7 +446,7 @@
 
 <a name="evolution"></a>
 
-<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-5483824a3897-60b7ad202d9b4e9a38fa.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-4e56eb622220-97911d29e3a8ea7105b4.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-518df4f02575-77066c88d22411509adc.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-4d905ca30105-4848a4b84f6f2e47ccca.svg" width="100%" alt="04 · Evolution"></picture></h2>
+<h2 align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-5483824a3897-60b7ad202d9b4e9a38fa.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-4e56eb622220-97911d29e3a8ea7105b4.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-518df4f02575-86a0cd70e39cbc07a1b3.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-4d905ca30105-c47cd6d5575b5e6d259f.svg" width="100%" alt="04 · Evolution"></picture></h2>
 
 <blockquote>
 <p align="center">
@@ -460,7 +460,7 @@
 
 <p align="center">
 <a href="https://xalzeroph.github.io/archive.html">
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-3cf949c837b1-08d6875244f3d333e959.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-45d17221499c-d67e7af17de0679ebe70.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/history-overview-en-desktop-dark.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/history-overview-en-desktop-light.svg" width="100%" alt="Project history"></picture>
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-3cf949c837b1-515c0dc295cf41f3ca87.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-45d17221499c-94a7982077ec12a7e100.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/history-overview-en-desktop-dark.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/history-overview-en-desktop-light.svg" width="100%" alt="Project history"></picture>
 </a>
 </p>
 
@@ -666,7 +666,7 @@
 
 <p align="center">
 <a href="https://xalzeroph.github.io/arcade.html?scene=theory#spatial">
-<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-4c56e7f2c79c-238f26ee8af3661b0051.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-7793cd0745e0-6309fd7a06ae564421c9.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-defa1e709899-02250027da42c68010a0.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-cf4488a8ad1c-9a74298627deebf0c7dc.svg" width="100%" alt="Knowledge structure · interactive view"></picture>
+<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-4c56e7f2c79c-9505d60f48d72dbc6b0b.svg"><source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-7793cd0745e0-53a0187fb1e05fedb485.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-defa1e709899-02250027da42c68010a0.svg"><img loading="lazy" decoding="async" src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/refs/heads/main/assets/atelier/delivery-naiwa-cf4488a8ad1c-9a74298627deebf0c7dc.svg" width="100%" alt="Knowledge structure · interactive view"></picture>
 </a>
 </p>
 
