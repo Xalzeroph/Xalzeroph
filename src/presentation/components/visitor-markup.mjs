@@ -1,5 +1,6 @@
 import { T, esc } from '../svg/primitives.mjs';
-import { picture, semanticItem, inlineFields } from '../readme/markup.mjs';
+import { picture, nativeArt, semanticLink, semanticItem, inlineFields } from '../readme/markup.mjs';
+import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 import { interactionCatalog, reactionLabels, subtitle } from '../../domain/visitor/state.mjs';
 const t = (l, en, zh) => T(l, en, zh);
 const byKind = new Map(interactionCatalog.map((c) => [c[0], c]));
@@ -122,7 +123,10 @@ export function traceControls(l, I, s) {
   const entries = traceEntries(l, s);
   const controls = [
     inlineFields([
-      '<strong>' + semanticItem('comment', entries[0].action, url + '#issue-comment-box') + '</strong>',
+      semanticLink(
+        nativeArt('living-traces-comment-' + l, entries[0].action, null, PROFILE_NATIVE_LAYOUT.brandRail.height),
+        url + '#issue-comment-box',
+      ),
       semanticItem('link-external', t(l, 'View discussion', '查看讨论'), url),
     ]),
   ];
@@ -137,7 +141,7 @@ export function traceControls(l, I, s) {
       : '';
     controls.push(inlineFields([identity, response, feedback]));
   }
-  return '<p id="living-traces-controls" align="center">' + controls.join('<br>') + '</p>';
+  return '<p id="living-traces-controls" align="right">' + controls.join('<br>') + '</p>';
 }
 
 export function livingTracesSection(l, I, s) {
@@ -150,9 +154,9 @@ export function livingTracesSection(l, I, s) {
       e.login, e.date, e.summary, e.context, e.reactions,
     ]),
   ].filter(Boolean).join(' · ');
-  return '<p id="living-traces" align="center">' +
-    picture('living-traces-card-' + l, alt, '', { inline: true }) +
-    '</p>\n' + traceControls(l, I, s);
+  return '<table id="living-traces" align="center" width="100%"><tbody><tr><td width="100%">\n' +
+    '<p align="center">' + picture('living-traces-card-' + l, alt, '', { inline: true }) +
+    '</p>\n' + traceControls(l, I, s) + '\n</td></tr></tbody></table>';
 }
 
 export function colonyLife(world, summary) {

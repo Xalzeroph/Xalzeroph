@@ -112,7 +112,8 @@ export function visibleSurfaces(markup, byName, seed) {
     }
     // A native table is the sole habitat for its contents. Nested pictures
     // retain their authored geometry, links and baseline alignment.
-    if (tables.length) continue;
+    const editorial = tables.at(-1)?.editorial;
+    if (tables.length && !editorial) continue;
     const variants = pictureVariants(tag),
       img = tag.match(/<img\b[^>]*>/)?.[0] || '';
     if (
@@ -129,8 +130,8 @@ export function visibleSurfaces(markup, byName, seed) {
       !/\bheight="/.test(img) &&
       new Set(variants.map((v) => v.name)).size === variants.length;
     const traceCard = variants.every((v) => v.name.startsWith('living-traces-card-'));
-    if (traceCard && !wide) continue;
-    if (wide && !depth && !tables.length) {
+    if ((traceCard && !wide) || (editorial && !traceCard)) continue;
+    if (wide && !depth && (!tables.length || editorial)) {
       full.push({
         at,
         end,

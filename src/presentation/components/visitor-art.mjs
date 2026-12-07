@@ -1,7 +1,9 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
+import { PROFILE_TYPOGRAPHY, PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
+import { octicon } from '../icons/render.mjs';
+import { labelUnits } from '../typography/measure.ts';
 import { resourceGlyph, resourceGlyphDefs } from '../../naiwa/world/resources.mjs';
 import { readFileSync } from 'node:fs';
 import { hash } from '../../core/hash.ts';
@@ -445,6 +447,23 @@ export function traceCardLayout(l, theme, mobile, s) {
     py = Math.min((h - ph) / 2, p + g.close);
   return { d, rows, h, portrait: { x: px, y: py, w: pw, h: ph } };
 }
+// The independent native link uses the same organic pigments as the scene.
+export function traceCommentArt(locale, theme, state) {
+  const { t } = colonyTheme(theme, false);
+  const label = traceEntries(locale, state)[0].action;
+  const { brandRail: rail, brandGlyphSize: size } = PROFILE_NATIVE_LAYOUT;
+  const x = rail.padding + size + rail.gap;
+  const w = Math.ceil(x + labelUnits(label) * rail.fontSize + rail.padding);
+  const h = rail.height;
+  const body = '<rect x=".75" y=".75" width="' + (w - 1.5) +
+    '" height="' + (h - 1.5) + '" rx="' + rail.radius +
+    '" fill="' + t.pigment.light + '" fill-opacity=".15" stroke="' +
+    t.accent + '" stroke-opacity=".75" stroke-width="1.5"/>' +
+    octicon('comment', rail.padding, (h - size) / 2, size, t.accent) +
+    text(x, h / 2 + rail.fontSize * .35, label, rail.fontSize, t.accent, { weight: 650 });
+  return svg(w, h, label, body);
+}
+
 export function traceCardGeometry(layout) {
   const { d, h, portrait } = layout;
   return svg(d.w, h, '', colonyFrame(d, h, portrait));

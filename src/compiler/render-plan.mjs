@@ -2,6 +2,7 @@ import {
   traceCardLayout,
   traceCardArt,
   traceCardGeometry,
+  traceCommentArt,
   portraitInput,
 } from '../presentation/components/visitor-art.mjs';
 import { LOCALES, THEMES, VIEWPORTS, variantName } from '../presentation/layout/variants.mjs';
@@ -171,6 +172,13 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
 // dimensions of heading, invitation or message bands.
 export function registerTraceCardJobs(jobs, state) {
   if (!state?.issue) return;
+  for (const theme of THEMES)
+    for (const locale of LOCALES)
+      jobs.push({
+        name: 'living-traces-comment-' + locale + '-' + theme + '.svg',
+        input: hash(JSON.stringify([portraitInput, locale, theme])),
+        render: () => traceCommentArt(locale, theme, state),
+      });
   for (const theme of THEMES)
     for (const viewport of VIEWPORTS)
       for (const locale of LOCALES) {

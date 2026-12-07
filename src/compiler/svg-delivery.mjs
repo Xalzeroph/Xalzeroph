@@ -597,27 +597,18 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   };
 }
 
-// The opening artwork owns the highest fetch priority. Living Traces
-// loads eagerly at normal priority; all other local images are demand-driven.
-// Use the existing semantic section boundary, not generated asset names.
+// Only the opening artwork is eager. Subsequent images use the browser's
+// native lazy-loading scheduler and cannot compete at high fetch priority.
 function prioritizeProfileImages(markup) {
   let first = true;
-  const annotate = (tag, traces = false) => {
+  return markup.replace(/<img\b[^>]*>/g, (tag) => {
     if (!tag.includes('/assets/atelier/')) return tag;
     const attributes = first
       ? ' loading="eager" fetchpriority="high"'
-      : traces
-        ? ' loading="eager" fetchpriority="auto" decoding="async"'
-        : ' loading="lazy" fetchpriority="low" decoding="async"';
+      : ' loading="lazy" fetchpriority="low" decoding="async"';
     first = false;
     return tag.replace(/^<img\b/, '<img' + attributes);
-  };
-  return markup.replace(
-    /<p\b[^>]*\bid="living-traces"[^>]*>[\s\S]*?<\/p>|<img\b[^>]*>/g,
-    (part) => part.startsWith('<img')
-      ? annotate(part)
-      : part.replace(/<img\b[^>]*>/g, (tag) => annotate(tag, true)),
-  );
+  });
 }
 
 // Preserve relative references while composing previews, and address the
