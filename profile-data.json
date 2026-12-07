@@ -1,6 +1,6 @@
 {
   "schemaVersion": 14,
-  "snapshotHash": "f5dd74ce1657423b1417b15e6e17a09735e31b98d7a00cf4c87616b8df83920c",
+  "snapshotHash": "695dc2150c3cea0d17f5998b2d5cd4c3e38367469d32efe3e47c7ccd7e9b9136",
   "identity": {
     "login": "Xalzeroph",
     "name": "Zihan Xu",
@@ -119,7 +119,7 @@
     "building": {
       "repository": "DSPStudio",
       "url": "https://github.com/Xalzeroph/DSPStudio",
-      "pushedAt": "2026-12-07T16:57:40Z",
+      "pushedAt": "2026-12-07T17:21:42Z",
       "language": "Python",
       "stars": 0
     },
@@ -149,9 +149,9 @@
       "languageDiversity": 0.24919489745323128,
       "repositoryConcentration": 0.36,
       "repositoryActivity": 0.5,
-      "contributionBurstiness": 0.7431289929100833,
-      "contributionMomentum": 0.9997076272668435,
-      "activityIntensity": 0.7467386535076335,
+      "contributionBurstiness": 0.7430879496951694,
+      "contributionMomentum": 0.9997077622842132,
+      "activityIntensity": 0.7468793151793802,
       "continuity": 0.13972602739726028,
       "collaborationBreadth": 0.8646647167633873,
       "collaborationIntensity": 0.9069855107893365,
@@ -161,9 +161,9 @@
     "motionDna": {
       "hero": {
         "seed": "dda0654c",
-        "energy": 0.717337,
-        "amplitudeScale": 1.127434,
-        "durationScale": 0.898156,
+        "energy": 0.717376,
+        "amplitudeScale": 1.127445,
+        "durationScale": 0.898146,
         "composition": {
           "centerX": 0.4966,
           "centerY": 0.4964,
@@ -229,14 +229,14 @@
       },
       "open": {
         "seed": "57c780fc",
-        "energy": 0.851417,
-        "amplitudeScale": 1.108736,
-        "durationScale": 0.894093,
+        "energy": 0.851448,
+        "amplitudeScale": 1.108744,
+        "durationScale": 0.894086,
         "composition": {
           "centerX": 0.5901,
           "centerY": 0.5776,
           "rotationDirection": 1,
-          "baseRotation": -11.111,
+          "baseRotation": -11.11,
           "eccentricity": 0.6872,
           "dustDensity": 0.8895,
           "starDensity": 0.7732,
@@ -246,15 +246,15 @@
       },
       "observatory": {
         "seed": "72ba9dc4",
-        "energy": 0.581014,
-        "amplitudeScale": 1.046994,
-        "durationScale": 0.956985,
+        "energy": 0.581049,
+        "amplitudeScale": 1.047003,
+        "durationScale": 0.956976,
         "composition": {
           "centerX": 0.4026,
           "centerY": 0.4159,
           "rotationDirection": 1,
-          "baseRotation": 22.043,
-          "eccentricity": 0.6086,
+          "baseRotation": 22.044,
+          "eccentricity": 0.6087,
           "dustDensity": 0.7881,
           "starDensity": 0.7419,
           "glow": 0.5658,
@@ -263,9 +263,9 @@
       },
       "activity": {
         "seed": "89d1e361",
-        "energy": 0.831232,
-        "amplitudeScale": 1.117764,
-        "durationScale": 0.891288,
+        "energy": 0.831249,
+        "amplitudeScale": 1.117768,
+        "durationScale": 0.891284,
         "composition": {
           "centerX": 0.4109,
           "centerY": 0.4234,
@@ -280,14 +280,14 @@
       },
       "long": {
         "seed": "375924fa",
-        "energy": 0.371882,
-        "amplitudeScale": 0.991942,
-        "durationScale": 1.009641,
+        "energy": 0.371939,
+        "amplitudeScale": 0.991957,
+        "durationScale": 1.009626,
         "composition": {
           "centerX": 0.6067,
           "centerY": 0.5896,
           "rotationDirection": -1,
-          "baseRotation": 3.109,
+          "baseRotation": 3.11,
           "eccentricity": 0.5137,
           "dustDensity": 0.7203,
           "starDensity": 0.6643,
@@ -299,8 +299,8 @@
     "focus": {
       "policy": "relative-domain-energy-v1",
       "weights": {
-        "research": 0.8283,
-        "systems": 0.5698,
+        "research": 0.8282,
+        "systems": 0.5697,
         "open": 1,
         "observatory": 0.7293,
         "activity": 0.9798,
@@ -332,9 +332,9 @@
       "diagnostics": {
         "systems": {
           "count": 6,
-          "coverage": 0.8721172961459873,
-          "entropy": 0.9594529686594868,
-          "targetCoverage": 0.9335124749855179
+          "coverage": 0.872116475185781,
+          "entropy": 0.9594517158747135,
+          "targetCoverage": 0.9335122745399542
         },
         "languages": {
           "count": 1,
@@ -350,27 +350,27 @@
         },
         "recentRepositories": {
           "count": 7,
-          "coverage": 0.9806689751635423,
-          "entropy": 0.9340576591850218,
-          "targetCoverage": 0.9294492254696035
+          "coverage": 0.9806696871887123,
+          "entropy": 0.9340525747869126,
+          "targetCoverage": 0.9294484119659061
         },
         "contributorProjects": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9932475437816521,
-          "targetCoverage": 0.9389196070050644
+          "entropy": 0.993246690042078,
+          "targetCoverage": 0.9389194704067325
         },
         "collaborationRepositories": {
           "count": 3,
           "coverage": 1,
-          "entropy": 0.9919420348759682,
-          "targetCoverage": 0.938710725580155
+          "entropy": 0.9919413137066254,
+          "targetCoverage": 0.9387106101930601
         },
         "collaborationPullRequests": {
           "count": 4,
-          "coverage": 0.8997128897753567,
-          "entropy": 0.7367713491769518,
-          "targetCoverage": 0.8978834158683123
+          "coverage": 0.8997126535425989,
+          "entropy": 0.7367717664956819,
+          "targetCoverage": 0.8978834826393092
         },
         "releases": {
           "count": 4,
@@ -628,7 +628,7 @@
         "license": "Apache-2.0",
         "homepage": "https://xalzeroph.github.io/",
         "createdAt": "2026-12-05T19:46:04Z",
-        "pushedAt": "2026-12-07T17:16:21Z",
+        "pushedAt": "2026-12-07T17:57:22Z",
         "stars": 1,
         "forks": 0,
         "archived": false,
@@ -666,13 +666,13 @@
         "forks": 0,
         "subscribers": 0,
         "openIssues": 0,
-        "sizeKiB": 359,
+        "sizeKiB": 3129,
         "defaultBranch": "main",
         "hasIssues": true,
         "hasDiscussions": false,
         "isTemplate": false,
         "createdAt": "2026-12-07T15:35:09Z",
-        "pushedAt": "2026-12-07T16:57:40Z",
+        "pushedAt": "2026-12-07T17:21:42Z",
         "updatedAt": "2026-12-07T15:35:22Z",
         "homepage": "",
         "license": ""
@@ -949,7 +949,7 @@
       "from": "2025-12-08T00:00:00.000Z",
       "to": "2026-12-07T23:59:59.000Z",
       "summary": {
-        "total": 2472,
+        "total": 2473,
         "activeDays": 51,
         "maxDay": 491,
         "longestStreak": 15
@@ -2413,7 +2413,7 @@
         ],
         [
           "2026-12-07",
-          229
+          230
         ]
       ]
     },
@@ -3909,7 +3909,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "description": "Your lightweight open-source personal agent.",
             "language": "Python",
-            "stars": 50614,
+            "stars": 50615,
             "forks": 8816,
             "topics": [
               "agent-framework",
@@ -3941,8 +3941,8 @@
             "lastPullRequestNumber": 5867,
             "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
             "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-            "adoptionSignal": 59430,
-            "impactScore": 623.90952
+            "adoptionSignal": 59431,
+            "impactScore": 623.902263
           },
           {
             "repository": "OpenHands/OpenHands",
@@ -3951,7 +3951,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "description": "🙌 OpenHands: AI-Driven Development",
             "language": "TypeScript",
-            "stars": 95070,
+            "stars": 95072,
             "forks": 12774,
             "topics": [
               "agent",
@@ -3972,8 +3972,8 @@
             "lastPullRequestNumber": 17544,
             "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
             "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-            "adoptionSignal": 107844,
-            "impactScore": 544.388311
+            "adoptionSignal": 107846,
+            "impactScore": 544.381742
           },
           {
             "repository": "isaac-sim/IsaacLab",
@@ -3983,7 +3983,7 @@
             "description": "Unified framework for robot learning with multi-physics/renderer support",
             "language": "Python",
             "stars": 8805,
-            "forks": 4050,
+            "forks": 4049,
             "topics": [
               "isaac-sim",
               "omniverse-kit-extension",
@@ -3991,15 +3991,15 @@
               "robotics"
             ],
             "archived": false,
-            "pushedAt": "2026-12-07T16:48:16Z",
+            "pushedAt": "2026-12-07T17:21:12Z",
             "mergedPullRequests": 2,
             "firstMergedAt": "2026-09-21T07:06:59Z",
             "lastMergedAt": "2026-09-22T07:44:12Z",
             "lastPullRequestNumber": 7893,
             "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
             "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-            "adoptionSignal": 12855,
-            "impactScore": 462.133689
+            "adoptionSignal": 12854,
+            "impactScore": 462.119303
           }
         ]
       },
@@ -4009,7 +4009,7 @@
           "url": "https://github.com/PrismarineJS/mineflayer",
           "language": "JavaScript",
           "languageColor": "#f1e05a",
-          "stars": 7847,
+          "stars": 7848,
           "commits": 0,
           "pullRequests": 10,
           "reviews": 0,
@@ -4031,7 +4031,7 @@
           "url": "https://github.com/HKUDS/nanobot",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 50614,
+          "stars": 50615,
           "commits": 6,
           "pullRequests": 2,
           "reviews": 0,
@@ -4064,7 +4064,7 @@
           "url": "https://github.com/OpenHands/OpenHands",
           "language": "TypeScript",
           "languageColor": "#3178c6",
-          "stars": 95070,
+          "stars": 95072,
           "commits": 0,
           "pullRequests": 2,
           "reviews": 0,
@@ -4086,7 +4086,7 @@
           "url": "https://github.com/browser-use/jev-ultrafast",
           "language": "Python",
           "languageColor": "#3572A5",
-          "stars": 24887,
+          "stars": 24888,
           "commits": 0,
           "pullRequests": 1,
           "reviews": 0,
@@ -6864,7 +6864,7 @@
       "score": 1.25,
       "repositoryCount": 1,
       "stars": 0,
-      "latest": 1796662660000,
+      "latest": 1796664102000,
       "repositories": [
         "DSPStudio"
       ],
@@ -7525,7 +7525,7 @@
           "forks": 0,
           "subscribers": 0,
           "openIssues": 0,
-          "pushedAt": "2026-12-07T16:57:40Z",
+          "pushedAt": "2026-12-07T17:21:42Z",
           "updatedAt": "2026-12-07T15:35:22Z",
           "createdAt": "2026-12-07T15:35:09Z"
         },
@@ -7605,7 +7605,7 @@
         "stars": 13,
         "forks": 4,
         "active30": 4,
-        "contributions365": 2472,
+        "contributions365": 2473,
         "activeDays365": 51,
         "releases": 4,
         "externalPullRequests": 5
@@ -7970,11 +7970,11 @@
         "forksPerDay": 0
       },
       "activity": {
-        "contributionDensity": 6.772603,
+        "contributionDensity": 6.775342,
         "activeDayRatio": 0,
         "burstiness": 0,
         "activeRepositoryRatio": 0.5,
-        "medianRepositoryInactivityDays": 33.154
+        "medianRepositoryInactivityDays": 33.182
       },
       "diversity": {
         "languageEntropy": 0.249195,
@@ -7984,7 +7984,7 @@
       "portfolio": {
         "starGini": 0.432692,
         "topRepositoryStarShare": 0.384615,
-        "weightedAgeDays": 75.861,
+        "weightedAgeDays": 75.89,
         "repositories": 8,
         "nextStarMilestone": 25,
         "epochs": [
@@ -8005,27 +8005,27 @@
         "releases365": 4
       },
       "collaboration": {
-        "externalityRatio": 0.002019,
+        "externalityRatio": 0.002018,
         "indexedExternalPullRequests": 5
       },
       "workflowHealth": {
         "repositoriesObserved": 4,
-        "completed": 29,
-        "successes": 22,
+        "completed": 30,
+        "successes": 23,
         "failures": 6,
-        "successRate": 0.758621,
+        "successRate": 0.766667,
         "byRepository": [
           {
             "repository": "DSPStudio",
-            "sample": 3,
-            "completed": 3,
-            "successes": 3,
+            "sample": 4,
+            "completed": 4,
+            "successes": 4,
             "failures": 0,
             "successRate": 1,
             "latestStatus": "completed",
             "latestConclusion": "success",
-            "latestAt": "2026-12-07T16:58:27Z",
-            "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47872856529"
+            "latestAt": "2026-12-07T17:22:37Z",
+            "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47877813749"
           },
           {
             "repository": "Noetrium",
@@ -8102,35 +8102,35 @@
       "repositoryMomentum": [
         {
           "repository": "Structologics",
-          "score": 0.679306
+          "score": 0.679178
         },
         {
           "repository": "MCFig",
-          "score": 0.661231
+          "score": 0.661105
         },
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.653387
+          "score": 0.653268
         },
         {
           "repository": "DSPStudio",
-          "score": 0.622518
+          "score": 0.625267
         },
         {
           "repository": "Charterion",
-          "score": 0.525033
+          "score": 0.524964
         },
         {
           "repository": "Noetrium",
-          "score": 0.522353
+          "score": 0.52227
         },
         {
           "repository": "AnchorBell",
-          "score": 0.487
+          "score": 0.486931
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.256298
+          "score": 0.256273
         }
       ]
     },
@@ -8153,28 +8153,31 @@
             "numpy",
             "pyqtgraph",
             "pyside6",
+            "python-docx",
+            "pywavelets",
+            "scikit-image",
             "scipy",
             "torch"
           ],
           "sourceTree": {
-            "sha": "062e8412e8235212d754403dd60b6411526feeca",
-            "files": 39,
-            "bytes": 1739213,
+            "sha": "dd5f54064af5867dd326c87b692b4cba076109c2",
+            "files": 45,
+            "bytes": 2140826,
             "groups": [
               {
                 "path": "src",
-                "files": 25,
-                "bytes": 135784
+                "files": 28,
+                "bytes": 184787
               },
               {
                 "path": "docs",
-                "files": 8,
-                "bytes": 1533249
+                "files": 10,
+                "bytes": 1867043
               },
               {
                 "path": ".",
-                "files": 5,
-                "bytes": 69383
+                "files": 6,
+                "bytes": 88199
               },
               {
                 "path": ".github",
@@ -8187,8 +8190,8 @@
           "manifests": [
             {
               "path": "pyproject.toml",
-              "sha": "53c128248282d1a43c9e06f8944b981890bf5f10",
-              "size": 879,
+              "sha": "38d9649927d98c64fe5a3410c85e080d89429d7a",
+              "size": 959,
               "ecosystem": "pypi",
               "package": "dspstudio",
               "parsed": true
@@ -8199,22 +8202,22 @@
           "subscribers": 0,
           "openIssues": 0,
           "workflowHealth": {
-            "sample": 3,
-            "completed": 3,
-            "successes": 3,
+            "sample": 4,
+            "completed": 4,
+            "successes": 4,
             "failures": 0,
             "successRate": 1,
             "latestStatus": "completed",
             "latestConclusion": "success",
-            "latestAt": "2026-12-07T16:58:27Z",
-            "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47872856529"
+            "latestAt": "2026-12-07T17:22:37Z",
+            "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47877813749"
           },
           "createdAt": "2026-12-07T15:35:09Z",
-          "pushedAt": "2026-12-07T16:57:40Z",
+          "pushedAt": "2026-12-07T17:21:42Z",
           "physics": {
             "mass": 1,
-            "luminosity": 0.999883,
-            "orbitRadius": 0.613762,
+            "luminosity": 0.999784,
+            "orbitRadius": 0.613774,
             "orbitPhase": 0.99702,
             "spectralClass": "Python",
             "halo": 0
@@ -8288,8 +8291,8 @@
           "pushedAt": "2026-12-04T19:20:31Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.976002,
-            "orbitRadius": 0.53664,
+            "luminosity": 0.97577,
+            "orbitRadius": 0.536665,
             "orbitPhase": 0.29166,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8373,8 +8376,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.386294,
-            "luminosity": 0.958504,
-            "orbitRadius": 0.512013,
+            "luminosity": 0.958275,
+            "orbitRadius": 0.512037,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.267949
@@ -8461,8 +8464,8 @@
           "pushedAt": "2026-11-26T09:13:25Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.909855,
-            "orbitRadius": 0.543981,
+            "luminosity": 0.909638,
+            "orbitRadius": 0.544006,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8800,8 +8803,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.632488,
-            "orbitRadius": 0.578401,
+            "luminosity": 0.632337,
+            "orbitRadius": 0.578422,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -8937,8 +8940,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.523825,
-            "orbitRadius": 0.52701,
+            "luminosity": 0.5237,
+            "orbitRadius": 0.527026,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -9055,8 +9058,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 3.639057,
-            "luminosity": 0.523817,
-            "orbitRadius": 0.472516,
+            "luminosity": 0.523692,
+            "orbitRadius": 0.47253,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.5
@@ -9173,8 +9176,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.19157,
-            "orbitRadius": 0.653943,
+            "luminosity": 0.191525,
+            "orbitRadius": 0.653953,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -9185,11 +9188,11 @@
         {
           "source": "DSPStudio",
           "target": "vehicle-window-restoration",
-          "weight": 0.356667,
+          "weight": 0.349333,
           "signals": {
             "topic": 0,
             "technology": 1,
-            "dependency": 0.1667,
+            "dependency": 0.1333,
             "lexical": 0,
             "language": 1
           }
@@ -9197,11 +9200,11 @@
         {
           "source": "DSPStudio",
           "target": "math_modeling-agent",
-          "weight": 0.278824,
+          "weight": 0.273,
           "signals": {
             "topic": 0,
             "technology": 0.6667,
-            "dependency": 0.1765,
+            "dependency": 0.15,
             "lexical": 0,
             "language": 1
           }
@@ -9245,11 +9248,11 @@
         {
           "source": "DSPStudio",
           "target": "Structologics",
-          "weight": 0.258333,
+          "weight": 0.254667,
           "signals": {
             "topic": 0,
             "technology": 0.6667,
-            "dependency": 0.0833,
+            "dependency": 0.0667,
             "lexical": 0,
             "language": 1
           }
@@ -10181,6 +10184,21 @@
         },
         {
           "source": "DSPStudio",
+          "target": "pypi:python-docx",
+          "manifest": "pyproject.toml"
+        },
+        {
+          "source": "DSPStudio",
+          "target": "pypi:pywavelets",
+          "manifest": "pyproject.toml"
+        },
+        {
+          "source": "DSPStudio",
+          "target": "pypi:scikit-image",
+          "manifest": "pyproject.toml"
+        },
+        {
+          "source": "DSPStudio",
           "target": "pypi:scipy",
           "manifest": "pyproject.toml"
         },
@@ -10561,43 +10579,43 @@
       "contract": "profile-change-graph-v1",
       "domains": {
         "identity": {
-          "hash": "4c081158fa039cd5f2de36030b55f09d73c8b2ce5a366f87540ed83744c82af8",
-          "previousHash": "4239e0713e68dfbc03f436eb8fdcac1dbe676832379540c123500c2fb2b1519b",
+          "hash": "2f8d401c62fca1fc2d4f3566f3c77a37fb65756d23929a4fcfd755d7640149d6",
+          "previousHash": "4c081158fa039cd5f2de36030b55f09d73c8b2ce5a366f87540ed83744c82af8",
           "changed": true
         },
         "portfolio": {
-          "hash": "30e73a325ef73db3e3aa544a0d2e90456446accb381b2af3ad923548f866d217",
-          "previousHash": "89595744deace167164cda474a3230eb48d975940d5dce3c69a13f57563176d4",
+          "hash": "1b5aac9792d655ff320f70016678f701d0cd5b5a2c7acb44b2709a3a508d865a",
+          "previousHash": "30e73a325ef73db3e3aa544a0d2e90456446accb381b2af3ad923548f866d217",
           "changed": true
         },
         "research": {
-          "hash": "8a42f9aead09fc7f90e922f5496ab333f2940eb45fc38ac521d881a52a007d68",
-          "previousHash": "2d347451427fa54c0084f804ff1dbc94a29f7b11a085b65a6ff06f1b3a6e0553",
+          "hash": "4e3ac732263ceb7380a58adc5139d4506d1a40886386efa5a55cbe939b34a243",
+          "previousHash": "8a42f9aead09fc7f90e922f5496ab333f2940eb45fc38ac521d881a52a007d68",
           "changed": true
         },
         "openSource": {
-          "hash": "2f54625abe27a511d6a1be356b780ca2dbd67c5b2fbd2f6fe07a059610c3b25f",
-          "previousHash": "35582def032f8862bbbb1820fbd57bd71bc14e8d0754ac7ba532f2b66e434196",
+          "hash": "48cd1ffc796290fe9ec9f4a35c7520966cebd5f6f1f35bf13dc6d60575812b85",
+          "previousHash": "2f54625abe27a511d6a1be356b780ca2dbd67c5b2fbd2f6fe07a059610c3b25f",
           "changed": true
         },
         "activity": {
-          "hash": "946d48152636008b6c581f692c666bd4c0987760131f1f7d21acf9b6f4e1dd47",
-          "previousHash": "c16b8be1c6a945ebb686bfdce6bf5055f822ad75bb85dd5c60e945237634c92c",
+          "hash": "e68593de80534a58b0cbf7ed27851b088c30a4725a22b4f7d57d1321e31299c0",
+          "previousHash": "946d48152636008b6c581f692c666bd4c0987760131f1f7d21acf9b6f4e1dd47",
           "changed": true
         },
         "adoption": {
           "hash": "b5786394f3bd35bc3b23fc3bc0f5a51633f7cb72e350d02187850b64a8ffcd9f",
-          "previousHash": "0e19eb493986a4fa091004d4f5df5ee3285a58f5c8a77b9c74c18afdaa1dc718",
-          "changed": true
+          "previousHash": "b5786394f3bd35bc3b23fc3bc0f5a51633f7cb72e350d02187850b64a8ffcd9f",
+          "changed": false
         },
         "archive": {
-          "hash": "f07d49cc5f06143a04df89b74c0f7dbb20ecc33e9fe8057b5e380c82be3d00e5",
-          "previousHash": "a8aa815c968119df4753a53bce8e2af7723d0c2fa65034dfb3be9649a5637103",
+          "hash": "0bee6d42b2971536b9f3a8ad0520b12945219ffca9fc0f25d16862791a178412",
+          "previousHash": "f07d49cc5f06143a04df89b74c0f7dbb20ecc33e9fe8057b5e380c82be3d00e5",
           "changed": true
         },
         "navigation": {
-          "hash": "91304fc1483e0e7d7ea1a08c4a396681fa34c4e5a105855f1f257ea72b5ef821",
-          "previousHash": "ad73db2c6b1d5a041e20d55f6f9aa7a74d4634c2834af2d4a59db5f4317171a8",
+          "hash": "92abdc21d4b6081a28d22ed6baa7038f96a08f01e1b4d59b65779a2b49bdc29f",
+          "previousHash": "91304fc1483e0e7d7ea1a08c4a396681fa34c4e5a105855f1f257ea72b5ef821",
           "changed": true
         }
       },
@@ -10607,7 +10625,6 @@
         "research",
         "openSource",
         "activity",
-        "adoption",
         "archive",
         "navigation"
       ]
@@ -12270,7 +12287,7 @@
           "stars": 13,
           "forks": 4,
           "active30": 4,
-          "contributions365": 2472,
+          "contributions365": 2473,
           "activeDays365": 51,
           "releases": 4,
           "externalPullRequests": 5,
@@ -12490,7 +12507,7 @@
         "starDelta": 1,
         "followerDelta": 1,
         "peakStars": 13,
-        "peakContributions365": 2472
+        "peakContributions365": 2473
       },
       "latestYear": {
         "period": "2026",
@@ -12662,7 +12679,7 @@
           "stars": 13,
           "forks": 4,
           "active30": 4,
-          "contributions365": 2472,
+          "contributions365": 2473,
           "activeDays365": 51,
           "releases": 4,
           "externalPullRequests": 5,
@@ -12898,14 +12915,17 @@
           "numpy",
           "pyqtgraph",
           "pyside6",
+          "python-docx",
+          "pywavelets",
+          "scikit-image",
           "scipy",
           "torch"
         ],
         "manifests": [
           {
             "path": "pyproject.toml",
-            "sha": "53c128248282d1a43c9e06f8944b981890bf5f10",
-            "size": 879,
+            "sha": "38d9649927d98c64fe5a3410c85e080d89429d7a",
+            "size": 959,
             "ecosystem": "pypi",
             "package": "dspstudio",
             "parsed": true
@@ -12939,6 +12959,21 @@
           },
           {
             "ecosystem": "pypi",
+            "name": "python-docx",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "pywavelets",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
+            "name": "scikit-image",
+            "path": "pyproject.toml"
+          },
+          {
+            "ecosystem": "pypi",
             "name": "scipy",
             "path": "pyproject.toml"
           },
@@ -12949,24 +12984,24 @@
           }
         ],
         "sourceTree": {
-          "sha": "062e8412e8235212d754403dd60b6411526feeca",
-          "files": 39,
-          "bytes": 1739213,
+          "sha": "dd5f54064af5867dd326c87b692b4cba076109c2",
+          "files": 45,
+          "bytes": 2140826,
           "groups": [
             {
               "path": "src",
-              "files": 25,
-              "bytes": 135784
+              "files": 28,
+              "bytes": 184787
             },
             {
               "path": "docs",
-              "files": 8,
-              "bytes": 1533249
+              "files": 10,
+              "bytes": 1867043
             },
             {
               "path": ".",
-              "files": 5,
-              "bytes": 69383
+              "files": 6,
+              "bytes": 88199
             },
             {
               "path": ".github",
@@ -12977,15 +13012,15 @@
         },
         "references": null,
         "workflowHealth": {
-          "sample": 3,
-          "completed": 3,
-          "successes": 3,
+          "sample": 4,
+          "completed": 4,
+          "successes": 4,
           "failures": 0,
           "successRate": 1,
           "latestStatus": "completed",
           "latestConclusion": "success",
-          "latestAt": "2026-12-07T16:58:27Z",
-          "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47872856529"
+          "latestAt": "2026-12-07T17:22:37Z",
+          "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47877813749"
         }
       },
       "Structologics": {
@@ -14141,7 +14176,7 @@
       }
     },
     "provenance": {
-      "sourceHash": "f5dd74ce1657423b1417b15e6e17a09735e31b98d7a00cf4c87616b8df83920c",
+      "sourceHash": "695dc2150c3cea0d17f5998b2d5cd4c3e38367469d32efe3e47c7ccd7e9b9136",
       "history": "data/profile/history.jsonl",
       "events": "data/profile/events.json",
       "graph": "data/profile/graph.json",

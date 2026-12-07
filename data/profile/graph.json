@@ -17,28 +17,31 @@
         "numpy",
         "pyqtgraph",
         "pyside6",
+        "python-docx",
+        "pywavelets",
+        "scikit-image",
         "scipy",
         "torch"
       ],
       "sourceTree": {
-        "sha": "062e8412e8235212d754403dd60b6411526feeca",
-        "files": 39,
-        "bytes": 1739213,
+        "sha": "dd5f54064af5867dd326c87b692b4cba076109c2",
+        "files": 45,
+        "bytes": 2140826,
         "groups": [
           {
             "path": "src",
-            "files": 25,
-            "bytes": 135784
+            "files": 28,
+            "bytes": 184787
           },
           {
             "path": "docs",
-            "files": 8,
-            "bytes": 1533249
+            "files": 10,
+            "bytes": 1867043
           },
           {
             "path": ".",
-            "files": 5,
-            "bytes": 69383
+            "files": 6,
+            "bytes": 88199
           },
           {
             "path": ".github",
@@ -51,8 +54,8 @@
       "manifests": [
         {
           "path": "pyproject.toml",
-          "sha": "53c128248282d1a43c9e06f8944b981890bf5f10",
-          "size": 879,
+          "sha": "38d9649927d98c64fe5a3410c85e080d89429d7a",
+          "size": 959,
           "ecosystem": "pypi",
           "package": "dspstudio",
           "parsed": true
@@ -63,22 +66,22 @@
       "subscribers": 0,
       "openIssues": 0,
       "workflowHealth": {
-        "sample": 3,
-        "completed": 3,
-        "successes": 3,
+        "sample": 4,
+        "completed": 4,
+        "successes": 4,
         "failures": 0,
         "successRate": 1,
         "latestStatus": "completed",
         "latestConclusion": "success",
-        "latestAt": "2026-12-07T16:58:27Z",
-        "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47872856529"
+        "latestAt": "2026-12-07T17:22:37Z",
+        "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47877813749"
       },
       "createdAt": "2026-12-07T15:35:09Z",
-      "pushedAt": "2026-12-07T16:57:40Z",
+      "pushedAt": "2026-12-07T17:21:42Z",
       "physics": {
         "mass": 1,
-        "luminosity": 0.999883,
-        "orbitRadius": 0.613762,
+        "luminosity": 0.999784,
+        "orbitRadius": 0.613774,
         "orbitPhase": 0.99702,
         "spectralClass": "Python",
         "halo": 0
@@ -152,8 +155,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.976002,
-        "orbitRadius": 0.53664,
+        "luminosity": 0.97577,
+        "orbitRadius": 0.536665,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -237,8 +240,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.958504,
-        "orbitRadius": 0.512013,
+        "luminosity": 0.958275,
+        "orbitRadius": 0.512037,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
@@ -325,8 +328,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.909855,
-        "orbitRadius": 0.543981,
+        "luminosity": 0.909638,
+        "orbitRadius": 0.544006,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -664,8 +667,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.632488,
-        "orbitRadius": 0.578401,
+        "luminosity": 0.632337,
+        "orbitRadius": 0.578422,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -801,8 +804,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.523825,
-        "orbitRadius": 0.52701,
+        "luminosity": 0.5237,
+        "orbitRadius": 0.527026,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -919,8 +922,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.523817,
-        "orbitRadius": 0.472516,
+        "luminosity": 0.523692,
+        "orbitRadius": 0.47253,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
@@ -1037,8 +1040,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.19157,
-        "orbitRadius": 0.653943,
+        "luminosity": 0.191525,
+        "orbitRadius": 0.653953,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -1049,11 +1052,11 @@
     {
       "source": "DSPStudio",
       "target": "vehicle-window-restoration",
-      "weight": 0.356667,
+      "weight": 0.349333,
       "signals": {
         "topic": 0,
         "technology": 1,
-        "dependency": 0.1667,
+        "dependency": 0.1333,
         "lexical": 0,
         "language": 1
       }
@@ -1061,11 +1064,11 @@
     {
       "source": "DSPStudio",
       "target": "math_modeling-agent",
-      "weight": 0.278824,
+      "weight": 0.273,
       "signals": {
         "topic": 0,
         "technology": 0.6667,
-        "dependency": 0.1765,
+        "dependency": 0.15,
         "lexical": 0,
         "language": 1
       }
@@ -1109,11 +1112,11 @@
     {
       "source": "DSPStudio",
       "target": "Structologics",
-      "weight": 0.258333,
+      "weight": 0.254667,
       "signals": {
         "topic": 0,
         "technology": 0.6667,
-        "dependency": 0.0833,
+        "dependency": 0.0667,
         "lexical": 0,
         "language": 1
       }
@@ -2041,6 +2044,21 @@
     {
       "source": "DSPStudio",
       "target": "pypi:pyside6",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:python-docx",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:pywavelets",
+      "manifest": "pyproject.toml"
+    },
+    {
+      "source": "DSPStudio",
+      "target": "pypi:scikit-image",
       "manifest": "pyproject.toml"
     },
     {
