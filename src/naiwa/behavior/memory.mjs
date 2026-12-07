@@ -143,6 +143,41 @@ export function priorMemory(previous, activity) {
 export const energyAfter = (energy, seconds, effort, recoveryTime) =>
   energy + (1 - effort - energy) * -Math.expm1(-seconds / recoveryTime);
 
+/** All surfaces share one chronological actor clock. */
+export const actorTimeline = (member) =>
+  member.plan.flatMap((surface) => surface.segments.map((v) => ({ surface, v })))
+    .sort((a, b) => a.v.at - b.v.at);
+
+/** Solve the affine energy map over a complete periodic schedule. */
+export function cycleEnergy(timeline, total, policy) {
+  const effortOf = (v) => v.from.x !== v.to.x || v.from.y !== v.to.y
+    ? 1 : policy.clipActivity.get(v.clip);
+  const integrate = (initial) => {
+    let energy = initial, at = 0, dose = 0, minimum = initial, maximum = initial;
+    const step = (duration, effort) => {
+      if (duration <= 0) return;
+      energy = energyAfter(energy, duration, effort, policy.restTime);
+      dose += duration * effort;
+      minimum = Math.min(minimum, energy);
+      maximum = Math.max(maximum, energy);
+    };
+    for (const { v } of timeline) {
+      step(v.at - at, 1);
+      step(v.duration, effortOf(v));
+      at = v.at + v.duration;
+    }
+    step(total - at, 1);
+    return { energy, dose, minimum, maximum };
+  };
+  // E(T) = exp(-T/tau) E(0) + b. A repeated animation has E(T)=E(0).
+  const start = integrate(0).energy / -Math.expm1(-total / policy.restTime);
+  const result = integrate(start);
+  return {
+    start, end: result.energy, minimum: result.minimum, maximum: result.maximum,
+    mean: 1 - result.dose / total, effort: result.dose,
+  };
+}
+
 export function behavior(random, model, identity) {
   const disposition = model.dispositions.get(identity) ?? model.dispositions.get(null);
   const { repertoire } = model;

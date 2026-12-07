@@ -16,6 +16,7 @@ export function planColony({
   memory,
   model,
   manifest,
+  motion,
   dynamics,
   gapDuration,
 }) {
@@ -438,6 +439,7 @@ export function planColony({
       advanceMemory: canonical,
       dispositions: model.dispositions,
       repertoire: model.repertoire,
+      motion,
       clipActivity: new Map(
         [...model.stats].map(([name, v]) => [
           name,

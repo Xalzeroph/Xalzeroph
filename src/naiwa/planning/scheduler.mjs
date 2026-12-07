@@ -171,7 +171,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
   const idleStatistics = expressIdle(members, total, clips, policy, socialGraph, random);
   for (const member of members)
     member.reservations = reservations(member, member.phase, total, policy);
-  const coverage = summarizeBehavior(members, encounters, clips, policy, next);
+  const coverage = summarizeBehavior(members, encounters, clips, policy, next, total);
   const { memory, advanceMemory: advance } = policy;
   const learned = advance ? learnedDispositions(next.traits) : policy.dispositions;
   return {

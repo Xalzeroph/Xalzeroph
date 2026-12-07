@@ -1,6 +1,6 @@
 import { EPS } from '../planning/reservations.mjs';
 import { weightedChoice } from '../planning/random.ts';
-import { energyAfter } from './memory.mjs';
+import { actorTimeline, cycleEnergy, energyAfter } from './memory.mjs';
 import { resourcePreference } from '../world/resources.mjs';
 
 export function expressIdle(members, total, clips, policy, socialGraph, random) {
@@ -20,10 +20,8 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
     const output = new Map(member.plan.map((surface) => [surface, []]));
     // A route can revisit a surface. Process the actual actor clock rather
     // than restarting its energy independently on every surface or idle slot.
-    const timeline = member.plan.flatMap((surface) =>
-      surface.segments.map((v) => ({ surface, v })),
-    ).sort((a, b) => a.v.at - b.v.at);
-    let clock = 0, energy = temperament.energy;
+    const timeline = actorTimeline(member);
+    let clock = 0, energy = cycleEnergy(timeline, total, policy).start;
     const advance = (clip, duration, moving = false) => {
       energy = energyAfter(
         energy, duration, moving ? 1 : policy.clipActivity.get(clip), policy.restTime,

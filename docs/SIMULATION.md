@@ -53,3 +53,9 @@ Behavior selection tracks native-duration exposure in the planned cycle as well
 as durable history. Idle expression traverses the actor's complete ordered
 timeline, carrying energy through movement, transfers, rest and inserted
 social gestures. All fatigue updates use the same exponential recovery law.
+
+Final energy uses the affine periodic fixed point of the scheduled actor clock.
+Coverage reuses the sampled native footage of the SVG renderer, and reports
+expressive, quiet, visible and moving time separately, plus time-weighted
+effective motion-family count. These are simulated behavior observations, not
+independent user-clock synchronization across GitHub images.

@@ -231,6 +231,7 @@ export async function compileNaiwaWorld(
             memory: sharedMemory,
             model,
             manifest,
+            motion,
             dynamics,
             gapDuration,
           });
