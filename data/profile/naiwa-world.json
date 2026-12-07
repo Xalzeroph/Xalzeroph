@@ -354,7 +354,7 @@
         "cadence": 5.63265306122449,
         "intraday": {
           "date": "2026-12-07",
-          "count": 200,
+          "count": 215,
           "rank": 0.9945054945054945
         },
         "sections": {
@@ -922,7 +922,7 @@
         "cadence": 5.63265306122449,
         "intraday": {
           "date": "2026-12-07",
-          "count": 200,
+          "count": 215,
           "rank": 0.9945054945054945
         },
         "sections": {
@@ -3935,7 +3935,7 @@
         "date": "2026-12-07",
         "baseline": {},
         "next": {},
-        "revision": "85530c3fd04c9bd60ebf449c8af20fe7b2a30f184e28907bfd5061c6e6fab49c"
+        "revision": "78cdb3fa033469c8ad2bc357cd474c21752d21fd3e2471ced0093305b85119b3"
       },
       "resourceHistory": {
         "date": "2026-12-07",
