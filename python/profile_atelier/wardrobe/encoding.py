@@ -243,18 +243,25 @@ def encode_texture_request(
         visible = np.asarray(rgb)[support]
         if len(visible):
             training = Image.fromarray(visible.reshape(1, -1, 3), "RGB")
-            # An already indexed visible color set cannot gain from
-            # quantization; the lossless codec already receives those colors.
-            if training.getcolors(256) is None:
+            # Explore the indexed-color hierarchy below the actual source
+            # cardinality. Every retained candidate satisfies the same
+            # per-frame display error bound and preserves the full alpha plane.
+            source_colors = training.getcolors(256)
+            colors = 256 if source_colors is None else (
+                1 << (max(1, len(source_colors) - 1).bit_length() - 1)
+            )
+            while colors >= 2:
                 trained = training.quantize(
-                    colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
+                    colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE
                 )
                 palette = rgb.quantize(palette=trained, dither=Image.Dither.NONE).convert("RGBA")
                 palette.putalpha(alpha)
-                if acceptable(palette):
-                    packed = lossless(palette)
-                    if len(packed) < len(data):
-                        data = packed
+                if not acceptable(palette):
+                    break
+                packed = lossless(palette)
+                if len(packed) < len(data):
+                    data = packed
+                colors //= 2
         return data
 
     # Compare actual encoded rate against the decoded footprint. Prefer

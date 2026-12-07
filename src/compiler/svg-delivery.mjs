@@ -7,6 +7,10 @@ const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
 const dimensions = /^<svg[^>]*width="([\d.]+)" height="([\d.]+)" viewBox="0 0 ([\d.]+) ([\d.]+)"/;
 const motionStyle =
   '<style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>';
+// A fragment selects one scene. Browsers lacking :has still render the
+// original, spatially isolated viewBox without any change in appearance.
+const sceneVisibilityStyle =
+  '<style>:root:has(view:target) .delivery-scene{display:none}:root:has(view:target) view:target + .delivery-scene{display:inline}</style>';
 
 // Compile only co-visible, same-size, self-contained SVGs. Every view uses
 // the same intrinsic dimensions as its original independent image.
@@ -182,8 +186,6 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
     size = intrinsic ? ' width="' + w + '" height="' + h + '"' : '';
   // A fragment overrides the intrinsic aspect ratio for width=100%.
   // Fixed-size native images instead retain an explicit root size.
-  const style =
-    '<style>:root:has(view:target) .delivery-scene{display:none}:root:has(view:target) view:target + .delivery-scene{display:inline}</style>';
   const svg =
     '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"' +
     size +
@@ -192,7 +194,7 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
     ' ' +
     h +
     '" text-rendering="geometricPrecision">' +
-    style +
+    sceneVisibilityStyle +
     '<defs>' +
     definitions.join('') +
     '</defs>' +
@@ -425,7 +427,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
               svg
                 .trim()
                 .replace(motionStyle, '')
-                .replace('<svg ', '<svg x="' + x + '" y="' + y + '" ')
+                .replace('<svg ', '<svg class="delivery-scene" x="' + x + '" y="' + y + '" ')
             );
           })
           .join('');
@@ -439,6 +441,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           ' ' +
           h +
           '" text-rendering="geometricPrecision">' +
+          sceneVisibilityStyle +
           body +
           '</svg>\n';
         const name = 'delivery-' + key + '-' + hash(svg).slice(0, 16) + '.svg';

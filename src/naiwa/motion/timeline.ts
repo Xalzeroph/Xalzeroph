@@ -46,6 +46,43 @@ function normalizeKeyframes<T extends TrackValue>(
   );
 }
 
+// Linear interpolation is unchanged when an interior sample lies exactly
+// on the segment in the serialized decimal lattice. Do not simplify spline
+// or discrete tracks, and retain points outside the safe integer domain.
+function compactLinear<T extends TrackValue>(frames: Array<[number, T]>): Array<[number, T]> {
+  const lattice = (value: T): number[] | null => {
+    const tokens = String(value).trim().split(/\s+/);
+    if (!tokens.every(token => /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(token))) return null;
+    const numbers = tokens.map(Number);
+    const integers = numbers.map(number => Math.round(number * 1e6));
+    return integers.every((integer, index) =>
+      Number.isSafeInteger(integer) && integer / 1e6 === numbers[index]
+    ) ? integers : null;
+  };
+  const output: Array<[number, T]> = [];
+  const vectors: Array<number[] | null> = [];
+  for (const frame of frames) {
+    const c = lattice(frame[1]);
+    while (c && output.length >= 2) {
+      const b = vectors[vectors.length - 1], a = vectors[vectors.length - 2];
+      if (!a || !b || a.length !== c.length || b.length !== c.length) break;
+      const ta = Math.round(output[output.length - 2][0] * 1e8);
+      const tb = Math.round(output[output.length - 1][0] * 1e8);
+      const tc = Math.round(frame[0] * 1e8);
+      if (!a.every((value, index) => {
+        const left = (b[index] - value) * (tc - ta);
+        const right = (c[index] - value) * (tb - ta);
+        return Number.isSafeInteger(left) && Number.isSafeInteger(right) && left === right;
+      })) break;
+      output.pop();
+      vectors.pop();
+    }
+    output.push(frame);
+    vectors.push(c);
+  }
+  return output;
+}
+
 /** Compile a periodic SMIL channel. Constant channels require no animation. */
 export function compileAnimationTrack<T extends TrackValue>(
   element: AnimationElement,
@@ -54,7 +91,10 @@ export function compileAnimationTrack<T extends TrackValue>(
   duration: number,
   { type = '', discrete = false, ease = false }: TrackOptions = {},
 ): string {
-  const keyframes = normalizeKeyframes(entries, duration, discrete);
+  const normalized = normalizeKeyframes(entries, duration, discrete);
+  const keyframes = !discrete && !ease && (type === 'translate' || type === 'rotate')
+    ? compactLinear(normalized)
+    : normalized;
   if (keyframes.length < 2 || keyframes.every(frame => frame[1] === keyframes[0][1])) return '';
   const transform = type ? ' type="' + type + '"' : '';
   const mode = discrete ? 'discrete' : ease ? 'spline' : 'linear';
