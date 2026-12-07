@@ -188,3 +188,14 @@ export function sampleMotionFootage(segments, manifest, motion) {
   }
   return footageCache.get(segments);
 }
+
+/** Iterate displayed native frames on the absolute footage clock. */
+export function* footageFrames(action) {
+  const { sequence, count, offsets, cycleFrames, nativeCount, at, duration } = action;
+  for (let i = 0; i < count; i++) {
+    const phase = offsets
+      ? (Math.floor(i / offsets.length) * cycleFrames + offsets[i % offsets.length]) / nativeCount
+      : i / count;
+    yield [at + duration * phase, sequence[i % sequence.length]];
+  }
+}

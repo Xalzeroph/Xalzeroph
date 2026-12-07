@@ -31,8 +31,22 @@ export const visualFacing = (v) =>
       ? v.to.face
       : 1;
 
-// Contact-aware turn path shared by the scheduler and SVG compiler.
+// Contact geometry is invariant across theme, language and candidate routes.
+const cornerPaths = new WeakMap();
+
 export function cornerPath(from, to, clip, scale) {
+  let paths = cornerPaths.get(clip);
+  if (!paths) {
+    paths = new Map();
+    cornerPaths.set(clip, paths);
+  }
+  const key = [from.x, from.y, from.angle, from.face, to.x, to.y, to.angle, to.face, scale].join('|');
+  if (!paths.has(key)) paths.set(key, solveCorner(from, to, clip, scale));
+  return paths.get(key).map((pose) => ({ ...pose }));
+}
+
+// Contact-aware turn path shared by the scheduler and SVG compiler.
+function solveCorner(from, to, clip, scale) {
   const rad = Math.PI / 180;
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
   const normal = (angle) => [-Math.sin(angle * rad), Math.cos(angle * rad)];

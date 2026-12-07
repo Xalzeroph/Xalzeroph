@@ -3,7 +3,7 @@ import { fmt, frameOutline } from '../../presentation/svg/primitives.mjs';
 import { NAIWA_LIGHTING } from '../../presentation/visual-policy.mjs';
 import { hash } from '../../core/hash.ts';
 import { compileAnimationTrack, motionTracks, roundSeconds } from '../motion/timeline.ts';
-import { sampleMotionFootage } from '../motion/sampling.mjs';
+import { footageFrames, sampleMotionFootage } from '../motion/sampling.mjs';
 
 // The frame rectangle is a native SVG viewport. Its one-to-one viewBox
 // preserves atlas coordinates and avoids a separately resolved clip resource.
@@ -48,7 +48,16 @@ function frameCell(c, i, frames) {
 const frameNumber = roundSeconds;
 
 // Analytic penumbra from the native lower-body mass, not the atlas box.
-function shadowPath(frame, density) {
+const shadowPaths = new WeakMap();
+
+function shadowPath(frame, density, facing = 1) {
+  let paths = shadowPaths.get(frame);
+  if (!paths) {
+    paths = new Map();
+    shadowPaths.set(frame, paths);
+  }
+  const key = facing * density;
+  if (paths.has(key)) return paths.get(key);
   const [center, spread, elevation] = frame.shadow;
   const quantize = (v) => frameNumber(Math.round(v * density) / density);
   const [rx, ry] = [
@@ -56,13 +65,12 @@ function shadowPath(frame, density) {
     elevation * NAIWA_LIGHTING.depth,
   ].map(quantize);
   if (rx <= 0 || ry <= 0) return '';
-  const left = quantize(center - rx);
-  const right = quantize(center + rx);
-  return (
-    'M' + left + ' ' + -ry +
-    'A' + rx + ' ' + ry + ' 0 1 0 ' + right + ' ' + -ry +
-    'A' + rx + ' ' + ry + ' 0 1 0 ' + left + ' ' + -ry + 'Z'
-  );
+  const left = frameNumber(quantize(facing * center) - rx);
+  const diameter = frameNumber(2 * rx);
+  const arc = 'a' + rx + ' ' + ry + ' 0 1 0 ';
+  const path = 'M' + left + ' ' + -ry + arc + diameter + ' 0' + arc + -diameter + ' 0Z';
+  paths.set(key, path);
+  return path;
 }
 
 const shadowGradient = (theme) =>
@@ -87,7 +95,7 @@ const frameWindow = (c) => {
   return { x, y, w, h };
 };
 
-function clipTracks(runs, indices, facing, total, selected, actorMotion, delivery, frames, density, clipId) {
+function clipTracks(runs, indices, facing, total, selected, actorMotion, delivery, frames, clipId) {
   const actions = [],
     visible = [];
   for (const j of indices) {
@@ -95,7 +103,7 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
     visible.push([v.at, 'inline'], [v.at + v.duration, 'none']);
     actions.push(selected[j]);
   }
-  if (!actions.length) return { body: '', shadow: '' };
+  if (!actions.length) return '';
   const initial = visible.some((v) => v[0] === 0 && v[1] === 'inline');
   if (!initial) visible.push([0, 'none']);
   const index = actions[0].sequence[0];
@@ -113,20 +121,15 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
   const serialized = new Map(
     [...cells].map(([frame, cell]) => [
       frame,
-      { position: framePosition(cell), bounds: framePath(cell), shadow: shadowPath(frames[frame], density) },
+      { position: framePosition(cell), bounds: framePath(cell) },
     ]),
   );
   const positionChanges = [...serialized.values()].some((cell) => cell.position !== position),
     boundsChange = [...serialized.values()].some((cell) => cell.bounds !== bounds);
   function* entries(select) {
-    for (const v of actions)
-      for (let i = 0; i < v.count; i++) {
-        const frame = v.sequence[i % v.sequence.length];
-        const phase = v.offsets
-          ? (Math.floor(i / v.offsets.length) * v.cycleFrames + v.offsets[i % v.offsets.length]) / v.nativeCount
-          : i / v.count;
-        yield [v.at + v.duration * phase, serialized.get(frame)[select]];
-      }
+    for (const action of actions)
+      for (const [at, frame] of footageFrames(action))
+        yield [at, serialized.get(frame)[select]];
   }
   const texture = positionChanges
     ? compileAnimationTrack('animateTransform', 'transform', entries('position'), total, {
@@ -150,10 +153,6 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
     '</use>';
   // Fixed bounds retain the cheaper native viewport. Variable bounds
   // use one discrete clip path on the same absolute texture clock.
-  const initialShadow = shadowPath(frames[index], density);
-  const shadow = '<path fill="url(#naiwa-penumbra)" d="' + initialShadow + '">' +
-    compileAnimationTrack('animate', 'd', entries('shadow'), total, { discrete: true }) +
-    '</path>';
   const clipping = boundsChange
     ? compileAnimationTrack('animate', 'd', entries('bounds'), total, { discrete: true })
     : '';
@@ -180,7 +179,7 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
   const group = '<g' +
     (shared ? '' : ' display="' + initialDisplay + '"') +
     ' transform="scale(' + facing + ' 1)">' + (shared ? '' : display);
-  return { body: group + frame + '</g>', shadow: group + shadow + '</g>' };
+  return group + frame + '</g>';
 }
 
 export const actorClips = (actors) => [
@@ -211,13 +210,12 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
             facing,
             delivery,
             frames: manifest.frames[manifest.clips[v.clip].file],
-            density: manifest.clips[v.clip].rasterScale,
             indices: [],
           });
         used.get(key).indices.push(j);
       }
-      const tracks = [...used].map(([key, { facing, delivery, frames, density, indices }]) =>
-        clipTracks(runs, indices, facing, duration, actions, m, delivery, frames, density,
+      const tracks = [...used].map(([key, { facing, delivery, frames, indices }]) =>
+        clipTracks(runs, indices, facing, duration, actions, m, delivery, frames,
           'naiwa-clip-' + hash(JSON.stringify([a.id, key])).slice(0, 24)),
       );
       const wrap = (attrs, content) => (
@@ -233,8 +231,22 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         (a.role ? ' data-naiwa-role="' + a.role + '"' : '') +
         (a.attire ? ' data-naiwa-attire="' + a.attire + '"' : '') +
         (a.anchored ? ' data-naiwa-anchored="true"' : '');
-      shadows.push(wrap('', tracks.map((t) => t.shadow).join('')));
-      return wrap(attrs, tracks.map((t) => t.body).join(''));
+      // A single shadow track spans every native action and orientation.
+      const shade = function* () {
+        for (const [j, run] of runs.entries()) {
+          const clip = manifest.clips[run.clip];
+          const frames = manifest.frames[clip.file];
+          const facing = visualFacing(run);
+          for (const [at, frame] of footageFrames(actions[j]))
+            yield [at, shadowPath(frames[frame], clip.rasterScale, facing)];
+        }
+      };
+      const firstShadow = shade().next().value[1];
+      const shadow = '<path fill="url(#naiwa-penumbra)" d="' + firstShadow + '">' +
+        compileAnimationTrack('animate', 'd', shade(), duration, { discrete: true }) +
+        '</path>';
+      shadows.push(wrap('', shadow));
+      return wrap(attrs, tracks.join(''));
     })
     .join('');
   // Reduced-motion readers see the resident at its authored initial anchor.

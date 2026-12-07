@@ -40,6 +40,30 @@ export function clipEnvelopes(clips, unit, socialGraph) {
   }
   return result;
 }
+// An orientation envelope belongs to the immutable clip bounds, not to
+// the candidate phase or the size of a destination surface.
+const orientationEnvelopes = new WeakMap();
+
+function orientationEnvelope(bounds, face, from, to) {
+  let cache = orientationEnvelopes.get(bounds);
+  if (!cache) {
+    cache = new Map();
+    orientationEnvelopes.set(bounds, cache);
+  }
+  const key = [face, Math.min(from, to), Math.max(from, to)].join('|');
+  let result = cache.get(key);
+  if (!result) {
+    const [l, u, r, d] = bounds;
+    const oriented = face < 0 ? [-r, u, -l, d] : bounds;
+    result = {
+      radius: Math.hypot(Math.max(-l, r), Math.max(-u, d)),
+      box: sweptBox(oriented, from, to),
+    };
+    cache.set(key, result);
+  }
+  return result;
+}
+
 export function reservations(route, phase, total, policy) {
   const result = new Map();
   for (const s of route.plan) {
@@ -51,10 +75,9 @@ export function reservations(route, phase, total, policy) {
       const raw = policy.envelopes.get(Boolean(route.role)).get(v.clip),
         scale = s.size / policy.unit,
         face = visualFacing(v);
-      let [l, u, h, d] = raw.map((x) => x * scale);
-      if (face < 0) [l, h] = [-h, -l];
-      const r = Math.hypot(Math.max(-l, h), Math.max(-u, d));
-      const box = sweptBox([l, u, h, d], p.angle, q.angle);
+      const envelope = orientationEnvelope(raw, face, p.angle, q.angle);
+      const r = envelope.radius * scale;
+      const box = envelope.box.map((x) => x * scale);
       const part = (lo, hi, u, w) =>
         items.push({
           a: lo,
