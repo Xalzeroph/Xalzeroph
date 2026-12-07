@@ -3,7 +3,7 @@
   "renderContract": 102,
   "scope": "published-readme-svg-inventory",
   "summary": {
-    "surfaces": 1081,
+    "surfaces": 1077,
     "animated": 786,
     "totalAnimations": 33006
   },
@@ -9649,34 +9649,6 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/native-git-merge-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 16,
-      "height": 16,
-      "aspect": 1,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/native-git-merge-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 16,
-      "height": 16,
-      "aspect": 1,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
       "file": "assets/atelier/native-globe-dark.svg",
       "locales": [
         "en",
@@ -9873,20 +9845,6 @@
       "reducedMotion": true
     },
     {
-      "file": "assets/atelier/native-repo-dark.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 16,
-      "height": 16,
-      "aspect": 1,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
       "file": "assets/atelier/native-repo-forked-dark.svg",
       "locales": [
         "en",
@@ -9902,20 +9860,6 @@
     },
     {
       "file": "assets/atelier/native-repo-forked-light.svg",
-      "locales": [
-        "en",
-        "zh"
-      ],
-      "width": 16,
-      "height": 16,
-      "aspect": 1,
-      "animationCount": 0,
-      "textCount": 0,
-      "shapeCount": 1,
-      "reducedMotion": true
-    },
-    {
-      "file": "assets/atelier/native-repo-light.svg",
       "locales": [
         "en",
         "zh"

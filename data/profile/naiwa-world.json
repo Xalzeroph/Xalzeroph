@@ -3935,7 +3935,7 @@
         "date": "2026-12-07",
         "baseline": {},
         "next": {},
-        "revision": "970598d657dc439048aa0bc03e7d377a0270d97e39c2c1587db69b0feeacf3d8"
+        "revision": "6e033a47bae551e22cb40db7e571e38089d57b891298e9e035c10337145e36ca"
       },
       "resourceHistory": {
         "date": "2026-12-07",
@@ -5623,7 +5623,7 @@
             "active": true
           },
           {
-            "id": "9ba5be2cdcb6a464a67b",
+            "id": "b578c4534679e372b7f3",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -5632,7 +5632,7 @@
             "active": true
           },
           {
-            "id": "7801f46077172aa50f94",
+            "id": "b9cd32c5c320e44557c8",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -5641,7 +5641,7 @@
             "active": true
           },
           {
-            "id": "3212e93084b73bb6a3ea",
+            "id": "5847fed088d6e54bf953",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -5650,7 +5650,7 @@
             "active": true
           },
           {
-            "id": "f9409743d3212df89b4f",
+            "id": "c9ae14eb09f636a9a306",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -5659,7 +5659,7 @@
             "active": true
           },
           {
-            "id": "6e6add50c6bfad56dce1",
+            "id": "798886983dc3be1bbbd2",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -5668,7 +5668,7 @@
             "active": true
           },
           {
-            "id": "91154450d077571b31d9",
+            "id": "38b65df3cd832e5860cd",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -5677,7 +5677,7 @@
             "active": true
           },
           {
-            "id": "9bad095588ad68fa5c98",
+            "id": "416f227f972a5f8770d3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -5686,7 +5686,7 @@
             "active": true
           },
           {
-            "id": "fd3366ca8dca5472d266",
+            "id": "b191777bbad6fd8ebac3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -5695,7 +5695,7 @@
             "active": true
           },
           {
-            "id": "430033af80984f87b5d0",
+            "id": "0218504196b11400dd5c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -5704,7 +5704,7 @@
             "active": true
           },
           {
-            "id": "c298a6b7a7453db998cb",
+            "id": "9f0f37243ee6ddb07d4f",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -5713,7 +5713,7 @@
             "active": true
           },
           {
-            "id": "90b5c93ec6f0ce7fd7a9",
+            "id": "92f3a33d373c65d02932",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -5909,47 +5909,47 @@
           ],
           [
             "5c237d6a4110ba3634e6",
-            "9ba5be2cdcb6a464a67b"
+            "b578c4534679e372b7f3"
           ],
           [
-            "9ba5be2cdcb6a464a67b",
-            "7801f46077172aa50f94"
+            "b578c4534679e372b7f3",
+            "b9cd32c5c320e44557c8"
           ],
           [
-            "7801f46077172aa50f94",
-            "3212e93084b73bb6a3ea"
+            "b9cd32c5c320e44557c8",
+            "5847fed088d6e54bf953"
           ],
           [
-            "3212e93084b73bb6a3ea",
-            "f9409743d3212df89b4f"
+            "5847fed088d6e54bf953",
+            "c9ae14eb09f636a9a306"
           ],
           [
-            "f9409743d3212df89b4f",
-            "6e6add50c6bfad56dce1"
+            "c9ae14eb09f636a9a306",
+            "798886983dc3be1bbbd2"
           ],
           [
-            "6e6add50c6bfad56dce1",
-            "91154450d077571b31d9"
+            "798886983dc3be1bbbd2",
+            "38b65df3cd832e5860cd"
           ],
           [
-            "91154450d077571b31d9",
-            "9bad095588ad68fa5c98"
+            "38b65df3cd832e5860cd",
+            "416f227f972a5f8770d3"
           ],
           [
-            "9bad095588ad68fa5c98",
-            "fd3366ca8dca5472d266"
+            "416f227f972a5f8770d3",
+            "b191777bbad6fd8ebac3"
           ],
           [
-            "fd3366ca8dca5472d266",
-            "430033af80984f87b5d0"
+            "b191777bbad6fd8ebac3",
+            "0218504196b11400dd5c"
           ],
           [
-            "430033af80984f87b5d0",
-            "c298a6b7a7453db998cb"
+            "0218504196b11400dd5c",
+            "9f0f37243ee6ddb07d4f"
           ],
           [
-            "c298a6b7a7453db998cb",
-            "90b5c93ec6f0ce7fd7a9"
+            "9f0f37243ee6ddb07d4f",
+            "92f3a33d373c65d02932"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -7557,7 +7557,7 @@
           "ledge": 66
         },
         {
-          "id": "9ba5be2cdcb6a464a67b",
+          "id": "b578c4534679e372b7f3",
           "file": "chapter-en-about-desktop-dark.svg",
           "transport": "full",
           "source": "chapter-en-about-desktop-dark.svg",
@@ -7588,7 +7588,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "7801f46077172aa50f94",
+          "id": "b9cd32c5c320e44557c8",
           "file": "identity-meaning-en-desktop-dark.svg",
           "transport": "full",
           "source": "identity-meaning-en-desktop-dark.svg",
@@ -7619,7 +7619,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "3212e93084b73bb6a3ea",
+          "id": "5847fed088d6e54bf953",
           "file": "theory-en-desktop-dark.svg",
           "transport": "full",
           "source": "theory-en-desktop-dark.svg",
@@ -7650,7 +7650,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "f9409743d3212df89b4f",
+          "id": "c9ae14eb09f636a9a306",
           "file": "knowledge-en-desktop-dark.svg",
           "transport": "full",
           "source": "knowledge-en-desktop-dark.svg",
@@ -7689,7 +7689,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "6e6add50c6bfad56dce1",
+          "id": "798886983dc3be1bbbd2",
           "file": "detail-knowledge-en-1-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-1-desktop-dark.svg",
@@ -7725,7 +7725,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "91154450d077571b31d9",
+          "id": "38b65df3cd832e5860cd",
           "file": "detail-knowledge-en-2-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-2-desktop-dark.svg",
@@ -7762,7 +7762,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "9bad095588ad68fa5c98",
+          "id": "416f227f972a5f8770d3",
           "file": "detail-knowledge-en-3-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-3-desktop-dark.svg",
@@ -7801,7 +7801,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "fd3366ca8dca5472d266",
+          "id": "b191777bbad6fd8ebac3",
           "file": "detail-knowledge-en-4-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-4-desktop-dark.svg",
@@ -7840,7 +7840,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "430033af80984f87b5d0",
+          "id": "0218504196b11400dd5c",
           "file": "detail-knowledge-en-5-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-5-desktop-dark.svg",
@@ -7879,7 +7879,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "c298a6b7a7453db998cb",
+          "id": "9f0f37243ee6ddb07d4f",
           "file": "detail-knowledge-en-6-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-6-desktop-dark.svg",
@@ -7916,7 +7916,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "90b5c93ec6f0ce7fd7a9",
+          "id": "92f3a33d373c65d02932",
           "file": "footer-en-desktop-dark.svg",
           "transport": "full",
           "source": "footer-en-desktop-dark.svg",
@@ -43333,7 +43333,7 @@
             "active": true
           },
           {
-            "id": "9ba5be2cdcb6a464a67b",
+            "id": "b578c4534679e372b7f3",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -43342,7 +43342,7 @@
             "active": true
           },
           {
-            "id": "7801f46077172aa50f94",
+            "id": "b9cd32c5c320e44557c8",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -43351,7 +43351,7 @@
             "active": true
           },
           {
-            "id": "3212e93084b73bb6a3ea",
+            "id": "5847fed088d6e54bf953",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -43360,7 +43360,7 @@
             "active": true
           },
           {
-            "id": "f9409743d3212df89b4f",
+            "id": "c9ae14eb09f636a9a306",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -43369,7 +43369,7 @@
             "active": true
           },
           {
-            "id": "6e6add50c6bfad56dce1",
+            "id": "798886983dc3be1bbbd2",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -43378,7 +43378,7 @@
             "active": true
           },
           {
-            "id": "91154450d077571b31d9",
+            "id": "38b65df3cd832e5860cd",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -43387,7 +43387,7 @@
             "active": true
           },
           {
-            "id": "9bad095588ad68fa5c98",
+            "id": "416f227f972a5f8770d3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -43396,7 +43396,7 @@
             "active": true
           },
           {
-            "id": "fd3366ca8dca5472d266",
+            "id": "b191777bbad6fd8ebac3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -43405,7 +43405,7 @@
             "active": true
           },
           {
-            "id": "430033af80984f87b5d0",
+            "id": "0218504196b11400dd5c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -43414,7 +43414,7 @@
             "active": true
           },
           {
-            "id": "c298a6b7a7453db998cb",
+            "id": "9f0f37243ee6ddb07d4f",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -43423,7 +43423,7 @@
             "active": true
           },
           {
-            "id": "90b5c93ec6f0ce7fd7a9",
+            "id": "92f3a33d373c65d02932",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -43619,47 +43619,47 @@
           ],
           [
             "5c237d6a4110ba3634e6",
-            "9ba5be2cdcb6a464a67b"
+            "b578c4534679e372b7f3"
           ],
           [
-            "9ba5be2cdcb6a464a67b",
-            "7801f46077172aa50f94"
+            "b578c4534679e372b7f3",
+            "b9cd32c5c320e44557c8"
           ],
           [
-            "7801f46077172aa50f94",
-            "3212e93084b73bb6a3ea"
+            "b9cd32c5c320e44557c8",
+            "5847fed088d6e54bf953"
           ],
           [
-            "3212e93084b73bb6a3ea",
-            "f9409743d3212df89b4f"
+            "5847fed088d6e54bf953",
+            "c9ae14eb09f636a9a306"
           ],
           [
-            "f9409743d3212df89b4f",
-            "6e6add50c6bfad56dce1"
+            "c9ae14eb09f636a9a306",
+            "798886983dc3be1bbbd2"
           ],
           [
-            "6e6add50c6bfad56dce1",
-            "91154450d077571b31d9"
+            "798886983dc3be1bbbd2",
+            "38b65df3cd832e5860cd"
           ],
           [
-            "91154450d077571b31d9",
-            "9bad095588ad68fa5c98"
+            "38b65df3cd832e5860cd",
+            "416f227f972a5f8770d3"
           ],
           [
-            "9bad095588ad68fa5c98",
-            "fd3366ca8dca5472d266"
+            "416f227f972a5f8770d3",
+            "b191777bbad6fd8ebac3"
           ],
           [
-            "fd3366ca8dca5472d266",
-            "430033af80984f87b5d0"
+            "b191777bbad6fd8ebac3",
+            "0218504196b11400dd5c"
           ],
           [
-            "430033af80984f87b5d0",
-            "c298a6b7a7453db998cb"
+            "0218504196b11400dd5c",
+            "9f0f37243ee6ddb07d4f"
           ],
           [
-            "c298a6b7a7453db998cb",
-            "90b5c93ec6f0ce7fd7a9"
+            "9f0f37243ee6ddb07d4f",
+            "92f3a33d373c65d02932"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -45267,7 +45267,7 @@
           "ledge": 66
         },
         {
-          "id": "9ba5be2cdcb6a464a67b",
+          "id": "b578c4534679e372b7f3",
           "file": "chapter-en-about-desktop-light.svg",
           "transport": "full",
           "source": "chapter-en-about-desktop-light.svg",
@@ -45298,7 +45298,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "7801f46077172aa50f94",
+          "id": "b9cd32c5c320e44557c8",
           "file": "identity-meaning-en-desktop-light.svg",
           "transport": "full",
           "source": "identity-meaning-en-desktop-light.svg",
@@ -45329,7 +45329,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "3212e93084b73bb6a3ea",
+          "id": "5847fed088d6e54bf953",
           "file": "theory-en-desktop-light.svg",
           "transport": "full",
           "source": "theory-en-desktop-light.svg",
@@ -45360,7 +45360,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "f9409743d3212df89b4f",
+          "id": "c9ae14eb09f636a9a306",
           "file": "knowledge-en-desktop-light.svg",
           "transport": "full",
           "source": "knowledge-en-desktop-light.svg",
@@ -45399,7 +45399,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "6e6add50c6bfad56dce1",
+          "id": "798886983dc3be1bbbd2",
           "file": "detail-knowledge-en-1-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-1-desktop-light.svg",
@@ -45435,7 +45435,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "91154450d077571b31d9",
+          "id": "38b65df3cd832e5860cd",
           "file": "detail-knowledge-en-2-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-2-desktop-light.svg",
@@ -45472,7 +45472,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "9bad095588ad68fa5c98",
+          "id": "416f227f972a5f8770d3",
           "file": "detail-knowledge-en-3-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-3-desktop-light.svg",
@@ -45511,7 +45511,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "fd3366ca8dca5472d266",
+          "id": "b191777bbad6fd8ebac3",
           "file": "detail-knowledge-en-4-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-4-desktop-light.svg",
@@ -45550,7 +45550,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "430033af80984f87b5d0",
+          "id": "0218504196b11400dd5c",
           "file": "detail-knowledge-en-5-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-5-desktop-light.svg",
@@ -45589,7 +45589,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "c298a6b7a7453db998cb",
+          "id": "9f0f37243ee6ddb07d4f",
           "file": "detail-knowledge-en-6-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-6-desktop-light.svg",
@@ -45626,7 +45626,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "90b5c93ec6f0ce7fd7a9",
+          "id": "92f3a33d373c65d02932",
           "file": "footer-en-desktop-light.svg",
           "transport": "full",
           "source": "footer-en-desktop-light.svg",
@@ -81043,7 +81043,7 @@
             "active": true
           },
           {
-            "id": "9ba5be2cdcb6a464a67b",
+            "id": "b578c4534679e372b7f3",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -81052,7 +81052,7 @@
             "active": true
           },
           {
-            "id": "7801f46077172aa50f94",
+            "id": "b9cd32c5c320e44557c8",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -81061,7 +81061,7 @@
             "active": true
           },
           {
-            "id": "3212e93084b73bb6a3ea",
+            "id": "5847fed088d6e54bf953",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -81070,7 +81070,7 @@
             "active": true
           },
           {
-            "id": "f9409743d3212df89b4f",
+            "id": "c9ae14eb09f636a9a306",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -81079,7 +81079,7 @@
             "active": true
           },
           {
-            "id": "6e6add50c6bfad56dce1",
+            "id": "798886983dc3be1bbbd2",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -81088,7 +81088,7 @@
             "active": true
           },
           {
-            "id": "91154450d077571b31d9",
+            "id": "38b65df3cd832e5860cd",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -81097,7 +81097,7 @@
             "active": true
           },
           {
-            "id": "9bad095588ad68fa5c98",
+            "id": "416f227f972a5f8770d3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -81106,7 +81106,7 @@
             "active": true
           },
           {
-            "id": "fd3366ca8dca5472d266",
+            "id": "b191777bbad6fd8ebac3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -81115,7 +81115,7 @@
             "active": true
           },
           {
-            "id": "430033af80984f87b5d0",
+            "id": "0218504196b11400dd5c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -81124,7 +81124,7 @@
             "active": true
           },
           {
-            "id": "c298a6b7a7453db998cb",
+            "id": "9f0f37243ee6ddb07d4f",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -81133,7 +81133,7 @@
             "active": true
           },
           {
-            "id": "90b5c93ec6f0ce7fd7a9",
+            "id": "92f3a33d373c65d02932",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -81329,47 +81329,47 @@
           ],
           [
             "5c237d6a4110ba3634e6",
-            "9ba5be2cdcb6a464a67b"
+            "b578c4534679e372b7f3"
           ],
           [
-            "9ba5be2cdcb6a464a67b",
-            "7801f46077172aa50f94"
+            "b578c4534679e372b7f3",
+            "b9cd32c5c320e44557c8"
           ],
           [
-            "7801f46077172aa50f94",
-            "3212e93084b73bb6a3ea"
+            "b9cd32c5c320e44557c8",
+            "5847fed088d6e54bf953"
           ],
           [
-            "3212e93084b73bb6a3ea",
-            "f9409743d3212df89b4f"
+            "5847fed088d6e54bf953",
+            "c9ae14eb09f636a9a306"
           ],
           [
-            "f9409743d3212df89b4f",
-            "6e6add50c6bfad56dce1"
+            "c9ae14eb09f636a9a306",
+            "798886983dc3be1bbbd2"
           ],
           [
-            "6e6add50c6bfad56dce1",
-            "91154450d077571b31d9"
+            "798886983dc3be1bbbd2",
+            "38b65df3cd832e5860cd"
           ],
           [
-            "91154450d077571b31d9",
-            "9bad095588ad68fa5c98"
+            "38b65df3cd832e5860cd",
+            "416f227f972a5f8770d3"
           ],
           [
-            "9bad095588ad68fa5c98",
-            "fd3366ca8dca5472d266"
+            "416f227f972a5f8770d3",
+            "b191777bbad6fd8ebac3"
           ],
           [
-            "fd3366ca8dca5472d266",
-            "430033af80984f87b5d0"
+            "b191777bbad6fd8ebac3",
+            "0218504196b11400dd5c"
           ],
           [
-            "430033af80984f87b5d0",
-            "c298a6b7a7453db998cb"
+            "0218504196b11400dd5c",
+            "9f0f37243ee6ddb07d4f"
           ],
           [
-            "c298a6b7a7453db998cb",
-            "90b5c93ec6f0ce7fd7a9"
+            "9f0f37243ee6ddb07d4f",
+            "92f3a33d373c65d02932"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -82977,7 +82977,7 @@
           "ledge": 61
         },
         {
-          "id": "9ba5be2cdcb6a464a67b",
+          "id": "b578c4534679e372b7f3",
           "file": "chapter-en-about-mobile-dark.svg",
           "transport": "full",
           "source": "chapter-en-about-mobile-dark.svg",
@@ -83008,7 +83008,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "7801f46077172aa50f94",
+          "id": "b9cd32c5c320e44557c8",
           "file": "identity-meaning-en-mobile-dark.svg",
           "transport": "full",
           "source": "identity-meaning-en-mobile-dark.svg",
@@ -83039,7 +83039,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "3212e93084b73bb6a3ea",
+          "id": "5847fed088d6e54bf953",
           "file": "theory-en-mobile-dark.svg",
           "transport": "full",
           "source": "theory-en-mobile-dark.svg",
@@ -83070,7 +83070,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "f9409743d3212df89b4f",
+          "id": "c9ae14eb09f636a9a306",
           "file": "knowledge-en-mobile-dark.svg",
           "transport": "full",
           "source": "knowledge-en-mobile-dark.svg",
@@ -83109,7 +83109,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "6e6add50c6bfad56dce1",
+          "id": "798886983dc3be1bbbd2",
           "file": "detail-knowledge-en-1-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-1-mobile-dark.svg",
@@ -83145,7 +83145,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "91154450d077571b31d9",
+          "id": "38b65df3cd832e5860cd",
           "file": "detail-knowledge-en-2-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-2-mobile-dark.svg",
@@ -83182,7 +83182,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "9bad095588ad68fa5c98",
+          "id": "416f227f972a5f8770d3",
           "file": "detail-knowledge-en-3-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-3-mobile-dark.svg",
@@ -83221,7 +83221,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "fd3366ca8dca5472d266",
+          "id": "b191777bbad6fd8ebac3",
           "file": "detail-knowledge-en-4-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-4-mobile-dark.svg",
@@ -83260,7 +83260,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "430033af80984f87b5d0",
+          "id": "0218504196b11400dd5c",
           "file": "detail-knowledge-en-5-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-5-mobile-dark.svg",
@@ -83299,7 +83299,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "c298a6b7a7453db998cb",
+          "id": "9f0f37243ee6ddb07d4f",
           "file": "detail-knowledge-en-6-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-en-6-mobile-dark.svg",
@@ -83336,7 +83336,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "90b5c93ec6f0ce7fd7a9",
+          "id": "92f3a33d373c65d02932",
           "file": "footer-en-mobile-dark.svg",
           "transport": "full",
           "source": "footer-en-mobile-dark.svg",
@@ -130364,7 +130364,7 @@
             "active": true
           },
           {
-            "id": "9ba5be2cdcb6a464a67b",
+            "id": "b578c4534679e372b7f3",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -130373,7 +130373,7 @@
             "active": true
           },
           {
-            "id": "7801f46077172aa50f94",
+            "id": "b9cd32c5c320e44557c8",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -130382,7 +130382,7 @@
             "active": true
           },
           {
-            "id": "3212e93084b73bb6a3ea",
+            "id": "5847fed088d6e54bf953",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -130391,7 +130391,7 @@
             "active": true
           },
           {
-            "id": "f9409743d3212df89b4f",
+            "id": "c9ae14eb09f636a9a306",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -130400,7 +130400,7 @@
             "active": true
           },
           {
-            "id": "6e6add50c6bfad56dce1",
+            "id": "798886983dc3be1bbbd2",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -130409,7 +130409,7 @@
             "active": true
           },
           {
-            "id": "91154450d077571b31d9",
+            "id": "38b65df3cd832e5860cd",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -130418,7 +130418,7 @@
             "active": true
           },
           {
-            "id": "9bad095588ad68fa5c98",
+            "id": "416f227f972a5f8770d3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -130427,7 +130427,7 @@
             "active": true
           },
           {
-            "id": "fd3366ca8dca5472d266",
+            "id": "b191777bbad6fd8ebac3",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -130436,7 +130436,7 @@
             "active": true
           },
           {
-            "id": "430033af80984f87b5d0",
+            "id": "0218504196b11400dd5c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -130445,7 +130445,7 @@
             "active": true
           },
           {
-            "id": "c298a6b7a7453db998cb",
+            "id": "9f0f37243ee6ddb07d4f",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -130454,7 +130454,7 @@
             "active": true
           },
           {
-            "id": "90b5c93ec6f0ce7fd7a9",
+            "id": "92f3a33d373c65d02932",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -130650,47 +130650,47 @@
           ],
           [
             "5c237d6a4110ba3634e6",
-            "9ba5be2cdcb6a464a67b"
+            "b578c4534679e372b7f3"
           ],
           [
-            "9ba5be2cdcb6a464a67b",
-            "7801f46077172aa50f94"
+            "b578c4534679e372b7f3",
+            "b9cd32c5c320e44557c8"
           ],
           [
-            "7801f46077172aa50f94",
-            "3212e93084b73bb6a3ea"
+            "b9cd32c5c320e44557c8",
+            "5847fed088d6e54bf953"
           ],
           [
-            "3212e93084b73bb6a3ea",
-            "f9409743d3212df89b4f"
+            "5847fed088d6e54bf953",
+            "c9ae14eb09f636a9a306"
           ],
           [
-            "f9409743d3212df89b4f",
-            "6e6add50c6bfad56dce1"
+            "c9ae14eb09f636a9a306",
+            "798886983dc3be1bbbd2"
           ],
           [
-            "6e6add50c6bfad56dce1",
-            "91154450d077571b31d9"
+            "798886983dc3be1bbbd2",
+            "38b65df3cd832e5860cd"
           ],
           [
-            "91154450d077571b31d9",
-            "9bad095588ad68fa5c98"
+            "38b65df3cd832e5860cd",
+            "416f227f972a5f8770d3"
           ],
           [
-            "9bad095588ad68fa5c98",
-            "fd3366ca8dca5472d266"
+            "416f227f972a5f8770d3",
+            "b191777bbad6fd8ebac3"
           ],
           [
-            "fd3366ca8dca5472d266",
-            "430033af80984f87b5d0"
+            "b191777bbad6fd8ebac3",
+            "0218504196b11400dd5c"
           ],
           [
-            "430033af80984f87b5d0",
-            "c298a6b7a7453db998cb"
+            "0218504196b11400dd5c",
+            "9f0f37243ee6ddb07d4f"
           ],
           [
-            "c298a6b7a7453db998cb",
-            "90b5c93ec6f0ce7fd7a9"
+            "9f0f37243ee6ddb07d4f",
+            "92f3a33d373c65d02932"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -132298,7 +132298,7 @@
           "ledge": 61
         },
         {
-          "id": "9ba5be2cdcb6a464a67b",
+          "id": "b578c4534679e372b7f3",
           "file": "chapter-en-about-mobile-light.svg",
           "transport": "full",
           "source": "chapter-en-about-mobile-light.svg",
@@ -132329,7 +132329,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "7801f46077172aa50f94",
+          "id": "b9cd32c5c320e44557c8",
           "file": "identity-meaning-en-mobile-light.svg",
           "transport": "full",
           "source": "identity-meaning-en-mobile-light.svg",
@@ -132360,7 +132360,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "3212e93084b73bb6a3ea",
+          "id": "5847fed088d6e54bf953",
           "file": "theory-en-mobile-light.svg",
           "transport": "full",
           "source": "theory-en-mobile-light.svg",
@@ -132391,7 +132391,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "f9409743d3212df89b4f",
+          "id": "c9ae14eb09f636a9a306",
           "file": "knowledge-en-mobile-light.svg",
           "transport": "full",
           "source": "knowledge-en-mobile-light.svg",
@@ -132430,7 +132430,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "6e6add50c6bfad56dce1",
+          "id": "798886983dc3be1bbbd2",
           "file": "detail-knowledge-en-1-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-1-mobile-light.svg",
@@ -132466,7 +132466,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "91154450d077571b31d9",
+          "id": "38b65df3cd832e5860cd",
           "file": "detail-knowledge-en-2-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-2-mobile-light.svg",
@@ -132503,7 +132503,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "9bad095588ad68fa5c98",
+          "id": "416f227f972a5f8770d3",
           "file": "detail-knowledge-en-3-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-3-mobile-light.svg",
@@ -132542,7 +132542,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "fd3366ca8dca5472d266",
+          "id": "b191777bbad6fd8ebac3",
           "file": "detail-knowledge-en-4-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-4-mobile-light.svg",
@@ -132581,7 +132581,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "430033af80984f87b5d0",
+          "id": "0218504196b11400dd5c",
           "file": "detail-knowledge-en-5-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-5-mobile-light.svg",
@@ -132620,7 +132620,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "c298a6b7a7453db998cb",
+          "id": "9f0f37243ee6ddb07d4f",
           "file": "detail-knowledge-en-6-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-en-6-mobile-light.svg",
@@ -132657,7 +132657,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "90b5c93ec6f0ce7fd7a9",
+          "id": "92f3a33d373c65d02932",
           "file": "footer-en-mobile-light.svg",
           "transport": "full",
           "source": "footer-en-mobile-light.svg",
@@ -179685,7 +179685,7 @@
             "active": true
           },
           {
-            "id": "35f4ab90b9d6a61ed454",
+            "id": "76e3860cd65a4264fe51",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -179694,7 +179694,7 @@
             "active": true
           },
           {
-            "id": "a627b3e0d0c9a977a905",
+            "id": "fb7e4c6158ba73ecc950",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -179703,7 +179703,7 @@
             "active": true
           },
           {
-            "id": "3ffd46679966ed46aae5",
+            "id": "6f70f635abb9c41bcbca",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -179712,7 +179712,7 @@
             "active": true
           },
           {
-            "id": "b018b4b086dfaa8b779c",
+            "id": "7a6da1fd1c4322ddd0c6",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -179721,7 +179721,7 @@
             "active": true
           },
           {
-            "id": "099751ac66391617498f",
+            "id": "c1e12c064bb746feaa9c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -179730,7 +179730,7 @@
             "active": true
           },
           {
-            "id": "9eb7092e9e9d65ad762e",
+            "id": "83d512adef64fd381114",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -179739,7 +179739,7 @@
             "active": true
           },
           {
-            "id": "ff79874ff6d4c18d2eee",
+            "id": "c17afda0d0442b161b04",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -179748,7 +179748,7 @@
             "active": true
           },
           {
-            "id": "c738c16b1007d6e09ec2",
+            "id": "7562288f2a710de6b09c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -179757,7 +179757,7 @@
             "active": true
           },
           {
-            "id": "647c16dbcba6ef37b702",
+            "id": "9123e5558309adcb3534",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -179766,7 +179766,7 @@
             "active": true
           },
           {
-            "id": "f26d0edfeed778548168",
+            "id": "cb4c6a5311e7643135dc",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -179775,7 +179775,7 @@
             "active": true
           },
           {
-            "id": "23c61da762747c66b969",
+            "id": "024a7b205a6d7b350b48",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -179971,47 +179971,47 @@
           ],
           [
             "68b15be6781095cd6349",
-            "35f4ab90b9d6a61ed454"
+            "76e3860cd65a4264fe51"
           ],
           [
-            "35f4ab90b9d6a61ed454",
-            "a627b3e0d0c9a977a905"
+            "76e3860cd65a4264fe51",
+            "fb7e4c6158ba73ecc950"
           ],
           [
-            "a627b3e0d0c9a977a905",
-            "3ffd46679966ed46aae5"
+            "fb7e4c6158ba73ecc950",
+            "6f70f635abb9c41bcbca"
           ],
           [
-            "3ffd46679966ed46aae5",
-            "b018b4b086dfaa8b779c"
+            "6f70f635abb9c41bcbca",
+            "7a6da1fd1c4322ddd0c6"
           ],
           [
-            "b018b4b086dfaa8b779c",
-            "099751ac66391617498f"
+            "7a6da1fd1c4322ddd0c6",
+            "c1e12c064bb746feaa9c"
           ],
           [
-            "099751ac66391617498f",
-            "9eb7092e9e9d65ad762e"
+            "c1e12c064bb746feaa9c",
+            "83d512adef64fd381114"
           ],
           [
-            "9eb7092e9e9d65ad762e",
-            "ff79874ff6d4c18d2eee"
+            "83d512adef64fd381114",
+            "c17afda0d0442b161b04"
           ],
           [
-            "ff79874ff6d4c18d2eee",
-            "c738c16b1007d6e09ec2"
+            "c17afda0d0442b161b04",
+            "7562288f2a710de6b09c"
           ],
           [
-            "c738c16b1007d6e09ec2",
-            "647c16dbcba6ef37b702"
+            "7562288f2a710de6b09c",
+            "9123e5558309adcb3534"
           ],
           [
-            "647c16dbcba6ef37b702",
-            "f26d0edfeed778548168"
+            "9123e5558309adcb3534",
+            "cb4c6a5311e7643135dc"
           ],
           [
-            "f26d0edfeed778548168",
-            "23c61da762747c66b969"
+            "cb4c6a5311e7643135dc",
+            "024a7b205a6d7b350b48"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -181619,7 +181619,7 @@
           "ledge": 66
         },
         {
-          "id": "35f4ab90b9d6a61ed454",
+          "id": "76e3860cd65a4264fe51",
           "file": "chapter-zh-about-desktop-dark.svg",
           "transport": "full",
           "source": "chapter-zh-about-desktop-dark.svg",
@@ -181650,7 +181650,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "a627b3e0d0c9a977a905",
+          "id": "fb7e4c6158ba73ecc950",
           "file": "identity-meaning-zh-desktop-dark.svg",
           "transport": "full",
           "source": "identity-meaning-zh-desktop-dark.svg",
@@ -181681,7 +181681,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "3ffd46679966ed46aae5",
+          "id": "6f70f635abb9c41bcbca",
           "file": "theory-zh-desktop-dark.svg",
           "transport": "full",
           "source": "theory-zh-desktop-dark.svg",
@@ -181712,7 +181712,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "b018b4b086dfaa8b779c",
+          "id": "7a6da1fd1c4322ddd0c6",
           "file": "knowledge-zh-desktop-dark.svg",
           "transport": "full",
           "source": "knowledge-zh-desktop-dark.svg",
@@ -181751,7 +181751,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "099751ac66391617498f",
+          "id": "c1e12c064bb746feaa9c",
           "file": "detail-knowledge-zh-1-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-1-desktop-dark.svg",
@@ -181787,7 +181787,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "9eb7092e9e9d65ad762e",
+          "id": "83d512adef64fd381114",
           "file": "detail-knowledge-zh-2-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-2-desktop-dark.svg",
@@ -181824,7 +181824,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "ff79874ff6d4c18d2eee",
+          "id": "c17afda0d0442b161b04",
           "file": "detail-knowledge-zh-3-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-3-desktop-dark.svg",
@@ -181863,7 +181863,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "c738c16b1007d6e09ec2",
+          "id": "7562288f2a710de6b09c",
           "file": "detail-knowledge-zh-4-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-4-desktop-dark.svg",
@@ -181902,7 +181902,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "647c16dbcba6ef37b702",
+          "id": "9123e5558309adcb3534",
           "file": "detail-knowledge-zh-5-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-5-desktop-dark.svg",
@@ -181941,7 +181941,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "f26d0edfeed778548168",
+          "id": "cb4c6a5311e7643135dc",
           "file": "detail-knowledge-zh-6-desktop-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-6-desktop-dark.svg",
@@ -181978,7 +181978,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "23c61da762747c66b969",
+          "id": "024a7b205a6d7b350b48",
           "file": "footer-zh-desktop-dark.svg",
           "transport": "full",
           "source": "footer-zh-desktop-dark.svg",
@@ -221332,7 +221332,7 @@
             "active": true
           },
           {
-            "id": "35f4ab90b9d6a61ed454",
+            "id": "76e3860cd65a4264fe51",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -221341,7 +221341,7 @@
             "active": true
           },
           {
-            "id": "a627b3e0d0c9a977a905",
+            "id": "fb7e4c6158ba73ecc950",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -221350,7 +221350,7 @@
             "active": true
           },
           {
-            "id": "3ffd46679966ed46aae5",
+            "id": "6f70f635abb9c41bcbca",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -221359,7 +221359,7 @@
             "active": true
           },
           {
-            "id": "b018b4b086dfaa8b779c",
+            "id": "7a6da1fd1c4322ddd0c6",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -221368,7 +221368,7 @@
             "active": true
           },
           {
-            "id": "099751ac66391617498f",
+            "id": "c1e12c064bb746feaa9c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -221377,7 +221377,7 @@
             "active": true
           },
           {
-            "id": "9eb7092e9e9d65ad762e",
+            "id": "83d512adef64fd381114",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -221386,7 +221386,7 @@
             "active": true
           },
           {
-            "id": "ff79874ff6d4c18d2eee",
+            "id": "c17afda0d0442b161b04",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -221395,7 +221395,7 @@
             "active": true
           },
           {
-            "id": "c738c16b1007d6e09ec2",
+            "id": "7562288f2a710de6b09c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -221404,7 +221404,7 @@
             "active": true
           },
           {
-            "id": "647c16dbcba6ef37b702",
+            "id": "9123e5558309adcb3534",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -221413,7 +221413,7 @@
             "active": true
           },
           {
-            "id": "f26d0edfeed778548168",
+            "id": "cb4c6a5311e7643135dc",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -221422,7 +221422,7 @@
             "active": true
           },
           {
-            "id": "23c61da762747c66b969",
+            "id": "024a7b205a6d7b350b48",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -221618,47 +221618,47 @@
           ],
           [
             "68b15be6781095cd6349",
-            "35f4ab90b9d6a61ed454"
+            "76e3860cd65a4264fe51"
           ],
           [
-            "35f4ab90b9d6a61ed454",
-            "a627b3e0d0c9a977a905"
+            "76e3860cd65a4264fe51",
+            "fb7e4c6158ba73ecc950"
           ],
           [
-            "a627b3e0d0c9a977a905",
-            "3ffd46679966ed46aae5"
+            "fb7e4c6158ba73ecc950",
+            "6f70f635abb9c41bcbca"
           ],
           [
-            "3ffd46679966ed46aae5",
-            "b018b4b086dfaa8b779c"
+            "6f70f635abb9c41bcbca",
+            "7a6da1fd1c4322ddd0c6"
           ],
           [
-            "b018b4b086dfaa8b779c",
-            "099751ac66391617498f"
+            "7a6da1fd1c4322ddd0c6",
+            "c1e12c064bb746feaa9c"
           ],
           [
-            "099751ac66391617498f",
-            "9eb7092e9e9d65ad762e"
+            "c1e12c064bb746feaa9c",
+            "83d512adef64fd381114"
           ],
           [
-            "9eb7092e9e9d65ad762e",
-            "ff79874ff6d4c18d2eee"
+            "83d512adef64fd381114",
+            "c17afda0d0442b161b04"
           ],
           [
-            "ff79874ff6d4c18d2eee",
-            "c738c16b1007d6e09ec2"
+            "c17afda0d0442b161b04",
+            "7562288f2a710de6b09c"
           ],
           [
-            "c738c16b1007d6e09ec2",
-            "647c16dbcba6ef37b702"
+            "7562288f2a710de6b09c",
+            "9123e5558309adcb3534"
           ],
           [
-            "647c16dbcba6ef37b702",
-            "f26d0edfeed778548168"
+            "9123e5558309adcb3534",
+            "cb4c6a5311e7643135dc"
           ],
           [
-            "f26d0edfeed778548168",
-            "23c61da762747c66b969"
+            "cb4c6a5311e7643135dc",
+            "024a7b205a6d7b350b48"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -223266,7 +223266,7 @@
           "ledge": 66
         },
         {
-          "id": "35f4ab90b9d6a61ed454",
+          "id": "76e3860cd65a4264fe51",
           "file": "chapter-zh-about-desktop-light.svg",
           "transport": "full",
           "source": "chapter-zh-about-desktop-light.svg",
@@ -223297,7 +223297,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "a627b3e0d0c9a977a905",
+          "id": "fb7e4c6158ba73ecc950",
           "file": "identity-meaning-zh-desktop-light.svg",
           "transport": "full",
           "source": "identity-meaning-zh-desktop-light.svg",
@@ -223328,7 +223328,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "3ffd46679966ed46aae5",
+          "id": "6f70f635abb9c41bcbca",
           "file": "theory-zh-desktop-light.svg",
           "transport": "full",
           "source": "theory-zh-desktop-light.svg",
@@ -223359,7 +223359,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "b018b4b086dfaa8b779c",
+          "id": "7a6da1fd1c4322ddd0c6",
           "file": "knowledge-zh-desktop-light.svg",
           "transport": "full",
           "source": "knowledge-zh-desktop-light.svg",
@@ -223398,7 +223398,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "099751ac66391617498f",
+          "id": "c1e12c064bb746feaa9c",
           "file": "detail-knowledge-zh-1-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-1-desktop-light.svg",
@@ -223434,7 +223434,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "9eb7092e9e9d65ad762e",
+          "id": "83d512adef64fd381114",
           "file": "detail-knowledge-zh-2-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-2-desktop-light.svg",
@@ -223471,7 +223471,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "ff79874ff6d4c18d2eee",
+          "id": "c17afda0d0442b161b04",
           "file": "detail-knowledge-zh-3-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-3-desktop-light.svg",
@@ -223510,7 +223510,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "c738c16b1007d6e09ec2",
+          "id": "7562288f2a710de6b09c",
           "file": "detail-knowledge-zh-4-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-4-desktop-light.svg",
@@ -223549,7 +223549,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "647c16dbcba6ef37b702",
+          "id": "9123e5558309adcb3534",
           "file": "detail-knowledge-zh-5-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-5-desktop-light.svg",
@@ -223588,7 +223588,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "f26d0edfeed778548168",
+          "id": "cb4c6a5311e7643135dc",
           "file": "detail-knowledge-zh-6-desktop-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-6-desktop-light.svg",
@@ -223625,7 +223625,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "23c61da762747c66b969",
+          "id": "024a7b205a6d7b350b48",
           "file": "footer-zh-desktop-light.svg",
           "transport": "full",
           "source": "footer-zh-desktop-light.svg",
@@ -262979,7 +262979,7 @@
             "active": true
           },
           {
-            "id": "35f4ab90b9d6a61ed454",
+            "id": "76e3860cd65a4264fe51",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -262988,7 +262988,7 @@
             "active": true
           },
           {
-            "id": "a627b3e0d0c9a977a905",
+            "id": "fb7e4c6158ba73ecc950",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -262997,7 +262997,7 @@
             "active": true
           },
           {
-            "id": "3ffd46679966ed46aae5",
+            "id": "6f70f635abb9c41bcbca",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -263006,7 +263006,7 @@
             "active": true
           },
           {
-            "id": "b018b4b086dfaa8b779c",
+            "id": "7a6da1fd1c4322ddd0c6",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -263015,7 +263015,7 @@
             "active": true
           },
           {
-            "id": "099751ac66391617498f",
+            "id": "c1e12c064bb746feaa9c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -263024,7 +263024,7 @@
             "active": true
           },
           {
-            "id": "9eb7092e9e9d65ad762e",
+            "id": "83d512adef64fd381114",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -263033,7 +263033,7 @@
             "active": true
           },
           {
-            "id": "ff79874ff6d4c18d2eee",
+            "id": "c17afda0d0442b161b04",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -263042,7 +263042,7 @@
             "active": true
           },
           {
-            "id": "c738c16b1007d6e09ec2",
+            "id": "7562288f2a710de6b09c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -263051,7 +263051,7 @@
             "active": true
           },
           {
-            "id": "647c16dbcba6ef37b702",
+            "id": "9123e5558309adcb3534",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -263060,7 +263060,7 @@
             "active": true
           },
           {
-            "id": "f26d0edfeed778548168",
+            "id": "cb4c6a5311e7643135dc",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -263069,7 +263069,7 @@
             "active": true
           },
           {
-            "id": "23c61da762747c66b969",
+            "id": "024a7b205a6d7b350b48",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -263265,47 +263265,47 @@
           ],
           [
             "68b15be6781095cd6349",
-            "35f4ab90b9d6a61ed454"
+            "76e3860cd65a4264fe51"
           ],
           [
-            "35f4ab90b9d6a61ed454",
-            "a627b3e0d0c9a977a905"
+            "76e3860cd65a4264fe51",
+            "fb7e4c6158ba73ecc950"
           ],
           [
-            "a627b3e0d0c9a977a905",
-            "3ffd46679966ed46aae5"
+            "fb7e4c6158ba73ecc950",
+            "6f70f635abb9c41bcbca"
           ],
           [
-            "3ffd46679966ed46aae5",
-            "b018b4b086dfaa8b779c"
+            "6f70f635abb9c41bcbca",
+            "7a6da1fd1c4322ddd0c6"
           ],
           [
-            "b018b4b086dfaa8b779c",
-            "099751ac66391617498f"
+            "7a6da1fd1c4322ddd0c6",
+            "c1e12c064bb746feaa9c"
           ],
           [
-            "099751ac66391617498f",
-            "9eb7092e9e9d65ad762e"
+            "c1e12c064bb746feaa9c",
+            "83d512adef64fd381114"
           ],
           [
-            "9eb7092e9e9d65ad762e",
-            "ff79874ff6d4c18d2eee"
+            "83d512adef64fd381114",
+            "c17afda0d0442b161b04"
           ],
           [
-            "ff79874ff6d4c18d2eee",
-            "c738c16b1007d6e09ec2"
+            "c17afda0d0442b161b04",
+            "7562288f2a710de6b09c"
           ],
           [
-            "c738c16b1007d6e09ec2",
-            "647c16dbcba6ef37b702"
+            "7562288f2a710de6b09c",
+            "9123e5558309adcb3534"
           ],
           [
-            "647c16dbcba6ef37b702",
-            "f26d0edfeed778548168"
+            "9123e5558309adcb3534",
+            "cb4c6a5311e7643135dc"
           ],
           [
-            "f26d0edfeed778548168",
-            "23c61da762747c66b969"
+            "cb4c6a5311e7643135dc",
+            "024a7b205a6d7b350b48"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -264913,7 +264913,7 @@
           "ledge": 61
         },
         {
-          "id": "35f4ab90b9d6a61ed454",
+          "id": "76e3860cd65a4264fe51",
           "file": "chapter-zh-about-mobile-dark.svg",
           "transport": "full",
           "source": "chapter-zh-about-mobile-dark.svg",
@@ -264944,7 +264944,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "a627b3e0d0c9a977a905",
+          "id": "fb7e4c6158ba73ecc950",
           "file": "identity-meaning-zh-mobile-dark.svg",
           "transport": "full",
           "source": "identity-meaning-zh-mobile-dark.svg",
@@ -264975,7 +264975,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "3ffd46679966ed46aae5",
+          "id": "6f70f635abb9c41bcbca",
           "file": "theory-zh-mobile-dark.svg",
           "transport": "full",
           "source": "theory-zh-mobile-dark.svg",
@@ -265006,7 +265006,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "b018b4b086dfaa8b779c",
+          "id": "7a6da1fd1c4322ddd0c6",
           "file": "knowledge-zh-mobile-dark.svg",
           "transport": "full",
           "source": "knowledge-zh-mobile-dark.svg",
@@ -265045,7 +265045,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "099751ac66391617498f",
+          "id": "c1e12c064bb746feaa9c",
           "file": "detail-knowledge-zh-1-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-1-mobile-dark.svg",
@@ -265081,7 +265081,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "9eb7092e9e9d65ad762e",
+          "id": "83d512adef64fd381114",
           "file": "detail-knowledge-zh-2-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-2-mobile-dark.svg",
@@ -265118,7 +265118,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "ff79874ff6d4c18d2eee",
+          "id": "c17afda0d0442b161b04",
           "file": "detail-knowledge-zh-3-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-3-mobile-dark.svg",
@@ -265157,7 +265157,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "c738c16b1007d6e09ec2",
+          "id": "7562288f2a710de6b09c",
           "file": "detail-knowledge-zh-4-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-4-mobile-dark.svg",
@@ -265196,7 +265196,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "647c16dbcba6ef37b702",
+          "id": "9123e5558309adcb3534",
           "file": "detail-knowledge-zh-5-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-5-mobile-dark.svg",
@@ -265235,7 +265235,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "f26d0edfeed778548168",
+          "id": "cb4c6a5311e7643135dc",
           "file": "detail-knowledge-zh-6-mobile-dark.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-6-mobile-dark.svg",
@@ -265272,7 +265272,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "23c61da762747c66b969",
+          "id": "024a7b205a6d7b350b48",
           "file": "footer-zh-mobile-dark.svg",
           "transport": "full",
           "source": "footer-zh-mobile-dark.svg",
@@ -313256,7 +313256,7 @@
             "active": true
           },
           {
-            "id": "35f4ab90b9d6a61ed454",
+            "id": "76e3860cd65a4264fe51",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -313265,7 +313265,7 @@
             "active": true
           },
           {
-            "id": "a627b3e0d0c9a977a905",
+            "id": "fb7e4c6158ba73ecc950",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -313274,7 +313274,7 @@
             "active": true
           },
           {
-            "id": "3ffd46679966ed46aae5",
+            "id": "6f70f635abb9c41bcbca",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -313283,7 +313283,7 @@
             "active": true
           },
           {
-            "id": "b018b4b086dfaa8b779c",
+            "id": "7a6da1fd1c4322ddd0c6",
             "depth": 0,
             "transport": "full",
             "territory": "about",
@@ -313292,7 +313292,7 @@
             "active": true
           },
           {
-            "id": "099751ac66391617498f",
+            "id": "c1e12c064bb746feaa9c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -313301,7 +313301,7 @@
             "active": true
           },
           {
-            "id": "9eb7092e9e9d65ad762e",
+            "id": "83d512adef64fd381114",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -313310,7 +313310,7 @@
             "active": true
           },
           {
-            "id": "ff79874ff6d4c18d2eee",
+            "id": "c17afda0d0442b161b04",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -313319,7 +313319,7 @@
             "active": true
           },
           {
-            "id": "c738c16b1007d6e09ec2",
+            "id": "7562288f2a710de6b09c",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -313328,7 +313328,7 @@
             "active": true
           },
           {
-            "id": "647c16dbcba6ef37b702",
+            "id": "9123e5558309adcb3534",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -313337,7 +313337,7 @@
             "active": true
           },
           {
-            "id": "f26d0edfeed778548168",
+            "id": "cb4c6a5311e7643135dc",
             "depth": 1,
             "transport": "full",
             "territory": "about",
@@ -313346,7 +313346,7 @@
             "active": true
           },
           {
-            "id": "23c61da762747c66b969",
+            "id": "024a7b205a6d7b350b48",
             "depth": 0,
             "transport": "full",
             "territory": null,
@@ -313542,47 +313542,47 @@
           ],
           [
             "68b15be6781095cd6349",
-            "35f4ab90b9d6a61ed454"
+            "76e3860cd65a4264fe51"
           ],
           [
-            "35f4ab90b9d6a61ed454",
-            "a627b3e0d0c9a977a905"
+            "76e3860cd65a4264fe51",
+            "fb7e4c6158ba73ecc950"
           ],
           [
-            "a627b3e0d0c9a977a905",
-            "3ffd46679966ed46aae5"
+            "fb7e4c6158ba73ecc950",
+            "6f70f635abb9c41bcbca"
           ],
           [
-            "3ffd46679966ed46aae5",
-            "b018b4b086dfaa8b779c"
+            "6f70f635abb9c41bcbca",
+            "7a6da1fd1c4322ddd0c6"
           ],
           [
-            "b018b4b086dfaa8b779c",
-            "099751ac66391617498f"
+            "7a6da1fd1c4322ddd0c6",
+            "c1e12c064bb746feaa9c"
           ],
           [
-            "099751ac66391617498f",
-            "9eb7092e9e9d65ad762e"
+            "c1e12c064bb746feaa9c",
+            "83d512adef64fd381114"
           ],
           [
-            "9eb7092e9e9d65ad762e",
-            "ff79874ff6d4c18d2eee"
+            "83d512adef64fd381114",
+            "c17afda0d0442b161b04"
           ],
           [
-            "ff79874ff6d4c18d2eee",
-            "c738c16b1007d6e09ec2"
+            "c17afda0d0442b161b04",
+            "7562288f2a710de6b09c"
           ],
           [
-            "c738c16b1007d6e09ec2",
-            "647c16dbcba6ef37b702"
+            "7562288f2a710de6b09c",
+            "9123e5558309adcb3534"
           ],
           [
-            "647c16dbcba6ef37b702",
-            "f26d0edfeed778548168"
+            "9123e5558309adcb3534",
+            "cb4c6a5311e7643135dc"
           ],
           [
-            "f26d0edfeed778548168",
-            "23c61da762747c66b969"
+            "cb4c6a5311e7643135dc",
+            "024a7b205a6d7b350b48"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -315190,7 +315190,7 @@
           "ledge": 61
         },
         {
-          "id": "35f4ab90b9d6a61ed454",
+          "id": "76e3860cd65a4264fe51",
           "file": "chapter-zh-about-mobile-light.svg",
           "transport": "full",
           "source": "chapter-zh-about-mobile-light.svg",
@@ -315221,7 +315221,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "a627b3e0d0c9a977a905",
+          "id": "fb7e4c6158ba73ecc950",
           "file": "identity-meaning-zh-mobile-light.svg",
           "transport": "full",
           "source": "identity-meaning-zh-mobile-light.svg",
@@ -315252,7 +315252,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "3ffd46679966ed46aae5",
+          "id": "6f70f635abb9c41bcbca",
           "file": "theory-zh-mobile-light.svg",
           "transport": "full",
           "source": "theory-zh-mobile-light.svg",
@@ -315283,7 +315283,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "b018b4b086dfaa8b779c",
+          "id": "7a6da1fd1c4322ddd0c6",
           "file": "knowledge-zh-mobile-light.svg",
           "transport": "full",
           "source": "knowledge-zh-mobile-light.svg",
@@ -315322,7 +315322,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "099751ac66391617498f",
+          "id": "c1e12c064bb746feaa9c",
           "file": "detail-knowledge-zh-1-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-1-mobile-light.svg",
@@ -315358,7 +315358,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "9eb7092e9e9d65ad762e",
+          "id": "83d512adef64fd381114",
           "file": "detail-knowledge-zh-2-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-2-mobile-light.svg",
@@ -315395,7 +315395,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "ff79874ff6d4c18d2eee",
+          "id": "c17afda0d0442b161b04",
           "file": "detail-knowledge-zh-3-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-3-mobile-light.svg",
@@ -315434,7 +315434,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "c738c16b1007d6e09ec2",
+          "id": "7562288f2a710de6b09c",
           "file": "detail-knowledge-zh-4-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-4-mobile-light.svg",
@@ -315473,7 +315473,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "647c16dbcba6ef37b702",
+          "id": "9123e5558309adcb3534",
           "file": "detail-knowledge-zh-5-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-5-mobile-light.svg",
@@ -315512,7 +315512,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "f26d0edfeed778548168",
+          "id": "cb4c6a5311e7643135dc",
           "file": "detail-knowledge-zh-6-mobile-light.svg",
           "transport": "full",
           "source": "detail-knowledge-zh-6-mobile-light.svg",
@@ -315549,7 +315549,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "23c61da762747c66b969",
+          "id": "024a7b205a6d7b350b48",
           "file": "footer-zh-mobile-light.svg",
           "transport": "full",
           "source": "footer-zh-mobile-light.svg",
