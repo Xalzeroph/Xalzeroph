@@ -84,7 +84,10 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
   const position = framePosition(initialCell),
     bounds = framePath(initialCell);
   const serialized = new Map(
-    [...cells].map(([frame, cell]) => [frame, {position: framePosition(cell), bounds: framePath(cell)}]),
+    [...cells].map(([frame, cell]) => [
+      frame,
+      { position: framePosition(cell), bounds: framePath(cell) },
+    ]),
   );
   const positionChanges = [...serialized.values()].some((cell) => cell.position !== position),
     boundsChange = [...serialized.values()].some((cell) => cell.bounds !== bounds);
@@ -207,7 +210,9 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         m.rotate +
         '<g transform="scale(' +
         scale +
-        ')"><ellipse cx="0" cy="0" rx="' +
+        ')"><ellipse cx="0" cy="' +
+        fmt(-manifest.clips.crawl.h * 0.065) +
+        '" rx="' +
         manifest.clips.idle_belly.w * 0.42 +
         '" ry="' +
         fmt(manifest.clips.crawl.h * 0.065) +

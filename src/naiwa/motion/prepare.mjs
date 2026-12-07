@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { radiusOf } from './geometry.mjs';
+import { bodyEnvelope } from './geometry.mjs';
 import { featureDistance, loopWindow } from './sampling.mjs';
 import { median } from '../../core/statistics.ts';
 import { policy } from '../configuration.mjs';
@@ -19,8 +19,18 @@ export async function prepareMotionLibrary(root) {
     '../../../python/profile_atelier/wardrobe/contact.py',
     import.meta.url,
   );
-  const { stdout } = await promisify(execFile)('python', [fileURLToPath(contactExtractor), root]);
-  manifest.contacts = JSON.parse(stdout);
+  const { stdout } = await promisify(execFile)(
+    'python',
+    ['-m', 'profile_atelier.wardrobe.contact', root],
+    { cwd: fileURLToPath(new URL('../..', contactExtractor)) },
+  );
+  const nativeBounds = JSON.parse(stdout);
+  manifest.contacts = Object.fromEntries(
+    Object.entries(nativeBounds).map(([file, frames]) => [
+      file,
+      Object.fromEntries(Object.entries(frames).map(([index, bounds]) => [index, bounds[3]])),
+    ]),
+  );
   for (const c of Object.values(motion.clips))
     if (typeof c.features === 'string') {
       const b = Buffer.from(c.features, 'base64'),
@@ -123,24 +133,20 @@ export async function prepareMotionLibrary(root) {
   // A single playback rate scales the entire motion time domain, including
   // gait inference, turns, rests, gestures, portals and collision scheduling.
   // Preserve every native frame and leave the source atlas manifest unchanged.
+  // Layout retains the authored native ruler; collision uses occupied pixels.
+  const layoutEnvelope = bodyEnvelope(manifest.clips, manifest.unit);
   for (const c of Object.values(manifest.clips)) {
-    const contacts = c.sequence.map((i) => manifest.contacts[c.file][i]);
-    c.contactMin = Math.min(...contacts);
-    c.contactMax = Math.max(...contacts);
+    const bounds = [...new Set(c.sequence)].map((i) => nativeBounds[c.file][i]);
+    c.contactBounds = [
+      Math.min(...bounds.map((b) => b[0])),
+      Math.min(...bounds.map((b) => b[1] - b[3])),
+      Math.max(...bounds.map((b) => b[2])),
+      0,
+    ];
     c.fps *= policy.playbackRate;
     c.duration = c.sequence.length / c.fps;
   }
-  const envelope = {
-    halfWidth: -Infinity,
-    height: -Infinity,
-    bottom: -Infinity,
-    radius: radiusOf(manifest.clips, manifest.unit),
-  };
-  for (const c of Object.values(manifest.clips)) {
-    envelope.halfWidth = Math.max(envelope.halfWidth, -c.x, c.x + c.w);
-    envelope.height = Math.max(envelope.height, -c.y);
-    envelope.bottom = Math.max(envelope.bottom, c.y + c.h);
-  }
+  const envelope = bodyEnvelope(manifest.clips, manifest.unit);
   const model = motionModel(manifest.clips, motion, manifest.unit);
   const dynamics = {
     ...policy,
@@ -151,5 +157,5 @@ export async function prepareMotionLibrary(root) {
     proneSourceFrame: down.sequence[settled],
   };
 
-  return { manifest, motion, envelope, model, dynamics };
+  return { manifest, motion, envelope, layoutEnvelope, model, dynamics };
 }

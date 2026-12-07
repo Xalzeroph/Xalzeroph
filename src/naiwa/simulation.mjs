@@ -34,7 +34,7 @@ import { actorClips, renderActorOverlay } from './rendering/actors.mjs';
 import { compileAnimationTrack } from './motion/timeline.ts';
 
 export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature, naiwaSignature) {
-  const { manifest, motion, envelope, model, dynamics } = await prepareMotionLibrary(root);
+  const { manifest, motion, envelope, layoutEnvelope, model, dynamics } = await prepareMotionLibrary(root);
   const {
     motionHash,
     appearanceHash,
@@ -124,7 +124,7 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
               size,
               ledge,
               home: chapterHome,
-            } = projectSurface(entry, original, viewport, envelope, manifest.unit, theme);
+            } = projectSurface(entry, original, viewport, layoutEnvelope, manifest.unit, theme);
             const name =
               entry.transport === 'full' &&
               entry.variants.every(

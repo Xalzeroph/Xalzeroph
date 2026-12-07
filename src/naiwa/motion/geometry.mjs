@@ -1,20 +1,23 @@
-export function radiusOf(clips, unit) {
-  return (
-    Math.max(
-      ...Object.values(clips).map((c) =>
-        Math.hypot(
-          Math.max(Math.abs(c.x), Math.abs(c.x + c.w)),
-          Math.max(
-            Math.abs(c.y),
-            Math.abs(c.y + c.h),
-            Math.abs(c.y - c.contactMax),
-            Math.abs(c.y + c.h - c.contactMin),
-          ),
-        ),
-      ),
-    ) / unit
-  );
+// Native atlas windows are a layout ruler; registered occupied bounds are
+// the physical body. Both are expressed in the same logical coordinate unit.
+export const clipBounds = (c) => c.contactBounds ?? [c.x, c.y, c.x + c.w, c.y + c.h];
+
+export function bodyEnvelope(clips, unit) {
+  let halfWidth = 0,
+    height = 0,
+    bottom = 0,
+    radius = 0;
+  for (const c of Object.values(clips)) {
+    const [left, top, right, base] = clipBounds(c);
+    const width = Math.max(-left, right);
+    halfWidth = Math.max(halfWidth, width);
+    height = Math.max(height, -top);
+    bottom = Math.max(bottom, base);
+    radius = Math.max(radius, Math.hypot(width, Math.max(-top, base)));
+  }
+  return { halfWidth, height, bottom, radius: radius / unit };
 }
+
 // Frontal clips retain their native orientation.
 export const visualFacing = (v) =>
   v.clip === 'crawl' ||

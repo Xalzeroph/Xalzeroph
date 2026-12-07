@@ -1,4 +1,4 @@
-import { visualFacing } from '../motion/geometry.mjs';
+import { clipBounds, visualFacing } from '../motion/geometry.mjs';
 
 // Periodic continuous-time reservation search. Independent image clocks
 // remain a GitHub limitation; a single SVG shares one clock for all actors.
@@ -10,26 +10,16 @@ const pAt = (s, t) => [
   lerp(s.y0, s.y1, (t - s.a) / (s.b - s.a)),
 ];
 export function clipEnvelopes(clips, unit, socialGraph) {
-  const values = Object.values(clips),
-    left = Math.min(...values.map((c) => c.x)),
-    top = Math.min(...values.map((c) => c.y - c.contactMax)),
-    right = Math.max(...values.map((c) => c.x + c.w)),
-    bottom = Math.max(...values.map((c) => c.y + c.h - c.contactMin));
   const pad = Math.ceil(unit / 10);
   const result = new Map();
   for (const resident of [false, true]) {
     const boxes = new Map(
-      Object.entries(clips).map(([name, c]) => [
-        name,
-        resident
-          ? [
-              Math.max(left, c.x - pad),
-              Math.max(top, c.y - c.contactMax - pad),
-              Math.min(right, c.x + c.w + pad),
-              Math.min(bottom, c.y + c.h - c.contactMin + pad),
-            ]
-          : [c.x, c.y - c.contactMax, c.x + c.w, c.y + c.h - c.contactMin],
-      ]),
+      Object.entries(clips).map(([name, c]) => {
+        const [left, top, right, bottom] = clipBounds(c);
+        return [name, resident ? [left - pad, top - pad, right + pad, bottom + pad] : [
+          left, top, right, bottom,
+        ]];
+      }),
     );
     const reserve = new Map(boxes);
     // Social replacement may insert any admissible native gesture in an

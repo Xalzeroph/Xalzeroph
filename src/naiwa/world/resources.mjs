@@ -50,7 +50,7 @@ export function resourceSites(s, inventory, history, date, activeSources = {}, s
       ...item,
       growth: item.kind === 'plant' ? 1 - 1 / (1 + age + item.count) : null,
       x,
-      y: g.floor - g.bottom,
+      y: g.floor - radius,
       radius,
       perch: Math.max(g.lo + g.halfWidth, Math.min(g.hi - g.halfWidth, x - reach)),
       reach,
@@ -135,7 +135,7 @@ function nearestResource(surface, v) {
       dy = Math.abs(v.from.y - surface.geometry.floor);
     if (
       dx > r.reach + surface.geometry.radius ||
-      dy > surface.geometry.bottom + 1 ||
+      dy > 1 ||
       dx >= distance
     )
       continue;
