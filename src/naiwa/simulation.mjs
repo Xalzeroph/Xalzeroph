@@ -256,6 +256,7 @@ export async function compileNaiwaWorld(
           start: rename(a.start),
           home: rename(a.home),
           plan: a.plan.map((p) => ({ name: rename(p.name), segments: p.segments })),
+          reservations: new Map([...a.reservations].map(([name, spans]) => [rename(name), spans])),
           portals: a.portals.map((p) => ({ ...p, from: rename(p.from), to: rename(p.to) })),
         }));
         const encounters = colony.encounters.map((e) => ({ ...e, surface: rename(e.surface) }));

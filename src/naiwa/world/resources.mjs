@@ -515,7 +515,9 @@ export function resourceLifecycle(
       const rows = candidates.get(s.name + '|' + r.kind) ?? [];
       let unit = 0;
       const selected = selectResourceInteractions(rows, duration, r, date);
-      for (const v of r.kind === 'toy' ? connectBallTurns(selected, duration, r) : selected) {
+      for (const v of r.kind === 'toy' ? connectBallTurns(
+        selected, duration, r, members.map((m) => m.reservations.get(s.name) ?? []),
+      ) : selected) {
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];

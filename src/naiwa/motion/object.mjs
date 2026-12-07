@@ -30,28 +30,83 @@ export function rollingSite(site, geometry, index, count) {
 // a receiving gesture no later than the shorter native interaction time.
 // The circular chain gives the ball one persistent position, not one
 // independent animation per actor.
-export function connectBallTurns(events, duration, resource) {
-  const n = events.length;
-  // An actor may stop closer than its preferred perch. Intersect the
-  // rolling corridor with every actual participating body's clearance.
-  let left = resource.travel, right = resource.travel;
-  for (const event of events) {
-    if (event.direction > 0) left = Math.min(left, event.clearance);
-    if (event.direction < 0) right = Math.min(right, event.clearance);
+// Intersect the swept, oriented body rectangle with the ball's vertical
+// band, then restrict the connected horizontal free interval about its base.
+function constrainRolling(range, span, lo, hi, resource) {
+  const radius = resource.radius * BALL_RADIUS / RESOURCE_UNIT;
+  const dt = span.b - span.a;
+  if (!(dt > 0) || hi <= lo) return;
+  let a = (lo - span.a) / dt, b = (hi - span.a) / dt;
+  const bottom = resource.y, top = bottom - 2 * radius;
+  const low = top - span.box[3], high = bottom - span.box[1];
+  const dy = span.y1 - span.y0;
+  if (dy === 0) {
+    if (span.y0 < low || span.y0 > high) return;
+  } else {
+    const u = (low - span.y0) / dy, v = (high - span.y0) / dy;
+    a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v));
+    if (b < a) return;
   }
-  const endpoint = (direction) => direction > 0 ? right : direction < 0 ? -left : 0;
+  const dx = span.x1 - span.x0;
+  const x = span.x0 + dx * a, y = span.x0 + dx * b;
+  const left = Math.min(x, y) + span.box[0] - radius - resource.x;
+  const right = Math.max(x, y) + span.box[2] + radius - resource.x;
+  if (right <= 0) range.left = Math.min(range.left, -right);
+  else if (left >= 0) range.right = Math.min(range.right, left);
+  else range.left = range.right = 0;
+}
+
+// Sweep each member's ordered reservations over disjoint event and wait
+// windows, including the single translated copy at the periodic seam.
+export function rollingWindows(events, duration, resource, reservations) {
+  const windows = [];
+  for (let i = 0; i < events.length; i++) {
+    const event = events[i], next = events[(i + 1) % events.length];
+    const action = { lo: event.at, hi: event.end, left: resource.travel, right: resource.travel };
+    if (event.direction > 0) action.left = Math.min(action.left, event.clearance);
+    if (event.direction < 0) action.right = Math.min(action.right, event.clearance);
+    windows.push(action, {
+      lo: event.end, hi: next.at + (i + 1 === events.length ? duration : 0),
+      left: resource.travel, right: resource.travel,
+    });
+  }
+  for (const spans of reservations) {
+    let i = 0;
+    for (const offset of [0, duration])
+      for (const span of spans) {
+        const a = span.a + offset, b = span.b + offset;
+        while (i < windows.length && windows[i].hi <= a) i++;
+        for (let j = i; j < windows.length && windows[j].lo < b; j++) {
+          const w = windows[j];
+          if (w.hi <= w.lo) continue;
+          constrainRolling(w, { ...span, a, b }, Math.max(a, w.lo), Math.min(b, w.hi), resource);
+        }
+      }
+  }
+  return windows;
+}
+
+export function connectBallTurns(events, duration, resource, reservations) {
+  const n = events.length;
+  const windows = rollingWindows(events, duration, resource, reservations);
+  const extent = (w, direction) => direction > 0 ? w.right : direction < 0 ? w.left : 0;
   const links = events.map((event, i) => {
-    const next = events[(i + 1) % n];
-    const wait = next.at + (i + 1 === n ? duration : 0) - event.end;
-    return n > 1 && event.actor !== next.actor && endpoint(event.direction) !== 0 &&
-      next.direction === -event.direction && wait >= -1e-7 &&
-      wait <= Math.min(event.end - event.at, next.end - next.at);
+    const j = (i + 1) % n, next = events[j];
+    const gap = windows[i * 2 + 1];
+    const wait = gap.hi - gap.lo;
+    if (n < 2 || event.actor === next.actor || !event.direction ||
+        next.direction !== -event.direction || wait < -1e-7 ||
+        wait > Math.min(event.end - event.at, next.end - next.at)) return 0;
+    return event.direction * Math.min(
+      extent(windows[i * 2], event.direction), extent(gap, event.direction),
+      extent(windows[j * 2], event.direction),
+    );
   });
   return events.map((event, i) => ({
     ...event,
-    ballFrom: links[(i + n - 1) % n] ? endpoint(-event.direction) : 0,
-    ballTo: links[i] ? endpoint(event.direction) : 0,
-    ballPeak: endpoint(event.direction),
+    ballFrom: links[(i + n - 1) % n],
+    ballTo: links[i],
+    ballPeak: event.direction * extent(windows[i * 2], event.direction),
     passTo: links[i] ? events[(i + 1) % n].actor : null,
   }));
 }
