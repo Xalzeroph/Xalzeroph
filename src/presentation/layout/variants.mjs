@@ -30,11 +30,21 @@ export function pictureSources(name, responsive = true, indent = '') {
 export function pictureDensitySources(variants) {
   const densities = [...new Set(variants.flatMap(v => v.density ? [v.density] : []))]
     .sort((a, b) => a - b);
-  const lookup = new Map(variants.filter(v => v.density).map(v =>
-    [v.density + '|' + variantKey(v.viewport, v.theme), v.name]));
+  if (!densities.length) return '';
+  const byView = new Map();
+  for (const v of variants) {
+    const key = variantKey(v.viewport, v.theme);
+    if (!byView.has(key)) byView.set(key, []);
+    byView.get(key).push(v);
+  }
+  for (const rows of byView.values())
+    rows.sort((a, b) => (a.density ?? Infinity) - (b.density ?? Infinity));
   const views = [...SOURCE_VIEWS, { viewport: 'desktop', theme: 'light', media: '' }];
+  // Preserve viewport and theme precedence even when only some views contain
+  // actors. A static view participates at each density using its base asset.
   return densities.flatMap(density => views.flatMap(({ viewport, theme, media }) => {
-    const name = lookup.get(density + '|' + variantKey(viewport, theme));
+    const name = byView.get(variantKey(viewport, theme))
+      ?.find((v) => (v.density ?? Infinity) >= density)?.name;
     return name ? ['<source media="' + (media ? media + ' and ' : '') +
       '(max-resolution: ' + density + 'dppx)" srcset="' + atelierUrl(name) + '">'] : [];
   })).join('');

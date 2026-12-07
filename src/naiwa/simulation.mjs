@@ -354,10 +354,14 @@ export async function compileNaiwaWorld(
               })),
             });
           const maximumDensity = appearanceCatalog.raster.devicePixelRatio;
-          const densities = s.role === 'cosmos' && actors.length
+          // All animated habitats use the device's physical display lattice.
+          // Resource-only SVGs have no density-dependent raster demand.
+          const densities = actors.length
             ? Array.from({ length: Math.ceil(maximumDensity) - 1 }, (_, i) => i + 1)
                 .concat(maximumDensity)
             : [maximumDensity];
+          const used = actorClips(actors);
+          const events = lifecycle.events.filter((v) => v.surface === s.name);
           if (!replacements.has(s.entry)) replacements.set(s.entry, []);
           for (const density of densities) {
             const name = s.name.replace(/\.svg$/, (density < maximumDensity
@@ -381,7 +385,6 @@ export async function compileNaiwaWorld(
             const demandIds = [
               ...new Set(Object.values(textureLinks).flatMap((clips) => Object.values(clips))),
             ].sort();
-            const used = actorClips(actors);
             jobs.push({
               name,
               signature: naiwaSignature,
@@ -399,7 +402,7 @@ export async function compileNaiwaWorld(
                   duration,
                   textureLinks,
                   s.resources,
-                  lifecycle.events.filter((v) => v.surface === s.name),
+                  events,
                 ]),
               ),
               prepare: () => {
@@ -412,7 +415,7 @@ export async function compileNaiwaWorld(
                 const authored = s.resources?.length
                   ? art.replace(
                       /<\/svg>\s*$/,
-                      resourceLayer(s, theme, lifecycle.events, duration, compileAnimationTrack) +
+                      resourceLayer(s, theme, events, duration, compileAnimationTrack) +
                         '</svg>\n',
                     )
                   : art;
