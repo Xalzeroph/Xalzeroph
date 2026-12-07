@@ -33,27 +33,51 @@ export function rollingSite(site, geometry, index, count) {
 // a receiving gesture no later than the shorter native interaction time.
 // The circular chain gives the ball one persistent position, not one
 // independent animation per actor.
-// Intersect the swept, oriented body rectangle with the ball's vertical
-// band, then restrict the connected horizontal free interval about its base.
+// Exact horizontal projection of the Minkowski sum of a translating
+// rectangle and a disk. At a fixed ball-center height, the two extrema
+// are attained at slab endpoints or stationary points of the circular cap.
+export function diskSweep(span, lo, hi, centerY, radius) {
+  const dt = span.b - span.a;
+  if (!(dt > 0) || hi <= lo || !(radius > 0)) return null;
+  const a = (lo - span.a) / dt, b = (hi - span.a) / dt;
+  const vx = span.x1 - span.x0, vy = span.y1 - span.y0;
+  const [left, top, right, bottom] = span.box;
+  let lower = Infinity, upper = -Infinity;
+  const include = (u) => {
+    const x = span.x0 + vx * u, y = span.y0 + vy * u;
+    const d = Math.max(y + top - centerY, centerY - y - bottom, 0);
+    if (d > radius + Number.EPSILON * Math.max(1, Math.abs(centerY), radius) * 8) return;
+    const cap = Math.sqrt(Math.max(0, (radius - d) * (radius + d)));
+    lower = Math.min(lower, x + left - cap);
+    upper = Math.max(upper, x + right + cap);
+  };
+  if (vy === 0) {
+    include(a); include(b);
+  } else {
+    const cuts = [a, b];
+    for (const y of [centerY - bottom - radius, centerY - bottom,
+      centerY - top, centerY - top + radius]) {
+      const u = (y - span.y0) / vy;
+      if (u > a && u < b) cuts.push(u);
+    }
+    cuts.sort((x, y) => x - y);
+    for (const u of cuts) include(u);
+    // In either rounded cap d(u)=d0+k*u. For x(u) +/- sqrt(R^2-d^2),
+    // the derivative vanishes at d=R*|vx|/hypot(vx,k).
+    const d = radius * Math.abs(vx) / Math.hypot(vx, vy);
+    for (const y of [centerY - bottom - d, centerY - top + d]) {
+      const u = (y - span.y0) / vy;
+      if (u > a && u < b) include(u);
+    }
+  }
+  return lower <= upper ? [lower, upper] : null;
+}
+
 function constrainRolling(range, span, lo, hi, resource) {
   const radius = resource.radius * BALL_RADIUS / RESOURCE_UNIT;
-  const dt = span.b - span.a;
-  if (!(dt > 0) || hi <= lo) return;
-  let a = (lo - span.a) / dt, b = (hi - span.a) / dt;
-  const bottom = resource.y, top = bottom - 2 * radius;
-  const low = top - span.box[3], high = bottom - span.box[1];
-  const dy = span.y1 - span.y0;
-  if (dy === 0) {
-    if (span.y0 < low || span.y0 > high) return;
-  } else {
-    const u = (low - span.y0) / dy, v = (high - span.y0) / dy;
-    a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v));
-    if (b < a) return;
-  }
-  const dx = span.x1 - span.x0;
-  const x = span.x0 + dx * a, y = span.x0 + dx * b;
-  const left = Math.min(x, y) + span.box[0] - radius - resource.x;
-  const right = Math.max(x, y) + span.box[2] + radius - resource.x;
+  const occupied = diskSweep(span, lo, hi, resource.y - radius, radius);
+  if (!occupied) return;
+  const left = occupied[0] - resource.x, right = occupied[1] - resource.x;
   if (right <= 0) range.left = Math.min(range.left, -right);
   else if (left >= 0) range.right = Math.min(range.right, left);
   else range.left = range.right = 0;
@@ -130,7 +154,7 @@ export function reachTiming(samples, start, end) {
     : { onset: start, peak: (start + end) / 2, source: 'gesture', extension: 0 };
 }
 
-export function alignBallTurns(events, members, duration, manifest, motion) {
+export function alignBallTurns(events, members, duration, manifest, motion, resource, size) {
   const actors = new Map(members.map((m) => [m.id, m]));
   return events.map((event) => {
     const member = actors.get(event.actor);
@@ -138,6 +162,10 @@ export function alignBallTurns(events, members, duration, manifest, motion) {
     const { runs, actions } = sampleMotionFootage(part.segments, manifest, motion);
     const local = event.localAt, end = local + event.end - event.at;
     const samples = [];
+    const scale = size / manifest.unit;
+    const radius = resource.radius * BALL_RADIUS / RESOURCE_UNIT;
+    const ballX = resource.x + event.ballFrom, ballY = resource.y - radius;
+    let closest = Infinity, contactTolerance = 0;
     // Binary search the chronological sampled runs, then inspect only the
     // displayed frames of this native interaction.
     let lo = 0, hi = actions.length;
@@ -149,11 +177,23 @@ export function alignBallTurns(events, members, duration, manifest, motion) {
     for (let i = lo; i < actions.length && actions[i].at < end; i++) {
       const action = actions[i], run = runs[action.j], clip = manifest.clips[run.clip];
       const frames = manifest.frames[clip.file];
-      const direction = event.direction * visualFacing(run);
       for (const [time, frame] of footageFrames(action)) {
         if (time < local || time >= end) continue;
         const bounds = frames[frame].bounds;
-        samples.push([time, direction > 0 ? bounds[2] : -bounds[0]]);
+        const x = run.from.x, y = run.from.y;
+        const [l, top, rr, bottom] = bounds;
+        const raw = visualFacing(run) < 0 ? [-rr, top - bottom, -l, 0] : [l, top - bottom, rr, 0];
+        const box = raw.map((v) => v * scale);
+        const dy = Math.max(y + box[1] - ballY, ballY - y - box[3], 0);
+        if (dy > radius) continue;
+        const cap = Math.sqrt(Math.max(0, (radius - dy) * (radius + dy)));
+        const support = event.direction > 0 ? x + box[2] + cap : -x - box[0] + cap;
+        const gap = event.direction * ballX - support;
+        if (gap < closest) {
+          closest = gap;
+          contactTolerance = scale / clip.rasterScale;
+        }
+        samples.push([time, support]);
       }
     }
     const timing = reachTiming(samples, local, end);
@@ -164,6 +204,8 @@ export function alignBallTurns(events, members, duration, manifest, motion) {
       reachAt: event.at + timing.peak - local,
       timingSource: timing.source,
       silhouetteExtension: timing.extension,
+      contactGap: Number.isFinite(closest) ? Math.max(0, closest) : null,
+      contactMode: closest <= contactTolerance ? 'registered-bounds' : 'nearby',
     };
   });
 }

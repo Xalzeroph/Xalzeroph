@@ -520,7 +520,7 @@ export function resourceLifecycle(
       const selected = selectResourceInteractions(rows, duration, r, date);
       for (const v of r.kind === 'toy' ? alignBallTurns(connectBallTurns(
         selected, duration, r, members.map((m) => m.reservations.get(s.name) ?? []),
-      ), members, duration, manifest, motion) : selected) {
+      ), members, duration, manifest, motion, r, s.size) : selected) {
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];
