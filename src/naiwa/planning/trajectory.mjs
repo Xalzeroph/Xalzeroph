@@ -1,4 +1,5 @@
 import { directedRoute } from '../world/habitat.mjs';
+import { cornerPath } from '../motion/geometry.mjs';
 import { behavior } from '../behavior/memory.mjs';
 import { pose, reversePose } from '../configuration.mjs';
 import { interest } from '../world/activity.mjs';
@@ -111,7 +112,21 @@ export function planMotionTimeline(
     }
   };
   const visit = (s, nodes) => {
+    const endpoints = new Map(), turns = new Map();
+    const key = (p) => [p.x, p.y, p.angle].join('|');
     for (const n of nodes) {
+      if (n.kind !== 'corner' || n.from.angle === n.to.angle) continue;
+      const path = cornerPath(n.from, n.to, clips.crawl, s.geometry.scale);
+      turns.set(n, path);
+      endpoints.set(key(n.from), path[0]);
+      endpoints.set(key(n.to), path.at(-1));
+    }
+    const registered = (p) => {
+      const q = endpoints.get(key(p));
+      return q ? { ...q, face: p.face } : p;
+    };
+    for (const raw of nodes) {
+      const n = { ...raw, from: registered(raw.from), to: registered(raw.to) };
       if (n.kind === 'move') travel(s, n.from, n.to);
       else if (n.kind === 'corner') {
         const visible = n.from.x >= 0 && n.from.x <= s.w && n.from.y >= 0 && n.from.y <= s.h;
@@ -122,22 +137,16 @@ export function planMotionTimeline(
           add(s, 'idle_belly', p, n.to, clips.idle_belly.duration);
           play(s, 'crawl_down', n.to);
         } else {
-          // Turn on a wall using the natural low-profile crawling silhouette.
-          // Never rotate an upright frog into a horizontal standing pose.
-          const angle = (n.from.angle + n.to.angle) / 2;
-          const distance = Math.hypot(n.to.x - n.from.x, n.to.y - n.from.y);
-          if (distance && n.from.angle !== n.to.angle) {
-            // Rotate at the contour vertices, then follow the chamfer tangent.
-            // The original turn duration remains the scheduling authority.
-            const a = { ...n.from, angle },
-              b = { ...n.to, angle };
-            const straight = distance / (s.size * speed);
-            const turn = model.turnTime;
-            const travelTime = (turn * straight) / (straight + turn);
-            const pivotTime = (turn - travelTime) / 2;
-            add(s, 'crawl', n.from, a, pivotTime, true);
-            add(s, 'crawl', a, b, travelTime, true);
-            add(s, 'crawl', b, n.to, pivotTime, true);
+          const path = turns.get(raw);
+          if (path) {
+            for (let i = 1; i < path.length; i++) {
+              const a = path[i - 1], b = path[i];
+              const duration = Math.hypot(
+                Math.hypot(b.x - a.x, b.y - a.y) / (s.size * speed),
+                Math.abs(b.angle - a.angle) * model.turnTime / 90,
+              );
+              add(s, 'crawl', a, b, duration, true);
+            }
           } else add(s, 'crawl', n.from, n.to, model.turnTime, true);
         }
       } else {
@@ -182,18 +191,22 @@ export function planMotionTimeline(
       const inner = pose(fx, floor, 0, face),
         center = { ...idle, face };
       if (enter) {
-        travel(s, outside, wall);
-        visit(s, [{ kind: 'corner', from: wall, to: edge }]);
-        if (edge.face !== inner.face) visit(s, [{ kind: 'corner', from: edge, to: inner }]);
-        travel(s, inner, center);
+        visit(s, [
+          { kind: 'move', from: outside, to: wall },
+          { kind: 'corner', from: wall, to: edge },
+          ...(edge.face !== inner.face ? [{ kind: 'corner', from: edge, to: inner }] : []),
+          { kind: 'move', from: inner, to: center },
+        ]);
         add(s, 'crawl_up', center, idle, clips.crawl_up.duration);
         return outside;
       }
       add(s, 'crawl_down', idle, center, clips.crawl_down.duration);
-      travel(s, center, inner);
-      if (inner.face !== edge.face) visit(s, [{ kind: 'corner', from: inner, to: edge }]);
-      visit(s, [{ kind: 'corner', from: edge, to: wall }]);
-      travel(s, wall, outside);
+      visit(s, [
+        { kind: 'move', from: center, to: inner },
+        ...(inner.face !== edge.face ? [{ kind: 'corner', from: inner, to: edge }] : []),
+        { kind: 'corner', from: edge, to: wall },
+        { kind: 'move', from: wall, to: outside },
+      ]);
       return outside;
     };
     const visits = destinations.map((v) => ({

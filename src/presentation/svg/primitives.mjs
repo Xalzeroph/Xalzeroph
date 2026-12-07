@@ -380,6 +380,33 @@ const iconTone = {
   clock: 'pending',
 };
 
+export const frameOutline = (a, b, c, d, k) =>
+  'M' +
+  fmt(a + k) +
+  ' ' +
+  fmt(b) +
+  'H' +
+  fmt(c - k) +
+  'L' +
+  fmt(c) +
+  ' ' +
+  fmt(b + k) +
+  'V' +
+  fmt(d - k) +
+  'L' +
+  fmt(c - k) +
+  ' ' +
+  fmt(d) +
+  'H' +
+  fmt(a + k) +
+  'L' +
+  fmt(a) +
+  ' ' +
+  fmt(d - k) +
+  'V' +
+  fmt(b + k) +
+  'Z';
+
 // Shared perimeter grammar. Relief and accents stay inside the existing
 // margin and do not obscure data, change chart dimensions, or add body gaps.
 function surfaceFrame(w, h, t, role = 'panel') {
@@ -389,32 +416,6 @@ function surfaceFrame(w, h, t, role = 'panel') {
     y = inset,
     X = w - inset,
     Y = h - inset;
-  const outline = (a, b, c, d, k) =>
-    'M' +
-    fmt(a + k) +
-    ' ' +
-    fmt(b) +
-    'H' +
-    fmt(c - k) +
-    'L' +
-    fmt(c) +
-    ' ' +
-    fmt(b + k) +
-    'V' +
-    fmt(d - k) +
-    'L' +
-    fmt(c - k) +
-    ' ' +
-    fmt(d) +
-    'H' +
-    fmt(a + k) +
-    'L' +
-    fmt(a) +
-    ' ' +
-    fmt(d - k) +
-    'V' +
-    fmt(b + k) +
-    'Z';
   const id = 'frame-' + role,
     inner = inset + F.innerInset,
     ic = Math.max(2, cut - F.innerInset * 0.5);
@@ -487,7 +488,7 @@ function surfaceFrame(w, h, t, role = 'panel') {
     '" aria-hidden="true" fill="none" stroke-linejoin="round">';
   b +=
     '<path d="' +
-    outline(x, y, X, Y, cut) +
+    frameOutline(x, y, X, Y, cut) +
     '" fill="url(#' +
     id +
     '-surface)" stroke="url(#' +
@@ -497,7 +498,7 @@ function surfaceFrame(w, h, t, role = 'panel') {
     '"/>';
   b +=
     '<path d="' +
-    outline(inner, inner, w - inner, h - inner, ic) +
+    frameOutline(inner, inner, w - inner, h - inner, ic) +
     '" stroke="' +
     t.line +
     '" stroke-opacity="' +

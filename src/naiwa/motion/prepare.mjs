@@ -24,7 +24,9 @@ export async function prepareMotionLibrary(root) {
     ['-m', 'profile_atelier.wardrobe.contact', root],
     { cwd: fileURLToPath(new URL('../..', contactExtractor)) },
   );
-  manifest.frames = JSON.parse(stdout);
+  const { frames, crawlHull } = JSON.parse(stdout);
+  manifest.frames = frames;
+  manifest.clips.crawl.contactHull = crawlHull;
   for (const c of Object.values(motion.clips))
     if (typeof c.features === 'string') {
       const b = Buffer.from(c.features, 'base64'),

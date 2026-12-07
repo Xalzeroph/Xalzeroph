@@ -102,7 +102,6 @@ export function motionTracks(segments: readonly MotionSegment[], duration: numbe
     }),
     rotate: compileAnimationTrack('animateTransform', 'transform', angles, duration, {
       type: 'rotate',
-      ease: true,
     }),
     display: compileAnimationTrack('animate', 'display', visibility, duration, { discrete: true }),
     initial: first.at === 0 ? 'inline' : 'none',

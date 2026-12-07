@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from types import SimpleNamespace
 
+import cv2
 import numpy as np
 from PIL import __version__ as pillow_version
 
@@ -15,8 +16,9 @@ from .native import read_native_frame
 def contacts(root):
     manifest = json.loads((root / "assets/naiwa/manifest.json").read_text(encoding="utf-8"))
     sources = {}
+    crawl_file = manifest["clips"]["crawl"]["file"]
     for clip in manifest["clips"].values():
-        owner, indices = sources.setdefault(clip["file"], (clip, set()))
+        _, indices = sources.setdefault(clip["file"], (clip, set()))
         indices.update(clip["sequence"])
 
     cache = root / ".cache" / "naiwa"
@@ -26,6 +28,7 @@ def contacts(root):
         + Path(__file__).with_name("native.py").read_bytes()
         + pillow_version.encode()
         + np.__version__.encode()
+        + cv2.__version__.encode()
     )
     context = SimpleNamespace(root=root, sources={})
     result = {}
@@ -42,6 +45,7 @@ def contacts(root):
             continue
         support = {}
         density = clip["rasterScale"]
+        reach = np.full(clip["h"] * density, -1, dtype=np.int32) if name == crawl_file else None
         for index in indices:
             alpha = read_native_frame(context, clip, index, density).getchannel("A")
             box = alpha.point(opacity).getbbox()
@@ -57,6 +61,14 @@ def contacts(root):
                 mass = np.asarray(alpha.crop(box), dtype=np.float64)
                 mass[mass <= 16] = 0
                 height = mass.shape[0]
+                if reach is not None:
+                    occupied = mass > 0
+                    left = occupied.argmax(axis=1)
+                    right = occupied.shape[1] - occupied[:, ::-1].argmax(axis=1)
+                    origin = clip["x"] * density + box[0]
+                    radius = np.maximum(np.abs(origin + left), np.abs(origin + right))
+                    radius[~occupied.any(axis=1)] = -1
+                    np.maximum(reach[-height:], radius, out=reach[-height:])
                 depth = (height - np.arange(height, dtype=np.float64) - 0.5) / height
                 weights = np.einsum("i,ij->j", np.exp(-4 * depth), mass)
                 x = (np.arange(mass.shape[1], dtype=np.float64) + 0.5) / density + bounds[0]
@@ -70,11 +82,25 @@ def contacts(root):
                 "shadow": [round(center, 5), round(spread, 5), round(elevation, 5)],
             }
         context.sources.clear()
+        source = {"frames": support}
+        if reach is not None:
+            rows = np.flatnonzero(reach >= 0)
+            x = reach[rows]
+            y = rows - len(reach)
+            # Pixel cells, not pixel centers, bound the complete mirrored gait.
+            points = np.concatenate([
+                np.column_stack((sign * x, y + edge))
+                for sign in (-1, 1) for edge in (0, 1)
+            ]).astype(np.float32)
+            source["hull"] = (cv2.convexHull(points).reshape(-1, 2) / density).tolist()
         temporary = target.with_suffix(".tmp")
-        temporary.write_text(json.dumps(support, separators=(",", ":")), encoding="utf-8")
+        temporary.write_text(json.dumps(source, separators=(",", ":")), encoding="utf-8")
         temporary.replace(target)
-        result[name] = support
-    return result
+        result[name] = source
+    return {
+        "frames": {name: source["frames"] for name, source in result.items()},
+        "crawlHull": result[crawl_file]["hull"],
+    }
 
 
 if __name__ == "__main__":

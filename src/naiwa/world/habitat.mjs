@@ -326,6 +326,7 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
   const lo = inset + cut,
     hi = w - inset - cut;
   return {
+    scale,
     inset,
     cut,
     floor,

@@ -1,4 +1,4 @@
-import { clipBounds, visualFacing } from '../motion/geometry.mjs';
+import { clipBounds, sweptBox, visualFacing } from '../motion/geometry.mjs';
 
 // Periodic continuous-time reservation search. Independent image clocks
 // remain a GitHub limitation; a single SVG shares one clock for all actors.
@@ -54,16 +54,7 @@ export function reservations(route, phase, total, policy) {
       let [l, u, h, d] = raw.map((x) => x * scale);
       if (face < 0) [l, h] = [-h, -l];
       const r = Math.hypot(Math.max(-l, h), Math.max(-u, d));
-      const box =
-        p.angle !== q.angle
-          ? [-r, -r, r, r]
-          : p.angle === 0
-            ? [l, u, h, d]
-            : p.angle === 90
-              ? [-d, l, -u, h]
-              : p.angle === -90
-                ? [u, -h, d, -l]
-                : [-r, -r, r, r];
+      const box = sweptBox([l, u, h, d], p.angle, q.angle);
       const part = (lo, hi, u, w) =>
         items.push({
           a: lo,
