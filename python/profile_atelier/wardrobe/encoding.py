@@ -3,6 +3,7 @@
 import hashlib
 import io
 import math
+from itertools import product
 import cv2
 import numpy as np
 from PIL import Image, ImageChops
@@ -34,6 +35,48 @@ def translated_cells(cells, frame_slots, pw, ph):
         frame.paste(patch, (min(2, pw - patch.width), min(2, ph - patch.height)))
         canonical.append(frame)
     return canonical, [mappings[slot] for slot in frame_slots]
+
+
+def reuse_temporal_cells(cells, appearances, references, slots, distance, radius):
+    """Bounded nonlocal reuse of directly measured perceptual equivalents.
+
+    Band means are lower bounds on their RMS distances. A matching
+    representative must occupy the query bin or a neighboring bin.
+    The latest representative per bin is a bounded reuse hint, not an
+    exhaustive nearest-neighbor index; missed matches retain their cells.
+    """
+    if len(cells) < 2:
+        return cells, slots
+    groups = [[] for _ in cells]
+    for slot, refs in zip(slots, references):
+        groups[slot].extend(refs)
+
+    def signature(bands):
+        return tuple(math.floor(float(band.mean()) / radius) for band in bands)
+
+    offsets = tuple(product((-1, 0, 1), repeat=len(appearances[0])))
+    buckets = {}
+    retained = []
+    retained_appearances = []
+    remap = []
+    for cell, appearance, refs in zip(cells, appearances, groups):
+        key = signature(refs[0])
+        match = None
+        for offset in offsets:
+            candidate = buckets.get(tuple(a + b for a, b in zip(key, offset)))
+            if candidate is None:
+                continue
+            representative = retained_appearances[candidate]
+            if all(distance(ref, representative) <= radius for ref in refs):
+                match = candidate
+                break
+        if match is None:
+            match = len(retained)
+            retained.append(cell)
+            retained_appearances.append(appearance)
+            buckets[signature(appearance)] = match
+        remap.append(match)
+    return retained, [remap[slot] for slot in slots]
 
 
 def encode_texture_request(
@@ -143,14 +186,19 @@ def encode_texture_request(
     def shape(samples):
         return (max(1, round(w * samples / axis)), max(1, round(h * samples / axis)))
 
+    # A failed probe identifies a hard frame. Test that witness first
+    # at the next spatial resolution, without changing the selected grid.
+    probe_order = list(range(len(originals)))
+
     def evaluate(samples):
         target = shape(samples)
-        cells = []
-        for frame, fingerprint, ref in zip(originals, fingerprints, reference):
-            cell, appearance_probe = probe(frame, fingerprint, target)
-            if distance(ref, appearance_probe) > tolerance:
+        cells = [None] * len(originals)
+        for position, index in enumerate(probe_order):
+            cell, appearance_probe = probe(originals[index], fingerprints[index], target)
+            if distance(reference[index], appearance_probe) > tolerance:
+                probe_order[0], probe_order[position] = index, probe_order[0]
                 return None
-            cells.append(cell)
+            cells[index] = cell
         return cells
 
     low, high = axis, axis * master
@@ -193,6 +241,7 @@ def encode_texture_request(
     for slot, ref in zip(unique_slots, reference):
         references_by_slot[slot].append(ref)
     compact = []
+    appearances = []
     compact_slots = []
     representative = None
     for cell, refs in zip(unique, references_by_slot):
@@ -201,7 +250,11 @@ def encode_texture_request(
         ):
             compact.append(cell)
             representative = displayed(cell)
+            appearances.append(representative)
         compact_slots.append(len(compact) - 1)
+    compact, compact_slots = reuse_temporal_cells(
+        compact, appearances, references_by_slot, compact_slots, distance, tolerance / 2,
+    )
     base_representations = [(unique, unique_slots)]
     if len(compact) < len(unique):
         base_representations.insert(
