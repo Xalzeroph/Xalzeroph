@@ -108,12 +108,14 @@ const frameWindow = (c) => {
   return { x, y, w, h };
 };
 
-function clipTracks(runs, indices, facing, total, selected, actorMotion, delivery, frames, clipId) {
+function clipTracks(runs, indices, total, selected, actorMotion, delivery, frames, clipId) {
   const actions = [],
-    visible = [];
+    visible = [],
+    orientations = [];
   for (const j of indices) {
     const v = runs[j];
     visible.push([v.at, 'inline'], [v.at + v.duration, 'none']);
+    orientations.push([v.at, visualFacing(v) + ' 1']);
     actions.push(selected[j]);
   }
   if (!actions.length) return '';
@@ -189,9 +191,14 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
     : soleCell
       ? use
       : frameViewport(frameWindow(initialCell), use);
+  // A mirror is a discrete state of the same texture, not a second image
+  // program. Keep orientation, clipping and sampling on one absolute clock.
+  const mirror = compileAnimationTrack('animateTransform', 'transform', orientations, total, {
+    type: 'scale', discrete: true,
+  });
   const group = '<g' +
     (shared ? '' : ' display="' + initialDisplay + '"') +
-    ' transform="scale(' + facing + ' 1)">' + (shared ? '' : display);
+    ' transform="scale(' + orientations[0][1] + ')">' + (shared ? '' : display) + mirror;
   return group + frame + '</g>';
 }
 
@@ -215,20 +222,18 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         m = motionTracks(a.segments, duration),
         used = new Map();
       for (const [j, v] of runs.entries()) {
-        const facing = visualFacing(v),
-          delivery = wardrobe[a.role ?? a.attire ?? 'native']?.[v.clip] ?? manifest.clips[v.clip],
-          key = delivery.file + '|' + facing;
+        const delivery = wardrobe[a.role ?? a.attire ?? 'native']?.[v.clip] ?? manifest.clips[v.clip],
+          key = delivery.file;
         if (!used.has(key))
           used.set(key, {
-            facing,
             delivery,
             frames: manifest.frames[manifest.clips[v.clip].file],
             indices: [],
           });
         used.get(key).indices.push(j);
       }
-      const tracks = [...used].map(([key, { facing, delivery, frames, indices }]) =>
-        clipTracks(runs, indices, facing, duration, actions, m, delivery, frames,
+      const tracks = [...used].map(([key, { delivery, frames, indices }]) =>
+        clipTracks(runs, indices, duration, actions, m, delivery, frames,
           'naiwa-clip-' + hash(JSON.stringify([a.id, key])).slice(0, 24)),
       );
       const wrap = (attrs, content) => (
