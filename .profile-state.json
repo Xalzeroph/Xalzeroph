@@ -1,7 +1,7 @@
 {
   "version": 102,
-  "snapshotHash": "69505ec45b4a460cbc64072e8879ee946ed1e86e33633f659281e78d43300f3f",
-  "repositoriesChecked": 12,
+  "snapshotHash": "0b0200e78c299713effbbd8193f45a716015e22ca4928a3af0309970ba8576dd",
+  "repositoriesChecked": 11,
   "starHistory": [
     {
       "date": "2026-09-20",
@@ -17,7 +17,7 @@
     },
     {
       "date": "2026-12-07",
-      "total": 14
+      "total": 13
     }
   ],
   "externalPullRequests365": 29,
@@ -25,5 +25,5 @@
   "contributorPortfolioCount": 0,
   "contributorSearchTotal": 0,
   "collaborationEvidenceCount": 0,
-  "generatedAt": "2026-12-07T07:21:59.137Z"
+  "generatedAt": "2026-12-07T09:15:55.809Z"
 }
