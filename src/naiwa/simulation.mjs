@@ -128,7 +128,8 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
         const projectedSurfaces = await Promise.all(
           entries.map(async (entry) => {
             const v = entry.variants?.find((v) => v.viewport === viewport && v.theme === theme);
-            const original = v ? await base(v.name) : null;
+            const sourceRecipe = v ? byName.get(v.name) : null;
+            const original = sourceRecipe?.geometrySvg ?? (v ? await base(v.name) : null);
             const {
               svg,
               w,
@@ -164,6 +165,7 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
               scope: entry.scope,
               activity: surfaceActivity(entry, markup, model.activity, byName),
               input: v ? byName.get(v.name).input : hash(svg),
+              sourceRecipe: sourceRecipe?.geometrySvg ? sourceRecipe : null,
               geometry: habitatGeometry(svg, w, h, size, envelope, manifest.unit, ledge),
             };
           }),
@@ -798,6 +800,7 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
             name,
             signature: naiwaSignature,
             textureDemand: demandIds,
+            sourceRecipe: s.sourceRecipe,
             input: hash(
               JSON.stringify([
                 hash(s.svg),
@@ -819,13 +822,14 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
                   activeWardrobeDemand.set(id, wardrobeDemand.get(id));
             },
             render: async () => {
+              const art = s.sourceRecipe ? await base(s.sourceRecipe.name) : s.svg;
               const authored = s.resources?.length
-                ? s.svg.replace(
+                ? art.replace(
                     /<\/svg>\s*$/,
                     resourceLayer(s, theme, lifecycle.events, duration, compileAnimationTrack) +
                       '</svg>\n',
                   )
-                : s.svg;
+                : art;
               return actors.length
                 ? renderActorOverlay(
                     authored,

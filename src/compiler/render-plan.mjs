@@ -5,7 +5,7 @@ import {
 } from '../presentation/components/visitor-art.mjs';
 import { hash } from '../core/hash.ts';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
-import { themes, panelFrame } from '../presentation/svg/primitives.mjs';
+import { themes, panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
 export function createRenderPlan({ model, identity, panels, native, icons, octicons, sources }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
@@ -176,31 +176,43 @@ export function createRenderPlan({ model, identity, panels, native, icons, octic
   return jobs;
 }
 
-// The comment card is a presentation of the just-compiled world, never
-// an input to its motion planner. Resource feedback therefore has no
-// stale-publication lag and cannot alter simulation state.
-export function appendTraceCardJobs(jobs, summary) {
-  if (!summary?.issue) return;
-  for (const theme of Object.keys(themes))
-    for (const mobile of [false, true])
-      for (const locale of ['en', 'zh']) {
-        const layout = traceCardLayout(locale, theme, mobile, summary);
-        for (const part of layout.slices) {
-          const name =
-            'living-traces-card-' +
-            part.key +
-            '-' +
-            locale +
-            '-' +
-            (mobile ? 'mobile' : 'desktop') +
-            '-' +
-            theme +
-            '.svg';
-          jobs.push({
-            name,
-            input: hash(JSON.stringify([portraitInput, layout.h, layout.portrait, part])),
-            render: () => traceCardArt(locale, theme, mobile, summary, part.key, layout),
-          });
+// Register the immutable full-width habitat geometry before simulation.
+// Feedback changes the response tiles and the artwork, not the local
+// dimensions of heading, invitation or message bands.
+export function registerTraceCardJobs(jobs, summary) {
+  const recipes = new Map();
+  const populate = (state) => {
+    if (!state?.issue) return;
+    for (const theme of Object.keys(themes))
+      for (const mobile of [false, true])
+        for (const locale of ['en', 'zh']) {
+          const layout = traceCardLayout(locale, theme, mobile, state);
+          for (const part of layout.slices) {
+            const name =
+              'living-traces-card-' +
+              part.key +
+              '-' +
+              locale +
+              '-' +
+              (mobile ? 'mobile' : 'desktop') +
+              '-' +
+              theme +
+              '.svg';
+            const recipe = recipes.get(name) ?? { name };
+            if (!recipes.has(name)) {
+              recipes.set(name, recipe);
+              jobs.push(recipe);
+            }
+            if (part.width === 100)
+              recipe.geometrySvg = svg(part.pixels, part.end - part.top, part.key, '');
+            recipe.input = hash(JSON.stringify([portraitInput, layout.h, layout.portrait, part]));
+            // A base tile and its actor overlay share the same late-bound art.
+            let rendered;
+            recipe.render = () =>
+              (rendered ??= traceCardArt(locale, theme, mobile, state, part.key, layout));
+          }
         }
-      }
+  };
+  populate(summary);
+  return populate;
 }
