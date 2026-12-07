@@ -5,40 +5,55 @@
       "id": ".github",
       "label": ".github",
       "language": "Python",
-      "topics": [],
+      "topics": [
+        "ci-cd",
+        "community-health",
+        "engineering-standards",
+        "github-actions",
+        "github-app",
+        "repository-governance",
+        "reusable-workflows",
+        "software-quality",
+        "workflow-automation"
+      ],
       "technologies": [
         "Python"
       ],
       "dependencies": [],
       "sourceTree": {
-        "sha": "8f911e01202b834235b5a069ee5b62819d8e71f8",
-        "files": 47,
-        "bytes": 472705,
+        "sha": "815646a7798866e18bd58aad5d56bdb7faaca16f",
+        "files": 73,
+        "bytes": 622903,
         "groups": [
           {
             "path": "governance",
-            "files": 13,
-            "bytes": 123418
+            "files": 25,
+            "bytes": 235864
           },
           {
             "path": ".",
-            "files": 10,
-            "bytes": 17112
+            "files": 14,
+            "bytes": 20175
           },
           {
             "path": ".github",
-            "files": 9,
-            "bytes": 13629
+            "files": 11,
+            "bytes": 17766
+          },
+          {
+            "path": "docs",
+            "files": 7,
+            "bytes": 8380
           },
           {
             "path": "standards",
             "files": 6,
-            "bytes": 30846
+            "bytes": 48844
           },
           {
             "path": "research",
-            "files": 4,
-            "bytes": 286868
+            "files": 5,
+            "bytes": 291042
           },
           {
             "path": "templates",
@@ -54,30 +69,30 @@
       },
       "references": null,
       "manifests": [],
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "subscribers": 0,
-      "openIssues": 0,
+      "openIssues": 1,
       "workflowHealth": {
         "sample": 10,
         "completed": 10,
-        "successes": 10,
-        "failures": 0,
-        "successRate": 1,
+        "successes": 7,
+        "failures": 3,
+        "successRate": 0.7,
         "latestStatus": "completed",
         "latestConclusion": "success",
-        "latestAt": "2026-12-06T20:32:10Z",
-        "latestUrl": "https://github.com/Xalzeroph/.github/actions/runs/47698157311"
+        "latestAt": "2026-12-07T06:28:42Z",
+        "latestUrl": "https://github.com/Xalzeroph/.github/actions/runs/47764032223"
       },
       "createdAt": "2026-12-06T18:19:28Z",
-      "pushedAt": "2026-12-06T20:31:23Z",
+      "pushedAt": "2026-12-07T06:28:30Z",
       "physics": {
-        "mass": 1,
-        "luminosity": 0.998361,
-        "orbitRadius": 0.613951,
+        "mass": 2.098612,
+        "luminosity": 0.999958,
+        "orbitRadius": 0.53405,
         "orbitPhase": 0.90118,
         "spectralClass": "Python",
-        "halo": 0
+        "halo": 0.171573
       }
     },
     {
@@ -148,8 +163,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.981457,
-        "orbitRadius": 0.536047,
+        "luminosity": 0.979636,
+        "orbitRadius": 0.536245,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -233,8 +248,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.963861,
-        "orbitRadius": 0.511461,
+        "luminosity": 0.962072,
+        "orbitRadius": 0.511645,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
@@ -321,8 +336,8 @@
       "pushedAt": "2026-11-26T09:13:25Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.91494,
-        "orbitRadius": 0.543407,
+        "luminosity": 0.913242,
+        "orbitRadius": 0.543598,
         "orbitPhase": 0.24143,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -660,8 +675,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.636023,
-        "orbitRadius": 0.577919,
+        "luminosity": 0.634842,
+        "orbitRadius": 0.57808,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -797,8 +812,8 @@
       "pushedAt": "2026-09-21T03:05:43Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.526752,
-        "orbitRadius": 0.526627,
+        "luminosity": 0.525775,
+        "orbitRadius": 0.526755,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -915,8 +930,8 @@
       "pushedAt": "2026-09-21T03:03:11Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.526745,
-        "orbitRadius": 0.472185,
+        "luminosity": 0.525767,
+        "orbitRadius": 0.472295,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
@@ -1033,8 +1048,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.192641,
-        "orbitRadius": 0.653699,
+        "luminosity": 0.192283,
+        "orbitRadius": 0.65378,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -1045,12 +1060,12 @@
     {
       "source": ".github",
       "target": "MCFig",
-      "weight": 0.325455,
+      "weight": 0.324615,
       "signals": {
         "topic": 0,
         "technology": 1,
         "dependency": 0,
-        "lexical": 0.0455,
+        "lexical": 0.0385,
         "language": 1
       }
     },
@@ -1117,24 +1132,24 @@
     {
       "source": ".github",
       "target": "Structologics",
-      "weight": 0.206316,
-      "signals": {
-        "topic": 0,
-        "technology": 0.5,
-        "dependency": 0,
-        "lexical": 0.0526,
-        "language": 1
-      }
-    },
-    {
-      "source": ".github",
-      "target": "math_modeling-agent",
       "weight": 0.205217,
       "signals": {
         "topic": 0,
         "technology": 0.5,
         "dependency": 0,
         "lexical": 0.0435,
+        "language": 1
+      }
+    },
+    {
+      "source": ".github",
+      "target": "math_modeling-agent",
+      "weight": 0.204444,
+      "signals": {
+        "topic": 0,
+        "technology": 0.5,
+        "dependency": 0,
+        "lexical": 0.037,
         "language": 1
       }
     },
@@ -1153,12 +1168,12 @@
     {
       "source": ".github",
       "target": "vehicle-window-restoration",
-      "weight": 0.166,
+      "weight": 0.165,
       "signals": {
         "topic": 0,
         "technology": 0.3333,
         "dependency": 0,
-        "lexical": 0.05,
+        "lexical": 0.0417,
         "language": 1
       }
     },
@@ -1201,12 +1216,12 @@
     {
       "source": ".github",
       "target": "Noetrium",
-      "weight": 0.134316,
+      "weight": 0.133217,
       "signals": {
         "topic": 0,
         "technology": 0.2,
         "dependency": 0,
-        "lexical": 0.0526,
+        "lexical": 0.0435,
         "language": 1
       }
     },
@@ -1263,6 +1278,16 @@
       "source": "Noetrium",
       "target": "agent",
       "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "workflow-automation",
+      "score": 9.584963
+    },
+    {
+      "source": "Charterion",
+      "target": "workflow-automation",
+      "score": 10.807355
     },
     {
       "source": "Charterion",
@@ -1435,11 +1460,6 @@
       "score": 10.807355
     },
     {
-      "source": "Charterion",
-      "target": "workflow-automation",
-      "score": 10.807355
-    },
-    {
       "source": "AnchorBell",
       "target": "algorithmic-trading",
       "score": 10.321928
@@ -1488,6 +1508,46 @@
       "source": "AnchorBell",
       "target": "trading-engine",
       "score": 10.321928
+    },
+    {
+      "source": ".github",
+      "target": "ci-cd",
+      "score": 9.584963
+    },
+    {
+      "source": ".github",
+      "target": "community-health",
+      "score": 9.584963
+    },
+    {
+      "source": ".github",
+      "target": "engineering-standards",
+      "score": 9.584963
+    },
+    {
+      "source": ".github",
+      "target": "github-actions",
+      "score": 9.584963
+    },
+    {
+      "source": ".github",
+      "target": "github-app",
+      "score": 9.584963
+    },
+    {
+      "source": ".github",
+      "target": "repository-governance",
+      "score": 9.584963
+    },
+    {
+      "source": ".github",
+      "target": "reusable-workflows",
+      "score": 9.584963
+    },
+    {
+      "source": ".github",
+      "target": "software-quality",
+      "score": 9.584963
     },
     {
       "source": "Structologics",
@@ -1775,6 +1835,41 @@
       "score": 1.25
     },
     {
+      "source": ".github",
+      "target": "automated",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "community",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "files",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "governance",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "health",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "shared",
+      "score": 1.25
+    },
+    {
+      "source": ".github",
+      "target": "standards",
+      "score": 1.25
+    },
+    {
       "source": "Structologics",
       "target": "constructions",
       "score": 1.25
@@ -2017,21 +2112,6 @@
     {
       "source": "math_modeling-agent",
       "target": "writing",
-      "score": 1.25
-    },
-    {
-      "source": ".github",
-      "target": "governance",
-      "score": 1.25
-    },
-    {
-      "source": ".github",
-      "target": "shared",
-      "score": 1.25
-    },
-    {
-      "source": ".github",
-      "target": "standards",
       "score": 1.25
     }
   ],
