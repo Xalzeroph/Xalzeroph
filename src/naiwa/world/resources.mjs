@@ -10,16 +10,18 @@ export const resourceKinds = (inventory) =>
 function resourceEvidence(history, date, activeSources) {
   const prior = history?.date === date ? history.baseline : history?.next,
     exposure = {},
-    personal = {};
+    personal = {}, usage = {};
   for (const [identity, row] of Object.entries(prior ?? {}))
     for (const [key, record] of Object.entries(row)) {
       if (record?.kind && activeSources[key] === record.actor) {
         exposure[record.kind] = (exposure[record.kind] ?? 0) + record.days;
         (personal[record.kind] ??= {})[identity] =
           ((personal[record.kind] ?? {})[identity] ?? 0) + record.days;
+        (usage[record.kind] ??= {})[identity] =
+          ((usage[record.kind] ?? {})[identity] ?? 0) + (record.uses ?? 0);
       }
     }
-  return { exposure, personal };
+  return { exposure, personal, usage };
 }
 
 function availableFood(activeSources, stock) {
@@ -63,7 +65,7 @@ function reachableLayout(g, count) {
   return result;
 }
 
-function layoutResources(s, inventory, date, activeSources, units, { exposure, personal }) {
+function layoutResources(s, inventory, date, activeSources, units, { exposure, personal, usage }) {
   const entries = resourceKinds(inventory).flatMap((item) => {
       if (item.kind !== 'food') return [item];
       return units.length
@@ -90,6 +92,7 @@ function layoutResources(s, inventory, date, activeSources, units, { exposure, p
       index: kindIndex.get(item.kind),
       exposure: exposure[item.kind] ?? 0,
       personal: personal[item.kind] ?? {},
+      usage: usage[item.kind] ?? {},
     };
   });
 }
@@ -227,6 +230,114 @@ export function resourceStock(previous, date, activeSources, revision) {
     ),
   );
 }
+// Earliest finishing intervals give maximum cardinality on a line.
+// On a circle, condition on each possible first event. A doubled start
+// order, suffix minima and binary lifting evaluate every greedy chain
+// in O(n log n), including interactions crossing the animation seam.
+export function selectResourceInteractions(rows, duration, resource, date) {
+  if (!rows.length) return [];
+  const score = (v) => 1 / (1 + (resource.usage?.[v.identity] ?? 0));
+  const rank = new Map(rows.map((v) => [v, hash(JSON.stringify([
+    date, resource.kind, v.identity, v.at, v.end,
+  ]))]));
+  const order = (a, b) => a.end - b.end || score(b) - score(a) ||
+    rank.get(a).localeCompare(rank.get(b));
+  if (resource.kind === 'food') {
+    const selected = [];
+    let end = -Infinity;
+    for (const v of [...rows].sort(order)) {
+      if (selected.length >= resource.units.length) break;
+      if (v.at < end || v.end > duration) continue;
+      selected.push(v);
+      end = v.end;
+    }
+    return selected;
+  }
+  const first = [...rows].sort((a, b) => a.at - b.at || order(a, b));
+  const n = first.length, m = n * 2;
+  const at = (i) => first[i % n].at + (i >= n ? duration : 0);
+  const end = (i) => first[i % n].end + (i >= n ? duration : 0);
+  const best = new Int32Array(m + 1).fill(-1);
+  for (let i = m - 1; i >= 0; i--) {
+    const j = best[i + 1];
+    best[i] = j < 0 || end(i) < end(j) ||
+      (end(i) === end(j) && order(first[i % n], first[j % n]) < 0) ? i : j;
+  }
+  const successor = new Int32Array(m).fill(-1);
+  const benefit = new Float64Array(m);
+  for (let i = 0; i < m; i++) {
+    let lo = i + 1, hi = m;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (at(mid) < end(i)) lo = mid + 1;
+      else hi = mid;
+    }
+    successor[i] = best[lo];
+    if (successor[i] >= 0) benefit[i] = score(first[successor[i] % n]);
+  }
+  const jumps = [successor], gains = [benefit];
+  for (let step = 2; step < n; step *= 2) {
+    const prior = jumps.at(-1), weights = gains.at(-1);
+    const jump = new Int32Array(m).fill(-1), gain = new Float64Array(m);
+    for (let i = 0; i < m; i++) {
+      const j = prior[i];
+      if (j >= 0 && prior[j] >= 0) {
+        jump[i] = prior[j];
+        gain[i] = weights[i] + weights[j];
+      }
+    }
+    jumps.push(jump); gains.push(gain);
+  }
+  let winner = -1, count = 0, fairness = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const limit = at(i) + duration;
+    if (end(i) > limit) continue;
+    let j = i, length = 1, weight = score(first[i]);
+    for (let k = jumps.length - 1; k >= 0; k--) {
+      const next = jumps[k][j];
+      if (next >= 0 && end(next) <= limit) {
+        weight += gains[k][j]; length += 2 ** k; j = next;
+      }
+    }
+    // Equal-cardinality canonical chains favor underexposed actors.
+    if (length > count || (length === count && (weight > fairness ||
+        (weight === fairness && rank.get(first[i]) < rank.get(first[winner]))))) {
+      winner = i; count = length; fairness = weight;
+    }
+  }
+  const selected = [];
+  for (let i = winner; selected.length < count; i = successor[i])
+    selected.push(first[i % n]);
+  return selected.sort((a, b) => a.at - b.at);
+}
+
+// Adjacent committed uses express a real turn change, not an invented
+// simultaneous interaction. Reusable objects share the periodic clock.
+export function resourceTurns(events, duration) {
+  const groups = new Map();
+  for (const event of events) {
+    const key = JSON.stringify([event.surface, event.kind]);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(event);
+  }
+  const turns = [];
+  for (const group of groups.values()) {
+    group.sort((a, b) => a.at - b.at);
+    for (let i = 0; i < group.length; i++) {
+      if (!i && group[0].kind === 'food') continue;
+      const next = group[i], previous = group[(i + group.length - 1) % group.length];
+      if (next.actor === previous.actor) continue;
+      const wait = (i ? next.at : next.at + duration) - previous.end;
+      turns.push({
+        surface: next.surface, kind: next.kind, from: previous.actor, to: next.actor,
+        at: next.at, wait: Math.max(0, wait),
+        alternating: next.direction !== previous.direction,
+      });
+    }
+  }
+  return turns;
+}
+
 // Use the final, phase-shifted collision-scheduled intervals. No duplicate
 // action planner. The same time coordinate is used by the actor SMIL.
 export function resourceLifecycle(
@@ -305,12 +416,8 @@ export function resourceLifecycle(
   for (const s of byName.values())
     for (const r of s.resources) {
       const rows = candidates.get(s.name + '|' + r.kind) ?? [];
-      rows.sort((a, b) => a.at - b.at || a.actor - b.actor);
-      let end = -Infinity,
-        first = Infinity,
-        unit = 0;
-      for (const v of rows) {
-        if (v.at < end || v.end - duration > first) continue;
+      let unit = 0;
+      for (const v of selectResourceInteractions(rows, duration, r, date)) {
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];
@@ -320,8 +427,6 @@ export function resourceLifecycle(
           next[key] = { actor: v.sourceActor, date, identity: v.identity };
         }
         events.push(v);
-        first = Math.min(first, v.at);
-        end = v.end;
       }
     }
   return { events, stock: { date, baseline, next } };
@@ -362,7 +467,7 @@ export function observeResources(surfaces, members, rename = (x) => x) {
 }
 // Advance once per publication date. Recompiling the same date replaces
 // that day's evidence; withdrawn gift categories lose current memory.
-export function resourceMemory(previous, date, activeSources, observations) {
+export function resourceMemory(previous, date, activeSources, observations, events) {
   const baseline = {};
   for (const [identity, rows] of Object.entries(
     previous?.date === date ? (previous.baseline ?? {}) : (previous?.next ?? {}),
@@ -388,7 +493,22 @@ export function resourceMemory(previous, date, activeSources, observations) {
         source: v.source,
         actor: v.sourceActor,
         seconds: v.seconds,
+        uses: 0,
       });
+  }
+  for (const event of events) {
+    const key = event.kind + ':' + event.source;
+    if (activeSources[key] !== event.sourceActor) continue;
+    const id = JSON.stringify([event.identity, key]);
+    let v = current.get(id);
+    if (!v) {
+      v = {
+        identity: event.identity, key, kind: event.kind, source: event.source,
+        actor: event.sourceActor, seconds: event.end - event.at, uses: 0,
+      };
+      current.set(id, v);
+    }
+    v.uses++;
   }
   for (const v of current.values()) {
     const row = (next[v.identity] ??= {}),
@@ -399,6 +519,7 @@ export function resourceMemory(previous, date, activeSources, observations) {
       actor: v.actor,
       days: (prior?.days ?? 0) + 1,
       seconds: (prior?.seconds ?? 0) + v.seconds,
+      uses: (prior?.uses ?? 0) + v.uses,
       last: date,
     };
   }

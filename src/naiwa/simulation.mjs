@@ -13,6 +13,7 @@ import {
   giftedWardrobe,
   resourceLifecycle,
   resourceMemory,
+  resourceTurns,
   resourceLayer,
 } from './world/resources.mjs';
 import { svg as makeSvg } from '../presentation/svg/primitives.mjs';
@@ -292,6 +293,7 @@ export async function compileNaiwaWorld(
             model.activity.asOf,
             model.activity.visitor.giftSources,
             resourceVisits,
+            lifecycle.events,
           );
           authority = {
             file,
@@ -437,6 +439,7 @@ export async function compileNaiwaWorld(
               }
             : {}),
           resourceActions: lifecycle.events,
+          resourceTurns: resourceTurns(lifecycle.events, duration),
           giftedWardrobe: [...attire]
             .filter(([identity]) => members.some((m) => m.identity === identity))
             .map(([identity, v]) => ({ identity, ...v })),
