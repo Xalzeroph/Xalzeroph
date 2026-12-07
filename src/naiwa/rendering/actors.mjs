@@ -48,29 +48,42 @@ function frameCell(c, i, frames) {
 const frameNumber = roundSeconds;
 
 // Analytic penumbra from the native lower-body mass, not the atlas box.
-const shadowPaths = new WeakMap();
+const shadowGeometry = new WeakMap();
 
-function shadowPath(frame, density, facing = 1) {
-  let paths = shadowPaths.get(frame);
-  if (!paths) {
-    paths = new Map();
-    shadowPaths.set(frame, paths);
+function shadowEllipse(frame, density, facing = 1) {
+  let geometries = shadowGeometry.get(frame);
+  if (!geometries) {
+    geometries = new Map();
+    shadowGeometry.set(frame, geometries);
   }
   const key = facing * density;
-  if (paths.has(key)) return paths.get(key);
+  if (geometries.has(key)) return geometries.get(key);
   const [center, spread, elevation] = frame.shadow;
   const quantize = (v) => frameNumber(Math.round(v * density) / density);
   const [rx, ry] = [
     Math.sqrt(3) * spread + elevation * NAIWA_LIGHTING.spread,
     elevation * NAIWA_LIGHTING.depth,
   ].map(quantize);
-  if (rx <= 0 || ry <= 0) return '';
-  const left = frameNumber(quantize(facing * center) - rx);
-  const diameter = frameNumber(2 * rx);
-  const arc = 'a' + rx + ' ' + ry + ' 0 1 0 ';
-  const path = 'M' + left + ' ' + -ry + arc + diameter + ' 0' + arc + -diameter + ' 0Z';
-  paths.set(key, path);
-  return path;
+  const value = rx > 0 && ry > 0 ? [quantize(facing * center), rx, ry] : [0, 0, 0];
+  geometries.set(key, value);
+  return value;
+}
+
+// A penumbra is an affine image of a unit circle. Discrete native
+// transform tracks retain its contact and gradient coordinates.
+function shadowMarkup(samples, duration) {
+  const [center, rx, ry] = samples[0][1];
+  const translation = duration ? compileAnimationTrack(
+    'animateTransform', 'transform', samples.map(([at, value]) => [at, value[0]]),
+    duration, { type: 'translate', discrete: true },
+  ) : '';
+  const scaling = duration ? compileAnimationTrack(
+    'animateTransform', 'transform', samples.map(([at, value]) => [at, value[1] + ' ' + value[2]]),
+    duration, { type: 'scale', discrete: true },
+  ) : '';
+  return '<g transform="translate(' + center + ')">' + translation +
+    '<circle cx="0" cy="-1" r="1" fill="url(#naiwa-penumbra)" transform="scale(' +
+    rx + ' ' + ry + ')">' + scaling + '</circle></g>';
 }
 
 const shadowGradient = (theme) =>
@@ -232,20 +245,15 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         (a.attire ? ' data-naiwa-attire="' + a.attire + '"' : '') +
         (a.anchored ? ' data-naiwa-anchored="true"' : '');
       // A single shadow track spans every native action and orientation.
-      const shade = function* () {
-        for (const [j, run] of runs.entries()) {
-          const clip = manifest.clips[run.clip];
-          const frames = manifest.frames[clip.file];
-          const facing = visualFacing(run);
-          for (const [at, frame] of footageFrames(actions[j]))
-            yield [at, shadowPath(frames[frame], clip.rasterScale, facing)];
-        }
-      };
-      const firstShadow = shade().next().value[1];
-      const shadow = '<path fill="url(#naiwa-penumbra)" d="' + firstShadow + '">' +
-        compileAnimationTrack('animate', 'd', shade(), duration, { discrete: true }) +
-        '</path>';
-      shadows.push(wrap('', shadow));
+      const shade = [];
+      for (const [j, run] of runs.entries()) {
+        const clip = manifest.clips[run.clip];
+        const frames = manifest.frames[clip.file];
+        const facing = visualFacing(run);
+        for (const [at, frame] of footageFrames(actions[j]))
+          shade.push([at, shadowEllipse(frames[frame], clip.rasterScale, facing)]);
+      }
+      shadows.push(wrap('', shadowMarkup(shade, duration)));
       return wrap(attrs, tracks.join(''));
     })
     .join('');
@@ -262,9 +270,9 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
       );
     const transform = 'translate(' + fmt(p.x) + ' ' + fmt(p.y) + ') scale(' + scale + ')';
     const idle = manifest.clips.idle_belly;
-    const shadow = shadowPath(manifest.frames[idle.file][idle.sequence[0]], idle.rasterScale);
+    const shadow = shadowEllipse(manifest.frames[idle.file][idle.sequence[0]], idle.rasterScale);
     stillShadow = '<g class="naiwa-still" transform="' + transform + '">' +
-      '<path fill="url(#naiwa-penumbra)" d="' + shadow + '"/></g>';
+      shadowMarkup([[0, shadow]]) + '</g>';
     still = '<g class="naiwa-still" transform="' + transform + '">' + frameViewport(
       frameWindow(cell),
       '<use href="#naiwa-atlas-' +
