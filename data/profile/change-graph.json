@@ -2,28 +2,28 @@
   "contract": "profile-change-graph-v1",
   "domains": {
     "identity": {
-      "hash": "98f62946c88dffedade63cb708cad99ba44d548a0dca50f6b16c23ecc1475bda",
+      "hash": "6bf7c759961c792a6fa8bebc7f4b24f77e947c98b38c443f29afcde903ee8370",
       "previousHash": "98f62946c88dffedade63cb708cad99ba44d548a0dca50f6b16c23ecc1475bda",
-      "changed": false
+      "changed": true
     },
     "portfolio": {
-      "hash": "a6de6d02e191902fbbb3a7f05e50e9f422ea41b83b6fc971cc45b0089fb51d5e",
-      "previousHash": "c4653c4817c1da4ed3eb6d33327b4df432e7b02ec47da5f7b555a1e7131c4759",
+      "hash": "e12ee036e604e53716b481bf4a5c6703656a1ecd210903ffceb5a8652394b9d0",
+      "previousHash": "a6de6d02e191902fbbb3a7f05e50e9f422ea41b83b6fc971cc45b0089fb51d5e",
       "changed": true
     },
     "research": {
-      "hash": "22de0612416ad141fc0c86e937b14b2bc26098e1b74b96b0542f81e7a53115f4",
+      "hash": "b0ad7f73d1fb00c49241ccf0aa5cb2c95b092e6536d3596304c51f1ebfc9862b",
       "previousHash": "22de0612416ad141fc0c86e937b14b2bc26098e1b74b96b0542f81e7a53115f4",
-      "changed": false
+      "changed": true
     },
     "openSource": {
-      "hash": "e2f6c65b058dbbffd85130c6b29461ed20e4c8051eefdac1194696bf026437af",
+      "hash": "8023d3d69cf8ea2736036ebc9f496b2f72e4b6442d371d79ea9eae71abfe2ea8",
       "previousHash": "e2f6c65b058dbbffd85130c6b29461ed20e4c8051eefdac1194696bf026437af",
-      "changed": false
+      "changed": true
     },
     "activity": {
-      "hash": "f62c62ba609161a1faeeba0447aab7322e04a03c43a96ea2d456c97b246685dc",
-      "previousHash": "9e7ac0e61a06796fd9e551e74360aad0743656d97a358d472699696ca7cc7c69",
+      "hash": "5c1507af7e159abc9e070b1a9e7dbf330bd0e8c6f5c0ce8ba2c84838ecfc2796",
+      "previousHash": "f62c62ba609161a1faeeba0447aab7322e04a03c43a96ea2d456c97b246685dc",
       "changed": true
     },
     "adoption": {
@@ -32,19 +32,23 @@
       "changed": false
     },
     "archive": {
-      "hash": "ffb9b1421a80a2283b072332c5d471909a047f1231e86c434cf43deb4fb11285",
+      "hash": "96365a5fa6d9793ceb1b2067027a55278366e092c65fe34a566430eb7888f8ac",
       "previousHash": "ffb9b1421a80a2283b072332c5d471909a047f1231e86c434cf43deb4fb11285",
-      "changed": false
+      "changed": true
     },
     "navigation": {
-      "hash": "f99b61aa2f8f7138dc905b52965cc9f164102c816656e2b287131b905ff0ff6b",
-      "previousHash": "40b23026261e51c0ff2e1d6519805eefdf046420844d1960ee4c1cde6de14e46",
+      "hash": "845dd42d844040319f14ce3642eb6d60158a154fe7bd7e3e71ed4cc82656ee42",
+      "previousHash": "f99b61aa2f8f7138dc905b52965cc9f164102c816656e2b287131b905ff0ff6b",
       "changed": true
     }
   },
   "changedDomains": [
+    "identity",
     "portfolio",
+    "research",
+    "openSource",
     "activity",
+    "archive",
     "navigation"
   ]
 }
