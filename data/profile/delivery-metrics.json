@@ -17,12 +17,12 @@
       "file": "README.md",
       "viewport": "desktop",
       "theme": "light",
-      "uniqueImages": 80,
+      "uniqueImages": 81,
       "imageOccurrences": 477,
       "heroBytes": 4134018,
-      "expandedBytes": 49752154,
-      "instanceDocumentBytes": 83841818,
-      "bytes": 59817488,
+      "expandedBytes": 49752734,
+      "instanceDocumentBytes": 83840143,
+      "bytes": 59818068,
       "animatedBytes": 54881393
     },
     {
@@ -41,12 +41,12 @@
       "file": "README.md",
       "viewport": "desktop",
       "theme": "dark",
-      "uniqueImages": 80,
+      "uniqueImages": 81,
       "imageOccurrences": 477,
       "heroBytes": 4134018,
-      "expandedBytes": 49703201,
-      "instanceDocumentBytes": 83784011,
-      "bytes": 59768481,
+      "expandedBytes": 49703783,
+      "instanceDocumentBytes": 83782340,
+      "bytes": 59769063,
       "animatedBytes": 54832469
     },
     {
@@ -65,12 +65,12 @@
       "file": "README.md",
       "viewport": "mobile",
       "theme": "light",
-      "uniqueImages": 79,
+      "uniqueImages": 80,
       "imageOccurrences": 477,
       "heroBytes": 3616206,
-      "expandedBytes": 44649339,
-      "instanceDocumentBytes": 77086619,
-      "bytes": 51907720,
+      "expandedBytes": 44649919,
+      "instanceDocumentBytes": 77084944,
+      "bytes": 51908300,
       "animatedBytes": 46632951
     },
     {
@@ -89,12 +89,12 @@
       "file": "README.md",
       "viewport": "mobile",
       "theme": "dark",
-      "uniqueImages": 79,
+      "uniqueImages": 80,
       "imageOccurrences": 477,
       "heroBytes": 3616206,
-      "expandedBytes": 44600386,
-      "instanceDocumentBytes": 77028812,
-      "bytes": 51858713,
+      "expandedBytes": 44600968,
+      "instanceDocumentBytes": 77027141,
+      "bytes": 51859295,
       "animatedBytes": 46584027
     },
     {
@@ -116,9 +116,9 @@
       "uniqueImages": 75,
       "imageOccurrences": 476,
       "heroBytes": 6034747,
-      "expandedBytes": 64386103,
-      "instanceDocumentBytes": 97716234,
-      "bytes": 72377886,
+      "expandedBytes": 64386750,
+      "instanceDocumentBytes": 97717073,
+      "bytes": 72378533,
       "animatedBytes": 67092570
     },
     {
@@ -140,9 +140,9 @@
       "uniqueImages": 75,
       "imageOccurrences": 476,
       "heroBytes": 6034747,
-      "expandedBytes": 64337144,
-      "instanceDocumentBytes": 97658415,
-      "bytes": 72328873,
+      "expandedBytes": 64337791,
+      "instanceDocumentBytes": 97659254,
+      "bytes": 72329520,
       "animatedBytes": 67043646
     },
     {
@@ -164,9 +164,9 @@
       "uniqueImages": 76,
       "imageOccurrences": 476,
       "heroBytes": 3586091,
-      "expandedBytes": 57894602,
-      "instanceDocumentBytes": 109049849,
-      "bytes": 77620874,
+      "expandedBytes": 57895249,
+      "instanceDocumentBytes": 109050688,
+      "bytes": 77621521,
       "animatedBytes": 70883642
     },
     {
@@ -188,9 +188,9 @@
       "uniqueImages": 76,
       "imageOccurrences": 476,
       "heroBytes": 3586091,
-      "expandedBytes": 57845643,
-      "instanceDocumentBytes": 108992030,
-      "bytes": 77571861,
+      "expandedBytes": 57846290,
+      "instanceDocumentBytes": 108992869,
+      "bytes": 77572508,
       "animatedBytes": 70834718
     }
   ],
