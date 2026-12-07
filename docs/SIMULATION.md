@@ -36,3 +36,8 @@ texture encodings consumed by the SVG renderer.
 The [source manifest](../assets/naiwa/manifest.json) records native asset
 provenance. The simulation software license does not establish permission
 to reuse the underlying character media.
+
+Prone rest is a single registered native frame held for its entire scheduled
+interval. Entry and recovery use explicit native transitions; expressive and
+social cycles use upright meeting reservations instead. Derived rest transitions
+are not part of the generic gesture graph.

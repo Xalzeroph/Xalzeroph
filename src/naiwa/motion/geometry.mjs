@@ -24,7 +24,6 @@ export const visualFacing = (v) =>
   v.clip === 'crawl' ||
   v.clip === 'crawl_up' ||
   v.clip === 'rest_prone' ||
-  v.clip === 'prone_stir' ||
   v.clip === 'rise_from_rest'
     ? v.from.face
     : v.clip === 'crawl_down' || v.clip === 'lie_down'

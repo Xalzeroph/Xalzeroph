@@ -16,6 +16,15 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
     for (const surface of member.plan) {
       const out = [];
       for (const v of surface.segments) {
+        // Prone rest is a fixed registered pose, never an expression window.
+        if (v.clip === 'rest_prone') {
+          idleBefore += v.duration;
+          idleAfter += v.duration;
+          proneBefore += v.duration;
+          proneAfter += v.duration;
+          out.push(v);
+          continue;
+        }
         if (
           !idle.has(v.clip) ||
           v.from.x !== v.to.x ||
@@ -28,7 +37,6 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           continue;
         }
         idleBefore += v.duration;
-        if (v.clip === 'rest_prone') proneBefore += v.duration;
         const available = (socialGraph.get(v.clip) ?? [])
           .filter((g) => g.activity > 0)
           .map((g) => ({ gesture: g, key: JSON.stringify(g.sequence) }));
@@ -36,10 +44,7 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
         const rank = policy.surfaceActivity.get(surface.name) ?? policy.activity.rank;
         const lead = Math.min(
           v.duration,
-          Math.max(
-            v.at < EPS ? edge : 0,
-            v.clip === 'rest_prone' ? clips.rest_prone.duration : 0,
-          ),
+          v.at < EPS ? edge : 0,
         );
         const tail = v.at + v.duration >= total - EPS ? Math.min(edge, v.duration - lead) : 0;
         let at = v.at;
@@ -48,7 +53,6 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           if (d > EPS) {
             out.push({ ...v, at, duration: d });
             idleAfter += d;
-            if (v.clip === 'rest_prone') proneAfter += d;
             at += d;
           }
         };

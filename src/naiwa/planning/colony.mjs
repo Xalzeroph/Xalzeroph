@@ -178,7 +178,7 @@ export function planColony({
   // Variable-length maximum-entropy exploration with an explicit stop
   // action. Each extra visit competes against the accumulated work of
   // the actor's exploration route; no fixed number of shared destinations.
-  const socialActions = model.graph.social.get('rest_prone');
+  const socialActions = model.graph.social.get('idle_belly');
   const interactionTime = model.socialDwell;
   const primaries = sets.map((set, id) => {
     const stream = randomStream(seed + '|' + id);
@@ -293,7 +293,7 @@ export function planColony({
   });
   // Finalize shared destinations before compiling either participant.
   // Sample a compatible native action pair at each occupied meeting site.
-  // Its complete duration determines the shared rest reservation.
+  // Its complete duration determines the shared upright meeting reservation.
   const surfaceByName = new Map(surfaces.map((s) => [s.name, s]));
   for (const name of hub.keys()) {
     const participants = Math.min(

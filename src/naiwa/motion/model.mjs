@@ -29,12 +29,7 @@ function buildMotionGraph(clips, motion, stats) {
   const tolerance = median(steps),
     transitionLimit = steps[Math.floor((steps.length - 1) * 0.9)];
   const isRest = (f) => rest.some((r) => d(f, r.start) <= tolerance);
-  const nodes = [
-    ...native,
-    ...Object.keys(clips)
-      .filter((n) => clips[n].source)
-      .map((n) => endpoint(n)),
-  ];
+  const nodes = [...native];
   for (const n of native)
     if (
       isRest(n.start) &&
@@ -123,26 +118,6 @@ function buildMotionGraph(clips, motion, stats) {
       groups(r.start, r.end).filter((g) => g.activity > 0 && g.seam <= tolerance),
     ]),
   );
-  const transitions = clips.lie_down.duration + clips.rise_from_rest.duration;
-  const prone = social.get('idle_belly').map((g) => ({
-    ...g,
-    sequence: ['rise_from_rest', ...g.sequence, 'lie_down'],
-    duration: g.duration + transitions,
-    activity:
-      (g.activity * g.duration + stats.get('lie_down').activity * transitions) /
-      (g.duration + transitions),
-  }));
-  const stir = stats.get('prone_stir');
-  if (stir.activity > 0)
-    prone.unshift({
-      sequence: ['prone_stir'],
-      duration: stir.duration,
-      activity: stir.activity,
-      seam: 0,
-      maxSeam: 0,
-      index: prone.length,
-    });
-  social.set('rest_prone', prone);
   return {
     gestures,
     loopable,
@@ -213,7 +188,7 @@ export function motionModel(clips, motion, unit) {
   const activities = groups.map((g) => g.activity),
     activityScale = Math.max(...activities, stats.get('crawl').activity, Number.EPSILON);
   const socialDwell =
-    2 * median(graph.social.get('rest_prone').map((g) => g.duration)) + gaitPeriod;
+    2 * median(graph.social.get('idle_belly').map((g) => g.duration)) + gaitPeriod;
   const socialReach =
     Math.max(
       ...[...graph.social.values()].flatMap((gs) =>

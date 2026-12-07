@@ -74,7 +74,7 @@ export function planMotionTimeline(
   };
   const lie = (s, p, duration) => {
     play(s, 'lie_down', p);
-    add(s, 'rest_prone', p, p, Math.max(clips.rest_prone.duration, duration), true);
+    add(s, 'rest_prone', p, p, Math.max(clips.rest_prone.duration, duration));
     play(s, 'rise_from_rest', p);
   };
   // Returning to an anchor is a spatial constraint, not a time quota.
@@ -169,7 +169,7 @@ export function planMotionTimeline(
         const gaze = n.gaze === undefined ? p : { ...p, face: n.gaze };
         add(s, 'crawl_up', p, gaze, clips.crawl_up.duration);
         perches++;
-        if (hub.has(s.name)) lie(s, gaze, hub.get(s.name));
+        if (hub.has(s.name)) add(s, 'idle_belly', gaze, gaze, hub.get(s.name));
         for (const v of agent.choose(s, Infinity, model.groups, gaze)) {
           const clip = typeof v === 'string' ? v : v.clip;
           play(s, clip, gaze, typeof v === 'object' && v.reverse);

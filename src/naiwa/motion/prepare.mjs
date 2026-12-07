@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { atlasBounds, bodyEnvelope } from './geometry.mjs';
 import { featureDistance, loopWindow } from './sampling.mjs';
-import { median } from '../../core/statistics.ts';
 import { policy } from '../configuration.mjs';
 import { motionModel } from './model.mjs';
 
@@ -43,7 +42,6 @@ export async function prepareMotionLibrary(root) {
     side = Math.sqrt(motion.featureSize / 2);
   let deepest = Infinity,
     settled = 0;
-  const heights = [];
   for (const [i, feature] of desc.features.entries()) {
     let left = side,
       right = -1,
@@ -71,7 +69,6 @@ export async function prepareMotionLibrary(root) {
         featureDistance(feature, desc.features[Math.min(desc.features.length - 1, i + 1)])) /
       (2 * feature.length);
     const score = shape + change;
-    heights.push(shape);
     if (score < deepest) {
       deepest = score;
       settled = i;
@@ -96,27 +93,6 @@ export async function prepareMotionLibrary(root) {
   derive('lie_down', descent);
   derive('rest_prone', [settled]);
   derive('rise_from_rest', [...descent].reverse());
-  // Strongest native change within the contiguous low-pose band.
-  // The symmetric path begins and ends at the exact prone source frame.
-  const threshold = Math.max(heights[settled], median(heights));
-  let lo = settled,
-    hi = settled;
-  while (lo > 0 && heights[lo - 1] <= threshold) lo--;
-  while (hi + 1 < heights.length && heights[hi + 1] <= threshold) hi++;
-  let endpoint = settled,
-    difference = 0;
-  for (let i = lo; i <= hi; i++) {
-    const d = featureDistance(desc.features[settled], desc.features[i]);
-    if (d > difference) {
-      difference = d;
-      endpoint = i;
-    }
-  }
-  const outward = Array.from(
-    { length: Math.abs(endpoint - settled) + 1 },
-    (_, i) => settled + i * Math.sign(endpoint - settled),
-  );
-  derive('prone_stir', [...outward, ...outward.slice(0, -1).reverse()]);
   for (const c of Object.values(motion.clips)) {
     const f = c.features,
       n = f.length;

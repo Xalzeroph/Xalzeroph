@@ -158,6 +158,11 @@ function sampledRun(runs, j, c, motion) {
   const v = runs[j],
     seq = c.sequence;
   let sequence, count;
+  // A single registered frame is held for the complete segment duration.
+  // It has no loop phase or texture animation to sample.
+  if (c.unique === 1) {
+    return { at: v.at, duration: v.duration, sequence: [seq[0]], count: 1, offsets: null, j };
+  }
   if (v.loop && !v.reverse) {
     const phase = loopPhase(runs, j, c, motion),
       { start, lo, n } = phase;
