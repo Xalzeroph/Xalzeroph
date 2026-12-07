@@ -600,37 +600,31 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
             const domain = surfaces.filter(
               (s) => s !== home && !s.home && s.scope === home.scope && !s.entry.depth,
             );
-            const target = weightedChoice(
-              domain,
-              (s) =>
-                interest(s, home, model.activity) /
-                ((work.get(s) + 2 * gapDuration(home.entry, s.entry) + model.restTime) *
-                  (1 + exposure(visitsFor(home.role), s)) ** disposition(home.role).curiosity),
-              stream,
-            );
-            if (target)
-              return planMotionTimeline(
-                [home, target],
-                gapDuration,
-                manifest.clips,
-                stream,
-                hub,
-                model,
-                { startPhase: 0, residentHome: home, domain },
-              );
+            const residentWeight = (s) =>
+              (interest(s, home, model.activity) * (1 + Math.log1p(slotCounts.get(s.name) || 0))) /
+              ((work.get(s) + 2 * gapDuration(home.entry, s.entry) + model.restTime) *
+                (1 + exposure(visitsFor(home.role), s)) ** disposition(home.role).curiosity);
+            const target = weightedChoice(domain, residentWeight, stream);
+            const meetings = new Map();
+            for (const s of domain) {
+              const sites = meetingSites.get(s.name);
+              const count = slotCounts.get(s.name) || 0;
+              if (hub.has(s.name) && sites && count < sites.length)
+                meetings.set(s.name, sites[count]);
+            }
             const localRegion = {
               spawn,
               lo: Math.min(spawn.x, g.lo + g.halfWidth),
               hi: Math.max(spawn.x, g.hi - g.halfWidth),
             };
             return planMotionTimeline(
-              [{ ...home, region: localRegion }],
+              [{ ...home, region: localRegion }, ...(target ? [target] : [])],
               gapDuration,
               manifest.clips,
               stream,
               hub,
               model,
-              { startPhase: 0, residentHome: home },
+              { startPhase: 0, residentHome: home, domain, residentWeight, meetings },
             );
           });
           routes.unshift(...residents);

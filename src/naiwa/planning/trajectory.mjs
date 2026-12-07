@@ -42,6 +42,7 @@ export function planMotionTimeline(
     residentHome = null,
     identity = residentHome?.role,
     domain = surfaces,
+    residentWeight = () => 1,
   } = {},
 ) {
   let clock = 0,
@@ -145,12 +146,13 @@ export function planMotionTimeline(
       }
     }
   };
-  if (residentHome && walkPlan.length > 1) {
+  const residentPatrol = (destinations) => {
     const s = index.get(residentHome.name),
-      idle = { ...s.home, face: 1 };
+      idle = { ...s.home, face: 1 },
+      start = clock;
     // Renewal balance: a resident spends at least as much time at its
     // anchor as on the entire preceding excursion, including transfers.
-    const restAtHome = () => lie(s, idle, Math.max(agent.dwell(s), clock));
+    const restAtHome = () => lie(s, idle, Math.max(agent.dwell(s), clock - start));
     play(s, 'idle_belly', idle);
     const leg = (target, enter) => {
       const g = s.geometry,
@@ -180,7 +182,7 @@ export function planMotionTimeline(
       travel(s, wall, outside);
       return outside;
     };
-    const visits = walkPlan.slice(1).map((v) => ({
+    const visits = destinations.map((v) => ({
       s: v,
       ...directedRoute(v, random() < 0.5, random, meetings.get(v.name), identity),
     }));
@@ -204,9 +206,11 @@ export function planMotionTimeline(
     transfer(previous, s, exit, entry);
     leg(previous, true);
     restAtHome();
-  } else if (plan.length === 1 && plan[0].region) {
+  };
+  const localPatrol = () => {
     const s = plan[0],
-      { spawn, lo, hi } = s.region;
+      { spawn, lo, hi } = s.region,
+      start = clock;
     // The playback seam shares a native frontal idle pose. Intermediate
     // exploration has no attraction to its initial coordinate.
     const idle = { ...spawn, face: 1 };
@@ -233,7 +237,7 @@ export function planMotionTimeline(
         const target = pose(lo + (hi - lo) * random(), spawn.y, 0, current.face);
         const seam =
           departed &&
-          clock >= minDuration &&
+          clock - start >= minDuration &&
           ((current.x - idle.x) * (target.x - idle.x) <= 0 || idle.x === lo || idle.x === hi);
         walk(seam ? idle : target);
         if (seam) break;
@@ -244,7 +248,13 @@ export function planMotionTimeline(
       for (const v of agent.choose(s))
         play(s, typeof v === 'string' ? v : v.clip, idle, typeof v === 'object' && v.reverse);
     lie(s, idle, agent.dwell(s));
-  } else {
+  };
+  const residentVisits = new Map();
+  if (residentHome && walkPlan.length > 1) {
+    residentPatrol(walkPlan.slice(1));
+    for (const s of walkPlan.slice(1)) residentVisits.set(s.name, 1);
+  } else if (plan.length === 1 && plan[0].region) localPatrol();
+  else {
     for (const { s, nodes, gap, portal } of circuit(
       walkPlan,
       gapDuration,
@@ -270,27 +280,55 @@ export function planMotionTimeline(
       extraVisits = 0;
     if (remaining <= 1e-7) return { duration: clock, perches, excursions, extraVisits, slack: 0 };
     if (residentHome) {
-      // Tile a closed patrol inside the colony's reservation period rather
-      // than extending its final absence. All copies use the original
-      // motion operators' output and return to the same native frontal pose.
-      const period = clock,
-        copies = Math.floor((total + 1e-7) / period),
-        originalPerches = perches,
-        originalPortals = [...portals],
-        home = index.get(residentHome.name);
-      for (const s of plan) {
-        const original = [...s.segments];
-        for (let i = 1; i < copies; i++)
-          for (const v of original) s.segments.push({ ...v, at: v.at + i * period });
+      const home = index.get(residentHome.name);
+      const renew = (target) => {
+        const before = clock,
+          previousPerches = perches,
+          portalCount = portals.length,
+          homeCount = home.segments.length,
+          state = agent.checkpoint();
+        const fresh = target && !index.has(target.name);
+        const destination = target && getSurface(target);
+        const destinationCount = destination?.segments.length;
+        if (destination) residentPatrol([destination]);
+        else localPatrol();
+        if (clock <= total + 1e-7) {
+          if (target) {
+            residentVisits.set(target.name, (residentVisits.get(target.name) || 0) + 1);
+            extraVisits++;
+          }
+          excursions++;
+          return true;
+        }
+        // Reject only the unfinished excursion; the completed history and
+        // native home pose remain intact.
+        clock = before;
+        perches = previousPerches;
+        portals.length = portalCount;
+        home.segments.length = homeCount;
+        if (destination) destination.segments.length = destinationCount;
+        if (fresh) {
+          index.delete(destination.name);
+          plan.pop();
+        }
+        agent.restore(state);
+        return false;
+      };
+      // Renewal uses the same agent state and motion operators. Revisits
+      // compete with new habitats rather than copying a previous animation.
+      const minimum = clips.idle_belly.duration + clips.lie_down.duration +
+        clips.rest_prone.duration + clips.rise_from_rest.duration;
+      while (total - clock >= minimum) {
+        const target = weightedChoice(
+          domain,
+          (s) => residentWeight(s) / (1 + (residentVisits.get(s.name) || 0)),
+          random,
+        );
+        if (target && renew(target)) continue;
+        if (!home.region || !renew(null)) break;
       }
-      for (let i = 1; i < copies; i++)
-        for (const p of originalPortals) portals.push({ ...p, at: p.at + i * period });
-      clock = copies * period;
-      perches = copies * originalPerches;
       const slack = Math.max(0, total - clock);
       if (slack > 1e-7) {
-        // Hold the actual final prone pose, before the native rise, so the
-        // cyclic seam and the next patrol remain unchanged.
         const slot = home.segments.findLast((v) => v.clip === 'rest_prone');
         const end = slot.at + slot.duration;
         for (const v of home.segments)
@@ -299,7 +337,7 @@ export function planMotionTimeline(
         slot.loop = true;
         clock = total;
       }
-      return { duration: total, perches, excursions: copies - 1, extraVisits: 0, slack };
+      return { duration: total, perches, excursions, extraVisits, slack };
     }
     const insert = (at, amount, except = null) => {
       for (const s of plan)

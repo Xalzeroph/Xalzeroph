@@ -282,7 +282,8 @@ const socialFactor = (name, policy) =>
       0.5,
   );
 const pairFactor = (a, b, policy) =>
-  Math.exp((policy.dispositions.get(a)?.social ?? 0) + (policy.dispositions.get(b)?.social ?? 0));
+  Math.exp((policy.dispositions.get(a)?.social ?? 0) + (policy.dispositions.get(b)?.social ?? 0)) *
+  (1 + (policy.familiarity.get([a, b].sort().join('|')) ?? 0));
 const exchangeLengths = (a, b, policy) => {
   const A = policy.minGesture.get(a.clip) ?? Infinity,
     B = policy.minGesture.get(b.clip) ?? Infinity;
@@ -582,6 +583,12 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
     socialReach: reach / unit,
     contactTime: 1 / Math.max(...Object.values(clips).map((c) => c.fps)),
     gestureDuration,
+    familiarity: new Map(
+      Object.entries(policy.memory.baseline.pairs).map(([id, history]) => {
+        const contacts = Object.values(history).reduce((sum, n) => sum + n, 0);
+        return [id, contacts / (1 + contacts)];
+      }),
+    ),
   };
   for (const r of routes) closeRoute(r, total, clips, policy);
   const members = [];
@@ -906,10 +913,11 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
     filled = 0,
     proneBefore = 0,
     proneAfter = 0;
-  for (const member of members)
+  for (const member of members) {
+    const use = new Map();
+    const temperament = policy.dispositions.get(member.identity) ?? policy.dispositions.get(null);
     for (const surface of member.plan) {
       const out = [],
-        use = new Map(),
         sources = new Set(surface.segments.map((v) => clips[v.clip].source ?? v.clip));
       for (const v of surface.segments) {
         if (
@@ -925,12 +933,14 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
         }
         idleBefore += v.duration;
         if (v.clip === 'rest_prone') proneBefore += v.duration;
-        const available = (socialGraph.get(v.clip) ?? []).filter((g) =>
-          g.sequence.every((item) => {
-            const name = typeof item === 'string' ? item : item.clip;
-            return clips[name].unique > 1 && sources.has(clips[name].source ?? name);
-          }),
-        );
+        const available = (socialGraph.get(v.clip) ?? [])
+          .filter((g) =>
+            g.sequence.every((item) => {
+              const name = typeof item === 'string' ? item : item.clip;
+              return clips[name].unique > 1 && sources.has(clips[name].source ?? name);
+            }),
+          )
+          .map((g) => ({ gesture: g, key: JSON.stringify(g.sequence) }));
         const edge = member.home === surface.name ? clips[v.clip].duration : 0;
         const rank = policy.surfaceActivity.get(surface.name) ?? policy.activity.rank;
         const lead = Math.min(
@@ -952,28 +962,39 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
           }
         };
         hold(lead);
-        while (end - at > EPS) {
+        // A stationary interval is a renewal process, not a gesture packing
+        // problem. Sample actual quiet time between expressive movements.
+        const arousal = Math.exp(2 * rank - 1 + temperament.activity);
+        let energy = temperament.energy;
+        while (end - at > EPS && available.length) {
+          const wait = Math.min(
+            end - at,
+            (-Math.log(Math.max(Number.EPSILON, random())) * policy.restTime) /
+              (arousal * Math.max(Number.EPSILON, energy)),
+          );
+          hold(wait);
+          energy = 1 - (1 - energy) * Math.exp(-wait / policy.restTime);
           let selected = null,
             score = -Infinity;
-          for (const g of available) {
+          for (const candidate of available) {
+            const { gesture: g, key } = candidate;
             if (g.duration > end - at + EPS) continue;
-            const k = JSON.stringify(g.sequence),
-              weight =
-                (g.duration / (1 + (use.get(k) || 0))) *
-                Math.exp(
-                  ((2 * (policy.surfaceActivity.get(surface.name) ?? policy.activity.rank) - 1) *
-                    g.activity) /
-                    policy.activityScale,
-                );
+            const history = baseline.individual[member.identity]?.[key] || 0;
+            const effort = g.activity / policy.activityScale;
+            const weight =
+              Math.exp((2 * rank - 1 + temperament.activity) * effort) /
+              ((1 + history + (use.get(key) || 0)) ** temperament.curiosity *
+                (1 + effort * (1 - energy)));
             const sample =
               Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
             if (sample > score) {
               score = sample;
-              selected = g;
+              selected = candidate;
             }
           }
           if (!selected) break;
-          for (const item of selected.sequence) {
+          const { gesture, key } = selected;
+          for (const item of gesture.sequence) {
             const clip = typeof item === 'string' ? item : item.clip,
               duration = clips[clip].duration;
             out.push({
@@ -987,13 +1008,16 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
             at += duration;
             filled += duration;
           }
-          const key = JSON.stringify(selected.sequence);
+          const effort = Math.min(1, gesture.activity / policy.activityScale);
+          energy = 1 - effort + (energy - 1 + effort) *
+            Math.exp(-gesture.duration / policy.restTime);
           use.set(key, (use.get(key) || 0) + 1);
         }
         hold(v.at + v.duration - at);
       }
       surface.segments = out;
     }
+  }
   for (const member of members)
     member.reservations = reservations(member, member.phase, total, radius, policy);
   // Summarize the final animation, not speculative route alternatives.
