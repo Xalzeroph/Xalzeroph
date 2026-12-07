@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Source and generated output form one publication transaction.
+# A validated generated snapshot is one publication transaction. Its recorded
+# build inputs remain the inputs that actually produced it, even when a later
+# source-only commit has arrived. Never replace a newer generated snapshot.
 outputs=(README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json)
-protected=(src/ python/ tools/ huggingface/ .github/ data/ assets/ README.md README.zh-CN.md profile-data.json .profile-state.json .profile-platform-state.json package.json pnpm-lock.yaml pyproject.toml uv.lock .python-version tsconfig.json biome.json)
 base=$(git rev-parse HEAD)
 printf 'published=false\n' >> "$GITHUB_OUTPUT"
 git add -A -- "${outputs[@]}"
@@ -28,10 +29,11 @@ if ! publish "$base"; then
   if [ "$remote" = "$base" ]; then
     exit 1
   fi
-  # An unrelated commit can be preserved without repeating compilation.
-  # Changed inputs or generated products instead require the next writer.
-  if ! git diff --quiet "$base" "$remote" -- "${protected[@]}"; then
-    echo "Publication superseded by changed inputs or outputs on main."
+  # Source-only commits must not starve visitors of validated artwork.
+  # The build-input stamp still describes the original snapshot, so the next
+  # writer observes changed sources and compiles their new output.
+  if ! git diff --quiet "$base" "$remote" -- "${outputs[@]}"; then
+    echo "Publication superseded by changed generated products on main."
     exit 0
   fi
   git rebase --onto "$remote" "$base"
