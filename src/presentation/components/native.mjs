@@ -37,7 +37,7 @@ import {
   recordTable,
   recordList,
 } from '../readme/markup.mjs';
-import { grouped, detailStem, detailLabel, workTypes } from '../model.mjs';
+import { grouped, detailStem, detailLabel, workTypes, repositoryTypes, pinnedRepositoryLabel } from '../model.mjs';
 export function createNativeRenderer(model) {
   const {
       D,
@@ -654,16 +654,12 @@ export function createNativeRenderer(model) {
       if (pins.length)
         rows.push(
           groupFrame(
-            label(t('Pinned repositories', '置顶仓库'), pins.length) +
+            label(t(...pinnedRepositoryLabel), pins.length) +
               '\n\n' +
               resourceCollection(pins, l, relatedWorkLinks),
           ),
         );
-      for (const [cls, en, zh] of [
-        ['original', 'Original repositories', '原创仓库'],
-        ['forked', 'Forked repositories', '派生仓库'],
-        ['infrastructure', 'Infrastructure', '基础设施'],
-      ]) {
+      for (const [cls, en, zh] of repositoryTypes) {
         const group = repositoriesByClass.get(cls) ?? [];
         if (!group.length) continue;
         rows.push(

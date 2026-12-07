@@ -20,7 +20,7 @@ import {
   image,
   seam,
 } from '../svg/primitives.mjs';
-import { grouped, detailLabel } from '../model.mjs';
+import { grouped, detailLabel, repositoryTypes } from '../model.mjs';
 import { renderDataPanel } from './analytics.mjs';
 export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory, workGroups } = model,
@@ -31,15 +31,10 @@ export function createPanelRenderer(model, assets) {
       { w, p, t, ty, g, inner } = d,
       groups = workGroups(l).flatMap((group) =>
         group.kind === 'project'
-          ? grouped(group.items, (v) => v.repositoryClass).map(([kind, items]) => ({
-              kind,
-              label: {
-                original: T(l, 'Original', '原创'),
-                forked: T(l, 'Forked', '派生'),
-                infrastructure: T(l, 'Infrastructure', '基础设施'),
-              }[kind],
-              items,
-            }))
+          ? repositoryTypes.flatMap(([kind, en, zh]) => {
+              const items = group.items.filter((v) => v.repositoryClass === kind);
+              return items.length ? [{ kind, label: T(l, en, zh), items }] : [];
+            })
           : [group],
       );
     const m = measureText(
@@ -104,8 +99,8 @@ export function createPanelRenderer(model, assets) {
     y += ty.number + g.group;
     const inventory = [
       [I.publicRepos, 'Public repositories', '公开仓库'],
-      [D.repositories.totals.repos, 'Source repositories', '源码仓库'],
-      [D.repositories.totals.active30, 'Active source repos · 30 days', '近30天活跃源码仓库'],
+      [D.repositories.totals.repos, 'Source repositories', '源仓库'],
+      [D.repositories.totals.active30, 'Active source repos · 30 days', '近30天活跃源仓库'],
       [P.analytics.shipping.releases365, 'Releases · past year', '近一年版本发布'],
     ];
     const mc = mobile ? 2 : 4,

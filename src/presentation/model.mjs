@@ -28,6 +28,12 @@ const workTypes = [
   ['writing', 'Writing', '文章'],
 ];
 const detailIds = ['knowledge', 'manifests'];
+export const repositoryTypes = [
+  ['original', 'Sources', '源仓库'],
+  ['forked', 'Forks', '派生仓库'],
+  ['infrastructure', 'Infrastructure', '基础设施'],
+];
+export const pinnedRepositoryLabel = ['Pinned', '置顶'];
 
 export { grouped, detailStem, detailLabel, detailIds, workTypes };
 
