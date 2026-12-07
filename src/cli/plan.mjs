@@ -26,7 +26,7 @@ async function plan() {
     [...(await moduleClosure(new URL(entry, import.meta.url), new Set(), modules))]
       .map(([url, digest]) => [relative(url), digest])
       .sort(([a], [b]) => a.localeCompare(b));
-  const [collect, platform, previous] = await Promise.all([
+  const [collectSources, platformSources, previous] = await Promise.all([
     closure('./update.mjs'),
     closure('./enrich.mjs'),
     fs.readFile(receiptFile, 'utf8').then(JSON.parse, (error) => {
@@ -38,8 +38,8 @@ async function plan() {
   const tree = (...paths) => git('ls-tree', '-r', '-z', 'HEAD', '--', ...paths);
   const environment = tree(...runtime);
   const inputs = {
-    collect: hash([collect, environment]),
-    platform: hash([platform, environment, tree('python/profile_atelier/source')]),
+    collect: hash([collectSources, environment]),
+    platform: hash([platformSources, environment, tree('python/profile_atelier/source')]),
     render: hash(
       tree(
         'src',
