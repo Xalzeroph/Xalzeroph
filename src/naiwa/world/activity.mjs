@@ -13,16 +13,17 @@ export function activityContext(snapshot) {
   const [date, count] = completed.at(-1) ?? [asOf, 0];
   // A rank is accompanied by its effective non-tied sample support.
   // Constant histories carry no local evidence.
-  const empirical = (values, x) => {
-    let less = 0,
-      equal = 0;
+  const empirical = (values, x, zeros = 0) => {
+    let less = x > 0 ? zeros : 0,
+      equal = x === 0 ? zeros : 0;
     const frequencies = new Map();
+    if (zeros) frequencies.set(0, zeros);
     for (const n of values) {
       if (n < x) less++;
       else if (n === x) equal++;
       frequencies.set(n, (frequencies.get(n) || 0) + 1);
     }
-    const samples = values.length;
+    const samples = values.length + zeros;
     return {
       rank: samples ? (less + equal / 2) / samples : 0.5,
       evidence: samples
@@ -31,6 +32,23 @@ export function activityContext(snapshot) {
     };
   };
   const rank = (values, x) => empirical(values, x).rank;
+  // Compute all tied midranks and their shared evidence in one ordered pass.
+  const distribution = (values) => {
+    const frequencies = new Map();
+    for (const n of values) frequencies.set(n, (frequencies.get(n) ?? 0) + 1);
+    const ranks = new Map();
+    let less = 0,
+      squares = 0;
+    for (const [n, count] of [...frequencies].sort(([a], [b]) => a - b)) {
+      ranks.set(n, (less + count / 2) / values.length);
+      less += count;
+      squares += count * count;
+    }
+    return {
+      ranks,
+      evidence: values.length ? values.length - squares / values.length : 0,
+    };
+  };
   const now = Date.parse(asOf);
   const ageOf = (timestamp) => {
     const time = Date.parse(timestamp);
@@ -88,15 +106,31 @@ export function activityContext(snapshot) {
     series.set(day, (series.get(day) || 0) + 1);
     if (isShared(event)) sharedEvents.set(day, (sharedEvents.get(day) || 0) + 1);
   }
+  const calendar = new Map(completed.map(([day], index) => [day, index]));
+  const calendarTimes = completed.map(([day]) => Date.parse(day));
+  const lastDay = Date.parse(date);
   const eventSignal = (series) => {
-    const values = completed.map(([day]) => series.get(day) || 0);
+    // Only nonzero event days need materializing. All other calendar days
+    // contribute identical zero observations to the empirical distribution.
+    const days = [];
+    let recorded = 0;
+    for (const [day, value] of series) {
+      const index = calendar.get(day);
+      if (index !== undefined && value > 0) {
+        days.push([index, value]);
+        recorded += value;
+      }
+    }
+    days.sort(([a], [b]) => a - b);
     const count = series.get(date) || 0;
-    const observed = empirical(values, count);
-    const dates = completed
-      .map(([day], i) => (values[i] > 0 ? Date.parse(day) : null))
-      .filter((v) => v !== null);
+    const observed = empirical(
+      days.map(([, value]) => value),
+      count,
+      completed.length - days.length,
+    );
+    const dates = days.map(([index]) => calendarTimes[index]);
     const gaps = dates.slice(1).map((d, i) => (d - dates[i]) / 86400000);
-    const age = dates.length ? (Date.parse(date) - dates.at(-1)) / 86400000 : Infinity;
+    const age = dates.length ? (lastDay - dates.at(-1)) / 86400000 : Infinity;
     const recency = empirical(gaps, age);
     const evidence = observed.evidence + recency.evidence;
     return {
@@ -106,9 +140,9 @@ export function activityContext(snapshot) {
         ? (observed.rank * observed.evidence + (1 - recency.rank) * recency.evidence) / evidence
         : observed.rank,
       evidence,
-      samples: values.length,
+      samples: completed.length,
       source: 'platform.events',
-      recorded: values.reduce((a, b) => a + b, 0),
+      recorded,
     };
   };
   const sections = Object.fromEntries(
@@ -121,30 +155,30 @@ export function activityContext(snapshot) {
   );
   // Reuse the existing repository momentum authority; ranks remove units.
   const rows = snapshot.platform.analytics.repositoryMomentum,
-    values = rows.map((r) => r.score);
+    ownDistribution = distribution(rows.map((r) => r.score));
   const repos = new Map(
     snapshot.repositories.source.map((r) => [r.name, r.fullName.toLowerCase()]),
   );
   const repositories = Object.fromEntries(
     rows
       .filter((r) => repos.has(r.repository))
-      .map((r) => [repos.get(r.repository), rank(values, r.score)]),
+      .map((r) => [repos.get(r.repository), ownDistribution.ranks.get(r.score)]),
   );
   const repositorySources = Object.fromEntries(
     Object.keys(repositories).map((id) => [id, 'platform.analytics.repositoryMomentum']),
   );
-  const ownEvidence = empirical(values, 0).evidence;
+  const ownEvidence = ownDistribution.evidence;
   const repositoryEvidence = Object.fromEntries(
     Object.keys(repositories).map((id) => [id, ownEvidence]),
   );
   const external = snapshot.contributions.collaboration.repositories,
-    totals = external.map((r) => r.total);
+    externalDistribution = distribution(external.map((r) => r.total));
   for (const r of external) {
     const id = r.repository.toLowerCase();
     if (!Object.hasOwn(repositories, id)) {
-      repositories[id] = rank(totals, r.total);
+      repositories[id] = externalDistribution.ranks.get(r.total);
       repositorySources[id] = 'contributions.collaboration.repositories';
-      repositoryEvidence[id] = empirical(totals, r.total).evidence;
+      repositoryEvidence[id] = externalDistribution.evidence;
     }
   }
   // Join the existing event archive by repository identity, not display text.
