@@ -164,35 +164,84 @@ export const portraitInput = hash(
 const portraitUri = 'data:image/webp;base64,' + portrait.toString('base64'),
   portraitCache = new Map();
 const runEncoder = promisify(execFile);
-function portraitDelivery(mobile, layout) {
+// The renderer shares one resized master across the mutually clipped tiles.
+// Keep only the raster pixels that can contribute to each tile, including
+// the reconstruction guard, and restore their exact original scene position.
+const portraitEncoder = [
+  'from PIL import Image',
+  'import sys, io, base64, json, math',
+  'source = open(sys.argv[1], "rb").read()',
+  'im = Image.open(io.BytesIO(source)).convert("RGBA")',
+  'def encode(image):',
+  '    b = io.BytesIO()',
+  '    image.save(b, "WEBP", lossless=True, method=6, exact=True)',
+  '    return b.getvalue()',
+  'im.thumbnail((int(sys.argv[2]), int(sys.argv[3])), Image.Resampling.LANCZOS)',
+  'data = encode(im)',
+  'if len(data) >= len(source):',
+  '    data = source',
+  '    im = Image.open(io.BytesIO(source)).convert("RGBA")',
+  'w, h = im.size',
+  'portrait, canvas, tiles = json.loads(sys.argv[4])',
+  'px, py, pw, ph = portrait',
+  'scale = min(pw / w, ph / h)',
+  'ox, oy = px + (pw - w * scale) / 2, py + (ph - h * scale) / 2',
+  // Lanczos has three lobes. Account for both display scaling and interpolation.
+  'guard = math.ceil(3 * max(1, 1 / (scale * canvas)))',
+  'result = {}',
+  'for key, left, top, right, bottom in tiles:',
+  '    box = (max(0, math.floor((left - ox) / scale) - guard),',
+  '           max(0, math.floor((top - oy) / scale) - guard),',
+  '           min(w, math.ceil((right - ox) / scale) + guard),',
+  '           min(h, math.ceil((bottom - oy) / scale) + guard))',
+  '    x, y, X, Y = box',
+  '    if X <= x or Y <= y:',
+  '        continue',
+  '    crop = encode(im.crop(box)) if box != (0, 0, w, h) else data',
+  '    if len(crop) >= len(data):',
+  '        crop, box = data, (0, 0, w, h)',
+  '    result[key] = [base64.b64encode(crop).decode("ascii"), box]',
+  'print(json.dumps([w, h, result], separators=(",", ":")))',
+].join('\n');
+
+function portraitDelivery(mobile, layout, part) {
   const p = layout.portrait,
-    ratio =
-      (PROFILE_TYPOGRAPHY.renderedWidth[mobile ? 'mobile' : 'desktop'] / layout.d.w) *
-      portraitRaster.devicePixelRatio;
+    canvas = PROFILE_TYPOGRAPHY.renderedWidth[mobile ? 'mobile' : 'desktop'] / layout.d.w,
+    ratio = canvas * portraitRaster.devicePixelRatio;
   const width = Math.max(1, Math.min(portraitGeometry.width, Math.ceil(p.w * ratio))),
-    height = Math.max(1, Math.min(portraitGeometry.height, Math.ceil(p.h * ratio))),
-    key = width + 'x' + height;
+    height = Math.max(1, Math.min(portraitGeometry.height, Math.ceil(p.h * ratio)));
+  const tiles = layout.slices
+    .filter((v) =>
+      p.y + p.h > v.top && p.y < v.end &&
+      p.x + p.w > v.left && p.x < v.left + v.pixels)
+    .map((v) => [v.key, v.left, v.top, v.left + v.pixels, v.end]);
+  const geometry = [[p.x, p.y, p.w, p.h], canvas, tiles],
+    key = JSON.stringify([width, height, geometry]);
   if (!portraitCache.has(key))
     portraitCache.set(
       key,
       runEncoder(
         'python',
         [
-          '-c',
-          'from PIL import Image; import sys,io,base64; im=Image.open(sys.argv[1]).convert("RGBA"); im.thumbnail((int(sys.argv[2]),int(sys.argv[3])),Image.Resampling.LANCZOS); b=io.BytesIO(); im.save(b,"WEBP",lossless=True,method=6,exact=True); print(base64.b64encode(b.getvalue()).decode("ascii"))',
-          fileURLToPath(
-            new URL('../../../assets/naiwa/living-traces-original.webp', import.meta.url),
-          ),
-          String(width),
-          String(height),
+          '-c', portraitEncoder,
+          fileURLToPath(new URL('../../../assets/naiwa/living-traces-original.webp', import.meta.url)),
+          String(width), String(height), JSON.stringify(geometry),
         ],
-        { maxBuffer: Math.max(1024 * 1024, portraitUri.length * 2) },
-      ).then(({ stdout }) => {
-        const uri = 'data:image/webp;base64,' + stdout.trim();
-        return uri.length < portraitUri.length ? uri : portraitUri;
-      }),
+        { maxBuffer: Math.max(1024 * 1024, portraitUri.length * (tiles.length + 1)) },
+      ).then(({ stdout }) => JSON.parse(stdout)),
     );
-  return portraitCache.get(key);
+  return portraitCache.get(key).then(([w, h, crops]) => {
+    const crop = crops[part.key];
+    if (!crop) return '';
+    const [payload, [x, y, X, Y]] = crop;
+    const scale = Math.min(p.w / w, p.h / h);
+    return image(
+      'data:image/webp;base64,' + payload,
+      p.x + (p.w - w * scale) / 2 + x * scale,
+      p.y + (p.h - h * scale) / 2 + y * scale,
+      (X - x) * scale, (Y - y) * scale,
+    );
+  });
 }
 const avatars = new Map();
 async function avatarFor(actor) {
@@ -539,7 +588,7 @@ export async function traceCardArt(
     p.x + p.w > part.left &&
     p.x < part.left + part.pixels
   )
-    body += image(await portraitDelivery(mobile, layout), p.x, p.y, p.w, p.h);
+    body += await portraitDelivery(mobile, layout, part);
   body += part.body;
   if (part.avatar) {
     const a = part.avatar,
