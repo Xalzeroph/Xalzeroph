@@ -433,6 +433,8 @@ export function createNativeRenderer(model) {
   // heading wrapper imposes 24px/16px margins; linked inline artwork avoids those
   // margins while keeping the original destination and accessible resource name.
   const resourceTitles = new Map();
+  const resourceTextBlocks = new Map();
+  const resourceActionLabels = new Map();
   function resourceTitleArt(v, theme, mobile) {
     const p = nativePalette[theme],
       {
@@ -505,6 +507,81 @@ export function createNativeRenderer(model) {
     const art = responsiveArt(key, alt);
     return '<div>' + semanticLink(art, href) + '</div>';
   }
+  // Text runs retain semantic emphasis while sharing the resource reading grid.
+  // Each viewport wraps at its own intrinsic width; links stay native anchors.
+  function resourceTextBlock(rows) {
+    const content = rows.filter((row) => row.runs.some((run) => run.label));
+    if (!content.length) return '';
+    const key = 'resource-text-' + hash(JSON.stringify(content)).slice(0, 16);
+    resourceTextBlocks.set(key, content);
+    const alt = content.map((row) => row.runs.map((run) => run.label).join('')).join('\n');
+    return '<div>' + responsiveArt(key, alt) + '</div>';
+  }
+
+  function resourceTextArt(rows, theme, mobile) {
+    const palette = nativePalette[theme];
+    const max = PROFILE_NATIVE_LAYOUT.resourceTitleWidth[mobile ? 'mobile' : 'desktop'];
+    let height = 0;
+    let width = 0;
+    let body = '';
+    for (const row of rows) {
+      const { size, lead } = PROFILE_NATIVE_LAYOUT[row.style];
+      let label = '';
+      const ranges = row.runs.map((run) => {
+        const start = label.length;
+        label += run.label;
+        return { ...run, start, end: label.length };
+      });
+      let offset = 0;
+      let cursor = 0;
+      for (const line of split(label, max / size)) {
+        const start = label.indexOf(line, offset);
+        const end = start + line.length;
+        let x = 0;
+        while (cursor < ranges.length && ranges[cursor].end <= start) cursor++;
+        for (let i = cursor; i < ranges.length && ranges[i].start < end; i++) {
+          const run = ranges[i];
+          const fragment = label.slice(Math.max(start, run.start), Math.min(end, run.end));
+          const visible = fragment.trim();
+          const leading = fragment.length - fragment.trimStart().length;
+          if (visible)
+            body += text(
+              x + units(fragment.slice(0, leading)) * size,
+              height + lead * 0.74,
+              visible,
+              size,
+              palette[run.tone || 'ink'],
+              { weight: run.weight || 400, italic: run.italic, length: units(visible) * size },
+            );
+          x += units(fragment) * size;
+        }
+        width = Math.max(width, x);
+        height += lead;
+        offset = end;
+      }
+    }
+    const alt = rows.map((row) => row.runs.map((run) => run.label).join('')).join('\n');
+    return svg(Math.max(1, Math.min(max, Math.ceil(width))), Math.max(1, height), alt, body);
+  }
+
+  function resourceAction(glyph, label, href = '', title = '') {
+    const key = 'resource-action-' + hash(JSON.stringify([glyph, label, Boolean(href)])).slice(0, 16);
+    resourceActionLabels.set(key, { glyph, label, linked: Boolean(href) });
+    return semanticLink(nativeArt(key, label, null, PROFILE_NATIVE_LAYOUT.resourceAction.lead), href, title);
+  }
+
+  function resourceActionArt(v, theme) {
+    const palette = nativePalette[theme];
+    const { size, lead, iconSize, gap } = PROFILE_NATIVE_LAYOUT.resourceAction;
+    const baseline = lead * 0.74;
+    const x = iconSize + gap;
+    const advance = units(v.label) * size;
+    const body =
+      octicon(v.glyph, 0, baseline - size * 0.35 - iconSize / 2, iconSize, palette.muted) +
+      text(x, baseline, v.label, size, v.linked ? palette.link : palette.muted, { length: advance });
+    return svg(Math.ceil(x + advance + 1), lead, v.label, body);
+  }
+
   const academicTypes = {
     'conference-paper': ['Conference paper', '会议论文'],
     'proceedings-article': ['Conference paper', '会议论文'],
@@ -520,9 +597,10 @@ export function createNativeRenderer(model) {
   };
   const academicLinks = {
     pdf: ['file', 'PDF', 'PDF'],
-    doi: ['link-external', 'DOI', 'DOI'],
-    bibtex: ['file', 'BibTeX', 'BibTeX'],
+    doi: ['link', 'DOI', 'DOI'],
+    bibtex: ['quote', 'BibTeX', 'BibTeX'],
     code: ['repo', 'Code', '代码'],
+    project: ['globe', 'Project', '项目'],
     dataset: ['database', 'Dataset', '数据集'],
     supplement: ['package', 'Supplement', '补充材料'],
     related: ['link-external', 'Related work', '关联成果'],
@@ -530,44 +608,46 @@ export function createNativeRenderer(model) {
   function academicMarkup(v, l) {
     const t = (en, zh) => T(l, en, zh);
     const a = v.academic;
-    const authors = (a.authors || []).map((person) => {
-      const name = esc(person.name);
-      return person.self ? '<strong>' + name + '</strong>' : name;
-    });
-    const venue = a.shortVenue || a.venue || a.publisher;
+    const normalizeLabel = (value) => String(value || '').replace(/\s+/g, ' ').trim();
+    const authors = (a.authors || []).filter((person) => normalizeLabel(person.name));
+    const authorRuns = authors.flatMap((person, i) => [
+      ...(i ? [{ label: ', ', tone: 'muted' }] : []),
+      { label: normalizeLabel(person.name), tone: person.self ? 'ink' : 'muted', weight: person.self ? 600 : 400 },
+    ]);
+    const venue = normalizeLabel(a.shortVenue || a.venue || a.publisher);
     const year = String(v.date || '').slice(0, 4);
     const type = a.type ? t(...(academicTypes[a.type] || [a.type.replace(/[-_]/g, ' '), a.type.replace(/[-_]/g, ' ')])) : '';
     const detailsLine = [
       year && !venue.includes(year) ? year : '',
-      type,
+      venue && ['conference-paper', 'proceedings-article', 'journal-article'].includes(a.type) ? '' : type,
       a.volume ? t('Vol. ', '卷 ') + a.volume : '',
       a.issue ? t('No. ', '期 ') + a.issue : '',
       a.pages ? t('pp. ', '页 ') + a.pages : '',
       a.articleNumber ? t('Article ', '文章编号 ') + a.articleNumber : '',
-    ].filter(Boolean).map(esc).join(' · ');
+    ].filter(Boolean).map(normalizeLabel).join(' · ');
     const links = new Map();
     for (const link of a.links || []) if (link.url && link.url !== v.url) links.set(link.url, link);
     if (v.doi && !links.has('https://doi.org/' + v.doi) && v.url !== 'https://doi.org/' + v.doi)
       links.set('https://doi.org/' + v.doi, { role: 'doi', url: 'https://doi.org/' + v.doi });
     const actions = [...links.values()].map((link) => {
       const [icon, en, zh] = academicLinks[link.role] || academicLinks.related;
-      return semanticItem(icon, t(en, zh), link.url);
+      return resourceAction(icon, t(en, zh), link.url);
     });
-    if (a.citationCount != null && a.citationSource === 'crossref')
-      actions.push(semanticItem('graph', num(a.citationCount) + ' ' + t('citations', '次引用'), '', t('Crossref citation count', 'Crossref 引用数')));
+    if (a.citationCount > 0 && a.citationSource === 'crossref')
+      actions.push(resourceAction('graph', num(a.citationCount) + ' ' + t('citations', '次引用'), '', t('Crossref citation count', 'Crossref 引用数')));
     const identifiers = (a.identifiers || []).filter((id) => id.type !== 'doi' && id.value);
     for (const id of identifiers) {
       if (id.url && id.url !== v.url && !links.has(id.url))
-        actions.push(semanticItem('link-external', id.type.toUpperCase(), id.url, id.value));
-      else if (!id.url) actions.push(esc(id.type.toUpperCase() + ': ' + id.value));
+        actions.push(resourceAction('link', id.type.toUpperCase(), id.url, id.value));
+      else if (!id.url) actions.push(resourceAction('tag', id.type.toUpperCase() + ': ' + id.value));
     }
     return [
-      '<div><strong>' + semanticItem(resourceIcon(v), v.title, v.url) + '</strong></div>',
-      authors.length ? '<div><sub>' + authors.join(', ') + '</sub></div>' : '',
-      venue || detailsLine ? '<div>' + [
-        venue ? '<strong>' + esc(venue) + '</strong>' : '',
-        detailsLine ? '<sub>' + detailsLine + '</sub>' : '',
-      ].filter(Boolean).join(' · ') + '</div>' : '',
+      resourceHeading(resourceIcon(v), v.title, v.url),
+      resourceTextBlock([
+        { style: 'resourceBody', runs: authorRuns },
+        { style: 'resourceBody', runs: venue ? [{ label: venue, italic: true }] : [] },
+        { style: 'resourceDetail', runs: detailsLine ? [{ label: detailsLine, tone: 'muted' }] : [] },
+      ]),
       v.description ? '<div>' + esc(v.description) + '</div>' : '',
       actions.length ? '<div>' + inlineFields(actions) + '</div>' : '',
       a.abstract ? details(t('Abstract', '摘要'), '<p>' + esc(a.abstract) + '</p>') : '',
@@ -879,6 +959,19 @@ export function createNativeRenderer(model) {
           [v, octicon(v.glyph, 0, 0, 16, '')],
           () => resourceTitleArt(v, theme, mobile),
         ];
+    for (const [key, rows] of resourceTextBlocks)
+      for (const mobile of [false, true])
+        yield [
+          key + '-' + (mobile ? 'mobile' : 'desktop') + '-' + theme + '.svg',
+          rows,
+          () => resourceTextArt(rows, theme, mobile),
+        ];
+    for (const [key, v] of resourceActionLabels)
+      yield [
+        key + '-' + theme + '.svg',
+        [v, octicon(v.glyph, 0, 0, 16, '')],
+        () => resourceActionArt(v, theme),
+      ];
     yield [
       'resource-width-' + theme + '.svg',
       null,
