@@ -431,9 +431,12 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
   function brandMark(brand, x, y, size, color) {
     if (brand.nativeSvg)
       return brand.nativeSvg.replace(
+        /<svg\b[^>]*>/,
+        (root) => root.replace(/\s(?:width|height)="[^"]*"/g, '').replace(
         '<svg ',
         '<svg x="' + fmt(x) + '" y="' + fmt(y) + '" width="' + fmt(size) +
           '" height="' + fmt(size) + '" ',
+        ),
       );
     if (brand.path)
       return (
@@ -486,7 +489,7 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
     const t = themes[theme],
       w = Math.ceil(Math.min(308, 46 + units(v.label) * 15)),
       h = 34;
-    const accent = nativeBrandColor(v.artwork, t);
+    const accent = nativeBrandColor(v.artwork, t, theme);
     let b =
       '<rect x=".7" y=".7" width="' +
       (w - 1.4) +

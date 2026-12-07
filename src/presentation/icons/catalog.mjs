@@ -2,11 +2,14 @@ import { readFileSync } from 'node:fs';
 const catalog = JSON.parse(
   readFileSync(new URL('../../../assets/icons/simple-icons.json', import.meta.url), 'utf8'),
 );
-// First-party favicon from the personal website repository; kept local for offline rendering.
-const personalWebsiteIcon = readFileSync(
-  new URL('../../../assets/icons/personal-website.svg', import.meta.url),
-  'utf8',
-).trim();
+// Native multicolor artwork is vendored so rendering never depends on the network.
+const nativeArtwork = new Map(
+  ['personal-website', 'huggingface', 'orcid'].map((slug) => [
+    slug,
+    readFileSync(new URL('../../../assets/icons/' + slug + '.svg', import.meta.url), 'utf8').trim(),
+  ]),
+);
+const monochromeBrands = new Set(['github', 'patreon', 'x']);
 const brands = new Map(
   catalog.icons.map(([slug, title, hex, path]) => [slug, { slug, title, hex, path }]),
 );
@@ -77,7 +80,8 @@ export const resolveEditorialBrand = (kind, styleSeed = '') => {
       : {}),
     path: brands.get(semantic.iconKey || (kind === 'social' ? icon?.slug : ''))?.path || '',
     nativeColor: icon ? '#' + icon.hex : null,
-    nativeSvg: kind === 'website' ? personalWebsiteIcon : null,
+    nativeSvg: nativeArtwork.get(kind === 'website' ? 'personal-website' : provider) || null,
+    monochrome: monochromeBrands.has(provider),
   };
 };
 
@@ -90,7 +94,8 @@ const linearRgb = (hex) =>
   });
 const luminance = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 const srgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
-export function nativeBrandColor(brand, theme) {
+export function nativeBrandColor(brand, theme, mode) {
+  if (brand.monochrome) return mode === 'dark' ? '#ffffff' : '#000000';
   if (!brand.nativeColor) return theme.ink;
   const rgb = linearRgb(brand.nativeColor);
   const background = luminance(linearRgb(theme.quiet));
