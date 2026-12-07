@@ -1,4 +1,4 @@
-import { VIEWPORTS, THEMES, selectPicture, pictureSources, variantKey, atelierUrl } from '../../presentation/layout/variants.mjs';
+import { VIEWPORTS, THEMES, selectPicture, pictureSources, pictureDensitySources, variantKey, atelierUrl } from '../../presentation/layout/variants.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { hash } from '../../core/hash.ts';
 import { frameContour, PROFILE_NATIVE_LAYOUT } from '../../presentation/visual-policy.mjs';
@@ -268,7 +268,8 @@ export function projectSurface(entry, svg, viewport, envelope, unit, theme) {
 }
 
 export function surfaceMarkup(entry, variants) {
-  const names = Object.fromEntries(variants.map((v) => [variantKey(v.viewport, v.theme), v.name]));
+  const names = Object.fromEntries(variants.filter(v => !v.density)
+    .map((v) => [variantKey(v.viewport, v.theme), v.name]));
   const name = (viewport, theme) => names[variantKey(viewport, theme)];
   const img = entry.markup?.match(/<img\b[^>]*>/)?.[0] || '<img alt="" align="right">';
   // Inline projections use the established pre-global-remodel badge layout:
@@ -284,6 +285,7 @@ export function surfaceMarkup(entry, variants) {
         : img.replace(/\s*\/?\s*>$/, ' src="' + atelierUrl(name('desktop', 'light')) + '">');
   return (
     '<picture>' +
+    pictureDensitySources(variants) +
     pictureSources(name) +
     fallback +
     '</picture>'

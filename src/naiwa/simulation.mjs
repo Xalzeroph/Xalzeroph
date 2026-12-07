@@ -353,81 +353,89 @@ export async function compileNaiwaWorld(
                 to: v.to,
               })),
             });
-          const name = s.name.replace(/\.svg$/, '-naiwa.svg');
+          const maximumDensity = appearanceCatalog.raster.devicePixelRatio;
+          const densities = s.role === 'cosmos' && actors.length
+            ? Array.from({ length: Math.ceil(maximumDensity) - 1 }, (_, i) => i + 1)
+                .concat(maximumDensity)
+            : [maximumDensity];
           if (!replacements.has(s.entry)) replacements.set(s.entry, []);
-          replacements.get(s.entry).push({ name, viewport, theme });
-          const pixelNeed =
-            (policy.readingPixels[viewport] * appearanceCatalog.raster.devicePixelRatio) /
-            manifest.unit;
-          // GitHub renders every image occurrence independently. A local document
-          // owns only its actual scene, not a union of unrelated animation programs.
-          const intrinsic = s.entry.transport !== 'full';
-          deliveryGroups.set(name, { intrinsic });
-          const textureLinks = collectTextureRequests(
-            actors,
-            manifest,
-            motion,
-            wardrobeDemand,
-            model.activity.palettes,
-            pixelNeed,
-          );
-          const demandIds = [
-            ...new Set(Object.values(textureLinks).flatMap((clips) => Object.values(clips))),
-          ].sort();
-          const used = actorClips(actors);
-          jobs.push({
-            name,
-            signature: naiwaSignature,
-            textureDemand: demandIds,
-            sourceRecipe: s.sourceRecipe,
-            input: hash(
-              JSON.stringify([
-                hash(s.svg),
-                manifest.unit,
-                motionHash,
-                appearanceHash,
-                textureSignature,
-                used.map((n) => [n, manifest.clips[n]]),
-                actors,
-                duration,
-                textureLinks,
-                s.resources,
-                lifecycle.events.filter((v) => v.surface === s.name),
-              ]),
-            ),
-            prepare: () => {
-              for (const clips of Object.values(textureLinks))
-                for (const id of Object.values(clips))
-                  activeWardrobeDemand.set(id, wardrobeDemand.get(id));
-            },
-            render: async () => {
-              const art = s.sourceRecipe ? await base(s.sourceRecipe.name) : s.svg;
-              const authored = s.resources?.length
-                ? art.replace(
-                    /<\/svg>\s*$/,
-                    resourceLayer(s, theme, lifecycle.events, duration, compileAnimationTrack) +
-                      '</svg>\n',
-                  )
-                : art;
-              return actors.length
-                ? renderActorOverlay(
-                    authored,
-                    s,
-                    actors,
-                    duration,
-                    manifest,
-                    atlas,
-                    theme,
-                    motion,
-                    programs,
-                    Object.keys(textureLinks).length
-                      ? resolveTextureRequests(textureLinks, await resolveWardrobe())
-                      : {},
-                    persistTexture,
-                  )
-                : authored;
-            },
-          });
+          for (const density of densities) {
+            const name = s.name.replace(/\.svg$/, (density < maximumDensity
+              ? '-dpr-' + density : '') + '-naiwa.svg');
+            replacements.get(s.entry).push({
+              name, viewport, theme, ...(density < maximumDensity ? { density } : {}),
+            });
+            const pixelNeed = policy.readingPixels[viewport] * density / manifest.unit;
+            // GitHub renders every image occurrence independently. A local document
+            // owns only its actual scene, not a union of unrelated animation programs.
+            const intrinsic = s.entry.transport !== 'full';
+            deliveryGroups.set(name, { intrinsic });
+            const textureLinks = collectTextureRequests(
+              actors,
+              manifest,
+              motion,
+              wardrobeDemand,
+              model.activity.palettes,
+              pixelNeed,
+            );
+            const demandIds = [
+              ...new Set(Object.values(textureLinks).flatMap((clips) => Object.values(clips))),
+            ].sort();
+            const used = actorClips(actors);
+            jobs.push({
+              name,
+              signature: naiwaSignature,
+              textureDemand: demandIds,
+              sourceRecipe: s.sourceRecipe,
+              input: hash(
+                JSON.stringify([
+                  hash(s.svg),
+                  manifest.unit,
+                  motionHash,
+                  appearanceHash,
+                  textureSignature,
+                  used.map((n) => [n, manifest.clips[n]]),
+                  actors,
+                  duration,
+                  textureLinks,
+                  s.resources,
+                  lifecycle.events.filter((v) => v.surface === s.name),
+                ]),
+              ),
+              prepare: () => {
+                for (const clips of Object.values(textureLinks))
+                  for (const id of Object.values(clips))
+                    activeWardrobeDemand.set(id, wardrobeDemand.get(id));
+              },
+              render: async () => {
+                const art = s.sourceRecipe ? await base(s.sourceRecipe.name) : s.svg;
+                const authored = s.resources?.length
+                  ? art.replace(
+                      /<\/svg>\s*$/,
+                      resourceLayer(s, theme, lifecycle.events, duration, compileAnimationTrack) +
+                        '</svg>\n',
+                    )
+                  : art;
+                return actors.length
+                  ? renderActorOverlay(
+                      authored,
+                      s,
+                      actors,
+                      duration,
+                      manifest,
+                      atlas,
+                      theme,
+                      motion,
+                      programs,
+                      Object.keys(textureLinks).length
+                        ? resolveTextureRequests(textureLinks, await resolveWardrobe())
+                        : {},
+                      persistTexture,
+                    )
+                  : authored;
+              },
+            });
+          }
         }
         const activeNodes = new Set(surfaces.map((s) => nodeId(s.entry)));
         worlds.push({

@@ -15,6 +15,11 @@ const sceneVisibilityStyle =
 // Compile only co-visible, same-size, self-contained SVGs. Every view uses
 // the same intrinsic dimensions as its original independent image.
 function visibility(pages) {
+  const densities = [...new Set(pages.flatMap(([, markup]) =>
+    [...markup.matchAll(/max-resolution:\s*([\d.]+)dppx/g)].map(m => Number(m[1])),
+  ))].sort((a, b) => a - b);
+  const views = [...DISPLAY_VIEWS, ...densities.flatMap(density =>
+    DISPLAY_VIEWS.map(view => ({ ...view, density })))];
   const visible = new Map(),
     selections = new Map(),
     mark = (name, bit) => visible.set(name, (visible.get(name) || 0) | bit);
@@ -35,17 +40,17 @@ function visibility(pages) {
         if (closed) hidden++;
         continue;
       }
-      const variants = selectPicture(s);
+      const variants = selectPicture(s, views);
       if (!variants) continue;
       for (const [i, { name }] of variants.entries()) {
-        const bit = 1 << (index * DISPLAY_VIEWS.length + i);
+        const bit = 1 << (index * views.length + i);
         mark(name, bit);
         if (!selections.has(bit)) selections.set(bit, []);
         selections.get(bit).push({ name, expanded: hidden === 0 });
       }
     }
   }
-  return { visible, selections };
+  return { visible, selections, views };
 }
 
 // An SVG image cannot fetch external subresources. The renderer caches
@@ -282,7 +287,7 @@ function reserveIntrinsicSize(picture, inspections) {
 }
 
 export async function compileSvgDelivery(root, pages, assets, deliveryGroups = new Map()) {
-  const { visible, selections } = visibility(pages),
+  const { visible, selections, views } = visibility(pages),
     groups = new Map(),
     replacements = new Map();
   // Keep the hero and heterogeneous raster sets independent. Identical
@@ -540,8 +545,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   // No claim about network time: HTTP compression/cache are independent.
   const metrics = [];
   for (const [index, [file]] of pages.entries())
-    for (const [i, { viewport, theme }] of DISPLAY_VIEWS.entries()) {
-      const selected = selections.get(1 << (index * DISPLAY_VIEWS.length + i)) ?? [],
+    for (const [i, { viewport, theme, density }] of views.entries()) {
+      const selected = selections.get(1 << (index * views.length + i)) ?? [],
         document = (name) => (replacements.get(name) ?? name).split('#')[0];
       const names = new Set(selected.map((v) => document(v.name))),
         expanded = new Set(selected.filter((v) => v.expanded).map((v) => document(v.name)));
@@ -563,6 +568,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         file,
         viewport,
         theme,
+        ...(density ? { devicePixelRatio: density } : {}),
         uniqueImages: names.size,
         imageOccurrences: selected.length,
         heroBytes,
