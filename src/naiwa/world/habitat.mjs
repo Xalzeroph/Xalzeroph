@@ -326,7 +326,7 @@ function floorRange(s, side, random, identity) {
     hi = g.hi - g.halfWidth;
   if (hi <= lo) return null;
   // Full connected floor. Both entrances can reach any point on it.
-  return { perch: chooseResourcePerch(s, lo, hi, random, identity) };
+  return chooseResourcePerch(s, lo, hi, random, identity);
 }
 
 // Derive two reachable upright perches from the physical floor interval.
@@ -476,7 +476,7 @@ export function directedRoute(surface, descending, random, meeting, identity) {
     if (current.face !== floorFace) step('corner', pose(fx, g.floor, 0, floorFace));
     step('move', pose(floor.perch, g.floor, 0, floorFace));
     step('perch', reversePose(current));
-    if (meeting) nodes.at(-1).gaze = meeting.gaze;
+    if (floor.gaze !== undefined) nodes.at(-1).gaze = floor.gaze;
     step('move', pose(fx, g.floor, 0, -floorFace));
     if (current.face !== wallFace) step('corner', pose(fx, g.floor, 0, wallFace));
     step('corner', pose(x, wy, wallAngle, wallFace));

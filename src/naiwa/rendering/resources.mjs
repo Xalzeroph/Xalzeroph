@@ -31,11 +31,12 @@ const materialDefs =
     )
     .join('') +
   '</defs>';
+const ballRadius = 8;
 const art = {
   food: '<path d="M-8 -13Q0 -16 8 -13Q11 -7 0 0Q-11 -7 -8 -13Z" fill="url(#gift-berry)" stroke="#ac4942"/><path d="M0 -15L-5 -18L-4 -12L0 -13L5 -18L4 -12Z" fill="url(#gift-leaf)"/><g fill="#ffe6a0"><circle cx="-3" cy="-9" r=".8"/><circle cx="3" cy="-9" r=".8"/><circle cx="0" cy="-5" r=".8"/></g>',
   plant:
     '<path d="M-7 -6H7L5 0H-5Z" fill="url(#gift-clay)" stroke="#876046"/><path d="M0 -6V-17M0 -11Q-8 -15 -7 -9Q-3 -7 0 -11M0 -14Q7 -18 7 -12Q3 -10 0 -14" fill="url(#gift-leaf)" stroke="#477e54" stroke-width="1.3"/><g fill="#eac167"><circle cx="0" cy="-20" r="3"/><circle cx="-3" cy="-18" r="3"/><circle cx="3" cy="-18" r="3"/></g><circle cx="0" cy="-18" r="2" fill="#a2704b"/>',
-  toy: '<circle cy="-8" r="8" fill="url(#gift-ball)" stroke="#52778a"/><path d="M-7 -12Q1 -16 7 -12M-7 -4Q0 -8 7 -4M0 -16Q-5 -8 0 0" stroke="#f3deb0" stroke-width="1.4" fill="none"/><ellipse cx="-3" cy="-12" rx="2" ry="1.3" fill="#dceef4" opacity=".8"/>',
+  toy: '<circle cy="' + -ballRadius + '" r="' + ballRadius + '" fill="url(#gift-ball)" stroke="#52778a"/><path d="M-7 -12Q1 -16 7 -12M-7 -4Q0 -8 7 -4M0 -16Q-5 -8 0 0" stroke="#f3deb0" stroke-width="1.4" fill="none"/><ellipse cx="-3" cy="-12" rx="2" ry="1.3" fill="#dceef4" opacity=".8"/>',
   book: '<path d="M-10 -12L0 -15L10 -12V-2L0 0L-10 -2Z" fill="url(#gift-cover)" stroke="#526683"/><path d="M-9 -11L0 -13L9 -11V-3L0 -1L-9 -3Z" fill="url(#gift-paper)"/><path d="M0 -13V-1M-7 -8L-2 -9M2 -9L7 -8M-7 -5L-2 -6M2 -6L7 -5" fill="none" stroke="#a59b8c" stroke-width=".8"/>',
   clothing:
     '<path d="M-8 -3Q-4 -5 -4 -13Q0 -16 4 -13Q4 -5 8 -3L9 0H-9Z" fill="url(#gift-cloth)" stroke="#665680"/><path d="M-5 -5Q0 -2 5 -5V-8Q0 -5 -5 -8Z" fill="#d5bc7c"/><path d="M-2 -13L-2 -7" stroke="#cdb6dc" stroke-width="1.2"/>',
@@ -64,15 +65,45 @@ export function resourceGlyph(kind, x, y, size) {
   );
 }
 export const resourceGlyphDefs = materialDefs;
+
+// A triangular response has zero displacement at both physical endpoints.
+// Split only its time representation when an interaction crosses the seam.
+function responseTrack(events, duration, value) {
+  const points = [];
+  let seam = 0;
+  for (const { at, end, direction } of events) {
+    const mid = (at + end) / 2;
+    const peak = direction || 1;
+    for (const [time, amount] of [[at, 0], [mid, peak], [end, 0]]) {
+      if (time <= duration) points.push([time, value(amount)]);
+      else points.push([time - duration, value(amount)]);
+    }
+    if (end > duration) {
+      seam = peak * (duration <= mid
+        ? (duration - at) / (mid - at)
+        : (end - duration) / (end - mid));
+    }
+  }
+  points.sort(([a], [b]) => a - b);
+  return [[0, value(seam)], ...points, [duration, value(seam)]];
+}
+
 export function resourceLayer(s, theme, events = [], duration = 0, track = () => '') {
   const sites = s.resources ?? [];
+  const byKind = new Map();
+  for (const event of events) {
+    if (event.surface !== s.name) continue;
+    let own = byKind.get(event.kind);
+    if (!own) byKind.set(event.kind, (own = []));
+    own.push(event);
+  }
   return (
     materialDefs +
     '<style>.naiwa-resource-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-resource-motion{display:none}.naiwa-resource-still{display:inline}}</style>' +
     sites
       .map((r) => {
         const scale = r.radius / 10;
-        const own = events.filter((v) => v.surface === s.name && v.kind === r.kind),
+        const own = byKind.get(r.kind) ?? [],
           body =
             r.kind === 'plant'
               ? art.plant.replace(
@@ -115,35 +146,38 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
                 '</g>'
               : '';
           } else if (r.kind === 'toy') {
-            const points = [[0, '0 0']],
-              rotations = [[0, '0 0 -8']];
-            // Roll within its own footprint, using its radius for no-slip angle.
-            for (const v of own) {
-              const mid = (v.at + v.end) / 2;
-              const direction = v.direction || 1;
-              points.push([v.at, '0 0'], [mid, fmt(8 * direction) + ' 0'], [v.end, '0 0']);
-              rotations.push(
-                [v.at, '0 0 -8'],
-                [mid, fmt(direction * 180 / Math.PI) + ' 0 -8'],
-                [v.end, '0 0 -8'],
-              );
-            }
-            points.push([duration, '0 0']);
-            rotations.push([duration, '0 0 -8']);
+            const displacement = responseTrack(own, duration, (v) => fmt(ballRadius * v) + ' 0');
+            const rotation = responseTrack(own, duration, (v) =>
+              fmt(v * 180 / Math.PI) + ' 0 ' + -ballRadius,
+            );
             motion =
               '<g class="naiwa-resource-motion">' +
-              track('animateTransform', 'transform', points, duration, { type: 'translate' }) +
+              track('animateTransform', 'transform', displacement, duration, { type: 'translate' }) +
               shadow +
               '<g>' +
-              track('animateTransform', 'transform', rotations, duration, { type: 'rotate' }) +
+              track('animateTransform', 'transform', rotation, duration, { type: 'rotate' }) +
               body +
               '</g></g>';
+          } else if (r.kind === 'plant') {
+            // The stem bends around its root while the pot remains fixed.
+            const split = body.indexOf('<g transform="translate(0 -6)');
+            const sway = responseTrack(own, duration, (v) => fmt(-v * Math.atan2(2, 14) * 180 / Math.PI) + ' 0 -6');
+            motion = '<g class="naiwa-resource-motion">' + shadow + body.slice(0, split) +
+              '<g>' + track('animateTransform', 'transform', sway, duration, { type: 'rotate' }) +
+              body.slice(split) + '</g></g>';
+          } else if (r.kind === 'book') {
+            // The open book stays grounded while a single page turns about
+            // its binding. A fully turned page returns to the resting spread.
+            const points = responseTrack(own, duration, (v) => fmt(1 - 2 * Math.abs(v)) + ' 1');
+            const page = '<g>' +
+              track('animateTransform', 'transform', points, duration, { type: 'scale' }) +
+              '<path d="M0 -13L9 -11V-3L0 -1Z" fill="url(#gift-paper)" stroke="#a59b8c" stroke-width=".35"/>' +
+              '<path d="M2 -9L7 -8M2 -6L7 -5" fill="none" stroke="#a59b8c" stroke-width=".8"/></g>';
+            motion = '<g class="naiwa-resource-motion">' + shadow + body + page + '</g>';
           } else {
-            const points = [[0, '0']];
-            for (const v of own) {
-              points.push([v.at, '0'], [(v.at + v.end) / 2, '1'], [v.end, '0']);
-            }
-            points.push([duration, '0']);
+            // A passive keepsake, garment or shelter responds through its
+            // material highlight without translating the grounded object.
+            const points = responseTrack(own, duration, (v) => fmt(Math.abs(v)));
             const glow =
               '<g opacity="0">' +
               track('animate', 'opacity', points, duration) +
@@ -174,6 +208,3 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
       .join('')
   );
 }
-// Observe real realized trajectories, not proposed or rejected routes.
-// A stationary upright interval at a resource's accessible interaction
-// distance is evidence of a visit, not evidence of eating or wearing.

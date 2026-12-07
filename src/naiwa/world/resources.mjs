@@ -59,7 +59,12 @@ function layoutResources(s, inventory, date, activeSources, units, { exposure, p
       x,
       y: g.floor,
       radius,
-      perch: Math.max(g.lo + g.halfWidth, Math.min(g.hi - g.halfWidth, x - reach)),
+      perches: [-1, 1].flatMap((side) => {
+        const perch = x + side * reach;
+        return perch >= g.lo + g.halfWidth && perch <= g.hi - g.halfWidth
+          ? [{ perch, gaze: -side }]
+          : [];
+      }),
       reach,
       index: kindIndex.get(item.kind),
       exposure: exposure[item.kind] ?? 0,
@@ -113,32 +118,40 @@ export function placeResources(surfaces, inventory, history, date, activeSources
     s.resources = layoutResources(s, group, date, activeSources, units, evidence);
 }
 export function chooseResourcePerch(s, lo, hi, random, identity) {
+  const free = () => ({ perch: lo + (hi - lo) * random() });
   const sites = s.resources ?? [];
-  if (!sites.length) return lo + (hi - lo) * random();
-  // A regular free-space opportunity competes with real resource evidence.
-  // No imposed visitation quota; repeated gifts have diminishing influence.
-  const weight = (r) =>
-    Math.log1p(r.weight ?? r.count) /
-    (1 + Math.log1p(r.exposure ?? 0) + Math.log1p(r.personal?.[identity] ?? 0));
+  if (!sites.length) return free();
+  // Each gift competes once with free exploration. The two legal sides
+  // share its probability mass rather than doubling its attraction.
+  const choices = [];
   let mass = 1;
-  for (const r of sites) mass += weight(r);
-  let u = random() * mass;
-  if (u < 1) return lo + (hi - lo) * random();
-  u--;
   for (const r of sites) {
-    u -= weight(r);
-    if (u <= 0) return Math.max(lo, Math.min(hi, r.perch));
+    const perches = r.perches.filter(({ perch }) => perch >= lo && perch <= hi);
+    if (!perches.length) continue;
+    const weight = Math.log1p(r.weight ?? r.count) /
+      (1 + Math.log1p(r.exposure ?? 0) + Math.log1p(r.personal?.[identity] ?? 0));
+    choices.push({ perches, weight });
+    mass += weight;
   }
-  return lo + (hi - lo) * random();
+  let u = random() * mass;
+  if (u < 1) return free();
+  u--;
+  for (const { perches, weight } of choices) {
+    if (u < weight) return perches[Math.floor(u / weight * perches.length)];
+    u -= weight;
+  }
+  return free();
 }
 const actions = {
   food: { verb: 'consume', clips: ['destroy_sniff'] },
-  toy: { verb: 'roll', clips: ['destroy_slam', 'destroy_rise', 'laugh', 'original_laugh'] },
+  toy: { verb: 'roll', clips: ['destroy_slam', 'destroy_rise'] },
   book: { verb: 'inspect', clips: ['destroy_sniff', 'idle_special'] },
   facility: { verb: 'rest', clips: ['rest_prone'] },
   plant: { verb: 'tend', clips: ['destroy_sniff'] },
+  clothing: { verb: 'inspect', clips: ['destroy_sniff', 'idle_special'] },
+  keepsake: { verb: 'inspect', clips: ['destroy_sniff', 'idle_special'] },
 };
-function nearestResource(surface, v) {
+function nearestResource(surface, v, contact = false) {
   if (v.from.angle !== 0 || v.to.angle !== 0 || v.from.x !== v.to.x || v.from.y !== v.to.y)
     return null;
   let nearest = null,
@@ -147,7 +160,7 @@ function nearestResource(surface, v) {
     const dx = Math.abs(v.from.x - r.x),
       dy = Math.abs(v.from.y - surface.geometry.floor);
     if (
-      dx > r.reach + surface.geometry.radius ||
+      dx > r.reach + (contact ? 1e-6 : surface.geometry.radius) ||
       dy > 1 ||
       dx >= distance
     )
@@ -165,7 +178,7 @@ const matchesResource = (rule, name, repertoire) => rule.clips.includes(repertoi
 
 export function resourcePreference(surface, pose, sequence, repertoire, clipDuration) {
   if (!pose) return 1;
-  const r = nearestResource(surface, { from: pose, to: pose });
+  const r = nearestResource(surface, { from: pose, to: pose }, true);
   const rule = actions[r?.kind];
   if (!rule) return 1;
   let duration = 0;
@@ -216,21 +229,24 @@ export function resourceLifecycle(
         // motion can complete the gesture but cannot initiate consumption.
         const at = ((localStart - m.phase) % duration + duration) % duration;
         const end = at + localEnd - localStart;
-        if (forward && end <= duration + 1e-7) {
+        // Consumables have a one-way inventory clock. Reusable objects
+        // can finish an interaction after the animation's periodic seam.
+        if (forward && (event.kind !== 'food' || end <= duration + 1e-7)) {
           const key = s.name + '|' + event.kind;
           if (!candidates.has(key)) candidates.set(key, []);
-          candidates.get(key).push({ ...event, at, end: Math.min(duration, end), direction });
+          candidates.get(key).push({
+            ...event, at, end: event.kind === 'food' ? Math.min(duration, end) : end, direction,
+          });
         }
         pending = null;
       };
       for (const v of part.segments) {
-        const r = nearestResource(s, v);
+        const r = nearestResource(s, v, true);
         const rule = actions[r?.kind];
         if (
           !rule ||
           (!commit && r.kind === 'food') ||
-          !matchesResource(rule, v.clip, repertoire) ||
-          Math.abs(v.from.x - r.x) > r.reach + 1e-6
+          !matchesResource(rule, v.clip, repertoire)
         ) {
           flush();
           continue;
@@ -267,9 +283,10 @@ export function resourceLifecycle(
       const rows = candidates.get(s.name + '|' + r.kind) ?? [];
       rows.sort((a, b) => a.at - b.at || a.actor - b.actor);
       let end = -Infinity,
+        first = Infinity,
         unit = 0;
       for (const v of rows) {
-        if (v.at < end) continue;
+        if (v.at < end || v.end - duration > first) continue;
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];
@@ -279,6 +296,7 @@ export function resourceLifecycle(
           next[key] = { actor: v.sourceActor, date, identity: v.identity };
         }
         events.push(v);
+        first = Math.min(first, v.at);
         end = v.end;
       }
     }
