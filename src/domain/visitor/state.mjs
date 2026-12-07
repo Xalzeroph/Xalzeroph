@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writeAtomic } from '../../core/storage.ts';
 import { byKind, reactionKinds } from './semantics.mjs';
 import { recentComments, normalize } from './comments.mjs';
 import { endpoint, readApi, pages } from './github.mjs';
@@ -157,7 +158,7 @@ export async function syncTraces(ROOT = root) {
   const before = JSON.stringify(state),
     after = JSON.stringify(next);
   if (before === after) return false;
-  await fs.writeFile(path.join(ROOT, stateFile), after + '\n');
+  await writeAtomic(path.join(ROOT, stateFile), after + '\n');
   return true;
 }
 
@@ -264,6 +265,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     await fs.writeFile(process.argv[4], issueBody(process.argv[3]));
   else if (process.argv[2] === '--initialize') {
     const issue = Number(process.argv[3]);
-    await fs.writeFile(path.join(root, stateFile), JSON.stringify(emptyState(issue)) + '\n');
+    await writeAtomic(path.join(root, stateFile), JSON.stringify(emptyState(issue)) + '\n');
   }
 }

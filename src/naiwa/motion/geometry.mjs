@@ -127,20 +127,40 @@ function solveCorner(from, to, clip, scale) {
 
 // Exact axis-aligned envelope of a rotating registered rectangle.
 export function sweptBox(bounds, from, to) {
-  const [l,u,r,d]=bounds;
-  const lo=Math.min(from,to)*Math.PI/180, hi=Math.max(from,to)*Math.PI/180;
-  const result=[Infinity,Infinity,-Infinity,-Infinity];
-  const include=(x,y)=>{result[0]=Math.min(result[0],x);result[1]=Math.min(result[1],y);result[2]=Math.max(result[2],x);result[3]=Math.max(result[3],y)};
-  const c0=Math.cos(lo),s0=Math.sin(lo),c1=Math.cos(hi),s1=Math.sin(hi);
-  for (const [x,y] of [[l,u],[l,d],[r,u],[r,d]]) {
-    include(x*c0-y*s0,x*s0+y*c0);
-    if (hi===lo) continue;
-    include(x*c1-y*s1,x*s1+y*c1);
-    const radius=Math.hypot(x,y), phase=Math.atan2(y,x), q=Math.PI/2;
-    for(let k=Math.ceil((lo+phase)/q);k<=Math.floor((hi+phase)/q);k++){
-      const n=((k%4)+4)%4;
-      include(n===0?radius:n===2?-radius:0,n===1?radius:n===3?-radius:0);
+  const [left, top, right, bottom] = bounds;
+  const radians = Math.PI / 180;
+  const lo = Math.min(from, to) * radians;
+  const hi = Math.max(from, to) * radians;
+  if (hi - lo >= 2 * Math.PI) {
+    const radius = Math.hypot(Math.max(-left, right), Math.max(-top, bottom));
+    return [-radius, -radius, radius, radius];
+  }
+
+  const box = [Infinity, Infinity, -Infinity, -Infinity];
+  const include = (x, y) => {
+    box[0] = Math.min(box[0], x);
+    box[1] = Math.min(box[1], y);
+    box[2] = Math.max(box[2], x);
+    box[3] = Math.max(box[3], y);
+  };
+  const cosStart = Math.cos(lo), sinStart = Math.sin(lo);
+  const cosEnd = Math.cos(hi), sinEnd = Math.sin(hi);
+  const quarter = Math.PI / 2;
+  for (const [x, y] of [
+    [left, top], [left, bottom], [right, top], [right, bottom],
+  ]) {
+    include(x * cosStart - y * sinStart, x * sinStart + y * cosStart);
+    if (hi === lo) continue;
+    include(x * cosEnd - y * sinEnd, x * sinEnd + y * cosEnd);
+    const radius = Math.hypot(x, y);
+    const phase = Math.atan2(y, x);
+    for (let k = Math.ceil((lo + phase) / quarter); k <= Math.floor((hi + phase) / quarter); k++) {
+      const direction = ((k % 4) + 4) % 4;
+      include(
+        direction === 0 ? radius : direction === 2 ? -radius : 0,
+        direction === 1 ? radius : direction === 3 ? -radius : 0,
+      );
     }
   }
-  return result;
+  return box;
 }

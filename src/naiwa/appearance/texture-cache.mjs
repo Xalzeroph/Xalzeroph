@@ -125,18 +125,15 @@ export async function createTextureCache(root, manifest, assets) {
     await fs.mkdir(directory, { recursive: true });
     const groups = new Set([...wardrobeDemand.values()]
       .filter((request) => request.role !== 'native').map(frameRecipe));
-    const index = [];
-    for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const location = path.join(directory, entry.name);
-      if (!groups.has(entry.name)) {
-        await fs.rm(location, { recursive: true, force: true });
-      } else {
-        index.push([entry.name, (await fs.readdir(location)).sort()]);
-      }
-    }
-    index.sort(([a], [b]) => a.localeCompare(b));
-    await fs.writeFile(path.join(directory, 'index.json'), JSON.stringify(index) + '\n');
+    const entries = (await fs.readdir(directory, { withFileTypes: true }))
+      .filter((entry) => entry.isDirectory());
+    const index = (await mapConcurrent(entries, async ({ name }) => {
+      const location = path.join(directory, name);
+      if (groups.has(name)) return [name, (await fs.readdir(location)).sort()];
+      await fs.rm(location, { recursive: true, force: true });
+      return null;
+    })).filter(Boolean).sort(([a], [b]) => a.localeCompare(b));
+    await assets.write(path.join(directory, 'index.json'), JSON.stringify(index) + '\n');
     const unique = new Set(active.values()).size;
     console.log(
       JSON.stringify({

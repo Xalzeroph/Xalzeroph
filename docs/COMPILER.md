@@ -24,7 +24,11 @@ file is reusable. Preparation occurs only for pending recipes.
 The store shares source hashes and raster delivery preparation. Its
 workers process the pending queue; content-addressed writes share one
 in-flight task per filename. Output comparison streams the previous file
-rather than retaining a second complete byte buffer.
+rather than retaining a second complete byte buffer. Changed generated
+files are written beside their destination and renamed only after the
+write succeeds. Immutable products use the same publication primitive.
+The bounded I/O executor stops admitting work after a failure and drains
+already active operations before propagating the original error.
 
 `svg-delivery.mjs` resolves selected image variants, scopes SVG identifiers,
 embeds raster textures and rewrites the final public references. It keeps

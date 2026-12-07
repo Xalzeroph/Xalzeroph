@@ -4,7 +4,7 @@ import { prepareRasterDelivery } from './raster-delivery.ts';
 import type { RasterIndex } from './raster-delivery.ts';
 import { hash, hashFile } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
-import { writeIfChanged } from '../core/storage.ts';
+import { writeAtomic, writeIfChanged } from '../core/storage.ts';
 
 export interface ArtifactRecipe {
   readonly name: string;
@@ -28,8 +28,8 @@ export function createAssetStore(root: string) {
   };
   const write = writeIfChanged;
   const save = async (name: string, s: string) => {
-    generated.add(name);
     await write(path.join(directory, name), s);
+    generated.add(name);
   };
   const pngCache = new Map<string, Promise<string>>();
   const dataUri = async (file: string, mime: string) =>
@@ -74,8 +74,7 @@ export function createAssetStore(root: string) {
     if (existing.has(name)) return;
     let pending = contentWrites.get(name);
     if (!pending) {
-      pending = fs
-        .writeFile(path.join(directory, name), content)
+      pending = writeAtomic(path.join(directory, name), content)
         .then(() => {
           existing.add(name);
         })

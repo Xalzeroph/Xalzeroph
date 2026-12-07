@@ -14,12 +14,22 @@ export async function mapConcurrent<T, R>(
 ): Promise<R[]> {
   const results = new Array<R>(items.length);
   let cursor = 0;
+  let failed = false;
+  let failure: unknown;
   async function worker(): Promise<void> {
-    while (cursor < items.length) {
+    while (!failed && cursor < items.length) {
       const index = cursor++;
-      results[index] = await operation(items[index], index);
+      try {
+        results[index] = await operation(items[index], index);
+      } catch (error) {
+        if (!failed) {
+          failed = true;
+          failure = error;
+        }
+      }
     }
   }
   await Promise.all(Array.from({ length: Math.min(items.length, concurrency) }, worker));
+  if (failed) throw failure;
   return results;
 }
