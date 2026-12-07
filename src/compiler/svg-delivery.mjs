@@ -1,3 +1,4 @@
+import { DISPLAY_VIEWS, selectPicture } from '../presentation/layout/variants.mjs';
 import { execFileSync } from 'node:child_process';
 import { hash } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
@@ -30,25 +31,10 @@ function visibility(pages) {
         if (closed) hidden++;
         continue;
       }
-      const fallback = s.match(/<img\b[^>]*\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
-      if (!fallback) continue;
-      const sources = [
-        ...s.matchAll(
-          /<source\b[^>]*media="([^"]+)"[^>]*srcset="\.\/assets\/atelier\/([^"]+\.svg)"/g,
-        ),
-      ];
-      for (const [i, [mobile, dark]] of [
-        [false, false],
-        [false, true],
-        [true, false],
-        [true, true],
-      ].entries()) {
-        const selected = sources.find(
-          ([, media]) =>
-            (!media.includes('max-width') || mobile) && (!media.includes('dark') || dark),
-        );
-        const name = selected?.[2] || fallback,
-          bit = 1 << (index * 4 + i);
+      const variants = selectPicture(s);
+      if (!variants) continue;
+      for (const [i, { name }] of variants.entries()) {
+        const bit = 1 << (index * DISPLAY_VIEWS.length + i);
         mark(name, bit);
         if (!selections.has(bit)) selections.set(bit, []);
         selections.get(bit).push({ name, expanded: hidden === 0 });
@@ -472,13 +458,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   // No claim about network time: HTTP compression/cache are independent.
   const metrics = [];
   for (const [index, [file]] of pages.entries())
-    for (const [i, [mobile, dark]] of [
-      [false, false],
-      [false, true],
-      [true, false],
-      [true, true],
-    ].entries()) {
-      const selected = selections.get(1 << (index * 4 + i)) ?? [],
+    for (const [i, { viewport, theme }] of DISPLAY_VIEWS.entries()) {
+      const selected = selections.get(1 << (index * DISPLAY_VIEWS.length + i)) ?? [],
         document = (name) => (replacements.get(name) ?? name).split('#')[0];
       const names = new Set(selected.map((v) => document(v.name))),
         expanded = new Set(selected.filter((v) => v.expanded).map((v) => document(v.name)));
@@ -498,8 +479,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         unknownRasterHeaders: sumWork(names, 'unknownRasters'),
         largestDocument: { name: largest, bytes: size(largest), ...work.get(largest) },
         file,
-        viewport: mobile ? 'mobile' : 'desktop',
-        theme: dark ? 'dark' : 'light',
+        viewport,
+        theme,
         uniqueImages: names.size,
         imageOccurrences: selected.length,
         heroBytes,

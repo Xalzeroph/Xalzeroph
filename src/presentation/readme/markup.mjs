@@ -1,21 +1,13 @@
 import { esc, num, T } from '../svg/primitives.mjs';
 import { nativeIconKey } from '../icons/semantics.mjs';
+import { atelierUrl, pictureSources, variantName } from '../layout/variants.mjs';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 function picture(stem, alt, href = '', { inline = false, width = '100%' } = {}) {
+  const name = (viewport, theme) => variantName(stem, viewport, theme);
   const p =
-    '<picture>\n  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/' +
-    stem +
-    '-mobile-dark.svg">\n  <source media="(max-width: 640px)" srcset="./assets/atelier/' +
-    stem +
-    '-mobile-light.svg">\n  <source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/' +
-    stem +
-    '-desktop-dark.svg">\n  <img src="./assets/atelier/' +
-    stem +
-    '-desktop-light.svg" width="' +
-    esc(width) +
-    '" alt="' +
-    esc(alt) +
-    '">\n</picture>';
+    '<picture>\n' + pictureSources(name, true, '  ') + '\n  <img src="' +
+    atelierUrl(name('desktop', 'light')) + '" width="' + esc(width) +
+    '" alt="' + esc(alt) + '">\n</picture>';
   const body = href ? '<a href="' + esc(href) + '">' + p + '</a>' : p;
   return inline
     ? body.replace(/\n\s*/g, '').replace('<img ', '<img align="top" ')
@@ -39,19 +31,20 @@ const sourceFileUrl = (r, file) =>
   encodeURIComponent(r.defaultBranch) +
   '/' +
   file.split('/').map(encodeURIComponent).join('/');
-const nativeArt = (key, alt, width, height, align = 'absmiddle') =>
-  '<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/' +
-  key +
-  '-dark.svg"><img src="./assets/atelier/' +
-  key +
-  '-light.svg"' +
-  (width == null ? '' : ' width="' + width + '"') +
-  (height ? ' height="' + height + '"' : '') +
-  ' align="' +
-  align +
-  '" alt="' +
-  esc(alt) +
-  '"></picture>';
+const nativeArt = (key, alt, width, height, align = 'absmiddle') => {
+  const name = (_, theme) => key + '-' + theme + '.svg';
+  return '<picture>' + pictureSources(name, false) + '<img src="' +
+    atelierUrl(name('desktop', 'light')) + '"' +
+    (width == null ? '' : ' width="' + width + '"') +
+    (height ? ' height="' + height + '"') +
+    ' align="' + align + '" alt="' + esc(alt) + '"></picture>';
+};
+const responsiveArt = (key, alt, align = 'absmiddle') => {
+  const name = (viewport, theme) => variantName(key, viewport, theme);
+  return '<picture>' + pictureSources(name) + '<img src="' +
+    atelierUrl(name('desktop', 'light')) + '" align="' + align +
+    '" alt="' + esc(alt) + '"></picture>';
+};
 const nativeIcon = (name, size = PROFILE_NATIVE_LAYOUT.iconSize) =>
   nativeArt(nativeIconKey(name), '', size, size);
 const record = (title, href, meta = [], description = '', related = [], icon = 'file') => ({
@@ -247,6 +240,7 @@ export {
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,
+  responsiveArt,
   nativeIcon,
   record,
   groupFrame,

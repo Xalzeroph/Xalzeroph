@@ -1,3 +1,4 @@
+import { fnv1a } from '../core/hash.ts';
 import {
   clamp,
   clamp01,
@@ -7,18 +8,8 @@ import {
   symmetricMomentum,
   topShare,
 } from './layout/scale.mjs';
-export const fnv1a32 = (value) => {
-  const bytes = new TextEncoder().encode(String(value));
-  let hash = 0x811c9dc5;
-  for (const byte of bytes) {
-    hash ^= byte;
-    hash = Math.imul(hash, 0x01000193);
-  }
-  return hash >>> 0;
-};
-
 export const stableUnit = (identity, surface, channel) =>
-  fnv1a32(String(identity) + '::' + String(surface) + '::' + String(channel)) / 0xffffffff;
+  fnv1a(String(identity) + '::' + String(surface) + '::' + String(channel)) / 0xffffffff;
 
 export const stableSigned = (identity, surface, channel, magnitude = 1) =>
   (stableUnit(identity, surface, channel) * 2 - 1) * Number(magnitude || 0);
@@ -161,7 +152,7 @@ export const deriveDomainMotionDNA = ({
     1.12,
   );
   const phase = stableUnit(identity, domain, 'phase');
-  const seed = fnv1a32(String(identity) + '::' + String(domain))
+  const seed = fnv1a(String(identity) + '::' + String(domain))
     .toString(16)
     .padStart(8, '0');
 

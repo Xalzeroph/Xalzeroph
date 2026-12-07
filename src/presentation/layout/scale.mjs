@@ -1,3 +1,4 @@
+import { coefficientOfVariation } from '../../core/statistics.ts';
 // Shared data-to-visual scale semantics.
 // Heavy-tailed GitHub facts must not be linearly mapped into geometry.
 
@@ -45,15 +46,6 @@ export const topShare = (weights) => {
   const total = clean.reduce((sum, value) => sum + value, 0);
   if (total <= 0) return 0;
   return clamp01(Math.max(...clean, 0) / total);
-};
-
-export const coefficientOfVariation = (values) => {
-  const clean = (values || []).map(Number).filter(Number.isFinite);
-  if (!clean.length) return 0;
-  const mean = clean.reduce((sum, value) => sum + value, 0) / clean.length;
-  if (mean <= 0) return 0;
-  const variance = clean.reduce((sum, value) => sum + (value - mean) ** 2, 0) / clean.length;
-  return Math.sqrt(variance) / mean;
 };
 
 export const normalizedBurstiness = (values) => {

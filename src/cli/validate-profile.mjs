@@ -1,13 +1,11 @@
 import fs from 'node:fs';
+import { PROFILE_PAGES } from '../presentation/layout/variants.mjs';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { profileAssetReferences } from '../compiler/svg-delivery.mjs';
 const root = new URL('../../', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('profile-data.json', root), 'utf8'));
 const checkedAssets = new Set();
-for (const [file, lang] of [
-  ['README.md', 'en'],
-  ['README.zh-CN.md', 'zh'],
-]) {
+for (const { file, locale: lang } of PROFILE_PAGES) {
   const names = PROFILE_SECTIONS.map((s) => s[lang]);
   const s = fs.readFileSync(new URL(file, root), 'utf8');
   const actual = [

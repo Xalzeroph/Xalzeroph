@@ -3,10 +3,11 @@ import {
   traceCardArt,
   portraitInput,
 } from '../presentation/components/visitor-art.mjs';
+import { LOCALES, THEMES, VIEWPORTS, variantName } from '../presentation/layout/variants.mjs';
 import { nativeIconAssets } from '../presentation/icons/render.mjs';
 import { hash } from '../core/hash.ts';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
-import { themes, panelFrame, svg } from '../presentation/svg/primitives.mjs';
+import { panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
 export function createRenderPlan({ model, identity, panels, native, rails, sources }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
@@ -40,17 +41,14 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   function surface(stem, data, render, domain = null, external = null) {
     const key = hash(JSON.stringify(data)),
       repositories = references(data);
-    for (const theme of Object.keys(themes)) {
+    for (const theme of THEMES) {
       const input = hash(JSON.stringify([key, external?.[theme]]));
-      for (const mobile of [false, true])
-        for (const locale of ['en', 'zh']) {
-          const name =
-            (typeof stem === 'function' ? stem(locale) : stem + '-' + locale) +
-            '-' +
-            (mobile ? 'mobile' : 'desktop') +
-            '-' +
-            theme +
-            '.svg';
+      for (const viewport of VIEWPORTS)
+        for (const locale of LOCALES) {
+          const mobile = viewport === 'mobile';
+          const name = variantName(
+            typeof stem === 'function' ? stem(locale) : stem + '-' + locale, viewport, theme,
+          );
           jobs.push({
             name,
             input,
@@ -159,7 +157,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
         (l, t, m) => panels.detailArt(id, rows, l, t, m),
         id === 'knowledge' ? 'knowledge' : 'systems',
       );
-  for (const theme of Object.keys(themes)) {
+  for (const theme of THEMES) {
     for (const producer of [nativeIconAssets, rails.assets])
       for (const [name, input, render] of producer(theme)) add(name, input, render);
     for (const [name, input, render] of native.semanticAssets(theme)) add(name, input, render);
@@ -174,21 +172,13 @@ export function registerTraceCardJobs(jobs, summary) {
   const recipes = new Map();
   const populate = (state) => {
     if (!state?.issue) return;
-    for (const theme of Object.keys(themes))
-      for (const mobile of [false, true])
-        for (const locale of ['en', 'zh']) {
+    for (const theme of THEMES)
+      for (const viewport of VIEWPORTS)
+        for (const locale of LOCALES) {
+          const mobile = viewport === 'mobile';
           const layout = traceCardLayout(locale, theme, mobile, state);
           for (const part of layout.slices) {
-            const name =
-              'living-traces-card-' +
-              part.key +
-              '-' +
-              locale +
-              '-' +
-              (mobile ? 'mobile' : 'desktop') +
-              '-' +
-              theme +
-              '.svg';
+            const name = variantName('living-traces-card-' + part.key + '-' + locale, viewport, theme);
             const recipe = recipes.get(name) ?? { name };
             if (!recipes.has(name)) {
               recipes.set(name, recipe);

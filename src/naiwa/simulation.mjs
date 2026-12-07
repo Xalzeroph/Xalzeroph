@@ -1,3 +1,4 @@
+import { VIEWPORTS, THEMES } from '../presentation/layout/variants.mjs';
 import { prepareMotionLibrary } from './motion/prepare.mjs';
 import { createTextureCache } from './appearance/texture-cache.mjs';
 import fs from 'node:fs/promises';
@@ -22,8 +23,6 @@ import { priorMemory } from './behavior/memory.mjs';
 import {
   visibleSurfaces,
   documentDistances,
-  viewports,
-  appearance,
   projectSurface,
   projectedName,
   habitatGeometry,
@@ -120,8 +119,8 @@ export async function compileNaiwaWorld(
       adjacency: candidates.slice(1).map((e, i) => [nodeId(candidates[i]), nodeId(e)]),
       portalRelation: 'any-to-any',
     };
-    for (const viewport of viewports)
-      for (const theme of appearance) {
+    for (const viewport of VIEWPORTS)
+      for (const theme of THEMES) {
         const projectedSurfaces = await Promise.all(
           entries.map(async (entry) => {
             const v = entry.variants?.find((v) => v.viewport === viewport && v.theme === theme);
@@ -183,7 +182,7 @@ export async function compileNaiwaWorld(
                 s.geometry.hi - s.geometry.lo >= 2 * s.geometry.halfWidth)),
         );
         const canonical = authority === null,
-          reference = file === pages[0][0] && viewport === viewports[0];
+          reference = file === pages[0][0] && viewport === VIEWPORTS[0];
         const stock = reference ? sharedStock : authority.resourceStock.next;
         placeResources(
           surfaces,
@@ -521,8 +520,8 @@ export async function compileNaiwaWorld(
       if (!variants) continue;
       // Selection can differ across responsive worlds. Supply an existing
       // authored asset for an unvisited view instead of dropping all visits.
-      for (const viewport of viewports)
-        for (const theme of appearance) {
+      for (const viewport of VIEWPORTS)
+        for (const theme of THEMES) {
           if (variants.some((v) => v.viewport === viewport && v.theme === theme)) continue;
           const original = entry.variants?.find(
             (v) => v.viewport === viewport && v.theme === theme,

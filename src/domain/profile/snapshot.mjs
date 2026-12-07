@@ -3,7 +3,7 @@ import { DOMAIN_VISUAL_MANIFEST as domainVisualManifest } from '../../presentati
 import {
   PROFILE_DATA_SCHEMA_VERSION,
   PROFILE_VIEW_CAPACITY,
-} from '../../presentation/composition-policy.mjs';
+} from './limits.mjs';
 import { deriveProfileMotionDNA, deriveProfileSignals } from '../../presentation/motion.mjs';
 import { deriveProfileSelections } from './selection.mjs';
 // Snapshot identity and history have one owner; collection and persistence

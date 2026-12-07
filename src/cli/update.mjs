@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
-import { PROFILE_RENDER_CONTRACT } from '../presentation/visual-policy.mjs';
-import { PROFILE_DATA_SCHEMA_VERSION } from '../presentation/composition-policy.mjs';
+import { PROFILE_COLLECTION_CONTRACT, PROFILE_DATA_SCHEMA_VERSION } from '../domain/profile/limits.mjs';
 import { createProfileSourceClient } from '../sources/client.mjs';
 import { readJson, writeJson } from '../core/storage.ts';
 import { collectGithubIdentity, collectGithubAchievements } from '../sources/github/identity.mjs';
@@ -16,7 +15,6 @@ import { deriveSnapshotState, deriveProfileData } from '../domain/profile/snapsh
 // expensive repository enrichment and derivation.
 const STATE = new URL('../../.profile-state.json', import.meta.url);
 const DATA = new URL('../../profile-data.json', import.meta.url);
-const STATE_SCHEMA_VERSION = PROFILE_RENDER_CONTRACT;
 const username = process.env.PROFILE_USERNAME || process.env.GITHUB_REPOSITORY_OWNER || '';
 const token = process.env.GITHUB_TOKEN || '';
 const forceRefresh = /^(1|true|yes)$/i.test(process.env.FORCE_PROFILE_REFRESH || '');
@@ -61,7 +59,7 @@ const { snapshotHash, previousHash } = snapshot,
   { snapshotRows } = repositories;
 if (
   !forceRefresh &&
-  Number(previousState.version || 0) === STATE_SCHEMA_VERSION &&
+  Number(previousState.version || 0) === PROFILE_COLLECTION_CONTRACT &&
   Number(previousProfileData.schemaVersion || 0) === PROFILE_DATA_SCHEMA_VERSION &&
   previousHash &&
   previousHash === snapshotHash
@@ -90,6 +88,6 @@ if (
   const details = await collectRepositoryDetails(client, username, repositories);
   const { profileData, stateFields, summary } = deriveProfileData(input, details, snapshot);
   await writeJson(DATA, profileData);
-  await writeJson(STATE, { version: STATE_SCHEMA_VERSION, ...stateFields });
+  await writeJson(STATE, { version: PROFILE_COLLECTION_CONTRACT, ...stateFields });
   console.log(JSON.stringify(summary, null, 2));
 }

@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { LOCALES, PROFILE_PAGES, THEMES } from '../presentation/layout/variants.mjs';
 import { readTraces, summarizeTraces } from '../domain/visitor/state.mjs';
 import { colonyLifeArt } from '../presentation/components/visitor-art.mjs';
 import {
@@ -66,11 +67,10 @@ export async function buildProfile(root) {
     snapshot.contributions.current.from,
     false,
   );
-  const brands = Object.fromEntries(['en', 'zh'].map((l) => [l, identity.sharedBrand(l)]));
+  const brands = Object.fromEntries(LOCALES.map((l) => [l, identity.sharedBrand(l)]));
   // Compose both locales first; native components register their semantic assets.
-  let pages = ['en', 'zh'].map((l) => [
-    l === 'en' ? 'README.md' : 'README.zh-CN.md',
-    renderReadme(l, brands[l], model, native, identity),
+  let pages = PROFILE_PAGES.map(({ locale, file }) => [
+    file, renderReadme(locale, brands[locale], model, native, identity),
   ]);
   const sources = {
     header: hash(astronomy),
@@ -98,7 +98,7 @@ export async function buildProfile(root) {
   // the original native comment controls are recomposed at publication.
   pages = traces.issue
     ? simulation.pages.map(([file, content]) => {
-        const l = file === 'README.md' ? 'en' : 'zh';
+        const l = PROFILE_PAGES.find((page) => page.file === file).locale;
         const pattern = /<picture\b[^>]*>[\s\S]*?<\/picture>/g;
         return [
           file,
@@ -125,8 +125,8 @@ export async function buildProfile(root) {
     if (job.sourceRecipe)
       job.input = hash(JSON.stringify([job.input, signature, job.sourceRecipe.input]));
   if (traces.issue)
-    for (const l of ['en', 'zh'])
-      for (const theme of ['dark', 'light'])
+    for (const l of LOCALES)
+      for (const theme of THEMES)
         jobs.push({
           name: 'living-traces-life-' + l + '-' + theme + '.svg',
           input: hash(JSON.stringify([l, theme, life])),

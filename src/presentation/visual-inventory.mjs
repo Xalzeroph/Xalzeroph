@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { PROFILE_PAGES } from './layout/variants.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROFILE_RENDER_CONTRACT } from './visual-policy.mjs';
@@ -13,12 +14,12 @@ export async function writeProfileVisualInventory(
   const authoredPages =
     pages ??
     (await mapConcurrent(
-      ['README.md', 'README.zh-CN.md'],
+      PROFILE_PAGES.map(({ file }) => file),
       async (file) => [file, await fs.readFile(path.join(root, file), 'utf8')],
     ));
   const refs = new Map();
   for (const [file, content] of authoredPages) {
-    const locale = file === 'README.md' ? 'en' : 'zh';
+    const locale = PROFILE_PAGES.find((page) => page.file === file).locale;
     for (const { file: asset, fragment } of profileAssetReferences(content)) {
       if (!asset.endsWith('.svg')) continue;
       const ref = fragment ? path.posix.join(path.posix.dirname(asset), fragment + '.svg') : asset;

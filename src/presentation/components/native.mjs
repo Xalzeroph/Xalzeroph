@@ -27,6 +27,7 @@ import {
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,
+  responsiveArt,
   nativeIcon,
   record,
   groupFrame,
@@ -491,19 +492,8 @@ export function createNativeRenderer(model) {
       hash(JSON.stringify([glyph, label, state]))
         .slice(0, 16);
     resourceTitles.set(key, { glyph, label, state });
-    const alt = esc(label + (state ? ' · ' + state : ''));
-    const art =
-      '<picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="./assets/atelier/' +
-      key +
-      '-mobile-dark.svg"><source media="(max-width: 640px)" srcset="./assets/atelier/' +
-      key +
-      '-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/atelier/' +
-      key +
-      '-desktop-dark.svg"><img src="./assets/atelier/' +
-      key +
-      '-desktop-light.svg" align="absmiddle" alt="' +
-      alt +
-      '"></picture>';
+    const alt = label + (state ? ' · ' + state : '');
+    const art = responsiveArt(key, alt);
     return '<div>' + (href ? '<a href="' + esc(href) + '">' + art + '</a>' : art) + '</div>';
   }
   // Keep the description directly below its heading, even when disclosed.

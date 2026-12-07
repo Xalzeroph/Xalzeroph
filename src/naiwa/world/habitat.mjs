@@ -1,3 +1,4 @@
+import { VIEWPORTS, THEMES, selectPicture, pictureSources, variantKey, atelierUrl } from '../../presentation/layout/variants.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { hash } from '../../core/hash.ts';
 import { frameContour, PROFILE_NATIVE_LAYOUT } from '../../presentation/visual-policy.mjs';
@@ -12,29 +13,9 @@ const dimension = (s) => {
 
 // The authored document is the only surface registry. The two transport
 // adapters expose the same local geometric domain to the world planner.
-export const viewports = ['desktop', 'mobile'],
-  appearance = ['dark', 'light'];
-
-function pictureVariants(markup) {
-  const img = markup.match(/<img\b[^>]*>/)?.[0] || '';
-  const fallback = img.match(/\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
-  if (!fallback) return null;
-  const sources = [
-    ...markup.matchAll(
-      /<source\b[^>]*media="([^"]+)"[^>]*srcset="\.\/assets\/atelier\/([^"]+\.svg)"/g,
-    ),
-  ];
-  return viewports.flatMap((viewport) =>
-    appearance.map((theme) => {
-      const selected = sources.find(
-        ([, media]) =>
-          (!media.includes('max-width') || viewport === 'mobile') &&
-          (!media.includes('dark') || theme === 'dark'),
-      );
-      return { name: selected?.[2] || fallback, viewport, theme };
-    }),
-  );
-}
+const pictureVariants = (markup) => selectPicture(
+  markup, VIEWPORTS.flatMap((viewport) => THEMES.map((theme) => ({ viewport, theme }))),
+);
 
 export function visibleSurfaces(markup, byName, seed) {
   let depth = 0,
@@ -287,9 +268,8 @@ export function projectSurface(entry, svg, viewport, envelope, unit, theme) {
 }
 
 export function surfaceMarkup(entry, variants) {
-  const names = Object.fromEntries(variants.map((v) => [v.viewport + '|' + v.theme, v.name]));
-  const source = (media, name) =>
-    '<source media="' + media + '" srcset="./assets/atelier/' + name + '">';
+  const names = Object.fromEntries(variants.map((v) => [variantKey(v.viewport, v.theme), v.name]));
+  const name = (viewport, theme) => names[variantKey(viewport, theme)];
   const img = entry.markup?.match(/<img\b[^>]*>/)?.[0] || '<img alt="" align="right">';
   // Inline projections use the established pre-global-remodel badge layout:
   // their original artwork occupies its native size under the extra ledge.
@@ -297,16 +277,14 @@ export function surfaceMarkup(entry, variants) {
     entry.transport === 'inline'
       ? img
           .replace(/\s(?:src|height)="[^"]*"/g, '')
-          .replace(/\s*\/?\s*>$/, ' src="./assets/atelier/' + names['desktop|light'] + '">')
+          .replace(/\s*\/?\s*>$/, ' src="' + atelierUrl(name('desktop', 'light')) + '">')
           .replace(/align="[^"]*"/, 'align="bottom"')
       : entry.markup
-        ? img.replace(/\bsrc="[^"]*"/, 'src="./assets/atelier/' + names['desktop|light'] + '"')
-        : img.replace(/\s*\/?\s*>$/, ' src="./assets/atelier/' + names['desktop|light'] + '">');
+        ? img.replace(/\bsrc="[^"]*"/, 'src="' + atelierUrl(name('desktop', 'light')) + '"')
+        : img.replace(/\s*\/?\s*>$/, ' src="' + atelierUrl(name('desktop', 'light')) + '">');
   return (
     '<picture>' +
-    source('(max-width: 640px) and (prefers-color-scheme: dark)', names['mobile|dark']) +
-    source('(max-width: 640px)', names['mobile|light']) +
-    source('(prefers-color-scheme: dark)', names['desktop|dark']) +
+    pictureSources(name) +
     fallback +
     '</picture>'
   );
