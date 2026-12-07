@@ -2,14 +2,14 @@
   "snapshot": "0b0200e78c299713effbbd8193f45a716015e22ca4928a3af0309970ba8576dd",
   "views": [
     {
-      "instanceAnimationNodes": 2647,
+      "instanceAnimationNodes": 2881,
       "instanceRasterPixels": 189624107,
       "uniqueRasterPixels": 171596809,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-0284c16fc147-1807effd2ea5fbcba419.svg",
-        "bytes": 4868716,
-        "animationNodes": 211,
+        "name": "delivery-naiwa-0284c16fc147-6e27d26ee366ebe3d868.svg",
+        "bytes": 4790947,
+        "animationNodes": 213,
         "rasterPixels": 13939754,
         "rasters": 14,
         "unknownRasters": 0
@@ -19,22 +19,22 @@
       "theme": "light",
       "uniqueImages": 69,
       "imageOccurrences": 495,
-      "heroBytes": 4868716,
-      "expandedBytes": 50097483,
-      "instanceDocumentBytes": 65701003,
-      "sharedDocumentBytes": 11429232,
-      "bytes": 54271771,
-      "animatedBytes": 53867383
+      "heroBytes": 4790947,
+      "expandedBytes": 49068459,
+      "instanceDocumentBytes": 64245283,
+      "sharedDocumentBytes": 11074452,
+      "bytes": 53170831,
+      "animatedBytes": 52766443
     },
     {
-      "instanceAnimationNodes": 2647,
+      "instanceAnimationNodes": 2881,
       "instanceRasterPixels": 189624107,
       "uniqueRasterPixels": 171596809,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-ee6599a2de88-72540c2d2970b2d95f51.svg",
-        "bytes": 4868716,
-        "animationNodes": 211,
+        "name": "delivery-naiwa-ee6599a2de88-56b89f4bf551fbbe5450.svg",
+        "bytes": 4790947,
+        "animationNodes": 213,
         "rasterPixels": 13939754,
         "rasters": 14,
         "unknownRasters": 0
@@ -44,22 +44,22 @@
       "theme": "dark",
       "uniqueImages": 69,
       "imageOccurrences": 495,
-      "heroBytes": 4868716,
-      "expandedBytes": 50050681,
-      "instanceDocumentBytes": 65645831,
-      "sharedDocumentBytes": 11420910,
-      "bytes": 54224921,
-      "animatedBytes": 53820603
+      "heroBytes": 4790947,
+      "expandedBytes": 49021657,
+      "instanceDocumentBytes": 64190111,
+      "sharedDocumentBytes": 11066130,
+      "bytes": 53123981,
+      "animatedBytes": 52719663
     },
     {
-      "instanceAnimationNodes": 3782,
+      "instanceAnimationNodes": 4139,
       "instanceRasterPixels": 218271818,
       "uniqueRasterPixels": 202318918,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-7793cd0745e0-d864b071738010aa2b06.svg",
-        "bytes": 6258061,
-        "animationNodes": 64,
+        "name": "delivery-naiwa-7793cd0745e0-f9e5b294bd6d06c521dc.svg",
+        "bytes": 6174354,
+        "animationNodes": 66,
         "rasterPixels": 20046779,
         "rasters": 13,
         "unknownRasters": 0
@@ -69,22 +69,22 @@
       "theme": "light",
       "uniqueImages": 70,
       "imageOccurrences": 495,
-      "heroBytes": 3332069,
-      "expandedBytes": 58502416,
-      "instanceDocumentBytes": 79536050,
-      "sharedDocumentBytes": 12783486,
-      "bytes": 66752564,
-      "animatedBytes": 66403676
+      "heroBytes": 3248714,
+      "expandedBytes": 56977900,
+      "instanceDocumentBytes": 76996096,
+      "sharedDocumentBytes": 11916644,
+      "bytes": 65079452,
+      "animatedBytes": 64730564
     },
     {
-      "instanceAnimationNodes": 3782,
+      "instanceAnimationNodes": 4139,
       "instanceRasterPixels": 218271818,
       "uniqueRasterPixels": 202318918,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-4c56e7f2c79c-0823e9673cea4b725d98.svg",
-        "bytes": 6245833,
-        "animationNodes": 64,
+        "name": "delivery-naiwa-4c56e7f2c79c-7b9e47917cad055af074.svg",
+        "bytes": 6162126,
+        "animationNodes": 66,
         "rasterPixels": 20046779,
         "rasters": 13,
         "unknownRasters": 0
@@ -94,22 +94,22 @@
       "theme": "dark",
       "uniqueImages": 70,
       "imageOccurrences": 495,
-      "heroBytes": 3332069,
-      "expandedBytes": 58455616,
-      "instanceDocumentBytes": 79480898,
-      "sharedDocumentBytes": 12775182,
-      "bytes": 66705716,
-      "animatedBytes": 66356898
+      "heroBytes": 3248714,
+      "expandedBytes": 56931100,
+      "instanceDocumentBytes": 76940944,
+      "sharedDocumentBytes": 11908340,
+      "bytes": 65032604,
+      "animatedBytes": 64683786
     },
     {
-      "instanceAnimationNodes": 2441,
+      "instanceAnimationNodes": 2639,
       "instanceRasterPixels": 189556737,
       "uniqueRasterPixels": 176592708,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-28d3e01c9513-235e215bb48bc6006622.svg",
-        "bytes": 5643297,
-        "animationNodes": 104,
+        "name": "delivery-naiwa-28d3e01c9513-d9a8ba78fa72801c2145.svg",
+        "bytes": 5561500,
+        "animationNodes": 107,
         "rasterPixels": 17216368,
         "rasters": 18,
         "unknownRasters": 0
@@ -119,22 +119,22 @@
       "theme": "light",
       "uniqueImages": 65,
       "imageOccurrences": 494,
-      "heroBytes": 3996081,
-      "expandedBytes": 51327368,
-      "instanceDocumentBytes": 66458516,
-      "sharedDocumentBytes": 9973380,
-      "bytes": 56485136,
-      "animatedBytes": 56091308
+      "heroBytes": 3913062,
+      "expandedBytes": 50170262,
+      "instanceDocumentBytes": 64921452,
+      "sharedDocumentBytes": 9673351,
+      "bytes": 55248101,
+      "animatedBytes": 54854273
     },
     {
-      "instanceAnimationNodes": 2441,
+      "instanceAnimationNodes": 2639,
       "instanceRasterPixels": 189556737,
       "uniqueRasterPixels": 176592708,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-468c3c407540-c0df34085fc56f78ac23.svg",
-        "bytes": 5643297,
-        "animationNodes": 104,
+        "name": "delivery-naiwa-468c3c407540-3768d4e90557f2fc2684.svg",
+        "bytes": 5561500,
+        "animationNodes": 107,
         "rasterPixels": 17216368,
         "rasters": 18,
         "unknownRasters": 0
@@ -144,22 +144,22 @@
       "theme": "dark",
       "uniqueImages": 65,
       "imageOccurrences": 494,
-      "heroBytes": 3996081,
-      "expandedBytes": 51280560,
-      "instanceDocumentBytes": 66403352,
-      "sharedDocumentBytes": 9965072,
-      "bytes": 56438280,
-      "animatedBytes": 56044531
+      "heroBytes": 3913062,
+      "expandedBytes": 50123454,
+      "instanceDocumentBytes": 64866288,
+      "sharedDocumentBytes": 9665043,
+      "bytes": 55201245,
+      "animatedBytes": 54807496
     },
     {
-      "instanceAnimationNodes": 2761,
+      "instanceAnimationNodes": 2991,
       "instanceRasterPixels": 221923982,
       "uniqueRasterPixels": 206996002,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-067a04b29367-f3967250db5bf3b2149a.svg",
-        "bytes": 5953108,
-        "animationNodes": 66,
+        "name": "delivery-naiwa-067a04b29367-e10f2bb377e00061a3f2.svg",
+        "bytes": 5854165,
+        "animationNodes": 68,
         "rasterPixels": 19054429,
         "rasters": 13,
         "unknownRasters": 0
@@ -169,22 +169,22 @@
       "theme": "light",
       "uniqueImages": 66,
       "imageOccurrences": 494,
-      "heroBytes": 5136949,
-      "expandedBytes": 57838712,
-      "instanceDocumentBytes": 77608788,
-      "sharedDocumentBytes": 10918668,
-      "bytes": 66690120,
-      "animatedBytes": 66339712
+      "heroBytes": 5059600,
+      "expandedBytes": 56734732,
+      "instanceDocumentBytes": 75975338,
+      "sharedDocumentBytes": 10528394,
+      "bytes": 65446944,
+      "animatedBytes": 65096536
     },
     {
-      "instanceAnimationNodes": 2761,
+      "instanceAnimationNodes": 2991,
       "instanceRasterPixels": 221923982,
       "uniqueRasterPixels": 206996002,
       "unknownRasterHeaders": 0,
       "largestDocument": {
-        "name": "delivery-naiwa-a997e7053c5b-326ce0d547feaa3ca930.svg",
-        "bytes": 5953108,
-        "animationNodes": 66,
+        "name": "delivery-naiwa-a997e7053c5b-88b8f1aa27132131b24f.svg",
+        "bytes": 5854165,
+        "animationNodes": 68,
         "rasterPixels": 19054429,
         "rasters": 13,
         "unknownRasters": 0
@@ -194,20 +194,20 @@
       "theme": "dark",
       "uniqueImages": 66,
       "imageOccurrences": 494,
-      "heroBytes": 5136949,
-      "expandedBytes": 57791904,
-      "instanceDocumentBytes": 77553622,
-      "sharedDocumentBytes": 10910358,
-      "bytes": 66643264,
-      "animatedBytes": 66292934
+      "heroBytes": 5059600,
+      "expandedBytes": 56687924,
+      "instanceDocumentBytes": 75920172,
+      "sharedDocumentBytes": 10520084,
+      "bytes": 65400088,
+      "animatedBytes": 65049758
     }
   ],
   "animated": {
     "surfaces": 288,
     "documents": 198,
     "sharedSurfaces": 114,
-    "independentBytes": 515073456,
-    "bytes": 485217045
+    "independentBytes": 504564930,
+    "bytes": 474708519
   },
   "traces": {
     "documents": 8,
