@@ -13,7 +13,8 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
     const available = groups.filter((g) => g.activity > 0);
     return [clip, { available, shortest: Math.min(...available.map((g) => g.duration)) }];
   }));
-  let idleBefore = 0, idleAfter = 0, filled = 0, proneBefore = 0, proneAfter = 0;
+  let idleBefore = 0, idleAfter = 0, filled = 0, proneBefore = 0, proneAfter = 0,
+    quietChoices = 0, gestureChoices = 0;
   // Seeded order prevents a stable identity from always receiving first choice.
   for (const member of shuffle(members, random)) {
     const overlap = peerDensity(members, member, total, repertoire);
@@ -76,9 +77,9 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
       );
       while (end - at + EPS >= shortest && available.length) {
         const remaining = end - at;
-        const quietPeers = overlap.similarity(v.clip, at, remaining) / remaining;
-        const arousal = intrinsicArousal * (1 + quietPeers);
-        const mass = -Math.log(Math.max(Number.EPSILON, random())) / arousal;
+        // Renewal offers an opportunity, not a compulsory gesture. The
+        // following choice compares quiet with the feasible motion catalog.
+        const mass = -Math.log(Math.max(Number.EPSILON, random())) / intrinsicArousal;
         const horizon = Math.max(0, (remaining - shortest) / policy.restTime);
         // The integrated hazard increases as the actor recovers.
         const hazard = (t) => t + (1 - energy) * Math.expm1(-t);
@@ -92,7 +93,8 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
         hold(Math.min(remaining - shortest, hi * policy.restTime));
         const feasible = available.filter((g) => g.duration <= end - at + EPS);
         const multiplicity = repertoire.balance(feasible);
-        const gesture = weightedChoice(feasible, (g) => {
+        let baseMass = 0;
+        const options = feasible.map((g) => {
           const key = JSON.stringify(g.sequence);
           const exposure = (baseline.individual[member.identity]?.[key] || 0) + (use.get(key) || 0);
           const effort = g.activity / policy.activityScale;
@@ -108,12 +110,25 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           // when remaining idle would be even more synchronized.
           const quietCost = overlap.similarity(v.clip, at, g.duration);
           const diversity = Math.exp((quietCost - simultaneous) / g.duration);
-          return diversity * Math.exp((2 * rank - 1 + temperament.activity) * effort) *
+          const weight = Math.exp((2 * rank - 1 + temperament.activity) * effort) *
             repertoire.novelty(g, history, nativeUse) *
             resourcePreference(surface, v.from, g.sequence, repertoire, (name) => clips[name].duration) /
             ((1 + exposure) ** temperament.curiosity * (1 + effort * (1 - energy)) * multiplicity(g));
-        }, random);
-        if (!gesture) break;
+          baseMass += weight;
+          return { gesture: g, weight: weight * diversity };
+        });
+        // Equal prior mass for quiet and the whole gesture family mixture.
+        // Adding more clips cannot by itself eliminate quiet behavior.
+        options.push({ gesture: null, weight: baseMass });
+        const choice = weightedChoice(options, (option) => option.weight, random);
+        if (!choice) break;
+        const gesture = choice.gesture;
+        if (!gesture) {
+          quietChoices++;
+          hold(Math.min(shortest, end - at));
+          continue;
+        }
+        gestureChoices++;
         for (const item of gesture.sequence) {
           const clip = typeof item === 'string' ? item : item.clip,
             duration = clips[clip].duration;
@@ -133,5 +148,5 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
     for (const [surface, segments] of output) surface.segments = segments;
     member.reservations = reservations(member, member.phase, total, policy);
   }
-  return { before: idleBefore, after: idleAfter, filled, proneBefore, proneAfter };
+  return { before: idleBefore, after: idleAfter, filled, proneBefore, proneAfter, quietChoices, gestureChoices };
 }

@@ -79,3 +79,10 @@ analytical independent-uniform-clock expectation computed from each actor's
 visible time marginals. This expectation is a model of independent loading,
 not a measured visitor session. The report's per-category integration runs
 in one event sweep rather than scanning all categories at every breakpoint.
+
+Quiet is an explicit alternative at an expressive renewal opportunity, not a
+failure to generate motion. Its prior mass equals the entire feasible gesture
+mixture, so catalog growth cannot force constant movement. Replacement costs
+combine nominal and independent-clock native-family and visual-mode overlap.
+The report counts quiet and expressive choices separately. This preserves
+natural pauses while accounting for independently loaded image clocks.

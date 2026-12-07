@@ -66,7 +66,8 @@ export function peerDensity(members, member, total, repertoire) {
       }
     }
     const areas = new Map([...events].map(([key, row]) => [key, integral(row)]));
-    return (key, local, duration) => {
+    const marginal = new Map([...areas].map(([key, area]) => [key, area(total) / total]));
+    const nominal = (key, local, duration) => {
       const area = areas.get(key);
       if (!area || duration <= 0) return 0;
       const start = mod(local - member.phase, total), end = start + duration;
@@ -74,14 +75,16 @@ export function peerDensity(members, member, total, repertoire) {
         ? area(end) - area(start)
         : area(total) - area(start) + area(end - total));
     };
+    return { nominal, expected: (key, duration) => (marginal.get(key) ?? 0) * duration };
   };
   const family = build(visibleFamilies), mode = build(visibleModes);
   return {
-    family,
-    mode,
-    similarity: (clip, local, duration) =>
-      (family(repertoire.source(clip), local, duration) +
-        mode(repertoire.mode(clip), local, duration)) / 2,
+    similarity: (clip, local, duration) => {
+      const native = repertoire.source(clip), posture = repertoire.mode(clip);
+      // Balance aligned schedules with phase-invariant time marginals.
+      return (family.nominal(native, local, duration) + mode.nominal(posture, local, duration) +
+        family.expected(native, duration) + mode.expected(posture, duration)) / 4;
+    },
   };
 }
 
