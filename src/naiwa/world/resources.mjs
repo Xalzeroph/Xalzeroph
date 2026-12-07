@@ -2,7 +2,7 @@ import { giftKinds } from '../../domain/visitor/semantics.mjs';
 export { resourceGlyph, resourceGlyphDefs, resourceLayer } from '../rendering/resources.mjs';
 import { hash } from '../../core/hash.ts';
 import { maximumAssignment } from '../../core/assignment.mjs';
-import { rollingSite, connectBallTurns, alignBallTurns } from '../motion/object.mjs';
+import { rollingSite, connectBallTurns, alignResourceTurns } from '../motion/object.mjs';
 const kindIndex = new Map(giftKinds.map((c, i) => [c[0], i]));
 export const resourceKinds = (inventory) =>
   giftKinds
@@ -371,7 +371,7 @@ function resourceIntents(m, duration, repertoire, byName, commit = true) {
         if (forward && (event.kind !== 'food' || end <= duration + 1e-7)) {
           intents.push({
             ...event, at, end: event.kind === 'food' ? Math.min(duration, end) : end, direction,
-            ...(event.kind === 'toy' ? { localAt: localStart } : {}),
+            localAt: localStart,
           });
         }
         pending = null;
@@ -518,9 +518,10 @@ export function resourceLifecycle(
       const rows = candidates.get(s.name + '|' + r.kind) ?? [];
       let unit = 0;
       const selected = selectResourceInteractions(rows, duration, r, date);
-      for (const v of r.kind === 'toy' ? alignBallTurns(connectBallTurns(
+      const linked = r.kind === 'toy' ? connectBallTurns(
         selected, duration, r, members.map((m) => m.reservations.get(s.name) ?? []),
-      ), members, duration, manifest, motion, r, s.size) : selected) {
+      ) : selected;
+      for (const v of alignResourceTurns(linked, members, manifest, motion, r, s.size)) {
         if (r.kind === 'food') {
           if (unit >= r.units.length) break;
           const key = r.units[unit++];
@@ -596,7 +597,7 @@ export function resourceMemory(previous, date, activeSources, observations, even
         source: v.source,
         actor: v.sourceActor,
         seconds: v.seconds,
-        uses: 0,
+        uses: 0, contacts: 0, initialContactSeconds: 0,
       });
   }
   for (const event of events) {
@@ -607,11 +608,16 @@ export function resourceMemory(previous, date, activeSources, observations, even
     if (!v) {
       v = {
         identity: event.identity, key, kind: event.kind, source: event.source,
-        actor: event.sourceActor, seconds: event.end - event.at, uses: 0,
+        actor: event.sourceActor, seconds: event.end - event.at,
+        uses: 0, contacts: 0, initialContactSeconds: 0,
       };
       current.set(id, v);
     }
     v.uses++;
+    if (event.contactMode !== 'nearby') {
+      v.contacts++;
+      v.initialContactSeconds += event.initialContactSeconds;
+    }
   }
   for (const v of current.values()) {
     const row = (next[v.identity] ??= {}),
@@ -623,6 +629,8 @@ export function resourceMemory(previous, date, activeSources, observations, even
       days: (prior?.days ?? 0) + 1,
       seconds: (prior?.seconds ?? 0) + v.seconds,
       uses: (prior?.uses ?? 0) + v.uses,
+      contacts: (prior?.contacts ?? 0) + v.contacts,
+      initialContactSeconds: (prior?.initialContactSeconds ?? 0) + v.initialContactSeconds,
       last: date,
     };
   }

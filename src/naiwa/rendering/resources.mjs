@@ -1,5 +1,5 @@
 import { fmt, esc } from '../../presentation/svg/primitives.mjs';
-import { BALL_RADIUS as ballRadius, RESOURCE_UNIT, ballPositionTrack } from '../motion/object.mjs';
+import { BALL_RADIUS as ballRadius, RESOURCE_UNIT, ballPositionTrack, resourceResponseTrack } from '../motion/object.mjs';
 
 // Original lightweight material illustrations: model-space geometry scaled
 // to body envelope, not external image downloads or font-dependent emoji.
@@ -69,28 +69,6 @@ export function resourceGlyph(kind, x, y, size) {
 }
 export const resourceGlyphDefs = materialDefs;
 
-// A triangular response has zero displacement at both physical endpoints.
-// Split only its time representation when an interaction crosses the seam.
-function responseTrack(events, duration, value) {
-  const points = [];
-  let seam = 0;
-  for (const { at, end, direction } of events) {
-    const mid = (at + end) / 2;
-    const peak = direction || 1;
-    for (const [time, amount] of [[at, 0], [mid, peak], [end, 0]]) {
-      if (time <= duration) points.push([time, value(amount)]);
-      else points.push([time - duration, value(amount)]);
-    }
-    if (end > duration) {
-      seam = peak * (duration <= mid
-        ? (duration - at) / (mid - at)
-        : (end - duration) / (end - mid));
-    }
-  }
-  points.sort(([a], [b]) => a - b);
-  return [[0, value(seam)], ...points, [duration, value(seam)]];
-}
-
 export function resourceLayer(s, theme, events = [], duration = 0, track = () => '') {
   const sites = s.resources ?? [];
   const byKind = new Map();
@@ -123,14 +101,19 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
         let motion = '',
           staticBody = shadow + body;
         if (own.length && duration > 0) {
+          const response = r.kind !== 'food' && r.kind !== 'toy'
+            ? resourceResponseTrack(own, duration) : null;
+          const respond = (element, attribute, value, options = {}) =>
+            track(element, attribute, response.points.map(([t, x]) => [t, value(x)]),
+              duration, { ...options, splines: response.splines });
           if (r.kind === 'food') {
             // The graphic represents all remaining units. Each consumed unit
             // reduces aggregate inventory, with a reset only at the SVG loop seam.
             const points = [[0, '1']];
             for (const v of own) {
               points.push(
-                [v.at, fmt(Math.sqrt((v.remaining + 1) / r.remaining))],
-                [v.end, fmt(Math.sqrt(v.remaining / r.remaining))],
+                [v.pushAt, fmt(Math.sqrt((v.remaining + 1) / r.remaining))],
+                [v.reachAt, fmt(Math.sqrt(v.remaining / r.remaining))],
               );
             }
             points.push([duration, points.at(-1)[1]]);
@@ -167,48 +150,45 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
           } else if (r.kind === 'plant') {
             // The stem bends around its root while the pot remains fixed.
             const split = body.indexOf('<g transform="translate(0 -6)');
-            const sway = responseTrack(own, duration, (v) => fmt(-v * Math.atan2(2, 14) * 180 / Math.PI) + ' 0 -6');
+
             motion = '<g class="naiwa-resource-motion">' + shadow + body.slice(0, split) +
-              '<g>' + track('animateTransform', 'transform', sway, duration, { type: 'rotate' }) +
+              '<g>' + respond('animateTransform', 'transform', (v) => fmt(-v * Math.atan2(2, 14) * 180 / Math.PI) + ' 0 -6', { type: 'rotate' }) +
               body.slice(split) + '</g></g>';
           } else if (r.kind === 'book') {
             // The open book stays grounded while a single page turns about
             // its binding. A fully turned page returns to the resting spread.
-            const points = responseTrack(own, duration, (v) => fmt(1 - 2 * Math.abs(v)) + ' 1');
+
             const page = '<g>' +
-              track('animateTransform', 'transform', points, duration, { type: 'scale' }) +
+              respond('animateTransform', 'transform', (v) => fmt(1 - 2 * Math.abs(v)) + ' 1', { type: 'scale' }) +
               '<path d="M0 -13L9 -11V-3L0 -1Z" fill="url(#gift-paper)" stroke="#a59b8c" stroke-width=".35"/>' +
               '<path d="M2 -9L7 -8M2 -6L7 -5" fill="none" stroke="#a59b8c" stroke-width=".8"/></g>';
             motion = '<g class="naiwa-resource-motion">' + shadow + body + page + '</g>';
           } else if (r.kind === 'clothing') {
             // Shear about the ground contact: the hem remains planted while
             // the upper fabric follows the direction of the inspecting actor.
-            const drape = responseTrack(own, duration, (v) =>
-              fmt(-v * Math.atan2(2, 13) * 180 / Math.PI),
-            );
+
             motion = '<g class="naiwa-resource-motion">' + shadow + '<g>' +
-              track('animateTransform', 'transform', drape, duration, { type: 'skewX' }) +
+              respond('animateTransform', 'transform', (v) => fmt(-v * Math.atan2(2, 13) * 180 / Math.PI), { type: 'skewX' }) +
               body + '</g></g>';
           } else if (r.kind === 'facility') {
             // A hinged door reveals the interior without translating the
             // shelter or disturbing its ground contact.
-            const opening = responseTrack(own, duration, (v) => fmt(1 - Math.abs(v)) + ' 1');
+
             const door = '<g transform="translate(-2 0)">' +
               '<path d="M0 0V-7H5V0Z" fill="#66594c"/><g>' +
-              track('animateTransform', 'transform', opening, duration, { type: 'scale' }) +
+              respond('animateTransform', 'transform', (v) => fmt(1 - Math.abs(v)) + ' 1', { type: 'scale' }) +
               doorPanel + '</g></g>';
             motion = '<g class="naiwa-resource-motion">' + shadow +
               body.replace(facilityDoor, door) + '</g>';
           } else if (r.kind === 'keepsake') {
             // A moving specular reflection follows the direction of
             // inspection, confined to the actual metal silhouette.
-            const sweep = responseTrack(own, duration, (v) => fmt(5 * v) + ' 0');
-            const opacity = responseTrack(own, duration, (v) => fmt(Math.abs(v)));
+
             const highlight = '<defs><clipPath id="gift-keepsake-highlight"><path d="' +
               keepsakeOutline + '"/></clipPath></defs>' +
               '<g clip-path="url(#gift-keepsake-highlight)" opacity="0">' +
-              track('animate', 'opacity', opacity, duration) + '<g>' +
-              track('animateTransform', 'transform', sweep, duration, { type: 'translate' }) +
+              respond('animate', 'opacity', (v) => fmt(Math.abs(v))) + '<g>' +
+              respond('animateTransform', 'transform', (v) => fmt(5 * v) + ' 0', { type: 'translate' }) +
               '<path d="M-3 -19H-1L8 1H6Z" fill="#fff5d5" opacity=".65"/></g></g>';
             motion = '<g class="naiwa-resource-motion">' + shadow + body + highlight + '</g>';
           }

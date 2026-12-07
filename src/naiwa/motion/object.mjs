@@ -154,7 +154,7 @@ export function reachTiming(samples, start, end) {
     : { onset: start, peak: (start + end) / 2, source: 'gesture', extension: 0 };
 }
 
-export function alignBallTurns(events, members, duration, manifest, motion, resource, size) {
+export function alignResourceTurns(events, members, manifest, motion, resource, size) {
   const actors = new Map(members.map((m) => [m.id, m]));
   return events.map((event) => {
     const member = actors.get(event.actor);
@@ -163,9 +163,11 @@ export function alignBallTurns(events, members, duration, manifest, motion, reso
     const local = event.localAt, end = local + event.end - event.at;
     const samples = [];
     const scale = size / manifest.unit;
-    const radius = resource.radius * BALL_RADIUS / RESOURCE_UNIT;
-    const ballX = resource.x + event.ballFrom, ballY = resource.y - radius;
+    const rolling = resource.kind === 'toy';
+    const radius = resource.radius * (rolling ? BALL_RADIUS / RESOURCE_UNIT : 1);
+    const objectX = resource.x + (rolling ? event.ballFrom : 0), objectY = resource.y - radius;
     let closest = Infinity, contactTolerance = 0;
+    let contactSeconds = 0, previousTime = local, previousContact = false;
     // Binary search the chronological sampled runs, then inspect only the
     // displayed frames of this native interaction.
     let lo = 0, hi = actions.length;
@@ -179,16 +181,22 @@ export function alignBallTurns(events, members, duration, manifest, motion, reso
       const frames = manifest.frames[clip.file];
       for (const [time, frame] of footageFrames(action)) {
         if (time < local || time >= end) continue;
+        if (previousContact) contactSeconds += Math.max(0, time - previousTime);
+        previousTime = time;
+        previousContact = false;
         const bounds = frames[frame].bounds;
         const x = run.from.x, y = run.from.y;
         const [l, top, rr, bottom] = bounds;
         const raw = visualFacing(run) < 0 ? [-rr, top - bottom, -l, 0] : [l, top - bottom, rr, 0];
         const box = raw.map((v) => v * scale);
-        const dy = Math.max(y + box[1] - ballY, ballY - y - box[3], 0);
+        const dy = Math.max(y + box[1] - objectY, objectY - y - box[3], 0);
         if (dy > radius) continue;
-        const cap = Math.sqrt(Math.max(0, (radius - dy) * (radius + dy)));
+        // The rolling object uses its exact disk; other objects use the
+        // nominal site envelope, not a claimed pixel-accurate silhouette.
+        const cap = rolling ? Math.sqrt(Math.max(0, (radius - dy) * (radius + dy))) : radius;
         const support = event.direction > 0 ? x + box[2] + cap : -x - box[0] + cap;
-        const gap = event.direction * ballX - support;
+        const gap = event.direction * objectX - support;
+        previousContact = gap <= scale / clip.rasterScale;
         if (gap < closest) {
           closest = gap;
           contactTolerance = scale / clip.rasterScale;
@@ -196,6 +204,7 @@ export function alignBallTurns(events, members, duration, manifest, motion, reso
         samples.push([time, support]);
       }
     }
+    if (previousContact) contactSeconds += Math.max(0, end - previousTime);
     const timing = reachTiming(samples, local, end);
     const { localAt, ...rest } = event;
     return {
@@ -205,7 +214,8 @@ export function alignBallTurns(events, members, duration, manifest, motion, reso
       timingSource: timing.source,
       silhouetteExtension: timing.extension,
       contactGap: Number.isFinite(closest) ? Math.max(0, closest) : null,
-      contactMode: closest <= contactTolerance ? 'registered-bounds' : 'nearby',
+      contactMode: closest <= contactTolerance ? (rolling ? 'registered-bounds' : 'site-envelope') : 'nearby',
+      initialContactSeconds: contactSeconds,
     };
   });
 }
@@ -230,7 +240,7 @@ function restrictedCurve(a, b, x, y, lo, hi) {
 
 // Each native turn starts and ends at rest. Uninterrupted transfers
 // use a single smooth trajectory; isolated play has a smooth reversal.
-export function ballPositionTrack(events, duration) {
+function periodicObjectTrack(events, duration, emit) {
   if (!events.length) return { points: [[0, 0], [duration, 0]], splines: [linear] };
   const pieces = [];
   const add = (a, b, x, y) => {
@@ -241,17 +251,7 @@ export function ballPositionTrack(events, duration) {
       if (hi > lo) pieces.push(restrictedCurve(start, end, x, y, lo, hi));
     }
   };
-  for (const v of events) {
-    const { at, end, ballFrom: from, ballTo: to, ballPeak: peak, pushAt, reachAt } = v;
-    add(at, pushAt, from, from);
-    if (from === 0 && to === 0 && peak !== 0) {
-      add(pushAt, reachAt, from, peak);
-      add(reachAt, end, peak, to);
-    } else {
-      add(pushAt, reachAt, from, to);
-      add(reachAt, end, to, to);
-    }
-  }
+  for (const v of events) emit(v, add);
   pieces.sort((a, b) => a.lo - b.lo);
   if (!pieces.length) return { points: [[0, 0], [duration, 0]], splines: [linear] };
   const points = [[0, pieces[0].from]], splines = [];
@@ -274,4 +274,27 @@ export function ballPositionTrack(events, duration) {
   // point rounding; serialize one common seam value.
   points.at(-1)[1] = points[0][1];
   return { points, splines };
+}
+
+export function ballPositionTrack(events, duration) {
+  return periodicObjectTrack(events, duration, (v, add) => {
+    const { at, end, ballFrom: from, ballTo: to, ballPeak: peak, pushAt, reachAt } = v;
+    add(at, pushAt, from, from);
+    if (from === 0 && to === 0 && peak !== 0) {
+      add(pushAt, reachAt, from, peak);
+      add(reachAt, end, peak, to);
+    } else {
+      add(pushAt, reachAt, from, to);
+      add(reachAt, end, to, to);
+    }
+  });
+}
+
+export function resourceResponseTrack(events, duration) {
+  return periodicObjectTrack(events, duration, ({ at, end, pushAt, reachAt, direction }, add) => {
+    const peak = direction || 1;
+    add(at, pushAt, 0, 0);
+    add(pushAt, reachAt, 0, peak);
+    add(reachAt, end, peak, 0);
+  });
 }
