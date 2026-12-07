@@ -1,5 +1,5 @@
 {
-  "snapshot": "695dc2150c3cea0d17f5998b2d5cd4c3e38367469d32efe3e47c7ccd7e9b9136",
+  "snapshot": "f35961d458a87a37b3d0227c5d9fd80de80973d2fe501bf7c202aef45104bd08",
   "views": [
     {
       "instanceAnimationNodes": 506,
@@ -20,11 +20,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 10110298,
-      "expandedBytes": 56001095,
-      "instanceDocumentBytes": 60826226,
+      "expandedBytes": 56001027,
+      "instanceDocumentBytes": 60826159,
       "sharedDocumentBytes": 4380396,
-      "bytes": 56445830,
-      "animatedBytes": 55820291
+      "bytes": 56445763,
+      "animatedBytes": 55820223
     },
     {
       "instanceAnimationNodes": 506,
@@ -45,11 +45,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 10110298,
-      "expandedBytes": 55952133,
-      "instanceDocumentBytes": 60771495,
+      "expandedBytes": 55952121,
+      "instanceDocumentBytes": 60771484,
       "sharedDocumentBytes": 4374634,
-      "bytes": 56396861,
-      "animatedBytes": 55771359
+      "bytes": 56396850,
+      "animatedBytes": 55771347
     },
     {
       "instanceAnimationNodes": 464,
@@ -70,11 +70,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 5502444,
-      "expandedBytes": 47906197,
-      "instanceDocumentBytes": 52742845,
+      "expandedBytes": 47906217,
+      "instanceDocumentBytes": 52742866,
       "sharedDocumentBytes": 4380379,
-      "bytes": 48362466,
-      "animatedBytes": 47726972
+      "bytes": 48362487,
+      "animatedBytes": 47726992
     },
     {
       "instanceAnimationNodes": 464,
@@ -95,11 +95,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 5502444,
-      "expandedBytes": 47857235,
-      "instanceDocumentBytes": 52688114,
+      "expandedBytes": 47857311,
+      "instanceDocumentBytes": 52688191,
       "sharedDocumentBytes": 4374617,
-      "bytes": 48313497,
-      "animatedBytes": 47678040
+      "bytes": 48313574,
+      "animatedBytes": 47678116
     },
     {
       "instanceAnimationNodes": 506,
@@ -121,11 +121,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 4525237,
-      "expandedBytes": 26766099,
-      "instanceDocumentBytes": 31591230,
+      "expandedBytes": 26766031,
+      "instanceDocumentBytes": 31591163,
       "sharedDocumentBytes": 4380396,
-      "bytes": 27210834,
-      "animatedBytes": 26585295
+      "bytes": 27210767,
+      "animatedBytes": 26585227
     },
     {
       "instanceAnimationNodes": 506,
@@ -147,11 +147,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 4525237,
-      "expandedBytes": 26717137,
-      "instanceDocumentBytes": 31536499,
+      "expandedBytes": 26717125,
+      "instanceDocumentBytes": 31536488,
       "sharedDocumentBytes": 4374634,
-      "bytes": 27161865,
-      "animatedBytes": 26536363
+      "bytes": 27161854,
+      "animatedBytes": 26536351
     },
     {
       "instanceAnimationNodes": 464,
@@ -173,11 +173,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 2408556,
-      "expandedBytes": 20381493,
-      "instanceDocumentBytes": 25218141,
+      "expandedBytes": 20381513,
+      "instanceDocumentBytes": 25218162,
       "sharedDocumentBytes": 4380379,
-      "bytes": 20837762,
-      "animatedBytes": 20202268
+      "bytes": 20837783,
+      "animatedBytes": 20202288
     },
     {
       "instanceAnimationNodes": 464,
@@ -199,11 +199,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 2408556,
-      "expandedBytes": 20332531,
-      "instanceDocumentBytes": 25163410,
+      "expandedBytes": 20332607,
+      "instanceDocumentBytes": 25163487,
       "sharedDocumentBytes": 4374617,
-      "bytes": 20788793,
-      "animatedBytes": 20153336
+      "bytes": 20788870,
+      "animatedBytes": 20153412
     },
     {
       "instanceAnimationNodes": 506,
@@ -225,11 +225,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 8155284,
-      "expandedBytes": 46888342,
-      "instanceDocumentBytes": 51713473,
+      "expandedBytes": 46888274,
+      "instanceDocumentBytes": 51713406,
       "sharedDocumentBytes": 4380396,
-      "bytes": 47333077,
-      "animatedBytes": 46707538
+      "bytes": 47333010,
+      "animatedBytes": 46707470
     },
     {
       "instanceAnimationNodes": 506,
@@ -251,11 +251,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 8155284,
-      "expandedBytes": 46839380,
-      "instanceDocumentBytes": 51658742,
+      "expandedBytes": 46839368,
+      "instanceDocumentBytes": 51658731,
       "sharedDocumentBytes": 4374634,
-      "bytes": 47284108,
-      "animatedBytes": 46658606
+      "bytes": 47284097,
+      "animatedBytes": 46658594
     },
     {
       "instanceAnimationNodes": 464,
@@ -277,11 +277,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 4181075,
-      "expandedBytes": 37865959,
-      "instanceDocumentBytes": 42702607,
+      "expandedBytes": 37865979,
+      "instanceDocumentBytes": 42702628,
       "sharedDocumentBytes": 4380379,
-      "bytes": 38322228,
-      "animatedBytes": 37686734
+      "bytes": 38322249,
+      "animatedBytes": 37686754
     },
     {
       "instanceAnimationNodes": 464,
@@ -303,11 +303,11 @@
       "uniqueImages": 81,
       "imageOccurrences": 380,
       "heroBytes": 4181075,
-      "expandedBytes": 37816997,
-      "instanceDocumentBytes": 42647876,
+      "expandedBytes": 37817073,
+      "instanceDocumentBytes": 42647953,
       "sharedDocumentBytes": 4374617,
-      "bytes": 38273259,
-      "animatedBytes": 37637802
+      "bytes": 38273336,
+      "animatedBytes": 37637878
     },
     {
       "instanceAnimationNodes": 502,
@@ -328,11 +328,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 6440513,
-      "expandedBytes": 59826537,
-      "instanceDocumentBytes": 64653173,
+      "expandedBytes": 59826469,
+      "instanceDocumentBytes": 64653106,
       "sharedDocumentBytes": 4382701,
-      "bytes": 60270472,
-      "animatedBytes": 59656197
+      "bytes": 60270405,
+      "animatedBytes": 59656129
     },
     {
       "instanceAnimationNodes": 502,
@@ -353,11 +353,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 6440513,
-      "expandedBytes": 59777573,
-      "instanceDocumentBytes": 64598438,
+      "expandedBytes": 59777561,
+      "instanceDocumentBytes": 64598427,
       "sharedDocumentBytes": 4376937,
-      "bytes": 60221501,
-      "animatedBytes": 59607265
+      "bytes": 60221490,
+      "animatedBytes": 59607253
     },
     {
       "instanceAnimationNodes": 566,
@@ -378,11 +378,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 9576927,
-      "expandedBytes": 62918311,
-      "instanceDocumentBytes": 67749077,
+      "expandedBytes": 62918331,
+      "instanceDocumentBytes": 67749098,
       "sharedDocumentBytes": 4382684,
-      "bytes": 63366393,
-      "animatedBytes": 62738826
+      "bytes": 63366414,
+      "animatedBytes": 62738846
     },
     {
       "instanceAnimationNodes": 566,
@@ -403,11 +403,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 9576927,
-      "expandedBytes": 62869347,
-      "instanceDocumentBytes": 67694342,
+      "expandedBytes": 62869423,
+      "instanceDocumentBytes": 67694419,
       "sharedDocumentBytes": 4376920,
-      "bytes": 63317422,
-      "animatedBytes": 62689894
+      "bytes": 63317499,
+      "animatedBytes": 62689970
     },
     {
       "instanceAnimationNodes": 502,
@@ -429,11 +429,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 2997837,
-      "expandedBytes": 28114002,
-      "instanceDocumentBytes": 32940638,
+      "expandedBytes": 28113934,
+      "instanceDocumentBytes": 32940571,
       "sharedDocumentBytes": 4382701,
-      "bytes": 28557937,
-      "animatedBytes": 27943662
+      "bytes": 28557870,
+      "animatedBytes": 27943594
     },
     {
       "instanceAnimationNodes": 502,
@@ -455,11 +455,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 2997837,
-      "expandedBytes": 28065038,
-      "instanceDocumentBytes": 32885903,
+      "expandedBytes": 28065026,
+      "instanceDocumentBytes": 32885892,
       "sharedDocumentBytes": 4376937,
-      "bytes": 28508966,
-      "animatedBytes": 27894730
+      "bytes": 28508955,
+      "animatedBytes": 27894718
     },
     {
       "instanceAnimationNodes": 566,
@@ -481,11 +481,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 3964422,
-      "expandedBytes": 26288617,
-      "instanceDocumentBytes": 31119383,
+      "expandedBytes": 26288637,
+      "instanceDocumentBytes": 31119404,
       "sharedDocumentBytes": 4382684,
-      "bytes": 26736699,
-      "animatedBytes": 26109132
+      "bytes": 26736720,
+      "animatedBytes": 26109152
     },
     {
       "instanceAnimationNodes": 566,
@@ -507,11 +507,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 3964422,
-      "expandedBytes": 26239653,
-      "instanceDocumentBytes": 31064648,
+      "expandedBytes": 26239729,
+      "instanceDocumentBytes": 31064725,
       "sharedDocumentBytes": 4376920,
-      "bytes": 26687728,
-      "animatedBytes": 26060200
+      "bytes": 26687805,
+      "animatedBytes": 26060276
     },
     {
       "instanceAnimationNodes": 502,
@@ -533,11 +533,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 5200513,
-      "expandedBytes": 49975208,
-      "instanceDocumentBytes": 54801844,
+      "expandedBytes": 49975140,
+      "instanceDocumentBytes": 54801777,
       "sharedDocumentBytes": 4382701,
-      "bytes": 50419143,
-      "animatedBytes": 49804868
+      "bytes": 50419076,
+      "animatedBytes": 49804800
     },
     {
       "instanceAnimationNodes": 502,
@@ -559,11 +559,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 5200513,
-      "expandedBytes": 49926244,
-      "instanceDocumentBytes": 54747109,
+      "expandedBytes": 49926232,
+      "instanceDocumentBytes": 54747098,
       "sharedDocumentBytes": 4376937,
-      "bytes": 50370172,
-      "animatedBytes": 49755936
+      "bytes": 50370161,
+      "animatedBytes": 49755924
     },
     {
       "instanceAnimationNodes": 566,
@@ -585,11 +585,11 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 7232786,
-      "expandedBytes": 49550042,
-      "instanceDocumentBytes": 54380808,
+      "expandedBytes": 49550062,
+      "instanceDocumentBytes": 54380829,
       "sharedDocumentBytes": 4382684,
-      "bytes": 49998124,
-      "animatedBytes": 49370557
+      "bytes": 49998145,
+      "animatedBytes": 49370577
     },
     {
       "instanceAnimationNodes": 566,
@@ -611,19 +611,19 @@
       "uniqueImages": 80,
       "imageOccurrences": 380,
       "heroBytes": 7232786,
-      "expandedBytes": 49501078,
-      "instanceDocumentBytes": 54326073,
+      "expandedBytes": 49501154,
+      "instanceDocumentBytes": 54326150,
       "sharedDocumentBytes": 4376920,
-      "bytes": 49949153,
-      "animatedBytes": 49321625
+      "bytes": 49949230,
+      "animatedBytes": 49321701
     }
   ],
   "animated": {
     "surfaces": 336,
     "documents": 336,
     "sharedSurfaces": 0,
-    "independentBytes": 1023531966,
-    "bytes": 1020117496
+    "independentBytes": 1023532062,
+    "bytes": 1020117592
   },
   "traces": {
     "documents": 32,
