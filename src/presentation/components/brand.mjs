@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { resolveEditorialBrand, socialBrand } from '../icons/catalog.mjs';
+import { nativeBrandColor, resolveEditorialBrand, socialBrand } from '../icons/catalog.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
 import {
@@ -427,9 +427,14 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
     b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '"/>';
     return svg(w, h, 'One world of mathematical structures', b);
   }
-  // The existing catalog is the only brand-icon authority. The globe is the generic website mark.
-  function brandMark(kind, href, x, y, size, color) {
-    const brand = resolveEditorialBrand(kind, href);
+  // Render native artwork in one optical slot; unknown providers retain a generic globe.
+  function brandMark(brand, x, y, size, color) {
+    if (brand.nativeSvg)
+      return brand.nativeSvg.replace(
+        '<svg ',
+        '<svg x="' + fmt(x) + '" y="' + fmt(y) + '" width="' + fmt(size) +
+          '" height="' + fmt(size) + '" ',
+      );
     if (brand.path)
       return (
         '<g transform="translate(' +
@@ -466,7 +471,10 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
       label: v.label || socialBrand(v.provider, v.url).label,
     })),
   ].filter((v) => v.url);
-  const uniqueLinks = [...new Map(identityLinks.map((v) => [v.url, v])).values()];
+  const uniqueLinks = [...new Map(identityLinks.map((v) => [v.url, v])).values()].map((v) => ({
+    ...v,
+    artwork: resolveEditorialBrand(v.kind, v.url),
+  }));
   const linkKey = (v) =>
     'link-' +
     crypto
@@ -478,16 +486,7 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
     const t = themes[theme],
       w = Math.ceil(Math.min(308, 46 + units(v.label) * 15)),
       h = 34;
-    const accent =
-      v.kind === 'orcid'
-        ? theme === 'dark'
-          ? '#B6D65D'
-          : '#547C12'
-        : v.brand === 'huggingface'
-          ? theme === 'dark'
-            ? '#F5CA66'
-            : '#916612'
-          : t.accent;
+    const accent = nativeBrandColor(v.artwork, t);
     let b =
       '<rect x=".7" y=".7" width="' +
       (w - 1.4) +
@@ -498,7 +497,7 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
       '" stroke="' +
       t.line +
       '" stroke-opacity=".32"/>';
-    b += brandMark(v.kind, v.url, 10, 8, 18, accent);
+    b += brandMark(v.artwork, 10, 8, 18, accent);
     b += fitText(36, 22.5, v.label, 15, t.ink, w - 46, { weight: 600 });
     return svg(w, h, v.label, b);
   }

@@ -2,6 +2,11 @@ import { readFileSync } from 'node:fs';
 const catalog = JSON.parse(
   readFileSync(new URL('../../../assets/icons/simple-icons.json', import.meta.url), 'utf8'),
 );
+// First-party favicon from the personal website repository; kept local for offline rendering.
+const personalWebsiteIcon = readFileSync(
+  new URL('../../../assets/icons/personal-website.svg', import.meta.url),
+  'utf8',
+).trim();
 const brands = new Map(
   catalog.icons.map(([slug, title, hex, path]) => [slug, { slug, title, hex, path }]),
 );
@@ -71,5 +76,36 @@ export const resolveEditorialBrand = (kind, styleSeed = '') => {
       ? { accent: '#' + icon.hex, iconKey: icon.slug }
       : {}),
     path: brands.get(semantic.iconKey || (kind === 'social' ? icon?.slug : ''))?.path || '',
+    nativeColor: icon ? '#' + icon.hex : null,
+    nativeSvg: kind === 'website' ? personalWebsiteIcon : null,
   };
 };
+
+// Preserve the source brand color whenever it is legible. Project only the
+// luminance toward the theme foreground when the icon needs more contrast.
+const linearRgb = (hex) =>
+  [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+const luminance = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+const srgb = (v) => (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+export function nativeBrandColor(brand, theme) {
+  if (!brand.nativeColor) return theme.ink;
+  const rgb = linearRgb(brand.nativeColor);
+  const background = luminance(linearRgb(theme.quiet));
+  const light = luminance(rgb);
+  const contrast = (Math.max(light, background) + 0.05) / (Math.min(light, background) + 0.05);
+  if (contrast >= 3) return brand.nativeColor;
+  const ink = linearRgb(theme.ink);
+  const foreground = luminance(ink);
+  // Monochrome marks use their usual reversed foreground on dark surfaces.
+  if (Math.max(...rgb) - Math.min(...rgb) < 0.01) return theme.ink;
+  const target = foreground > background ? 3 * (background + 0.05) - 0.05 : (background + 0.05) / 3 - 0.05;
+  const weight = Math.min(1, Math.max(0, (target - light) / (foreground - light)));
+  return '#' + rgb.map((v, i) => {
+    const value = srgb(v + (ink[i] - v) * weight) * 255;
+    return Math.min(255, Math.max(0, foreground > background ? Math.ceil(value) : Math.floor(value)))
+      .toString(16).padStart(2, '0');
+  }).join('');
+}
