@@ -396,15 +396,11 @@ export function planColony({
   const residents = homes.map((home) => {
     const stream = randomStream(seed + '|resident|' + home.role),
       { geometry: g, home: spawn } = home;
-    // An authored illustration has its own image clock. Keep its resident
-    // in that document: a portal into another image could show two copies
-    // when their independent playback clocks drift. Chapter patrols retain
-    // their existing expanded, physically reachable habitat.
-    const domain = home.entry.chapter
-      ? surfaces.filter(
-          (s) => s !== home && !s.home && s.scope === home.scope && !s.entry.depth,
-        )
-      : [];
+    // An unopened details element cannot display its resident. Public
+    // patrols use the chapter's expanded, physically reachable habitat.
+    const domain = surfaces.filter(
+      (s) => s !== home && !s.home && s.scope === home.scope && !s.entry.depth,
+    );
     const residentWeight = (s) =>
       (interest(s, home, model.activity) * (1 + Math.log1p(slotCounts.get(s.name) || 0))) /
       ((work.get(s) + 2 * gapDuration(home.entry, s.entry) + model.restTime) *
