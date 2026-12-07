@@ -1,7 +1,7 @@
 {
   "version": 5,
   "hubHash": "573a941711807e5168e8fc96756e3a6ebf60f1ab939321f06e0fe818a3111f5a",
-  "sourceHash": "2268966e46e33b7bc64b3796d18750f0f1e1d4f4f8b1be2257ca6b2f4d0a10a5",
+  "sourceHash": "5ff9114ffed82f67936e66abaf0c033d8829cd73d31097e1544e68500f0746f7",
   "snapshot": {
     "date": "2026-12-07",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
@@ -85,7 +85,7 @@
       "stars": 13,
       "forks": 4,
       "active30": 3,
-      "contributions365": 2414,
+      "contributions365": 2435,
       "activeDays365": 51,
       "releases": 4,
       "externalPullRequests": 0
@@ -444,7 +444,7 @@
         "following": 8,
         "publicRepos": 14,
         "createdAt": "2025-03-13T09:21:31Z",
-        "updatedAt": "2026-12-06T06:42:22Z",
+        "updatedAt": "2026-12-07T11:26:03Z",
         "social": [
           {
             "provider": "generic",
@@ -721,7 +721,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-07T10:03:22Z",
+            "pushedAt": "2026-12-07T11:58:30Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -3465,7 +3465,22 @@
           ]
         }
       ],
-      "publications": []
+      "publications": [
+        {
+          "sources": [
+            "orcid"
+          ],
+          "putCode": 235820578,
+          "title": "Role Consistency in Role-Playing Agents: A Survey of Evaluation, Memory, Reasoning, Alignment, and Safety",
+          "subtitle": "",
+          "journal": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+          "type": "conference-paper",
+          "date": "2026",
+          "year": 2026,
+          "url": "https://doi.org/10.18653/2026.findings-emnlp.625",
+          "doi": "10.18653/2026.findings-emnlp.625"
+        }
+      ]
     },
     "openSource": {
       "collaboration": {
@@ -3499,7 +3514,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8802,
+            "stars": 8803,
             "commits": 3,
             "pullRequests": 5,
             "reviews": 0,
@@ -3510,7 +3525,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50600,
+            "stars": 50606,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -3521,7 +3536,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29274,
+            "stars": 29275,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -3532,7 +3547,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19404,
+            "stars": 19405,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3543,7 +3558,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 95044,
+            "stars": 95049,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3565,7 +3580,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24885,
+            "stars": 24886,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -3580,7 +3595,7 @@
         "from": "2025-12-08T00:00:00.000Z",
         "to": "2026-12-07T23:59:59.000Z",
         "summary": {
-          "total": 2414,
+          "total": 2435,
           "activeDays": 51,
           "maxDay": 491,
           "longestStreak": 15
@@ -5044,7 +5059,7 @@
           ],
           [
             "2026-12-07",
-            169
+            190
           ]
         ]
       },
@@ -6707,9 +6722,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.9006359881970817,
-            "entropy": 0.9842870341852968,
-            "targetCoverage": 0.9374859254696475
+            "coverage": 0.9006319080091157,
+            "entropy": 0.9842845915020937,
+            "targetCoverage": 0.937485534640335
           },
           "languages": {
             "count": 1,
@@ -6726,7 +6741,7 @@
           "recentRepositories": {
             "count": 6,
             "coverage": 0.9761043162783734,
-            "entropy": 0.9240370047831951,
+            "entropy": 0.9240370047831952,
             "targetCoverage": 0.9278459207653112
           },
           "contributorProjects": {
@@ -6754,10 +6769,10 @@
             "targetCoverage": 0.9348496630527777
           },
           "publications": {
-            "count": 0,
-            "coverage": 0,
+            "count": 1,
+            "coverage": 1,
             "entropy": 0,
-            "targetCoverage": 0
+            "targetCoverage": 0.78
           },
           "writing": {
             "count": 0,
@@ -6837,7 +6852,9 @@
             "v1.0"
           ]
         ],
-        "publications": [],
+        "publications": [
+          235820578
+        ],
         "writing": [],
         "longView": [
           "math_modeling-agent",
@@ -6851,5 +6868,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-07T10:04:18.875Z"
+  "generatedAt": "2026-12-07T12:00:18.075Z"
 }
