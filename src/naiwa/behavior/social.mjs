@@ -28,30 +28,40 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     if (!idle.has(span.clip)) return [];
     const surface = plans.get(member).get(name),
       segments = surface.segments;
-    const local = mod(lo + member.phase, total),
-      end = local + hi - lo;
-    let left = 0,
-      right = segments.length;
-    while (left < right) {
-      const mid = (left + right) >> 1,
-        v = segments[mid];
-      if (v.at + v.duration <= local + EPS) left = mid + 1;
-      else right = mid;
-    }
     const slots = [];
-    for (let i = left; i < segments.length; i++) {
-      const v = segments[i];
-      if (v.at >= end - EPS) break;
-      if (locked.has(v) || !idle.has(v.clip)) continue;
-      let a = Math.max(local, v.at),
-        b = Math.min(end, v.at + v.duration);
-      // Preserve the native frontal resting frame at the resident seam.
-      if (member.home === name) {
-        if (v.at < EPS) a = Math.max(a, clips[v.clip].duration);
-        if (v.at + v.duration >= total - EPS) b = Math.min(b, total - clips[v.clip].duration);
+    for (let cursor = lo; cursor < hi - EPS;) {
+      const local = mod(cursor + member.phase, total);
+      const length = Math.min(hi - cursor, total - local);
+      if (length <= EPS) break;
+      const end = local + length;
+      let left = 0;
+      let right = segments.length;
+      while (left < right) {
+        const mid = (left + right) >> 1;
+        const v = segments[mid];
+        if (v.at + v.duration <= local + EPS) left = mid + 1;
+        else right = mid;
       }
-      if (b - a > EPS)
-        slots.push({ member, surface, v, local: a, lo: lo + a - local, hi: lo + b - local });
+      for (let i = left; i < segments.length; i++) {
+        const v = segments[i];
+        if (v.at >= end - EPS) break;
+        if (locked.has(v) || !idle.has(v.clip)) continue;
+        if (
+          v.from.x !== v.to.x || v.from.y !== v.to.y ||
+          v.from.angle !== v.to.angle || v.from.face !== v.to.face ||
+          v.from.angle !== 0
+        ) continue;
+        let a = Math.max(local, v.at);
+        let b = Math.min(end, v.at + v.duration);
+        // The resident must retain its native pose at the periodic seam.
+        if (member.home === name) {
+          if (v.at < EPS) a = Math.max(a, clips[v.clip].duration);
+          if (v.at + v.duration >= total - EPS) b = Math.min(b, total - clips[v.clip].duration);
+        }
+        if (b - a > EPS)
+          slots.push({ member, surface, v, local: a, lo: cursor + a - local, hi: cursor + b - local });
+      }
+      cursor += length;
     }
     return slots;
   };
@@ -122,7 +132,7 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     const use = store.get(id);
     use.set(key, (use.get(key) || 0) + 1);
   };
-  const apply = (plan, source, kind) => {
+  const apply = (plan, source, kind, conversation, turn) => {
     const { surface, v, pieces, occupied, member, time, gesture } = plan;
     surface.segments.splice(surface.segments.indexOf(v), 1, ...pieces);
     for (const piece of occupied) locked.add(piece);
@@ -141,6 +151,8 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
       sequence: gesture.sequence,
       duration: gesture.duration,
       kind,
+      conversation,
+      turn,
     });
   };
   const select = (slot, source, window, reply) => {
@@ -179,48 +191,115 @@ export function applySocialGestures(members, total, clips, policy, socialGraph, 
     }
     return chosen;
   };
+  // Index actual encounter intervals by their speaker and surface. A
+  // conversation may recruit a third actor only through a real contact.
+  const contacts = new Map(members.map((m) => [m, new Map()]));
+  for (const window of windows) {
+    for (const member of [window.A, window.B]) {
+      const surfaces = contacts.get(member);
+      if (!surfaces.has(window.surface)) surfaces.set(window.surface, []);
+      surfaces.get(window.surface).push(window);
+    }
+  }
+  const used = new WeakSet();
+  const minimum = (slot) => policy.minGesture.get(slot.v.clip) ?? Infinity;
+  const delay = (member, name, slack) => {
+    const disposition = policy.dispositions.get(member.identity) ?? policy.dispositions.get(null);
+    const rank = policy.surfaceSocial.get(name) ?? policy.activity.rank;
+    const mean = policy.gaitPeriod / Math.exp(disposition.social + 2 * rank - 1);
+    return Math.min(Math.max(0, slack), -Math.log(Math.max(Number.EPSILON, random())) * mean);
+  };
+  const optionsFor = (speaker, name, from, until, prior) => {
+    const options = [];
+    for (const e of contacts.get(speaker).get(name) ?? []) {
+      // A listener must already be present when the previous motion begins.
+      if (e.lo > from + EPS || e.hi <= until + EPS) continue;
+      const listener = e.A === speaker ? e.B : e.A;
+      const span = e.A === speaker ? e.b : e.a;
+      for (const slot of free(listener, span, name, until, e.hi)) {
+        if (slot.lo > until + EPS || slot.hi - slot.lo + EPS < minimum(slot)) continue;
+        const latency = delay(listener, name, slot.hi - slot.lo - minimum(slot));
+        const time = slot.lo + latency;
+        const gesture = select(slot, speaker, slot.hi - time, prior);
+        const plan = gesture && prepare(slot, time, gesture);
+        if (plan) options.push({ e, plan, listener });
+      }
+    }
+    return options;
+  };
+
+  let conversation = 0;
   for (const e of windows.sort((a, b) => b.hi - b.lo - (a.hi - a.lo))) {
-    const A = free(e.A, e.a, e.surface, e.lo, e.hi),
-      B = free(e.B, e.b, e.surface, e.lo, e.hi);
-    let joint = null,
-      i = 0,
-      j = 0;
+    if (used.has(e)) continue;
+    const A = free(e.A, e.a, e.surface, e.lo, e.hi);
+    const B = free(e.B, e.b, e.surface, e.lo, e.hi);
+    let joint = null;
+    let i = 0, j = 0;
     while (i < A.length && j < B.length) {
-      const a = A[i],
-        b = B[j],
-        lo = Math.max(a.lo, b.lo),
-        hi = Math.min(a.hi, b.hi);
+      const a = A[i], b = B[j];
+      const lo = Math.max(a.lo, b.lo), hi = Math.min(a.hi, b.hi);
       if (hi - lo > EPS && (!joint || hi - lo > joint.hi - joint.lo)) joint = { a, b, lo, hi };
       if (a.hi < b.hi - EPS) i++;
       else if (b.hi < a.hi - EPS) j++;
-      else {
-        i++;
-        j++;
-      }
+      else { i++; j++; }
     }
     if (joint) {
-      const { a, b, lo, hi } = joint,
-        span = hi - lo;
-      const ga = select(a, e.B, span - (policy.minGesture.get(b.v.clip) ?? Infinity)),
-        gb = ga && select(b, e.A, span - ga.duration, ga);
-      if (ga && gb) {
-        const first = prepare(a, lo, ga),
-          second = prepare(b, lo + ga.duration, gb);
-        if (first && second) {
-          apply(first, e.B, 'initiate');
-          apply(second, e.A, 'respond');
-          continue;
+      const { a, b, lo, hi } = joint;
+      // Initiator order follows the available window, not member ID.
+      const [firstSlot, secondSlot] = random() < 0.5 ? [a, b] : [b, a];
+      const ga = select(firstSlot, secondSlot.member, hi - lo - minimum(secondSlot));
+      const replyAt = ga && lo + ga.duration +
+        delay(secondSlot.member, e.surface, hi - lo - ga.duration - minimum(secondSlot));
+      const gb = ga && select(secondSlot, firstSlot.member, hi - replyAt, ga);
+      const first = ga && prepare(firstSlot, lo, ga);
+      const second = gb && prepare(secondSlot, replyAt, gb);
+      if (first && second) {
+        const id = conversation++;
+        apply(first, secondSlot.member, 'initiate', id, 0);
+        apply(second, firstSlot.member, 'respond', id, 1);
+        used.add(e);
+        const participants = new Set([firstSlot.member, secondSlot.member]);
+        let speaker = secondSlot.member;
+        let previous = second;
+        let turn = 2;
+        // Each continuation consumes real stationary time. The probability
+        // decays with elapsed conversation effort; no fixed turn quota.
+        const origin = lo;
+        while (previous.time + previous.gesture.duration < total - EPS) {
+          const until = previous.time + previous.gesture.duration;
+          const temperament = policy.dispositions.get(speaker.identity) ?? policy.dispositions.get(null);
+          const rank = policy.surfaceSocial.get(e.surface) ?? policy.activity.rank;
+          const propensity = Math.exp(temperament.social + 2 * rank - 1);
+          if (random() >= Math.exp(-(until - origin) / (policy.restTime * propensity))) break;
+          const candidates = optionsFor(speaker, e.surface, previous.time, until, previous.gesture);
+          if (!candidates.length) break;
+          // Favor a nearby new participant without forcing an interaction.
+          let selected = null, best = -Infinity;
+          for (const candidate of candidates) {
+            const wait = candidate.plan.time - until;
+            const novelty = participants.has(candidate.listener) ? 1 : 2;
+            const weight = novelty / (1 + wait / policy.gaitPeriod);
+            const score = Math.log(weight) - Math.log(-Math.log(Math.max(Number.EPSILON, random())));
+            if (score > best) { selected = candidate; best = score; }
+          }
+          apply(selected.plan, speaker, 'respond', id, turn++);
+          used.add(selected.e);
+          participants.add(selected.listener);
+          speaker = selected.listener;
+          previous = selected.plan;
         }
+        continue;
       }
     }
     const singles = [...A.map((a) => [a, e.B]), ...B.map((b) => [b, e.A])].sort(
       (a, b) => b[0].hi - b[0].lo - (a[0].hi - a[0].lo),
     );
     for (const [slot, source] of singles) {
-      const g = select(slot, source, slot.hi - slot.lo),
-        plan = g && prepare(slot, slot.lo, g);
+      const g = select(slot, source, slot.hi - slot.lo);
+      const plan = g && prepare(slot, slot.lo, g);
       if (plan) {
-        apply(plan, source, 'acknowledge');
+        apply(plan, source, 'acknowledge', conversation++, 0);
+        used.add(e);
         break;
       }
     }
