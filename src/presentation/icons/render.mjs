@@ -13,7 +13,7 @@ export const octicon = (name, x, y, size, color) =>
   ' ' +
   fmt(y) +
   ') scale(' +
-  fmt(size / 16) +
+  size / 16 +
   ')" fill="' +
   color +
   '">' +
@@ -23,16 +23,16 @@ export const octicon = (name, x, y, size, color) =>
 export function createIconRenderer() {
   const nativeIconName = (name, theme) => 'native-' + name + '-' + theme + '.svg';
   const nativeIconArt = (name, theme) => {
-    const { iconSize, inlineGlyphInset, inlineGlyphLift } = PROFILE_NATIVE_LAYOUT;
+    const { iconSize } = PROFILE_NATIVE_LAYOUT;
     return svg(
       iconSize,
       iconSize,
       name,
       octicon(
         name,
-        inlineGlyphInset,
-        inlineGlyphInset - inlineGlyphLift,
-        iconSize - 2 * inlineGlyphInset,
+        0,
+        0,
+        iconSize,
         nativePalette[theme][iconTone[name] || 'muted'],
       ),
     );

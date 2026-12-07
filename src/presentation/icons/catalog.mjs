@@ -4,10 +4,11 @@ const catalog = JSON.parse(
 );
 // Native multicolor artwork is vendored so rendering never depends on the network.
 const nativeArtwork = new Map(
-  ['personal-website', 'huggingface', 'orcid'].map((slug) => [
-    slug,
-    readFileSync(new URL('../../../assets/icons/' + slug + '.svg', import.meta.url), 'utf8').trim(),
-  ]),
+  [
+    ['personal-website', new URL('../../../assets/icons/personal-website.svg', import.meta.url)],
+    ['huggingface', new URL('../../../assets/icons/huggingface.svg', import.meta.url)],
+    ['orcid', new URL('../../../assets/icons/orcid.svg', import.meta.url)],
+  ].map(([slug, source]) => [slug, readFileSync(source, 'utf8').trim()]),
 );
 const monochromeBrands = new Set(['github', 'patreon', 'x']);
 const brands = new Map(

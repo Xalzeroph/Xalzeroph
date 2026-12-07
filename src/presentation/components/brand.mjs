@@ -445,24 +445,14 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
         ' ' +
         fmt(y) +
         ') scale(' +
-        fmt(size / 24) +
+        size / 24 +
         ')"><path d="' +
         esc(brand.path) +
         '" fill="' +
         color +
         '"/></g>'
       );
-    return (
-      '<g transform="translate(' +
-      fmt(x) +
-      ' ' +
-      fmt(y) +
-      ') scale(' +
-      fmt(size / 24) +
-      ')" fill="none" stroke="' +
-      color +
-      '" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20M4.5 6.5h15M4.5 17.5h15"/></g>'
-    );
+    return octicon('globe', x, y, size, color);
   }
   const identityLinks = [
     { label: 'Personal Website', url: I.blog, kind: 'website' },
@@ -487,22 +477,27 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
       .slice(0, 16);
   function linkBadge(v, theme) {
     const t = themes[theme],
-      w = Math.ceil(Math.min(308, 46 + units(v.label) * 15)),
-      h = 34;
+      { brandGlyphSize: size, brandRail: rail } = PROFILE_NATIVE_LAYOUT,
+      h = rail.height,
+      labelX = rail.padding + size + rail.gap,
+      w = Math.ceil(labelX + units(v.label) * rail.fontSize + rail.padding);
     const accent = nativeBrandColor(v.artwork, t, theme);
     let b =
       '<rect x=".7" y=".7" width="' +
       (w - 1.4) +
-      '" height="32.6" rx="7" fill="' +
+      '" height="' +
+      fmt(h - 1.4) +
+      '" rx="' +
+      rail.radius +
+      '" fill="' +
       t.quiet +
       '" fill-opacity="' +
       (theme === 'dark' ? '.24' : '.38') +
       '" stroke="' +
       t.line +
       '" stroke-opacity=".32"/>';
-    const size = PROFILE_NATIVE_LAYOUT.brandGlyphSize;
-    b += brandMark(v.artwork, 19 - size / 2, (h - size) / 2, size, accent);
-    b += fitText(36, 22.5, v.label, 15, t.ink, w - 46, { weight: 600 });
+    b += brandMark(v.artwork, rail.padding, (h - size) / 2, size, accent);
+    b += fitText(labelX, h / 2 + rail.fontSize * 0.35, v.label, rail.fontSize, t.ink, w - labelX - rail.padding, { weight: 600 });
     return svg(w, h, v.label, b);
   }
   function identityRail() {
@@ -515,7 +510,7 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
         linkKey(v) +
         '-dark.svg"><img src="./assets/atelier/' +
         linkKey(v) +
-        '-light.svg" height="34" align="absmiddle" alt="' +
+        '-light.svg" height="' + PROFILE_NATIVE_LAYOUT.brandRail.height + '" align="absmiddle" alt="' +
         esc(v.label) +
         '"></picture></a>',
     );
@@ -573,9 +568,10 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
   const navKey = (l, id) => 'nav-' + l + '-' + id;
   function navigationBadge(l, id, label, theme) {
     const t = domainTheme(theme, PROFILE_SECTIONS.find((v) => v.id === id)?.domain || id),
-      w = Math.ceil(43 + units(label) * 15),
-      h = 29,
-      size = PROFILE_NATIVE_LAYOUT.navigationGlyphSize;
+      { navigationGlyphSize: size, navigationRail: rail } = PROFILE_NATIVE_LAYOUT,
+      h = rail.height,
+      labelX = rail.padding + size + rail.gap,
+      w = Math.ceil(labelX + units(label) * rail.fontSize + rail.endPadding);
     const glyph = {
       works: 'repo',
       contributions: 'git-branch',
@@ -585,8 +581,8 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
       english: 'globe',
       chinese: 'globe',
     }[id];
-    let b = octicon(glyph, 15 - size / 2, (h - size) / 2, size, t.accent);
-    b += text(30, 20, label, 15, t.ink, { weight: 550 });
+    let b = octicon(glyph, rail.padding, (h - size) / 2, size, t.accent);
+    b += fitText(labelX, h / 2 + rail.fontSize * 0.35, label, rail.fontSize, t.ink, w - labelX - rail.endPadding, { weight: 550 });
     b += line(4, h - 1, w - 4, h - 1, t.line, 0.6, 0.45);
     return svg(w, h, label, b);
   }
@@ -599,7 +595,7 @@ export function createBrandRenderer(model, astronomy, icons, assets) {
       k +
       '-dark.svg"><img src="./assets/atelier/' +
       k +
-      '-light.svg" height="29" align="absmiddle" alt="' +
+      '-light.svg" height="' + PROFILE_NATIVE_LAYOUT.navigationRail.height + '" align="absmiddle" alt="' +
       esc(label) +
       '"></picture></a>'
     );
