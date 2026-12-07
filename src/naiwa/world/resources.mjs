@@ -27,6 +27,41 @@ function availableFood(activeSources, stock) {
     .sort((a, b) => Number(a.slice(5)) - Number(b.slice(5)));
 }
 
+// The same layout feasibility determines assignment and final drawing.
+function reachableLayout(g, count) {
+  if (!count || g.floor < g.height) return [];
+  const cell = (g.hi - g.lo) / count;
+  const radius = Math.min(g.halfWidth / 2, cell / 4, (g.floor - g.ceiling) / 5);
+  if (!(radius > 0)) return [];
+  const lo = g.lo + g.halfWidth, hi = g.hi - g.halfWidth;
+  if (hi < lo) return [];
+  const reach = g.halfWidth + radius;
+  const result = [];
+  for (let i = 0; i < count; i++) {
+    const a = g.lo + cell * i + radius, b = g.lo + cell * (i + 1) - radius;
+    const center = (a + b) / 2;
+    let x, cost = Infinity;
+    for (const side of [-1, 1]) {
+      const lower = Math.max(a, lo - side * reach);
+      const upper = Math.min(b, hi - side * reach);
+      if (upper < lower) continue;
+      const candidate = Math.max(lower, Math.min(upper, center));
+      const delta = Math.abs(candidate - center);
+      if (delta < cost) { x = candidate; cost = delta; }
+    }
+    if (x === undefined) return [];
+    const perches = [-1, 1].flatMap((side) => {
+      const perch = x + side * reach;
+      return perch >= lo - Number.EPSILON * Math.max(1, Math.abs(lo)) &&
+        perch <= hi + Number.EPSILON * Math.max(1, Math.abs(hi))
+        ? [{ perch: Math.max(lo, Math.min(hi, perch)), gaze: -side }] : [];
+    });
+    if (!perches.length) return [];
+    result.push({ x, y: g.floor, radius, reach, perches });
+  }
+  return result;
+}
+
 function layoutResources(s, inventory, date, activeSources, units, { exposure, personal }) {
   const entries = resourceKinds(inventory).flatMap((item) => {
       if (item.kind !== 'food') return [item];
@@ -43,29 +78,14 @@ function layoutResources(s, inventory, date, activeSources, units, { exposure, p
         : [];
     }),
     g = s.geometry;
-  if (!entries.length || g.floor < g.height) return [];
-  // Disjoint object footprints on a shared reachable ground rail. Actors retain the original collision reservations.
-  const span = g.hi - g.lo,
-    cell = span / entries.length;
-  const radius = Math.min(g.halfWidth / 2, cell / 4, (g.floor - g.ceiling) / 5);
-  if (!(radius > 0)) return [];
+  const positions = reachableLayout(g, entries.length);
+  if (!positions.length) return [];
   return entries.map((item, i) => {
-    const x = g.lo + cell * (i + 0.5),
-      reach = g.halfWidth + radius;
     const age = Math.max(0, (Date.parse(date) - Date.parse(item.first)) / 86400000);
     return {
       ...item,
       growth: item.kind === 'plant' ? 1 - 1 / (1 + age + item.count) : null,
-      x,
-      y: g.floor,
-      radius,
-      perches: [-1, 1].flatMap((side) => {
-        const perch = x + side * reach;
-        return perch >= g.lo + g.halfWidth && perch <= g.hi - g.halfWidth
-          ? [{ perch, gaze: -side }]
-          : [];
-      }),
-      reach,
+      ...positions[i],
       index: kindIndex.get(item.kind),
       exposure: exposure[item.kind] ?? 0,
       personal: personal[item.kind] ?? {},
@@ -90,7 +110,7 @@ export function placeResources(surfaces, inventory, history, date, activeSources
       s.geometry.floor >= s.geometry.height &&
       s.geometry.hi - s.geometry.lo > 2 * s.geometry.halfWidth,
   );
-  const assigned = new Map();
+  const assigned = new Map(), feasibility = new Map(candidates.map((s) => [s, new Map()]));
   const affinities = { book: 'works', plant: 'evolution', keepsake: 'impact' };
   for (const item of available) {
     let chosen = null,
@@ -99,6 +119,9 @@ export function placeResources(surfaces, inventory, history, date, activeSources
       const g = s.geometry,
         capacity = (g.hi - g.lo) / (2 * g.halfWidth),
         n = Object.keys(assigned.get(s) ?? {}).length;
+      const cache = feasibility.get(s);
+      if (!cache.has(n + 1)) cache.set(n + 1, reachableLayout(g, n + 1).length > 0);
+      if (!cache.get(n + 1)) continue;
       const semantic = affinities[item.kind] === s.scope ? 2 : 1;
       const score = (semantic * capacity) / (1 + n) / (1 + n);
       if (score > best) {

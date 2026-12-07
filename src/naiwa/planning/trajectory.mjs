@@ -3,6 +3,7 @@ import { cornerPath } from '../motion/geometry.mjs';
 import { behavior } from '../behavior/memory.mjs';
 import { pose, reversePose } from '../configuration.mjs';
 import { interest } from '../world/activity.mjs';
+import { chooseResourcePerch } from '../world/resources.mjs';
 import { weightedChoice } from './random.ts';
 
 // Route topology is the only difference between bounded and page-wide habitats.
@@ -269,7 +270,8 @@ export function planMotionTimeline(
       // through its seam after the coverage horizon. No intermediate
       // destination is selected for the purpose of returning home.
       for (;;) {
-        const target = pose(lo + (hi - lo) * random(), spawn.y, 0, current.face);
+        const site = chooseResourcePerch(s, lo, hi, random, identity);
+        const target = pose(site.perch, spawn.y, 0, current.face);
         const seam =
           departed &&
           clock - start >= minDuration &&
@@ -280,7 +282,7 @@ export function planMotionTimeline(
       if (departed) add(s, 'crawl_up', current, idle, clips.crawl_up.duration);
     }
     if (!departed)
-      for (const v of agent.choose(s))
+      for (const v of agent.choose(s, Infinity, model.graph.social.get('idle_belly'), idle))
         play(s, typeof v === 'string' ? v : v.clip, idle, typeof v === 'object' && v.reverse);
     settle(s, idle);
   };
@@ -517,24 +519,34 @@ export function planMotionTimeline(
         { face: -1, reach: p.x - lo },
         { face: 1, reach: hi - p.x },
       ].filter((d) => d.reach >= s.size);
-      const dir = weightedChoice(dirs, (d) => d.reach, random),
-        maxDist = Math.min(dir.reach, ((remaining - overhead) * s.size * speed) / 2);
-      const dist = maxDist,
-        face = dir.face,
+      // Preserve room for a complete native gesture when feasible. A
+      // bounded resource site competes with ordinary local exploration.
+      const shortest = Math.min(...model.groups.filter((g) => g.activity > 0).map((g) => g.duration));
+      const travelBudget = remaining - overhead;
+      const minimumTravel = 2 / speed;
+      const gestureBudget = travelBudget >= minimumTravel + shortest ? shortest : 0;
+      const dir = weightedChoice(dirs, (d) => d.reach, random);
+      const maxDist = Math.min(dir.reach, (travelBudget - gestureBudget) * s.size * speed / 2);
+      const a = p.x + dir.face * s.size, b = p.x + dir.face * maxDist;
+      const site = chooseResourcePerch(s, Math.min(a, b), Math.max(a, b), random, identity);
+      const dist = Math.abs(site.perch - p.x), face = dir.face,
         origin = { ...p, face },
-        end = pose(p.x + face * dist, p.y, 0, face),
+        end = pose(site.perch, p.y, 0, face),
+        gaze = site.gaze === undefined ? end : { ...end, face: site.gaze },
         back = reversePose(end);
       const result = isolated(s, () => {
         play(s, 'rise_from_rest', p);
         add(s, 'crawl_down', p, origin, clips.crawl_down.duration);
         travel(s, origin, end);
-        play(s, 'crawl_up', end);
+        add(s, 'crawl_up', end, gaze, clips.crawl_up.duration);
         for (const a of agent.choose(
           s,
           Math.max(0, remaining - overhead - (2 * dist) / (s.size * speed)),
+          model.groups,
+          gaze,
         ))
-          play(s, typeof a === 'string' ? a : a.clip, end, typeof a === 'object' && a.reverse);
-        add(s, 'crawl_down', end, back, clips.crawl_down.duration);
+          play(s, typeof a === 'string' ? a : a.clip, gaze, typeof a === 'object' && a.reverse);
+        add(s, 'crawl_down', gaze, back, clips.crawl_down.duration);
         travel(s, back, { ...p, face: -face });
         add(s, 'crawl_up', { ...p, face: -face }, p, clips.crawl_up.duration);
         play(s, 'lie_down', p);
