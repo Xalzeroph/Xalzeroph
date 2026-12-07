@@ -7,7 +7,7 @@ export const wardrobeEncoder = new URL(
   import.meta.url,
 );
 
-function runWardrobeModule(module, root, request) {
+export function runWardrobeModule(module, root, request) {
   return new Promise((resolve, reject) => {
     const child = spawn('python', ['-m', 'profile_atelier.wardrobe.' + module, root], {
       stdio: ['pipe', 'pipe', 'pipe'],

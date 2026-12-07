@@ -6,6 +6,7 @@ import { rendererSignature } from '../../compiler/dependency-graph.ts';
 import { appearanceCatalog } from '../configuration.mjs';
 import { compileWardrobeTextures, wardrobeEncoder } from './wardrobe.mjs';
 import { openDeliveryCache } from './delivery-cache.mjs';
+import { materializeProjections, projectionSignature } from './projection.mjs';
 
 /** Source atlas ownership, recipe identity and batched encoding demand. */
 export async function createTextureCache(root, manifest, assets, catalog, palettes, pixelNeeds) {
@@ -17,6 +18,8 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
   const atlasReads = new Map(),
     wardrobeDemand = new Map(),
     activeWardrobeDemand = new Map(),
+    deliveryDemand = new Map(),
+    activeDeliveryDemand = new Map(),
     textureFiles = new Map();
   let wardrobePromise;
   const resolveWardrobe = () => (wardrobePromise ??= materializeRequestedAtlases());
@@ -40,7 +43,7 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
   // Persistent metadata references the existing content-addressed rasters.
   const textureSources = [...new Set(Object.values(manifest.clips).map((c) => c.file))].sort();
   const modules = new Map();
-  const [encoderHash, nativeHash, trackingHash, frameHash, lockHash, manifestHash, sourceDigests] = await Promise.all([
+  const [encoderHash, nativeHash, trackingHash, frameHash, lockHash, manifestHash, sourceDigests, projectorHash] = await Promise.all([
     rendererSignature(new URL('./encoding.py', wardrobeEncoder), undefined, modules),
     rendererSignature(new URL('./native.py', wardrobeEncoder), undefined, modules),
     rendererSignature(new URL('./tracking.py', wardrobeEncoder), undefined, modules),
@@ -48,6 +51,7 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     assets.sourceHash('uv.lock'),
     assets.sourceHash('assets/naiwa/manifest.json'),
     mapConcurrent(textureSources, async (file) => [file, await assets.sourceHash('assets/naiwa/' + file)]),
+    projectionSignature(),
   ]);
   const sourceHashes = new Map(sourceDigests);
   const roleHashes = new Map(
@@ -73,7 +77,7 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     motionHash, manifestHash, sourceDigests, appearanceCatalog.motion,
   ]));
   const textureSignature = hash(JSON.stringify([
-    encoderHash, nativeHash, trackingHash, frameHash, lockHash, rigSignature,
+    encoderHash, nativeHash, trackingHash, frameHash, lockHash, rigSignature, projectorHash,
   ]));
   // Canonical requests for distinct pages share the same physical frame
   // recipe. Intern at the source/appearance level, not by request object.
@@ -169,7 +173,8 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
         reused: unique - pending.size,
       }),
     );
-    return Object.fromEntries([...active].map(([id, key]) => [id, ready.get(key)]));
+    const physical = Object.fromEntries([...active].map(([id, key]) => [id, ready.get(key)]));
+    return materializeProjections(root, assets, hash([projectorHash, lockHash]), physical, activeDeliveryDemand);
   }
 
   return {
@@ -178,6 +183,8 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     textureSignature,
     wardrobeDemand,
     activeWardrobeDemand,
+    deliveryDemand,
+    activeDeliveryDemand,
     atlas,
     persistTexture,
     resolveWardrobe,

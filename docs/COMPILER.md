@@ -114,3 +114,16 @@ frame tables are owned by the immutable delivery result, so equivalent views
 reuse them without allocating duplicate maps. Texture and shadow tracks consume
 the same footage traversal. Animated publication hashes and writes one UTF-8
 buffer; output filenames and serialized SVG bytes are unchanged.
+
+## Delivery-local texture projection
+
+Physical texture pages remain the expensive, persistent rate-distortion
+products. A separate delivery projection collects the actual frame subset
+across every actor and playback alias in one surface. It decodes a source
+page once, crops or repacks the selected cells with their original two-texel
+sampling neighborhood, then uses lossless WebP. A projection replaces the
+original only if both compressed bytes and decoded area decrease. The
+logical pose coordinates, frame clock and clip rectangles remain unchanged.
+Projection receipts live in the existing delivery store and retain the
+physical parent while a current surface uses the projected product. This
+reduces visitor payload without invalidating the physical encoder cache.

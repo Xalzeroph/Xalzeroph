@@ -1,6 +1,7 @@
 import { VIEWPORTS, THEMES } from '../presentation/layout/variants.mjs';
 import { prepareMotionLibrary } from './motion/prepare.mjs';
 import { createTextureCache } from './appearance/texture-cache.mjs';
+import { collectDeliveryRequests } from './appearance/projection.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { planColony } from './planning/colony.mjs';
@@ -76,6 +77,8 @@ export async function compileNaiwaWorld(
     textureSignature,
     wardrobeDemand,
     activeWardrobeDemand,
+    deliveryDemand,
+    activeDeliveryDemand,
     atlas,
     persistTexture,
     resolveWardrobe,
@@ -406,6 +409,12 @@ export async function compileNaiwaWorld(
             const demandIds = [
               ...new Set(Object.values(textureLinks).flatMap((clips) => Object.values(clips).flat())),
             ].sort();
+            const deliveryLinks = collectDeliveryRequests(
+              footage, textureLinks, wardrobeDemand, deliveryDemand, assets,
+            );
+            const deliveryIds = [...new Set(Object.values(deliveryLinks).flatMap(
+              clips => Object.values(clips).flat(),
+            ))];
             jobs.push({
               name,
               signature: naiwaSignature,
@@ -421,7 +430,7 @@ export async function compileNaiwaWorld(
                   clips,
                   actors,
                   duration,
-                  textureLinks,
+                  deliveryLinks,
                   s.resources,
                   events,
                 ]),
@@ -430,6 +439,8 @@ export async function compileNaiwaWorld(
               prepare: () => {
                 for (const id of demandIds)
                   activeWardrobeDemand.set(id, wardrobeDemand.get(id));
+                for (const id of deliveryIds)
+                  activeDeliveryDemand.set(id, deliveryDemand.get(id));
               },
               render: async () => {
                 const art = s.sourceRecipe ? await base(s.sourceRecipe.name) : s.svg;
@@ -452,7 +463,7 @@ export async function compileNaiwaWorld(
                       motion,
                       programs,
                       Object.keys(textureLinks).length
-                        ? resolveTextureRequests(textureLinks, await resolveWardrobe(), wardrobeDemand, manifest)
+                        ? resolveTextureRequests(deliveryLinks, await resolveWardrobe(), deliveryDemand, manifest)
                         : {},
                       persistTexture,
                     )

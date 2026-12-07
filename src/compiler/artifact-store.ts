@@ -6,7 +6,7 @@ import { hash, hashFile } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeAtomic, writeIfChanged } from '../core/storage.ts';
 
-interface DeliveryRecord {
+interface SvgDeliveryRecord {
   readonly input: string;
   readonly output: string;
   readonly bytes: number;
@@ -28,6 +28,20 @@ interface DeliveryRecord {
     readonly unknownRasters: number;
   };
 }
+
+interface ProjectionRecord {
+  readonly input: string;
+  readonly output: string;
+  readonly textures: readonly string[];
+  readonly projection: {
+    readonly texture: string;
+    readonly width: number;
+    readonly height: number;
+    readonly offsets: Readonly<Record<string, readonly [number, number]>>;
+  } | null;
+}
+
+type DeliveryRecord = SvgDeliveryRecord | ProjectionRecord;
 
 export interface ArtifactRecipe {
   readonly name: string;
@@ -123,6 +137,8 @@ export function createAssetStore(root: string) {
     .then((text) => JSON.parse(text) as Record<string, DeliveryRecord>)
     .catch((): Record<string, DeliveryRecord> => ({}));
   const nextDelivery = new Map<string, DeliveryRecord>();
+  const plannedDelivery = new Set<string>();
+  const keepDelivery = (name: string) => { plannedDelivery.add(name); };
   const resolveDelivery = async (name: string, input: string) => {
     const [previous, existing] = await Promise.all([priorDelivery, existingFiles]);
     const record = previous[name];
@@ -136,10 +152,23 @@ export function createAssetStore(root: string) {
   const recordDelivery = (name: string, record: DeliveryRecord) => {
     nextDelivery.set(name, record);
   };
-  const saveDelivery = () => write(
-    deliveryFile,
-    JSON.stringify(Object.fromEntries([...nextDelivery].sort(([a], [b]) => a.localeCompare(b)))) + '\n',
-  );
+  const saveDelivery = async () => {
+    // A reused source program need not rerun its projection producer. Keep
+    // its receipt and the physical parent only while the actual plan uses it.
+    const [previous, existing] = await Promise.all([priorDelivery, existingFiles]);
+    for (const name of plannedDelivery) {
+      if (nextDelivery.has(name)) continue;
+      const record = previous[name];
+      if (!record || !('projection' in record) || !generated.has(record.output) ||
+          !record.textures.every(file => existing.has(file) || generated.has(file))) continue;
+      nextDelivery.set(name, record);
+      for (const file of record.textures) generated.add(file);
+    }
+    return write(
+      deliveryFile,
+      JSON.stringify(Object.fromEntries([...nextDelivery].sort(([a], [b]) => a.localeCompare(b)))) + '\n',
+    );
+  };
   const jobKey = (job: ArtifactRecipe, signature: string) =>
     hash(JSON.stringify([job.signature ?? signature, job.name, job.input]));
   const resolve = async (job: ArtifactRecipe, signature: string) => {
@@ -209,6 +238,7 @@ export function createAssetStore(root: string) {
     saveContentAddressed,
     resolveDelivery,
     recordDelivery,
+    keepDelivery,
     saveDelivery,
     png,
     dataUri,
