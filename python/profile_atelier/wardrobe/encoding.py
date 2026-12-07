@@ -246,30 +246,54 @@ def encode_texture_request(
             image.save(buf, "WEBP", lossless=True, method=4, exact=False)
             return buf.getvalue()
 
-        def candidate(quality, ceiling=None):
+        def candidate(quality):
             buf = io.BytesIO()
             atlas.save(buf, "WEBP", quality=quality, alpha_quality=100, method=4, exact=False)
             packed = buf.getvalue()
-            if ceiling is not None and len(packed) >= ceiling:
-                return None
             with Image.open(io.BytesIO(packed)) as original:
                 decoded = original.convert("RGBA")
             return packed if acceptable(decoded) else None
 
-        # Keep the exact lossless encoding as a measured rate baseline, not
-        # just a fallback. More complex ornaments do not justify a larger
-        # file when WebP's lossless predictor already wins.
+        # Lossless is the rate baseline. Keep the existing probes, then
+        # refine the measured feasible interval towards lower codec quality.
+        # Compare encoded lengths only after measuring candidate feasibility.
         data = lossless(atlas)
-        for quality in (65, 78, 88, 95):
-            packed = candidate(quality)
-            if packed is not None:
-                if len(packed) < len(data):
+        tested = {}
+
+        def probe_quality(quality):
+            nonlocal data
+            if quality not in tested:
+                packed = candidate(quality)
+                tested[quality] = packed is not None
+                if packed is not None and len(packed) < len(data):
                     data = packed
-                if quality == 65:
-                    lower = candidate(40, len(data)) or candidate(55, len(data))
-                    if lower is not None and len(lower) < len(data):
-                        data = lower
+            return tested[quality]
+
+        feasible = None
+        rejected = -1
+        for quality in (65, 78, 88, 95):
+            if probe_quality(quality):
+                feasible = quality
                 break
+            rejected = quality
+        if feasible == 65:
+            if probe_quality(40):
+                feasible = 40
+                rejected = -1
+            elif probe_quality(55):
+                feasible, rejected = 55, 40
+            else:
+                rejected = 55
+        if feasible is not None:
+            # The encoder's quality parameter is an integer in [0, 100].
+            # Search on measured acceptance, not an assumed distortion
+            # guarantee. Every retained encoding has passed acceptable().
+            while feasible - rejected > 1:
+                quality = (feasible + rejected) // 2
+                if probe_quality(quality):
+                    feasible = quality
+                else:
+                    rejected = quality
         # Train the palette on actual visible colors. Transparent packing
         # gutters contain no appearance information and must not consume
         # the palette budget. Use the same decoded-frame error criterion.
