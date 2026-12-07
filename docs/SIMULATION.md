@@ -1,0 +1,38 @@
+# Naiwa simulation
+
+The simulation is a procedural model compiled into static SVG animation
+documents. It derives a world from the profile's rendered surfaces and
+visitor state rather than running per page visit.
+
+## Responsibilities
+
+| Subsystem | Ownership |
+| --- | --- |
+| `world/` | Habitat geometry, activity, ecological resources and placement |
+| `population/` | Population sampling and demography |
+| `planning/` | Colony trajectories, phase feasibility and continuous reservations |
+| `behavior/` | Visit memory, social interactions, expression and statistics |
+| `motion/` | Native clip descriptors, contact geometry, sampling and timelines |
+| `appearance/` | Wardrobe demand and texture caches |
+| `rendering/` | Actor and resource SVG expression |
+
+The simulation uses the motion library's occupied body geometry for
+physical reasoning and native atlas coordinates for drawing. Route
+reservations express time intervals, continuous position and body
+envelopes. The phase solver constructs breakpoints and forbidden
+intervals, then samples permissible periodic phases. The scheduler
+evaluates collision and social contact relations in the same coordinate
+system.
+
+Memory and resource stock are reconciled against the source date and
+active visitor records. Replaying the same publication must not be
+interpreted as an independent day of ecological evidence. Resource
+consumption is associated with source identities.
+
+The Python wardrobe pipeline registers source frames, computes contact
+and attachment geometry, composites material layers, and produces sparse
+texture encodings consumed by the SVG renderer.
+
+The [source manifest](../assets/naiwa/manifest.json) records native asset
+provenance. The simulation software license does not establish permission
+to reuse the underlying character media.

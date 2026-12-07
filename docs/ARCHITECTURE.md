@@ -1,55 +1,59 @@
 # Architecture
 
-The profile is a static, incremental compiler for a public research portfolio.
-GitHub and Hugging Face share the canonical snapshot but use separate presentation
-and publication adapters.
+The public profile is the output of a declarative, incremental compiler.
+GitHub and Hugging Face use a common normalized source snapshot and
+separate presentation and publication adapters.
 
-## Source layout
+## Data flow
+
+```mermaid
+flowchart TD
+    A[External public sources] --> B[Acquisition]
+    B --> C[Canonical profile snapshot]
+    C --> D[Domain enrichment]
+    D --> E[Presentation model]
+    F[Visitor state] --> E
+    E --> G[Artifact recipes]
+    G --> H[Naiwa world and rendering]
+    H --> I[Artifact store]
+    I --> J[SVG delivery and README composition]
+    J --> K[Git publication]
+    K --> L[Hugging Face adapter]
+    K --> M[Published build-input receipt]
+    M --> N[Next build plan]
+```
+
+## Ownership
 
 | Directory | Responsibility |
 | --- | --- |
-| `src/cli/` | Process entry points and build orchestration |
+| `src/cli/` | Composition roots, build planning and execution |
 | `src/core/` | Typed numerical, collection, hashing and storage primitives |
-| `src/sources/` | External data acquisition and repository analysis |
-| `src/domain/` | Profile, contribution and visitor state |
-| `src/analytics/` | Activity history and portfolio graphs |
-| `src/compiler/` | Artifact ownership, dependency fingerprints and image delivery |
-| `src/presentation/` | Visual policies, SVG components and README composition |
-| `src/naiwa/` | Habitat, demography, behavior, planning, motion and actor compilation |
-| `python/profile_atelier/` | Image processing, source analysis and Blender scenes |
-| `huggingface/` | Static site adapter and publisher |
-| `assets/`, `data/` | Source assets, generated artifacts and persistent snapshots |
+| `src/sources/` | External acquisition, request policy and source analysis |
+| `src/domain/` | Profile, contribution and visitor domain state |
+| `src/analytics/` | Historical statistics and portfolio graphs |
+| `src/compiler/` | Dependency fingerprints, artifact recipes and static delivery |
+| `src/presentation/` | Presentation model, visual policy, SVG and README composition |
+| `src/naiwa/` | Habitat, population, memory, behavior, motion and simulation |
+| `python/profile_atelier/` | Source analysis, raster and wardrobe compilation, native 3D scenes |
+| `huggingface/` | Static Hub presentation and publishing adapter |
+| `tools/` | Publication and visual QA entry points |
+| `assets/`, `data/` | Source assets, generated artifacts and durable domain state |
 
-## Build model
+The acquisition stage normalizes public information into `profile-data.json`.
+Enrichment derives history, events, relationships and portfolio analytics.
+Rendering constructs one presentation model, declares parameterized
+artifact recipes, compiles the simulation, and delivers the results.
 
-The update entry point collects independent external sources concurrently.
-The domain snapshot normalizes the results. The enrichment entry point derives
-history, graph relationships and portfolio statistics. The render entry point
-constructs a shared presentation model, declares artifact recipes, compiles
-Naiwa motion and materializes only changed recipes. The dependency graph
-follows source imports and local resource references; the artifact store owns
-fingerprints, concurrent execution and reclamation.
+A build owns its artifact store and source fingerprints. Independent
+dependency closures share module analysis without merging their dependency
+boundaries. Published build-input receipts identify acquisition, platform,
+and render inputs independently. Visitor state is reconciled from GitHub
+rather than treated as an executable event payload.
 
-Naiwa geometry is derived from authored surfaces. Population, activity and
-memory determine trajectories; the scheduler resolves temporal occupancy.
-Motion sampling and timeline compilation are separate from appearance.
-The Python wardrobe compiler owns contact registration, local material shading,
-premultiplied-alpha compositing and sparse texture encoding. SVG actors consume
-the resulting atlas metadata without duplicating the image processing.
+The profile is served as static documents. Browser visits do not invoke
+the compiler or initiate source collection. Git publication and Hub
+publication are distinct transactions.
 
-## Development
-
-Install the pinned toolchains, then run:
-
-```sh
-uv sync --locked --group dev
-pnpm install --frozen-lockfile
-pnpm run typecheck
-pnpm run profile:render
-pnpm run profile:validate
-```
-
-Use `pnpm run format` to format sources. TypeScript modules use strict checking;
-the remaining native ESM modules run directly on Node.js 22. Python packages
-are installed by uv. Blender retains its independent, pinned runtime.
-See [development](DEVELOPMENT.md) for commands and conventions.
+See [Compiler](COMPILER.md), [Simulation](SIMULATION.md),
+[Rendering](RENDERING.md), and [Operations](OPERATIONS.md) for subsystem details.

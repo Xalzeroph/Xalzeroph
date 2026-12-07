@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use the original profile software in research, please cite the repository."
+title: "Xalzeroph Profile"
+type: software
+authors:
+  - name: Xalzeroph
+repository-code: "https://github.com/Xalzeroph/Xalzeroph"
+url: "https://github.com/Xalzeroph/Xalzeroph"
+license: Apache-2.0
+abstract: "A declarative incremental compiler for a bilingual personal research profile, including source acquisition, domain derivation, procedural animation and static artifact publication."

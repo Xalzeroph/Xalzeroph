@@ -1,5 +1,12 @@
 {
   "name": "xalzeroph-profile",
+  "description": "Declarative incremental compiler for the Xalzeroph personal research profile.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xalzeroph/Xalzeroph.git"
+  },
+  "homepage": "https://github.com/Xalzeroph/Xalzeroph",
   "private": true,
   "packageManager": "pnpm@10.30.0",
   "engines": {

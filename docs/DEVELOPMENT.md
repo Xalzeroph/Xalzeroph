@@ -2,23 +2,43 @@
 
 ## Toolchain
 
-Python 3.12 is managed by uv; Node.js 22 uses pnpm. Commit both lockfiles
-when changing dependencies. Build scripts run against the locked environments.
-Blender's Python interpreter belongs to the Blender installation, not the
-project virtual environment.
+Use Node.js 22, the package manager pinned in `package.json`, and Python
+3.12 through uv. Install dependencies from their existing lockfiles.
+
+```sh
+pnpm install --frozen-lockfile
+uv sync --locked --group dev
+```
+
+Blender has its own pinned runtime and interpreter. See the
+[update workflow](../.github/workflows/update-profile.yml) for the actual
+renderer version and scene-generation invocation.
+
+## Commands
 
 | Command | Purpose |
 | --- | --- |
-| `pnpm run profile:update` | Collect and normalize the public snapshot |
-| `pnpm run profile:platform` | Enrich the snapshot with source and graph analytics |
-| `pnpm run profile:render` | Compile the bilingual profile |
-| `pnpm run profile:validate` | Validate the existing published artifact contracts |
-| `pnpm run profile:brand` | Refresh the local icon catalog |
-| `pnpm run profile:qa -- current` | Compare rasterized SVG surfaces |
+| `pnpm run profile:plan` | Reconcile committed build inputs with the published receipt |
+| `pnpm run profile:update` | Acquire and normalize public source data |
+| `pnpm run profile:platform` | Derive history, graphs and analytics |
+| `pnpm run profile:render` | Compile both profile languages and device/theme variants |
+| `pnpm run profile:validate` | Check published snapshot and artifact contracts |
+| `pnpm run profile:brand` | Regenerate the local Simple Icons catalog |
+| `pnpm run profile:qa -- current` | Rasterize profile surfaces for visual QA |
 | `pnpm run typecheck` | Check strict TypeScript modules |
 | `pnpm run format` | Apply Biome and Ruff formatting |
+| `pnpm run check` | Check types and source formatting |
 
-The Hugging Face publisher uses only the publish dependency group:
+For local rendering from the committed snapshot, run:
+
+```sh
+pnpm run profile:render
+pnpm run profile:validate
+```
+
+Source collection requires the appropriate GitHub token and owner context.
+Publishing requires authorized credentials; do not commit them. The Hub
+publisher uses the locked publish dependency group:
 
 ```sh
 uv run --locked --no-default-groups --group publish python huggingface/publish.py
@@ -26,21 +46,15 @@ uv run --locked --no-default-groups --group publish python huggingface/publish.p
 
 ## Code conventions
 
-Use kebab-case for JavaScript and TypeScript modules, snake_case for Python
-modules, camelCase for JavaScript identifiers and PascalCase for types and
-classes. Prefer names that identify the domain operation: fetch, read,
-derive, estimate, sample, plan, schedule, compile, render or publish.
+Use kebab-case JavaScript and TypeScript filenames, snake_case Python
+modules, camelCase JavaScript identifiers, and PascalCase types. Name
+operations by responsibility: fetch, derive, sample, plan, compile,
+render, and publish. Prefer one authoritative implementation per
+operation and explicit state ownership. Explain coordinate conventions,
+algorithmic invariants and numerical trade-offs in concise English.
 
-Keep mathematical operations pure where practical. Put stateful resource
-ownership behind a single explicit interface. Avoid parallel implementations
-of an existing operation. Keep types close to their consumers and use
-interfaces only at real substitution or ownership boundaries.
-
-Comments and docstrings are written in English. Explain algorithmic invariants,
-coordinate conventions, complexity, numerical trade-offs and external
-constraints. Do not restate syntax, narrate editing history or make unmeasured
-performance claims. Preserve short mathematical notation when it improves
-the correspondence between code and equations.
-
-Use existing build commands and real generated output to verify changes.
-Do not commit transient environments, caches or raster QA output.
+Keep generated pages separate from source changes. Do not commit transient
+virtual environments, caches or QA raster output. Verify actual output
+using the existing commands and report the specific workflow or measurements.
+The account-level [contribution guide](https://github.com/Xalzeroph/.github/blob/main/CONTRIBUTING.md)
+provides the shared collaboration conventions.
