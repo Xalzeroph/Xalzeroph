@@ -46,7 +46,7 @@ export async function buildProfile(root) {
     console.log(JSON.stringify({ stage: name, seconds: (now - last) / 1000 }));
     last = now;
   };
-  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images, planSignature, producerDigests, runtime] =
+  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images, planSignature, producerDigests, runtime, traces] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
@@ -76,6 +76,7 @@ export async function buildProfile(root) {
         assets.sourceHash('pnpm-lock.yaml'),
         assets.sourceHash('uv.lock'),
       ]),
+      readTraces(root),
     ]);
   const signatures = Object.fromEntries(producerDigests.map(([name, digest]) =>
     [name, hash([planSignature, digest, runtime])],
@@ -85,7 +86,6 @@ export async function buildProfile(root) {
     snapshot,
     parseHistory(history, true).sort((a, b) => a.date.localeCompare(b.date)),
   );
-  const traces = await readTraces(root);
   model.livingTraces = summarizeTraces(traces, snapshot.platform.temporal.date);
   const rails = createIdentityRails(model.I),
     identity = createBrandRenderer(model, astronomy, rails, assets),

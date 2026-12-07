@@ -57,8 +57,10 @@ async function readModule(url: URL): Promise<SourceModule> {
     inspect(tree);
   } else if (url.pathname.endsWith('.py')) {
     // Internal Python modules use relative imports within profile_atelier.
-    for (const match of source.matchAll(/^from\s+\.([a-z_][\w.]*)\s+import\s+/gm))
-      dependencies.add('./' + match[1].replaceAll('.', '/') + '.py');
+    for (const match of source.matchAll(/^from\s+(\.+)([a-z_][\w.]*)\s+import\s+/gm))
+      dependencies.add('../'.repeat(match[1].length - 1) + './' + match[2].replaceAll('.', '/') + '.py');
+    for (const match of source.matchAll(/Path\(__file__\)\.with_name\(["']([^"']+\.c)["']\)/g))
+      dependencies.add('./' + match[1]);
   }
   return { digest: hash(source), dependencies: [...dependencies] };
 }

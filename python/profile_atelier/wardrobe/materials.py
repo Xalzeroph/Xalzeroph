@@ -86,9 +86,18 @@ def resolve_role_palettes(roles, palettes):
     return resolved
 
 
+def prepare_body(im):
+    """Share the immutable native pixel state among role-specific layers."""
+    native = np.asarray(im, dtype=np.uint8)
+    alpha = native[..., 3].astype(np.float32) / 255
+    rgb = SRGB8[native[..., :3]] * alpha[..., None]
+    return native, alpha, rgb
+
+
 def composite_accessories(
     context: "WardrobeContext",
     im: Image.Image,
+    body,
     role: str,
     pose: AttachmentPose,
     palette: Palette | None,
@@ -96,9 +105,8 @@ def composite_accessories(
 ) -> Image.Image:
     spec = context.style["roles"][role]
     base = palette if palette is not None else spec["base"]
-    native = np.asarray(im, dtype=np.uint8)
-    alpha = native[..., 3].astype(np.float32) / 255
-    rgb = SRGB8[native[..., :3]] * alpha[..., None]
+    native, source_alpha, source_rgb = body
+    alpha, rgb = source_alpha.copy(), source_rgb.copy()
     changed = np.zeros(alpha.shape, dtype=bool)
     surfaces = pose["surfaces"]
     body_depth = surfaces["native"]
@@ -189,6 +197,10 @@ def composite_accessories(
         # The host's contact depth determines the physical layer. Material
         # changes affect shading, not which part paints over its neighbor.
         host_offset = materials[accessory["material"]]["thickness"] * accessory["scale"]
+        light = np.array([-direction[0], -direction[1], 1.0])
+        light /= np.linalg.norm(light)
+        half = light + np.array([0.0, 0.0, 1.0])
+        half /= np.linalg.norm(half)
         for (surface, material, ocular_side), indices in groups:
             mat = materials[material]
             sigma = max(0.6, mat["thickness"] * r)
@@ -211,9 +223,9 @@ def composite_accessories(
                 else:
                     d.polygon(pts, fill=color)
             pixels = np.asarray(
-                layer.resize((X - x, Y - y), Image.Resampling.LANCZOS), dtype=np.float32
-            ) / 255
-            mask = pixels[..., 3]
+                layer.resize((X - x, Y - y), Image.Resampling.LANCZOS), dtype=np.uint8
+            )
+            mask = pixels[..., 3].astype(np.float32) / 255
             if ocular_side is not None:
                 profile, side, _, _ = face_view
                 # Zero denotes the bridge; both a bridge and the hidden
@@ -226,15 +238,11 @@ def composite_accessories(
             height = -sigma * np.expm1(-depth / sigma)
             dx, dy = image_gradient(height)
             inv = 1 / np.sqrt(1 + dx**2 + dy**2)
-            light = np.array([-direction[0], -direction[1], 1.0])
-            light /= np.linalg.norm(light)
-            half = light + np.array([0.0, 0.0, 1.0])
-            half /= np.linalg.norm(half)
             diffuse = np.clip((-dx * light[0] - dy * light[1] + light[2]) * inv, 0, 1)
             cosine = np.clip((-dx * half[0] - dy * half[1] + half[2]) * inv, 0, 1)
             power = 2 / max(mat["roughness"]**2, 1e-6) - 2
             edge = np.exp(-depth / sigma)
-            pigment = srgb_to_linear(pixels[..., :3])
+            pigment = SRGB8[pixels[..., :3]]
             pigment = np.clip(
                 pigment * (0.75 + 0.25 * diffuse)[..., None]
                 + (mat["sheen"] * (1 - mat["roughness"]) * edge * cosine**power)[..., None],

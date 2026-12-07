@@ -108,9 +108,8 @@ def decoded_webp(data, cache):
         with Image.open(io.BytesIO(data)) as image:
             return image.convert("RGBA")
 
-    return cache.get(
-        ("decode", hashlib.blake2b(data, digest_size=32).digest()), decode, image_bytes,
-    )
+    identity = hashlib.blake2b(data, digest_size=32).digest()
+    return cache.get(("decode", identity), decode, image_bytes), ("webp", identity)
 
 
 def cached_webp(image, cache, identity=None, **options):
@@ -158,8 +157,8 @@ def compact_alpha(data, alpha, acceptable, cache):
         a, b = chunk
         body = data[8:start] + encoded[a:b] + data[end:]
         candidate = b"RIFF" + struct.pack("<I", len(body)) + body
-        decoded = decoded_webp(candidate, cache)
-        feasible = acceptable(decoded, quantized)
+        decoded, identity = decoded_webp(candidate, cache)
+        feasible = acceptable(decoded, identity, quantized)
         tested[mapping] = feasible
         if feasible and len(candidate) < len(best):
             best = candidate
@@ -482,11 +481,18 @@ def encode_texture_request(
             frame.paste(patch, (x + dx, y + dy))
             return frame
 
-        def acceptable(decoded, expected_alpha=alpha):
+        def acceptable(decoded, identity, expected_alpha=alpha):
             if ImageChops.difference(expected_alpha, decoded.getchannel("A")).getbbox():
                 return False
             for i, (q, references) in enumerate(comparison_order):
-                cell = displayed(restored(decoded, q))
+                physical = (identity, q, pw, ph)
+                frame = probe_cache.get(
+                    ("restore", *physical), lambda: restored(decoded, q), image_bytes,
+                )
+                cell = probe_cache.get(
+                    ("restored-display", *physical, display),
+                    lambda: displayed(frame), band_bytes,
+                )
                 if any(not within(ref, cell, tolerance) for ref in references):
                     comparison_order[0], comparison_order[i] = (
                         comparison_order[i], comparison_order[0]
@@ -504,7 +510,7 @@ def encode_texture_request(
                 atlas, probe_cache, identity=atlas_identity,
                 quality=quality, alpha_quality=100, method=4, exact=False,
             )
-            return packed if acceptable(decoded_webp(packed, probe_cache)) else None
+            return packed if acceptable(*decoded_webp(packed, probe_cache)) else None
 
         # Lossless is the rate baseline. Keep the existing probes, then
         # refine the measured feasible interval towards lower codec quality.
@@ -567,7 +573,7 @@ def encode_texture_request(
                 )
                 palette = rgb.quantize(palette=trained, dither=Image.Dither.NONE).convert("RGBA")
                 palette.putalpha(alpha)
-                if not acceptable(palette):
+                if not acceptable(palette, ("pixels", raster_identity(palette))):
                     break
                 packed = lossless(palette)
                 if len(packed) < len(data):

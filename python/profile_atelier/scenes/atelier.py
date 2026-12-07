@@ -6,13 +6,13 @@ from pathlib import Path
 from math import sin, cos, pi, sqrt
 
 PLAN = "--plan" in sys.argv
-ROOT = Path(sys.argv[-1] if PLAN else sys.argv[sys.argv.index("--") + 1]).resolve()
+RENDER = "--render" in sys.argv
+ROOT = Path(sys.argv[-1] if PLAN or RENDER else sys.argv[sys.argv.index("--") + 1]).resolve()
 D = json.loads((ROOT / "profile-data.json").read_text(encoding="utf-8"))
 OUT = ROOT / "assets" / "atelier"
 OUT.mkdir(parents=True, exist_ok=True)
 CACHE = OUT / "scene-hashes.json"
 previous = json.loads(CACHE.read_text()) if CACHE.exists() else {}
-result = {}
 source = Path(__file__).read_text(encoding="utf-8")
 module = ast.parse(source)
 definitions = {n.name: n for n in module.body if isinstance(n, ast.FunctionDef)}
@@ -1065,42 +1065,74 @@ def anchorfile(key):
     return OUT / f"{key}-anchors.json"
 
 
+def changed_scenes():
+    return [
+        key for key, (fn, data, view) in jobs.items()
+        if previous.get(key) != digest(fn, data, view)
+        or any(not p.is_file() for p in outputs(key) + spatial_outputs(key))
+        or not anchorfile(key).is_file()
+    ]
+
+
+def publish_scene_index():
+    result = {key: digest(fn, data, view) for key, (fn, data, view) in jobs.items()}
+    temporary = CACHE.with_suffix(".tmp")
+    temporary.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(CACHE)
+    for file in OUT.glob("*.png"):
+        if file.stem.rsplit("-", 1)[0] not in jobs:
+            file.unlink()
+    for file in OUT.glob("*-anchors.json"):
+        if file.name[:-13] not in jobs:
+            file.unlink()
+
+
 if PLAN:
-    changed = any(
-        previous.get(k) != digest(fn, d, view)
-        or any(not p.is_file() for p in outputs(k) + spatial_outputs(k))
-        or not anchorfile(k).is_file()
-        for k, (fn, d, view) in jobs.items()
-    )
-    print(str(changed).lower())
+    print(str(bool(changed_scenes())).lower())
     sys.exit(0)
+
+if RENDER:
+    from concurrent.futures import ThreadPoolExecutor
+    import subprocess
+    from profile_atelier.runtime import worker_capacity
+
+    pending = changed_scenes()
+    if pending:
+        capacity = worker_capacity()
+        count = min(len(pending), capacity)
+        threads, remainder = divmod(capacity, count)
+        blender = sys.argv[sys.argv.index("--render") + 1]
+
+        def render_scene(item):
+            index, key = item
+            subprocess.run([
+                blender, "-b", "--factory-startup", "-t", str(threads + (index % count < remainder)),
+                "--python-exit-code", "1", "--python", str(Path(__file__).resolve()),
+                "--", str(ROOT), key,
+            ], check=True)
+
+        # An independent process owns one complete light/dark scene pair.
+        # Slot-specific queues prevent Blender thread oversubscription.
+        def render_slot(slot):
+            for index in range(slot, len(pending), count):
+                render_scene((index, pending[index]))
+
+        with ThreadPoolExecutor(max_workers=count) as pool:
+            list(pool.map(render_slot, range(count)))
+        publish_scene_index()
+    sys.exit(0)
+
 import bpy
 from mathutils import Vector
 
-for key, (fn, data, view) in jobs.items():
-    h = digest(fn, data, view)
-    result[key] = h
-    files = outputs(key)
-    if (
-        previous.get(key) == h
-        and all(p.exists() for p in files + spatial_outputs(key))
-        and anchorfile(key).exists()
-    ):
-        continue
-    for theme, file in zip(("light", "dark"), files):
-        begin(theme == "dark")
-        fn(data)
-        anchors = finish(file, view)
-        if theme == "light":
-            anchorfile(key).write_text(
-                json.dumps(anchors, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
-            )
-    print("ATELIER", key, h, flush=True)
-CACHE.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-# Reclaim only generated obsolete assets owned by this scene writer.
-for file in OUT.glob("*.png"):
-    if file.stem.rsplit("-", 1)[0] not in jobs:
-        file.unlink()
-for file in OUT.glob("*-anchors.json"):
-    if file.name[:-13] not in jobs:
-        file.unlink()
+key = sys.argv[sys.argv.index("--") + 2]
+fn, data, view = jobs[key]
+for theme, file in zip(("light", "dark"), outputs(key)):
+    begin(theme == "dark")
+    fn(data)
+    anchors = finish(file, view)
+    if theme == "light":
+        anchorfile(key).write_text(
+            json.dumps(anchors, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8"
+        )
+print("ATELIER", key, digest(fn, data, view), flush=True)

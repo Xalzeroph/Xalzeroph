@@ -15,30 +15,17 @@ from time import perf_counter
 
 import cv2
 
+from ..runtime import worker_capacity
 from .context import WardrobeContext
 from .encoding import encode_texture_request
 from .frame_cache import restore_frame, store_frame
 from .frames import frame_key, register_attached_frame, register_native_frame, render_pose_canvas
+from .materials import prepare_body
 from .native import canonical_source_clips
 from .pipeline import run_pipeline
 from .probe_cache import ProbeCache
 from .tracking import prepare_shared_rigs, track_attachment_poses
 from .types import TextureDemand, TextureMetadata, TextureRequest
-
-
-def worker_capacity():
-    available = (
-        len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity")
-        else os.process_cpu_count() if hasattr(os, "process_cpu_count")
-        else os.cpu_count()
-    ) or 1
-    try:
-        quota, period = Path("/sys/fs/cgroup/cpu.max").read_text().split()
-        if quota != "max":
-            available = min(available, math.ceil(int(quota) / int(period)))
-    except OSError:
-        pass
-    return max(1, available)
 
 
 def memory_capacity():
@@ -172,8 +159,9 @@ def source_requests(context, file, batch, name, probes, ensure_rigs):
                 surface: cv2.resize(field, (frame.width, frame.height), interpolation=cv2.INTER_LINEAR)
                 for surface, field in pose["surfaces"].items()
             }
+            body = prepare_body(frame)
             for role, palette in wanted[index]:
-                register_attached_frame(context, role, name, index, pose, palette, prepared)
+                register_attached_frame(context, role, name, index, pose, palette, prepared, body)
                 key = frame_key(context, role, name, index, palette)
                 store_frame(recipes[role, palette], index, context.dressed[key])
                 rendered += 1

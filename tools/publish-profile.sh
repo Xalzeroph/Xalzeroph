@@ -7,7 +7,7 @@ set -euo pipefail
 outputs=(README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json)
 base=$(git rev-parse HEAD)
 printf 'published=false\n' >> "$GITHUB_OUTPUT"
-git add -A -- "${outputs[@]}"
+time git add -A -- "${outputs[@]}"
 if git diff --cached --quiet; then
   echo "Repository snapshot unchanged; nothing to publish."
   exit 0
@@ -15,12 +15,12 @@ fi
 
 git config user.name "$PROFILE_OWNER"
 git config user.email "$PROFILE_OWNER_ID+$PROFILE_OWNER@users.noreply.github.com"
-git -c diff.renames=false commit --quiet -m "Update profile data"
+time git -c diff.renames=false commit --quiet -m "Update profile data"
 publish() {
   local expected=$1
   # The candidate is always a direct child of the observed branch head.
   # An explicit lease also rejects deletion or a concurrent history rewrite.
-  git push --force-with-lease="refs/heads/main:$expected" origin HEAD:refs/heads/main
+  time git push --force-with-lease="refs/heads/main:$expected" origin HEAD:refs/heads/main
 }
 if ! publish "$base"; then
   # Only fetch on conflict. A missing branch is not silently recreated.

@@ -50,12 +50,13 @@ def register_attached_frame(
     pose: AttachmentPose,
     palette: Palette | None,
     prepared: RegisteredFrame,
+    body,
 ) -> None:
     key = frame_key(context, role, name, index, palette)
     if key not in context.dressed:
         frame, x, y = prepared
         density = context.clips[name]["rasterScale"]
-        composed = composite_accessories(context, frame, role, pose, palette, density)
+        composed = composite_accessories(context, frame, body, role, pose, palette, density)
         bounds = composed.getchannel("A").getbbox()
         if bounds:
             # Retain only occupied logical cells. The contact origin and

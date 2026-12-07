@@ -157,7 +157,7 @@ jobs:
 
       - name: Generate changed native 3D scenes
         if: steps.atelier-plan.outputs.render == 'true'
-        run: '"$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" -b --factory-startup --python-exit-code 1 --python python/profile_atelier/scenes/atelier.py -- "$PWD"'
+        run: uv run --locked python python/profile_atelier/scenes/atelier.py --render "$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" "$PWD"
 
       - name: Recover high-density Naiwa atlases from pinned source frames
         if: steps.materialization.outputs.build == 'true'
