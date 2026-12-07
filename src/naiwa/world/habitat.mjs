@@ -1,5 +1,4 @@
 import { VIEWPORTS, THEMES, selectPicture, pictureSources, pictureDensitySources, variantKey, atelierUrl, closedDetails } from '../../presentation/layout/variants.mjs';
-import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { hash } from '../../core/hash.ts';
 import { frameContour, PROFILE_NATIVE_LAYOUT } from '../../presentation/visual-policy.mjs';
 import { svg as makeSvg } from '../../presentation/svg/primitives.mjs';
@@ -11,159 +10,88 @@ const dimension = (s) => {
   return m ? { w: Number(m[1]), h: Number(m[2]) } : null;
 };
 
-// The authored document is the only surface registry. The two transport
-// adapters expose the same local geometric domain to the world planner.
+// Transport adapters expose the same local geometric domain to the planner.
 const pictureVariants = (markup) => selectPicture(
   markup, VIEWPORTS.flatMap((viewport) => THEMES.map((theme) => ({ viewport, theme }))),
 );
 
-export function visibleSurfaces(markup, byName, seed) {
-  let depth = 0,
-    band = 0,
-    paragraph = 0,
-    heading = 0,
-    territory = null,
-    scope = 'preface',
-    quoteDepth = 0,
-    chapterDepth = null,
-    hidden = 0;
-  const folds = [];
-  const sections = new Map(PROFILE_SECTIONS.map((s) => [s.id, s]));
-  const full = [],
-    groups = new Map(),
-    tables = [];
-  const collect = (e) => {
-    e.territory = territory;
-    e.scope = scope;
-    const key = [
-      band,
-      e.depth,
-      e.transport,
-      e.transport === 'inline' ? paragraph : e.transport === 'native' ? heading : 0,
-    ].join('|');
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(e);
-  };
-  for (const m of markup.matchAll(
-    /<a name="[^"]+"><\/a>|<\/?blockquote\b[^>]*>|<\/?details\b[^>]*>|<table\b[^>]*>|<\/table>|<td\b[^>]*>|<p\b[^>]*>|<h[1-6]\b[^>]*>|<picture\b[^>]*>[\s\S]*?<\/picture>/g,
-  )) {
-    const tag = m[0],
-      at = m.index,
-      end = at + tag.length;
-    if (tag.startsWith('<a name=')) {
-      const id = tag.match(/name="([^"]+)"/)[1];
-      if (sections.has(id)) {
-        territory = id;
-        scope = id;
-        chapterDepth = null;
+export function visibleSurfaces({ markup, fragments }, byName) {
+  const entries = [];
+  // The document compiler owns chapter, depth and visibility. Interpret only
+  // leaf-local native geometry, including card-internal disclosure.
+  for (const { start, end: limit, depth: inheritedDepth, visible, territory, scope, chapter } of fragments) {
+    if (!visible) continue;
+    let depth = inheritedDepth;
+    let hidden = 0;
+    const folds = [], tables = [];
+    const collect = (entry) => {
+      entry.territory = territory;
+      entry.scope = scope;
+      entry.chapter = chapter;
+      entry.resident = chapter ?? byName.get(entry.variants?.[0]?.name)?.resident;
+      if (entry.resident && !chapter) entry.scope = entry.resident.id;
+      entries.push(entry);
+    };
+    for (const m of markup.slice(start, limit).matchAll(
+      /<\/?details\b[^>]*>|<table\b[^>]*>|<\/table>|<td\b[^>]*>|<picture\b[^>]*>[\s\S]*?<\/picture>/g,
+    )) {
+      const tag = m[0], at = start + m.index, end = at + tag.length;
+      if (tag.startsWith('</details')) {
+        if (folds.pop()) hidden--;
+        depth--;
+        continue;
       }
-      continue;
-    }
-    if (tag.startsWith('<blockquote')) {
-      quoteDepth++;
-      if (territory && chapterDepth === null) chapterDepth = quoteDepth;
-      continue;
-    }
-    if (tag.startsWith('</blockquote')) {
-      if (chapterDepth === quoteDepth) {
-        territory = null;
-        scope = null;
-        chapterDepth = null;
+      if (tag.startsWith('<details')) {
+        const closed = closedDetails(tag);
+        folds.push(closed);
+        if (closed) hidden++;
+        depth++;
+        continue;
       }
-      quoteDepth--;
-      continue;
-    }
-    if (tag.startsWith('</details')) {
-      if (folds.pop()) hidden--;
-      depth--;
-      continue;
-    }
-    if (tag.startsWith('<details')) {
-      const closed = closedDetails(tag);
-      folds.push(closed);
-      if (closed) hidden++;
-      depth++;
-      continue;
-    }
-    if (/^<p\b/.test(tag)) {
-      paragraph++;
-      continue;
-    }
-    if (/^<h[1-6]\b/.test(tag)) {
-      heading++;
-      continue;
-    }
-    if (tag.startsWith('<table')) {
-      tables.push({ depth, at, cell: null, hidden: hidden > 0 });
-      continue;
-    }
-    if (tag.startsWith('<td')) {
-      const t = tables.at(-1);
-      if (t && !t.cell && !hidden) t.cell = end;
-      continue;
-    }
-    if (tag === '</table>') {
-      const t = tables.pop();
-      if (t?.cell != null && !t.hidden && !hidden)
-        collect({
-          at: t.cell,
-          end: t.cell,
-          depth: t.depth,
-          transport: 'native',
-          sourceAt: t.at,
-          sourceEnd: at,
-          label: markup.slice(t.cell, at).match(/\balt="([^"]+)"/)?.[1] ?? null,
-        });
-      continue;
-    }
-    // A native table is the sole habitat for its contents. Nested pictures
-    // retain their authored geometry, links and baseline alignment.
-    if (hidden || tables.length) continue;
-    const variants = pictureVariants(tag),
-      img = tag.match(/<img\b[^>]*>/)?.[0] || '';
-    if (
-      !variants ||
-      variants.some((v) => !byName.has(v.name) || byName.get(v.name).habitat === false) ||
-      !/\balt="[^"]+"/.test(img)
-    )
-      continue;
-    // Fixed-height inline badges are native navigation/link controls, not
-    // independent habitats. Preserve their authored dimensions and alignment.
-    if (/\bheight="[\d.]+"/.test(img) && !/\bwidth="/.test(img)) continue;
-    const wide =
-      /\bwidth="100%"/.test(img) &&
-      !/\bheight="/.test(img) &&
-      new Set(variants.map((v) => v.name)).size === variants.length;
-    const partialFrame = variants.every((v) => byName.get(v.name).partialFrame);
-    if (wide && !tables.length) {
-      full.push({
-        at,
-        end,
-        variants,
-        depth,
-        transport: 'full',
-        primary: !partialFrame,
-        partialFrame,
+      if (tag.startsWith('<table')) {
+        tables.push({ depth, at, hidden: hidden > 0, entry: null });
+        continue;
+      }
+      if (tag.startsWith('<td')) {
+        const table = tables.at(-1);
+        if (table && !table.entry && !table.hidden && !hidden) {
+          // Preserve insertion order even for nested native tables.
+          table.entry = { at: end, end, depth: table.depth, transport: 'native', sourceAt: table.at };
+          collect(table.entry);
+        }
+        continue;
+      }
+      if (tag === '</table>') {
+        const table = tables.pop();
+        if (table?.entry) {
+          table.entry.sourceEnd = at;
+          table.entry.label = markup.slice(table.entry.at, at).match(/\balt="([^"]+)"/)?.[1] ?? null;
+        }
+        continue;
+      }
+      if (hidden || tables.length) continue;
+      const variants = pictureVariants(tag),
+        img = tag.match(/<img\b[^>]*>/)?.[0] || '';
+      if (
+        !variants ||
+        variants.some((v) => !byName.has(v.name) || byName.get(v.name).habitat === false) ||
+        !/\balt="[^"]+"/.test(img)
+      ) continue;
+      if (/\bheight="[\d.]+"/.test(img) && !/\bwidth="/.test(img)) continue;
+      const wide =
+        /\bwidth="100%"/.test(img) &&
+        !/\bheight="/.test(img) &&
+        new Set(variants.map((v) => v.name)).size === variants.length;
+      const partialFrame = wide && variants.every((v) => byName.get(v.name).partialFrame);
+      collect({
+        at, end, variants, depth,
+        transport: wide ? 'full' : 'inline',
+        ...(wide ? { primary: !partialFrame, partialFrame } : {}),
         markup: tag,
-        territory,
-        scope,
       });
-      band++;
-      continue;
     }
-    collect({ at, end, variants, depth, transport: wide ? 'full' : 'inline', markup: tag });
   }
-  const candidates = [...full, ...[...groups.values()].flat()].sort((a, b) => a.at - b.at);
-  for (const e of candidates) {
-    const match = e.variants?.[0]?.name.match(
-      /^chapter-[^-]+-(.+?)-(?:desktop|mobile)-(?:dark|light)\.svg$/,
-    );
-    if (match && match[1] === e.territory) e.chapter = sections.get(e.territory);
-    e.resident = e.chapter ?? byName.get(e.variants?.[0]?.name)?.resident;
-    if (e.resident && !e.chapter) e.scope = e.resident.id;
-  }
-  // Only default-visible semantic candidates form the reachable world.
-  return { entries: candidates, candidates, eligible: candidates.length };
+  return entries;
 }
 
 const layoutSlotKey = (s) =>

@@ -83,7 +83,7 @@ export async function compileNaiwaWorld(
   const sharedMemory = priorMemory(priorWorld?.memory, model.activity);
   const priorResourceHistory = priorWorld?.resourceHistory;
   const revision = hash(
-    JSON.stringify([model.activity, baseSignature, naiwaSignature, pages[0][1]]),
+    JSON.stringify([model.activity, baseSignature, naiwaSignature, pages[0][1].markup]),
   );
   const sharedStock = resourceStock(
     priorWorld?.resourceStock,
@@ -94,30 +94,31 @@ export async function compileNaiwaWorld(
   let authority = null;
   dynamics.activity = model.activity;
   dynamics.activityScale = model.activityScale;
-  for (const [file, markup] of pages) {
+  for (const [file, document] of pages) {
+    const { markup } = document;
     const identity = snapshot.identity.login;
-    const { entries, candidates, eligible } = visibleSurfaces(
-        markup,
-        byName,
-        JSON.stringify([identity, file]),
-      ),
+    const entries = visibleSurfaces(document, byName),
+      eligible = entries.length,
       replacements = new Map();
     const gapDuration = documentDistances(markup, entries, model.turnTime),
       colonyCache = new Map();
-    const nodeId = (e) => hash(file + '|' + e.at + '|' + (e.sourceAt ?? e.markup)).slice(0, 20);
+    const ids = new Map(entries.map((e) => [e,
+      hash(file + '|' + e.at + '|' + (e.sourceAt ?? e.markup)).slice(0, 20),
+    ]));
+    const nodeId = (e) => ids.get(e);
     // Document adjacency connects every candidate, including dormant
     // projections. The portal relation is complete and implicit (O(V)).
     const graph = {
-      nodes: candidates.map((e) => ({
+      nodes: entries.map((e) => ({
         id: nodeId(e),
         depth: e.depth,
         transport: e.transport,
         territory: e.territory,
         region: e.scope,
         label: e.label ?? e.markup?.match(/\balt="([^"]+)"/)?.[1] ?? null,
-        active: entries.includes(e),
+        active: true,
       })),
-      adjacency: candidates.slice(1).map((e, i) => [nodeId(candidates[i]), nodeId(e)]),
+      adjacency: entries.slice(1).map((e, i) => [nodeId(entries[i]), nodeId(e)]),
       portalRelation: 'any-to-any',
     };
     for (const viewport of VIEWPORTS)

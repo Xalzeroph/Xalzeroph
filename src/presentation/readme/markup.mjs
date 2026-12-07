@@ -19,11 +19,12 @@ const centered = (body) => '<p align="center">' + body + '</p>';
 function railMarkup(items, render) {
   return items.length ? centered(items.map(render).join(' &#8194; ')) : '';
 }
+const disclosureFrame = (name, open = false) => [
+  '<details' + (open ? ' open' : '') + '>\n<summary><b>' + esc(name) + '</b></summary>\n\n',
+  '\n\n</details>',
+];
 const details = (name, body, { open = false } = {}) =>
-  body
-    ? '<details' + (open ? ' open' : '') + '>\n<summary><b>' + esc(name) +
-      '</b></summary>\n\n' + body + '\n\n</details>'
-    : '';
+  body ? disclosureFrame(name, open).join(body) : '';
 // Native links stay on their actual semantic objects. Aggregate artwork never acts as a fake multi-link surface.
 const semanticLink = (content, href, title = '') =>
   href
@@ -66,12 +67,7 @@ const record = (title, href, meta = [], description = '', related = [], icon = '
 });
 // Native boundaries express actual grouping. Chapter artwork already supplies the
 // artistic hierarchy; no independent ornaments compete with the information.
-function groupFrame(body) {
-  return body ? '<blockquote>\n' + body + '\n</blockquote>' : '';
-}
-function chapterFrame(body) {
-  return groupFrame(body.filter(Boolean).join('\n\n'));
-}
+const groupBoundary = Object.freeze(['<blockquote>\n', '\n</blockquote>']);
 const statusBadge = (label) => (label ? '<code>' + esc(label) + '</code>' : '');
 const inlineCount = (count) => ' · ' + esc(num(count));
 // GitHub sizes native tables intrinsically. An invisible width anchor keeps
@@ -249,8 +245,8 @@ export {
   responsiveArt,
   nativeIcon,
   record,
-  groupFrame,
-  chapterFrame,
+  disclosureFrame,
+  groupBoundary,
   statusBadge,
   surfaceWidth,
   editorialHeading,

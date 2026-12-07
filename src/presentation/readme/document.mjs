@@ -1,9 +1,10 @@
 import { livingTracesSection } from '../components/visitor-markup.mjs';
-import { PROFILE_SECTIONS, eventGroup } from '../../domain/profile/sections.ts';
+import { eventGroup } from '../../domain/profile/sections.ts';
 import { T, esc } from '../svg/primitives.mjs';
+import { contentBranch, compileDocument } from './tree.mjs';
 import {
-  picture, centered, details, anchor, semanticLink, inlineFields,
-  sourceTreeUrl, groupFrame, chapterFrame,
+  picture, centered, anchor, semanticLink, inlineFields,
+  sourceTreeUrl,
 } from './markup.mjs';
 
 const heading = (n, x, l, id) =>
@@ -14,22 +15,13 @@ const heading = (n, x, l, id) =>
     .replace(/\n\s*/g, '') +
   '</h2>';
 
-const sectionAnchor = (id) => '<a name="' + id + '"></a>';
-
-// Branches own disclosure state; leaves retain their original native or artistic rendering.
-function contentBranch(l, en, zh, children, open = true) {
-  const parts = (Array.isArray(children) ? children : [children]).filter(Boolean);
-  const body = parts.join('\n\n');
-  return details(T(l, en, zh), parts.some((part) => part.startsWith('<details')) ? groupFrame(body) : body, { open });
-}
-
-export function renderReadme(l, brand, model, native, identity) {
+export function compileReadme(l, brand, model, native, identity) {
   const { I, P, D, topologyNodes, repoByName, healthRows, uniqueEvents } = model;
   const { detailPanel, releasePanel, structuralDetails, publicationIntro, achievementGrid,
     workCatalog, healthPanel, contributorPanel, eventTimeline, receptionPanel, contributionAnalysis, portfolioDistribution } = native;
   const { languageRail, navRail } = identity;
   const t = (en, zh) => T(l, en, zh);
-  const b = (en, zh, children, open = true) => contentBranch(l, en, zh, children, open);
+  const b = contentBranch;
   const catalog = (children) => b('Catalog', '目录', children);
   const analytics = (children) => b('Analytics', '分析', children);
   const art = (stem, en, zh, url = '') => picture(stem + '-' + l, t(en, zh), url);
@@ -137,17 +129,14 @@ export function renderReadme(l, brand, model, native, identity) {
       b('Knowledge', '知识体系', art('theory', 'Knowledge structure · interactive view', '知识结构 · 交互视图', site('arcade.html?scene=theory#spatial'))),
     ],
   };
-  return [
+  const preface = [
     brand.hero,
     languageRail(l),
     brand.links,
     model.livingTraces?.issue ? livingTracesSection(l, I, model.livingTraces) : '',
     navRail(l),
-    ...PROFILE_SECTIONS.flatMap((s, i) => [
-      sectionAnchor(s.id),
-      heading(i + 1, s[l], l, s.id),
-      chapterFrame(sections[s.id]),
-    ]),
+  ];
+  const epilogue = [
     centered(inlineFields([
       semanticLink('<img src="' + esc(I.profileUrl + '/' + I.login +
         '/actions/workflows/update-profile.yml/badge.svg?branch=main') +
@@ -157,5 +146,6 @@ export function renderReadme(l, brand, model, native, identity) {
         './profile-data.json') + '</sub>',
     ])),
     brand.footer,
-  ].filter(Boolean).join('\n\n') + '\n';
+  ];
+  return compileDocument(l, preface, sections, epilogue, heading);
 }

@@ -21,7 +21,7 @@ import { rendererSignature } from '../compiler/dependency-graph.ts';
 import { createBrandRenderer } from '../presentation/components/brand.mjs';
 import { createPanelRenderer } from '../presentation/components/panels.mjs';
 import { createNativeRenderer } from '../presentation/components/native.mjs';
-import { renderReadme } from '../presentation/readme/document.mjs';
+import { compileReadme } from '../presentation/readme/document.mjs';
 import { createRenderPlan, registerTraceCardJobs } from '../compiler/render-plan.mjs';
 import { compileNaiwaWorld } from '../naiwa/simulation.mjs';
 import { compileSvgDelivery, publishDeliveryUrls } from '../compiler/svg-delivery.mjs';
@@ -69,8 +69,8 @@ export async function buildProfile(root) {
   );
   const brands = Object.fromEntries(LOCALES.map((l) => [l, identity.sharedBrand(l)]));
   // Compose both locales first; native components register their semantic assets.
-  let pages = PROFILE_PAGES.map(({ locale, file }) => [
-    file, renderReadme(locale, brands[locale], model, native, identity),
+  const documents = PROFILE_PAGES.map(({ locale, file }) => [
+    file, compileReadme(locale, brands[locale], model, native, identity),
   ]);
   const sources = {
     header: hash(astronomy),
@@ -82,7 +82,7 @@ export async function buildProfile(root) {
   const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces);
   const simulation = await compileNaiwaWorld(
     root,
-    pages,
+    documents,
     jobs,
     assets,
     signature,
@@ -96,7 +96,7 @@ export async function buildProfile(root) {
   finalizeTraceCards(presented);
   // Keep the simulator's selected image sources. Only feedback text and
   // the original native comment controls are recomposed at publication.
-  pages = traces.issue
+  let pages = traces.issue
     ? simulation.pages.map(([file, content]) => {
         const l = PROFILE_PAGES.find((page) => page.file === file).locale;
         const pattern = /<picture\b[^>]*>[\s\S]*?<\/picture>/g;
