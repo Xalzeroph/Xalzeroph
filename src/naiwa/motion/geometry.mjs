@@ -1,14 +1,15 @@
 // Native atlas windows are a layout ruler; registered occupied bounds are
 // the physical body. Both are expressed in the same logical coordinate unit.
-export const clipBounds = (c) => c.contactBounds ?? [c.x, c.y, c.x + c.w, c.y + c.h];
+export const atlasBounds = (c) => [c.x, c.y, c.x + c.w, c.y + c.h];
+export const clipBounds = (c) => c.contactBounds;
 
-export function bodyEnvelope(clips, unit) {
+export function bodyEnvelope(clips, unit, bounds = clipBounds) {
   let halfWidth = 0,
     height = 0,
     bottom = 0,
     radius = 0;
   for (const c of Object.values(clips)) {
-    const [left, top, right, base] = clipBounds(c);
+    const [left, top, right, base] = bounds(c);
     const width = Math.max(-left, right);
     halfWidth = Math.max(halfWidth, width);
     height = Math.max(height, -top);

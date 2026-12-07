@@ -68,6 +68,14 @@ export function frameContour(w, h, role, contact = false) {
   };
 }
 
+// A normalized, surface-relative light field shared by every viewport.
+export const NAIWA_LIGHTING = Object.freeze({
+  spread: 0.24,
+  depth: 0.14,
+  dark: 0.48,
+  light: 0.32,
+});
+
 export const PROFILE_TYPOGRAPHY = Object.freeze({
   policy: 'effective-readability-v1',
   renderedWidth: Object.freeze({ desktop: 900, mobile: 390 }),

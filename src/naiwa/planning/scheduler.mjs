@@ -1,5 +1,5 @@
 import { learnedDispositions } from '../behavior/memory.mjs';
-import { radiusOf } from '../motion/geometry.mjs';
+import { bodyEnvelope } from '../motion/geometry.mjs';
 import { applySocialGestures } from '../behavior/social.mjs';
 import { expressIdle } from '../behavior/expression.mjs';
 import { occupancy, summarizeBehavior } from '../behavior/statistics.mjs';
@@ -45,7 +45,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
     clips.idle_special.duration + policy.restTime,
     ...routes.map((r) => Math.max(r.duration, r.alternative?.duration ?? 0)),
   );
-  const radius = radiusOf(clips, unit) + 0.04;
+  const radius = bodyEnvelope(clips, unit).radius + 0.04;
   const idle = new Set(socialGraph.keys());
   const gestures = [...socialGraph.values()].flat(),
     gestureDuration = Math.min(...gestures.map((g) => g.duration));

@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { bodyEnvelope } from './geometry.mjs';
+import { atlasBounds, bodyEnvelope } from './geometry.mjs';
 import { featureDistance, loopWindow } from './sampling.mjs';
 import { median } from '../../core/statistics.ts';
 import { policy } from '../configuration.mjs';
@@ -24,13 +24,7 @@ export async function prepareMotionLibrary(root) {
     ['-m', 'profile_atelier.wardrobe.contact', root],
     { cwd: fileURLToPath(new URL('../..', contactExtractor)) },
   );
-  const nativeBounds = JSON.parse(stdout);
-  manifest.contacts = Object.fromEntries(
-    Object.entries(nativeBounds).map(([file, frames]) => [
-      file,
-      Object.fromEntries(Object.entries(frames).map(([index, bounds]) => [index, bounds[3]])),
-    ]),
-  );
+  manifest.frames = JSON.parse(stdout);
   for (const c of Object.values(motion.clips))
     if (typeof c.features === 'string') {
       const b = Buffer.from(c.features, 'base64'),
@@ -134,9 +128,9 @@ export async function prepareMotionLibrary(root) {
   // gait inference, turns, rests, gestures, portals and collision scheduling.
   // Preserve every native frame and leave the source atlas manifest unchanged.
   // Layout retains the authored native ruler; collision uses occupied pixels.
-  const layoutEnvelope = bodyEnvelope(manifest.clips, manifest.unit);
+  const layoutEnvelope = bodyEnvelope(manifest.clips, manifest.unit, atlasBounds);
   for (const c of Object.values(manifest.clips)) {
-    const bounds = [...new Set(c.sequence)].map((i) => nativeBounds[c.file][i]);
+    const bounds = [...new Set(c.sequence)].map((i) => manifest.frames[c.file][i].bounds);
     c.contactBounds = [
       Math.min(...bounds.map((b) => b[0])),
       Math.min(...bounds.map((b) => b[1] - b[3])),

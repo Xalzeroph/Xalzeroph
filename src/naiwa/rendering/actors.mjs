@@ -1,5 +1,6 @@
 import { visualFacing } from '../motion/geometry.mjs';
 import { fmt } from '../../presentation/svg/primitives.mjs';
+import { NAIWA_LIGHTING } from '../../presentation/visual-policy.mjs';
 import { hash } from '../../core/hash.ts';
 import { compileAnimationTrack, motionTracks, roundSeconds } from '../motion/timeline.ts';
 import { sampleMotionFootage } from '../motion/sampling.mjs';
@@ -25,7 +26,7 @@ const frameViewport = (c, body, attrs = '') =>
 
 // Native pinned source grids and derived sparse atlases expose one
 // logical cell geometry. The latter keeps the exact original pose anchor.
-function frameCell(c, i, contacts) {
+function frameCell(c, i, frames) {
   const index = c.index?.[i] ?? i;
   const cell = c.cells
     ? c.cells[index]
@@ -40,11 +41,36 @@ function frameCell(c, i, contacts) {
   // Shift the window and texture together on the native frame clock.
   // Accessories inherit the body registration, never redefine its support.
   const [x, y, w, h, tx, ty] = cell,
-    contact = contacts[i];
+    contact = frames[i].bounds[3];
   return [x, y - contact, w, h, tx, ty - contact];
 }
 
 const frameNumber = roundSeconds;
+
+// Analytic penumbra from the native lower-body mass, not the atlas box.
+function shadowPath(frame) {
+  const [center, spread, elevation] = frame.shadow;
+  const [rx, ry] = [
+    Math.sqrt(3) * spread + elevation * NAIWA_LIGHTING.spread,
+    elevation * NAIWA_LIGHTING.depth,
+  ].map(frameNumber);
+  if (rx <= 0 || ry <= 0) return '';
+  const left = frameNumber(center - rx);
+  const right = frameNumber(center + rx);
+  return (
+    'M' + left + ' ' + -ry +
+    'A' + rx + ' ' + ry + ' 0 1 0 ' + right + ' ' + -ry +
+    'A' + rx + ' ' + ry + ' 0 1 0 ' + left + ' ' + -ry + 'Z'
+  );
+}
+
+const shadowGradient = (theme) =>
+  '<radialGradient id="naiwa-penumbra" cx=".5" cy=".72" r=".5" fx=".5" fy=".72">' +
+  '<stop offset="0" stop-color="#000" stop-opacity="' + NAIWA_LIGHTING[theme] + '"/>' +
+  '<stop offset=".42" stop-color="#000" stop-opacity="' +
+  fmt(NAIWA_LIGHTING[theme] * 0.58) +
+  '"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>';
+
 
 const framePosition = (c) => frameNumber(c[4]) + ' ' + frameNumber(c[5]);
 
@@ -60,7 +86,7 @@ const frameWindow = (c) => {
   return { x, y, w, h };
 };
 
-function clipTracks(runs, indices, facing, total, selected, actorMotion, delivery, contacts, clipId) {
+function clipTracks(runs, indices, facing, total, selected, actorMotion, delivery, frames, clipId) {
   const actions = [],
     visible = [];
   for (const j of indices) {
@@ -76,17 +102,17 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
   // end-event chains can stop advancing in SVG image documents after a
   // suspended/offscreen interval. The texture phase is derived from the same
   // clock as motion and visibility, without event delivery or accumulated drift.
-  const initialCell = frameCell(delivery, index, contacts);
+  const initialCell = frameCell(delivery, index, frames);
   const cells = new Map();
   for (const v of actions)
     for (const frame of v.sequence)
-      if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame, contacts));
+      if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame, frames));
   const position = framePosition(initialCell),
     bounds = framePath(initialCell);
   const serialized = new Map(
     [...cells].map(([frame, cell]) => [
       frame,
-      { position: framePosition(cell), bounds: framePath(cell) },
+      { position: framePosition(cell), bounds: framePath(cell), shadow: shadowPath(frames[frame]) },
     ]),
   );
   const positionChanges = [...serialized.values()].some((cell) => cell.position !== position),
@@ -123,6 +149,10 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
     '</use>';
   // Fixed bounds retain the cheaper native viewport. Variable bounds
   // use one discrete clip path on the same absolute texture clock.
+  const initialShadow = shadowPath(frames[index]);
+  const shadow = '<path fill="url(#naiwa-penumbra)" d="' + initialShadow + '">' +
+    compileAnimationTrack('animate', 'd', entries('shadow'), total, { discrete: true }) +
+    '</path>';
   const clipping = boundsChange
     ? compileAnimationTrack('animate', 'd', entries('bounds'), total, { discrete: true })
     : '';
@@ -153,6 +183,7 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
     facing +
     ' 1)">' +
     (shared ? '' : display) +
+    shadow +
     frame +
     '</g>'
   );
@@ -184,7 +215,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
           used.set(key, {
             facing,
             delivery,
-            contacts: manifest.contacts[manifest.clips[v.clip].file],
+            frames: manifest.frames[manifest.clips[v.clip].file],
             indices: [],
           });
         used.get(key).indices.push(j);
@@ -210,15 +241,9 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         m.rotate +
         '<g transform="scale(' +
         scale +
-        ')"><ellipse cx="0" cy="' +
-        fmt(-manifest.clips.crawl.h * 0.065) +
-        '" rx="' +
-        manifest.clips.idle_belly.w * 0.42 +
-        '" ry="' +
-        fmt(manifest.clips.crawl.h * 0.065) +
-        '" fill="#000" opacity="NAIWA_SHADOW"/>' +
+        ')">' +
         [...used]
-          .map(([key, { facing, delivery, contacts, indices }]) =>
+          .map(([key, { facing, delivery, frames, indices }]) =>
             clipTracks(
               runs,
               indices,
@@ -227,7 +252,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
               actions,
               m,
               delivery,
-              contacts,
+              frames,
               'naiwa-clip-' + hash(JSON.stringify([a.id, key])).slice(0, 24),
             ),
           )
@@ -248,9 +273,13 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
       cell = frameCell(
         c,
         manifest.clips.idle_belly.sequence[0],
-        manifest.contacts[manifest.clips.idle_belly.file],
+        manifest.frames[manifest.clips.idle_belly.file],
       );
-    still = frameViewport(
+    const transform = 'translate(' + fmt(p.x) + ' ' + fmt(p.y) + ') scale(' + scale + ')';
+    const shadow = shadowPath(manifest.frames[manifest.clips.idle_belly.file][manifest.clips.idle_belly.sequence[0]]);
+    still = '<g class="naiwa-still" transform="' + transform + '">' +
+      '<path fill="url(#naiwa-penumbra)" d="' + shadow + '"/>' +
+      frameViewport(
       frameWindow(cell),
       '<use href="#naiwa-atlas-' +
         c.file.replace(/\.webp$/, '') +
@@ -259,14 +288,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         '" transform="translate(' +
         framePosition(cell) +
         ')"/>',
-      ' class="naiwa-still" transform="translate(' +
-        fmt(p.x) +
-        ' ' +
-        fmt(p.y) +
-        ') scale(' +
-        scale +
-        ')"',
-    );
+    ) + '</g>';
   }
   return { body, still };
 }
@@ -316,16 +338,12 @@ export async function renderActorOverlay(
         '"/>',
     ),
   );
-  const defs = '<defs>' + images.join('') + '</defs>';
-  const painted = body.replaceAll(
-    'opacity="NAIWA_SHADOW"',
-    'opacity="' + (theme === 'dark' ? '.23' : '.12') + '"',
-  );
+  const defs = '<defs>' + shadowGradient(theme) + images.join('') + '</defs>';
   return svg.replace(
     /<\/svg>\s*$/,
     defs +
       '<style>.naiwa-still{display:none}@media(prefers-reduced-motion:reduce){.naiwa-world{display:none}.naiwa-still{display:inline}}</style><g class="naiwa-world" data-naiwa-world="11" aria-hidden="true">' +
-      painted +
+      body +
       '</g>' +
       still +
       '</svg>\n',
