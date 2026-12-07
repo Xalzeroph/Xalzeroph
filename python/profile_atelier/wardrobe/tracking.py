@@ -20,7 +20,7 @@ from .geometry import (
 )
 from .optics import (
     estimate_optical_flow, sample_field, sample_fields, image_gradient,
-    local_rigid_motion, temporal_surface,
+    local_rigid_motion, rigid_patch, temporal_surface,
 )
 from .types import AttachmentPose, SourceClip
 
@@ -37,20 +37,30 @@ def solve_head_path(geometries, pairs, pinned):
         best = boundary_candidate(0)
         score[:] = -np.inf
         score[best] = 0.0
+    # Independent edge costs share a native tensor operation. Only the
+    # max-plus dynamic program itself depends on the previous score.
+    candidates = np.stack([g["candidates"] for g in geometries])
+    pred = np.asarray([
+        p + sample_fields(forward, p)
+        for p, (forward, _) in zip(candidates, pairs)
+    ])
+    rev = np.asarray([
+        q + sample_fields(backward, q)
+        for q, (_, backward) in zip(candidates[1:], pairs)
+    ])
+    if not len(pairs):
+        return [int(score.argmax())]
+    errors = ((pred[:, :, None, :] - candidates[1:, None, :, :]) ** 2).sum(axis=3) + (
+        (candidates[:-1, :, None, :] - rev[:, None, :, :]) ** 2
+    ).sum(axis=3)
     parents = []
-    for k, (forward, backward) in enumerate(pairs, 1):
+    for k, err in enumerate(errors, 1):
         a, b = geometries[k - 1], geometries[k]
-        p, q = a["candidates"], b["candidates"]
-        pred = p + sample_fields(forward, p)
-        rev = q + sample_fields(backward, q)
         sigma = max(1.0, min(a["r"], b["r"]) / 4)
-        err = ((pred[:, None, :] - q[None, :, :]) ** 2).sum(axis=2) + (
-            (p[:, None, :] - rev[None, :, :]) ** 2
-        ).sum(axis=2)
         transition = score[:, None] - err / (2 * sigma * sigma)
         parent = transition.argmax(axis=0)
         parents.append(parent)
-        score = transition[parent, np.arange(len(q))] + b["scores"]
+        score = transition[parent, np.arange(len(parent))] + b["scores"]
         if k in pinned:
             best = boundary_candidate(k)
             chosen = score[best]
@@ -145,14 +155,17 @@ def transport_rig(
     angles = None if axes is None else np.unwrap(np.arctan2(
         np.asarray(axes)[:, 1], np.asarray(axes)[:, 0]
     ))
+    fixed_radius = np.isscalar(radius)
+    shared_patch = rigid_patch(radius) if fixed_radius else None
     for k, (forward, backward) in enumerate(pairs):
         j = (k + 1) % len(points)
-        r = radius if np.isscalar(radius) else (radius[k] + radius[j]) / 2
+        r = radius if fixed_radius else (radius[k] + radius[j]) / 2
+        patch = shared_patch if fixed_radius else rigid_patch(r)
         f, fa, fe = local_rigid_motion(
-            forward, backward, geometries[k], geometries[j], points[k], r
+            forward, backward, geometries[k], geometries[j], points[k], r, patch
         )
         b, ba, be = local_rigid_motion(
-            backward, forward, geometries[j], geometries[k], points[j], r
+            backward, forward, geometries[j], geometries[k], points[j], r, patch
         )
         displacements.append((f - b) / 2)
         error = (fe + be + float(np.sum((f + b)**2))) / 3
@@ -302,11 +315,10 @@ def track_attachment_poses(
     ]
     closed = False
     if len(sequence) > 2 and not pinned:
-        def difference(a, b):
-            return float(np.abs(a["gray"].astype(np.float32) - b["gray"]).mean())
-
-        adjacent = [difference(a, b) for a, b in zip(geometries, geometries[1:])]
-        closed = difference(geometries[-1], geometries[0]) <= float(np.median(adjacent))
+        gray = np.stack([g["gray"] for g in geometries]).astype(np.float32)
+        adjacent = np.abs(gray[:-1] - gray[1:]).mean(axis=(1, 2))
+        closed = float(np.abs(gray[-1] - gray[0]).mean()) <= float(np.median(adjacent.astype(np.float64)))
+        del gray
         if closed:
             pairs.append(flow(geometries[-1], geometries[0]))
     heads = transport_rig(

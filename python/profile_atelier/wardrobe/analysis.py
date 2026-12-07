@@ -40,12 +40,29 @@ def analyze_source(context, clip, sequence, xx, yy):
         measure_silhouette(read_native_frame(context, clip, i, 1), xx, yy)
         for i in sequence
     ]
+    # Optical flow is a pure function of the two grayscale rasters.
+    # Repeated or reversed frame pairs share their physical result.
+    gray_ids = {}
+    gray = []
+    sequence_ids = []
+    for geometry in geometries:
+        image = geometry["gray"]
+        identity = image.tobytes()
+        if identity not in gray_ids:
+            gray_ids[identity] = len(gray)
+            gray.append(image)
+        sequence_ids.append(gray_ids[identity])
+    flows = {}
+
+    def flow(a, b):
+        key = (a, b)
+        if key not in flows:
+            flows[key] = estimate_optical_flow(gray[a], gray[b])
+        return flows[key]
+
     pairs = [
-        (
-            estimate_optical_flow(a["gray"], b["gray"]),
-            estimate_optical_flow(b["gray"], a["gray"]),
-        )
-        for a, b in zip(geometries, geometries[1:])
+        (flow(a, b), flow(b, a))
+        for a, b in zip(sequence_ids, sequence_ids[1:])
     ]
     fields = {
         name: np.asarray([g[name] for g in geometries])

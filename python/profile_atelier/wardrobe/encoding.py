@@ -95,6 +95,24 @@ def raster_identity(image):
     return hashlib.blake2b(image.tobytes(), digest_size=32).digest()
 
 
+def image_bytes(image):
+    return image.width * image.height * len(image.getbands())
+
+
+def band_bytes(bands):
+    return sum(band.nbytes for band in bands)
+
+
+def decoded_webp(data, cache):
+    def decode():
+        with Image.open(io.BytesIO(data)) as image:
+            return image.convert("RGBA")
+
+    return cache.get(
+        ("decode", hashlib.blake2b(data, digest_size=32).digest()), decode, image_bytes,
+    )
+
+
 def cached_webp(image, cache, identity=None, **options):
     """Share identical physical encoder inputs, independently of display DPI."""
     key = (
@@ -140,8 +158,7 @@ def compact_alpha(data, alpha, acceptable, cache):
         a, b = chunk
         body = data[8:start] + encoded[a:b] + data[end:]
         candidate = b"RIFF" + struct.pack("<I", len(body)) + body
-        with Image.open(io.BytesIO(candidate)) as original:
-            decoded = original.convert("RGBA")
+        decoded = decoded_webp(candidate, cache)
         feasible = acceptable(decoded, quantized)
         tested[mapping] = feasible
         if feasible and len(candidate) < len(best):
@@ -294,9 +311,22 @@ def encode_texture_request(
             for x, y in zip(a, b)
         )
 
-    def crop(frame):
+    pigment = tuple(request["palette"] or ())
+
+    def crop(index, frame):
         im, fx, fy = frame
-        return im.crop(tuple(v * master for v in (x - fx, y - fy, X - fx, Y - fy)))
+        box = tuple(v * master for v in (x - fx, y - fy, X - fx, Y - fy))
+
+        def compute():
+            cell = im.crop(box)
+            return cell, raster_identity(cell)
+
+        # Registered frame ownership is source-local and immutable.
+        # Repeated requests share both the crop and its content digest.
+        return probe_cache.get(
+            ("crop", role, pigment, index, box), compute,
+            lambda value: image_bytes(value[0]) + len(value[1]),
+        )
 
     # The registered master is the only source. Compare EVERY delivered
     # frame against it at the actual high-DPI display lattice, so spatial
@@ -314,9 +344,8 @@ def encode_texture_request(
     master_slots = []
     master_seen = {}
     fingerprints = []
-    for frame in frames:
-        cell = crop(frame)
-        fingerprint = hashlib.blake2b(cell.tobytes(), digest_size=32).digest()
+    for index, frame in zip(indices, frames):
+        cell, fingerprint = crop(index, frame)
         if fingerprint not in master_seen:
             master_seen[fingerprint] = len(originals)
             originals.append(cell)
@@ -324,13 +353,18 @@ def encode_texture_request(
         master_slots.append(master_seen[fingerprint])
 
     def probe(frame, fingerprint, target):
-        # The crop geometry and display lattice participate in the key.
-        # Shared samples are immutable and can be consumed by any encoder.
-        def compute():
-            cell = frame if frame.size == target else frame.resize(target, Image.Resampling.LANCZOS)
-            return cell, displayed(cell)
-
-        return probe_cache.get((fingerprint, frame.size, target, display), compute)
+        # Physical reconstruction does not depend on the display lattice.
+        # Keep one immutable resample for every requested presentation DPI.
+        physical = (fingerprint, frame.size, target)
+        cell = frame if frame.size == target else probe_cache.get(
+            ("resize", *physical),
+            lambda: frame.resize(target, Image.Resampling.LANCZOS),
+            image_bytes,
+        )
+        bands = probe_cache.get(
+            ("display", *physical, display), lambda: displayed(cell), band_bytes,
+        )
+        return cell, bands
 
     reference = [
         probe(frame, fingerprint, frame.size)[1]
@@ -470,9 +504,7 @@ def encode_texture_request(
                 atlas, probe_cache, identity=atlas_identity,
                 quality=quality, alpha_quality=100, method=4, exact=False,
             )
-            with Image.open(io.BytesIO(packed)) as original:
-                decoded = original.convert("RGBA")
-            return packed if acceptable(decoded) else None
+            return packed if acceptable(decoded_webp(packed, probe_cache)) else None
 
         # Lossless is the rate baseline. Keep the existing probes, then
         # refine the measured feasible interval towards lower codec quality.

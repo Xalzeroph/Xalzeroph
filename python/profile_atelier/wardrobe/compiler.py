@@ -8,7 +8,7 @@ import json
 import math
 import os
 from pathlib import Path
-import shutil
+import tempfile
 import sys
 from threading import Lock
 from time import perf_counter
@@ -184,29 +184,36 @@ def source_requests(context, file, batch, name, probes, ensure_rigs):
     }), file=sys.stderr, flush=True)
 
 
+def publish_bytes(target, data):
+    # Concurrent encoders may produce the same immutable bytes. Each
+    # writer owns its temporary path; the visible artifact is always complete.
+    fd, name = tempfile.mkstemp(dir=target.parent, prefix="." + target.name + ".")
+    temporary = Path(name)
+    try:
+        with os.fdopen(fd, "wb") as output:
+            output.write(data)
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def persist_delivery(destination, cache, key, metadata, data):
-    # Commit each complete texture before waiting on unrelated encoders.
-    # Both the journal and the published index refer to the same digest.
     if metadata is not None:
         name = "naiwa-texture-" + hashlib.sha256(data).hexdigest() + ".webp"
         target = destination / name
         if not target.exists():
-            temporary = target.with_suffix(".tmp")
-            temporary.write_bytes(data)
-            temporary.replace(target)
+            publish_bytes(target, data)
         saved = cache / name
         if not saved.exists():
             try:
                 os.link(target, saved)
+            except FileExistsError:
+                pass
             except OSError:
-                temporary = saved.with_suffix(".tmp")
-                shutil.copyfile(target, temporary)
-                temporary.replace(saved)
+                publish_bytes(saved, data)
         metadata["texture"] = name
     entry = cache / f"recipe-{key}.json"
-    temporary = entry.with_suffix(".tmp")
-    temporary.write_text(json.dumps(metadata, separators=(",", ":")), encoding="utf-8")
-    temporary.replace(entry)
+    publish_bytes(entry, json.dumps(metadata, separators=(",", ":")).encode())
 
 
 def compile_requests(
@@ -250,14 +257,16 @@ def compile_requests(
 
     def encode(task):
         started = perf_counter()
-        return encode_texture_request(*task), perf_counter() - started
+        key, metadata, data = encode_texture_request(*task)
+        seconds = perf_counter() - started
+        persist_delivery(destination, cache, key, metadata, data)
+        return key, metadata, seconds
 
-    for (key, metadata, data), seconds in run_pipeline(
+    for key, metadata, seconds in run_pipeline(
         [(memory, source) for _, memory, source in plans],
         encode, workers, budget,
     ):
         encoding_seconds += seconds
-        persist_delivery(destination, cache, key, metadata, data)
         result[key] = metadata
     print(json.dumps({
         "naiwaEncodingTaskSeconds": round(encoding_seconds, 3),

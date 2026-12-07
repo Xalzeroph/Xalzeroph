@@ -24,15 +24,19 @@ def sample_field(field, point):
     return sample_fields(field, [point])[0]
 
 
-def local_rigid_motion(forward, backward, source, target, point, radius):
-    """Fit a skin-supported rigid patch; reject inconsistent optical transport."""
-    # A full disk at native-pixel spacing supplies dense material evidence.
-    # Very small patches retain subpixel samples instead of a degenerate fit.
+def rigid_patch(radius):
+    """Construct the immutable material sampling lattice for a radius."""
     extent = max(1, int(np.ceil(radius)))
     grid = np.linspace(-radius, radius, 2 * extent + 1, dtype=np.float32)
     x, y = np.meshgrid(grid, grid)
     support = x*x + y*y <= radius**2
     offsets = np.column_stack((x[support], y[support]))
+    return offsets, np.exp(-np.sum(offsets**2, axis=1) / radius**2)
+
+
+def local_rigid_motion(forward, backward, source, target, point, radius, patch):
+    """Fit a skin-supported rigid patch; reject inconsistent optical transport."""
+    offsets, radial_weight = patch
     positions = offsets + point
     flow = sample_fields(forward, positions)
     mapped = positions + flow
@@ -41,7 +45,7 @@ def local_rigid_motion(forward, backward, source, target, point, radius):
     weights = (
         sample_fields(source["alpha"], positions)
         * sample_fields(target["alpha"], mapped)
-        * np.exp(-np.sum(offsets**2, axis=1) / radius**2)
+        * radial_weight
         / (cycle_error + 1 / 12)
     ).astype(np.float64)
     if weights.sum() <= np.finfo(np.float32).eps:
