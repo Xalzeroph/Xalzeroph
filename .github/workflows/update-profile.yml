@@ -27,8 +27,6 @@ on:
       - "biome.json"
       - "pnpm-lock.yaml"
       - "assets/naiwa/**"
-      - "huggingface/**"
-      - ".github/workflows/publish-huggingface.yml"
       - ".github/workflows/update-profile.yml"
       - ".github/workflows/profile-integrity.yml"
   pull_request:

@@ -44,12 +44,9 @@ async function plan() {
       tree(
         'src',
         'python',
-        'tools',
         'assets/naiwa',
         'assets/icons',
         'assets/profile-header-dark.svg',
-        'huggingface',
-        '.github/workflows',
         ...runtime,
       ),
     ),

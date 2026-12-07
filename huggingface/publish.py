@@ -5,14 +5,13 @@ import hashlib
 from html import escape as esc
 from urllib.parse import quote
 import os
-import shutil
 import subprocess
 import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from huggingface_hub import HfApi, RepoFile
+from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi, RepoFile
 
 ROOT = Path(__file__).resolve().parent.parent
 ADAPTER = Path(__file__).resolve().parent
@@ -48,7 +47,11 @@ def link(kind, id, label=None):
 
 
 def shared(brand):
-    return brand["hero"] + "\n" + brand["links"], brand["about"], brand["footer"]
+    return (
+        brand["hero"] + "\n" + brand["links"],
+        brand["profile"] + "\n" + brand["philosophy"],
+        brand["footer"],
+    )
 
 
 def render(source, view, lang):
@@ -187,6 +190,17 @@ def render(source, view, lang):
     return "\n".join([hero, nav, *chapters, footer])
 
 
+def same_file(item, file):
+    size = file.stat().st_size
+    if item is None or item.size != size:
+        return False
+    with file.open("rb") as stream:
+        if item.lfs:
+            return hashlib.file_digest(stream, "sha256").hexdigest() == item.lfs.sha256
+        digest = hashlib.sha1(f"blob {size}\0".encode())
+        return hashlib.file_digest(stream, lambda: digest).hexdigest() == item.blob_id
+
+
 def main():
     api = HfApi(token=os.environ["HF_TOKEN"])
     account = api.whoami()["name"]
@@ -199,18 +213,20 @@ def main():
     parser = References()
     with tempfile.TemporaryDirectory(prefix="hf-profile-") as tmp:
         out = Path(tmp)
-        for name in ("README.md", "index.html", "profile.css", "profile.js"):
-            shutil.copyfile(ADAPTER / name, out / name)
+        payload = {
+            name: ADAPTER / name
+            for name in ("README.md", "index.html", "profile.css", "profile.js")
+        }
         brands = json.loads((ROOT / "data/profile/brand.json").read_text(encoding="utf-8"))
         for lang in ("en", "zh"):
             html = render(brands[lang], view, lang)
             parser.feed(html)
-            (out / f"profile.{lang}.html").write_text(html, encoding="utf-8")
-        for path in sorted(parser.paths):
-            dest = out / path
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / path, dest)
-        (out / "revision.txt").write_text(revision + "\n", encoding="utf-8")
+            name = f"profile.{lang}.html"
+            (out / name).write_text(html, encoding="utf-8")
+            payload[name] = out / name
+        # The checked-out source files already own the canonical bytes.
+        # Stage only newly generated HTML and JSON, never duplicate assets.
+        payload.update((path, ROOT / path) for path in sorted(parser.paths))
         (out / "hub.json").write_text(
             json.dumps(resources, ensure_ascii=False, sort_keys=True), encoding="utf-8"
         )
@@ -219,43 +235,45 @@ def main():
             f"Publishing {len(parser.paths)} shared identity assets; {len(view['relationships'])} explicit relationships",
             flush=True,
         )
+        payload["hub.json"] = out / "hub.json"
+        info = api.space_info(SPACE)
         remote = {
             f.path: f
-            for f in api.list_repo_tree(SPACE, repo_type="space", recursive=True)
+            for f in api.list_repo_tree(
+                SPACE, repo_type="space", recursive=True, revision=info.sha,
+            )
             if isinstance(f, RepoFile)
         }
-        payload = {
-            p.relative_to(out).as_posix(): p
-            for p in out.rglob("*")
-            if p.is_file() and p.name != "revision.txt"
+        additions = {
+            name: file for name, file in payload.items()
+            if not same_file(remote.get(name), file)
         }
-
-        def same(name, file):
-            item = remote.get(name)
-            if item is None or item.size != file.stat().st_size:
-                return False
-            data = file.read_bytes()
-            if item.lfs:
-                return hashlib.sha256(data).hexdigest() == item.lfs.sha256
-            return (
-                hashlib.sha1(f"blob {len(data)}".encode() + bytes(1) + data).hexdigest()
-                == item.blob_id
-            )
-
-        obsolete_assets = any(name.startswith("assets/") and name not in payload for name in remote)
-        if (
-            "revision.txt" in remote
-            and not obsolete_assets
-            and all(same(name, file) for name, file in payload.items())
-        ):
+        obsolete = sorted(
+            name for name in remote if name.startswith("assets/") and name not in payload
+        )
+        if "revision.txt" in remote and not obsolete and not additions:
             print("Published profile content unchanged; no upload or commit needed.", flush=True)
             return
-        result = api.upload_folder(
+        # Add changed files and delete only obsolete owned assets in one Hub
+        # transaction. Unchanged assets never pass through the upload API.
+        (out / "revision.txt").write_text(revision + "\n", encoding="utf-8")
+        additions["revision.txt"] = out / "revision.txt"
+        operations = [
+            CommitOperationAdd(path_in_repo=name, path_or_fileobj=file)
+            for name, file in sorted(additions.items())
+        ] + [CommitOperationDelete(path_in_repo=name) for name in obsolete]
+        print(json.dumps({
+            "hubAdded": len(additions),
+            "hubRemoved": len(obsolete),
+            "hubRetained": len(payload) - len(additions) + 1,
+            "hubUploadBytes": sum(file.stat().st_size for file in additions.values()),
+        }), flush=True)
+        result = api.create_commit(
             repo_id=SPACE,
             repo_type="space",
-            folder_path=out,
+            operations=operations,
+            parent_commit=info.sha,
             commit_message=f"Sync Hub-native profile {revision[:12]}",
-            delete_patterns=["assets/**"],
         )
         print(result.commit_url, flush=True)
         info = api.space_info(SPACE)

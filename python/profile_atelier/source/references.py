@@ -286,30 +286,20 @@ def scan(root, tree):
 
 
 def main():
-    remote, branch, expected = sys.argv[1:]
+    remote, commit, expected = sys.argv[1:]
     with tempfile.TemporaryDirectory(prefix="profile-source-") as tmp:
         root = Path(tmp) / "repo"
-        subprocess.run(
-            [
-                "git",
-                "clone",
-                "--quiet",
-                "--depth=1",
-                "--filter=blob:none",
-                "--no-checkout",
-                "--no-tags",
-                "--single-branch",
-                "--branch",
-                branch,
-                remote,
-                str(root),
-            ],
-            check=True,
-            stdout=subprocess.DEVNULL,
-        )
+        # Fetch the exact snapshot used to enumerate the tree, not whatever
+        # the branch happens to point to when this subprocess starts.
+        subprocess.run(["git", "init", "--quiet", str(root)], check=True)
+        git(root, "remote", "add", "origin", remote)
+        git(root, "config", "remote.origin.promisor", "true")
+        git(root, "config", "remote.origin.partialclonefilter", "blob:none")
+        git(root, "fetch", "--quiet", "--depth=1", "--filter=blob:none", "--no-tags", "origin", commit)
+        git(root, "update-ref", "--no-deref", "HEAD", commit)
         actual = git(root, "rev-parse", "HEAD^{tree}").decode().strip()
         if actual != expected:
-            raise RuntimeError("source tree changed during acquisition")
+            raise RuntimeError("fetched commit has a different tree from the requested snapshot")
         subprocess.run(
             [
                 "git",

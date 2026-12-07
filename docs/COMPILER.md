@@ -82,3 +82,21 @@ compiler caches and remove compiler receipts in the disposable runner.
 The replay measures composition rather than runner startup or Git network
 publication. It reports product identity and elapsed time without treating
 a theoretical target as a measured result.
+
+## Publication boundaries
+
+GitHub composition and the Hub adapter have independent source invalidation.
+Changes confined to the Hub adapter trigger only its publication workflow;
+the Hub compares file identities and commits additions and obsolete owned
+assets atomically, using the observed parent revision. It never stages a
+copy of a canonical asset. Source analysis resolves a branch to an immutable
+commit and its actual tree before listing or fetching files, so a moving
+branch cannot mix two snapshots.
+
+The native probe cache uses measured compute cost per retained byte, frequency
+and eviction aging rather than indiscriminate LRU. Expensive compressed
+results compete fairly with short-lived display rasters under the same byte
+budget. Operator statistics expose hits, shared work, evictions and computed
+bytes; heap compaction bounds stale priority records. Cache policy is not
+part of physical texture identity, so changing admission or eviction does
+not invalidate completed encodings.

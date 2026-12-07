@@ -327,14 +327,20 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
         await reuse();
         return;
       }
-      const tree = await githubFile(
-        base + '/git/trees/' + encodeURIComponent(repo.defaultBranch) + '?recursive=1',
+      // Resolve the mutable branch once. Commit and tree are distinct Git
+      // objects, and both the manifest listing and scan must use this snapshot.
+      const head = await githubFile(
+        base + '/commits/' + encodeURIComponent(repo.defaultBranch) + '?per_page=1',
       );
-      // A push outside the default tree or an equivalent tree needs no rescan.
-      if (reusable && !tree?.truncated && tree?.sha === previous.result.sourceTree.sha) {
+      const treeId = head?.commit?.tree?.sha;
+      // A push with identical source content does not require a tree request.
+      if (reusable && treeId && treeId === previous.result.sourceTree.sha) {
         await reuse();
         return;
       }
+      const tree = treeId
+        ? await githubFile(base + '/git/trees/' + treeId + '?recursive=1')
+        : null;
       const complete = Array.isArray(tree?.tree) && !tree.truncated;
       const blobs = complete ? tree.tree.filter((v) => v.type === 'blob') : [];
       const groups = new Map();
@@ -347,7 +353,7 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
       }
       const sourceTree = complete
         ? {
-            sha: tree.sha,
+            sha: treeId,
             files: blobs.length,
             bytes: [...groups.values()].reduce((s, g) => s + g.bytes, 0),
             groups: [...groups.values()].sort(
@@ -358,7 +364,7 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
       const referenceTask = sourceTree
         ? run(
             'python',
-            [referenceAnalyzer, repo.url + '.git', repo.defaultBranch, sourceTree.sha],
+            [referenceAnalyzer, repo.url + '.git', head.sha, sourceTree.sha],
             { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
           )
             .then((r) => JSON.parse(r.stdout))
@@ -455,8 +461,10 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
       encodeURIComponent(username) +
       '/' +
       encodeURIComponent(repo.name);
-    treeUrls.add(base + '/git/trees/' + encodeURIComponent(repo.defaultBranch) + '?recursive=1');
+    treeUrls.add(base + '/commits/' + encodeURIComponent(repo.defaultBranch) + '?per_page=1');
     const result = results[repo.name];
+    if (result?.sourceTree)
+      treeUrls.add(base + '/git/trees/' + result.sourceTree.sha + '?recursive=1');
     const manifests = result?.sourceTree
       ? result.manifests
       : previousCache.repositories?.[repo.name]?.result?.manifests;
