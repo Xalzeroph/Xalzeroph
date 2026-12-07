@@ -57,7 +57,7 @@ function layoutResources(s, inventory, date, activeSources, units, { exposure, p
       ...item,
       growth: item.kind === 'plant' ? 1 - 1 / (1 + age + item.count) : null,
       x,
-      y: g.floor - radius,
+      y: g.floor,
       radius,
       perch: Math.max(g.lo + g.halfWidth, Math.min(g.hi - g.halfWidth, x - reach)),
       reach,
@@ -132,11 +132,11 @@ export function chooseResourcePerch(s, lo, hi, random, identity) {
   return lo + (hi - lo) * random();
 }
 const actions = {
-  food: { verb: 'consume', clips: ['destroy_sniff', 'idle_belly'] },
+  food: { verb: 'consume', clips: ['destroy_sniff'] },
   toy: { verb: 'roll', clips: ['destroy_slam', 'destroy_rise', 'laugh', 'original_laugh'] },
-  book: { verb: 'inspect', clips: ['destroy_sniff', 'idle_belly', 'idle_special'] },
+  book: { verb: 'inspect', clips: ['destroy_sniff', 'idle_special'] },
   facility: { verb: 'rest', clips: ['rest_prone'] },
-  plant: { verb: 'tend', clips: ['destroy_sniff', 'idle_belly'] },
+  plant: { verb: 'tend', clips: ['destroy_sniff'] },
 };
 function nearestResource(surface, v) {
   if (v.from.angle !== 0 || v.to.angle !== 0 || v.from.x !== v.to.x || v.from.y !== v.to.y)
@@ -157,16 +157,26 @@ function nearestResource(surface, v) {
   }
   return nearest;
 }
-export function resourcePreference(surface, pose, sequence) {
+// Measure the same native action families in planning and realized events.
+// A longer sequence of aliases does not earn a larger preference merely
+// because it has been split into more motion primitives.
+const motionName = (item) => typeof item === 'string' ? item : item.clip;
+const matchesResource = (rule, name, repertoire) => rule.clips.includes(repertoire.source(name));
+
+export function resourcePreference(surface, pose, sequence, repertoire, clipDuration) {
   if (!pose) return 1;
   const r = nearestResource(surface, { from: pose, to: pose });
-  if (!r || !actions[r.kind]) return 1;
-  const clips = actions[r.kind].clips;
-  const match = sequence.reduce(
-    (n, v) => n + Number(clips.includes(typeof v === 'string' ? v : v.clip)),
-    0,
-  );
-  return 1 + (match / sequence.length) * Math.log1p(r.weight ?? r.count);
+  const rule = actions[r?.kind];
+  if (!rule) return 1;
+  let duration = 0;
+  let matched = 0;
+  for (const item of sequence) {
+    const name = motionName(item);
+    const seconds = clipDuration(name);
+    duration += seconds;
+    if (matchesResource(rule, name, repertoire)) matched += seconds;
+  }
+  return duration ? 1 + (matched / duration) * Math.log1p(r.weight ?? r.count) : 1;
 }
 export function resourceStock(previous, date, activeSources, revision) {
   // An identical publication replays its original day baseline. A changed
@@ -189,6 +199,7 @@ export function resourceLifecycle(
   baseline,
   date,
   activeSources,
+  repertoire,
   commit = true,
 ) {
   const byName = new Map(surfaces.filter((s) => s.resources?.length).map((s) => [s.name, s]));
@@ -197,35 +208,57 @@ export function resourceLifecycle(
     for (const part of m.plan) {
       const s = byName.get(part.name);
       if (!s) continue;
+      let pending = null;
+      const flush = () => {
+        if (!pending) return;
+        const { localStart, localEnd, direction, forward, ...event } = pending;
+        // One contiguous interaction consumes at most one item. A reversed
+        // motion can complete the gesture but cannot initiate consumption.
+        const at = ((localStart - m.phase) % duration + duration) % duration;
+        const end = at + localEnd - localStart;
+        if (forward && end <= duration + 1e-7) {
+          const key = s.name + '|' + event.kind;
+          if (!candidates.has(key)) candidates.set(key, []);
+          candidates.get(key).push({ ...event, at, end: Math.min(duration, end), direction });
+        }
+        pending = null;
+      };
       for (const v of part.segments) {
-        const r = nearestResource(s, v),
-          rule = actions[r?.kind];
+        const r = nearestResource(s, v);
+        const rule = actions[r?.kind];
         if (
           !rule ||
           (!commit && r.kind === 'food') ||
-          !rule.clips.includes(v.clip) ||
+          !matchesResource(rule, v.clip, repertoire) ||
           Math.abs(v.from.x - r.x) > r.reach + 1e-6
-        )
+        ) {
+          flush();
           continue;
-        const at = (((v.at - m.phase) % duration) + duration) % duration;
-        // An event crossing the publication seam is not executed twice.
-        if (at + v.duration > duration + 1e-7) continue;
-        const key = s.name + '|' + r.kind,
-          rows = candidates.get(key) ?? [];
-        rows.push({
+        }
+        const direction = Math.sign(r.x - v.from.x);
+        if (pending && (
+          pending.kind !== r.kind ||
+          pending.direction !== direction ||
+          Math.abs(pending.localEnd - v.at) > 1e-7
+        )) flush();
+        if (!pending) pending = {
           surface: s.name,
           kind: r.kind,
           verb: rule.verb,
           actor: m.id,
           identity: m.identity,
-          clip: v.clip,
-          at,
-          end: Math.min(duration, at + v.duration),
+          clip: repertoire.source(v.clip),
+          localStart: v.at,
+          localEnd: v.at,
+          direction,
+          forward: false,
           source: r.source,
           sourceActor: r.sourceActor,
-        });
-        candidates.set(key, rows);
+        };
+        pending.localEnd = v.at + v.duration;
+        pending.forward ||= !v.reverse;
       }
+      flush();
     }
   const next = { ...baseline },
     events = [];

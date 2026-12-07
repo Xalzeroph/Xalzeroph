@@ -120,10 +120,11 @@ export function resourceLayer(s, theme, events = [], duration = 0, track = () =>
             // Roll within its own footprint, using its radius for no-slip angle.
             for (const v of own) {
               const mid = (v.at + v.end) / 2;
-              points.push([v.at, '0 0'], [mid, '8 0'], [v.end, '0 0']);
+              const direction = v.direction || 1;
+              points.push([v.at, '0 0'], [mid, fmt(8 * direction) + ' 0'], [v.end, '0 0']);
               rotations.push(
                 [v.at, '0 0 -8'],
-                [mid, fmt(180 / Math.PI) + ' 0 -8'],
+                [mid, fmt(direction * 180 / Math.PI) + ' 0 -8'],
                 [v.end, '0 0 -8'],
               );
             }

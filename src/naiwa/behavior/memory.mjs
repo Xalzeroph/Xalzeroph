@@ -233,7 +233,7 @@ export function behavior(random, model, identity) {
               (surface.activity.attention + surface.activity.maintenance) * (1 - effort),
           );
           return (
-            (novelty * continuity * expression * resourcePreference(surface, pose, g.sequence)) /
+            (novelty * continuity * expression * resourcePreference(surface, pose, g.sequence, repertoire, (name) => model.stats.get(name).duration)) /
             (fatigue * (1 + g.seam / model.graph.tolerance) * multiplicity(g))
           );
         },

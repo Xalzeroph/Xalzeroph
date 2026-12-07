@@ -95,7 +95,7 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           const effort = g.activity / policy.activityScale;
           return Math.exp((2 * rank - 1 + temperament.activity) * effort) *
             repertoire.novelty(g, history, nativeUse) *
-            resourcePreference(surface, v.from, g.sequence) /
+            resourcePreference(surface, v.from, g.sequence, repertoire, (name) => clips[name].duration) /
             ((1 + exposure) ** temperament.curiosity * (1 + effort * (1 - energy)) * multiplicity(g));
         }, random);
         if (!gesture) break;
