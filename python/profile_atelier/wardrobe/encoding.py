@@ -3,12 +3,61 @@
 import hashlib
 import io
 import math
+import struct
 from itertools import product
 import cv2
 import numpy as np
 from PIL import Image, ImageChops
 from .packing import assemble_texture_cells, pack_texture_cells
 from .types import EncodedTexture, RegisteredFrame, SourceClip, TextureRequest
+
+
+def alpha_chunk(data):
+    """Return the complete RIFF alpha chunk, including its alignment byte."""
+    offset = 12
+    while offset + 8 <= len(data):
+        size = struct.unpack_from("<I", data, offset + 4)[0]
+        end = offset + 8 + size + (size & 1)
+        if data[offset:offset + 4] == b"ALPH":
+            return offset, end
+        offset = end
+    return None
+
+
+def compact_alpha(data, alpha, acceptable):
+    """Search the alpha lattice independently of the already encoded RGB stream."""
+    span = alpha_chunk(data)
+    if span is None:
+        return data
+    start, end = span
+    colorless = Image.new("RGBA", alpha.size)
+    best = data
+    step = 2
+    while step < 256:
+        # Exact clear/opaque endpoints preserve occupancy and the isolation gutters.
+        lut = [0] + [
+            max(1, min(254, ((value + step // 2) // step) * step))
+            for value in range(1, 255)
+        ] + [255]
+        quantized = alpha.point(lut)
+        colorless.putalpha(quantized)
+        buf = io.BytesIO()
+        colorless.save(buf, "WEBP", quality=1, alpha_quality=100, method=4, exact=False)
+        encoded = buf.getvalue()
+        chunk = alpha_chunk(encoded)
+        if chunk is None:
+            break
+        a, b = chunk
+        body = data[8:start] + encoded[a:b] + data[end:]
+        candidate = b"RIFF" + struct.pack("<I", len(body)) + body
+        with Image.open(io.BytesIO(candidate)) as original:
+            decoded = original.convert("RGBA")
+        if not acceptable(decoded, quantized):
+            break
+        if len(candidate) < len(best):
+            best = candidate
+        step *= 2
+    return best
 
 
 def translated_cells(cells, frame_slots, pw, ph):
@@ -240,26 +289,30 @@ def encode_texture_request(
     references_by_slot = [[] for _ in unique]
     for slot, ref in zip(unique_slots, reference):
         references_by_slot[slot].append(ref)
-    compact = []
-    appearances = []
-    compact_slots = []
-    representative = None
-    for cell, refs in zip(unique, references_by_slot):
-        if representative is None or any(
-            distance(ref, representative) > tolerance / 2 for ref in refs
-        ):
-            compact.append(cell)
-            representative = displayed(cell)
-            appearances.append(representative)
-        compact_slots.append(len(compact) - 1)
-    compact, compact_slots = reuse_temporal_cells(
-        compact, appearances, references_by_slot, compact_slots, distance, tolerance / 2,
-    )
     base_representations = [(unique, unique_slots)]
-    if len(compact) < len(unique):
-        base_representations.insert(
-            0, (compact, [compact_slots[i] for i in unique_slots])
+    seen_assignments = {tuple(unique_slots)}
+    # Explore the two endpoints of the existing temporal distortion allocation.
+    # The complete envelope may collapse more visually equivalent poses; codec
+    # candidates still compare every displayed frame to its registered master.
+    for radius in (tolerance / 2, tolerance):
+        compact, appearances, compact_slots = [], [], []
+        representative = None
+        for cell, refs in zip(unique, references_by_slot):
+            if representative is None or any(
+                distance(ref, representative) > radius for ref in refs
+            ):
+                compact.append(cell)
+                representative = displayed(cell)
+                appearances.append(representative)
+            compact_slots.append(len(compact) - 1)
+        compact, compact_slots = reuse_temporal_cells(
+            compact, appearances, references_by_slot, compact_slots, distance, radius,
         )
+        assignment = [compact_slots[i] for i in unique_slots]
+        identity = tuple(assignment)
+        if len(compact) < len(unique) and identity not in seen_assignments:
+            seen_assignments.add(identity)
+            base_representations.insert(0, (compact, assignment))
     # Exact translation reuse is independent of the temporal approximation.
     # Evaluate smaller physical atlases first, retaining the unshifted
     # representation as a rate baseline. Logical frames retain their offsets.
@@ -285,8 +338,8 @@ def encode_texture_request(
             frame.paste(patch, (x + dx, y + dy))
             return frame
 
-        def acceptable(decoded):
-            if ImageChops.difference(alpha, decoded.getchannel("A")).getbbox():
+        def acceptable(decoded, expected_alpha=alpha):
+            if ImageChops.difference(expected_alpha, decoded.getchannel("A")).getbbox():
                 return False
             for q, references in comparisons.items():
                 cell = displayed(restored(decoded, q))
@@ -374,7 +427,7 @@ def encode_texture_request(
                 if len(packed) < len(data):
                     data = packed
                 colors //= 2
-        return data
+        return compact_alpha(data, alpha, acceptable)
 
     # Compare actual encoded rate against the decoded footprint. Prefer
     # a compact layout only when the reduction in RGBA allocation pays
