@@ -519,12 +519,16 @@ export function deriveProfileData(input, details, snapshot) {
     recentCollaborationPullRequests.find((item) =>
       selectedContributorProjectNames.has(item.repository),
     ) || null;
-  const contributorPortfolioFallback =
-    [...displayContributorProjects]
-      .filter((item) => item.lastPullRequestUrl && item.lastPullRequestNumber)
-      .sort(
-        (a, b) => (Date.parse(b.lastMergedAt || '') || 0) - (Date.parse(a.lastMergedAt || '') || 0),
-      )[0] || null;
+  let contributorPortfolioFallback = null;
+  for (const item of displayContributorProjects) {
+    if (!item.lastPullRequestUrl || !item.lastPullRequestNumber) continue;
+    if (
+      !contributorPortfolioFallback ||
+      (Date.parse(item.lastMergedAt || '') || 0) >
+        (Date.parse(contributorPortfolioFallback.lastMergedAt || '') || 0)
+    )
+      contributorPortfolioFallback = item;
+  }
   const latestContribution =
     latestSelectedContribution ||
     (contributorPortfolioFallback

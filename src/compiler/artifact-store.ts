@@ -89,12 +89,22 @@ export function createAssetStore(root: string) {
   const existingFiles = fs.readdir(directory).then((files) => new Set(files));
   // Delivery filenames already contain a digest of their complete bytes.
   // Immutable products need an existence lookup, not a second full read.
+  const contentWrites = new Map<string, Promise<void>>();
   const saveContentAddressed = async (name: string, content: string) => {
     generated.add(name);
     const existing = await existingFiles;
     if (existing.has(name)) return;
-    await fs.writeFile(path.join(directory, name), content);
-    existing.add(name);
+    let pending = contentWrites.get(name);
+    if (!pending) {
+      pending = fs
+        .writeFile(path.join(directory, name), content)
+        .then(() => {
+          existing.add(name);
+        })
+        .finally(() => contentWrites.delete(name));
+      contentWrites.set(name, pending);
+    }
+    await pending;
   };
   const jobKey = (job: ArtifactRecipe, signature: string) =>
     hash(JSON.stringify([job.signature ?? signature, job.name, job.input]));

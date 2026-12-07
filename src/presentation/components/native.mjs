@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+import { hash } from '../../core/hash.ts';
 import { HUB_TYPES } from '../hub-model.mjs';
 import { PROFILE_RESOURCE_DENSITY, PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 import {
@@ -62,10 +62,7 @@ export function createNativeRenderer(model, icons) {
   function dataBar(domain, segments, alt) {
     const key =
       'data-bar-' +
-      crypto
-        .createHash('sha256')
-        .update(JSON.stringify([domain, segments, alt]))
-        .digest('hex')
+      hash(JSON.stringify([domain, segments, alt]))
         .slice(0, 16);
     barAssets.set(key, { domain, segments, alt });
     return nativeArt(key, alt, PROFILE_NATIVE_LAYOUT.barWidth, PROFILE_NATIVE_LAYOUT.lineBox);
@@ -427,7 +424,7 @@ export function createNativeRenderer(model, icons) {
   // Compact native resource entries: each record owns all its links and metadata.
   // No linked image, detached action rail, fixed card height or layout table.
   const languageKey = (language) =>
-    'language-dot-' + crypto.createHash('sha256').update(language).digest('hex').slice(0, 16);
+    'language-dot-' + hash(language).slice(0, 16);
   const inlineIconLink = (icon, label, href) =>
     '<a href="' + esc(href) + '">' + nativeIcon(icon) + '&nbsp;' + esc(label) + '</a>';
   const isRepo = (v) => v.kind === 'project' || v.kind === 'contribution';
@@ -501,10 +498,7 @@ export function createNativeRenderer(model, icons) {
   function resourceHeading(glyph, label, href, state) {
     const key =
       'resource-title-' +
-      crypto
-        .createHash('sha256')
-        .update(JSON.stringify([glyph, label, state]))
-        .digest('hex')
+      hash(JSON.stringify([glyph, label, state]))
         .slice(0, 16);
     resourceTitles.set(key, { glyph, label, state });
     const alt = esc(label + (state ? ' · ' + state : ''));
@@ -680,6 +674,9 @@ export function createNativeRenderer(model, icons) {
         },
     );
     const pinnedUrls = new Set(pins.map((v) => v.url));
+    const repositoriesByClass = new Map(
+      grouped(repos.filter((v) => !pinnedUrls.has(v.url)), (v) => v.repositoryClass),
+    );
     if (repos.length || pins.length) {
       rows.push(editorialHeading(3, t('Repositories', '代码仓库'), { count: repos.length }));
       if (pins.length)
@@ -695,7 +692,7 @@ export function createNativeRenderer(model, icons) {
         ['forked', 'Forked repositories', '派生仓库'],
         ['infrastructure', 'Infrastructure', '基础设施'],
       ]) {
-        const group = repos.filter((v) => v.repositoryClass === cls && !pinnedUrls.has(v.url));
+        const group = repositoriesByClass.get(cls) ?? [];
         if (!group.length) continue;
         rows.push(
           groupFrame(

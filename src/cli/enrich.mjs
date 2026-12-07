@@ -39,10 +39,12 @@ const today = new Date().toISOString().slice(0, 10);
 
 const profile = await readJson(fs, DATA_FILE, null);
 if (!profile) throw new Error('profile-data.json is required before profile platform generation.');
-const profileState = await readJson(fs, PROFILE_STATE_FILE, {}),
-  previousState = await readJson(fs, PLATFORM_STATE_FILE, {}),
-  sourceHash = String(profile.snapshotHash || profileState.snapshotHash || '');
-const hub = await fetchHubPortfolio(profile, process.env.HF_SPACE_NAME || '');
+const [profileState, previousState, hub] = await Promise.all([
+  readJson(fs, PROFILE_STATE_FILE, {}),
+  readJson(fs, PLATFORM_STATE_FILE, {}),
+  fetchHubPortfolio(profile, process.env.HF_SPACE_NAME || ''),
+]);
+const sourceHash = String(profile.snapshotHash || profileState.snapshotHash || '');
 const hubHash = hash(hub);
 if (
   !FORCE &&

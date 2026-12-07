@@ -1,4 +1,4 @@
-const DEFAULT_RETRYABLE_STATUS = Object.freeze([429, 500, 502, 503, 504]);
+const DEFAULT_RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 
 const sleep = (milliseconds) =>
   new Promise((resolve) => setTimeout(resolve, Math.max(0, Number(milliseconds) || 0)));
@@ -54,7 +54,9 @@ export const createProfileSourceClient = ({
     return turn;
   };
   const request = async (url, init = {}, options = {}) => {
-    const retryableStatus = new Set(options.retryableStatus || DEFAULT_RETRYABLE_STATUS);
+    const retryableStatus = options.retryableStatus
+      ? new Set(options.retryableStatus)
+      : DEFAULT_RETRYABLE_STATUS;
     const attempts = Math.max(1, Number(options.maxAttempts || maxAttempts) || 1);
     let lastError = null;
     const endpoint = new URL(url);
@@ -77,7 +79,12 @@ export const createProfileSourceClient = ({
         continue;
       }
 
-      if (response.ok || (options.allowNotFound && response.status === 404)) return response;
+      if (
+        response.ok ||
+        (options.allowNotFound && response.status === 404) ||
+        options.acceptStatus?.includes(response.status)
+      )
+        return response;
 
       const body = await response.text().catch(() => '');
       const limited =
@@ -178,6 +185,7 @@ export const createProfileSourceClient = ({
   };
 
   return Object.freeze({
+    request,
     fetchJson,
     fetchPublicJson,
     fetchPublicText,

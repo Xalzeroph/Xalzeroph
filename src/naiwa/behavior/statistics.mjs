@@ -38,28 +38,25 @@ export function summarizeBehavior(members, encounters, clips, policy, next) {
     for (const member of members) {
       const row = (next.traits[member.identity] ??= {}),
         history = baseline.visits[member.identity] ?? {};
-      const seen = new Set(),
-        segments = member.plan.flatMap((p) => {
-          if (p.segments.length) for (const key of policy.habitatKeys.get(p.name)) seen.add(key);
-          return p.segments;
-        });
+      const seen = new Set();
       const uses = (next.actions[member.identity] ??= {});
-      for (const v of segments) {
-        const c = clips[v.clip];
-        if (v.duration + EPS >= c.duration) uses[v.clip] = (uses[v.clip] || 0) + 1;
-      }
       const gait = policy.gaitPeriod;
       let elapsed = 0,
-        motion = 0;
-      for (const v of segments) {
-        elapsed += v.duration;
-        motion +=
-          v.duration *
-          (v.from.x !== v.to.x || v.from.y !== v.to.y ? 1 : policy.clipActivity.get(v.clip));
+        motion = 0,
+        visible = 0;
+      for (const part of member.plan) {
+        if (part.segments.length)
+          for (const key of policy.habitatKeys.get(part.name)) seen.add(key);
+        for (const v of part.segments) {
+          if (v.duration + EPS >= clips[v.clip].duration) uses[v.clip] = (uses[v.clip] || 0) + 1;
+          elapsed += v.duration;
+          motion +=
+            v.duration *
+            (v.from.x !== v.to.x || v.from.y !== v.to.y ? 1 : policy.clipActivity.get(v.clip));
+        }
       }
-      const visible = [...member.reservations.values()]
-        .flat()
-        .reduce((n, v) => n + (v.visible ? v.visible[1] - v.visible[0] : 0), 0);
+      for (const spans of member.reservations.values())
+        for (const v of spans) visible += v.visible ? v.visible[1] - v.visible[0] : 0;
       const stats = {
         motion: motion / gait,
         elapsed: elapsed / gait,

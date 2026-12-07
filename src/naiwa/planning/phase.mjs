@@ -13,7 +13,7 @@ import {
 export function feasiblePhaseCells(route, members, total, policy, indices, repulsion) {
   const own = reservations(route, 0, total, policy),
     forbidden = [],
-    events = [0, total];
+    events = new Set([0, total]);
   // A periodic overlap of two time intervals is a piecewise-affine
   // trapezoid. Accumulate its slope jumps once, instead of reconstructing
   // all shifted reservations at every candidate phase.
@@ -68,7 +68,8 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
     for (const a of as) {
       const center = visibleSpan(a, true);
       if (!center) continue;
-      events.push(...center);
+      events.add(center[0]);
+      events.add(center[1]);
       event(centerEvents, center[0], { rank, prior, delta: 1 });
       event(centerEvents, center[1], { rank, prior, delta: -1 });
     }
@@ -82,7 +83,7 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
           // Shared visible time is piecewise linear in the phase even when
           // the spatial trajectories are disjoint.
           if (a.visible && b.visible) {
-            for (const x of a.visible) for (const y of b.visible) events.push(mod(x - y, total));
+            for (const x of a.visible) for (const y of b.visible) events.add(mod(x - y, total));
             let weight = -repulsion / total;
             const c = contact(a, b, policy);
             if (c) {
@@ -93,7 +94,7 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
                     A = [a.visible[0] + d, a.visible[1] - d],
                     B = [b.visible[0] + d, b.visible[1] - d];
                   if (A[1] > A[0] && B[1] > B[0]) {
-                    for (const x of A) for (const y of B) events.push(mod(x - y, total));
+                    for (const x of A) for (const y of B) events.add(mod(x - y, total));
                     overlap(A, B, factor / policy.gestureDuration);
                   }
                 }
@@ -112,7 +113,7 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
           if (interval) addInterval(...interval);
           if (a.stationary && b.stationary) {
             for (const t of [a.a - b.a, a.a - b.b, a.b - b.a, a.b - b.b])
-              events.push(mod(t, total));
+              events.add(mod(t, total));
           }
         }
     }
@@ -125,7 +126,7 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
     end = Math.max(end, b);
   }
   if (end < total - EPS) safe.push([end, total]);
-  const cuts = [...new Set(events)].sort((a, b) => a - b),
+  const cuts = [...events].sort((a, b) => a - b),
     result = [];
   const active = new Map();
   let position = 0,

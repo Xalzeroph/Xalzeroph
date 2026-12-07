@@ -1,4 +1,5 @@
 import { finite } from '../core/statistics.ts';
+import { createProfileSourceClient } from './client.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -212,6 +213,7 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
     'User-Agent': username + '-profile-platform',
   };
   if (token) headers.Authorization = 'Bearer ' + token;
+  const { request } = createProfileSourceClient({ username, token });
   const results = {};
   const repoNames = new Set((repositories || []).map((repo) => repo.name));
   // Git blob SHA is the immutable content identity, independent of repository.
@@ -227,25 +229,30 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
     const url = `https://api.github.com/repos/${encodeURIComponent(username)}/${encodeURIComponent(repoName)}/actions/runs?per_page=10`;
     let response;
     try {
-      response = await fetch(url, { headers });
+      response = await request(url, { headers });
     } catch {
       return null;
     }
     if (!response.ok) return null;
     const payload = await response.json(),
       runs = Array.isArray(payload?.workflow_runs) ? payload.workflow_runs : [];
-    const completed = runs.filter((run) => run.status === 'completed');
-    const successes = completed.filter((run) => run.conclusion === 'success').length;
-    const failures = completed.filter((run) =>
-      ['failure', 'timed_out', 'action_required', 'startup_failure'].includes(run.conclusion),
-    ).length;
+    let completed = 0,
+      successes = 0,
+      failures = 0;
+    for (const run of runs) {
+      if (run.status !== 'completed') continue;
+      completed++;
+      if (run.conclusion === 'success') successes++;
+      else if (['failure', 'timed_out', 'action_required', 'startup_failure'].includes(run.conclusion))
+        failures++;
+    }
     const latest = runs[0] || null;
     return {
       sample: runs.length,
-      completed: completed.length,
+      completed,
       successes,
       failures,
-      successRate: completed.length ? Number((successes / completed.length).toFixed(6)) : null,
+      successRate: completed ? Number((successes / completed).toFixed(6)) : null,
       latestStatus: latest?.status || '',
       latestConclusion: latest?.conclusion || '',
       latestAt: latest?.updated_at || latest?.run_started_at || latest?.created_at || '',
@@ -259,7 +266,7 @@ export const fetchRepositoryManifests = async ({ username, repositories, cache, 
     if (previous?.etag) h['If-None-Match'] = previous.etag;
     let response;
     try {
-      response = await fetch(url, { headers: h });
+      response = await request(url, { headers: h }, { acceptStatus: [304, 404] });
     } catch {
       return null;
     }

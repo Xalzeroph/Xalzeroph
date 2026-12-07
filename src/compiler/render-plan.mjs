@@ -17,6 +17,7 @@ export function createRenderPlan({ model, identity, panels, native, icons, octic
   ]);
   const references = (value) => {
     const result = new Set(),
+      visited = new Set(),
       stack = [value];
     while (stack.length) {
       const v = stack.pop();
@@ -24,7 +25,10 @@ export function createRenderPlan({ model, identity, panels, native, icons, octic
         const url = v.match(/^https:\/\/github\.com\/([^/"?#\s]+)\/([^/"?#\s]+)/);
         const id = url ? (url[1] + '/' + url[2]).toLowerCase() : (names.get(v) ?? v.toLowerCase());
         if (known.has(id)) result.add(id);
-      } else if (v && typeof v === 'object') for (const x of Object.values(v)) stack.push(x);
+      } else if (v && typeof v === 'object' && !visited.has(v)) {
+        visited.add(v);
+        for (const x of Object.values(v)) stack.push(x);
+      }
     }
     return [...result].sort();
   };
@@ -35,7 +39,8 @@ export function createRenderPlan({ model, identity, panels, native, icons, octic
   function surface(stem, data, render, domain = null, external = null) {
     const key = hash(JSON.stringify(data)),
       repositories = references(data);
-    for (const theme of Object.keys(themes))
+    for (const theme of Object.keys(themes)) {
+      const input = hash(JSON.stringify([key, external?.[theme]]));
       for (const mobile of [false, true])
         for (const locale of ['en', 'zh']) {
           const name =
@@ -45,16 +50,17 @@ export function createRenderPlan({ model, identity, panels, native, icons, octic
             '-' +
             theme +
             '.svg';
-          add(
+          jobs.push({
             name,
-            [key, external?.[theme]],
-            async () => {
+            input,
+            repositories,
+            render: async () => {
               const content = await render(locale, theme, mobile);
               return domain ? panelFrame(content, theme, domain) : content;
             },
-            repositories,
-          );
+          });
         }
+    }
   }
   surface(
     'hero',

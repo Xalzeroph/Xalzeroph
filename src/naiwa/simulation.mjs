@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { planColony } from './planning/colony.mjs';
 import { hash } from '../core/hash.ts';
-import { summarizeTraces, readTraces } from '../domain/visitor/state.mjs';
+import { summarizeTraces } from '../domain/visitor/summary.mjs';
 import {
   resourceStock,
   placeResources,
@@ -33,7 +33,17 @@ import {
 import { actorClips, renderActorOverlay } from './rendering/actors.mjs';
 import { compileAnimationTrack } from './motion/timeline.ts';
 
-export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature, naiwaSignature) {
+export async function compileNaiwaWorld(
+  root,
+  pages,
+  jobs,
+  assets,
+  baseSignature,
+  naiwaSignature,
+  snapshot,
+  traces,
+  visitor,
+) {
   const { manifest, motion, envelope, layoutEnvelope, model, dynamics } = await prepareMotionLibrary(root);
   const {
     motionHash,
@@ -60,9 +70,9 @@ export async function compileNaiwaWorld(root, pages, jobs, assets, baseSignature
   };
   const worlds = [],
     newPages = [];
-  const snapshot = JSON.parse(await fs.readFile(path.join(root, 'profile-data.json'), 'utf8'));
   model.activity = activityContext(snapshot);
-  model.activity.visitor = summarizeTraces(await readTraces(root), model.activity.asOf);
+  model.activity.visitor =
+    visitor.asOf === model.activity.asOf ? visitor : summarizeTraces(traces, model.activity.asOf);
   const previousWorld = await fs
     .readFile(path.join(root, 'data/profile/naiwa-world.json'), 'utf8')
     .then(JSON.parse, (error) => {

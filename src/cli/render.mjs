@@ -26,14 +26,15 @@ import { compileSvgDelivery, publishDeliveryUrls } from '../compiler/svg-deliver
 export async function buildProfile(root) {
   const assets = createAssetStore(root);
   const simulationModule = new URL('../naiwa/simulation.mjs', import.meta.url);
+  const modules = new Map();
   const [snapshot, history, astronomy, octicons, signature, naiwaSignature, anchors, images] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
       assets.readText('assets/profile-header-dark.svg'),
       assets.readJson('assets/icons/octicons.json'),
-      rendererSignature(new URL(import.meta.url), new Set([simulationModule.href])),
-      rendererSignature(simulationModule),
+      rendererSignature(new URL(import.meta.url), new Set([simulationModule.href]), modules),
+      rendererSignature(simulationModule, undefined, modules),
       assets.sourceHash('assets/atelier/theory-anchors.json'),
       Promise.all(
         ['theory', 'works', 'composition', 'hero-art'].map(async (kind) => [
@@ -83,7 +84,17 @@ export async function buildProfile(root) {
   };
   const jobs = createRenderPlan({ model, identity, panels, native, icons, octicons, sources });
   const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces);
-  const simulation = await compileNaiwaWorld(root, pages, jobs, assets, signature, naiwaSignature);
+  const simulation = await compileNaiwaWorld(
+    root,
+    pages,
+    jobs,
+    assets,
+    signature,
+    naiwaSignature,
+    snapshot,
+    traces,
+    model.livingTraces,
+  );
   const life = colonyLife(simulation.world, model.livingTraces);
   const presented = { ...model.livingTraces, feedback: traceFeedback(simulation.world) };
   finalizeTraceCards(presented);

@@ -1,6 +1,7 @@
 """Structural Atelier: native 3D scenes from the public profile snapshot."""
 
 import math, json, hashlib, sys, ast
+from functools import cache
 from pathlib import Path
 from math import sin, cos, pi, sqrt
 
@@ -17,6 +18,15 @@ module = ast.parse(source)
 definitions = {n.name: n for n in module.body if isinstance(n, ast.FunctionDef)}
 
 
+@cache
+def definition_source(name):
+    node = definitions[name]
+    dependencies = tuple(
+        n.id for n in ast.walk(node) if isinstance(n, ast.Name) and n.id in definitions
+    )
+    return ast.get_source_segment(source, node), dependencies
+
+
 def digest(fn, data, view):
     pending = [fn.__name__, "begin", "finish", "export_spatial"]
     used = {}
@@ -24,13 +34,8 @@ def digest(fn, data, view):
         name = pending.pop()
         if name in used:
             continue
-        node = definitions[name]
-        used[name] = ast.get_source_segment(source, node)
-        pending.extend(
-            n.id
-            for n in ast.walk(node)
-            if isinstance(n, ast.Name) and n.id in definitions and n.id not in used
-        )
+        used[name], dependencies = definition_source(name)
+        pending.extend(dep for dep in dependencies if dep not in used)
     return hashlib.sha256(
         json.dumps([used, data, view], sort_keys=True, ensure_ascii=False).encode()
     ).hexdigest()
@@ -239,7 +244,7 @@ def export_spatial(filename, anchors, low, high):
                 result[:, :3] = pos[:, [0, 2, 1]]
                 result[:, 3:6] = norm[:, [0, 2, 1]]
                 result[:, 6:] = colors
-                out.write(result.tobytes())
+                out.write(memoryview(result).cast("B"))
             finally:
                 evaluated.to_mesh_clear()
 
