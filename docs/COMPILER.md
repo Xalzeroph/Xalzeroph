@@ -34,7 +34,12 @@ already active operations before propagating the original error.
 embeds raster textures and rewrites the final public references. It keeps
 animated documents independent where their browser clocks must remain
 independent, and merges eligible static images without changing their
-viewports.
+viewports. Animated delivery receipts are keyed by the renderer closure
+and complete independent programs, whose texture names identify
+immutable raster content. A hit retains the standalone delivery document
+and its texture dependencies without rebuilding or reading the final SVG.
+Only current receipts are retained; obsolete delivery documents follow the
+normal artifact pruning path.
 
 ## State boundaries
 

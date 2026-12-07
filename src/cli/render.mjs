@@ -170,7 +170,7 @@ export async function buildProfile(root) {
     ),
     ...pages.map(([file, content]) => assets.write(path.join(root, file), content)),
   ]);
-  await writeProfileVisualInventory(root, reused);
+  await writeProfileVisualInventory(root, new Set([...reused, ...delivery.reused]));
   await assets.prune();
   const result = {
     snapshot: snapshot.snapshotHash,

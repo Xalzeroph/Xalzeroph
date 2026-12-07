@@ -1,4 +1,6 @@
 import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { rendererSignature } from './dependency-graph.ts';
 import { hash } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
@@ -189,7 +191,7 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
         /^<svg\b[^>]*>/,
         (tag) => tag + '<defs>' + definitions.join('') + '</defs>',
       ) + '\n';
-    return { svg, independentBytes, uniqueTextures: shared.size };
+    return { svg, independentBytes, textures: [...references.keys()].sort() };
   }
   const { w, h } = rows[0],
     size = intrinsic ? ' width="' + w + '" height="' + h + '"' : '';
@@ -211,7 +213,7 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
     '</defs>' +
     scenes.join('') +
     '</svg>\n';
-  return { svg, independentBytes, uniqueTextures: shared.size };
+  return { svg, independentBytes, textures: [...references.keys()].sort() };
 }
 
 // Count the physical decode footprint from embedded image headers, without
@@ -271,12 +273,56 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     work.set(name, documentWork(svg));
     return bytes;
   };
+  // Source programs name immutable textures by content. Reuse the complete
+  // standalone document without embedding its raster payload again.
+  const receiptPath = 'data/profile/svg-delivery-cache.json';
+  const [signature, previous] = await Promise.all([
+    rendererSignature(new URL(import.meta.url)),
+    assets.readJson(receiptPath).catch((error) => {
+      if (error.code === 'ENOENT') return {};
+      throw error;
+    }),
+  ]);
+  const receipts = new Map();
+  const reused = new Set();
+  let reusedBytes = 0;
   const texturePayloads = new Map();
   const texturePayload = (file) => {
     if (!texturePayloads.has(file))
       texturePayloads.set(file, assets.dataUri('assets/atelier/' + file, 'image/webp'));
     return texturePayloads.get(file);
   };
+  async function materializeAnimated(stem, rows, intrinsic) {
+    const input = hash([
+      signature,
+      stem,
+      intrinsic,
+      rows.map(({ name, svg }) => [name, hash(svg)]),
+    ]);
+    let receipt = previous[input];
+    if (receipt && await assets.retainContentAddressed(receipt.name)) {
+      for (const file of receipt.textures) assets.generated.add(file);
+      reused.add('assets/atelier/' + receipt.name);
+      reusedBytes += receipt.bytes;
+      deliverySizes.set(receipt.name, receipt.bytes);
+      work.set(receipt.name, receipt.work);
+    } else {
+      const result = await composeAnimated(rows, intrinsic, assets, texturePayload);
+      const name = stem + '-' + hash(result.svg).slice(0, 20) + '.svg';
+      await assets.saveContentAddressed(name, result.svg);
+      const bytes = measure(name, result.svg);
+      receipt = {
+        name,
+        bytes,
+        work: work.get(name),
+        independentBytes: result.independentBytes,
+        textures: result.textures,
+      };
+    }
+    receipts.set(input, receipt);
+    return receipt;
+  }
+
   let independentAnimatedBytes = 0,
     animatedBytes = 0,
     animatedDocuments = 0,
@@ -290,14 +336,12 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       h = Number(d[2]),
       intrinsic = deliveryGroups.get(name)?.intrinsic ?? true;
     const row = { name, svg, w, h };
-    const result = await composeAnimated([row], intrinsic, assets, texturePayload);
-    const output =
-      'delivery-naiwa-' + hash(name).slice(0, 12) + '-' + hash(result.svg).slice(0, 20) + '.svg';
-    await assets.saveContentAddressed(output, result.svg);
-    replacements.set(name, output);
-    const bytes = measure(output, result.svg);
+    const result = await materializeAnimated(
+      'delivery-naiwa-' + hash(name).slice(0, 12), [row], intrinsic,
+    );
+    replacements.set(name, result.name);
     independentAnimatedBytes += result.independentBytes;
-    animatedBytes += bytes;
+    animatedBytes += result.bytes;
     animatedSurfaces++;
     animatedDocuments++;
   }
@@ -315,14 +359,13 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     traceGroups.get(mask).push({ name, svg, w: Number(d[1]), h: Number(d[2]) });
   }
   for (const [mask, rows] of traceGroups) {
-    const result = await composeAnimated(rows, false, assets, texturePayload);
-    const name =
-      'delivery-traces-' + mask.toString(16) + '-' + hash(result.svg).slice(0, 20) + '.svg';
-    await assets.saveContentAddressed(name, result.svg);
+    const result = await materializeAnimated(
+      'delivery-traces-' + mask.toString(16), rows, false,
+    );
+    const { name } = result;
     for (const row of rows)
       replacements.set(row.name, rows.length === 1 ? name : name + '#' + row.name.slice(0, -4));
-    const bytes = measure(name, result.svg);
-    traceBytes += bytes;
+    traceBytes += result.bytes;
     traceIndependentBytes += result.independentBytes;
     traceDocuments++;
   }
@@ -452,8 +495,20 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           .reduce((n, name) => n + deliverySizes.get(name), 0),
       });
     }
+  await assets.write(
+    path.join(root, receiptPath),
+    JSON.stringify(Object.fromEntries([...receipts].sort(([a], [b]) => a.localeCompare(b)))) + '\n',
+  );
+  console.log(JSON.stringify({
+    svgDelivery: {
+      reusedDocuments: reused.size,
+      reusedBytes,
+      compiledDocuments: receipts.size - reused.size,
+    },
+  }));
   return {
     pages: rewritten,
+    reused,
     merged,
     sheets,
     metrics,

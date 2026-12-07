@@ -68,10 +68,14 @@ export function createAssetStore(root: string) {
   // Delivery filenames already contain a digest of their complete bytes.
   // Immutable products need an existence lookup, not a second full read.
   const contentWrites = new Map<string, Promise<void>>();
-  const saveContentAddressed = async (name: string, content: string) => {
+  const retainContentAddressed = async (name: string): Promise<boolean> => {
+    if (!(await existingFiles).has(name)) return false;
     generated.add(name);
+    return true;
+  };
+  const saveContentAddressed = async (name: string, content: string) => {
+    if (await retainContentAddressed(name)) return;
     const existing = await existingFiles;
-    if (existing.has(name)) return;
     let pending = contentWrites.get(name);
     if (!pending) {
       pending = writeAtomic(path.join(directory, name), content)
@@ -82,6 +86,7 @@ export function createAssetStore(root: string) {
       contentWrites.set(name, pending);
     }
     await pending;
+    generated.add(name);
   };
   const jobKey = (job: ArtifactRecipe, signature: string) =>
     hash(JSON.stringify([job.signature ?? signature, job.name, job.input]));
@@ -127,6 +132,7 @@ export function createAssetStore(root: string) {
     sourceHash,
     write,
     saveContentAddressed,
+    retainContentAddressed,
     png,
     dataUri,
     prune,
