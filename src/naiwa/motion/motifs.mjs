@@ -10,7 +10,21 @@ export function motionThresholds(motion) {
     .flatMap(({ features }) => features.slice(1).map((v, i) => distance(v, features[i])))
     .filter((v) => v > 0)
     .sort((a, b) => a - b);
+  const acceleration = Object.values(motion.clips)
+    .flatMap(({ features }) =>
+      features.slice(2).map((next, i) => {
+        const previous = features[i];
+        const current = features[i + 1];
+        let energy = 0;
+        for (let j = 0; j < next.length; j++)
+          energy += (next[j] - 2 * current[j] + previous[j]) ** 2;
+        return energy / next.length;
+      }),
+    )
+    .filter((v) => v > 0)
+    .sort((a, b) => a - b);
   return {
+    accelerationLimit: acceleration[Math.floor((acceleration.length - 1) * 0.9)],
     tolerance: median(steps),
     transitionLimit: steps[Math.floor((steps.length - 1) * 0.9)],
   };

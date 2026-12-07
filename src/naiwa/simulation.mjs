@@ -569,6 +569,7 @@ export async function compileNaiwaWorld(
           motifs: model.graph.motifs,
           tolerance: model.graph.tolerance,
           transitionLimit: model.graph.transitionLimit,
+          accelerationLimit: model.graph.accelerationLimit,
           social: Object.fromEntries(model.graph.social),
         },
         actions: model.groups,

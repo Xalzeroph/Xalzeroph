@@ -24,7 +24,7 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
   const native = Object.keys(clips)
     .filter((n) => !clips[n].derived && !locomotion.has(n))
     .map((n) => endpoint(n));
-  const { tolerance, transitionLimit } = thresholds;
+  const { tolerance, transitionLimit, accelerationLimit } = thresholds;
   const isRest = (f) => rest.some((r) => d(f, r.start) <= tolerance);
   const motifs = Object.keys(clips).filter((name) => clips[name].motif);
   const nodes = [...native, ...motifs.map((name) => endpoint(name))];
@@ -89,16 +89,47 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
     cache.set(anchor, result);
     return result;
   }
+  // A native splice must preserve both position and motion direction.
+  const velocity = (node, atEnd) => {
+    const frames = motion.clips[node.name].features;
+    const last = frames.length - 1;
+    const i = atEnd ? (node.reverse ? 0 : last) : (node.reverse ? last : 0);
+    const j = atEnd ? i + (node.reverse ? 1 : -1) : i + (node.reverse ? -1 : 1);
+    return Int8Array.from(frames[i], (x, k) =>
+      j < 0 || j > last ? 0 : atEnd ? x - frames[j][k] : frames[j][k] - x,
+    );
+  };
+  const incoming = nodes.map((n) => velocity(n, false));
+  const outgoing = nodes.map((n) => velocity(n, true));
+  const smooth = edges.map((row, i) =>
+    Uint8Array.from(row, (seam, j) =>
+      Number(seam <= tolerance && d(outgoing[i], incoming[j]) <= accelerationLimit),
+    ),
+  );
+  const index = new Map(nodes.map((node, i) => [node, i]));
+
   const groups = (start, end) => {
-    const enter = paths(start, false),
-      leave = paths(end, true),
-      found = new Map();
-    for (let k = 0; k < targets; k++) {
-      if (!Number.isFinite(enter[k].seam + leave[k].seam)) continue;
-      const chain = [...enter[k].chain, ...leave[k].chain.slice(1)];
-      const sequence = chain.map((n) => (n.reverse ? { clip: n.name, reverse: true } : n.name));
-      // Two paths containing the same native frame trajectory are one
-      // action, even when one was expressed using smaller primitives.
+    const enter = paths(start, false);
+    const leave = paths(end, true);
+    const found = new Map();
+    const entry = nodes.map((n) => d(start, n.start));
+    const exit = nodes.map((n) => d(n.end, end));
+    const prefixes = enter.map((p) => p.chain.map((n) => index.get(n)));
+    const suffixes = leave.map((p) => p.chain.map((n) => index.get(n)));
+    const add = (ids, strict) => {
+      let seam = entry[ids[0]] + exit[ids.at(-1)];
+      let maxSeam = Math.max(entry[ids[0]], exit[ids.at(-1)]);
+      for (let i = 1; i < ids.length; i++) {
+        const a = ids[i - 1];
+        const b = ids[i];
+        if (strict && !smooth[a][b]) return;
+        seam += edges[a][b];
+        maxSeam = Math.max(maxSeam, edges[a][b]);
+      }
+      if (maxSeam > (strict ? tolerance : transitionLimit)) return;
+      const chain = ids.map((id) => nodes[id]);
+      const sequence = chain.map((n) => n.reverse ? { clip: n.name, reverse: true } : n.name);
+      // Deduplicate physical frame trajectories, not names of submotions.
       const frames = [];
       for (const n of chain) {
         const clip = clips[n.name];
@@ -108,26 +139,39 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
           if (frames.at(-1) !== token) frames.push(token);
         }
       }
-      const key = frames.join('|'),
-        duration = chain.reduce((t, n) => t + n.duration, 0);
+      const key = frames.join('|');
+      const duration = chain.reduce((t, n) => t + n.duration, 0);
       const activity = chain.reduce((t, n) => t + n.duration * n.activity, 0) / duration;
-      const maxSeam = Math.max(
-        d(start, chain[0].start),
-        d(chain.at(-1).end, end),
-        ...chain.slice(1).map((n, i) => d(chain[i].end, n.start)),
-      );
-      if (
-        maxSeam <= transitionLimit &&
-        (!nodes[k].motif || maxSeam <= tolerance) &&
-        (!found.has(key) || sequence.length < found.get(key).sequence.length)
-      )
-        found.set(key, {
-          sequence,
-          duration,
-          activity,
-          seam: enter[k].seam + leave[k].seam,
-          maxSeam,
-        });
+      if (!found.has(key) || sequence.length < found.get(key).sequence.length)
+        found.set(key, { sequence, duration, activity, seam, maxSeam });
+    };
+    for (let k = 0; k < targets; k++) {
+      if (!Number.isFinite(enter[k].seam + leave[k].seam)) continue;
+      add([...prefixes[k], ...suffixes[k].slice(1)], !!nodes[k].motif);
+    }
+    // Enumerate smooth interior splices between reachable prefixes and
+    // suffixes. Each added gesture is a single excursion from its anchor,
+    // rather than a chain of already complete gestures or repeated states.
+    const prefixOk = prefixes.map((chain, i) =>
+      Number.isFinite(enter[i].seam) &&
+      chain.every((id, k) => k === 0 || entry[id] > tolerance),
+    );
+    const suffixOk = suffixes.map((chain, i) =>
+      Number.isFinite(leave[i].seam) &&
+      chain.every((id, k) => k === chain.length - 1 || exit[id] > tolerance),
+    );
+    for (let u = 0; u < nodes.length; u++) {
+      if (!prefixOk[u] || exit[u] <= tolerance) continue;
+      for (let v = 0; v < nodes.length; v++) {
+        if (u === v || !smooth[u][v] || !suffixOk[v]) continue;
+        const chain = [...prefixes[u], ...suffixes[v]];
+        if (
+          new Set(chain).size !== chain.length ||
+          !chain.some((id) => nodes[id].motif) ||
+          chain.some((id, k) => k < chain.length - 1 && exit[id] <= tolerance)
+        ) continue;
+        add(chain, true);
+      }
     }
     return [...found.values()].map((g, index) => ({ ...g, index }));
   };
@@ -150,6 +194,7 @@ function buildMotionGraph(clips, motion, stats, thresholds) {
     social,
     tolerance,
     transitionLimit,
+    accelerationLimit,
     nodes: nodes.length,
     native: native.map((n) => n.name),
     motifs: motifs.map((name) => clips[name].motif),
