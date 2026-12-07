@@ -1,7 +1,8 @@
 import crypto from 'node:crypto';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
-import { esc, fmt, themes, domainTheme, units, fitText, line, svg } from '../svg/primitives.mjs';
+import { labelUnits } from '../typography/measure.ts';
+import { esc, fmt, themes, domainTheme, text, line, svg } from '../svg/primitives.mjs';
 import { nativeArt, railMarkup } from '../readme/markup.mjs';
 import { nativeBrandColor, resolveEditorialBrand, socialBrand } from './catalog.mjs';
 import { octicon, octiconPaths } from './render.mjs';
@@ -11,8 +12,16 @@ function railGeometry(label, size, rail) {
   const height = rail.height;
   const labelX = rail.padding + size + rail.gap;
   const endPadding = rail.endPadding ?? rail.padding;
-  const width = Math.ceil(labelX + units(label) * rail.fontSize + endPadding);
-  return { width, height, labelX, endPadding, y: (height - size) / 2, baseline: height / 2 + rail.fontSize * 0.35 };
+  const textWidth = labelUnits(label) * rail.fontSize;
+  const width = Math.ceil(labelX + textWidth + endPadding);
+  return {
+    width,
+    height,
+    labelX,
+    textWidth,
+    y: (height - size) / 2,
+    baseline: height / 2 + rail.fontSize * 0.35,
+  };
 }
 
 export function createIdentityRails(I) {
@@ -67,7 +76,7 @@ export function createIdentityRails(I) {
   function linkBadge(v, theme) {
     const t = themes[theme],
       { brandGlyphSize: size, brandRail: rail } = PROFILE_NATIVE_LAYOUT,
-      { width: w, height: h, labelX, endPadding, y, baseline } = railGeometry(v.label, size, rail);
+      { width: w, height: h, labelX, textWidth, y, baseline } = railGeometry(v.label, size, rail);
     const accent = nativeBrandColor(v.artwork, t, theme);
     let b =
       '<rect x=".7" y=".7" width="' +
@@ -84,7 +93,7 @@ export function createIdentityRails(I) {
       t.line +
       '" stroke-opacity=".32"/>';
     b += brandMark(v.artwork, rail.padding, y, size, accent);
-    b += fitText(labelX, baseline, v.label, rail.fontSize, t.ink, w - labelX - endPadding, { weight: 600 });
+    b += text(labelX, baseline, v.label, rail.fontSize, t.ink, { weight: 600, length: textWidth });
     return svg(w, h, v.label, b);
   }
   const identityRail = () => railMarkup(uniqueLinks, (v) =>
@@ -96,10 +105,10 @@ export function createIdentityRails(I) {
   function navigationBadge(l, id, label, theme) {
     const t = domainTheme(theme, PROFILE_SECTIONS.find((v) => v.id === id)?.domain || id),
       { navigationGlyphSize: size, navigationRail: rail } = PROFILE_NATIVE_LAYOUT,
-      { width: w, height: h, labelX, endPadding, y, baseline } = railGeometry(label, size, rail);
+      { width: w, height: h, labelX, textWidth, y, baseline } = railGeometry(label, size, rail);
     const glyph = navigationGlyph(id);
     let b = octicon(glyph, rail.padding, y, size, t.accent);
-    b += fitText(labelX, baseline, label, rail.fontSize, t.ink, w - labelX - endPadding, { weight: 550 });
+    b += text(labelX, baseline, label, rail.fontSize, t.ink, { weight: 550, length: textWidth });
     b += line(4, h - 1, w - 4, h - 1, t.line, 0.6, 0.45);
     return svg(w, h, label, b);
   }
