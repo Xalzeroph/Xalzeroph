@@ -1,4 +1,6 @@
-import { EPS } from '../planning/reservations.mjs';
+import { EPS, reservations } from '../planning/reservations.mjs';
+import { peerDensity } from './synchrony.mjs';
+import { shuffle } from '../planning/random.ts';
 import { weightedChoice } from '../planning/random.ts';
 import { actorTimeline, cycleEnergy, energyAfter } from './memory.mjs';
 import { resourcePreference } from '../world/resources.mjs';
@@ -13,7 +15,9 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
     return [clip, { available, shortest: Math.min(...available.map((g) => g.duration)) }];
   }));
   let idleBefore = 0, idleAfter = 0, filled = 0, proneBefore = 0, proneAfter = 0;
-  for (const member of members) {
+  // Seeded order prevents a stable identity from always receiving first choice.
+  for (const member of shuffle(members, random)) {
+    const overlap = peerDensity(members, member, total, repertoire);
     const use = new Map(), nativeUse = new Map(),
       history = repertoire.exposure(baseline.actions?.[member.identity]),
       temperament = policy.dispositions.get(member.identity) ?? policy.dispositions.get(null);
@@ -68,9 +72,11 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
       hold(lead);
       const rank = policy.surfaceActivity.get(surface.name) ?? policy.activity.rank,
         signal = policy.surfaceSignals.get(surface.name);
+      const quietPeers = overlap(repertoire.source(v.clip), at, end - at) /
+        Math.max(EPS, end - at);
       const arousal = Math.exp(
         2 * rank - 1 + temperament.activity + signal.attention - signal.maintenance,
-      );
+      ) * (1 + quietPeers);
       while (end - at + EPS >= shortest && available.length) {
         const remaining = end - at;
         const mass = -Math.log(Math.max(Number.EPSILON, random())) / arousal;
@@ -91,7 +97,15 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
           const key = JSON.stringify(g.sequence);
           const exposure = (baseline.individual[member.identity]?.[key] || 0) + (use.get(key) || 0);
           const effort = g.activity / policy.activityScale;
-          return Math.exp((2 * rank - 1 + temperament.activity) * effort) *
+          let cursor = at, simultaneous = 0;
+          for (const item of g.sequence) {
+            const clip = typeof item === 'string' ? item : item.clip;
+            const duration = clips[clip].duration;
+            simultaneous += overlap(repertoire.source(clip), cursor, duration);
+            cursor += duration;
+          }
+          const diversity = Math.exp(-simultaneous / g.duration);
+          return diversity * Math.exp((2 * rank - 1 + temperament.activity) * effort) *
             repertoire.novelty(g, history, nativeUse) *
             resourcePreference(surface, v.from, g.sequence, repertoire, (name) => clips[name].duration) /
             ((1 + exposure) ** temperament.curiosity * (1 + effort * (1 - energy)) * multiplicity(g));
@@ -114,6 +128,7 @@ export function expressIdle(members, total, clips, policy, socialGraph, random) 
       hold(v.at + v.duration - at);
     }
     for (const [surface, segments] of output) surface.segments = segments;
+    member.reservations = reservations(member, member.phase, total, policy);
   }
   return { before: idleBefore, after: idleAfter, filled, proneBefore, proneAfter };
 }

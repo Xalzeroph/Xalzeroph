@@ -59,3 +59,14 @@ Coverage reuses the sampled native footage of the SVG renderer, and reports
 expressive, quiet, visible and moving time separately, plus time-weighted
 effective motion-family count. These are simulated behavior observations, not
 independent user-clock synchronization across GitHub images.
+
+Group diversity uses the nominal circular clock, not just cumulative action
+counts. Phase selection adds exact overlap costs for matching visible native
+motion families. Independent idle expression integrates other actors' motion
+occupancy over each candidate sequence and reduces its probability when
+similar motion is already being performed. Seeded actor order and immediate
+reservation updates share current-cycle evidence. Existing social sequences,
+prone holds and collision reservations remain authoritative. The world report
+records same-family visible pair-seconds before and after idle expression.
+GitHub loads separate SVGs independently, so this is nominal synchronization;
+no browser-wide clock is assumed.

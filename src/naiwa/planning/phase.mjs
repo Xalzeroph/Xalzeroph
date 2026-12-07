@@ -9,6 +9,7 @@ import {
   exchangeLengths,
   unsafePhase,
 } from './reservations.mjs';
+import { visibleFamilies } from '../behavior/synchrony.mjs';
 
 export function feasiblePhaseCells(route, members, total, policy, indices, repulsion) {
   const own = reservations(route, 0, total, policy),
@@ -118,6 +119,21 @@ export function feasiblePhaseCells(route, members, total, policy, indices, repul
         }
     }
   }
+  // Different surfaces still share the nominal colony clock. Penalize
+  // coincident native families using the same exact circular overlap
+  // integral as the spatial objective; preserve every collision constraint.
+  const families = visibleFamilies(own, policy.repertoire);
+  const weight = -repulsion / total;
+  for (const member of members) {
+    const peers = visibleFamilies(member.reservations, policy.repertoire);
+    for (const [family, as] of families) {
+      const bs = peers.get(family);
+      if (!bs) continue;
+      for (const a of as)
+        for (const b of bs) overlap(a, b, weight);
+    }
+  }
+  for (const time of slopes.keys()) events.add(time);
   forbidden.sort((a, b) => a[0] - b[0]);
   const safe = [];
   let end = 0;

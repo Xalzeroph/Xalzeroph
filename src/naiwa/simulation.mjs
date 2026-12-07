@@ -491,6 +491,7 @@ export async function compileNaiwaWorld(
           relationships: colony.relationships,
           coverage: colony.coverage,
           idle: colony.idle,
+          synchrony: colony.synchrony,
           radius,
           distribution,
           members: members.map((a) => ({

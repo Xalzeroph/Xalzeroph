@@ -5,6 +5,7 @@ import { expressIdle } from '../behavior/expression.mjs';
 import { occupancy, summarizeBehavior } from '../behavior/statistics.mjs';
 import { EPS, clipEnvelopes, reservations, compare, pairFactor } from './reservations.mjs';
 import { feasiblePhaseCells } from './phase.mjs';
+import { synchrony } from '../behavior/synchrony.mjs';
 
 function initialSurface(r, indices) {
   for (const [surface, spans] of r)
@@ -168,9 +169,13 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
   const { encounters, reactions, relations, next } = applySocialGestures(
     members, total, clips, policy, socialGraph, random,
   );
-  const idleStatistics = expressIdle(members, total, clips, policy, socialGraph, random);
+  // Social gestures have priority. Ordinary expression observes these
+  // committed schedules and updates peer evidence after each actor.
   for (const member of members)
     member.reservations = reservations(member, member.phase, total, policy);
+  const synchronyBefore = synchrony(members, policy.repertoire);
+  const idleStatistics = expressIdle(members, total, clips, policy, socialGraph, random);
+  const synchronyAfter = synchrony(members, policy.repertoire);
   const coverage = summarizeBehavior(members, encounters, clips, policy, next, total);
   const { memory, advanceMemory: advance } = policy;
   const learned = advance ? learnedDispositions(next.traits) : policy.dispositions;
@@ -185,6 +190,7 @@ export function scheduleColony(routes, clips, unit, random, policy, surfaces, so
     reactions,
     coverage,
     idle: idleStatistics,
+    synchrony: { before: synchronyBefore, after: synchronyAfter },
     memory: { ...memory, next },
     distribution: occupancy(members, total),
     relationships: [...relations].map(([pair, use]) => ({
