@@ -1,5 +1,5 @@
 import { roundDecimal } from '../../core/numeric.ts';
-import { PROFILE_FRAME_STYLE } from '../visual-policy.mjs';
+import { frameContour, PROFILE_FRAME_STYLE } from '../visual-policy.mjs';
 import { esc, num, date, T } from '../typography/format.ts';
 import { units, split } from '../typography/measure.ts';
 const fmt = (x) => roundDecimal(x, 2);
@@ -384,8 +384,7 @@ const iconTone = {
 // margin and do not obscure data, change chart dimensions, or add body gaps.
 function surfaceFrame(w, h, t, role = 'panel') {
   const F = PROFILE_FRAME_STYLE[role],
-    inset = F.inset,
-    cut = Math.min(F.cut, h * 0.12, w * 0.045),
+    { inset, cut } = frameContour(w, h, role),
     x = inset,
     y = inset,
     X = w - inset,

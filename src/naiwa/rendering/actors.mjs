@@ -25,17 +25,23 @@ const frameViewport = (c, body, attrs = '') =>
 
 // Native pinned source grids and derived sparse atlases expose one
 // logical cell geometry. The latter keeps the exact original pose anchor.
-function frameCell(c, i) {
+function frameCell(c, i, contacts) {
   const index = c.index?.[i] ?? i;
-  if (c.cells) return c.cells[index];
-  return [
-    c.x,
-    c.y,
-    c.w,
-    c.h,
-    c.x - (index % c.columns) * c.w,
-    c.y - Math.floor(index / c.columns) * c.h,
-  ];
+  const cell = c.cells
+    ? c.cells[index]
+    : [
+        c.x,
+        c.y,
+        c.w,
+        c.h,
+        c.x - (index % c.columns) * c.w,
+        c.y - Math.floor(index / c.columns) * c.h,
+      ];
+  // Shift the window and texture together on the native frame clock.
+  // Accessories inherit the body registration, never redefine its support.
+  const [x, y, w, h, tx, ty] = cell,
+    contact = contacts[i];
+  return [x, y - contact, w, h, tx, ty - contact];
 }
 
 const frameNumber = roundSeconds;
@@ -54,7 +60,7 @@ const frameWindow = (c) => {
   return { x, y, w, h };
 };
 
-function clipTracks(runs, indices, facing, total, selected, actorMotion, delivery, clipId) {
+function clipTracks(runs, indices, facing, total, selected, actorMotion, delivery, contacts, clipId) {
   const actions = [],
     visible = [];
   for (const j of indices) {
@@ -70,11 +76,11 @@ function clipTracks(runs, indices, facing, total, selected, actorMotion, deliver
   // end-event chains can stop advancing in SVG image documents after a
   // suspended/offscreen interval. The texture phase is derived from the same
   // clock as motion and visibility, without event delivery or accumulated drift.
-  const initialCell = frameCell(delivery, index);
+  const initialCell = frameCell(delivery, index, contacts);
   const cells = new Map();
   for (const v of actions)
     for (const frame of v.sequence)
-      if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame));
+      if (!cells.has(frame)) cells.set(frame, frameCell(delivery, frame, contacts));
   const position = framePosition(initialCell),
     bounds = framePath(initialCell);
   const serialized = new Map(
@@ -171,7 +177,13 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         const facing = visualFacing(v),
           delivery = wardrobe[a.role ?? a.attire ?? 'native']?.[v.clip] ?? manifest.clips[v.clip],
           key = delivery.file + '|' + facing;
-        if (!used.has(key)) used.set(key, { facing, delivery, indices: [] });
+        if (!used.has(key))
+          used.set(key, {
+            facing,
+            delivery,
+            contacts: manifest.contacts[manifest.clips[v.clip].file],
+            indices: [],
+          });
         used.get(key).indices.push(j);
       }
       const actor =
@@ -201,7 +213,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
         fmt(manifest.clips.crawl.h * 0.065) +
         '" fill="#000" opacity="NAIWA_SHADOW"/>' +
         [...used]
-          .map(([key, { facing, delivery, indices }]) =>
+          .map(([key, { facing, delivery, contacts, indices }]) =>
             clipTracks(
               runs,
               indices,
@@ -210,6 +222,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
               actions,
               m,
               delivery,
+              contacts,
               'naiwa-clip-' + hash(JSON.stringify([a.id, key])).slice(0, 24),
             ),
           )
@@ -227,7 +240,11 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
   if (anchored) {
     const c = wardrobe[anchored.role]?.idle_belly ?? manifest.clips.idle_belly,
       p = anchored.segments[0].from,
-      cell = frameCell(c, manifest.clips.idle_belly.sequence[0]);
+      cell = frameCell(
+        c,
+        manifest.clips.idle_belly.sequence[0],
+        manifest.contacts[manifest.clips.idle_belly.file],
+      );
     still = frameViewport(
       frameWindow(cell),
       '<use href="#naiwa-atlas-' +

@@ -124,7 +124,21 @@ export function planMotionTimeline(
         } else {
           // Turn on a wall using the natural low-profile crawling silhouette.
           // Never rotate an upright frog into a horizontal standing pose.
-          add(s, 'crawl', n.from, n.to, model.turnTime, true);
+          const angle = (n.from.angle + n.to.angle) / 2;
+          const distance = Math.hypot(n.to.x - n.from.x, n.to.y - n.from.y);
+          if (distance && n.from.angle !== n.to.angle) {
+            // Rotate at the contour vertices, then follow the chamfer tangent.
+            // The original turn duration remains the scheduling authority.
+            const a = { ...n.from, angle },
+              b = { ...n.to, angle };
+            const straight = distance / (s.size * speed);
+            const turn = model.turnTime;
+            const travelTime = (turn * straight) / (straight + turn);
+            const pivotTime = (turn - travelTime) / 2;
+            add(s, 'crawl', n.from, a, pivotTime, true);
+            add(s, 'crawl', a, b, travelTime, true);
+            add(s, 'crawl', b, n.to, pivotTime, true);
+          } else add(s, 'crawl', n.from, n.to, model.turnTime, true);
         }
       } else {
         const p = n.from;

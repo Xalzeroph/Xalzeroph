@@ -1,6 +1,6 @@
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { hash } from '../../core/hash.ts';
-import { PROFILE_NATIVE_LAYOUT, PROFILE_FRAME_STYLE } from '../../presentation/visual-policy.mjs';
+import { frameContour, PROFILE_NATIVE_LAYOUT } from '../../presentation/visual-policy.mjs';
 import { svg as makeSvg } from '../../presentation/svg/primitives.mjs';
 import { chooseResourcePerch } from './resources.mjs';
 import { policy, pose, reversePose } from '../configuration.mjs';
@@ -256,13 +256,13 @@ export function projectSurface(entry, svg, viewport, envelope, unit, theme) {
       // Authored dimensions and the existing central home are immutable.
       // Content is background: text, glyphs and artwork never block movement.
       const { w, h } = d,
-        scale = size / unit;
+        { inset } = frameContour(w, h, 'chapter', true);
       return {
         svg,
         w,
         h,
         size,
-        home: pose(w / 2, h - PROFILE_FRAME_STYLE.chapter.inset - envelope.bottom * scale, 0, 1),
+        home: pose(w / 2, h - inset, 0, 1),
       };
     }
     if (entry.transport !== 'inline') return { svg, ...d, size };
@@ -315,9 +315,8 @@ export function surfaceMarkup(entry, variants) {
 // Read the authored frame contract and registered body envelope once per
 // responsive surface. No section-specific coordinates or duplicated layouts.
 export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
-  const frame = PROFILE_FRAME_STYLE[svg.match(/data-frame-role="([^"]+)"/)?.[1]];
-  const inset = frame?.inset ?? 0,
-    cut = frame ? Math.min(frame.cut, h * 0.12, w * 0.045) : 0;
+  const role = svg.match(/data-frame-role="([^"]+)"/)?.[1];
+  const { inset, cut } = frameContour(w, h, role, true);
   const floor = ledge ?? h - inset,
     scale = size / unit;
   const halfWidth = envelope.halfWidth * scale,
@@ -338,7 +337,7 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge) {
     hi,
     ledge,
     ceiling: inset,
-    framed: Boolean(frame),
+    framed: Boolean(role),
   };
 }
 

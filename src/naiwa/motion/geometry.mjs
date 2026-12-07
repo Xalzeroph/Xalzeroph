@@ -4,7 +4,12 @@ export function radiusOf(clips, unit) {
       ...Object.values(clips).map((c) =>
         Math.hypot(
           Math.max(Math.abs(c.x), Math.abs(c.x + c.w)),
-          Math.max(Math.abs(c.y), Math.abs(c.y + c.h)),
+          Math.max(
+            Math.abs(c.y),
+            Math.abs(c.y + c.h),
+            Math.abs(c.y - c.contactMax),
+            Math.abs(c.y + c.h - c.contactMin),
+          ),
         ),
       ),
     ) / unit

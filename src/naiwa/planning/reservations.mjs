@@ -12,9 +12,9 @@ const pAt = (s, t) => [
 export function clipEnvelopes(clips, unit, socialGraph) {
   const values = Object.values(clips),
     left = Math.min(...values.map((c) => c.x)),
-    top = Math.min(...values.map((c) => c.y)),
+    top = Math.min(...values.map((c) => c.y - c.contactMax)),
     right = Math.max(...values.map((c) => c.x + c.w)),
-    bottom = Math.max(...values.map((c) => c.y + c.h));
+    bottom = Math.max(...values.map((c) => c.y + c.h - c.contactMin));
   const pad = Math.ceil(unit / 10);
   const result = new Map();
   for (const resident of [false, true]) {
@@ -24,11 +24,11 @@ export function clipEnvelopes(clips, unit, socialGraph) {
         resident
           ? [
               Math.max(left, c.x - pad),
-              Math.max(top, c.y - pad),
+              Math.max(top, c.y - c.contactMax - pad),
               Math.min(right, c.x + c.w + pad),
-              Math.min(bottom, c.y + c.h + pad),
+              Math.min(bottom, c.y + c.h - c.contactMin + pad),
             ]
-          : [c.x, c.y, c.x + c.w, c.y + c.h],
+          : [c.x, c.y - c.contactMax, c.x + c.w, c.y + c.h - c.contactMin],
       ]),
     );
     const reserve = new Map(boxes);

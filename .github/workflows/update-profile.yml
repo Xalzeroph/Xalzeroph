@@ -154,7 +154,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/naiwa
-          key: naiwa-analysis-${{ runner.os }}-${{ hashFiles('assets/naiwa/*.webp', 'assets/naiwa/manifest.json', 'python/profile_atelier/wardrobe/analysis.py', 'python/profile_atelier/wardrobe/geometry.py', 'python/profile_atelier/wardrobe/optics.py', 'python/profile_atelier/wardrobe/native.py', 'uv.lock') }}
+          key: naiwa-analysis-${{ runner.os }}-${{ hashFiles('assets/naiwa/*.webp', 'assets/naiwa/manifest.json', 'python/profile_atelier/wardrobe/analysis.py', 'python/profile_atelier/wardrobe/geometry.py', 'python/profile_atelier/wardrobe/optics.py', 'python/profile_atelier/wardrobe/native.py', 'python/profile_atelier/wardrobe/contact.py', 'uv.lock') }}
           restore-keys: naiwa-analysis-${{ runner.os }}-
 
       - name: Restore content-addressed Naiwa delivery

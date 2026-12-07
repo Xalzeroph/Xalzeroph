@@ -56,6 +56,18 @@ export const PROFILE_FRAME_STYLE = Object.freeze({
   seam: Object.freeze({ nodeRadius: 3, stroke: 0.85, opacity: 0.44 }),
 });
 
+// The painted outline and the supporting inner edge share one contour.
+export function frameContour(w, h, role, contact = false) {
+  const frame = PROFILE_FRAME_STYLE[role];
+  if (!frame) return { inset: 0, cut: 0 };
+  const offset = contact ? frame.stroke / 2 : 0;
+  const cut = Math.min(frame.cut, h * 0.12, w * 0.045);
+  return {
+    inset: frame.inset + offset,
+    cut: Math.max(0, cut - (2 - Math.SQRT2) * offset),
+  };
+}
+
 export const PROFILE_TYPOGRAPHY = Object.freeze({
   policy: 'effective-readability-v1',
   renderedWidth: Object.freeze({ desktop: 900, mobile: 390 }),

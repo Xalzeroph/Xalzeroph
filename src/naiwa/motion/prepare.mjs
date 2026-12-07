@@ -1,4 +1,7 @@
 import fs from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { radiusOf } from './geometry.mjs';
 import { featureDistance, loopWindow } from './sampling.mjs';
@@ -12,6 +15,12 @@ export async function prepareMotionLibrary(root) {
     await fs.readFile(path.join(root, 'assets/naiwa/manifest.json'), 'utf8'),
   );
   const motion = JSON.parse(await fs.readFile(path.join(root, 'assets/naiwa/motion.json'), 'utf8'));
+  const contactExtractor = new URL(
+    '../../../python/profile_atelier/wardrobe/contact.py',
+    import.meta.url,
+  );
+  const { stdout } = await promisify(execFile)('python', [fileURLToPath(contactExtractor), root]);
+  manifest.contacts = JSON.parse(stdout);
   for (const c of Object.values(motion.clips))
     if (typeof c.features === 'string') {
       const b = Buffer.from(c.features, 'base64'),
@@ -115,6 +124,9 @@ export async function prepareMotionLibrary(root) {
   // gait inference, turns, rests, gestures, portals and collision scheduling.
   // Preserve every native frame and leave the source atlas manifest unchanged.
   for (const c of Object.values(manifest.clips)) {
+    const contacts = c.sequence.map((i) => manifest.contacts[c.file][i]);
+    c.contactMin = Math.min(...contacts);
+    c.contactMax = Math.max(...contacts);
     c.fps *= policy.playbackRate;
     c.duration = c.sequence.length / c.fps;
   }
