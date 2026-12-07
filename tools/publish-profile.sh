@@ -16,11 +16,12 @@ fi
 git config user.name "$PROFILE_OWNER"
 git config user.email "$PROFILE_OWNER_ID+$PROFILE_OWNER@users.noreply.github.com"
 time git -c diff.renames=false commit --quiet -m "Update profile data"
+candidate=$(git rev-parse HEAD)
 publish() {
   local expected=$1
   # The candidate is always a direct child of the observed branch head.
   # An explicit lease also rejects deletion or a concurrent history rewrite.
-  time git push --force-with-lease="refs/heads/main:$expected" origin HEAD:refs/heads/main
+  time git push --force-with-lease="refs/heads/main:$expected" origin "$candidate":refs/heads/main
 }
 if ! publish "$base"; then
   # Only fetch on conflict. A missing branch is not silently recreated.
@@ -36,7 +37,14 @@ if ! publish "$base"; then
     echo "Publication superseded by changed generated products on main."
     exit 0
   fi
-  git rebase --onto "$remote" "$base"
+  # The output and source changes are disjoint. Merge only Git trees in
+  # a private index instead of replaying the generated files on disk.
+  index=$(mktemp)
+  rm -f "$index"
+  trap 'rm -f "$index"' EXIT
+  GIT_INDEX_FILE="$index" git read-tree -i -m "$base" "$remote" "$candidate"
+  tree=$(GIT_INDEX_FILE="$index" git write-tree)
+  candidate=$(printf '%s\n' 'Update profile data' | git commit-tree "$tree" -p "$remote")
   if ! publish "$remote"; then
     git fetch --no-tags origin refs/heads/main
     if [ "$(git rev-parse FETCH_HEAD)" != "$remote" ]; then
@@ -47,4 +55,4 @@ if ! publish "$base"; then
   fi
 fi
 printf 'published=true\n' >> "$GITHUB_OUTPUT"
-echo "Published $(git rev-parse HEAD)"
+echo "Published $candidate"

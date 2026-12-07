@@ -7,7 +7,7 @@ import numpy as np
 from .context import WardrobeContext
 from .native import read_native_frame
 from .analysis import analyze_source
-from .numerics import factor_tridiagonal, solve_factored
+from .numerics import factor_tridiagonal, integrate_joint, solve_factored
 from .geometry import (
     measure_silhouette,
     locate_face_contact,
@@ -231,15 +231,7 @@ def joint_response(points, axes, radius, fps, unit, material, joint, reach, clos
         + dt * np.sinc(frequency * dt / math.pi) * (generator + decay * identity)
     )
     drive = (identity - transition) @ np.array([1 / stiffness, 0.0])
-    state = np.zeros(2)
-    if closed:
-        for f in force:
-            state = transition @ state + drive * f
-        state = np.linalg.solve(identity - np.linalg.matrix_power(transition, n), state)
-    response = np.empty(n)
-    for k, f in enumerate(force):
-        response[k] = math.atan(state[0])
-        state = transition @ state + drive * f
+    response = integrate_joint(transition, drive, force, closed)
     if not closed:
         time = np.arange(n) * dt
         response *= -np.expm1(-time * decay) * -np.expm1(-(time[-1] - time) * decay)

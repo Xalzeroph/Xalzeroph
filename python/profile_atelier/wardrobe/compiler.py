@@ -14,6 +14,7 @@ from threading import Lock
 from time import perf_counter
 
 import cv2
+import numpy as np
 
 from ..runtime import worker_capacity
 from .context import WardrobeContext
@@ -155,10 +156,13 @@ def source_requests(context, file, batch, name, probes, ensure_rigs):
             density = clip["rasterScale"]
             prepared = render_pose_canvas(context, clip, index, density)
             frame, _, _ = prepared
-            pose["surfaces"] = {
-                surface: cv2.resize(field, (frame.width, frame.height), interpolation=cv2.INTER_LINEAR)
-                for surface, field in pose["surfaces"].items()
-            }
+            # One native multichannel interpolation for all anatomical depth fields.
+            fields = pose["surfaces"]
+            stacked = np.stack(tuple(fields.values()), axis=-1)
+            resized = cv2.resize(
+                stacked, (frame.width, frame.height), interpolation=cv2.INTER_LINEAR,
+            ).transpose(2, 0, 1).copy()
+            pose["surfaces"] = dict(zip(fields, resized))
             body = prepare_body(frame)
             for role, palette in wanted[index]:
                 register_attached_frame(context, role, name, index, pose, palette, prepared, body)
@@ -213,10 +217,13 @@ def persist_delivery(destination, cache, key, metadata, data):
 def compile_requests(
     context: WardrobeContext, demand: TextureDemand
 ) -> dict[str, TextureMetadata | None]:
-    batches: dict[str, list[tuple[str, TextureRequest]]] = {}
+    batches = {}
     for key, request in demand.items():
         file = context.clips[request["name"]]["file"]
-        batches.setdefault(file, []).append((key, request))
+        page = (request["role"], tuple(request["palette"] or ()), tuple(request["indices"]))
+        # Adjacent display lattices share the physical crop and encoder probes.
+        # Preserve arrival order between distinct physical page families.
+        batches.setdefault(file, {}).setdefault(page, []).append((key, request))
     canonical = canonical_source_clips(context.clips)
     workers = min(len(demand) or 1, worker_capacity())
     budget = memory_capacity()
@@ -230,7 +237,8 @@ def compile_requests(
 
     plans = []
     probe_reports = {}
-    for file, batch in batches.items():
+    for file, pages in batches.items():
+        batch = [item for variants in pages.values() for item in variants]
         name = canonical[file]
         memory, probe_budget, cost = source_workload(context, context.clips[name], batch, workers)
         probes = ProbeCache(probe_budget, report=probe_reports, source=file)

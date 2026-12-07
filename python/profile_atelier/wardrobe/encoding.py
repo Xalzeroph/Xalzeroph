@@ -8,6 +8,7 @@ from itertools import product
 import cv2
 import numpy as np
 from PIL import Image, ImageChops
+from .numerics import alpha_partition_row
 from .packing import assemble_texture_cells, pack_texture_cells
 from .types import EncodedTexture, RegisteredFrame, SourceClip, TextureRequest
 
@@ -44,38 +45,15 @@ def alpha_partitions(alpha):
     first = total[None, 1:] - total[:-1, None]
     second = square[None, 1:] - square[:-1, None]
     center = np.floor_divide(first + mass // 2, np.maximum(1, mass))
-    cost = second - 2 * center * first + center * center * mass
+    cost = np.ascontiguousarray(second - 2 * center * first + center * center * mass, dtype=np.int64)
     # Positive weights and convex squared error give a Monge interval cost.
     previous = np.full(n + 1, np.inf)
     previous[0] = 0
     parents = []
     targets = {1 << i for i in range((n - 1).bit_length())}
     for levels in range(1, max(targets) + 1):
-        current = np.full(n + 1, np.inf)
-        parent = np.zeros(n + 1, dtype=np.int32)
-
-        # Batch each level of the same divide-and-conquer search. Ragged
-        # intervals preserve the O(n log n) work and first-minimum tie rule.
-        lo, hi = np.array([levels]), np.array([n])
-        left, right = lo - 1, hi - 1
-        while len(lo):
-            mid = (lo + hi) // 2
-            lengths = np.minimum(right, mid - 1) - left + 1
-            starts = np.cumsum(lengths) - lengths
-            k = np.arange(int(lengths.sum())) + np.repeat(left - starts, lengths)
-            options = previous[k] + cost[k, np.repeat(mid - 1, lengths)]
-            minima = np.minimum.reduceat(options, starts)
-            choices = np.minimum.reduceat(
-                np.where(options == np.repeat(minima, lengths), k, n), starts
-            )
-            current[mid], parent[mid] = minima, choices
-            lower, upper = lo < mid, mid < hi
-            lo, hi, left, right = (
-                np.concatenate((lo[lower], mid[upper] + 1)),
-                np.concatenate((mid[lower] - 1, hi[upper])),
-                np.concatenate((left[lower], choices[upper])),
-                np.concatenate((choices[lower], right[upper])),
-            )
+        # Native monotone divide-and-conquer avoids ragged index tensors.
+        current, parent = alpha_partition_row(levels, previous, cost)
         parents.append(parent)
         previous = current
         if levels not in targets:

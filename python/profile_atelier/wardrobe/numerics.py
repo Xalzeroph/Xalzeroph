@@ -51,7 +51,7 @@ def kernels():
                 if msvc:
                     command.append("/Fe:" + str(output.resolve()))
                 else:
-                    command.extend(["-o", str(output.resolve())])
+                    command.extend(["-o", str(output.resolve()), "-lm"])
                 subprocess.run(command, cwd=directory, check=True, stdout=subprocess.DEVNULL)
                 os.replace(output, target)
         library = ctypes.CDLL(str(target))
@@ -60,6 +60,14 @@ def kernels():
         library.factor_tridiagonal.restype = None
         library.solve_factored.argtypes = [ctypes.c_size_t, ctypes.c_size_t, array, array, array, array]
         library.solve_factored.restype = None
+        int64 = np.ctypeslib.ndpointer(dtype=np.int64, flags="C_CONTIGUOUS")
+        int32 = np.ctypeslib.ndpointer(dtype=np.int32, flags="C_CONTIGUOUS")
+        library.alpha_partition_row.argtypes = [
+            ctypes.c_size_t, ctypes.c_size_t, array, int64, array, int32,
+        ]
+        library.alpha_partition_row.restype = None
+        library.joint_pass.argtypes = [ctypes.c_size_t, *([array] * 5), ctypes.c_int]
+        library.joint_pass.restype = None
         _library = library
         return library
 
@@ -80,3 +88,27 @@ def solve_factored(factor, adjacent, rhs):
         len(pivots), result.size // len(pivots), pivots, multipliers, adjacent, result,
     )
     return result
+
+
+def alpha_partition_row(levels, previous, cost):
+    n = len(cost)
+    current = np.full(n + 1, np.inf)
+    parent = np.zeros(n + 1, dtype=np.int32)
+    kernels().alpha_partition_row(n, levels, previous, cost, current, parent)
+    return current, parent
+
+
+def integrate_joint(transition, drive, force, closed):
+    transition = np.ascontiguousarray(transition, dtype=np.float64)
+    drive = np.ascontiguousarray(drive, dtype=np.float64)
+    force = np.ascontiguousarray(force, dtype=np.float64)
+    state = np.zeros(2)
+    response = np.empty(len(force))
+    kernel = kernels().joint_pass
+    if closed:
+        kernel(len(force), transition, drive, force, state, response, 0)
+        state = np.linalg.solve(
+            np.eye(2) - np.linalg.matrix_power(transition, len(force)), state,
+        )
+    kernel(len(force), transition, drive, force, state, response, 1)
+    return response
