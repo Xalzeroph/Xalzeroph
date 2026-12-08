@@ -558,7 +558,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           sceneVisibilityStyle +
           body +
           '</svg>\n';
-          const name = 'delivery-' + key + '-' + hash(svg).slice(0, 16) + '.svg';
+          const name = 'delivery-' + hash(svg).slice(0, 16) + '.svg';
           await assets.saveContentAddressed(name, svg);
           const bytes = Buffer.byteLength(svg);
           record = { input, output: name, bytes, independentBytes: bytes, textures: [], ...inspectSvg(svg) };

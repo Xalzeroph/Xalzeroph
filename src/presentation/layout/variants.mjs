@@ -60,35 +60,78 @@ function mediaMatches(media, view) {
     (!media.includes(DARK) || view.theme === 'dark');
 }
 
-// Remove a branch only when all reachable display states retain their
-// original first-match resource in the remaining suffix.
+// Compile the finite display lattice into the shortest source decision
+// sequence within the viewport, theme, density and motion grammar.
 export function compactPictureSources(picture) {
   const fallback = picture.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
   if (!fallback) return picture;
   const sources = [...picture.matchAll(/<source\b[^>]*>/g)]
     .map(m => /^<source media="([^"]+)" srcset="([^"]+)">$/.exec(m[0]));
-  if (!sources.length || sources.some(s => !s || s[1].split(' and ').some(term =>
+  if (sources.length <= 3 || sources.some(s => !s || s[1].split(' and ').some(term =>
     ![MOBILE, DARK, REDUCED].includes(term) && !/^\(max-resolution: [\d.]+dppx\)$/.test(term)))) return picture;
   const densities = [...new Set(sources.flatMap(([, media]) => {
     const value = media.match(/max-resolution:\s*([\d.]+)dppx/)?.[1];
     return value ? [Number(value)] : [];
-  }))].concat(Infinity);
-  const views = DISPLAY_VIEWS.flatMap(view => densities.flatMap(density =>
-    [false, true].map(reducedMotion => ({ ...view, density, reducedMotion }))));
-  const masks = sources.map(([, media]) => views.map(view => mediaMatches(media, view)));
-  const suffix = [views.map(() => fallback)];
-  for (let i = sources.length - 1; i >= 0; i--)
-    suffix.push(suffix.at(-1).map((name, v) => masks[i][v] ? sources[i][2] : name));
-  const claimed = views.map(() => false), removed = new Set();
-  for (const [i, [, , name]] of sources.entries()) {
-    const next = suffix[sources.length - i - 1];
-    if (masks[i].every((matches, v) => !matches || claimed[v] || next[v] === name))
-      removed.add(i);
-    else
-      masks[i].forEach((matches, v) => { if (matches) claimed[v] = true; });
+  }))].sort((a,b) => a-b).concat(Infinity);
+  const views = DISPLAY_VIEWS.flatMap(view => densities.map(density => ({ ...view, density })));
+  const desired = reducedMotion => views.map(view =>
+    sources.find(([, media]) => mediaMatches(media, { ...view, reducedMotion }))?.[2] ?? fallback);
+  const normal = desired(false);
+  const predicates = ['', MOBILE, DARK, MOBILE + ' and ' + DARK].flatMap(media =>
+    densities.map(density => [media, Number.isFinite(density) ?
+      '(max-resolution: ' + density + 'dppx)' : ''].filter(Boolean).join(' and ')));
+  // A state is the set of display configurations not yet claimed by a
+  // first-match source. A predicate is admissible when its remaining
+  // configurations all require the same asset. Solve the acyclic subset
+  // recurrence exactly for each motion layer.
+  function solve(target, defaults, reducedMotion) {
+    const groups = new Map();
+    for (let i = 0; i < views.length; i++)
+      groups.set(target[i], (groups.get(target[i]) ?? 0n) | (1n << BigInt(i)));
+    const defaultMask = target.reduce((mask, name, i) =>
+      name === defaults[i] ? mask | (1n << BigInt(i)) : mask, 0n);
+    const candidates = predicates.flatMap(media => {
+      const condition = [media, reducedMotion ? REDUCED : ''].filter(Boolean).join(' and ');
+      if (!condition) return [];
+      const mask = views.reduce((mask, view, i) =>
+        mediaMatches(condition, { ...view, reducedMotion }) ? mask | (1n << BigInt(i)) : mask, 0n);
+      return [...groups].flatMap(([name, group]) => {
+        if (!(mask & group)) return [];
+        const tag = '<source media="' + condition + '" srcset="' + name + '">';
+        return [{ mask, group, tag, cost: tag.length }];
+      });
+    });
+    const memo = new Map();
+    function best(remaining) {
+      if ((remaining & ~defaultMask) === 0n) return { cost: 0, tag: '', next: 0n };
+      if (memo.has(remaining)) return memo.get(remaining);
+      let result = { cost: Infinity, tag: '', next: 0n };
+      for (const candidate of candidates) {
+        const matched = remaining & candidate.mask;
+        if (!matched || (matched & ~candidate.group)) continue;
+        const next = remaining ^ matched;
+        const cost = candidate.cost + best(next).cost;
+        if (cost < result.cost) result = { cost, tag: candidate.tag, next };
+      }
+      memo.set(remaining, result);
+      return result;
+    }
+    let remaining = (1n << BigInt(views.length)) - 1n;
+    if (!Number.isFinite(best(remaining).cost)) return null;
+    const tags = [];
+    while ((remaining & ~defaultMask) !== 0n) {
+      const step = best(remaining);
+      tags.push(step.tag);
+      remaining = step.next;
+    }
+    return tags.join('');
   }
-  let index = 0;
-  return picture.replace(/<source\b[^>]*>/g, tag => removed.has(index++) ? '' : tag);
+  const regular = solve(normal, views.map(() => fallback), false);
+  const reduced = solve(desired(true), normal, true);
+  if (regular === null || reduced === null) return picture;
+  const combined = reduced + regular;
+  if (combined.length >= sources.reduce((sum, s) => sum + s[0].length, 0)) return picture;
+  return picture.replace(/<source\b[^>]*>/g, '').replace(/^<picture\b[^>]*>/, tag => tag + combined);
 }
 
 export function selectPicture(markup, views = DISPLAY_VIEWS) {
