@@ -677,7 +677,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       works: ['Papers · repositories · resources · activity', '论文 · 仓库 · 资源 · 活动'],
       contributions: ['Open-source projects · pull requests', '开源项目 · PR'],
       impact: ['Citations · reception · recognition', '引用 · 传播 · 认可'],
-      about: ['Name · mathematics · research interests', '姓名 · 数学 · 研究方向'],
+      about: ['Name · mathematics · philosophy', '姓名 · 数学 · 思想'],
     };
     const h = mobile ? 166 : 150,
       cy = h / 2,

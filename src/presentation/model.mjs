@@ -84,11 +84,6 @@ export function createRenderModel(D, observedHistory) {
   const achievementBySlug = new Map(D.achievements.map((v) => [v.slug, v]));
   const worksByKind = new Map(grouped(P.works.items, (v) => v.kind));
   const hubPresentation = createHubPresentation(P.works);
-  function workGroups(l) {
-    return workTypes
-      .filter(([kind]) => worksByKind.has(kind))
-      .map(([kind, en, zh]) => ({ kind, label: T(l, en, zh), items: worksByKind.get(kind) }));
-  }
   const latestReleaseByRepo = new Map();
   for (const v of D.releases) {
     const old = latestReleaseByRepo.get(v.repo);
@@ -129,7 +124,6 @@ export function createRenderModel(D, observedHistory) {
     repoByName,
     releasesByKey,
     achievementBySlug,
-    workGroups,
     worksByKind,
     latestReleaseByRepo,
     contributorByRepo,

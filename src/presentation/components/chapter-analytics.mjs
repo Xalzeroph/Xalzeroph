@@ -320,7 +320,6 @@ export function renderChapterAnalysis(surface, l, theme, mobile) {
       for (const v of a.histories) if (v.samples.length > 1) p.timeline(v.title,v.samples,[['downloads',tr('Reported downloads','报告下载量')],['likes',tr('Likes','点赞')]],'stock');
       break;
     case 'adoption-analysis':
-      p.metrics([m('Stars','星标',amount(a.stars.value)),m('Forks','派生',amount(a.forks.value)),m('Watchers','订阅',amount(a.subscribers.value))]);
       p.timeline(tr('Recorded adoption','实际采用观测'),a.history,[['stars',tr('Stars','星标')],['forks',tr('Forks','派生')],['subscribers',tr('Watchers','订阅')]],'stock'); break;
   }
   return p.finish();

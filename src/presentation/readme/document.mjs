@@ -85,7 +85,6 @@ export function compileReadme(l, brand, model, native, identity) {
       ]),
       b('Resources', '研究资源', [catalog([...categories(works.resources), sourceNotice]), analytics(view('resource-analysis'))]),
       b('Writing', '文章', [catalog(works.writing), analytics(view('writing-analysis'))]),
-      b('Portfolio', '成果结构', art('works', 'Public works · interactive view', '公开成果 · 交互视图', site('arcade.html?scene=works#spatial'))),
       b('Activity', '工作活动', [
         b('Overview', '概览', art('evolution', '3D contribution history · all GitHub activity', '三维贡献历史 · 全部 GitHub 活动', site('arcade.html#spatial'))),
         b('Comparison', '周期对比', art('activity-comparison', 'Contribution calendars', '贡献日历'), false),

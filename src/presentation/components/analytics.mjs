@@ -15,6 +15,7 @@ import {
   T,
 } from '../svg/primitives.mjs';
 import { contributionScene } from '../../domain/contribution/route.ts';
+import { labelUnits } from '../typography/measure.ts';
 /** Data-specific compositions; all geometry derives from the canonical profile snapshot. */
 export function renderDataPanel(kind, D, l, theme, mobile, d) {
   const { w, p, t, ty, g, inner } = d;
@@ -63,10 +64,10 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     const portfolio = D.contributions.collaboration.contributorPortfolio;
     const scope = [
       [rows.length, 'Repositories', '协作仓库'],
-      [portfolio.projects.reduce((sum, project) => sum + project.mergedPullRequests, 0), 'Recorded external merged PRs', '已记录的外部合并 PR'],
+      [portfolio.projects.reduce((sum, project) => sum + project.mergedPullRequests, 0), 'Indexed merged PRs · all time', '历来已索引合并 PR'],
     ];
     if (portfolio.truncated)
-      scope.push([portfolio.searchTotal, 'Merged PR search results', '合并 PR 检索结果']);
+      scope.push([portfolio.searchTotal, 'Merged PR search hits · all time', '历来合并 PR 检索结果']);
     y += ty.number;
     scope.forEach(
       ([v, en, zh], i) =>
@@ -198,8 +199,8 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     let m = header(
         title,
         tr(
-          'Filled cells show which repositories are linked to each topic.',
-          '实心格表示研究主题与仓库的关联。',
+          'Selected topics inferred from repository metadata. Filled cells indicate associations; counts are numbers of linked source repositories.',
+          '从仓库元数据推断的部分研究主题。实心格表示关联，数量为关联源仓库数。',
         ),
       ),
       b = m.b,
@@ -238,8 +239,11 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       y += ty.note + Math.max(1, ...rows.map((v) => v.tech.length)) * g.noteLead + g.close;
     }
     y += g.group;
-    const labelW = inner * (mobile ? 0.36 : 0.4),
-      scoreW = ty.note * 4.5,
+    const scoreW = Math.max(labelUnits(tr('Repos','仓库数')), labelUnits(String(repos.length))) * ty.note + 2*g.close,
+      minimumCell = ty.note + g.fine,
+      labelNeed = Math.max(ty.label*4, ...topics.flatMap(({v}) =>
+        v.slug.split('-').map(word => labelUnits(word)*ty.label))) + 2*g.close,
+      labelW = Math.max(ty.label*4, Math.min(labelNeed, inner - scoreW - repos.length*minimumCell)),
       cellW = (inner - labelW - scoreW) / Math.max(1, repos.length),
       left = p + labelW;
     b += text(p, y + ty.note, tr('Research topic', '研究主题'), ty.note, t.muted, { weight: 600 });
@@ -250,25 +254,19 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
           weight: 650,
         })),
     );
-    b += text(w - p, y + ty.note, tr('Weight', '权重'), ty.note, t.muted, {
+    b += text(w - p, y + ty.note, tr('Repos', '仓库数'), ty.note, t.muted, {
       anchor: 'end',
       weight: 600,
     });
     y += ty.note + g.close;
     for (const [i, { v, memberships }] of topics.entries()) {
-      const ls = split(v.slug.replace(/-/g, ' '), (labelW - g.close) / ty.label),
+      const ls = split(v.slug.replace(/-/g, ' '), (labelW - 2*g.close) / ty.label, labelUnits),
         rh = Math.max(g.labelLead * ls.length, ty.label + g.group),
         cy = y + rh / 2;
       if (i % 2 === 0) b += rect(p, y, inner, rh, t.line, 0.055, 4);
-      b += labelLines(
-        ls,
-        p + 3,
-        cy - ((ls.length - 1) * g.labelLead) / 2 + ty.label * 0.33,
-        ty.label,
-        t.ink,
-        g.labelLead,
-        { weight: 550 },
-      );
+      b += ls.map((word, j) => text(p + g.fine,
+        cy - ((ls.length - 1) * g.labelLead) / 2 + ty.label * 0.33 + j*g.labelLead,
+        word, ty.label, t.ink, {weight:550, length: Math.min(labelW-2*g.close, labelUnits(word)*ty.label)})).join('');
       repos.forEach((r, j) => {
         const cx = left + cellW * (j + 0.5),
           radius = Math.min(cellW * 0.28, ty.label * 0.33);
@@ -292,7 +290,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
               Math.min(4, radius * 0.3),
             );
       });
-      b += text(w - p, cy + ty.note * 0.34, n(v.score).toFixed(2), ty.note, t.ink, {
+      b += text(w - p, cy + ty.note * 0.34, num(repos.filter(r => memberships.has(r.name)).length), ty.note, t.ink, {
         anchor: 'end',
         weight: 600,
       });
