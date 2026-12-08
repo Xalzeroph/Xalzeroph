@@ -31,7 +31,7 @@ export const EVENT_GROUPS = Object.freeze({
   ForkMilestone: 'reception',
   SubscriberMilestone: 'reception',
   AchievementUnlocked: 'recognition',
-  ProfileAnniversary: 'identity',
+  ProfileAnniversary: 'community',
 } as const);
 
 export const EVENT_SECTIONS = Object.freeze({
@@ -41,7 +41,7 @@ export const EVENT_SECTIONS = Object.freeze({
   collaboration: 'contributions',
   reception: 'impact',
   recognition: 'impact',
-  identity: 'about',
+  community: 'impact',
   activity: 'works',
 } as const);
 

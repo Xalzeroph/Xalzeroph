@@ -4,7 +4,7 @@ import { T, esc } from '../svg/primitives.mjs';
 import { chapterAnalysisSurfaces } from '../components/chapter-analytics.mjs';
 import { contentBranch, compileDocument } from './tree.mjs';
 import {
-  picture, centered, anchor, semanticLink, inlineFields,
+  picture, centered, anchor, semanticLink,
   sourceTreeUrl,
 } from './markup.mjs';
 
@@ -125,10 +125,11 @@ export function compileReadme(l, brand, model, native, identity) {
         history('recognition'),
       ]),
       b('Community', '社区', [b('Overview', '概览', art('impact-overview', 'Community', '社区')),
-        b('Trends', '趋势', art('community-history', 'Community history', '社区历史'), false)]),
+        b('Trends', '趋势', art('community-history', 'Community history', '社区历史'), false),
+        history('community')]),
     ],
     about: [
-      b('Profile', '个人介绍', [brand.profile, history('identity')]),
+      b('Profile', '个人介绍', brand.profile),
       b('Philosophy', '思想', brand.philosophy),
     ],
   };
@@ -140,14 +141,12 @@ export function compileReadme(l, brand, model, native, identity) {
     navRail(l),
   ];
   const epilogue = [
-    centered(inlineFields([
-      semanticLink('<img src="' + esc(I.profileUrl + '/' + I.login +
-        '/actions/workflows/update-profile.yml/badge.svg?branch=main') +
-        '" height="22" align="absmiddle" alt="Profile updater">', I.profileUrl + '/' + I.login +
-        '/actions/workflows/update-profile.yml'),
-      '<sub>' + anchor(t('Automatically updated from public data.', '基于公开数据自动更新。'),
-        './profile-data.json') + '</sub>',
-    ])),
+    centered(semanticLink('<img src="' + esc(I.profileUrl + '/' + I.login +
+      '/actions/workflows/update-profile.yml/badge.svg?branch=main') +
+      '" height="22" alt="Profile updater">', I.profileUrl + '/' + I.login +
+      '/actions/workflows/update-profile.yml')),
+    centered('<sub>' + anchor(t('Automatically updated from public data.', '基于公开数据自动更新。'),
+      './profile-data.json') + '</sub>'),
     brand.footer,
   ];
   return compileDocument(l, preface, sections, epilogue, heading);
