@@ -3995,7 +3995,7 @@
         "date": "2026-12-08",
         "baseline": {},
         "next": {},
-        "revision": "d8f207a8febc8dd19dd6f5a580812a6a74b6fb2fdc3dbd96ba26a62b7240c5d3"
+        "revision": "63d4927c5dcdac6b75a58d1546a369a19748d3005a81b3515081bbbcbce567f6"
       },
       "resourceHistory": {
         "date": "2026-12-08",
@@ -6234,7 +6234,7 @@
             "active": true
           },
           {
-            "id": "1709d95820c67778bbcb",
+            "id": "c1288648e8f074b68ae2",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -6244,7 +6244,7 @@
             "active": false
           },
           {
-            "id": "47bab66854b15dfd2ee4",
+            "id": "a6e3f9493469d97b94a8",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -6254,7 +6254,7 @@
             "active": true
           },
           {
-            "id": "a2098f644fa126e1b17f",
+            "id": "db6b2471536f494fefe4",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -6264,7 +6264,7 @@
             "active": true
           },
           {
-            "id": "64fcf9157131a02f83aa",
+            "id": "2dfd7794d32e7cff0c5d",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -6274,7 +6274,7 @@
             "active": true
           },
           {
-            "id": "c8cfddfea43d3d0247e6",
+            "id": "94e76adbb70443834da6",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -6284,7 +6284,7 @@
             "active": true
           },
           {
-            "id": "4a29e23665c1bb53eed3",
+            "id": "9f800ef494317a4476ad",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -6629,27 +6629,27 @@
           ],
           [
             "ef4a8c51afe44889dd2d",
-            "1709d95820c67778bbcb"
+            "c1288648e8f074b68ae2"
           ],
           [
-            "1709d95820c67778bbcb",
-            "47bab66854b15dfd2ee4"
+            "c1288648e8f074b68ae2",
+            "a6e3f9493469d97b94a8"
           ],
           [
-            "47bab66854b15dfd2ee4",
-            "a2098f644fa126e1b17f"
+            "a6e3f9493469d97b94a8",
+            "db6b2471536f494fefe4"
           ],
           [
-            "a2098f644fa126e1b17f",
-            "64fcf9157131a02f83aa"
+            "db6b2471536f494fefe4",
+            "2dfd7794d32e7cff0c5d"
           ],
           [
-            "64fcf9157131a02f83aa",
-            "c8cfddfea43d3d0247e6"
+            "2dfd7794d32e7cff0c5d",
+            "94e76adbb70443834da6"
           ],
           [
-            "c8cfddfea43d3d0247e6",
-            "4a29e23665c1bb53eed3"
+            "94e76adbb70443834da6",
+            "9f800ef494317a4476ad"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -9619,8 +9619,8 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "1709d95820c67778bbcb",
-          "file": "surface-b52133d84e2abb88f420-desktop-dark.svg",
+          "id": "c1288648e8f074b68ae2",
+          "file": "surface-f5ac750aaa480425ee75-desktop-dark.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -9652,7 +9652,7 @@
           "ledge": 66
         },
         {
-          "id": "47bab66854b15dfd2ee4",
+          "id": "a6e3f9493469d97b94a8",
           "file": "impact-overview-en-desktop-dark.svg",
           "transport": "full",
           "source": "impact-overview-en-desktop-dark.svg",
@@ -9684,7 +9684,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "a2098f644fa126e1b17f",
+          "id": "db6b2471536f494fefe4",
           "file": "community-history-en-desktop-dark.svg",
           "transport": "full",
           "source": "community-history-en-desktop-dark.svg",
@@ -9716,7 +9716,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "64fcf9157131a02f83aa",
+          "id": "2dfd7794d32e7cff0c5d",
           "file": "chapter-en-about-desktop-dark.svg",
           "transport": "full",
           "source": "chapter-en-about-desktop-dark.svg",
@@ -9748,7 +9748,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "c8cfddfea43d3d0247e6",
+          "id": "94e76adbb70443834da6",
           "file": "identity-meaning-en-desktop-dark.svg",
           "transport": "full",
           "source": "identity-meaning-en-desktop-dark.svg",
@@ -9780,7 +9780,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "4a29e23665c1bb53eed3",
+          "id": "9f800ef494317a4476ad",
           "file": "footer-en-desktop-dark.svg",
           "transport": "full",
           "source": "footer-en-desktop-dark.svg",
@@ -29397,7 +29397,7 @@
             "active": true
           },
           {
-            "id": "1709d95820c67778bbcb",
+            "id": "c1288648e8f074b68ae2",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -29407,7 +29407,7 @@
             "active": false
           },
           {
-            "id": "47bab66854b15dfd2ee4",
+            "id": "a6e3f9493469d97b94a8",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -29417,7 +29417,7 @@
             "active": true
           },
           {
-            "id": "a2098f644fa126e1b17f",
+            "id": "db6b2471536f494fefe4",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -29427,7 +29427,7 @@
             "active": true
           },
           {
-            "id": "64fcf9157131a02f83aa",
+            "id": "2dfd7794d32e7cff0c5d",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -29437,7 +29437,7 @@
             "active": true
           },
           {
-            "id": "c8cfddfea43d3d0247e6",
+            "id": "94e76adbb70443834da6",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -29447,7 +29447,7 @@
             "active": true
           },
           {
-            "id": "4a29e23665c1bb53eed3",
+            "id": "9f800ef494317a4476ad",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -29792,27 +29792,27 @@
           ],
           [
             "ef4a8c51afe44889dd2d",
-            "1709d95820c67778bbcb"
+            "c1288648e8f074b68ae2"
           ],
           [
-            "1709d95820c67778bbcb",
-            "47bab66854b15dfd2ee4"
+            "c1288648e8f074b68ae2",
+            "a6e3f9493469d97b94a8"
           ],
           [
-            "47bab66854b15dfd2ee4",
-            "a2098f644fa126e1b17f"
+            "a6e3f9493469d97b94a8",
+            "db6b2471536f494fefe4"
           ],
           [
-            "a2098f644fa126e1b17f",
-            "64fcf9157131a02f83aa"
+            "db6b2471536f494fefe4",
+            "2dfd7794d32e7cff0c5d"
           ],
           [
-            "64fcf9157131a02f83aa",
-            "c8cfddfea43d3d0247e6"
+            "2dfd7794d32e7cff0c5d",
+            "94e76adbb70443834da6"
           ],
           [
-            "c8cfddfea43d3d0247e6",
-            "4a29e23665c1bb53eed3"
+            "94e76adbb70443834da6",
+            "9f800ef494317a4476ad"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -32782,8 +32782,8 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "1709d95820c67778bbcb",
-          "file": "surface-b52133d84e2abb88f420-desktop-light.svg",
+          "id": "c1288648e8f074b68ae2",
+          "file": "surface-f5ac750aaa480425ee75-desktop-light.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -32815,7 +32815,7 @@
           "ledge": 66
         },
         {
-          "id": "47bab66854b15dfd2ee4",
+          "id": "a6e3f9493469d97b94a8",
           "file": "impact-overview-en-desktop-light.svg",
           "transport": "full",
           "source": "impact-overview-en-desktop-light.svg",
@@ -32847,7 +32847,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "a2098f644fa126e1b17f",
+          "id": "db6b2471536f494fefe4",
           "file": "community-history-en-desktop-light.svg",
           "transport": "full",
           "source": "community-history-en-desktop-light.svg",
@@ -32879,7 +32879,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "64fcf9157131a02f83aa",
+          "id": "2dfd7794d32e7cff0c5d",
           "file": "chapter-en-about-desktop-light.svg",
           "transport": "full",
           "source": "chapter-en-about-desktop-light.svg",
@@ -32911,7 +32911,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "c8cfddfea43d3d0247e6",
+          "id": "94e76adbb70443834da6",
           "file": "identity-meaning-en-desktop-light.svg",
           "transport": "full",
           "source": "identity-meaning-en-desktop-light.svg",
@@ -32943,7 +32943,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "4a29e23665c1bb53eed3",
+          "id": "9f800ef494317a4476ad",
           "file": "footer-en-desktop-light.svg",
           "transport": "full",
           "source": "footer-en-desktop-light.svg",
@@ -52560,7 +52560,7 @@
             "active": true
           },
           {
-            "id": "1709d95820c67778bbcb",
+            "id": "c1288648e8f074b68ae2",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -52570,7 +52570,7 @@
             "active": false
           },
           {
-            "id": "47bab66854b15dfd2ee4",
+            "id": "a6e3f9493469d97b94a8",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -52580,7 +52580,7 @@
             "active": true
           },
           {
-            "id": "a2098f644fa126e1b17f",
+            "id": "db6b2471536f494fefe4",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -52590,7 +52590,7 @@
             "active": true
           },
           {
-            "id": "64fcf9157131a02f83aa",
+            "id": "2dfd7794d32e7cff0c5d",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -52600,7 +52600,7 @@
             "active": true
           },
           {
-            "id": "c8cfddfea43d3d0247e6",
+            "id": "94e76adbb70443834da6",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -52610,7 +52610,7 @@
             "active": true
           },
           {
-            "id": "4a29e23665c1bb53eed3",
+            "id": "9f800ef494317a4476ad",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -52955,27 +52955,27 @@
           ],
           [
             "ef4a8c51afe44889dd2d",
-            "1709d95820c67778bbcb"
+            "c1288648e8f074b68ae2"
           ],
           [
-            "1709d95820c67778bbcb",
-            "47bab66854b15dfd2ee4"
+            "c1288648e8f074b68ae2",
+            "a6e3f9493469d97b94a8"
           ],
           [
-            "47bab66854b15dfd2ee4",
-            "a2098f644fa126e1b17f"
+            "a6e3f9493469d97b94a8",
+            "db6b2471536f494fefe4"
           ],
           [
-            "a2098f644fa126e1b17f",
-            "64fcf9157131a02f83aa"
+            "db6b2471536f494fefe4",
+            "2dfd7794d32e7cff0c5d"
           ],
           [
-            "64fcf9157131a02f83aa",
-            "c8cfddfea43d3d0247e6"
+            "2dfd7794d32e7cff0c5d",
+            "94e76adbb70443834da6"
           ],
           [
-            "c8cfddfea43d3d0247e6",
-            "4a29e23665c1bb53eed3"
+            "94e76adbb70443834da6",
+            "9f800ef494317a4476ad"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -55945,8 +55945,8 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "1709d95820c67778bbcb",
-          "file": "surface-ed0fa941f7aa3bf0c265-mobile-dark.svg",
+          "id": "c1288648e8f074b68ae2",
+          "file": "surface-2427b89b9adbf33b5800-mobile-dark.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -55978,7 +55978,7 @@
           "ledge": 61
         },
         {
-          "id": "47bab66854b15dfd2ee4",
+          "id": "a6e3f9493469d97b94a8",
           "file": "impact-overview-en-mobile-dark.svg",
           "transport": "full",
           "source": "impact-overview-en-mobile-dark.svg",
@@ -56010,7 +56010,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "a2098f644fa126e1b17f",
+          "id": "db6b2471536f494fefe4",
           "file": "community-history-en-mobile-dark.svg",
           "transport": "full",
           "source": "community-history-en-mobile-dark.svg",
@@ -56042,7 +56042,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "64fcf9157131a02f83aa",
+          "id": "2dfd7794d32e7cff0c5d",
           "file": "chapter-en-about-mobile-dark.svg",
           "transport": "full",
           "source": "chapter-en-about-mobile-dark.svg",
@@ -56074,7 +56074,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "c8cfddfea43d3d0247e6",
+          "id": "94e76adbb70443834da6",
           "file": "identity-meaning-en-mobile-dark.svg",
           "transport": "full",
           "source": "identity-meaning-en-mobile-dark.svg",
@@ -56106,7 +56106,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "4a29e23665c1bb53eed3",
+          "id": "9f800ef494317a4476ad",
           "file": "footer-en-mobile-dark.svg",
           "transport": "full",
           "source": "footer-en-mobile-dark.svg",
@@ -87462,7 +87462,7 @@
             "active": true
           },
           {
-            "id": "1709d95820c67778bbcb",
+            "id": "c1288648e8f074b68ae2",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -87472,7 +87472,7 @@
             "active": false
           },
           {
-            "id": "47bab66854b15dfd2ee4",
+            "id": "a6e3f9493469d97b94a8",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -87482,7 +87482,7 @@
             "active": true
           },
           {
-            "id": "a2098f644fa126e1b17f",
+            "id": "db6b2471536f494fefe4",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -87492,7 +87492,7 @@
             "active": true
           },
           {
-            "id": "64fcf9157131a02f83aa",
+            "id": "2dfd7794d32e7cff0c5d",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -87502,7 +87502,7 @@
             "active": true
           },
           {
-            "id": "c8cfddfea43d3d0247e6",
+            "id": "94e76adbb70443834da6",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -87512,7 +87512,7 @@
             "active": true
           },
           {
-            "id": "4a29e23665c1bb53eed3",
+            "id": "9f800ef494317a4476ad",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -87857,27 +87857,27 @@
           ],
           [
             "ef4a8c51afe44889dd2d",
-            "1709d95820c67778bbcb"
+            "c1288648e8f074b68ae2"
           ],
           [
-            "1709d95820c67778bbcb",
-            "47bab66854b15dfd2ee4"
+            "c1288648e8f074b68ae2",
+            "a6e3f9493469d97b94a8"
           ],
           [
-            "47bab66854b15dfd2ee4",
-            "a2098f644fa126e1b17f"
+            "a6e3f9493469d97b94a8",
+            "db6b2471536f494fefe4"
           ],
           [
-            "a2098f644fa126e1b17f",
-            "64fcf9157131a02f83aa"
+            "db6b2471536f494fefe4",
+            "2dfd7794d32e7cff0c5d"
           ],
           [
-            "64fcf9157131a02f83aa",
-            "c8cfddfea43d3d0247e6"
+            "2dfd7794d32e7cff0c5d",
+            "94e76adbb70443834da6"
           ],
           [
-            "c8cfddfea43d3d0247e6",
-            "4a29e23665c1bb53eed3"
+            "94e76adbb70443834da6",
+            "9f800ef494317a4476ad"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -90847,8 +90847,8 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "1709d95820c67778bbcb",
-          "file": "surface-ed0fa941f7aa3bf0c265-mobile-light.svg",
+          "id": "c1288648e8f074b68ae2",
+          "file": "surface-2427b89b9adbf33b5800-mobile-light.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -90880,7 +90880,7 @@
           "ledge": 61
         },
         {
-          "id": "47bab66854b15dfd2ee4",
+          "id": "a6e3f9493469d97b94a8",
           "file": "impact-overview-en-mobile-light.svg",
           "transport": "full",
           "source": "impact-overview-en-mobile-light.svg",
@@ -90912,7 +90912,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "a2098f644fa126e1b17f",
+          "id": "db6b2471536f494fefe4",
           "file": "community-history-en-mobile-light.svg",
           "transport": "full",
           "source": "community-history-en-mobile-light.svg",
@@ -90944,7 +90944,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "64fcf9157131a02f83aa",
+          "id": "2dfd7794d32e7cff0c5d",
           "file": "chapter-en-about-mobile-light.svg",
           "transport": "full",
           "source": "chapter-en-about-mobile-light.svg",
@@ -90976,7 +90976,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "c8cfddfea43d3d0247e6",
+          "id": "94e76adbb70443834da6",
           "file": "identity-meaning-en-mobile-light.svg",
           "transport": "full",
           "source": "identity-meaning-en-mobile-light.svg",
@@ -91008,7 +91008,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "4a29e23665c1bb53eed3",
+          "id": "9f800ef494317a4476ad",
           "file": "footer-en-mobile-light.svg",
           "transport": "full",
           "source": "footer-en-mobile-light.svg",
@@ -122364,7 +122364,7 @@
             "active": true
           },
           {
-            "id": "1b4a41eb4d7ccfe1e622",
+            "id": "7dc7acb91a82f8bb1226",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -122374,7 +122374,7 @@
             "active": false
           },
           {
-            "id": "0f1c50c62dfcc52e4b09",
+            "id": "4f9a5c1754d0cb43ac76",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -122384,7 +122384,7 @@
             "active": true
           },
           {
-            "id": "3787a54722a5509246bb",
+            "id": "cea1f3f364081cb43a6a",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -122394,7 +122394,7 @@
             "active": true
           },
           {
-            "id": "48155235793b1fef1a77",
+            "id": "fc9ebd132e3bd755f2fd",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -122404,7 +122404,7 @@
             "active": true
           },
           {
-            "id": "76c1292b3e215be05e1e",
+            "id": "6f3da583368bad1a1f13",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -122414,7 +122414,7 @@
             "active": true
           },
           {
-            "id": "2d2abc3a53e16b0376a1",
+            "id": "ca9059c936c87506dfc3",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -122759,27 +122759,27 @@
           ],
           [
             "bd90dd8a1179f1c19b7a",
-            "1b4a41eb4d7ccfe1e622"
+            "7dc7acb91a82f8bb1226"
           ],
           [
-            "1b4a41eb4d7ccfe1e622",
-            "0f1c50c62dfcc52e4b09"
+            "7dc7acb91a82f8bb1226",
+            "4f9a5c1754d0cb43ac76"
           ],
           [
-            "0f1c50c62dfcc52e4b09",
-            "3787a54722a5509246bb"
+            "4f9a5c1754d0cb43ac76",
+            "cea1f3f364081cb43a6a"
           ],
           [
-            "3787a54722a5509246bb",
-            "48155235793b1fef1a77"
+            "cea1f3f364081cb43a6a",
+            "fc9ebd132e3bd755f2fd"
           ],
           [
-            "48155235793b1fef1a77",
-            "76c1292b3e215be05e1e"
+            "fc9ebd132e3bd755f2fd",
+            "6f3da583368bad1a1f13"
           ],
           [
-            "76c1292b3e215be05e1e",
-            "2d2abc3a53e16b0376a1"
+            "6f3da583368bad1a1f13",
+            "ca9059c936c87506dfc3"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -125749,8 +125749,8 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "1b4a41eb4d7ccfe1e622",
-          "file": "surface-903b5f91009789875087-desktop-dark.svg",
+          "id": "7dc7acb91a82f8bb1226",
+          "file": "surface-1bcf7561d58868d16ffd-desktop-dark.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -125782,7 +125782,7 @@
           "ledge": 66
         },
         {
-          "id": "0f1c50c62dfcc52e4b09",
+          "id": "4f9a5c1754d0cb43ac76",
           "file": "impact-overview-zh-desktop-dark.svg",
           "transport": "full",
           "source": "impact-overview-zh-desktop-dark.svg",
@@ -125814,7 +125814,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "3787a54722a5509246bb",
+          "id": "cea1f3f364081cb43a6a",
           "file": "community-history-zh-desktop-dark.svg",
           "transport": "full",
           "source": "community-history-zh-desktop-dark.svg",
@@ -125846,7 +125846,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "48155235793b1fef1a77",
+          "id": "fc9ebd132e3bd755f2fd",
           "file": "chapter-zh-about-desktop-dark.svg",
           "transport": "full",
           "source": "chapter-zh-about-desktop-dark.svg",
@@ -125878,7 +125878,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "76c1292b3e215be05e1e",
+          "id": "6f3da583368bad1a1f13",
           "file": "identity-meaning-zh-desktop-dark.svg",
           "transport": "full",
           "source": "identity-meaning-zh-desktop-dark.svg",
@@ -125910,7 +125910,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "2d2abc3a53e16b0376a1",
+          "id": "ca9059c936c87506dfc3",
           "file": "footer-zh-desktop-dark.svg",
           "transport": "full",
           "source": "footer-zh-desktop-dark.svg",
@@ -150123,7 +150123,7 @@
             "active": true
           },
           {
-            "id": "1b4a41eb4d7ccfe1e622",
+            "id": "7dc7acb91a82f8bb1226",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -150133,7 +150133,7 @@
             "active": false
           },
           {
-            "id": "0f1c50c62dfcc52e4b09",
+            "id": "4f9a5c1754d0cb43ac76",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -150143,7 +150143,7 @@
             "active": true
           },
           {
-            "id": "3787a54722a5509246bb",
+            "id": "cea1f3f364081cb43a6a",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -150153,7 +150153,7 @@
             "active": true
           },
           {
-            "id": "48155235793b1fef1a77",
+            "id": "fc9ebd132e3bd755f2fd",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -150163,7 +150163,7 @@
             "active": true
           },
           {
-            "id": "76c1292b3e215be05e1e",
+            "id": "6f3da583368bad1a1f13",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -150173,7 +150173,7 @@
             "active": true
           },
           {
-            "id": "2d2abc3a53e16b0376a1",
+            "id": "ca9059c936c87506dfc3",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -150518,27 +150518,27 @@
           ],
           [
             "bd90dd8a1179f1c19b7a",
-            "1b4a41eb4d7ccfe1e622"
+            "7dc7acb91a82f8bb1226"
           ],
           [
-            "1b4a41eb4d7ccfe1e622",
-            "0f1c50c62dfcc52e4b09"
+            "7dc7acb91a82f8bb1226",
+            "4f9a5c1754d0cb43ac76"
           ],
           [
-            "0f1c50c62dfcc52e4b09",
-            "3787a54722a5509246bb"
+            "4f9a5c1754d0cb43ac76",
+            "cea1f3f364081cb43a6a"
           ],
           [
-            "3787a54722a5509246bb",
-            "48155235793b1fef1a77"
+            "cea1f3f364081cb43a6a",
+            "fc9ebd132e3bd755f2fd"
           ],
           [
-            "48155235793b1fef1a77",
-            "76c1292b3e215be05e1e"
+            "fc9ebd132e3bd755f2fd",
+            "6f3da583368bad1a1f13"
           ],
           [
-            "76c1292b3e215be05e1e",
-            "2d2abc3a53e16b0376a1"
+            "6f3da583368bad1a1f13",
+            "ca9059c936c87506dfc3"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -153508,8 +153508,8 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "1b4a41eb4d7ccfe1e622",
-          "file": "surface-903b5f91009789875087-desktop-light.svg",
+          "id": "7dc7acb91a82f8bb1226",
+          "file": "surface-1bcf7561d58868d16ffd-desktop-light.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -153541,7 +153541,7 @@
           "ledge": 66
         },
         {
-          "id": "0f1c50c62dfcc52e4b09",
+          "id": "4f9a5c1754d0cb43ac76",
           "file": "impact-overview-zh-desktop-light.svg",
           "transport": "full",
           "source": "impact-overview-zh-desktop-light.svg",
@@ -153573,7 +153573,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "3787a54722a5509246bb",
+          "id": "cea1f3f364081cb43a6a",
           "file": "community-history-zh-desktop-light.svg",
           "transport": "full",
           "source": "community-history-zh-desktop-light.svg",
@@ -153605,7 +153605,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "48155235793b1fef1a77",
+          "id": "fc9ebd132e3bd755f2fd",
           "file": "chapter-zh-about-desktop-light.svg",
           "transport": "full",
           "source": "chapter-zh-about-desktop-light.svg",
@@ -153637,7 +153637,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "76c1292b3e215be05e1e",
+          "id": "6f3da583368bad1a1f13",
           "file": "identity-meaning-zh-desktop-light.svg",
           "transport": "full",
           "source": "identity-meaning-zh-desktop-light.svg",
@@ -153669,7 +153669,7 @@
           "texturePixelNeed": 4.333333333333333
         },
         {
-          "id": "2d2abc3a53e16b0376a1",
+          "id": "ca9059c936c87506dfc3",
           "file": "footer-zh-desktop-light.svg",
           "transport": "full",
           "source": "footer-zh-desktop-light.svg",
@@ -177882,7 +177882,7 @@
             "active": true
           },
           {
-            "id": "1b4a41eb4d7ccfe1e622",
+            "id": "7dc7acb91a82f8bb1226",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -177892,7 +177892,7 @@
             "active": false
           },
           {
-            "id": "0f1c50c62dfcc52e4b09",
+            "id": "4f9a5c1754d0cb43ac76",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -177902,7 +177902,7 @@
             "active": true
           },
           {
-            "id": "3787a54722a5509246bb",
+            "id": "cea1f3f364081cb43a6a",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -177912,7 +177912,7 @@
             "active": true
           },
           {
-            "id": "48155235793b1fef1a77",
+            "id": "fc9ebd132e3bd755f2fd",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -177922,7 +177922,7 @@
             "active": true
           },
           {
-            "id": "76c1292b3e215be05e1e",
+            "id": "6f3da583368bad1a1f13",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -177932,7 +177932,7 @@
             "active": true
           },
           {
-            "id": "2d2abc3a53e16b0376a1",
+            "id": "ca9059c936c87506dfc3",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -178277,27 +178277,27 @@
           ],
           [
             "bd90dd8a1179f1c19b7a",
-            "1b4a41eb4d7ccfe1e622"
+            "7dc7acb91a82f8bb1226"
           ],
           [
-            "1b4a41eb4d7ccfe1e622",
-            "0f1c50c62dfcc52e4b09"
+            "7dc7acb91a82f8bb1226",
+            "4f9a5c1754d0cb43ac76"
           ],
           [
-            "0f1c50c62dfcc52e4b09",
-            "3787a54722a5509246bb"
+            "4f9a5c1754d0cb43ac76",
+            "cea1f3f364081cb43a6a"
           ],
           [
-            "3787a54722a5509246bb",
-            "48155235793b1fef1a77"
+            "cea1f3f364081cb43a6a",
+            "fc9ebd132e3bd755f2fd"
           ],
           [
-            "48155235793b1fef1a77",
-            "76c1292b3e215be05e1e"
+            "fc9ebd132e3bd755f2fd",
+            "6f3da583368bad1a1f13"
           ],
           [
-            "76c1292b3e215be05e1e",
-            "2d2abc3a53e16b0376a1"
+            "6f3da583368bad1a1f13",
+            "ca9059c936c87506dfc3"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -181267,8 +181267,8 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "1b4a41eb4d7ccfe1e622",
-          "file": "surface-f0f60834b29a49ef041c-mobile-dark.svg",
+          "id": "7dc7acb91a82f8bb1226",
+          "file": "surface-578820ed9867fe0c1293-mobile-dark.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -181300,7 +181300,7 @@
           "ledge": 61
         },
         {
-          "id": "0f1c50c62dfcc52e4b09",
+          "id": "4f9a5c1754d0cb43ac76",
           "file": "impact-overview-zh-mobile-dark.svg",
           "transport": "full",
           "source": "impact-overview-zh-mobile-dark.svg",
@@ -181332,7 +181332,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "3787a54722a5509246bb",
+          "id": "cea1f3f364081cb43a6a",
           "file": "community-history-zh-mobile-dark.svg",
           "transport": "full",
           "source": "community-history-zh-mobile-dark.svg",
@@ -181364,7 +181364,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "48155235793b1fef1a77",
+          "id": "fc9ebd132e3bd755f2fd",
           "file": "chapter-zh-about-mobile-dark.svg",
           "transport": "full",
           "source": "chapter-zh-about-mobile-dark.svg",
@@ -181396,7 +181396,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "76c1292b3e215be05e1e",
+          "id": "6f3da583368bad1a1f13",
           "file": "identity-meaning-zh-mobile-dark.svg",
           "transport": "full",
           "source": "identity-meaning-zh-mobile-dark.svg",
@@ -181428,7 +181428,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "2d2abc3a53e16b0376a1",
+          "id": "ca9059c936c87506dfc3",
           "file": "footer-zh-mobile-dark.svg",
           "transport": "full",
           "source": "footer-zh-mobile-dark.svg",
@@ -209093,7 +209093,7 @@
             "active": true
           },
           {
-            "id": "1b4a41eb4d7ccfe1e622",
+            "id": "7dc7acb91a82f8bb1226",
             "depth": 2,
             "closedDepth": 1,
             "transport": "native",
@@ -209103,7 +209103,7 @@
             "active": false
           },
           {
-            "id": "0f1c50c62dfcc52e4b09",
+            "id": "4f9a5c1754d0cb43ac76",
             "depth": 2,
             "closedDepth": 0,
             "transport": "full",
@@ -209113,7 +209113,7 @@
             "active": true
           },
           {
-            "id": "3787a54722a5509246bb",
+            "id": "cea1f3f364081cb43a6a",
             "depth": 2,
             "closedDepth": 1,
             "transport": "full",
@@ -209123,7 +209123,7 @@
             "active": true
           },
           {
-            "id": "48155235793b1fef1a77",
+            "id": "fc9ebd132e3bd755f2fd",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -209133,7 +209133,7 @@
             "active": true
           },
           {
-            "id": "76c1292b3e215be05e1e",
+            "id": "6f3da583368bad1a1f13",
             "depth": 1,
             "closedDepth": 0,
             "transport": "full",
@@ -209143,7 +209143,7 @@
             "active": true
           },
           {
-            "id": "2d2abc3a53e16b0376a1",
+            "id": "ca9059c936c87506dfc3",
             "depth": 0,
             "closedDepth": 0,
             "transport": "full",
@@ -209488,27 +209488,27 @@
           ],
           [
             "bd90dd8a1179f1c19b7a",
-            "1b4a41eb4d7ccfe1e622"
+            "7dc7acb91a82f8bb1226"
           ],
           [
-            "1b4a41eb4d7ccfe1e622",
-            "0f1c50c62dfcc52e4b09"
+            "7dc7acb91a82f8bb1226",
+            "4f9a5c1754d0cb43ac76"
           ],
           [
-            "0f1c50c62dfcc52e4b09",
-            "3787a54722a5509246bb"
+            "4f9a5c1754d0cb43ac76",
+            "cea1f3f364081cb43a6a"
           ],
           [
-            "3787a54722a5509246bb",
-            "48155235793b1fef1a77"
+            "cea1f3f364081cb43a6a",
+            "fc9ebd132e3bd755f2fd"
           ],
           [
-            "48155235793b1fef1a77",
-            "76c1292b3e215be05e1e"
+            "fc9ebd132e3bd755f2fd",
+            "6f3da583368bad1a1f13"
           ],
           [
-            "76c1292b3e215be05e1e",
-            "2d2abc3a53e16b0376a1"
+            "6f3da583368bad1a1f13",
+            "ca9059c936c87506dfc3"
           ]
         ],
         "portalRelation": "any-to-any"
@@ -212478,8 +212478,8 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "1b4a41eb4d7ccfe1e622",
-          "file": "surface-f0f60834b29a49ef041c-mobile-light.svg",
+          "id": "7dc7acb91a82f8bb1226",
+          "file": "surface-578820ed9867fe0c1293-mobile-light.svg",
           "transport": "native",
           "source": null,
           "label": null,
@@ -212511,7 +212511,7 @@
           "ledge": 61
         },
         {
-          "id": "0f1c50c62dfcc52e4b09",
+          "id": "4f9a5c1754d0cb43ac76",
           "file": "impact-overview-zh-mobile-light.svg",
           "transport": "full",
           "source": "impact-overview-zh-mobile-light.svg",
@@ -212543,7 +212543,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "3787a54722a5509246bb",
+          "id": "cea1f3f364081cb43a6a",
           "file": "community-history-zh-mobile-light.svg",
           "transport": "full",
           "source": "community-history-zh-mobile-light.svg",
@@ -212575,7 +212575,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "48155235793b1fef1a77",
+          "id": "fc9ebd132e3bd755f2fd",
           "file": "chapter-zh-about-mobile-light.svg",
           "transport": "full",
           "source": "chapter-zh-about-mobile-light.svg",
@@ -212607,7 +212607,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "76c1292b3e215be05e1e",
+          "id": "6f3da583368bad1a1f13",
           "file": "identity-meaning-zh-mobile-light.svg",
           "transport": "full",
           "source": "identity-meaning-zh-mobile-light.svg",
@@ -212639,7 +212639,7 @@
           "texturePixelNeed": 3.8333333333333335
         },
         {
-          "id": "2d2abc3a53e16b0376a1",
+          "id": "ca9059c936c87506dfc3",
           "file": "footer-zh-mobile-light.svg",
           "transport": "full",
           "source": "footer-zh-mobile-light.svg",
