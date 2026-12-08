@@ -33,9 +33,13 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
       fragment(node, context);
       return;
     }
-    const mark = context.depth === 0 && context.domain ? editorialMark(context.domain) : '';
+    const mark = context.depth === 0 && context.domain
+      ? editorialMark(context.domain)
+      : '&#8194;'.repeat(context.depth);
     const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open, mark);
-    const grouped = node.children.some((child) =>
+    // One chapter-level rail; nested disclosures retain their logical tree
+    // without consuming another column of the mobile reading surface.
+    const grouped = context.quoteDepth === 0 && node.children.some((child) =>
       typeof child === 'string' ? child.startsWith('<details') : true,
     );
     write(start);

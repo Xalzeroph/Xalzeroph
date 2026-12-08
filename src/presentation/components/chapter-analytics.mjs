@@ -1,8 +1,8 @@
-import { design, svg, text, fitText, line, rect, dot, measureText, fmt, num, T, esc, split, labelLines, metalGradient, reliefBar, editorialMaterial, nativePalette } from '../svg/primitives.mjs';
+import { design, svg, text, dataMark, fitText, line, rect, dot, measureText, fmt, num, T, esc, split, labelLines, metalGradient, reliefBar, editorialMaterial, nativePalette } from '../svg/primitives.mjs';
 
 import { labelUnits } from '../typography/measure.ts';
 
-const percent = (value) => value == null ? '—' : (100 * value).toFixed(1) + '%';
+const percent = (value) => value == null ? '—' : value > 0 && value < .001 ? '<0.1%' : (100 * value).toFixed(1) + '%';
 const amount = (value) => value == null ? '—' : num(value);
 const unit = (value) => {
   if (value == null) return '—';
@@ -79,7 +79,7 @@ function plate(l, theme, mobile, domain, title, note) {
       if (value) {
         const end = x + bw * value / max;
         const color = colors?.[i] ?? inks[i % inks.length];
-        b += reliefBar(x, base-h, end-x, h, color, t, colors?.[i] ?? fill(i));
+        b += dataMark(end,localized(l,label)+' · '+amount(value),reliefBar(x,base-h,end-x,h,color,t,colors?.[i] ?? fill(i)));
       }
       b += text(w - p, base, amount(value), ty.note, t.ink, { anchor: 'end', weight: 600 });
       y += step + Math.max(0, lines.length - 1) * g.labelLead;
@@ -115,16 +115,16 @@ function plate(l, theme, mobile, domain, title, note) {
           ? left + width * (index + .5) / samples.length
           : start === end ? (left + right) / 2 : left + width * (Date.parse(v.date) - start) / (end - start);
         const yy = bottom - height * v[key] / max;
-        const title = '<title>' + esc(v.date + ' · ' + num(v[key]) + (v.observed != null ? ' · ' + v.observed + ' ' + tr('observed days', '观测日') : '')) + '</title>';
+        const label = v.date + ' · ' + num(v[key]) + (v.observed != null ? ' · ' + v.observed + ' ' + tr('observed days', '观测日') : '');
         if (mode === 'flow') {
           const bw = Math.min(ty.label, width / samples.length * .68);
           const h=bottom-yy, c=inks[i%inks.length];
-          b += '<g>'+title+rect(xx-bw/2,yy,bw,h,fill(i),.96,Math.min(1.8,bw/4))+
-            (h>0?line(xx-bw/2,yy,xx+bw/2,yy,t.strong,editorialMaterial.stroke/2,.7):'')+'</g>';
+          b += dataMark(xx,label,rect(xx-bw/2,yy,bw,h,fill(i),.96,Math.min(1.8,bw/4))+
+            (h>0?line(xx-bw/2,yy,xx+bw/2,yy,t.strong,editorialMaterial.stroke/2,.7):''));
         } else {
           const r=Math.min(ty.small*.28,width/Math.max(1,values.length*2)), c=inks[i%inks.length];
-          b += '<g>'+title+line(xx,bottom,xx,yy,c,editorialMaterial.stroke/2,.22)+
-            dot(xx,yy,r,c)+dot(xx-r*.2,yy-r*.22,r*.22,t.strong,.65)+'</g>';
+          b += dataMark(xx,label,line(xx,bottom,xx,yy,c,editorialMaterial.stroke/2,.22)+
+            dot(xx,yy,r,c)+dot(xx-r*.2,yy-r*.22,r*.22,t.strong,.65));
         }
       });
       y = bottom + g.close + ty.small;
@@ -209,10 +209,9 @@ function plate(l, theme, mobile, domain, title, note) {
     }
     for (const {v,yy,labels} of positions) {
       const r = Math.sqrt(v.count / max) * ty.small * .4;
-      b += '<g><title>' + esc(v.name + ' · ' + num(v.count)) + '</title>' +
-        dot(right, yy, r, t.alt, .82) + (r ? dot(right-r*.2,yy-r*.25,r*.22,t.strong,.7):'') +
+      b += dataMark(right,v.name+' · '+num(v.count),dot(right, yy, r, t.alt, .82) + (r ? dot(right-r*.2,yy-r*.25,r*.22,t.strong,.7):'')) +
         labelLines(labels,right+g.close,yy+ty.note*.32-(labels.length-1)*g.noteLead/2,ty.note,t.ink,g.noteLead) +
-        text(w-p,yy+ty.note*.32,num(v.count),ty.note,t.muted,{anchor:'end'})+'</g>';
+        text(w-p,yy+ty.note*.32,num(v.count),ty.note,t.muted,{anchor:'end'});
     }
     y = cursor;
     b += fitText(p, y + ty.note, tr('Repository node area ∝ recorded contributions; links indicate ownership.', '仓库节点面积 ∝ 已记录贡献量；连线表示归属。'), ty.note, t.muted, inner);

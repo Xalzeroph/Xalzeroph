@@ -5,6 +5,7 @@ import {
   esc,
   svg,
   text,
+  dataMark,
   line,
   rect,
   dot,
@@ -100,9 +101,10 @@ export function createPanelRenderer(model, assets) {
             v = Number(r[k] || 0),
             h = (height * v) / axisMax,
             yy = base - h;
-          if (v && j === 0) b += isometricCube(xx, yy, ty.small*.65, ty.small*.28, h, t);
+          let mark = '';
+          if (v && j === 0) mark += isometricCube(xx, yy, ty.small*.65, ty.small*.28, h, t);
           if (v && j === 1)
-            b +=
+            mark +=
               '<g stroke="' +
               t.line +
               '" stroke-width=".75"><path d="M' +
@@ -127,7 +129,7 @@ export function createPanelRenderer(model, assets) {
               t.strong +
               '"/></g>';
           if (v && j === 2)
-            b +=
+            mark +=
               '<path d="M' +
               fmt(xx) +
               ' ' +
@@ -149,7 +151,8 @@ export function createPanelRenderer(model, assets) {
               '" stroke="' +
               t.line +
               '" stroke-width=".8"/>';
-          if (!v) b += line(xx - 12, base, xx + 12, base, t.line, 0.8, 0.5);
+          if (v) b += dataMark(xx,r.name+' · '+T(l,en,zh)+' · '+num(v),mark);
+          else b += line(xx - 12, base, xx + 12, base, t.line, 0.8, 0.5);
           b +=
             text(xx, base + ty.label + g.close, num(v), ty.label, t.ink, {
               anchor: 'middle',
@@ -196,8 +199,7 @@ export function createPanelRenderer(model, assets) {
     for (const v of langs) {
       const bw = inner * Number(v.percent) / 100;
       if (bw > 0) {
-        b += '<g><title>' + esc(v.name + ' · ' + num(v.bytes) + ' bytes · ' + v.percent + '%') + '</title>' +
-          rect(cursor, y, bw, barHeight, palette[v.name] || '#a3a3a3') + '</g>';
+        b += dataMark(cursor+bw/2,v.name+' · '+num(v.bytes)+' bytes · '+v.percent+'%',rect(cursor,y,bw,barHeight,palette[v.name] || '#a3a3a3'));
         cursor += bw;
       }
     }
@@ -470,8 +472,8 @@ export function createPanelRenderer(model, assets) {
           const cx=x+v.width/2, labels=split(v.name,(v.width-2*g.close)/ty.note,labelUnits);
           maxLines=Math.max(maxLines,labels.length);
           const cy=rail+h+g.close;
-          b += line(cx,rail+h,cx,cy,t.alt,editorialMaterial.stroke,editorialMaterial.cornerOpacity) +
-            dot(cx,cy,ty.small*.31,t.line) + dot(cx,cy,ty.small*.20,t.strong) +
+          b += dataMark(cx,key+' · '+v.name,line(cx,rail+h,cx,cy,t.alt,editorialMaterial.stroke,editorialMaterial.cornerOpacity) +
+            dot(cx,cy,ty.small*.31,t.line) + dot(cx,cy,ty.small*.20,t.strong)) +
             labelLines(labels,cx,cy+g.noteLead,ty.note,t.muted,g.noteLead,{anchor:'middle'});
           x+=v.width;
         }
@@ -561,20 +563,19 @@ export function createPanelRenderer(model, assets) {
               x = left + j * size,
               yy = top + i * size;
             const side = size - gap, cx = x + side/2, cy = yy + side/2;
-            b += '<g><title>' + esc(a + ' → ' + z + ' · ' + num(v)) + '</title>' +
-              rect(x,yy,side,side,t.line,.12,gap/2);
+            b += rect(x,yy,side,side,t.line,.12,gap/2);
             if (v) {
               const contact = (side - gap) * Math.sqrt(v/mx);
-              b += rect(cx-contact/2,cy-contact/2,contact,contact,t.accent,.87,Math.min(gap/2,contact/6)) +
-                line(cx-contact/2,cy-contact/2,cx+contact/2,cy-contact/2,t.strong,Math.min(editorialMaterial.stroke/2,contact/5),.6);
+              b += dataMark(cx,a+' → '+z+' · '+num(v),
+                rect(cx-contact/2,cy-contact/2,contact,contact,t.accent,.87,Math.min(gap/2,contact/6)) +
+                line(cx-contact/2,cy-contact/2,cx+contact/2,cy-contact/2,t.strong,Math.min(editorialMaterial.stroke/2,contact/5),.6));
             }
-            b += '</g>';
             if (v && size >= ty.small * 1.2)
               b += text(
                 x + size / 2,
                 cy + Math.min(ty.small, size * 0.46)*.32,
                 num(v),
-                Math.min(ty.small, size * 0.46),
+                Math.min(ty.small, size * .46, (size-gap*2)/labelUnits(num(v))),
                 t.ink,
                 { anchor: 'middle', weight: 600 },
               );
@@ -683,10 +684,9 @@ export function createPanelRenderer(model, assets) {
         const x = X(v.date),
           yy = bottom - (height * v[key]) / max;
         const radius = Math.min(ty.small*.25,(right-left)/Math.max(1,samples.length*2));
-        b += '<g><title>' + esc(v.date + ' · ' + num(v[key])) + '</title>' +
+        b += dataMark(x,v.date+' · '+num(v[key]),
           line(x,bottom,x,yy,t.accent,editorialMaterial.stroke/2,editorialMaterial.edgeOpacity*.5) +
-          dot(x,yy,radius,t.accent) +
-          dot(x-radius*.2,yy-radius*.2,radius*.22,t.strong,.65) + '</g>';
+          dot(x,yy,radius,t.accent) + dot(x-radius*.2,yy-radius*.2,radius*.22,t.strong,.65));
       }
       y = bottom + g.group + g.close;
     }

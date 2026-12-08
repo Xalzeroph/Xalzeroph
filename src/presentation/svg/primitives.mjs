@@ -102,6 +102,10 @@ const text = (x, y, s, size, fill, opt = {}) =>
   '>' +
   esc(s) +
   '</text>';
+// Data marks expose their authored horizontal coordinate to the habitat
+// planner. The coordinate is metadata, not a new graphical obstruction.
+const dataMark = (x, label, body) =>
+  '<g data-naiwa-interest-x="' + fmt(x) + '"><title>' + esc(label) + '</title>' + body + '</g>';
 const line = (x, y, X, Y, color, w = 1, op = 1) =>
   '<path d="M' +
   fmt(x) +
@@ -480,6 +484,7 @@ export {
   rhythm,
   script,
   text,
+  dataMark,
   line,
   svg,
   units,

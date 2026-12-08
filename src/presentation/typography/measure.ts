@@ -1,17 +1,10 @@
-// Text geometry is independent of SVG and platform markup. The existing
-// optical width policy is preserved until the design adopts a pinned font.
+// Reference glyph geometry is shared by native markup and authored SVGs.
 const advance = (c: string): number =>
   /[^\x00-\x7F]/.test(c) ? 1 : /[ilI.,' ]/.test(c) ? 0.32 : /[MW@%]/.test(c) ? 0.9 : 0.61;
-const accumulate = (s: string, initial = 0): number => {
-  let n = initial;
-  for (const c of s) n += advance(c);
-  return n;
-};
-export const units = (s: unknown): number => accumulate(String(s));
+
 // Reference advances (1,000 units/em) from Noto Sans SemiBold 2.004,
 // U+0020–U+007E, extracted from the font's glyph metrics.
-// Short SVG labels use these advances with an explicit textLength;
-// long-form wrapping retains its existing optical width policy.
+// ASCII uses the reference advances; non-ASCII uses optical em estimates.
 const labelAdvances = [
   260, 280, 448, 646, 572, 875, 743, 251, 324, 324, 547, 572,
   279, 322, 279, 398, 572, 572, 572, 572, 572, 572, 572, 572,
@@ -29,12 +22,17 @@ export function labelUnits(value: unknown): number {
     const code = character.codePointAt(0)!;
     width += code >= 32 && code <= 126
       ? labelAdvances[code - 32] / 1000
-      : advance(character);
+      : code === 0x00a0 ? labelAdvances[0]/1000
+        : code === 0x2002 ? .5
+          : code === 0x2060 || code === 0x200b ? 0 : advance(character);
   }
   return width;
 }
 
-export function split(s: unknown, max: number, measure = units): string[] {
+// All default layout measurements use the same reference glyph metrics.
+export const units = labelUnits;
+
+export function split(s: unknown, max: number, measure = labelUnits): string[] {
   const out: string[] = [];
   let cur = '',
     width = 0;

@@ -1,10 +1,9 @@
-export const PROFILE_RENDER_CONTRACT = 102;
+export const PROFILE_RENDER_CONTRACT = 103;
 export const PROFILE_ART_DIRECTION = `kinetic-editorial-cosmos-v${PROFILE_RENDER_CONTRACT}`;
 
 // Reading density, not a data-retention limit: long descriptions are disclosed
 // in the same native entry without truncating the stored source text.
 export const PROFILE_RESOURCE_DENSITY = Object.freeze({
-  descriptionLineUnits: 95,
   descriptionVisibleLines: 2,
 });
 
@@ -127,10 +126,13 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
 });
 
 // Native title width follows the actual catalog nesting at the reference viewport.
-export function resourceTitleCapacity(viewport, quoteDepth) {
+export function nativeReadingWidth(viewport, quoteDepth = 0) {
   const n = PROFILE_NATIVE_LAYOUT;
   return PROFILE_TYPOGRAPHY.renderedWidth[viewport] -
-    2 * (n.pageInset + n.cellPadding) - quoteDepth * n.quoteIndent;
+    2 * n.pageInset - quoteDepth * n.quoteIndent;
+}
+export function resourceTitleCapacity(viewport, quoteDepth) {
+  return nativeReadingWidth(viewport, quoteDepth) - 2 * PROFILE_NATIVE_LAYOUT.cellPadding;
 }
 
 export const PROFILE_AESTHETIC_CONTRACT = Object.freeze({

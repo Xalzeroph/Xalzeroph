@@ -58,10 +58,12 @@ const nativeIcon = (name, size = PROFILE_NATIVE_LAYOUT.iconSize) =>
   nativeArt(nativeIconKey(name), '', size, size);
 // A repository or path is an identifier, not a single unbreakable word.
 const identifierIcons = new Set(['repo', 'repo-forked', 'file-directory', 'package', 'database']);
+// The word joiner keeps the pictogram attached to its first text unit.
+const iconLabel = (art, label) => art + '&#8288;&nbsp;&#8288;' + label;
 const semanticItem = (icon, label, href = '', title = '') => {
   const name = esc(label);
   const content = identifierIcons.has(icon) ? name.replace(/([/_-])/g, '$1<wbr>') : name;
-  return semanticLink(nativeIcon(icon) + '&nbsp;' + content, href, title);
+  return semanticLink(iconLabel(nativeIcon(icon),content), href, title);
 };
 const record = (title, href, meta = [], description = '', related = [], icon = 'file') => ({
   title,
@@ -91,18 +93,40 @@ const editorialHeading = (level, label, { count = null, href = '' } = {}) =>
   '>';
 // Prose uses the browser's native min/max-content table algorithm. Compact
 // semantic columns receive measured preferred widths, never fixed ratios.
+function inlineWidth(part) {
+  const { bodySize } = PROFILE_NATIVE_LAYOUT;
+  const clean = part.replace(/<picture\b[\s\S]*?<\/picture>/g, '');
+  const value = clean.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '\u00a0')
+    .replace(/&#8194;/g,'\u2002').replace(/&#8288;/g,'')
+    .replace(/&(?:amp|lt|gt|quot|#39);/g, 'x');
+  const artWidth = [...part.matchAll(/<img\b[^>]*\bwidth="(\d+(?:\.\d+)?)"/g)]
+    .reduce((sum, m) => sum + Number(m[1]), 0);
+  return labelUnits(value)*bodySize + artWidth;
+}
+// Preserve semantic groups, packing complete groups into the reference reading
+// width whenever possible. Browser wrapping still handles smaller viewports.
+function inlineRows(groups, capacity) {
+  const rows = [];
+  let row = '', width = 0;
+  const gap = labelUnits(' \u2002 ')*PROFILE_NATIVE_LAYOUT.bodySize;
+  for (const group of groups) {
+    const content = inlineFields([...new Set(group)]);
+    if (!content) continue;
+    const extent = inlineWidth(content);
+    if (row && width+gap+extent > capacity) {rows.push(row); row=''; width=0;}
+    row = row ? inlineFields([row,content]) : content;
+    width += extent + (width ? gap : 0);
+  }
+  if (row) rows.push(row);
+  return rows.join('<br>');
+}
 function measuredColumn(column, groups, index, domain) {
   if (!column.compact) return column.width;
   const { bodySize, iconSize, resourceTitleGap } = PROFILE_NATIVE_LAYOUT;
   let width = labelUnits(column.label) * bodySize + (index === 0 && domain ? iconSize + resourceTitleGap : 0);
   for (const group of groups) for (const row of group.rows) {
     for (const part of String(row[index] ?? '').split(/<br\s*\/?>/i)) {
-      const clean = part.replace(/<picture\b[\s\S]*?<\/picture>/g, '');
-      const value = clean.replace(/<[^>]+>/g, '').replace(/&(?:nbsp|#8194);/g, ' ')
-        .replace(/&(?:amp|lt|gt|quot|#39);/g, 'x');
-      const artWidth = [...part.matchAll(/<img\b[^>]*\bwidth="(\d+(?:\.\d+)?)"/g)]
-        .reduce((sum, m) => sum + Number(m[1]), 0);
-      width = Math.max(width, labelUnits(value) * bodySize + artWidth);
+      width = Math.max(width, inlineWidth(part));
     }
   }
   return String(Math.ceil(width));
@@ -195,6 +219,7 @@ function recordCells(v, kind) {
     return [[main, inlineFields([status, when])].filter(Boolean).join('<br>'),
       [v.bar, context].filter(Boolean).join('<br>')];
   if (kind === 'timeline') return [when, [main, context ? '<sub>' + context + '</sub>' : ''].filter(Boolean).join('<br>')];
+  if (kind === 'reception') return [[main, context ? '<sub>'+context+'</sub>' : ''].filter(Boolean).join('<br>')];
   return [main, context];
 }
 function recordTable(groups, l, kind = 'generic', domain = '') {
@@ -231,6 +256,10 @@ function recordTable(groups, l, kind = 'generic', domain = '') {
         column('Event', '事件', { valign: 'top' }),
       ],
     },
+    reception: {
+      domain: 'impact',
+      columns: [column('Work / recorded metrics', '成果／已记录指标', {valign:'top'})],
+    },
     generic: {
       domain: 'relations',
       columns: [
@@ -261,7 +290,9 @@ export {
   anchor,
   semanticLink,
   semanticItem,
+  iconLabel,
   inlineFields,
+  inlineRows,
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,

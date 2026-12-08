@@ -408,14 +408,8 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     const bio = I.bio || 'Finding structure. Building systems.';
     b += fitText(w / 2, nameY + (mobile ? 72 : 59), bio,
       ty.body, '#E2EAF3', w * .88, { anchor: 'middle', family: serif });
-    b += text(
-      w / 2,
-      nameY + (mobile ? 109 : 89),
-      String(I.name || '').toUpperCase(),
-      ty.small,
-      '#91A8C1',
-      { anchor: 'middle', spacing: 3 },
-    );
+    b += fitText(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,
+      '#91A8C1',w*.86,{anchor:'middle',spacing:3});
     b += '</g>' + heroHorizon(w, h, theme);
     const foot = heroFoot(w, h);
     b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '"/>';
@@ -499,11 +493,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
         ' ' +
         cy +
         ')"/>';
-      b += text(xx, base, v, size, t.ink, {
-        anchor: 'middle',
-        weight: 500,
-        length: i === 2 ? rad * 2.1 : undefined,
-      });
+      b += fitText(xx,base,v,size,t.ink,rad*2.1,{anchor:'middle',weight:500});
     }
     const y = cy + size * 0.78,
       a = xs[1],

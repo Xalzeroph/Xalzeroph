@@ -1,6 +1,6 @@
 import { VIEWPORTS, THEMES, selectPicture, pictureSources, pictureDensitySources, variantKey, atelierUrl, closedDetails } from '../../presentation/layout/variants.mjs';
 import { hash } from '../../core/hash.ts';
-import { frameContour, PROFILE_NATIVE_LAYOUT } from '../../presentation/visual-policy.mjs';
+import { frameContour, nativeReadingWidth, PROFILE_NATIVE_LAYOUT } from '../../presentation/visual-policy.mjs';
 import { svg as makeSvg } from '../../presentation/svg/primitives.mjs';
 import { chooseResourcePerch } from './resources.mjs';
 import { policy, pose, reversePose } from '../configuration.mjs';
@@ -19,12 +19,13 @@ export function documentHabitats({ markup, fragments }, byName) {
   const entries = [];
   // Disclosure is a reading state, not a habitat boundary. The compiler owns
   // the inherited fold count; only leaf-local disclosures need interpretation.
-  for (const { start, end: limit, depth: inheritedDepth, closedDepth, territory, scope, chapter } of fragments) {
+  for (const { start, end: limit, depth: inheritedDepth, quoteDepth, closedDepth, territory, scope, chapter } of fragments) {
     let depth = inheritedDepth;
     let hidden = closedDepth;
     const folds = [], tables = [];
     const collect = (entry) => {
       entry.closedDepth ??= hidden;
+      entry.quoteDepth = quoteDepth;
       entry.territory = territory;
       entry.scope = scope;
       entry.chapter = chapter;
@@ -156,7 +157,7 @@ export function projectSurface(entry, svg, viewport, envelope, unit, theme) {
       height = img.match(/\bheight="([\d.]+)"/)?.[1];
     const displayWidth =
       entry.transport === 'full'
-        ? policy.readingWidth[viewport]
+        ? nativeReadingWidth(viewport, entry.quoteDepth)
         : width
           ? Number(width)
           : entry.transport === 'inline'
@@ -244,6 +245,18 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, partialF
   const radius = (envelope.radius + 0.04) * size;
   const lo = inset + cut,
     hi = w - inset - cut;
+  // One semantic region per physical footprint, irrespective of the number
+  // of graphical primitives or repeated observations that describe it.
+  const interests = new Map(), pitch = 2*halfWidth;
+  if (pitch > 0 && hi-lo >= pitch) {
+    for (const match of svg.matchAll(/\bdata-naiwa-interest-x="([\d.]+)"/g)) {
+      const x = Math.max(lo+halfWidth,Math.min(hi-halfWidth,Number(match[1])));
+      const key = Math.floor((x-lo-halfWidth)/pitch);
+      const item = interests.get(key) ?? {sum:0,count:0};
+      item.sum += x; item.count++;
+      interests.set(key,item);
+    }
+  }
   return {
     scale,
     inset,
@@ -258,6 +271,7 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, partialF
     ledge,
     ceiling: inset,
     framed: Boolean(role) && !partialFrame,
+    interests: [...interests.values()].map(v=>v.sum/v.count).sort((a,b)=>a-b),
   };
 }
 

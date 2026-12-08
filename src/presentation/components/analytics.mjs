@@ -495,7 +495,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       side = v.count ? mix(top, pal.side, 0.5) : mix(top, pal.shade, 0.12),
       shadow = v.count ? mix(top, pal.shade, 0.66) : mix(top, pal.shade, 0.22);
     b +=
-      '<g stroke="' +
+      '<g' + (v.count ? ' data-naiwa-interest-x="' + fmt((A[0]+B[0]+C[0]+E[0])/4) + '"' : '') + ' stroke="' +
       pal.border +
       '" stroke-opacity="' +
       (v.count ? 0.24 : 0.1) +

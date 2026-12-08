@@ -146,7 +146,17 @@ export function placeResources(surfaces, inventory, history, date, activeSources
     s.resources = layoutResources(s, group, date, activeSources, units, evidence);
 }
 export function chooseResourcePerch(s, lo, hi, random, identity) {
-  const free = () => ({ perch: lo + (hi - lo) * random() });
+  const marks = (s.geometry.interests ?? []).filter(x=>x>=lo&&x<=hi);
+  // A data region occupies at most its physical body footprint; the rest
+  // of the continuous floor remains available for ordinary exploration.
+  const free = () => {
+    const fraction = Math.min(1,marks.length*2*s.geometry.halfWidth/Math.max(Number.EPSILON,hi-lo));
+    if (marks.length && random()<fraction/(1+fraction)) {
+      const x = marks[Math.floor(random()*marks.length)];
+      return {perch:x};
+    }
+    return {perch:lo+(hi-lo)*random()};
+  };
   const sites = s.resources ?? [];
   if (!sites.length) return free();
   // Each gift competes once with free exploration. The two legal sides
