@@ -7511,7 +7511,7 @@
           "url": "https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset",
           "description": "\n\t\n\t\t\n\t\n\t\n\t\tVehicle Window Restoration Dataset\n\t\n\nResearch data for vehicle-window and windshield image restoration, focused on two degradation factors:\n\nreflection contamination caused by glass surfaces;\nlow-light exposure and sensor degradation.\n\nThe project has two evaluation lines:\n\nSingle-frame restoration: recover the transmitted scene from one degraded image.\nMulti-frame/video restoration: use neighboring frames while preserving layer-aware temporal consistency.\n\n\n\t\n\t\t\n\t\n\t\n\t\tCurrent… See the full description on the dataset page: https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset.",
           "date": "2026-09-10T08:47:44.000Z",
-          "downloads": 39,
+          "downloads": 41,
           "likes": 0,
           "license": "",
           "metadata": []
@@ -7601,7 +7601,7 @@
           "kind": "dataset",
           "title": "vehicle-window-restoration-dataset",
           "metrics": {
-            "downloads": 39,
+            "downloads": 41,
             "likes": 0
           }
         }
@@ -8857,7 +8857,7 @@
               "samples": [
                 {
                   "date": "2026-12-08",
-                  "downloads": 39,
+                  "downloads": 41,
                   "likes": 0
                 }
               ]
@@ -8963,7 +8963,7 @@
               "kind": "dataset",
               "count": 1,
               "downloads": {
-                "value": 39,
+                "value": 41,
                 "observed": 1,
                 "total": 1
               },
@@ -9048,7 +9048,7 @@
         "activeDayRatio": 0.136986301369863,
         "burstiness": 0.8498214364243826,
         "activeRepositoryRatio": 0.5,
-        "medianRepositoryInactivityDays": 33.959
+        "medianRepositoryInactivityDays": 34.064
       },
       "diversity": {
         "languageEntropy": 0.248894,
@@ -9058,7 +9058,7 @@
       "portfolio": {
         "starGini": 0.432692,
         "topRepositoryStarShare": 0.384615,
-        "weightedAgeDays": 76.666,
+        "weightedAgeDays": 76.772,
         "repositories": 8,
         "nextStarMilestone": 25,
         "epochs": [
@@ -9175,35 +9175,35 @@
       "repositoryMomentum": [
         {
           "repository": "Structologics",
-          "score": 0.675715
+          "score": 0.675247
         },
         {
           "repository": "MCFig",
-          "score": 0.657704
+          "score": 0.657245
         },
         {
           "repository": "vehicle-window-restoration",
-          "score": 0.65004
+          "score": 0.649604
         },
         {
           "repository": "DSPStudio",
-          "score": 0.621719
+          "score": 0.62124
         },
         {
           "repository": "Charterion",
-          "score": 0.523106
+          "score": 0.522855
         },
         {
           "repository": "Noetrium",
-          "score": 0.520026
+          "score": 0.519723
         },
         {
           "repository": "AnchorBell",
-          "score": 0.485073
+          "score": 0.484822
         },
         {
           "repository": "math_modeling-agent",
-          "score": 0.255593
+          "score": 0.255501
         }
       ]
     },
@@ -9621,8 +9621,8 @@
           "pushedAt": "2026-12-07T17:21:42Z",
           "physics": {
             "mass": 1,
-            "luminosity": 0.993333,
-            "orbitRadius": 0.614578,
+            "luminosity": 0.992462,
+            "orbitRadius": 0.614686,
             "orbitPhase": 0.99702,
             "spectralClass": "Python",
             "halo": 0
@@ -9833,8 +9833,8 @@
           "pushedAt": "2026-12-04T19:20:31Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.969473,
-            "orbitRadius": 0.537352,
+            "luminosity": 0.968624,
+            "orbitRadius": 0.537445,
             "orbitPhase": 0.29166,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -10468,8 +10468,8 @@
           "pushedAt": "2026-12-02T15:14:16Z",
           "physics": {
             "mass": 2.386294,
-            "luminosity": 0.952092,
-            "orbitRadius": 0.512678,
+            "luminosity": 0.951258,
+            "orbitRadius": 0.512764,
             "orbitPhase": 0.10905,
             "spectralClass": "Python",
             "halo": 0.267949
@@ -10617,8 +10617,8 @@
           "pushedAt": "2026-11-26T09:13:25Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.903768,
-            "orbitRadius": 0.544672,
+            "luminosity": 0.902977,
+            "orbitRadius": 0.544762,
             "orbitPhase": 0.24143,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -63423,8 +63423,8 @@
           "pushedAt": "2026-10-13T17:59:08Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.628257,
-            "orbitRadius": 0.57898,
+            "luminosity": 0.627706,
+            "orbitRadius": 0.579056,
             "orbitPhase": 0.46828,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -64465,8 +64465,8 @@
           "pushedAt": "2026-09-21T03:05:43Z",
           "physics": {
             "mass": 2.94591,
-            "luminosity": 0.520321,
-            "orbitRadius": 0.52747,
+            "luminosity": 0.519865,
+            "orbitRadius": 0.52753,
             "orbitPhase": 0.39077,
             "spectralClass": "Rust",
             "halo": 0.333333
@@ -66619,8 +66619,8 @@
           "pushedAt": "2026-09-21T03:03:11Z",
           "physics": {
             "mass": 3.639057,
-            "luminosity": 0.520313,
-            "orbitRadius": 0.472914,
+            "luminosity": 0.519857,
+            "orbitRadius": 0.472966,
             "orbitPhase": 0.60238,
             "spectralClass": "TypeScript",
             "halo": 0.5
@@ -66747,8 +66747,8 @@
           "pushedAt": "2026-05-23T10:05:48Z",
           "physics": {
             "mass": 2.098612,
-            "luminosity": 0.190289,
-            "orbitRadius": 0.654235,
+            "luminosity": 0.190122,
+            "orbitRadius": 0.654273,
             "orbitPhase": 0.84223,
             "spectralClass": "Python",
             "halo": 0.171573
@@ -68156,8 +68156,8 @@
         },
         "portfolio": {
           "hash": "83cc43a216d1ec2ebd677d5d1aa44186ac19039cd490fc6ec0ee4c46f05ca33a",
-          "previousHash": "94556897e3246968d8de2c20158171c0c3e036161278cee47f8317b0414ff6f9",
-          "changed": true
+          "previousHash": "83cc43a216d1ec2ebd677d5d1aa44186ac19039cd490fc6ec0ee4c46f05ca33a",
+          "changed": false
         },
         "research": {
           "hash": "0e6c910ccd4102e00d8d0ade3a4a86e5bce8429f49648e2c1c3d0e1444b92aa5",
@@ -68166,13 +68166,13 @@
         },
         "openSource": {
           "hash": "176737465fe1d16562801735f019cee2f61e9cebb692237178b8097df2aaaf2d",
-          "previousHash": "e8e008981347aee4be1f61369d0cbac48a0116ef6b0adced2ea1d2823188af08",
-          "changed": true
+          "previousHash": "176737465fe1d16562801735f019cee2f61e9cebb692237178b8097df2aaaf2d",
+          "changed": false
         },
         "activity": {
           "hash": "d48da1771de892c166ab125aa39942e75a1fabe6a6c49a1e2a0fcef83a8e1d76",
-          "previousHash": "70d12aae09182f96aa64a099fd788bad028f4d5968e0d486fe5e9a02014a11c8",
-          "changed": true
+          "previousHash": "d48da1771de892c166ab125aa39942e75a1fabe6a6c49a1e2a0fcef83a8e1d76",
+          "changed": false
         },
         "adoption": {
           "hash": "b5786394f3bd35bc3b23fc3bc0f5a51633f7cb72e350d02187850b64a8ffcd9f",
@@ -68186,16 +68186,11 @@
         },
         "navigation": {
           "hash": "fe1a09b9c4d4560c979fe093ac7e20785f5b82615f29dcf71e36cac0c479b000",
-          "previousHash": "3906b4ba37608b19fd7911f26c8397d1ace97cb11b2719eb80b17fe57e91d6bd",
-          "changed": true
+          "previousHash": "fe1a09b9c4d4560c979fe093ac7e20785f5b82615f29dcf71e36cac0c479b000",
+          "changed": false
         }
       },
-      "changedDomains": [
-        "portfolio",
-        "openSource",
-        "activity",
-        "navigation"
-      ]
+      "changedDomains": []
     },
     "events": [
       {
@@ -70085,7 +70080,7 @@
               "kind": "dataset",
               "title": "vehicle-window-restoration-dataset",
               "metrics": {
-                "downloads": 39,
+                "downloads": 41,
                 "likes": 0
               }
             }
@@ -70496,7 +70491,7 @@
               "kind": "dataset",
               "title": "vehicle-window-restoration-dataset",
               "metrics": {
-                "downloads": 39,
+                "downloads": 41,
                 "likes": 0
               }
             }

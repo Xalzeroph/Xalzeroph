@@ -1,6 +1,6 @@
 {
   "version": 6,
-  "hubHash": "7fbf8eb15727395d098c1d122c49d3c685a1ddea1620122afda4277b49819233",
+  "hubHash": "093c34f8585daef577817dd8d8b2bd610f60182d0ebb5fc5f20211f54bdf2980",
   "sourceHash": "19e2bf137534b696a827a3158c07edfcfa62b13e1b1b57b642a893966dc1d3fa",
   "snapshot": {
     "workReception": {
@@ -16,7 +16,7 @@
         "kind": "dataset",
         "title": "vehicle-window-restoration-dataset",
         "metrics": {
-          "downloads": 39,
+          "downloads": 41,
           "likes": 0
         }
       }
