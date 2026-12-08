@@ -26,7 +26,7 @@ import {
 import { activityContext, surfaceActivity } from './world/activity.mjs';
 import { priorMemory } from './behavior/memory.mjs';
 import {
-  visibleSurfaces,
+  documentHabitats,
   documentDistances,
   projectSurface,
   projectedName,
@@ -123,7 +123,7 @@ export async function compileNaiwaWorld(
   for (const [file, document] of pages) {
     const { markup } = document;
     const identity = snapshot.identity.login;
-    const entries = visibleSurfaces(document, byName),
+    const entries = documentHabitats(document, byName),
       eligible = entries.length,
       replacements = new Map();
     const gapDuration = documentDistances(markup, entries, model.turnTime),
@@ -142,6 +142,7 @@ export async function compileNaiwaWorld(
       nodes: entries.map((e) => ({
         id: nodeId(e),
         depth: e.depth,
+        closedDepth: e.closedDepth,
         transport: e.transport,
         territory: e.territory,
         region: e.scope,
@@ -199,10 +200,14 @@ export async function compileNaiwaWorld(
           viewport,
           theme,
         );
-        const surfaces = projectedSurfaces.filter((s) =>
-          s.layoutSlot && (!s.entry.partialFrame ||
-            (s.geometry.floor >= s.geometry.height &&
-              s.geometry.hi - s.geometry.lo >= 2 * s.geometry.halfWidth)));
+        const surfaces = projectedSurfaces.filter((s) => {
+          const floorFits = s.geometry.floor >= s.geometry.height &&
+            s.geometry.hi - s.geometry.lo >= 2 * s.geometry.halfWidth;
+          // Existing visible slots retain their layout. Folded native ledges
+          // become candidates only if they fit the same physical envelope.
+          const slot = s.layoutSlot || (s.entry.closedDepth > 0 && floorFits);
+          return slot && (!s.entry.partialFrame || floorFits);
+        });
         const canonical = authority === null,
           reference = file === pages[0][0] && viewport === VIEWPORTS[0];
         const stock = reference ? sharedStock : authority.resourceStock.next;
@@ -231,6 +236,8 @@ export async function compileNaiwaWorld(
             s.entry.at,
             s.entry.end,
             s.entry.depth,
+            s.entry.closedDepth,
+            s.entry.primary,
             s.w,
             s.h,
             s.size,
@@ -357,7 +364,7 @@ export async function compileNaiwaWorld(
         for (const s of surfaces) {
           const actors = actorsBySurface.get(s.name) ?? [];
           if (!actors.length && !s.resources?.length) {
-            if (s.entry.transport !== 'full') {
+            if (s.entry.transport !== 'full' && s.layoutSlot) {
               if (!replacements.has(s.entry)) replacements.set(s.entry, []);
               replacements.get(s.entry).push({ name: s.name, viewport, theme });
               jobs.push({ name: s.name, input: hash(s.svg), render: () => s.svg });
@@ -512,10 +519,11 @@ export async function compileNaiwaWorld(
             territory: s.territory,
             region: s.scope,
             role: s.role,
-            layoutSlot: s.layoutSlot,
+            layoutSlot: s.layoutSlot || actorsBySurface.has(s.name) || Boolean(s.resources?.length),
             visited: actorsBySurface.has(s.name),
             activity: s.activity,
             depth: s.entry.depth,
+            closedDepth: s.entry.closedDepth,
             dimensions: [s.w, s.h],
             size: s.size,
             displayBodyPixels: policy.readingPixels[viewport],

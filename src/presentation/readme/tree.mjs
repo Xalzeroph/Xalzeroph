@@ -44,13 +44,14 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
       ...context,
       depth: context.depth + 1,
       quoteDepth: context.quoteDepth + Number(grouped),
+      closedDepth: context.closedDepth + Number(!node.open),
       visible: context.visible && node.open,
     });
     if (grouped) write(groupBoundary[1]);
     write(end);
   };
   const context = (territory, scope = territory) => ({
-    territory, scope, depth: 0, quoteDepth: 0, visible: true,
+    territory, scope, depth: 0, quoteDepth: 0, closedDepth: 0, visible: true,
   });
   const block = (render) => {
     if (offset) write('\n\n');

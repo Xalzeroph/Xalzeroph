@@ -15,16 +15,16 @@ const pictureVariants = (markup) => selectPicture(
   markup, VIEWPORTS.flatMap((viewport) => THEMES.map((theme) => ({ viewport, theme }))),
 );
 
-export function visibleSurfaces({ markup, fragments }, byName) {
+export function documentHabitats({ markup, fragments }, byName) {
   const entries = [];
-  // The document compiler owns chapter, depth and visibility. Interpret only
-  // leaf-local native geometry, including card-internal disclosure.
-  for (const { start, end: limit, depth: inheritedDepth, visible, territory, scope, chapter } of fragments) {
-    if (!visible) continue;
+  // Disclosure is a reading state, not a habitat boundary. The compiler owns
+  // the inherited fold count; only leaf-local disclosures need interpretation.
+  for (const { start, end: limit, depth: inheritedDepth, closedDepth, territory, scope, chapter } of fragments) {
     let depth = inheritedDepth;
-    let hidden = 0;
+    let hidden = closedDepth;
     const folds = [], tables = [];
     const collect = (entry) => {
+      entry.closedDepth ??= hidden;
       entry.territory = territory;
       entry.scope = scope;
       entry.chapter = chapter;
@@ -49,14 +49,14 @@ export function visibleSurfaces({ markup, fragments }, byName) {
         continue;
       }
       if (tag.startsWith('<table')) {
-        tables.push({ depth, at, hidden: hidden > 0, entry: null });
+        tables.push({ depth, at, closedDepth: hidden, entry: null });
         continue;
       }
       if (tag.startsWith('<td')) {
         const table = tables.at(-1);
-        if (table && !table.entry && !table.hidden && !hidden) {
+        if (table && !table.entry) {
           // Preserve insertion order even for nested native tables.
-          table.entry = { at: end, end, depth: table.depth, transport: 'native', sourceAt: table.at };
+          table.entry = { at: end, end, depth: table.depth, closedDepth: table.closedDepth, transport: 'native', sourceAt: table.at };
           collect(table.entry);
         }
         continue;
@@ -69,7 +69,7 @@ export function visibleSurfaces({ markup, fragments }, byName) {
         }
         continue;
       }
-      if (hidden || tables.length) continue;
+      if (tables.length) continue;
       const variants = pictureVariants(tag),
         img = tag.match(/<img\b[^>]*>/)?.[0] || '';
       if (
@@ -86,7 +86,7 @@ export function visibleSurfaces({ markup, fragments }, byName) {
       collect({
         at, end, variants, depth,
         transport: wide ? 'full' : 'inline',
-        ...(wide ? { primary: !partialFrame, partialFrame } : {}),
+        ...(wide ? { primary: !partialFrame && hidden === 0, partialFrame } : {}),
         markup: tag,
       });
     }

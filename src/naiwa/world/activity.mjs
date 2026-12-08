@@ -465,7 +465,7 @@ export function affinity(a, b, context) {
 
 // Each collapsed ancestor has a binary visibility state. Without reader
 // telemetry, the maximum-entropy visibility prior never forbids a visit.
-export const visibilityPrior = (s) => 2 ** -s.entry.depth;
+export const visibilityPrior = (s) => 2 ** -s.entry.closedDepth;
 
 export const interest = (s, previous, context) =>
   visibilityPrior(s) *
