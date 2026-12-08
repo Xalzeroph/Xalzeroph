@@ -3,6 +3,7 @@ import path from 'node:path';
 import { hash, hashBytes } from '../../core/hash.ts';
 import { mapConcurrent } from '../../core/concurrency.ts';
 import { rendererSignature } from '../../compiler/dependency-graph.ts';
+import { rasterDimensions } from '../../compiler/raster-delivery.ts';
 import { appearanceCatalog } from '../configuration.mjs';
 import { compileWardrobeTextures, wardrobeEncoder } from './wardrobe.mjs';
 import { openDeliveryCache } from './delivery-cache.mjs';
@@ -123,8 +124,7 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     const cacheFile = 'data/profile/wardrobe-cache.json';
     const live = new Set([...wardrobeDemand.values()].map(recipe));
     const valid = new Set(), groups = new Set();
-    for (const { name, pages } of catalog.values()) {
-      const physicalPages = new Set(pages.values());
+    for (const { name, physicalPages } of catalog.values()) {
       for (const role of ['native', ...Object.keys(appearanceCatalog.roles)]) {
         const frame = frameRecipe({ name, role, palette: palettes[role] ?? null });
         if (role !== 'native') groups.add(frame);
@@ -174,7 +174,61 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
       }),
     );
     const physical = Object.fromEntries([...active].map(([id, key]) => [id, ready.get(key)]));
-    return materializeProjections(root, assets, hash([projectorHash, lockHash]), physical, activeDeliveryDemand);
+    // Compare complete alternatives in the actual encoded byte and decode
+    // domains. A count reduction never pays for more transferred bytes or
+    // more decoded pixels. Identical content is charged only once.
+    const candidates = [...new Set([...activeDeliveryDemand.values()].map(v => v.source))]
+      .filter(id => wardrobeDemand.get(id).alternatives);
+    const files = new Map();
+    const measure = id => {
+      const metadata = physical[id], request = wardrobeDemand.get(id);
+      const file = metadata ? 'assets/atelier/' + metadata.texture :
+        'assets/naiwa/' + manifest.clips[request.name].file;
+      if (!files.has(file)) files.set(file, (async () => {
+        const handle = await fs.open(path.join(root, file), 'r');
+        try {
+          const header = Buffer.alloc(32);
+          const [{ size }] = await Promise.all([handle.stat(), handle.read(header, 0, header.length, 0)]);
+          const [w,h] = rasterDimensions(header, file.endsWith('.png') ? 'png' : 'webp');
+          return { file, bytes: 4 * Math.ceil(size / 3), pixels: w && h ? w*h : Infinity };
+        } finally {
+          await handle.close();
+        }
+      })());
+      return files.get(file);
+    };
+    const ids = [...new Set(candidates.flatMap(id => [id,...wardrobeDemand.get(id).alternatives]))];
+    const measured = new Map(await mapConcurrent(ids, async id => [id,await measure(id)]));
+    const cost = ids => {
+      const unique = new Map(ids.map(id => {const v=measured.get(id);return [v.file,v];}));
+      let bytes=0,pixels=0;
+      for (const v of unique.values()) {bytes+=v.bytes;pixels+=v.pixels;}
+      return {bytes,pixels,count:unique.size};
+    };
+    const selections = new Map();
+    const stats = {candidates:candidates.length,merged:0,baselineTextures:0,selectedTextures:0,bytesSaved:0,pixelsSaved:0};
+    for (const id of candidates) {
+      const alternatives=wardrobeDemand.get(id).alternatives;
+      const baseline=cost(alternatives), merged=cost([id]);
+      const accept=Number.isFinite(merged.pixels) && Number.isFinite(baseline.pixels) &&
+        merged.bytes<=baseline.bytes && merged.pixels<=baseline.pixels &&
+        (merged.bytes<baseline.bytes || merged.pixels<baseline.pixels || merged.count<baseline.count);
+      selections.set(id, accept ? [id] : alternatives);
+      stats.baselineTextures+=baseline.count;
+      stats.selectedTextures+=(accept?merged:baseline).count;
+      if(accept){
+        stats.merged++;
+        stats.bytesSaved+=baseline.bytes-merged.bytes;
+        if(Number.isFinite(baseline.pixels))stats.pixelsSaved+=baseline.pixels-merged.pixels;
+      }
+    }
+    console.log(JSON.stringify({textureCover:stats}));
+    const projected = await materializeProjections(root, assets, hash([projectorHash, lockHash]), physical, activeDeliveryDemand);
+    return Object.fromEntries([...activeDeliveryDemand].map(([id,{source,indices}])=>[
+      id, selections.has(source)
+        ? selections.get(source).map(part=>({indices:wardrobeDemand.get(part).indices,texture:physical[part]}))
+        : [{indices,texture:projected[id]}],
+    ]));
   }
 
   return {

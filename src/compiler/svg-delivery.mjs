@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { hash, hashBytes } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { rendererSignature } from './dependency-graph.ts';
+import { rasterDimensions } from './raster-delivery.ts';
 const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
 const dimensions = /^<svg[^>]*width="([\d.]+)" height="([\d.]+)" viewBox="0 0 ([\d.]+) ([\d.]+)"/;
 const motionStyle =
@@ -203,25 +204,7 @@ export function inspectSvg(svg) {
     rasters = 0;
   for (const match of svg.matchAll(/data:image\/(png|webp);base64,([A-Za-z0-9+/=]{32,64})/g)) {
     const b = Buffer.from(match[2], 'base64');
-    let w = 0,
-      h = 0;
-    if (match[1] === 'png' && b.length >= 24) {
-      w = b.readUInt32BE(16);
-      h = b.readUInt32BE(20);
-    } else if (b.length >= 30 && b.toString('ascii', 0, 4) === 'RIFF') {
-      const kind = b.toString('ascii', 12, 16);
-      if (kind === 'VP8X') {
-        w = b.readUIntLE(24, 3) + 1;
-        h = b.readUIntLE(27, 3) + 1;
-      } else if (kind === 'VP8L' && b[20] === 0x2f) {
-        const bits = b.readUInt32LE(21);
-        w = (bits & 0x3fff) + 1;
-        h = ((bits >>> 14) & 0x3fff) + 1;
-      } else if (kind === 'VP8 ' && b[23] === 0x9d && b[24] === 1 && b[25] === 0x2a) {
-        w = b.readUInt16LE(26) & 0x3fff;
-        h = b.readUInt16LE(28) & 0x3fff;
-      }
-    }
+    const [w,h] = rasterDimensions(b, match[1]);
     rasters++;
     if (w && h) pixels += w * h;
     else unknownRasters++;
@@ -590,6 +573,10 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         instanceAnimationNodes: sumWork(instances, 'animationNodes'),
         instanceRasterPixels: sumWork(instances, 'rasterPixels'),
         uniqueRasterPixels: sumWork(names, 'rasterPixels'),
+        expandedRasterPixels: sumWork(expanded, 'rasterPixels'),
+        expandedRasterImages: sumWork(expanded, 'rasters'),
+        heroRasterPixels: selected.length ? work.get(document(selected[0].name))?.rasterPixels ?? 0 : 0,
+        heroRasterImages: selected.length ? work.get(document(selected[0].name))?.rasters ?? 0 : 0,
         unknownRasterHeaders: sumWork(names, 'unknownRasters'),
         largestDocument: { name: largest, bytes: size(largest), ...work.get(largest) },
         file,

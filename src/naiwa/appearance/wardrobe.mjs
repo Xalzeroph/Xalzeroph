@@ -53,16 +53,52 @@ export function createTexturePages(manifest) {
     if (!current || clip.sequence.length > current.clip.sequence.length)
       sources.set(clip.file, { name, clip });
   }
+  // Keep the worst nominal physical page within the original catalog's
+  // largest leaf footprint. Longer clips may still merge smaller subtrees
+  // without creating an unbounded single image decoder allocation.
+  const framePixels = clip => clip.w * clip.h * clip.rasterScale ** 2;
+  const pageBudget = Math.max(...[...sources.values()].map(({clip}) =>
+    framePixels(clip) * Math.ceil(Math.sqrt(new Set(clip.sequence).size)),
+  ));
   const catalog = new Map();
   for (const [file, { name, clip }] of sources) {
     const indices = [...new Set(clip.sequence)].sort((a, b) => a - b);
     // Balance page count and worst-case unused frames for sparse playback.
-    const size = Math.ceil(Math.sqrt(indices.length)), pages = new Map();
+    const size = Math.ceil(Math.sqrt(indices.length)), pages = new Map(), physicalPages = [];
     for (let i = 0; i < indices.length; i += size) {
       const page = { name, indices: indices.slice(i, i + size), requests: new Map() };
+      physicalPages.push(page);
       for (const index of page.indices) pages.set(index, page);
     }
-    catalog.set(file, { name, pages });
+    // Stable binary families preserve the sparse leaf recipes while allowing
+    // a dense playback request to reuse one larger physical atlas.
+    // All families are source-local and independent of the day's world.
+    let level = physicalPages.slice();
+    while (level.length > 1) {
+      const next = [];
+      for (let i = 0; i < level.length; i += 2) {
+        const left = level[i], right = level[i + 1];
+        if (i + 1 === level.length) {
+          next.push(left);
+          continue;
+        }
+        if (!left || !right ||
+            (left.indices.length + right.indices.length) * framePixels(clip) > pageBudget) {
+          next.push(null);
+          continue;
+        }
+        const page = {
+          name, indices: [...left.indices, ...right.indices],
+          requests: new Map(), children: [left, right],
+          leaves: [...(left.leaves ?? [left]), ...(right.leaves ?? [right])],
+        };
+        left.parent = right.parent = page;
+        physicalPages.push(page);
+        next.push(page);
+      }
+      level = next;
+    }
+    catalog.set(file, { name, pages, physicalPages });
   }
   return catalog;
 }
@@ -86,28 +122,72 @@ export function collectTextureFootage(actors, manifest, motion) {
   );
 }
 
+// A complete subtree can replace its selected leaves without fetching any
+// additional source frames. Each completed pair is visited once; the cover
+// is minimal among the stable hierarchy's pages for that exact leaf union.
+function textureCover(pages, indices) {
+  const leaves = new Set([...indices].map(index => pages.get(index)));
+  const cover = new Set(leaves), completed = new Set();
+  for (const leaf of leaves) {
+    // A merged candidate has no projection ambiguity: every source frame
+    // in the complete subtree is requested by this consumer.
+    if (!leaf.indices.every(index => indices.has(index))) continue;
+    let node = leaf;
+    while (node.parent) {
+      const parent = node.parent;
+      if (!completed.has(parent)) {
+        completed.add(parent);
+        break;
+      }
+      for (const child of parent.children) cover.delete(child);
+      cover.add(parent);
+      node = parent;
+    }
+  }
+  return cover;
+}
+
 export function collectTextureRequests(footage, demand, palettes, pixelNeed, manifest, catalog) {
+  const families = new Map();
+  // Playback aliases of the same physical source must share one disjoint
+  // cover. Otherwise one alias could embed a merged page while another
+  // unnecessarily embeds one of that page's component textures.
+  for (const clip of footage) {
+    const { role, name, indices } = clip, file = manifest.clips[name].file;
+    const key = JSON.stringify([role, file]);
+    if (!families.has(key)) families.set(key, { role, file, indices: new Set(), clips: [] });
+    const family = families.get(key);
+    family.clips.push(clip);
+    for (const index of indices) family.indices.add(index);
+  }
   const links = {};
-  for (const { role, name, indices } of footage) {
-    const { pages } = catalog.get(manifest.clips[name].file);
-    const needed = new Set([...indices].map((index) => pages.get(index)));
-    const ids = [];
+  for (const { role, file, indices, clips } of families.values()) {
+    const { pages } = catalog.get(file);
+    const needed = textureCover(pages, indices);
     const palette = palettes[role] ?? null;
     const appearance = JSON.stringify([role, pixelNeed, palette]);
-    for (const page of needed) {
-      // All playback aliases, surfaces and themes share the same physical
-      // request identity. The page is build-local, so no stale global cache.
+    function register(page) {
       let entry = page.requests.get(appearance);
       if (!entry) {
         const request = { role, name: page.name, indices: page.indices, pixelNeed, palette };
-        entry = { id: hash(JSON.stringify(request)).slice(0, 24), request };
+        const id = hash(JSON.stringify(request)).slice(0, 24);
+        if (page.leaves) request.alternatives = page.leaves.map(register);
+        entry = { id, request };
         page.requests.set(appearance, entry);
+      } else if (!demand.has(entry.id) && page.leaves) {
+        for (const leaf of page.leaves) register(leaf);
       }
-      const { id, request } = entry;
-      if (!demand.has(id)) demand.set(id, request);
-      ids.push(id);
+      if (!demand.has(entry.id)) demand.set(entry.id, entry.request);
+      return entry.id;
     }
-    (links[role] ??= {})[name] = ids.sort();
+    const byFrame = new Map();
+    for (const page of needed) {
+      const id = register(page);
+      for (const index of page.indices) byFrame.set(index, id);
+    }
+    for (const { name, indices } of clips) {
+      (links[role] ??= {})[name] = [...new Set([...indices].map(index => byFrame.get(index)))].sort();
+    }
   }
   return links;
 }
@@ -116,7 +196,7 @@ export function collectTextureRequests(footage, demand, palettes, pixelNeed, man
 // releases them with that build, rather than keeping a global asset cache.
 const frameTables = new WeakMap();
 
-export function resolveTextureRequests(links, delivery, demand, manifest) {
+export function resolveTextureRequests(links, delivery, manifest) {
   let tables = frameTables.get(delivery);
   if (!tables) {
     tables = new Map();
@@ -130,10 +210,9 @@ export function resolveTextureRequests(links, delivery, demand, manifest) {
         let frames = tables.get(key);
         if (!frames) {
           frames = new Map();
-          for (const id of ids) {
-            const texture = delivery[id] ?? manifest.clips[name];
-            for (const index of demand.get(id).indices) frames.set(index, texture);
-          }
+          for (const id of ids)
+            for (const { indices, texture } of delivery[id])
+              for (const index of indices) frames.set(index, texture ?? manifest.clips[name]);
           tables.set(key, frames);
         }
         return [name, frames];

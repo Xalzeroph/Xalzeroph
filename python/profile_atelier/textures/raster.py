@@ -1,4 +1,4 @@
-"""Encode delivery rasters without changing the source scene or decoded pixels."""
+"""Encode delivery rasters without changing the source scene or visible pixels."""
 
 from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
@@ -21,7 +21,8 @@ def encode(name):
             else {}
         )
         output = BytesIO()
-        image.save(output, "WEBP", lossless=True, method=6, exact=True, **metadata)
+        # Fully transparent RGB has no contribution to premultiplied compositing.
+        image.save(output, "WEBP", lossless=True, method=6, exact=False, **metadata)
     payload = output.getvalue()
     target = source.with_suffix(".webp")
     if len(payload) < source.stat().st_size:

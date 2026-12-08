@@ -414,7 +414,8 @@ export async function compileNaiwaWorld(
               catalog,
             );
             const demandIds = [
-              ...new Set(Object.values(textureLinks).flatMap((clips) => Object.values(clips).flat())),
+              ...new Set(Object.values(textureLinks).flatMap(clips => Object.values(clips).flat())
+                .flatMap(id => [id, ...(wardrobeDemand.get(id).alternatives ?? [])])),
             ].sort();
             const deliveryLinks = collectDeliveryRequests(
               footage, textureLinks, wardrobeDemand, deliveryDemand, assets,
@@ -470,7 +471,7 @@ export async function compileNaiwaWorld(
                       motion,
                       programs,
                       Object.keys(textureLinks).length
-                        ? resolveTextureRequests(deliveryLinks, await resolveWardrobe(), deliveryDemand, manifest)
+                        ? resolveTextureRequests(deliveryLinks, await resolveWardrobe(), manifest)
                         : {},
                       persistTexture,
                     )

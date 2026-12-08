@@ -16,6 +16,21 @@ interface RasterEncoding {
   mime: string;
 }
 export type RasterIndex = Record<string, RasterEncoding>;
+
+/** Decode dimensions directly from a small image header, not its pixels. */
+export function rasterDimensions(b: Buffer, kind: string): [number, number] {
+  if (kind === 'png' && b.length >= 24) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (kind !== 'webp' || b.length < 30 || b.toString('ascii',0,4) !== 'RIFF') return [0,0];
+  const chunk = b.toString('ascii',12,16);
+  if (chunk === 'VP8X') return [b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1];
+  if (chunk === 'VP8L' && b[20] === 0x2f) {
+    const bits=b.readUInt32LE(21);
+    return [(bits&0x3fff)+1,((bits>>>14)&0x3fff)+1];
+  }
+  if (chunk === 'VP8 ' && b[23]===0x9d && b[24]===1 && b[25]===0x2a)
+    return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff];
+  return [0,0];
+}
 interface RasterManifest {
   encoder?: string;
   files?: RasterIndex;
