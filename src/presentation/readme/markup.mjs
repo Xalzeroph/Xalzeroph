@@ -20,8 +20,9 @@ const centered = (body) => '<p align="center">' + body + '</p>';
 function railMarkup(items, render) {
   return items.length ? centered(items.map(render).join(' &#8194; ')) : '';
 }
-const disclosureFrame = (name, open = false, mark = '') => [
-  '<details' + (open ? ' open' : '') + '>\n<summary>' + mark + '<b>' + esc(name) + '</b></summary>\n\n',
+const disclosureFrame = (name, open = false, mark = '', strong = true) => [
+  '<details' + (open ? ' open' : '') + '>\n<summary>' +
+    (strong ? '<b>' + mark + esc(name) + '</b>' : mark + esc(name)) + '</summary>\n\n',
   '\n\n</details>',
 ];
 const details = (name, body, { open = false } = {}) =>
@@ -81,7 +82,9 @@ const inlineCount = (count) => ' · ' + esc(num(count));
 // GitHub sizes native tables intrinsically. An invisible width anchor keeps
 // independent cards aligned without drawing a divider between their contents.
 const surfaceWidth = (align = 'absmiddle', domain = '') => nativeArt(domain ? 'editorial-rule-' + domain : 'resource-width', '', '100%', 1, align);
-const editorialMark = (domain) => nativeArt('editorial-mark-' + domain, '', PROFILE_NATIVE_LAYOUT.iconSize, PROFILE_NATIVE_LAYOUT.iconSize) + '&nbsp;';
+const editorialMark = (domain, role = 'branch') => nativeArt(
+  'editorial-mark-' + domain + (role === 'branch' ? '' : '-' + role), '',
+  PROFILE_NATIVE_LAYOUT.iconSize, PROFILE_NATIVE_LAYOUT.iconSize) + '&#8288;&nbsp;&#8288;';
 const editorialHeading = (level, label, { count = null, href = '' } = {}) =>
   '<h' +
   level +

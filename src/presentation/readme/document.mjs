@@ -23,9 +23,9 @@ export function compileReadme(l, brand, model, native, identity) {
   const { languageRail, navRail } = identity;
   const t = (en, zh) => T(l, en, zh);
   const b = contentBranch;
-  const catalog = (children) => b('Catalog', '目录', children);
-  const analytics = (children, open = false) => b('Analytics', '分析', children, open);
-  const records = (children, en = 'Records', zh = '记录') => b(en, zh, children, false);
+  const catalog = (children) => b('Catalog', '目录', children, true, 'catalog');
+  const analytics = (children, open = false) => b('Analytics', '分析', children, open, 'analytics');
+  const records = (children, en = 'Records', zh = '记录') => b(en, zh, children, false, 'records');
   const art = (stem, en, zh, url = '') => picture(stem + '-' + l, t(en, zh), url);
   const analysis = new Map(chapterAnalysisSurfaces(model).map((v) => [v.id, v]));
   const view = (id) => { const v = analysis.get(id); return v ? art(id, v.en, v.zh) : ''; };
@@ -39,7 +39,7 @@ export function compileReadme(l, brand, model, native, identity) {
   }
   const sectionDomains = new Map(PROFILE_SECTIONS.map((v) => [v.id, v.domain]));
   const history = (key, en = 'History', zh = '历史') =>
-    b(en, zh, eventTimeline(l, events.get(key) || [], sectionDomains.get(EVENT_SECTIONS[key])), false);
+    b(en, zh, eventTimeline(l, events.get(key) || [], sectionDomains.get(EVENT_SECTIONS[key])), false, 'records');
   const categories = (groups) => groups.map(({ label, count, body }) =>
     b(label[0] + ' · ' + count, label[1] + ' · ' + count, body));
   const sourceNotice = P.works.hub.status === 'partial'

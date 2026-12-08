@@ -48,5 +48,14 @@ export function* nativeIconAssets(theme) {
       line(6*u, 6*u, 13*u, 6*u, t.line, m.stroke*u/2, m.edgeOpacity) +
       dot(10*u, 11*u, m.inset*u, t.alt, m.cornerOpacity);
     yield ['editorial-mark-' + domain + '-' + theme + '.svg', [t, iconSize], () => svg(iconSize, iconSize, '', body)];
+    // A small, shared vocabulary for structural roles, not a glyph table for
+    // individual headings. Native disclosure markers remain stateful.
+    for (const [role, glyph] of Object.entries({catalog:'book', analytics:'graph', records:'clock'})) {
+      yield [
+        'editorial-mark-' + domain + '-' + role + '-' + theme + '.svg',
+        [octiconPaths[glyph], iconSize, t.accent],
+        () => svg(iconSize, iconSize, '', octicon(glyph, 0, 0, iconSize, t.accent)),
+      ];
+    }
   }
 }

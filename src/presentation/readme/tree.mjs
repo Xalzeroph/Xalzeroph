@@ -3,9 +3,9 @@ import { T } from '../svg/primitives.mjs';
 import { disclosureFrame, groupBoundary, editorialMark } from './markup.mjs';
 
 // Branches own disclosure and semantic hierarchy; native leaves own their artwork.
-export function contentBranch(en, zh, children, open = true) {
+export function contentBranch(en, zh, children, open = true, role = null) {
   const parts = (Array.isArray(children) ? children : [children]).filter(Boolean);
-  return parts.length ? { en, zh, open, children: parts } : null;
+  return parts.length ? { en, zh, open, role, children: parts } : null;
 }
 
 // Emit markup and its semantic source ranges together, without reparsing chapter HTML.
@@ -33,15 +33,13 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
       fragment(node, context);
       return;
     }
-    const mark = context.depth === 0 && context.domain
-      ? editorialMark(context.domain)
-      : '&#8194;'.repeat(context.depth);
-    const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open, mark);
-    // One chapter-level rail; nested disclosures retain their logical tree
-    // without consuming another column of the mobile reading surface.
-    const grouped = context.quoteDepth === 0 && node.children.some((child) =>
-      typeof child === 'string' ? child.startsWith('<details') : true,
-    );
+    // Only structural branches own a rail. Leaf payloads (including native
+    // card-internal disclosures) occupy the full remaining reading width.
+    const grouped = node.children.some(child => typeof child !== 'string');
+    const role = node.role ?? (context.depth === 0 ? 'branch' : null);
+    const mark = role && context.domain ? editorialMark(context.domain, role) : '';
+    const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open, mark,
+      grouped || context.depth === 0 || Boolean(node.role));
     write(start);
     if (grouped) write(groupBoundary[0]);
     sequence(node.children, {
@@ -70,11 +68,9 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
       ...owner, chapter: section,
     }));
     const children = sections[section.id].filter(Boolean);
-    if (children.length) block(() => {
-      write(groupBoundary[0]);
-      sequence(children, { ...owner, quoteDepth: owner.quoteDepth + 1 });
-      write(groupBoundary[1]);
-    });
+    // The chapter artwork already bounds its section. An additional quote
+    // would repeat that boundary without representing a parent-child edge.
+    if (children.length) block(() => sequence(children, owner));
   }
   for (const node of epilogue.filter(Boolean))
     block(() => emit(node, context(null)));
