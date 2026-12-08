@@ -3,7 +3,7 @@ import { PROFILE_PAGES } from './layout/variants.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PROFILE_RENDER_CONTRACT } from './visual-policy.mjs';
-import { inspectSvg, profileAssetReferences } from '../compiler/svg-delivery.mjs';
+import { inspectSvg, profileAssetReferences, staticSheetViews } from '../compiler/svg-delivery.mjs';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeJson } from '../core/storage.ts';
 export async function writeProfileVisualInventory(
@@ -17,12 +17,19 @@ export async function writeProfileVisualInventory(
       PROFILE_PAGES.map(({ file }) => file),
       async (file) => [file, await fs.readFile(path.join(root, file), 'utf8')],
     ));
-  const refs = new Map();
+  const refs = new Map(), sheets = new Map();
+  const views = asset => {
+    if (!sheets.has(asset))
+      sheets.set(asset, fs.readFile(path.join(root, asset), 'utf8').then(staticSheetViews));
+    return sheets.get(asset);
+  };
   for (const [file, content] of authoredPages) {
     const locale = PROFILE_PAGES.find((page) => page.file === file).locale;
     for (const { file: asset, fragment } of profileAssetReferences(content)) {
       if (!asset.endsWith('.svg')) continue;
-      const ref = fragment ? path.posix.join(path.posix.dirname(asset), fragment + '.svg') : asset;
+      const source = fragment && /^assets\/atelier\/delivery-[a-f0-9]{16}\.svg$/.test(asset)
+        ? (await views(asset)).get(fragment) : fragment;
+      const ref = fragment ? path.posix.join(path.posix.dirname(asset), source + '.svg') : asset;
       if (!refs.has(ref)) refs.set(ref, new Set());
       refs.get(ref).add(locale);
     }

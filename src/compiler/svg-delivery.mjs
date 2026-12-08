@@ -276,6 +276,21 @@ function reserveIntrinsicSize(picture, inspections) {
     '<img width="' + first.width + '" height="' + first.height + '"'));
 }
 
+function sheetViewId(index) {
+  const alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let id = '';
+  do {
+    id = alphabet[index % alphabet.length] + id;
+    index = Math.floor(index / alphabet.length) - 1;
+  } while (index >= 0);
+  return id;
+}
+
+export function staticSheetViews(svg) {
+  return new Map([...svg.matchAll(/<view id="([^"]+)" data-source="([^"]+)"/g)]
+    .map(([, id, source]) => [id, source]));
+}
+
 export async function compileSvgDelivery(root, pages, assets, deliveryGroups = new Map(), modules = new Map()) {
   const { visible, selections, views } = visibility(pages),
     groups = new Map(),
@@ -356,7 +371,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       // SHA-256, byte accounting and atomic publication consume the same
       // UTF-8 buffer; never re-encode a multi-megabyte SVG for each operation.
       const bytes = Buffer.from(result.svg, 'utf8');
-      const output = (reduced ? 'delivery-naiwa-still' : stem) + '-' + hashBytes(bytes).slice(0, 20) + '.svg';
+      const output = (reduced ? 'delivery-naiwa-still' : 'delivery-naiwa') + '-' + hashBytes(bytes).slice(0, 20) + '.svg';
       await assets.saveContentAddressed(output, bytes);
       record = {
         input,
@@ -525,10 +540,12 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           .map(({ name: original, svg }, i) => {
             const x = (i % cols) * w,
               y = Math.floor(i / cols) * h,
-              id = original.slice(0, -4);
+              id = sheetViewId(i);
             return (
               '<view id="' +
               id +
+              '" data-source="' +
+              original.slice(0, -4) +
               '" viewBox="' +
               x +
               ' ' +
@@ -564,8 +581,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           record = { input, output: name, bytes, independentBytes: bytes, textures: [], ...inspectSvg(svg) };
           assets.recordDelivery(stem, record);
         }
-        for (const { name: original } of rows)
-          replacements.set(original, record.output + '#' + original.slice(0, -4));
+        for (const [i, { name: original }] of rows.entries())
+          replacements.set(original, record.output + '#' + sheetViewId(i));
         measure(record.output, record);
         merged += rows.length;
         sheets++;
