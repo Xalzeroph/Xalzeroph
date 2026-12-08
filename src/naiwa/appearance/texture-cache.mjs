@@ -133,6 +133,8 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
             valid.add(pageRecipe(frame, page.indices, pixelNeed));
       }
     }
+    // Exact frame subsets are retained only while actually requested.
+    for (const key of live) valid.add(key);
     const cache = await openDeliveryCache(root, live, valid);
     const { ready } = cache;
     const pending = new Map();
@@ -180,8 +182,7 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     const candidates = [...new Set([...activeDeliveryDemand.values()].map(v => v.source))]
       .filter(id => wardrobeDemand.get(id).alternatives);
     const files = new Map();
-    const measure = id => {
-      const metadata = physical[id], request = wardrobeDemand.get(id);
+    const measureTexture = (metadata, request) => {
       const file = metadata ? 'assets/atelier/' + metadata.texture :
         'assets/naiwa/' + manifest.clips[request.name].file;
       if (!files.has(file)) files.set(file, (async () => {
@@ -197,6 +198,7 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
       })());
       return files.get(file);
     };
+    const measure = id => measureTexture(physical[id], wardrobeDemand.get(id));
     const ids = [...new Set(candidates.flatMap(id => [id,...wardrobeDemand.get(id).alternatives]))];
     const measured = new Map(await mapConcurrent(ids, async id => [id,await measure(id)]));
     const cost = ids => {
@@ -224,11 +226,33 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     }
     console.log(JSON.stringify({textureCover:stats}));
     const projected = await materializeProjections(root, assets, hash([projectorHash, lockHash]), physical, activeDeliveryDemand);
-    return Object.fromEntries([...activeDeliveryDemand].map(([id,{source,indices}])=>[
-      id, selections.has(source)
-        ? selections.get(source).map(part=>({indices:wardrobeDemand.get(part).indices,texture:physical[part]}))
-        : [{indices,texture:projected[id]}],
-    ]));
+    const sparseStats = { requested: 0, selected: 0, bytesSaved: 0, pixelsSaved: 0 };
+    const resolved = await mapConcurrent([...activeDeliveryDemand], async ([id,{source,indices,sparse}]) => {
+      if (selections.has(source))
+        return [id, selections.get(source).map(part=>({
+          indices:wardrobeDemand.get(part).indices, texture:physical[part],
+        }))];
+      let texture = projected[id];
+      if (sparse && physical[sparse]) {
+        sparseStats.requested++;
+        const [baseline, exact] = await Promise.all([
+          measureTexture(texture, wardrobeDemand.get(source)), measure(sparse),
+        ]);
+        // The exact candidate has been encoded directly against the master,
+        // with the existing per-frame perceptual bound. Never increase wire
+        // bytes or decoded pixel area relative to the ordinary projection.
+        if (exact.bytes <= baseline.bytes && exact.pixels <= baseline.pixels &&
+            (exact.bytes < baseline.bytes || exact.pixels < baseline.pixels)) {
+          texture = physical[sparse];
+          sparseStats.selected++;
+          sparseStats.bytesSaved += baseline.bytes - exact.bytes;
+          sparseStats.pixelsSaved += baseline.pixels - exact.pixels;
+        }
+      }
+      return [id, [{indices, texture}]];
+    });
+    console.log(JSON.stringify({ sparseTextureDelivery: sparseStats }));
+    return Object.fromEntries(resolved);
   }
 
   return {

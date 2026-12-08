@@ -6,8 +6,9 @@ const projector = new URL('../../../python/profile_atelier/wardrobe/projection.p
 
 export const projectionSignature = () => rendererSignature(projector);
 
-// A projection belongs to one document's actual frame set. The physical
-// page ID remains unchanged and is still the sole expensive encoder recipe.
+// A projection belongs to the actual frame set. For sparse playback a
+// direct master-derived encoding competes with the ordinary decoded crop.
+// The same source recipe is shared across all equivalent consumers.
 export function collectDeliveryRequests(footage, links, physical, delivery, assets) {
   const selected = new Map();
   for (const { role, name, indices } of footage)
@@ -23,7 +24,19 @@ export function collectDeliveryRequests(footage, links, physical, delivery, asse
     const indices = full.filter(frame => used.has(frame));
     const id = indices.length === full.length ? source :
       'projection-' + hash([source, indices]).slice(0, 32);
-    if (!delivery.has(id)) delivery.set(id, { source, indices });
+    if (!delivery.has(id)) {
+      const request = physical.get(source);
+      let sparse;
+      // Bound speculative encoder work by the omitted source frame count.
+      // Dense pages keep their canonical encoding and cheap projection.
+      if (indices.length < full.length - indices.length) {
+        const exact = { role: request.role, name: request.name, indices,
+          pixelNeed: request.pixelNeed, palette: request.palette };
+        sparse = hash(JSON.stringify(exact)).slice(0, 24);
+        if (!physical.has(sparse)) physical.set(sparse, exact);
+      }
+      delivery.set(id, { source, indices, sparse });
+    }
     if (id !== source) assets.keepDelivery(id);
     variants.set(source, id);
   }

@@ -413,16 +413,17 @@ export async function compileNaiwaWorld(
               manifest,
               catalog,
             );
-            const demandIds = [
-              ...new Set(Object.values(textureLinks).flatMap(clips => Object.values(clips).flat())
-                .flatMap(id => [id, ...(wardrobeDemand.get(id).alternatives ?? [])])),
-            ].sort();
             const deliveryLinks = collectDeliveryRequests(
               footage, textureLinks, wardrobeDemand, deliveryDemand, assets,
             );
             const deliveryIds = [...new Set(Object.values(deliveryLinks).flatMap(
               clips => Object.values(clips).flat(),
             ))];
+            const demandIds = [...new Set(deliveryIds.flatMap(id => {
+              const { source, sparse } = deliveryDemand.get(id);
+              return [source, ...(wardrobeDemand.get(source).alternatives ?? []),
+                ...(sparse ? [sparse] : [])];
+            }))].sort();
             jobs.push({
               name,
               signature: naiwaSignature,
