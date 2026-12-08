@@ -1,5 +1,5 @@
 import { livingTracesSection } from '../components/visitor-markup.mjs';
-import { eventGroup } from '../../domain/profile/sections.ts';
+import { eventGroup, EVENT_SECTIONS, PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { T, esc } from '../svg/primitives.mjs';
 import { chapterAnalysisSurfaces } from '../components/chapter-analytics.mjs';
 import { contentBranch, compileDocument } from './tree.mjs';
@@ -36,8 +36,9 @@ export function compileReadme(l, brand, model, native, identity) {
     if (!events.has(key)) events.set(key, []);
     events.get(key).push(event);
   }
+  const sectionDomains = new Map(PROFILE_SECTIONS.map((v) => [v.id, v.domain]));
   const history = (key, en = 'History', zh = '历史') =>
-    b(en, zh, eventTimeline(l, events.get(key) || []), false);
+    b(en, zh, eventTimeline(l, events.get(key) || [], sectionDomains.get(EVENT_SECTIONS[key])), false);
   const categories = (groups) => groups.map(({ label, count, body }) =>
     b(label[0] + ' · ' + count, label[1] + ' · ' + count, body));
   const sourceNotice = P.works.hub.status === 'partial'

@@ -34,7 +34,7 @@ export function labelUnits(value: unknown): number {
   return width;
 }
 
-export function split(s: unknown, max: number): string[] {
+export function split(s: unknown, max: number, measure = units): string[] {
   const out: string[] = [];
   let cur = '',
     width = 0;
@@ -48,21 +48,18 @@ export function split(s: unknown, max: number): string[] {
     width = 0;
   };
   for (const token of tokens) {
-    let next = accumulate(token, width);
-    if (cur && next > max) {
-      flush();
-      next = accumulate(token);
-    }
-    if (accumulate(token) > max) {
+    const tokenWidth = measure(token);
+    if (cur && width + tokenWidth > max) flush();
+    if (tokenWidth > max) {
       for (const ch of token) {
-        const step = advance(ch);
+        const step = measure(ch);
         if (cur && width + step > max) flush();
         cur += ch;
         width += step;
       }
     } else {
       cur += token;
-      width = next;
+      width += tokenWidth;
     }
   }
   if (cur.trim()) out.push(cur.trim());

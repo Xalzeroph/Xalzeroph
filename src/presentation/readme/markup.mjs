@@ -19,8 +19,8 @@ const centered = (body) => '<p align="center">' + body + '</p>';
 function railMarkup(items, render) {
   return items.length ? centered(items.map(render).join(' &#8194; ')) : '';
 }
-const disclosureFrame = (name, open = false) => [
-  '<details' + (open ? ' open' : '') + '>\n<summary><b>' + esc(name) + '</b></summary>\n\n',
+const disclosureFrame = (name, open = false, mark = '') => [
+  '<details' + (open ? ' open' : '') + '>\n<summary>' + mark + '<b>' + esc(name) + '</b></summary>\n\n',
   '\n\n</details>',
 ];
 const details = (name, body, { open = false } = {}) =>
@@ -72,7 +72,8 @@ const statusBadge = (label) => (label ? '<code>' + esc(label) + '</code>' : '');
 const inlineCount = (count) => ' · ' + esc(num(count));
 // GitHub sizes native tables intrinsically. An invisible width anchor keeps
 // independent cards aligned without drawing a divider between their contents.
-const surfaceWidth = (align = 'absmiddle') => nativeArt('resource-width', '', '100%', 1, align);
+const surfaceWidth = (align = 'absmiddle', domain = '') => nativeArt(domain ? 'editorial-rule-' + domain : 'resource-width', '', '100%', 1, align);
+const editorialMark = (domain) => nativeArt('editorial-mark-' + domain, '', PROFILE_NATIVE_LAYOUT.iconSize, PROFILE_NATIVE_LAYOUT.iconSize) + '&nbsp;';
 const editorialHeading = (level, label, { count = null, href = '' } = {}) =>
   '<h' +
   level +
@@ -82,7 +83,7 @@ const editorialHeading = (level, label, { count = null, href = '' } = {}) =>
   '</h' +
   level +
   '>';
-function nativeTable(columns, groups, { header = true, id } = {}) {
+function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
   if (!groups.some((g) => g.rows.length)) return '';
   const align = (c) => c.align || 'left';
   const head = header
@@ -90,12 +91,12 @@ function nativeTable(columns, groups, { header = true, id } = {}) {
       columns
         .map(
           (c) =>
-            '<th align="' +
+            '<th scope="col" align="' +
             align(c) +
             '"' +
             (c.width ? ' width="' + c.width + '"' : '') +
             '>' +
-            esc(c.label) +
+            (domain && c === columns[0] ? editorialMark(domain) : '') + esc(c.label) +
             '</th>',
         )
         .join('') +
@@ -107,13 +108,13 @@ function nativeTable(columns, groups, { header = true, id } = {}) {
       (g, index) =>
         '<tbody>\n' +
         (g.heading
-          ? '<tr><th align="left" colspan="' +
+          ? '<tr><th scope="rowgroup" align="left" colspan="' +
             columns.length +
             '">' +
             nativeIcon(g.icon || 'file') +
             '&nbsp;' +
             g.heading +
-            (index === 0 ? surfaceWidth() : '') +
+            (index === 0 ? surfaceWidth('right', domain) : '') +
             '</th></tr>\n'
           : '') +
         g.rows
@@ -153,7 +154,7 @@ function nativeTable(columns, groups, { header = true, id } = {}) {
 function recordCells(v, kind) {
   // A timeline already names each event type. Keep the record link and
   // textual classification together instead of repeating the type as artwork.
-  const title = '<strong>' + (kind === 'timeline' ? anchor(v.title, v.href) : semanticItem(v.icon, v.title, v.href)) + '</strong>';
+  const title = '<strong>' + semanticItem(v.icon, v.title, v.href) + '</strong>';
   const related = v.related.map(
     (r) => anchor(r.title, r.href) + (r.meta?.length ? ' · ' + r.meta.map(esc).join(' · ') : ''),
   );
@@ -161,17 +162,17 @@ function recordCells(v, kind) {
     .filter(Boolean)
     .join('<br>\n');
   const context = v.meta.map(esc).join(' · ');
-  const status = v.status ? esc(v.status.label) : '';
-  const when = esc(v.when || '');
+  const status = v.status ? '<sub>' + esc(v.status.label) + '</sub>' : '';
+  const when = v.when ? '<sub>' + esc(v.when) + '</sub>' : '';
   if (kind === 'pr' || kind === 'release')
     return [[main, inlineFields([context, status])].filter(Boolean).join('<br>'), when];
   if (kind === 'workflow')
     return [[main, inlineFields([status, when])].filter(Boolean).join('<br>'),
       [v.bar, context].filter(Boolean).join('<br>')];
-  if (kind === 'timeline') return [when, [main, context].filter(Boolean).join(' · ')];
+  if (kind === 'timeline') return [when, [main, context ? '<sub>' + context + '</sub>' : ''].filter(Boolean).join('<br>')];
   return [main, context];
 }
-function recordTable(groups, l, kind = 'generic') {
+function recordTable(groups, l, kind = 'generic', domain = '') {
   const t = (en, zh) => T(l, en, zh),
     column = (en, zh, width, align = 'left', valign = 'middle') => ({
       label: t(en, zh),
@@ -184,14 +185,14 @@ function recordTable(groups, l, kind = 'generic') {
       domain: 'relations',
       columns: [
         column('Pull request', '合并请求', '78%', 'left', 'top'),
-        column('Date', '日期', '22%'),
+        column('Date', '日期', '22%', 'right'),
       ],
     },
     release: {
       domain: 'systems',
       columns: [
         column('Release', '版本', '78%', 'left', 'top'),
-        column('Published', '发布日期', '22%'),
+        column('Published', '发布日期', '22%', 'right'),
       ],
     },
     workflow: {
@@ -224,11 +225,11 @@ function recordTable(groups, l, kind = 'generic') {
       icon: g.icon,
       rows: g.rows.map((v) => recordCells(v, kind)),
     })),
-    { domain: layout.domain },
+    { domain: domain || layout.domain },
   );
 }
-const recordList = (rows, l, heading = '', icon = 'file', kind = 'generic') =>
-  recordTable([{ heading, icon, rows }], l, kind);
+const recordList = (rows, l, heading = '', icon = 'file', kind = 'generic', domain = '') =>
+  recordTable([{ heading, icon, rows }], l, kind, domain);
 
 export {
   picture,
@@ -249,6 +250,7 @@ export {
   groupBoundary,
   statusBadge,
   surfaceWidth,
+  editorialMark,
   editorialHeading,
   nativeTable,
   recordTable,

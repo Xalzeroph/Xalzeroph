@@ -1,6 +1,6 @@
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { T } from '../svg/primitives.mjs';
-import { disclosureFrame, groupBoundary } from './markup.mjs';
+import { disclosureFrame, groupBoundary, editorialMark } from './markup.mjs';
 
 // Branches own disclosure and semantic hierarchy; native leaves own their artwork.
 export function contentBranch(en, zh, children, open = true) {
@@ -33,7 +33,8 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
       fragment(node, context);
       return;
     }
-    const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open);
+    const mark = context.depth === 0 && context.domain ? editorialMark(context.domain) : '';
+    const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open, mark);
     const grouped = node.children.some((child) =>
       typeof child === 'string' ? child.startsWith('<details') : true,
     );
@@ -57,7 +58,7 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
   for (const node of preface.filter(Boolean))
     block(() => emit(node, context(null, 'preface')));
   for (const [i, section] of PROFILE_SECTIONS.entries()) {
-    const owner = context(section.id);
+    const owner = { ...context(section.id), domain: section.domain };
     block(() => write('<a name="' + section.id + '"></a>'));
     block(() => fragment(chapterHeading(i + 1, section[locale], locale, section.id), {
       ...owner, chapter: section,

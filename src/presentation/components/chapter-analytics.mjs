@@ -41,15 +41,25 @@ function plate(l, theme, mobile, domain, title, note) {
   const metrics = (rows) => {
     const cols = Math.min(rows.length, mobile ? 2 : 3);
     if (!cols) return;
-    const cw = inner / cols, step = ty.number + 2 * g.noteLead + g.group;
-    rows.forEach(([label, value, detail], i) => {
-      const x = p + (i % cols) * cw, top = y + Math.floor(i / cols) * step;
-      b += line(x + g.fine, top + g.fine, x + g.fine, top + ty.number + g.noteLead, t.accent, 2, .8);
-      b += fitText(x + g.close, top + ty.number, String(value), ty.number, t.ink, cw - 2 * g.close, { weight: 620 });
-      b += fitText(x + g.close, top + ty.number + g.noteLead, label, ty.note, t.muted, cw - 2 * g.close);
-      if (detail) b += fitText(x + g.close, top + ty.number + 2 * g.noteLead, detail, ty.small, t.muted, cw - 2 * g.close);
-    });
-    y += Math.ceil(rows.length / cols) * step;
+    const cw = inner / cols;
+    for (let i = 0; i < rows.length; i += cols) {
+      const group = rows.slice(i, i + cols).map(([label, value, detail]) => ({
+        lines: split(label, (cw - 2 * g.close) / ty.note), value, detail,
+      }));
+      const maxLines = Math.max(...group.map(v => v.lines.length));
+      const hasDetail = group.some(v => v.detail);
+      const top = y;
+      group.forEach(({ lines, value, detail }, j) => {
+        const x = p + j * cw, base = top + ty.number;
+        const last = base + maxLines * g.noteLead;
+        b += line(x + g.fine, top + g.fine, x + g.fine, last, t.accent, 1.6, .75) +
+          dot(x + g.fine, top + g.fine, 2, t.alt);
+        b += fitText(x + g.close, base, String(value), ty.number, t.ink, cw - 2 * g.close, { weight: 620 });
+        b += labelLines(lines, x + g.close, base + g.noteLead, ty.note, t.muted, g.noteLead);
+        if (detail) b += fitText(x + g.close, last + g.noteLead, detail, ty.small, t.muted, cw - 2 * g.close);
+      });
+      y += ty.number + (maxLines + Number(hasDetail)) * g.noteLead + g.group;
+    }
   };
   const bars = (name, rows, colors = null) => {
     if (!rows.length) return;
@@ -84,7 +94,9 @@ function plate(l, theme, mobile, domain, title, note) {
       const max = Math.max(1, ...values.map((v) => v[key]));
       const top = y + ty.label + g.close, height = ty.title * 2.6, bottom = top + height;
       b += text(p, y + ty.note, label, ty.note, t.ink, { weight: 600 });
-      for (const v of [0, max]) {
+      const intervals = Math.min(4, Math.max(1, Math.floor(max)));
+      const ticks = [...new Set(Array.from({ length: intervals + 1 }, (_, j) => Math.round(max * j / intervals)))];
+      for (const v of ticks) {
         const yy = bottom - height * v / max;
         b += line(left, yy, right, yy, t.line, .75, .35);
         b += text(left - g.close, yy + ty.small * .3, num(v), ty.small, t.muted, { anchor: 'end' });
@@ -107,8 +119,18 @@ function plate(l, theme, mobile, domain, title, note) {
         }
       });
       y = bottom + g.close + ty.small;
-      b += fitText(left, y, samples[0].date, ty.small, t.muted, width / 2 - g.close);
-      if (samples.length > 1) b += fitText(right, y, samples.at(-1).date, ty.small, t.muted, width / 2 - g.close, { anchor: 'end' });
+      const tickCount = Math.max(2, Math.floor(width / (ty.small * 7.5)));
+      const stride = Math.max(1, Math.ceil((samples.length - 1) / (tickCount - 1)));
+      const tickIndices = [...new Set([...Array.from({length: Math.ceil((samples.length - 1) / stride)}, (_, j) => j * stride), samples.length - 1])];
+      let lastRight = -Infinity;
+      for (const j of tickIndices) {
+        const xx = mode === 'flow' ? left + width * (j + .5) / samples.length : start === end ? (left + right) / 2 : left + width * (Date.parse(samples[j].date) - start) / (end - start);
+        const label = samples[j].date, labelW = label.length * ty.small * .6;
+        const center = Math.max(left + labelW / 2, Math.min(right - labelW / 2, xx));
+        if (center - labelW / 2 <= lastRight + g.fine) continue;
+        b += line(xx, bottom, xx, bottom + g.fine, t.line, .7, .65) + text(center, y, label, ty.small, t.muted, { anchor: 'middle' });
+        lastRight = center + labelW / 2;
+      }
       y += g.group;
     }
   };

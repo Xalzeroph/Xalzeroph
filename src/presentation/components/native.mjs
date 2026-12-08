@@ -1,7 +1,8 @@
 import { hash } from '../../core/hash.ts';
-import { resourceIcon, iconTone } from '../icons/semantics.mjs';
+import { resourceIcon, iconTone, eventIcon } from '../icons/semantics.mjs';
 import { octicon } from '../icons/render.mjs';
 import { HUB_TYPES } from '../hub-model.mjs';
+import { labelUnits } from '../typography/measure.ts';
 import { PROFILE_RESOURCE_DENSITY, PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 import {
   T,
@@ -13,6 +14,7 @@ import {
   text,
   rect,
   dot,
+  line,
   fitText,
   split,
   units,
@@ -62,13 +64,13 @@ export function createNativeRenderer(model) {
       contributorRows,
     } = model;
   const barAssets = new Map();
-  function dataBar(domain, segments, alt) {
+  function dataBar(domain, segments, alt, width = PROFILE_NATIVE_LAYOUT.barWidth) {
     const key =
       'data-bar-' +
       hash(JSON.stringify([domain, segments, alt]))
         .slice(0, 16);
     barAssets.set(key, { domain, segments, alt });
-    return nativeArt(key, alt, PROFILE_NATIVE_LAYOUT.barWidth, PROFILE_NATIVE_LAYOUT.lineBox);
+    return nativeArt(key, alt, width, Math.round(PROFILE_NATIVE_LAYOUT.lineBox * width / PROFILE_NATIVE_LAYOUT.barWidth));
   }
   function dataBarArt(v, theme) {
     const p = nativePalette[theme],
@@ -80,10 +82,15 @@ export function createNativeRenderer(model) {
       bh = h - 10;
     let x = 1,
       b = rect(1, y, inner, bh, t.line, 0.14, bh / 2);
+    for (let i = 1; i < 4; i++)
+      b += line(1 + inner * i / 4, y, 1 + inner * i / 4, y + bh, t.line, .65, .35);
     for (const segment of v.segments) {
       const sw = inner * Math.max(0, Math.min(1, segment.fraction));
       if (sw > 0) {
-        b += rect(x, y, sw, bh, p[segment.tone] || t.accent, 0.88, Math.min(2, sw / 2));
+        const color = p[segment.tone] || t.accent;
+        b += rect(x, y, sw, bh, color, .88, Math.min(2, sw / 2)) +
+          line(x, y + 1, x + sw, y + 1, t.strong, .7, .35) +
+          line(x + sw, y - 1, x + sw, y + bh + 1, color, .9, .8);
         x += sw;
       }
     }
@@ -191,6 +198,10 @@ export function createNativeRenderer(model) {
       }
       case 'TopicEntered':
         return record(v.topic || v.key, '', [when, t('New research topic', '新增研究主题')]);
+      case 'ProfileAnniversary':
+        return record(t('GitHub account anniversary', 'GitHub 账号周年'), I.profileUrl, [when, num(v.years) + ' ' + t(v.years === 1 ? 'year' : 'years', '年')]);
+      case 'RepositoryAnniversary':
+        return record(v.repository || v.key, r?.url, [when, num(v.years) + ' ' + t(v.years === 1 ? 'year' : 'years', '年')]);
       default:
         return record(v.key, '', [when, v.type]);
     }
@@ -275,18 +286,19 @@ export function createNativeRenderer(model) {
           )
       : '';
   }
-  function eventTimeline(l, events = uniqueEvents) {
+  function eventTimeline(l, events = uniqueEvents, domain = 'evolution') {
     return recordTable(
       grouped(events, (v) => date(v.occurredAt).slice(0, 7)).map(([month, rows]) => ({
         heading: month,
         icon: 'clock',
         rows: rows.map((v) => {
           const r = eventRecord(v, l);
-          return { ...r, when: r.meta[0], meta: r.meta.slice(1) };
+          return { ...r, icon: eventIcon(v.type), when: r.meta[0], meta: r.meta.slice(1) };
         }),
       })),
       l,
       'timeline',
+      domain,
     );
   }
   function sourcePartitionGroup(r, tree, l) {
@@ -303,7 +315,7 @@ export function createNativeRenderer(model) {
         semanticItem(v.path === '.' ? 'file' : 'file-directory', name, href),
         num(v.files),
         num(v.bytes),
-        percent,
+        percent + '<br>' + dataBar('systems', [{ fraction, tone: 'accent' }], '', PROFILE_NATIVE_LAYOUT.barWidth / 2),
       ];
     });
     rows.push([
@@ -332,6 +344,7 @@ export function createNativeRenderer(model) {
               { label: t('File share', '文件占比'), width: '15%', align: 'right' },
             ],
             groups,
+            { domain: 'systems' },
           )
       : '';
   }
@@ -433,9 +446,9 @@ export function createNativeRenderer(model) {
     const max = mobile ? widths.mobile : widths.desktop,
       x = icon + gap,
       available = max - x;
-    const lines = split(v.label, available / size),
-      lineWidth = (line) => Math.ceil(units(line) * size),
-      badgeWidth = v.state ? Math.ceil(units(v.state) * badgeSize) + 2 * gap : 0;
+    const lines = split(v.label, (available - gap) / size, labelUnits),
+      lineWidth = (line) => Math.ceil(labelUnits(line) * size),
+      badgeWidth = v.state ? Math.ceil(labelUnits(v.state) * badgeSize) + 2 * gap : 0;
     const last = lines.at(-1) || '',
       lastWidth = lineWidth(last),
       inlineBadge = badgeWidth > 0 && lastWidth + gap + badgeWidth <= available;
@@ -450,10 +463,27 @@ export function createNativeRenderer(model) {
     const width = Math.min(max, Math.ceil(x + contentWidth + gap));
     const baseline = lead * 0.74,
       center = baseline - size * 0.35;
-    let body = octicon(v.glyph, 0, center - icon / 2, icon, p[iconTone[v.glyph] || 'muted']);
+    const t = domainTheme(theme, v.domain);
+    const y = center - icon / 2;
+    // A single optical envelope, with a material cut chosen by resource semantics.
+    const cuts = {
+      publication: 'M1 1H12L17 6V17H1Z M12 1V6H17',
+      project: 'M1 5L5 1H17V13L13 17H1Z',
+      contribution: 'M9 1L17 9L9 17L1 9Z',
+      dataset: 'M1 5Q9 -1 17 5V13Q9 19 1 13Z',
+      model: 'M5 1H13L17 5V13L13 17H5L1 13V5Z',
+      space: 'M1 3H17V15H1Z M1 6H17',
+      writing: 'M3 1H14V17H3Z M1 5H4M1 9H4M1 13H4',
+    };
+    const contour = cuts[v.kind] || cuts.project;
+    const glyphSize = icon * .73;
+    let body = '<g transform="translate(0 ' + fmt(y) + ') scale(' + fmt(icon / 18) +
+      ')"><path d="' + contour + '" fill="' + t.accent + '" fill-opacity=".09" stroke="' +
+      t.accent + '" stroke-opacity=".82" stroke-width=".85" stroke-linejoin="round"/></g>' +
+      octicon(v.glyph, (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
     body += lines
       .map((line, i) =>
-        fitText(x, baseline + i * lead, line, size, p.link, width - x, { weight: 600 }),
+        text(x, baseline + i * lead, line, size, p.link, { weight: 600, length: Math.min(width - x - gap, lineWidth(line)) }),
       )
       .join('');
     if (badgeWidth) {
@@ -478,16 +508,17 @@ export function createNativeRenderer(model) {
         text(bx + badgeWidth / 2, cy + badgeSize * 0.35, v.state, badgeSize, p.muted, {
           weight: 500,
           anchor: 'middle',
+          length: Math.min(badgeWidth - 2 * gap, labelUnits(v.state) * badgeSize),
         });
     }
     return svg(width, height, v.label + (v.state ? ' · ' + v.state : ''), body);
   }
-  function resourceHeading(glyph, label, href, state) {
+  function resourceHeading(glyph, label, href, state, kind, domain = 'systems') {
     const key =
       'resource-title-' +
-      hash(JSON.stringify([glyph, label, state]))
+      hash(JSON.stringify([glyph, label, state, kind, domain]))
         .slice(0, 16);
-    resourceTitles.set(key, { glyph, label, state });
+    resourceTitles.set(key, { glyph, label, state, kind, domain });
     const alt = label + (state ? ' · ' + state : '');
     const art = responsiveArt(key, alt);
     return '<div>' + semanticLink(art, href) + '</div>';
@@ -552,14 +583,14 @@ export function createNativeRenderer(model) {
       else if (!id.url) actions.push(semanticItem('tag', id.type.toUpperCase() + ': ' + id.value));
     }
     return [
-      resourceHeading(resourceIcon(v), v.title, v.url),
+      resourceHeading(resourceIcon(v), v.title, v.url, '', v.kind),
       authorLine ? '<div>' + authorLine + '</div>' : '',
       venue ? '<div><em>' + esc(venue) + '</em></div>' : '',
       detailsLine ? '<div>' + esc(detailsLine) + '</div>' : '',
       v.description ? '<div>' + esc(v.description) + '</div>' : '',
       actions.length ? '<div>' + inlineFields(actions) + '</div>' : '',
       a.abstract ? details(t('Abstract', '摘要'), '<p>' + esc(a.abstract) + '</p>') : '',
-      surfaceWidth('right'),
+      surfaceWidth('right', 'systems'),
     ].filter(Boolean).join('\n');
   }
   // Keep the description directly below its heading, even when disclosed.
@@ -579,7 +610,8 @@ export function createNativeRenderer(model) {
       : hub
         ? T(l, ...workTypes.find((x) => x[0] === v.kind).slice(1))
         : '';
-    const title = resourceHeading(glyph, v.title, v.url, state);
+    const domain = v.kind === 'contribution' ? 'relations' : 'systems';
+    const title = resourceHeading(glyph, v.title, v.url, state, v.kind, domain);
     const fields = [];
     if (v.language)
       fields.push(
@@ -652,7 +684,7 @@ export function createNativeRenderer(model) {
     const relatedBlock = related.length ? '<div>' + related.join('<br>\n') + '</div>' : '';
     // Float the transparent intrinsic-width anchor so it does not create a
     // trailing text line. All content remains in its original card.
-    return [title, sourceBlock, descriptionBlock, metadataBlock, relatedBlock, surfaceWidth('right')]
+    return [title, sourceBlock, descriptionBlock, metadataBlock, relatedBlock, surfaceWidth('right', domain)]
       .filter(Boolean)
       .join('\n');
   }
@@ -795,9 +827,9 @@ export function createNativeRenderer(model) {
         : [[v.downloads, 'downloads', '下载'], [v.likes, 'likes', '点赞']];
       const meta = values.filter(([value]) => value != null)
         .map(([value, en, zh]) => num(value) + ' ' + T(l, en, zh));
-      return meta.length ? [record(v.title, v.url, meta)] : [];
+      return meta.length ? [record(v.title, v.url, meta, '', [], resourceIcon(v))] : [];
     });
-    return rows.length ? recordList(rows, l) : '';
+    return rows.length ? recordList(rows, l, '', 'file', 'generic', 'impact') : '';
   }
 
   function* semanticAssets(theme) {

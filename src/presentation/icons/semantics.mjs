@@ -36,6 +36,11 @@ const EVENT_GLYPHS = Object.freeze({
   SubscriberMilestone: 'repo',
   AchievementUnlocked: 'star',
   TopicEntered: 'package',
+  RepositoryAnniversary: 'clock',
+  ProfileAnniversary: 'person',
+  RepositoryActivated: 'pulse',
+  RepositoryDormant: 'clock',
+  LanguageEntered: 'code',
 });
 export const eventIcon = (type) => EVENT_GLYPHS[type] ?? 'clock';
 
