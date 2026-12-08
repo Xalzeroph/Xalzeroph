@@ -678,23 +678,6 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
 // The opening artwork owns high priority. The visitor surface follows the
 // browser's viewport scheduler without competing with the hero or being
 // demoted behind the rest of the profile.
-function prioritizeProfileImages(markup) {
-  let first = true;
-  let inTraces = false;
-  return markup.replace(/<p\b[^>]*>|<\/p>|<img\b[^>]*>/g, (tag) => {
-    if (!tag.startsWith('<img')) {
-      inTraces = tag.startsWith('<p') && /\bid="living-traces"/.test(tag);
-      return tag;
-    }
-    if (!tag.includes('/assets/atelier/')) return tag;
-    const attributes = first
-      ? ' loading="eager" fetchpriority="high"'
-      : ' loading="lazy" fetchpriority="' + (inTraces ? 'auto' : 'low') + '" decoding="async"';
-    first = false;
-    return tag.replace(/^<img\b/, '<img' + attributes);
-  });
-}
-
 // Preserve relative references while composing previews, and address the
 // repository's raw origin directly only at the final public delivery boundary.
 export function publishDeliveryUrls(root, pages, identity) {
@@ -716,14 +699,16 @@ export function publishDeliveryUrls(root, pages, identity) {
   const base =
     'https://raw.githubusercontent.com/' +
     encode(repository) +
-    '/refs/heads/' +
+    '/' +
     encode(branch) +
     '/';
   return pages.map(([file, markup]) => {
-    const content = prioritizeProfileImages(markup.replace(
+    // GitHub strips image scheduling attributes during Markdown sanitation.
+    // Compact raw branch URLs preserve the complete bilingual documents.
+    const content = markup.replace(
       /((?:src|srcset)=")\.\/(assets\/atelier\/[^"]+)"/g,
       (_, attr, asset) => attr + base + asset + '"',
-    ));
+    );
     return [file, content];
   });
 }
