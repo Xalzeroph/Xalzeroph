@@ -499,16 +499,17 @@
         }
       },
       "last": {
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "followers": 5,
         "following": 9,
         "publicRepos": 16,
+        "subscribers": 0,
         "repos": 8,
         "stars": 13,
         "forks": 4,
         "active30": 4,
-        "contributions365": 2479,
-        "activeDays365": 51,
+        "contributions365": 1647,
+        "activeDays365": 50,
         "releases": 4,
         "externalPullRequests": 5,
         "achievementCount": 5,
@@ -722,6 +723,24 @@
           "workflow": 1.25,
           "writing": 1.25,
           "dspstudio": 1.25
+        },
+        "workReception": {
+          "publication:10.18653/2026.findings-emnlp.625:crossref": {
+            "kind": "publication",
+            "title": "Role Consistency in Role-Playing Agents: A Survey of Evaluation, Memory, Reasoning, Alignment, and Safety",
+            "registry": "crossref",
+            "metrics": {
+              "citations": 0
+            }
+          },
+          "dataset:Xalzeroph/vehicle-window-restoration-dataset": {
+            "kind": "dataset",
+            "title": "vehicle-window-restoration-dataset",
+            "metrics": {
+              "downloads": 39,
+              "likes": 0
+            }
+          }
         }
       },
       "starDelta": 1,
@@ -893,16 +912,17 @@
         }
       },
       "last": {
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "followers": 5,
         "following": 9,
         "publicRepos": 16,
+        "subscribers": 0,
         "repos": 8,
         "stars": 13,
         "forks": 4,
         "active30": 4,
-        "contributions365": 2479,
-        "activeDays365": 51,
+        "contributions365": 1647,
+        "activeDays365": 50,
         "releases": 4,
         "externalPullRequests": 5,
         "achievementCount": 5,
@@ -1116,6 +1136,24 @@
           "workflow": 1.25,
           "writing": 1.25,
           "dspstudio": 1.25
+        },
+        "workReception": {
+          "publication:10.18653/2026.findings-emnlp.625:crossref": {
+            "kind": "publication",
+            "title": "Role Consistency in Role-Playing Agents: A Survey of Evaluation, Memory, Reasoning, Alignment, and Safety",
+            "registry": "crossref",
+            "metrics": {
+              "citations": 0
+            }
+          },
+          "dataset:Xalzeroph/vehicle-window-restoration-dataset": {
+            "kind": "dataset",
+            "title": "vehicle-window-restoration-dataset",
+            "metrics": {
+              "downloads": 39,
+              "likes": 0
+            }
+          }
         }
       },
       "starDelta": 2,

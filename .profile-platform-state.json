@@ -1,9 +1,27 @@
 {
-  "version": 5,
+  "version": 6,
   "hubHash": "7fbf8eb15727395d098c1d122c49d3c685a1ddea1620122afda4277b49819233",
-  "sourceHash": "f35961d458a87a37b3d0227c5d9fd80de80973d2fe501bf7c202aef45104bd08",
+  "sourceHash": "a3ce216b8e94a56cb73b211d071e56fa02834d8da1b81afd31ba159e9287d765",
   "snapshot": {
-    "date": "2026-12-07",
+    "workReception": {
+      "publication:10.18653/2026.findings-emnlp.625:crossref": {
+        "kind": "publication",
+        "title": "Role Consistency in Role-Playing Agents: A Survey of Evaluation, Memory, Reasoning, Alignment, and Safety",
+        "registry": "crossref",
+        "metrics": {
+          "citations": 0
+        }
+      },
+      "dataset:Xalzeroph/vehicle-window-restoration-dataset": {
+        "kind": "dataset",
+        "title": "vehicle-window-restoration-dataset",
+        "metrics": {
+          "downloads": 39,
+          "likes": 0
+        }
+      }
+    },
+    "date": "2026-12-08",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 5,
     "following": 9,
@@ -16,7 +34,7 @@
         "subscribers": 0,
         "openIssues": 0,
         "pushedAt": "2026-12-07T17:21:42Z",
-        "updatedAt": "2026-12-07T15:35:22Z",
+        "updatedAt": "2026-12-08T01:21:35Z",
         "createdAt": "2026-12-07T15:35:09Z"
       },
       {
@@ -95,8 +113,8 @@
       "stars": 13,
       "forks": 4,
       "active30": 4,
-      "contributions365": 2479,
-      "activeDays365": 51,
+      "contributions365": 1647,
+      "activeDays365": 50,
       "releases": 4,
       "externalPullRequests": 5
     },
@@ -772,7 +790,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-07T23:46:53Z",
+            "pushedAt": "2026-12-08T01:34:56Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -800,6 +818,10 @@
         ],
         "source": [
           {
+            "languageBytes": {
+              "Python": 184787,
+              "Batchfile": 318
+            },
             "name": "DSPStudio",
             "fullName": "Xalzeroph/DSPStudio",
             "url": "https://github.com/Xalzeroph/DSPStudio",
@@ -817,11 +839,14 @@
             "isTemplate": false,
             "createdAt": "2026-12-07T15:35:09Z",
             "pushedAt": "2026-12-07T17:21:42Z",
-            "updatedAt": "2026-12-07T15:35:22Z",
+            "updatedAt": "2026-12-08T01:21:35Z",
             "homepage": "",
             "license": ""
           },
           {
+            "languageBytes": {
+              "Python": 190209
+            },
             "name": "Structologics",
             "fullName": "Xalzeroph/Structologics",
             "url": "https://github.com/Xalzeroph/Structologics",
@@ -853,6 +878,11 @@
             "license": ""
           },
           {
+            "languageBytes": {
+              "Python": 328880,
+              "Java": 3536,
+              "JavaScript": 1510
+            },
             "name": "MCFig",
             "fullName": "Xalzeroph/MCFig",
             "url": "https://github.com/Xalzeroph/MCFig",
@@ -886,6 +916,9 @@
             "license": "GPL-3.0"
           },
           {
+            "languageBytes": {
+              "Python": 151439
+            },
             "name": "vehicle-window-restoration",
             "fullName": "Xalzeroph/vehicle-window-restoration",
             "url": "https://github.com/Xalzeroph/vehicle-window-restoration",
@@ -918,6 +951,14 @@
             "license": ""
           },
           {
+            "languageBytes": {
+              "Python": 20891631,
+              "JavaScript": 627318,
+              "Shell": 88869,
+              "Dockerfile": 17165,
+              "TypeScript": 3891,
+              "Rust": 3721
+            },
             "name": "Noetrium",
             "fullName": "Xalzeroph/Noetrium",
             "url": "https://github.com/Xalzeroph/Noetrium",
@@ -961,6 +1002,14 @@
             "license": "Apache-2.0"
           },
           {
+            "languageBytes": {
+              "Rust": 1835272,
+              "Python": 22424,
+              "JavaScript": 3254,
+              "HTML": 2390,
+              "PowerShell": 1570,
+              "Batchfile": 462
+            },
             "name": "AnchorBell",
             "fullName": "Xalzeroph/AnchorBell",
             "url": "https://github.com/Xalzeroph/AnchorBell",
@@ -998,6 +1047,16 @@
             "license": "Apache-2.0"
           },
           {
+            "languageBytes": {
+              "TypeScript": 1206591,
+              "JavaScript": 107183,
+              "PowerShell": 14357,
+              "Python": 13403,
+              "C#": 8763,
+              "CSS": 8266,
+              "HTML": 5487,
+              "Batchfile": 693
+            },
             "name": "Charterion",
             "fullName": "Xalzeroph/Charterion",
             "url": "https://github.com/Xalzeroph/Charterion",
@@ -1031,6 +1090,10 @@
             "license": "Apache-2.0"
           },
           {
+            "languageBytes": {
+              "Python": 162724,
+              "TeX": 124224
+            },
             "name": "math_modeling-agent",
             "fullName": "Xalzeroph/math_modeling-agent",
             "url": "https://github.com/Xalzeroph/math_modeling-agent",
@@ -3662,6 +3725,7 @@
     },
     "openSource": {
       "collaboration": {
+        "recentSearchTruncated": false,
         "contributorPortfolio": {
           "query": "author:Xalzeroph is:pr is:merged -user:Xalzeroph",
           "searchTotal": 5,
@@ -3681,7 +3745,7 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50618,
+              "stars": 50620,
               "forks": 8815,
               "topics": [
                 "agent-framework",
@@ -3713,8 +3777,8 @@
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59433,
-              "impactScore": 623.828047
+              "adoptionSignal": 59435,
+              "impactScore": 623.807474
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3723,7 +3787,7 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 95093,
+              "stars": 95098,
               "forks": 12777,
               "topics": [
                 "agent",
@@ -3737,15 +3801,15 @@
                 "openai"
               ],
               "archived": false,
-              "pushedAt": "2026-12-07T23:38:46Z",
+              "pushedAt": "2026-12-08T01:11:42Z",
               "mergedPullRequests": 1,
               "firstMergedAt": "2026-10-20T15:19:54Z",
               "lastMergedAt": "2026-10-20T15:19:54Z",
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107870,
-              "impactScore": 544.331887
+              "adoptionSignal": 107875,
+              "impactScore": 544.314123
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3754,7 +3818,7 @@
               "url": "https://github.com/isaac-sim/IsaacLab",
               "description": "Unified framework for robot learning with multi-physics/renderer support",
               "language": "Python",
-              "stars": 8808,
+              "stars": 8809,
               "forks": 4050,
               "topics": [
                 "isaac-sim",
@@ -3763,15 +3827,15 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-07T22:52:02Z",
+              "pushedAt": "2026-12-08T01:13:55Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
               "lastPullRequestNumber": 7893,
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-              "adoptionSignal": 12858,
-              "impactScore": 462.09192
+              "adoptionSignal": 12859,
+              "impactScore": 462.081457
             }
           ]
         },
@@ -3781,7 +3845,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7847,
+            "stars": 7848,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -3792,7 +3856,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8808,
+            "stars": 8809,
             "commits": 3,
             "pullRequests": 5,
             "reviews": 0,
@@ -3803,7 +3867,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50618,
+            "stars": 50620,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -3825,7 +3889,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19412,
+            "stars": 19413,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3836,7 +3900,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 95093,
+            "stars": 95098,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3847,7 +3911,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26729,
+            "stars": 26731,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3858,7 +3922,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24889,
+            "stars": 24895,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -3874,6 +3938,7 @@
             "number": 7901,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-12-04T21:08:59Z",
             "repository": "isaac-sim/IsaacLab",
             "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
             "owner": "isaac-sim"
@@ -3886,6 +3951,7 @@
             "number": 835,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-12-02T16:16:08Z",
             "repository": "browser-use/browser-harness",
             "repositoryUrl": "https://github.com/browser-use/browser-harness",
             "owner": "browser-use"
@@ -3898,6 +3964,7 @@
             "number": 834,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-12-02T16:16:07Z",
             "repository": "browser-use/browser-harness",
             "repositoryUrl": "https://github.com/browser-use/browser-harness",
             "owner": "browser-use"
@@ -3910,6 +3977,7 @@
             "number": 832,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-12-02T16:16:06Z",
             "repository": "browser-use/browser-harness",
             "repositoryUrl": "https://github.com/browser-use/browser-harness",
             "owner": "browser-use"
@@ -3922,6 +3990,7 @@
             "number": 427,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-12-02T16:15:41Z",
             "repository": "zai-org/Open-AutoGLM",
             "repositoryUrl": "https://github.com/zai-org/Open-AutoGLM",
             "owner": "zai-org"
@@ -3934,6 +4003,7 @@
             "number": 425,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-12-02T16:15:40Z",
             "repository": "zai-org/Open-AutoGLM",
             "repositoryUrl": "https://github.com/zai-org/Open-AutoGLM",
             "owner": "zai-org"
@@ -3946,6 +4016,7 @@
             "number": 17542,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-12-02T16:15:15Z",
             "repository": "OpenHands/OpenHands",
             "repositoryUrl": "https://github.com/OpenHands/OpenHands",
             "owner": "OpenHands"
@@ -3958,6 +4029,7 @@
             "number": 4150,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -3970,6 +4042,7 @@
             "number": 17544,
             "state": "MERGED",
             "mergedAt": "2026-10-20T15:19:54Z",
+            "closedAt": "2026-10-20T15:19:54Z",
             "repository": "OpenHands/OpenHands",
             "repositoryUrl": "https://github.com/OpenHands/OpenHands",
             "owner": "OpenHands"
@@ -3982,6 +4055,7 @@
             "number": 4156,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -3994,6 +4068,7 @@
             "number": 4153,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4006,6 +4081,7 @@
             "number": 4155,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4018,6 +4094,7 @@
             "number": 4154,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4030,6 +4107,7 @@
             "number": 4149,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4042,6 +4120,7 @@
             "number": 4148,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4054,6 +4133,7 @@
             "number": 4151,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4066,6 +4146,7 @@
             "number": 4133,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4078,6 +4159,7 @@
             "number": 4152,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "PrismarineJS/mineflayer",
             "repositoryUrl": "https://github.com/PrismarineJS/mineflayer",
             "owner": "PrismarineJS"
@@ -4090,6 +4172,7 @@
             "number": 4680,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "huggingface/lerobot",
             "repositoryUrl": "https://github.com/huggingface/lerobot",
             "owner": "huggingface"
@@ -4102,6 +4185,7 @@
             "number": 7902,
             "state": "MERGED",
             "mergedAt": "2026-09-21T07:06:59Z",
+            "closedAt": "2026-09-21T07:06:59Z",
             "repository": "isaac-sim/IsaacLab",
             "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
             "owner": "isaac-sim"
@@ -4114,6 +4198,7 @@
             "number": 4683,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "huggingface/lerobot",
             "repositoryUrl": "https://github.com/huggingface/lerobot",
             "owner": "huggingface"
@@ -4126,6 +4211,7 @@
             "number": 5867,
             "state": "MERGED",
             "mergedAt": "2026-09-22T16:29:52Z",
+            "closedAt": "2026-09-22T16:29:52Z",
             "repository": "HKUDS/nanobot",
             "repositoryUrl": "https://github.com/HKUDS/nanobot",
             "owner": "HKUDS"
@@ -4138,6 +4224,7 @@
             "number": 5868,
             "state": "MERGED",
             "mergedAt": "2026-09-22T16:04:20Z",
+            "closedAt": "2026-09-22T16:04:20Z",
             "repository": "HKUDS/nanobot",
             "repositoryUrl": "https://github.com/HKUDS/nanobot",
             "owner": "HKUDS"
@@ -4150,6 +4237,7 @@
             "number": 121,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-09-22T13:28:17Z",
             "repository": "browser-use/jev-ultrafast",
             "repositoryUrl": "https://github.com/browser-use/jev-ultrafast",
             "owner": "browser-use"
@@ -4162,6 +4250,7 @@
             "number": 7893,
             "state": "MERGED",
             "mergedAt": "2026-09-22T07:44:12Z",
+            "closedAt": "2026-09-22T07:44:12Z",
             "repository": "isaac-sim/IsaacLab",
             "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
             "owner": "isaac-sim"
@@ -4174,6 +4263,7 @@
             "number": 7898,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-09-22T04:47:28Z",
             "repository": "isaac-sim/IsaacLab",
             "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
             "owner": "isaac-sim"
@@ -4186,6 +4276,7 @@
             "number": 7900,
             "state": "CLOSED",
             "mergedAt": "",
+            "closedAt": "2026-09-20T18:27:15Z",
             "repository": "isaac-sim/IsaacLab",
             "repositoryUrl": "https://github.com/isaac-sim/IsaacLab",
             "owner": "isaac-sim"
@@ -4198,6 +4289,7 @@
             "number": 4686,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "huggingface/lerobot",
             "repositoryUrl": "https://github.com/huggingface/lerobot",
             "owner": "huggingface"
@@ -4210,6 +4302,7 @@
             "number": 4684,
             "state": "OPEN",
             "mergedAt": "",
+            "closedAt": "",
             "repository": "huggingface/lerobot",
             "repositoryUrl": "https://github.com/huggingface/lerobot",
             "owner": "huggingface"
@@ -4219,19 +4312,15 @@
     },
     "activity": {
       "current": {
-        "from": "2025-12-08T00:00:00.000Z",
-        "to": "2026-12-07T23:59:59.000Z",
+        "from": "2025-12-09T00:00:00.000Z",
+        "to": "2026-12-08T23:59:59.000Z",
         "summary": {
-          "total": 2479,
-          "activeDays": 51,
-          "maxDay": 491,
+          "total": 1647,
+          "activeDays": 50,
+          "maxDay": 340,
           "longestStreak": 15
         },
         "days": [
-          [
-            "2025-12-08",
-            0
-          ],
           [
             "2025-12-09",
             0
@@ -5302,7 +5391,7 @@
           ],
           [
             "2026-09-02",
-            56
+            53
           ],
           [
             "2026-09-03",
@@ -5370,31 +5459,31 @@
           ],
           [
             "2026-09-19",
-            47
+            42
           ],
           [
             "2026-09-20",
-            341
+            340
           ],
           [
             "2026-09-21",
-            491
+            148
           ],
           [
             "2026-09-22",
-            146
+            14
           ],
           [
             "2026-09-23",
-            81
+            14
           ],
           [
             "2026-09-24",
-            6
+            0
           ],
           [
             "2026-09-25",
-            3
+            0
           ],
           [
             "2026-09-26",
@@ -5666,33 +5755,37 @@
           ],
           [
             "2026-12-02",
-            25
+            10
           ],
           [
             "2026-12-03",
-            57
+            1
           ],
           [
             "2026-12-04",
-            173
+            44
           ],
           [
             "2026-12-05",
-            83
+            11
           ],
           [
             "2026-12-06",
-            90
+            60
           ],
           [
             "2026-12-07",
-            236
+            237
+          ],
+          [
+            "2026-12-08",
+            29
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-08T00:00:00.000Z",
-        "to": "2025-12-07T23:59:59.999Z",
+        "from": "2024-12-09T00:00:00.000Z",
+        "to": "2025-12-08T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -5700,10 +5793,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-08",
-            0
-          ],
           [
             "2024-12-09",
             0
@@ -7159,6 +7248,10 @@
           [
             "2025-12-07",
             0
+          ],
+          [
+            "2025-12-08",
+            0
           ]
         ]
       },
@@ -7361,9 +7454,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8721292912841574,
-            "entropy": 0.9594251222387854,
-            "targetCoverage": 0.9335080195582057
+            "coverage": 0.8721332968560302,
+            "entropy": 0.9594168069819854,
+            "targetCoverage": 0.9335066891171178
           },
           "languages": {
             "count": 1,
@@ -7380,26 +7473,26 @@
           "recentRepositories": {
             "count": 7,
             "coverage": 0.9806696871887123,
-            "entropy": 0.9340525747869126,
+            "entropy": 0.9340525747869127,
             "targetCoverage": 0.9294484119659061
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932493494730863,
-            "targetCoverage": 0.9389198959156938
+            "entropy": 0.9932498021685907,
+            "targetCoverage": 0.9389199683469746
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9919441068056719,
-            "targetCoverage": 0.9387110570889076
+            "entropy": 0.9919444915686602,
+            "targetCoverage": 0.9387111186509857
           },
           "collaborationPullRequests": {
             "count": 4,
-            "coverage": 0.8997116201816696,
-            "entropy": 0.7367731221558156,
-            "targetCoverage": 0.8978836995449305
+            "coverage": 0.899711270191815,
+            "entropy": 0.7367736306014832,
+            "targetCoverage": 0.8978837808962373
           },
           "releases": {
             "count": 4,
@@ -7527,5 +7620,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-07T23:49:33.849Z"
+  "generatedAt": "2026-12-08T01:39:11.460Z"
 }

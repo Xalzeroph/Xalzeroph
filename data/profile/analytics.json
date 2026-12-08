@@ -1,16 +1,997 @@
 {
-  "contract": "deterministic-profile-analytics-v1",
+  "contract": "deterministic-profile-analytics-v2",
+  "chapters": {
+    "works": {
+      "papers": {
+        "total": 1,
+        "authors": 9,
+        "authorRecords": 1,
+        "types": [
+          {
+            "name": "conference-paper",
+            "count": 1
+          }
+        ],
+        "venues": [
+          {
+            "name": "Findings of the Association for Computational Linguistics: EMNLP 2026",
+            "count": 1
+          }
+        ],
+        "years": [
+          {
+            "name": "2026",
+            "count": 1
+          }
+        ]
+      },
+      "repositories": {
+        "total": 16,
+        "source": 8,
+        "active30": 4,
+        "classes": [
+          {
+            "name": "original",
+            "count": 8
+          },
+          {
+            "name": "forked",
+            "count": 5
+          },
+          {
+            "name": "infrastructure",
+            "count": 3
+          }
+        ],
+        "licenses": [
+          {
+            "name": "Apache-2.0",
+            "count": 7
+          },
+          {
+            "name": "Unspecified",
+            "count": 4
+          },
+          {
+            "name": "MIT",
+            "count": 3
+          },
+          {
+            "name": "BSD-3-Clause",
+            "count": 1
+          },
+          {
+            "name": "GPL-3.0",
+            "count": 1
+          }
+        ],
+        "treeCoverage": 8,
+        "files": 6125,
+        "treeBytes": 2273547678,
+        "dependencies": 73,
+        "declarations": 83,
+        "internalReferences": 0,
+        "ecosystems": [
+          {
+            "name": "pypi",
+            "count": 36
+          },
+          {
+            "name": "cargo",
+            "count": 15
+          },
+          {
+            "name": "npm",
+            "count": 13
+          },
+          {
+            "name": "oci",
+            "count": 9
+          }
+        ],
+        "languageMatrix": {
+          "observed": 8,
+          "total": 8,
+          "rows": [
+            {
+              "name": "Noetrium",
+              "total": 21632595,
+              "bytes": [
+                [
+                  "Dockerfile",
+                  17165
+                ],
+                [
+                  "JavaScript",
+                  627318
+                ],
+                [
+                  "Python",
+                  20891631
+                ],
+                [
+                  "Rust",
+                  3721
+                ],
+                [
+                  "Shell",
+                  88869
+                ],
+                [
+                  "TypeScript",
+                  3891
+                ]
+              ]
+            },
+            {
+              "name": "AnchorBell",
+              "total": 1865372,
+              "bytes": [
+                [
+                  "Batchfile",
+                  462
+                ],
+                [
+                  "HTML",
+                  2390
+                ],
+                [
+                  "JavaScript",
+                  3254
+                ],
+                [
+                  "PowerShell",
+                  1570
+                ],
+                [
+                  "Python",
+                  22424
+                ],
+                [
+                  "Rust",
+                  1835272
+                ]
+              ]
+            },
+            {
+              "name": "Charterion",
+              "total": 1364743,
+              "bytes": [
+                [
+                  "Batchfile",
+                  693
+                ],
+                [
+                  "C#",
+                  8763
+                ],
+                [
+                  "CSS",
+                  8266
+                ],
+                [
+                  "HTML",
+                  5487
+                ],
+                [
+                  "JavaScript",
+                  107183
+                ],
+                [
+                  "PowerShell",
+                  14357
+                ],
+                [
+                  "Python",
+                  13403
+                ],
+                [
+                  "TypeScript",
+                  1206591
+                ]
+              ]
+            },
+            {
+              "name": "MCFig",
+              "total": 333926,
+              "bytes": [
+                [
+                  "Java",
+                  3536
+                ],
+                [
+                  "JavaScript",
+                  1510
+                ],
+                [
+                  "Python",
+                  328880
+                ]
+              ]
+            },
+            {
+              "name": "math_modeling-agent",
+              "total": 286948,
+              "bytes": [
+                [
+                  "Python",
+                  162724
+                ],
+                [
+                  "TeX",
+                  124224
+                ]
+              ]
+            },
+            {
+              "name": "Structologics",
+              "total": 190209,
+              "bytes": [
+                [
+                  "Python",
+                  190209
+                ]
+              ]
+            },
+            {
+              "name": "DSPStudio",
+              "total": 185105,
+              "bytes": [
+                [
+                  "Batchfile",
+                  318
+                ],
+                [
+                  "Python",
+                  184787
+                ]
+              ]
+            },
+            {
+              "name": "vehicle-window-restoration",
+              "total": 151439,
+              "bytes": [
+                [
+                  "Python",
+                  151439
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "resources": {
+        "total": 1,
+        "types": [
+          {
+            "name": "dataset",
+            "count": 1
+          }
+        ],
+        "tasks": [],
+        "libraries": [],
+        "linkedModels": 0,
+        "linkedDatasets": 0,
+        "available": "available"
+      },
+      "writing": {
+        "total": 0,
+        "years": []
+      },
+      "activity": {
+        "current": {
+          "from": "2025-12-09",
+          "to": "2026-12-08",
+          "total": 1647,
+          "observed": 365,
+          "activeDays": 50,
+          "activeDayRatio": 0.136986301369863,
+          "contributionsPerDay": 4.512328767123288,
+          "activeDayMedian": 10.5,
+          "maxDay": 340,
+          "burstiness": 0.8515972129538333,
+          "months": [
+            {
+              "date": "2025-12",
+              "total": 0,
+              "observed": 23,
+              "active": 0
+            },
+            {
+              "date": "2026-01",
+              "total": 0,
+              "observed": 31,
+              "active": 0
+            },
+            {
+              "date": "2026-02",
+              "total": 0,
+              "observed": 28,
+              "active": 0
+            },
+            {
+              "date": "2026-03",
+              "total": 12,
+              "observed": 31,
+              "active": 3
+            },
+            {
+              "date": "2026-04",
+              "total": 0,
+              "observed": 30,
+              "active": 0
+            },
+            {
+              "date": "2026-05",
+              "total": 97,
+              "observed": 31,
+              "active": 10
+            },
+            {
+              "date": "2026-06",
+              "total": 3,
+              "observed": 30,
+              "active": 3
+            },
+            {
+              "date": "2026-07",
+              "total": 0,
+              "observed": 31,
+              "active": 0
+            },
+            {
+              "date": "2026-08",
+              "total": 34,
+              "observed": 31,
+              "active": 4
+            },
+            {
+              "date": "2026-09",
+              "total": 1097,
+              "observed": 30,
+              "active": 19
+            },
+            {
+              "date": "2026-10",
+              "total": 4,
+              "observed": 31,
+              "active": 2
+            },
+            {
+              "date": "2026-11",
+              "total": 8,
+              "observed": 30,
+              "active": 2
+            },
+            {
+              "date": "2026-12",
+              "total": 392,
+              "observed": 8,
+              "active": 7
+            }
+          ],
+          "weekdays": [
+            {
+              "index": 0,
+              "total": 417,
+              "observed": 52,
+              "mean": 8.01923076923077
+            },
+            {
+              "index": 1,
+              "total": 352,
+              "observed": 53,
+              "mean": 6.6415094339622645
+            },
+            {
+              "index": 2,
+              "total": 170,
+              "observed": 52,
+              "mean": 3.269230769230769
+            },
+            {
+              "index": 3,
+              "total": 79,
+              "observed": 52,
+              "mean": 1.5192307692307692
+            },
+            {
+              "index": 4,
+              "total": 80,
+              "observed": 52,
+              "mean": 1.5384615384615385
+            },
+            {
+              "index": 5,
+              "total": 96,
+              "observed": 52,
+              "mean": 1.8461538461538463
+            },
+            {
+              "index": 6,
+              "total": 453,
+              "observed": 52,
+              "mean": 8.711538461538462
+            }
+          ]
+        },
+        "previous": {
+          "from": "2024-12-09",
+          "to": "2025-12-08",
+          "total": 1,
+          "observed": 365,
+          "activeDays": 1,
+          "activeDayRatio": 0.0027397260273972603,
+          "contributionsPerDay": 0.0027397260273972603,
+          "activeDayMedian": 1,
+          "maxDay": 1,
+          "burstiness": 0.9501961872497547,
+          "months": [
+            {
+              "date": "2024-12",
+              "total": 0,
+              "observed": 23,
+              "active": 0
+            },
+            {
+              "date": "2025-01",
+              "total": 0,
+              "observed": 31,
+              "active": 0
+            },
+            {
+              "date": "2025-02",
+              "total": 0,
+              "observed": 28,
+              "active": 0
+            },
+            {
+              "date": "2025-03",
+              "total": 1,
+              "observed": 31,
+              "active": 1
+            },
+            {
+              "date": "2025-04",
+              "total": 0,
+              "observed": 30,
+              "active": 0
+            },
+            {
+              "date": "2025-05",
+              "total": 0,
+              "observed": 31,
+              "active": 0
+            },
+            {
+              "date": "2025-06",
+              "total": 0,
+              "observed": 30,
+              "active": 0
+            },
+            {
+              "date": "2025-07",
+              "total": 0,
+              "observed": 31,
+              "active": 0
+            },
+            {
+              "date": "2025-08",
+              "total": 0,
+              "observed": 31,
+              "active": 0
+            },
+            {
+              "date": "2025-09",
+              "total": 0,
+              "observed": 30,
+              "active": 0
+            },
+            {
+              "date": "2025-10",
+              "total": 0,
+              "observed": 31,
+              "active": 0
+            },
+            {
+              "date": "2025-11",
+              "total": 0,
+              "observed": 30,
+              "active": 0
+            },
+            {
+              "date": "2025-12",
+              "total": 0,
+              "observed": 8,
+              "active": 0
+            }
+          ],
+          "weekdays": [
+            {
+              "index": 0,
+              "total": 0,
+              "observed": 53,
+              "mean": 0
+            },
+            {
+              "index": 1,
+              "total": 0,
+              "observed": 52,
+              "mean": 0
+            },
+            {
+              "index": 2,
+              "total": 0,
+              "observed": 52,
+              "mean": 0
+            },
+            {
+              "index": 3,
+              "total": 1,
+              "observed": 52,
+              "mean": 0.019230769230769232
+            },
+            {
+              "index": 4,
+              "total": 0,
+              "observed": 52,
+              "mean": 0
+            },
+            {
+              "index": 5,
+              "total": 0,
+              "observed": 52,
+              "mean": 0
+            },
+            {
+              "index": 6,
+              "total": 0,
+              "observed": 52,
+              "mean": 0
+            }
+          ]
+        }
+      }
+    },
+    "collaboration": {
+      "from": "2025-12-09",
+      "to": "2026-12-08",
+      "repositories": 8,
+      "organizations": [
+        {
+          "name": "browser-use",
+          "count": 2,
+          "contributions": 4
+        },
+        {
+          "name": "HKUDS",
+          "count": 1,
+          "contributions": 8
+        },
+        {
+          "name": "huggingface",
+          "count": 1,
+          "contributions": 4
+        },
+        {
+          "name": "isaac-sim",
+          "count": 1,
+          "contributions": 8
+        },
+        {
+          "name": "OpenHands",
+          "count": 1,
+          "contributions": 2
+        },
+        {
+          "name": "PrismarineJS",
+          "count": 1,
+          "contributions": 10
+        },
+        {
+          "name": "zai-org",
+          "count": 1,
+          "contributions": 2
+        }
+      ],
+      "network": [
+        {
+          "name": "browser-use/browser-harness",
+          "owner": "browser-use",
+          "count": 3
+        },
+        {
+          "name": "browser-use/jev-ultrafast",
+          "owner": "browser-use",
+          "count": 1
+        },
+        {
+          "name": "HKUDS/nanobot",
+          "owner": "HKUDS",
+          "count": 8
+        },
+        {
+          "name": "huggingface/lerobot",
+          "owner": "huggingface",
+          "count": 4
+        },
+        {
+          "name": "isaac-sim/IsaacLab",
+          "owner": "isaac-sim",
+          "count": 8
+        },
+        {
+          "name": "OpenHands/OpenHands",
+          "owner": "OpenHands",
+          "count": 2
+        },
+        {
+          "name": "PrismarineJS/mineflayer",
+          "owner": "PrismarineJS",
+          "count": 10
+        },
+        {
+          "name": "zai-org/Open-AutoGLM",
+          "owner": "zai-org",
+          "count": 2
+        }
+      ],
+      "totals": {
+        "commits": 9,
+        "pullRequests": 29,
+        "reviews": 0
+      },
+      "prs": {
+        "total": 29,
+        "states": {
+          "MERGED": 5,
+          "OPEN": 14,
+          "CLOSED": 10
+        },
+        "unknown": 0,
+        "resolvedMergeShare": 0.3333333333333333,
+        "medianMergeHours": 43.709722222222226,
+        "latencySamples": 5,
+        "medianCloseHours": 1693.9520833333333,
+        "closedSamples": 10,
+        "created": [
+          {
+            "date": "2025-12",
+            "count": 0
+          },
+          {
+            "date": "2026-01",
+            "count": 0
+          },
+          {
+            "date": "2026-02",
+            "count": 0
+          },
+          {
+            "date": "2026-03",
+            "count": 0
+          },
+          {
+            "date": "2026-04",
+            "count": 0
+          },
+          {
+            "date": "2026-05",
+            "count": 0
+          },
+          {
+            "date": "2026-06",
+            "count": 0
+          },
+          {
+            "date": "2026-07",
+            "count": 0
+          },
+          {
+            "date": "2026-08",
+            "count": 0
+          },
+          {
+            "date": "2026-09",
+            "count": 29
+          },
+          {
+            "date": "2026-10",
+            "count": 0
+          },
+          {
+            "date": "2026-11",
+            "count": 0
+          },
+          {
+            "date": "2026-12",
+            "count": 0
+          }
+        ],
+        "merged": [
+          {
+            "date": "2025-12",
+            "count": 0
+          },
+          {
+            "date": "2026-01",
+            "count": 0
+          },
+          {
+            "date": "2026-02",
+            "count": 0
+          },
+          {
+            "date": "2026-03",
+            "count": 0
+          },
+          {
+            "date": "2026-04",
+            "count": 0
+          },
+          {
+            "date": "2026-05",
+            "count": 0
+          },
+          {
+            "date": "2026-06",
+            "count": 0
+          },
+          {
+            "date": "2026-07",
+            "count": 0
+          },
+          {
+            "date": "2026-08",
+            "count": 0
+          },
+          {
+            "date": "2026-09",
+            "count": 4
+          },
+          {
+            "date": "2026-10",
+            "count": 1
+          },
+          {
+            "date": "2026-11",
+            "count": 0
+          },
+          {
+            "date": "2026-12",
+            "count": 0
+          }
+        ]
+      },
+      "languages": [
+        {
+          "name": "Python",
+          "count": 6
+        },
+        {
+          "name": "JavaScript",
+          "count": 1
+        },
+        {
+          "name": "TypeScript",
+          "count": 1
+        }
+      ],
+      "indexedMerged": 5,
+      "searchTruncated": false,
+      "recentSearchTruncated": false
+    },
+    "impact": {
+      "observations": [
+        {
+          "kind": "publication",
+          "title": "Role Consistency in Role-Playing Agents: A Survey of Evaluation, Memory, Reasoning, Alignment, and Safety",
+          "registry": "crossref",
+          "samples": [
+            {
+              "date": "2026-12-08",
+              "citations": 0
+            }
+          ]
+        },
+        {
+          "kind": "dataset",
+          "title": "vehicle-window-restoration-dataset",
+          "samples": [
+            {
+              "date": "2026-12-08",
+              "downloads": 39,
+              "likes": 0
+            }
+          ]
+        }
+      ],
+      "citations": [
+        {
+          "name": "crossref",
+          "value": 0,
+          "observed": 1,
+          "total": 1,
+          "portfolioTotal": 1
+        }
+      ],
+      "repositories": {
+        "count": 8,
+        "stars": {
+          "value": 13,
+          "observed": 8,
+          "total": 8
+        },
+        "forks": {
+          "value": 4,
+          "observed": 8,
+          "total": 8
+        },
+        "subscribers": {
+          "value": 0,
+          "observed": 8,
+          "total": 8
+        },
+        "history": [
+          {
+            "date": "2026-09-22",
+            "stars": 11,
+            "forks": 1,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-09-23",
+            "stars": 11,
+            "forks": 1,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-09-24",
+            "stars": 12,
+            "forks": 1,
+            "subscribers": 1
+          },
+          {
+            "date": "2026-09-25",
+            "stars": 12,
+            "forks": 1,
+            "subscribers": 1
+          },
+          {
+            "date": "2026-12-02",
+            "stars": 12,
+            "forks": 2,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-12-03",
+            "stars": 12,
+            "forks": 2,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-12-04",
+            "stars": 13,
+            "forks": 2,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-12-05",
+            "stars": 13,
+            "forks": 4,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-12-06",
+            "stars": 13,
+            "forks": 4,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-12-07",
+            "stars": 13,
+            "forks": 4,
+            "subscribers": 0
+          },
+          {
+            "date": "2026-12-08",
+            "stars": 13,
+            "forks": 4,
+            "subscribers": 0
+          }
+        ]
+      },
+      "resources": [
+        {
+          "kind": "dataset",
+          "count": 1,
+          "downloads": {
+            "value": 39,
+            "observed": 1,
+            "total": 1
+          },
+          "likes": {
+            "value": 0,
+            "observed": 1,
+            "total": 1
+          }
+        }
+      ],
+      "community": {
+        "followers": 5,
+        "following": 9,
+        "achievements": 5,
+        "history": [
+          {
+            "date": "2026-09-22",
+            "followers": 7,
+            "following": 5
+          },
+          {
+            "date": "2026-09-23",
+            "followers": 8,
+            "following": 5
+          },
+          {
+            "date": "2026-09-24",
+            "followers": 8,
+            "following": 5
+          },
+          {
+            "date": "2026-09-25",
+            "followers": 8,
+            "following": 5
+          },
+          {
+            "date": "2026-12-02",
+            "followers": 4,
+            "following": 5
+          },
+          {
+            "date": "2026-12-03",
+            "followers": 4,
+            "following": 5
+          },
+          {
+            "date": "2026-12-04",
+            "followers": 4,
+            "following": 6
+          },
+          {
+            "date": "2026-12-05",
+            "followers": 5,
+            "following": 6
+          },
+          {
+            "date": "2026-12-06",
+            "followers": 5,
+            "following": 8
+          },
+          {
+            "date": "2026-12-07",
+            "followers": 5,
+            "following": 9
+          },
+          {
+            "date": "2026-12-08",
+            "followers": 5,
+            "following": 9
+          }
+        ]
+      }
+    }
+  },
   "growth": {
     "starsPerDay": 0,
     "followersPerDay": 0,
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 6.791781,
-    "activeDayRatio": 0,
-    "burstiness": 0,
+    "contributionDensity": 4.512328767123288,
+    "activeDayRatio": 0.136986301369863,
+    "burstiness": 0.8515972129538333,
     "activeRepositoryRatio": 0.5,
-    "medianRepositoryInactivityDays": 33.426
+    "medianRepositoryInactivityDays": 33.502
   },
   "diversity": {
     "languageEntropy": 0.248894,
@@ -20,7 +1001,7 @@
   "portfolio": {
     "starGini": 0.432692,
     "topRepositoryStarShare": 0.384615,
-    "weightedAgeDays": 76.133,
+    "weightedAgeDays": 76.209,
     "repositories": 8,
     "nextStarMilestone": 25,
     "epochs": [
@@ -41,7 +1022,6 @@
     "releases365": 4
   },
   "collaboration": {
-    "externalityRatio": 0.002013,
     "indexedExternalPullRequests": 5
   },
   "workflowHealth": {
@@ -138,35 +1118,35 @@
   "repositoryMomentum": [
     {
       "repository": "Structologics",
-      "score": 0.67809
+      "score": 0.67775
     },
     {
       "repository": "MCFig",
-      "score": 0.660037
+      "score": 0.659703
     },
     {
       "repository": "vehicle-window-restoration",
-      "score": 0.652254
+      "score": 0.651937
     },
     {
       "repository": "DSPStudio",
-      "score": 0.624153
+      "score": 0.623805
     },
     {
       "repository": "Charterion",
-      "score": 0.524381
+      "score": 0.524198
     },
     {
       "repository": "Noetrium",
-      "score": 0.521565
+      "score": 0.521345
     },
     {
       "repository": "AnchorBell",
-      "score": 0.486348
+      "score": 0.486165
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.256059
+      "score": 0.255992
     }
   ]
 }

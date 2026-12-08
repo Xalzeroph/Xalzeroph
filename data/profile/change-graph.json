@@ -7,23 +7,23 @@
       "changed": false
     },
     "portfolio": {
-      "hash": "a087626659c27c56ef11c86d49a614c059ae96d56de5eb8d69b06846b5f258c4",
-      "previousHash": "1b5aac9792d655ff320f70016678f701d0cd5b5a2c7acb44b2709a3a508d865a",
+      "hash": "2775b998a11e9aaba8263343ac3030ae11b03bc0bde72ab4bd2de9c3159586bd",
+      "previousHash": "a087626659c27c56ef11c86d49a614c059ae96d56de5eb8d69b06846b5f258c4",
       "changed": true
     },
     "research": {
       "hash": "0e6c910ccd4102e00d8d0ade3a4a86e5bce8429f49648e2c1c3d0e1444b92aa5",
-      "previousHash": "4e3ac732263ceb7380a58adc5139d4506d1a40886386efa5a55cbe939b34a243",
-      "changed": true
+      "previousHash": "0e6c910ccd4102e00d8d0ade3a4a86e5bce8429f49648e2c1c3d0e1444b92aa5",
+      "changed": false
     },
     "openSource": {
-      "hash": "0f7e3cae5caf56356f5abc39d4e123b57d05fed4b29969d31fb5280e35357696",
-      "previousHash": "48cd1ffc796290fe9ec9f4a35c7520966cebd5f6f1f35bf13dc6d60575812b85",
+      "hash": "734e8e4bda66bcc27ec6d4e37ec716371ac237fc46f8322d21945ef50e731abf",
+      "previousHash": "0f7e3cae5caf56356f5abc39d4e123b57d05fed4b29969d31fb5280e35357696",
       "changed": true
     },
     "activity": {
-      "hash": "0db6bef8ba73fc0658d1f2f5c100dea27e499edb8e3c93b5e071301330883293",
-      "previousHash": "e68593de80534a58b0cbf7ed27851b088c30a4725a22b4f7d57d1321e31299c0",
+      "hash": "ce3aff6e735c2ce84a824554642970e23495b4575deeae25da3b40346a0789c3",
+      "previousHash": "0db6bef8ba73fc0658d1f2f5c100dea27e499edb8e3c93b5e071301330883293",
       "changed": true
     },
     "adoption": {
@@ -37,14 +37,13 @@
       "changed": false
     },
     "navigation": {
-      "hash": "75d745f9abecd2e752c047427af49a35e654ed04fe65450fb5cf58423e81959e",
-      "previousHash": "92abdc21d4b6081a28d22ed6baa7038f96a08f01e1b4d59b65779a2b49bdc29f",
+      "hash": "df1576aca6d78b0cc6f2effe6c9a8a7c7e140364de73d435da5680995df049ed",
+      "previousHash": "75d745f9abecd2e752c047427af49a35e654ed04fe65450fb5cf58423e81959e",
       "changed": true
     }
   },
   "changedDomains": [
     "portfolio",
-    "research",
     "openSource",
     "activity",
     "navigation"
