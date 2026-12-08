@@ -135,6 +135,35 @@ export function resourceTitleCapacity(viewport, quoteDepth) {
   return nativeReadingWidth(viewport, quoteDepth) - 2 * PROFILE_NATIVE_LAYOUT.cellPadding;
 }
 
+// Authored raster placement is independent of its physical delivery lattice.
+// Reuse the same boxes for the scene and the encoder's screen-space demand.
+const artworkGeometry = Object.freeze({
+  'hero-art': (width, mobile) => [width * (mobile ? .94 : .75), mobile ? 248 : 242],
+  composition: (width, mobile, inner) => {
+    const w = Math.min(inner, width * (mobile ? .92 : .8));
+    return [w, w * .68];
+  },
+});
+
+export function artworkBox(kind, width, mobile, inner = width) {
+  return artworkGeometry[kind](width, mobile, inner);
+}
+
+export function artworkDisplayBoxes(density) {
+  return Object.fromEntries(Object.keys(artworkGeometry).map(kind => [
+    kind,
+    ['desktop', 'mobile'].flatMap(viewport => {
+      const mobile = viewport === 'mobile';
+      const canvas = mobile ? 680 : 1200;
+      const scale = nativeReadingWidth(viewport) / canvas;
+      const [w, h] = artworkBox(kind, canvas, mobile);
+      return [1, density].map(dpr => [
+        Math.ceil(w * scale * dpr), Math.ceil(h * scale * dpr),
+      ]);
+    }),
+  ]));
+}
+
 export const PROFILE_AESTHETIC_CONTRACT = Object.freeze({
   policy: 'raster-verified-black-hole-v17',
   heroCore: 'shadow-flattened-lensed-disc-v17',

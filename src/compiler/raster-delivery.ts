@@ -3,7 +3,9 @@ import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import { hashFile } from '../core/hash.ts';
+import { hash, hashFile } from '../core/hash.ts';
+import { artworkDisplayBoxes } from '../presentation/visual-policy.mjs';
+import { appearanceCatalog } from '../naiwa/configuration.mjs';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeJson } from '../core/storage.ts';
 
@@ -58,8 +60,9 @@ export async function prepareRasterDelivery(
   const entries = new Set(await fs.readdir(directory));
   const names = [...entries].filter((name) => name.endsWith('.png')).sort();
   const readHash = sourceHash ?? ((name: string) => hashFile(path.join(directory, name)));
+  const boxes = artworkDisplayBoxes(appearanceCatalog.raster.devicePixelRatio);
   const [encoderHash, prior, hashes] = await Promise.all([
-    hashFile(encoder),
+    hashFile(encoder).then(digest => hash([digest, boxes])),
     fs
       .readFile(manifest, 'utf8')
       .then((text) => JSON.parse(text) as RasterManifest)
@@ -77,7 +80,9 @@ export async function prepareRasterDelivery(
   const changed = dirty.length > 0 || Object.keys(prior.files ?? {}).length !== names.length;
   if (plan) return changed;
   if (dirty.length) {
-    const { stdout } = await run('python', [fileURLToPath(encoder), directory, ...dirty]);
+    const { stdout } = await run('python', [fileURLToPath(encoder), directory, JSON.stringify(boxes), ...dirty], {
+      env: { ...process.env, OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1' },
+    });
     const packed = JSON.parse(stdout) as Record<string, Omit<RasterEncoding, 'source'>>;
     const byName = new Map(hashes);
     for (const name of dirty) next[name] = { source: byName.get(name)!, ...packed[name] };

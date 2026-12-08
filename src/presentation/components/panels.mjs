@@ -25,6 +25,7 @@ import {
 } from '../svg/primitives.mjs';
 import { grouped, detailLabel } from '../model.mjs';
 import { labelUnits } from '../typography/measure.ts';
+import { artworkBox } from '../visual-policy.mjs';
 import { renderDataPanel, activityComparison } from './analytics.mjs';
 export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory } = model;
@@ -184,7 +185,7 @@ export function createPanelRenderer(model, assets) {
         '三维扇区圆心角对应源码字节占比，外环每格为 5%，材质基色采用 GitHub Linguist。'));
     let b = h.b, y = h.y + g.close;
     if (total) {
-      const iw = Math.min(inner, w * (mobile ? .92 : .8)), ih = iw * .68;
+      const [iw, ih] = artworkBox('composition', w, mobile, inner);
       b += image(await png('composition', theme), (w - iw) / 2, y, iw, ih);
       const cy = y + ih / 2, label = num(total),
         readout = Math.min(ty.title, iw * .19 / labelUnits(label)),

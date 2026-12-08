@@ -1,5 +1,5 @@
 import { octicon } from '../icons/render.mjs';
-import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
+import { PROFILE_TYPOGRAPHY, artworkBox } from '../visual-policy.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
   esc,
@@ -351,8 +351,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       hole +
       '</g>';
     const art = await assets.png('hero-art', theme),
-      artWidth = w * (mobile ? 0.94 : 0.75),
-      artHeight = mobile ? 248 : 242;
+      [artWidth, artHeight] = artworkBox('hero-art', w, mobile);
     b +=
       '<image data-hero-art="single-spiral-manifold" x="' +
       fmt((w - artWidth) / 2) +
