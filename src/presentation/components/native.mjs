@@ -30,7 +30,6 @@ import {
   semanticItem,
   iconLabel,
   inlineFields,
-  inlineRows,
   sourceTreeUrl,
   sourceFileUrl,
   nativeArt,
@@ -437,26 +436,17 @@ export function createNativeRenderer(model) {
   }
   // Compact native resource entries: each record owns all its links and metadata.
   // No linked image, detached action rail, fixed card height or layout table.
-  const metadataAssets = new Map();
-  // One atomic image per visual metric, independent of its destination or
-  // resource. Identical values reuse the same two theme assets.
+  // Reuse glyphs across records; keep labels selectable and naturally wrapping.
+  const languageDots = new Map();
   function resourceMetadataItem(glyph, label, href = '', title = '', pigment = null) {
-    const { iconSize, bodySize, lineBox, resourceTitleGap } = PROFILE_NATIVE_LAYOUT;
-    const width = Math.ceil(iconSize + resourceTitleGap + labelUnits(label)*bodySize);
-    const v = { glyph, label, pigment, linked: Boolean(href), width };
-    const key = 'resource-meta-' + hash(JSON.stringify(v)).slice(0,16);
-    metadataAssets.set(key,v);
-    return semanticLink(nativeArt(key, label, width, lineBox),href,title);
-  }
-  function metadataArt(v, theme) {
-    const { iconSize, bodySize, lineBox, resourceTitleGap, languageDotRadius } = PROFILE_NATIVE_LAYOUT;
-    const p = nativePalette[theme], cy = lineBox/2;
-    const mark = v.pigment
-      ? dot(iconSize/2,cy,languageDotRadius,v.pigment)
-      : octicon(v.glyph,0,cy-iconSize/2,iconSize,p[iconTone[v.glyph] || 'muted']);
-    const x = iconSize + resourceTitleGap;
-    return svg(v.width,lineBox,v.label,mark + text(x,cy+bodySize*.35,v.label,bodySize,
-      v.linked?p.link:p.ink,{length:labelUnits(v.label)*bodySize}));
+    let art = nativeIcon(glyph);
+    if (pigment) {
+      const key = 'language-dot-' + hash(pigment).slice(0, 16);
+      languageDots.set(key, pigment);
+      const { iconSize } = PROFILE_NATIVE_LAYOUT;
+      art = nativeArt(key, '', iconSize, iconSize);
+    }
+    return semanticLink(iconLabel(art, esc(label)), href, title);
   }
   const isRepo = (v) => v.kind === 'project' || v.kind === 'contribution';
   const isHubWork = (v) => ['model', 'dataset', 'space'].includes(v.kind);
@@ -687,11 +677,10 @@ export function createNativeRenderer(model) {
     let description = String(v.description || '')
       .replace(/\s+/g, ' ')
       .trim();
-    const descLines = split(description, resourceTitleCapacity('desktop',quoteDepth)/PROFILE_NATIVE_LAYOUT.bodySize, labelUnits);
+    const descLines = split(description, resourceTitleCapacity('desktop', 0) / PROFILE_NATIVE_LAYOUT.bodySize, labelUnits);
     const compact = descLines.length <= PROFILE_RESOURCE_DENSITY.descriptionVisibleLines;
-    // Separate technical identity from reception and navigation; preserve every
-    // underlying link and use a single row when the measured content is short.
-    const metadata = inlineRows([fields,reception,references],resourceTitleCapacity('mobile',quoteDepth));
+    // Keep metadata in reading order; the browser owns line wrapping.
+    const metadata = inlineFields([...new Set([...fields, ...reception, ...references])]);
     let excerptEnd = 0;
     if (!compact) for (const line of descLines.slice(0, PROFILE_RESOURCE_DENSITY.descriptionVisibleLines))
       excerptEnd = description.indexOf(line, excerptEnd) + line.length;
@@ -863,8 +852,11 @@ export function createNativeRenderer(model) {
   }
 
   function* semanticAssets(theme) {
-    for (const [key,v] of metadataAssets)
-      yield [key+'-'+theme+'.svg', [v,nativePalette[theme]], () => metadataArt(v,theme)];
+    for (const [key, pigment] of languageDots) {
+      const { iconSize, languageDotRadius } = PROFILE_NATIVE_LAYOUT;
+      yield [key + '-' + theme + '.svg', pigment, () =>
+        svg(iconSize, iconSize, '', dot(iconSize / 2, iconSize / 2, languageDotRadius, pigment))];
+    }
     for (const [key, v] of barAssets)
       yield [key + '-' + theme + '.svg', v, () => dataBarArt(v, theme)];
     for (const [key, v] of resourceTitles)

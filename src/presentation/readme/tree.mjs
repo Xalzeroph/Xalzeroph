@@ -39,7 +39,7 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
     const role = node.role ?? (context.depth === 0 ? 'branch' : null);
     const mark = role && context.domain ? editorialMark(context.domain, role) : '';
     const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open, mark,
-      grouped || context.depth === 0 || Boolean(node.role), node.count);
+      grouped || context.depth === 0 || Boolean(node.role) || node.count != null, node.count);
     write(start);
     if (grouped) write(groupBoundary[0]);
     sequence(node.children, {
