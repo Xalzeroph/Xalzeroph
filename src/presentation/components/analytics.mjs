@@ -665,6 +665,19 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     text(p, y, days[0]?.[0] || '', ty.note, t.muted) +
     text(w - p, y, days.at(-1)?.[0] || '', ty.note, t.muted, { anchor: 'end' });
   y += ty.label + g.group;
+  // An explicit material scale uses precisely the same logarithmic mapping
+  // as the daily columns, not another arbitrary activity score.
+  const marks = [...new Set([0,1,...[.25,.5,.75,1].map(f=>Math.round(Math.expm1(f*Math.log1p(maximum))))])].filter(v=>v<=maximum).sort((a,b)=>a-b);
+  const legendWidth=inner/marks.length;
+  const legendTop=y, legendH=ty.label*1.3;
+  for (const [i,value] of marks.entries()) {
+    const f=Math.log1p(value)/Math.log1p(maximum), x=p+(i+.5)*legendWidth;
+    const h=legendH*f, half=ty.small*.4;
+    b+=line(x-half,legendTop+legendH,x+half,legendTop+legendH,pal.border,.65,.5);
+    if(value) b+=rect(x-half,legendTop+legendH-h,2*half,h,mix(pal.lo,pal.hi,f),.96,1);
+    b+=text(x,legendTop+legendH+g.noteLead,num(value),ty.small,t.muted,{anchor:'middle'});
+  }
+  y=legendTop+legendH+2*g.noteLead+g.close;
   const statusY = y;
   let cumulative = 0;
   const counter = (count, sum) =>
@@ -733,8 +746,8 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     w / 2,
     y,
     tr(
-      'Height ∝ log(1 + daily contributions) · one length unit per active day',
-      '高度 ∝ log(1 + 日贡献量) · 每个活跃日增加一个长度单位',
+      'Height above base and color follow log(1 + daily contributions) · snake grows on active days',
+      '基座以上高度及色阶对应 log(1 + 日贡献量) · 贪吃蛇在活跃日增长',
     ),
     ty.note,
     t.muted,

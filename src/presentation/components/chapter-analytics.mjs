@@ -118,11 +118,13 @@ function plate(l, theme, mobile, domain, title, note) {
         const title = '<title>' + esc(v.date + ' · ' + num(v[key]) + (v.observed != null ? ' · ' + v.observed + ' ' + tr('observed days', '观测日') : '')) + '</title>';
         if (mode === 'flow') {
           const bw = Math.min(ty.label, width / samples.length * .68);
-          b += '<g>' + title + rect(xx - bw / 2, yy, bw, bottom - yy, fill(i), .96, 1.8) +
-            dot(xx, yy, 2.2, inks[i % inks.length]) + '</g>';
+          const h=bottom-yy, c=inks[i%inks.length];
+          b += '<g>'+title+rect(xx-bw/2,yy,bw,h,fill(i),.96,Math.min(1.8,bw/4))+
+            (h>0?line(xx-bw/2,yy,xx+bw/2,yy,t.strong,editorialMaterial.stroke/2,.7):'')+'</g>';
         } else {
-          b += '<g>' + title + line(xx, bottom, xx, yy, inks[i % inks.length], .8, .22) +
-            dot(xx, yy, 3.4, inks[i % inks.length]) + '</g>';
+          const r=Math.min(ty.small*.28,width/Math.max(1,values.length*2)), c=inks[i%inks.length];
+          b += '<g>'+title+line(xx,bottom,xx,yy,c,editorialMaterial.stroke/2,.22)+
+            dot(xx,yy,r,c)+dot(xx-r*.2,yy-r*.22,r*.22,t.strong,.65)+'</g>';
         }
       });
       y = bottom + g.close + ty.small;
@@ -170,34 +172,49 @@ function plate(l, theme, mobile, domain, title, note) {
   const network = (name, owners, rows) => {
     if (!rows.length) return;
     section(name);
-    const left = p + inner * .32, right = p + inner * .51,
-      step = ty.label + g.group, first = y + ty.label;
-    const ranks = new Map();
-    rows.forEach((v, i) => {
-      const pos = ranks.get(v.owner) ?? [];
-      pos.push(first + i * step);
-      ranks.set(v.owner, pos);
-    });
+    // Group by actual owner; an owner occupies one contiguous band, so
+    // the bipartite graph has no avoidable crossings.
+    const byOwner = new Map();
+    for (const row of rows) {
+      const items = byOwner.get(row.owner) ?? [];
+      items.push(row); byOwner.set(row.owner,items);
+    }
+    const orderedRows = owners.flatMap(v=>byOwner.get(v.name) ?? []);
+    const countW = Math.max(...rows.map(v=>labelUnits(num(v.count))*ty.note)) + 2*g.close;
+    const ownerW = Math.min(inner*.37,Math.max(...owners.map(v=>labelUnits(v.name)*ty.note))+3*g.close);
+    const left = p+ownerW, right = left+Math.max(3*g.close, inner*.16);
+    const nameW = w-p-right-countW-g.close;
+    const ranks = new Map(), positions = [];
+    let cursor = y+ty.label;
+    for (const v of orderedRows) {
+      const labels=split(v.name.slice(v.owner.length+1),nameW/ty.note,labelUnits);
+      const yy=cursor+Math.max(0,labels.length-1)*g.noteLead/2;
+      const pos=ranks.get(v.owner) ?? [];
+      pos.push(yy); ranks.set(v.owner,pos); positions.push({v,yy,labels});
+      cursor+=labels.length*g.noteLead+g.close;
+    }
     const max = Math.max(1, ...rows.map((v) => v.count));
     for (const owner of owners) {
-      const positions = ranks.get(owner.name);
-      const yy = (positions[0] + positions.at(-1)) / 2;
+      const points = ranks.get(owner.name);
+      if (!points?.length) continue;
+      const yy = (points[0] + points.at(-1)) / 2;
       const cx = left - g.close;
       b += fitText(cx - g.close, yy + ty.note * .33, owner.name, ty.note, t.ink, cx - p - g.close * 2, {anchor:'end',weight:600});
       b += dot(cx, yy, ty.small * .34, t.accent, .22) + dot(cx, yy, 2.6, t.accent);
-      for (const position of positions) {
+      for (const position of points) {
         b += '<path d="M' + fmt(cx) + ' ' + fmt(yy) + ' C' + fmt((left+right)/2) + ' ' + fmt(yy) + ' ' +
           fmt((left+right)/2) + ' ' + fmt(position) + ' ' + fmt(right) + ' ' + fmt(position) +
           '" fill="none" stroke="' + t.accent + '" stroke-width=".95" stroke-opacity=".58"/>';
       }
     }
-    rows.forEach((v, i) => {
-      const yy = first + i * step, r = Math.sqrt(v.count / max) * ty.small * .4;
+    for (const {v,yy,labels} of positions) {
+      const r = Math.sqrt(v.count / max) * ty.small * .4;
       b += '<g><title>' + esc(v.name + ' · ' + num(v.count)) + '</title>' +
-        dot(right, yy, r, t.alt, .82) + fitText(right + g.close, yy + ty.note * .32, v.name.slice(v.owner.length + 1), ty.note, t.ink,
-          w - p - right - ty.note * 2.8) + text(w - p, yy + ty.note * .32, num(v.count), ty.note, t.muted, {anchor:'end'}) + '</g>';
-    });
-    y = first + rows.length * step;
+        dot(right, yy, r, t.alt, .82) + (r ? dot(right-r*.2,yy-r*.25,r*.22,t.strong,.7):'') +
+        labelLines(labels,right+g.close,yy+ty.note*.32-(labels.length-1)*g.noteLead/2,ty.note,t.ink,g.noteLead) +
+        text(w-p,yy+ty.note*.32,num(v.count),ty.note,t.muted,{anchor:'end'})+'</g>';
+    }
+    y = cursor;
     b += fitText(p, y + ty.note, tr('Node area ∝ recorded contributions · links identify repository ownership', '节点面积 ∝ 已记录贡献量 · 连线表示仓库归属'), ty.note, t.muted, inner);
     y += ty.note + g.group;
   };

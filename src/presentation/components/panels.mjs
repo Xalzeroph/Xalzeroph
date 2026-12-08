@@ -59,7 +59,8 @@ export function createPanelRenderer(model, assets) {
     );
     b += head.b;
     y = head.y;
-    const groups = mobile ? 2 : 3,
+    const minCard = Math.max(ty.label * 9, ...['Stars','Forks','Watch'].map(v=>labelUnits(v)*ty.small*3+4*g.close));
+    const groups = Math.max(1, Math.min(R.length || 1, Math.floor((inner+g.gutter)/(minCard+g.gutter)))),
       gap = g.gutter,
       cardW = (inner - (groups - 1) * gap) / groups;
     const measures = [
@@ -68,13 +69,17 @@ export function createPanelRenderer(model, assets) {
       ['subscribers', 'Watch', '订阅'],
     ];
     const maxCount = Math.max(1, ...R.flatMap((r) => measures.map(([k]) => Number(r[k] || 0)))),
-      height = mobile ? 90 : 110;
+      height = ty.title * 3;
+    const intervals = Math.max(1,Math.floor(height/(g.noteLead+g.fine)));
+    const rawStep = Math.max(1,maxCount/intervals), magnitude = 10**Math.floor(Math.log10(rawStep));
+    const tickStep = magnitude*[1,2,5,10].find(v=>v*magnitude>=rawStep);
+    const ticks = Array.from({length:Math.floor(maxCount/tickStep)+1},(_,i)=>i*tickStep);
     for (let i = 0; i < R.length; i += groups) {
       const group = R.slice(i, i + groups),
         items = group.map((r, j) => ({
           r,
           x: w / 2 + (j - (group.length - 1) / 2) * (cardW + gap),
-          names: split(r.name, (cardW - 12) / ty.label),
+          names: split(r.name, (cardW - 2*g.close) / ty.label, labelUnits),
         }));
       const namesH = Math.max(...items.map((v) => v.names.length)) * g.labelLead,
         base = y + namesH + height + g.group;
@@ -83,12 +88,18 @@ export function createPanelRenderer(model, assets) {
           anchor: 'middle',
           weight: 600,
         });
+        const railLeft=x-cardW*.46, railRight=x+cardW*.46;
+        for (const value of ticks) {
+          const yy=base-height*value/maxCount;
+          b += line(railLeft,yy,railRight,yy,t.line,editorialMaterial.stroke/2,editorialMaterial.innerOpacity) +
+            text(railLeft,yy-g.fine,num(value),ty.small,t.muted);
+        }
         for (const [j, [k, en, zh]] of measures.entries()) {
-          const xx = x + (j - 1) * cardW * 0.3,
+          const xx = x + (j - 1) * cardW * 0.27,
             v = Number(r[k] || 0),
             h = (height * v) / maxCount,
             yy = base - h;
-          if (v && j === 0) b += isometricCube(xx, yy, 15, 7, h, t);
+          if (v && j === 0) b += isometricCube(xx, yy, ty.small*.65, ty.small*.28, h, t);
           if (v && j === 1)
             b +=
               '<g stroke="' +
@@ -198,12 +209,13 @@ export function createPanelRenderer(model, assets) {
     }
     y += barHeight + g.fine + ty.small + g.group;
     const share = v => v.percent > 0 && v.percent < .01 ? '<0.01%' : Number(v.percent).toFixed(2) + '%';
-    const valueW = Math.max(ty.note * 3, ...langs.map(v => units(share(v)) * ty.note)) + g.close;
-    const minW = Math.max(ty.label * 5, ...langs.map(v => units(v.name) * ty.label)) + valueW + 3*g.close;
+    const valueW = Math.max(ty.note * 3, ...langs.map(v => labelUnits(share(v)) * ty.note)) + g.close;
+    const minW = Math.max(ty.label * 5, ...langs.map(v => labelUnits(v.name) * ty.label)) + valueW + 3*g.close;
     const cols = Math.max(1, Math.min(langs.length || 1, Math.floor(inner / minW))), cw = inner / cols;
     for (const [i, v] of langs.entries()) {
       const x = p + (i % cols) * cw, yy = y + ty.label + Math.floor(i / cols) * g.labelLead;
-      b += dot(x + g.fine, yy - ty.label*.32, ty.small*.25, palette[v.name] || '#a3a3a3') +
+      const cy=yy-ty.label*.32, radius=ty.small*.27, pigment=palette[v.name] || '#a3a3a3';
+      b += dot(x + g.fine, cy, radius, pigment) + dot(x+g.fine-radius*.2,cy-radius*.25,radius*.22,t.strong,.48) +
         fitText(x + 2*g.close, yy, v.name, ty.label, t.ink, cw-valueW-3*g.close) +
         text(x + cw-g.close, yy, share(v), ty.note, t.muted, {anchor:'end',weight:600});
     }
@@ -412,8 +424,8 @@ export function createPanelRenderer(model, assets) {
       T(l, 'Shared dependencies', '共同依赖'),
       T(
         l,
-        'Each metal bus is one package; its terminals name repositories declaring it. These are shared declarations, not repository calls.',
-        '每条金属总线对应一个依赖包，接点标明声明它的仓库，不表示仓库间调用。',
+        'Each bus is one dependency; terminals are declaring repositories. Rail length follows label layout, not dependency strength.',
+        '每条总线表示一个依赖包，接点表示声明它的仓库。轨道长度由排版决定，不表示依赖强度。',
       ),
     );
     let y = m.y,
@@ -451,8 +463,8 @@ export function createPanelRenderer(model, assets) {
       for (const row of bands) {
         const width = row.reduce((sum,v)=>sum+v.width,0);
         const rail = y + g.fine, h = ty.note*.30;
-        b += reliefBar(p, rail, width, h, t.accent, t, 'url(#dependency-alloy)');
-        let x=p, maxLines=1;
+        b += reliefBar(p, rail, inner, h, t.accent, t, 'url(#dependency-alloy)');
+        let x=p+(inner-width)/2, maxLines=1;
         for (const v of row) {
           const cx=x+v.width/2, labels=split(v.name,(v.width-2*g.close)/ty.note,labelUnits);
           maxLines=Math.max(maxLines,labels.length);
@@ -465,6 +477,10 @@ export function createPanelRenderer(model, assets) {
         y=rail+h+g.close+maxLines*g.noteLead+g.group;
       }
       y += g.close;
+    }
+    if (P.projectGraph.repositoryDependencies.length) {
+      b += text(p,y+ty.label,T(l,'Declared repository dependencies','已声明的仓库依赖'),ty.label,t.ink,{weight:650});
+      y+=g.labelLead+g.close;
     }
     for (const edge of P.projectGraph.repositoryDependencies) {
       const ls = split(edge.source + ' → ' + edge.target + ' · ' + edge.package, inner / ty.label);
@@ -484,8 +500,8 @@ export function createPanelRenderer(model, assets) {
       T(l, 'Source code structure', '源码结构'),
       T(
         l,
-        'Rows are source directories; columns are targets. Stronger fills indicate more resolved module references, not runtime calls.',
-        '行表示引用来源目录，列表示目标目录；填色越强，已解析模块引用越多，不表示运行时调用。',
+        'Rows are importing directories; columns are referenced directories. Contact area is proportional to resolved reference count within this matrix.',
+        '行表示引用来源目录，列表示目标目录；接点面积与本矩阵中的已解析引用次数成正比。',
       ),
     );
     let y = m.y,
@@ -525,7 +541,8 @@ export function createPanelRenderer(model, assets) {
           inner * 0.38,
           Math.max(...names.map((s) => units(s) * ty.note)) + g.close,
         );
-        const size = Math.min((inner - rail) / names.length, ty.label * 1.2);
+        const size = Math.min((inner - rail) / names.length, ty.label * 1.65);
+        const gap = Math.min(g.fine,size*.12);
         const left = p + Math.max(rail, (inner - names.length * size + rail) / 2),
           top = y;
         for (const [i, a] of names.entries()) {
@@ -542,26 +559,19 @@ export function createPanelRenderer(model, assets) {
             const v = byPair.get(a + '\0' + z) || 0,
               x = left + j * size,
               yy = top + i * size;
-            b +=
-              '<rect x="' +
-              fmt(x) +
-              '" y="' +
-              fmt(yy) +
-              '" width="' +
-              fmt(Math.max(1, size - 2)) +
-              '" height="' +
-              fmt(Math.max(1, size - 2)) +
-              '" rx="2" fill="' +
-              (v ? t.accent : t.line) +
-              '" opacity="' +
-              fmt(v ? 0.23 + 0.77 * Math.sqrt(v / mx) : 0.12) +
-              '"><title>' +
-              esc(a + ' → ' + z + ' · ' + num(v)) +
-              '</title></rect>';
+            const side = size - gap, cx = x + side/2, cy = yy + side/2;
+            b += '<g><title>' + esc(a + ' → ' + z + ' · ' + num(v)) + '</title>' +
+              rect(x,yy,side,side,t.line,.12,gap/2);
+            if (v) {
+              const contact = (side - gap) * Math.sqrt(v/mx);
+              b += rect(cx-contact/2,cy-contact/2,contact,contact,t.accent,.87,Math.min(gap/2,contact/6)) +
+                line(cx-contact/2,cy-contact/2,cx+contact/2,cy-contact/2,t.strong,Math.min(editorialMaterial.stroke/2,contact/5),.6);
+            }
+            b += '</g>';
             if (v && size >= ty.small * 1.2)
               b += text(
                 x + size / 2,
-                yy + size * 0.68,
+                cy + Math.min(ty.small, size * 0.46)*.32,
                 num(v),
                 Math.min(ty.small, size * 0.46),
                 t.ink,
@@ -643,7 +653,7 @@ export function createPanelRenderer(model, assets) {
       span = Math.max(1, last - first);
     const left = p + ty.note * 3.0,
       right = w - p - ty.note * 2.8,
-      height = ty.title * 1.25;
+      height = ty.title * 1.75;
     const X = (v) =>
       first === last
         ? (left + right) / 2
@@ -671,16 +681,11 @@ export function createPanelRenderer(model, assets) {
       for (const v of samples) {
         const x = X(v.date),
           yy = bottom - (height * v[key]) / max;
-        b +=
-          '<circle cx="' +
-          fmt(x) +
-          '" cy="' +
-          fmt(yy) +
-          '" r="3.5" fill="' +
-          t.accent +
-          '"><title>' +
-          esc(v.date + ' · ' + num(v[key])) +
-          '</title></circle>';
+        const radius = Math.min(ty.small*.25,(right-left)/Math.max(1,samples.length*2));
+        b += '<g><title>' + esc(v.date + ' · ' + num(v[key])) + '</title>' +
+          line(x,bottom,x,yy,t.accent,editorialMaterial.stroke/2,editorialMaterial.edgeOpacity*.5) +
+          dot(x,yy,radius,t.accent) +
+          dot(x-radius*.2,yy-radius*.2,radius*.22,t.strong,.65) + '</g>';
       }
       y = bottom + g.group + g.close;
     }
@@ -724,7 +729,8 @@ export function createPanelRenderer(model, assets) {
       if (Number.isFinite(Date.parse(r.pushedAt)) && Number.isFinite(Date.parse(r.createdAt))) {
         const a = timelineX(r.createdAt),
           z = timelineX(r.pushedAt);
-        b += line(a, y, z, y, t.accent, 3, 0.9) + dot(a, y, 3.4, t.accent) + dot(z, y, 3.4, t.accent);
+        const h=ty.small*.35;
+        b += reliefBar(a,y-h/2,Math.max(0,z-a),h,t.accent,t) + dot(a,y,h*.62,t.accent) + dot(z,y,h*.62,t.strong);
       }
       for (const v of releases.get(r.name) || []) {
         const qd = Date.parse(v.published_at);
