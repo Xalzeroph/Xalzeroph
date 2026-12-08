@@ -94,13 +94,6 @@ export function createRenderModel(D, observedHistory) {
     C.contributorPortfolio.projects.map((v) => [v.repository.toLowerCase(), v]),
   );
   const now = D.now;
-  const resourceLanguages = [
-    ...new Set(
-      [...P.works.items, ...C.contributorPortfolio.projects, ...(I.pinnedRepositories || [])]
-        .map((v) => v.language)
-        .filter(Boolean),
-    ),
-  ].sort();
   const topologyNodes = P.projectGraph.nodes.filter(
     (node) => node.references && repoByName.has(node.id),
   );
@@ -128,7 +121,6 @@ export function createRenderModel(D, observedHistory) {
     latestReleaseByRepo,
     contributorByRepo,
     now,
-    resourceLanguages,
     topologyNodes,
     healthRows,
     contributorRows,

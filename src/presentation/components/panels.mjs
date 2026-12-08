@@ -29,8 +29,8 @@ import { renderDataPanel, activityComparison } from './analytics.mjs';
 export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory } = model;
   const { png } = assets;
-  async function impact(l, theme, mobile) {
-    const d = design(theme, mobile, 'impact'),
+  async function impact(l, theme, mobile, quoteDepth) {
+    const d = design(theme, mobile, 'impact', quoteDepth),
       { w, p, t, ty, g, inner } = d,
       tot = R.reduce((a,r)=>({stars:a.stars+Number(r.stars||0),forks:a.forks+Number(r.forks||0),subscribers:a.subscribers+Number(r.subscribers||0)}),{stars:0,forks:0,subscribers:0});
     const metrics = [
@@ -172,8 +172,8 @@ export function createPanelRenderer(model, assets) {
       b,
     );
   }
-  async function sourceCompositionArt(l, theme, mobile) {
-    const d = design(theme, mobile, 'systems'),
+  async function sourceCompositionArt(l, theme, mobile, quoteDepth) {
+    const d = design(theme, mobile, 'systems', quoteDepth),
       { w, p, t, ty, g, inner } = d,
       total = D.languages.reduce((sum, v) => sum + v.bytes, 0),
       langs = D.languages.map(v => ({...v, percent: total ? 100 * v.bytes / total : 0})),
@@ -225,8 +225,8 @@ export function createPanelRenderer(model, assets) {
     y += Math.ceil(langs.length / cols)*g.labelLead + g.close;
     return svg(w, Math.ceil(y), T(l, 'Programming languages', '编程语言'), b);
   }
-  function topicAtlas(rows, l, theme, mobile) {
-    const d = design(theme, mobile, 'knowledge'), { w, p, t, ty, g, inner } = d;
+  function topicAtlas(rows, l, theme, mobile, quoteDepth) {
+    const d = design(theme, mobile, 'knowledge', quoteDepth), { w, p, t, ty, g, inner } = d;
     const m = measureText(d, l, ty.heading + g.close, detailLabel(l, 'knowledge'),
       T(l, 'Additional inferred topics grouped by their associated source repositories. These are associations, not expertise scores.',
         '按关联源仓库分组的其余推断研究主题。关联不代表能力评分。'));
@@ -265,8 +265,8 @@ export function createPanelRenderer(model, assets) {
     }
     return svg(w, Math.ceil(y+g.close), detailLabel(l,'knowledge'), b);
   }
-  function dependencyMosaic(rows, l, theme, mobile) {
-    const d = design(theme, mobile, 'systems'),
+  function dependencyMosaic(rows, l, theme, mobile, quoteDepth) {
+    const d = design(theme, mobile, 'systems', quoteDepth),
       { w, p, t, ty, g, inner } = d,
       { r, tokens, declarations } = rows[0];
     const m = measureText(
@@ -358,13 +358,13 @@ export function createPanelRenderer(model, assets) {
     }
     return svg(w, Math.ceil(y + g.close), r.name, b);
   }
-  function detailArt(id, rows, l, theme, mobile) {
+  function detailArt(id, rows, l, theme, mobile, quoteDepth) {
     return id === 'knowledge'
-      ? topicAtlas(rows, l, theme, mobile)
-      : dependencyMosaic(rows, l, theme, mobile);
+      ? topicAtlas(rows, l, theme, mobile, quoteDepth)
+      : dependencyMosaic(rows, l, theme, mobile, quoteDepth);
   }
-  function healthArt(l, theme, mobile) {
-    const d = design(theme, mobile, 'health'),
+  function healthArt(l, theme, mobile, quoteDepth) {
+    const d = design(theme, mobile, 'health', quoteDepth),
       { w, p, t, ty, g, inner } = d;
     const m = measureText(
       d,
@@ -409,8 +409,8 @@ export function createPanelRenderer(model, assets) {
     return svg(w, Math.ceil(y), T(l, 'Workflow status', '工作流状态'), b);
   }
 
-  function typedRelations(l, theme, mobile) {
-    const d = design(theme, mobile, 'systems'),
+  function typedRelations(l, theme, mobile, quoteDepth) {
+    const d = design(theme, mobile, 'systems', quoteDepth),
       { w, p, t, ty, g, inner } = d;
     const counts = new Map();
     for (const edge of P.projectGraph.dependencyDeclarations) {
@@ -493,8 +493,8 @@ export function createPanelRenderer(model, assets) {
     return svg(w, Math.ceil(y + g.close), T(l, 'Shared dependencies', '共同依赖'), b);
   }
 
-  function sourceReferencePanel(l, theme, mobile, node) {
-    const d = design(theme, mobile, 'systems'),
+  function sourceReferencePanel(l, theme, mobile, node, quoteDepth) {
+    const d = design(theme, mobile, 'systems', quoteDepth),
       { w, p, t, ty, g, inner } = d;
     const m = measureText(
       d,
@@ -628,10 +628,10 @@ export function createPanelRenderer(model, assets) {
     }
     return svg(w, Math.ceil(y + g.close), T(l, 'Module references', '模块引用关系'), b);
   }
-  function historyOverview(l, theme, mobile, kind = 'repositories') {
+  function historyOverview(l, theme, mobile, kind = 'repositories', quoteDepth) {
     const domain = kind === 'community' ? 'impact' : kind === 'topics' ? 'knowledge' : 'evolution';
     const title = kind === 'community' ? T(l, 'Community history', '社区历史') : kind === 'topics' ? T(l, 'Research topic history', '研究主题历史') : T(l, 'Project history', '项目发展历史');
-    const d = design(theme, mobile, domain),
+    const d = design(theme, mobile, domain, quoteDepth),
       { w, p, t, ty, g, inner } = d;
     const m = measureText(
       d,
@@ -766,8 +766,8 @@ export function createPanelRenderer(model, assets) {
     return svg(w, Math.ceil(y), title, b);
   }
 
-  function impactOverview(l, theme, mobile) {
-    const d = design(theme, mobile, 'impact'),
+  function impactOverview(l, theme, mobile, quoteDepth) {
+    const d = design(theme, mobile, 'impact', quoteDepth),
       { w, p, t, ty, g, inner } = d,
       A = P.analytics;
     const rows = [
@@ -792,8 +792,8 @@ export function createPanelRenderer(model, assets) {
     return svg(w, Math.ceil(y - g.headingLead + g.close), T(l, 'Community', '社区'), b);
   }
 
-  const dataPanel = (kind, l, theme, mobile, domain) =>
-    renderDataPanel(kind, D, l, theme, mobile, design(theme, mobile, domain));
+  const dataPanel = (kind, l, theme, mobile, domain, quoteDepth) =>
+    renderDataPanel(kind, D, l, theme, mobile, design(theme, mobile, domain, quoteDepth));
   return {
     impact,
     sourceCompositionArt,
@@ -802,7 +802,7 @@ export function createPanelRenderer(model, assets) {
     typedRelations,
     sourceReferencePanel,
     historyOverview,
-    activityComparison: (l, t, m) => activityComparison(D, l, t, m, design(t, m, 'evolution')),
+    activityComparison: (l, t, m, depth) => activityComparison(D, l, t, m, design(t, m, 'evolution', depth)),
     impactOverview,
     dataPanel,
   };

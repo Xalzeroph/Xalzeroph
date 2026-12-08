@@ -28,7 +28,6 @@ import {
   anchor,
   semanticLink,
   semanticItem,
-  iconLabel,
   inlineFields,
   inlineRows,
   sourceTreeUrl,
@@ -61,7 +60,6 @@ export function createNativeRenderer(model) {
       latestReleaseByRepo,
       contributorByRepo,
       now,
-      resourceLanguages,
       healthRows,
       contributorRows,
     } = model;
@@ -438,10 +436,27 @@ export function createNativeRenderer(model) {
   }
   // Compact native resource entries: each record owns all its links and metadata.
   // No linked image, detached action rail, fixed card height or layout table.
-  const languageKey = (language) =>
-    'language-dot-' + hash(language).slice(0, 16);
-  const resourceMetadataItem = (art, label, href = '', title = '') =>
-    semanticLink(iconLabel(art,esc(label).replace(/\s+/g,'&nbsp;')), href, title);
+  const metadataAssets = new Map();
+  // One atomic image per visual metric, independent of its destination or
+  // resource. Identical values reuse the same two theme assets.
+  function resourceMetadataItem(glyph, label, href = '', title = '', pigment = null) {
+    const { iconSize, bodySize, lineBox, resourceTitleGap } = PROFILE_NATIVE_LAYOUT;
+    const width = Math.ceil(iconSize + resourceTitleGap + labelUnits(label)*bodySize);
+    const v = { glyph, label, pigment, linked: Boolean(href), width };
+    const key = 'resource-meta-' + hash(JSON.stringify(v)).slice(0,16);
+    metadataAssets.set(key,v);
+    return semanticLink(nativeArt(key, label, width, lineBox),href,title);
+  }
+  function metadataArt(v, theme) {
+    const { iconSize, bodySize, lineBox, resourceTitleGap, languageDotRadius } = PROFILE_NATIVE_LAYOUT;
+    const p = nativePalette[theme], cy = lineBox/2;
+    const mark = v.pigment
+      ? dot(iconSize/2,cy,languageDotRadius,v.pigment)
+      : octicon(v.glyph,0,cy-iconSize/2,iconSize,p[iconTone[v.glyph] || 'muted']);
+    const x = iconSize + resourceTitleGap;
+    return svg(v.width,lineBox,v.label,mark + text(x,cy+bodySize*.35,v.label,bodySize,
+      v.linked?p.link:p.ink,{length:labelUnits(v.label)*bodySize}));
+  }
   const isRepo = (v) => v.kind === 'project' || v.kind === 'contribution';
   const isHubWork = (v) => ['model', 'dataset', 'space'].includes(v.kind);
   // Resource headings share a single optical coordinate system. GitHub's native
@@ -527,12 +542,13 @@ export function createNativeRenderer(model) {
     }
     return svg(width, height, v.label + (v.state ? ' · ' + v.state : ''), body);
   }
-  function resourceHeading(glyph, label, href, state, kind, domain = 'systems') {
+  function resourceHeading(glyph, label, href, state, kind, domain, quoteDepth) {
     const key =
       'resource-title-' +
       hash(JSON.stringify([glyph, label, state, kind, domain]))
         .slice(0, 16);
-    if (!resourceTitles.has(key)) resourceTitles.set(key, { glyph, label, state, kind, domain, quoteDepth: 0 });
+    const prior = resourceTitles.get(key);
+    if (!prior || prior.quoteDepth < quoteDepth) resourceTitles.set(key, { glyph, label, state, kind, domain, quoteDepth });
     const alt = label + (state ? ' · ' + state : '');
     const art = responsiveArt(key, alt);
     return '<div>' + semanticLink(art, href) + '</div>';
@@ -560,7 +576,7 @@ export function createNativeRenderer(model) {
     supplement: ['package', 'Supplement', '补充材料'],
     related: ['link-external', 'Related work', '关联成果'],
   };
-  function academicMarkup(v, l) {
+  function academicMarkup(v, l, quoteDepth) {
     const t = (en, zh) => T(l, en, zh);
     const a = v.academic;
     const normalizeLabel = (value) => String(value || '').replace(/\s+/g, ' ').trim();
@@ -597,7 +613,7 @@ export function createNativeRenderer(model) {
       else if (!id.url) actions.push(semanticItem('tag', id.type.toUpperCase() + ': ' + id.value));
     }
     return [
-      resourceHeading(resourceIcon(v), v.title, v.url, '', v.kind),
+      resourceHeading(resourceIcon(v), v.title, v.url, '', v.kind, 'systems', quoteDepth),
       authorLine ? '<div>' + authorLine + '</div>' : '',
       venue ? '<div><em>' + esc(venue) + '</em></div>' : '',
       detailsLine ? '<div>' + esc(detailsLine) + '</div>' : '',
@@ -608,8 +624,8 @@ export function createNativeRenderer(model) {
     ].filter(Boolean).join('\n');
   }
   // Keep the description directly below its heading, even when disclosed.
-  function resourceMarkup(v, l, links) {
-    if (v.kind === 'publication') return academicMarkup(v, l);
+  function resourceMarkup(v, l, links, quoteDepth) {
+    if (v.kind === 'publication') return academicMarkup(v, l, quoteDepth);
     const t = (en, zh) => T(l, en, zh),
       repo = isRepo(v),
       hub = isHubWork(v);
@@ -625,23 +641,16 @@ export function createNativeRenderer(model) {
         ? T(l, ...workTypes.find((x) => x[0] === v.kind).slice(1))
         : '';
     const domain = v.kind === 'contribution' ? 'relations' : 'systems';
-    const title = resourceHeading(glyph, v.title, v.url, state, v.kind, domain);
+    const title = resourceHeading(glyph, v.title, v.url, state, v.kind, domain, quoteDepth);
     const fields = [], reception = [], references = [];
     if (v.language)
       fields.push(
-        resourceMetadataItem(
-          nativeArt(
-            languageKey(v.language),
-            '',
-            PROFILE_NATIVE_LAYOUT.iconSize,
-            PROFILE_NATIVE_LAYOUT.iconSize,
-          ),
-          v.language,
-        ),
+        resourceMetadataItem('file',v.language,'','',
+          D.visualModel.languageColorAuthority?.colors?.[v.language] || '#818181'),
       );
     const metric = (icon, value, label, href = '') => {
       if (value == null) return;
-      reception.push(resourceMetadataItem(nativeIcon(icon), num(value), href, label));
+      reception.push(resourceMetadataItem(icon, num(value), href, label));
     };
     // Match native repository cards: the metric itself opens its source.
     if (repo) {
@@ -650,12 +659,12 @@ export function createNativeRenderer(model) {
     }
     if (hub) {
       if (v.downloads != null)
-        reception.push(resourceMetadataItem(nativeIcon('download'), num(v.downloads) + ' ' + t('downloads', '下载')));
+        reception.push(resourceMetadataItem('download', num(v.downloads) + ' ' + t('downloads', '下载')));
       if (v.likes != null)
-        reception.push(resourceMetadataItem(nativeIcon('heart'), num(v.likes) + ' ' + t('likes', '点赞')));
+        reception.push(resourceMetadataItem('heart', num(v.likes) + ' ' + t('likes', '点赞')));
     }
     if (v.license)
-      fields.push(semanticItem('law', v.license, repo && v.license !== 'NOASSERTION' ? 'https://spdx.org/licenses/' + encodeURIComponent(v.license) + '.html' : ''));
+      fields.push(resourceMetadataItem('law', v.license, repo && v.license !== 'NOASSERTION' ? 'https://spdx.org/licenses/' + encodeURIComponent(v.license) + '.html' : ''));
     fields.push(...new Set((v.metadata || []).filter(Boolean).map(esc)));
     if (v.kind === 'project' && now.building?.repository === v.title)
       fields.push(semanticItem('clock', t('Last push', '最近推送') + ' ' + date(now.building.pushedAt)));
@@ -677,11 +686,11 @@ export function createNativeRenderer(model) {
     let description = String(v.description || '')
       .replace(/\s+/g, ' ')
       .trim();
-    const descLines = split(description, resourceTitleCapacity('desktop',1)/PROFILE_NATIVE_LAYOUT.bodySize, labelUnits);
+    const descLines = split(description, resourceTitleCapacity('desktop',quoteDepth)/PROFILE_NATIVE_LAYOUT.bodySize, labelUnits);
     const compact = descLines.length <= PROFILE_RESOURCE_DENSITY.descriptionVisibleLines;
     // Separate technical identity from reception and navigation; preserve every
     // underlying link and use a single row when the measured content is short.
-    const metadata = inlineRows([fields,reception,references],resourceTitleCapacity('mobile',1));
+    const metadata = inlineRows([fields,reception,references],resourceTitleCapacity('mobile',quoteDepth));
     let excerptEnd = 0;
     if (!compact) for (const line of descLines.slice(0, PROFILE_RESOURCE_DENSITY.descriptionVisibleLines))
       excerptEnd = description.indexOf(line, excerptEnd) + line.length;
@@ -709,18 +718,20 @@ export function createNativeRenderer(model) {
   }
   function resourceCollection(items, l, links) {
     const columns = [{ label: '', width: '100%', valign: 'top' }];
-    return items
+    if (!items.length) return '';
+    return ({quoteDepth}) => items
       .map((v) =>
-        nativeTable(columns, [{ rows: [[resourceMarkup(v, l, links(v, l))]] }], { header: false }),
+        nativeTable(columns, [{ rows: [[resourceMarkup(v, l, links(v, l), quoteDepth)]] }], { header: false }),
       )
       .join('\n\n');
   }
   function achievementGrid() {
     if (!D.achievements.length) return '';
+    return ({quoteDepth}) => {
     const n = PROFILE_NATIVE_LAYOUT;
     const items = D.achievements.map(a=>({ ...a, label: a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : '') }));
     const width = Math.max(n.achievementSize, ...items.map(a=>Math.max(...a.label.split(/\s+/).map(v=>labelUnits(v)*n.bodySize)))) + 2*n.cellPadding;
-    const cols = Math.max(1,Math.min(items.length,Math.floor(resourceTitleCapacity('mobile',1)/width)));
+    const cols = Math.max(1,Math.min(items.length,Math.floor(resourceTitleCapacity('mobile',quoteDepth)/width)));
     const rows = [];
     for (let i=0;i<items.length;i+=cols) rows.push(items.slice(i,i+cols).map(a=>{
       const art = '<img src="' + esc(a.imageUrl) + '" width="' + n.achievementSize +
@@ -728,6 +739,7 @@ export function createNativeRenderer(model) {
       return semanticLink(art+'<br>'+esc(a.label),a.url,a.label);
     }));
     return nativeTable(Array.from({length:cols},()=>({label:'',align:'center'})),[{rows}],{header:false});
+    };
   }
   function workCatalog(l) {
     const collection = (items) => resourceCollection(items, l, relatedWorkLinks);
@@ -855,35 +867,9 @@ export function createNativeRenderer(model) {
     return rows.length ? recordList(rows, l, '', 'file', 'reception', 'impact') : '';
   }
 
-  function observeDocument(document) {
-    for (const {start, end, quoteDepth} of document.fragments) {
-      for (const match of document.markup.slice(start, end).matchAll(/\b(resource-title-[a-f0-9]+)-(?:mobile|desktop)-(?:light|dark)\.svg/g)) {
-        const title = resourceTitles.get(match[1]);
-        if (title) title.quoteDepth = Math.max(title.quoteDepth, quoteDepth);
-      }
-    }
-  }
   function* semanticAssets(theme) {
-    for (const language of resourceLanguages) {
-      const color =
-        D.visualModel.languageColorAuthority?.colors?.[language] || nativePalette[theme].muted;
-      yield [
-        languageKey(language) + '-' + theme + '.svg',
-        color,
-        () =>
-          svg(
-            PROFILE_NATIVE_LAYOUT.iconSize,
-            PROFILE_NATIVE_LAYOUT.iconSize,
-            language,
-            dot(
-              PROFILE_NATIVE_LAYOUT.iconSize / 2,
-              PROFILE_NATIVE_LAYOUT.iconSize / 2,
-              PROFILE_NATIVE_LAYOUT.languageDotRadius,
-              color,
-            ),
-          ),
-      ];
-    }
+    for (const [key,v] of metadataAssets)
+      yield [key+'-'+theme+'.svg', [v,nativePalette[theme]], () => metadataArt(v,theme)];
     for (const [key, v] of barAssets)
       yield [key + '-' + theme + '.svg', v, () => dataBarArt(v, theme)];
     for (const [key, v] of resourceTitles)
@@ -911,6 +897,5 @@ export function createNativeRenderer(model) {
     eventTimeline,
     receptionPanel,
     semanticAssets,
-    observeDocument,
   };
 }

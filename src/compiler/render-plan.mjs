@@ -11,9 +11,14 @@ import { PROFILE_SECTIONS, ACTIVITY_RESIDENT } from '../domain/profile/sections.
 import { panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
 import { chapterAnalysisSurfaces, renderChapterAnalysis } from '../presentation/components/chapter-analytics.mjs';
-export function createRenderPlan({ model, identity, panels, native, rails, sources, signatures }) {
+export function createRenderPlan({ model, identity, panels, native, rails, sources, signatures, documents }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
   const jobs = [];
+  const depths = new Map();
+  for (const [,doc] of documents) for (const {start,end,quoteDepth} of doc.fragments) {
+    for (const match of doc.markup.slice(start,end).matchAll(/\b(?:srcset|src)="\.\/assets\/atelier\/([^" ]+\.svg)"/g))
+      depths.set(match[1],Math.max(depths.get(match[1])??0,quoteDepth));
+  }
   const names = new Map(R.map((v) => [v.name, v.fullName.toLowerCase()]));
   const known = new Set([
     ...names.values(),
@@ -44,13 +49,14 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     const key = hash(JSON.stringify(data)),
       repositories = references(data);
     for (const theme of THEMES) {
-      const input = hash(JSON.stringify([key, external?.[theme]]));
       for (const viewport of VIEWPORTS)
         for (const locale of LOCALES) {
           const mobile = viewport === 'mobile';
           const name = variantName(
             typeof stem === 'function' ? stem(locale) : stem + '-' + locale, viewport, theme,
           );
+          const quoteDepth = depths.get(name) ?? 0;
+          const input = hash(JSON.stringify([key, external?.[theme], quoteDepth]));
           jobs.push({
             name,
             signature,
@@ -58,7 +64,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             repositories,
             resident,
             render: async () => {
-              const content = await render(locale, theme, mobile);
+              const content = await render(locale, theme, mobile, quoteDepth);
               return domain ? panelFrame(content, theme, domain) : content;
             },
           });
@@ -83,12 +89,12 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     surface(signatures.panels,
       (l) => 'source-topology-' + l + '-' + (i + 1),
       [node.id, node.references],
-      (l, t, m) => panels.sourceReferencePanel(l, t, m, node),
+      (l, t, m, depth) => panels.sourceReferencePanel(l, t, m, node, depth),
       'systems',
     );
-  surface(signatures.panels, 'history-overview', [observedHistory, R, D.releases], panels.historyOverview, 'evolution');
-  surface(signatures.panels, 'topic-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'topics'), 'knowledge');
-  surface(signatures.panels, 'community-history', observedHistory, (l, t, m) => panels.historyOverview(l, t, m, 'community'), 'impact');
+  surface(signatures.panels, 'history-overview', [observedHistory, R, D.releases], (l,t,m,depth) => panels.historyOverview(l,t,m,'repositories',depth), 'evolution');
+  surface(signatures.panels, 'topic-history', observedHistory, (l, t, m, depth) => panels.historyOverview(l, t, m, 'topics', depth), 'knowledge');
+  surface(signatures.panels, 'community-history', observedHistory, (l, t, m, depth) => panels.historyOverview(l, t, m, 'community', depth), 'impact');
   surface(signatures.panels,
     'impact-overview',
     [
@@ -116,19 +122,19 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
       P.analytics.technologies,
       P.projectGraph.nodes.map(({ id, technologies }) => [id, technologies]),
     ],
-    (l, t, m) => panels.dataPanel('knowledge', l, t, m, 'knowledge'),
+    (l, t, m, depth) => panels.dataPanel('knowledge', l, t, m, 'knowledge', depth),
     'knowledge',
   );
   surface(signatures.panels,
     'relations',
     [C.repositories, C.contributorPortfolio],
-    (l, t, m) => panels.dataPanel('collaboration', l, t, m, 'relations'),
+    (l, t, m, depth) => panels.dataPanel('collaboration', l, t, m, 'relations', depth),
     'relations',
   );
   surface(signatures.panels,
     'evolution',
     [D.contributions.current, D.contributions.previous],
-    (l, t, m) => panels.dataPanel('evolution', l, t, m, 'evolution'),
+    (l, t, m, depth) => panels.dataPanel('evolution', l, t, m, 'evolution', depth),
     'evolution',
     null,
     ACTIVITY_RESIDENT,
@@ -148,7 +154,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     sources.composition,
   );
   for (const analysis of chapterAnalysisSurfaces(model))
-    surface(signatures.panels, analysis.id, analysis.data, (l, t, m) => renderChapterAnalysis(analysis, l, t, m), analysis.domain);
+    surface(signatures.panels, analysis.id, analysis.data, (l, t, m, depth) => renderChapterAnalysis(analysis, l, t, m, depth), analysis.domain);
   surface(signatures.brand, 'footer', null, identity.footer);
   surface(signatures.panels, 'health', P.analytics.workflowHealth, panels.healthArt, 'health');
   const maxTopic = Math.max(1, ...D.researchSignals.map((v) => v.score));
@@ -157,7 +163,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
       surface(signatures.panels,
         (l) => detailStem(id, l, i),
         [rows, id === 'knowledge' ? maxTopic : null],
-        (l, t, m) => panels.detailArt(id, rows, l, t, m),
+        (l, t, m, depth) => panels.detailArt(id, rows, l, t, m, depth),
         id === 'knowledge' ? 'knowledge' : 'systems',
       );
   for (const theme of THEMES) {

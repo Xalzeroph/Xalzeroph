@@ -20,9 +20,10 @@ const centered = (body) => '<p align="center">' + body + '</p>';
 function railMarkup(items, render) {
   return items.length ? centered(items.map(render).join(' &#8194; ')) : '';
 }
-const disclosureFrame = (name, open = false, mark = '', strong = true) => [
+const disclosureFrame = (name, open = false, mark = '', strong = true, count = null) => [
   '<details' + (open ? ' open' : '') + '>\n<summary>' +
-    (strong ? '<b>' + mark + esc(name) + '</b>' : mark + esc(name)) + '</summary>\n\n',
+    (strong ? '<b>' + mark + esc(name) + '</b>' : mark + esc(name)) +
+    (count == null ? '' : ' <sub>· ' + esc(num(count)) + '</sub>') + '</summary>\n\n',
   '\n\n</details>',
 ];
 const details = (name, body, { open = false } = {}) =>
@@ -112,13 +113,17 @@ function inlineRows(groups, capacity) {
   const rows = [];
   let row = '', width = 0;
   const gap = labelUnits(' \u2002 ')*PROFILE_NATIVE_LAYOUT.bodySize;
-  for (const group of groups) {
-    const content = inlineFields([...new Set(group)]);
-    if (!content) continue;
-    const extent = inlineWidth(content);
+  const push = (content, extent) => {
     if (row && width+gap+extent > capacity) {rows.push(row); row=''; width=0;}
     row = row ? inlineFields([row,content]) : content;
     width += extent + (width ? gap : 0);
+  };
+  for (const group of groups) {
+    const parts = [...new Set(group.filter(Boolean))];
+    if (!parts.length) continue;
+    const content = inlineFields(parts), extent = inlineWidth(content);
+    if (extent <= capacity) push(content, extent);
+    else for (const part of parts) push(part, inlineWidth(part));
   }
   if (row) rows.push(row);
   return rows.join('<br>');

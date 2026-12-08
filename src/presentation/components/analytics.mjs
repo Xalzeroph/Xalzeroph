@@ -241,60 +241,40 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     y += g.group;
     const scoreW = Math.max(labelUnits(tr('Repos','仓库数')), labelUnits(String(repos.length))) * ty.note + 2*g.close,
       minimumCell = ty.note + g.fine,
-      labelNeed = Math.max(ty.label*4, ...topics.flatMap(({v}) =>
+      labelNeed = Math.max(labelUnits(tr('Research topic','研究主题'))*ty.note, ...topics.flatMap(({v}) =>
         v.slug.split('-').map(word => labelUnits(word)*ty.label))) + 2*g.close,
-      labelW = Math.max(ty.label*4, Math.min(labelNeed, inner - scoreW - repos.length*minimumCell)),
-      cellW = (inner - labelW - scoreW) / Math.max(1, repos.length),
-      left = p + labelW;
-    b += text(p, y + ty.note, tr('Research topic', '研究主题'), ty.note, t.muted, { weight: 600 });
-    repos.forEach(
-      (r, i) =>
-        (b += text(left + cellW * (i + 0.5), y + ty.note, String(i + 1), ty.note, t.muted, {
-          anchor: 'middle',
-          weight: 650,
-        })),
-    );
-    b += text(w - p, y + ty.note, tr('Repos', '仓库数'), ty.note, t.muted, {
-      anchor: 'end',
-      weight: 600,
-    });
-    y += ty.note + g.close;
-    for (const [i, { v, memberships }] of topics.entries()) {
-      const ls = split(v.slug.replace(/-/g, ' '), (labelW - 2*g.close) / ty.label, labelUnits),
-        rh = Math.max(g.labelLead * ls.length, ty.label + g.group),
-        cy = y + rh / 2;
-      if (i % 2 === 0) b += rect(p, y, inner, rh, t.line, 0.055, 4);
-      b += ls.map((word, j) => text(p + g.fine,
-        cy - ((ls.length - 1) * g.labelLead) / 2 + ty.label * 0.33 + j*g.labelLead,
-        word, ty.label, t.ink, {weight:550, length: Math.min(labelW-2*g.close, labelUnits(word)*ty.label)})).join('');
-      repos.forEach((r, j) => {
-        const cx = left + cellW * (j + 0.5),
-          radius = Math.min(cellW * 0.28, ty.label * 0.33);
-        b += memberships.has(r.name)
-          ? rect(
-              cx - radius,
-              cy - radius,
-              2 * radius,
-              2 * radius,
-              t.accent,
-              0.92,
-              Math.min(4, radius * 0.3),
-            )
-          : rect(
-              cx - radius,
-              cy - radius,
-              2 * radius,
-              2 * radius,
-              t.line,
-              0.085,
-              Math.min(4, radius * 0.3),
-            );
+      stacked = labelNeed + scoreW + repos.length*minimumCell > inner,
+      labelW = stacked ? inner : labelNeed,
+      left = stacked ? p : p + labelW,
+      cellW = (w-p-scoreW-left) / Math.max(1,repos.length);
+    if (stacked) {
+      b += text(p, y + ty.note, tr('Research topic','研究主题'), ty.note,t.muted,{weight:600});
+      y += g.noteLead;
+    } else {
+      b += text(p, y + ty.note, tr('Research topic','研究主题'), ty.note,t.muted,{weight:600});
+    }
+    repos.forEach((r,i) =>
+      b += text(left+cellW*(i+.5),y+ty.note,String(i+1),ty.note,t.muted,{anchor:'middle',weight:650}));
+    b += text(w-p,y+ty.note,tr('Repos','仓库数'),ty.note,t.muted,{anchor:'end',weight:600});
+    y += ty.note+g.close;
+    for (const [i,{v,memberships}] of topics.entries()) {
+      const ls = split(v.slug.replace(/-/g,' '),(labelW-2*g.close)/ty.label,labelUnits),
+        labelHeight = Math.max(1,ls.length)*g.labelLead,
+        cellHeight = ty.label+g.close,
+        rh = stacked ? labelHeight+cellHeight+g.fine : Math.max(labelHeight,ty.label+g.group),
+        cy = stacked ? y+labelHeight+cellHeight/2 : y+rh/2,
+        baseline = stacked ? y+ty.label : cy-(ls.length-1)*g.labelLead/2+ty.label*.33;
+      if(i%2===0)b+=rect(p,y,inner,rh,t.line,.055,4);
+      b+=ls.map((word,j)=>text(p+g.fine,baseline+j*g.labelLead,word,ty.label,t.ink,
+        {weight:550,length:Math.min(labelW-2*g.close,labelUnits(word)*ty.label)})).join('');
+      let count=0;
+      repos.forEach((r,j)=>{
+        const cx=left+cellW*(j+.5), radius=Math.min(cellW*.28,ty.label*.33), present=memberships.has(r.name);
+        if(present)count++;
+        b+=rect(cx-radius,cy-radius,2*radius,2*radius,present?t.accent:t.line,present?.92:.085,Math.min(4,radius*.3));
       });
-      b += text(w - p, cy + ty.note * 0.34, num(repos.filter(r => memberships.has(r.name)).length), ty.note, t.ink, {
-        anchor: 'end',
-        weight: 600,
-      });
-      y += rh;
+      b+=text(w-p,cy+ty.note*.34,num(count),ty.note,t.ink,{anchor:'end',weight:600});
+      y+=rh;
     }
     y += ty.heading + g.section;
     m = measureText(

@@ -3,9 +3,9 @@ import { T } from '../svg/primitives.mjs';
 import { disclosureFrame, groupBoundary, editorialMark } from './markup.mjs';
 
 // Branches own disclosure and semantic hierarchy; native leaves own their artwork.
-export function contentBranch(en, zh, children, open = true, role = null) {
+export function contentBranch(en, zh, children, open = true, role = null, count = null) {
   const parts = (Array.isArray(children) ? children : [children]).filter(Boolean);
-  return parts.length ? { en, zh, open, role, children: parts } : null;
+  return parts.length ? { en, zh, open, role, count, children: parts } : null;
 }
 
 // Emit markup and its semantic source ranges together, without reparsing chapter HTML.
@@ -29,17 +29,17 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
     }
   };
   const emit = (node, context) => {
-    if (typeof node === 'string') {
-      fragment(node, context);
+    if (typeof node !== 'object') {
+      fragment(typeof node === 'function' ? node(context) : node, context);
       return;
     }
     // Only structural branches own a rail. Leaf payloads (including native
     // card-internal disclosures) occupy the full remaining reading width.
-    const grouped = node.children.some(child => typeof child !== 'string');
+    const grouped = node.children.some(child => typeof child === 'object');
     const role = node.role ?? (context.depth === 0 ? 'branch' : null);
     const mark = role && context.domain ? editorialMark(context.domain, role) : '';
     const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open, mark,
-      grouped || context.depth === 0 || Boolean(node.role));
+      grouped || context.depth === 0 || Boolean(node.role), node.count);
     write(start);
     if (grouped) write(groupBoundary[0]);
     sequence(node.children, {

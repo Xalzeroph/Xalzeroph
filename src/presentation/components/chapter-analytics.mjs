@@ -22,8 +22,8 @@ const ordered = (rows) => rows.map(({ name, count }) => [name, count]);
 
 // All chart geometry follows the existing responsive typography, chapter ink and
 // frame. The relief is confined to marks; no separate dashboard surface.
-function plate(l, theme, mobile, domain, title, note) {
-  const d = design(theme, mobile, domain), { w, p, t, ty, g, inner } = d;
+function plate(l, theme, mobile, domain, title, note, quoteDepth) {
+  const d = design(theme, mobile, domain, quoteDepth), { w, p, t, ty, g, inner } = d;
   const tr = (en, zh) => T(l, en, zh);
   const head = measureText(d, l, ty.heading + g.close, title, note);
   let y = head.y, b = head.b;
@@ -283,7 +283,7 @@ export function chapterAnalysisSurfaces(model) {
     return { id, domain, data, en, zh };
   });
 }
-export function renderChapterAnalysis(surface, l, theme, mobile) {
+export function renderChapterAnalysis(surface, l, theme, mobile, quoteDepth) {
   const { id, domain, data: a, en, zh } = surface;
   const tr = (en, zh) => T(l, en, zh);
   const notes = {
@@ -298,7 +298,7 @@ export function renderChapterAnalysis(surface, l, theme, mobile) {
     'resource-reception': ['Platform-reported metrics · not cross-platform totals', '平台报告指标 · 不进行跨平台加总'],
     'adoption-analysis': ['Recorded snapshots of source repositories · no interpolation', '源仓库实际快照 · 不插值'],
   };
-  const p = plate(l, theme, mobile, domain, tr(en, zh), tr(...notes[id]));
+  const p = plate(l, theme, mobile, domain, tr(en, zh), tr(...notes[id]), quoteDepth);
   const m = (en, zh, value, detail) => [tr(en, zh), value, detail];
   const show = (en, zh, rows) => p.bars(tr(en, zh), ordered(rows));
   switch (id) {

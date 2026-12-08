@@ -41,7 +41,7 @@ export function compileReadme(l, brand, model, native, identity) {
   const history = (key, en = 'History', zh = '历史') =>
     b(en, zh, eventTimeline(l, events.get(key) || [], sectionDomains.get(EVENT_SECTIONS[key])), false, 'records');
   const categories = (groups) => groups.map(({ label, count, body }) =>
-    b(label[0] + ' · ' + count, label[1] + ' · ' + count, body));
+    b(label[0], label[1], body, true, null, count));
   const sourceNotice = P.works.hub.status === 'partial'
     ? '<p><sub>' + t('Some Hugging Face records could not be refreshed.', '部分 Hugging Face 记录尚未更新。') +
       ' ' + esc(P.works.hub.unavailable.join(', ')) + '</sub></p>' : '';
@@ -147,6 +147,5 @@ export function compileReadme(l, brand, model, native, identity) {
     brand.footer,
   ];
   const document = compileDocument(l, preface, sections, epilogue, heading);
-  native.observeDocument(document);
   return document;
 }

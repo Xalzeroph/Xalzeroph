@@ -48,7 +48,7 @@ export function split(s: unknown, max: number, measure = labelUnits): string[] {
   // Closing punctuation belongs to the preceding token at a line break.
   const runs: string[] = [];
   for (const token of tokens) {
-    if (runs.length && /^[,;:!?%)\]}>]+(?:[ \t]+)?$/.test(token))
+    if (runs.length && /^[,;:.!?%)\]}>、。，．：；？！）］｝〉》」』】〕]+(?:[ \t]+)?$/.test(token))
       runs[runs.length - 1] += token;
     else runs.push(token);
   }

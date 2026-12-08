@@ -1,5 +1,5 @@
 import { roundDecimal } from '../../core/numeric.ts';
-import { frameContour, PROFILE_FRAME_STYLE } from '../visual-policy.mjs';
+import { frameContour, PROFILE_FRAME_STYLE, nativeReadingWidth } from '../visual-policy.mjs';
 import { esc, num, date, T } from '../typography/format.ts';
 import { units, split, labelUnits } from '../typography/measure.ts';
 const fmt = (x) => roundDecimal(x, 2);
@@ -42,8 +42,10 @@ const face =
   '-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, Arial, sans-serif';
 const serif = face;
 // Source units are derived from effective GitHub reading widths, not from each panel independently.
+const referenceGeometry = mobile => mobile ? {source:680, reading:360} : {source:1200, reading:760};
 const typography = (mobile) => {
-  const ratio = (mobile ? 680 : 1200) / (mobile ? 360 : 760);
+  const {source,reading} = referenceGeometry(mobile);
+  const ratio = source/reading;
   const scale = (x) => Math.round(x * ratio);
   return {
     body: scale(16),
@@ -57,7 +59,8 @@ const typography = (mobile) => {
 };
 // Optical spacing is expressed in effective reading pixels, then projected into SVG units.
 const rhythm = (mobile) => {
-  const scale = (v) => Math.round(v * (mobile ? 680 / 360 : 1200 / 760));
+  const {source,reading} = referenceGeometry(mobile);
+  const scale = (v) => Math.round(v * source/reading);
   return {
     edge: scale(20),
     fine: scale(3),
@@ -151,8 +154,9 @@ const image = (uri, x, y, w, h) =>
   uri +
   '"/>';
 // One composition per domain. Geometry and annotation are rendered in a shared coordinate system.
-function design(theme, mobile, domain) {
-  const w = mobile ? 680 : 1200,
+function design(theme, mobile, domain, quoteDepth) {
+  const {source,reading} = referenceGeometry(mobile);
+  const w = Math.floor(source * Math.min(1,nativeReadingWidth(mobile?'mobile':'desktop',quoteDepth)/reading)),
     g = rhythm(mobile),
     p = g.edge,
     t = domainTheme(theme, domain),

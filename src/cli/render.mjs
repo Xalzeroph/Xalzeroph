@@ -106,7 +106,7 @@ export async function buildProfile(root) {
     icons: hash(JSON.stringify(octiconPaths)),
     ...Object.fromEntries(images),
   };
-  const jobs = createRenderPlan({ model, identity, panels, native, rails, sources, signatures });
+  const jobs = createRenderPlan({ model, identity, panels, native, rails, sources, signatures, documents });
   const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces, signatures.traces);
   stage('document-plan');
   const simulation = await compileNaiwaWorld(
