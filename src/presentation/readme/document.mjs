@@ -25,6 +25,7 @@ export function compileReadme(l, brand, model, native, identity) {
   const b = contentBranch;
   const catalog = (children) => b('Catalog', '目录', children);
   const analytics = (children, open = false) => b('Analytics', '分析', children, open);
+  const records = (children, en = 'Records', zh = '记录') => b(en, zh, children, false);
   const art = (stem, en, zh, url = '') => picture(stem + '-' + l, t(en, zh), url);
   const analysis = new Map(chapterAnalysisSurfaces(model).map((v) => [v.id, v]));
   const view = (id) => { const v = analysis.get(id); return v ? art(id, v.en, v.zh) : ''; };
@@ -59,14 +60,7 @@ export function compileReadme(l, brand, model, native, identity) {
     works: [
       b('Papers', '论文', [catalog([works.papers, publicationIntro(l)]), analytics(view('paper-analysis'))]),
       b('Repositories', '代码仓库', [
-        catalog([
-          b('Inventory', '仓库', categories(works.repositories)),
-          b('Records', '记录', [
-            b('Releases', '版本发布', releasePanel(l)),
-            history('repositories', 'Lifecycle', '生命周期'),
-            b('Workflow runs', '工作流运行', healthPanel(l), false),
-          ], false),
-        ]),
+        catalog(categories(works.repositories)),
         analytics([
           b('Composition', '组成', view('repository-analysis')),
           b('Languages', '编程语言', [art('source-composition', 'Programming languages', '编程语言'), b('By repository', '按仓库', view('language-analysis'), false), history('languages')]),
@@ -83,6 +77,11 @@ export function compileReadme(l, brand, model, native, identity) {
           b('Maintenance', '维护', healthRows.length
             ? art('health', 'Workflow status', '工作流状态') : '', false),
         ]),
+        records([
+          b('Releases', '版本发布', releasePanel(l)),
+          history('repositories', 'Lifecycle', '生命周期'),
+          b('Workflow runs', '工作流运行', healthPanel(l), false),
+        ]),
       ]),
       b('Resources', '研究资源', [catalog([...categories(works.resources), sourceNotice]), analytics(view('resource-analysis'))]),
       b('Writing', '文章', [catalog(works.writing), analytics(view('writing-analysis'))]),
@@ -96,20 +95,18 @@ export function compileReadme(l, brand, model, native, identity) {
     ],
     contributions: [
       catalog([
-        b('Repositories', '协作仓库', [
-          b('Accepted', '已接受贡献', collaboration.accepted),
-          b('Other', '其他参与', collaboration.other),
-        ]),
-        b('Records', '贡献记录', [
-          collaboration.latest,
-          b('Pull requests', 'PR 历史', detailPanel('prs', l), false),
-          history('collaboration'),
-        ], false),
+        b('Accepted', '已接受贡献', collaboration.accepted),
+        b('Other', '其他参与', collaboration.other),
       ]),
       analytics([
         b('Overview', '概览', art('relations', 'Contributions by repository', '各仓库贡献')),
         b('Outcomes and evolution', '结果与演化', view('collaboration-analysis'), false),
       ], true),
+      records([
+        collaboration.latest,
+        b('Pull requests', 'PR 历史', detailPanel('prs', l), false),
+        history('collaboration'),
+      ], 'Records', '贡献记录'),
     ],
     impact: [
       b('Citations', '学术引用', [catalog(receptionPanel(l, 'publication')), analytics(view('citation-analysis'))]),
@@ -122,7 +119,7 @@ export function compileReadme(l, brand, model, native, identity) {
         b('Resources', '研究资源', [catalog(['dataset', 'model', 'space'].map((kind) => receptionPanel(l, kind))), analytics(view('resource-reception'))]),
       ]),
       b('Recognition', '认可', [
-        catalog(b('Achievements', '成就', achievementGrid())),
+        b('Achievements', '成就', achievementGrid()),
         history('recognition'),
       ]),
       b('Community', '社区', [b('Overview', '概览', art('impact-overview', 'Community', '社区')),
