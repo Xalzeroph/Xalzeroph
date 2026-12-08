@@ -13,7 +13,7 @@ export const PROFILE_NATIVE_LAYOUT = Object.freeze({
   achievementSize: 56,
   brandGlyphSize: 20,
   navigationGlyphSize: 18,
-  brandRail: Object.freeze({ height: 34, padding: 3, gap: 7, fontSize: 15 }),
+  brandRail: Object.freeze({ height: 34, padding: 9, gap: 7, fontSize: 15, radius: 7 }),
   navigationRail: Object.freeze({ height: 29, padding: 6, gap: 6, endPadding: 13, fontSize: 15 }),
   resourceTitleIconSize: 18,
   resourceTitleSize: 17.5,

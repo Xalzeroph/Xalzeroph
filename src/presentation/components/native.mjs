@@ -8,6 +8,7 @@ import {
   T,
   num,
   date,
+  fmt,
   esc,
   svg,
   text,
@@ -477,7 +478,7 @@ export function createNativeRenderer(model) {
       available = max - x;
     const lines = split(v.label, (available - gap) / size, labelUnits),
       lineWidth = (line) => Math.ceil(labelUnits(line) * size),
-      badgeWidth = v.state ? Math.ceil(labelUnits(v.state) * badgeSize) : 0;
+      badgeWidth = v.state ? Math.ceil(labelUnits(v.state) * badgeSize) + 2 * gap : 0;
     const last = lines.at(-1) || '',
       lastWidth = lineWidth(last),
       inlineBadge = badgeWidth > 0 && lastWidth + gap + badgeWidth <= available;
@@ -494,7 +495,22 @@ export function createNativeRenderer(model) {
       center = baseline - size * 0.35;
     const t = domainTheme(theme, v.domain);
     const y = center - icon / 2;
-    let body = octicon(v.glyph, 0, y, icon, t.accent);
+    // A single optical envelope, with a material cut chosen by resource semantics.
+    const cuts = {
+      publication: 'M1 1H12L17 6V17H1Z M12 1V6H17',
+      project: 'M1 5L5 1H17V13L13 17H1Z',
+      contribution: 'M9 1L17 9L9 17L1 9Z',
+      dataset: 'M1 5Q9 -1 17 5V13Q9 19 1 13Z',
+      model: 'M5 1H13L17 5V13L13 17H5L1 13V5Z',
+      space: 'M1 3H17V15H1Z M1 6H17',
+      writing: 'M3 1H14V17H3Z M1 5H4M1 9H4M1 13H4',
+    };
+    const contour = cuts[v.kind] || cuts.project;
+    const glyphSize = icon - editorialMaterial.inset - editorialMaterial.innerInset;
+    let body = '<g transform="translate(0 ' + fmt(y) + ') scale(' + fmt(icon / 18) +
+      ')"><path d="' + contour + '" fill="' + t.accent + '" fill-opacity="' + editorialMaterial.quiet + '" stroke="' +
+      t.accent + '" stroke-opacity="' + editorialMaterial.cornerOpacity + '" stroke-width="' + editorialMaterial.stroke / 2 + '" stroke-linejoin="round"/></g>' +
+      octicon(v.glyph, (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
     body += lines
       .map((line, i) =>
         text(x, baseline + i * lead, line, size, p.link, { weight: 600, length: Math.min(width - x - gap, lineWidth(line)) }),
@@ -502,11 +518,28 @@ export function createNativeRenderer(model) {
       .join('');
     if (badgeWidth) {
       const bx = x + (inlineBadge ? lastWidth + gap : 0),
-        cy = (inlineBadge ? lines.length - 1 : lines.length) * lead + center;
-      body += text(bx, cy + badgeSize * .35, v.state, badgeSize, p.muted, {
-        weight: 500,
-        length: Math.min(available, badgeWidth),
-      });
+        by = (inlineBadge ? lines.length - 1 : lines.length) * lead,
+        cy = by + center,
+        bh = badgeSize + 4;
+      body +=
+        '<rect x="' +
+        fmt(bx + 0.5) +
+        '" y="' +
+        fmt(cy - bh / 2 + 0.5) +
+        '" width="' +
+        fmt(badgeWidth - 1) +
+        '" height="' +
+        fmt(bh - 1) +
+        '" rx="' +
+        fmt(bh / 2) +
+        '" fill="none" stroke="' +
+        p.border +
+        '"/>' +
+        text(bx + badgeWidth / 2, cy + badgeSize * 0.35, v.state, badgeSize, p.muted, {
+          weight: 500,
+          anchor: 'middle',
+          length: Math.min(badgeWidth - 2 * gap, labelUnits(v.state) * badgeSize),
+        });
     }
     return svg(width, height, v.label + (v.state ? ' · ' + v.state : ''), body);
   }
