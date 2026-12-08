@@ -63,6 +63,7 @@ export function deriveSnapshotState(input, previousState) {
     contributorInternalNamespaces: [...internalNamespaces].sort(),
     contributorSearchTotal,
     collaborationPullRequests: collaborationPullRequestSnapshot,
+    recentSearchTruncated: input.activity.recentSearchTruncated,
     releases: releaseSnapshot,
     achievements: githubAchievements,
     languageColorCatalogHash,
@@ -646,7 +647,8 @@ export function deriveProfileData(input, details, snapshot) {
     repositories: {
       checked: repos.filter((repo) => !repo.private).length,
       ...supplementalRepositories,
-      source: sourceRepos.map((repo) => ({
+      source: sourceRepos.map((repo, index) => ({
+        languageBytes: languageMaps[index],
         name: repo.name,
         fullName: repo.full_name,
         url: repo.html_url,
@@ -698,6 +700,7 @@ export function deriveProfileData(input, details, snapshot) {
         days: previousContributionSnapshot.days,
       },
       collaboration: {
+        recentSearchTruncated: input.activity.recentSearchTruncated,
         contributorPortfolio: {
           query: contributorSearchQuery,
           searchTotal: contributorSearchTotal,

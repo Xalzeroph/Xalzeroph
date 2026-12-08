@@ -800,43 +800,6 @@ export function createNativeRenderer(model) {
     return rows.length ? recordList(rows, l) : '';
   }
 
-  function contributionAnalysis(l, dimension) {
-    const groups = new Map();
-    for (const pr of prs) {
-      const key = dimension === 'states'
-        ? (pr.mergedAt ? 'MERGED' : pr.state)
-        : String(pr.createdAt || '').slice(0, 7);
-      if (key) groups.set(key, (groups.get(key) || 0) + 1);
-    }
-    const names = { MERGED: ['Merged', '已合并'], OPEN: ['Open', '开放'], CLOSED: ['Closed without merge', '关闭未合并'] };
-    const rows = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([key, count]) => {
-      const label = names[key] ? T(l, ...names[key]) : key;
-      return [esc(label), num(count), dimension === 'states'
-        ? dataBar('relations', [{ fraction: count / prs.length, tone: key === 'MERGED' ? 'success' : key === 'OPEN' ? 'pending' : 'muted' }], num(count))
-        : ''];
-    });
-    return rows.length ? nativeTable([
-      { label: T(l, dimension === 'states' ? 'State' : 'Month', dimension === 'states' ? '状态' : '月份'), width: '50%' },
-      { label: 'PR', align: 'right' },
-      ...(dimension === 'states' ? [{ label: T(l, 'Share', '占比') }] : []),
-    ], [{ rows }]) : '';
-  }
-
-  function portfolioDistribution(l, kinds) {
-    const items = kinds.flatMap((kind) => worksByKind.get(kind) || []);
-    if (items.length < 2) return '';
-    const groups = grouped(items, (v) => v.kind === 'publication' ? v.academic?.type || 'publication' : v.kind);
-    const rows = groups.map(([key, values]) => [
-      esc(key.replace(/-/g, ' ')), num(values.length),
-      dataBar('systems', [{ fraction: values.length / items.length, tone: 'accent' }], num(values.length)),
-    ]);
-    return nativeTable([
-      { label: T(l, 'Type', '类型'), width: '50%' },
-      { label: T(l, 'Count', '数量'), align: 'right' },
-      { label: T(l, 'Share', '占比') },
-    ], [{ rows }]);
-  }
-
   function* semanticAssets(theme) {
     for (const language of resourceLanguages) {
       const color =
@@ -884,8 +847,6 @@ export function createNativeRenderer(model) {
     contributorPanel,
     eventTimeline,
     receptionPanel,
-    contributionAnalysis,
-    portfolioDistribution,
     semanticAssets,
   };
 }

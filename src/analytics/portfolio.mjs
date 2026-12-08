@@ -1,5 +1,4 @@
 import {
-  coefficientOfVariation,
   finite,
   gini,
   jaccardScore,
@@ -10,12 +9,12 @@ import { daysSince, nextMilestone } from '../core/time.ts';
 import { fnv1a, hash } from '../core/hash.ts';
 import { sharedFeaturePairs } from '../core/sparse-intersection.ts';
 import { words } from '../core/collections.ts';
-export const buildProfileAnalytics = (profile, history, manifestInfo) => {
-  const repos = profile?.repositories?.source || [],
-    days = profile?.contributions?.current?.days || [],
-    daily = days.map((d) => finite(d.count ?? d.contributionCount));
-  const activeDays = daily.filter((v) => v > 0).length,
-    languageWeights = (profile?.languages || []).map((x) => finite(x.bytes || x.percent)),
+import { activityStatistics, buildChapterAnalytics } from './chapters.mjs';
+export const buildProfileAnalytics = (profile, history, manifestInfo, portfolio, graph) => {
+  const repos = profile.repositories.source,
+    activity = activityStatistics(profile.contributions.current),
+    previousActivity = activityStatistics(profile.contributions.previous);
+  const languageWeights = (profile?.languages || []).map((x) => finite(x.bytes || x.percent)),
     topicWeights = (profile?.researchSignals || []).map((x) => finite(x.score)),
     starValues = repos.map((r) => finite(r.stars));
   const latest = history.at(-1) || {},
@@ -30,12 +29,7 @@ export const buildProfileAnalytics = (profile, history, manifestInfo) => {
   const weightedAge =
     repos.reduce((s, r, i) => s + ages[i] * Math.log1p(finite(r.stars) + finite(r.forks) + 1), 0) /
     totalRepoWeight;
-  const external = (profile?.contributions?.collaboration?.contributorPortfolio?.projects || [])
-    .reduce((sum, project) => sum + finite(project.mergedPullRequests), 0),
-    contributionTotal = finite(
-      profile?.contributions?.current?.summary?.totalContributions ||
-        profile?.contributions?.current?.summary?.total,
-    );
+  const external = profile.contributions.collaboration.contributorPortfolio.indexedMergedPullRequests;
   const releaseDates = (profile?.releases || [])
       .map((x) => Date.parse(x.published_at || x.publishedAt || ''))
       .filter(Number.isFinite),
@@ -89,9 +83,9 @@ export const buildProfileAnalytics = (profile, history, manifestInfo) => {
       };
     })
     .sort((a, b) => b.score - a.score || a.repository.localeCompare(b.repository));
-  const cv = coefficientOfVariation(daily);
   return {
-    contract: 'deterministic-profile-analytics-v1',
+    contract: 'deterministic-profile-analytics-v2',
+    chapters: buildChapterAnalytics(profile, history, manifestInfo, portfolio, graph, activity, previousActivity),
     growth: {
       starsPerDay: prior
         ? Number(((finite(latest.stars) - finite(prior.stars)) / dt).toFixed(6))
@@ -104,9 +98,9 @@ export const buildProfileAnalytics = (profile, history, manifestInfo) => {
         : 0,
     },
     activity: {
-      contributionDensity: Number((contributionTotal / 365).toFixed(6)),
-      activeDayRatio: Number((activeDays / Math.max(1, daily.length)).toFixed(6)),
-      burstiness: Number((cv / (1 + cv)).toFixed(6)),
+      contributionDensity: activity.contributionsPerDay,
+      activeDayRatio: activity.activeDayRatio,
+      burstiness: activity.burstiness,
       activeRepositoryRatio: Number(
         (finite(profile?.repositories?.totals?.active30) / Math.max(1, repos.length)).toFixed(6),
       ),
@@ -151,7 +145,6 @@ export const buildProfileAnalytics = (profile, history, manifestInfo) => {
     },
     shipping: { releasesPerMonth: Number((releases365 / 12).toFixed(6)), releases365 },
     collaboration: {
-      externalityRatio: Number((external / Math.max(1, external + contributionTotal)).toFixed(6)),
       indexedExternalPullRequests: external,
     },
     workflowHealth: {

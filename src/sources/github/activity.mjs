@@ -281,6 +281,7 @@ export async function collectGithubActivity(client, username, identityTask) {
         number: Number(item.number || 0),
         state: mergedAt ? 'MERGED' : String(item.state || '').toUpperCase(),
         mergedAt,
+        closedAt: item.closed_at || '',
         repository,
         repositoryUrl: 'https://github.com/' + repository,
         owner,
@@ -298,6 +299,7 @@ export async function collectGithubActivity(client, username, identityTask) {
     item.occurredAt,
     item.state,
     item.mergedAt,
+    item.closedAt,
     item.title,
   ]);
 
@@ -429,6 +431,7 @@ export async function collectGithubActivity(client, username, identityTask) {
     externalContributions,
     externalContributionSnapshot,
     recentCollaborationPullRequests,
+    recentSearchTruncated: publicPullRequestSearch.total > publicPullRequestSearch.items.length,
     collaborationPullRequestSnapshot,
     contributorSearchQuery,
     contributorSearchTotal,

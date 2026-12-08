@@ -1,6 +1,7 @@
 import { livingTracesSection } from '../components/visitor-markup.mjs';
 import { eventGroup } from '../../domain/profile/sections.ts';
 import { T, esc } from '../svg/primitives.mjs';
+import { chapterAnalysisSurfaces } from '../components/chapter-analytics.mjs';
 import { contentBranch, compileDocument } from './tree.mjs';
 import {
   picture, centered, anchor, semanticLink, inlineFields,
@@ -18,13 +19,15 @@ const heading = (n, x, l, id) =>
 export function compileReadme(l, brand, model, native, identity) {
   const { I, P, D, topologyNodes, repoByName, healthRows, uniqueEvents } = model;
   const { detailPanel, releasePanel, structuralDetails, publicationIntro, achievementGrid,
-    workCatalog, healthPanel, contributorPanel, eventTimeline, receptionPanel, contributionAnalysis, portfolioDistribution } = native;
+    workCatalog, healthPanel, contributorPanel, eventTimeline, receptionPanel } = native;
   const { languageRail, navRail } = identity;
   const t = (en, zh) => T(l, en, zh);
   const b = contentBranch;
   const catalog = (children) => b('Catalog', '目录', children);
   const analytics = (children) => b('Analytics', '分析', children);
   const art = (stem, en, zh, url = '') => picture(stem + '-' + l, t(en, zh), url);
+  const analysis = new Map(chapterAnalysisSurfaces(model).map((v) => [v.id, v]));
+  const view = (id) => { const v = analysis.get(id); return v ? art(id, v.en, v.zh) : ''; };
   const site = (route) => I.blog ? new URL(route, I.blog).href : '';
   const works = workCatalog(l), collaboration = contributorPanel(l);
   const events = new Map();
@@ -53,7 +56,7 @@ export function compileReadme(l, brand, model, native, identity) {
       ], false) : history('topics');
   const sections = {
     works: [
-      b('Papers', '论文', [catalog([works.papers, publicationIntro(l)]), analytics(portfolioDistribution(l, ['publication']))]),
+      b('Papers', '论文', [catalog([works.papers, publicationIntro(l)]), analytics(view('paper-analysis'))]),
       b('Repositories', '代码仓库', [
         catalog([
           b('Inventory', '仓库', categories(works.repositories)),
@@ -64,7 +67,8 @@ export function compileReadme(l, brand, model, native, identity) {
           ], false),
         ]),
         analytics([
-          b('Languages', '编程语言', [art('source-composition', 'Programming languages', '编程语言'), history('languages')]),
+          b('Composition', '组成', view('repository-analysis'), false),
+          b('Languages', '编程语言', [art('source-composition', 'Programming languages', '编程语言'), b('By repository', '按仓库', view('language-analysis'), false), history('languages')]),
           b('Structure', '源码结构', [
             b('Files', '文件与大小', structuralDetails(l)),
             b('References', '模块引用', sourceReferences),
@@ -79,12 +83,13 @@ export function compileReadme(l, brand, model, native, identity) {
             ? art('health', 'Workflow status', '工作流状态') : '', false),
         ]),
       ]),
-      b('Resources', '研究资源', [catalog([...categories(works.resources), sourceNotice]), analytics(portfolioDistribution(l, ['dataset', 'model', 'space']))]),
-      b('Writing', '文章', catalog(works.writing)),
+      b('Resources', '研究资源', [catalog([...categories(works.resources), sourceNotice]), analytics(view('resource-analysis'))]),
+      b('Writing', '文章', [catalog(works.writing), analytics(view('writing-analysis'))]),
       b('Portfolio', '成果结构', art('works', 'Public works · interactive view', '公开成果 · 交互视图', site('arcade.html?scene=works#spatial'))),
       b('Activity', '工作活动', [
         b('Overview', '概览', art('evolution', '3D contribution history · all GitHub activity', '三维贡献历史 · 全部 GitHub 活动', site('arcade.html#spatial'))),
         b('Comparison', '周期对比', art('activity-comparison', 'Contribution calendars', '贡献日历'), false),
+        b('Rhythm', '节律', view('activity-analysis'), false),
         history('activity', 'Other records', '其他活动记录'),
       ]),
     ],
@@ -102,19 +107,18 @@ export function compileReadme(l, brand, model, native, identity) {
       ]),
       analytics([
         b('Overview', '概览', art('relations', 'Contributions by repository', '各仓库贡献')),
-        b('Outcomes', '结果', contributionAnalysis(l, 'states'), false),
-        b('Trends', '趋势', contributionAnalysis(l, 'trends'), false),
+        b('Outcomes and evolution', '结果与演化', view('collaboration-analysis'), false),
       ]),
     ],
     impact: [
-      b('Citations', '学术引用', receptionPanel(l, 'publication')),
+      b('Citations', '学术引用', [catalog(receptionPanel(l, 'publication')), analytics(view('citation-analysis'))]),
       b('Reception', '成果反馈', [
         b('Repositories', '仓库', [
           b('Overview', '概览', art('impact', 'Repository impact', '仓库影响')),
-          b('Trends', '趋势', art('star-history', 'Star history', '星标历史'), false),
+          b('Trends', '趋势', view('adoption-analysis'), false),
           history('reception', 'Milestones', '里程碑'),
         ]),
-        b('Resources', '研究资源', ['dataset', 'model', 'space'].map((kind) => receptionPanel(l, kind))),
+        b('Resources', '研究资源', [catalog(['dataset', 'model', 'space'].map((kind) => receptionPanel(l, kind))), analytics(view('resource-reception'))]),
       ]),
       b('Recognition', '认可', [
         catalog(b('Achievements', '成就', achievementGrid())),

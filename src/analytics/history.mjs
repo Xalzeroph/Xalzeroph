@@ -2,7 +2,7 @@ import { crossedMilestones, daysSince, isoDate } from '../core/time.ts';
 import { finite } from '../core/statistics.ts';
 import { hash } from '../core/hash.ts';
 import { unique } from '../core/collections.ts';
-export const buildProfileSnapshot = (profile) => {
+export const buildProfileSnapshot = (profile, portfolio) => {
   const repos = (profile?.repositories?.source || []).map((repo) => ({
     name: repo.name,
     stars: finite(repo.stars),
@@ -53,7 +53,18 @@ export const buildProfileSnapshot = (profile) => {
       .map((item) => [item.slug, Number(finite(item.score).toFixed(6))])
       .filter(([slug]) => Boolean(slug)),
   );
+  const workReception = {};
+  for (const item of portfolio.items) {
+    const a = item.academic;
+    if (item.kind === 'publication' && a?.citationSource) {
+      const id = 'publication:' + (item.doi || item.putCode || item.url || item.title) + ':' + a.citationSource;
+      workReception[id] = { kind: item.kind, title: item.title, registry: a.citationSource, metrics: { citations: a.citationCount ?? null } };
+    } else if (['dataset', 'model', 'space'].includes(item.kind)) {
+      workReception[item.kind + ':' + (item.hubId || item.url)] = { kind: item.kind, title: item.title, metrics: { downloads: item.downloads ?? null, likes: item.likes ?? null } };
+    }
+  }
   return {
+    workReception,
     date: isoDate(),
     accountCreatedAt: profile?.identity?.createdAt || '',
     followers: finite(profile?.identity?.followers),
@@ -68,8 +79,7 @@ export const buildProfileSnapshot = (profile) => {
       contributions365: finite(contributions.totalContributions || contributions.total),
       activeDays365: finite(contributions.activeDays),
       releases: releases.length,
-      externalPullRequests: (profile?.contributions?.collaboration?.contributorPortfolio?.projects || [])
-        .reduce((sum, project) => sum + finite(project.mergedPullRequests), 0),
+      externalPullRequests: finite(profile?.contributions?.collaboration?.contributorPortfolio?.indexedMergedPullRequests),
     },
     achievements,
     releases,
@@ -94,6 +104,7 @@ export const updateProfileHistory = (history, snapshot, limit = 3650) => {
     followers: snapshot.followers,
     following: snapshot.following,
     publicRepos: snapshot.publicRepos,
+    subscribers: snapshot.repositories.reduce((sum, repo) => sum + repo.subscribers, 0),
     ...snapshot.totals,
     achievementCount: snapshot.achievements.length,
     languageCount: snapshot.languages.length,
@@ -111,6 +122,7 @@ export const updateProfileHistory = (history, snapshot, limit = 3650) => {
     ),
     languageShares: snapshot.languageShares,
     researchSignals: snapshot.researchSignals,
+    workReception: snapshot.workReception,
   };
   const out = (history || []).filter((x) => x?.date && x.date !== compact.date);
   out.push(compact);

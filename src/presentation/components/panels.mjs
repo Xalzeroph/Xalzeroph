@@ -24,7 +24,6 @@ import { renderDataPanel, activityComparison } from './analytics.mjs';
 export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory, workGroups } = model,
     { png, readJson } = assets;
-  let starHistory;
   async function worksArt(l, theme, mobile) {
     const d = design(theme, mobile, 'systems'),
       { w, p, t, ty, g, inner } = d,
@@ -117,11 +116,10 @@ export function createPanelRenderer(model, assets) {
     return svg(w, Math.ceil(y + g.close), T(l, 'Public works', '公开成果'), b);
   }
 
-  async function impact(l, theme, mobile, timeline = false) {
+  async function impact(l, theme, mobile) {
     const d = design(theme, mobile, 'impact'),
       { w, p, t, ty, g, inner } = d,
-      tot = D.repositories.totals,
-      history = (starHistory ??= D.stars.history.slice().sort((a, b) => a.date.localeCompare(b.date)));
+      tot = D.repositories.totals;
     const metrics = [
       ['Stars', '星标', tot.stars],
       ['Forks', '派生', tot.forks],
@@ -129,7 +127,6 @@ export function createPanelRenderer(model, assets) {
     ];
     let y = ty.number + g.close,
       b = '';
-    if (!timeline) {
     metrics.forEach(
       ([en, zh, v], i) =>
         (b += sectionMetric(d, p + (inner * (i + 0.5)) / 3, y, num(v), T(l, en, zh))),
@@ -241,61 +238,10 @@ export function createPanelRenderer(model, assets) {
       }
       y = base + ty.label + g.close + g.noteLead + g.group;
     }
-    }
-    if (timeline && history.length) {
-      y = ty.heading + g.close;
-      const h = measureText(
-        d,
-        l,
-        y,
-        T(l, 'Star history', '星标历史'),
-        T(l, 'Each point is a recorded count.', '每个点对应一次实际记录。'),
-      );
-      b += h.b;
-      y = h.y + ty.note + g.close;
-      const left = p + ty.note * 2.8,
-        right = w - p - 8,
-        top = y,
-        bottom = y + (mobile ? 126 : 105),
-        max = Math.max(1, ...history.map((v) => v.total)),
-        first = Date.parse(history[0].date),
-        last = Date.parse(history.at(-1).date),
-        X = (v) =>
-          last === first
-            ? (left + right) / 2
-            : left + ((right - left) * (Date.parse(v) - first)) / (last - first),
-        Y = (v) => bottom - ((bottom - top) * v) / max;
-      for (const v of [0, max])
-        b +=
-          line(left, Y(v), right, Y(v), t.line, 0.8, 0.36) +
-          text(left - 7, Y(v) + ty.note * 0.34, num(v), ty.note, t.muted, { anchor: 'end' });
-      for (const v of history) {
-        b +=
-          '<circle cx="' +
-          fmt(X(v.date)) +
-          '" cy="' +
-          fmt(Y(v.total)) +
-          '" r="4.4" fill="' +
-          t.accent +
-          '"><title>' +
-          esc(v.date + ' · ' + num(v.total)) +
-          '</title></circle>';
-        b += text(X(v.date), Y(v.total) - g.close, num(v.total), ty.note, t.ink, {
-          anchor: 'middle',
-          weight: 600,
-        });
-      }
-      b += text(left, bottom + ty.note + g.close, history[0].date, ty.note, t.muted);
-      if (history.length > 1)
-        b += text(right, bottom + ty.note + g.close, history.at(-1).date, ty.note, t.muted, {
-          anchor: 'end',
-        });
-      y = bottom + ty.note + g.close + g.group;
-    }
     return svg(
       w,
       Math.ceil(y + g.close),
-      timeline ? T(l, 'Star history', '星标历史') : T(l, 'Repository impact', '仓库影响'),
+      T(l, 'Repository impact', '仓库影响'),
       b,
     );
   }

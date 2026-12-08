@@ -10,6 +10,7 @@ import { hash } from '../core/hash.ts';
 import { PROFILE_SECTIONS, ACTIVITY_RESIDENT } from '../domain/profile/sections.ts';
 import { panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
+import { chapterAnalysisSurfaces, renderChapterAnalysis } from '../presentation/components/chapter-analytics.mjs';
 export function createRenderPlan({ model, identity, panels, native, rails, sources, signatures }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
   const jobs = [];
@@ -134,7 +135,6 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     ACTIVITY_RESIDENT,
   );
   surface(signatures.panels, 'activity-comparison', [D.contributions.current, D.contributions.previous], panels.activityComparison, 'evolution');
-  surface(signatures.panels, 'star-history', D.stars.history, (l, t, m) => panels.impact(l, t, m, true), 'impact');
   surface(signatures.panels,
     'impact',
     [D.repositories.totals, R, P.analytics.adoption.subscribers],
@@ -155,6 +155,8 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     'systems',
     sources.works,
   );
+  for (const analysis of chapterAnalysisSurfaces(model))
+    surface(signatures.panels, analysis.id, analysis.data, (l, t, m) => renderChapterAnalysis(analysis, l, t, m), analysis.domain);
   surface(signatures.brand, 'footer', null, identity.footer);
   surface(signatures.panels, 'health', P.analytics.workflowHealth, panels.healthArt, 'health');
   const maxTopic = Math.max(1, ...D.researchSignals.map((v) => v.score));

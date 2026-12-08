@@ -87,7 +87,7 @@ export async function collectRepositoryDetails(client, username, { repos, exclud
           return null;
         const languages = await fetchJson(
           base + encodeURIComponent(detail.name) + '/languages',
-        ).catch(() => ({}));
+        ).catch(() => null);
         return { detail, languages };
       }),
     )

@@ -82,7 +82,8 @@ const { results: manifestInfo, cache: nextCache } = await fetchRepositoryManifes
   cache,
   token,
 });
-const snapshot = buildProfileSnapshot(profile),
+const works = buildWorkPortfolio(profile, hub),
+  snapshot = buildProfileSnapshot(profile, works),
   history = updateProfileHistory(
     parseHistory(previousHistory),
     snapshot,
@@ -95,8 +96,8 @@ const snapshot = buildProfileSnapshot(profile),
     previousEvents,
     PROFILE_EVENT_LIMIT,
   ),
-  analytics = buildProfileAnalytics(profile, history, manifestInfo),
   graph = buildProjectGraph(profile, manifestInfo),
+  analytics = buildProfileAnalytics(profile, history, manifestInfo, works, graph),
   changeGraph = buildChangeGraph(profile, previousState.domainSlices || {}),
   archive = buildProfileArchive(history),
   currentMonth = archive.months.at(-1),
@@ -134,7 +135,7 @@ const date = snapshot.date,
   };
 profile.platform = {
   contract: PROFILE_PLATFORM_CONTRACT,
-  works: buildWorkPortfolio(profile, hub),
+  works,
   snapshot,
   analytics,
   projectGraph: graph,
