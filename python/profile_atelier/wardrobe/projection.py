@@ -38,16 +38,19 @@ def compact_page(image, request, destination, source_bytes):
     # The same shelf-packing primitive used by the physical encoder also
     # packs selected decoded cells. No rate-distortion search is repeated.
     sizes = [(b[2] - b[0] + 4, b[3] - b[1] + 4) for b in boxes]
-    crops = [(0, 0, w - 4, h - 4) for w, h in sizes]
-    longest = max(w for w, _ in sizes)
-    ordered = sorted(range(len(sizes)), key=lambda i: (-sizes[i][1], -sizes[i][0], i))
     total = sum(w * h for w, h in sizes)
-    for width in sorted({longest, max(longest, math.ceil(math.sqrt(total))),
-                         max(longest, image.width)}):
-        for reuse in (False, True):
-            w, h, placements = shelf_layout(sizes, crops, ordered, width, reuse)
-            if w <= 16383 and h <= 16383 and w * h < best[0]:
-                best = (w * h, (w, h), [(p[4], p[5]) for p in placements], None)
+    # Nonoverlapping padded rectangles cannot occupy less than their
+    # combined area. Keep the direct crop when repacking cannot improve it.
+    if total < best[0]:
+        crops = [(0, 0, w - 4, h - 4) for w, h in sizes]
+        longest = max(w for w, _ in sizes)
+        ordered = sorted(range(len(sizes)), key=lambda i: (-sizes[i][1], -sizes[i][0], i))
+        for width in sorted({longest, max(longest, math.ceil(math.sqrt(total))),
+                             max(longest, image.width)}):
+            for reuse in (False, True):
+                w, h, placements = shelf_layout(sizes, crops, ordered, width, reuse)
+                if w <= 16383 and h <= 16383 and w * h < best[0]:
+                    best = (w * h, (w, h), [(p[4], p[5]) for p in placements], None)
     area, size, origins, crop = best
     if area >= original_area:
         return None
@@ -61,7 +64,9 @@ def compact_page(image, request, destination, source_bytes):
             patch = np.pad(np.asarray(image.crop(box)), ((2, 2), (2, 2), (0, 0)), mode="edge")
             compact.paste(Image.fromarray(patch), (origin[0] - 2, origin[1] - 2))
     stream = BytesIO()
-    compact.save(stream, "WEBP", lossless=True, method=4, exact=True)
+    # Preserve alpha and visible RGB exactly. Fully transparent RGB has
+    # no contribution in premultiplied compositing or texture interpolation.
+    compact.save(stream, "WEBP", lossless=True, method=4, exact=False)
     data = stream.getvalue()
     if len(data) >= source_bytes:
         return None
