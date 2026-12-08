@@ -65,7 +65,7 @@ export function createPanelRenderer(model, assets) {
     );
     y += ty.note + g.group;
     const colors = {
-      publication: '#987bb9',
+      publication: t.accent,
       original: '#689785',
       forked: '#7796b2',
       infrastructure: '#919f70',
@@ -564,7 +564,7 @@ export function createPanelRenderer(model, assets) {
   }
 
   function typedRelations(l, theme, mobile) {
-    const d = design(theme, mobile, 'relations'),
+    const d = design(theme, mobile, 'systems'),
       { w, p, t, ty, g, inner } = d;
     const counts = new Map();
     for (const edge of P.projectGraph.dependencyDeclarations) {
@@ -615,7 +615,7 @@ export function createPanelRenderer(model, assets) {
   }
 
   async function theoryAtlas(l, theme, mobile) {
-    const d = design(theme, mobile, 'knowledge'),
+    const d = design(theme, mobile, 'identity'),
       { w, p, t, ty, g, inner } = d;
     const layers = [
       {

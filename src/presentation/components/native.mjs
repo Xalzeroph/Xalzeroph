@@ -828,7 +828,7 @@ export function createNativeRenderer(model) {
     const groups = grouped(items, (v) => v.kind === 'publication' ? v.academic?.type || 'publication' : v.kind);
     const rows = groups.map(([key, values]) => [
       esc(key.replace(/-/g, ' ')), num(values.length),
-      dataBar('systems', [{ fraction: values.length / items.length, tone: 'success' }], num(values.length)),
+      dataBar('systems', [{ fraction: values.length / items.length, tone: 'accent' }], num(values.length)),
     ]);
     return nativeTable([
       { label: T(l, 'Type', '类型'), width: '50%' },

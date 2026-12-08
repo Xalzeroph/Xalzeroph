@@ -338,7 +338,7 @@ def works(data):
     for item in data["items"]:
         groups[item["kind"]].append(item)
     palette = {
-        "publication": "violet",
+        "publication": "copper",
         "original": "jade",
         "forked": "slate",
         "infrastructure": "olive",
@@ -592,7 +592,7 @@ def composition(data):
 def theory(data):
     # All concepts inhabit one spatial structure with an explicit conceptual progression.
     S.render.resolution_y = 860
-    palette = ["violet", "slate", "jade", "copper"]
+    palette = ["silver", "slate", "jade", "accent"]
     orders = {"mathematics": (0, 1, 2, 3), "science": (2, 3, 0, 1), "engineering": (1, 2, 3, 0)}
 
     def path(name, points, m, r=0.023, closed=False):

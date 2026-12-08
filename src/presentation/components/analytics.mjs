@@ -21,8 +21,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
   const tr = (a, b) => T(l, a, b),
     n = (v) => Number(v) || 0,
     when = (v) => String(v || '').slice(0, 10),
-    colors =
-      theme === 'dark' ? ['#9abfda', '#c2a5db', '#e4b68d'] : ['#517da5', '#8563a9', '#a36a42'];
+    colors = [t.accent, t.alt, t.tertiary];
   const header = (title, note) => measureText(d, l, ty.heading + g.close, title, note),
     finish = (title, y, b) => svg(w, Math.ceil(y + g.close), title, b);
   const poly = (pts, fill, attrs = '') =>

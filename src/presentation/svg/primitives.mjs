@@ -24,18 +24,19 @@ const themes = {
   },
 };
 // Neutral reading surface, with deliberately different semantic accent families.
+const worksColors = { dark: ['#c6ac93', '#a7b9bb'], light: ['#90694b', '#637e80'] };
 const domainColors = {
-  identity: { dark: ['#c5a9d2', '#e1bb88'], light: ['#866392', '#986b36'] },
-  knowledge: { dark: ['#91b9ae', '#d9bc8f'], light: ['#487e70', '#986c38'] },
-  systems: { dark: ['#c6ac93', '#a7b9bb'], light: ['#90694b', '#637e80'] },
-  relations: { dark: ['#c7a6ce', '#dfb98d'], light: ['#805b91', '#a2703f'] },
-  evolution: { dark: ['#99b7a2', '#ddb886'], light: ['#527e62', '#986a38'] },
-  impact: { dark: ['#d5b88e', '#a4b8d0'], light: ['#987143', '#567693'] },
-  health: { dark: ['#96bfa2', '#d6a09c'], light: ['#427d56', '#a4514a'] },
+  identity: { dark: ['#c4c8ce', '#aab9b4'], light: ['#646b75', '#526f68'] },
+  knowledge: worksColors,
+  systems: worksColors,
+  relations: { dark: ['#91b9ae', '#b7c5a1', '#d4b99b'], light: ['#487e70', '#667d46', '#906b49'] },
+  evolution: { dark: [worksColors.dark[0], '#99b7a2'], light: [worksColors.light[0], '#527e62'] },
+  impact: { dark: ['#e2d197', '#a4b8d0'], light: ['#8c792d', '#567693'] },
+  health: { dark: [worksColors.dark[0], '#96bfa2'], light: [worksColors.light[0], '#427d56'] },
 };
 function domainTheme(theme, domain) {
   const pair = domainColors[domain]?.[theme];
-  return pair ? { ...themes[theme], accent: pair[0], alt: pair[1] } : themes[theme];
+  return pair ? { ...themes[theme], accent: pair[0], alt: pair[1], tertiary: pair[2] ?? themes[theme].muted } : themes[theme];
 }
 const face =
   '-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, Arial, sans-serif';

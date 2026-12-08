@@ -74,10 +74,14 @@ def resolve_role_palettes(roles, palettes):
         ):
             continue
         base = np.asarray(spec["base"], dtype=np.float32)
+        # Repository activity modulates pigment brightness, not the authored
+        # chapter hue. Neutral mixing retains the material's color family.
+        signal = srgb_to_linear(np.asarray(palette[:3]) / 255)
+        luminance = float(signal @ np.array([0.2126, 0.7152, 0.0722], dtype=np.float32))
         mixed = 255 * linear_to_srgb(
             interpolate_color(
                 srgb_to_linear(base / 255),
-                srgb_to_linear(np.asarray(palette[:3]) / 255),
+                np.full(3, luminance, dtype=np.float32),
                 palette[3] / (1 + palette[3]),
             )
         )
