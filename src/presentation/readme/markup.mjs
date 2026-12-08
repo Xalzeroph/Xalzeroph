@@ -183,9 +183,8 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
                   (c, i) =>
                     '<td align="' +
                     align(c) +
-                    '" valign="' +
-                    (c.valign || 'middle') +
                     '"' +
+                    (c.valign && c.valign !== 'middle' ? ' valign="' + c.valign + '"' : '') +
                     (!header && widths[i] ? ' width="' + widths[i] + '"' : '') +
                     '>' +
                     (row[i] ?? '') +
@@ -232,7 +231,7 @@ function recordCells(v, kind) {
 }
 function recordTable(groups, l, kind = 'generic', domain = '') {
   const t = (en, zh) => T(l, en, zh),
-    column = (en, zh, { compact = false, align = 'left', valign = 'middle' } = {}) => ({
+    column = (en, zh, { compact = false, align = 'left', valign } = {}) => ({
       label: t(en, zh), compact, align, valign,
     });
   const layouts = {

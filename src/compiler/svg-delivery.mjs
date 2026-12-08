@@ -675,9 +675,6 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   };
 }
 
-// The opening artwork owns high priority. The visitor surface follows the
-// browser's viewport scheduler without competing with the hero or being
-// demoted behind the rest of the profile.
 // Preserve relative references while composing previews, and address the
 // repository's raw origin directly only at the final public delivery boundary.
 export function publishDeliveryUrls(root, pages, identity) {
