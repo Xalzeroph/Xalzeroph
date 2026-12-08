@@ -18,8 +18,8 @@ export { normalizeAudienceEvents, reconcileAudience, summarizeAudience } from '.
 export const MARKER = '<!-- living-traces -->';
 export const title = 'Living Traces';
 export const subtitle = {
-  en: 'Explore a living colony of Milky Frogs, shaped by the traces of my work and explorations, and evolving with every trace you leave.',
-  zh: '探索由我的实践与探索印记塑造的奶蛙群落，让你留下的每一份印记也成为它演化的一部分。',
+  en: 'A living colony of milk frogs, shaped by my work and discoveries. Every trace you leave becomes part of its world.',
+  zh: '由我的实践与探索塑造的奶蛙群落。你留下的每一份印记，都将成为这个世界的一部分。',
 };
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const stateFile = 'data/profile/living-traces.json';

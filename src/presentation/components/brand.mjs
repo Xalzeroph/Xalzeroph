@@ -1,5 +1,6 @@
 import { octicon } from '../icons/render.mjs';
 import { PROFILE_TYPOGRAPHY } from '../visual-policy.mjs';
+import { labelUnits } from '../typography/measure.ts';
 import {
   esc,
   T,
@@ -404,14 +405,9 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       ' ' +
       fmt(nameY + 9) +
       '" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".62"/>';
-    b += text(
-      w / 2,
-      nameY + (mobile ? 72 : 59),
-      I.bio || 'Finding structure. Building systems.',
-      ty.body,
-      '#E2EAF3',
-      { anchor: 'middle', family: serif },
-    );
+    const bio = I.bio || 'Finding structure. Building systems.';
+    b += fitText(w / 2, nameY + (mobile ? 72 : 59), bio,
+      ty.body, '#E2EAF3', w * .88, { anchor: 'middle', family: serif });
     b += text(
       w / 2,
       nameY + (mobile ? 109 : 89),
@@ -423,7 +419,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     b += '</g>' + heroHorizon(w, h, theme);
     const foot = heroFoot(w, h);
     b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '"/>';
-    return svg(w, h, 'One world of mathematical structures', b);
+    return svg(w, h, [I.login, I.bio].filter(Boolean).join(' · '), b);
   }
   function footer(l, theme, mobile) {
     const w = mobile ? 680 : 1200,
@@ -565,18 +561,18 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       '**X** 代表未知量。**ZERO** 与 **ALEPH** 共享字母 E，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。',
     );
     return {
-      hero: picture('hero-' + l, I.login + ' — ' + I.bio),
+      hero: picture('hero-' + l, [I.login, I.bio].filter(Boolean).join(' — ')),
       links: identityRail(),
       profile: [
         centered(
           t(
-            'Mathematical structures provide a common language for nature and engineering. Science discovers and describes these structures; engineering uses them to design and build systems.',
-            '数学结构是认识自然与构建工程系统的共同语言。科学发现并描述结构，工程运用结构来设计和构建系统。',
+            'Mathematical structures provide a common language for understanding nature and designing systems. Science discovers and describes these structures; engineering puts them to work.',
+            '数学结构是理解自然与设计系统的共同语言。科学探索并揭示这些结构，工程将其转化为可实现的系统。',
           ),
         ),
         I.location || I.company || I.hireable
           ? centered('<sub>' + inlineFields([
-              I.location ? semanticItem('globe', I.location) : '',
+              I.location ? semanticItem('globe', I.location.replace(/,\s*/g, ', ')) : '',
               I.company ? semanticItem('person', I.company) : '',
               I.hireable ? semanticItem('check-circle-fill', t('Open to work', '开放合作')) : '',
             ]) + '</sub>')
@@ -674,10 +670,10 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   function chapterArt(l, theme, mobile, section, index) {
     const { w, p, t, ty, g } = design(theme, mobile, section.domain);
     const captions = {
-      works: ['Papers · repositories · resources · activity', '论文 · 仓库 · 资源 · 活动'],
+      works: ['Papers · repositories · resources · writing · activity', '论文 · 仓库 · 资源 · 文章 · 活动'],
       contributions: ['Open-source projects · pull requests', '开源项目 · PR'],
-      impact: ['Citations · reception · recognition', '引用 · 传播 · 认可'],
-      about: ['Name · mathematics · philosophy', '姓名 · 数学 · 思想'],
+      impact: ['Citations · adoption · recognition · community', '引用 · 采用 · 认可 · 社区'],
+      about: ['Profile · mathematics · philosophy', '个人介绍 · 数学 · 思想'],
     };
     const h = mobile ? 166 : 150,
       cy = h / 2,
@@ -690,7 +686,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       left = p + Math.round(ty.number * 1.52),
       available = x - r - left - g.group;
     const titleY = cy - Math.round(ty.note * 0.36),
-      captionRows = split(caption, available / ty.note);
+      captionRows = split(caption, available / ty.note, labelUnits);
     const captionY = titleY + ty.note + g.close;
     let b = surfaceFrame(w, h, t, 'chapter');
     // A restrained orbital register frames the existing semantic glyph.

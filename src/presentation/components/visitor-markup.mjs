@@ -49,10 +49,10 @@ export function traceEntries(l, s) {
       description: subtitle[l],
       count,
       reactions: reactions(s.issueReactions),
-      action: L('Leave a comment', '留下留言'),
+      action: L('Leave a comment', '留言'),
       invitations: invitations.map(([kind, en, zh]) => ({ kind, label: L(en, zh) })),
-      inviteLabel: L('Comment to interact', '留言即可互动'),
-      empty: s.recent.length ? '' : L('Be the first to leave a trace.', '欢迎留下第一份印记。'),
+      inviteLabel: L('Interact through comments', '通过留言互动'),
+      empty: s.recent.length ? '' : L('Leave the first trace.', '留下第一份印记。'),
     },
   ];
   for (const c of s.recent) {

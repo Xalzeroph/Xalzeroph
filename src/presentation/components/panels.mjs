@@ -31,11 +31,11 @@ export function createPanelRenderer(model, assets) {
   async function impact(l, theme, mobile) {
     const d = design(theme, mobile, 'impact'),
       { w, p, t, ty, g, inner } = d,
-      tot = D.repositories.totals;
+      tot = R.reduce((a,r)=>({stars:a.stars+Number(r.stars||0),forks:a.forks+Number(r.forks||0),subscribers:a.subscribers+Number(r.subscribers||0)}),{stars:0,forks:0,subscribers:0});
     const metrics = [
       ['Stars', '星标', tot.stars],
       ['Forks', '派生', tot.forks],
-      ['Watchers', '订阅', P.analytics.adoption.subscribers],
+      ['Watchers', '订阅', tot.subscribers],
     ];
     let y = ty.number + g.close,
       b = '';
@@ -53,8 +53,8 @@ export function createPanelRenderer(model, assets) {
       T(l, 'Source repository stars, forks and watchers', '源仓库星标、派生与订阅'),
       T(
         l,
-        'All repositories use the same linear height scale. Labels give exact counts.',
-        '各仓库使用同一线性高度尺度，标签标明实际数量。',
+        'All source repositories share one linear scale. Square columns: stars; cylinders: forks; pyramids: watchers.',
+        '所有源仓库共用线性刻度。方柱表示星标，圆柱表示派生，棱锥表示订阅。',
       ),
     );
     b += head.b;
@@ -73,7 +73,8 @@ export function createPanelRenderer(model, assets) {
     const intervals = Math.max(1,Math.floor(height/(g.noteLead+g.fine)));
     const rawStep = Math.max(1,maxCount/intervals), magnitude = 10**Math.floor(Math.log10(rawStep));
     const tickStep = magnitude*[1,2,5,10].find(v=>v*magnitude>=rawStep);
-    const ticks = Array.from({length:Math.floor(maxCount/tickStep)+1},(_,i)=>i*tickStep);
+    const axisMax = Math.ceil(maxCount/tickStep)*tickStep;
+    const ticks = Array.from({length:Math.round(axisMax/tickStep)+1},(_,i)=>i*tickStep);
     for (let i = 0; i < R.length; i += groups) {
       const group = R.slice(i, i + groups),
         items = group.map((r, j) => ({
@@ -90,14 +91,14 @@ export function createPanelRenderer(model, assets) {
         });
         const railLeft=x-cardW*.46, railRight=x+cardW*.46;
         for (const value of ticks) {
-          const yy=base-height*value/maxCount;
+          const yy=base-height*value/axisMax;
           b += line(railLeft,yy,railRight,yy,t.line,editorialMaterial.stroke/2,editorialMaterial.innerOpacity) +
             text(railLeft,yy-g.fine,num(value),ty.small,t.muted);
         }
         for (const [j, [k, en, zh]] of measures.entries()) {
           const xx = x + (j - 1) * cardW * 0.27,
             v = Number(r[k] || 0),
-            h = (height * v) / maxCount,
+            h = (height * v) / axisMax,
             yy = base - h;
           if (v && j === 0) b += isometricCube(xx, yy, ty.small*.65, ty.small*.28, h, t);
           if (v && j === 1)
@@ -424,8 +425,8 @@ export function createPanelRenderer(model, assets) {
       T(l, 'Shared dependencies', '共同依赖'),
       T(
         l,
-        'Each bus is one dependency; terminals are declaring repositories. Rail length follows label layout, not dependency strength.',
-        '每条总线表示一个依赖包，接点表示声明它的仓库。轨道长度由排版决定，不表示依赖强度。',
+        'Each labeled bus groups repositories that declare the same package. Terminals show membership, not dependency strength.',
+        '每组总线对应一个共同声明的依赖包，接点表示声明它的仓库，不表示依赖强度。',
       ),
     );
     let y = m.y,
@@ -500,8 +501,8 @@ export function createPanelRenderer(model, assets) {
       T(l, 'Source code structure', '源码结构'),
       T(
         l,
-        'Rows are importing directories; columns are referenced directories. Contact area is proportional to resolved reference count within this matrix.',
-        '行表示引用来源目录，列表示目标目录；接点面积与本矩阵中的已解析引用次数成正比。',
+        'Rows are importing directories; columns are referenced directories. Filled contact area ∝ resolved references within each matrix.',
+        '行表示引用来源目录，列表示目标目录。填色接点面积与本矩阵中的已解析引用次数成正比。',
       ),
     );
     let y = m.y,
@@ -539,9 +540,9 @@ export function createPanelRenderer(model, assets) {
         const mx = Math.max(1, ...byPair.values());
         const rail = Math.min(
           inner * 0.38,
-          Math.max(...names.map((s) => units(s) * ty.note)) + g.close,
+          Math.max(...names.map((s) => labelUnits(s) * ty.note)) + g.close,
         );
-        const size = Math.min((inner - rail) / names.length, ty.label * 1.65);
+        const size = Math.min((inner - rail) / names.length, ty.label * 1.85);
         const gap = Math.min(g.fine,size*.12);
         const left = p + Math.max(rail, (inner - names.length * size + rail) / 2),
           top = y;
@@ -605,7 +606,7 @@ export function createPanelRenderer(model, assets) {
         b += text(
           p,
           y + ty.note,
-          T(l, 'No resolved references between directories', '未解析到跨目录引用'),
+          T(l, 'No resolved references between directories', '未发现已解析的跨目录引用'),
           ty.note,
           t.muted,
         );
@@ -721,6 +722,14 @@ export function createPanelRenderer(model, assets) {
       releases.get(r.repo).push(r);
     }
     const rows = [...R].sort((a, c) => a.createdAt.localeCompare(c.createdAt));
+    const dateLabel = ms => new Date(ms).toISOString().slice(0,10);
+    const capacity = Math.max(2, Math.floor((right-left)/(labelUnits(dateLabel(start))*ty.small+g.close)));
+    y += ty.small;
+    for (let i=0;i<capacity;i++) {
+      const fraction=i/(capacity-1), x=left+(right-left)*fraction;
+      b+=line(x,y,x,y+g.fine,t.line,.8,.65)+text(x,y-g.fine,dateLabel(start+(end-start)*fraction),ty.small,t.muted,{anchor:i===0?'start':i===capacity-1?'end':'middle'});
+    }
+    y+=g.group;
     for (const r of rows) {
       const ls = split(r.name, inner / ty.label);
       b += labelLines(ls, p, y + ty.label, ty.label, t.ink, g.labelLead, { weight: 550 });

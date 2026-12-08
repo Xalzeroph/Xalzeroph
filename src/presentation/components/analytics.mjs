@@ -51,7 +51,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       max = 4 * step;
     let m = header(
         title,
-        tr('Commits, pull requests and reviews by repository.', '各仓库的提交、PR 与代码审查。'),
+        tr('Observed commits, pull requests and reviews in external repositories.', '外部仓库中已观测的提交、PR 与代码审查。'),
       ),
       b = m.b,
       y = m.y + ty.number;
@@ -64,7 +64,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     const portfolio = D.contributions.collaboration.contributorPortfolio;
     const scope = [
       [rows.length, 'Repositories', '协作仓库'],
-      [portfolio.projects.reduce((sum, project) => sum + project.mergedPullRequests, 0), 'Indexed merged PRs · all time', '历来已索引合并 PR'],
+      [portfolio.projects.reduce((sum, project) => sum + project.mergedPullRequests, 0), 'Indexed merged PRs', '已索引的合并 PR'],
     ];
     if (portfolio.truncated)
       scope.push([portfolio.searchTotal, 'Merged PR search hits · all time', '历来合并 PR 检索结果']);
@@ -112,7 +112,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
         .join('') +
       '</defs>';
     for (const r of rows) {
-      const ls = split(r.repository, labelW / ty.label),
+      const ls = split(r.repository, labelW / ty.label, labelUnits),
         base = y + ty.label;
       b += labelLines(ls, p, base, ty.label, t.ink, g.labelLead, { weight: 550 });
       const by = mobile ? base + (ls.length - 1) * g.labelLead + g.close : base - barH * 0.8;
@@ -337,8 +337,8 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
   let m = header(
       title,
       tr(
-        'A 3D calendar and animated path based on daily contributions.',
-        '根据每日贡献记录绘制的三维日历与动态路径。',
+        'Daily GitHub contributions, rendered as a 3D calendar with an animated scan.',
+        '每日 GitHub 贡献记录构成三维日历，由贪吃蛇动态遍历。',
       ),
     ),
     b = m.b,
@@ -359,7 +359,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
         y + Math.floor(i / cols) * metricStep,
         num(cur.summary[k]),
         tr(en, zh),
-        tr('Previous ', '前期 ') + num(prev.summary[k]),
+        tr('Previous: ', '上一周期：') + num(prev.summary[k]),
       )),
   );
   y += Math.ceil(metrics.length / cols) * metricStep - ty.number + g.group;

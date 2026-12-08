@@ -1,7 +1,7 @@
 import { roundDecimal } from '../../core/numeric.ts';
 import { frameContour, PROFILE_FRAME_STYLE } from '../visual-policy.mjs';
 import { esc, num, date, T } from '../typography/format.ts';
-import { units, split } from '../typography/measure.ts';
+import { units, split, labelUnits } from '../typography/measure.ts';
 const fmt = (x) => roundDecimal(x, 2);
 const themes = {
   dark: {
@@ -208,8 +208,8 @@ function nextHeading(d, lastBaseline, lastSize = d.ty.note, gap = d.g.section) {
 }
 function measureText(d, l, y, title, note) {
   const { p, t, ty, inner, g } = d;
-  const titles = split(title, inner / ty.heading),
-    notes = split(note, inner / ty.note);
+  const titles = split(title, inner / ty.heading, labelUnits),
+    notes = split(note, inner / ty.note, labelUnits);
   let b = labelLines(titles, p, y, ty.heading, t.ink, g.headingLead, { weight: 650 });
   const titleBottom = y + (titles.length - 1) * g.headingLead;
   if (!notes.length) return { b, y: titleBottom + g.group };
@@ -292,7 +292,7 @@ function sectionMetric(d, x, y, v, label, sub = '') {
   return b;
 }
 function fitText(x, y, v, size, color, max, opt = {}) {
-  return text(x, y, v, size, color, { ...opt, length: units(v) * size > max ? max : undefined });
+  return text(x, y, v, size, color, { ...opt, length: labelUnits(v) * size > max ? max : undefined });
 }
 const nativePalette = {
   light: {

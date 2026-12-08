@@ -177,28 +177,28 @@ export function createNativeRenderer(model) {
         return record(
           (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t('stars', '星标'),
           r?.url ? r.url + '/stargazers' : '',
-          [when, t('Star milestone', '星标里程碑')],
+          [when, t('Star milestone', '星标数里程碑')],
         );
       case 'ForkMilestone':
         return record(
           (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t('forks', '派生'),
           r?.url ? r.url + '/forks' : '',
-          [when, t('Fork milestone', '派生里程碑')],
+          [when, t('Fork milestone', '派生数里程碑')],
         );
       case 'SubscriberMilestone':
         return record(
           (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t('watchers', '订阅'),
           r?.url ? r.url + '/watchers' : '',
-          [when, t('Subscription milestone', '订阅里程碑')],
+          [when, t('Watcher milestone', '订阅数里程碑')],
         );
       case 'AchievementUnlocked': {
         const a = achievementBySlug.get(v.achievement || v.key);
         return record(a?.name || v.key, a?.url, [when, t('Achievement', '成就')]);
       }
       case 'TopicEntered':
-        return record(v.topic || v.key, '', [when, t('New research topic', '新增研究主题')]);
+        return record(v.topic || v.key, '', [when, t('Newly inferred topic', '新增推断主题')]);
       case 'ProfileAnniversary':
-        return record(t('GitHub account anniversary', 'GitHub 账号周年'), I.profileUrl, [when, num(v.years) + ' ' + t(v.years === 1 ? 'year' : 'years', '年')]);
+        return record(t('GitHub account anniversary', 'GitHub 注册周年'), I.profileUrl, [when, num(v.years) + ' ' + t(v.years === 1 ? 'year' : 'years', '年')]);
       case 'RepositoryAnniversary':
         return record(v.repository || v.key, r?.url, [when, num(v.years) + ' ' + t(v.years === 1 ? 'year' : 'years', '年')]);
       default:
@@ -309,12 +309,12 @@ export function createNativeRenderer(model) {
             ? sourceTreeUrl(r)
             : sourceTreeUrl(r) + '/' + v.path.split('/').map(encodeURIComponent).join('/');
       const fraction = tree.files ? v.files / tree.files : 0,
-        percent = (100 * fraction).toFixed(1) + '%';
+        percent = fraction > 0 && fraction < .001 ? '<0.1%' : (100 * fraction).toFixed(1) + '%';
       return [
         semanticItem(v.path === '.' ? 'file' : 'file-directory', name, href),
         num(v.files),
         num(v.bytes),
-        percent + '<br>' + dataBar('systems', [{ fraction, tone: 'accent' }], '', PROFILE_NATIVE_LAYOUT.barWidth / 2),
+        esc(percent) + '<br>' + dataBar('systems', [{ fraction, tone: 'accent' }], percent, PROFILE_NATIVE_LAYOUT.barWidth / 2),
       ];
     });
     rows.push([
@@ -661,14 +661,17 @@ export function createNativeRenderer(model) {
     let description = String(v.description || '')
       .replace(/\s+/g, ' ')
       .trim();
-    const descLines = split(description, PROFILE_RESOURCE_DENSITY.descriptionLineUnits);
+    const descLines = split(description, PROFILE_RESOURCE_DENSITY.descriptionLineUnits, labelUnits);
     const compact = descLines.length <= PROFILE_RESOURCE_DENSITY.descriptionVisibleLines;
-    const metadata = inlineFields(fields);
+    const metadata = inlineFields([...new Set(fields)]);
+    let excerptEnd = 0;
+    if (!compact) for (const line of descLines.slice(0, PROFILE_RESOURCE_DENSITY.descriptionVisibleLines))
+      excerptEnd = description.indexOf(line, excerptEnd) + line.length;
     const disclosure = !compact
       ? '<details><summary>' +
-        esc(descLines.slice(0, PROFILE_RESOURCE_DENSITY.descriptionVisibleLines).join(' ')) +
+        esc(description.slice(0, excerptEnd).trimEnd()) +
         '… · ' +
-        t('Read more', '查看完整描述') +
+        t('Full description', '完整描述') +
         '</summary><p>' +
         esc(description) +
         '</p></details>'
@@ -700,7 +703,7 @@ export function createNativeRenderer(model) {
           const label = a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : '');
           const art = '<img src="' + esc(a.imageUrl) + '" width="' + PROFILE_NATIVE_LAYOUT.achievementSize +
             '" height="' + PROFILE_NATIVE_LAYOUT.achievementSize + '" align="absmiddle" alt="">';
-          return semanticLink(art + '&nbsp;' + esc(label), a.url, label);
+          return semanticLink(art + '&nbsp;' + esc(label).replace(/\s+/g, '&nbsp;'), a.url, label);
         })))
       : '';
   }
@@ -741,7 +744,7 @@ export function createNativeRenderer(model) {
       ? recordList(
           healthRows.map((v) => workflowRecord(v, l)),
           l,
-          T(l, 'Latest runs by repository', '各仓库最近运行'),
+          T(l, 'Latest workflow runs by repository', '各仓库最近的工作流运行'),
           'clock',
           'workflow',
         )
@@ -821,7 +824,7 @@ export function createNativeRenderer(model) {
     const rows = items.flatMap((v) => {
       const a = v.academic || {};
       const values = kind === 'publication'
-        ? (a.citationSource ? [[a.citationCount, a.citationSource + ' citations', a.citationSource + ' 引用']] : [])
+        ? (a.citationSource ? [[a.citationCount, 'citations (' + (a.citationSource === 'crossref' ? 'Crossref' : a.citationSource) + ')', '次引用（' + (a.citationSource === 'crossref' ? 'Crossref' : a.citationSource) + '）']] : [])
         : [[v.downloads, 'downloads', '下载'], [v.likes, 'likes', '点赞']];
       const meta = values.filter(([value]) => value != null)
         .map(([value, en, zh]) => num(value) + ' ' + T(l, en, zh));

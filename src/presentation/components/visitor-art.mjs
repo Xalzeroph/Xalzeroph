@@ -7,6 +7,7 @@ import { resourceGlyph, resourceGlyphDefs } from '../../naiwa/world/resources.mj
 import { readFileSync } from 'node:fs';
 import { hash } from '../../core/hash.ts';
 import { traceEntries, traceBands } from './visitor-markup.mjs';
+import { labelUnits } from '../typography/measure.ts';
 import {
   design,
   text,
@@ -382,7 +383,7 @@ export function traceCardLayout(l, theme, mobile, s) {
     x = p + portraitW + g.group,
     right = w - p,
     span = right - x;
-  const lines = (v, size, width = span) => split(v, Math.max(1, width / size));
+  const lines = (v, size, width = span) => split(v, Math.max(1, width / size), labelUnits);
   const slices = [];
   let top = 0;
   const emit = (band, end, body, avatar = null) => {
@@ -410,7 +411,7 @@ export function traceCardLayout(l, theme, mobile, s) {
     const pad = g.inline,
       ink = t.accent,
       baseline = y + (h + fs * 0.71) / 2;
-    const content = units(label) * fs + (primary ? icon + pad : 0);
+    const content = labelUnits(label) * fs + (primary ? icon + pad : 0);
     let tx = left + (bw - content) / 2;
     let art = rect(left + 1, y + 1, bw - 2, h - 2, t.pigment.light, primary ? 0.15 : 0.05, g.close);
     art +=
@@ -434,7 +435,7 @@ export function traceCardLayout(l, theme, mobile, s) {
       art += octicon('comment', tx, iy, icon, ink);
       tx += icon + pad;
     }
-    return art + text(tx, baseline, label, fs, ink, { weight: 650 });
+    return art + fitText(tx, baseline, label, fs, ink, Math.max(1,r-tx-pad), { weight: 650 });
   };
   for (const e of entries) {
     const bands = traceBands(e);
@@ -464,7 +465,7 @@ export function traceCardLayout(l, theme, mobile, s) {
         spacing = g.close,
         items = e.invitations.map((a) => ({
           ...a,
-          width: icon + g.inline + units(a.label) * ty.label,
+          width: icon + g.inline + labelUnits(a.label) * ty.label,
         }));
       const total = items.reduce((n, a) => n + a.width, 0) + spacing * (items.length - 1),
         columns = Math.ceil(items.length / Math.max(1, Math.ceil(total / span)));

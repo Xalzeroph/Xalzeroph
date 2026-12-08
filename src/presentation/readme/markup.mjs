@@ -56,8 +56,13 @@ const responsiveArt = (key, alt, align = 'absmiddle') => {
 };
 const nativeIcon = (name, size = PROFILE_NATIVE_LAYOUT.iconSize) =>
   nativeArt(nativeIconKey(name), '', size, size);
-const semanticItem = (icon, label, href = '', title = '') =>
-  semanticLink(nativeIcon(icon) + '&nbsp;' + esc(label), href, title);
+// A repository or path is an identifier, not a single unbreakable word.
+const identifierIcons = new Set(['repo', 'repo-forked', 'file-directory', 'package', 'database']);
+const semanticItem = (icon, label, href = '', title = '') => {
+  const name = esc(label);
+  const content = identifierIcons.has(icon) ? name.replace(/([/_-])/g, '$1<wbr>') : name;
+  return semanticLink(nativeIcon(icon) + '&nbsp;' + content, href, title);
+};
 const record = (title, href, meta = [], description = '', related = [], icon = 'file') => ({
   title,
   href,
@@ -230,7 +235,7 @@ function recordTable(groups, l, kind = 'generic', domain = '') {
       domain: 'relations',
       columns: [
         column('Record', '记录', { valign: 'top' }),
-        column('Details', '详细信息'),
+        column('Details', '详情'),
       ],
     },
   };

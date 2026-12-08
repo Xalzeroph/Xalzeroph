@@ -1,4 +1,4 @@
-import { design, svg, text, fitText, line, rect, dot, measureText, fmt, num, T, esc, split, labelLines, metalGradient, reliefBar, editorialMaterial } from '../svg/primitives.mjs';
+import { design, svg, text, fitText, line, rect, dot, measureText, fmt, num, T, esc, split, labelLines, metalGradient, reliefBar, editorialMaterial, nativePalette } from '../svg/primitives.mjs';
 
 import { labelUnits } from '../typography/measure.ts';
 
@@ -144,7 +144,7 @@ function plate(l, theme, mobile, domain, title, note) {
       y += g.group;
     }
   };
-  const ribbon = (name, rows) => {
+  const ribbon = (name, rows, tones = inks) => {
     const total = rows.reduce((s, v) => s + v[1], 0);
     if (!total) return;
     section(name);
@@ -154,7 +154,7 @@ function plate(l, theme, mobile, domain, title, note) {
       const width = inner * value / total;
       if (width) {
         b += '<g><title>' + esc(label + ' · ' + num(value) + ' · ' + percent(value / total)) + '</title>' +
-          rect(x, top, width, h, fill(i), .94) + line(x, top, x, top + h, t.ink, .6, .35) +
+          rect(x, top, width, h, tones[i % tones.length], .94) + line(x, top, x, top + h, t.ink, .6, .35) +
           line(x, top + h * .18, x + width, top + h * .18, t.strong, .8, .42) + '</g>';
       }
       x += width;
@@ -162,7 +162,7 @@ function plate(l, theme, mobile, domain, title, note) {
     y = top + h + g.group;
     for (const [i, [label, value]] of rows.entries()) {
       const base = y + ty.label;
-      b += dot(p + g.fine, base - ty.label * .32, 4, inks[i % inks.length]) +
+      b += dot(p + g.fine, base - ty.label * .32, ty.small*.22, tones[i % tones.length]) +
         fitText(p + g.close * 2, base, label, ty.label, t.ink, inner * .56) +
         text(w - p, base, num(value) + ' · ' + percent(value / total), ty.note, t.muted, {anchor:'end',weight:600});
       y += ty.label + g.close;
@@ -215,7 +215,7 @@ function plate(l, theme, mobile, domain, title, note) {
         text(w-p,yy+ty.note*.32,num(v.count),ty.note,t.muted,{anchor:'end'})+'</g>';
     }
     y = cursor;
-    b += fitText(p, y + ty.note, tr('Node area ∝ recorded contributions · links identify repository ownership', '节点面积 ∝ 已记录贡献量 · 连线表示仓库归属'), ty.note, t.muted, inner);
+    b += fitText(p, y + ty.note, tr('Repository node area ∝ recorded contributions; links indicate ownership.', '仓库节点面积 ∝ 已记录贡献量；连线表示归属。'), ty.note, t.muted, inner);
     y += ty.note + g.group;
   };
   const languageMatrix = (matrix, authority) => {
@@ -307,7 +307,7 @@ export function renderChapterAnalysis(surface, l, theme, mobile) {
       p.metrics([m('Papers','论文',a.total),m('Recorded authors','记录作者',a.authorRecords ? a.authors : '—', a.authorRecords + '/' + a.total)]);
       show('Publication types','发表类型',a.types); show('Venues','发表场所',a.venues); show('Publication years','发表年份',a.years); break;
     case 'repository-analysis':
-      p.metrics([m('Public catalog','公开目录',a.total),m('Source repositories','源仓库',a.source),m('Active source · 30 days','近30日活跃源仓库',a.active30),m('Observed files','观测文件',a.files,a.treeCoverage+'/'+a.source),m('Tracked tree size','仓库文件树体积',unit(a.treeBytes)),m('Distinct packages','不同依赖包',a.dependencies)]);
+      p.metrics([m('Public repositories','公开仓库',a.total),m('Source repositories','源仓库',a.source),m('Active source · 30 days','近30日活跃源仓库',a.active30),m('Observed files','观测文件',a.files,a.treeCoverage+'/'+a.source),m('Tracked tree size','仓库文件树体积',unit(a.treeBytes)),m('Distinct packages','不同依赖包',a.dependencies)]);
       show('Repository classes','仓库类型',a.classes); show('Licenses','许可证',a.licenses); show('Declared package ecosystems','声明依赖生态',a.ecosystems); break;
     case 'language-analysis': p.languageMatrix(a[0],a[1]); break;
     case 'resource-analysis':
@@ -323,10 +323,10 @@ export function renderChapterAnalysis(surface, l, theme, mobile) {
     }
     case 'collaboration-analysis': {
       const r = a.prs;
-      p.metrics([m('External repositories','外部仓库',a.repositories),m('External owners','外部所有者',a.organizations.length),m('Observed PRs','观测 PR',r.total),m('Merge share · resolved','已处理合并占比',percent(r.resolvedMergeShare)),m('Median time to merge','合并耗时中位数',hours(r.medianMergeHours),tr('Merged sample: ','合并样本：')+r.latencySamples),m('Indexed merged · all time','历来已索引合并 PR',amount(a.indexedMerged))]);
+      p.metrics([m('External repositories','外部仓库',a.repositories),m('External owners','外部所有者',a.organizations.length),m('Observed PRs','观测 PR',r.total),m('Merge share · resolved','已处理合并占比',percent(r.resolvedMergeShare)),m('Median time to merge','合并耗时中位数',hours(r.medianMergeHours),tr('Merged sample: ','合并样本：')+r.latencySamples),m('Indexed merged PRs','已索引的合并 PR',amount(a.indexedMerged))]);
       if (r.closedSamples) p.metrics([m('Median time to close without merge','未合并关闭耗时中位数',hours(r.medianCloseHours),tr('Closed sample: ','关闭样本：')+r.closedSamples)]);
-      p.ribbon(tr('PR outcomes · creation cohort','PR 结果 · 创建队列'),[[tr('Merged','已合并'),r.states.MERGED],[tr('Open','待处理'),r.states.OPEN],[tr('Closed without merge','关闭未合并'),r.states.CLOSED],...(r.unknown ? [[tr('Unknown','未知'),r.unknown]] : [])]);
-      p.timeline(tr('PR cohort evolution','PR 队列演化'),r.created.map((v,i)=>({date:v.date,created:v.count,merged:r.merged[i].count})),[['created',tr('Created','创建')],['merged',tr('Merged from cohort','队列中已合并')]]); p.network(tr('External contribution network','外部贡献网络'),a.organizations,a.network); show('Repository primary languages','仓库主要语言',a.languages); break;
+      p.ribbon(tr('PR outcomes · creation cohort','PR 结果 · 创建队列'),[[tr('Merged','已合并'),r.states.MERGED],[tr('Open','待处理'),r.states.OPEN],[tr('Closed without merge','关闭未合并'),r.states.CLOSED],...(r.unknown ? [[tr('Unknown','未知'),r.unknown]] : [])], [nativePalette[theme].merged,nativePalette[theme].success,nativePalette[theme].danger,nativePalette[theme].muted]);
+      p.timeline(tr('PR cohort evolution','PR 队列演化'),r.created.map((v,i)=>({date:v.date,created:v.count,merged:r.merged[i].count})),[['created',tr('Created','创建')],['merged',tr('Merged from cohort','队列中已合并')]]); p.network(tr('External contribution network','外部贡献网络'),a.organizations,a.network); show('Primary languages of external repositories','外部仓库主要语言',a.languages); break;
     }
     case 'citation-analysis':
       p.metrics(a.totals.map(v=>[v.name,amount(v.value),tr('Observed ','已观测 ')+v.observed+'/'+v.portfolioTotal]));
