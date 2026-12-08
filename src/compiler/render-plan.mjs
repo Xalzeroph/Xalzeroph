@@ -145,6 +145,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     [D.languages, D.visualModel.languageColorAuthority?.colors],
     panels.sourceCompositionArt,
     'systems',
+    sources.composition,
   );
   for (const analysis of chapterAnalysisSurfaces(model))
     surface(signatures.panels, analysis.id, analysis.data, (l, t, m) => renderChapterAnalysis(analysis, l, t, m), analysis.domain);

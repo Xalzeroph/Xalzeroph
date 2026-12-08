@@ -540,12 +540,12 @@ def works(data):
 
 def composition(data):
     # Angular extent encodes the exact observed source fraction. No artificial minimum slice.
-    total = sum(float(r["percent"]) for r in data)
+    total = sum(r["bytes"] for r in data)
     if not total:
         return
-    theta = 0
-    for i, r in enumerate(data):
-        extent = 2 * pi * float(r["percent"]) / total
+    theta = -pi / 2
+    for r in data:
+        extent = 2 * pi * r["bytes"] / total
         if extent <= 0:
             continue
         steps = max(2, math.ceil(extent * 40))
@@ -571,22 +571,25 @@ def composition(data):
                 ]
             )
         faces.extend([(0, n, 3 * n, 2 * n), (n - 1, 3 * n - 1, 4 * n - 1, 2 * n - 1)])
-        material = [
-            M["silver"],
-            M["copper"],
-            M["jade"],
-            M["violet"],
-            M["slate"],
-            M["rose"],
-            M["olive"],
-            M["highlight"],
-        ][i % 8]
+        # The same Linguist pigment drives the planar legend and the solid.
+        # Satin finish preserves hue under the studio lighting.
+        material = mat(r["name"] + " satin alloy", r["color"], 0.20, 0.43)
         mesh(r["name"], verts, faces, material)
         mid = theta + extent / 2
         label("language:" + r["name"], (1.33 * cos(mid), 1.33 * sin(mid), z), 0.15, M["ink"])
         theta += extent
     ring("Inner reference", (0, 0, 0.28), 0.88, M["silver"])
-    ring("Outer reference", (0, 0, 0.02), 1.78, M["black"])
+    ring("Outer graduated reference", (0, 0, 0.04), 1.78, M["black"])
+    # Twenty equal arc intervals are a measurement scale, not separate data.
+    for i in range(20):
+        a = -pi / 2 + 2 * pi * i / 20
+        major = i % 5 == 0
+        curve(
+            "Percentage tick " + str(i * 5),
+            [(r * cos(a), r * sin(a), 0.04) for r in (1.78, 1.92 if major else 1.85)],
+            0.012 if major else 0.007,
+            M["silver"] if major else M["black"],
+        )
 
 
 def theory(data):
@@ -1045,7 +1048,14 @@ jobs = {
     ),
     "composition": (
         composition,
-        [{"name": v["name"], "percent": v["percent"]} for v in D["languages"]],
+        [
+            {
+                "name": v["name"],
+                "bytes": v["bytes"],
+                "color": D["visualModel"]["languageColorAuthority"]["colors"].get(v["name"], "#a3a3a3"),
+            }
+            for v in D["languages"]
+        ],
         (3, -7, 10),
     ),
 }

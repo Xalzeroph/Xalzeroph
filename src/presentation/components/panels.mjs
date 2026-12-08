@@ -17,11 +17,17 @@ import {
   nextHeading,
   isometricCube,
   design,
+  image,
+  metalGradient,
+  reliefBar,
+  editorialMaterial,
 } from '../svg/primitives.mjs';
 import { grouped, detailLabel } from '../model.mjs';
+import { labelUnits } from '../typography/measure.ts';
 import { renderDataPanel, activityComparison } from './analytics.mjs';
-export function createPanelRenderer(model) {
+export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory } = model;
+  const { png } = assets;
   async function impact(l, theme, mobile) {
     const d = design(theme, mobile, 'impact'),
       { w, p, t, ty, g, inner } = d,
@@ -151,23 +157,35 @@ export function createPanelRenderer(model) {
       b,
     );
   }
-  function sourceCompositionArt(l, theme, mobile) {
+  async function sourceCompositionArt(l, theme, mobile) {
     const d = design(theme, mobile, 'systems'),
       { w, p, t, ty, g, inner } = d,
-      langs = D.languages,
-      palette = D.visualModel.languageColorAuthority?.colors || {};
+      total = D.languages.reduce((sum, v) => sum + v.bytes, 0),
+      langs = D.languages.map(v => ({...v, percent: total ? 100 * v.bytes / total : 0})),
+      palette = D.visualModel.languageColorAuthority.colors;
     const h = measureText(d, l, ty.heading + g.close,
       T(l, 'Programming languages', '编程语言'),
-      T(l, 'Share of source bytes reported by GitHub for source repositories. Colors follow GitHub Linguist.',
-        '源仓库中 GitHub 报告的各语言源码字节占比，颜色采用 GitHub Linguist。'));
+      T(l, 'Each 3D sector spans its share of source bytes. Outer ticks mark 5% intervals; colors use GitHub Linguist pigments.',
+        '三维扇区圆心角对应源码字节占比，外环每格为 5%，材质基色采用 GitHub Linguist。'));
     let b = h.b, y = h.y + g.close;
-    const barHeight = ty.label;
+    if (total) {
+      const iw = Math.min(inner, w * (mobile ? .92 : .8)), ih = iw * .68;
+      b += image(await png('composition', theme), (w - iw) / 2, y, iw, ih);
+      const cy = y + ih / 2, label = num(total),
+        readout = Math.min(ty.title, iw * .19 / labelUnits(label)),
+        caption = T(l,'Source bytes','源码字节'),
+        captionSize = Math.min(ty.small, iw * .19 / labelUnits(caption));
+      b += text(w / 2, cy, label, readout, t.ink, {anchor:'middle',weight:650}) +
+        text(w / 2, cy + captionSize * 1.3, caption, captionSize, t.muted, {anchor:'middle'});
+      y += ih + g.close;
+    }
+    const barHeight = ty.note * .75;
     let cursor = p;
     for (const v of langs) {
       const bw = inner * Number(v.percent) / 100;
       if (bw > 0) {
         b += '<g><title>' + esc(v.name + ' · ' + num(v.bytes) + ' bytes · ' + v.percent + '%') + '</title>' +
-          rect(cursor, y, bw, barHeight, palette[v.name] || t.accent) + '</g>';
+          rect(cursor, y, bw, barHeight, palette[v.name] || '#a3a3a3') + '</g>';
         cursor += bw;
       }
     }
@@ -185,7 +203,7 @@ export function createPanelRenderer(model) {
     const cols = Math.max(1, Math.min(langs.length || 1, Math.floor(inner / minW))), cw = inner / cols;
     for (const [i, v] of langs.entries()) {
       const x = p + (i % cols) * cw, yy = y + ty.label + Math.floor(i / cols) * g.labelLead;
-      b += dot(x + g.fine, yy - ty.label*.32, ty.small*.25, palette[v.name] || t.accent) +
+      b += dot(x + g.fine, yy - ty.label*.32, ty.small*.25, palette[v.name] || '#a3a3a3') +
         fitText(x + 2*g.close, yy, v.name, ty.label, t.ink, cw-valueW-3*g.close) +
         text(x + cw-g.close, yy, share(v), ty.note, t.muted, {anchor:'end',weight:600});
     }
@@ -203,7 +221,14 @@ export function createPanelRenderer(model) {
       const names = split(key, inner / ty.note);
       b += line(p, y, w-p, y, t.line, .8, .35);
       y += g.close + ty.note;
-      b += text(p, y, T(l, 'Associated repositories: ', '关联仓库：') + num(count), ty.note, t.accent, {weight:650});
+      const marker = Math.min(ty.note * .26, inner / (4 * Math.max(1,count)));
+      for (let i=0; i<count; i++) {
+        const cx = p + marker + i * 3 * marker;
+        b += dot(cx, y - ty.note * .32, marker, t.line, editorialMaterial.edgeOpacity) +
+          dot(cx, y - ty.note * .32, marker * .72, t.accent) +
+          dot(cx-marker*.22, y-ty.note*.32-marker*.25, marker*.22, t.strong, editorialMaterial.cornerOpacity);
+      }
+      b += text(p + 3*marker*count + g.close, y, T(l, 'Associated repositories: ', '关联仓库：') + num(count), ty.note, t.accent, {weight:650});
       y += g.noteLead;
       b += labelLines(names, p, y, ty.note, t.muted, g.noteLead);
       y += Math.max(1, names.length)*g.noteLead + g.close;
@@ -215,7 +240,8 @@ export function createPanelRenderer(model) {
         const height = Math.max(...band.map(v=>v.length))*g.labelLead;
         band.forEach((lines,j)=>{
           const x = p+j*cw;
-          b += dot(x+g.fine, y+ty.label*.65, ty.small*.22, t.accent) +
+          const cy = y+ty.label*.65, r=ty.small*.24;
+          b += '<path d="M'+fmt(x+g.fine)+' '+fmt(cy-r)+'l'+fmt(r)+' '+fmt(r)+' -'+fmt(r)+' '+fmt(r)+' -'+fmt(r)+' -'+fmt(r)+'Z" fill="'+t.accent+'" stroke="'+t.strong+'" stroke-width="'+fmt(editorialMaterial.stroke/2)+'"/>' +
             labelLines(lines, x+2*g.close, y+ty.label, ty.label, t.ink, g.labelLead);
         });
         y += height+g.close;
@@ -386,8 +412,8 @@ export function createPanelRenderer(model) {
       T(l, 'Shared dependencies', '共同依赖'),
       T(
         l,
-        'Packages listed by multiple repositories, not calls between them.',
-        '多个仓库共同声明的依赖包，不表示仓库间调用。',
+        'Each metal bus is one package; its terminals name repositories declaring it. These are shared declarations, not repository calls.',
+        '每条金属总线对应一个依赖包，接点标明声明它的仓库，不表示仓库间调用。',
       ),
     );
     let y = m.y,
@@ -403,13 +429,42 @@ export function createPanelRenderer(model) {
       );
       y += ty.note + g.group;
     }
+    b += '<defs>' + metalGradient('dependency-alloy', t.accent) + '</defs>';
     for (const [key, sources] of shared) {
-      const labs = split([...sources].sort().join(' · '), inner / ty.note);
-      b += fitText(p, y + ty.label, key, ty.label, t.ink, inner, { weight: 600 });
-      y += ty.label + g.close;
-      b += labelLines(labs, p, y + ty.note, ty.note, t.muted, g.noteLead);
-      y += labs.length * g.noteLead + g.close;
-      y += g.group;
+      const names = [...sources].sort();
+      const countLabel = num(names.length) + ' ' + T(l,'repositories','个仓库');
+      const countW = labelUnits(countLabel) * ty.note + g.close;
+      const lines = split(key, (inner - countW - g.close) / ty.label, labelUnits);
+      b += labelLines(lines, p, y + ty.label, ty.label, t.ink, g.labelLead, {weight:650}) +
+        text(w-p, y + ty.label, countLabel, ty.note, t.accent, {anchor:'end',weight:600});
+      y += lines.length * g.labelLead + g.close;
+      // Pack actual labels into rows. The bus is the package, not an edge
+      // asserting relationships between neighboring repositories.
+      const bands = [];
+      let band = [], width = 0;
+      for (const name of names) {
+        const widthNeeded = Math.min(inner, labelUnits(name)*ty.note + 4*g.close);
+        if (band.length && width+widthNeeded > inner) {bands.push(band); band=[];width=0;}
+        band.push({name,width:widthNeeded});width+=widthNeeded;
+      }
+      if (band.length) bands.push(band);
+      for (const row of bands) {
+        const width = row.reduce((sum,v)=>sum+v.width,0);
+        const rail = y + g.fine, h = ty.note*.30;
+        b += reliefBar(p, rail, width, h, t.accent, t, 'url(#dependency-alloy)');
+        let x=p, maxLines=1;
+        for (const v of row) {
+          const cx=x+v.width/2, labels=split(v.name,(v.width-2*g.close)/ty.note,labelUnits);
+          maxLines=Math.max(maxLines,labels.length);
+          const cy=rail+h+g.close;
+          b += line(cx,rail+h,cx,cy,t.alt,editorialMaterial.stroke,editorialMaterial.cornerOpacity) +
+            dot(cx,cy,ty.small*.31,t.line) + dot(cx,cy,ty.small*.20,t.strong) +
+            labelLines(labels,cx,cy+g.noteLead,ty.note,t.muted,g.noteLead,{anchor:'middle'});
+          x+=v.width;
+        }
+        y=rail+h+g.close+maxLines*g.noteLead+g.group;
+      }
+      y += g.close;
     }
     for (const edge of P.projectGraph.repositoryDependencies) {
       const ls = split(edge.source + ' → ' + edge.target + ' · ' + edge.package, inner / ty.label);
