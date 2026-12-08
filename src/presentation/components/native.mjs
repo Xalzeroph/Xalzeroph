@@ -727,15 +727,14 @@ export function createNativeRenderer(model) {
       .join('\n\n');
   }
   function achievementGrid() {
-    if (!D.achievements.length) return '';
-    const { achievementSize } = PROFILE_NATIVE_LAYOUT;
-    const items = D.achievements.map(a => {
-      const label = a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : '');
-      const art = '<img src="' + esc(a.imageUrl) + '" width="' + achievementSize +
-        '" height="' + achievementSize + '" align="absmiddle" alt="">';
-      return [semanticLink(iconLabel(art, esc(label).replace(/\s+/g, '&nbsp;')), a.url, label)];
-    });
-    return ({quoteDepth}) => centered(inlineRows(items, resourceTitleCapacity('mobile', quoteDepth)));
+    return D.achievements.length
+      ? centered(inlineFields(D.achievements.map((a) => {
+          const label = a.name + (a.multiplier > 1 ? ' ×' + a.multiplier : '');
+          const art = '<img src="' + esc(a.imageUrl) + '" width="' + PROFILE_NATIVE_LAYOUT.achievementSize +
+            '" height="' + PROFILE_NATIVE_LAYOUT.achievementSize + '" align="absmiddle" alt="">';
+          return semanticLink(art + '&nbsp;' + esc(label).replace(/\s+/g, '&nbsp;'), a.url, label);
+        })))
+      : '';
   }
   function workCatalog(l) {
     const collection = (items) => resourceCollection(items, l, relatedWorkLinks);
