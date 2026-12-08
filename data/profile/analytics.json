@@ -282,14 +282,14 @@
         "current": {
           "from": "2025-12-09",
           "to": "2026-12-08",
-          "total": 1667,
+          "total": 1669,
           "observed": 365,
           "activeDays": 50,
           "activeDayRatio": 0.136986301369863,
-          "contributionsPerDay": 4.567123287671233,
+          "contributionsPerDay": 4.572602739726028,
           "activeDayMedian": 10.5,
           "maxDay": 340,
-          "burstiness": 0.8504228950640359,
+          "burstiness": 0.8503172875034493,
           "months": [
             {
               "date": "2025-12",
@@ -365,7 +365,7 @@
             },
             {
               "date": "2026-12",
-              "total": 412,
+              "total": 414,
               "observed": 8,
               "active": 7
             }
@@ -379,9 +379,9 @@
             },
             {
               "index": 1,
-              "total": 372,
+              "total": 374,
               "observed": 53,
-              "mean": 7.018867924528302
+              "mean": 7.056603773584905
             },
             {
               "index": 2,
@@ -987,11 +987,11 @@
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 4.567123287671233,
+    "contributionDensity": 4.572602739726028,
     "activeDayRatio": 0.136986301369863,
-    "burstiness": 0.8504228950640359,
+    "burstiness": 0.8503172875034493,
     "activeRepositoryRatio": 0.5,
-    "medianRepositoryInactivityDays": 33.793
+    "medianRepositoryInactivityDays": 33.796
   },
   "diversity": {
     "languageEntropy": 0.248894,
@@ -1001,7 +1001,7 @@
   "portfolio": {
     "starGini": 0.432692,
     "topRepositoryStarShare": 0.384615,
-    "weightedAgeDays": 76.5,
+    "weightedAgeDays": 76.503,
     "repositories": 8,
     "nextStarMilestone": 25,
     "epochs": [
@@ -1118,35 +1118,35 @@
   "repositoryMomentum": [
     {
       "repository": "Structologics",
-      "score": 0.676456
+      "score": 0.676442
     },
     {
       "repository": "MCFig",
-      "score": 0.658432
+      "score": 0.658418
     },
     {
       "repository": "vehicle-window-restoration",
-      "score": 0.650731
+      "score": 0.650718
     },
     {
       "repository": "DSPStudio",
-      "score": 0.622478
+      "score": 0.622464
     },
     {
       "repository": "Charterion",
-      "score": 0.523504
+      "score": 0.523496
     },
     {
       "repository": "Noetrium",
-      "score": 0.520506
+      "score": 0.520497
     },
     {
       "repository": "AnchorBell",
-      "score": 0.485471
+      "score": 0.485463
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.255738
+      "score": 0.255736
     }
   ]
 }
