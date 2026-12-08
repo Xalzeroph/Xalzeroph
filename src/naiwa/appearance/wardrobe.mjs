@@ -171,11 +171,11 @@ export function collectTextureRequests(footage, demand, palettes, pixelNeed, man
       if (!entry) {
         const request = { role, name: page.name, indices: page.indices, pixelNeed, palette };
         const id = hash(JSON.stringify(request)).slice(0, 24);
-        if (page.leaves) request.alternatives = page.leaves.map(register);
+        if (page.children) request.alternatives = page.children.map(register);
         entry = { id, request };
         page.requests.set(appearance, entry);
-      } else if (!demand.has(entry.id) && page.leaves) {
-        for (const leaf of page.leaves) register(leaf);
+      } else if (!demand.has(entry.id) && page.children) {
+        for (const child of page.children) register(child);
       }
       if (!demand.has(entry.id)) demand.set(entry.id, entry.request);
       return entry.id;

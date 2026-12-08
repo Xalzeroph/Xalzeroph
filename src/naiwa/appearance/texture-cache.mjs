@@ -9,6 +9,61 @@ import { compileWardrobeTextures, wardrobeEncoder } from './wardrobe.mjs';
 import { openDeliveryCache } from './delivery-cache.mjs';
 import { materializeProjections, projectionSignature } from './projection.mjs';
 
+function dominates(candidate, baseline) {
+  return Number.isFinite(candidate.pixels) && Number.isFinite(baseline.pixels) &&
+    candidate.bytes <= baseline.bytes && candidate.pixels <= baseline.pixels &&
+    (candidate.bytes < baseline.bytes || candidate.pixels < baseline.pixels ||
+      (candidate.count ?? 1) < (baseline.count ?? 1));
+}
+
+// Resolve the physical family bottom-up. A mixed cover is selected only
+// when it dominates the complete atlas or flat leaf cover selected before
+// subdivision. Account for shared content identities across siblings.
+export function resolveTextureCover(roots, demand, measured) {
+  const cost = ids => {
+    const unique = new Map(ids.map(id => {
+      const value = measured.get(id);
+      return [value.file, value];
+    }));
+    let bytes = 0, pixels = 0;
+    for (const value of unique.values()) {
+      bytes += value.bytes;
+      pixels += value.pixels;
+    }
+    return { bytes, pixels, count: unique.size };
+  };
+  const memo = new Map();
+  const solve = id => {
+    if (memo.has(id)) return memo.get(id);
+    const children = demand.get(id).alternatives ?? [];
+    const whole = [id], wholeCost = cost(whole);
+    if (!children.length) {
+      const result = { parts: whole, leaves: whole, cost: wholeCost, leafCost: wholeCost };
+      memo.set(id, result);
+      return result;
+    }
+    const subtrees = children.map(solve);
+    const leaves = subtrees.flatMap(row => row.leaves);
+    const leafCost = cost(leaves);
+    const merged = dominates(wholeCost, leafCost);
+    const baseline = merged ? whole : leaves;
+    const baselineCost = merged ? wholeCost : leafCost;
+    const mixed = subtrees.flatMap(row => row.parts);
+    const mixedCost = cost(mixed);
+    const selectMixed = dominates(mixedCost, baselineCost);
+    const result = {
+      parts: selectMixed ? mixed : baseline,
+      cost: selectMixed ? mixedCost : baselineCost,
+      leaves,
+      leafCost,
+      baselineCost,
+    };
+    memo.set(id, result);
+    return result;
+  };
+  return new Map(roots.map(id => [id, solve(id)]));
+}
+
 /** Source atlas ownership, recipe identity and batched encoding demand. */
 export async function createTextureCache(root, manifest, assets, catalog, palettes, pixelNeeds) {
   const [motionHash, appearanceHash] = await Promise.all([
@@ -199,30 +254,35 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
       return files.get(file);
     };
     const measure = id => measureTexture(physical[id], wardrobeDemand.get(id));
-    const ids = [...new Set(candidates.flatMap(id => [id,...wardrobeDemand.get(id).alternatives]))];
-    const measured = new Map(await mapConcurrent(ids, async id => [id,await measure(id)]));
-    const cost = ids => {
-      const unique = new Map(ids.map(id => {const v=measured.get(id);return [v.file,v];}));
-      let bytes=0,pixels=0;
-      for (const v of unique.values()) {bytes+=v.bytes;pixels+=v.pixels;}
-      return {bytes,pixels,count:unique.size};
+    const ids = new Set();
+    const include = id => {
+      if (ids.has(id)) return;
+      ids.add(id);
+      for (const part of wardrobeDemand.get(id).alternatives ?? []) include(part);
     };
+    candidates.forEach(include);
+    const measured = new Map(await mapConcurrent([...ids], async id => [id, await measure(id)]));
+    const covers = resolveTextureCover(candidates, wardrobeDemand, measured);
     const selections = new Map();
-    const stats = {candidates:candidates.length,merged:0,baselineTextures:0,selectedTextures:0,bytesSaved:0,pixelsSaved:0};
-    for (const id of candidates) {
-      const alternatives=wardrobeDemand.get(id).alternatives;
-      const baseline=cost(alternatives), merged=cost([id]);
-      const accept=Number.isFinite(merged.pixels) && Number.isFinite(baseline.pixels) &&
-        merged.bytes<=baseline.bytes && merged.pixels<=baseline.pixels &&
-        (merged.bytes<baseline.bytes || merged.pixels<baseline.pixels || merged.count<baseline.count);
-      selections.set(id, accept ? [id] : alternatives);
-      stats.baselineTextures+=baseline.count;
-      stats.selectedTextures+=(accept?merged:baseline).count;
-      if(accept){
-        stats.merged++;
-        stats.bytesSaved+=baseline.bytes-merged.bytes;
-        if(Number.isFinite(baseline.pixels))stats.pixelsSaved+=baseline.pixels-merged.pixels;
+    const stats = {
+      candidates: candidates.length, merged: 0, hierarchical: 0,
+      baselineTextures: 0, selectedTextures: 0, bytesSaved: 0, pixelsSaved: 0,
+      hierarchicalBytesSaved: 0, hierarchicalPixelsSaved: 0,
+    };
+    for (const [id, cover] of covers) {
+      const { parts, cost, leafCost, baselineCost } = cover;
+      selections.set(id, parts);
+      if (parts.length === 1 && parts[0] === id) stats.merged++;
+      if (dominates(cost, baselineCost)) {
+        stats.hierarchical++;
+        stats.hierarchicalBytesSaved += baselineCost.bytes - cost.bytes;
+        stats.hierarchicalPixelsSaved += baselineCost.pixels - cost.pixels;
       }
+      stats.baselineTextures += leafCost.count;
+      stats.selectedTextures += cost.count;
+      stats.bytesSaved += leafCost.bytes - cost.bytes;
+      if (Number.isFinite(leafCost.pixels) && Number.isFinite(cost.pixels))
+        stats.pixelsSaved += leafCost.pixels - cost.pixels;
     }
     console.log(JSON.stringify({textureCover:stats}));
     const projected = await materializeProjections(root, assets, hash([projectorHash, lockHash]), physical, activeDeliveryDemand);
@@ -241,8 +301,7 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
         // The exact candidate has been encoded directly against the master,
         // with the existing per-frame perceptual bound. Never increase wire
         // bytes or decoded pixel area relative to the ordinary projection.
-        if (exact.bytes <= baseline.bytes && exact.pixels <= baseline.pixels &&
-            (exact.bytes < baseline.bytes || exact.pixels < baseline.pixels)) {
+        if (dominates(exact, baseline)) {
           texture = physical[sparse];
           sparseStats.selected++;
           sparseStats.bytesSaved += baseline.bytes - exact.bytes;

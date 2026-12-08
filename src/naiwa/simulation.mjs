@@ -66,8 +66,12 @@ export async function compileNaiwaWorld(
   const rolePalettes = await resolveRolePalettes(root, activity.palettes);
   const catalog = createTexturePages(manifest);
   const maximumDensity = appearanceCatalog.raster.devicePixelRatio;
-  const displayDensities = Array.from({ length: Math.ceil(maximumDensity) - 1 }, (_, i) => i + 1)
+  const densityAnchors = Array.from({ length: Math.ceil(maximumDensity) - 1 }, (_, i) => i + 1)
     .concat(maximumDensity);
+  // A midpoint prevents a fractional device scale from requesting the entire
+  // next integer lattice. Every tier is encoded against its own display demand.
+  const displayDensities = densityAnchors.flatMap((density, i) => i + 1 < densityAnchors.length
+    ? [density, (density + densityAnchors[i + 1]) / 2] : [density]);
   const pixelNeeds = new Set(VIEWPORTS.flatMap((viewport) =>
     displayDensities.map((density) => policy.readingPixels[viewport] * density / manifest.unit),
   ));
@@ -419,11 +423,18 @@ export async function compileNaiwaWorld(
             const deliveryIds = [...new Set(Object.values(deliveryLinks).flatMap(
               clips => Object.values(clips).flat(),
             ))];
-            const demandIds = [...new Set(deliveryIds.flatMap(id => {
+            const required = new Set();
+            const include = id => {
+              if (!id || required.has(id)) return;
+              required.add(id);
+              for (const part of wardrobeDemand.get(id).alternatives ?? []) include(part);
+            };
+            for (const id of deliveryIds) {
               const { source, sparse } = deliveryDemand.get(id);
-              return [source, ...(wardrobeDemand.get(source).alternatives ?? []),
-                ...(sparse ? [sparse] : [])];
-            }))].sort();
+              include(source);
+              include(sparse);
+            }
+            const demandIds = [...required].sort();
             jobs.push({
               name,
               signature: naiwaSignature,
