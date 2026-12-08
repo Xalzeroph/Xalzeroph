@@ -1,45 +1,93 @@
 {
-  "encoder": "c9a14dba71a213b0e60f61c1ed8bcae8016a08e407b5c035a899ccfe7026a21a",
+  "encoder": "d8a27028319c123e432d60b27e7db66d67ad4df2810c3fb85f3713efb594c215",
   "files": {
-    "composition-dark.png": {
+    "composition-dark.png|desktop": {
       "source": "d2f1151196b161e469c58801dea8db56c4c31883ca90da1c6cc0156d142937db",
-      "file": "composition-dark.webp",
-      "mime": "image/webp"
+      "file": "artwork-raster-c1c2d6f4adda554744d11bbd878bd5aa51b4bd676af50c968711e82bd46ec987.webp",
+      "mime": "image/webp",
+      "sourcePixels": 680000,
+      "deliveryPixels": 680000,
+      "deliverySize": [
+        1000,
+        680
+      ]
     },
-    "composition-light.png": {
+    "composition-dark.png|mobile": {
+      "source": "d2f1151196b161e469c58801dea8db56c4c31883ca90da1c6cc0156d142937db",
+      "file": "artwork-raster-86156193fd95aac51a748a1822c182d92a505789aad3fba0209e83a925d510dc.webp",
+      "mime": "image/webp",
+      "sourcePixels": 680000,
+      "deliveryPixels": 295232,
+      "deliverySize": [
+        659,
+        448
+      ]
+    },
+    "composition-light.png|desktop": {
       "source": "6c8f70621f7514ec6ce637885ee2e4ce54d1ab82d2050b1caed93e6c1c6f31b9",
-      "file": "composition-light.webp",
-      "mime": "image/webp"
+      "file": "artwork-raster-1261d11bc9b6365f963059641ebd1f5b8bf8ccfa5aa875ff1b2b4778fc22f25c.webp",
+      "mime": "image/webp",
+      "sourcePixels": 680000,
+      "deliveryPixels": 680000,
+      "deliverySize": [
+        1000,
+        680
+      ]
     },
-    "hero-art-dark.png": {
+    "composition-light.png|mobile": {
+      "source": "6c8f70621f7514ec6ce637885ee2e4ce54d1ab82d2050b1caed93e6c1c6f31b9",
+      "file": "artwork-raster-2997c51261561159489c97260a252e1406c61bbbd23db969956f043d0d093b9f.webp",
+      "mime": "image/webp",
+      "sourcePixels": 680000,
+      "deliveryPixels": 295232,
+      "deliverySize": [
+        659,
+        448
+      ]
+    },
+    "hero-art-dark.png|desktop": {
       "source": "e66a77992f8f70a9212ab53dfe4891484795d2ac02d021c067c76fabb25bf896",
-      "file": "hero-art-dark.webp",
-      "mime": "image/webp"
+      "file": "artwork-raster-50b577b42f5b160fb4bedfbbfb13ab87418a8261e3165b5da4cf04384bd432de.webp",
+      "mime": "image/webp",
+      "sourcePixels": 921600,
+      "deliveryPixels": 277290,
+      "deliverySize": [
+        790,
+        351
+      ]
     },
-    "hero-art-light.png": {
+    "hero-art-dark.png|mobile": {
+      "source": "e66a77992f8f70a9212ab53dfe4891484795d2ac02d021c067c76fabb25bf896",
+      "file": "artwork-raster-7b7065e151350b3417473bf30ea8a67e34b10b0f0c74c029725963b764703f30.webp",
+      "mime": "image/webp",
+      "sourcePixels": 921600,
+      "deliveryPixels": 154580,
+      "deliverySize": [
+        590,
+        262
+      ]
+    },
+    "hero-art-light.png|desktop": {
       "source": "a6636c92682f471b1e9e06a70b87c80598dd0f033d7ba1b019f71605c7fa3a1c",
-      "file": "hero-art-light.webp",
-      "mime": "image/webp"
+      "file": "artwork-raster-50b577b42f5b160fb4bedfbbfb13ab87418a8261e3165b5da4cf04384bd432de.webp",
+      "mime": "image/webp",
+      "sourcePixels": 921600,
+      "deliveryPixels": 277290,
+      "deliverySize": [
+        790,
+        351
+      ]
     },
-    "theory-dark.png": {
-      "source": "fa5fcbb809ea269d5e4585df188077453f95af211dab3a31fff1c5e30dc9568c",
-      "file": "theory-dark.webp",
-      "mime": "image/webp"
-    },
-    "theory-light.png": {
-      "source": "6e42fcab0d14593cbdd15a5f71a91dc1e3eb49ec7fd989b00b21749ddf26732a",
-      "file": "theory-light.webp",
-      "mime": "image/webp"
-    },
-    "works-dark.png": {
-      "source": "b4b02370aad258ce6a95807154a5535a64155ad6d152da8a8f1135c959e85918",
-      "file": "works-dark.webp",
-      "mime": "image/webp"
-    },
-    "works-light.png": {
-      "source": "b3aa8ab170453d2d76ea8022d2ca80b996fff03c02c6cd0c7a17d75b58532ad2",
-      "file": "works-light.webp",
-      "mime": "image/webp"
+    "hero-art-light.png|mobile": {
+      "source": "a6636c92682f471b1e9e06a70b87c80598dd0f033d7ba1b019f71605c7fa3a1c",
+      "file": "artwork-raster-7b7065e151350b3417473bf30ea8a67e34b10b0f0c74c029725963b764703f30.webp",
+      "mime": "image/webp",
+      "sourcePixels": 921600,
+      "deliveryPixels": 154580,
+      "deliverySize": [
+        590,
+        262
+      ]
     }
   }
 }
