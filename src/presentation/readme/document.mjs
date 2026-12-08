@@ -24,7 +24,7 @@ export function compileReadme(l, brand, model, native, identity) {
   const t = (en, zh) => T(l, en, zh);
   const b = contentBranch;
   const catalog = (children) => b('Catalog', '目录', children);
-  const analytics = (children) => b('Analytics', '分析', children);
+  const analytics = (children, open = false) => b('Analytics', '分析', children, open);
   const art = (stem, en, zh, url = '') => picture(stem + '-' + l, t(en, zh), url);
   const analysis = new Map(chapterAnalysisSurfaces(model).map((v) => [v.id, v]));
   const view = (id) => { const v = analysis.get(id); return v ? art(id, v.en, v.zh) : ''; };
@@ -67,7 +67,7 @@ export function compileReadme(l, brand, model, native, identity) {
           ], false),
         ]),
         analytics([
-          b('Composition', '组成', view('repository-analysis'), false),
+          b('Composition', '组成', view('repository-analysis')),
           b('Languages', '编程语言', [art('source-composition', 'Programming languages', '编程语言'), b('By repository', '按仓库', view('language-analysis'), false), history('languages')]),
           b('Structure', '源码结构', [
             b('Files', '文件与大小', structuralDetails(l)),
@@ -103,12 +103,12 @@ export function compileReadme(l, brand, model, native, identity) {
           collaboration.latest,
           b('Pull requests', 'PR 历史', detailPanel('prs', l), false),
           history('collaboration'),
-        ]),
+        ], false),
       ]),
       analytics([
         b('Overview', '概览', art('relations', 'Contributions by repository', '各仓库贡献')),
         b('Outcomes and evolution', '结果与演化', view('collaboration-analysis'), false),
-      ]),
+      ], true),
     ],
     impact: [
       b('Citations', '学术引用', [catalog(receptionPanel(l, 'publication')), analytics(view('citation-analysis'))]),
@@ -129,8 +129,7 @@ export function compileReadme(l, brand, model, native, identity) {
     ],
     about: [
       b('Profile', '个人介绍', [brand.profile, history('identity')]),
-      b('Philosophy', '思想', brand.philosophy, false),
-      b('Knowledge', '知识体系', art('theory', 'Knowledge structure · interactive view', '知识结构 · 交互视图', site('arcade.html?scene=theory#spatial'))),
+      b('Philosophy', '思想', brand.philosophy),
     ],
   };
   const preface = [

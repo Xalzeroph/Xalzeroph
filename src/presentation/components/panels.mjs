@@ -23,7 +23,7 @@ import { grouped, detailLabel, repositoryTypes } from '../model.mjs';
 import { renderDataPanel, activityComparison } from './analytics.mjs';
 export function createPanelRenderer(model, assets) {
   const { D, I, R, P, observedHistory, workGroups } = model,
-    { png, readJson } = assets;
+    { png } = assets;
   async function worksArt(l, theme, mobile) {
     const d = design(theme, mobile, 'systems'),
       { w, p, t, ty, g, inner } = d,
@@ -560,83 +560,6 @@ export function createPanelRenderer(model, assets) {
     return svg(w, Math.ceil(y + g.close), T(l, 'Shared dependencies', '共同依赖'), b);
   }
 
-  async function theoryAtlas(l, theme, mobile) {
-    const d = design(theme, mobile, 'identity'),
-      { w, p, t, ty, g, inner } = d;
-    const layers = [
-      {
-        key: 'engineering',
-        name: T(l, 'Engineering', '工程'),
-        terms: [
-          T(l, 'Intelligent agents', '智能体'),
-          T(l, 'Communications', '通信'),
-          T(l, 'Electronic systems', '电子系统'),
-          T(l, 'Software', '软件工程'),
-        ],
-      },
-      {
-        key: 'science',
-        name: T(l, 'Science', '科学'),
-        terms: [
-          T(l, 'Dynamics', '动力学'),
-          T(l, 'Information', '信息'),
-          T(l, 'Computation', '计算'),
-          T(l, 'Control', '控制'),
-        ],
-      },
-      {
-        key: 'mathematics',
-        name: T(l, 'Mathematics', '数学'),
-        terms: [
-          T(l, 'Algebra', '代数'),
-          T(l, 'Analysis', '分析'),
-          T(l, 'Geometry', '几何'),
-          T(l, 'Probability', '概率'),
-        ],
-      },
-    ];
-    const m = measureText(
-      d,
-      l,
-      ty.heading + g.close,
-      T(l, 'Mathematics, science and engineering', '数学、科学与工程'),
-      T(
-        l,
-        'Mathematical structures, scientific models and engineering applications.',
-        '从数学结构到科学模型，再到工程应用。',
-      ),
-    );
-    let y = m.y,
-      b = m.b;
-    const anchors = await readJson('assets/atelier/theory-anchors.json'),
-      iw = inner,
-      ih = iw * 0.86;
-    b += image(await png('theory', theme), p, y, iw, ih);
-    for (const layer of layers) {
-      const positions = layer.terms.map((term, j) => ({
-        term,
-        pos: anchors['theory:' + layer.key + ':' + j],
-      }));
-      for (const { term, pos } of positions) {
-        const x = p + iw * pos[0],
-          yy = y + ih * pos[1] + ty.note * 0.92;
-        b += fitText(x, yy, term, ty.small, t.ink, iw * 0.225, {
-          anchor: 'middle',
-          weight: 550,
-          halo: theme === 'dark' ? '#0d1117' : '#ffffff',
-        });
-      }
-      const ly = y + ih * Math.max(...positions.map((v) => v.pos[1])) + ty.note * 2.05;
-      b += fitText(w / 2, ly, layer.name, ty.note, t.accent, inner, {
-        anchor: 'middle',
-        weight: 650,
-        halo: theme === 'dark' ? '#0d1117' : '#ffffff',
-      });
-    }
-    y += ih + g.close;
-    return svg(w, Math.ceil(y + g.close), T(l, 'Knowledge structure', '知识结构'), b);
-  }
-
   function sourceReferencePanel(l, theme, mobile, node) {
     const d = design(theme, mobile, 'systems'),
       { w, p, t, ty, g, inner } = d;
@@ -949,7 +872,6 @@ export function createPanelRenderer(model, assets) {
     detailArt,
     healthArt,
     typedRelations,
-    theoryAtlas,
     sourceReferencePanel,
     historyOverview,
     activityComparison: (l, t, m) => activityComparison(D, l, t, m, design(t, m, 'evolution')),

@@ -79,7 +79,6 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
       (l, t, m) => identity.chapterArt(l, t, m, section, i),
     );
   surface(signatures.brand, 'identity-meaning', null, identity.identityMeaning);
-  surface(signatures.panels, 'theory', sources.anchors, panels.theoryAtlas, 'identity', sources.theory);
   for (const [i, node] of topologyNodes.entries())
     surface(signatures.panels,
       (l) => 'source-topology-' + l + '-' + (i + 1),

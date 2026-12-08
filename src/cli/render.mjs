@@ -46,16 +46,15 @@ export async function buildProfile(root) {
     console.log(JSON.stringify({ stage: name, seconds: (now - last) / 1000 }));
     last = now;
   };
-  const [snapshot, history, astronomy, signature, naiwaSignature, anchors, images, planSignature, producerDigests, runtime, traces, preparedWorld] =
+  const [snapshot, history, astronomy, signature, naiwaSignature, images, planSignature, producerDigests, runtime, traces, preparedWorld] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
       assets.readText('assets/profile-header-dark.svg'),
       rendererSignature(new URL(import.meta.url), new Set([simulationModule.href]), modules),
       rendererSignature(simulationModule, undefined, modules),
-      assets.sourceHash('assets/atelier/theory-anchors.json'),
       Promise.all(
-        ['theory', 'works', 'composition', 'hero-art'].map(async (kind) => [
+        ['works', 'composition', 'hero-art'].map(async (kind) => [
           kind,
           Object.fromEntries(
             await Promise.all(
@@ -105,7 +104,6 @@ export async function buildProfile(root) {
   const sources = {
     header: hash(astronomy),
     icons: hash(JSON.stringify(octiconPaths)),
-    anchors,
     ...Object.fromEntries(images),
   };
   const jobs = createRenderPlan({ model, identity, panels, native, rails, sources, signatures });
