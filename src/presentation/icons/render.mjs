@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { iconTone, nativeIconKey } from './semantics.mjs';
-import { fmt, svg, nativePalette, domainTheme, line, dot } from '../svg/primitives.mjs';
+import { fmt, svg, nativePalette, domainTheme, line, dot, editorialMaterial } from '../svg/primitives.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 
@@ -36,15 +36,17 @@ export function* nativeIconAssets(theme) {
     const t = domainTheme(theme, domain);
     const width = PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth;
     const rule = '<defs><linearGradient id="metal-rule"><stop stop-color="' + t.accent +
-      '" stop-opacity=".65"/><stop offset=".24" stop-color="' + t.line +
-      '" stop-opacity=".32"/><stop offset=".82" stop-color="' + t.line +
-      '" stop-opacity=".13"/><stop offset="1" stop-color="' + t.alt +
-      '" stop-opacity=".55"/></linearGradient></defs><path d="M0 .5H' + width +
+      '" stop-opacity="' + editorialMaterial.cornerOpacity + '"/><stop offset=".24" stop-color="' + t.line +
+      '" stop-opacity="' + editorialMaterial.edgeOpacity + '"/><stop offset=".82" stop-color="' + t.line +
+      '" stop-opacity="' + editorialMaterial.innerOpacity + '"/><stop offset="1" stop-color="' + t.alt +
+      '" stop-opacity="' + editorialMaterial.edgeOpacity + '"/></linearGradient></defs><path d="M0 .5H' + width +
       '" stroke="url(#metal-rule)"/>';
     yield ['editorial-rule-' + domain + '-' + theme + '.svg', [t, width], () => svg(width, 1, '', rule)];
-    const body = line(3, 13, 3, 3, t.accent, 1.35, .86) +
-      line(3, 3, 12, 3, t.accent, 1.1, .78) +
-      line(6, 6, 13, 6, t.line, .65, .55) + dot(10, 11, 1.5, t.alt, .8);
+    const u = iconSize / 16, m = editorialMaterial;
+    const body = line(3*u, 13*u, 3*u, 3*u, t.accent, m.stroke*u, m.cornerOpacity) +
+      line(3*u, 3*u, 12*u, 3*u, t.accent, m.stroke*u, m.cornerOpacity) +
+      line(6*u, 6*u, 13*u, 6*u, t.line, m.stroke*u/2, m.edgeOpacity) +
+      dot(10*u, 11*u, m.inset*u, t.alt, m.cornerOpacity);
     yield ['editorial-mark-' + domain + '-' + theme + '.svg', [t, iconSize], () => svg(iconSize, iconSize, '', body)];
   }
 }

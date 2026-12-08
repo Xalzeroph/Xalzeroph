@@ -3,7 +3,7 @@ import { resourceIcon, iconTone, eventIcon } from '../icons/semantics.mjs';
 import { octicon } from '../icons/render.mjs';
 import { HUB_TYPES } from '../hub-model.mjs';
 import { labelUnits } from '../typography/measure.ts';
-import { PROFILE_RESOURCE_DENSITY, PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
+import { PROFILE_RESOURCE_DENSITY, PROFILE_NATIVE_LAYOUT, resourceTitleCapacity } from '../visual-policy.mjs';
 import {
   T,
   num,
@@ -15,9 +15,9 @@ import {
   rect,
   dot,
   line,
-  fitText,
+  editorialMaterial,
+  reliefBar,
   split,
-  units,
   domainTheme,
   nativePalette,
 } from '../svg/primitives.mjs';
@@ -67,9 +67,9 @@ export function createNativeRenderer(model) {
   function dataBar(domain, segments, alt, width = PROFILE_NATIVE_LAYOUT.barWidth) {
     const key =
       'data-bar-' +
-      hash(JSON.stringify([domain, segments, alt]))
+      hash(JSON.stringify([domain, segments.map(({fraction, tone}) => [fraction, tone])]))
         .slice(0, 16);
-    barAssets.set(key, { domain, segments, alt });
+    barAssets.set(key, { domain, segments });
     return nativeArt(key, alt, width, Math.round(PROFILE_NATIVE_LAYOUT.lineBox * width / PROFILE_NATIVE_LAYOUT.barWidth));
   }
   function dataBarArt(v, theme) {
@@ -78,23 +78,22 @@ export function createNativeRenderer(model) {
       w = PROFILE_NATIVE_LAYOUT.barWidth,
       h = PROFILE_NATIVE_LAYOUT.lineBox,
       inner = w - 2,
-      y = 5,
-      bh = h - 10;
+      bh = h / 2,
+      y = (h - bh) / 2;
     let x = 1,
-      b = rect(1, y, inner, bh, t.line, 0.14, bh / 2);
-    for (let i = 1; i < 4; i++)
-      b += line(1 + inner * i / 4, y, 1 + inner * i / 4, y + bh, t.line, .65, .35);
+      b = rect(1, y, inner, bh, t.line, editorialMaterial.innerOpacity, bh / 2);
+    const ticks = Math.max(1, Math.floor(inner / (PROFILE_NATIVE_LAYOUT.iconSize * 2)));
+    for (let i = 1; i < ticks; i++)
+      b += line(1 + inner * i / ticks, y, 1 + inner * i / ticks, y + bh, t.line, editorialMaterial.stroke / 2, editorialMaterial.edgeOpacity);
     for (const segment of v.segments) {
       const sw = inner * Math.max(0, Math.min(1, segment.fraction));
       if (sw > 0) {
         const color = p[segment.tone] || t.accent;
-        b += rect(x, y, sw, bh, color, .88, Math.min(2, sw / 2)) +
-          line(x, y + 1, x + sw, y + 1, t.strong, .7, .35) +
-          line(x + sw, y - 1, x + sw, y + bh + 1, color, .9, .8);
+        b += reliefBar(x, y, sw, bh, color, t);
         x += sw;
       }
     }
-    return svg(w, h, v.alt, b);
+    return svg(w, h, '', b);
   }
   function prRecord(v, l) {
     const state = v.mergedAt || v.state === 'MERGED' ? 'MERGED' : v.state;
@@ -338,10 +337,10 @@ export function createNativeRenderer(model) {
     return groups.length
       ? nativeTable(
             [
-              { label: t('Repository / path', '仓库／路径'), width: '50%', valign: 'top' },
-              { label: t('Files', '文件数'), width: '13%', align: 'right' },
-              { label: t('Bytes', '字节数'), width: '22%', align: 'right' },
-              { label: t('File share', '文件占比'), width: '15%', align: 'right' },
+              { label: t('Repository / path', '仓库／路径'), valign: 'top' },
+              { label: t('Files', '文件数'), compact: true, align: 'right' },
+              { label: t('Bytes', '字节数'), compact: true, align: 'right' },
+              { label: t('File share', '文件占比'), compact: true, align: 'right' },
             ],
             groups,
             { domain: 'systems' },
@@ -441,9 +440,8 @@ export function createNativeRenderer(model) {
         resourceTitleLead: lead,
         resourceTitleGap: gap,
         resourceTitleBadgeSize: badgeSize,
-        resourceTitleWidth: widths,
       } = PROFILE_NATIVE_LAYOUT;
-    const max = mobile ? widths.mobile : widths.desktop,
+    const max = resourceTitleCapacity(mobile ? 'mobile' : 'desktop', v.quoteDepth),
       x = icon + gap,
       available = max - x;
     const lines = split(v.label, (available - gap) / size, labelUnits),
@@ -476,10 +474,10 @@ export function createNativeRenderer(model) {
       writing: 'M3 1H14V17H3Z M1 5H4M1 9H4M1 13H4',
     };
     const contour = cuts[v.kind] || cuts.project;
-    const glyphSize = icon * .73;
+    const glyphSize = icon - editorialMaterial.inset - editorialMaterial.innerInset;
     let body = '<g transform="translate(0 ' + fmt(y) + ') scale(' + fmt(icon / 18) +
-      ')"><path d="' + contour + '" fill="' + t.accent + '" fill-opacity=".09" stroke="' +
-      t.accent + '" stroke-opacity=".82" stroke-width=".85" stroke-linejoin="round"/></g>' +
+      ')"><path d="' + contour + '" fill="' + t.accent + '" fill-opacity="' + editorialMaterial.quiet + '" stroke="' +
+      t.accent + '" stroke-opacity="' + editorialMaterial.cornerOpacity + '" stroke-width="' + editorialMaterial.stroke / 2 + '" stroke-linejoin="round"/></g>' +
       octicon(v.glyph, (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
     body += lines
       .map((line, i) =>
@@ -518,7 +516,7 @@ export function createNativeRenderer(model) {
       'resource-title-' +
       hash(JSON.stringify([glyph, label, state, kind, domain]))
         .slice(0, 16);
-    resourceTitles.set(key, { glyph, label, state, kind, domain });
+    if (!resourceTitles.has(key)) resourceTitles.set(key, { glyph, label, state, kind, domain, quoteDepth: 0 });
     const alt = label + (state ? ' · ' + state : '');
     const art = responsiveArt(key, alt);
     return '<div>' + semanticLink(art, href) + '</div>';
@@ -832,6 +830,14 @@ export function createNativeRenderer(model) {
     return rows.length ? recordList(rows, l, '', 'file', 'generic', 'impact') : '';
   }
 
+  function observeDocument(document) {
+    for (const {start, end, quoteDepth} of document.fragments) {
+      for (const match of document.markup.slice(start, end).matchAll(/\b(resource-title-[a-f0-9]+)-(?:mobile|desktop)-(?:light|dark)\.svg/g)) {
+        const title = resourceTitles.get(match[1]);
+        if (title) title.quoteDepth = Math.max(title.quoteDepth, quoteDepth);
+      }
+    }
+  }
   function* semanticAssets(theme) {
     for (const language of resourceLanguages) {
       const color =
@@ -880,5 +886,6 @@ export function createNativeRenderer(model) {
     eventTimeline,
     receptionPanel,
     semanticAssets,
+    observeDocument,
   };
 }

@@ -1,4 +1,5 @@
 import { esc, num, T } from '../svg/primitives.mjs';
+import { labelUnits } from '../typography/measure.ts';
 import { nativeIconKey } from '../icons/semantics.mjs';
 import { atelierUrl, pictureSources, variantName } from '../layout/variants.mjs';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
@@ -83,18 +84,37 @@ const editorialHeading = (level, label, { count = null, href = '' } = {}) =>
   '</h' +
   level +
   '>';
+// Prose uses the browser's native min/max-content table algorithm. Compact
+// semantic columns receive measured preferred widths, never fixed ratios.
+function measuredColumn(column, groups, index, domain) {
+  if (!column.compact) return column.width;
+  const { bodySize, iconSize, resourceTitleGap } = PROFILE_NATIVE_LAYOUT;
+  let width = labelUnits(column.label) * bodySize + (index === 0 && domain ? iconSize + resourceTitleGap : 0);
+  for (const group of groups) for (const row of group.rows) {
+    for (const part of String(row[index] ?? '').split(/<br\s*\/?>/i)) {
+      const clean = part.replace(/<picture\b[\s\S]*?<\/picture>/g, '');
+      const value = clean.replace(/<[^>]+>/g, '').replace(/&(?:nbsp|#8194);/g, ' ')
+        .replace(/&(?:amp|lt|gt|quot|#39);/g, 'x');
+      const artWidth = [...part.matchAll(/<img\b[^>]*\bwidth="(\d+(?:\.\d+)?)"/g)]
+        .reduce((sum, m) => sum + Number(m[1]), 0);
+      width = Math.max(width, labelUnits(value) * bodySize + artWidth);
+    }
+  }
+  return String(Math.ceil(width));
+}
 function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
   if (!groups.some((g) => g.rows.length)) return '';
   const align = (c) => c.align || 'left';
+  const widths = columns.map((c, i) => measuredColumn(c, groups, i, domain));
   const head = header
     ? '<thead><tr>' +
       columns
         .map(
-          (c) =>
+          (c, i) =>
             '<th scope="col" align="' +
             align(c) +
             '"' +
-            (c.width ? ' width="' + c.width + '"' : '') +
+            (widths[i] ? ' width="' + widths[i] + '"' : '') +
             '>' +
             (domain && c === columns[0] ? editorialMark(domain) : '') + esc(c.label) +
             '</th>',
@@ -129,7 +149,7 @@ function nativeTable(columns, groups, { header = true, id, domain = '' } = {}) {
                     '" valign="' +
                     (c.valign || 'middle') +
                     '"' +
-                    (!header && c.width ? ' width="' + c.width + '"' : '') +
+                    (!header && widths[i] ? ' width="' + widths[i] + '"' : '') +
                     '>' +
                     (row[i] ?? '') +
                     '</td>',
@@ -174,46 +194,43 @@ function recordCells(v, kind) {
 }
 function recordTable(groups, l, kind = 'generic', domain = '') {
   const t = (en, zh) => T(l, en, zh),
-    column = (en, zh, width, align = 'left', valign = 'middle') => ({
-      label: t(en, zh),
-      width,
-      align,
-      valign,
+    column = (en, zh, { compact = false, align = 'left', valign = 'middle' } = {}) => ({
+      label: t(en, zh), compact, align, valign,
     });
   const layouts = {
     pr: {
       domain: 'relations',
       columns: [
-        column('Pull request', '合并请求', '78%', 'left', 'top'),
-        column('Date', '日期', '22%', 'right'),
+        column('Pull request', '合并请求', { valign: 'top' }),
+        column('Date', '日期', { compact: true, align: 'right' }),
       ],
     },
     release: {
       domain: 'systems',
       columns: [
-        column('Release', '版本', '78%', 'left', 'top'),
-        column('Published', '发布日期', '22%', 'right'),
+        column('Release', '版本', { valign: 'top' }),
+        column('Published', '发布日期', { compact: true, align: 'right' }),
       ],
     },
     workflow: {
       domain: 'health',
       columns: [
-        column('Repository / latest run', '仓库／最近运行', '58%', 'left', 'top'),
-        column('Run results', '运行结果', '42%'),
+        column('Repository / latest run', '仓库／最近运行', { valign: 'top' }),
+        column('Run results', '运行结果'),
       ],
     },
     timeline: {
       domain: 'evolution',
       columns: [
-        column('Date', '日期', '22%'),
-        column('Event', '事件', '78%', 'left', 'top'),
+        column('Date', '日期', { compact: true }),
+        column('Event', '事件', { valign: 'top' }),
       ],
     },
     generic: {
       domain: 'relations',
       columns: [
-        column('Record', '记录', '60%', 'left', 'top'),
-        column('Details', '详细信息', '40%'),
+        column('Record', '记录', { valign: 'top' }),
+        column('Details', '详细信息'),
       ],
     },
   };

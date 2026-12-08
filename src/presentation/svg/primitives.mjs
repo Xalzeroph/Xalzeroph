@@ -167,6 +167,22 @@ const dot = (x, y, r, color, op = 1) =>
   '" opacity="' +
   op +
   '"/>';
+// Micro-relief inherits the established surface material.
+const editorialMaterial = PROFILE_FRAME_STYLE.panel;
+function metalGradient(id, color) {
+  const { edgeOpacity, cornerOpacity } = editorialMaterial;
+  return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop stop-color="' + color +
+    '" stop-opacity="' + fmt(cornerOpacity) + '"/><stop offset=".25" stop-color="' +
+    color + '"/><stop offset="1" stop-color="' + color + '" stop-opacity="' +
+    fmt(1 - edgeOpacity / 2) + '"/></linearGradient>';
+}
+function reliefBar(x, y, w, h, color, t, fill = color) {
+  if (w <= 0) return '';
+  const s = Math.min(editorialMaterial.stroke, h / 5, w / 2);
+  return rect(x, y, w, h, fill, 1 - editorialMaterial.tint, Math.min(h / 2, w / 2)) +
+    line(x, y + s, x + w, y + s, t.strong, s / 2, editorialMaterial.edgeOpacity) +
+    line(x + w - s / 2, y, x + w - s / 2, y + h, color, s, editorialMaterial.cornerOpacity);
+}
 const rect = (x, y, w, h, color, op = 1, r = 0) =>
   '<rect x="' +
   fmt(x) +
@@ -479,6 +495,9 @@ export {
   sectionMetric,
   fitText,
   nativePalette,
+  editorialMaterial,
+  metalGradient,
+  reliefBar,
   surfaceFrame,
   panelFrame,
 };

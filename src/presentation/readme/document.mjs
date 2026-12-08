@@ -150,5 +150,7 @@ export function compileReadme(l, brand, model, native, identity) {
       './profile-data.json') + '</sub>'),
     brand.footer,
   ];
-  return compileDocument(l, preface, sections, epilogue, heading);
+  const document = compileDocument(l, preface, sections, epilogue, heading);
+  native.observeDocument(document);
+  return document;
 }

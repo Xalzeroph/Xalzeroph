@@ -21,7 +21,10 @@ export const PROFILE_NATIVE_LAYOUT = Object.freeze({
   resourceTitleLead: 23,
   resourceTitleGap: 6,
   resourceTitleBadgeSize: 12,
-  resourceTitleWidth: Object.freeze({ desktop: 720, mobile: 210 }),
+  bodySize: 16,
+  cellPadding: 13,
+  quoteIndent: 20,
+  pageInset: 16,
   languageDotRadius: 5.5,
   lineBox: 20,
   barWidth: 112,
@@ -122,6 +125,13 @@ export const PROFILE_TYPOGRAPHY = Object.freeze({
   ]),
   compactStems: Object.freeze(['ticker', 'footer']),
 });
+
+// Native title width follows the actual catalog nesting at the reference viewport.
+export function resourceTitleCapacity(viewport, quoteDepth) {
+  const n = PROFILE_NATIVE_LAYOUT;
+  return PROFILE_TYPOGRAPHY.renderedWidth[viewport] -
+    2 * (n.pageInset + n.cellPadding) - quoteDepth * n.quoteIndent;
+}
 
 export const PROFILE_AESTHETIC_CONTRACT = Object.freeze({
   policy: 'raster-verified-black-hole-v17',

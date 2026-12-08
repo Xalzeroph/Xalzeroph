@@ -1,4 +1,6 @@
-import { design, svg, text, fitText, line, rect, dot, measureText, fmt, num, T, esc, split, labelLines } from '../svg/primitives.mjs';
+import { design, svg, text, fitText, line, rect, dot, measureText, fmt, num, T, esc, split, labelLines, metalGradient, reliefBar, editorialMaterial } from '../svg/primitives.mjs';
+
+import { labelUnits } from '../typography/measure.ts';
 
 const percent = (value) => value == null ? '—' : (100 * value).toFixed(1) + '%';
 const amount = (value) => value == null ? '—' : num(value);
@@ -26,25 +28,24 @@ function plate(l, theme, mobile, domain, title, note) {
   const head = measureText(d, l, ty.heading + g.close, title, note);
   let y = head.y, b = head.b;
   const inks = [t.accent, t.alt, t.tertiary ?? t.muted];
-  b += '<defs>' + inks.map((color, i) =>
-    '<linearGradient id="analysis-metal-' + i + '" x1="0" y1="0" x2="0" y2="1"><stop stop-color="' +
-    color + '" stop-opacity=".68"/><stop offset=".22" stop-color="' + color +
-    '"/><stop offset="1" stop-color="' + color + '" stop-opacity=".82"/></linearGradient>').join('') + '</defs>';
+  b += '<defs>' + inks.map((color, i) => metalGradient('analysis-metal-' + i, color)).join('') + '</defs>';
   const fill = (i = 0) => 'url(#analysis-metal-' + i % inks.length + ')';
   const section = (name) => {
     y += g.close;
     b += line(p, y, w - p, y, t.line, .75, .37) + dot(p, y, 2.2, t.accent);
     y += ty.heading + g.close;
-    b += text(p, y, name, ty.heading, t.ink, { weight: 650 });
-    y += g.group;
+    const lines = split(name, inner / ty.heading, labelUnits);
+    b += labelLines(lines, p, y, ty.heading, t.ink, g.headingLead, { weight: 650 });
+    y += Math.max(0, lines.length - 1) * g.headingLead + g.group;
   };
   const metrics = (rows) => {
-    const cols = Math.min(rows.length, mobile ? 2 : 3);
-    if (!cols) return;
+    if (!rows.length) return;
+    const minimum = Math.max(ty.number * 4, ...rows.map(([label, value]) => Math.max(labelUnits(String(value))*ty.number, ...String(label).split(/\s+/).map(v=>labelUnits(v)*ty.note)))) + 2*g.close;
+    const cols = Math.max(1, Math.min(rows.length, Math.floor(inner / minimum)));
     const cw = inner / cols;
     for (let i = 0; i < rows.length; i += cols) {
       const group = rows.slice(i, i + cols).map(([label, value, detail]) => ({
-        lines: split(label, (cw - 2 * g.close) / ty.note), value, detail,
+        lines: split(label, (cw - 2 * g.close) / ty.note, labelUnits), value, detail,
       }));
       const maxLines = Math.max(...group.map(v => v.lines.length));
       const hasDetail = group.some(v => v.detail);
@@ -64,19 +65,21 @@ function plate(l, theme, mobile, domain, title, note) {
   const bars = (name, rows, colors = null) => {
     if (!rows.length) return;
     section(name);
-    const labelW = inner * (mobile ? .43 : .36), valueW = ty.note * 3.6;
+    const valueW = Math.max(...rows.map(v=>labelUnits(amount(v[1]))*ty.note)) + 2*g.close;
+    const labelW = Math.min((inner-valueW)/2, Math.max(...rows.map(v=>labelUnits(localized(l,v[0]))*ty.label)) + g.close);
     const x = p + labelW, bw = inner - labelW - valueW, max = Math.max(1, ...rows.map((v) => v[1]));
     const step = ty.label + g.close, h = ty.note * .53;
     for (const [i, [label, value]] of rows.entries()) {
-      const lines = split(localized(l, label), (labelW - g.close) / ty.label);
+      const lines = split(localized(l, label), (labelW - g.close) / ty.label, labelUnits);
       const base = y + ty.label + (lines.length - 1) * g.labelLead / 2;
       b += labelLines(lines, p, y + ty.label, ty.label, t.ink, g.labelLead);
       b += rect(x, base - h, bw, h, t.line, .10, h / 2);
-      for (let tick = 1; tick < 4; tick++) b += line(x + bw * tick / 4, base - h, x + bw * tick / 4, base, t.line, .5, .28);
+      const intervals = Math.max(1, Math.floor(bw/(ty.note*3)));
+      for (let tick = 1; tick < intervals; tick++) b += line(x + bw * tick / intervals, base - h, x + bw * tick / intervals, base, t.line, editorialMaterial.stroke/2, editorialMaterial.innerOpacity);
       if (value) {
         const end = x + bw * value / max;
-        b += rect(x, base - h, end - x, h, colors?.[i] ?? fill(i), .94, Math.min(h / 2, (end - x) / 2));
-        b += line(end, base - h - 2, end, base + 2, colors?.[i] ?? inks[i % inks.length], 1, .8);
+        const color = colors?.[i] ?? inks[i % inks.length];
+        b += reliefBar(x, base-h, end-x, h, color, t, colors?.[i] ?? fill(i));
       }
       b += text(w - p, base, amount(value), ty.note, t.ink, { anchor: 'end', weight: 600 });
       y += step + Math.max(0, lines.length - 1) * g.labelLead;
@@ -87,15 +90,19 @@ function plate(l, theme, mobile, domain, title, note) {
     const samples = rows.filter((v) => fields.some(([key]) => Number.isFinite(v[key])));
     if (!samples.length) return;
     section(name);
-    const left = p + ty.note * 3.1, right = w - p, width = right - left;
+    const axisWidth = Math.max(...samples.flatMap(v=>fields.map(([key])=>Number.isFinite(v[key])?labelUnits(num(v[key]))*ty.small:0))) + 2*g.close;
+    const left = p + axisWidth, right = w - p, width = right - left;
     for (const [i, [key, label]] of fields.entries()) {
       const values = samples.filter((v) => Number.isFinite(v[key]));
       if (!values.length) continue;
       const max = Math.max(1, ...values.map((v) => v[key]));
       const top = y + ty.label + g.close, height = ty.title * 2.6, bottom = top + height;
       b += text(p, y + ty.note, label, ty.note, t.ink, { weight: 600 });
-      const intervals = Math.min(4, Math.max(1, Math.floor(max)));
-      const ticks = [...new Set(Array.from({ length: intervals + 1 }, (_, j) => Math.round(max * j / intervals)))];
+      const capacity = Math.max(1, Math.floor(height / (g.noteLead + g.fine)));
+      const rawStep = Math.max(1, max / capacity), scale = 10 ** Math.floor(Math.log10(rawStep));
+      const step = scale * ([1,2,5,10].find(v=>v*scale>=rawStep) ?? 10);
+      const ticks = Array.from({length: Math.floor(max/step)+1}, (_,j)=>j*step);
+      if (ticks.length === 1) ticks.push(max);
       for (const v of ticks) {
         const yy = bottom - height * v / max;
         b += line(left, yy, right, yy, t.line, .75, .35);
@@ -119,13 +126,14 @@ function plate(l, theme, mobile, domain, title, note) {
         }
       });
       y = bottom + g.close + ty.small;
-      const tickCount = Math.max(2, Math.floor(width / (ty.small * 7.5)));
+      const widestDate = Math.max(...samples.map(v=>labelUnits(v.date)*ty.small));
+      const tickCount = Math.max(2, Math.floor(width / (widestDate + g.close)));
       const stride = Math.max(1, Math.ceil((samples.length - 1) / (tickCount - 1)));
       const tickIndices = [...new Set([...Array.from({length: Math.ceil((samples.length - 1) / stride)}, (_, j) => j * stride), samples.length - 1])];
       let lastRight = -Infinity;
       for (const j of tickIndices) {
         const xx = mode === 'flow' ? left + width * (j + .5) / samples.length : start === end ? (left + right) / 2 : left + width * (Date.parse(samples[j].date) - start) / (end - start);
-        const label = samples[j].date, labelW = label.length * ty.small * .6;
+        const label = samples[j].date, labelW = labelUnits(label) * ty.small;
         const center = Math.max(left + labelW / 2, Math.min(right - labelW / 2, xx));
         if (center - labelW / 2 <= lastRight + g.fine) continue;
         b += line(xx, bottom, xx, bottom + g.fine, t.line, .7, .65) + text(center, y, label, ty.small, t.muted, { anchor: 'middle' });
@@ -200,7 +208,8 @@ function plate(l, theme, mobile, domain, title, note) {
     const totals = new Map(names.map((name) => [name, 0]));
     for (const row of matrix.rows) for (const [name, bytes] of row.bytes) totals.set(name, totals.get(name) + bytes);
     names.sort((a, b) => totals.get(b) - totals.get(a) || a.localeCompare(b));
-    const legendCols = mobile ? 2 : 4, cw = inner / legendCols;
+    const legendWidth = Math.max(...names.map(name=>labelUnits(name)*ty.small), ty.small) + 3*g.close;
+    const legendCols = Math.max(1, Math.min(names.length, Math.floor(inner/legendWidth))), cw = inner / legendCols;
     names.forEach((name, i) => {
       const x = p + i % legendCols * cw, yy = y + Math.floor(i / legendCols) * g.noteLead;
       b += dot(x + g.fine, yy + ty.small * .65, 3.5, authority[name] || t.muted) +
