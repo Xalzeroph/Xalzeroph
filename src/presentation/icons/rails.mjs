@@ -78,21 +78,7 @@ export function createIdentityRails(I) {
       { brandGlyphSize: size, brandRail: rail } = PROFILE_NATIVE_LAYOUT,
       { width: w, height: h, labelX, textWidth, y, baseline } = railGeometry(v.label, size, rail);
     const accent = nativeBrandColor(v.artwork, t, theme);
-    let b =
-      '<rect x=".7" y=".7" width="' +
-      (w - 1.4) +
-      '" height="' +
-      fmt(h - 1.4) +
-      '" rx="' +
-      rail.radius +
-      '" fill="' +
-      t.quiet +
-      '" fill-opacity="' +
-      (theme === 'dark' ? '.24' : '.38') +
-      '" stroke="' +
-      t.line +
-      '" stroke-opacity=".32"/>';
-    b += brandMark(v.artwork, rail.padding, y, size, accent);
+    let b = brandMark(v.artwork, rail.padding, y, size, accent);
     b += text(labelX, baseline, v.label, rail.fontSize, t.ink, { weight: 600, length: textWidth });
     return svg(w, h, v.label, b);
   }
@@ -107,7 +93,7 @@ export function createIdentityRails(I) {
     const glyph = navigationGlyph(id);
     let b = octicon(glyph, rail.padding, y, size, t.accent);
     b += text(labelX, baseline, label, rail.fontSize, t.ink, { weight: active ? 700 : 550, length: textWidth });
-    b += line(4, h - 1, w - 4, h - 1, active ? t.accent : t.line, active ? 1.5 : 0.6, active ? 1 : 0.45);
+    if (active) b += line(rail.padding, h - 1, w - (rail.endPadding ?? rail.padding), h - 1, t.accent, 1.5);
     return svg(w, h, label, b);
   }
   const navigationPicture = (locale, id, label, href, active = false) =>
