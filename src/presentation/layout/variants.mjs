@@ -50,6 +50,47 @@ export function pictureDensitySources(variants) {
   })).join('');
 }
 
+const REDUCED = '(prefers-reduced-motion: reduce)';
+
+function mediaMatches(media, view) {
+  const density = media.match(/max-resolution:\s*([\d.]+)dppx/)?.[1];
+  return (!media.includes(REDUCED) || view.reducedMotion) &&
+    (!density || (view.density ?? Infinity) <= Number(density)) &&
+    (!media.includes(MOBILE) || view.viewport === 'mobile') &&
+    (!media.includes(DARK) || view.theme === 'dark');
+}
+
+// Remove a branch only when all reachable display states retain their
+// original first-match resource in the remaining suffix.
+export function compactPictureSources(picture) {
+  const fallback = picture.match(/<img\b[^>]*\bsrc="([^"]+)"/)?.[1];
+  if (!fallback) return picture;
+  const sources = [...picture.matchAll(/<source\b[^>]*>/g)]
+    .map(m => /^<source media="([^"]+)" srcset="([^"]+)">$/.exec(m[0]));
+  if (!sources.length || sources.some(s => !s || s[1].split(' and ').some(term =>
+    ![MOBILE, DARK, REDUCED].includes(term) && !/^\(max-resolution: [\d.]+dppx\)$/.test(term)))) return picture;
+  const densities = [...new Set(sources.flatMap(([, media]) => {
+    const value = media.match(/max-resolution:\s*([\d.]+)dppx/)?.[1];
+    return value ? [Number(value)] : [];
+  }))].concat(Infinity);
+  const views = DISPLAY_VIEWS.flatMap(view => densities.flatMap(density =>
+    [false, true].map(reducedMotion => ({ ...view, density, reducedMotion }))));
+  const masks = sources.map(([, media]) => views.map(view => mediaMatches(media, view)));
+  const suffix = [views.map(() => fallback)];
+  for (let i = sources.length - 1; i >= 0; i--)
+    suffix.push(suffix.at(-1).map((name, v) => masks[i][v] ? sources[i][2] : name));
+  const claimed = views.map(() => false), removed = new Set();
+  for (const [i, [, , name]] of sources.entries()) {
+    const next = suffix[sources.length - i - 1];
+    if (masks[i].every((matches, v) => !matches || claimed[v] || next[v] === name))
+      removed.add(i);
+    else
+      masks[i].forEach((matches, v) => { if (matches) claimed[v] = true; });
+  }
+  let index = 0;
+  return picture.replace(/<source\b[^>]*>/g, tag => removed.has(index++) ? '' : tag);
+}
+
 export function selectPicture(markup, views = DISPLAY_VIEWS) {
   const fallback = markup.match(/<img\b[^>]*\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
   if (!fallback) return null;
@@ -58,13 +99,7 @@ export function selectPicture(markup, views = DISPLAY_VIEWS) {
   )];
   return views.map(view => ({
     ...view,
-    name: sources.find(([, media]) => {
-      const density = media.match(/max-resolution:\s*([\d.]+)dppx/)?.[1];
-      return (!media.includes('prefers-reduced-motion: reduce') || view.reducedMotion) &&
-        (!density || (view.density ?? Infinity) <= Number(density)) &&
-        (!media.includes('max-width') || view.viewport === 'mobile') &&
-        (!media.includes('dark') || view.theme === 'dark');
-    })?.[2] ?? fallback,
+    name: sources.find(([, media]) => mediaMatches(media, view))?.[2] ?? fallback,
   }));
 }
 

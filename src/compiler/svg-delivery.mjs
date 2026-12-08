@@ -1,4 +1,4 @@
-import { DISPLAY_VIEWS, selectPicture, closedDetails } from '../presentation/layout/variants.mjs';
+import { DISPLAY_VIEWS, selectPicture, closedDetails, compactPictureSources } from '../presentation/layout/variants.mjs';
 import { execFileSync } from 'node:child_process';
 import { hash, hashBytes } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
@@ -356,7 +356,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       // SHA-256, byte accounting and atomic publication consume the same
       // UTF-8 buffer; never re-encode a multi-megabyte SVG for each operation.
       const bytes = Buffer.from(result.svg, 'utf8');
-      const output = stem + '-' + hashBytes(bytes).slice(0, 20) + '.svg';
+      const output = (reduced ? 'delivery-naiwa-still' : stem) + '-' + hashBytes(bytes).slice(0, 20) + '.svg';
       await assets.saveContentAddressed(output, bytes);
       record = {
         input,
@@ -592,7 +592,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       )
       .replace(sourcePattern, (all, name) =>
         replacements.has(name) ? all.replace(name, replacements.get(name)) : all,
-      ),
+      )
+      .replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/g, compactPictureSources),
   ]);
   // Report exact uncompressed unique resources per selectable view.
   // No claim about network time: HTTP compression/cache are independent.
