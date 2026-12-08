@@ -42,7 +42,9 @@ if ! publish "$base"; then
   index=$(mktemp)
   rm -f "$index"
   trap 'rm -f "$index"' EXIT
-  GIT_INDEX_FILE="$index" git read-tree -i -m "$base" "$remote" "$candidate"
+  # Resolve unilateral deletions as well as additions: obsolete delivery
+  # variants are intentionally removed by the generated snapshot.
+  GIT_INDEX_FILE="$index" git read-tree -i -m --aggressive "$base" "$remote" "$candidate"
   tree=$(GIT_INDEX_FILE="$index" git write-tree)
   candidate=$(printf '%s\n' 'Update profile data' | git commit-tree "$tree" -p "$remote")
   if ! publish "$remote"; then

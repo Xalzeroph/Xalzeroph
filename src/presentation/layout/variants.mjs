@@ -60,7 +60,8 @@ export function selectPicture(markup, views = DISPLAY_VIEWS) {
     ...view,
     name: sources.find(([, media]) => {
       const density = media.match(/max-resolution:\s*([\d.]+)dppx/)?.[1];
-      return (!density || (view.density ?? Infinity) <= Number(density)) &&
+      return (!media.includes('prefers-reduced-motion: reduce') || view.reducedMotion) &&
+        (!density || (view.density ?? Infinity) <= Number(density)) &&
         (!media.includes('max-width') || view.viewport === 'mobile') &&
         (!media.includes('dark') || view.theme === 'dark');
     })?.[2] ?? fallback,

@@ -88,7 +88,23 @@ function qualifyScene(svg, prefix, textureIds) {
       style.replace(/#([\w-]+)/g, (all, id) => (names.has(id) ? '#' + lookup(id) : all)),
     );
 }
-async function composeAnimated(rows, intrinsic, assets, texturePayload) {
+// The reduced-motion presentation already hides the moving world. Remove
+// that unreachable subtree before embedding its textures; keep the authored
+// resident pose, art, shadow, and the original media semantics.
+function reducedActorSource(svg) {
+  const world = /<g\b[^>]*\bdata-naiwa-world="[^"]+"[^>]*>/.exec(svg);
+  if (!world) return svg;
+  const start = world.index + world[0].length;
+  let depth = 1;
+  for (const tag of svg.slice(start).matchAll(/<\/?g\b[^>]*>/g)) {
+    if (tag[0].endsWith('/>')) continue;
+    depth += tag[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) return svg.slice(0, world.index) + svg.slice(start + tag.index + tag[0].length);
+  }
+  throw Error('Unbalanced actor world');
+}
+
+async function composeAnimated(rows, intrinsic, assets, texturePayload, reduced = false) {
   const single = rows.length === 1,
     shared = new Map(),
     scenes = [],
@@ -101,10 +117,15 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
     const { name, svg, w, h } = row,
       textureIds = new Map();
     const own = new Set();
-    let source = svg.replace(textureTag, (_, id, width, height, file) => {
+    const sceneSource = reduced ? reducedActorSource(svg) : svg;
+    const liveTextures = reduced
+      ? new Set([...sceneSource.matchAll(/#(naiwa-atlas-[\w.-]+)/g)].map(m => m[1]))
+      : null;
+    let source = sceneSource.replace(textureTag, (_, id, width, height, file) => {
+      if (liveTextures && !liveTextures.has(id)) return '';
       assets.generated.add(file);
       const key = [file, width, height].join('|'),
-        sharedId = 'texture-' + hash(key).slice(0, 32);
+        sharedId = shared.get(key)?.id ?? 'texture-' + shared.size.toString(36);
       textureIds.set(id, sharedId);
       own.add(key);
       if (!shared.has(key)) shared.set(key, { id: sharedId, file, width, height });
@@ -118,7 +139,7 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload) {
       /<image x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)" xlink:href="(data:image\/webp;base64,[^"]+)"\/>/g,
       (_, x, y, width, height, uri) => {
         const key = hash(uri + '|' + width + '|' + height),
-          id = 'inline-' + key.slice(0, 32);
+          id = inlineImages.get(key)?.id ?? 'inline-' + inlineImages.size.toString(36);
         if (!inlineImages.has(key)) inlineImages.set(key, { id, width, height, uri });
         independentBytes += uri.length;
         return '<use href="#' + id + '" xlink:href="#' + id + '" x="' + x + '" y="' + y + '"/>';
@@ -324,14 +345,14 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       texturePayloads.set(file, assets.dataUri('assets/atelier/' + file, 'image/webp'));
     return texturePayloads.get(file);
   };
-  async function materializeAnimated(stem, fingerprints, intrinsic, readRows) {
-    const input = hash([signature, intrinsic, fingerprints]);
+  async function materializeAnimated(stem, fingerprints, intrinsic, readRows, reduced = false) {
+    const input = hash([signature, intrinsic, fingerprints, reduced]);
     let record = await assets.resolveDelivery(stem, input);
     if (record) {
       reused.add('assets/atelier/' + record.output);
       reusedBytes += record.bytes;
     } else {
-      const result = await composeAnimated(await readRows(), intrinsic, assets, texturePayload);
+      const result = await composeAnimated(await readRows(), intrinsic, assets, texturePayload, reduced);
       // SHA-256, byte accounting and atomic publication consume the same
       // UTF-8 buffer; never re-encode a multi-megabyte SVG for each operation.
       const bytes = Buffer.from(result.svg, 'utf8');
@@ -351,7 +372,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     deliverySizes.set(record.output, record.bytes);
     work.set(record.output, record.work);
     inspections.set('assets/atelier/' + record.output, record.visual);
-    if (fingerprints.length === 1)
+    if (!reduced && fingerprints.length === 1)
       inspections.set('assets/atelier/' + fingerprints[0][0], record.visual);
     return record;
   }
@@ -376,10 +397,10 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   const readAnimated = async (row) => {
     if (row.svg !== undefined) return row;
     const svg = await assets.readText('assets/atelier/' + row.name);
-    if (row.w !== undefined) return { ...row, svg };
+    if (row.w !== undefined) return Object.assign(row, { svg });
     const d = svg.match(dimensions);
     if (!d) throw Error('Invalid animated surface ' + row.name);
-    return { ...row, svg, w: Number(d[1]), h: Number(d[2]) };
+    return Object.assign(row, { svg, w: Number(d[1]), h: Number(d[2]) });
   };
   const animatedRows = await mapConcurrent(
     [...visible.keys()].filter((name) => name.endsWith('-naiwa.svg')),
@@ -440,6 +461,15 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     animatedDocuments++;
     if (rows.length > 1) sharedAnimatedSurfaces += rows.length;
   }
+  const reducedNames = new Map();
+  await mapConcurrent(animatedRows, async row => {
+    const stem = 'delivery-naiwa-still-' + hash(row.name).slice(0, 12);
+    const record = await materializeAnimated(stem, [[row.name, row.fingerprint]],
+      row.intrinsic, async () => [await readAnimated(row)], true);
+    const normal = replacements.get(row.name).split('#')[0];
+    if (record.bytes < deliverySizes.get(normal))
+      reducedNames.set(row.name, record.output);
+  });
   // Each clickable trace tile is a distinct image viewport. A GitHub image
   // proxy or client can drop SVG fragments, which would replace every tile
   // with the sheet's first slice and repeat the same portrait/body region.
@@ -541,11 +571,24 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         sheets++;
     },
   );
+  function reducedPicture(picture) {
+    const tag = picture.match(/<img\b[^>]*>/)?.[0];
+    const fallback = tag?.match(/\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
+    if (!fallback) return picture;
+    const sources = [...picture.matchAll(/<source\b[^>]*media="([^"]+)"[^>]*srcset="\.\/assets\/atelier\/([^"]+\.svg)"[^>]*>/g)];
+    if (![fallback, ...sources.map(m => m[2])].some(name => reducedNames.has(name))) return picture;
+    const src = name => './assets/atelier/' + (reducedNames.get(name) ?? replacements.get(name) ?? name);
+    const media = '(prefers-reduced-motion: reduce)';
+    const reduced = sources.map(([, condition, name]) =>
+      '<source media="' + condition + ' and ' + media + '" srcset="' + src(name) + '">',
+    ).join('') + '<source media="' + media + '" srcset="' + src(fallback) + '">';
+    return picture.replace(/^<picture\b[^>]*>/, open => open + reduced);
+  }
   const rewritten = pages.map(([file, markup]) => [
     file,
     markup
       .replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/g, (picture) =>
-        reserveIntrinsicSize(picture, inspections),
+        reducedPicture(reserveIntrinsicSize(picture, inspections)),
       )
       .replace(sourcePattern, (all, name) =>
         replacements.has(name) ? all.replace(name, replacements.get(name)) : all,
@@ -590,6 +633,14 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         instanceDocumentBytes,
         sharedDocumentBytes: instanceDocumentBytes - sum(names),
         bytes: sum(names),
+        reducedMotion: (() => {
+          const reduced = name => reducedNames.get(name) ?? document(name);
+          const all = new Set(selected.map(v => reduced(v.name)));
+          const shown = new Set(selected.filter(v => v.expanded).map(v => reduced(v.name)));
+          return { heroBytes: selected.length ? size(reduced(selected[0].name)) : 0,
+            expandedBytes: sum(shown), bytes: sum(all),
+            rasterPixels: sumWork(all, 'rasterPixels') };
+        })(),
         animatedBytes: [...names]
           .filter((n) => n.startsWith('delivery-naiwa-'))
           .reduce((n, name) => n + deliverySizes.get(name), 0),
