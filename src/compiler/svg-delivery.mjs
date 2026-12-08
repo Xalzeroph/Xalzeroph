@@ -675,8 +675,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   };
 }
 
-// Preserve relative references while composing previews, and address the
-// repository's raw origin directly only at the final public delivery boundary.
+// Shared fragment sheets amortize GitHub's raw redirect across all their
+// references. Independent artwork uses the raw origin directly.
 export function publishDeliveryUrls(root, pages, identity) {
   if (process.env.GITHUB_EVENT_NAME === 'pull_request') return pages;
   const gitRef = (ref) =>
@@ -700,11 +700,9 @@ export function publishDeliveryUrls(root, pages, identity) {
     encode(branch) +
     '/';
   return pages.map(([file, markup]) => {
-    // GitHub strips image scheduling attributes during Markdown sanitation.
-    // Compact raw branch URLs preserve the complete bilingual documents.
     const content = markup.replace(
       /((?:src|srcset)=")\.\/(assets\/atelier\/[^"]+)"/g,
-      (_, attr, asset) => attr + base + asset + '"',
+      (_, attr, asset) => attr + (asset.includes('#') ? './' : base) + asset + '"',
     );
     return [file, content];
   });
