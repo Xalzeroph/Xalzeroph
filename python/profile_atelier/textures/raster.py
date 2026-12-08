@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 from pathlib import Path
 import json
+import hashlib
 import math
 import os
 import sys
@@ -13,7 +14,7 @@ import numpy as np
 from PIL import Image
 
 directory = Path(sys.argv[1])
-display_boxes = json.loads(sys.argv[2])
+requests = json.loads(sys.argv[2])
 # The motion compiler uses 255 / 15 / 4 as its display-domain noise scale.
 # Static line art has no temporal masking; its global budget is half that.
 noise = 255 / 15 / 4
@@ -115,29 +116,46 @@ def choose(image, boxes, metadata):
     return best[3], selected_size
 
 
-def encode(name):
+def encode(item):
+    keys, name, boxes = item
     source = directory / name
     with Image.open(source) as original:
         image = original.convert("RGBA")
         metadata = ({"icc_profile": original.info["icc_profile"]}
                     if original.info.get("icc_profile") else {})
-    kind = source.stem.rsplit("-", 1)[0]
-    payload, size = choose(image, display_boxes.get(kind, []), metadata)
-    target = source.with_suffix(".webp")
+    payload, size = choose(image, boxes, metadata)
     if len(payload) < source.stat().st_size:
+        target = directory / ("artwork-raster-" + hashlib.sha256(payload).hexdigest() + ".webp")
         target.write_bytes(payload)
-        return name, {"file": target.name, "mime": "image/webp",
-                      "sourcePixels": image.width * image.height,
-                      "deliveryPixels": size[0] * size[1], "deliverySize": size}
-    target.unlink(missing_ok=True)
-    return name, {"file": source.name, "mime": "image/png",
+        result = {"file": target.name, "mime": "image/webp",
+                  "sourcePixels": image.width * image.height,
+                  "deliveryPixels": size[0] * size[1], "deliverySize": size}
+    else:
+        result = {"file": source.name, "mime": "image/png",
                   "sourcePixels": image.width * image.height,
                   "deliveryPixels": image.width * image.height, "deliverySize": image.size}
+    return {key: result if result["mime"] != "image/png" else
+            {**result, "file": requests[key]["name"]} for key in keys}
 
 
-names = sys.argv[3:]
-if names:
-    with ThreadPoolExecutor(max_workers=min(len(names), os.cpu_count() or 1)) as pool:
-        print(json.dumps(dict(pool.map(encode, names)), separators=(",", ":")))
-else:
-    print("{}")
+# Single-flight over the actual source bytes and projection, not its locale
+# or theme name. Identical masters need not repeat the expensive search.
+groups = {}
+digests = {}
+for key, request in requests.items():
+    name, boxes = request["name"], request["boxes"]
+    if name not in digests:
+        digests[name] = hashlib.sha256((directory / name).read_bytes()).digest()
+    identity = (digests[name], tuple(map(tuple, boxes)))
+    if identity not in groups:
+        groups[identity] = ([], name, boxes)
+    groups[identity][0].append(key)
+
+result = {}
+if groups:
+    workers = min(len(groups), len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 1),
+                  int(os.environ.get("PROFILE_CPU_SLOTS", os.cpu_count() or 1)))
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for batch in pool.map(encode, groups.values()):
+            result.update(batch)
+print(json.dumps(result, separators=(",", ":")))

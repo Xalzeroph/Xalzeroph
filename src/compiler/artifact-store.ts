@@ -1,7 +1,7 @@
 import path from 'node:path';
 import fs from 'node:fs/promises';
 import { prepareRasterDelivery } from './raster-delivery.ts';
-import type { RasterIndex } from './raster-delivery.ts';
+import type { RasterBoxes, RasterIndex } from './raster-delivery.ts';
 import { hash, hashFile } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeAtomic, writeIfChanged } from '../core/storage.ts';
@@ -53,7 +53,7 @@ export interface ArtifactRecipe {
 }
 
 /** Owns materialized recipes and source fingerprints for one build. */
-export function createAssetStore(root: string) {
+export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
   const directory = path.join(root, 'assets', 'atelier');
   const generated = new Set<string>();
   const sourceDigests = new Map<string, Promise<string>>();
@@ -77,9 +77,10 @@ export function createAssetStore(root: string) {
   const dataUri = async (file: string, mime: string) =>
     'data:' + mime + ';base64,' + (await fs.readFile(path.join(root, file))).toString('base64');
   let delivery: Promise<RasterIndex> | undefined;
-  const png = (key: string, theme: string) => {
-    const name = key + '-' + theme + '.png';
+  const png = (key: string, theme: string, viewport: string) => {
+    const name = key + '-' + theme + '.png|' + viewport;
     delivery ??= prepareRasterDelivery(root, {
+      boxes: rasterBoxes,
       sourceHash: (name) => sourceHash('assets/atelier/' + name),
     });
     if (!pngCache.has(name))

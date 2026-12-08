@@ -186,7 +186,7 @@ export function createPanelRenderer(model, assets) {
     let b = h.b, y = h.y + g.close;
     if (total) {
       const [iw, ih] = artworkBox('composition', w, mobile, inner);
-      b += image(await png('composition', theme), (w - iw) / 2, y, iw, ih);
+      b += image(await png('composition', theme, mobile ? 'mobile' : 'desktop'), (w - iw) / 2, y, iw, ih);
       const cy = y + ih / 2, label = num(total),
         readout = Math.min(ty.title, iw * .19 / labelUnits(label)),
         caption = T(l,'Source bytes','源码字节'),

@@ -4,8 +4,6 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { hash, hashFile } from '../core/hash.ts';
-import { artworkDisplayBoxes } from '../presentation/visual-policy.mjs';
-import { appearanceCatalog } from '../naiwa/configuration.mjs';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeJson } from '../core/storage.ts';
 
@@ -37,73 +35,60 @@ interface RasterManifest {
   encoder?: string;
   files?: RasterIndex;
 }
+export type RasterBoxes = Record<string, Record<string, readonly (readonly number[])[]>>;
 interface RasterOptions {
-  plan?: boolean;
-  sourceHash?: (name: string) => Promise<string>;
+  boxes: RasterBoxes;
+  sourceHash: (name: string) => Promise<string>;
 }
 
-/** Derive delivery encodings from the canonical PNG sources. */
-export function prepareRasterDelivery(
-  root: string,
-  options: RasterOptions & { plan: true },
-): Promise<boolean>;
-export function prepareRasterDelivery(
-  root: string,
-  options?: RasterOptions & { plan?: false },
-): Promise<RasterIndex>;
+/** Derive independent display projections from immutable PNG masters. */
 export async function prepareRasterDelivery(
   root: string,
-  { plan = false, sourceHash }: RasterOptions = {},
-): Promise<boolean | RasterIndex> {
+  { boxes, sourceHash }: RasterOptions,
+): Promise<RasterIndex> {
   const directory = path.join(root, 'assets', 'atelier');
   const manifest = path.join(directory, 'raster-encodings.json');
   const entries = new Set(await fs.readdir(directory));
   const names = [...entries].filter((name) => name.endsWith('.png')).sort();
-  const readHash = sourceHash ?? ((name: string) => hashFile(path.join(directory, name)));
-  const boxes = artworkDisplayBoxes(appearanceCatalog.raster.devicePixelRatio);
   const [encoderHash, prior, hashes] = await Promise.all([
     hashFile(encoder).then(digest => hash([digest, boxes])),
     fs
       .readFile(manifest, 'utf8')
       .then((text) => JSON.parse(text) as RasterManifest)
       .catch((): RasterManifest => ({})),
-    mapConcurrent(names, async (name) => [name, await readHash(name)] as const),
+    mapConcurrent(names, async (name) => [name, await sourceHash(name)] as const),
   ]);
   const next: RasterIndex = {};
-  const dirty: string[] = [];
+  const requests: Record<string, { name: string; boxes: readonly (readonly number[])[] }> = {};
+  const byName = new Map(hashes);
   for (const [name, source] of hashes) {
-    const value = prior.files?.[name];
-    if (prior.encoder === encoderHash && value?.source === source && entries.has(value.file))
-      next[name] = value;
-    else dirty.push(name);
+    const kind = name.slice(0, -4).replace(/-[^-]+$/, '');
+    for (const [viewport, display] of Object.entries(boxes[kind] ?? {})) {
+      const key = name + '|' + viewport;
+      const value = prior.files?.[key];
+      if (prior.encoder === encoderHash && value?.source === source && entries.has(value.file))
+        next[key] = value;
+      else requests[key] = { name, boxes: display };
+    }
   }
-  const changed = dirty.length > 0 || Object.keys(prior.files ?? {}).length !== names.length;
-  if (plan) return changed;
-  if (dirty.length) {
-    const { stdout } = await run('python', [fileURLToPath(encoder), directory, JSON.stringify(boxes), ...dirty], {
+  if (Object.keys(requests).length) {
+    const { stdout } = await run('python', [fileURLToPath(encoder), directory, JSON.stringify(requests)], {
       env: { ...process.env, OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1' },
     });
     const packed = JSON.parse(stdout) as Record<string, Omit<RasterEncoding, 'source'>>;
-    const byName = new Map(hashes);
-    for (const name of dirty) next[name] = { source: byName.get(name)!, ...packed[name] };
+    for (const [key, request] of Object.entries(requests))
+      next[key] = { source: byName.get(request.name)!, ...packed[key] };
   }
-  if (changed) {
-    const active = new Set(names);
-    for (const [name, value] of Object.entries(prior.files ?? {}))
-      if (!active.has(name) && value.file !== name)
-        await fs.unlink(path.join(directory, value.file)).catch(() => {});
-    await writeJson(manifest, {
-      encoder: encoderHash,
-      files: Object.fromEntries(names.map((name) => [name, next[name]])),
-    });
-  }
+  const active = new Set(Object.values(next).map(v => v.file));
+  // Products are content addressed: the two themes can share an identical
+  // raster without duplicating its bytes or allocating a second encoder job.
+  const obsolete = new Set(Object.values(prior.files ?? {}).map(v => v.file));
+  for (const file of entries) if (file.startsWith('artwork-raster-') && file.endsWith('.webp')) obsolete.add(file);
+  await mapConcurrent([...obsolete].filter(file => file.endsWith('.webp') && !active.has(file)),
+    file => fs.unlink(path.join(directory, file)).catch(() => {}));
+  await writeJson(manifest, {
+    encoder: encoderHash,
+    files: Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b))),
+  });
   return next;
-}
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const root = process.cwd();
-  console.log(
-    process.argv.includes('--plan')
-      ? await prepareRasterDelivery(root, { plan: true })
-      : await prepareRasterDelivery(root),
-  );
 }

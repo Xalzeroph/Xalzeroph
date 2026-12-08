@@ -350,7 +350,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       ')" opacity=".83">' +
       hole +
       '</g>';
-    const art = await assets.png('hero-art', theme),
+    const art = await assets.png('hero-art', theme, mobile ? 'mobile' : 'desktop'),
       [artWidth, artHeight] = artworkBox('hero-art', w, mobile);
     b +=
       '<image data-hero-art="single-spiral-manifold" x="' +

@@ -15,6 +15,8 @@ import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
 import { writeProfileVisualInventory } from '../presentation/visual-inventory.mjs';
 import { createRenderModel } from '../presentation/model.mjs';
 import { createAssetStore } from '../compiler/artifact-store.ts';
+import { artworkDisplayBoxes } from '../presentation/visual-policy.mjs';
+import { appearanceCatalog } from '../naiwa/configuration.mjs';
 import { octiconPaths } from '../presentation/icons/render.mjs';
 import { createIdentityRails } from '../presentation/icons/rails.mjs';
 import { rendererSignature } from '../compiler/dependency-graph.ts';
@@ -27,7 +29,7 @@ import { compileNaiwaWorld, prepareNaiwaWorld } from '../naiwa/simulation.mjs';
 import { compileSvgDelivery, publishDeliveryUrls } from '../compiler/svg-delivery.mjs';
 // Composition root: one snapshot, one artifact plan, and one asset executor.
 export async function buildProfile(root) {
-  const assets = createAssetStore(root);
+  const assets = createAssetStore(root, artworkDisplayBoxes(appearanceCatalog.raster.devicePixelRatio));
   const simulationModule = new URL('../naiwa/simulation.mjs', import.meta.url);
   const modules = new Map();
   const producerEntries = {

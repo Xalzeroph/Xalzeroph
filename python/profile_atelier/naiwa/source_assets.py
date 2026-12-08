@@ -19,7 +19,9 @@ a = p.parse_args()
 source_dirs = {repo: Path(folder) for repo, folder in a.source_dir}
 out = a.output
 prior = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-config = json.loads((out / "appearance.json").read_text(encoding="utf-8"))["raster"]
+raster = json.loads((out / "appearance.json").read_text(encoding="utf-8"))["raster"]
+# Native masters and their recipe never depend on visitor delivery density.
+config = {key: raster[key] for key in ("readingPixels", "standingRatio", "sourceDevicePixelRatio")}
 motion_script = Path(__file__).with_name("motion_features.py")
 recipe = hashlib.sha256(
     Path(__file__).read_bytes()
@@ -34,7 +36,7 @@ if prior.get("buildRecipe") == recipe:
     sys.exit(0)
 unit = prior["unit"]
 standing = unit * config["standingRatio"]
-target = math.ceil(max(config["readingPixels"].values()) * config["devicePixelRatio"] / unit)
+target = math.ceil(max(config["readingPixels"].values()) * config["sourceDevicePixelRatio"] / unit)
 manifest = {
     "schema": 3,
     "unit": unit,

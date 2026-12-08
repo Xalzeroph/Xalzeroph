@@ -152,15 +152,15 @@ export function artworkBox(kind, width, mobile, inner = width) {
 export function artworkDisplayBoxes(density) {
   return Object.fromEntries(Object.keys(artworkGeometry).map(kind => [
     kind,
-    ['desktop', 'mobile'].flatMap(viewport => {
+    Object.fromEntries(['desktop', 'mobile'].map(viewport => {
       const mobile = viewport === 'mobile';
       const canvas = mobile ? 680 : 1200;
       const scale = nativeReadingWidth(viewport) / canvas;
       const [w, h] = artworkBox(kind, canvas, mobile);
-      return [1, density].map(dpr => [
+      return [viewport, [1, density].map(dpr => [
         Math.ceil(w * scale * dpr), Math.ceil(h * scale * dpr),
-      ]);
-    }),
+      ])];
+    })),
   ]));
 }
 
