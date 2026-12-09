@@ -24,12 +24,12 @@ try {
 } catch {}
 let generation = 0;
 const themeQuery = matchMedia('(prefers-color-scheme: dark)');
-function applyTheme() {
+function applyTheme(root = profile) {
   if (theme === 'auto') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
   themeButton.textContent = byLocale.get(lang).hub[theme];
   const dark = theme === 'dark' || (theme === 'auto' && themeQuery.matches);
-  profile.querySelectorAll('source[data-profile-media]').forEach((s) => {
+  root.querySelectorAll('source[data-profile-media]').forEach((s) => {
     const m = s.dataset.profileMedia;
     const active = m
       .replace(/\s*and\s*\(prefers-color-scheme:\s*dark\)/g, '')
@@ -37,7 +37,7 @@ function applyTheme() {
     s.media = m.includes('prefers-color-scheme') && !dark ? 'not all' : active;
   });
 }
-themeQuery.addEventListener('change', applyTheme);
+themeQuery.addEventListener('change', () => applyTheme());
 themeButton.onclick = () => {
   theme = { auto: 'light', light: 'dark', dark: 'auto' }[theme];
   try {
@@ -70,9 +70,12 @@ async function getSource(language) {
   return revisions.get(language);
 }
 function renderSource(html, rev) {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
+  // A template is inert until attached: set media, loading and priority first.
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const doc = template.content;
   doc.querySelectorAll('script,iframe,object,embed,form,link,style').forEach((x) => x.remove());
-  for (const el of doc.body.querySelectorAll('*')) {
+  for (const el of doc.querySelectorAll('*')) {
     for (const at of [...el.attributes]) if (at.name.startsWith('on')) el.removeAttribute(at.name);
     for (const at of ['src', 'srcset', 'href']) {
       const val = el.getAttribute(at);
@@ -99,11 +102,13 @@ function renderSource(html, rev) {
     }
     if (el.matches('source[media]')) el.dataset.profileMedia = el.media;
   }
-  [...doc.images].forEach((img, i) => {
-    img.loading = i === 0 ? 'eager' : 'lazy';
+  [...doc.querySelectorAll('img')].forEach((img, i) => {
+    img.loading ||= i === 0 ? 'eager' : 'lazy';
+    if (i === 0) img.fetchPriority = 'high';
     img.decoding = 'async';
   });
-  profile.replaceChildren(...doc.body.childNodes);
+  applyTheme(doc);
+  profile.replaceChildren(doc);
   for (const a of profile.querySelectorAll('a[name]')) if (!a.id) a.id = a.name;
 }
 function create(tag, txt, cls) {
@@ -125,7 +130,6 @@ async function render() {
     const data = await getSource(lang);
     if (token !== generation) return;
     renderSource(data.html, data.rev);
-    applyTheme();
 
     document.querySelector('#source').textContent =
       locale.hub.source;

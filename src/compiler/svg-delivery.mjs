@@ -813,9 +813,15 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   const rewritten = pages.map(([file, markup]) => [
     file,
     markup
-      .replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/g, (picture) =>
-        reducedPicture(reserveIntrinsicSize(picture, inspections)),
-      )
+      .replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/g, (picture) => {
+        const source = picture.match(/<img\b[^>]*\bsrc="\.\/assets\/atelier\/([^"]+)"/)?.[1];
+        const hero = source?.startsWith('hero-');
+        const trace = source?.startsWith('living-traces-card-');
+        const priority = hero ? ' loading="eager" fetchpriority="high"'
+          : trace ? ' loading="eager"' : ' loading="lazy"';
+        return reducedPicture(reserveIntrinsicSize(picture, inspections))
+          .replace(/<img\b/, '<img' + priority + ' decoding="async"');
+      })
       .replace(sourcePattern, (all, name) =>
         all.replace(name, replacements.get(name) ?? assets.outputName(name)),
       )
