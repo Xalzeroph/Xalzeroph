@@ -9,7 +9,7 @@ import {
 } from '../presentation/components/visitor-markup.mjs';
 import { fileURLToPath } from 'node:url';
 import { hash } from '../core/hash.ts';
-import { messageFingerprint } from '../presentation/typography/messages.ts';
+import { localeIdentity } from '../presentation/typography/messages.ts';
 import { parseHistory } from '../core/storage.ts';
 import { contributionScene } from '../domain/contribution/route.ts';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
@@ -111,6 +111,7 @@ export async function buildProfile(root) {
   };
   const jobs = createRenderPlan({ model, identity, panels, native, rails, sources, signatures, documents });
   const finalizeTraceCards = registerTraceCardJobs(jobs, model.livingTraces, signatures.traces);
+  await assets.bindMessages(jobs, signature);
   stage('document-plan');
   const simulation = await compileNaiwaWorld(
     root,
@@ -158,15 +159,19 @@ export async function buildProfile(root) {
   for (const job of jobs)
     if (job.sourceRecipe)
       job.input = hash(JSON.stringify([job.input, job.sourceRecipe.signature ?? signature, job.sourceRecipe.input]));
+  const lifeJobs = [];
   if (traces.issue)
     for (const l of LOCALES)
       for (const theme of THEMES)
-        jobs.push({
+        lifeJobs.push({
           name: 'living-traces-life-' + l + '-' + theme + '.svg',
           signature: signatures.traces,
-          input: hash(['colony-life', l, messageFingerprint(l), theme, life]),
+          input: hash(['colony-life', localeIdentity(l), theme, life]),
+          localized: true,
           render: () => colonyLifeArt(l, theme, life),
         });
+  await assets.bindMessages(lifeJobs, signature);
+  jobs.push(...lifeJobs);
   const { reused, rendered } = await assets.execute(jobs, signature);
   stage('asset-materialization');
   const delivery = await compileSvgDelivery(root, pages, assets, simulation.deliveryGroups, modules);

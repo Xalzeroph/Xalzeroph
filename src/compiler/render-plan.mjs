@@ -7,7 +7,7 @@ import {
 import { LOCALES, THEMES, VIEWPORTS, variantName } from '../presentation/layout/variants.mjs';
 import { nativeIconAssets } from '../presentation/icons/render.mjs';
 import { hash } from '../core/hash.ts';
-import { messageFingerprint } from '../presentation/typography/messages.ts';
+import { localeIdentity } from '../presentation/typography/messages.ts';
 import { PROFILE_SECTIONS, ACTIVITY_RESIDENT } from '../domain/profile/sections.ts';
 import { panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
@@ -15,7 +15,7 @@ import { chapterAnalysisSurfaces, renderChapterAnalysis } from '../presentation/
 export function createRenderPlan({ model, identity, panels, native, rails, sources, signatures, documents }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
   const jobs = [];
-  const localeDigests = new Map(LOCALES.map(locale => [locale, messageFingerprint(locale)]));
+  const localeIdentities = new Map(LOCALES.map(locale => [locale, localeIdentity(locale)]));
   const depths = new Map();
   for (const [,doc] of documents) for (const {start,end,quoteDepth} of doc.fragments) {
     for (const match of doc.markup.slice(start,end).matchAll(/\b(?:srcset|src)="\.\/assets\/atelier\/([^" ]+\.svg)"/g))
@@ -59,7 +59,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             stem.includes('{locale}') ? stem.replace('{locale}', locale) : stem + '-' + locale, viewport, theme,
           );
           const quoteDepth = depths.get(name) ?? 0;
-          const language = localized ? localeDigests.get(locale) : null;
+          const language = localized ? localeIdentities.get(locale) : null;
           const input = hash(['surface', producer, key, language, theme, mobile, domain, external?.[theme], quoteDepth]);
           jobs.push({
             name,
@@ -67,6 +67,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             input,
             repositories,
             resident,
+            localized,
             render: async () => {
               const content = await render(locale, theme, mobile, quoteDepth);
               return domain ? panelFrame(content, theme, domain) : content;

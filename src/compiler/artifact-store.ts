@@ -5,6 +5,8 @@ import type { RasterBoxes, RasterIndex } from './raster-delivery.ts';
 import { hash, hashFile } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeAtomic, writeIfChanged } from '../core/storage.ts';
+import { captureMessages, messageDependencyFingerprint } from '../presentation/typography/messages.ts';
+import type { MessageRead } from '../presentation/typography/messages.ts';
 
 interface SvgDeliveryRecord {
   readonly input: string;
@@ -43,9 +45,18 @@ interface ProjectionRecord {
 
 type DeliveryRecord = SvgDeliveryRecord | ProjectionRecord;
 
+interface LocalizationReceipt {
+  readonly base: string;
+  readonly dependencies: readonly MessageRead[];
+}
+interface RenderReceipt {
+  readonly key: string;
+  readonly localization?: LocalizationReceipt;
+}
 export interface ArtifactRecipe {
   readonly name: string;
-  readonly input: string;
+  input: string;
+  readonly localized?: boolean;
   readonly signature?: string;
   readonly prepare?: () => void;
   readonly dependency?: () => Promise<unknown>;
@@ -106,8 +117,8 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
   const cacheFile = path.join(root, 'data', 'profile', 'render-cache.json');
   const prior = fs
     .readFile(cacheFile, 'utf8')
-    .then((text) => JSON.parse(text) as Record<string, string>)
-    .catch((): Record<string, string> => ({}));
+    .then((text) => JSON.parse(text) as Record<string, RenderReceipt>)
+    .catch((): Record<string, RenderReceipt> => ({}));
   const existingFiles = fs.readdir(directory).then((files) => new Set(files));
   // Delivery filenames already contain a digest of their complete bytes.
   // Immutable products need an existence lookup, not a second full read.
@@ -177,14 +188,42 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
   // publication address. A renamed or newly added alias can use old bytes.
   const retained = Promise.all([prior, existingFiles]).then(([previous, existing]) => {
     const byKey = new Map<string, string>();
-    for (const [name, key] of Object.entries(previous))
-      if (existing.has(name) && !byKey.has(key)) byKey.set(key, name);
+    for (const [name, receipt] of Object.entries(previous))
+      if (receipt.key && existing.has(name) && !byKey.has(receipt.key)) byKey.set(receipt.key, name);
     return byKey;
   });
   // The simulation requests its source projections in document order.
   // Retain one promise per computation through planning, not just while
   // it is pending, so subsequent language aliases reuse completed bytes.
   const resolved = new Map<string, Promise<string>>();
+  const localization = new Map<string, LocalizationReceipt>();
+  // Resolve the exact message dependency closure before geometry and motion
+  // consume source identities. A changed recipe is rendered only once.
+  const bindMessages = async (jobs: readonly ArtifactRecipe[], signature: string) => {
+    const [previous, existing] = await Promise.all([prior, existingFiles]);
+    let reused = 0, captured = 0;
+    await mapConcurrent(jobs.filter(job => job.localized), async job => {
+      const input = job.input, base = jobKey(job, signature);
+      const old = previous[job.name];
+      const receipt = old?.localization;
+      const identify = (dependencies: readonly MessageRead[]) =>
+        hash([input, messageDependencyFingerprint(dependencies)]);
+      if (receipt?.base === base) {
+        job.input = identify(receipt.dependencies);
+        if (old.key === jobKey(job, signature) && existing.has(job.name)) {
+          localization.set(job.name, receipt);
+          reused++;
+          return;
+        }
+      }
+      const { value, dependencies } = await captureMessages(job.render);
+      job.input = identify(dependencies);
+      localization.set(job.name, { base, dependencies });
+      resolved.set(jobKey(job, signature), Promise.resolve(value));
+      captured++;
+    });
+    console.log(JSON.stringify({ messageProjection: { reused, captured } }));
+  };
   const resolve = (job: ArtifactRecipe, signature: string): Promise<string> => {
     const key = jobKey(job, signature);
     let pending = resolved.get(key);
@@ -199,14 +238,14 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
   };
   const execute = async (jobs: readonly ArtifactRecipe[], signature: string) => {
     const [previous, existing] = await Promise.all([prior, existingFiles]),
-      next = new Map<string, string>(),
+      next = new Map<string, RenderReceipt>(),
       reused = new Set<string>();
     let reusedAliases = 0, reusedPlanning = 0;
     const desired = new Map(jobs.map(job => [job.name, jobKey(job, signature)]));
     const stable = new Map<string, string>();
-    for (const [name, key] of Object.entries(previous))
-      if (existing.has(name) && (!desired.has(name) || desired.get(name) === key) &&
-          !stable.has(key)) stable.set(key, name);
+    for (const [name, receipt] of Object.entries(previous))
+      if (receipt.key && existing.has(name) && (!desired.has(name) || desired.get(name) === receipt.key) &&
+          !stable.has(receipt.key)) stable.set(receipt.key, name);
     // Plan cache misses once before any render starts. Shared producers
     // only receive demands from artifacts that will actually be regenerated.
     const groups = new Map<string, ArtifactRecipe[]>();
@@ -214,8 +253,9 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     for (const job of jobs) {
       const { name } = job,
         key = jobKey(job, signature);
-      next.set(name, key);
-      if (previous[name] === key && existing.has(name)) {
+      const messages = localization.get(name);
+      next.set(name, { key, ...(messages ? { localization: messages } : {}) });
+      if (previous[name]?.key === key && existing.has(name)) {
         generated.add(name);
         reused.add('assets/atelier/' + name);
       } else {
@@ -304,6 +344,7 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     sourceHash,
     write,
     saveContentAddressed,
+    bindMessages,
     resolveDelivery,
     recordDelivery,
     keepDelivery,
