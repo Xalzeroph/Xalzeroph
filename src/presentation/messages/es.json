@@ -1,8 +1,8 @@
 {
   "colony.encounters": "Ya se han producido {count} encuentros.",
-  "colony.learned": "Milky Frogs que recuerdan sus preferencias: {count}.",
+  "colony.learned": "Ranas que recuerdan sus preferencias aprendidas: {count}.",
   "colony.places": "Han explorado {count} lugares de su mundo simulado.",
-  "colony.population": "Milky Frogs que viven aquí: {count}.",
+  "colony.population": "Ranas de leche que viven aquí: {count}.",
   "colony.relationships": "Se han formado {count} vínculos sociales.",
   "hub.auto": "Automático",
   "hub.created": "Creado",
@@ -56,7 +56,7 @@
   "section.impact": "Impacto",
   "section.works": "Proyectos y publicaciones",
   "text.3d-contribution-history-all-github-activity": "Historial 3D de contribuciones · GitHub",
-  "text.a-hug-for-the-little-frogs": "¡Un abrazo para los Milky Frogs!",
+  "text.a-hug-for-the-little-frogs": "¡Un abrazo para las ranitas!",
   "text.a-little-life-unfolding": "La vida de la colonia",
   "text.a-paper-repository-model-or-dataset-link-is": "También puedes compartir enlaces a artículos, repositorios, modelos o conjuntos de datos. Basta con dejar un comentario.",
   "text.a-place-is-waiting-for-the-first-visitor": "Aún está por llegar el primer regalo.",
@@ -105,7 +105,7 @@
   "text.colony-life-published-simulation": "Vida de la colonia · última simulación publicada",
   "text.columns-targets": "Columnas (destinos): ",
   "text.comments": "comentarios",
-  "text.comments-and-reactions-are-public-github-interactions-the": "Los comentarios y las reacciones son públicos en GitHub. Los Milky Frogs habitan un mundo simulado que se actualiza con el perfil.",
+  "text.comments-and-reactions-are-public-github-interactions-the": "Los comentarios y las reacciones son públicos en GitHub. Las ranas de leche habitan un mundo simulado que se actualiza con el perfil.",
   "text.commits": "Commits",
   "text.commits.2c48faef": "commits",
   "text.community": "Comunidad",
@@ -228,7 +228,7 @@
   "text.longest-streak": "Racha más larga",
   "text.love": "Cariño",
   "text.maintenance": "Mantenimiento",
-  "text.make-yourself-at-home": "En casa de los Milky Frogs",
+  "text.make-yourself-at-home": "En casa de las ranas de leche",
   "text.mathematical-structures-provide-a-common-language-for-understanding": "Las estructuras matemáticas constituyen un lenguaje común para comprender la naturaleza y diseñar sistemas. La ciencia descubre y describe esas estructuras; la ingeniería las convierte en sistemas realizables.",
   "text.mean-contributions-per-observed-weekday": "Media de contribuciones por día de la semana",
   "text.median-active-day": "Mediana de contribuciones en días activos",
@@ -453,6 +453,6 @@
     "one": "{count} comentario",
     "other": "{count} comentarios"
   },
-  "trace.subtitle": "Una colonia de Milky Frogs (奶蛙), nacida de las recreaciones de Nailong y modelada por mi trabajo y mis descubrimientos. Cada huella que dejes formará parte de su mundo.",
+  "trace.subtitle": "Una colonia de ranas de leche (Naiwa), nacida de las recreaciones de Nailong y modelada por mi trabajo y mis descubrimientos. Cada huella que dejes formará parte de su mundo.",
   "trace.tasks": "{done}/{total} tareas"
 }

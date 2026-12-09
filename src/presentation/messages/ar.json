@@ -1,8 +1,8 @@
 {
   "colony.encounters": "عدد اللقاءات حتى الآن: {count}.",
-  "colony.learned": "الشخصيات التي تتذكر تفضيلاتها المكتسبة: {count}.",
+  "colony.learned": "الضفادع التي تتذكر تفضيلاتها المكتسبة: {count}.",
   "colony.places": "عدد الأماكن التي استكشفتها الضفادع في عالمها الافتراضي: {count}.",
-  "colony.population": "عدد الشخصيات في هذا العالم: {count}.",
+  "colony.population": "عدد ضفادع الحليب في هذا العالم: {count}.",
   "colony.relationships": "عدد العلاقات الاجتماعية التي نشأت: {count}.",
   "hub.auto": "تلقائي",
   "hub.created": "تاريخ الإنشاء",
@@ -113,7 +113,7 @@
   "text.colony-life-published-simulation": "يوميات المستعمرة · آخر محاكاة منشورة",
   "text.columns-targets": "الأعمدة (الوجهات): ",
   "text.comments": "تعليقات",
-  "text.comments-and-reactions-are-public-github-interactions-the": "التعليقات والتفاعلات علنية على GitHub. تعيش شخصيات Milky Frog في عالم محاكًى يتجدد مع تحديث الملف الشخصي.",
+  "text.comments-and-reactions-are-public-github-interactions-the": "التعليقات والتفاعلات علنية على GitHub. تعيش ضفادع الحليب في عالم محاكًى يتجدد مع تحديث الملف الشخصي.",
   "text.commits": "عمليات الإيداع",
   "text.commits.2c48faef": "عمليات إيداع",
   "text.community": "المجتمع",
@@ -236,7 +236,7 @@
   "text.longest-streak": "أطول سلسلة متصلة",
   "text.love": "المودة",
   "text.maintenance": "الصيانة",
-  "text.make-yourself-at-home": "أهلًا بك في عالم Milky Frog",
+  "text.make-yourself-at-home": "أهلًا بك في عالم ضفادع الحليب",
   "text.mathematical-structures-provide-a-common-language-for-understanding": "البنى الرياضية لغة مشتركة لفهم الطبيعة وتصميم الأنظمة. يكتشف العلم هذه البنى ويصفها، وتجسّدها الهندسة في أنظمة قابلة للتنفيذ.",
   "text.mean-contributions-per-observed-weekday": "متوسط المساهمات حسب يوم الأسبوع",
   "text.median-active-day": "وسيط المساهمات في الأيام النشطة",
@@ -469,6 +469,6 @@
     "many": "التعليقات: {count}",
     "other": "التعليقات: {count}"
   },
-  "trace.subtitle": "عالم حي من شخصيات Milky Frog (奶蛙)، ولدت من إبداعات جمهور نايلونغ وتشكّلت بعملي واكتشافاتي. كل أثر تتركه يصبح جزءًا من عالمها.",
+  "trace.subtitle": "عالم حي من ضفادع الحليب (Naiwa)، ولدت من إبداعات جمهور نايلونغ وتشكّلت بعملي واكتشافاتي. كل أثر تتركه يصبح جزءًا من عالمها.",
   "trace.tasks": "المهام: {done}/{total}"
 }

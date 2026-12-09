@@ -1,8 +1,8 @@
 {
   "colony.encounters": "Déjà {count} rencontres.",
-  "colony.learned": "Milky Frogs qui se souviennent de leurs préférences : {count}.",
+  "colony.learned": "Grenouilles qui se souviennent de leurs préférences : {count}.",
   "colony.places": "Elles ont exploré {count} lieux de leur monde virtuel.",
-  "colony.population": "Milky Frogs qui vivent ici : {count}.",
+  "colony.population": "Grenouilles laitières qui vivent ici : {count}.",
   "colony.relationships": "{count} liens sociaux se sont noués.",
   "hub.auto": "Auto",
   "hub.created": "Créé",
@@ -56,7 +56,7 @@
   "section.impact": "Impact",
   "section.works": "Travaux",
   "text.3d-contribution-history-all-github-activity": "Historique 3D des contributions · GitHub",
-  "text.a-hug-for-the-little-frogs": "Un câlin pour les Milky Frogs !",
+  "text.a-hug-for-the-little-frogs": "Un câlin pour les petites grenouilles !",
   "text.a-little-life-unfolding": "La vie de la colonie",
   "text.a-paper-repository-model-or-dataset-link-is": "Vous pouvez aussi partager un article, un dépôt, un modèle ou un jeu de données : un simple commentaire suffit.",
   "text.a-place-is-waiting-for-the-first-visitor": "Le premier cadeau reste à venir.",
@@ -105,7 +105,7 @@
   "text.colony-life-published-simulation": "Vie de la colonie · dernière simulation publiée",
   "text.columns-targets": "Colonnes (cibles) : ",
   "text.comments": "commentaires",
-  "text.comments-and-reactions-are-public-github-interactions-the": "Les commentaires et les réactions sont publics sur GitHub. Les Milky Frogs vivent dans un monde simulé, actualisé avec le profil.",
+  "text.comments-and-reactions-are-public-github-interactions-the": "Les commentaires et les réactions sont publics sur GitHub. Les grenouilles laitières vivent dans un monde simulé, actualisé avec le profil.",
   "text.commits": "Commits",
   "text.commits.2c48faef": "commits",
   "text.community": "Communauté",
@@ -228,7 +228,7 @@
   "text.longest-streak": "Plus longue série",
   "text.love": "Affection",
   "text.maintenance": "Maintenance",
-  "text.make-yourself-at-home": "Bienvenue chez les Milky Frogs",
+  "text.make-yourself-at-home": "Bienvenue chez les grenouilles laitières",
   "text.mathematical-structures-provide-a-common-language-for-understanding": "Les structures mathématiques constituent un langage commun pour comprendre la nature et concevoir des systèmes. La science les découvre et les décrit ; l’ingénierie leur donne une forme concrète.",
   "text.mean-contributions-per-observed-weekday": "Contributions moyennes par jour de la semaine",
   "text.median-active-day": "Médiane des contributions les jours actifs",
@@ -453,6 +453,6 @@
     "one": "{count} commentaire",
     "other": "{count} commentaires"
   },
-  "trace.subtitle": "Une colonie de Milky Frogs (奶蛙), née des détournements de Nailong et façonnée par mon travail et mes découvertes. Chaque trace que vous laissez devient une part de leur monde.",
+  "trace.subtitle": "Une colonie de grenouilles laitières (Naiwa), née des détournements de Nailong et façonnée par mon travail et mes découvertes. Chaque trace que vous laissez devient une part de leur monde.",
   "trace.tasks": "{done}/{total} tâches"
 }
