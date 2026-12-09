@@ -102,7 +102,7 @@ const text = (x, y, s, size, fill, opt = {}) => {
   '"' +
   (rtl ? ' direction="rtl" unicode-bidi="isolate"' : '') +
   (opt.spacing ? ' letter-spacing="' + opt.spacing + '"' : '') +
-  (opt.length ? ' textLength="' + fmt(opt.length) + '" lengthAdjust="spacingAndGlyphs"' : '') +
+  (opt.length ? ' textLength="' + fmt(opt.length) + '" lengthAdjust="' + (opt.lengthAdjust || 'spacingAndGlyphs') + '"' : '') +
   (opt.italic ? ' font-style="italic"' : '') +
   (opt.halo
     ? ' paint-order="stroke fill" stroke="' +

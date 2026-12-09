@@ -10,16 +10,17 @@ import { nativeBrandColor, resolveEditorialBrand, socialBrand } from './catalog.
 import { octicon, octiconPaths } from './render.mjs';
 import { LANGUAGE_NAVIGATION, navigationGlyph } from './semantics.mjs';
 
-function railGeometry(label, size, rail) {
+function railGeometry(label, size, rail, symmetric = false) {
   const height = rail.height;
   const labelX = rail.padding + size + rail.gap;
-  const endPadding = rail.endPadding ?? rail.padding;
+  const endPadding = symmetric ? rail.padding : (rail.endPadding ?? rail.padding);
   const textWidth = labelUnits(label) * rail.fontSize;
   const width = Math.ceil(labelX + textWidth + endPadding);
   return {
     width,
     height,
     labelX,
+    textWidth: symmetric ? width - labelX - endPadding : textWidth,
     y: (height - size) / 2,
     baseline: height / 2 + rail.fontSize * 0.35,
   };
@@ -101,22 +102,30 @@ export function createIdentityRails(I) {
     semanticLink(nativeArt(linkKey(v), v.label, null, PROFILE_NATIVE_LAYOUT.brandRail.height), v.url),
   );
   const navKey = (l, id, active = false) => 'nav-' + l + '-' + id + (active ? '-active' : '');
-  function navigationBadge(id, label, theme, active = false) {
+  function navigationBadge(id, label, theme, active = false, language = false) {
     const t = domainTheme(theme, PROFILE_SECTIONS.find((v) => v.id === id)?.domain || id),
       { navigationGlyphSize: size, navigationRail: rail } = PROFILE_NATIVE_LAYOUT,
-      { width: w, height: h, labelX, y, baseline } = railGeometry(label, size, rail);
+      { width: w, height: h, labelX, textWidth, y, baseline } = railGeometry(label, size, rail, language);
     const glyph = navigationGlyph(id);
     let b = octicon(glyph, rail.padding, y, size, t.accent);
-    b += text(labelX, baseline, label, rail.fontSize, t.ink, { weight: active ? 700 : 550 });
-    b += line(4, h - 1, w - 4, h - 1, active ? t.accent : t.line, active ? 1.5 : 0.6, active ? 1 : 0.45);
+    // Language labels and their underline share one advance; only spacing
+    // is adjusted, leaving glyph shape and font size unchanged.
+    b += text(labelX, baseline, label, rail.fontSize, t.ink, {
+      weight: active ? 700 : 550,
+      ...(language ? { length: textWidth, lengthAdjust: 'spacing' } : {}),
+    });
+    b += line(language ? labelX : 4, h - 1, language ? labelX + textWidth : w - 4, h - 1,
+      active ? t.accent : t.line, active ? 1.5 : 0.6, active ? 1 : 0.45);
     return svg(w, h, label, b);
   }
-  const navigationPicture = (locale, id, label, href, active = false) =>
-    semanticLink(nativeArt(navKey(locale, id, active), label, null, PROFILE_NATIVE_LAYOUT.navigationRail.height),
-      active ? '' : href);
+  const navigationPicture = (locale, id, label, href, active = false, language = false) => {
+    const { navigationGlyphSize: size, navigationRail: rail } = PROFILE_NATIVE_LAYOUT;
+    const width = language ? railGeometry(label, size, rail, true).width : null;
+    return semanticLink(nativeArt(navKey(locale, id, active), label, width, rail.height), active ? '' : href);
+  };
   const languageRail = (current) =>
     railMarkup(LANGUAGE_NAVIGATION, ({ locale, id, label, href }) =>
-      navigationPicture(locale, id, label, href, locale === current),
+      navigationPicture(locale, id, label, href, locale === current, true),
     );
   const navRail = (l) =>
     railMarkup(PROFILE_SECTIONS, (v) => navigationPicture(l, v.id, msg(l, v.message), '#' + v.id));
@@ -135,8 +144,8 @@ export function createIdentityRails(I) {
       for (const active of [false, true])
         yield [
           navKey(locale, id, active) + '-' + theme + '.svg',
-          ['navigation-language-natural', id, label, octiconPaths[navigationGlyph(id)], theme, active],
-          () => navigationBadge(id, label, theme, active),
+          ['navigation-language-aligned', id, label, octiconPaths[navigationGlyph(id)], theme, active],
+          () => navigationBadge(id, label, theme, active, true),
         ];
   }
   return { identityRail, languageRail, navRail, assets };
