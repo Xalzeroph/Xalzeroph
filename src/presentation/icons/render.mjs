@@ -26,7 +26,7 @@ export function* nativeIconAssets(theme) {
   for (const [name, path] of Object.entries(octiconPaths))
     yield [
       nativeIconKey(name) + '-' + theme + '.svg',
-      [path, iconSize, nativePalette[theme][iconTone[name] || 'muted']],
+      ['icon', name, path, iconSize, nativePalette[theme][iconTone[name] || 'muted']],
       () => svg(iconSize, iconSize, name, octicon(name, 0, 0, iconSize, nativePalette[theme][iconTone[name] || 'muted'])),
     ];
   for (const domain of editorialDomains) {
@@ -38,19 +38,19 @@ export function* nativeIconAssets(theme) {
       '" stop-opacity="' + editorialMaterial.innerOpacity + '"/><stop offset="1" stop-color="' + t.alt +
       '" stop-opacity="' + editorialMaterial.edgeOpacity + '"/></linearGradient></defs><path d="M0 .5H' + width +
       '" stroke="url(#metal-rule)"/>';
-    yield ['editorial-rule-' + domain + '-' + theme + '.svg', [t, width], () => svg(width, 1, '', rule)];
+    yield ['editorial-rule-' + domain + '-' + theme + '.svg', ['rule', t, width], () => svg(width, 1, '', rule)];
     const u = iconSize / 16, m = editorialMaterial;
     const body = line(3*u, 13*u, 3*u, 3*u, t.accent, m.stroke*u, m.cornerOpacity) +
       line(3*u, 3*u, 12*u, 3*u, t.accent, m.stroke*u, m.cornerOpacity) +
       line(6*u, 6*u, 13*u, 6*u, t.line, m.stroke*u/2, m.edgeOpacity) +
       dot(10*u, 11*u, m.inset*u, t.alt, m.cornerOpacity);
-    yield ['editorial-mark-' + domain + '-' + theme + '.svg', [t, iconSize], () => svg(iconSize, iconSize, '', body)];
+    yield ['editorial-mark-' + domain + '-' + theme + '.svg', ['mark', t, iconSize], () => svg(iconSize, iconSize, '', body)];
     // A small, shared vocabulary for structural roles, not a glyph table for
     // individual headings. Native disclosure markers remain stateful.
     for (const [role, glyph] of Object.entries({catalog:'book', analytics:'graph', records:'clock'})) {
       yield [
         'editorial-mark-' + domain + '-' + role + '-' + theme + '.svg',
-        [octiconPaths[glyph], iconSize, t.accent],
+        ['glyph', octiconPaths[glyph], iconSize, t.accent],
         () => svg(iconSize, iconSize, '', octicon(glyph, 0, 0, iconSize, t.accent)),
       ];
     }

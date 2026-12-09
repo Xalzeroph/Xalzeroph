@@ -102,7 +102,7 @@ export function createIdentityRails(I) {
     semanticLink(nativeArt(linkKey(v), v.label, null, PROFILE_NATIVE_LAYOUT.brandRail.height), v.url),
   );
   const navKey = (l, id, active = false) => 'nav-' + l + '-' + id + (active ? '-active' : '');
-  function navigationBadge(l, id, label, theme, active = false) {
+  function navigationBadge(id, label, theme, active = false) {
     const t = domainTheme(theme, PROFILE_SECTIONS.find((v) => v.id === id)?.domain || id),
       { navigationGlyphSize: size, navigationRail: rail } = PROFILE_NATIVE_LAYOUT,
       { width: w, height: h, labelX, textWidth, y, baseline } = railGeometry(label, size, rail);
@@ -124,20 +124,20 @@ export function createIdentityRails(I) {
 
   function* assets(theme) {
     for (const v of uniqueLinks)
-      yield [linkKey(v) + '-' + theme + '.svg', v, () => linkBadge(v, theme)];
+      yield [linkKey(v) + '-' + theme + '.svg', ['link', v.label, v.artwork, theme], () => linkBadge(v, theme)];
     for (const locale of LOCALES)
       for (const section of PROFILE_SECTIONS)
         yield [
           navKey(locale, section.id) + '-' + theme + '.svg',
-          [section.id, msg(locale, section.message), octiconPaths[navigationGlyph(section.id)]],
-          () => navigationBadge(locale, section.id, msg(locale, section.message), theme),
+          ['navigation', section.id, msg(locale, section.message), octiconPaths[navigationGlyph(section.id)], theme, false],
+          () => navigationBadge(section.id, msg(locale, section.message), theme),
         ];
     for (const { locale, id, label } of LANGUAGE_NAVIGATION)
       for (const active of [false, true])
         yield [
           navKey(locale, id, active) + '-' + theme + '.svg',
-          [label, active, octiconPaths[navigationGlyph(id)]],
-          () => navigationBadge(locale, id, label, theme, active),
+          ['navigation', id, label, octiconPaths[navigationGlyph(id)], theme, active],
+          () => navigationBadge(id, label, theme, active),
         ];
   }
   return { identityRail, languageRail, navRail, assets };

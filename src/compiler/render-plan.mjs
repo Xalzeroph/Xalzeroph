@@ -44,7 +44,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     return [...result].sort();
   };
   const add = (signature, name, input, render, repositories = []) =>
-    jobs.push({ name, signature, input: hash(['native-artwork', name, input]), render, repositories });
+    jobs.push({ name, signature, input: hash(['native-artwork', input]), render, repositories });
   // A surface's producer, data and presentation parameters define its
   // computation. The public filename is merely an address.
   function surface(signature, stem, data, render, domain = null, external = null, resident = null, localized = true) {

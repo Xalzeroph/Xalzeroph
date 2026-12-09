@@ -851,21 +851,21 @@ export function createNativeRenderer(model) {
   function* semanticAssets(theme) {
     for (const [key, pigment] of languageDots) {
       const { iconSize, languageDotRadius } = PROFILE_NATIVE_LAYOUT;
-      yield [key + '-' + theme + '.svg', pigment, () =>
+      yield [key + '-' + theme + '.svg', ['dot', pigment, iconSize, languageDotRadius], () =>
         svg(iconSize, iconSize, '', dot(iconSize / 2, iconSize / 2, languageDotRadius, pigment))];
     }
     for (const [key, v] of barAssets)
-      yield [key + '-' + theme + '.svg', v, () => dataBarArt(v, theme)];
+      yield [key + '-' + theme + '.svg', ['bar', v, theme], () => dataBarArt(v, theme)];
     for (const [key, v] of resourceTitles)
       for (const mobile of [false, true])
         yield [
           key + '-' + (mobile ? 'mobile' : 'desktop') + '-' + theme + '.svg',
-          [v, octicon(v.glyph, 0, 0, 16, '')],
+          ['title', v, octicon(v.glyph, 0, 0, 16, ''), theme, mobile],
           () => resourceTitleArt(v, theme, mobile),
         ];
     yield [
       'resource-width-' + theme + '.svg',
-      null,
+      ['spacer', PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth],
       () => svg(PROFILE_NATIVE_LAYOUT.surfaceIntrinsicWidth, 1, '', ''),
     ];
   }
