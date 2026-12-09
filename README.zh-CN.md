@@ -951,10 +951,10 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-50f75c85d8368b96b9bb.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-50f75c85d8368b96b9bb.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-24d1eca9c4c1dc123449.svg">
-  <img src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-24d1eca9c4c1dc123449.svg" width="100%" alt="贡献日历">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-c0e399923fa21a84becb.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-c0e399923fa21a84becb.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-9cd5da2e39c2f85df816.svg">
+  <img src="https://raw.githubusercontent.com/Xalzeroph/Xalzeroph/main/assets/atelier/delivery-paint-9cd5da2e39c2f85df816.svg" width="100%" alt="贡献日历">
 </picture>
 </p>
 

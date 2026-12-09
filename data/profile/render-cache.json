@@ -2444,8 +2444,8 @@
     }
   },
   "activity-comparison-zh-desktop-dark.svg": {
-    "key": "bf264a2cc74aa34c42e654211eda4911eca3bec5968b39b608fbbcad586c64d2",
-    "digest": "f18413bb4229d7559540d8819f7537d0ba40a48178294e2f056f56994df5eea5",
+    "key": "49b9b15e06684128c4a2a9105c253e0df19d9925227c1b3270ea2dde72c0b436",
+    "digest": "e594b648d42a6fcfae505b4859a249dfa2be36c5eb7c7c1ced4a454a4ef1240c",
     "localization": {
       "base": "957ac894fab050f050cb16f7587b93551fcdffc72f788bee33cf53aa182c4f45",
       "dependencies": [
@@ -2469,8 +2469,8 @@
     }
   },
   "activity-comparison-zh-desktop-light.svg": {
-    "key": "00cb1bb090d8d18e45dbcc4f934cf161c9409ac0e509652b91b88b2a386f8e34",
-    "digest": "dada8eea698a047c5fa1e25103004b2444adae2df572667f81901d4af1337134",
+    "key": "c23f0520bd7da98a5e7059a9b532cf561a985b9ff94512fa4e5f681cb9a96a61",
+    "digest": "f553468287d607f367816221943752cb9460bbd58c5daa78d5b51014b1c3bfe1",
     "localization": {
       "base": "d801fff95852975788632ddd869da03903ca9193e6e7c06d98ea1bee9cee7def",
       "dependencies": [
@@ -2494,8 +2494,8 @@
     }
   },
   "activity-comparison-zh-mobile-dark.svg": {
-    "key": "72c15ac45d25c9949469839981b2b38b8f77c78123da671213b2a43dce50ee70",
-    "digest": "8f3b5594413aa5e1bc7fe82d8a6b152a0fc4533beda7f40d3be0fa0a2882d9a3",
+    "key": "688047fb2994cc00b586e6531ccfe4e6699cf71343ad7afc34fca4e1add9c09d",
+    "digest": "f4f88d3dd5b3f4f1610496a6dd8e7ab3706f3b7423fe846dcbf2055404692c43",
     "localization": {
       "base": "39550954eba34386e245095f32b8e0a547be11dccb9e4f29dd55c45e9c5093c4",
       "dependencies": [
@@ -2519,8 +2519,8 @@
     }
   },
   "activity-comparison-zh-mobile-light.svg": {
-    "key": "774b6c41fd84fb31b252e953c3b3bfc98136ee83539de72ebaa231b0c0b7b33d",
-    "digest": "9d43c53145a57efbca0a733af1120008af9e23a74fcd3f6d450ed1463534575c",
+    "key": "faf574860cf38e9fa15203efe3522fe5f3917d0e57848a50e7fa38685d1c60c4",
+    "digest": "ae9ff1a9257672dc443ebe8cb8f4357e2f0352e7b85c0e74a2b6a03db8463544",
     "localization": {
       "base": "734559cd6d049fd2ba9bc861074e3657c265ce7703b8475ceac3208a27cba8e2",
       "dependencies": [
