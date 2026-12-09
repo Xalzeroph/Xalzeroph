@@ -16,22 +16,22 @@ function dominates(candidate, baseline) {
       (candidate.count ?? 1) < (baseline.count ?? 1));
 }
 
+// Charge content-addressed raster bytes and decode pixels once per candidate.
+function textureCost(values) {
+  const unique = new Map(values.map(value => [value.file, value]));
+  let bytes = 0, pixels = 0;
+  for (const value of unique.values()) {
+    bytes += value.bytes;
+    pixels += value.pixels;
+  }
+  return { bytes, pixels, count: unique.size };
+}
+
 // Resolve the physical family bottom-up. A mixed cover is selected only
 // when it dominates the complete atlas or flat leaf cover selected before
 // subdivision. Account for shared content identities across siblings.
 export function resolveTextureCover(roots, demand, measured) {
-  const cost = ids => {
-    const unique = new Map(ids.map(id => {
-      const value = measured.get(id);
-      return [value.file, value];
-    }));
-    let bytes = 0, pixels = 0;
-    for (const value of unique.values()) {
-      bytes += value.bytes;
-      pixels += value.pixels;
-    }
-    return { bytes, pixels, count: unique.size };
-  };
+  const cost = ids => textureCost(ids.map(id => measured.get(id)));
   const memo = new Map();
   const solve = id => {
     if (memo.has(id)) return memo.get(id);
@@ -286,29 +286,48 @@ export async function createTextureCache(root, manifest, assets, catalog, palett
     }
     console.log(JSON.stringify({textureCover:stats}));
     const projected = await materializeProjections(root, assets, hash([projectorHash, lockHash]), physical, activeDeliveryDemand);
-    const sparseStats = { requested: 0, selected: 0, bytesSaved: 0, pixelsSaved: 0 };
-    const resolved = await mapConcurrent([...activeDeliveryDemand], async ([id,{source,indices,sparse}]) => {
-      if (selections.has(source))
-        return [id, selections.get(source).map(part=>({
-          indices:wardrobeDemand.get(part).indices, texture:physical[part],
-        }))];
-      let texture = projected[id];
+    const sparseStats = { requested: 0, selected: 0, bytesSaved: 0, pixelsSaved: 0,
+      coverCandidates: 0, projectedCovers: 0, coverBytesSaved: 0, coverPixelsSaved: 0 };
+    const resolved = await mapConcurrent([...activeDeliveryDemand], async ([id, { source, indices, sparse }]) => {
+      const request = wardrobeDemand.get(source);
+      const texture = projected[id];
+      const projectedParts = [{ indices, texture }];
+      let parts = projectedParts;
+      let cost;
+      if (selections.has(source)) {
+        const used = new Set(indices);
+        const cover = selections.get(source).flatMap(part => {
+          const frames = wardrobeDemand.get(part).indices.filter(index => used.has(index));
+          return frames.length ? [{ part, indices: frames, texture: physical[part] }] : [];
+        });
+        parts = cover.map(({ indices, texture }) => ({ indices, texture }));
+        cost = textureCost(await Promise.all(cover.map(({ part }) => measure(part))));
+        const candidate = textureCost([await measureTexture(texture, request)]);
+        sparseStats.coverCandidates++;
+        // Compare the actual selected frame subset, not the unprojected
+        // parent atlas. Unused leaves never become delivery dependencies.
+        if (dominates(candidate, cost)) {
+          sparseStats.projectedCovers++;
+          sparseStats.coverBytesSaved += cost.bytes - candidate.bytes;
+          sparseStats.coverPixelsSaved += cost.pixels - candidate.pixels;
+          parts = projectedParts;
+          cost = candidate;
+        }
+      }
       if (sparse && physical[sparse]) {
         sparseStats.requested++;
-        const [baseline, exact] = await Promise.all([
-          measureTexture(texture, wardrobeDemand.get(source)), measure(sparse),
-        ]);
-        // The exact candidate has been encoded directly against the master,
-        // with the existing per-frame perceptual bound. Never increase wire
-        // bytes or decoded pixel area relative to the ordinary projection.
+        const baseline = cost ?? textureCost([await measureTexture(texture, request)]);
+        const exact = textureCost([await measure(sparse)]);
+        // Master-derived sparse encoding competes against the actual
+        // selected cover, with the same perceptual and pixel constraints.
         if (dominates(exact, baseline)) {
-          texture = physical[sparse];
+          parts = [{ indices, texture: physical[sparse] }];
           sparseStats.selected++;
           sparseStats.bytesSaved += baseline.bytes - exact.bytes;
           sparseStats.pixelsSaved += baseline.pixels - exact.pixels;
         }
       }
-      return [id, [{indices, texture}]];
+      return [id, parts];
     });
     console.log(JSON.stringify({ sparseTextureDelivery: sparseStats }));
     return Object.fromEntries(resolved);
