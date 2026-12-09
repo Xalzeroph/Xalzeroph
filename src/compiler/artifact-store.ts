@@ -68,6 +68,7 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
   const write = writeIfChanged;
   const save = async (name: string, s: string) => {
     await write(path.join(directory, name), s);
+    (await existingFiles).add(name);
     // These strings are the exact independent SVG inputs to delivery.
     // Hash their bytes here rather than reopening the generated file.
     sourceDigests.set('assets/atelier/' + name, Promise.resolve(hash(s)));

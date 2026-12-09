@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 // Semantic roles are independent of their vector geometry and display context.
 const SECTION_GLYPHS = Object.freeze({
   works: 'repo',
@@ -52,4 +54,9 @@ export const iconTone = Object.freeze({
   'x-circle-fill': 'danger',
   clock: 'pending',
 });
-export const nativeIconKey = (name) => 'native-' + name;
+// The geometry catalog is the authority for both inline glyphs and named assets.
+export const octiconPaths = JSON.parse(
+  readFileSync(new URL('../../../assets/icons/octicons.json', import.meta.url), 'utf8'),
+);
+export const resolveIcon = (name) => Object.hasOwn(octiconPaths, name) ? name : 'file';
+export const nativeIconKey = (name) => 'native-' + resolveIcon(name);

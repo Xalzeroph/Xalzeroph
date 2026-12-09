@@ -1,12 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { iconTone, nativeIconKey } from './semantics.mjs';
+import { iconTone, nativeIconKey, octiconPaths, resolveIcon } from './semantics.mjs';
 import { fmt, svg, nativePalette, domainTheme, line, dot, editorialMaterial } from '../svg/primitives.mjs';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 
-export const octiconPaths = JSON.parse(
-  readFileSync(new URL('../../../assets/icons/octicons.json', import.meta.url), 'utf8'),
-);
+export { octiconPaths } from './semantics.mjs';
 
 // All semantic surfaces use the same official 16-unit optical grid.
 export const octicon = (name, x, y, size, color) =>
@@ -19,7 +16,7 @@ export const octicon = (name, x, y, size, color) =>
   ')" fill="' +
   color +
   '">' +
-  octiconPaths[name] +
+  octiconPaths[resolveIcon(name)] +
   '</g>';
 
 // Compact register marks share the chapter pigments and the existing icon grid.
