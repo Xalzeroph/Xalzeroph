@@ -28,7 +28,6 @@ on:
       - "pnpm-lock.yaml"
       - "assets/naiwa/**"
       - ".github/workflows/update-profile.yml"
-      - ".github/workflows/profile-integrity.yml"
   pull_request:
     branches: [main]
     paths:
@@ -47,11 +46,11 @@ on:
       - "pnpm-lock.yaml"
       - "assets/naiwa/**"
       - ".github/workflows/update-profile.yml"
-      - ".github/workflows/profile-integrity.yml"
 
 permissions:
   contents: write
   issues: read
+  actions: write
 
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('profile-preview-{0}', github.event.pull_request.number) || 'profile-writer' }}
@@ -160,8 +159,9 @@ jobs:
         run: uv run --locked python python/profile_atelier/scenes/atelier.py --render "$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" "$PWD"
 
       - name: Restore native Naiwa analysis
+        id: naiwa-analysis
         if: steps.materialization.outputs.build == 'true' && inputs.benchmark != 'cold-warm'
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .cache/naiwa
           key: naiwa-analysis-${{ runner.os }}-${{ hashFiles('assets/naiwa/*.webp', 'assets/naiwa/manifest.json', 'python/profile_atelier/wardrobe/analysis.py', 'python/profile_atelier/wardrobe/geometry.py', 'python/profile_atelier/wardrobe/optics.py', 'python/profile_atelier/wardrobe/native.py', 'python/profile_atelier/wardrobe/contact.py', 'uv.lock') }}
@@ -191,7 +191,6 @@ jobs:
         timeout-minutes: 150
         env:
           BENCHMARK: ${{ inputs.benchmark }}
-          SOURCE_CHANGED: ${{ steps.plan.outputs.renderChanged }}
         run: |
           args=()
           if [ "$BENCHMARK" = cold-warm ]; then
@@ -200,7 +199,7 @@ jobs:
             rm -f data/profile/{wardrobe,render,delivery}-cache.json assets/atelier/raster-encodings.json
             find assets/atelier -maxdepth 1 -type f \( -name '*.svg' -o -name 'naiwa-texture-*.webp' \) -delete
           fi
-          if [ "$BENCHMARK" = cold-warm ] || [ "$BENCHMARK" = warm-replay ] || { [ "$GITHUB_EVENT_NAME" = push ] && [ "$SOURCE_CHANGED" = true ]; }; then
+          if [ "$BENCHMARK" = cold-warm ] || [ "$BENCHMARK" = warm-replay ]; then
             args+=(--replay)
           fi
           uv run --locked python -m profile_atelier.build compose "${args[@]}"
@@ -224,7 +223,7 @@ jobs:
             assets/
           if-no-files-found: error
           include-hidden-files: true
-          retention-days: 7
+          retention-days: 1
 
       - name: Record successfully built inputs
         if: github.event_name != 'pull_request' && (steps.materialization.outputs.build == 'true')
@@ -240,20 +239,57 @@ jobs:
           PROFILE_OWNER_ID: ${{ github.repository_owner_id }}
         run: bash tools/publish-profile.sh
 
-      # Publish validated pages before cache uploads; failures still retain reusable products.
+      # A successful replacement is durable before its predecessor is reclaimed.
+      - name: Plan cache publication
+        id: cache-publication
+        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'success' || steps.compose.outcome == 'failure')"
+        env:
+          ANALYSIS_KEY: ${{ steps.naiwa-analysis.outputs.cache-primary-key }}
+          DELIVERY_DIGEST: ${{ hashFiles('.cache/naiwa-delivery/index.json') }}
+          FRAMES_DIGEST: ${{ hashFiles('.cache/naiwa-frames/index.json') }}
+          COMPOSE_OUTCOME: ${{ steps.compose.outcome }}
+        run: |
+          echo "analysis=$ANALYSIS_KEY" >> "$GITHUB_OUTPUT"
+          for family in delivery frames; do
+            if [ "$family" = delivery ]; then digest="$DELIVERY_DIGEST"; else digest="$FRAMES_DIGEST"; fi
+            [ -n "$digest" ] || continue
+            if [ "$COMPOSE_OUTCOME" = failure ]; then
+              digest="partial-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            fi
+            echo "$family=naiwa-$family-$RUNNER_OS-$digest" >> "$GITHUB_OUTPUT"
+          done
+
+      - name: Save native Naiwa analysis
+        if: "!cancelled() && steps.compose.outcome == 'success' && steps.cache-publication.outputs.analysis != '' && steps.naiwa-analysis.outputs.cache-hit != 'true'"
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/naiwa
+          key: ${{ steps.cache-publication.outputs.analysis }}
+
       - name: Save content-addressed Naiwa delivery
-        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-delivery/index.json') != '' && steps.naiwa-delivery.outputs.cache-matched-key != format('naiwa-delivery-{0}-{1}', runner.os, hashFiles('.cache/naiwa-delivery/index.json'))))"
+        if: "!cancelled() && steps.cache-publication.outputs.delivery != '' && steps.naiwa-delivery.outputs.cache-matched-key != steps.cache-publication.outputs.delivery"
         uses: actions/cache/save@v4
         with:
           path: .cache/naiwa-delivery
-          key: naiwa-delivery-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-delivery/index.json') }}
+          key: ${{ steps.cache-publication.outputs.delivery }}
 
       - name: Save registered Naiwa frames
-        if: "!cancelled() && github.event_name != 'pull_request' && (steps.compose.outcome == 'failure' || (hashFiles('.cache/naiwa-frames/index.json') != '' && steps.naiwa-frames.outputs.cache-matched-key != format('naiwa-frames-{0}-{1}', runner.os, hashFiles('.cache/naiwa-frames/index.json'))))"
+        if: "!cancelled() && steps.cache-publication.outputs.frames != '' && steps.naiwa-frames.outputs.cache-matched-key != steps.cache-publication.outputs.frames"
         uses: actions/cache/save@v4
         with:
           path: .cache/naiwa-frames
-          key: naiwa-frames-${{ runner.os }}-${{ steps.compose.outcome == 'failure' && format('partial-{0}-{1}', github.run_id, github.run_attempt) || hashFiles('.cache/naiwa-frames/index.json') }}
+          key: ${{ steps.cache-publication.outputs.frames }}
+
+      - name: Reclaim superseded build caches
+        if: "!cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && steps.cache-publication.outcome == 'success'"
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPOSE_OUTCOME: ${{ steps.compose.outcome }}
+          ANALYSIS_KEY: ${{ steps.cache-publication.outputs.analysis }}
+          DELIVERY_KEY: ${{ steps.cache-publication.outputs.delivery }}
+          FRAMES_KEY: ${{ steps.cache-publication.outputs.frames }}
+        run: node src/cli/reclaim-caches.mjs
 
   publish:
     needs: update
