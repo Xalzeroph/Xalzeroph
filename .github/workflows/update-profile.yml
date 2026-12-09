@@ -63,8 +63,6 @@ jobs:
     # Cold wardrobe compilation can exceed one hourly refresh interval.
     # Reserve time for cache persistence even when composition times out.
     timeout-minutes: 180
-    outputs:
-      published: ${{ steps.publish.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -120,7 +118,7 @@ jobs:
           if [ "$COLLECT" = true ]; then args+=(--collect); fi
           if [ "$ENRICH" = true ]; then args+=(--enrich); fi
           if [ "$TYPES" = true ]; then args+=(--types); fi
-          uv run --locked python -m profile_atelier.build prepare "${args[@]}"
+          uv run --no-sync python -m profile_atelier.build prepare "${args[@]}"
 
       - name: Admit changed materialization
         id: materialization
@@ -138,7 +136,7 @@ jobs:
       - name: Plan changed three-dimensional scenes
         if: steps.materialization.outputs.build == 'true'
         id: atelier-plan
-        run: echo "render=$(uv run --locked python python/profile_atelier/scenes/atelier.py --plan .)" >> "$GITHUB_OUTPUT"
+        run: echo "render=$(uv run --no-sync python python/profile_atelier/scenes/atelier.py --plan .)" >> "$GITHUB_OUTPUT"
 
       - name: Cache the Blender LTS renderer
         if: steps.atelier-plan.outputs.render == 'true'
@@ -156,7 +154,7 @@ jobs:
 
       - name: Generate changed native 3D scenes
         if: steps.atelier-plan.outputs.render == 'true'
-        run: uv run --locked python python/profile_atelier/scenes/atelier.py --render "$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" "$PWD"
+        run: uv run --no-sync python python/profile_atelier/scenes/atelier.py --render "$RUNNER_TEMP/blender-4.5.15-linux-x64/blender" "$PWD"
 
       - name: Restore native Naiwa analysis
         id: naiwa-analysis
@@ -202,7 +200,7 @@ jobs:
           if [ "$BENCHMARK" = cold-warm ] || [ "$BENCHMARK" = warm-replay ]; then
             args+=(--replay)
           fi
-          uv run --locked python -m profile_atelier.build compose "${args[@]}"
+          uv run --no-sync python -m profile_atelier.build compose "${args[@]}"
 
       - name: Validate generated profile before publication
         id: validation
@@ -301,8 +299,3 @@ jobs:
           FRAMES_KEY: ${{ steps.cache-publication.outputs.frames }}
         run: node src/cli/reclaim-caches.mjs
 
-  publish:
-    needs: update
-    if: needs.update.result == 'success' && (needs.update.outputs.published == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: ./.github/workflows/publish-huggingface.yml
-    secrets: inherit
