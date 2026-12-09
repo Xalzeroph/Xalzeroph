@@ -1,8 +1,13 @@
 name: Publish Hugging Face profile
 
-# Dormant by default. Enable explicitly and dispatch to restore the mirror.
 on:
   workflow_dispatch:
+  workflow_call:
+  push:
+    branches: [main]
+    paths:
+      - "huggingface/**"
+      - ".github/workflows/publish-huggingface.yml"
 
 permissions:
   contents: read
@@ -13,7 +18,6 @@ concurrency:
 
 jobs:
   publish:
-    if: vars.HF_PROFILE_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

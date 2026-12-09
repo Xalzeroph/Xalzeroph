@@ -63,6 +63,8 @@ jobs:
     # Cold wardrobe compilation can exceed one hourly refresh interval.
     # Reserve time for cache persistence even when composition times out.
     timeout-minutes: 180
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -299,3 +301,8 @@ jobs:
           FRAMES_KEY: ${{ steps.cache-publication.outputs.frames }}
         run: node src/cli/reclaim-caches.mjs
 
+  publish:
+    needs: update
+    if: needs.update.result == 'success' && (needs.update.outputs.published == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    uses: ./.github/workflows/publish-huggingface.yml
+    secrets: inherit
