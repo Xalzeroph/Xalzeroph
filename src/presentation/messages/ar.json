@@ -1,8 +1,8 @@
 {
   "colony.encounters": "عدد اللقاءات حتى الآن: {count}.",
-  "colony.learned": "شخصيات نايوا التي تتذكر تفضيلاتها المكتسبة: {count}.",
+  "colony.learned": "الشخصيات التي تتذكر تفضيلاتها المكتسبة: {count}.",
   "colony.places": "عدد الأماكن التي استكشفتها الضفادع في عالمها الافتراضي: {count}.",
-  "colony.population": "عدد شخصيات نايوا في هذا العالم: {count}.",
+  "colony.population": "عدد الشخصيات في هذا العالم: {count}.",
   "colony.relationships": "عدد العلاقات الاجتماعية التي نشأت: {count}.",
   "hub.auto": "تلقائي",
   "hub.created": "تاريخ الإنشاء",
@@ -64,7 +64,7 @@
   "section.impact": "الأثر",
   "section.works": "الأعمال البحثية والهندسية",
   "text.3d-contribution-history-all-github-activity": "سجل مساهمات GitHub ثلاثي الأبعاد",
-  "text.a-hug-for-the-little-frogs": "عناق لشخصيات نايوا!",
+  "text.a-hug-for-the-little-frogs": "عناق للضفادع الصغيرة!",
   "text.a-little-life-unfolding": "يوميات المستعمرة",
   "text.a-paper-repository-model-or-dataset-link-is": "يمكنك أيضًا مشاركة رابط ورقة بحثية أو مستودع أو نموذج أو مجموعة بيانات. يكفي أن تكتب تعليقًا.",
   "text.a-place-is-waiting-for-the-first-visitor": "ما زلنا ننتظر الهدية الأولى.",
@@ -113,7 +113,7 @@
   "text.colony-life-published-simulation": "يوميات المستعمرة · آخر محاكاة منشورة",
   "text.columns-targets": "الأعمدة (الوجهات): ",
   "text.comments": "تعليقات",
-  "text.comments-and-reactions-are-public-github-interactions-the": "التعليقات والتفاعلات علنية على GitHub. تعيش شخصيات نايوا في عالم محاكًى يتجدد مع تحديث الملف الشخصي.",
+  "text.comments-and-reactions-are-public-github-interactions-the": "التعليقات والتفاعلات علنية على GitHub. تعيش شخصيات Milky Frog في عالم محاكًى يتجدد مع تحديث الملف الشخصي.",
   "text.commits": "عمليات الإيداع",
   "text.commits.2c48faef": "عمليات إيداع",
   "text.community": "المجتمع",
@@ -236,7 +236,7 @@
   "text.longest-streak": "أطول سلسلة متصلة",
   "text.love": "المودة",
   "text.maintenance": "الصيانة",
-  "text.make-yourself-at-home": "أهلًا بك في عالم نايوا",
+  "text.make-yourself-at-home": "أهلًا بك في عالم Milky Frog",
   "text.mathematical-structures-provide-a-common-language-for-understanding": "البنى الرياضية لغة مشتركة لفهم الطبيعة وتصميم الأنظمة. يكتشف العلم هذه البنى ويصفها، وتجسّدها الهندسة في أنظمة قابلة للتنفيذ.",
   "text.mean-contributions-per-observed-weekday": "متوسط المساهمات حسب يوم الأسبوع",
   "text.median-active-day": "وسيط المساهمات في الأيام النشطة",
@@ -469,6 +469,6 @@
     "many": "التعليقات: {count}",
     "other": "التعليقات: {count}"
   },
-  "trace.subtitle": "عالم من شخصيات نايوا (Naiwa، 奶蛙)، نشأت من إبداعات جمهور نايلونغ، وتشكّلها أعمالي واكتشافاتي. كل أثر تتركه يصبح جزءًا من عالمها.",
+  "trace.subtitle": "عالم حي من شخصيات Milky Frog (奶蛙)، ولدت من إبداعات جمهور نايلونغ وتشكّلت بعملي واكتشافاتي. كل أثر تتركه يصبح جزءًا من عالمها.",
   "trace.tasks": "المهام: {done}/{total}"
 }

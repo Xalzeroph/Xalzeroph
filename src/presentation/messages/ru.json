@@ -1,8 +1,8 @@
 {
   "colony.encounters": "Уже {count} встреч.",
-  "colony.learned": "Найва, запомнившие свои предпочтения: {count}.",
+  "colony.learned": "Персонажей, запомнивших свои предпочтения: {count}.",
   "colony.places": "Исследовано мест: {count}.",
-  "colony.population": "Найва в этом мире: {count}.",
+  "colony.population": "Персонажей в этом мире: {count}.",
   "colony.relationships": "Сформировано социальных связей: {count}.",
   "hub.auto": "Авто",
   "hub.created": "Создано",
@@ -60,7 +60,7 @@
   "section.impact": "Влияние",
   "section.works": "Работы",
   "text.3d-contribution-history-all-github-activity": "История вкладов в 3D · GitHub",
-  "text.a-hug-for-the-little-frogs": "Обнимаю Найва!",
+  "text.a-hug-for-the-little-frogs": "Обнимаю всех лягушат!",
   "text.a-little-life-unfolding": "Жизнь колонии",
   "text.a-paper-repository-model-or-dataset-link-is": "Можно поделиться ссылкой на статью, репозиторий, модель или датасет. Просто напишите комментарий.",
   "text.a-place-is-waiting-for-the-first-visitor": "Первый подарок ещё впереди.",
@@ -109,7 +109,7 @@
   "text.colony-life-published-simulation": "Жизнь колонии · последний опубликованный снимок",
   "text.columns-targets": "Столбцы (цели): ",
   "text.comments": "комментариев",
-  "text.comments-and-reactions-are-public-github-interactions-the": "Комментарии и реакции открыты на GitHub. Мир Найва моделируется и обновляется вместе с профилем.",
+  "text.comments-and-reactions-are-public-github-interactions-the": "Комментарии и реакции открыты на GitHub. Мир Milky Frog моделируется и обновляется вместе с профилем.",
   "text.commits": "Коммиты",
   "text.commits.2c48faef": "коммитов",
   "text.community": "Сообщество",
@@ -232,7 +232,7 @@
   "text.longest-streak": "Самая длинная серия",
   "text.love": "Любовь",
   "text.maintenance": "Обслуживание",
-  "text.make-yourself-at-home": "Добро пожаловать в мир Найва",
+  "text.make-yourself-at-home": "Добро пожаловать в мир Milky Frog",
   "text.mathematical-structures-provide-a-common-language-for-understanding": "Математические структуры — общий язык познания природы и проектирования систем. Наука открывает и описывает эти структуры, инженерия воплощает их в работающих системах.",
   "text.mean-contributions-per-observed-weekday": "Среднее число вкладов по дням недели",
   "text.median-active-day": "Медиана вкладов в активные дни",
@@ -461,6 +461,6 @@
     "many": "{count} комментариев",
     "other": "{count} комментария"
   },
-  "trace.subtitle": "Мир Найва (Naiwa, 奶蛙) — персонажей, созданных поклонниками Найлуна, — меняется вместе с моей работой и открытиями. Каждый оставленный вами след становится его частью.",
+  "trace.subtitle": "Мир персонажей Milky Frog (奶蛙), появившихся в мемах по мотивам Найлуна, обретает форму благодаря моей работе и открытиям. Каждый оставленный вами след становится частью этого мира.",
   "trace.tasks": "Задачи: {done}/{total}"
 }
