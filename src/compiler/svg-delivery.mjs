@@ -361,7 +361,9 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     return texturePayloads.get(file);
   };
   async function materializeAnimated(stem, fingerprints, intrinsic, readRows, reduced = false) {
-    const input = hash([signature, intrinsic, fingerprints, reduced]);
+    // Single-image composition is independent of the authored source name.
+    const identity = fingerprints.length === 1 ? [fingerprints[0][1]] : fingerprints;
+    const input = hash([signature, intrinsic, identity, reduced]);
     let record = await assets.resolveDelivery(stem, input);
     if (record) {
       reused.add('assets/atelier/' + record.output);
@@ -417,17 +419,28 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     if (!d) throw Error('Invalid animated surface ' + row.name);
     return Object.assign(row, { svg, w: Number(d[1]), h: Number(d[2]) });
   };
-  const animatedRows = await mapConcurrent(
-    [...visible.keys()].filter((name) => name.endsWith('-naiwa.svg')),
-    async (name) => {
-      const intrinsic = deliveryGroups.get(name)?.intrinsic ?? true;
-      // Independent surfaces never participate in grouping. On a receipt
-      // hit their source can be streamed into the digest without parsing SVG.
-      if (heroes.has(name) || name.startsWith('living-traces-card-') || !intrinsic)
-        return { name, intrinsic, fingerprint: await assets.sourceHash('assets/atelier/' + name) };
-      return { ...await describe(name, 'animated'), intrinsic };
-    },
+  // A display variant is an address, not a physical scene identity.
+  // Factor identical programs before parsing, packing, or embedding textures.
+  const animatedInputs = await mapConcurrent(
+    [...visible.keys()].filter((name) => name.endsWith('-naiwa.svg')).sort(),
+    async (name) => ({
+      name,
+      intrinsic: deliveryGroups.get(name)?.intrinsic ?? true,
+      fingerprint: await assets.sourceHash('assets/atelier/' + name),
+    }),
   );
+  const animatedClasses = Map.groupBy(animatedInputs, ({ intrinsic, fingerprint }) =>
+    hash([intrinsic, fingerprint]));
+  const aliasesByName = new Map();
+  const animatedRows = await mapConcurrent([...animatedClasses.values()], async (aliases) => {
+    const row = aliases[0], { name, intrinsic } = row;
+    aliasesByName.set(name, aliases.map(v => v.name));
+    // A shared program is already an optimal independent document. Do not
+    // couple it to a sheet whose other scenes a different view may not use.
+    if (aliases.length > 1 || heroes.has(name) || name.startsWith('living-traces-card-') || !intrinsic)
+      return row;
+    return { ...await describe(name, 'animated'), intrinsic };
+  });
   const independent = [];
   for (const row of animatedRows) {
     if (!row.textures?.length || row.inline) {
@@ -459,31 +472,47 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       for (const row of rows) independent.push([row]);
   }
   const materialized = await mapConcurrent(independent, async (rows) => {
-    const stem = 'delivery-naiwa-' + hash(rows.map(({ name }) => name).join('|')).slice(0, 12);
+    const stem = 'delivery-naiwa-' + hash(rows.length === 1
+      ? [rows[0].intrinsic, rows[0].fingerprint]
+      : rows.map(({ name, fingerprint }) => [name, fingerprint])).slice(0, 20);
     return materializeAnimated(
       stem, rows.map(({ name, fingerprint }) => [name, fingerprint]),
       rows[0].intrinsic, () => Promise.all(rows.map(readAnimated)),
     );
   });
+  const physicalAnimated = new Set();
   for (const [i, rows] of independent.entries()) {
     const record = materialized[i];
-    for (const row of rows)
-      replacements.set(row.name, rows.length === 1 ? record.output :
-        record.output + '#' + row.name.slice(0, -4));
-    independentAnimatedBytes += record.independentBytes;
-    animatedBytes += record.bytes;
-    animatedSurfaces += rows.length;
-    animatedDocuments++;
-    if (rows.length > 1) sharedAnimatedSurfaces += rows.length;
+    let logicalSurfaces = 0;
+    for (const row of rows) {
+      const aliases = aliasesByName.get(row.name);
+      logicalSurfaces += aliases.length;
+      const target = rows.length === 1 ? record.output :
+        record.output + '#' + row.name.slice(0, -4);
+      for (const name of aliases) {
+        replacements.set(name, target);
+        if (rows.length === 1)
+          inspections.set('assets/atelier/' + name, record.visual);
+      }
+    }
+    independentAnimatedBytes += record.independentBytes * (rows.length === 1 ? logicalSurfaces : 1);
+    if (!physicalAnimated.has(record.output)) {
+      physicalAnimated.add(record.output);
+      animatedBytes += record.bytes;
+      animatedDocuments++;
+    }
+    animatedSurfaces += logicalSurfaces;
+    if (logicalSurfaces > 1) sharedAnimatedSurfaces += logicalSurfaces;
   }
   const reducedNames = new Map();
   await mapConcurrent(animatedRows, async row => {
-    const stem = 'delivery-naiwa-still-' + hash(row.name).slice(0, 12);
+    const stem = 'delivery-naiwa-still-' + hash([row.intrinsic, row.fingerprint]).slice(0, 20);
     const record = await materializeAnimated(stem, [[row.name, row.fingerprint]],
       row.intrinsic, async () => [await readAnimated(row)], true);
     const normal = replacements.get(row.name).split('#')[0];
     if (record.bytes < deliverySizes.get(normal))
-      reducedNames.set(row.name, record.output);
+      for (const name of aliasesByName.get(row.name))
+        reducedNames.set(name, record.output);
   });
   // Each clickable trace tile is a distinct image viewport. A GitHub image
   // proxy or client can drop SVG fragments, which would replace every tile
@@ -493,30 +522,39 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   let traceBytes = 0,
     traceIndependentBytes = 0,
     traceDocuments = 0;
-  const traceNames = [...visible.keys()].filter(
-    (name) => name.startsWith('living-traces-card-') && !replacements.has(name),
+  const staticInputs = await mapConcurrent(
+    [...visible.keys()].filter(name => !replacements.has(name)).sort(),
+    async name => ({ name, fingerprint: await assets.sourceHash('assets/atelier/' + name) }),
   );
-  const traceSizes = await mapConcurrent(traceNames, async (name) =>
-    (await describe(name, 'trace')).vectorBytes,
-  );
-  for (const [i, name] of traceNames.entries()) {
-    replacements.set(name, name);
-    traceBytes += traceSizes[i];
-    traceIndependentBytes += traceSizes[i];
-    traceDocuments++;
+  const staticClasses = Map.groupBy(staticInputs, row => row.fingerprint);
+  const staticRows = [];
+  for (const aliases of staticClasses.values()) {
+    // Trace tiles retain independent viewports even when sharing exact bytes.
+    const trace = aliases.find(row => row.name.startsWith('living-traces-card-'));
+    staticRows.push({ aliases, representative: trace ?? aliases[0], trace: Boolean(trace) });
   }
-  texturePayloads.clear();
-  textureLengths.clear();
-  const names = [...visible.keys()]
-    .filter((n) => !n.endsWith('-naiwa.svg') && !replacements.has(n))
-    .sort();
-  // Retain only eligible sheet candidates. Completion order does not change
-  // their authored ordering or the content-addressed output identity.
-  const candidates = await mapConcurrent(names, async (name) => {
-    const row = await describe(name, 'static');
-    if (!row.eligible) return null;
+  const candidates = await mapConcurrent(staticRows, async ({ aliases, representative, trace }) => {
+    const { name } = representative;
+    const row = await describe(name, trace ? 'trace' : 'static');
+    const physical = aliases.length > 1 || trace;
+    if (physical) {
+      for (const alias of aliases) {
+        replacements.set(alias.name, name);
+        inspections.set('assets/atelier/' + alias.name,
+          inspections.get('assets/atelier/' + name));
+      }
+    }
+    if (trace) {
+      traceBytes += row.vectorBytes;
+      traceIndependentBytes += row.vectorBytes * aliases.filter(v => v.name.startsWith('living-traces-card-')).length;
+      traceDocuments++;
+    }
+    if (physical || !row.eligible) return null;
     return { ...row, key: row.w + 'x' + row.h + '-' + visible.get(name).toString(16) };
   });
+  texturePayloads.clear();
+  textureLengths.clear();
+  // Only distinct, unshared static programs are sheet candidates.
   for (const row of candidates) {
     if (!row) continue;
     if (!groups.has(row.key)) groups.set(row.key, []);
@@ -670,6 +708,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       reusedDocuments: reused.size,
       reusedBytes,
       compiledDocuments,
+      equivalentAnimatedSources: animatedInputs.length - animatedRows.length,
+      equivalentStaticSources: staticInputs.length - staticClasses.size,
     },
   }));
   return {
