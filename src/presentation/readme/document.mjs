@@ -1,6 +1,6 @@
 import { livingTracesSection } from '../components/visitor-markup.mjs';
 import { eventGroup, EVENT_SECTIONS, PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
-import { T, esc } from '../svg/primitives.mjs';
+import { msg, esc } from '../svg/primitives.mjs';
 import { chapterAnalysisSurfaces } from '../components/chapter-analytics.mjs';
 import { contentBranch, compileDocument } from './tree.mjs';
 import {
@@ -21,14 +21,14 @@ export function compileReadme(l, brand, model, native, identity) {
   const { detailPanel, releasePanel, structuralDetails, publicationIntro, achievementGrid,
     workCatalog, healthPanel, contributorPanel, eventTimeline, receptionPanel } = native;
   const { languageRail, navRail } = identity;
-  const t = (en, zh) => T(l, en, zh);
+  const t = (key) => msg(l, key);
   const b = contentBranch;
-  const catalog = (children) => b('Catalog', '目录', children, true, 'catalog');
-  const analytics = (children, open = false) => b('Analytics', '分析', children, open, 'analytics');
-  const records = (children, en = 'Records', zh = '记录') => b(en, zh, children, false, 'records');
-  const art = (stem, en, zh, url = '') => picture(stem + '-' + l, t(en, zh), url);
+  const catalog = (children) => b("text.catalog", children, true, 'catalog');
+  const analytics = (children, open = false) => b("text.analytics", children, open, 'analytics');
+  const records = (children, key = "text.records.c9163a87") => b(key, children, false, 'records');
+  const art = (stem, key, url = '') => picture(stem + '-' + l, t(key), url);
   const analysis = new Map(chapterAnalysisSurfaces(model).map((v) => [v.id, v]));
-  const view = (id) => { const v = analysis.get(id); return v ? art(id, v.en, v.zh) : ''; };
+  const view = (id) => { const v = analysis.get(id); return v ? art(id, v.message) : ''; };
   const site = (route) => I.blog ? new URL(route, I.blog).href : '';
   const works = workCatalog(l), collaboration = contributorPanel(l);
   const events = new Map();
@@ -38,96 +38,96 @@ export function compileReadme(l, brand, model, native, identity) {
     events.get(key).push(event);
   }
   const sectionDomains = new Map(PROFILE_SECTIONS.map((v) => [v.id, v.domain]));
-  const history = (key, en = 'History', zh = '历史') =>
-    b(en, zh, eventTimeline(l, events.get(key) || [], sectionDomains.get(EVENT_SECTIONS[key])), false, 'records');
+  const history = (key, label = "text.history") =>
+    b(label, eventTimeline(l, events.get(key) || [], sectionDomains.get(EVENT_SECTIONS[key])), false, 'records');
   const categories = (groups) => groups.map(({ label, count, body }) =>
-    b(label[0], label[1], body, true, null, count));
+    b(label, body, true, null, count));
   const sourceNotice = P.works.hub.status === 'partial'
-    ? '<p><sub>' + t('Some Hugging Face records could not be refreshed.', '部分 Hugging Face 记录尚未更新。') +
+    ? '<p><sub>' + t("text.some-hugging-face-records-could-not-be-refreshed") +
       ' ' + esc(P.works.hub.unavailable.join(', ')) + '</sub></p>' : '';
   const sourceReferences = topologyNodes.map((node, i) =>
     picture('source-topology-' + l + '-' + (i + 1),
-      node.id + ' · ' + t('Module references', '模块引用关系'),
+      node.id + ' · ' + t("text.module-references"),
       sourceTreeUrl(repoByName.get(node.id))));
   const repoTopics = D.researchSignals.length
-    ? b('Topics', '研究主题', [
-        b('Overview', '概览', art('knowledge', 'Research topics by repository', '仓库与研究主题')),
-        b('Index', '索引', detailPanel('knowledge', l), false),
-        b('Trends', '趋势', art('topic-history', 'Research topic history', '研究主题历史'), false),
+    ? b("text.topics", [
+        b("text.overview", art('knowledge', "text.research-topics-by-repository")),
+        b("text.index", detailPanel('knowledge', l), false),
+        b("text.trends", art('topic-history', "text.research-topic-history"), false),
         history('topics'),
       ], false) : history('topics');
   const sections = {
     works: [
-      b('Papers', '论文', [catalog([works.papers, publicationIntro(l)]), analytics(view('paper-analysis'))]),
-      b('Repositories', '代码仓库', [
+      b("text.papers", [catalog([works.papers, publicationIntro(l)]), analytics(view('paper-analysis'))]),
+      b("text.repositories.eaade9e4", [
         catalog(categories(works.repositories)),
         analytics([
-          b('Composition', '组成', view('repository-analysis')),
-          b('Languages', '编程语言', [art('source-composition', 'Programming languages', '编程语言'), b('By repository', '按仓库', view('language-analysis'), false), history('languages')]),
-          b('Structure', '源码结构', [
-            b('Files', '文件与体积', structuralDetails(l)),
-            b('References', '模块引用', sourceReferences),
+          b("text.composition", view('repository-analysis')),
+          b("text.languages", [art('source-composition', "text.programming-languages"), b("text.by-repository", view('language-analysis'), false), history('languages')]),
+          b("text.structure", [
+            b("text.files.4b3b2803", structuralDetails(l)),
+            b("text.references", sourceReferences),
           ], false),
-          b('Dependencies', '依赖', [
-            b('Individual', '各项目依赖', detailPanel('manifests', l)),
-            b('Shared', '共同依赖', art('typed-relations', 'Shared dependencies', '共同依赖')),
+          b("text.dependencies.6b56f944", [
+            b("text.individual", detailPanel('manifests', l)),
+            b("text.shared", art('typed-relations', "text.shared-dependencies")),
           ], false),
           repoTopics,
-          b('Development', '发展历程', art('history-overview', 'Project history', '项目发展历史', site('archive.html')), false),
-          b('Maintenance', '维护', healthRows.length
-            ? art('health', 'Workflow status', '工作流状态') : '', false),
+          b("text.development", art('history-overview', "text.project-history", site('archive.html')), false),
+          b("text.maintenance", healthRows.length
+            ? art('health', "text.workflow-status") : '', false),
         ]),
         records([
-          b('Releases', '版本发布', releasePanel(l)),
-          history('repositories', 'Lifecycle', '生命周期'),
-          b('Workflow runs', '工作流运行', healthPanel(l), false),
+          b("text.releases", releasePanel(l)),
+          history('repositories', "text.lifecycle"),
+          b("text.workflow-runs", healthPanel(l), false),
         ]),
       ]),
-      b('Resources', '研究资源', [catalog([...categories(works.resources), sourceNotice]), analytics(view('resource-analysis'))]),
-      b('Writing', '文章', [catalog(works.writing), analytics(view('writing-analysis'))]),
-      b('Activity', '活动', [
-        b('Overview', '概览', art('evolution', '3D contribution history · all GitHub activity', '三维贡献历史 · 全部 GitHub 活动', site('arcade.html#spatial'))),
-        b('Comparison', '周期对比', art('activity-comparison', 'Contribution calendars', '贡献日历'), false),
-        b('Rhythm', '活动节律', view('activity-analysis'), false),
-        history('activity', 'Other records', '其他活动记录'),
+      b("text.resources.603b57e4", [catalog([...categories(works.resources), sourceNotice]), analytics(view('resource-analysis'))]),
+      b("text.writing", [catalog(works.writing), analytics(view('writing-analysis'))]),
+      b("text.activity", [
+        b("text.overview", art('evolution', "text.3d-contribution-history-all-github-activity", site('arcade.html#spatial'))),
+        b("text.comparison", art('activity-comparison', "text.contribution-calendars"), false),
+        b("text.rhythm", view('activity-analysis'), false),
+        history('activity', "text.other-records"),
       ]),
     ],
     contributions: [
       catalog([
-        b('Accepted', '已接受贡献', collaboration.accepted),
-        b('Other', '其他协作', collaboration.other),
+        b("text.accepted", collaboration.accepted),
+        b("text.other.1e0f5094", collaboration.other),
       ]),
       analytics([
-        b('Overview', '概览', art('relations', 'Contributions by repository', '各仓库贡献')),
-        b('Outcomes and evolution', '协作结果与趋势', view('collaboration-analysis'), false),
+        b("text.overview", art('relations', "text.contributions-by-repository")),
+        b("text.outcomes-and-evolution", view('collaboration-analysis'), false),
       ], true),
       records([
         collaboration.latest,
-        b('Pull requests', 'PR 历史', detailPanel('prs', l), false),
+        b("text.pull-requests.086d5c9e", detailPanel('prs', l), false),
         history('collaboration'),
-      ], 'Records', '贡献记录'),
+      ], "text.records"),
     ],
     impact: [
-      b('Citations', '学术引用', [catalog(receptionPanel(l, 'publication')), analytics(view('citation-analysis'))]),
-      b('Reception', '成果影响', [
-        b('Repositories', '仓库', [
-          b('Overview', '概览', art('impact', 'Repository impact', '仓库影响')),
-          b('Trends', '趋势', view('adoption-analysis'), false),
-          history('reception', 'Milestones', '里程碑'),
+      b("text.citations.0a963857", [catalog(receptionPanel(l, 'publication')), analytics(view('citation-analysis'))]),
+      b("text.reception", [
+        b("text.repositories.dd69c857", [
+          b("text.overview", art('impact', "text.repository-impact")),
+          b("text.trends", view('adoption-analysis'), false),
+          history('reception', "text.milestones"),
         ]),
-        b('Resources', '研究资源', [catalog(['dataset', 'model', 'space'].map((kind) => receptionPanel(l, kind))), analytics(view('resource-reception'))]),
+        b("text.resources.603b57e4", [catalog(['dataset', 'model', 'space'].map((kind) => receptionPanel(l, kind))), analytics(view('resource-reception'))]),
       ]),
-      b('Recognition', '外部认可', [
-        b('Achievements', '成就', achievementGrid()),
+      b("text.recognition", [
+        b("text.achievements", achievementGrid()),
         history('recognition'),
       ]),
-      b('Community', '社区', [b('Overview', '概览', art('impact-overview', 'Community', '社区')),
-        b('Trends', '趋势', art('community-history', 'Community history', '社区历史'), false),
+      b("text.community", [b("text.overview", art('impact-overview', "text.community")),
+        b("text.trends", art('community-history', "text.community-history"), false),
         history('community')]),
     ],
     about: [
-      b('Profile', '个人介绍', brand.profile),
-      b('Philosophy', '思想', brand.philosophy),
+      b("text.profile", brand.profile),
+      b("text.philosophy", brand.philosophy),
     ],
   };
   const preface = [
@@ -142,7 +142,7 @@ export function compileReadme(l, brand, model, native, identity) {
       '/actions/workflows/update-profile.yml/badge.svg?branch=main') +
       '" height="22" alt="Profile updater">', I.profileUrl + '/' + I.login +
       '/actions/workflows/update-profile.yml')),
-    centered('<sub>' + anchor(t('Automatically updated from public data.', '根据公开数据自动更新。'),
+    centered('<sub>' + anchor(t("text.automatically-updated-from-public-data"),
       './profile-data.json') + '</sub>'),
     brand.footer,
   ];

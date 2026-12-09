@@ -1,103 +1,103 @@
 import { PROFILE_RESIDENTS } from '../profile/sections.ts';
 
 const catalog = [
-  ['conversation', '💬', 'Conversation / 交流', 'social', null],
+  ['conversation', '💬', "text.conversation", 'social', null],
   [
     'greet',
     '👋',
-    'Hello / 你好',
+    "text.hello",
     'social',
     /\b(hi|hello|hey|welcome|bye|thanks|goodbye)\b|你好|哈喽|再见|谢谢|👋/iu,
   ],
   [
     'affection',
     '❤️',
-    'Love / 喜爱',
+    "text.love",
     'social',
     /\b(love|hug|pet|pat|cuddle|comfort)\b|喜欢|爱心|摸摸|抱抱|安慰|[❤💛💚💙💜🤗]/iu,
   ],
   [
     'play',
     '⚽',
-    'Play / 玩耍',
+    "text.play",
     'activity',
     /\b(play|chase|game|ball|tickle)\b|玩耍|一起玩|追逐|挠痒|[⚽🎾🎮🧸]/iu,
   ],
   [
     'celebrate',
     '🎉',
-    'Celebrate / 庆祝',
+    "text.celebrate",
     'activity',
     /\b(congratulations|congrats|celebrate|cheers)\b|恭喜|祝贺|庆祝|[🎉🥳🎊]/iu,
   ],
   [
     'explore',
     '🚀',
-    'Explore / 探索',
+    "text.explore",
     'explore',
     /\b(explore|discover|visit|adventure|wander)\b|探索|发现|冒险|[🚀🔭]/iu,
   ],
   [
     'observe',
     '👀',
-    'Observe / 观察',
+    "text.observe",
     'explore',
     /\b(observe|watch|look|curious|think)\b|观察|好奇|看看|👀/iu,
   ],
   [
     'rest',
     '🌙',
-    'Rest / 休息',
+    "text.rest",
     'rest',
     /\b(rest|sleep|relax|clean|wash)\b|休息|睡觉|放松|清洁|[🌙💤]/iu,
   ],
   [
     'food',
     '🍓',
-    'Food / 食物',
+    "text.food",
     'gift',
     /\b(feed|food|strawberr(?:y|ies)|berries|berry|fruit|apple|banana|water|drink|cake)\b|投喂|喂食|草莓|水果|喝水|蛋糕|[🍓🍎🍌🍒🍉🍇🥕🍰💧]/iu,
   ],
   [
     'plant',
     '🌻',
-    'Plants / 花草',
+    "text.plants",
     'gift',
     /\b(flower|sunflower|rose|plant|seed|garden|tree)\b|花朵|向日葵|玫瑰|种子|植物|花园|[🌻🌷🌹🌱🌸🪴🌿]/iu,
   ],
-  ['toy', '🧸', 'Toys / 玩具', 'gift', /\b(toy|teddy|ball|puzzle)\b|玩具|玩偶|球|[🧸⚽🎾🧩]/iu],
+  ['toy', '🧸', "text.toys", 'gift', /\b(toy|teddy|ball|puzzle)\b|玩具|玩偶|球|[🧸⚽🎾🧩]/iu],
   [
     'book',
     '📚',
-    'Books / 书籍',
+    "text.books",
     'gift',
     /\b(book|paper|research|article|library|read)\b|论文|书籍|阅读|研究|[📚📖📄]/iu,
   ],
   [
     'clothing',
     '🎩',
-    'Clothing / 服饰',
+    "text.clothing",
     'gift',
     /\b(hat|scarf|shirt|clothes|costume|outfit)\b|帽子|围巾|衣服|服饰|[🎩🧢🧣👕]/iu,
   ],
   [
     'facility',
     '🏡',
-    'Habitat / 建设',
+    "text.habitat",
     'gift',
     /\b(bench|bridge|house|shelter|build|pond)\b|长椅|桥|房子|建造|池塘|[🏡🪑🌉]/iu,
   ],
   [
     'keepsake',
     '⭐',
-    'Keepsake / 纪念',
+    "text.keepsake",
     'gift',
     /\b(gift|keepsake|star|trophy|souvenir|present)\b|礼物|纪念|星星|奖杯|[⭐🎁🏆]/iu,
   ],
   [
     'knowledge',
     '💡',
-    'Ideas / 分享',
+    "text.ideas",
     'explore',
     /\b(idea|suggest|recommend|project|repository|paper|research|github)\b|想法|建议|推荐|项目|论文|https?:\/\//iu,
   ],
@@ -113,14 +113,14 @@ export const reactionKinds = {
   '-1': 'conversation',
 };
 export const reactionLabels = {
-  '+1': ['👍', 'Thumbs up', '赞同'],
-  '-1': ['👎', 'Thumbs down', '不赞同'],
-  laugh: ['😄', 'Laugh', '笑容'],
-  hooray: ['🎉', 'Hooray', '庆祝'],
-  confused: ['😕', 'Confused', '疑惑'],
-  heart: ['❤️', 'Heart', '喜爱'],
-  rocket: ['🚀', 'Rocket', '探索'],
-  eyes: ['👀', 'Eyes', '关注'],
+  '+1': ["👍", "text.thumbs-up"],
+  '-1': ["👎", "text.thumbs-down"],
+  laugh: ["😄", "text.laugh"],
+  hooray: ["🎉", "text.hooray"],
+  confused: ["😕", "text.confused"],
+  heart: ["❤️", "text.heart"],
+  rocket: ["🚀", "text.rocket"],
+  eyes: ["👀", "text.eyes"],
 };
 export const byKind = new Map(catalog.map((c) => [c[0], c]));
 export const interactionCatalog = catalog;
@@ -180,8 +180,8 @@ function targetRoles(body) {
   const plain = body.toLowerCase();
   const tokens = new Set(plain.split(/\s+/));
   return residentNames
-    .filter(({ id, en, zh }) =>
-      [id, en, zh].some((name) => {
+    .filter(({ id, aliases }) =>
+      [id, ...aliases].some((name) => {
         name = name.toLowerCase();
         return (
           plain.includes(name + ' frog') ||

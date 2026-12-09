@@ -1,3 +1,5 @@
+import { msg } from '../../presentation/typography/messages.ts';
+import { PROFILE_PAGES } from '../../presentation/layout/variants.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,10 +19,7 @@ export { normalizeAudienceEvents, reconcileAudience, summarizeAudience } from '.
 // interpolation, visitor execution, per-visitor render, or second writer.
 export const MARKER = '<!-- living-traces -->';
 export const title = 'Living Traces';
-export const subtitle = {
-  en: 'A living colony of milk frogs, shaped by my work and discoveries. Every trace you leave becomes part of its world.',
-  zh: '由我的实践与探索塑造的奶蛙群落。你留下的每一份印记，都将成为这个世界的一部分。',
-};
+export const subtitle = "trace.subtitle";
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const stateFile = 'data/profile/living-traces.json';
 
@@ -165,26 +164,26 @@ export async function syncTraces(ROOT = root) {
 // The issue is one bilingual community, not two comment streams.
 // Examples are ordinary comments understood by the existing classifier.
 const issueInteractions = [
-  ['food', 'Feed', '投喂', 'I give you a strawberry!', '送给奶蛙一颗草莓！'],
-  ['plant', 'Grow', '种植', 'I bring you a sunflower.', '送给奶蛙一株向日葵。'],
-  ['toy', 'Play', '玩耍', 'I give you a toy.', '送给奶蛙一个玩具。'],
-  ['affection', 'Pet', '亲密互动', 'A hug for the little frogs!', '抱抱小奶蛙！'],
-  ['clothing', 'Dress', '服饰', 'I give you a hat.', '送给奶蛙一顶帽子。'],
-  ['facility', 'Build', '建设', 'I bring you a bench.', '送给奶蛙一张长椅。'],
-  ['keepsake', 'Remember', '纪念', 'I give you a trophy.', '送给奶蛙一个奖杯。'],
-  ['book', 'Share', '分享', 'I give you a book.', '送给奶蛙一本书籍。'],
+  ['food', "text.feed", "text.i-give-you-a-strawberry"],
+  ['plant', "text.grow", "text.i-bring-you-a-sunflower"],
+  ['toy', "text.play", "text.i-give-you-a-toy"],
+  ['affection', "text.pet.68488391", "text.a-hug-for-the-little-frogs"],
+  ['clothing', "text.dress", "text.i-give-you-a-hat"],
+  ['facility', "text.build", "text.i-bring-you-a-bench"],
+  ['keepsake', "text.remember", "text.i-give-you-a-trophy"],
+  ['book', "text.share", "text.i-give-you-a-book"],
 ];
 export function issueBody(repo, issue = 1) {
   const base = 'https://raw.githubusercontent.com/' + repo + '/refs/heads/main/assets/atelier/';
   const root = 'https://github.com/' + repo,
     profile = 'https://github.com/' + repo.split('/')[0],
     compose = root + '/issues/' + issue + '#issue-comment-box';
-  const sections = ['en', 'zh'].map((l) => {
-    const L = (en, zh) => (l === 'en' ? en : zh);
+  const sections = PROFILE_PAGES.map(({ locale: l, label: languageName }) => {
+    const L = (key) => msg(l, key);
     const rows = issueInteractions
-      .map(([kind, en, zh, enExample, zhExample]) => {
+      .map(([kind, labelKey, exampleKey]) => {
         const label = byKind.get(kind);
-        return '| ' + label[1] + ' **' + L(en, zh) + '** | ' + L(enExample, zhExample) + ' |';
+        return '| ' + label[1] + ' **' + L(labelKey) + '** | ' + L(exampleKey) + ' |';
       })
       .join('\n');
     const picture =
@@ -197,52 +196,47 @@ export function issueBody(repo, issue = 1) {
       'living-traces-life-' +
       l +
       '-light.svg" width="100%" alt="' +
-      L('Colony life — published simulation', '群落生活——已发布的模拟状态') +
+      L("text.colony-life-published-simulation") +
       '"></picture>';
     return [
-      '## ' + L('English', '中文'),
-      subtitle[l],
+      '## ' + languageName,
+      L(subtitle),
       L(
-        'This is a little meeting place for visitors, ideas and gifts. A greeting, a discovery or a conversation can become part of the colony.',
-        '这里是访客、想法与礼物相遇的小天地。一句问候、一次发现或一段交流，都可以成为群落的一部分。',
+        "text.this-is-a-little-meeting-place-for-visitors",
       ),
       '**[' +
-        L('Leave a comment', '留下留言') +
+        L("text.leave-a-comment.9433d8f4") +
         '](' +
         compose +
         ')** · [' +
-        L('Visit the colony', '回到奶蛙群落') +
+        L("text.visit-the-colony") +
         '](' +
         profile +
         ')',
-      '### ' + L('Make yourself at home', '和奶蛙一起生活'),
+      '### ' + L("text.make-yourself-at-home"),
       L(
-        'Write naturally in the comments or leave a GitHub reaction. You can share your work, exchange ideas, or try any of these interactions:',
-        '直接在评论区用自然语言交流，或留下 GitHub 表情回应即可。你可以分享自己的作品、交流想法，也可以尝试这些互动：',
+        "text.write-naturally-in-the-comments-or-leave-a",
       ),
       '| ' +
-        L('Interaction', '互动方式') +
+        L("text.interaction") +
         ' | ' +
-        L('Example comment', '留言示例') +
+        L("text.example-comment") +
         ' |\n| :--- | :--- |\n' +
         rows,
       L(
-        'A paper, repository, model or dataset link is welcome too. No commands or special syntax are needed.',
-        '也欢迎分享论文、仓库、模型或数据集链接。无需命令或特殊语法。',
+        "text.a-paper-repository-model-or-dataset-link-is",
       ),
       '<details>\n<summary><strong>' +
-        L('Colony life', '群落生活') +
+        L("text.colony-life") +
         '</strong></summary>\n\n' +
         picture +
         '\n\n' +
         L(
-          'The card reflects the latest published simulation. Gifts appear after they are recognized; discoveries, consumption and other effects are shown only when recorded.',
-          '卡片反映最近一次已发布的模拟结果。系统识别到赠礼后才会展示物品，发现、消耗等反馈仅在有相应记录时出现。',
+          "text.the-card-reflects-the-latest-published-simulation-gifts",
         ) +
         '\n\n</details>',
       L(
-        'Comments and reactions are public GitHub interactions; the frogs and their activities are simulated. Changes reach the profile after its next successful update.',
-        '留言和表情是真实公开的 GitHub 互动，奶蛙及其活动为模拟。变化将在主页下一次成功更新后呈现。',
+        "text.comments-and-reactions-are-public-github-interactions-the",
       ),
     ].join('\n\n');
   });

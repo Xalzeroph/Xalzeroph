@@ -1,7 +1,7 @@
 import locales from '../locales.json' with { type: 'json' };
 // Language identity and public addresses have one cross-platform authority.
-export const PROFILE_PAGES = Object.freeze(locales.map(({ locale, file, tag, label, id }) =>
-  Object.freeze({ locale, file, tag, label, id })));
+export const PROFILE_PAGES = Object.freeze(locales.map(({ locale, file, tag, label, id, direction }) =>
+  Object.freeze({ locale, file, tag, label, id, direction })));
 export const LOCALES = Object.freeze(PROFILE_PAGES.map(({ locale }) => locale));
 export const VIEWPORTS = Object.freeze(['desktop', 'mobile']);
 export const THEMES = Object.freeze(['dark', 'light']);

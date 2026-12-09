@@ -1,3 +1,4 @@
+import { msg } from '../typography/messages.ts';
 import crypto from 'node:crypto';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
 import { LOCALES } from '../layout/variants.mjs';
@@ -119,7 +120,7 @@ export function createIdentityRails(I) {
       navigationPicture(locale, id, label, href, locale === current),
     );
   const navRail = (l) =>
-    railMarkup(PROFILE_SECTIONS, (v) => navigationPicture(l, v.id, v[l], '#' + v.id));
+    railMarkup(PROFILE_SECTIONS, (v) => navigationPicture(l, v.id, msg(l, v.message), '#' + v.id));
 
   function* assets(theme) {
     for (const v of uniqueLinks)
@@ -128,8 +129,8 @@ export function createIdentityRails(I) {
       for (const section of PROFILE_SECTIONS)
         yield [
           navKey(locale, section.id) + '-' + theme + '.svg',
-          [section, octiconPaths[navigationGlyph(section.id)]],
-          () => navigationBadge(locale, section.id, section[locale], theme),
+          [section.id, msg(locale, section.message), octiconPaths[navigationGlyph(section.id)]],
+          () => navigationBadge(locale, section.id, msg(locale, section.message), theme),
         ];
     for (const { locale, id, label } of LANGUAGE_NAVIGATION)
       for (const active of [false, true])

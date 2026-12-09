@@ -1,3 +1,4 @@
+import { msg } from '../presentation/typography/messages.ts';
 import fs from 'node:fs';
 import { PROFILE_PAGES } from '../presentation/layout/variants.mjs';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
@@ -6,7 +7,7 @@ const root = new URL('../../', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('profile-data.json', root), 'utf8'));
 const checkedAssets = new Set();
 for (const { file, locale: lang } of PROFILE_PAGES) {
-  const names = PROFILE_SECTIONS.map((s) => s[lang]);
+  const names = PROFILE_SECTIONS.map((s) => msg(lang, s.message));
   const s = fs.readFileSync(new URL(file, root), 'utf8');
   const actual = [
     ...s.matchAll(

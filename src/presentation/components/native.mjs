@@ -5,7 +5,7 @@ import { HUB_TYPES } from '../hub-model.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import { PROFILE_RESOURCE_DENSITY, PROFILE_NATIVE_LAYOUT, resourceTitleCapacity } from '../visual-policy.mjs';
 import {
-  T,
+  msg,
   num,
   date,
   fmt,
@@ -110,30 +110,29 @@ export function createNativeRenderer(model) {
     const state = v.mergedAt || v.state === 'MERGED' ? 'MERGED' : v.state;
     const info =
       state === 'MERGED'
-        ? ['git-merge', 'Merged', '已合并']
+        ? ['git-merge', "text.merged"]
         : state === 'OPEN'
-          ? ['git-pull-request', 'Open', '待处理']
+          ? ['git-pull-request', "text.open"]
           : state === 'CLOSED'
-            ? ['git-pull-request-closed', 'Closed', '已关闭']
-            : ['clock', state || 'Unknown', '未知'];
+            ? ['git-pull-request-closed', "text.closed"]
+            : ['clock', null];
     return {
       ...record(v.title, v.url, [v.repository + ' #' + v.number], '', [], info[0]),
       when: date(v.mergedAt || v.occurredAt),
-      status: { label: T(l, info[1], info[2]), tone: iconTone[info[0]] || 'muted' },
+      status: { label: info[1] ? msg(l, info[1]) : state || msg(l, "text.unknown"), tone: iconTone[info[0]] || 'muted' },
     };
   }
   function workflowRecord(v, l) {
     const state = v.latestConclusion || v.latestStatus || 'unknown';
     const info =
       state === 'success'
-        ? ['check-circle-fill', 'Success', '成功']
+        ? ['check-circle-fill', "text.success"]
         : ['failure', 'timed_out', 'action_required', 'startup_failure'].includes(state)
           ? [
               'x-circle-fill',
-              state === 'failure' ? 'Failure' : state,
-              state === 'failure' ? '失败' : state,
+              state === 'failure' ? "text.failure" : null,
             ]
-          : ['clock', state, state];
+          : ['clock', null];
     const total = v.completed || 0,
       other = Math.max(0, total - v.successes - v.failures),
       summary =
@@ -141,16 +140,16 @@ export function createNativeRenderer(model) {
         '/' +
         num(total) +
         ' ' +
-        T(l, 'successful', '成功') +
+        msg(l, "text.successful") +
         ' · ' +
         num(v.failures) +
         ' ' +
-        T(l, 'failed', '失败') +
-        (other ? ' · ' + num(other) + ' ' + T(l, 'other', '其他') : '');
+        msg(l, "text.failed") +
+        (other ? ' · ' + num(other) + ' ' + msg(l, "text.other") : '');
     return {
       ...record(v.repository, v.latestUrl, [summary], '', [], info[0]),
       when: date(v.latestAt),
-      status: { label: T(l, info[1], info[2]), tone: iconTone[info[0]] || 'muted' },
+      status: { label: info[1] ? msg(l, info[1]) : state, tone: iconTone[info[0]] || 'muted' },
       bar: total
         ? dataBar(
             'health',
@@ -166,52 +165,52 @@ export function createNativeRenderer(model) {
   }
   function eventRecord(v, l) {
     const r = repoByName.get(v.repository),
-      t = (a, b) => T(l, a, b),
+      t = (key) => msg(l, key),
       when =
-        date(v.occurredAt) + (v.dateKind === 'observed' ? ' · ' + t('Observed', '观测日期') : '');
+        date(v.occurredAt) + (v.dateKind === 'observed' ? ' · ' + t("text.observed.49177f5b") : '');
     switch (v.type) {
       case 'ExternalPRMerged': {
         const key = v.pullRequest || v.key,
           match = key.match(/^([^/#]+\/[^/#]+)#(\d+)$/);
         return record(key, match ? 'https://github.com/' + match[1] + '/pull/' + match[2] : '', [
           when,
-          t('Merged PR', '已合并 PR'),
+          t("text.merged-pr"),
         ]);
       }
       case 'ReleasePublished': {
         const rel = releasesByKey.get(v.release || v.key);
-        return record(rel?.name || v.key, rel?.url, [when, t('Release', '版本发布')]);
+        return record(rel?.name || v.key, rel?.url, [when, t("text.release")]);
       }
       case 'RepositoryCreated':
-        return record(v.repository || v.key, r?.url, [when, t('Repository created', '创建仓库')]);
+        return record(v.repository || v.key, r?.url, [when, t("text.repository-created")]);
       case 'StarMilestone':
         return record(
-          (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t('stars', '星标'),
+          (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t("text.stars.9b035bb8"),
           r?.url ? r.url + '/stargazers' : '',
-          [when, t('Star milestone', '星标数里程碑')],
+          [when, t("text.star-milestone")],
         );
       case 'ForkMilestone':
         return record(
-          (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t('forks', '派生'),
+          (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t("text.forks.4f26aa53"),
           r?.url ? r.url + '/forks' : '',
-          [when, t('Fork milestone', '派生数里程碑')],
+          [when, t("text.fork-milestone")],
         );
       case 'SubscriberMilestone':
         return record(
-          (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t('watchers', '订阅'),
+          (v.repository || v.key) + ' · ' + num(v.milestone) + ' ' + t("text.watchers.8974fd72"),
           r?.url ? r.url + '/watchers' : '',
-          [when, t('Watcher milestone', '订阅数里程碑')],
+          [when, t("text.watcher-milestone")],
         );
       case 'AchievementUnlocked': {
         const a = achievementBySlug.get(v.achievement || v.key);
-        return record(a?.name || v.key, a?.url, [when, t('Achievement', '成就')]);
+        return record(a?.name || v.key, a?.url, [when, t("text.achievement")]);
       }
       case 'TopicEntered':
-        return record(v.topic || v.key, '', [when, t('Newly inferred topic', '新增推断主题')]);
+        return record(v.topic || v.key, '', [when, t("text.newly-inferred-topic")]);
       case 'ProfileAnniversary':
-        return record(t('GitHub account anniversary', 'GitHub 注册周年'), I.profileUrl, [when, num(v.years) + ' ' + t(v.years === 1 ? 'year' : 'years', '年')]);
+        return record(t("text.github-account-anniversary"), I.profileUrl, [when, num(v.years) + ' ' + msg(l, "metric.years", { count: v.years })]);
       case 'RepositoryAnniversary':
-        return record(v.repository || v.key, r?.url, [when, num(v.years) + ' ' + t(v.years === 1 ? 'year' : 'years', '年')]);
+        return record(v.repository || v.key, r?.url, [when, num(v.years) + ' ' + msg(l, "metric.years", { count: v.years })]);
       default:
         return record(v.key, '', [when, v.type]);
     }
@@ -243,7 +242,7 @@ export function createNativeRenderer(model) {
           ? '<p><strong>' +
             nativeIcon('package') +
             ' &nbsp;' +
-            anchor(T(l, 'Dependency files', '依赖文件'), sourceTreeUrl(r)) +
+            anchor(msg(l, "text.dependency-files"), sourceTreeUrl(r)) +
             '</strong></p><ul>' +
             manifests
               .map(
@@ -263,7 +262,7 @@ export function createNativeRenderer(model) {
         return (
           picture(
             detailStem(id, l, i),
-            r.name + ' · ' + T(l, 'Dependencies', '项目依赖'),
+            r.name + ' · ' + msg(l, "text.dependencies"),
             sourceTreeUrl(r),
           ) + (files ? '\n\n' + files : '')
         );
@@ -286,7 +285,7 @@ export function createNativeRenderer(model) {
                 ...record(v.name || v.tag, v.url, v.name && v.name !== v.tag ? [v.tag] : [], '', [], 'tag'),
                 when: date(v.published_at),
                 status: {
-                  label: v.prerelease ? T(l, 'Pre-release', '预发布') : T(l, 'Release', '正式发布'),
+                  label: v.prerelease ? msg(l, "text.pre-release") : msg(l, "text.release.ab0a1598"),
                   tone: v.prerelease ? 'pending' : 'success',
                 },
               })),
@@ -312,9 +311,9 @@ export function createNativeRenderer(model) {
     );
   }
   function sourcePartitionGroup(r, tree, l) {
-    const t = (a, b) => T(l, a, b);
+    const t = (key) => msg(l, key);
     const rows = tree.groups.map((v) => {
-      const name = v.path === '.' ? t('Root files', '根目录文件') : v.path,
+      const name = v.path === '.' ? t("text.root-files") : v.path,
         href =
           v.path === '.'
             ? sourceTreeUrl(r)
@@ -329,7 +328,7 @@ export function createNativeRenderer(model) {
       ];
     });
     rows.push([
-      '<strong>' + t('Total', '合计') + '</strong>',
+      '<strong>' + t("text.total") + '</strong>',
       '<strong>' + num(tree.files) + '</strong>',
       '<strong>' + num(tree.bytes) + '</strong>',
       tree.files ? '100%' : '0%',
@@ -341,17 +340,17 @@ export function createNativeRenderer(model) {
     };
   }
   function structuralDetails(l) {
-    const t = (en, zh) => T(l, en, zh),
+    const t = (key) => msg(l, key),
       groups = R.filter((r) => graph.get(r.name)?.sourceTree).map((r) =>
         sourcePartitionGroup(r, graph.get(r.name).sourceTree, l),
       );
     return groups.length
       ? nativeTable(
             [
-              { label: t('Repository / path', '仓库／路径'), valign: 'top' },
-              { label: t('Files', '文件数'), compact: true, align: 'right' },
-              { label: t('Bytes', '字节数'), compact: true, align: 'right' },
-              { label: t('File share', '文件占比'), compact: true, align: 'right' },
+              { label: t("text.repository-path"), valign: 'top' },
+              { label: t("text.files"), compact: true, align: 'right' },
+              { label: t("text.bytes"), compact: true, align: 'right' },
+              { label: t("text.file-share"), compact: true, align: 'right' },
             ],
             groups,
             { domain: 'systems' },
@@ -359,13 +358,13 @@ export function createNativeRenderer(model) {
       : '';
   }
   const relatedWorkLinks = (v, l) => {
-    const t = (a, b) => T(l, a, b),
+    const t = (key) => msg(l, key),
       links = [];
     if (v.upstream) {
       links.push({
         icon: 'repo-forked',
         role: 'upstream',
-        label: t('Forked from', '派生自'),
+        label: t("text.forked-from"),
         title: v.upstream.name,
         url: v.upstream.url,
       });
@@ -373,7 +372,7 @@ export function createNativeRenderer(model) {
       if (c?.lastPullRequestUrl)
         links.push({
           icon: 'git-merge',
-          label: t('Latest merged PR', '最近合并的 PR'),
+          label: t("text.latest-merged-pr"),
           title: '#' + c.lastPullRequestNumber + ' · ' + c.lastPullRequestTitle,
           url: c.lastPullRequestUrl,
         });
@@ -384,7 +383,7 @@ export function createNativeRenderer(model) {
         links.push({
           icon: 'tag',
           role: 'metric',
-          label: t('Latest release', '最新版本'),
+          label: t("text.latest-release"),
           title: release.tag,
           url: release.url,
           meta: date(release.published_at),
@@ -394,19 +393,19 @@ export function createNativeRenderer(model) {
         const route = target?.pathname.split('/').filter(Boolean) ?? [];
         const hub = target?.hostname === 'huggingface.co';
         const label = hub && route[0] === 'datasets'
-          ? t('Dataset', '数据集')
+          ? t("text.dataset")
           : hub && route[0] === 'spaces'
-            ? t('Space', '交互空间')
+            ? t("text.space")
             : route.includes('docs') || target?.hostname.startsWith('docs.') || route.includes('documentation')
-              ? t('Docs', '文档')
+              ? t("text.docs")
               : hub && route.length === 2
-                ? t('Model', '模型')
-                : t('Website', '网站');
+                ? t("text.model")
+                : t("text.website");
         links.push({ icon: 'link-external', role: 'metric', label, title: label, url: v.homepage });
       }
     }
     for (const project of resourceOrigins.get(v.url) ?? []) {
-      links.push({icon:'repo',label:t('Related repository','关联仓库'),title:project.title,url:project.url});
+      links.push({icon:'repo',label:t("text.related-repository"),title:project.title,url:project.url});
     }
     return links;
   };
@@ -417,19 +416,17 @@ export function createNativeRenderer(model) {
     if (!source.url) return '';
     const msg =
       source.status === 'unavailable' || source.status === 'partial'
-        ? T(
+        ? msg(
             l,
-            'Some publication records could not be updated. Earlier records are shown.',
-            '部分论文记录未能更新，当前显示上次记录。',
+            "text.some-publication-records-could-not-be-updated-earlier",
           )
         : source.status === 'available'
-          ? T(
+          ? msg(
               l,
-              'No publications listed in ORCID or Crossref yet.',
-              'ORCID 与 Crossref 暂无论文记录。',
+              "text.no-publications-listed-in-orcid-or-crossref-yet",
             )
-          : T(l, 'Publications are synced from public records.', '论文列表同步自公开学术记录。');
-    const label = T(l, 'View ORCID record', '查看 ORCID 记录');
+          : msg(l, "text.publications-are-synced-from-public-records");
+    const label = msg(l, "text.view-orcid-record");
     return (
       '<p align="left">' + esc(msg) + ' · ' + anchor(label, source.url) + '</p>'
     );
@@ -545,30 +542,30 @@ export function createNativeRenderer(model) {
     return '<div>' + semanticLink(art, href) + '</div>';
   }
   const academicTypes = {
-    'conference-paper': ['Conference paper', '会议论文'],
-    'proceedings-article': ['Conference paper', '会议论文'],
-    'journal-article': ['Journal article', '期刊论文'],
-    'preprint': ['Preprint', '预印本'],
-    'posted-content': ['Preprint', '预印本'],
-    'book': ['Book', '学术专著'],
-    'book-chapter': ['Book chapter', '书籍章节'],
-    'dissertation': ['Thesis', '学位论文'],
-    'report': ['Report', '研究报告'],
-    'dataset': ['Dataset', '数据集'],
-    'software': ['Software', '软件'],
+    'conference-paper': "text.conference-paper",
+    'proceedings-article': "text.conference-paper",
+    'journal-article': "text.journal-article",
+    'preprint': "text.preprint",
+    'posted-content': "text.preprint",
+    'book': "text.book",
+    'book-chapter': "text.book-chapter",
+    'dissertation': "text.thesis",
+    'report': "text.report",
+    'dataset': "text.dataset",
+    'software': "text.software",
   };
   const academicLinks = {
-    pdf: ['file', 'PDF', 'PDF'],
-    doi: ['link', 'DOI', 'DOI'],
-    bibtex: ['quote', 'BibTeX', 'BibTeX'],
-    code: ['repo', 'Code', '代码'],
-    project: ['globe', 'Project', '项目'],
-    dataset: ['database', 'Dataset', '数据集'],
-    supplement: ['package', 'Supplement', '补充材料'],
-    related: ['link-external', 'Related work', '关联成果'],
+    pdf: ['file', "text.pdf"],
+    doi: ['link', "text.doi"],
+    bibtex: ['quote', "text.bibtex"],
+    code: ['repo', "text.code"],
+    project: ['globe', "text.project"],
+    dataset: ['database', "text.dataset"],
+    supplement: ['package', "text.supplement"],
+    related: ['link-external', "text.related-work"],
   };
   function academicMarkup(v, l, quoteDepth) {
-    const t = (en, zh) => T(l, en, zh);
+    const t = (key) => msg(l, key);
     const a = v.academic;
     const normalizeLabel = (value) => String(value || '').replace(/\s+/g, ' ').trim();
     const authors = (a.authors || []).filter((person) => normalizeLabel(person.name));
@@ -578,25 +575,25 @@ export function createNativeRenderer(model) {
     }).join(', ');
     const venue = normalizeLabel(a.shortVenue || a.venue || a.publisher);
     const year = String(v.date || '').slice(0, 4);
-    const type = a.type ? t(...(academicTypes[a.type] || [a.type.replace(/[-_]/g, ' '), a.type.replace(/[-_]/g, ' ')])) : '';
+    const type = a.type ? academicTypes[a.type] ? t(academicTypes[a.type]) : a.type.replace(/[-_]/g, ' ') : '';
     const detailsLine = [
       year && !venue.includes(year) ? year : '',
       venue && ['conference-paper', 'proceedings-article', 'journal-article'].includes(a.type) ? '' : type,
-      a.volume ? t('Vol. ', '卷 ') + a.volume : '',
-      a.issue ? t('No. ', '期 ') + a.issue : '',
-      a.pages ? t('pp. ', '页 ') + a.pages : '',
-      a.articleNumber ? t('Article ', '文章编号 ') + a.articleNumber : '',
+      a.volume ? t("text.vol") + a.volume : '',
+      a.issue ? t("text.no") + a.issue : '',
+      a.pages ? t("text.pp") + a.pages : '',
+      a.articleNumber ? t("text.article") + a.articleNumber : '',
     ].filter(Boolean).map(normalizeLabel).join(' · ');
     const links = new Map();
     for (const link of a.links || []) if (link.url && link.url !== v.url) links.set(link.url, link);
     if (v.doi && !links.has('https://doi.org/' + v.doi) && v.url !== 'https://doi.org/' + v.doi)
       links.set('https://doi.org/' + v.doi, { role: 'doi', url: 'https://doi.org/' + v.doi });
     const actions = [...links.values()].map((link) => {
-      const [icon, en, zh] = academicLinks[link.role] || academicLinks.related;
-      return semanticItem(icon, t(en, zh), link.url);
+      const [icon, label] = academicLinks[link.role] || academicLinks.related;
+      return semanticItem(icon, t(label), link.url);
     });
     if (a.citationCount > 0 && a.citationSource === 'crossref')
-      actions.push(semanticItem('graph', num(a.citationCount) + ' ' + t('citations', '次引用'), '', t('Crossref citation count', 'Crossref 引用数')));
+      actions.push(semanticItem('graph', num(a.citationCount) + ' ' + t("text.citations.8f649529"), '', t("text.crossref-citation-count")));
     const identifiers = (a.identifiers || []).filter((id) => id.type !== 'doi' && id.value);
     for (const id of identifiers) {
       if (id.url && id.url !== v.url && !links.has(id.url))
@@ -610,26 +607,26 @@ export function createNativeRenderer(model) {
       detailsLine ? '<div>' + esc(detailsLine) + '</div>' : '',
       v.description ? '<div>' + esc(v.description) + '</div>' : '',
       actions.length ? '<div>' + inlineFields(actions) + '</div>' : '',
-      a.abstract ? details(t('Abstract', '摘要'), '<p>' + esc(a.abstract) + '</p>') : '',
+      a.abstract ? details(t("text.abstract"), '<p>' + esc(a.abstract) + '</p>') : '',
       surfaceWidth('right', 'systems'),
     ].filter(Boolean).join('\n');
   }
   // Keep the description directly below its heading, even when disclosed.
   function resourceMarkup(v, l, links, quoteDepth) {
     if (v.kind === 'publication') return academicMarkup(v, l, quoteDepth);
-    const t = (en, zh) => T(l, en, zh),
+    const t = (key) => msg(l, key),
       repo = isRepo(v),
       hub = isHubWork(v);
     const glyph = resourceIcon(v);
     const state = repo
       ? [
-          t('Public', '公开'),
-          v.archived ? t('Archived', '已归档') : '',
+          t("text.public"),
+          v.archived ? t("text.archived.e6868cec") : '',
         ]
           .filter(Boolean)
           .join(' · ')
       : hub
-        ? T(l, ...workTypes.find((x) => x[0] === v.kind).slice(1))
+        ? msg(l, workTypes.find((x) => x[0] === v.kind)[1])
         : '';
     const domain = v.kind === 'contribution' ? 'relations' : 'systems';
     const title = resourceHeading(glyph, v.title, v.url, state, v.kind, domain, quoteDepth);
@@ -645,20 +642,20 @@ export function createNativeRenderer(model) {
     };
     // Match native repository cards: the metric itself opens its source.
     if (repo) {
-      metric('star', v.stars, t('Stargazers', '星标用户'), v.url ? v.url + '/stargazers' : '');
-      metric('repo-forked', v.forks, t('Forks', '派生仓库'), v.url ? v.url + '/forks' : '');
+      metric('star', v.stars, t("text.stargazers"), v.url ? v.url + '/stargazers' : '');
+      metric('repo-forked', v.forks, t("text.forks"), v.url ? v.url + '/forks' : '');
     }
     if (hub) {
       if (v.downloads != null)
-        reception.push(resourceMetadataItem('download', num(v.downloads) + ' ' + t('downloads', '下载')));
+        reception.push(resourceMetadataItem('download', num(v.downloads) + ' ' + t("text.downloads")));
       if (v.likes != null)
-        reception.push(resourceMetadataItem('heart', num(v.likes) + ' ' + t('likes', '点赞')));
+        reception.push(resourceMetadataItem('heart', num(v.likes) + ' ' + t("text.likes.a924a72e")));
     }
     if (v.license)
       fields.push(resourceMetadataItem('law', v.license, repo && v.license !== 'NOASSERTION' ? 'https://spdx.org/licenses/' + encodeURIComponent(v.license) + '.html' : ''));
     fields.push(...new Set((v.metadata || []).filter(Boolean).map(esc)));
     if (v.kind === 'project' && now.building?.repository === v.title)
-      fields.push(semanticItem('clock', t('Last push', '最近推送') + ' ' + date(now.building.pushedAt)));
+      fields.push(semanticItem('clock', t("text.last-push") + ' ' + date(now.building.pushedAt)));
     if (v.date && !repo) fields.push(semanticItem('clock', date(v.date)));
     const upstream = links.find((x) => x.role === 'upstream');
     const sourceBlock = upstream
@@ -688,7 +685,7 @@ export function createNativeRenderer(model) {
       ? '<details><summary>' +
         esc(description.slice(0, excerptEnd).trimEnd()) +
         '… · ' +
-        t('Full description', '完整描述') +
+        t("text.full-description") +
         '</summary><p>' +
         esc(description) +
         '</p></details>'
@@ -750,10 +747,10 @@ export function createNativeRenderer(model) {
       writing: collection(worksByKind.get('writing') || []),
       repositories: [
         category(pinnedRepositoryLabel, pins),
-        ...repositoryTypes.map(([cls, en, zh]) => category([en, zh], byClass.get(cls) || [])),
+        ...repositoryTypes.map(([cls, label]) => category(label, byClass.get(cls) || [])),
       ],
-      resources: HUB_TYPES.map(([kind, en, zh]) =>
-        category([en, zh], worksByKind.get(kind) || [])),
+      resources: HUB_TYPES.map(([kind, label]) =>
+        category(label, worksByKind.get(kind) || [])),
     };
   }
 
@@ -762,7 +759,7 @@ export function createNativeRenderer(model) {
       ? recordList(
           healthRows.map((v) => workflowRecord(v, l)),
           l,
-          T(l, 'Latest workflow runs by repository', '各仓库最近的工作流运行'),
+          msg(l, "text.latest-workflow-runs-by-repository"),
           'clock',
           'workflow',
         )
@@ -779,7 +776,7 @@ export function createNativeRenderer(model) {
     metadata: [
       num(v.mergedPullRequests) +
         ' ' +
-        T(l, v.mergedPullRequests === 1 ? 'merged PR' : 'merged PRs', '已合并 PR'),
+        msg(l, "metric.merged-prs", { count: v.mergedPullRequests }),
     ],
   });
   function contributorLinks(w, l) {
@@ -788,7 +785,7 @@ export function createNativeRenderer(model) {
     if (v.lastPullRequestUrl)
       links.push({
         icon: 'git-merge',
-        label: T(l, 'Latest merged PR', '最近合并的 PR') + ' · #' + v.lastPullRequestNumber,
+        label: msg(l, "text.latest-merged-pr") + ' · #' + v.lastPullRequestNumber,
         title: v.lastPullRequestTitle,
         url: v.lastPullRequestUrl,
         meta: date(v.lastMergedAt),
@@ -803,16 +800,16 @@ export function createNativeRenderer(model) {
           : state === 'OPEN'
             ? 'git-pull-request'
             : 'git-pull-request-closed',
-        label: T(l, 'Latest recorded PR', '最近记录的 PR') + ' · #' + n.number,
+        label: msg(l, "text.latest-recorded-pr") + ' · #' + n.number,
         title: n.title,
         url: n.url,
         meta:
           state === 'OPEN'
-            ? T(l, 'Open', '待处理')
+            ? msg(l, "text.open")
             : merged
-              ? T(l, 'Merged', '已合并')
+              ? msg(l, "text.merged")
               : state === 'CLOSED'
-                ? T(l, 'Closed', '已关闭')
+                ? msg(l, "text.closed")
                 : state,
       });
     }
@@ -827,9 +824,9 @@ export function createNativeRenderer(model) {
       other: others.length ? recordList(
         others.map((v) => record(v.repository, v.url, [
           v.language,
-          num(v.commits) + ' ' + T(l, 'commits', '提交'),
+          num(v.commits) + ' ' + msg(l, "text.commits.2c48faef"),
           num(v.pullRequests) + ' PR',
-          num(v.reviews) + ' ' + T(l, 'reviews', '审查'),
+          num(v.reviews) + ' ' + msg(l, "text.reviews.dcb34487"),
         ], '', [], 'repo')),
         l, '', 'repo',
       ) : '',
@@ -842,10 +839,10 @@ export function createNativeRenderer(model) {
     const rows = items.flatMap((v) => {
       const a = v.academic || {};
       const values = kind === 'publication'
-        ? (a.citationSource ? [[a.citationCount, 'citations (' + (a.citationSource === 'crossref' ? 'Crossref' : a.citationSource) + ')', '次引用（' + (a.citationSource === 'crossref' ? 'Crossref' : a.citationSource) + '）']] : [])
-        : [[v.downloads, 'downloads', '下载'], [v.likes, 'likes', '点赞']];
+        ? (a.citationSource ? [[a.citationCount, "metric.citations-source", { source: a.citationSource === 'crossref' ? 'Crossref' : a.citationSource }]] : [])
+        : [[v.downloads, "text.downloads"], [v.likes, "text.likes.a924a72e"]];
       const meta = values.filter(([value]) => value != null)
-        .map(([value, en, zh]) => num(value) + ' ' + T(l, en, zh));
+        .map(([value, label, params]) => num(value) + ' ' + msg(l, label, params));
       return meta.length ? [record(v.title, v.url, meta, '', [], resourceIcon(v))] : [];
     });
     return rows.length ? recordList(rows, l, '', 'file', 'reception', 'impact') : '';

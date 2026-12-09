@@ -1,3 +1,4 @@
+import { msg } from '../typography/messages.ts';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -28,8 +29,8 @@ import { giftKinds } from '../../domain/visitor/state.mjs';
 export function colonyLifeArt(l, theme, life) {
   const d = colonyTheme(theme, true),
     { w, p, t, ty, g, inner } = d;
-  const L = (en, zh) => (l === 'en' ? en : zh);
-  const heading = L('A little life, unfolding', '小小群落，慢慢生长');
+  const L = (key, params) => msg(l, key, params);
+  const heading = L("text.a-little-life-unfolding");
   const palette = portraitGeometry.palette;
   const titleSize = ty.heading,
     bodySize = ty.label;
@@ -42,51 +43,39 @@ export function colonyLifeArt(l, theme, life) {
     y += (rows.length - 1) * g.labelLead;
   };
   y += g.noteLead;
-  b += text(p, y, L('Published simulation', '已发布模拟') + ' · ' + life.date, ty.small, t.muted);
+  b += text(p, y, L("text.published-simulation") + ' · ' + life.date, ty.small, t.muted);
   if (life.population)
     note(
-      L(
-        life.population + ' frogs inhabit the colony.',
-        '群落中生活着 ' + life.population + ' 只奶蛙。',
-      ),
+      L("colony.population", { count: life.population }),
       t.ink,
       550,
     );
   if (life.places)
     note(
-      L(
-        'They explored ' + life.places + ' places in the published world.',
-        '在已发布的世界中，它们探索了 ' + life.places + ' 处活动空间。',
-      ),
+      L("colony.places", { count: life.places }),
     );
   if (life.encounters)
     note(
-      L(life.encounters + ' encounters were recorded.', '记录了 ' + life.encounters + ' 次相遇。'),
+      L("colony.encounters", { count: life.encounters }),
     );
   if (life.relationships)
     note(
-      L(
-        life.relationships + ' social relationships were recorded.',
-        '记录了 ' + life.relationships + ' 段社会关系。',
-      ),
+      L("colony.relationships", { count: life.relationships }),
     );
   if (life.learned)
     note(
-      L(
-        life.learned + ' frogs retained learned behavior preferences.',
-        '有 ' + life.learned + ' 只奶蛙保留了已学习的行为偏好。',
-      ),
+      L("colony.learned", { count: life.learned }),
     );
   const activity = [
-    ['visitors', L('visitors', '位访客')],
-    ['comments', L('comments', '条留言')],
-    ['reactions', L('reactions', '次表情回应')],
+    ['visitors', L("text.visitors")],
+    ['comments', L("text.comments")],
+    ['reactions', L("text.reactions")],
   ].filter(([k]) => life[k] > 0);
   if (activity.length) {
     y += g.group;
     b += line(p, y, w - p, y, t.line, 1, 0.32);
     note(
-      L('Visitor traces: ', '访客印记：') +
+      L("text.visitor-traces") +
         activity.map(([k, label]) => life[k] + ' ' + label).join(' · '),
       t.ink,
     );
@@ -94,21 +83,21 @@ export function colonyLifeArt(l, theme, life) {
   if (life.gifts.length) {
     y += g.group;
     b += line(p, y, w - p, y, t.line, 1, 0.32);
-    note(L('Gifts from visitors', '来自访客的礼物'), t.ink, 650);
+    note(L("text.gifts-from-visitors"), t.ink, 650);
     const statuses = {
-      placed: L('placed', '已放置'),
-      visited: L('discovered', '已发现'),
-      worn: L('worn', '已穿戴'),
-      consumed: L('consumed', '已消耗'),
+      placed: L("text.placed"),
+      visited: L("text.discovered"),
+      worn: L("text.worn"),
+      consumed: L("text.consumed"),
     };
     for (const gift of life.gifts) {
       const entry = giftKinds.find((v) => v[0] === gift.kind),
-        name = entry?.[2].split(' / ')[l === 'en' ? 0 : 1] ?? gift.kind;
+        name = entry ? msg(l, entry[2]) : gift.kind;
       const detail = [
         ...Object.entries(gift.status)
           .filter(([, n]) => n > 0)
           .map(([k, n]) => n + ' ' + statuses[k]),
-        ...(gift.pending ? [gift.pending + ' ' + L('recognized', '已识别')] : []),
+        ...(gift.pending ? [gift.pending + ' ' + L("text.recognized")] : []),
       ].join(' · ');
       y += g.bodyLead;
       b += resourceGlyph(gift.kind, p + ty.heading / 2, y + ty.heading * 0.15, ty.heading);
@@ -124,7 +113,7 @@ export function colonyLifeArt(l, theme, life) {
   } else {
     y += g.group;
     b += line(p, y, w - p, y, t.line, 1, 0.32);
-    note(L('A place is waiting for the first visitor gift.', '这里正等待第一份访客礼物。'));
+    note(L("text.a-place-is-waiting-for-the-first-visitor"));
   }
   const h = Math.ceil(y + p),
     inset = g.fine / 2;
@@ -144,7 +133,7 @@ export function colonyLifeArt(l, theme, life) {
     '" fill-opacity=".05" stroke="' +
     palette.body +
     '" stroke-opacity=".58" stroke-width="1.5"/>';
-  return svg(w, h, L('Colony life', '群落生活'), resourceGlyphDefs + frame + b);
+  return svg(w, h, L("text.colony-life"), resourceGlyphDefs + frame + b);
 }
 
 const portrait = readFileSync(

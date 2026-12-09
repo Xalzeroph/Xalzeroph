@@ -7,7 +7,7 @@ const kindIndex = new Map(giftKinds.map((c, i) => [c[0], i]));
 export const resourceKinds = (inventory) =>
   giftKinds
     .filter((c) => inventory[c[0]]?.count > 0)
-    .map((c) => ({ kind: c[0], label: c[2], ...inventory[c[0]] }));
+    .map((c) => ({ kind: c[0], ...inventory[c[0]] }));
 function resourceEvidence(history, date, activeSources) {
   const prior = history?.date === date ? history.baseline : history?.next,
     exposure = {},

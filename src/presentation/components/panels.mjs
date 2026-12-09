@@ -1,5 +1,5 @@
 import {
-  T,
+  msg,
   num,
   fmt,
   esc,
@@ -35,15 +35,15 @@ export function createPanelRenderer(model, assets) {
       { w, p, t, ty, g, inner } = d,
       tot = R.reduce((a,r)=>({stars:a.stars+Number(r.stars||0),forks:a.forks+Number(r.forks||0),subscribers:a.subscribers+Number(r.subscribers||0)}),{stars:0,forks:0,subscribers:0});
     const metrics = [
-      ['Stars', '星标', tot.stars],
-      ['Forks', '派生', tot.forks],
-      ['Watchers', '订阅', tot.subscribers],
+      ["text.stars", tot.stars],
+      ["text.forks.5a02ae4d", tot.forks],
+      ["text.watchers", tot.subscribers],
     ];
     let y = ty.number + g.close,
       b = '';
     metrics.forEach(
-      ([en, zh, v], i) =>
-        (b += sectionMetric(d, p + (inner * (i + 0.5)) / 3, y, num(v), T(l, en, zh))),
+      ([label, v], i) =>
+        (b += sectionMetric(d, p + (inner * (i + 0.5)) / 3, y, num(v), msg(l, label))),
     );
     y += ty.label + g.close + g.group;
     y += ty.heading + g.group;
@@ -52,11 +52,10 @@ export function createPanelRenderer(model, assets) {
       d,
       l,
       y,
-      T(l, 'Source repository stars, forks and watchers', '源仓库星标、派生与订阅'),
-      T(
+      msg(l, "text.source-repository-stars-forks-and-watchers"),
+      msg(
         l,
-        'All source repositories share one linear scale. Square columns: stars; cylinders: forks; pyramids: watchers.',
-        '所有源仓库共用线性刻度。方柱表示星标，圆柱表示派生，棱锥表示订阅。',
+        "text.all-source-repositories-share-one-linear-scale-square",
       ),
     );
     b += head.b;
@@ -66,9 +65,9 @@ export function createPanelRenderer(model, assets) {
       gap = g.gutter,
       cardW = (inner - (groups - 1) * gap) / groups;
     const measures = [
-      ['stars', 'Stars', '星标'],
-      ['forks', 'Forks', '派生'],
-      ['subscribers', 'Watch', '订阅'],
+      ['stars', "text.stars"],
+      ['forks', "text.forks.5a02ae4d"],
+      ['subscribers', "text.watch"],
     ];
     const maxCount = Math.max(1, ...R.flatMap((r) => measures.map(([k]) => Number(r[k] || 0)))),
       height = ty.title * 3;
@@ -97,7 +96,7 @@ export function createPanelRenderer(model, assets) {
           b += line(railLeft,yy,railRight,yy,t.line,editorialMaterial.stroke/2,editorialMaterial.innerOpacity) +
             text(railLeft,yy-g.fine,num(value),ty.small,t.muted);
         }
-        for (const [j, [k, en, zh]] of measures.entries()) {
+        for (const [j, [k, label]] of measures.entries()) {
           const xx = x + (j - 1) * cardW * 0.27,
             v = Number(r[k] || 0),
             h = (height * v) / axisMax,
@@ -152,14 +151,14 @@ export function createPanelRenderer(model, assets) {
               '" stroke="' +
               t.line +
               '" stroke-width=".8"/>';
-          if (v) b += dataMark(xx,r.name+' · '+T(l,en,zh)+' · '+num(v),mark);
+          if (v) b += dataMark(xx,r.name+' · '+msg(l,label)+' · '+num(v),mark);
           else b += line(xx - 12, base, xx + 12, base, t.line, 0.8, 0.5);
           b +=
             text(xx, base + ty.label + g.close, num(v), ty.label, t.ink, {
               anchor: 'middle',
               weight: 600,
             }) +
-            text(xx, base + ty.label + g.close + g.noteLead, T(l, en, zh), ty.small, t.muted, {
+            text(xx, base + ty.label + g.close + g.noteLead, msg(l, label), ty.small, t.muted, {
               anchor: 'middle',
             });
         }
@@ -169,7 +168,7 @@ export function createPanelRenderer(model, assets) {
     return svg(
       w,
       Math.ceil(y + g.close),
-      T(l, 'Repository impact', '仓库影响'),
+      msg(l, "text.repository-impact"),
       b,
     );
   }
@@ -180,16 +179,15 @@ export function createPanelRenderer(model, assets) {
       langs = D.languages.map(v => ({...v, percent: total ? 100 * v.bytes / total : 0})),
       palette = D.visualModel.languageColorAuthority.colors;
     const h = measureText(d, l, ty.heading + g.close,
-      T(l, 'Programming languages', '编程语言'),
-      T(l, 'Each 3D sector spans its share of source bytes. Outer ticks mark 5% intervals; colors use GitHub Linguist pigments.',
-        '三维扇区圆心角对应源码字节占比，外环每格为 5%，材质基色采用 GitHub Linguist。'));
+      msg(l, "text.programming-languages"),
+      msg(l, "text.each-3d-sector-spans-its-share-of-source"));
     let b = h.b, y = h.y + g.close;
     if (total) {
       const [iw, ih] = artworkBox('composition', w, mobile, inner);
       b += image(await png('composition', theme, mobile ? 'mobile' : 'desktop'), (w - iw) / 2, y, iw, ih);
       const cy = y + ih / 2, label = num(total),
         readout = Math.min(ty.title, iw * .19 / labelUnits(label)),
-        caption = T(l,'Source bytes','源码字节'),
+        caption = msg(l,"text.source-bytes"),
         captionSize = Math.min(ty.small, iw * .19 / labelUnits(caption));
       b += text(w / 2, cy, label, readout, t.ink, {anchor:'middle',weight:650}) +
         text(w / 2, cy + captionSize * 1.3, caption, captionSize, t.muted, {anchor:'middle'});
@@ -224,13 +222,12 @@ export function createPanelRenderer(model, assets) {
         text(x + cw-g.close, yy, share(v), ty.note, t.muted, {anchor:'end',weight:600});
     }
     y += Math.ceil(langs.length / cols)*g.labelLead + g.close;
-    return svg(w, Math.ceil(y), T(l, 'Programming languages', '编程语言'), b);
+    return svg(w, Math.ceil(y), msg(l, "text.programming-languages"), b);
   }
   function topicAtlas(rows, l, theme, mobile, quoteDepth) {
     const d = design(theme, mobile, 'knowledge', quoteDepth), { w, p, t, ty, g, inner } = d;
     const m = measureText(d, l, ty.heading + g.close, detailLabel(l, 'knowledge'),
-      T(l, 'Additional inferred topics grouped by their associated source repositories. These are associations, not expertise scores.',
-        '按关联源仓库分组的其余推断研究主题。关联不代表能力评分。'));
+      msg(l, "text.additional-inferred-topics-grouped-by-their-associated-source"));
     let y = m.y, b = m.b;
     for (const [key, group] of grouped(rows, v => v.repositories.slice().sort().join(' · '))) {
       const count = new Set(group[0].repositories).size;
@@ -244,7 +241,7 @@ export function createPanelRenderer(model, assets) {
           dot(cx, y - ty.note * .32, marker * .72, t.accent) +
           dot(cx-marker*.22, y-ty.note*.32-marker*.25, marker*.22, t.strong, editorialMaterial.cornerOpacity);
       }
-      b += text(p + 3*marker*count + g.close, y, T(l, 'Associated repositories: ', '关联仓库：') + num(count), ty.note, t.accent, {weight:650});
+      b += text(p + 3*marker*count + g.close, y, msg(l, "text.associated-repositories") + num(count), ty.note, t.accent, {weight:650});
       y += g.noteLead;
       b += labelLines(names, p, y, ty.note, t.muted, g.noteLead);
       y += Math.max(1, names.length)*g.noteLead + g.close;
@@ -275,10 +272,9 @@ export function createPanelRenderer(model, assets) {
       l,
       ty.heading + 15,
       r.name,
-      T(
+      msg(
         l,
-        'Dependencies listed in project files, grouped by ecosystem.',
-        '按技术生态展示项目文件中声明的依赖。',
+        "text.dependencies-listed-in-project-files-grouped-by-ecosystem",
       ),
     );
     let y = m.y,
@@ -295,8 +291,8 @@ export function createPanelRenderer(model, assets) {
     for (const [ecosystem, names] of byEcosystem) {
       const label =
         ecosystem === 'oci'
-          ? T(l, 'OCI images', 'OCI 镜像')
-          : ecosystem || T(l, 'Other dependencies', '其他依赖');
+          ? msg(l, "text.oci-images")
+          : ecosystem || msg(l, "text.other-dependencies");
       b += text(p, y + ty.note, label, ty.note, t.muted, { weight: 650 });
       y += ty.note + g.close;
       const words = [...names].sort().map((v) => ({
@@ -350,7 +346,7 @@ export function createPanelRenderer(model, assets) {
       b += text(
         w / 2,
         y + ty.note,
-        T(l, 'No dependencies found', '未发现依赖项'),
+        msg(l, "text.no-dependencies-found"),
         ty.note,
         t.muted,
         { anchor: 'middle' },
@@ -371,34 +367,33 @@ export function createPanelRenderer(model, assets) {
       d,
       l,
       ty.heading + g.close,
-      T(l, 'Workflow status', '工作流状态'),
-      T(l, 'Observed completed runs and their outcomes, not the lifetime success rate.', '已观测的完成运行及其结果，不代表历史全部运行的成功率。'),
+      msg(l, "text.workflow-status"),
+      msg(l, "text.observed-completed-runs-and-their-outcomes-not-the"),
     );
     let y = m.y + ty.number,
       b = m.b;
     const H = P.analytics.workflowHealth;
     const values = [
-      [num(H.repositoriesObserved), 'Observed repositories', '已观测仓库'],
-      [num(H.completed), 'Completed runs', '已完成运行'],
-      [num(H.successes), 'Successful', '成功'],
-      [num(H.failures), 'Failed', '失败'],
-      [num(Math.max(0, H.completed - H.successes - H.failures)), 'Other outcomes', '其他结果'],
+      [num(H.repositoriesObserved), "text.observed-repositories"],
+      [num(H.completed), "text.completed-runs"],
+      [num(H.successes), "text.successful.6e73a0a5"],
+      [num(H.failures), "text.failed.eab67408"],
+      [num(Math.max(0, H.completed - H.successes - H.failures)), "text.other-outcomes"],
       [
         H.successRate == null ? '—' : (100 * H.successRate).toFixed(1) + '%',
-        'Success rate',
-        '成功率',
+        "text.success-rate",
       ],
     ];
     const mc = mobile ? 2 : 3,
       step = ty.number + ty.label + g.close + g.group;
     values.forEach(
-      ([v, en, zh], i) =>
+      ([v, label], i) =>
         (b += sectionMetric(
           d,
           p + (inner * ((i % mc) + 0.5)) / mc,
           y + Math.floor(i / mc) * step,
           v,
-          T(l, en, zh),
+          msg(l, label),
         )),
     );
     y +=
@@ -407,7 +402,7 @@ export function createPanelRenderer(model, assets) {
       g.group +
       Math.ceil(ty.label * 0.25) +
       g.close;
-    return svg(w, Math.ceil(y), T(l, 'Workflow status', '工作流状态'), b);
+    return svg(w, Math.ceil(y), msg(l, "text.workflow-status"), b);
   }
 
   function typedRelations(l, theme, mobile, quoteDepth) {
@@ -425,11 +420,10 @@ export function createPanelRenderer(model, assets) {
       d,
       l,
       ty.heading + g.close,
-      T(l, 'Shared dependencies', '共同依赖'),
-      T(
+      msg(l, "text.shared-dependencies"),
+      msg(
         l,
-        'Each labeled bus groups repositories that declare the same package. Terminals show membership, not dependency strength.',
-        '每组总线对应一个共同声明的依赖包，接点表示声明它的仓库，不表示依赖强度。',
+        "text.each-labeled-bus-groups-repositories-that-declare-the",
       ),
     );
     let y = m.y,
@@ -438,7 +432,7 @@ export function createPanelRenderer(model, assets) {
       b += text(
         w / 2,
         y + ty.note,
-        T(l, 'No shared dependencies found', '未发现共同依赖'),
+        msg(l, "text.no-shared-dependencies-found"),
         ty.note,
         t.muted,
         { anchor: 'middle' },
@@ -448,7 +442,7 @@ export function createPanelRenderer(model, assets) {
     b += '<defs>' + metalGradient('dependency-alloy', t.accent) + '</defs>';
     for (const [key, sources] of shared) {
       const names = [...sources].sort();
-      const countLabel = num(names.length) + ' ' + T(l,'repositories','个仓库');
+      const countLabel = num(names.length) + ' ' + msg(l,"text.repositories.d90ac768");
       const countW = labelUnits(countLabel) * ty.note + g.close;
       const lines = split(key, (inner - countW - g.close) / ty.label, labelUnits);
       b += labelLines(lines, p, y + ty.label, ty.label, t.ink, g.labelLead, {weight:650}) +
@@ -483,7 +477,7 @@ export function createPanelRenderer(model, assets) {
       y += g.close;
     }
     if (P.projectGraph.repositoryDependencies.length) {
-      b += text(p,y+ty.label,T(l,'Declared repository dependencies','已声明的仓库依赖'),ty.label,t.ink,{weight:650});
+      b += text(p,y+ty.label,msg(l,"text.declared-repository-dependencies"),ty.label,t.ink,{weight:650});
       y+=g.labelLead+g.close;
     }
     for (const edge of P.projectGraph.repositoryDependencies) {
@@ -491,7 +485,7 @@ export function createPanelRenderer(model, assets) {
       b += labelLines(ls, p, y + ty.label, ty.label, t.ink, g.labelLead);
       y += ls.length * g.labelLead + g.close;
     }
-    return svg(w, Math.ceil(y + g.close), T(l, 'Shared dependencies', '共同依赖'), b);
+    return svg(w, Math.ceil(y + g.close), msg(l, "text.shared-dependencies"), b);
   }
 
   function sourceReferencePanel(l, theme, mobile, node, quoteDepth) {
@@ -501,11 +495,10 @@ export function createPanelRenderer(model, assets) {
       d,
       l,
       ty.heading + g.close,
-      T(l, 'Source code structure', '源码结构'),
-      T(
+      msg(l, "text.source-code-structure"),
+      msg(
         l,
-        'Rows are importing directories; columns are referenced directories. Filled contact area ∝ resolved references within each matrix.',
-        '行表示引用来源目录，列表示目标目录。填色接点面积与本矩阵中的已解析引用次数成正比。',
+        "text.rows-are-importing-directories-columns-are-referenced-directories",
       ),
     );
     let y = m.y,
@@ -529,7 +522,7 @@ export function createPanelRenderer(model, assets) {
           '/' +
           num(total) +
           ' ' +
-          T(l, 'resolved references', '已解析引用'),
+          msg(l, "text.resolved-references"),
         inner / ty.note,
       );
       b += labelLines(notes, p, y + ty.note, ty.note, t.muted, g.noteLead);
@@ -596,7 +589,7 @@ export function createPanelRenderer(model, assets) {
         y += ty.small + g.close;
         for (const ls of [
           split(
-            T(l, 'Columns (targets): ', '列（目标）：') +
+            msg(l, "text.columns-targets") +
               names.map((n, i) => i + 1 + ' ' + n).join(' · '),
             inner / ty.note,
           ),
@@ -608,7 +601,7 @@ export function createPanelRenderer(model, assets) {
         b += text(
           p,
           y + ty.note,
-          T(l, 'No resolved references between directories', '未发现已解析的跨目录引用'),
+          msg(l, "text.no-resolved-references-between-directories"),
           ty.note,
           t.muted,
         );
@@ -620,18 +613,18 @@ export function createPanelRenderer(model, assets) {
       b += text(
         w / 2,
         y + ty.note,
-        T(l, 'Source code scan unavailable', '暂无源码扫描结果'),
+        msg(l, "text.source-code-scan-unavailable"),
         ty.note,
         t.muted,
         { anchor: 'middle' },
       );
       y += ty.note + g.close;
     }
-    return svg(w, Math.ceil(y + g.close), T(l, 'Module references', '模块引用关系'), b);
+    return svg(w, Math.ceil(y + g.close), msg(l, "text.module-references"), b);
   }
   function historyOverview(l, theme, mobile, kind = 'repositories', quoteDepth) {
     const domain = kind === 'community' ? 'impact' : kind === 'topics' ? 'knowledge' : 'evolution';
-    const title = kind === 'community' ? T(l, 'Community history', '社区历史') : kind === 'topics' ? T(l, 'Research topic history', '研究主题历史') : T(l, 'Project history', '项目发展历史');
+    const title = kind === 'community' ? msg(l, "text.community-history") : kind === 'topics' ? msg(l, "text.research-topic-history") : msg(l, "text.project-history");
     const d = design(theme, mobile, domain, quoteDepth),
       { w, p, t, ty, g, inner } = d;
     const m = measureText(
@@ -639,15 +632,15 @@ export function createPanelRenderer(model, assets) {
       l,
       ty.heading + g.close,
       title,
-      T(l, 'Each dot is an observed snapshot; missing dates are not interpolated.', '每个点代表一次实际快照，缺失日期不插值。'),
+      msg(l, "text.each-dot-is-an-observed-snapshot-missing-dates"),
     );
     let y = m.y,
       b = m.b;
     const fields = kind === 'community'
-      ? [['followers', 'Followers', '关注者']]
+      ? [['followers', "text.followers"]]
       : kind === 'topics'
-        ? [['topicCount', 'Research topics', '研究主题'], ['languageCount', 'Languages', '编程语言']]
-        : [['repos', 'Source repositories', '源码仓库'], ['releases', 'Releases', '版本发布']];
+        ? [['topicCount', "text.research-topics"], ['languageCount', "text.languages"]]
+        : [['repos', "text.source-repositories.125de15d"], ['releases', "text.releases"]];
     const history = observedHistory.filter((v) => Number.isFinite(Date.parse(v.date)));
     if (!history.length)
       return svg(w, Math.ceil(y + g.close), title, b);
@@ -661,12 +654,12 @@ export function createPanelRenderer(model, assets) {
       first === last
         ? (left + right) / 2
         : left + ((right - left) * (Date.parse(v) - first)) / span;
-    for (const [key, en, zh] of fields) {
+    for (const [key, label] of fields) {
       const samples = history.filter((v) => Number.isFinite(v[key]));
       if (!samples.length) continue;
       const max = Math.max(1, ...samples.map((v) => v[key])),
         latest = samples.at(-1)[key];
-      b += text(p, y + ty.label, T(l, en, zh), ty.label, t.ink, { weight: 600 });
+      b += text(p, y + ty.label, msg(l, label), ty.label, t.ink, { weight: 600 });
       b += text(w - p, y + ty.label, num(latest), ty.title, t.accent, {
         anchor: 'end',
         weight: 650,
@@ -705,10 +698,9 @@ export function createPanelRenderer(model, assets) {
       d,
       l,
       y,
-      T(l, 'Repository history and releases', '仓库历史与版本发布'),
-      T(l, 
-        'Line endpoints: creation and latest push. Diamonds: releases. A line does not imply continuous activity.',
-        '线段两端为创建和最近推送日期，菱形为版本发布；线段不代表持续活跃。',
+      msg(l, "text.repository-history-and-releases"),
+      msg(l,
+        "text.line-endpoints-creation-and-latest-push-diamonds-releases",
       ),
     );
     b += lifecycleHeader.b;
@@ -773,10 +765,10 @@ export function createPanelRenderer(model, assets) {
       A = P.analytics;
     const rows = [
       [
-        T(l, 'Community', '社区'),
+        msg(l, "text.community"),
         [
-          [I.followers, 'Followers', '关注者'],
-          [I.following, 'Following', '正在关注'],
+          [I.followers, "text.followers"],
+          [I.following, "text.following"],
         ],
       ],
     ];
@@ -785,12 +777,12 @@ export function createPanelRenderer(model, assets) {
     for (const [name, items] of rows) {
       b += text(p, y, name, ty.heading, t.ink, { weight: 650 });
       y += ty.number + g.group;
-      for (const [i, [v, en, zh]] of items.entries())
-        b += sectionMetric(d, p + (inner * (i + 0.5)) / items.length, y, num(v), T(l, en, zh));
+      for (const [i, [v, label]] of items.entries())
+        b += sectionMetric(d, p + (inner * (i + 0.5)) / items.length, y, num(v), msg(l, label));
       y += ty.label + g.close + g.close;
       y += ty.heading + g.close;
     }
-    return svg(w, Math.ceil(y - g.headingLead + g.close), T(l, 'Community', '社区'), b);
+    return svg(w, Math.ceil(y - g.headingLead + g.close), msg(l, "text.community"), b);
   }
 
   const dataPanel = (kind, l, theme, mobile, domain, quoteDepth) =>

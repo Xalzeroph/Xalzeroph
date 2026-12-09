@@ -1,11 +1,11 @@
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
-import { T } from '../svg/primitives.mjs';
+import { msg, localeDirection } from '../typography/messages.ts';
 import { disclosureFrame, groupBoundary, editorialMark } from './markup.mjs';
 
 // Branches own disclosure and semantic hierarchy; native leaves own their artwork.
-export function contentBranch(en, zh, children, open = true, role = null, count = null) {
+export function contentBranch(message, children, open = true, role = null, count = null) {
   const parts = (Array.isArray(children) ? children : [children]).filter(Boolean);
-  return parts.length ? { en, zh, open, role, count, children: parts } : null;
+  return parts.length ? { message, open, role, count, children: parts } : null;
 }
 
 // Emit markup and its semantic source ranges together, without reparsing chapter HTML.
@@ -13,9 +13,13 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
   const chunks = [];
   const fragments = [];
   let offset = 0;
+  const rtl = localeDirection(locale) === 'rtl';
   const write = (value) => {
-    chunks.push(value);
-    offset += value.length;
+    const projected = rtl
+      ? value.replace(/<(p|div|sub|summary|td|th|li|h[1-6])\b(?![^>]*\bdir=)/g, '<$1 dir="auto"')
+      : value;
+    chunks.push(projected);
+    offset += projected.length;
   };
   const fragment = (value, context) => {
     const start = offset;
@@ -38,7 +42,7 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
     const grouped = node.children.some(child => typeof child === 'object');
     const role = node.role ?? (context.depth === 0 ? 'branch' : null);
     const mark = role && context.domain ? editorialMark(context.domain, role) : '';
-    const [start, end] = disclosureFrame(T(locale, node.en, node.zh), node.open, mark,
+    const [start, end] = disclosureFrame(msg(locale, node.message), node.open, mark,
       grouped || context.depth === 0 || Boolean(node.role) || node.count != null, node.count);
     write(start);
     if (grouped) write(groupBoundary[0]);
@@ -64,7 +68,7 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
   for (const [i, section] of PROFILE_SECTIONS.entries()) {
     const owner = { ...context(section.id), domain: section.domain };
     block(() => write('<a name="' + section.id + '"></a>'));
-    block(() => fragment(chapterHeading(i + 1, section[locale], locale, section.id), {
+    block(() => fragment(chapterHeading(i + 1, msg(locale, section.message), locale, section.id), {
       ...owner, chapter: section,
     }));
     const children = sections[section.id].filter(Boolean);

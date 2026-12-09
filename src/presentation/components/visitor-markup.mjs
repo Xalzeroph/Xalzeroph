@@ -1,11 +1,11 @@
-import { T, esc } from '../svg/primitives.mjs';
+import { msg, esc } from '../svg/primitives.mjs';
 import { picture } from '../readme/markup.mjs';
 import { interactionCatalog, reactionLabels, subtitle } from '../../domain/visitor/state.mjs';
-const t = (l, en, zh) => T(l, en, zh);
+
 const byKind = new Map(interactionCatalog.map((c) => [c[0], c]));
 const label = (l, k) => {
   const c = byKind.get(k);
-  return c ? c[2].split(' / ')[l === 'en' ? 0 : 1] : k;
+  return c ? msg(l, c[2]) : k;
 };
 const reactions = (values) =>
   Object.entries(reactionLabels)
@@ -13,11 +13,11 @@ const reactions = (values) =>
     .map(([k, v]) => v[0] + ' ' + values[k])
     .join(' · ');
 const invitations = [
-  ['food', 'Feed', '投喂'],
-  ['toy', 'Play', '玩耍'],
-  ['keepsake', 'Gift', '赠礼'],
-  ['affection', 'Pet', '摸摸'],
-  ['book', 'Share', '分享'],
+  ['food', "text.feed"],
+  ['toy', "text.play"],
+  ['keepsake', "text.gift"],
+  ['affection', "text.pet"],
+  ['book', "text.share"],
 ];
 export function traceFeedback(world) {
   const w = world.worlds[0],
@@ -37,22 +37,19 @@ export function traceFeedback(world) {
   return out;
 }
 export function traceEntries(l, s) {
-  const L = (a, b) => t(l, a, b),
-    count = L(
-      s.comments + ' ' + (s.comments === 1 ? 'comment' : 'comments'),
-      s.comments + ' 条留言',
-    );
+  const L = (key, params) => msg(l, key, params),
+    count = L("trace.comments", { count: s.comments });
   const out = [
     {
       key: 'intro',
-      title: L('Living Traces', '生命印记'),
-      description: subtitle[l],
+      title: L("text.living-traces"),
+      description: msg(l, subtitle),
       count,
       reactions: reactions(s.issueReactions),
-      action: L('Leave a comment', '留言'),
-      invitations: invitations.map(([kind, en, zh]) => ({ kind, label: L(en, zh) })),
-      inviteLabel: L('Interact through comments', '通过留言互动'),
-      empty: s.recent.length ? '' : L('Leave the first trace.', '留下第一份印记。'),
+      action: L("text.leave-a-comment"),
+      invitations: invitations.map(([kind, key]) => ({ kind, label: L(key) })),
+      inviteLabel: L("text.interact-through-comments"),
+      empty: s.recent.length ? '' : L("text.leave-the-first-trace"),
     },
   ];
   for (const c of s.recent) {
@@ -65,41 +62,38 @@ export function traceEntries(l, s) {
         label(l, kind) +
         ' · ' +
         {
-          placed: L('placed', '已放置'),
-          visited: L('discovered', '已发现'),
-          worn: L('worn', '已穿戴'),
-          consumed: L('consumed', '已消耗'),
+          placed: L("text.placed"),
+          visited: L("text.discovered"),
+          worn: L("text.worn"),
+          consumed: L("text.consumed"),
         }[status],
     }));
     const pendingGifts = kinds
       .filter((k) => byKind.get(k)?.[3] === 'gift' && !feedback.some((f) => f.kind === k))
       .map((k) => label(l, k));
-    const parts = [gifts.length ? L('Gift: ', '赠礼：') + gifts.join(' / ') : '', ...topics].filter(
+    const parts = [gifts.length ? L("text.gift.97b4f9ad") + gifts.join(' / ') : '', ...topics].filter(
       Boolean,
     );
-    const summary = parts.length ? parts.join(' · ') : L('Joined the conversation', '参与交流');
+    const summary = parts.length ? parts.join(' · ') : L("text.joined-the-conversation");
     const related = [
-      c.attachments ? L(c.attachments + ' attachment(s)', c.attachments + ' 个附件') : '',
+      c.attachments ? L("trace.attachments", { count: c.attachments }) : '',
       c.tasks?.total
-        ? L(
-            c.tasks.done + '/' + c.tasks.total + ' tasks',
-            c.tasks.done + '/' + c.tasks.total + ' 项完成',
-          )
+        ? L("trace.tasks", c.tasks)
         : '',
-      c.replies?.length ? L('Reply to ', '回复 ') + c.replies.map((id) => '#' + id).join(', ') : '',
+      c.replies?.length ? L("text.reply-to") + c.replies.map((id) => '#' + id).join(', ') : '',
     ].filter(Boolean);
     out.push({
       key: 'comment-' + c.id,
       id: c.id,
       actor: c.actor,
-      login: c.login ?? L('Visitor', '访客'),
+      login: c.login ?? L("text.visitor"),
       profile: c.login ? 'https://github.com/' + encodeURIComponent(c.login) : '',
-      owner: c.owner ? L('Author', '作者') : '',
-      date: c.at.slice(0, 10) + (c.updated !== c.at ? L(' · edited', ' · 已编辑') : ''),
+      owner: c.owner ? L("text.author") : '',
+      date: c.at.slice(0, 10) + (c.updated !== c.at ? L("text.edited") : ''),
       summary: c.preview || [summary, ...related].join(' · '),
       context: c.preview
         ? [
-            pendingGifts.length ? L('Gift: ', '赠礼：') + pendingGifts.join(' / ') : '',
+            pendingGifts.length ? L("text.gift.97b4f9ad") + pendingGifts.join(' / ') : '',
             ...topics,
             ...related,
           ]
@@ -107,13 +101,13 @@ export function traceEntries(l, s) {
             .join(' · ')
         : '',
       feedback,
-      feedbackLabel: L('Simulated', '模拟'),
+      feedbackLabel: L("text.simulated"),
       reactions: reactions(c.reactions),
-      action: L('Reply ↗', '回复 ↗'),
+      action: L("text.reply"),
     });
   }
   if (s.comments > s.recent.length)
-    out.push({ key: 'more', action: L('View all comments ↗', '查看全部留言 ↗') });
+    out.push({ key: 'more', action: L("text.view-all-comments") });
   return out;
 }
 // Shared semantic tile partition. HTML percentages and SVG coordinates

@@ -1,7 +1,8 @@
 import { roundDecimal } from '../../core/numeric.ts';
 import { frameContour, PROFILE_FRAME_STYLE, nativeReadingWidth } from '../visual-policy.mjs';
-import { esc, num, date, T } from '../typography/format.ts';
-import { units, split, labelUnits } from '../typography/measure.ts';
+import { esc, num, date } from '../typography/format.ts';
+import { msg } from '../typography/messages.ts';
+import { units, split, labelUnits, textDirection } from '../typography/measure.ts';
 const fmt = (x) => roundDecimal(x, 2);
 const themes = {
   dark: {
@@ -39,7 +40,7 @@ function domainTheme(theme, domain) {
   return pair ? { ...themes[theme], accent: pair[0], alt: pair[1], tertiary: pair[2] ?? themes[theme].muted } : themes[theme];
 }
 const face =
-  '-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, Arial, sans-serif';
+  '-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans, Noto Sans CJK SC, Noto Sans Arabic, Microsoft YaHei, Arial, sans-serif';
 const serif = face;
 // Source units are derived from effective GitHub reading widths, not from each panel independently.
 const referenceGeometry = mobile => mobile ? {source:680, reading:360} : {source:1200, reading:760};
@@ -78,8 +79,13 @@ const rhythm = (mobile) => {
 };
 const script =
   'Snell Roundhand, Segoe Script, URW Chancery L, Apple Chancery, Brush Script MT, cursive';
-const text = (x, y, s, size, fill, opt = {}) =>
-  '<text x="' +
+const text = (x, y, s, size, fill, opt = {}) => {
+  const rtl = textDirection(s) === 'rtl';
+  const physicalAnchor = opt.anchor || 'start';
+  const anchor = rtl && physicalAnchor !== 'middle'
+    ? physicalAnchor === 'start' ? 'end' : 'start'
+    : physicalAnchor;
+  return '<text x="' +
   fmt(x) +
   '" y="' +
   fmt(y) +
@@ -92,8 +98,9 @@ const text = (x, y, s, size, fill, opt = {}) =>
   '" font-weight="' +
   (opt.weight || 400) +
   '" font-variant-numeric="tabular-nums" text-anchor="' +
-  (opt.anchor || 'start') +
+  anchor +
   '"' +
+  (rtl ? ' direction="rtl" unicode-bidi="isolate"' : '') +
   (opt.spacing ? ' letter-spacing="' + opt.spacing + '"' : '') +
   (opt.length ? ' textLength="' + fmt(opt.length) + '" lengthAdjust="spacingAndGlyphs"' : '') +
   (opt.italic ? ' font-style="italic"' : '') +
@@ -105,6 +112,7 @@ const text = (x, y, s, size, fill, opt = {}) =>
   '>' +
   esc(s) +
   '</text>';
+};
 // Data marks expose their authored horizontal coordinate to the habitat
 // planner. The coordinate is metadata, not a new graphical obstruction.
 const dataMark = (x, label, body) =>
@@ -300,7 +308,10 @@ function sectionMetric(d, x, y, v, label, sub = '') {
   return b;
 }
 function fitText(x, y, v, size, color, max, opt = {}) {
-  return text(x, y, v, size, color, { ...opt, length: labelUnits(v) * size > max ? max : undefined });
+  const width = labelUnits(v) * size;
+  if (width > max && textDirection(v) === 'rtl')
+    return text(x, y, v, size * max / width, color, opt);
+  return text(x, y, v, size, color, { ...opt, length: width > max ? max : undefined });
 }
 const nativePalette = {
   light: {
@@ -478,7 +489,7 @@ export {
   esc,
   num,
   date,
-  T,
+  msg,
   fmt,
   themes,
   domainTheme,

@@ -1,4 +1,4 @@
-import { T } from './typography/format.ts';
+import { msg } from './typography/messages.ts';
 import { HUB_TYPES, createHubPresentation } from './hub-model.mjs';
 const grouped = (rows, key) => {
   const m = new Map();
@@ -14,26 +14,26 @@ const paginate = (rows, size) =>
     rows.slice(i * size, (i + 1) * size),
   );
 const detailTitles = {
-  knowledge: ['More research topics', '更多研究主题'],
-  manifests: ['Project dependencies', '项目依赖'],
-  prs: ['Pull request history', 'PR 历史'],
-  events: ['More milestones', '其他里程碑'],
+  knowledge: "text.more-research-topics",
+  manifests: "text.project-dependencies",
+  prs: "text.pull-request-history",
+  events: "text.more-milestones",
 };
 const detailStem = (id, l, i) => 'detail-' + id + '-' + l + '-' + (i + 1);
-const detailLabel = (l, id) => T(l, ...detailTitles[id]);
+const detailLabel = (l, id) => msg(l, detailTitles[id]);
 const workTypes = [
-  ['publication', 'Papers', '论文'],
-  ['project', 'Repositories', '代码仓库'],
-  ...HUB_TYPES.map(([kind, en, zh]) => [kind, en, zh]),
-  ['writing', 'Writing', '文章'],
+  ['publication', "text.papers"],
+  ['project', "text.repositories.eaade9e4"],
+  ...HUB_TYPES.map(([kind, label]) => [kind, label]),
+  ['writing', "text.writing"],
 ];
 const detailIds = ['knowledge', 'manifests'];
 export const repositoryTypes = [
-  ['original', 'Sources', '源仓库'],
-  ['forked', 'Forks', '派生仓库'],
-  ['infrastructure', 'Infrastructure', '基础设施'],
+  ['original', "text.sources"],
+  ['forked', "text.forks"],
+  ['infrastructure', "text.infrastructure"],
 ];
-export const pinnedRepositoryLabel = ['Pinned', '置顶'];
+export const pinnedRepositoryLabel = "text.pinned";
 
 export { grouped, detailStem, detailLabel, detailIds, workTypes };
 

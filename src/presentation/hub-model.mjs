@@ -2,9 +2,9 @@
 // The platform adapters consume these facts; neither recomputes Hub metrics.
 export const HUB_TYPES = Object.freeze(
   [
-    ['model', 'Models', '模型', 'models'],
-    ['dataset', 'Datasets', '数据集', 'datasets'],
-    ['space', 'Spaces', '交互空间', 'spaces'],
+    ['model', "text.models", 'models'],
+    ['dataset', "text.datasets", 'datasets'],
+    ['space', "text.spaces.814971bf", 'spaces'],
   ].map(Object.freeze),
 );
 const semantic = new Set([
@@ -34,14 +34,14 @@ function addTuple(map, tuple) {
   map.set(JSON.stringify(tuple), tuple);
 }
 export function createHubPresentation(portfolio) {
-  const kinds = HUB_TYPES.map((v) => v[3]),
+  const kinds = HUB_TYPES.map((v) => v[2]),
     resources = Object.fromEntries(kinds.map((k) => [k, []]));
   const facts = Object.fromEntries(kinds.map((k) => [k, Object.create(null)])),
     topics = new Map(),
     edges = new Map(),
     events = [],
     metrics = Object.fromEntries(kinds.map((k) => [k, {}]));
-  const kindByType = new Map(HUB_TYPES.map(([type, , , kind]) => [type, kind]));
+  const kindByType = new Map(HUB_TYPES.map(([type, , kind]) => [type, kind]));
   for (const item of portfolio.items) {
     const kind = kindByType.get(item.kind);
     if (!kind) continue;

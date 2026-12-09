@@ -1,6 +1,23 @@
 // Reference glyph geometry is shared by native markup and authored SVGs.
-const advance = (c: string): number =>
-  /[^\x00-\x7F]/.test(c) ? 1 : /[ilI.,' ]/.test(c) ? 0.32 : /[MW@%]/.test(c) ? 0.9 : 0.61;
+const wideScript = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+const rtlScript = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u;
+const mark = /\p{M}/u;
+const invisible = /[\p{Cf}\u200b]/u;
+const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+export function textDirection(value: unknown): 'ltr' | 'rtl' {
+  const first = String(value ?? '').match(/\p{L}/u)?.[0];
+  return first && rtlScript.test(first) ? 'rtl' : 'ltr';
+}
+const advance = (c: string): number => {
+  if (mark.test(c) || invisible.test(c)) return 0;
+  if (wideScript.test(c)) return 1;
+  const latin = c.normalize('NFD')[0];
+  const ascii = latin.charCodeAt(0);
+  if (ascii >= 32 && ascii <= 126) return labelAdvances[ascii - 32] / 1000;
+  if (rtlScript.test(c)) return .75;
+  if (/\p{Script=Cyrillic}/u.test(c)) return /\p{Lu}/u.test(c) ? .76 : .66;
+  return 1;
+};
 
 // Reference advances (1,000 units/em) from Noto Sans SemiBold 2.004,
 // U+0020–U+007E, extracted from the font's glyph metrics.
@@ -38,7 +55,7 @@ export function split(s: unknown, max: number, measure = labelUnits): string[] {
     width = 0;
   const tokens =
     String(s ?? '').match(
-      /[^\x00-\x7F][、。，．：；？！）］｝〉》」』】〕]*|[a-zA-Z0-9_.]+(?:[-/]|[ \t]+)?|[^\p{L}\p{N}]+|./gu,
+      /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}][、。，．：；？！）］｝〉》」』】〕]*|(?:(?![\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}])[\p{L}\p{M}\p{N}_.])+(?:[-/]|[ \t]+)?|[^\p{L}\p{M}\p{N}]+|./gu,
     ) || [];
   const flush = () => {
     out.push(cur.trim());
@@ -56,7 +73,7 @@ export function split(s: unknown, max: number, measure = labelUnits): string[] {
     const tokenWidth = measure(token);
     if (cur && width + tokenWidth > max) flush();
     if (tokenWidth > max) {
-      for (const ch of token) {
+      for (const { segment: ch } of graphemes.segment(token)) {
         const step = measure(ch);
         if (cur && width + step > max) flush();
         cur += ch;

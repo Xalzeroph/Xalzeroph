@@ -5,49 +5,7 @@
     "file": "README.md",
     "id": "english",
     "label": "English",
-    "hub": {
-      "sections": {
-        "identity": "Identity",
-        "knowledge": "Knowledge",
-        "systems": "Resources",
-        "relations": "Relations",
-        "evolution": "Evolution",
-        "impact": "Impact"
-      },
-      "kinds": {
-        "models": "Models",
-        "datasets": "Datasets",
-        "spaces": "Spaces"
-      },
-      "task": "Task",
-      "library": "Library",
-      "taskCategories": "Task categories",
-      "taskIds": "Specific tasks",
-      "language": "Language",
-      "modality": "Modality",
-      "format": "Format",
-      "license": "License",
-      "scale": "Scale",
-      "researchAttributes": "Research attributes from public Hub metadata.",
-      "downloads": "downloads",
-      "likes": "likes",
-      "unavailable": "Data unavailable",
-      "empty": "No public resources",
-      "publicResources": "Public models, datasets and interactive applications.",
-      "relationships": "Explicit model and dataset references.",
-      "created": "Created",
-      "updated": "Updated",
-      "eventDescription": "Creation and latest modification recorded by the Hub.",
-      "downloadsTotal": "Downloads",
-      "likesTotal": "Likes",
-      "metricsDescription": "Current Hub counters, separately by resource type.",
-      "auto": "Auto",
-      "light": "Light",
-      "dark": "Dark",
-      "nav": "Resources",
-      "source": "Public Hugging Face data",
-      "error": "Unable to load profile: "
-    }
+    "direction": "ltr"
   },
   {
     "locale": "zh",
@@ -55,48 +13,6 @@
     "file": "README.zh-CN.md",
     "id": "chinese",
     "label": "中文",
-    "hub": {
-      "sections": {
-        "identity": "身份",
-        "knowledge": "知识",
-        "systems": "资源",
-        "relations": "关系",
-        "evolution": "演化",
-        "impact": "影响"
-      },
-      "kinds": {
-        "models": "模型",
-        "datasets": "数据集",
-        "spaces": "Spaces"
-      },
-      "task": "任务",
-      "library": "框架",
-      "taskCategories": "任务类别",
-      "taskIds": "细分任务",
-      "language": "语言",
-      "modality": "模态",
-      "format": "格式",
-      "license": "许可证",
-      "scale": "规模",
-      "researchAttributes": "来自公开 Hub 元数据的研究属性。",
-      "downloads": "下载",
-      "likes": "点赞",
-      "unavailable": "数据暂不可用",
-      "empty": "暂无公开资源",
-      "publicResources": "公开模型、数据集与交互应用。",
-      "relationships": "模型与数据集的显式引用关系。",
-      "created": "创建",
-      "updated": "更新",
-      "eventDescription": "Hub 记录的创建时间与最近修改时间。",
-      "downloadsTotal": "下载量",
-      "likesTotal": "点赞量",
-      "metricsDescription": "按资源类型分别聚合的 Hub 当前统计。",
-      "auto": "自动",
-      "light": "浅色",
-      "dark": "深色",
-      "nav": "资源",
-      "source": "Hugging Face 公开数据",
-      "error": "无法读取主页："
-    }
+    "direction": "ltr"
   }
 ]

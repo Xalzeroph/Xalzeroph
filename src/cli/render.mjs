@@ -9,6 +9,7 @@ import {
 } from '../presentation/components/visitor-markup.mjs';
 import { fileURLToPath } from 'node:url';
 import { hash } from '../core/hash.ts';
+import { messageFingerprint } from '../presentation/typography/messages.ts';
 import { parseHistory } from '../core/storage.ts';
 import { contributionScene } from '../domain/contribution/route.ts';
 import { PROFILE_SECTIONS } from '../domain/profile/sections.ts';
@@ -163,7 +164,7 @@ export async function buildProfile(root) {
         jobs.push({
           name: 'living-traces-life-' + l + '-' + theme + '.svg',
           signature: signatures.traces,
-          input: hash(['colony-life', l, theme, life]),
+          input: hash(['colony-life', l, messageFingerprint(l), theme, life]),
           render: () => colonyLifeArt(l, theme, life),
         });
   const { reused, rendered } = await assets.execute(jobs, signature);

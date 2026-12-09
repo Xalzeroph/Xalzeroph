@@ -1,3 +1,4 @@
+import { localeTag, weekdays } from '../typography/messages.ts';
 import {
   svg,
   text,
@@ -12,14 +13,14 @@ import {
   fmt,
   esc,
   num,
-  T,
+  msg,
 } from '../svg/primitives.mjs';
 import { contributionScene } from '../../domain/contribution/route.ts';
 import { labelUnits } from '../typography/measure.ts';
 /** Data-specific compositions; all geometry derives from the canonical profile snapshot. */
 export function renderDataPanel(kind, D, l, theme, mobile, d) {
   const { w, p, t, ty, g, inner } = d;
-  const tr = (a, b) => T(l, a, b),
+  const tr = (key) => msg(l, key),
     n = (v) => Number(v) || 0,
     when = (v) => String(v || '').slice(0, 10),
     colors = [t.accent, t.alt, t.tertiary];
@@ -34,14 +35,14 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     attrs +
     '/>';
   if (kind === 'collaboration') {
-    const title = tr('Contributions by repository', '各仓库贡献'),
+    const title = tr("text.contributions-by-repository"),
       rows = [...D.contributions.collaboration.repositories].sort(
         (a, b) => b.total - a.total || a.repository.localeCompare(b.repository),
       ),
       fields = [
-        ['commits', 'Commits', '提交'],
-        ['pullRequests', 'Pull requests', 'PR'],
-        ['reviews', 'Reviews', '审查'],
+        ['commits', "text.commits"],
+        ['pullRequests', "text.pull-requests"],
+        ['reviews', "text.reviews"],
       ];
     const totals = fields.map(([k]) => rows.reduce((sum, r) => sum + n(r[k]), 0)),
       peakCount = Math.max(1, ...rows.map((r) => r.total)),
@@ -51,27 +52,27 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       max = 4 * step;
     let m = header(
         title,
-        tr('Observed commits, pull requests and reviews in external repositories.', '外部仓库中已观测的提交、PR 与代码审查。'),
+        tr("text.observed-commits-pull-requests-and-reviews-in-external"),
       ),
       b = m.b,
       y = m.y + ty.number;
-    fields.forEach(([k, en, zh], i) => {
+    fields.forEach(([k, label], i) => {
       const x = p + (inner * (i + 0.5)) / 3;
-      b += sectionMetric(d, x, y, num(totals[i]), tr(en, zh));
+      b += sectionMetric(d, x, y, num(totals[i]), tr(label));
       b += rect(x - ty.note * 0.35, y - ty.number * 0.85 - 7, ty.note * 0.7, 4, colors[i], 1, 2);
     });
     y += ty.label + g.close + g.section;
     const portfolio = D.contributions.collaboration.contributorPortfolio;
     const scope = [
-      [rows.length, 'Repositories', '协作仓库'],
-      [portfolio.projects.reduce((sum, project) => sum + project.mergedPullRequests, 0), 'Indexed merged PRs', '已索引的合并 PR'],
+      [rows.length, "text.repositories"],
+      [portfolio.projects.reduce((sum, project) => sum + project.mergedPullRequests, 0), "text.indexed-merged-prs"],
     ];
     if (portfolio.truncated)
-      scope.push([portfolio.searchTotal, 'Merged PR search hits · all time', '历来合并 PR 检索结果']);
+      scope.push([portfolio.searchTotal, "text.merged-pr-search-hits-all-time"]);
     y += ty.number;
     scope.forEach(
-      ([v, en, zh], i) =>
-        (b += sectionMetric(d, p + (inner * (i + 0.5)) / scope.length, y, num(v), tr(en, zh))),
+      ([v, label], i) =>
+        (b += sectionMetric(d, p + (inner * (i + 0.5)) / scope.length, y, num(v), tr(label))),
     );
     y += ty.label + g.close + g.section;
     const labelW = mobile ? inner : inner * 0.35,
@@ -81,19 +82,19 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       countsX = w - p - countW,
       barH = ty.label * 0.53;
     if (!mobile) {
-      b += text(p, y, tr('Repository', '仓库'), ty.note, t.muted, { weight: 600 });
+      b += text(p, y, tr("text.repository"), ty.note, t.muted, { weight: 600 });
       fields.forEach(
         (f, i) =>
           (b += text(
             countsX + ((i + 0.5) * countW) / 4,
             y,
-            tr(['C', 'PR', 'R'][i], ['提交', 'PR', '审查'][i]),
+            tr(["text.c", "text.pr", "text.r"][i]),
             ty.note,
             colors[i],
             { anchor: 'middle', weight: 600 },
           )),
       );
-      b += text(w - p, y, tr('Total', '合计'), ty.note, t.muted, { anchor: 'end', weight: 600 });
+      b += text(w - p, y, tr("text.total"), ty.note, t.muted, { anchor: 'end', weight: 600 });
       y += g.group;
     }
     b +=
@@ -140,14 +141,14 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
           weight: 650,
         });
         const yy = by + barH + ty.note + g.close;
-        fields.forEach(([k, en, zh], i) => {
+        fields.forEach(([k, label], i) => {
           const xx = p + (inner * i) / 3;
           b +=
             dot(xx + 4, yy - ty.note * 0.27, 3.5, colors[i]) +
             fitText(
               xx + 13,
               yy,
-              tr(['Commits', 'PRs', 'Reviews'][i], zh) + ' ' + num(r[k]),
+              tr(i === 1 ? "text.prs" : label) + ' ' + num(r[k]),
               ty.note,
               t.muted,
               inner / 3 - 16,
@@ -176,7 +177,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     return finish(title, y, b);
   }
   if (kind === 'knowledge') {
-    const title = tr('Research topics by repository', '仓库与研究主题'),
+    const title = tr("text.research-topics-by-repository"),
       repos = D.repositories.source,
       selected = new Set(D.visualModel.selection.researchSignals),
       topics = D.researchSignals
@@ -199,8 +200,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     let m = header(
         title,
         tr(
-          'Selected topics inferred from repository metadata. Filled cells indicate associations; counts are numbers of linked source repositories.',
-          '从仓库元数据推断的部分研究主题。实心格表示关联，数量为关联源仓库数。',
+          "text.selected-topics-inferred-from-repository-metadata-filled-cells",
         ),
       ),
       b = m.b,
@@ -239,23 +239,23 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       y += ty.note + Math.max(1, ...rows.map((v) => v.tech.length)) * g.noteLead + g.close;
     }
     y += g.group;
-    const scoreW = Math.max(labelUnits(tr('Repos','仓库数')), labelUnits(String(repos.length))) * ty.note + 2*g.close,
+    const scoreW = Math.max(labelUnits(tr("text.repos")), labelUnits(String(repos.length))) * ty.note + 2*g.close,
       minimumCell = ty.note + g.fine,
-      labelNeed = Math.max(labelUnits(tr('Research topic','研究主题'))*ty.note, ...topics.flatMap(({v}) =>
+      labelNeed = Math.max(labelUnits(tr("text.research-topic"))*ty.note, ...topics.flatMap(({v}) =>
         v.slug.split('-').map(word => labelUnits(word)*ty.label))) + 2*g.close,
       stacked = labelNeed + scoreW + repos.length*minimumCell > inner,
       labelW = stacked ? inner : labelNeed,
       left = stacked ? p : p + labelW,
       cellW = (w-p-scoreW-left) / Math.max(1,repos.length);
     if (stacked) {
-      b += text(p, y + ty.note, tr('Research topic','研究主题'), ty.note,t.muted,{weight:600});
+      b += text(p, y + ty.note, tr("text.research-topic"), ty.note,t.muted,{weight:600});
       y += g.noteLead;
     } else {
-      b += text(p, y + ty.note, tr('Research topic','研究主题'), ty.note,t.muted,{weight:600});
+      b += text(p, y + ty.note, tr("text.research-topic"), ty.note,t.muted,{weight:600});
     }
     repos.forEach((r,i) =>
       b += text(left+cellW*(i+.5),y+ty.note,String(i+1),ty.note,t.muted,{anchor:'middle',weight:650}));
-    b += text(w-p,y+ty.note,tr('Repos','仓库数'),ty.note,t.muted,{anchor:'end',weight:600});
+    b += text(w-p,y+ty.note,tr("text.repos"),ty.note,t.muted,{anchor:'end',weight:600});
     y += ty.note+g.close;
     for (const [i,{v,memberships}] of topics.entries()) {
       const ls = split(v.slug.replace(/-/g,' '),(labelW-2*g.close)/ty.label,labelUnits),
@@ -281,10 +281,9 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
       d,
       l,
       y,
-      tr('Technologies', '工程技术'),
+      tr("text.technologies"),
       tr(
-        'Number of source repositories associated with each technology.',
-        '各项技术关联的源码仓库数量。',
+        "text.number-of-source-repositories-associated-with-each-technology",
       ),
     );
     b += m.b;
@@ -313,33 +312,32 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     prev = D.contributions.previous,
     days = cur.days,
     previous = prev.days,
-    title = tr('Contribution history in 3D', '三维贡献历史');
+    title = tr("text.contribution-history-in-3d");
   let m = header(
       title,
       tr(
-        'Daily GitHub contributions, rendered as a 3D calendar with an animated scan.',
-        '每日 GitHub 贡献记录构成三维日历，由贪吃蛇动态遍历。',
+        "text.daily-github-contributions-rendered-as-a-3d-calendar",
       ),
     ),
     b = m.b,
     y = m.y + ty.number;
   const metrics = [
-      ['total', 'Contributions', '贡献次数'],
-      ['activeDays', 'Active days', '活跃天数'],
-      ['longestStreak', 'Longest streak', '最长连续天数'],
-      ['maxDay', 'Most in one day', '单日最高贡献'],
+      ['total', "text.contributions"],
+      ['activeDays', "text.active-days"],
+      ['longestStreak', "text.longest-streak"],
+      ['maxDay', "text.most-in-one-day"],
     ],
     cols = mobile ? 2 : 4,
     metricStep = ty.number + ty.label + g.close + g.noteLead + g.group;
   metrics.forEach(
-    ([k, en, zh], i) =>
+    ([k, label], i) =>
       (b += sectionMetric(
         d,
         p + (inner * ((i % cols) + 0.5)) / cols,
         y + Math.floor(i / cols) * metricStep,
         num(cur.summary[k]),
-        tr(en, zh),
-        tr('Previous: ', '上一周期：') + num(prev.summary[k]),
+        tr(label),
+        tr("text.previous") + num(prev.summary[k]),
       )),
   );
   y += Math.ceil(metrics.length / cols) * metricStep - ty.number + g.group;
@@ -509,11 +507,9 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
   for (const v of monthMarkers) {
     const [x, yy] = screen(v.world);
     const label =
-      l === 'zh'
-        ? Number(v.month.slice(5)) + '月'
-        : new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' }).format(
-            new Date(v.month + '-01T00:00:00Z'),
-          );
+      new Intl.DateTimeFormat(localeTag(l), { month: 'short', timeZone: 'UTC' }).format(
+        new Date(v.month + '-01T00:00:00Z'),
+      );
     b += text(x, yy + ty.small * 0.4, label, Math.min(ty.small, scale * 1.05), t.muted, {
       anchor: 'middle',
       weight: 550,
@@ -661,13 +657,13 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
   const statusY = y;
   let cumulative = 0;
   const counter = (count, sum) =>
-    tr('Visited ', '已遍历 ') +
+    tr("text.visited") +
     num(count) +
     ' / ' +
     num(active.length) +
-    tr(' active days · ', ' 个活跃日 · ') +
+    tr("text.active-days.0dcdc7f3") +
     num(sum) +
-    tr(' contributions', ' 次贡献');
+    tr("text.contributions.eb7f0a9e");
   let states = [{ start: 0, count: 0, sum: 0 }];
   active.forEach((v, i) => {
     cumulative += v.v.count;
@@ -726,8 +722,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     w / 2,
     y,
     tr(
-      'Height above base and color follow log(1 + daily contributions) · snake grows on active days',
-      '基座以上高度及色阶对应 log(1 + 日贡献量) · 贪吃蛇在活跃日增长',
+      "text.height-above-base-and-color-follow-log-1",
     ),
     ty.note,
     t.muted,
@@ -739,8 +734,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
     w / 2,
     y,
     tr(
-      'The path moves faster through inactive days. Visited bars remain visible.',
-      '动态路径加速经过无贡献日期，已访问柱体保留。',
+      "text.the-path-moves-faster-through-inactive-days-visited",
     ),
     ty.note,
     t.muted,
@@ -753,7 +747,7 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
 
 export function activityComparison(D, l, theme, mobile, d) {
   const { w, p, t, ty, g } = d;
-  const tr = (en, zh) => T(l, en, zh), n = (v) => Number(v) || 0;
+  const tr = (key) => msg(l, key), n = (v) => Number(v) || 0;
   const cur = D.contributions.current, prev = D.contributions.previous;
   const days = cur.days, previous = prev.days;
   const offset = (new Date(days[0]?.[0] || cur.from).getUTCDay() + 6) % 7;
@@ -764,10 +758,9 @@ export function activityComparison(D, l, theme, mobile, d) {
     d,
     l,
     ty.heading + g.close,
-    tr('Contribution calendars', '贡献日历'),
+    tr("text.contribution-calendars"),
     tr(
-      'Both periods use actual weekdays and the same color scale.',
-      '两个周期按实际星期排列，使用同一色阶。',
+      "text.both-periods-use-actual-weekdays-and-the-same",
     ),
   );
   let b = m.b;
@@ -781,7 +774,7 @@ export function activityComparison(D, l, theme, mobile, d) {
     b += text(
       p,
       y,
-      tr(i ? 'Previous window' : 'Current window', i ? '上一周期' : '当前周期'),
+      tr(i ? "text.previous-window" : "text.current-window"),
       ty.label,
       t.ink,
       { weight: 600 },
@@ -814,9 +807,7 @@ export function activityComparison(D, l, theme, mobile, d) {
       b += text(
         p,
         y + j * step + size * 0.76,
-        (l === 'zh'
-          ? ['一', '二', '三', '四', '五', '六', '日']
-          : ['M', 'T', 'W', 'T', 'F', 'S', 'S'])[j],
+        weekdays(l, 'narrow')[j],
         Math.min(ty.small, Math.max(9, step * 0.8)),
         t.muted,
       );
@@ -826,5 +817,5 @@ export function activityComparison(D, l, theme, mobile, d) {
       text(right, y, series.at(-1)?.[0] || '', ty.note, t.muted, { anchor: 'end' });
     y += g.group + ty.label;
   }
-  return svg(w, Math.ceil(y + g.close), tr('Contribution calendars', '贡献日历'), b);
+  return svg(w, Math.ceil(y + g.close), tr("text.contribution-calendars"), b);
 }

@@ -1,4 +1,4 @@
-import { esc, num, T } from '../svg/primitives.mjs';
+import { esc, num, msg } from '../svg/primitives.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import { nativeIconKey } from '../icons/semantics.mjs';
 import { atelierUrl, pictureSources, variantName } from '../layout/variants.mjs';
@@ -230,48 +230,48 @@ function recordCells(v, kind) {
   return [main, context];
 }
 function recordTable(groups, l, kind = 'generic', domain = '') {
-  const t = (en, zh) => T(l, en, zh),
-    column = (en, zh, { compact = false, align = 'left', valign } = {}) => ({
-      label: t(en, zh), compact, align, valign,
+  const t = (key) => msg(l, key),
+    column = (key, { compact = false, align = 'left', valign } = {}) => ({
+      label: t(key), compact, align, valign,
     });
   const layouts = {
     pr: {
       domain: 'relations',
       columns: [
-        column('Pull request', '合并请求', { valign: 'top' }),
-        column('Date', '日期', { compact: true, align: 'right' }),
+        column("text.pull-request", { valign: 'top' }),
+        column("text.date", { compact: true, align: 'right' }),
       ],
     },
     release: {
       domain: 'systems',
       columns: [
-        column('Release', '版本', { valign: 'top' }),
-        column('Published', '发布日期', { compact: true, align: 'right' }),
+        column("text.release.5f645155", { valign: 'top' }),
+        column("text.published", { compact: true, align: 'right' }),
       ],
     },
     workflow: {
       domain: 'health',
       columns: [
-        column('Repository / latest run', '仓库／最近运行', { valign: 'top' }),
-        column('Run results', '运行结果'),
+        column("text.repository-latest-run", { valign: 'top' }),
+        column("text.run-results"),
       ],
     },
     timeline: {
       domain: 'evolution',
       columns: [
-        column('Date', '日期', { compact: true }),
-        column('Event', '事件', { valign: 'top' }),
+        column("text.date", { compact: true }),
+        column("text.event", { valign: 'top' }),
       ],
     },
     reception: {
       domain: 'impact',
-      columns: [column('Work / recorded metrics', '成果／已记录指标', {valign:'top'})],
+      columns: [column("text.work-recorded-metrics", {valign:'top'})],
     },
     generic: {
       domain: 'relations',
       columns: [
-        column('Record', '记录', { valign: 'top' }),
-        column('Details', '详情'),
+        column("text.record", { valign: 'top' }),
+        column("text.details"),
       ],
     },
   };

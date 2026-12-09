@@ -1,4 +1,5 @@
-import { design, svg, text, dataMark, fitText, line, rect, dot, measureText, fmt, num, T, esc, split, labelLines, metalGradient, reliefBar, editorialMaterial, nativePalette } from '../svg/primitives.mjs';
+import { weekdays } from '../typography/messages.ts';
+import { design, svg, text, dataMark, fitText, line, rect, dot, measureText, fmt, num, msg, esc, split, labelLines, metalGradient, reliefBar, editorialMaterial, nativePalette } from '../svg/primitives.mjs';
 
 import { labelUnits } from '../typography/measure.ts';
 
@@ -11,20 +12,20 @@ const unit = (value) => {
 };
 const hours = (value) => value == null ? '—' : value < 48 ? value.toFixed(1) + ' h' : (value / 24).toFixed(1) + ' d';
 const labels = {
-  publication: ['Papers', '论文'], original: ['Sources', '源仓库'], forked: ['Forks', '派生仓库'],
-  infrastructure: ['Infrastructure', '基础设施'], archived: ['Archived', '归档'], dataset: ['Datasets', '数据集'],
-  model: ['Models', '模型'], space: ['Spaces', '应用'], writing: ['Writing', '文章'],
-  'conference-paper': ['Conference paper', '会议论文'], 'journal-article': ['Journal article', '期刊论文'],
-  Unspecified: ['Unspecified', '未声明'],
+  publication: "text.papers", original: "text.sources", forked: "text.forks",
+  infrastructure: "text.infrastructure", archived: "text.archived", dataset: "text.datasets",
+  model: "text.models", space: "text.spaces", writing: "text.writing",
+  'conference-paper': "text.conference-paper", 'journal-article': "text.journal-article",
+  Unspecified: "text.unspecified",
 };
-const localized = (l, key) => labels[key] ? T(l, ...labels[key]) : key;
+const localized = (l, key) => labels[key] ? msg(l, labels[key]) : key;
 const ordered = (rows) => rows.map(({ name, count }) => [name, count]);
 
 // All chart geometry follows the existing responsive typography, chapter ink and
 // frame. The relief is confined to marks; no separate dashboard surface.
 function plate(l, theme, mobile, domain, title, note, quoteDepth) {
   const d = design(theme, mobile, domain, quoteDepth), { w, p, t, ty, g, inner } = d;
-  const tr = (en, zh) => T(l, en, zh);
+  const tr = (key) => msg(l, key);
   const head = measureText(d, l, ty.heading + g.close, title, note);
   let y = head.y, b = head.b;
   const inks = [t.accent, t.alt, t.tertiary ?? t.muted];
@@ -115,7 +116,7 @@ function plate(l, theme, mobile, domain, title, note, quoteDepth) {
           ? left + width * (index + .5) / samples.length
           : start === end ? (left + right) / 2 : left + width * (Date.parse(v.date) - start) / (end - start);
         const yy = bottom - height * v[key] / max;
-        const label = v.date + ' · ' + num(v[key]) + (v.observed != null ? ' · ' + v.observed + ' ' + tr('observed days', '观测日') : '');
+        const label = v.date + ' · ' + num(v[key]) + (v.observed != null ? ' · ' + v.observed + ' ' + tr("text.observed-days") : '');
         if (mode === 'flow') {
           const bw = Math.min(ty.label, width / samples.length * .68);
           const h=bottom-yy, c=inks[i%inks.length];
@@ -214,12 +215,12 @@ function plate(l, theme, mobile, domain, title, note, quoteDepth) {
         text(w-p,yy+ty.note*.32,num(v.count),ty.note,t.muted,{anchor:'end'});
     }
     y = cursor;
-    b += fitText(p, y + ty.note, tr('Repository node area ∝ recorded contributions; links indicate ownership.', '仓库节点面积 ∝ 已记录贡献量；连线表示归属。'), ty.note, t.muted, inner);
+    b += fitText(p, y + ty.note, tr("text.repository-node-area-recorded-contributions-links-indicate-ownership"), ty.note, t.muted, inner);
     y += ty.note + g.group;
   };
   const languageMatrix = (matrix, authority) => {
     if (!matrix.rows.length) return;
-    section(tr('Language composition by repository', '仓库语言组成'));
+    section(tr("text.language-composition-by-repository"));
     const names = [...new Set(matrix.rows.flatMap((v) => v.bytes.map(([name]) => name)))];
     const totals = new Map(names.map((name) => [name, 0]));
     for (const row of matrix.rows) for (const [name, bytes] of row.bytes) totals.set(name, totals.get(name) + bytes);
@@ -246,23 +247,23 @@ function plate(l, theme, mobile, domain, title, note, quoteDepth) {
       }
       y = yy + h + g.group;
     }
-    b += fitText(p, y + ty.note, tr('GitHub Linguist byte share · ', 'GitHub Linguist 字节占比 · ') + matrix.observed + '/' + matrix.total, ty.note, t.muted, inner);
+    b += fitText(p, y + ty.note, tr("text.github-linguist-byte-share") + matrix.observed + '/' + matrix.total, ty.note, t.muted, inner);
     y += ty.note + g.group;
   };
   const finish = () => svg(w, Math.ceil(y + g.close), title, b);
   return { tr, metrics, bars, timeline, ribbon, network, languageMatrix, finish };
 }
 const catalog = {
-  'paper-analysis': ['systems', 'Publication structure', '论文结构'],
-  'repository-analysis': ['systems', 'Repository composition', '仓库组成'],
-  'language-analysis': ['systems', 'Source language distribution', '源码语言分布'],
-  'resource-analysis': ['systems', 'Research resource structure', '研究资源结构'],
-  'writing-analysis': ['systems', 'Writing chronology', '文章时间分布'],
-  'activity-analysis': ['evolution', 'Work rhythm', '工作节律'],
-  'collaboration-analysis': ['relations', 'Collaboration outcomes and evolution', '协作结果与演化'],
-  'citation-analysis': ['impact', 'Citation observations', '引用观测'],
-  'resource-reception': ['impact', 'Resource reception', '资源反馈'],
-  'adoption-analysis': ['impact', 'Repository adoption history', '仓库采用历史'],
+  'paper-analysis': ['systems', "text.publication-structure"],
+  'repository-analysis': ['systems', "text.repository-composition"],
+  'language-analysis': ['systems', "text.source-language-distribution"],
+  'resource-analysis': ['systems', "text.research-resource-structure"],
+  'writing-analysis': ['systems', "text.writing-chronology"],
+  'activity-analysis': ['evolution', "text.work-rhythm"],
+  'collaboration-analysis': ['relations', "text.collaboration-outcomes-and-evolution"],
+  'citation-analysis': ['impact', "text.citation-observations"],
+  'resource-reception': ['impact', "text.resource-reception"],
+  'adoption-analysis': ['impact', "text.repository-adoption-history"],
 };
 export function chapterAnalysisSurfaces(model) {
   const { works, collaboration, impact } = model.P.analytics.chapters;
@@ -279,64 +280,64 @@ export function chapterAnalysisSurfaces(model) {
     'adoption-analysis': impact.repositories.history.length ? impact.repositories : null,
   };
   return Object.entries(source).filter(([, data]) => data != null).map(([id, data]) => {
-    const [domain, en, zh] = catalog[id];
-    return { id, domain, data, en, zh };
+    const [domain, message] = catalog[id];
+    return { id, domain, data, message };
   });
 }
 export function renderChapterAnalysis(surface, l, theme, mobile, quoteDepth) {
-  const { id, domain, data: a, en, zh } = surface;
-  const tr = (en, zh) => T(l, en, zh);
+  const { id, domain, data: a, message } = surface;
+  const tr = (key) => msg(l, key);
   const notes = {
-    'paper-analysis': ['Publication metadata · distinct recorded author identities', '论文元数据 · 已记录的不同作者身份'],
-    'repository-analysis': ['Public catalog and observed source trees · different scopes', '公开仓库目录与已观测源码树 · 不同统计范围'],
-    'language-analysis': ['Within-repository byte composition · exact measured shares', '仓库内部字节组成 · 实际测量占比'],
-    'resource-analysis': ['Published resource metadata · no inferred model or dataset size', '已发布资源元数据 · 不推断模型或数据集规模'],
-    'writing-analysis': ['Observed public writing records', '已观测公开文章记录'],
-    'activity-analysis': [a.current?.from + ' — ' + a.current?.to, a.current?.from + ' — ' + a.current?.to],
-    'collaboration-analysis': [a.from + ' — ' + a.to + (a.recentSearchTruncated ? ' · partial PR search' : ' · public PR creation cohort'), a.from + ' — ' + a.to + (a.recentSearchTruncated ? ' · 部分 PR 检索结果' : ' · 公开 PR 创建队列')],
-    'citation-analysis': ['Counts by registry · missing values are not zero', '按来源统计 · 缺失值不等于零'],
-    'resource-reception': ['Platform-reported metrics · not cross-platform totals', '平台报告指标 · 不进行跨平台加总'],
-    'adoption-analysis': ['Recorded snapshots of source repositories · no interpolation', '源仓库实际快照 · 不插值'],
+    'paper-analysis': tr("text.publication-metadata-distinct-recorded-author-identities"),
+    'repository-analysis': tr("text.public-catalog-and-observed-source-trees-different-scopes"),
+    'language-analysis': tr("text.within-repository-byte-composition-exact-measured-shares"),
+    'resource-analysis': tr("text.published-resource-metadata-no-inferred-model-or-dataset"),
+    'writing-analysis': tr("text.observed-public-writing-records"),
+    'activity-analysis': a.current?.from + ' — ' + a.current?.to,
+    'collaboration-analysis': a.from + ' — ' + a.to + ' · ' + tr(a.recentSearchTruncated ? "text.partial-pr-search" : "text.public-pr-creation-cohort"),
+    'citation-analysis': tr("text.counts-by-registry-missing-values-are-not-zero"),
+    'resource-reception': tr("text.platform-reported-metrics-not-cross-platform-totals"),
+    'adoption-analysis': tr("text.recorded-snapshots-of-source-repositories-no-interpolation"),
   };
-  const p = plate(l, theme, mobile, domain, tr(en, zh), tr(...notes[id]), quoteDepth);
-  const m = (en, zh, value, detail) => [tr(en, zh), value, detail];
-  const show = (en, zh, rows) => p.bars(tr(en, zh), ordered(rows));
+  const p = plate(l, theme, mobile, domain, tr(message), notes[id], quoteDepth);
+  const m = (key, value, detail) => [tr(key), value, detail];
+  const show = (key, rows) => p.bars(tr(key), ordered(rows));
   switch (id) {
     case 'paper-analysis':
-      p.metrics([m('Papers','论文',a.total),m('Recorded authors','记录作者',a.authorRecords ? a.authors : '—', a.authorRecords + '/' + a.total)]);
-      show('Publication types','发表类型',a.types); show('Venues','发表场所',a.venues); show('Publication years','发表年份',a.years); break;
+      p.metrics([m("text.papers",a.total),m("text.recorded-authors",a.authorRecords ? a.authors : '—', a.authorRecords + '/' + a.total)]);
+      show("text.publication-types",a.types); show("text.venues",a.venues); show("text.publication-years",a.years); break;
     case 'repository-analysis':
-      p.metrics([m('Public repositories','公开仓库',a.total),m('Source repositories','源仓库',a.source),m('Active source · 30 days','近30日活跃源仓库',a.active30),m('Observed files','观测文件',a.files,a.treeCoverage+'/'+a.source),m('Tracked tree size','仓库文件树体积',unit(a.treeBytes)),m('Distinct packages','不同依赖包',a.dependencies)]);
-      show('Repository classes','仓库类型',a.classes); show('Licenses','许可证',a.licenses); show('Declared package ecosystems','声明依赖生态',a.ecosystems); break;
+      p.metrics([m("text.public-repositories",a.total),m("text.source-repositories",a.source),m("text.active-source-30-days",a.active30),m("text.observed-files",a.files,a.treeCoverage+'/'+a.source),m("text.tracked-tree-size",unit(a.treeBytes)),m("text.distinct-packages",a.dependencies)]);
+      show("text.repository-classes",a.classes); show("text.licenses",a.licenses); show("text.declared-package-ecosystems",a.ecosystems); break;
     case 'language-analysis': p.languageMatrix(a[0],a[1]); break;
     case 'resource-analysis':
-      p.metrics([m('Resources','资源',a.total),m('Linked models','关联模型',a.linkedModels),m('Linked datasets','关联数据集',a.linkedDatasets)]);
-      show('Resource types','资源类型',a.types); show('Reported tasks','记录任务',a.tasks); show('Libraries and SDKs','库与 SDK',a.libraries); break;
-    case 'writing-analysis': p.metrics([m('Articles','文章',a.total)]); show('Publication years','发表年份',a.years); break;
+      p.metrics([m("text.resources",a.total),m("text.linked-models",a.linkedModels),m("text.linked-datasets",a.linkedDatasets)]);
+      show("text.resource-types",a.types); show("text.reported-tasks",a.tasks); show("text.libraries-and-sdks",a.libraries); break;
+    case 'writing-analysis': p.metrics([m("text.articles",a.total)]); show("text.publication-years",a.years); break;
     case 'activity-analysis': {
       const c = a.current;
-      p.metrics([m('Active day share','活跃日占比',percent(c.activeDayRatio),c.activeDays+'/'+c.observed),m('Contributions per observed day','每观测日贡献',c.contributionsPerDay?.toFixed(1) ?? '—'),m('Median active day','活跃日中位数',amount(c.activeDayMedian))]);
-      p.timeline(tr('Monthly contribution volume · partial edge months','月贡献量 · 首尾月份可能不完整'),c.months,[['total',tr('Contributions','贡献次数')],['active',tr('Active days','活跃天数')]]);
-      const names = l === 'zh' ? ['周一','周二','周三','周四','周五','周六','周日'] : ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-      p.bars(tr('Mean contributions per observed weekday','各星期观测日平均贡献'),c.weekdays.filter(v=>v.mean!=null).map(v=>[names[v.index],Number(v.mean.toFixed(2))])); break;
+      p.metrics([m("text.active-day-share",percent(c.activeDayRatio),c.activeDays+'/'+c.observed),m("text.contributions-per-observed-day",c.contributionsPerDay?.toFixed(1) ?? '—'),m("text.median-active-day",amount(c.activeDayMedian))]);
+      p.timeline(tr("text.monthly-contribution-volume-partial-edge-months"),c.months,[['total',tr("text.contributions")],['active',tr("text.active-days")]]);
+      const names = weekdays(l, 'short');
+      p.bars(tr("text.mean-contributions-per-observed-weekday"),c.weekdays.filter(v=>v.mean!=null).map(v=>[names[v.index],Number(v.mean.toFixed(2))])); break;
     }
     case 'collaboration-analysis': {
       const r = a.prs;
-      p.metrics([m('External repositories','外部仓库',a.repositories),m('External owners','外部所有者',a.organizations.length),m('Observed PRs','观测 PR',r.total),m('Merge share · resolved','已处理合并占比',percent(r.resolvedMergeShare)),m('Median time to merge','合并耗时中位数',hours(r.medianMergeHours),tr('Merged sample: ','合并样本：')+r.latencySamples),m('Indexed merged PRs','已索引的合并 PR',amount(a.indexedMerged))]);
-      if (r.closedSamples) p.metrics([m('Median time to close without merge','未合并关闭耗时中位数',hours(r.medianCloseHours),tr('Closed sample: ','关闭样本：')+r.closedSamples)]);
-      p.ribbon(tr('PR outcomes · creation cohort','PR 结果 · 创建队列'),[[tr('Merged','已合并'),r.states.MERGED],[tr('Open','待处理'),r.states.OPEN],[tr('Closed without merge','关闭未合并'),r.states.CLOSED],...(r.unknown ? [[tr('Unknown','未知'),r.unknown]] : [])], [nativePalette[theme].merged,nativePalette[theme].success,nativePalette[theme].danger,nativePalette[theme].muted]);
-      p.timeline(tr('PR cohort evolution','PR 队列演化'),r.created.map((v,i)=>({date:v.date,created:v.count,merged:r.merged[i].count})),[['created',tr('Created','创建')],['merged',tr('Merged from cohort','队列中已合并')]]); p.network(tr('External contribution network','外部贡献网络'),a.organizations,a.network); show('Primary languages of external repositories','外部仓库主要语言',a.languages); break;
+      p.metrics([m("text.external-repositories",a.repositories),m("text.external-owners",a.organizations.length),m("text.observed-prs",r.total),m("text.merge-share-resolved",percent(r.resolvedMergeShare)),m("text.median-time-to-merge",hours(r.medianMergeHours),tr("text.merged-sample")+r.latencySamples),m("text.indexed-merged-prs",amount(a.indexedMerged))]);
+      if (r.closedSamples) p.metrics([m("text.median-time-to-close-without-merge",hours(r.medianCloseHours),tr("text.closed-sample")+r.closedSamples)]);
+      p.ribbon(tr("text.pr-outcomes-creation-cohort"),[[tr("text.merged"),r.states.MERGED],[tr("text.open"),r.states.OPEN],[tr("text.closed-without-merge"),r.states.CLOSED],...(r.unknown ? [[tr("text.unknown"),r.unknown]] : [])], [nativePalette[theme].merged,nativePalette[theme].success,nativePalette[theme].danger,nativePalette[theme].muted]);
+      p.timeline(tr("text.pr-cohort-evolution"),r.created.map((v,i)=>({date:v.date,created:v.count,merged:r.merged[i].count})),[['created',tr("text.created")],['merged',tr("text.merged-from-cohort")]]); p.network(tr("text.external-contribution-network"),a.organizations,a.network); show("text.primary-languages-of-external-repositories",a.languages); break;
     }
     case 'citation-analysis':
-      p.metrics(a.totals.map(v=>[v.name,amount(v.value),tr('Observed ','已观测 ')+v.observed+'/'+v.portfolioTotal]));
-      for (const v of a.histories) if (v.samples.length > 1) p.timeline(v.title + ' · ' + v.registry,v.samples,[['citations',tr('Citations','引用')]],'stock');
+      p.metrics(a.totals.map(v=>[v.name,amount(v.value),tr("text.observed")+v.observed+'/'+v.portfolioTotal]));
+      for (const v of a.histories) if (v.samples.length > 1) p.timeline(v.title + ' · ' + v.registry,v.samples,[['citations',tr("text.citations")]],'stock');
       break;
     case 'resource-reception':
-      for (const v of a.totals) p.metrics([m(localized(l,v.kind),localized(l,v.kind),v.count),m('Reported downloads','报告下载量',amount(v.downloads.value),v.downloads.observed+'/'+v.count),m('Likes','点赞',amount(v.likes.value),v.likes.observed+'/'+v.count)]);
-      for (const v of a.histories) if (v.samples.length > 1) p.timeline(v.title,v.samples,[['downloads',tr('Reported downloads','报告下载量')],['likes',tr('Likes','点赞')]],'stock');
+      for (const v of a.totals) p.metrics([[localized(l,v.kind),v.count],m("text.reported-downloads",amount(v.downloads.value),v.downloads.observed+'/'+v.count),m("text.likes",amount(v.likes.value),v.likes.observed+'/'+v.count)]);
+      for (const v of a.histories) if (v.samples.length > 1) p.timeline(v.title,v.samples,[['downloads',tr("text.reported-downloads")],['likes',tr("text.likes")]],'stock');
       break;
     case 'adoption-analysis':
-      p.timeline(tr('Recorded adoption','实际采用观测'),a.history,[['stars',tr('Stars','星标')],['forks',tr('Forks','派生')],['subscribers',tr('Watchers','订阅')]],'stock'); break;
+      p.timeline(tr("text.recorded-adoption"),a.history,[['stars',tr("text.stars")],['forks',tr("text.forks.5a02ae4d")],['subscribers',tr("text.watchers")]],'stock'); break;
   }
   return p.finish();
 }

@@ -109,6 +109,7 @@ async function render() {
   const token = ++generation;
   const locale = byLocale.get(lang);
   document.documentElement.lang = locale.tag;
+  document.documentElement.dir = locale.direction;
   langButton.textContent = nextLocale().label;
   document.querySelector('#hub-nav').textContent = locale.hub.nav;
   profile.setAttribute('aria-busy', 'true');

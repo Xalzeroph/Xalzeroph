@@ -7,6 +7,7 @@ import {
 import { LOCALES, THEMES, VIEWPORTS, variantName } from '../presentation/layout/variants.mjs';
 import { nativeIconAssets } from '../presentation/icons/render.mjs';
 import { hash } from '../core/hash.ts';
+import { messageFingerprint } from '../presentation/typography/messages.ts';
 import { PROFILE_SECTIONS, ACTIVITY_RESIDENT } from '../domain/profile/sections.ts';
 import { panelFrame, svg } from '../presentation/svg/primitives.mjs';
 import { detailIds, detailStem } from '../presentation/model.mjs';
@@ -57,7 +58,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             stem.includes('{locale}') ? stem.replace('{locale}', locale) : stem + '-' + locale, viewport, theme,
           );
           const quoteDepth = depths.get(name) ?? 0;
-          const input = hash(['surface', producer, key, locale, theme, mobile, domain, external?.[theme], quoteDepth]);
+          const input = hash(['surface', producer, key, locale, messageFingerprint(locale), theme, mobile, domain, external?.[theme], quoteDepth]);
           jobs.push({
             name,
             signature,
@@ -196,7 +197,7 @@ export function registerTraceCardJobs(jobs, summary, signature) {
             recipe.habitat = !part.action && part.width === 100 && part.end === layout.h;
             recipe.partialFrame = recipe.habitat;
             if (recipe.habitat) recipe.geometrySvg = traceCardGeometry(layout, part);
-            recipe.input = hash(['trace-card', locale, theme, mobile, portraitInput, layout.h, layout.portrait, part]);
+            recipe.input = hash(['trace-card', locale, messageFingerprint(locale), theme, mobile, portraitInput, layout.h, layout.portrait, part]);
             let rendered;
             recipe.render = () =>
               (rendered ??= traceCardArt(locale, theme, mobile, state, part.key, layout));

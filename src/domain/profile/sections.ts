@@ -1,18 +1,18 @@
 // One section authority for navigation, numbering, render order, and validation.
 export const PROFILE_SECTIONS = Object.freeze([
-  Object.freeze({ id: 'works', en: 'Works', zh: '研究与工程成果', domain: 'systems' }),
-  Object.freeze({ id: 'contributions', en: 'Collaboration', zh: '开源协作', domain: 'relations' }),
-  Object.freeze({ id: 'impact', en: 'Impact', zh: '影响与认可', domain: 'impact' }),
-  Object.freeze({ id: 'about', en: 'Identity', zh: '身份与思想', domain: 'identity' }),
+  Object.freeze({ id: 'works', message: "section.works", aliases: ["Works", "研究与工程成果"], domain: 'systems' }),
+  Object.freeze({ id: 'contributions', message: "section.contributions", aliases: ["Collaboration", "开源协作"], domain: 'relations' }),
+  Object.freeze({ id: 'impact', message: "section.impact", aliases: ["Impact", "影响与认可"], domain: 'impact' }),
+  Object.freeze({ id: 'about', message: "section.about", aliases: ["Identity", "身份与思想"], domain: 'identity' }),
 ] as const);
 
 export type ProfileSectionId = (typeof PROFILE_SECTIONS)[number]['id'];
 
 /** The former Evolution character now resides on the activity surface in Works. */
-export const ACTIVITY_RESIDENT = Object.freeze({ id: 'evolution', en: 'Activity', zh: '活动', domain: 'evolution', territory: 'works' });
+export const ACTIVITY_RESIDENT = Object.freeze({ id: 'evolution', message: "text.activity", aliases: ["Activity", "活动"], domain: 'evolution', territory: 'works' });
 
 export const PROFILE_RESIDENTS = Object.freeze([
-  { id: 'cosmos', en: 'Cosmos', zh: '主图' },
+  { id: 'cosmos', message: "section.cosmos", aliases: ["Cosmos", "主图"] },
   ...PROFILE_SECTIONS,
   ACTIVITY_RESIDENT,
 ]);

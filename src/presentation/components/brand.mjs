@@ -3,7 +3,7 @@ import { PROFILE_TYPOGRAPHY, artworkBox } from '../visual-policy.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
   esc,
-  T,
+  msg,
   fmt,
   themes,
   domainTheme,
@@ -456,12 +456,12 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     b += text(
       w / 2,
       h - 12,
-      T(l, 'From the unknown, through zero, toward infinity.', '从未知，经零，走向无穷。'),
+      msg(l, "text.from-the-unknown-through-zero-toward-infinity"),
       ty.note,
       t.muted,
       { anchor: 'middle', italic: true },
     );
-    return svg(w, h, T(l, 'Identity', '身份'), b);
+    return svg(w, h, msg(l, "text.identity"), b);
   }
   function identityMeaning(l, theme, mobile) {
     const d = design(theme, mobile, 'identity'),
@@ -541,13 +541,12 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       anchor: 'middle',
       weight: 500,
     });
-    return svg(w, h, T(l, 'Identity geometry', '身份几何'), b);
+    return svg(w, h, msg(l, "text.identity-geometry"), b);
   }
   function sharedBrand(l) {
-    const t = (a, b) => T(l, a, b);
+    const t = (key) => msg(l, key);
     const nameMeaning = t(
-      '**X** stands for the unknown. **ZERO** and **ALEPH** share the letter E, recalling ℵ₀, the cardinality of the natural numbers. In Borges’ story, the Aleph is a point that contains every other point. From the unknown, through zero, toward infinity.',
-      '**X** 代表未知量。**ZERO** 与 **ALEPH** 共享字母 E，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。',
+      "text.x-stands-for-the-unknown-zero-and-aleph",
     );
     return {
       hero: picture('hero-' + l, [I.login, I.bio].filter(Boolean).join(' — ')),
@@ -555,25 +554,24 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       profile: [
         centered(
           t(
-            'Mathematical structures provide a common language for understanding nature and designing systems. Science discovers and describes these structures; engineering puts them to work.',
-            '数学结构是理解自然与设计系统的共同语言。科学探索并揭示这些结构，工程将其转化为可实现的系统。',
+            "text.mathematical-structures-provide-a-common-language-for-understanding",
           ),
         ),
         I.location || I.company || I.hireable
           ? centered('<sub>' + inlineFields([
               I.location ? semanticItem('globe', I.location.replace(/,\s*/g, ', ')) : '',
               I.company ? semanticItem('person', I.company) : '',
-              I.hireable ? semanticItem('check-circle-fill', t('Open to work', '开放合作')) : '',
+              I.hireable ? semanticItem('check-circle-fill', t("text.open-to-work")) : '',
             ]) + '</sub>')
           : '',
       ]
         .filter(Boolean)
         .join('\n\n'),
-      philosophy: picture('identity-meaning-' + l, t('X / ZERO / ALEPH', 'X / ZERO / ALEPH')) +
+      philosophy: picture('identity-meaning-' + l, t("text.x-zero-aleph")) +
         '\n\n' + centered(esc(nameMeaning).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')),
       footer: picture(
         'footer-' + l,
-        t('From the unknown, through zero, toward infinity.', '从未知，经零，走向无穷。'),
+        t("text.from-the-unknown-through-zero-toward-infinity"),
       ),
     };
   }
@@ -659,17 +657,17 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   function chapterArt(l, theme, mobile, section, index) {
     const { w, p, t, ty, g } = design(theme, mobile, section.domain);
     const captions = {
-      works: ['Papers · repositories · resources · writing · activity', '论文 · 仓库 · 资源 · 文章 · 活动'],
-      contributions: ['Open-source projects · pull requests', '开源项目 · PR'],
-      impact: ['Citations · adoption · recognition · community', '引用 · 采用 · 认可 · 社区'],
-      about: ['Profile · mathematics · philosophy', '个人介绍 · 数学 · 思想'],
+      works: "text.papers-repositories-resources-writing-activity",
+      contributions: "text.open-source-projects-pull-requests",
+      impact: "text.citations-adoption-recognition-community",
+      about: "text.profile-mathematics-philosophy",
     };
     const h = mobile ? 166 : 150,
       cy = h / 2,
       r = mobile ? 40 : 46,
       x = w - p - r - 8;
-    const title = section[l],
-      caption = T(l, ...captions[section.id]),
+    const title = msg(l, section.message),
+      caption = msg(l, captions[section.id]),
       number = String(index + 1).padStart(2, '0');
     const titleSize = ty.title + Math.round(ty.title * 0.12),
       left = p + Math.round(ty.number * 1.52),

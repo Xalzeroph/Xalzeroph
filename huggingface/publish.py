@@ -35,6 +35,18 @@ class References(HTMLParser):
 
 
 LOCALES = json.loads((ROOT / "src/presentation/locales.json").read_text(encoding="utf-8"))
+for locale in LOCALES:
+    messages = json.loads((ROOT / "src/presentation/messages" / (locale["locale"] + ".json")).read_text(encoding="utf-8"))
+    hub = {}
+    for key, value in messages.items():
+        if not key.startswith("hub."):
+            continue
+        target = hub
+        parts = key.split(".")[1:]
+        for part in parts[:-1]:
+            target = target.setdefault(part, {})
+        target[parts[-1]] = value
+    locale["hub"] = hub
 LOCALE_BY_ID = {locale["locale"]: locale for locale in LOCALES}
 
 

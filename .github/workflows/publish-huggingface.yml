@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: |
             /huggingface/
             /src/presentation/locales.json
+            /src/presentation/messages/
             /data/profile/brand.json
             /data/profile/hub-presentation.json
             /pyproject.toml
