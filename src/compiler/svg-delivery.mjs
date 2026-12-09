@@ -54,6 +54,76 @@ function visibility(pages) {
   return { visible, selections, views };
 }
 
+// Match the same picture occurrence across its two color-scheme projections.
+// A source shared by incompatible contexts stays independent.
+function themePairs(pages, selections, views) {
+  const viewIndex = new Map(views.map((v, i) => [JSON.stringify([v.viewport, v.density, v.theme]), i]));
+  const mates = new Map();
+  const register = (name, other, theme) => {
+    const previous = mates.get(name);
+    if (previous === undefined) mates.set(name, { other, theme });
+    else if (previous && (previous.other !== other || previous.theme !== theme)) mates.set(name, null);
+  };
+  for (let page = 0; page < pages.length; page++)
+    for (const [i, view] of views.entries()) {
+      if (view.theme !== 'light') continue;
+      const dark = viewIndex.get(JSON.stringify([view.viewport, view.density, 'dark']));
+      const lightRows = selections.get(page * views.length + i) ?? [];
+      const darkRows = selections.get(page * views.length + dark) ?? [];
+      for (const [j, { name }] of lightRows.entries()) {
+        const other = darkRows[j]?.name;
+        if (!other) continue;
+        register(name, other, 'light');
+        register(other, name, 'dark');
+      }
+    }
+  return [...mates].flatMap(([name, mate]) =>
+    mate?.theme === 'light' && mate.other !== name &&
+    mates.get(mate.other)?.other === name && mates.get(mate.other)?.theme === 'dark'
+      ? [[name, mate.other]] : []);
+}
+
+// Paint is a projection of a scene, not part of its geometry or motion.
+// Factor only literal paint attributes; all text, paths, transforms,
+// animation timing, embedded rasters and references must be identical.
+const paintAttribute = /(\s)(fill|stroke|stop-color|flood-color|lighting-color|color|opacity|fill-opacity|stroke-opacity|stop-opacity|flood-opacity)="([^"]*)"/g;
+const literalPaint = (value) =>
+  /^(?:#[a-f\d]{3,8}|[a-z]+|(?:\d+(?:\.\d+)?|\.\d+)%?)$/i.test(value);
+export function factorThemePaint(light, dark) {
+  if (!dimensions.test(light)) return null;
+  const left = light.matchAll(paintAttribute), right = dark.matchAll(paintAttribute);
+  const slots = new Map(), parts = [];
+  let a = 0, b = 0;
+  for (const l of left) {
+    const d = right.next().value;
+    if (!d || l[1] !== d[1] || l[2] !== d[2] ||
+        light.slice(a, l.index) !== dark.slice(b, d.index)) return null;
+    parts.push(light.slice(a, l.index));
+    if (l[3] === d[3]) parts.push(l[0]);
+    else {
+      if (!literalPaint(l[3]) || !literalPaint(d[3])) return null;
+      const key = JSON.stringify([l[3], d[3]]);
+      let slot = slots.get(key);
+      if (!slot) {
+        slot = { name: '--profile-paint-' + slots.size.toString(36), dark: d[3] };
+        slots.set(key, slot);
+      }
+      parts.push(l[1] + l[2] + '="var(' + slot.name + ',' + l[3] + ')"');
+    }
+    a = l.index + l[0].length;
+    b = d.index + d[0].length;
+  }
+  if (!right.next().done || light.slice(a) !== dark.slice(b)) return null;
+  parts.push(light.slice(a));
+  const style = '<style>@media(prefers-color-scheme:dark){:root{' +
+    [...slots.values()].map(({ name, dark }) => name + ':' + dark).join(';') + '}}</style>';
+  const svg = parts.join('').replace(/^<svg\b[^>]*>/, tag => tag + style);
+  const [, w, h] = svg.match(dimensions);
+  return { svg, w: Number(w), h: Number(h), factorization: {
+    sourceBytes: Buffer.byteLength(svg), lightBytes: Buffer.byteLength(light), darkBytes: Buffer.byteLength(dark),
+  } };
+}
+
 // An SVG image cannot fetch external subresources. The renderer caches
 // independent vector programs, then this boundary embeds their shared
 // raster bytes into a self-contained public image document. Local IDs,
@@ -360,16 +430,21 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       texturePayloads.set(file, assets.dataUri('assets/atelier/' + file, 'image/webp'));
     return texturePayloads.get(file);
   };
-  async function materializeAnimated(stem, fingerprints, intrinsic, readRows, reduced = false) {
-    // Single-image composition is independent of the authored source name.
+  function animatedReceipt(fingerprints, intrinsic, reduced = false) {
     const identity = fingerprints.length === 1 ? [fingerprints[0][1]] : fingerprints;
-    const input = hash([signature, intrinsic, identity, reduced]);
+    const stem = (reduced ? 'delivery-naiwa-still-' : 'delivery-naiwa-') +
+      hash(fingerprints.length === 1 ? [intrinsic, identity[0]] : identity).slice(0, 20);
+    return { stem, input: hash([signature, intrinsic, identity, reduced]) };
+  }
+  async function materializeAnimated(fingerprints, intrinsic, readRows, reduced = false) {
+    const { stem, input } = animatedReceipt(fingerprints, intrinsic, reduced);
     let record = await assets.resolveDelivery(stem, input);
     if (record) {
       reused.add('assets/atelier/' + record.output);
       reusedBytes += record.bytes;
     } else {
-      const result = await composeAnimated(await readRows(), intrinsic, assets, texturePayload, reduced);
+      const rows = await readRows();
+      const result = await composeAnimated(rows, intrinsic, assets, texturePayload, reduced);
       // SHA-256, byte accounting and atomic publication consume the same
       // UTF-8 buffer; never re-encode a multi-megabyte SVG for each operation.
       const bytes = Buffer.from(result.svg, 'utf8');
@@ -381,6 +456,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         bytes: bytes.length,
         independentBytes: result.independentBytes,
         textures: result.textures,
+        ...(rows.length === 1 && rows[0].factorization ? { factorization: rows[0].factorization } : {}),
         ...result.inspection,
       };
       assets.recordDelivery(stem, record);
@@ -411,8 +487,16 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   const animatedGroups = new Map();
   // Plan from the independent source programs before materializing sheets.
   // Matching complete raster identities avoids allocating foreign atlases.
+  const readTheme = async ([light, dark]) => factorThemePaint(...await Promise.all(
+    [light, dark].map(name => assets.readText('assets/atelier/' + name)),
+  ));
   const readAnimated = async (row) => {
     if (row.svg !== undefined) return row;
+    if (row.themePair) {
+      const factorized = await readTheme(row.themePair);
+      if (!factorized) throw Error('Changed paint projection ' + row.name);
+      return Object.assign(row, factorized);
+    }
     const svg = await assets.readText('assets/atelier/' + row.name);
     if (row.w !== undefined) return Object.assign(row, { svg });
     const d = svg.match(dimensions);
@@ -429,12 +513,41 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       fingerprint: await assets.sourceHash('assets/atelier/' + name),
     }),
   );
-  const animatedClasses = Map.groupBy(animatedInputs, ({ intrinsic, fingerprint }) =>
-    hash([intrinsic, fingerprint]));
+  const animatedByName = new Map(animatedInputs.map(row => [row.name, row]));
+  const paintPairs = themePairs(pages, selections, views).flatMap(([a, b]) => {
+    const light = animatedByName.get(a), dark = animatedByName.get(b);
+    return light && dark && light.intrinsic === dark.intrinsic && light.fingerprint !== dark.fingerprint
+      ? [{ light, dark }] : [];
+  });
+  const paintClasses = Map.groupBy(paintPairs, ({ light, dark }) =>
+    hash(['paint', light.intrinsic, light.fingerprint, dark.fingerprint]));
+  const adaptive = (await mapConcurrent([...paintClasses], async ([fingerprint, pairs]) => {
+    const { light, dark } = pairs[0];
+    const row = { ...light, fingerprint, themePair: [light.name, dark.name] };
+    const { stem, input } = animatedReceipt([[row.name, fingerprint]], row.intrinsic);
+    const prior = await assets.resolveDelivery(stem, input);
+    if (!prior) {
+      const rejected = 'paint-incompatible:' + fingerprint;
+      if (await assets.resolveDelivery(rejected, signature)) return null;
+      const factorized = await readTheme(row.themePair);
+      if (!factorized) {
+        assets.recordDelivery(rejected, { input: signature, output: row.name, textures: [], incompatible: true });
+        return null;
+      }
+      Object.assign(row, factorized);
+    }
+    return { row, aliases: pairs.flatMap(pair => [pair.light.name, pair.dark.name]) };
+  })).filter(Boolean);
+  const consumed = new Set(adaptive.flatMap(v => v.aliases));
+  const exact = Map.groupBy(animatedInputs.filter(row => !consumed.has(row.name)),
+    ({ intrinsic, fingerprint }) => hash([intrinsic, fingerprint]));
+  const animatedClasses = [...adaptive, ...[...exact.values()].map(rows => ({
+    row: rows[0], aliases: rows.map(v => v.name),
+  }))];
   const aliasesByName = new Map();
-  const animatedRows = await mapConcurrent([...animatedClasses.values()], async (aliases) => {
-    const row = aliases[0], { name, intrinsic } = row;
-    aliasesByName.set(name, aliases.map(v => v.name));
+  const animatedRows = await mapConcurrent(animatedClasses, async ({ row, aliases }) => {
+    const { name, intrinsic } = row;
+    aliasesByName.set(name, aliases);
     // A shared program is already an optimal independent document. Do not
     // couple it to a sheet whose other scenes a different view may not use.
     if (aliases.length > 1 || heroes.has(name) || name.startsWith('living-traces-card-') || !intrinsic)
@@ -472,11 +585,8 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       for (const row of rows) independent.push([row]);
   }
   const materialized = await mapConcurrent(independent, async (rows) => {
-    const stem = 'delivery-naiwa-' + hash(rows.length === 1
-      ? [rows[0].intrinsic, rows[0].fingerprint]
-      : rows.map(({ name, fingerprint }) => [name, fingerprint])).slice(0, 20);
     return materializeAnimated(
-      stem, rows.map(({ name, fingerprint }) => [name, fingerprint]),
+      rows.map(({ name, fingerprint }) => [name, fingerprint]),
       rows[0].intrinsic, () => Promise.all(rows.map(readAnimated)),
     );
   });
@@ -495,7 +605,11 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           inspections.set('assets/atelier/' + name, record.visual);
       }
     }
-    independentAnimatedBytes += record.independentBytes * (rows.length === 1 ? logicalSurfaces : 1);
+    const paint = record.factorization;
+    independentAnimatedBytes += paint
+      ? (2 * record.independentBytes + paint.lightBytes + paint.darkBytes - 2 * paint.sourceBytes) *
+        (logicalSurfaces / 2)
+      : record.independentBytes * (rows.length === 1 ? logicalSurfaces : 1);
     if (!physicalAnimated.has(record.output)) {
       physicalAnimated.add(record.output);
       animatedBytes += record.bytes;
@@ -506,8 +620,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   }
   const reducedNames = new Map();
   await mapConcurrent(animatedRows, async row => {
-    const stem = 'delivery-naiwa-still-' + hash([row.intrinsic, row.fingerprint]).slice(0, 20);
-    const record = await materializeAnimated(stem, [[row.name, row.fingerprint]],
+    const record = await materializeAnimated([[row.name, row.fingerprint]],
       row.intrinsic, async () => [await readAnimated(row)], true);
     const normal = replacements.get(row.name).split('#')[0];
     if (record.bytes < deliverySizes.get(normal))
@@ -708,7 +821,9 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       reusedDocuments: reused.size,
       reusedBytes,
       compiledDocuments,
-      equivalentAnimatedSources: animatedInputs.length - animatedRows.length,
+      equivalentAnimatedSources: animatedInputs.length - consumed.size - exact.size,
+      themeFactorizedSources: consumed.size,
+      themeFactorizedDocuments: adaptive.length,
       equivalentStaticSources: staticInputs.length - staticClasses.size,
     },
   }));
