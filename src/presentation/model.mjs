@@ -83,6 +83,17 @@ export function createRenderModel(D, observedHistory) {
   const releasesByKey = new Map(D.releases.map((v) => [v.repo + '@' + v.tag, v]));
   const achievementBySlug = new Map(D.achievements.map((v) => [v.slug, v]));
   const worksByKind = new Map(grouped(P.works.items, (v) => v.kind));
+  // Rank catalog entries once, independently of locale and repository class.
+  for (const [kind, items] of worksByKind) {
+    const metric = kind === 'project' ? 'stars' : HUB_TYPES.some(([type]) => type === kind) ? 'likes' : null;
+    if (!metric) continue;
+    items.sort(
+      (a, b) =>
+        (b[metric] ?? 0) - (a[metric] ?? 0) ||
+        a.title.localeCompare(b.title) ||
+        a.url.localeCompare(b.url),
+    );
+  }
   const hubPresentation = createHubPresentation(P.works);
   const latestReleaseByRepo = new Map();
   for (const v of D.releases) {
