@@ -16,7 +16,8 @@ export function compileDocument(locale, preface, sections, epilogue, chapterHead
   const rtl = localeDirection(locale) === 'rtl';
   const write = (value) => {
     const projected = rtl
-      ? value.replace(/<(p|div|sub|summary|td|th|li|h[1-6])\b(?![^>]*\bdir=)/g, '<$1 dir="auto"')
+      ? value.replace(/<(p|div|sub|summary|td|th|li|h[1-6])\b([^>]*?)(?<!\/)>/g,
+          (tag, name, attributes) => /\bdir=/.test(attributes) ? tag : '<' + name + attributes + ' dir="auto">')
       : value;
     chunks.push(projected);
     offset += projected.length;

@@ -11,7 +11,7 @@ for (const { file, locale: lang } of PROFILE_PAGES) {
   const s = fs.readFileSync(new URL(file, root), 'utf8');
   const actual = [
     ...s.matchAll(
-      /^<h2 align="center"><picture>.*?<img[^>]+alt="\d{2} · ([^"]+)"[^>]*><\/picture><\/h2>$/gm,
+      /^<h2\b[^>]*\balign="center"[^>]*><picture>.*?<img[^>]+alt="\d{2} · ([^"]+)"[^>]*><\/picture><\/h2>$/gm,
     ),
   ].map((m) => m[1]);
   if (JSON.stringify(actual) !== JSON.stringify(names))

@@ -34,7 +34,13 @@ class References(HTMLParser):
                     self.paths.add(path[2:])
 
 
-LOCALES = json.loads((ROOT / "src/presentation/locales.json").read_text(encoding="utf-8"))
+# Only publish locales for which the compiler has committed a brand projection.
+# A source registration can reach main before its generated snapshot.
+BRANDS = json.loads((ROOT / "data/profile/brand.json").read_text(encoding="utf-8"))
+LOCALES = [
+    locale for locale in json.loads((ROOT / "src/presentation/locales.json").read_text(encoding="utf-8"))
+    if locale["locale"] in BRANDS
+]
 for locale in LOCALES:
     messages = json.loads((ROOT / "src/presentation/messages" / (locale["locale"] + ".json")).read_text(encoding="utf-8"))
     hub = {}
@@ -240,7 +246,6 @@ def main():
             name: ADAPTER / name
             for name in ("README.md", "profile.css", "profile.js")
         }
-        brands = json.loads((ROOT / "data/profile/brand.json").read_text(encoding="utf-8"))
         config = json.dumps(LOCALES, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         index = (ADAPTER / "index.html").read_text(encoding="utf-8").replace(
             '<script id="profile-locales" type="application/json"></script>',
@@ -250,7 +255,7 @@ def main():
         payload["index.html"] = out / "index.html"
         for locale in LOCALES:
             lang = locale["locale"]
-            html = render(brands[lang], view, lang)
+            html = render(BRANDS[lang], view, lang)
             parser.feed(html)
             name = f"profile.{lang}.html"
             (out / name).write_text(html, encoding="utf-8")

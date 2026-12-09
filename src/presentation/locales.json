@@ -14,5 +14,37 @@
     "id": "chinese",
     "label": "中文",
     "direction": "ltr"
+  },
+  {
+    "locale": "fr",
+    "tag": "fr",
+    "file": "README.fr.md",
+    "id": "french",
+    "label": "Français",
+    "direction": "ltr"
+  },
+  {
+    "locale": "es",
+    "tag": "es",
+    "file": "README.es.md",
+    "id": "spanish",
+    "label": "Español",
+    "direction": "ltr"
+  },
+  {
+    "locale": "ru",
+    "tag": "ru",
+    "file": "README.ru.md",
+    "id": "russian",
+    "label": "Русский",
+    "direction": "ltr"
+  },
+  {
+    "locale": "ar",
+    "tag": "ar",
+    "file": "README.ar.md",
+    "id": "arabic",
+    "label": "العربية",
+    "direction": "rtl"
   }
 ]

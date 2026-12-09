@@ -2,7 +2,7 @@ const owner = 'Xalzeroph';
 const repo = owner + '/' + owner;
 const github = 'https://github.com/' + repo;
 const profile = document.querySelector('#profile');
-const langButton = document.querySelector('#language');
+const languageSelect = document.querySelector('#language');
 const themeButton = document.querySelector('#theme');
 const revisions = new Map();
 const locales = JSON.parse(document.querySelector('#profile-locales').textContent);
@@ -10,7 +10,14 @@ const byLocale = new Map(locales.map(locale => [locale.locale, locale]));
 const byFile = new Map(locales.map(locale => [locale.file, locale.locale]));
 const requested = new URLSearchParams(location.search).get('lang');
 let lang = byLocale.has(requested) ? requested : locales[0].locale;
-const nextLocale = () => locales[(locales.findIndex(locale => locale.locale === lang) + 1) % locales.length];
+for (const locale of locales) {
+  const option = document.createElement('option');
+  option.value = locale.locale;
+  option.textContent = locale.label;
+  option.lang = locale.tag;
+  option.dir = locale.direction;
+  languageSelect.append(option);
+}
 let theme = 'auto';
 try {
   theme = localStorage.getItem('profile-theme') || 'auto';
@@ -45,7 +52,7 @@ function localize(next) {
   history.replaceState(null, '', url);
   render();
 }
-langButton.onclick = () => localize(nextLocale().locale);
+languageSelect.onchange = () => localize(languageSelect.value);
 async function fetchText(url) {
   const r = await fetch(url);
   if (!r.ok) throw Error('HTTP ' + r.status);
@@ -110,7 +117,8 @@ async function render() {
   const locale = byLocale.get(lang);
   document.documentElement.lang = locale.tag;
   document.documentElement.dir = locale.direction;
-  langButton.textContent = nextLocale().label;
+  languageSelect.value = lang;
+  languageSelect.setAttribute('aria-label', locale.hub.language);
   document.querySelector('#hub-nav').textContent = locale.hub.nav;
   profile.setAttribute('aria-busy', 'true');
   try {
