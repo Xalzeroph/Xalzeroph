@@ -1,7 +1,6 @@
 import {
   traceCardLayout,
   traceCardArt,
-  traceCardGeometry,
   portraitInput,
 } from '../presentation/components/visitor-art.mjs';
 import { LOCALES, THEMES, VIEWPORTS, variantName } from '../presentation/layout/variants.mjs';
@@ -183,8 +182,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   return jobs;
 }
 
-// The original visual grid is authoritative. Only an unlinked, full-width
-// bottom-edge viewport is an actor habitat; all other tiles are static.
+// Preserve the clickable visual grid, outside the colony's movement domain.
 export function registerTraceCardJobs(jobs, summary, signature) {
   const recipes = new Map();
   const populate = (state) => {
@@ -201,9 +199,7 @@ export function registerTraceCardJobs(jobs, summary, signature) {
               recipes.set(name, recipe);
               jobs.push(recipe);
             }
-            recipe.habitat = !part.action && part.width === 100 && part.end === layout.h;
-            recipe.partialFrame = recipe.habitat;
-            if (recipe.habitat) recipe.geometrySvg = traceCardGeometry(layout, part);
+            recipe.habitat = false;
             // The prepared slice already contains localized text and its final positions.
             recipe.input = hash(['trace-card', mobile, portraitInput, layout.d, layout.h, layout.portrait, part]);
             let rendered;
