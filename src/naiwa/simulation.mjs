@@ -88,6 +88,8 @@ export async function compileNaiwaWorld(
     resolveWardrobe,
   } = await createTextureCache(root, manifest, assets, catalog, rolePalettes, pixelNeeds);
   const programs = new Map();
+  const colonyCache = new Map();
+  let plannedWorlds = 0, reusedWorlds = 0;
   const deliveryGroups = new Map();
   const byName = new Map(jobs.map((j) => [j.name, j])),
     memo = new Map();
@@ -130,8 +132,7 @@ export async function compileNaiwaWorld(
     const entries = documentHabitats(document, byName),
       eligible = entries.length,
       replacements = new Map();
-    const gapDuration = documentDistances(markup, entries, model.turnTime),
-      colonyCache = new Map();
+    const { positions, distance: gapDuration } = documentDistances(markup, entries, model.turnTime);
     const ids = new Map(entries.map((e) => [e,
       hash(file + '|' + e.at + '|' + (e.sourceAt ?? e.markup)).slice(0, 20),
     ]));
@@ -223,34 +224,20 @@ export async function compileNaiwaWorld(
           model.activity.visitor.giftSources,
           stock,
         );
-        const seed = JSON.stringify([
-          identity,
-          viewport,
-          file,
-          model.activity.asOf,
-          surfaces.map((s) => [s.w, s.h]),
+        // A logical habitat is an ordered semantic/physical domain, not a
+        // filename, locale, viewport label or HTML character offset. Geometry
+        // may differ across projections; only identical domains share a plan.
+        const topology = surfaces.map(s => [
+          s.entry.order, positions.get(s.entry), s.entry.depth, s.entry.closedDepth,
+          s.entry.primary, s.entry.transport, s.territory, s.scope, s.role,
+          s.activity,
         ]);
-        // Planning observes only registered geometry and the seed. Appearance
-        // is applied after scheduling, so equivalent theme variants share one
-        // colony computation without sharing their SVG image clocks.
-        const planKey = JSON.stringify([
+        const seed = hash([identity, model.activity.asOf, topology]);
+        const planKey = hash([
           seed,
-          reference ? 'authority' : authority.explorers,
-          surfaces.map((s) => [
-            s.entry.at,
-            s.entry.end,
-            s.entry.depth,
-            s.entry.closedDepth,
-            s.entry.primary,
-            s.w,
-            s.h,
-            s.size,
-            s.ledge,
-            s.home,
-            s.scope,
-            s.geometry,
-            s.activity,
-            s.resources,
+          reference ? null : [authority.members.length, authority.explorers, authority.memory.next.visits],
+          surfaces.map(s => [
+            s.w, s.h, s.size, s.ledge, s.home, s.geometry, s.resources,
           ]),
         ]);
         let colony = colonyCache.get(planKey);
@@ -269,7 +256,8 @@ export async function compileNaiwaWorld(
             gapDuration,
           });
           colonyCache.set(planKey, colony);
-        }
+          plannedWorlds++;
+        } else reusedWorlds++;
         const names = new Map(colony.names.map((name, i) => [name, surfaces[i].name]));
         const rename = (name) => names.get(name) ?? name;
         const {
@@ -305,10 +293,12 @@ export async function compileNaiwaWorld(
             )
           : authority.attire;
         const lifecycle =
-          reference && !canonical
+          !canonical && planKey === authority.planKey
             ? {
                 stock: authority.resourceStock,
-                events: authority.actions.map((v) => ({ ...v, surface: rename(v.surface) })),
+                events: authority.actions.map((v) => ({
+                  ...v, surface: rename(v.surface),
+                })),
               }
             : resourceLifecycle(
                 surfaces,
@@ -341,6 +331,7 @@ export async function compileNaiwaWorld(
             resourceHistory,
             resourceStock: { ...lifecycle.stock, revision },
             actions: lifecycle.events,
+            planKey,
             attire,
           };
         }
@@ -624,6 +615,7 @@ export async function compileNaiwaWorld(
     parts.push(markup.slice(cursor));
     newPages.push([file, parts.join('')]);
   }
+  console.log(JSON.stringify({ colonyProjection: { plannedWorlds, reusedWorlds } }));
   // Stable physical pages are independent of the playback program.
   for (const job of jobs)
     if (job.textureDemand)

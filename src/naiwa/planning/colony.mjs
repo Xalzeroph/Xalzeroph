@@ -379,7 +379,7 @@ export function planColony({
           [surface],
           gapDuration,
           manifest.clips,
-          randomStream(seed + '|' + id + '|repair|' + surface.entry.at),
+          randomStream(seed + '|' + id + '|repair|' + surface.entry.order),
           new Map(),
           model,
           { identity: actor },

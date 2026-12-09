@@ -31,6 +31,7 @@ export function documentHabitats({ markup, fragments }, byName) {
       entry.chapter = chapter;
       entry.resident = chapter ?? byName.get(entry.variants?.[0]?.name)?.resident;
       if (entry.resident && !chapter) entry.scope = entry.resident.id;
+      entry.order = entries.length;
       entries.push(entry);
     };
     for (const m of markup.slice(start, limit).matchAll(
@@ -380,10 +381,17 @@ export function documentDistances(markup, entries, turnTime) {
     }
     counts.set(offset, count);
   }
-  return (previous, next) => {
-    const lo = Math.min(previous.end, next.end),
-      hi = Math.max(previous.at, next.at);
-    return turnTime * (1 + Math.sqrt(Math.max(0, counts.get(hi) - counts.get(lo))));
+  // Geometry observes structural positions, never localized byte offsets.
+  const positions = new Map(entries.map(entry => [
+    entry, [counts.get(entry.at), counts.get(entry.end)],
+  ]));
+  return {
+    positions,
+    distance(previous, next) {
+      const a = positions.get(previous), b = positions.get(next);
+      const gap = Math.max(0, Math.max(a[0], b[0]) - Math.min(a[1], b[1]));
+      return turnTime * (1 + Math.sqrt(gap));
+    },
   };
 }
 
