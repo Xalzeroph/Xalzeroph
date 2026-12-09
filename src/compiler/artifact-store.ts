@@ -198,11 +198,10 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     return pending;
   };
   const execute = async (jobs: readonly ArtifactRecipe[], signature: string) => {
-    resolved.clear();
     const [previous, existing] = await Promise.all([prior, existingFiles]),
       next = new Map<string, string>(),
       reused = new Set<string>();
-    let reusedAliases = 0;
+    let reusedAliases = 0, reusedPlanning = 0;
     const desired = new Map(jobs.map(job => [job.name, jobKey(job, signature)]));
     const stable = new Map<string, string>();
     for (const [name, key] of Object.entries(previous))
@@ -237,7 +236,17 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
       }));
     });
     const pending = [...groups.values()].map(group => group[0]);
-    for (const job of pending) job.prepare?.();
+    // A planning read may already have produced this exact independent
+    // artifact. Retain only work needed by a cache miss, and release it
+    // immediately after the corresponding publication.
+    const prepared = new Map<string, Promise<string>>();
+    for (const job of pending) {
+      const key = jobKey(job, signature);
+      const result = resolved.get(key);
+      if (result && !job.prepare && !job.dependency) prepared.set(key, result);
+      else job.prepare?.();
+    }
+    resolved.clear();
     // Start shared producers once after all demand has been registered.
     // Independent recipes occupy the existing I/O pool while the expensive
     // native producer runs; dependent recipes wait for that same promise.
@@ -258,8 +267,14 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     try {
       await mapConcurrent([...independent, ...dependent], async (job) => {
         if (job.dependency) await dependencies.get(job.dependency);
-        const group = groups.get(jobKey(job, signature))!;
-        const content = await job.render();
+        const key = jobKey(job, signature);
+        const group = groups.get(key)!;
+        const ready = prepared.get(key);
+        const content = await (ready ?? job.render());
+        if (ready) {
+          prepared.delete(key);
+          reusedPlanning++;
+        }
         await Promise.all(group.map(async (alias, i) => {
           await save(alias.name, content);
           if (i) {
@@ -279,8 +294,8 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
         2,
       ) + '\n',
     );
-    console.log(JSON.stringify({ artifactProjection: { computed: pending.length, reusedAliases } }));
-    return { reused, rendered: pending.length };
+    console.log(JSON.stringify({ artifactProjection: { computed: pending.length - reusedPlanning, reusedAliases, reusedPlanning } }));
+    return { reused, rendered: pending.length - reusedPlanning };
   };
   return {
     readText,

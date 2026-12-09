@@ -8,7 +8,8 @@ export function textDirection(value: unknown): 'ltr' | 'rtl' {
   const first = String(value ?? '').match(/\p{L}/u)?.[0];
   return first && rtlScript.test(first) ? 'rtl' : 'ltr';
 }
-const advance = (c: string): number => {
+const nonAsciiAdvances = new Map<string, number>();
+const uncachedAdvance = (c: string): number => {
   if (mark.test(c) || invisible.test(c)) return 0;
   if (wideScript.test(c)) return 1;
   const latin = c.normalize('NFD')[0];
@@ -17,6 +18,15 @@ const advance = (c: string): number => {
   if (rtlScript.test(c)) return .75;
   if (/\p{Script=Cyrillic}/u.test(c)) return /\p{Lu}/u.test(c) ? .76 : .66;
   return 1;
+};
+
+const advance = (c: string): number => {
+  let value = nonAsciiAdvances.get(c);
+  if (value === undefined) {
+    value = uncachedAdvance(c);
+    nonAsciiAdvances.set(c, value);
+  }
+  return value;
 };
 
 // Reference advances (1,000 units/em) from Noto Sans SemiBold 2.004,

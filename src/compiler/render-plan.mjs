@@ -15,6 +15,7 @@ import { chapterAnalysisSurfaces, renderChapterAnalysis } from '../presentation/
 export function createRenderPlan({ model, identity, panels, native, rails, sources, signatures, documents }) {
   const { D, I, R, C, P, observedHistory, topologyNodes, detailPages } = model;
   const jobs = [];
+  const localeDigests = new Map(LOCALES.map(locale => [locale, messageFingerprint(locale)]));
   const depths = new Map();
   for (const [,doc] of documents) for (const {start,end,quoteDepth} of doc.fragments) {
     for (const match of doc.markup.slice(start,end).matchAll(/\b(?:srcset|src)="\.\/assets\/atelier\/([^" ]+\.svg)"/g))
@@ -58,7 +59,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             stem.includes('{locale}') ? stem.replace('{locale}', locale) : stem + '-' + locale, viewport, theme,
           );
           const quoteDepth = depths.get(name) ?? 0;
-          const language = localized ? messageFingerprint(locale) : null;
+          const language = localized ? localeDigests.get(locale) : null;
           const input = hash(['surface', producer, key, language, theme, mobile, domain, external?.[theme], quoteDepth]);
           jobs.push({
             name,
