@@ -34,11 +34,8 @@ class References(HTMLParser):
                     self.paths.add(path[2:])
 
 
-SECTIONS = {
-    "en": ("Identity", "Knowledge", "Resources", "Relations", "Evolution", "Impact"),
-    "zh": ("身份", "知识", "资源", "关系", "演化", "影响"),
-}
-KEYS = ("identity", "knowledge", "systems", "relations", "evolution", "impact")
+LOCALES = json.loads((ROOT / "src/presentation/locales.json").read_text(encoding="utf-8"))
+LOCALE_BY_ID = {locale["locale"]: locale for locale in LOCALES}
 
 
 def link(kind, id, label=None):
@@ -56,8 +53,8 @@ def shared(brand):
 
 def render(source, view, lang):
     resources, hub, kinds = view["resources"], view["hub"], view["kinds"]
-    t = lambda en, zh: zh if lang == "zh" else en
-    names = t(("Models", "Datasets", "Spaces"), ("模型", "数据集", "Spaces"))
+    messages = LOCALE_BY_ID[lang]["hub"]
+    names = [messages["kinds"][kind] for kind in kinds]
     hero, identity, footer = shared(source)
     sections = []
     topics = view["topics"]
@@ -68,17 +65,17 @@ def render(source, view, lang):
                 f'<span class="topic">{esc(label)} <small>{count}</small></span>'
             )
         labels = {
-            "pipeline_tag": t("Task", "任务"),
-            "library_name": t("Library", "框架"),
+            "pipeline_tag": messages["task"],
+            "library_name": messages["library"],
             "sdk": "SDK",
-            "task_categories": t("Task categories", "任务类别"),
-            "task_ids": t("Specific tasks", "细分任务"),
-            "language": t("Language", "语言"),
-            "modality": t("Modality", "模态"),
-            "format": t("Format", "格式"),
-            "library": t("Library", "框架"),
-            "license": t("License", "许可证"),
-            "size_categories": t("Scale", "规模"),
+            "task_categories": messages["taskCategories"],
+            "task_ids": messages["taskIds"],
+            "language": messages["language"],
+            "modality": messages["modality"],
+            "format": messages["format"],
+            "library": messages["library"],
+            "license": messages["license"],
+            "size_categories": messages["scale"],
         }
         body = "".join(
             f'<div class="topic-row"><b>{labels[kind]}</b><div>{"".join(chips)}</div></div>'
@@ -87,7 +84,7 @@ def render(source, view, lang):
         sections.append(
             (
                 "knowledge",
-                f'<p class="lead">{t("Research attributes from public Hub metadata.", "来自公开 Hub 元数据的研究属性。")}</p><div class="panel">{body}</div>',
+                f'<p class="lead">{messages["researchAttributes"]}</p><div class="panel">{body}</div>',
             )
         )
     cards = []
@@ -96,8 +93,8 @@ def render(source, view, lang):
         for row in resources[kind]:
             metadata = [row[k] for k in ("pipeline_tag", "sdk", "library_name") if row.get(k)]
             for field, label in (
-                ("downloads", t("downloads", "下载")),
-                ("likes", t("likes", "点赞")),
+                ("downloads", messages["downloads"]),
+                ("likes", messages["likes"]),
             ):
                 if isinstance(row.get(field), int):
                     metadata.append(f"{row[field]:,} {label}")
@@ -110,7 +107,7 @@ def render(source, view, lang):
                 f'<li class="resource-card"><span class="resource-owner">{esc(row["id"].split("/")[0])}</span>{link(kind, row["id"], row["id"].split("/")[-1])}<p class="resource-description">{esc(description)}</p><div class="resource-tags">{tokens}</div><small>{esc(" · ".join(metadata))}</small></li>'
             )
         missing = kind[:-1] in hub["unavailable"]
-        empty = f'<li class="muted">{t("Data unavailable", "数据暂不可用") if missing else t("No public resources", "暂无公开资源")}</li>'
+        empty = f'<li class="muted">{messages["unavailable"] if missing else messages["empty"]}</li>'
         count = "—" if missing else str(len(entries))
         url = "https://huggingface.co/" + kind + "?author=" + quote(hub["author"])
         cards.append(
@@ -119,7 +116,7 @@ def render(source, view, lang):
     sections.append(
         (
             "systems",
-            f'<p class="lead">{t("Public models, datasets and interactive applications.", "公开模型、数据集与交互应用。")}</p><div class="hub-grid panel">{"".join(cards)}</div>',
+            f'<p class="lead">{messages["publicResources"]}</p><div class="hub-grid panel">{"".join(cards)}</div>',
         )
     )
     edges = view["relationships"]
@@ -130,12 +127,12 @@ def render(source, view, lang):
         sections.append(
             (
                 "relations",
-                f'<p class="lead">{t("Explicit model and dataset references.", "模型与数据集的显式引用关系。")}</p><ul class="relations panel">{body}</ul>',
+                f'<p class="lead">{messages["relationships"]}</p><ul class="relations panel">{body}</ul>',
             )
         )
     events = view["events"]
     if events:
-        labels = {"created": t("Created", "创建"), "updated": t("Updated", "更新")}
+        labels = {"created": messages["created"], "updated": messages["updated"]}
         items = "".join(
             f'<li><time datetime="{esc(date)}">{esc(date[:10])}</time><span class="event-label">{labels[action]}</span>{link(kind, id)}</li>'
             for date, kind, id, action in events
@@ -143,15 +140,15 @@ def render(source, view, lang):
         sections.append(
             (
                 "evolution",
-                f'<p class="lead">{t("Creation and latest modification recorded by the Hub.", "Hub 记录的创建时间与最近修改时间。")}</p><ol class="timeline panel">{items}</ol>',
+                f'<p class="lead">{messages["eventDescription"]}</p><ol class="timeline panel">{items}</ol>',
             )
         )
     metrics = []
     for kind, name in zip(kinds, names):
         fields = []
         for field, label in (
-            ("downloads", t("Downloads", "下载量")),
-            ("likes", t("Likes", "点赞量")),
+            ("downloads", messages["downloadsTotal"]),
+            ("likes", messages["likesTotal"]),
         ):
             if field in view["metrics"][kind]:
                 fields.append(
@@ -165,7 +162,7 @@ def render(source, view, lang):
         sections.append(
             (
                 "impact",
-                f'<p class="lead">{t("Current Hub counters, separately by resource type.", "按资源类型分别聚合的 Hub 当前统计。")}</p><div class="impact panel">{"".join(metrics)}</div>',
+                f'<p class="lead">{messages["metricsDescription"]}</p><div class="impact panel">{"".join(metrics)}</div>',
             )
         )
     sections.append(("identity", identity))
@@ -180,11 +177,11 @@ def render(source, view, lang):
     sections.sort(key=lambda s: order[s[0]])
     nav = (
         '<nav class="chapters" aria-label="Sections">'
-        + "".join(f'<a href="#{key}">{SECTIONS[lang][KEYS.index(key)]}</a>' for key, _ in sections)
+        + "".join(f'<a href="#{key}">{messages["sections"][key]}</a>' for key, _ in sections)
         + "</nav>"
     )
     chapters = [
-        f'<section class="chapter" id="{key}"><h2 align="center">{i + 1:02d} · {SECTIONS[lang][KEYS.index(key)]}</h2>{body}</section>'
+        f'<section class="chapter" id="{key}"><h2 align="center">{i + 1:02d} · {messages["sections"][key]}</h2>{body}</section>'
         for i, (key, body) in enumerate(sections)
     ]
     return "\n".join([hero, nav, *chapters, footer])
@@ -229,10 +226,18 @@ def main():
         out = Path(tmp)
         payload = {
             name: ADAPTER / name
-            for name in ("README.md", "index.html", "profile.css", "profile.js")
+            for name in ("README.md", "profile.css", "profile.js")
         }
         brands = json.loads((ROOT / "data/profile/brand.json").read_text(encoding="utf-8"))
-        for lang in ("en", "zh"):
+        config = json.dumps(LOCALES, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        index = (ADAPTER / "index.html").read_text(encoding="utf-8").replace(
+            '<script id="profile-locales" type="application/json"></script>',
+            f'<script id="profile-locales" type="application/json">{config}</script>',
+        )
+        (out / "index.html").write_text(index, encoding="utf-8")
+        payload["index.html"] = out / "index.html"
+        for locale in LOCALES:
+            lang = locale["locale"]
             html = render(brands[lang], view, lang)
             parser.feed(html)
             name = f"profile.{lang}.html"

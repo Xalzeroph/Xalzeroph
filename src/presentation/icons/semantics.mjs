@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { PROFILE_PAGES } from '../layout/variants.mjs';
 
 // Semantic roles are independent of their vector geometry and display context.
 const SECTION_GLYPHS = Object.freeze({
@@ -8,10 +9,8 @@ const SECTION_GLYPHS = Object.freeze({
   evolution: 'pulse',
   about: 'person',
 });
-export const LANGUAGE_NAVIGATION = Object.freeze([
-  Object.freeze({ locale: 'en', id: 'english', label: 'English', href: './README.md' }),
-  Object.freeze({ locale: 'zh', id: 'chinese', label: '中文', href: './README.zh-CN.md' }),
-]);
+export const LANGUAGE_NAVIGATION = Object.freeze(PROFILE_PAGES.map(({ locale, id, label, file }) =>
+  Object.freeze({ locale, id, label, href: './' + file })));
 export const navigationGlyph = (id) => SECTION_GLYPHS[id] ?? 'globe';
 
 const RESOURCE_GLYPHS = Object.freeze({

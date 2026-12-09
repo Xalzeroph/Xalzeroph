@@ -31,8 +31,7 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "README.md"
-      - "README.zh-CN.md"
+      - "README*.md"
       - "src/**"
       - "python/**"
       - "assets/icons/**"
@@ -185,7 +184,7 @@ jobs:
           key: naiwa-frames-${{ runner.os }}-run-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: naiwa-frames-${{ runner.os }}-
 
-      - name: Compose bilingual structural atelier
+      - name: Compose localized structural atelier
         id: compose
         if: steps.materialization.outputs.build == 'true'
         timeout-minutes: 150
@@ -217,8 +216,6 @@ jobs:
         with:
           name: profile-generated-preview
           path: |
-            README.md
-            README.zh-CN.md
             profile-data.json
             .profile-state.json
             .profile-platform-state.json

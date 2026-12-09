@@ -29,6 +29,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /huggingface/
+            /src/presentation/locales.json
             /data/profile/brand.json
             /data/profile/hub-presentation.json
             /pyproject.toml

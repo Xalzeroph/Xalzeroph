@@ -5,8 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "README.md"
-      - "README.zh-CN.md"
+      - "README*.md"
       - "profile-data.json"
       - ".profile-state.json"
       - ".profile-platform-state.json"

@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { PROFILE_SECTIONS } from '../../domain/profile/sections.ts';
+import { LOCALES } from '../layout/variants.mjs';
 import { PROFILE_NATIVE_LAYOUT } from '../visual-policy.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import { esc, fmt, themes, domainTheme, text, line, svg } from '../svg/primitives.mjs';
@@ -123,7 +124,7 @@ export function createIdentityRails(I) {
   function* assets(theme) {
     for (const v of uniqueLinks)
       yield [linkKey(v) + '-' + theme + '.svg', v, () => linkBadge(v, theme)];
-    for (const locale of ['en', 'zh'])
+    for (const locale of LOCALES)
       for (const section of PROFILE_SECTIONS)
         yield [
           navKey(locale, section.id) + '-' + theme + '.svg',

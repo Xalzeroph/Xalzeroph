@@ -26,13 +26,13 @@ for (const { file, locale: lang } of PROFILE_PAGES) {
     if (!s.includes(social.url)) throw Error(file + ': missing identity link ' + social.label);
 }
 if (process.env.PROFILE_PREVIEW === 'true' && process.env.GITHUB_OUTPUT) {
-  fs.appendFileSync(process.env.GITHUB_OUTPUT, `previewPaths<<PROFILE_ASSETS\n${[...checkedAssets].sort().join('\n')}\nPROFILE_ASSETS\n`);
+  fs.appendFileSync(process.env.GITHUB_OUTPUT, `previewPaths<<PROFILE_ASSETS\n${[...PROFILE_PAGES.map(page => page.file), ...[...checkedAssets].sort()].join('\n')}\nPROFILE_ASSETS\n`);
 }
 console.log(
   JSON.stringify({
     ok: true,
     chapters: PROFILE_SECTIONS.length,
-    locales: 2,
+    locales: PROFILE_PAGES.length,
     sourceHash: data.snapshotHash,
   }),
 );

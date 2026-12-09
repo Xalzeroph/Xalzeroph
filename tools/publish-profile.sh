@@ -4,7 +4,8 @@ set -euo pipefail
 # A validated generated snapshot is one publication transaction. Its recorded
 # build inputs remain the inputs that actually produced it, even when a later
 # source-only commit has arrived. Never replace a newer generated snapshot.
-outputs=(README.md README.zh-CN.md profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json)
+mapfile -t profile_pages < <(node --input-type=module -e "import { PROFILE_PAGES } from './src/presentation/layout/variants.mjs'; console.log(PROFILE_PAGES.map(page => page.file).join('\\n'))")
+outputs=("${profile_pages[@]}" profile-data.json assets/ data/profile/ .profile-state.json .profile-platform-state.json)
 base=$(git rev-parse HEAD)
 printf 'published=false\n' >> "$GITHUB_OUTPUT"
 time git add -A -- "${outputs[@]}"

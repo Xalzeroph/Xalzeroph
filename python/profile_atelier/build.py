@@ -77,7 +77,8 @@ def digest_products(root):
     # The public documents refer to content-addressed SVGs; compare their
     # references and the world state without rescanning every binary asset.
     digest = hashlib.sha256()
-    for name in ("README.md", "README.zh-CN.md", "data/profile/naiwa-world.json"):
+    locales = json.loads((root / "src/presentation/locales.json").read_text(encoding="utf-8"))
+    for name in [*(locale["file"] for locale in locales), "data/profile/naiwa-world.json"]:
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 

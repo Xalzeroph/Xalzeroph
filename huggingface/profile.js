@@ -5,45 +5,22 @@ const profile = document.querySelector('#profile');
 const langButton = document.querySelector('#language');
 const themeButton = document.querySelector('#theme');
 const revisions = new Map();
-let lang = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
+const locales = JSON.parse(document.querySelector('#profile-locales').textContent);
+const byLocale = new Map(locales.map(locale => [locale.locale, locale]));
+const byFile = new Map(locales.map(locale => [locale.file, locale.locale]));
+const requested = new URLSearchParams(location.search).get('lang');
+let lang = byLocale.has(requested) ? requested : locales[0].locale;
+const nextLocale = () => locales[(locales.findIndex(locale => locale.locale === lang) + 1) % locales.length];
 let theme = 'auto';
 try {
   theme = localStorage.getItem('profile-theme') || 'auto';
 } catch {}
 let generation = 0;
-const labels = {
-  en: {
-    hub: 'Hugging Face resources',
-    intro: 'Public models, datasets and Spaces from the Hub.',
-    groups: ['Models', 'Datasets', 'Spaces'],
-    empty: 'No public resources.',
-    failed: 'Hub data unavailable.',
-    all: 'View on Hugging Face',
-    downloads: 'downloads',
-    likes: 'likes',
-    auto: 'Auto',
-    light: 'Light',
-    dark: 'Dark',
-  },
-  zh: {
-    hub: 'Hugging Face 资源',
-    intro: '来自 Hub 的公开模型、数据集与 Spaces。',
-    groups: ['模型', '数据集', 'Spaces'],
-    empty: '暂无公开资源。',
-    failed: 'Hub 数据暂不可用。',
-    all: '在 Hugging Face 查看',
-    downloads: '下载',
-    likes: '点赞',
-    auto: '自动',
-    light: '浅色',
-    dark: '深色',
-  },
-};
 const themeQuery = matchMedia('(prefers-color-scheme: dark)');
 function applyTheme() {
   if (theme === 'auto') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
-  themeButton.textContent = labels[lang][theme];
+  themeButton.textContent = byLocale.get(lang).hub[theme];
   const dark = theme === 'dark' || (theme === 'auto' && themeQuery.matches);
   profile.querySelectorAll('source[data-profile-media]').forEach((s) => {
     const m = s.dataset.profileMedia;
@@ -68,7 +45,7 @@ function localize(next) {
   history.replaceState(null, '', url);
   render();
 }
-langButton.onclick = () => localize(lang === 'en' ? 'zh' : 'en');
+langButton.onclick = () => localize(nextLocale().locale);
 async function fetchText(url) {
   const r = await fetch(url);
   if (!r.ok) throw Error('HTTP ' + r.status);
@@ -99,11 +76,12 @@ function renderSource(html, rev) {
       }
       if (!val.startsWith('./')) continue;
       const path = val.slice(2);
-      if (at === 'href' && (path === 'README.md' || path === 'README.zh-CN.md')) {
-        el.href = '?lang=' + (path === 'README.md' ? 'en' : 'zh');
+      if (at === 'href' && byFile.has(path)) {
+        const language = byFile.get(path);
+        el.href = '?lang=' + encodeURIComponent(language);
         el.addEventListener('click', (e) => {
           e.preventDefault();
-          localize(path === 'README.md' ? 'en' : 'zh');
+          localize(language);
         });
       } else
         el.setAttribute(at, at === 'href' ? github + '/blob/' + rev + '/' + path : './' + path);
@@ -129,9 +107,10 @@ function create(tag, txt, cls) {
 }
 async function render() {
   const token = ++generation;
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  langButton.textContent = lang === 'en' ? '中文' : 'English';
-  document.querySelector('#hub-nav').textContent = lang === 'zh' ? '资源' : 'Resources';
+  const locale = byLocale.get(lang);
+  document.documentElement.lang = locale.tag;
+  langButton.textContent = nextLocale().label;
+  document.querySelector('#hub-nav').textContent = locale.hub.nav;
   profile.setAttribute('aria-busy', 'true');
   try {
     const data = await getSource(lang);
@@ -140,13 +119,13 @@ async function render() {
     applyTheme();
 
     document.querySelector('#source').textContent =
-      lang === 'zh' ? 'Hugging Face 公开数据' : 'Public Hugging Face data';
+      locale.hub.source;
   } catch (e) {
     if (token === generation)
       profile.replaceChildren(
         create(
           'p',
-          lang === 'zh' ? '无法读取主页：' + e.message : 'Unable to load profile: ' + e.message,
+          locale.hub.error + e.message,
           'status',
         ),
       );
