@@ -20,7 +20,6 @@ function railGeometry(label, size, rail) {
     width,
     height,
     labelX,
-    textWidth,
     y: (height - size) / 2,
     baseline: height / 2 + rail.fontSize * 0.35,
   };
@@ -78,7 +77,7 @@ export function createIdentityRails(I) {
   function linkBadge(v, theme) {
     const t = themes[theme],
       { brandGlyphSize: size, brandRail: rail } = PROFILE_NATIVE_LAYOUT,
-      { width: w, height: h, labelX, textWidth, y, baseline } = railGeometry(v.label, size, rail);
+      { width: w, height: h, labelX, y, baseline } = railGeometry(v.label, size, rail);
     const accent = nativeBrandColor(v.artwork, t, theme);
     let b =
       '<rect x=".7" y=".7" width="' +
@@ -95,24 +94,20 @@ export function createIdentityRails(I) {
       t.line +
       '" stroke-opacity=".32"/>';
     b += brandMark(v.artwork, rail.padding, y, size, accent);
-    b += text(labelX, baseline, v.label, rail.fontSize, t.ink, { weight: 600, length: textWidth });
+    b += text(labelX, baseline, v.label, rail.fontSize, t.ink, { weight: 600 });
     return svg(w, h, v.label, b);
   }
   const identityRail = () => railMarkup(uniqueLinks, (v) =>
     semanticLink(nativeArt(linkKey(v), v.label, null, PROFILE_NATIVE_LAYOUT.brandRail.height), v.url),
   );
   const navKey = (l, id, active = false) => 'nav-' + l + '-' + id + (active ? '-active' : '');
-  function navigationBadge(id, label, theme, active = false, language = false) {
+  function navigationBadge(id, label, theme, active = false) {
     const t = domainTheme(theme, PROFILE_SECTIONS.find((v) => v.id === id)?.domain || id),
       { navigationGlyphSize: size, navigationRail: rail } = PROFILE_NATIVE_LAYOUT,
-      { width: w, height: h, labelX, textWidth, y, baseline } = railGeometry(label, size, rail);
+      { width: w, height: h, labelX, y, baseline } = railGeometry(label, size, rail);
     const glyph = navigationGlyph(id);
     let b = octicon(glyph, rail.padding, y, size, t.accent);
-    // Language glyphs retain their natural proportions, including joined RTL scripts.
-    b += text(labelX, baseline, label, rail.fontSize, t.ink, {
-      weight: active ? 700 : 550,
-      ...(language ? {} : { length: textWidth }),
-    });
+    b += text(labelX, baseline, label, rail.fontSize, t.ink, { weight: active ? 700 : 550 });
     b += line(4, h - 1, w - 4, h - 1, active ? t.accent : t.line, active ? 1.5 : 0.6, active ? 1 : 0.45);
     return svg(w, h, label, b);
   }
@@ -141,7 +136,7 @@ export function createIdentityRails(I) {
         yield [
           navKey(locale, id, active) + '-' + theme + '.svg',
           ['navigation-language-natural', id, label, octiconPaths[navigationGlyph(id)], theme, active],
-          () => navigationBadge(id, label, theme, active, true),
+          () => navigationBadge(id, label, theme, active),
         ];
   }
   return { identityRail, languageRail, navRail, assets };

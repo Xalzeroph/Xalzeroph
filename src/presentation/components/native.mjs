@@ -12,6 +12,7 @@ import {
   esc,
   svg,
   text,
+  fitText,
   rect,
   dot,
   line,
@@ -500,7 +501,7 @@ export function createNativeRenderer(model) {
       octicon(v.glyph, (icon - glyphSize) / 2, center - glyphSize / 2, glyphSize, t.accent);
     body += lines
       .map((line, i) =>
-        text(x, baseline + i * lead, line, size, p.link, { weight: 600, length: Math.min(width - x - gap, lineWidth(line)) }),
+        fitText(x, baseline + i * lead, line, size, p.link, width - x - gap, { weight: 600 }),
       )
       .join('');
     if (badgeWidth) {
@@ -522,10 +523,9 @@ export function createNativeRenderer(model) {
         '" fill="none" stroke="' +
         p.border +
         '"/>' +
-        text(bx + badgeWidth / 2, cy + badgeSize * 0.35, v.state, badgeSize, p.muted, {
+        fitText(bx + badgeWidth / 2, cy + badgeSize * 0.35, v.state, badgeSize, p.muted, badgeWidth - 2 * gap, {
           weight: 500,
           anchor: 'middle',
-          length: Math.min(badgeWidth - 2 * gap, labelUnits(v.state) * badgeSize),
         });
     }
     return svg(width, height, v.label + (v.state ? ' · ' + v.state : ''), body);

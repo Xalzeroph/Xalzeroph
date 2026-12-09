@@ -265,8 +265,8 @@ export function renderDataPanel(kind, D, l, theme, mobile, d) {
         cy = stacked ? y+labelHeight+cellHeight/2 : y+rh/2,
         baseline = stacked ? y+ty.label : cy-(ls.length-1)*g.labelLead/2+ty.label*.33;
       if(i%2===0)b+=rect(p,y,inner,rh,t.line,.055,4);
-      b+=ls.map((word,j)=>text(p+g.fine,baseline+j*g.labelLead,word,ty.label,t.ink,
-        {weight:550,length:Math.min(labelW-2*g.close,labelUnits(word)*ty.label)})).join('');
+      b+=ls.map((word,j)=>fitText(p+g.fine,baseline+j*g.labelLead,word,ty.label,t.ink,
+        labelW-2*g.close,{weight:550})).join('');
       let count=0;
       repos.forEach((r,j)=>{
         const cx=left+cellW*(j+.5), radius=Math.min(cellW*.28,ty.label*.33), present=memberships.has(r.name);

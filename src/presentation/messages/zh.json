@@ -224,12 +224,12 @@
   "text.line-endpoints-creation-and-latest-push-diamonds-releases": "线段两端为创建和最近推送日期，菱形为版本发布；线段不代表持续活跃。",
   "text.linked-datasets": "关联数据集",
   "text.linked-models": "关联模型",
-  "text.living-traces": "访客印记",
+  "text.living-traces": "生命印记",
   "text.longest-streak": "最长连续天数",
   "text.love": "喜爱",
   "text.maintenance": "维护",
   "text.make-yourself-at-home": "和奶蛙一起生活",
-  "text.mathematical-structures-provide-a-common-language-for-understanding": "数学结构是理解自然与设计系统的共同语言。科学揭示结构，工程运用结构。",
+  "text.mathematical-structures-provide-a-common-language-for-understanding": "数学结构是理解自然与设计系统的共同语言。科学探索并揭示这些结构，工程将其转化为可实现的系统。",
   "text.mean-contributions-per-observed-weekday": "各星期日均贡献",
   "text.median-active-day": "活跃日贡献中位数",
   "text.median-time-to-close-without-merge": "未合并关闭耗时中位数",
@@ -264,7 +264,7 @@
   "text.observed-prs": "已收录 PR",
   "text.observed-public-writing-records": "已收录公开文章",
   "text.observed-repositories": "已收录仓库",
-  "text.observed.49177f5b": "快照日期",
+  "text.observed.49177f5b": "已观测",
   "text.oci-images": "OCI 镜像",
   "text.open": "待处理",
   "text.open-source-projects-pull-requests": "开源项目 · PR",
@@ -443,7 +443,7 @@
   "text.write-naturally-in-the-comments-or-leave-a": "在 GitHub 留言或留下表情即可。欢迎分享作品、交流想法，也可以尝试以下互动：",
   "text.writing": "文章",
   "text.writing-chronology": "文章时间分布",
-  "text.x-stands-for-the-unknown-zero-and-aleph": "**X** 代表未知量。**ZERO** 与 **ALEPH** 共享字母 E，呼应自然数集的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。",
+  "text.x-stands-for-the-unknown-zero-and-aleph": "**X** 代表未知量。**ZERO** 与 **ALEPH** 共享字母 E，呼应自然数集合的基数 ℵ₀。博尔赫斯笔下的阿莱夫是包含其他所有点的一点。从未知，经零，走向无穷。",
   "text.x-zero-aleph": "X / ZERO / ALEPH",
   "trace.attachments": {
     "other": "{count} 个附件"
@@ -452,6 +452,6 @@
     "one": "{count} 条留言",
     "other": "{count} 条留言"
   },
-  "trace.subtitle": "一群随我的研究与工程实践共同成长的奶蛙。每次来访，都能在它们的世界留下印记。",
+  "trace.subtitle": "由我的实践与探索塑造的奶蛙群落。你留下的每一份印记，都将成为这个世界的一部分。",
   "trace.tasks": "{done}/{total} 项完成"
 }

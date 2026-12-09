@@ -229,7 +229,7 @@
   "text.love": "Love",
   "text.maintenance": "Maintenance",
   "text.make-yourself-at-home": "Make yourself at home",
-  "text.mathematical-structures-provide-a-common-language-for-understanding": "Mathematical structures offer a common language for understanding nature and designing systems. Science uncovers them; engineering puts them to work.",
+  "text.mathematical-structures-provide-a-common-language-for-understanding": "Mathematical structures provide a common language for understanding nature and designing systems. Science discovers and describes these structures; engineering puts them to work.",
   "text.mean-contributions-per-observed-weekday": "Mean contributions by weekday",
   "text.median-active-day": "Median on active days",
   "text.median-time-to-close-without-merge": "Median time to close without merge",
@@ -264,7 +264,7 @@
   "text.observed-prs": "PRs in the record",
   "text.observed-public-writing-records": "Public writing records",
   "text.observed-repositories": "Repositories covered",
-  "text.observed.49177f5b": "Snapshot date",
+  "text.observed.49177f5b": "Observed",
   "text.oci-images": "OCI images",
   "text.open": "Open",
   "text.open-source-projects-pull-requests": "Open-source projects · pull requests",
@@ -322,7 +322,7 @@
   "text.pull-requests.086d5c9e": "Pull requests",
   "text.r": "R",
   "text.reactions": "reactions",
-  "text.reception": "Research and project impact",
+  "text.reception": "Reception",
   "text.recognition": "Recognition",
   "text.recognized": "recognized",
   "text.record": "Record",
@@ -443,7 +443,7 @@
   "text.write-naturally-in-the-comments-or-leave-a": "Leave a comment or react on GitHub. Share your work, discuss an idea, or try one of these interactions:",
   "text.writing": "Writing",
   "text.writing-chronology": "Writing chronology",
-  "text.x-stands-for-the-unknown-zero-and-aleph": "**X** is the unknown. **ZERO** and **ALEPH** share the letter E, evoking ℵ₀, the cardinality of the natural numbers. In Borges’ story, the Aleph is a point containing all other points. From the unknown, through zero, toward infinity.",
+  "text.x-stands-for-the-unknown-zero-and-aleph": "**X** stands for the unknown. **ZERO** and **ALEPH** share the letter E, recalling ℵ₀, the cardinality of the natural numbers. In Borges’ story, the Aleph is a point that contains every other point. From the unknown, through zero, toward infinity.",
   "text.x-zero-aleph": "X / ZERO / ALEPH",
   "trace.attachments": {
     "one": "{count} attachment",
@@ -453,6 +453,6 @@
     "one": "{count} comment",
     "other": "{count} comments"
   },
-  "trace.subtitle": "A colony of milk frogs growing alongside my research and projects. Leave a trace, and become part of their world.",
+  "trace.subtitle": "A living colony of milk frogs, shaped by my work and discoveries. Every trace you leave becomes part of its world.",
   "trace.tasks": "{done}/{total} tasks"
 }

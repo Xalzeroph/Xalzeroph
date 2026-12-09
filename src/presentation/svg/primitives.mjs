@@ -309,9 +309,8 @@ function sectionMetric(d, x, y, v, label, sub = '') {
 }
 function fitText(x, y, v, size, color, max, opt = {}) {
   const width = labelUnits(v) * size;
-  if (width > max && textDirection(v) === 'rtl')
-    return text(x, y, v, size * max / width, color, opt);
-  return text(x, y, v, size, color, { ...opt, length: width > max ? max : undefined });
+  // Preserve the font's native aspect ratio in all scripts.
+  return text(x, y, v, width > max ? size * max / width : size, color, opt);
 }
 const nativePalette = {
   light: {

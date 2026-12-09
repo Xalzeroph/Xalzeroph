@@ -16,6 +16,8 @@ const uncachedAdvance = (c: string): number => {
   const ascii = latin.charCodeAt(0);
   if (ascii >= 32 && ascii <= 126) return labelAdvances[ascii - 32] / 1000;
   if (rtlScript.test(c)) return .75;
+  const cyrillic = cyrillicAdvances[c.codePointAt(0)! - 0x0400];
+  if (cyrillic !== undefined) return cyrillic / 1000;
   if (/\p{Script=Cyrillic}/u.test(c)) return /\p{Lu}/u.test(c) ? .76 : .66;
   return 1;
 };
@@ -43,16 +45,61 @@ const labelAdvances = [
   406, 642, 546, 830, 560, 547, 481, 389, 551, 389, 572,
 ] as const;
 
+// Reference Noto Sans SemiBold Cyrillic and Noto Sans Arabic SemiBold
+// advances, extracted from the fonts in 1,000 units/em. Arabic entries are
+// isolated, final, initial and medial forms; zero denotes a non-joining form.
+const cyrillicAdvances = [
+  558,558,781,547,664,550,370,370,309,975,985,781,652,802,648,740,
+  671,629,664,547,736,558,909,625,802,802,652,731,929,756,790,740,
+  619,635,570,648,839,636,766,717,1063,1086,714,888,640,652,1063,655,
+  588,613,609,461,633,581,827,530,691,691,585,620,807,653,614,641,
+  626,501,524,547,780,560,667,640,942,955,705,823,606,505,862,580,
+  581,581,642,461,513,490,287,287,287,871,887,642,585,691,547,655,
+] as const;
+const arabicForms: readonly (readonly number[] | null)[] = [
+  [448,0,0,0],[257,306,0,0],[257,306,0,0],[479,504,0,0],[260,308,0,0],
+  [798,776,299,369],[260,308,0,0],[1012,1124,299,369],[446,530,0,0],
+  [1012,1124,336,395],[1012,1124,336,395],[669,705,614,648],[669,705,614,648],
+  [669,705,614,648],[502,556,0,0],[502,556,0,0],[393,430,0,0],[393,430,0,0],
+  [1309,1375,887,955],[1309,1375,887,955],[1378,1408,947,983],[1378,1408,947,983],
+  [823,850,714,742],[823,850,714,742],[546,555,537,540],[546,555,537,540],
+  null,null,null,null,null,[282,282,282,282],
+  [1009,1109,483,516],[810,837,483,516],[913,954,438,508],[724,768,283,327],
+  [524,624,561,607],[720,777,299,369],[446,530,616,547],[479,504,0,0],
+  [798,776,299,369],[798,776,336,395],
+];
+const lamAlefForms: Readonly<Record<number, readonly number[]>> = {
+  0x0622: [712,680,0,0], 0x0623: [632,650,0,0],
+  0x0625: [613,650,0,0], 0x0627: [613,650,0,0],
+};
+
 export function labelUnits(value: unknown): number {
   let width = 0;
+  let pending: readonly number[] | undefined;
+  let previousCode = 0;
+  let joinedBefore = false;
   for (const character of String(value)) {
     const code = character.codePointAt(0)!;
+    const form = arabicForms[code - 0x0621] ?? undefined;
+    if (pending && mark.test(character)) continue;
+    if (pending && previousCode === 0x0644 && lamAlefForms[code]) {
+      pending = lamAlefForms[code];
+      previousCode = code;
+      continue;
+    }
+    const joinedAfter = Boolean(pending?.[2] && form?.[1]);
+    if (pending) width += pending[(joinedBefore ? 1 : 0) + (joinedAfter ? 2 : 0)] / 1000;
+    pending = form;
+    previousCode = code;
+    joinedBefore = joinedAfter;
+    if (form) continue;
     width += code >= 32 && code <= 126
       ? labelAdvances[code - 32] / 1000
       : code === 0x00a0 ? labelAdvances[0]/1000
         : code === 0x2002 ? .5
           : code === 0x2060 || code === 0x200b ? 0 : advance(character);
   }
+  if (pending) width += pending[joinedBefore ? 1 : 0] / 1000;
   return width;
 }
 
