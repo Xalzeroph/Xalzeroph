@@ -453,14 +453,28 @@ export function surfaceActivity(entry, markup, context, byName) {
 }
 
 // Relation weights are the profile's existing graph, with identity self-links.
+const repositoryIdentities = new WeakMap(), relationWeights = new WeakMap();
+function repositoryIdentity(repositories) {
+  if (!repositoryIdentities.has(repositories))
+    repositoryIdentities.set(repositories, JSON.stringify(repositories));
+  return repositoryIdentities.get(repositories);
+}
 export function affinity(a, b, context) {
   if (!a || !b) return 0;
   const A = a.activity.repositories,
     B = b.activity.repositories;
   if (!A.length || !B.length) return 0;
+  let weights = relationWeights.get(context);
+  if (!weights) relationWeights.set(context, (weights = new Map()));
+  const left = repositoryIdentity(A), right = repositoryIdentity(B);
+  let row = weights.get(left);
+  if (!row) weights.set(left, (row = new Map()));
+  if (row.has(right)) return row.get(right);
   let sum = 0;
   for (const x of A) for (const y of B) sum += x === y ? 1 : (context.links[x]?.[y] ?? 0);
-  return sum / (A.length * B.length);
+  const value = sum / (A.length * B.length);
+  row.set(right, value);
+  return value;
 }
 
 // Each collapsed ancestor has a binary visibility state. Without reader

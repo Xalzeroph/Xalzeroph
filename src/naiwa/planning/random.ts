@@ -3,15 +3,16 @@ import { hash } from '../../core/hash.ts';
 export type RandomSource = () => number;
 
 /** Mulberry32, seeded by the canonical snapshot digest. */
-export function randomStream(seed: unknown): RandomSource {
-  let state = parseInt(hash(seed).slice(0, 8), 16) >>> 0;
-  return () => {
+export function randomStream(seed: unknown, checkpoint?: number): RandomSource & { checkpoint: () => number } {
+  let state = checkpoint ?? (parseInt(hash(seed).slice(0, 8), 16) >>> 0);
+  const next = () => {
     state = (state + 0x6d2b79f5) >>> 0;
     let word = state;
     word = Math.imul(word ^ (word >>> 15), word | 1);
     word ^= word + Math.imul(word ^ (word >>> 7), word | 61);
     return ((word ^ (word >>> 14)) >>> 0) / 4294967296;
   };
+  return Object.assign(next, { checkpoint: () => state });
 }
 
 export function shuffle<T>(items: readonly T[], random: RandomSource): T[] {

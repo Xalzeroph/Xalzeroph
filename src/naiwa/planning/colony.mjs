@@ -25,7 +25,17 @@ export function prepareColonyBehavior(model, manifest, memory) {
   for (const visits of Object.values(memory.baseline.visits))
     for (const [key, count] of Object.entries(visits))
       habitatVisits.set(key, (habitatVisits.get(key) ?? 0) + count);
-  const costs = new Map(), meetings = new WeakMap();
+  const costs = new Map(), meetings = new WeakMap(), intents = new Map();
+  let reusedIntents = 0;
+  const resolveIntent = (key, create) => {
+    if (intents.has(key)) {
+      reusedIntents++;
+      return intents.get(key);
+    }
+    const intent = create();
+    intents.set(key, intent);
+    return intent;
+  };
   const routeCost = (s) => {
     const key = hash([s.w, s.h, s.size, s.geometry, s.resources]);
     if (costs.has(key)) return costs.get(key);
@@ -53,49 +63,22 @@ export function prepareColonyBehavior(model, manifest, memory) {
   const clipActivity = new Map([...model.stats].map(([name, v]) => [
     name, Math.min(1, v.activity / model.activityScale),
   ]));
-  return { disposition, habitatVisits, routeCost, meetingSitesFor, clipActivity,
-    stats: () => ({ routeCosts: costs.size }) };
+  return { disposition, habitatVisits, routeCost, meetingSitesFor, clipActivity, resolveIntent,
+    stats: () => ({ routeCosts: costs.size, intentPlans: intents.size, reusedIntents }) };
 }
 
-export function planColony({
-  surfaces,
-  seed,
-  reference,
-  authority,
-  canonical,
-  memory,
-  model,
-  manifest,
-  motion,
-  dynamics,
-  gapDuration,
-  shared,
+// Intent is a semantic route over stable habitat IDs. Scalar physical
+// costs and meeting capacities are its only geometric dependencies.
+function planColonyIntent({
+  surfaces, homes, count, work, meetingSites, seed, random,
+  reference, authority, memory, model, gapDuration, shared,
 }) {
-  const { disposition, habitatVisits, routeCost, meetingSitesFor, clipActivity } = shared;
-  const random = randomStream(seed),
-    localDemography = derivePopulation(surfaces, random),
-    homes = surfaces.filter((s) => s.home);
-  const demography = reference
-      ? localDemography
-      : {
-          ...localDemography,
-          count: authority.members.length,
-          explorers: authority.explorers.length,
-          resident: homes.length,
-        },
-    target = demography.count;
-  const meetingSites = new Map(
-    surfaces
-      .map((s) => [s.name, meetingSitesFor(s)])
-      .filter(([, sites]) => sites),
-  );
+  const { disposition, habitatVisits } = shared;
   const hubCandidates = surfaces.filter((s) => meetingSites.has(s.name));
-  const hub = new Map(),
-    count = demography.explorers;
+  const hub = new Map();
   // Balance work in global randomized order, not in fixed geographical
   // partitions. Each route can cross any portal. One coverage assignment
   // plus a sampled shared visit gives O(V+N) route incidences.
-  const work = new Map(surfaces.map(s => [s, routeCost(s)]));
   const loads = Array(count).fill(0),
     sets = Array.from({ length: count }, () => new Set());
   // Guarantee primary-panel coverage. Optional habitats enter a weighted
@@ -103,7 +86,6 @@ export function planColony({
   // not a hard count quota. All remain eligible for shared/local visits.
   const explorerDomain = surfaces.filter((surface) => !surface.home);
   const primary = explorerDomain.filter((surface) => surface.entry.primary);
-  const primarySet = new Set(primary);
   const optional = explorerDomain.filter((surface) => !surface.entry.primary);
   const accumulated = (surface) => {
     const keys = habitatKeys(surface);
@@ -336,6 +318,28 @@ export function planColony({
       gestures.reduce((sum, g) => sum + g.duration, model.gaitPeriod),
     );
   }
+  return {
+    walks: walks.map(({ id, actor, primary, walk }) => ({
+      id, actor, primary: primary.map(s => s.name), walk: walk.map(s => s.name),
+    })),
+    hub: [...hub],
+    randomState: random.checkpoint(),
+  };
+}
+
+// Coordinate projection, clip timing, and route repairs observe the actual
+// device habitat. They never repeat semantic route selection.
+function projectColonyMotion({
+  surfaces, homes, meetingSites, intent, seed, model, manifest, gapDuration,
+}) {
+  const surfaceByName = new Map(surfaces.map(s => [s.name, s]));
+  const explorerDomain = surfaces.filter(s => !s.home);
+  const primarySet = new Set(explorerDomain.filter(s => s.entry.primary));
+  const hub = new Map(intent.hub);
+  const walks = intent.walks.map(({ id, actor, primary, walk }) => ({
+    id, actor, primary: primary.map(name => surfaceByName.get(name)),
+    walk: walk.map(name => surfaceByName.get(name)),
+  }));
   const slotCounts = new Map();
   const routes = walks.map(({ id, actor, primary, walk }) => {
     const meetings = new Map();
@@ -436,11 +440,62 @@ export function planColony({
     );
   });
   routes.unshift(...residents);
+  return routes;
+}
+
+export function planColony({
+  surfaces,
+  seed,
+  reference,
+  authority,
+  canonical,
+  memory,
+  model,
+  manifest,
+  motion,
+  dynamics,
+  gapDuration,
+  shared,
+}) {
+  const { routeCost, meetingSitesFor, clipActivity, resolveIntent } = shared;
+  const random = randomStream(seed),
+    localDemography = derivePopulation(surfaces, random),
+    homes = surfaces.filter((s) => s.home);
+  const demography = reference
+      ? localDemography
+      : {
+          ...localDemography,
+          count: authority.members.length,
+          explorers: authority.explorers.length,
+          resident: homes.length,
+        },
+    target = demography.count;
+  const meetingSites = new Map(
+    surfaces
+      .map((s) => [s.name, meetingSitesFor(s)])
+      .filter(([, sites]) => sites),
+  );
+  const work = new Map(surfaces.map(surface => [surface, routeCost(surface)]));
+  const intentKey = hash([
+    seed, random.checkpoint(), demography.explorers,
+    reference ? null : [authority.explorers, authority.memory.next.visits],
+    surfaces.map(surface => [
+      surface.name, Boolean(surface.home), work.get(surface),
+      meetingSites.get(surface.name)?.length ?? 0,
+    ]),
+  ]);
+  const intent = resolveIntent(intentKey, () => planColonyIntent({
+    surfaces, homes, count: demography.explorers, work, meetingSites, seed, random,
+    reference, authority, memory, model, gapDuration, shared,
+  }));
+  const routes = projectColonyMotion({
+    surfaces, homes, meetingSites, intent, seed, model, manifest, gapDuration,
+  });
   const scheduled = scheduleColony(
     routes,
     manifest.clips,
     manifest.unit,
-    random,
+    randomStream(seed, intent.randomState),
     {
       ...dynamics,
       memory,
@@ -464,6 +519,6 @@ export function planColony({
     target,
     meetingSiteCount: meetingSites.size,
     gatheringCapacities: [...meetingSites.values()].map((s) => s.length),
-    sharedDestinations: hub.size,
+    sharedDestinations: intent.hub.length,
   };
 }
