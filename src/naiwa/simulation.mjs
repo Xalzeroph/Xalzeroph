@@ -88,6 +88,58 @@ export async function compileNaiwaWorld(
     resolveWardrobe,
   } = await createTextureCache(root, manifest, assets, catalog, rolePalettes, pixelNeeds);
   const programs = new Map();
+  // A playback's texture needs depend on the motion sequence and pixel
+  // demand, not its language, paint or authored SVG. All consumers use
+  // the same request graph and activate its native producers once.
+  const segmentIds = new WeakMap(), footagePlans = new Map();
+  let nextSegment = 0, reusedFootage = 0, reusedRequests = 0;
+  const playback = actors => {
+    const key = JSON.stringify(actors.map(actor => {
+      if (!segmentIds.has(actor.segments)) segmentIds.set(actor.segments, nextSegment++);
+      return [segmentIds.get(actor.segments), actor.role ?? actor.attire ?? 'native', actor.anchored];
+    }));
+    let plan = footagePlans.get(key);
+    if (plan) reusedFootage++;
+    else {
+      plan = { clips: actorClips(actors).map(name => [name, manifest.clips[name]]),
+        footage: collectTextureFootage(actors, manifest, motion), requests: new Map() };
+      footagePlans.set(key, plan);
+    }
+    return plan;
+  };
+  const texturePlan = (plan, pixelNeed) => {
+    let request = plan.requests.get(pixelNeed);
+    if (request) { reusedRequests++; return request; }
+    const textureLinks = collectTextureRequests(plan.footage, wardrobeDemand,
+      rolePalettes, pixelNeed, manifest, catalog);
+    const deliveryLinks = collectDeliveryRequests(plan.footage, textureLinks,
+      wardrobeDemand, deliveryDemand, assets);
+    const deliveryIds = [...new Set(Object.values(deliveryLinks).flatMap(
+      clips => Object.values(clips).flat(),
+    ))];
+    const required = new Set();
+    const include = id => {
+      if (!id || required.has(id)) return;
+      required.add(id);
+      for (const part of wardrobeDemand.get(id).alternatives ?? []) include(part);
+    };
+    for (const id of deliveryIds) {
+      const { source, sparse } = deliveryDemand.get(id);
+      include(source);
+      include(sparse);
+    }
+    const demandIds = [...required].sort();
+    let activated = false;
+    const prepare = () => {
+      if (activated) return;
+      activated = true;
+      for (const id of demandIds) activeWardrobeDemand.set(id, wardrobeDemand.get(id));
+      for (const id of deliveryIds) activeDeliveryDemand.set(id, deliveryDemand.get(id));
+    };
+    request = { textureLinks, deliveryLinks, demandIds, prepare };
+    plan.requests.set(pixelNeed, request);
+    return request;
+  };
   const colonyCache = new Map();
   const habitats = createHabitatProjector(envelope, manifest.unit);
   let plannedWorlds = 0, reusedWorlds = 0;
@@ -391,11 +443,10 @@ export async function compileNaiwaWorld(
               })),
             });
           const densities = actors.length ? displayDensities : [maximumDensity];
-          const used = actorClips(actors);
-          const footage = collectTextureFootage(actors, manifest, motion);
+          const motionPlan = playback(actors);
           const events = eventsBySurface.get(s.name) ?? [];
           const surfaceHash = hash(s.svg);
-          const clips = used.map((n) => [n, manifest.clips[n]]);
+          const { clips } = motionPlan;
           if (!replacements.has(s.entry)) replacements.set(s.entry, []);
           for (const density of densities) {
             const name = s.name.replace(/\.svg$/, (density < maximumDensity
@@ -408,32 +459,7 @@ export async function compileNaiwaWorld(
             // owns only its actual scene, not a union of unrelated animation programs.
             const intrinsic = s.entry.transport !== 'full';
             deliveryGroups.set(name, { intrinsic });
-            const textureLinks = collectTextureRequests(
-              footage,
-              wardrobeDemand,
-              rolePalettes,
-              pixelNeed,
-              manifest,
-              catalog,
-            );
-            const deliveryLinks = collectDeliveryRequests(
-              footage, textureLinks, wardrobeDemand, deliveryDemand, assets,
-            );
-            const deliveryIds = [...new Set(Object.values(deliveryLinks).flatMap(
-              clips => Object.values(clips).flat(),
-            ))];
-            const required = new Set();
-            const include = id => {
-              if (!id || required.has(id)) return;
-              required.add(id);
-              for (const part of wardrobeDemand.get(id).alternatives ?? []) include(part);
-            };
-            for (const id of deliveryIds) {
-              const { source, sparse } = deliveryDemand.get(id);
-              include(source);
-              include(sparse);
-            }
-            const demandIds = [...required].sort();
+            const { textureLinks, deliveryLinks, demandIds, prepare } = texturePlan(motionPlan, pixelNeed);
             jobs.push({
               name,
               signature: naiwaSignature,
@@ -459,12 +485,7 @@ export async function compileNaiwaWorld(
                 ]),
               ),
               dependency: demandIds.length ? resolveWardrobe : undefined,
-              prepare: () => {
-                for (const id of demandIds)
-                  activeWardrobeDemand.set(id, wardrobeDemand.get(id));
-                for (const id of deliveryIds)
-                  activeDeliveryDemand.set(id, deliveryDemand.get(id));
-              },
+              prepare,
               render: async () => {
                 const art = s.sourceRecipe ? await base(s.sourceRecipe.name) : s.svg;
                 const authored = s.resources?.length
@@ -629,6 +650,7 @@ export async function compileNaiwaWorld(
   }
   console.log(JSON.stringify({ colonyProjection: {
     plannedWorlds, reusedWorlds, ...habitats.stats(), ...sharedBehavior.stats(),
+    footagePlans: footagePlans.size, reusedFootage, reusedRequests,
   } }));
   // Stable physical pages are independent of the playback program.
   for (const job of jobs)
