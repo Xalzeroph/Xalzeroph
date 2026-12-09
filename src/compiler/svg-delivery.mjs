@@ -667,12 +667,16 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       traceIndependentBytes += row.vectorBytes * aliases.filter(v => v.name.startsWith('living-traces-card-')).length;
       traceDocuments++;
     }
-    if (physical || !row.eligible) return null;
-    return { ...row, key: row.w + 'x' + row.h + '-' + visible.get(name).toString(16) };
+    if (trace || !row.eligible) return null;
+    // Equivalent sources form a single physical scene. Combine their view
+    // masks before packing, so localization aliases do not prevent a sheet
+    // shared by exactly the same visitors.
+    const views = aliases.reduce((mask, alias) => mask | visible.get(alias.name), 0n);
+    return { ...row, aliases, key: row.w + 'x' + row.h + '-' + views.toString(16) };
   });
   texturePayloads.clear();
   textureLengths.clear();
-  // Only distinct, unshared static programs are sheet candidates.
+  // Pack distinct physical scenes, including their equivalent source aliases.
   for (const row of candidates) {
     if (!row) continue;
     if (!groups.has(row.key)) groups.set(row.key, []);
@@ -737,8 +741,9 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           record = { input, output: name, bytes, independentBytes: bytes, textures: [], ...inspectSvg(svg) };
           assets.recordDelivery(stem, record);
         }
-        for (const [i, { name: original }] of rows.entries())
-          replacements.set(original, record.output + '#' + sheetViewId(i));
+        for (const [i, { aliases }] of rows.entries())
+          for (const alias of aliases)
+            replacements.set(alias.name, record.output + '#' + sheetViewId(i));
         measure(record.output, record);
         merged += rows.length;
         sheets++;

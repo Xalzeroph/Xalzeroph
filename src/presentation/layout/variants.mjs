@@ -66,7 +66,7 @@ export function compactPictureSources(picture) {
   if (!fallback) return picture;
   const sources = [...picture.matchAll(/<source\b[^>]*>/g)]
     .map(m => /^<source media="([^"]+)" srcset="([^"]+)">$/.exec(m[0]));
-  if (sources.length <= 3 || sources.some(s => !s || s[1].split(' and ').some(term =>
+  if (!sources.length || sources.some(s => !s || s[1].split(' and ').some(term =>
     ![MOBILE, DARK, REDUCED].includes(term) && !/^\(max-resolution: [\d.]+dppx\)$/.test(term)))) return picture;
   const densities = [...new Set(sources.flatMap(([, media]) => {
     const value = media.match(/max-resolution:\s*([\d.]+)dppx/)?.[1];
