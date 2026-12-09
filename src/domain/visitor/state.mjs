@@ -161,7 +161,7 @@ export async function syncTraces(ROOT = root) {
   return true;
 }
 
-// The issue is one bilingual community, not two comment streams.
+// Every language joins the same community and comment stream.
 // Examples are ordinary comments understood by the existing classifier.
 const issueInteractions = [
   ['food', "text.feed", "text.i-give-you-a-strawberry"],

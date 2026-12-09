@@ -1,0 +1,154 @@
+{
+  "en": {
+    "boundary": "ascii",
+    "patterns": {
+      "greet": "hi|hello|hey|welcome|bye|thanks|goodbye",
+      "affection": "love|hug|pet|pat|cuddle|comfort",
+      "play": "play|chase|game|ball|tickle",
+      "celebrate": "congratulations|congrats|celebrate|cheers",
+      "explore": "explore|discover|visit|adventure|wander",
+      "observe": "observe|watch|look|curious|think",
+      "rest": "rest|sleep|relax|clean|wash",
+      "food": "feed|food|strawberr(?:y|ies)|berries|berry|fruit|apple|banana|water|drink|cake",
+      "plant": "flower|sunflower|rose|plant|seed|garden|tree",
+      "toy": "toy|teddy|ball|puzzle",
+      "book": "book|paper|research|article|library|read",
+      "clothing": "hat|scarf|shirt|clothes|costume|outfit",
+      "facility": "bench|bridge|house|shelter|build|pond",
+      "keepsake": "gift|keepsake|star|trophy|souvenir|present",
+      "knowledge": "idea|suggest|recommend|project|repository|paper|research|github",
+      "giftIntent": "give|gift|send|bring|offer|feed|for you|here(?:'s| is)|take this|present",
+      "negation": "no|not|never|don't|do not|cannot|can't|won't|without"
+    }
+  },
+  "zh": {
+    "boundary": "literal",
+    "patterns": {
+      "greet": "你好|哈喽|再见|谢谢",
+      "affection": "喜欢|爱心|摸摸|抱抱|安慰",
+      "play": "玩耍|一起玩|追逐|挠痒",
+      "celebrate": "恭喜|祝贺|庆祝",
+      "explore": "探索|发现|冒险",
+      "observe": "观察|好奇|看看",
+      "rest": "休息|睡觉|放松|清洁",
+      "food": "投喂|喂食|草莓|水果|喝水|蛋糕",
+      "plant": "花朵|向日葵|玫瑰|种子|植物|花园",
+      "toy": "玩具|玩偶|球",
+      "book": "论文|书籍|阅读|研究",
+      "clothing": "帽子|围巾|衣服|服饰",
+      "facility": "长椅|桥|房子|建造|池塘",
+      "keepsake": "礼物|纪念|星星|奖杯",
+      "knowledge": "想法|建议|推荐|项目|论文",
+      "giftIntent": "送给|送你|送奶蛙|赠送|投喂|喂食|给你|给奶蛙|请收下",
+      "negation": "不要|别|不送|不想|禁止|没送"
+    }
+  },
+  "shared": {
+    "boundary": "literal",
+    "patterns": {
+      "greet": "👋",
+      "affection": "[❤💛💚💙💜🤗]",
+      "play": "[⚽🎾🎮🧸]",
+      "celebrate": "[🎉🥳🎊]",
+      "explore": "[🚀🔭]",
+      "observe": "👀",
+      "rest": "[🌙💤]",
+      "food": "[🍓🍎🍌🍒🍉🍇🥕🍰💧]",
+      "plant": "[🌻🌷🌹🌱🌸🪴🌿]",
+      "toy": "[🧸⚽🎾🧩]",
+      "book": "[📚📖📄]",
+      "clothing": "[🎩🧢🧣👕]",
+      "facility": "[🏡🪑🌉]",
+      "keepsake": "[⭐🎁🏆]",
+      "knowledge": "https?:\\/\\/"
+    }
+  },
+  "fr": {
+    "boundary": "word",
+    "patterns": {
+      "greet": "bonjour|salut|bienvenue|coucou|merci|au revoir",
+      "affection": "amour|aime|câlins?|embrasse|caress(?:e|er)|réconfort",
+      "play": "jouer|joue|jeux?|balle|ballon|chatouill(?:e|er)",
+      "celebrate": "félicitations|bravo|célébr(?:er|ons|ation)|hourra",
+      "explore": "explor(?:e|er|ons)|découvr(?:ir|e)|visit(?:e|er)|aventures?",
+      "observe": "observ(?:e|er)|regard(?:e|er)|curieu(?:x|se)|réfléchir",
+      "rest": "repos|reposer|dormir|détente|relaxer|nettoy(?:er|age)|lav(?:er|age)",
+      "food": "nourrir|nourriture|fraises?|fruits?|pommes?|bananes?|eau|boisson|gâteaux?",
+      "plant": "fleurs?|tournesols?|roses?|plantes?|graines?|jardins?|arbres?",
+      "toy": "jouets?|peluches?|ballons?|balles?|puzzles?",
+      "book": "livres?|articles?|recherche|bibliothèques?|lire",
+      "clothing": "chapeaux?|écharpes?|chemises?|vêtements?|costumes?|tenues?",
+      "facility": "bancs?|ponts?|maisons?|abris?|construire|étangs?",
+      "keepsake": "cadeaux?|souvenirs?|étoiles?|trophées?|présents?",
+      "knowledge": "idées?|suggestions?|recommandations?|projets?|dépôts?|articles?|recherche|github",
+      "giftIntent": "donn(?:e|er|ons)|offr(?:e|ir|ons)|apport(?:e|er|ons)|envoi(?:e|er)|cadeaux?|pour toi|pour vous|nourrir",
+      "negation": "non|pas|jamais|sans|aucun(?:e)?|ne"
+    }
+  },
+  "es": {
+    "boundary": "word",
+    "patterns": {
+      "greet": "hola|saludos|bienvenid[oa]s?|gracias|adiós",
+      "affection": "amor|cariño|abrazos?|abrazar|acariciar|caricias?|consuelo",
+      "play": "jugar|juegos?|pelotas?|balones?|cosquillas|perseguir",
+      "celebrate": "felicidades|enhorabuena|felicitaciones|celebrar|hurra",
+      "explore": "explor(?:ar|o|a)|descubr(?:ir|o|e)|visit(?:ar|o|a)|aventuras?",
+      "observe": "observ(?:ar|o|a)|mir(?:ar|o|a)|curios[oa]s?|pensar",
+      "rest": "descans(?:ar|o|a)|dormir|relajar|limpiar|lavar",
+      "food": "alimentar|comida|fresas?|frutas?|manzanas?|plátanos?|bananas?|agua|bebidas?|pasteles?",
+      "plant": "flores?|girasol(?:es)?|rosas?|plantas?|semillas?|jardines?|árbol(?:es)?",
+      "toy": "juguetes?|peluches?|pelotas?|rompecabezas",
+      "book": "libros?|artículos?|investigación|bibliotecas?|leer",
+      "clothing": "sombreros?|bufandas?|camisas?|ropa|disfraces?|trajes?",
+      "facility": "bancos?|puentes?|casas?|refugios?|construir|estanques?",
+      "keepsake": "regalos?|recuerdos?|estrellas?|trofeos?|obsequios?",
+      "knowledge": "ideas?|sugerencias?|recomendaciones?|proyectos?|repositorios?|artículos?|investigación|github",
+      "giftIntent": "dar|doy|regal(?:o|ar|amos)|tra(?:er|igo|e)|envi(?:ar|o|a)|ofre(?:cer|zco)|regalos?|para ti|para ustedes|alimentar",
+      "negation": "no|nunca|jamás|sin|ningun[oa]?"
+    }
+  },
+  "ru": {
+    "boundary": "word",
+    "patterns": {
+      "greet": "привет|здравствуй(?:те)?|спасибо|пока|добро пожаловать",
+      "affection": "любовь|люблю|обним(?:аю|ать|ашки)|объятия|поглад(?:ить|жу)|ласка|утешение",
+      "play": "игра(?:ть|ю|ем|й)?|игры|мяч(?:ик)?|щекотать|догонять",
+      "celebrate": "поздравляю|поздравления|ура|праздник|праздновать",
+      "explore": "исследовать|исследую|открытие|посетить|приключение|путешествие",
+      "observe": "наблюдать|смотреть|любопытство|любопытно|думать",
+      "rest": "отдыхать|отдых|спать|сон|расслабиться|мыть",
+      "food": "кормить|еда|клубник[ауи]|ягод[ауы]|фрукт[ыа]?|яблок[оа]|банан[ыа]?|вод[ау]|торт",
+      "plant": "цвет(?:ок|ы)|подсолнух(?:и)?|роз[ауы]|растени[ея]|семен[ао]|сад|дерев(?:о|ья)",
+      "toy": "игрушк[ауи]|плюшевый мишка|мяч(?:ик)?|головоломк[ауи]",
+      "book": "книг[ауи]|стать[яюи]|исследование|библиотек[ауи]|читать",
+      "clothing": "шляп[ауы]|шарф|рубашк[ауи]|одежд[ауы]|костюм",
+      "facility": "скамейк[ауи]|мост|дом|укрытие|строить|пруд",
+      "keepsake": "подар(?:ок|ки)|сувенир|звезд[ауы]|звёзд[ауы]|куб(?:ок|ки)|трофей",
+      "knowledge": "иде[яию]|предложение|рекомендация|проект|репозиторий|статья|исследование|github",
+      "giftIntent": "дарю|дарить|подар(?:ок|ю|ить)|даю|дать|прин[её]с(?:ла|ли)?|приношу|принести|отправляю|угощаю|для тебя|тебе|кормить",
+      "negation": "нет|не|никогда|без|нельзя"
+    }
+  },
+  "ar": {
+    "boundary": "word",
+    "patterns": {
+      "greet": "مرحبًا|مرحبا|أهلًا|أهلا|السلام عليكم|شكرًا|شكرا|وداعًا|وداعا",
+      "affection": "عناق|أحبك|أحب|حب|مودة|احتضان|مداعبة|ملاطفة",
+      "play": "اللعب|لعب|ألعب|كرة|مطاردة|دغدغة",
+      "celebrate": "تهانينا|مبروك|تهنئة|احتفال|مرحى",
+      "explore": "استكشاف|أستكشف|اكتشاف|زيارة|مغامرة|تجول",
+      "observe": "مراقبة|أراقب|مشاهدة|أنظر|فضول|تفكير",
+      "rest": "راحة|الراحة|نوم|النوم|استرخاء|تنظيف|غسل",
+      "food": "طعام|الطعام|إطعام|فراولة|الفراولة|فاكهة|تفاح|موز|ماء|شراب|كعكة",
+      "plant": "زهرة|زهور|دوار الشمس|ورد|نبات|بذور|حديقة|شجرة",
+      "toy": "لعبة|ألعاب|دمية|كرة|لغز",
+      "book": "كتاب(?:ًا|ا)?|كتب|ورقة بحثية|مقالة|بحث|مكتبة|قراءة",
+      "clothing": "قبعة|وشاح|قميص|ملابس|زي",
+      "facility": "مقعد(?:ًا|ا)?|جسر|منزل|مأوى|بناء|بركة",
+      "keepsake": "هدية|هدايا|تذكار|نجمة|كأس(?:ًا|ا)?|جائزة",
+      "knowledge": "فكرة|أفكار|اقتراح|توصية|مشروع|مستودع|ورقة بحثية|بحث|github",
+      "giftIntent": "أهديك|أهدي|أحضرت|أعطيك|أقدم|أرسل|هدية|هدايا|لك|إطعام",
+      "negation": "لا|ليس|لن|لم|بدون|أبدًا|أبدا"
+    }
+  }
+}

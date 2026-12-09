@@ -1,107 +1,36 @@
 import { PROFILE_RESIDENTS } from '../profile/sections.ts';
+import lexicon from './lexicon.json' with { type: 'json' };
+
+const boundaries = {
+  ascii: expression => '\\b(?:' + expression + ')\\b',
+  literal: expression => expression,
+  word: expression => '(?<![\\p{L}\\p{M}\\p{N}_])(?:' + expression + ')(?![\\p{L}\\p{M}\\p{N}_])',
+};
+const matcher = key => {
+  const patterns = Object.values(lexicon).flatMap(({ boundary, patterns }) =>
+    patterns[key] ? [boundaries[boundary](patterns[key])] : [],
+  );
+  return patterns.length ? new RegExp(patterns.join('|'), 'iu') : null;
+};
 
 const catalog = [
-  ['conversation', '💬', "text.conversation", 'social', null],
-  [
-    'greet',
-    '👋',
-    "text.hello",
-    'social',
-    /\b(hi|hello|hey|welcome|bye|thanks|goodbye)\b|你好|哈喽|再见|谢谢|👋/iu,
-  ],
-  [
-    'affection',
-    '❤️',
-    "text.love",
-    'social',
-    /\b(love|hug|pet|pat|cuddle|comfort)\b|喜欢|爱心|摸摸|抱抱|安慰|[❤💛💚💙💜🤗]/iu,
-  ],
-  [
-    'play',
-    '⚽',
-    "text.play",
-    'activity',
-    /\b(play|chase|game|ball|tickle)\b|玩耍|一起玩|追逐|挠痒|[⚽🎾🎮🧸]/iu,
-  ],
-  [
-    'celebrate',
-    '🎉',
-    "text.celebrate",
-    'activity',
-    /\b(congratulations|congrats|celebrate|cheers)\b|恭喜|祝贺|庆祝|[🎉🥳🎊]/iu,
-  ],
-  [
-    'explore',
-    '🚀',
-    "text.explore",
-    'explore',
-    /\b(explore|discover|visit|adventure|wander)\b|探索|发现|冒险|[🚀🔭]/iu,
-  ],
-  [
-    'observe',
-    '👀',
-    "text.observe",
-    'explore',
-    /\b(observe|watch|look|curious|think)\b|观察|好奇|看看|👀/iu,
-  ],
-  [
-    'rest',
-    '🌙',
-    "text.rest",
-    'rest',
-    /\b(rest|sleep|relax|clean|wash)\b|休息|睡觉|放松|清洁|[🌙💤]/iu,
-  ],
-  [
-    'food',
-    '🍓',
-    "text.food",
-    'gift',
-    /\b(feed|food|strawberr(?:y|ies)|berries|berry|fruit|apple|banana|water|drink|cake)\b|投喂|喂食|草莓|水果|喝水|蛋糕|[🍓🍎🍌🍒🍉🍇🥕🍰💧]/iu,
-  ],
-  [
-    'plant',
-    '🌻',
-    "text.plants",
-    'gift',
-    /\b(flower|sunflower|rose|plant|seed|garden|tree)\b|花朵|向日葵|玫瑰|种子|植物|花园|[🌻🌷🌹🌱🌸🪴🌿]/iu,
-  ],
-  ['toy', '🧸', "text.toys", 'gift', /\b(toy|teddy|ball|puzzle)\b|玩具|玩偶|球|[🧸⚽🎾🧩]/iu],
-  [
-    'book',
-    '📚',
-    "text.books",
-    'gift',
-    /\b(book|paper|research|article|library|read)\b|论文|书籍|阅读|研究|[📚📖📄]/iu,
-  ],
-  [
-    'clothing',
-    '🎩',
-    "text.clothing",
-    'gift',
-    /\b(hat|scarf|shirt|clothes|costume|outfit)\b|帽子|围巾|衣服|服饰|[🎩🧢🧣👕]/iu,
-  ],
-  [
-    'facility',
-    '🏡',
-    "text.habitat",
-    'gift',
-    /\b(bench|bridge|house|shelter|build|pond)\b|长椅|桥|房子|建造|池塘|[🏡🪑🌉]/iu,
-  ],
-  [
-    'keepsake',
-    '⭐',
-    "text.keepsake",
-    'gift',
-    /\b(gift|keepsake|star|trophy|souvenir|present)\b|礼物|纪念|星星|奖杯|[⭐🎁🏆]/iu,
-  ],
-  [
-    'knowledge',
-    '💡',
-    "text.ideas",
-    'explore',
-    /\b(idea|suggest|recommend|project|repository|paper|research|github)\b|想法|建议|推荐|项目|论文|https?:\/\//iu,
-  ],
-];
+  ["conversation","💬","text.conversation","social"],
+  ["greet","👋","text.hello","social"],
+  ["affection","❤️","text.love","social"],
+  ["play","⚽","text.play","activity"],
+  ["celebrate","🎉","text.celebrate","activity"],
+  ["explore","🚀","text.explore","explore"],
+  ["observe","👀","text.observe","explore"],
+  ["rest","🌙","text.rest","rest"],
+  ["food","🍓","text.food","gift"],
+  ["plant","🌻","text.plants","gift"],
+  ["toy","🧸","text.toys","gift"],
+  ["book","📚","text.books","gift"],
+  ["clothing","🎩","text.clothing","gift"],
+  ["facility","🏡","text.habitat","gift"],
+  ["keepsake","⭐","text.keepsake","gift"],
+  ["knowledge","💡","text.ideas","explore"],
+].map(row => [...row, matcher(row[0])]);
 export const reactionKinds = {
   '+1': 'greet',
   heart: 'affection',
@@ -130,10 +59,8 @@ const clean = (body) =>
     .normalize('NFKC')
     .replace(/```[\s\S]*?```|~~~[\s\S]*?~~~|^\s*>.*$/gm, ' ')
     .replace(/`[^`]*`/g, ' ');
-const giftIntent =
-  /\b(give|gift|send|bring|offer|feed|for you|here(?:'s| is)|take this|present)\b|送给|送你|送奶蛙|赠送|投喂|喂食|给你|给奶蛙|请收下/iu;
-const negation =
-  /\b(?:no|not|never|don't|do not|cannot|can't|won't|without)\b|不要|别|不送|不想|禁止|没送/iu;
+const giftIntent = matcher('giftIntent');
+const negation = matcher('negation');
 const emojiOnly = /^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\u200D\s]+$/u;
 function resources(body) {
   const found = new Map();
@@ -236,11 +163,12 @@ export function classifyTrace(body) {
     tasks.done += Number(m[1].toLowerCase() === 'x');
   }
   const visible = words.replace(/!\[[^\]]*\]\([^)]+\)|https?:\/\/\S+/g, ' ');
-  for (const clause of visible.split(/[.!?;。！？；\n]+/u)) {
+  for (const clause of visible.split(/[.!?;。！？；؟؛\n]+/u)) {
     if (!clause.trim() || negation.test(clause)) continue;
+    const gifted = giftIntent.test(clause) || emojiOnly.test(clause.trim());
     for (const c of catalog) {
       if (!c[4]?.test(clause)) continue;
-      if (c[3] !== 'gift' || giftIntent.test(clause) || emojiOnly.test(clause.trim()))
+      if (c[3] !== 'gift' || gifted)
         kinds.add(c[0]);
     }
   }
@@ -272,7 +200,7 @@ export function classifyTrace(body) {
     tasks,
     targets: targetRoles(
       visible
-        .split(/[.!?;。！？；\n]+/u)
+        .split(/[.!?;。！？；؟؛\n]+/u)
         .filter((c) => !negation.test(c))
         .join(' '),
     ),
