@@ -46,7 +46,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     jobs.push({ name, signature, input: hash(['native-artwork', name, input]), render, repositories });
   // A surface's producer, data and presentation parameters define its
   // computation. The public filename is merely an address.
-  function surface(signature, stem, data, render, domain = null, external = null, resident = null) {
+  function surface(signature, stem, data, render, domain = null, external = null, resident = null, localized = true) {
     const key = hash(data),
       repositories = references(data);
     const producer = stem;
@@ -58,7 +58,8 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             stem.includes('{locale}') ? stem.replace('{locale}', locale) : stem + '-' + locale, viewport, theme,
           );
           const quoteDepth = depths.get(name) ?? 0;
-          const input = hash(['surface', producer, key, locale, messageFingerprint(locale), theme, mobile, domain, external?.[theme], quoteDepth]);
+          const language = localized ? messageFingerprint(locale) : null;
+          const input = hash(['surface', producer, key, language, theme, mobile, domain, external?.[theme], quoteDepth]);
           jobs.push({
             name,
             signature,
@@ -76,9 +77,11 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   surface(signatures.brand,
     'hero',
     [I.login, I.name, I.bio, sources.header],
-    (l, t, m) => identity.hero(l, m, t),
+    (_locale, t, m) => identity.hero(m, t),
     null,
     sources['hero-art'],
+    null,
+    false,
   );
   for (const [i, section] of PROFILE_SECTIONS.entries())
     surface(signatures.brand,
@@ -86,7 +89,9 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
       [section, i, sources.icons],
       (l, t, m) => identity.chapterArt(l, t, m, section, i),
     );
-  surface(signatures.brand, 'identity-meaning', null, identity.identityMeaning);
+  surface(signatures.brand, 'identity-meaning', null,
+    (_locale, theme, mobile) => identity.identityMeaning(theme, mobile),
+    null, null, null, false);
   for (const [i, node] of topologyNodes.entries())
     surface(signatures.panels,
       'source-topology-{locale}-' + (i + 1),
@@ -197,7 +202,8 @@ export function registerTraceCardJobs(jobs, summary, signature) {
             recipe.habitat = !part.action && part.width === 100 && part.end === layout.h;
             recipe.partialFrame = recipe.habitat;
             if (recipe.habitat) recipe.geometrySvg = traceCardGeometry(layout, part);
-            recipe.input = hash(['trace-card', locale, messageFingerprint(locale), theme, mobile, portraitInput, layout.h, layout.portrait, part]);
+            // The prepared slice already contains localized text and its final positions.
+            recipe.input = hash(['trace-card', mobile, portraitInput, layout.d, layout.h, layout.portrait, part]);
             let rendered;
             recipe.render = () =>
               (rendered ??= traceCardArt(locale, theme, mobile, state, part.key, layout));

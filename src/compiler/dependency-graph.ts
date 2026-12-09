@@ -93,7 +93,12 @@ export async function rendererSignature(
   excluded?: ReadonlySet<string>,
   cache?: ModuleCache,
 ): Promise<string> {
-  const sources = await moduleClosure(entry, excluded, cache);
+  // The locale registry describes runtime projections, not renderer code.
+  // Each localized recipe carries the selected locale's own fingerprint;
+  // adding another projection must not invalidate unrelated products.
+  const runtimeInputs = new Set(excluded);
+  runtimeInputs.add(new URL('../presentation/locales.json', import.meta.url).href);
+  const sources = await moduleClosure(entry, runtimeInputs, cache);
   const root = new URL('../../', import.meta.url).href;
   return hash(
     JSON.stringify(

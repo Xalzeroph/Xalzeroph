@@ -181,19 +181,24 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
       if (existing.has(name) && !byKey.has(key)) byKey.set(key, name);
     return byKey;
   });
-  const inFlight = new Map<string, Promise<string>>();
-  const resolve = async (job: ArtifactRecipe, signature: string): Promise<string> => {
+  // The simulation requests its source projections in document order.
+  // Retain one promise per computation through planning, not just while
+  // it is pending, so subsequent language aliases reuse completed bytes.
+  const resolved = new Map<string, Promise<string>>();
+  const resolve = (job: ArtifactRecipe, signature: string): Promise<string> => {
     const key = jobKey(job, signature);
-    const cached = (await retained).get(key);
-    if (cached !== undefined) return readText('assets/atelier/' + cached);
-    let pending = inFlight.get(key);
+    let pending = resolved.get(key);
     if (!pending) {
-      pending = Promise.resolve().then(job.render).finally(() => inFlight.delete(key));
-      inFlight.set(key, pending);
+      pending = retained.then(index => {
+        const cached = index.get(key);
+        return cached === undefined ? job.render() : readText('assets/atelier/' + cached);
+      });
+      resolved.set(key, pending);
     }
     return pending;
   };
   const execute = async (jobs: readonly ArtifactRecipe[], signature: string) => {
+    resolved.clear();
     const [previous, existing] = await Promise.all([prior, existingFiles]),
       next = new Map<string, string>(),
       reused = new Set<string>();

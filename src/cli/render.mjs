@@ -100,7 +100,7 @@ export async function buildProfile(root) {
     false,
   );
   const brands = Object.fromEntries(LOCALES.map((l) => [l, identity.sharedBrand(l)]));
-  // Compose both locales first; native components register their semantic assets.
+  // Compose all locale projections first; native components register their semantic assets.
   const documents = PROFILE_PAGES.map(({ locale, file }) => [
     file, compileReadme(locale, brands[locale], model, native, identity),
   ]);

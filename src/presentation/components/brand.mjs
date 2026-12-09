@@ -315,7 +315,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       },
     );
   }
-  async function hero(locale, mobile, theme) {
+  async function hero(mobile, theme) {
     const w = mobile ? 680 : 1200,
       h = mobile ? 620 : 522,
       cy = mobile ? 448 : 330;
@@ -463,7 +463,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     );
     return svg(w, h, msg(l, "text.identity"), b);
   }
-  function identityMeaning(l, theme, mobile) {
+  function identityMeaning(theme, mobile) {
     const d = design(theme, mobile, 'identity'),
       { w, p, t, ty, inner } = d,
       h = mobile ? 250 : 205,
@@ -541,7 +541,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       anchor: 'middle',
       weight: 500,
     });
-    return svg(w, h, msg(l, "text.identity-geometry"), b);
+    return svg(w, h, labels.join(' · '), b);
   }
   function sharedBrand(l) {
     const t = (key) => msg(l, key);

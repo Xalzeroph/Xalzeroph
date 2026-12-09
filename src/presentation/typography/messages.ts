@@ -10,7 +10,7 @@ function translation(locale: string) {
   let entry = translations.get(locale);
   if (!entry) {
     const raw = readFileSync(new URL('../messages/' + locale + '.json', import.meta.url), 'utf8');
-    entry = { messages: JSON.parse(raw) as Record<string, Message>, digest: hash(raw) };
+    entry = { messages: JSON.parse(raw) as Record<string, Message>, digest: hash([locale, localeTag(locale), localeDirection(locale), raw]) };
     translations.set(locale, entry);
   }
   return entry;
