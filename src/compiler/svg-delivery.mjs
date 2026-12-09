@@ -644,60 +644,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     [...visible.keys()].filter(name => !replacements.has(name)).sort(),
     async name => ({ name, fingerprint: await assets.sourceHash('assets/atelier/' + name) }),
   );
-  const staticByName = new Map(staticInputs.map(row => [row.name, row]));
-  const staticPaintPairs = colorPairs.flatMap(([a, b]) => {
-    const light = staticByName.get(a), dark = staticByName.get(b);
-    return light && dark && light.fingerprint !== dark.fingerprint ? [{ light, dark }] : [];
-  });
-  const staticPaintClasses = Map.groupBy(staticPaintPairs, ({ light, dark }) =>
-    hash([light.fingerprint, dark.fingerprint]));
-  const staticConsumed = new Set();
-  let staticPaintDocuments = 0;
-  await mapConcurrent([...staticPaintClasses], async ([fingerprint, pairs]) => {
-    const { light, dark } = pairs[0];
-    const stem = 'static-paint:' + fingerprint, input = hash([signature, fingerprint]);
-    let record = await assets.resolveDelivery(stem, input);
-    if (!record) {
-      const paint = await readTheme([light.name, dark.name]);
-      const bytes = paint ? Buffer.from(paint.svg, 'utf8') : null;
-      // A shared paint program must not increase total delivery storage.
-      if (!paint || bytes.length >= paint.factorization.lightBytes + paint.factorization.darkBytes) {
-        assets.recordDelivery(stem, { input, output: assets.outputName(light.name),
-          textures: [], incompatible: true });
-        return;
-      }
-      const output = 'delivery-paint-' + hashBytes(bytes).slice(0, 20) + '.svg';
-      await assets.saveContentAddressed(output, bytes);
-      record = { input, output, bytes: bytes.length, textures: [],
-        independentBytes: paint.factorization.lightBytes + paint.factorization.darkBytes,
-        factorization: paint.factorization, ...inspectSvg(paint.svg) };
-      assets.recordDelivery(stem, record);
-      compiledDocuments++;
-    } else if (record.incompatible) return;
-    else {
-      reused.add('assets/atelier/' + record.output);
-      reusedBytes += record.bytes;
-    }
-    measure(record.output, record);
-    let traces = 0;
-    for (const pair of pairs) for (const theme of ['light', 'dark']) {
-      const { name } = pair[theme];
-      staticConsumed.add(name);
-      replacements.set(name, record.output);
-      inspections.set('assets/atelier/' + name, record.visual);
-      if (name.startsWith('living-traces-card-')) {
-        traces++;
-        traceIndependentBytes += record.factorization[theme + 'Bytes'];
-      }
-    }
-    if (traces) {
-      traceBytes += record.bytes;
-      traceDocuments++;
-    }
-    staticPaintDocuments++;
-  });
-  const staticClasses = Map.groupBy(staticInputs.filter(row => !staticConsumed.has(row.name)),
-    row => row.fingerprint);
+  const staticClasses = Map.groupBy(staticInputs, row => row.fingerprint);
   const staticRows = [];
   for (const aliases of staticClasses.values()) {
     // Trace tiles retain independent viewports even when sharing exact bytes.
@@ -797,6 +744,63 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         sheets++;
     },
   );
+  // Visitor co-visibility is authoritative: only unassigned, independent
+  // documents may share paint across mutually exclusive display modes.
+  const staticByName = new Map(staticInputs
+    .filter(row => !replacements.has(row.name))
+    .map(row => [row.name, row]));
+  const staticPaintPairs = colorPairs.flatMap(([a, b]) => {
+    const light = staticByName.get(a), dark = staticByName.get(b);
+    return light && dark && light.fingerprint !== dark.fingerprint ? [{ light, dark }] : [];
+  });
+  const staticPaintClasses = Map.groupBy(staticPaintPairs, ({ light, dark }) =>
+    hash([light.fingerprint, dark.fingerprint]));
+  const staticConsumed = new Set();
+  let staticPaintDocuments = 0;
+  await mapConcurrent([...staticPaintClasses], async ([fingerprint, pairs]) => {
+    const { light, dark } = pairs[0];
+    const stem = 'static-paint:' + fingerprint, input = hash([signature, fingerprint]);
+    let record = await assets.resolveDelivery(stem, input);
+    if (!record) {
+      const paint = await readTheme([light.name, dark.name]);
+      const bytes = paint ? Buffer.from(paint.svg, 'utf8') : null;
+      // A visitor selects one theme, never both. Shared paint must dominate
+      // each independent theme in transferred bytes, not just their sum.
+      if (!paint || bytes.length > Math.min(paint.factorization.lightBytes, paint.factorization.darkBytes)) {
+        assets.recordDelivery(stem, { input, output: assets.outputName(light.name),
+          textures: [], incompatible: true });
+        return;
+      }
+      const output = 'delivery-paint-' + hashBytes(bytes).slice(0, 20) + '.svg';
+      await assets.saveContentAddressed(output, bytes);
+      record = { input, output, bytes: bytes.length, textures: [],
+        independentBytes: paint.factorization.lightBytes + paint.factorization.darkBytes,
+        factorization: paint.factorization, ...inspectSvg(paint.svg) };
+      assets.recordDelivery(stem, record);
+      compiledDocuments++;
+    } else if (record.incompatible) return;
+    else {
+      reused.add('assets/atelier/' + record.output);
+      reusedBytes += record.bytes;
+    }
+    measure(record.output, record);
+    let traces = 0;
+    for (const pair of pairs) for (const theme of ['light', 'dark']) {
+      const { name } = pair[theme];
+      staticConsumed.add(name);
+      replacements.set(name, record.output);
+      inspections.set('assets/atelier/' + name, record.visual);
+      if (name.startsWith('living-traces-card-')) {
+        traces++;
+        traceIndependentBytes += record.factorization[theme + 'Bytes'];
+      }
+    }
+    if (traces) {
+      traceBytes += record.bytes;
+      traceDocuments++;
+    }
+    staticPaintDocuments++;
+  });
   function reducedPicture(picture) {
     const tag = picture.match(/<img\b[^>]*>/)?.[0];
     const fallback = tag?.match(/\bsrc="\.\/assets\/atelier\/([^"]+\.svg)"/)?.[1];
@@ -888,7 +892,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       equivalentAnimatedSources: animatedInputs.length - consumed.size - exact.size,
       themeFactorizedSources: consumed.size,
       themeFactorizedDocuments: adaptive.length,
-      equivalentStaticSources: staticInputs.length - staticConsumed.size - staticClasses.size,
+      equivalentStaticSources: staticInputs.length - staticClasses.size,
       themeFactorizedStaticSources: staticConsumed.size,
       themeFactorizedStaticDocuments: staticPaintDocuments,
     },
