@@ -1,8 +1,8 @@
 {
   "colony.encounters": "{count} encounters so far.",
-  "colony.learned": "{count} frogs remember their learned preferences.",
+  "colony.learned": "Naiwa remembering learned preferences: {count}.",
   "colony.places": "They have explored {count} places in the simulated world.",
-  "colony.population": "{count} frogs live here.",
+  "colony.population": "Naiwa living here: {count}.",
   "colony.relationships": "{count} social bonds have formed.",
   "hub.auto": "Auto",
   "hub.created": "Created",
@@ -56,7 +56,7 @@
   "section.impact": "Impact",
   "section.works": "Works",
   "text.3d-contribution-history-all-github-activity": "3D contribution history · GitHub",
-  "text.a-hug-for-the-little-frogs": "A hug for the little frogs!",
+  "text.a-hug-for-the-little-frogs": "A hug for the Naiwa!",
   "text.a-little-life-unfolding": "Life in the colony",
   "text.a-paper-repository-model-or-dataset-link-is": "Links to papers, repositories, models or datasets are welcome. Just write a comment.",
   "text.a-place-is-waiting-for-the-first-visitor": "Waiting for the first gift.",
@@ -105,7 +105,7 @@
   "text.colony-life-published-simulation": "Colony life · latest published simulation",
   "text.columns-targets": "Columns (targets): ",
   "text.comments": "comments",
-  "text.comments-and-reactions-are-public-github-interactions-the": "Comments and reactions are public GitHub activity. The frogs are simulated, and their world updates with the profile.",
+  "text.comments-and-reactions-are-public-github-interactions-the": "Comments and reactions are public on GitHub. The Naiwa inhabit a simulated world that updates with the profile.",
   "text.commits": "Commits",
   "text.commits.2c48faef": "commits",
   "text.community": "Community",
@@ -453,6 +453,6 @@
     "one": "{count} comment",
     "other": "{count} comments"
   },
-  "trace.subtitle": "A living colony of milk frogs, shaped by my work and discoveries. Every trace you leave becomes part of its world.",
+  "trace.subtitle": "A living colony of Naiwa (奶蛙), the meme character inspired by fan reinterpretations of Nailong, shaped by my work and discoveries. Every trace you leave becomes part of its world.",
   "trace.tasks": "{done}/{total} tasks"
 }
