@@ -2,7 +2,7 @@ import path from 'node:path';
 import fs from 'node:fs/promises';
 import { prepareRasterDelivery } from './raster-delivery.ts';
 import type { RasterBoxes, RasterIndex } from './raster-delivery.ts';
-import { hash, hashFile } from '../core/hash.ts';
+import { hash, hashBytes, hashFile } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { writeAtomic, writeIfChanged } from '../core/storage.ts';
 import { captureMessages, messageDependencyFingerprint } from '../presentation/typography/messages.ts';
@@ -51,6 +51,7 @@ interface LocalizationReceipt {
 }
 interface RenderReceipt {
   readonly key: string;
+  readonly digest: string;
   readonly localization?: LocalizationReceipt;
 }
 export interface ArtifactRecipe {
@@ -63,31 +64,35 @@ export interface ArtifactRecipe {
   render: () => string | Promise<string>;
 }
 
+export const sourceArtifactName = (digest: string): string => 'source-' + digest + '.svg';
+
 /** Owns materialized recipes and source fingerprints for one build. */
 export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
   const directory = path.join(root, 'assets', 'atelier');
   const generated = new Set<string>();
   const sourceDigests = new Map<string, Promise<string>>();
-  const readText = (file: string) => fs.readFile(path.join(root, file), 'utf8');
-  const byteSize = async (file: string) => (await fs.stat(path.join(root, file))).size;
+  const sourceProducts = new Map<string, string>();
+  const outputName = (name: string): string => {
+    const digest = sourceProducts.get(name);
+    return digest ? sourceArtifactName(digest) : name;
+  };
+  const atelier = 'assets/atelier/';
+  const physicalFile = (file: string) => file.startsWith(atelier)
+    ? atelier + outputName(file.slice(atelier.length)) : file;
+  const readText = (file: string) => fs.readFile(path.join(root, physicalFile(file)), 'utf8');
+  const byteSize = async (file: string) => (await fs.stat(path.join(root, physicalFile(file)))).size;
   const readJson = async <T = unknown>(file: string): Promise<T> =>
     JSON.parse(await readText(file)) as T;
   const sourceHash = (file: string): Promise<string> => {
-    if (!sourceDigests.has(file)) sourceDigests.set(file, hashFile(path.join(root, file)));
-    return sourceDigests.get(file)!;
+    const physical = physicalFile(file);
+    if (!sourceDigests.has(physical))
+      sourceDigests.set(physical, hashFile(path.join(root, physical)));
+    return sourceDigests.get(physical)!;
   };
   const write = writeIfChanged;
-  const save = async (name: string, s: string) => {
-    await write(path.join(directory, name), s);
-    (await existingFiles).add(name);
-    // These strings are the exact independent SVG inputs to delivery.
-    // Hash their bytes here rather than reopening the generated file.
-    sourceDigests.set('assets/atelier/' + name, Promise.resolve(hash(s)));
-    generated.add(name);
-  };
   const pngCache = new Map<string, Promise<string>>();
   const dataUri = async (file: string, mime: string) =>
-    'data:' + mime + ';base64,' + (await fs.readFile(path.join(root, file))).toString('base64');
+    'data:' + mime + ';base64,' + (await fs.readFile(path.join(root, physicalFile(file)))).toString('base64');
   let delivery: Promise<RasterIndex> | undefined;
   const png = (key: string, theme: string, viewport: string) => {
     const name = key + '-' + theme + '.png|' + viewport;
@@ -143,6 +148,13 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     await pending;
     generated.add(name);
   };
+  const saveSource = async (content: string) => {
+    const bytes = Buffer.from(content, 'utf8');
+    const digest = hashBytes(bytes), output = sourceArtifactName(digest);
+    await saveContentAddressed(output, bytes);
+    sourceDigests.set(atelier + output, Promise.resolve(digest));
+    return digest;
+  };
   // A delivery product is derived from an independent SVG and immutable texture names.
   // Preserve its materialized output and measured metadata together.
   const deliveryFile = path.join(root, 'data', 'profile', 'delivery-cache.json');
@@ -188,8 +200,9 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
   // publication address. A renamed or newly added alias can use old bytes.
   const retained = Promise.all([prior, existingFiles]).then(([previous, existing]) => {
     const byKey = new Map<string, string>();
-    for (const [name, receipt] of Object.entries(previous))
-      if (receipt.key && existing.has(name) && !byKey.has(receipt.key)) byKey.set(receipt.key, name);
+    for (const receipt of Object.values(previous))
+      if (receipt.digest && existing.has(sourceArtifactName(receipt.digest)) && !byKey.has(receipt.key))
+        byKey.set(receipt.key, receipt.digest);
     return byKey;
   });
   // The simulation requests its source projections in document order.
@@ -210,7 +223,8 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
         hash([input, messageDependencyFingerprint(dependencies)]);
       if (receipt?.base === base) {
         job.input = identify(receipt.dependencies);
-        if (old.key === jobKey(job, signature) && existing.has(job.name)) {
+        if (old.key === jobKey(job, signature) && old.digest &&
+            existing.has(sourceArtifactName(old.digest))) {
           localization.set(job.name, receipt);
           reused++;
           return;
@@ -230,51 +244,39 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     if (!pending) {
       pending = retained.then(index => {
         const cached = index.get(key);
-        return cached === undefined ? job.render() : readText('assets/atelier/' + cached);
+        return cached === undefined ? job.render() : readText(atelier + sourceArtifactName(cached));
       });
       resolved.set(key, pending);
     }
     return pending;
   };
   const execute = async (jobs: readonly ArtifactRecipe[], signature: string) => {
-    const [previous, existing] = await Promise.all([prior, existingFiles]),
+    const [previous, available] = await Promise.all([prior, retained]),
       next = new Map<string, RenderReceipt>(),
       reused = new Set<string>();
     let reusedAliases = 0, reusedPlanning = 0;
-    const desired = new Map(jobs.map(job => [job.name, jobKey(job, signature)]));
-    const stable = new Map<string, string>();
-    for (const [name, receipt] of Object.entries(previous))
-      if (receipt.key && existing.has(name) && (!desired.has(name) || desired.get(name) === receipt.key) &&
-          !stable.has(receipt.key)) stable.set(receipt.key, name);
-    // Plan cache misses once before any render starts. Shared producers
-    // only receive demands from artifacts that will actually be regenerated.
+    // A logical address is a receipt, never a second copy of the bytes.
+    const register = (job: ArtifactRecipe, key: string, digest: string) => {
+      const messages = localization.get(job.name);
+      next.set(job.name, { key, digest, ...(messages ? { localization: messages } : {}) });
+      sourceProducts.set(job.name, digest);
+      const output = sourceArtifactName(digest);
+      sourceDigests.set(atelier + output, Promise.resolve(digest));
+      generated.add(output);
+    };
     const groups = new Map<string, ArtifactRecipe[]>();
-    const aliases = new Map<string, ArtifactRecipe[]>();
     for (const job of jobs) {
-      const { name } = job,
-        key = jobKey(job, signature);
-      const messages = localization.get(name);
-      next.set(name, { key, ...(messages ? { localization: messages } : {}) });
-      if (previous[name]?.key === key && existing.has(name)) {
-        generated.add(name);
-        reused.add('assets/atelier/' + name);
+      const key = jobKey(job, signature), digest = available.get(key);
+      if (digest !== undefined) {
+        register(job, key, digest);
+        reused.add(atelier + job.name);
+        if (previous[job.name]?.key !== key) reusedAliases++;
       } else {
-        const target = stable.has(key) ? aliases : groups;
-        const group = target.get(key);
+        const group = groups.get(key);
         if (group) group.push(job);
-        else target.set(key, [job]);
+        else groups.set(key, [job]);
       }
     }
-    // Reuse only stable source addresses; alias copies cannot overwrite one another.
-    await mapConcurrent([...aliases], async ([key, jobs]) => {
-      const source = stable.get(key)!;
-      const content = await readText('assets/atelier/' + source);
-      await Promise.all(jobs.map(async job => {
-        await save(job.name, content);
-        reused.add('assets/atelier/' + job.name);
-        reusedAliases++;
-      }));
-    });
     const pending = [...groups.values()].map(group => group[0]);
     // A planning read may already have produced this exact independent
     // artifact. Retain only work needed by a cache miss, and release it
@@ -315,13 +317,14 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
           prepared.delete(key);
           reusedPlanning++;
         }
-        await Promise.all(group.map(async (alias, i) => {
-          await save(alias.name, content);
+        const digest = await saveSource(content);
+        for (const [i, alias] of group.entries()) {
+          register(alias, key, digest);
           if (i) {
-            reused.add('assets/atelier/' + alias.name);
+            reused.add(atelier + alias.name);
             reusedAliases++;
           }
-        }));
+        }
       });
     } finally {
       await Promise.allSettled(dependencies.values());
@@ -334,11 +337,15 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
         2,
       ) + '\n',
     );
-    console.log(JSON.stringify({ artifactProjection: { computed: pending.length - reusedPlanning, reusedAliases, reusedPlanning } }));
+    console.log(JSON.stringify({ artifactProjection: {
+      computed: pending.length - reusedPlanning, reusedAliases, reusedPlanning,
+      logicalSources: next.size, physicalSources: new Set(sourceProducts.values()).size,
+    } }));
     return { reused, rendered: pending.length - reusedPlanning };
   };
   return {
     readText,
+    outputName,
     byteSize,
     readJson,
     sourceHash,

@@ -5,6 +5,8 @@ import { mapConcurrent } from '../core/concurrency.ts';
 import { rendererSignature } from './dependency-graph.ts';
 import { rasterDimensions } from './raster-delivery.ts';
 const sourcePattern = /(?:src|srcset)="\.\/assets\/atelier\/([^"]+\.svg)"/g;
+export const projectSourceUrls = (markup, outputName) =>
+  markup.replace(sourcePattern, (attribute, name) => attribute.replace(name, outputName(name)));
 const dimensions = /^<svg[^>]*width="([\d.]+)" height="([\d.]+)" viewBox="0 0 ([\d.]+) ([\d.]+)"/;
 const motionStyle =
   '<style>@media (prefers-reduced-motion: reduce){animate,animateTransform,animateMotion{display:none}}</style>';
@@ -372,9 +374,11 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     work = new Map(),
     inspections = new Map();
   const measure = (name, record) => {
-    deliverySizes.set(name, record.bytes);
-    work.set(name, record.work);
-    inspections.set('assets/atelier/' + name, record.visual);
+    for (const address of new Set([name, assets.outputName(name)])) {
+      deliverySizes.set(address, record.bytes);
+      work.set(address, record.work);
+      inspections.set('assets/atelier/' + address, record.visual);
+    }
     return record.bytes;
   };
   // The artifact store owns the sole receipt for every delivery product.
@@ -384,7 +388,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   async function describe(name, kind) {
     const file = 'assets/atelier/' + name;
     const fingerprint = await assets.sourceHash(file);
-    const stem = 'source-svg:' + name;
+    const stem = 'source-svg:' + kind + ':' + fingerprint;
     const input = hash([signature, kind, fingerprint]);
     let record = await assets.resolveDelivery(stem, input);
     let svg;
@@ -408,7 +412,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
           !/<(?:animate\w*|image|defs|filter|svg|style|script|use|foreignObject)\b|\bid\s*=/.test(body));
       }
       const bytes = Buffer.byteLength(svg);
-      record = { input, output: name, bytes, independentBytes: bytes, textures: [],
+      record = { input, output: assets.outputName(name), bytes, independentBytes: bytes, textures: [],
         ...inspectSvg(svg), source };
       assets.recordDelivery(stem, record);
     }
@@ -531,7 +535,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
       if (await assets.resolveDelivery(rejected, signature)) return null;
       const factorized = await readTheme(row.themePair);
       if (!factorized) {
-        assets.recordDelivery(rejected, { input: signature, output: row.name, textures: [], incompatible: true });
+        assets.recordDelivery(rejected, { input: signature, output: assets.outputName(row.name), textures: [], incompatible: true });
         return null;
       }
       Object.assign(row, factorized);
@@ -652,7 +656,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     const physical = aliases.length > 1 || trace;
     if (physical) {
       for (const alias of aliases) {
-        replacements.set(alias.name, name);
+        replacements.set(alias.name, assets.outputName(name));
         inspections.set('assets/atelier/' + alias.name,
           inspections.get('assets/atelier/' + name));
       }
@@ -745,7 +749,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
     if (!fallback) return picture;
     const sources = [...picture.matchAll(/<source\b[^>]*media="([^"]+)"[^>]*srcset="\.\/assets\/atelier\/([^"]+\.svg)"[^>]*>/g)];
     if (![fallback, ...sources.map(m => m[2])].some(name => reducedNames.has(name))) return picture;
-    const src = name => './assets/atelier/' + (reducedNames.get(name) ?? replacements.get(name) ?? name);
+    const src = name => './assets/atelier/' + (reducedNames.get(name) ?? replacements.get(name) ?? assets.outputName(name));
     const media = '(prefers-reduced-motion: reduce)';
     const reduced = sources.map(([, condition, name]) =>
       '<source media="' + condition + ' and ' + media + '" srcset="' + src(name) + '">',
@@ -759,7 +763,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
         reducedPicture(reserveIntrinsicSize(picture, inspections)),
       )
       .replace(sourcePattern, (all, name) =>
-        replacements.has(name) ? all.replace(name, replacements.get(name)) : all,
+        all.replace(name, replacements.get(name) ?? assets.outputName(name)),
       )
       .replace(/<picture\b[^>]*>[\s\S]*?<\/picture>/g, compactPictureSources),
   ]);
@@ -769,7 +773,7 @@ export async function compileSvgDelivery(root, pages, assets, deliveryGroups = n
   for (const [index, [file]] of pages.entries())
     for (const [i, { viewport, theme, density }] of views.entries()) {
       const selected = selections.get(index * views.length + i) ?? [],
-        document = (name) => (replacements.get(name) ?? name).split('#')[0];
+        document = (name) => (replacements.get(name) ?? assets.outputName(name)).split('#')[0];
       const names = new Set(selected.map((v) => document(v.name))),
         expanded = new Set(selected.filter((v) => v.expanded).map((v) => document(v.name)));
       const size = (name) => deliverySizes.get(name) ?? 0,

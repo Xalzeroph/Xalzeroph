@@ -17,9 +17,20 @@ than by waiting on a recursive promise.
 ## Recipes and execution
 
 `render-plan.mjs` registers named recipes parameterized by semantic input
-fingerprints, language, device and theme. The artifact store uses the
-recipe name, input and renderer signature to decide whether the existing
-file is reusable. Preparation occurs only for pending recipes.
+fingerprints and actual display dependencies. A source receipt contains
+a computation key, its physical content digest and, for localized
+producers, the exact message reads observed during rendering. Translation
+changes invalidate only recipes that consume the changed messages.
+Preparation occurs only for pending recipes.
+
+Logical source addresses do not own files. The artifact store retains one
+immutable SVG per SHA-256 digest; all equivalent recipes point to that
+product. GitHub delivery and Hub identity projections resolve these
+addresses before publication. The geometry planner consumes the physical
+habitat contract rather than artwork text, paint or filename. Shared
+memory, native behavior repertoire and geometry-dependent route costs
+are prepared once per build; different feasible physical domains still
+receive the appropriate motion projection.
 
 The store shares source hashes and raster delivery preparation. Its
 workers process the pending queue; content-addressed writes share one
@@ -48,7 +59,7 @@ reopening materialized documents.
 
 ## State boundaries
 
-- `render-cache.json`: recipe fingerprints within `data/profile/`.
+- `render-cache.json`: logical recipe identities, message reads and physical source digests.
 - `delivery-cache.json`: source-program identities and materialized delivery metadata.
 - `build-inputs.json`: published stage input identities.
 - `assets/atelier/`: materialized visual products and raster encodings.

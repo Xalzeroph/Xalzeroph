@@ -27,7 +27,7 @@ import { createNativeRenderer } from '../presentation/components/native.mjs';
 import { compileReadme } from '../presentation/readme/document.mjs';
 import { createRenderPlan, registerTraceCardJobs } from '../compiler/render-plan.mjs';
 import { compileNaiwaWorld, prepareNaiwaWorld } from '../naiwa/simulation.mjs';
-import { compileSvgDelivery, publishDeliveryUrls } from '../compiler/svg-delivery.mjs';
+import { compileSvgDelivery, publishDeliveryUrls, projectSourceUrls } from '../compiler/svg-delivery.mjs';
 // Composition root: one snapshot, one artifact plan, and one asset executor.
 export async function buildProfile(root) {
   const assets = createAssetStore(root, artworkDisplayBoxes(appearanceCatalog.raster.devicePixelRatio));
@@ -205,7 +205,11 @@ export async function buildProfile(root) {
     ),
     assets.write(
       path.join(root, 'data', 'profile', 'brand.json'),
-      JSON.stringify(brands, null, 2) + '\n',
+      JSON.stringify(Object.fromEntries(Object.entries(brands).map(([locale, brand]) => [
+        locale, Object.fromEntries(Object.entries(brand).map(([key, markup]) => [
+          key, projectSourceUrls(markup, assets.outputName),
+        ])),
+      ])), null, 2) + '\n',
     ),
     assets.write(
       path.join(root, 'data', 'profile', 'hub-presentation.json'),
