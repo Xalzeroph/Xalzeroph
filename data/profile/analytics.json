@@ -26,13 +26,13 @@
         ]
       },
       "repositories": {
-        "total": 16,
-        "source": 8,
-        "active30": 4,
+        "total": 17,
+        "source": 9,
+        "active30": 7,
         "classes": [
           {
             "name": "original",
-            "count": 8
+            "count": 9
           },
           {
             "name": "forked",
@@ -46,7 +46,7 @@
         "licenses": [
           {
             "name": "Apache-2.0",
-            "count": 7
+            "count": 8
           },
           {
             "name": "Unspecified",
@@ -65,16 +65,16 @@
             "count": 1
           }
         ],
-        "treeCoverage": 8,
-        "files": 6125,
-        "treeBytes": 2273547678,
-        "dependencies": 73,
-        "declarations": 83,
+        "treeCoverage": 9,
+        "files": 6157,
+        "treeBytes": 2271834066,
+        "dependencies": 68,
+        "declarations": 77,
         "internalReferences": 0,
         "ecosystems": [
           {
             "name": "pypi",
-            "count": 36
+            "count": 31
           },
           {
             "name": "cargo",
@@ -90,8 +90,8 @@
           }
         ],
         "languageMatrix": {
-          "observed": 8,
-          "total": 8,
+          "observed": 9,
+          "total": 9,
           "rows": [
             {
               "name": "Noetrium",
@@ -125,11 +125,11 @@
             },
             {
               "name": "AnchorBell",
-              "total": 1865372,
+              "total": 1861371,
               "bytes": [
                 [
                   "Batchfile",
-                  462
+                  498
                 ],
                 [
                   "HTML",
@@ -141,53 +141,71 @@
                 ],
                 [
                   "PowerShell",
-                  1570
+                  1250
                 ],
                 [
                   "Python",
-                  22424
+                  16548
                 ],
                 [
                   "Rust",
-                  1835272
+                  1837431
                 ]
               ]
             },
             {
               "name": "Charterion",
-              "total": 1364743,
+              "total": 1311298,
               "bytes": [
                 [
                   "Batchfile",
-                  693
+                  713
                 ],
                 [
                   "C#",
-                  8763
+                  7562
                 ],
                 [
                   "CSS",
-                  8266
+                  9442
                 ],
                 [
                   "HTML",
-                  5487
+                  5803
                 ],
                 [
                   "JavaScript",
-                  107183
+                  62890
                 ],
                 [
                   "PowerShell",
-                  14357
-                ],
-                [
-                  "Python",
-                  13403
+                  14239
                 ],
                 [
                   "TypeScript",
-                  1206591
+                  1210649
+                ]
+              ]
+            },
+            {
+              "name": "MilkyFrogs",
+              "total": 640725,
+              "bytes": [
+                [
+                  "C",
+                  3858
+                ],
+                [
+                  "JavaScript",
+                  428028
+                ],
+                [
+                  "Python",
+                  163942
+                ],
+                [
+                  "TypeScript",
+                  44897
                 ]
               ]
             },
@@ -234,26 +252,26 @@
               ]
             },
             {
-              "name": "DSPStudio",
-              "total": 185105,
-              "bytes": [
-                [
-                  "Batchfile",
-                  318
-                ],
-                [
-                  "Python",
-                  184787
-                ]
-              ]
-            },
-            {
               "name": "vehicle-window-restoration",
               "total": 151439,
               "bytes": [
                 [
                   "Python",
                   151439
+                ]
+              ]
+            },
+            {
+              "name": "LivingVillages",
+              "total": 79300,
+              "bytes": [
+                [
+                  "Java",
+                  77854
+                ],
+                [
+                  "Python",
+                  1446
                 ]
               ]
             }
@@ -280,21 +298,21 @@
       },
       "activity": {
         "current": {
-          "from": "2025-12-09",
-          "to": "2026-12-08",
-          "total": 1679,
+          "from": "2025-12-10",
+          "to": "2026-12-09",
+          "total": 1903,
           "observed": 365,
-          "activeDays": 50,
-          "activeDayRatio": 0.136986301369863,
-          "contributionsPerDay": 4.6,
-          "activeDayMedian": 10.5,
+          "activeDays": 51,
+          "activeDayRatio": 0.13972602739726028,
+          "contributionsPerDay": 5.213698630136986,
+          "activeDayMedian": 12,
           "maxDay": 340,
-          "burstiness": 0.8498214364243826,
+          "burstiness": 0.8428726548818118,
           "months": [
             {
               "date": "2025-12",
               "total": 0,
-              "observed": 23,
+              "observed": 22,
               "active": 0
             },
             {
@@ -347,7 +365,7 @@
             },
             {
               "date": "2026-09",
-              "total": 1097,
+              "total": 1106,
               "observed": 30,
               "active": 19
             },
@@ -365,29 +383,29 @@
             },
             {
               "date": "2026-12",
-              "total": 424,
-              "observed": 8,
-              "active": 7
+              "total": 639,
+              "observed": 9,
+              "active": 8
             }
           ],
           "weekdays": [
             {
               "index": 0,
-              "total": 417,
+              "total": 415,
               "observed": 52,
-              "mean": 8.01923076923077
+              "mean": 7.980769230769231
             },
             {
               "index": 1,
-              "total": 384,
-              "observed": 53,
-              "mean": 7.245283018867925
+              "total": 415,
+              "observed": 52,
+              "mean": 7.980769230769231
             },
             {
               "index": 2,
-              "total": 170,
-              "observed": 52,
-              "mean": 3.269230769230769
+              "total": 365,
+              "observed": 53,
+              "mean": 6.886792452830188
             },
             {
               "index": 3,
@@ -416,8 +434,8 @@
           ]
         },
         "previous": {
-          "from": "2024-12-09",
-          "to": "2025-12-08",
+          "from": "2024-12-10",
+          "to": "2025-12-09",
           "total": 1,
           "observed": 365,
           "activeDays": 1,
@@ -430,7 +448,7 @@
             {
               "date": "2024-12",
               "total": 0,
-              "observed": 23,
+              "observed": 22,
               "active": 0
             },
             {
@@ -502,7 +520,7 @@
             {
               "date": "2025-12",
               "total": 0,
-              "observed": 8,
+              "observed": 9,
               "active": 0
             }
           ],
@@ -510,13 +528,13 @@
             {
               "index": 0,
               "total": 0,
-              "observed": 53,
+              "observed": 52,
               "mean": 0
             },
             {
               "index": 1,
               "total": 0,
-              "observed": 52,
+              "observed": 53,
               "mean": 0
             },
             {
@@ -554,8 +572,8 @@
       }
     },
     "collaboration": {
-      "from": "2025-12-09",
-      "to": "2026-12-08",
+      "from": "2025-12-10",
+      "to": "2026-12-09",
       "repositories": 8,
       "organizations": [
         {
@@ -791,6 +809,10 @@
             {
               "date": "2026-12-08",
               "citations": 0
+            },
+            {
+              "date": "2026-12-09",
+              "citations": 0
             }
           ]
         },
@@ -802,6 +824,11 @@
               "date": "2026-12-08",
               "downloads": 41,
               "likes": 0
+            },
+            {
+              "date": "2026-12-09",
+              "downloads": 40,
+              "likes": 1
             }
           ]
         }
@@ -816,21 +843,21 @@
         }
       ],
       "repositories": {
-        "count": 8,
+        "count": 9,
         "stars": {
-          "value": 13,
-          "observed": 8,
-          "total": 8
+          "value": 14,
+          "observed": 9,
+          "total": 9
         },
         "forks": {
-          "value": 4,
-          "observed": 8,
-          "total": 8
+          "value": 7,
+          "observed": 9,
+          "total": 9
         },
         "subscribers": {
           "value": 0,
-          "observed": 8,
-          "total": 8
+          "observed": 9,
+          "total": 9
         },
         "history": [
           {
@@ -898,6 +925,12 @@
             "stars": 13,
             "forks": 4,
             "subscribers": 0
+          },
+          {
+            "date": "2026-12-09",
+            "stars": 14,
+            "forks": 7,
+            "subscribers": 0
           }
         ]
       },
@@ -906,20 +939,20 @@
           "kind": "dataset",
           "count": 1,
           "downloads": {
-            "value": 41,
+            "value": 40,
             "observed": 1,
             "total": 1
           },
           "likes": {
-            "value": 0,
+            "value": 1,
             "observed": 1,
             "total": 1
           }
         }
       ],
       "community": {
-        "followers": 5,
-        "following": 9,
+        "followers": 7,
+        "following": 11,
         "achievements": 5,
         "history": [
           {
@@ -976,72 +1009,89 @@
             "date": "2026-12-08",
             "followers": 5,
             "following": 9
+          },
+          {
+            "date": "2026-12-09",
+            "followers": 7,
+            "following": 11
           }
         ]
       }
     }
   },
   "growth": {
-    "starsPerDay": 0,
-    "followersPerDay": 0,
-    "forksPerDay": 0
+    "starsPerDay": 1,
+    "followersPerDay": 2,
+    "forksPerDay": 3
   },
   "activity": {
-    "contributionDensity": 4.6,
-    "activeDayRatio": 0.136986301369863,
-    "burstiness": 0.8498214364243826,
-    "activeRepositoryRatio": 0.5,
-    "medianRepositoryInactivityDays": 34.064
+    "contributionDensity": 5.213698630136986,
+    "activeDayRatio": 0.13972602739726028,
+    "burstiness": 0.8428726548818118,
+    "activeRepositoryRatio": 0.777778,
+    "medianRepositoryInactivityDays": 5.172
   },
   "diversity": {
-    "languageEntropy": 0.248894,
-    "researchTopicEntropy": 0.912052,
-    "technologyEntropy": 0.906861
+    "languageEntropy": 0.265916,
+    "researchTopicEntropy": 0.913479,
+    "technologyEntropy": 0.917977
   },
   "portfolio": {
-    "starGini": 0.432692,
-    "topRepositoryStarShare": 0.384615,
-    "weightedAgeDays": 76.772,
-    "repositories": 8,
+    "starGini": 0.412698,
+    "topRepositoryStarShare": 0.357143,
+    "weightedAgeDays": 65.566,
+    "repositories": 9,
     "nextStarMilestone": 25,
     "epochs": [
       {
         "year": "2026",
-        "count": 8
+        "count": 9
       }
     ]
   },
   "adoption": {
-    "stars": 13,
+    "stars": 14,
     "subscribers": 0,
-    "openIssues": 2,
-    "starsPerRepositoryYear": 1.625
+    "openIssues": 0,
+    "starsPerRepositoryYear": 1.555556
   },
   "shipping": {
-    "releasesPerMonth": 0.333333,
-    "releases365": 4
+    "releasesPerMonth": 0.5,
+    "releases365": 6
   },
   "collaboration": {
     "indexedExternalPullRequests": 5
   },
   "workflowHealth": {
-    "repositoriesObserved": 4,
-    "completed": 30,
-    "successes": 23,
-    "failures": 6,
-    "successRate": 0.766667,
+    "repositoriesObserved": 3,
+    "completed": 26,
+    "successes": 20,
+    "failures": 5,
+    "successRate": 0.769231,
     "byRepository": [
       {
-        "repository": "DSPStudio",
-        "sample": 4,
-        "completed": 4,
-        "successes": 4,
-        "failures": 0,
-        "successRate": 1,
+        "repository": "AnchorBell",
+        "sample": 10,
+        "completed": 10,
+        "successes": 8,
+        "failures": 1,
+        "successRate": 0.8,
         "latestStatus": "completed",
         "latestConclusion": "success",
-        "latestAt": "2026-12-07T17:22:37Z",
-        "latestUrl": "https://github.com/Xalzeroph/DSPStudio/actions/runs/47877813749"
+        "latestAt": "2026-12-09T14:40:02Z",
+        "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/48325534361"
+      },
+      {
+        "repository": "Charterion",
+        "sample": 10,
+        "completed": 10,
+        "successes": 9,
+        "failures": 1,
+        "successRate": 0.9,
+        "latestStatus": "completed",
+        "latestConclusion": "success",
+        "latestAt": "2026-12-09T14:14:41Z",
+        "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/48321430307"
       },
       {
         "repository": "Noetrium",
@@ -1054,30 +1104,6 @@
         "latestConclusion": "success",
         "latestAt": "2026-10-13T18:02:14Z",
         "latestUrl": "https://github.com/Xalzeroph/Noetrium/actions/runs/38443072422"
-      },
-      {
-        "repository": "AnchorBell",
-        "sample": 10,
-        "completed": 10,
-        "successes": 8,
-        "failures": 1,
-        "successRate": 0.8,
-        "latestStatus": "completed",
-        "latestConclusion": "success",
-        "latestAt": "2026-09-23T15:44:19Z",
-        "latestUrl": "https://github.com/Xalzeroph/AnchorBell/actions/runs/35883627293"
-      },
-      {
-        "repository": "Charterion",
-        "sample": 10,
-        "completed": 10,
-        "successes": 8,
-        "failures": 2,
-        "successRate": 0.8,
-        "latestStatus": "completed",
-        "latestConclusion": "success",
-        "latestAt": "2026-09-21T09:01:40Z",
-        "latestUrl": "https://github.com/Xalzeroph/Charterion/actions/runs/35580859757"
       }
     ]
   },
@@ -1087,19 +1113,23 @@
       "count": 6
     },
     {
+      "name": "Node.js",
+      "count": 3
+    },
+    {
       "name": "NumPy",
       "count": 3
     },
     {
       "name": "PyTorch",
-      "count": 3
-    },
-    {
-      "name": "Node.js",
       "count": 2
     },
     {
       "name": "Rust",
+      "count": 2
+    },
+    {
+      "name": "TypeScript",
       "count": 2
     },
     {
@@ -1111,42 +1141,50 @@
       "count": 1
     },
     {
-      "name": "TypeScript",
+      "name": "Java",
+      "count": 1
+    },
+    {
+      "name": "JavaScript",
       "count": 1
     }
   ],
   "repositoryMomentum": [
     {
-      "repository": "Structologics",
-      "score": 0.675247
-    },
-    {
-      "repository": "MCFig",
-      "score": 0.657245
-    },
-    {
-      "repository": "vehicle-window-restoration",
-      "score": 0.649604
-    },
-    {
-      "repository": "DSPStudio",
-      "score": 0.62124
-    },
-    {
       "repository": "Charterion",
-      "score": 0.522855
-    },
-    {
-      "repository": "Noetrium",
-      "score": 0.519723
+      "score": 0.785179
     },
     {
       "repository": "AnchorBell",
-      "score": 0.484822
+      "score": 0.747203
+    },
+    {
+      "repository": "MilkyFrogs",
+      "score": 0.742083
+    },
+    {
+      "repository": "Structologics",
+      "score": 0.669304
+    },
+    {
+      "repository": "MCFig",
+      "score": 0.651409
+    },
+    {
+      "repository": "vehicle-window-restoration",
+      "score": 0.644064
+    },
+    {
+      "repository": "LivingVillages",
+      "score": 0.633528
+    },
+    {
+      "repository": "Noetrium",
+      "score": 0.515872
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.255501
+      "score": 0.254335
     }
   ]
 }

@@ -499,26 +499,44 @@
         }
       },
       "last": {
-        "date": "2026-12-08",
-        "followers": 5,
-        "following": 9,
-        "publicRepos": 16,
+        "date": "2026-12-09",
+        "followers": 7,
+        "following": 11,
+        "publicRepos": 17,
         "subscribers": 0,
-        "repos": 8,
-        "stars": 13,
-        "forks": 4,
-        "active30": 4,
-        "contributions365": 1679,
-        "activeDays365": 50,
-        "releases": 4,
+        "repos": 9,
+        "stars": 14,
+        "forks": 7,
+        "active30": 7,
+        "contributions365": 1903,
+        "activeDays365": 51,
+        "releases": 6,
         "externalPullRequests": 5,
         "achievementCount": 5,
-        "languageCount": 13,
-        "topicCount": 142,
+        "languageCount": 14,
+        "topicCount": 162,
         "repositorySignals": {
-          "DSPStudio": {
-            "stars": 0,
+          "AnchorBell": {
+            "stars": 3,
             "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0
+          },
+          "Charterion": {
+            "stars": 5,
+            "forks": 3,
+            "subscribers": 0,
+            "openIssues": 0
+          },
+          "LivingVillages": {
+            "stars": 0,
+            "forks": 1,
+            "subscribers": 0,
+            "openIssues": 0
+          },
+          "MilkyFrogs": {
+            "stars": 1,
+            "forks": 2,
             "subscribers": 0,
             "openIssues": 0
           },
@@ -546,18 +564,6 @@
             "subscribers": 0,
             "openIssues": 0
           },
-          "AnchorBell": {
-            "stars": 3,
-            "forks": 0,
-            "subscribers": 0,
-            "openIssues": 1
-          },
-          "Charterion": {
-            "stars": 5,
-            "forks": 3,
-            "subscribers": 0,
-            "openIssues": 1
-          },
           "math_modeling-agent": {
             "stars": 1,
             "forks": 0,
@@ -566,23 +572,25 @@
           }
         },
         "languageShares": {
-          "Python": 84.372213,
-          "Rust": 7.070239,
-          "TypeScript": 4.65385,
-          "JavaScript": 2.842197,
-          "TeX": 0.477595,
-          "Shell": 0.341668,
-          "Dockerfile": 0.065993,
-          "PowerShell": 0.061233,
-          "C#": 0.03369,
-          "CSS": 0.03178,
-          "HTML": 0.030284,
-          "Java": 0.013595,
-          "Batchfile": 0.005663
+          "Python": 82.705283,
+          "Rust": 6.950941,
+          "TypeScript": 4.754779,
+          "JavaScript": 4.239686,
+          "TeX": 0.468986,
+          "Shell": 0.335509,
+          "Java": 0.307273,
+          "Dockerfile": 0.064803,
+          "PowerShell": 0.058476,
+          "CSS": 0.035647,
+          "HTML": 0.030931,
+          "C#": 0.028549,
+          "C": 0.014565,
+          "Batchfile": 0.004572
         },
         "researchSignals": {
           "ai-agents": 39.562242,
           "agent": 5,
+          "minecraft": 21.084963,
           "llm-agents": 20.392317,
           "multi-agent": 20.392317,
           "reproducibility": 19.906891,
@@ -590,6 +598,7 @@
           "mathematics": 19.169925,
           "research-tools": 19.169925,
           "scientific-computing": 19.169925,
+          "artificial-life": 18.584963,
           "first": 2.5,
           "recovery": 2.5,
           "mathematical": 2.5,
@@ -599,7 +608,6 @@
           "backtesting": 11.571928,
           "binance": 11.571928,
           "blender": 10.834963,
-          "minecraft": 10.834963,
           "agent-orchestration": 10.807355,
           "browser-automation": 10.807355,
           "chatgpt-web": 10.807355,
@@ -616,6 +624,11 @@
           "risk-management": 10.321928,
           "testnet": 10.321928,
           "trading-engine": 10.321928,
+          "github-actions": 9.584963,
+          "github-profile": 9.584963,
+          "profile-readme": 9.584963,
+          "svg-animation": 9.584963,
+          "virtual-pet": 9.584963,
           "automated-theorem-proving": 9.584963,
           "formal-verification": 9.584963,
           "lean4": 9.584963,
@@ -653,6 +666,9 @@
           "latex": 9.584963,
           "mathematical-modeling": 9.584963,
           "optimization": 9.584963,
+          "agent-based-modeling": 9,
+          "minecraft-mod": 9,
+          "simulation": 9,
           "agents": 1.25,
           "charterion": 1.25,
           "control": 1.25,
@@ -673,6 +689,13 @@
           "perpetual": 1.25,
           "replay": 1.25,
           "risk": 1.25,
+          "colony": 1.25,
+          "frogs": 1.25,
+          "living": 1.25,
+          "milky": 1.25,
+          "milkyfrogs": 1.25,
+          "profile": 1.25,
+          "your": 1.25,
           "constructions": 1.25,
           "feedback": 1.25,
           "formal": 1.25,
@@ -722,7 +745,11 @@
           "verification": 1.25,
           "workflow": 1.25,
           "writing": 1.25,
-          "dspstudio": 1.25
+          "autonomous": 1.25,
+          "civilizations": 1.25,
+          "emergent": 1.25,
+          "livingvillages": 1.25,
+          "settlements": 1.25
         },
         "workReception": {
           "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -737,15 +764,15 @@
             "kind": "dataset",
             "title": "vehicle-window-restoration-dataset",
             "metrics": {
-              "downloads": 41,
-              "likes": 0
+              "downloads": 40,
+              "likes": 1
             }
           }
         }
       },
-      "starDelta": 1,
-      "followerDelta": 1,
-      "peakStars": 13,
+      "starDelta": 2,
+      "followerDelta": 3,
+      "peakStars": 14,
       "peakContributions365": 2479
     }
   ],
@@ -912,26 +939,44 @@
         }
       },
       "last": {
-        "date": "2026-12-08",
-        "followers": 5,
-        "following": 9,
-        "publicRepos": 16,
+        "date": "2026-12-09",
+        "followers": 7,
+        "following": 11,
+        "publicRepos": 17,
         "subscribers": 0,
-        "repos": 8,
-        "stars": 13,
-        "forks": 4,
-        "active30": 4,
-        "contributions365": 1679,
-        "activeDays365": 50,
-        "releases": 4,
+        "repos": 9,
+        "stars": 14,
+        "forks": 7,
+        "active30": 7,
+        "contributions365": 1903,
+        "activeDays365": 51,
+        "releases": 6,
         "externalPullRequests": 5,
         "achievementCount": 5,
-        "languageCount": 13,
-        "topicCount": 142,
+        "languageCount": 14,
+        "topicCount": 162,
         "repositorySignals": {
-          "DSPStudio": {
-            "stars": 0,
+          "AnchorBell": {
+            "stars": 3,
             "forks": 0,
+            "subscribers": 0,
+            "openIssues": 0
+          },
+          "Charterion": {
+            "stars": 5,
+            "forks": 3,
+            "subscribers": 0,
+            "openIssues": 0
+          },
+          "LivingVillages": {
+            "stars": 0,
+            "forks": 1,
+            "subscribers": 0,
+            "openIssues": 0
+          },
+          "MilkyFrogs": {
+            "stars": 1,
+            "forks": 2,
             "subscribers": 0,
             "openIssues": 0
           },
@@ -959,18 +1004,6 @@
             "subscribers": 0,
             "openIssues": 0
           },
-          "AnchorBell": {
-            "stars": 3,
-            "forks": 0,
-            "subscribers": 0,
-            "openIssues": 1
-          },
-          "Charterion": {
-            "stars": 5,
-            "forks": 3,
-            "subscribers": 0,
-            "openIssues": 1
-          },
           "math_modeling-agent": {
             "stars": 1,
             "forks": 0,
@@ -979,23 +1012,25 @@
           }
         },
         "languageShares": {
-          "Python": 84.372213,
-          "Rust": 7.070239,
-          "TypeScript": 4.65385,
-          "JavaScript": 2.842197,
-          "TeX": 0.477595,
-          "Shell": 0.341668,
-          "Dockerfile": 0.065993,
-          "PowerShell": 0.061233,
-          "C#": 0.03369,
-          "CSS": 0.03178,
-          "HTML": 0.030284,
-          "Java": 0.013595,
-          "Batchfile": 0.005663
+          "Python": 82.705283,
+          "Rust": 6.950941,
+          "TypeScript": 4.754779,
+          "JavaScript": 4.239686,
+          "TeX": 0.468986,
+          "Shell": 0.335509,
+          "Java": 0.307273,
+          "Dockerfile": 0.064803,
+          "PowerShell": 0.058476,
+          "CSS": 0.035647,
+          "HTML": 0.030931,
+          "C#": 0.028549,
+          "C": 0.014565,
+          "Batchfile": 0.004572
         },
         "researchSignals": {
           "ai-agents": 39.562242,
           "agent": 5,
+          "minecraft": 21.084963,
           "llm-agents": 20.392317,
           "multi-agent": 20.392317,
           "reproducibility": 19.906891,
@@ -1003,6 +1038,7 @@
           "mathematics": 19.169925,
           "research-tools": 19.169925,
           "scientific-computing": 19.169925,
+          "artificial-life": 18.584963,
           "first": 2.5,
           "recovery": 2.5,
           "mathematical": 2.5,
@@ -1012,7 +1048,6 @@
           "backtesting": 11.571928,
           "binance": 11.571928,
           "blender": 10.834963,
-          "minecraft": 10.834963,
           "agent-orchestration": 10.807355,
           "browser-automation": 10.807355,
           "chatgpt-web": 10.807355,
@@ -1029,6 +1064,11 @@
           "risk-management": 10.321928,
           "testnet": 10.321928,
           "trading-engine": 10.321928,
+          "github-actions": 9.584963,
+          "github-profile": 9.584963,
+          "profile-readme": 9.584963,
+          "svg-animation": 9.584963,
+          "virtual-pet": 9.584963,
           "automated-theorem-proving": 9.584963,
           "formal-verification": 9.584963,
           "lean4": 9.584963,
@@ -1066,6 +1106,9 @@
           "latex": 9.584963,
           "mathematical-modeling": 9.584963,
           "optimization": 9.584963,
+          "agent-based-modeling": 9,
+          "minecraft-mod": 9,
+          "simulation": 9,
           "agents": 1.25,
           "charterion": 1.25,
           "control": 1.25,
@@ -1086,6 +1129,13 @@
           "perpetual": 1.25,
           "replay": 1.25,
           "risk": 1.25,
+          "colony": 1.25,
+          "frogs": 1.25,
+          "living": 1.25,
+          "milky": 1.25,
+          "milkyfrogs": 1.25,
+          "profile": 1.25,
+          "your": 1.25,
           "constructions": 1.25,
           "feedback": 1.25,
           "formal": 1.25,
@@ -1135,7 +1185,11 @@
           "verification": 1.25,
           "workflow": 1.25,
           "writing": 1.25,
-          "dspstudio": 1.25
+          "autonomous": 1.25,
+          "civilizations": 1.25,
+          "emergent": 1.25,
+          "livingvillages": 1.25,
+          "settlements": 1.25
         },
         "workReception": {
           "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -1150,15 +1204,15 @@
             "kind": "dataset",
             "title": "vehicle-window-restoration-dataset",
             "metrics": {
-              "downloads": 41,
-              "likes": 0
+              "downloads": 40,
+              "likes": 1
             }
           }
         }
       },
-      "starDelta": 2,
-      "followerDelta": -2,
-      "peakStars": 13,
+      "starDelta": 3,
+      "followerDelta": 0,
+      "peakStars": 14,
       "peakContributions365": 8579
     }
   ]

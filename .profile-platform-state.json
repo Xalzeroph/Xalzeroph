@@ -1,7 +1,7 @@
 {
   "version": 6,
-  "hubHash": "093c34f8585daef577817dd8d8b2bd610f60182d0ebb5fc5f20211f54bdf2980",
-  "sourceHash": "19e2bf137534b696a827a3158c07edfcfa62b13e1b1b57b642a893966dc1d3fa",
+  "hubHash": "2ba36c14e797dc647f9073f93432963bb8ead1c14730d5d1041268697d04453a",
+  "sourceHash": "36269535f31be4a0fc9cfa466f371bb74beef5da130aadf1cee90f5823dddb7e",
   "snapshot": {
     "workReception": {
       "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -16,26 +16,56 @@
         "kind": "dataset",
         "title": "vehicle-window-restoration-dataset",
         "metrics": {
-          "downloads": 41,
-          "likes": 0
+          "downloads": 40,
+          "likes": 1
         }
       }
     },
-    "date": "2026-12-08",
+    "date": "2026-12-09",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
-    "followers": 5,
-    "following": 9,
-    "publicRepos": 16,
+    "followers": 7,
+    "following": 11,
+    "publicRepos": 17,
     "repositories": [
       {
-        "name": "DSPStudio",
-        "stars": 0,
+        "name": "AnchorBell",
+        "stars": 3,
         "forks": 0,
         "subscribers": 0,
         "openIssues": 0,
-        "pushedAt": "2026-12-07T17:21:42Z",
-        "updatedAt": "2026-12-08T01:21:35Z",
-        "createdAt": "2026-12-07T15:35:09Z"
+        "pushedAt": "2026-12-09T14:34:39Z",
+        "updatedAt": "2026-12-04T04:00:14Z",
+        "createdAt": "2026-09-01T04:51:02Z"
+      },
+      {
+        "name": "Charterion",
+        "stars": 5,
+        "forks": 3,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-12-09T14:15:34Z",
+        "updatedAt": "2026-12-04T04:00:13Z",
+        "createdAt": "2026-08-29T16:31:53Z"
+      },
+      {
+        "name": "LivingVillages",
+        "stars": 0,
+        "forks": 1,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-12-09T12:58:51Z",
+        "updatedAt": "2026-12-08T18:08:57Z",
+        "createdAt": "2026-12-08T18:08:13Z"
+      },
+      {
+        "name": "MilkyFrogs",
+        "stars": 1,
+        "forks": 2,
+        "subscribers": 0,
+        "openIssues": 0,
+        "pushedAt": "2026-12-08T18:03:47Z",
+        "updatedAt": "2026-12-08T17:45:43Z",
+        "createdAt": "2026-12-08T17:22:24Z"
       },
       {
         "name": "Structologics",
@@ -78,26 +108,6 @@
         "createdAt": "2026-10-13T17:13:41Z"
       },
       {
-        "name": "AnchorBell",
-        "stars": 3,
-        "forks": 0,
-        "subscribers": 0,
-        "openIssues": 1,
-        "pushedAt": "2026-09-21T03:05:43Z",
-        "updatedAt": "2026-12-04T04:00:14Z",
-        "createdAt": "2026-09-01T04:51:02Z"
-      },
-      {
-        "name": "Charterion",
-        "stars": 5,
-        "forks": 3,
-        "subscribers": 0,
-        "openIssues": 1,
-        "pushedAt": "2026-09-21T03:03:11Z",
-        "updatedAt": "2026-12-04T04:00:13Z",
-        "createdAt": "2026-08-29T16:31:53Z"
-      },
-      {
         "name": "math_modeling-agent",
         "stars": 1,
         "forks": 0,
@@ -109,13 +119,13 @@
       }
     ],
     "totals": {
-      "repos": 8,
-      "stars": 13,
-      "forks": 4,
-      "active30": 4,
-      "contributions365": 1679,
-      "activeDays365": 50,
-      "releases": 4,
+      "repos": 9,
+      "stars": 14,
+      "forks": 7,
+      "active30": 7,
+      "contributions365": 1903,
+      "activeDays365": 51,
+      "releases": 6,
       "externalPullRequests": 5
     },
     "achievements": [
@@ -126,13 +136,16 @@
       "yolo"
     ],
     "releases": [
+      "AnchorBell@v0.2.0",
       "Charterion@v0.4.1",
       "Charterion@v0.5.0",
+      "Charterion@v0.6.0",
       "Noetrium@v1.0.0",
       "math_modeling-agent@v1.0"
     ],
     "languages": [
       "Batchfile",
+      "C",
       "C#",
       "CSS",
       "Dockerfile",
@@ -147,22 +160,24 @@
       "TypeScript"
     ],
     "languageShares": {
-      "Python": 84.372213,
-      "Rust": 7.070239,
-      "TypeScript": 4.65385,
-      "JavaScript": 2.842197,
-      "TeX": 0.477595,
-      "Shell": 0.341668,
-      "Dockerfile": 0.065993,
-      "PowerShell": 0.061233,
-      "C#": 0.03369,
-      "CSS": 0.03178,
-      "HTML": 0.030284,
-      "Java": 0.013595,
-      "Batchfile": 0.005663
+      "Python": 82.705283,
+      "Rust": 6.950941,
+      "TypeScript": 4.754779,
+      "JavaScript": 4.239686,
+      "TeX": 0.468986,
+      "Shell": 0.335509,
+      "Java": 0.307273,
+      "Dockerfile": 0.064803,
+      "PowerShell": 0.058476,
+      "CSS": 0.035647,
+      "HTML": 0.030931,
+      "C#": 0.028549,
+      "C": 0.014565,
+      "Batchfile": 0.004572
     },
     "topics": [
       "agent",
+      "agent-based-modeling",
       "agent-evaluation",
       "agent-orchestration",
       "agent-research",
@@ -174,7 +189,9 @@
       "algorithmic-trading",
       "anchorbell",
       "artificial-intelligence",
+      "artificial-life",
       "automated-theorem-proving",
+      "autonomous",
       "aware",
       "backtesting",
       "benchmarking",
@@ -185,8 +202,10 @@
       "charterion",
       "chatgpt",
       "chatgpt-web",
+      "civilizations",
       "claude",
       "claude-code",
+      "colony",
       "combining",
       "computer-graphics",
       "computer-vision",
@@ -198,7 +217,7 @@
       "conversational",
       "data-visualization",
       "deep-learning",
-      "dspstudio",
+      "emergent",
       "enhancement",
       "environments",
       "equity",
@@ -215,7 +234,10 @@
       "first",
       "formal",
       "formal-verification",
+      "frogs",
       "git-worktree",
+      "github-actions",
+      "github-profile",
       "graphics",
       "image-enhancement",
       "image-restoration",
@@ -225,6 +247,8 @@
       "lean",
       "lean4",
       "light",
+      "living",
+      "livingvillages",
       "llm-agents",
       "local",
       "low-light-enhancement",
@@ -238,7 +262,10 @@
       "mathematical-reasoning",
       "mathematics",
       "mcfig",
+      "milky",
+      "milkyfrogs",
       "minecraft",
+      "minecraft-mod",
       "modeling",
       "models",
       "multi",
@@ -256,6 +283,8 @@
       "physics",
       "physics-based-modeling",
       "plane",
+      "profile",
+      "profile-readme",
       "programmatic",
       "publication",
       "pytorch",
@@ -284,9 +313,12 @@
       "scientific-visualization",
       "scientific-workflows",
       "search",
+      "settlements",
+      "simulation",
       "solvers",
       "structologics",
       "structure",
+      "svg-animation",
       "testnet",
       "through",
       "trading-engine",
@@ -297,17 +329,20 @@
       "verification",
       "verified",
       "video-restoration",
+      "virtual-pet",
       "window",
       "windows",
       "windshields",
       "workflow",
       "workflow-automation",
       "worktrees",
-      "writing"
+      "writing",
+      "your"
     ],
     "researchSignals": {
       "ai-agents": 39.562242,
       "agent": 5,
+      "minecraft": 21.084963,
       "llm-agents": 20.392317,
       "multi-agent": 20.392317,
       "reproducibility": 19.906891,
@@ -315,6 +350,7 @@
       "mathematics": 19.169925,
       "research-tools": 19.169925,
       "scientific-computing": 19.169925,
+      "artificial-life": 18.584963,
       "first": 2.5,
       "recovery": 2.5,
       "mathematical": 2.5,
@@ -324,7 +360,6 @@
       "backtesting": 11.571928,
       "binance": 11.571928,
       "blender": 10.834963,
-      "minecraft": 10.834963,
       "agent-orchestration": 10.807355,
       "browser-automation": 10.807355,
       "chatgpt-web": 10.807355,
@@ -341,6 +376,11 @@
       "risk-management": 10.321928,
       "testnet": 10.321928,
       "trading-engine": 10.321928,
+      "github-actions": 9.584963,
+      "github-profile": 9.584963,
+      "profile-readme": 9.584963,
+      "svg-animation": 9.584963,
+      "virtual-pet": 9.584963,
       "automated-theorem-proving": 9.584963,
       "formal-verification": 9.584963,
       "lean4": 9.584963,
@@ -378,6 +418,9 @@
       "latex": 9.584963,
       "mathematical-modeling": 9.584963,
       "optimization": 9.584963,
+      "agent-based-modeling": 9,
+      "minecraft-mod": 9,
+      "simulation": 9,
       "agents": 1.25,
       "charterion": 1.25,
       "control": 1.25,
@@ -398,6 +441,13 @@
       "perpetual": 1.25,
       "replay": 1.25,
       "risk": 1.25,
+      "colony": 1.25,
+      "frogs": 1.25,
+      "living": 1.25,
+      "milky": 1.25,
+      "milkyfrogs": 1.25,
+      "profile": 1.25,
+      "your": 1.25,
       "constructions": 1.25,
       "feedback": 1.25,
       "formal": 1.25,
@@ -447,7 +497,11 @@
       "verification": 1.25,
       "workflow": 1.25,
       "writing": 1.25,
-      "dspstudio": 1.25
+      "autonomous": 1.25,
+      "civilizations": 1.25,
+      "emergent": 1.25,
+      "livingvillages": 1.25,
+      "settlements": 1.25
     },
     "mergedPullRequestDates": {
       "OpenHands/OpenHands#17544": "2026-10-20",
@@ -457,6 +511,8 @@
       "isaac-sim/IsaacLab#7893": "2026-09-22"
     },
     "releaseDates": {
+      "AnchorBell@v0.2.0": "2026-12-09",
+      "Charterion@v0.6.0": "2026-12-09",
       "Noetrium@v1.0.0": "2026-10-13",
       "Charterion@v0.5.0": "2026-08-31",
       "Charterion@v0.4.1": "2026-08-31",
@@ -482,11 +538,11 @@
         "hireable": true,
         "avatarUrl": "https://avatars.githubusercontent.com/u/203086430?v=4",
         "profileUrl": "https://github.com/Xalzeroph",
-        "followers": 5,
-        "following": 9,
-        "publicRepos": 16,
+        "followers": 7,
+        "following": 11,
+        "publicRepos": 17,
         "createdAt": "2025-03-13T09:21:31Z",
-        "updatedAt": "2026-12-08T02:03:57Z",
+        "updatedAt": "2026-12-09T11:35:36Z",
         "social": [
           {
             "provider": "generic",
@@ -630,19 +686,19 @@
       ],
       "now": {
         "building": {
-          "repository": "DSPStudio",
-          "url": "https://github.com/Xalzeroph/DSPStudio",
-          "pushedAt": "2026-12-07T17:21:42Z",
-          "language": "Python",
-          "stars": 0
+          "repository": "AnchorBell",
+          "url": "https://github.com/Xalzeroph/AnchorBell",
+          "pushedAt": "2026-12-09T14:34:39Z",
+          "language": "Rust",
+          "stars": 3
         },
         "shipping": {
-          "repository": "Noetrium",
-          "tag": "v1.0.0",
-          "name": "Noetrium v1.0.0",
-          "url": "https://github.com/Xalzeroph/Noetrium/releases/tag/v1.0.0",
-          "publishedAt": "2026-10-13T18:03:33Z",
-          "prerelease": false
+          "repository": "AnchorBell",
+          "tag": "v0.2.0",
+          "name": "AnchorBell v0.2.0",
+          "url": "https://github.com/Xalzeroph/AnchorBell/releases/tag/v0.2.0",
+          "publishedAt": "2026-12-09T14:39:56Z",
+          "prerelease": true
         },
         "contributing": {
           "repository": "isaac-sim/IsaacLab",
@@ -660,7 +716,7 @@
     },
     "portfolio": {
       "repositories": {
-        "checked": 16,
+        "checked": 17,
         "forked": [
           {
             "name": "DeepInfer",
@@ -773,7 +829,7 @@
             "license": "MIT",
             "homepage": "",
             "createdAt": "2026-12-06T18:19:28Z",
-            "pushedAt": "2026-12-07T13:50:36Z",
+            "pushedAt": "2026-12-09T19:21:37Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -790,7 +846,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-08T12:25:29Z",
+            "pushedAt": "2026-12-09T17:30:03Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -807,7 +863,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-19T17:17:16Z",
-            "pushedAt": "2026-12-07T14:08:51Z",
+            "pushedAt": "2026-12-09T11:49:11Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -819,29 +875,158 @@
         "source": [
           {
             "languageBytes": {
-              "Python": 184787,
-              "Batchfile": 318
+              "Rust": 1837431,
+              "Python": 16548,
+              "JavaScript": 3254,
+              "HTML": 2390,
+              "PowerShell": 1250,
+              "Batchfile": 498
             },
-            "name": "DSPStudio",
-            "fullName": "Xalzeroph/DSPStudio",
-            "url": "https://github.com/Xalzeroph/DSPStudio",
-            "description": "",
-            "topics": [],
-            "language": "Python",
-            "stars": 0,
+            "name": "AnchorBell",
+            "fullName": "Xalzeroph/AnchorBell",
+            "url": "https://github.com/Xalzeroph/AnchorBell",
+            "description": "Rust-first, maker-first Binance equity perpetual research engine for market replay, backtesting, risk controls and controlled execution.",
+            "topics": [
+              "algorithmic-trading",
+              "backtesting",
+              "binance",
+              "binance-futures",
+              "event-driven",
+              "market-data",
+              "market-making",
+              "order-management",
+              "quantitative-trading",
+              "reproducibility",
+              "risk-management",
+              "rust",
+              "testnet",
+              "trading-engine"
+            ],
+            "language": "Rust",
+            "stars": 3,
             "forks": 0,
             "subscribers": 0,
             "openIssues": 0,
-            "sizeKiB": 3129,
+            "sizeKiB": 2485,
             "defaultBranch": "main",
             "hasIssues": true,
             "hasDiscussions": false,
             "isTemplate": false,
-            "createdAt": "2026-12-07T15:35:09Z",
-            "pushedAt": "2026-12-07T17:21:42Z",
-            "updatedAt": "2026-12-08T01:21:35Z",
+            "createdAt": "2026-09-01T04:51:02Z",
+            "pushedAt": "2026-12-09T14:34:39Z",
+            "updatedAt": "2026-12-04T04:00:14Z",
+            "homepage": "",
+            "license": "Apache-2.0"
+          },
+          {
+            "languageBytes": {
+              "TypeScript": 1210649,
+              "JavaScript": 62890,
+              "PowerShell": 14239,
+              "CSS": 9442,
+              "C#": 7562,
+              "HTML": 5803,
+              "Batchfile": 713
+            },
+            "name": "Charterion",
+            "fullName": "Xalzeroph/Charterion",
+            "url": "https://github.com/Xalzeroph/Charterion",
+            "description": "A local-first control plane for ChatGPT Web agents, with multi-agent orchestration, isolated Git worktrees, review and recovery.",
+            "topics": [
+              "agent-orchestration",
+              "ai-agents",
+              "browser-automation",
+              "chatgpt",
+              "chatgpt-web",
+              "control-plane",
+              "git-worktree",
+              "llm-agents",
+              "multi-agent",
+              "workflow-automation"
+            ],
+            "language": "TypeScript",
+            "stars": 5,
+            "forks": 3,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 634,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-08-29T16:31:53Z",
+            "pushedAt": "2026-12-09T14:15:34Z",
+            "updatedAt": "2026-12-04T04:00:13Z",
+            "homepage": "",
+            "license": "Apache-2.0"
+          },
+          {
+            "languageBytes": {
+              "Java": 77854,
+              "Python": 1446
+            },
+            "name": "LivingVillages",
+            "fullName": "Xalzeroph/LivingVillages",
+            "url": "https://github.com/Xalzeroph/LivingVillages",
+            "description": "Autonomous settlements and emergent civilizations for Minecraft.",
+            "topics": [
+              "agent-based-modeling",
+              "artificial-life",
+              "java",
+              "minecraft",
+              "minecraft-mod",
+              "simulation"
+            ],
+            "language": "Java",
+            "stars": 0,
+            "forks": 1,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 195,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-12-08T18:08:13Z",
+            "pushedAt": "2026-12-09T12:58:51Z",
+            "updatedAt": "2026-12-08T18:08:57Z",
             "homepage": "",
             "license": ""
+          },
+          {
+            "languageBytes": {
+              "JavaScript": 428028,
+              "Python": 163942,
+              "TypeScript": 44897,
+              "C": 3858
+            },
+            "name": "MilkyFrogs",
+            "fullName": "Xalzeroph/MilkyFrogs",
+            "url": "https://github.com/Xalzeroph/MilkyFrogs",
+            "description": "A living colony of Milky Frogs for your GitHub profile.",
+            "topics": [
+              "artificial-life",
+              "github-actions",
+              "github-profile",
+              "profile-readme",
+              "svg-animation",
+              "virtual-pet"
+            ],
+            "language": "JavaScript",
+            "stars": 1,
+            "forks": 2,
+            "subscribers": 0,
+            "openIssues": 0,
+            "sizeKiB": 274,
+            "defaultBranch": "main",
+            "hasIssues": true,
+            "hasDiscussions": false,
+            "isTemplate": false,
+            "createdAt": "2026-12-08T17:22:24Z",
+            "pushedAt": "2026-12-08T18:03:47Z",
+            "updatedAt": "2026-12-08T17:45:43Z",
+            "homepage": "",
+            "license": "Apache-2.0"
           },
           {
             "languageBytes": {
@@ -1003,94 +1188,6 @@
           },
           {
             "languageBytes": {
-              "Rust": 1835272,
-              "Python": 22424,
-              "JavaScript": 3254,
-              "HTML": 2390,
-              "PowerShell": 1570,
-              "Batchfile": 462
-            },
-            "name": "AnchorBell",
-            "fullName": "Xalzeroph/AnchorBell",
-            "url": "https://github.com/Xalzeroph/AnchorBell",
-            "description": "Rust-first, maker-first Binance equity perpetual research engine for market replay, backtesting, risk controls and controlled execution.",
-            "topics": [
-              "algorithmic-trading",
-              "backtesting",
-              "binance",
-              "binance-futures",
-              "event-driven",
-              "market-data",
-              "market-making",
-              "order-management",
-              "quantitative-trading",
-              "reproducibility",
-              "risk-management",
-              "rust",
-              "testnet",
-              "trading-engine"
-            ],
-            "language": "Rust",
-            "stars": 3,
-            "forks": 0,
-            "subscribers": 0,
-            "openIssues": 1,
-            "sizeKiB": 2475,
-            "defaultBranch": "main",
-            "hasIssues": true,
-            "hasDiscussions": false,
-            "isTemplate": false,
-            "createdAt": "2026-09-01T04:51:02Z",
-            "pushedAt": "2026-09-21T03:05:43Z",
-            "updatedAt": "2026-12-04T04:00:14Z",
-            "homepage": "",
-            "license": "Apache-2.0"
-          },
-          {
-            "languageBytes": {
-              "TypeScript": 1206591,
-              "JavaScript": 107183,
-              "PowerShell": 14357,
-              "Python": 13403,
-              "C#": 8763,
-              "CSS": 8266,
-              "HTML": 5487,
-              "Batchfile": 693
-            },
-            "name": "Charterion",
-            "fullName": "Xalzeroph/Charterion",
-            "url": "https://github.com/Xalzeroph/Charterion",
-            "description": "A local-first control plane for ChatGPT Web agents, with multi-agent orchestration, isolated Git worktrees, review and recovery.",
-            "topics": [
-              "agent-orchestration",
-              "ai-agents",
-              "browser-automation",
-              "chatgpt",
-              "chatgpt-web",
-              "control-plane",
-              "git-worktree",
-              "llm-agents",
-              "multi-agent",
-              "workflow-automation"
-            ],
-            "language": "TypeScript",
-            "stars": 5,
-            "forks": 3,
-            "subscribers": 0,
-            "openIssues": 1,
-            "sizeKiB": 908,
-            "defaultBranch": "main",
-            "hasIssues": true,
-            "hasDiscussions": false,
-            "isTemplate": false,
-            "createdAt": "2026-08-29T16:31:53Z",
-            "pushedAt": "2026-09-21T03:03:11Z",
-            "updatedAt": "2026-12-04T04:00:13Z",
-            "homepage": "",
-            "license": "Apache-2.0"
-          },
-          {
-            "languageBytes": {
               "Python": 162724,
               "TeX": 124224
             },
@@ -1130,28 +1227,45 @@
         "selected": [
           "Charterion",
           "AnchorBell",
+          "MilkyFrogs",
           "MCFig",
           "Structologics",
+          "vehicle-window-restoration"
+        ],
+        "recent": [
+          "AnchorBell",
+          "Charterion",
+          "LivingVillages",
+          "MilkyFrogs",
+          "Structologics",
+          "MCFig",
           "vehicle-window-restoration",
           "Noetrium"
         ],
-        "recent": [
-          "DSPStudio",
-          "Structologics",
-          "MCFig",
-          "vehicle-window-restoration",
-          "Noetrium",
-          "AnchorBell",
-          "Charterion"
-        ],
         "totals": {
-          "repos": 8,
-          "stars": 13,
-          "forks": 4,
-          "active30": 4
+          "repos": 9,
+          "stars": 14,
+          "forks": 7,
+          "active30": 7
         }
       },
       "releases": [
+        {
+          "repo": "AnchorBell",
+          "tag": "v0.2.0",
+          "name": "AnchorBell v0.2.0",
+          "url": "https://github.com/Xalzeroph/AnchorBell/releases/tag/v0.2.0",
+          "published_at": "2026-12-09T14:39:56Z",
+          "prerelease": true
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.6.0",
+          "name": "Charterion v0.6.0",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.6.0",
+          "published_at": "2026-12-09T13:34:07Z",
+          "prerelease": true
+        },
         {
           "repo": "Noetrium",
           "tag": "v1.0.0",
@@ -1190,68 +1304,73 @@
       "languages": [
         {
           "name": "Python",
-          "bytes": 21945497,
-          "percent": 84.372213
+          "bytes": 21906819,
+          "percent": 82.705283
         },
         {
           "name": "Rust",
-          "bytes": 1838993,
-          "percent": 7.070239
+          "bytes": 1841152,
+          "percent": 6.950941
         },
         {
           "name": "TypeScript",
-          "bytes": 1210482,
-          "percent": 4.65385
+          "bytes": 1259437,
+          "percent": 4.754779
         },
         {
           "name": "JavaScript",
-          "bytes": 739265,
-          "percent": 2.842197
+          "bytes": 1123000,
+          "percent": 4.239686
         },
         {
           "name": "TeX",
           "bytes": 124224,
-          "percent": 0.477595
+          "percent": 0.468986
         },
         {
           "name": "Shell",
           "bytes": 88869,
-          "percent": 0.341668
+          "percent": 0.335509
+        },
+        {
+          "name": "Java",
+          "bytes": 81390,
+          "percent": 0.307273
         },
         {
           "name": "Dockerfile",
           "bytes": 17165,
-          "percent": 0.065993
+          "percent": 0.064803
         },
         {
           "name": "PowerShell",
-          "bytes": 15927,
-          "percent": 0.061233
-        },
-        {
-          "name": "C#",
-          "bytes": 8763,
-          "percent": 0.03369
+          "bytes": 15489,
+          "percent": 0.058476
         },
         {
           "name": "CSS",
-          "bytes": 8266,
-          "percent": 0.03178
+          "bytes": 9442,
+          "percent": 0.035647
         },
         {
           "name": "HTML",
-          "bytes": 7877,
-          "percent": 0.030284
+          "bytes": 8193,
+          "percent": 0.030931
         },
         {
-          "name": "Java",
-          "bytes": 3536,
-          "percent": 0.013595
+          "name": "C#",
+          "bytes": 7562,
+          "percent": 0.028549
+        },
+        {
+          "name": "C",
+          "bytes": 3858,
+          "percent": 0.014565
         },
         {
           "name": "Batchfile",
-          "bytes": 1473,
-          "percent": 0.005663
+          "bytes": 1211,
+          "percent": 0.004572
         }
       ],
       "researchSignals": [
@@ -1260,7 +1379,7 @@
           "score": 39.562242,
           "repositoryCount": 4,
           "stars": 8,
-          "latest": 1796224456000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion",
             "MCFig",
@@ -1291,7 +1410,7 @@
           "score": 5,
           "repositoryCount": 4,
           "stars": 8,
-          "latest": 1796224456000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion",
             "MCFig",
@@ -1318,11 +1437,32 @@
           ]
         },
         {
+          "slug": "minecraft",
+          "score": 21.084963,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages",
+            "MCFig"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 10.25
+            },
+            {
+              "repository": "MCFig",
+              "score": 10.834963
+            }
+          ]
+        },
+        {
           "slug": "llm-agents",
           "score": 20.392317,
           "repositoryCount": 2,
           "stars": 6,
-          "latest": 1791914348000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -1343,7 +1483,7 @@
           "score": 20.392317,
           "repositoryCount": 2,
           "stars": 6,
-          "latest": 1791914348000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -1364,7 +1504,7 @@
           "score": 19.906891,
           "repositoryCount": 2,
           "stars": 4,
-          "latest": 1791914348000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell",
             "Noetrium"
@@ -1465,11 +1605,32 @@
           ]
         },
         {
+          "slug": "artificial-life",
+          "score": 18.584963,
+          "repositoryCount": 2,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages",
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9
+            },
+            {
+              "repository": "MilkyFrogs",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
           "slug": "first",
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 8,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell",
             "Charterion"
@@ -1490,7 +1651,7 @@
           "score": 2.5,
           "repositoryCount": 2,
           "stars": 6,
-          "latest": 1791914348000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion",
             "Noetrium"
@@ -1574,7 +1735,7 @@
           "score": 12.057355,
           "repositoryCount": 1,
           "stars": 10,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -1590,7 +1751,7 @@
           "score": 11.571928,
           "repositoryCount": 1,
           "stars": 6,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1606,7 +1767,7 @@
           "score": 11.571928,
           "repositoryCount": 1,
           "stars": 6,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1634,27 +1795,11 @@
           ]
         },
         {
-          "slug": "minecraft",
-          "score": 10.834963,
-          "repositoryCount": 1,
-          "stars": 2,
-          "latest": 1796224456000,
-          "repositories": [
-            "MCFig"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "MCFig",
-              "score": 10.834963
-            }
-          ]
-        },
-        {
           "slug": "agent-orchestration",
           "score": 10.807355,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -1670,7 +1815,7 @@
           "score": 10.807355,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -1686,7 +1831,7 @@
           "score": 10.807355,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -1702,7 +1847,7 @@
           "score": 10.807355,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -1718,7 +1863,7 @@
           "score": 10.807355,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -1734,7 +1879,7 @@
           "score": 10.807355,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -1750,7 +1895,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1766,7 +1911,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1782,7 +1927,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1798,7 +1943,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1814,7 +1959,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1830,7 +1975,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1846,7 +1991,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1862,7 +2007,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1878,7 +2023,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1894,7 +2039,7 @@
           "score": 10.321928,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -1902,6 +2047,86 @@
             {
               "repository": "AnchorBell",
               "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "github-actions",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "github-profile",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "profile-readme",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "svg-animation",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "virtual-pet",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 9.584963
             }
           ]
         },
@@ -2498,11 +2723,59 @@
           ]
         },
         {
+          "slug": "agent-based-modeling",
+          "score": 9,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "slug": "minecraft-mod",
+          "score": 9,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9
+            }
+          ]
+        },
+        {
+          "slug": "simulation",
+          "score": 9,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9
+            }
+          ]
+        },
+        {
           "slug": "agents",
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2518,7 +2791,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2534,7 +2807,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2550,7 +2823,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2566,7 +2839,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2582,7 +2855,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2598,7 +2871,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2614,7 +2887,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2630,7 +2903,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2646,7 +2919,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 5,
-          "latest": 1789959791000,
+          "latest": 1796825734000,
           "repositories": [
             "Charterion"
           ],
@@ -2662,7 +2935,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2678,7 +2951,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2694,7 +2967,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2710,7 +2983,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2726,7 +2999,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2742,7 +3015,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2758,7 +3031,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2774,7 +3047,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2790,7 +3063,7 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
@@ -2806,13 +3079,125 @@
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 3,
-          "latest": 1789959943000,
+          "latest": 1796826879000,
           "repositories": [
             "AnchorBell"
           ],
           "repositoryScores": [
             {
               "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "colony",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "frogs",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "living",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "milky",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "milkyfrogs",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "profile",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "your",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796753027000,
+          "repositories": [
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "MilkyFrogs",
               "score": 1.25
             }
           ]
@@ -3602,17 +3987,81 @@
           ]
         },
         {
-          "slug": "dspstudio",
+          "slug": "autonomous",
           "score": 1.25,
           "repositoryCount": 1,
           "stars": 0,
-          "latest": 1796664102000,
+          "latest": 1796821131000,
           "repositories": [
-            "DSPStudio"
+            "LivingVillages"
           ],
           "repositoryScores": [
             {
-              "repository": "DSPStudio",
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "civilizations",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "emergent",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "livingvillages",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "settlements",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 0,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
               "score": 1.25
             }
           ]
@@ -3745,8 +4194,8 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50631,
-              "forks": 8815,
+              "stars": 50655,
+              "forks": 8817,
               "topics": [
                 "agent-framework",
                 "ai-agent",
@@ -3770,15 +4219,15 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-12-08T10:39:00Z",
+              "pushedAt": "2026-12-09T15:06:31Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59446,
-              "impactScore": 623.682033
+              "adoptionSignal": 59472,
+              "impactScore": 623.267664
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3787,8 +4236,8 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 95138,
-              "forks": 12775,
+              "stars": 95239,
+              "forks": 12786,
               "topics": [
                 "agent",
                 "artificial-intelligence",
@@ -3801,15 +4250,15 @@
                 "openai"
               ],
               "archived": false,
-              "pushedAt": "2026-12-08T12:35:30Z",
+              "pushedAt": "2026-12-09T22:35:50Z",
               "mergedPullRequests": 1,
               "firstMergedAt": "2026-10-20T15:19:54Z",
               "lastMergedAt": "2026-10-20T15:19:54Z",
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 107913,
-              "impactScore": 544.214415
+              "adoptionSignal": 108025,
+              "impactScore": 543.891061
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3818,8 +4267,8 @@
               "url": "https://github.com/isaac-sim/IsaacLab",
               "description": "Unified framework for robot learning with multi-physics/renderer support",
               "language": "Python",
-              "stars": 8815,
-              "forks": 4052,
+              "stars": 8825,
+              "forks": 4055,
               "topics": [
                 "isaac-sim",
                 "omniverse-kit-extension",
@@ -3827,15 +4276,15 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-08T11:20:57Z",
+              "pushedAt": "2026-12-09T23:02:04Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
               "lastPullRequestNumber": 7893,
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-              "adoptionSignal": 12867,
-              "impactScore": 462.033767
+              "adoptionSignal": 12880,
+              "impactScore": 461.788778
             }
           ]
         },
@@ -3845,7 +4294,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7851,
+            "stars": 7853,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -3856,7 +4305,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8815,
+            "stars": 8825,
             "commits": 3,
             "pullRequests": 5,
             "reviews": 0,
@@ -3867,7 +4316,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50631,
+            "stars": 50655,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -3878,7 +4327,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29309,
+            "stars": 29357,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -3889,7 +4338,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19417,
+            "stars": 19432,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3900,7 +4349,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 95138,
+            "stars": 95239,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3911,7 +4360,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26741,
+            "stars": 26749,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3922,7 +4371,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24904,
+            "stars": 24955,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -4312,19 +4761,15 @@
     },
     "activity": {
       "current": {
-        "from": "2025-12-09T00:00:00.000Z",
-        "to": "2026-12-08T23:59:59.000Z",
+        "from": "2025-12-10T00:00:00.000Z",
+        "to": "2026-12-09T23:59:59.000Z",
         "summary": {
-          "total": 1679,
-          "activeDays": 50,
+          "total": 1903,
+          "activeDays": 51,
           "maxDay": 340,
           "longestStreak": 15
         },
         "days": [
-          [
-            "2025-12-09",
-            0
-          ],
           [
             "2025-12-10",
             0
@@ -5443,7 +5888,7 @@
           ],
           [
             "2026-09-15",
-            3
+            12
           ],
           [
             "2026-09-16",
@@ -5775,17 +6220,21 @@
           ],
           [
             "2026-12-07",
-            237
+            235
           ],
           [
             "2026-12-08",
-            61
+            83
+          ],
+          [
+            "2026-12-09",
+            195
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-09T00:00:00.000Z",
-        "to": "2025-12-08T23:59:59.999Z",
+        "from": "2024-12-10T00:00:00.000Z",
+        "to": "2025-12-09T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -5793,10 +6242,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-09",
-            0
-          ],
           [
             "2024-12-10",
             0
@@ -7252,10 +7697,30 @@
           [
             "2025-12-08",
             0
+          ],
+          [
+            "2025-12-09",
+            0
           ]
         ]
       },
       "releases": [
+        {
+          "repo": "AnchorBell",
+          "tag": "v0.2.0",
+          "name": "AnchorBell v0.2.0",
+          "url": "https://github.com/Xalzeroph/AnchorBell/releases/tag/v0.2.0",
+          "published_at": "2026-12-09T14:39:56Z",
+          "prerelease": true
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.6.0",
+          "name": "Charterion v0.6.0",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.6.0",
+          "published_at": "2026-12-09T13:34:07Z",
+          "prerelease": true
+        },
         {
           "repo": "Noetrium",
           "tag": "v1.0.0",
@@ -7308,14 +7773,39 @@
           {
             "date": "2026-12-07",
             "total": 13
+          },
+          {
+            "date": "2026-12-09",
+            "total": 14
           }
         ]
       },
       "repositories": [
         {
-          "name": "DSPStudio",
-          "stars": 0,
+          "name": "AnchorBell",
+          "stars": 3,
           "forks": 0,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
+          "name": "Charterion",
+          "stars": 5,
+          "forks": 3,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
+          "name": "LivingVillages",
+          "stars": 0,
+          "forks": 1,
+          "subscribers": 0,
+          "openIssues": 0
+        },
+        {
+          "name": "MilkyFrogs",
+          "stars": 1,
+          "forks": 2,
           "subscribers": 0,
           "openIssues": 0
         },
@@ -7348,20 +7838,6 @@
           "openIssues": 0
         },
         {
-          "name": "AnchorBell",
-          "stars": 3,
-          "forks": 0,
-          "subscribers": 0,
-          "openIssues": 1
-        },
-        {
-          "name": "Charterion",
-          "stars": 5,
-          "forks": 3,
-          "subscribers": 0,
-          "openIssues": 1
-        },
-        {
           "name": "math_modeling-agent",
           "stars": 1,
           "forks": 0,
@@ -7373,9 +7849,24 @@
     "archive": {
       "repositories": [
         {
-          "name": "DSPStudio",
-          "createdAt": "2026-12-07T15:35:09Z",
-          "pushedAt": "2026-12-07T17:21:42Z"
+          "name": "AnchorBell",
+          "createdAt": "2026-09-01T04:51:02Z",
+          "pushedAt": "2026-12-09T14:34:39Z"
+        },
+        {
+          "name": "Charterion",
+          "createdAt": "2026-08-29T16:31:53Z",
+          "pushedAt": "2026-12-09T14:15:34Z"
+        },
+        {
+          "name": "LivingVillages",
+          "createdAt": "2026-12-08T18:08:13Z",
+          "pushedAt": "2026-12-09T12:58:51Z"
+        },
+        {
+          "name": "MilkyFrogs",
+          "createdAt": "2026-12-08T17:22:24Z",
+          "pushedAt": "2026-12-08T18:03:47Z"
         },
         {
           "name": "Structologics",
@@ -7398,22 +7889,28 @@
           "pushedAt": "2026-10-13T17:59:08Z"
         },
         {
-          "name": "AnchorBell",
-          "createdAt": "2026-09-01T04:51:02Z",
-          "pushedAt": "2026-09-21T03:05:43Z"
-        },
-        {
-          "name": "Charterion",
-          "createdAt": "2026-08-29T16:31:53Z",
-          "pushedAt": "2026-09-21T03:03:11Z"
-        },
-        {
           "name": "math_modeling-agent",
           "createdAt": "2026-05-10T15:46:40Z",
           "pushedAt": "2026-05-23T10:05:48Z"
         }
       ],
       "releases": [
+        {
+          "repo": "AnchorBell",
+          "tag": "v0.2.0",
+          "name": "AnchorBell v0.2.0",
+          "url": "https://github.com/Xalzeroph/AnchorBell/releases/tag/v0.2.0",
+          "published_at": "2026-12-09T14:39:56Z",
+          "prerelease": true
+        },
+        {
+          "repo": "Charterion",
+          "tag": "v0.6.0",
+          "name": "Charterion v0.6.0",
+          "url": "https://github.com/Xalzeroph/Charterion/releases/tag/v0.6.0",
+          "published_at": "2026-12-09T13:34:07Z",
+          "prerelease": true
+        },
         {
           "repo": "Noetrium",
           "tag": "v1.0.0",
@@ -7454,51 +7951,51 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8721573398054704,
-            "entropy": 0.9593668594429882,
-            "targetCoverage": 0.9334986975108781
+            "coverage": 0.7520886250244692,
+            "entropy": 0.9830630689448044,
+            "targetCoverage": 0.9372900910311688
           },
           "languages": {
             "count": 1,
-            "coverage": 0.8437221324737161,
-            "entropy": 0.248894476144459,
-            "targetCoverage": 0.8198231161831134
+            "coverage": 0.8270528281857644,
+            "entropy": 0.26591582946728154,
+            "targetCoverage": 0.8225465327147651
           },
           "researchSignals": {
             "count": 10,
-            "coverage": 0.4061314558979079,
-            "entropy": 0.8459096953351344,
-            "targetCoverage": 0.9153455512536215
+            "coverage": 0.3934202756516034,
+            "entropy": 0.8509516655638276,
+            "targetCoverage": 0.9161522664902124
           },
           "recentRepositories": {
-            "count": 7,
-            "coverage": 0.9806696871887123,
-            "entropy": 0.9340525747869126,
-            "targetCoverage": 0.9294484119659061
+            "count": 8,
+            "coverage": 0.986500876219353,
+            "entropy": 0.9588307462469493,
+            "targetCoverage": 0.933412919399512
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932541145281948,
-            "targetCoverage": 0.9389206583245112
+            "entropy": 0.9932601049532,
+            "targetCoverage": 0.9389216167925121
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9919484640605364,
-            "targetCoverage": 0.9387117542496859
+            "entropy": 0.9919549353972379,
+            "targetCoverage": 0.9387127896635581
           },
           "collaborationPullRequests": {
             "count": 4,
-            "coverage": 0.8997093759204031,
-            "entropy": 0.7367762276433482,
-            "targetCoverage": 0.8978841964229357
+            "coverage": 0.89970226580136,
+            "entropy": 0.7367866061561863,
+            "targetCoverage": 0.8978858569849898
           },
           "releases": {
-            "count": 4,
+            "count": 6,
             "coverage": 1,
-            "entropy": 0.9678103940798608,
-            "targetCoverage": 0.9348496630527777
+            "entropy": 0.9603128499661973,
+            "targetCoverage": 0.9336500559945916
           },
           "publications": {
             "count": 1,
@@ -7519,16 +8016,17 @@
         "systems": [
           "Charterion",
           "AnchorBell",
+          "MilkyFrogs",
           "MCFig",
           "Structologics",
-          "vehicle-window-restoration",
-          "Noetrium"
+          "vehicle-window-restoration"
         ],
         "languages": [
           "Python"
         ],
         "researchSignals": [
           "ai-agents",
+          "minecraft",
           "llm-agents",
           "multi-agent",
           "reproducibility",
@@ -7536,26 +8034,27 @@
           "mathematics",
           "research-tools",
           "scientific-computing",
-          "agent",
-          "chatgpt"
+          "artificial-life"
         ],
         "recentRepositories": [
-          "DSPStudio",
+          "AnchorBell",
+          "Charterion",
+          "LivingVillages",
+          "MilkyFrogs",
           "Structologics",
           "MCFig",
           "vehicle-window-restoration",
-          "Noetrium",
-          "AnchorBell",
-          "Charterion"
+          "Noetrium"
         ],
         "portfolioRepositories": [
           "Charterion",
           "AnchorBell",
+          "MilkyFrogs",
           "MCFig",
           "Structologics",
           "vehicle-window-restoration",
-          "Noetrium",
-          "DSPStudio"
+          "LivingVillages",
+          "Noetrium"
         ],
         "contributorProjects": [
           "HKUDS/nanobot",
@@ -7587,6 +8086,14 @@
         ],
         "releases": [
           [
+            "AnchorBell",
+            "v0.2.0"
+          ],
+          [
+            "Charterion",
+            "v0.6.0"
+          ],
+          [
             "Noetrium",
             "v1.0.0"
           ],
@@ -7612,13 +8119,13 @@
           "Charterion",
           "AnchorBell",
           "vehicle-window-restoration",
-          "Noetrium",
           "MCFig",
           "Structologics",
-          "DSPStudio"
+          "MilkyFrogs",
+          "LivingVillages"
         ]
       }
     }
   },
-  "generatedAt": "2026-12-08T12:37:40.078Z"
+  "generatedAt": "2026-12-09T23:27:34.861Z"
 }
