@@ -172,20 +172,36 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     );
   };
   const jobKey = (job: ArtifactRecipe, signature: string) =>
-    hash(JSON.stringify([job.signature ?? signature, job.name, job.input]));
-  const resolve = async (job: ArtifactRecipe, signature: string) => {
-    const [previous, existing] = await Promise.all([prior, existingFiles]);
-    if (previous[job.name] === jobKey(job, signature) && existing.has(job.name))
-      return fs.readFile(path.join(directory, job.name), 'utf8');
-    return job.render();
+    hash([job.signature ?? signature, job.input]);
+  // Index retained products by computation identity rather than their
+  // publication address. A renamed or newly added alias can use old bytes.
+  const retained = Promise.all([prior, existingFiles]).then(([previous, existing]) => {
+    const byKey = new Map<string, string>();
+    for (const [name, key] of Object.entries(previous))
+      if (existing.has(name) && !byKey.has(key)) byKey.set(key, name);
+    return byKey;
+  });
+  const inFlight = new Map<string, Promise<string>>();
+  const resolve = async (job: ArtifactRecipe, signature: string): Promise<string> => {
+    const key = jobKey(job, signature);
+    const cached = (await retained).get(key);
+    if (cached !== undefined) return readText('assets/atelier/' + cached);
+    let pending = inFlight.get(key);
+    if (!pending) {
+      pending = Promise.resolve().then(job.render).finally(() => inFlight.delete(key));
+      inFlight.set(key, pending);
+    }
+    return pending;
   };
   const execute = async (jobs: readonly ArtifactRecipe[], signature: string) => {
-    const [previous, existing] = await Promise.all([prior, existingFiles]),
+    const [previous, existing, byKey] = await Promise.all([prior, existingFiles, retained]),
       next = new Map<string, string>(),
       reused = new Set<string>();
+    let reusedAliases = 0;
     // Plan cache misses once before any render starts. Shared producers
     // only receive demands from artifacts that will actually be regenerated.
-    const pending: ArtifactRecipe[] = [];
+    const groups = new Map<string, ArtifactRecipe[]>();
+    const aliases = new Map<string, ArtifactRecipe[]>();
     for (const job of jobs) {
       const { name } = job,
         key = jobKey(job, signature);
@@ -193,8 +209,24 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
       if (previous[name] === key && existing.has(name)) {
         generated.add(name);
         reused.add('assets/atelier/' + name);
-      } else pending.push(job);
+      } else {
+        const target = byKey.has(key) ? aliases : groups;
+        const group = target.get(key);
+        if (group) group.push(job);
+        else target.set(key, [job]);
+      }
     }
+    // Copy retained aliases before any producer overwrites an old address.
+    await mapConcurrent([...aliases], async ([key, jobs]) => {
+      const source = byKey.get(key)!;
+      const content = await readText('assets/atelier/' + source);
+      await Promise.all(jobs.map(async job => {
+        await save(job.name, content);
+        reused.add('assets/atelier/' + job.name);
+        reusedAliases++;
+      }));
+    });
+    const pending = [...groups.values()].map(group => group[0]);
     for (const job of pending) job.prepare?.();
     // Start shared producers once after all demand has been registered.
     // Independent recipes occupy the existing I/O pool while the expensive
@@ -214,9 +246,17 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
       }
     }
     try {
-      await mapConcurrent([...independent, ...dependent], async ({ name, render, dependency }) => {
-        if (dependency) await dependencies.get(dependency);
-        await save(name, await render());
+      await mapConcurrent([...independent, ...dependent], async (job) => {
+        if (job.dependency) await dependencies.get(job.dependency);
+        const group = groups.get(jobKey(job, signature))!;
+        const content = await job.render();
+        await Promise.all(group.map(async (alias, i) => {
+          await save(alias.name, content);
+          if (i) {
+            reused.add('assets/atelier/' + alias.name);
+            reusedAliases++;
+          }
+        }));
       });
     } finally {
       await Promise.allSettled(dependencies.values());
@@ -229,6 +269,7 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
         2,
       ) + '\n',
     );
+    console.log(JSON.stringify({ artifactProjection: { computed: pending.length, reusedAliases } }));
     return { reused, rendered: pending.length };
   };
   return {

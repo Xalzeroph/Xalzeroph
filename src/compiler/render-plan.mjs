@@ -42,12 +42,15 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     return [...result].sort();
   };
   const add = (signature, name, input, render, repositories = []) =>
-    jobs.push({ name, signature, input: hash(JSON.stringify(input)), render, repositories });
-  // A recipe is parameterized by data dependencies and display variants.
-  // The filename is also part of the key, so variants never alias.
+    jobs.push({ name, signature, input: hash(['native-artwork', name, input]), render, repositories });
+  // A surface's producer, data and presentation parameters define its
+  // computation. The public filename is merely an address.
   function surface(signature, stem, data, render, domain = null, external = null, resident = null) {
-    const key = hash(JSON.stringify(data)),
+    const key = hash(data),
       repositories = references(data);
+    const producer = typeof stem === 'function'
+      ? LOCALES.map(locale => stem(locale))
+      : stem;
     for (const theme of THEMES) {
       for (const viewport of VIEWPORTS)
         for (const locale of LOCALES) {
@@ -56,7 +59,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
             typeof stem === 'function' ? stem(locale) : stem + '-' + locale, viewport, theme,
           );
           const quoteDepth = depths.get(name) ?? 0;
-          const input = hash(JSON.stringify([key, external?.[theme], quoteDepth]));
+          const input = hash(['surface', producer, key, locale, theme, mobile, domain, external?.[theme], quoteDepth]);
           jobs.push({
             name,
             signature,
@@ -195,7 +198,7 @@ export function registerTraceCardJobs(jobs, summary, signature) {
             recipe.habitat = !part.action && part.width === 100 && part.end === layout.h;
             recipe.partialFrame = recipe.habitat;
             if (recipe.habitat) recipe.geometrySvg = traceCardGeometry(layout, part);
-            recipe.input = hash(JSON.stringify([portraitInput, layout.h, layout.portrait, part]));
+            recipe.input = hash(['trace-card', locale, theme, mobile, portraitInput, layout.h, layout.portrait, part]);
             let rendered;
             recipe.render = () =>
               (rendered ??= traceCardArt(locale, theme, mobile, state, part.key, layout));

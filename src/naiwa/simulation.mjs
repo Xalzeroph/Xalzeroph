@@ -362,7 +362,7 @@ export async function compileNaiwaWorld(
             if (s.entry.transport !== 'full' && s.layoutSlot) {
               if (!replacements.has(s.entry)) replacements.set(s.entry, []);
               replacements.get(s.entry).push({ name: s.name, viewport, theme });
-              jobs.push({ name: s.name, input: hash(s.svg), render: () => s.svg });
+              jobs.push({ name: s.name, input: hash(['surface-svg', s.svg]), render: () => s.svg });
             }
             continue;
           }
@@ -433,7 +433,11 @@ export async function compileNaiwaWorld(
               sourceRecipe: s.sourceRecipe,
               input: hash(
                 JSON.stringify([
+                  'actor-overlay',
                   surfaceHash,
+                  theme,
+                  s.size,
+                  s.geometry,
                   manifest.unit,
                   motionHash,
                   appearanceHash,
@@ -601,7 +605,7 @@ export async function compileNaiwaWorld(
           if (!byName.has(name)) {
             const recipe = {
               name,
-              input: hash('empty-habitat'),
+              input: hash(['surface-svg', makeSvg(1, 1, '', '')]),
               render: async () => makeSvg(1, 1, '', ''),
             };
             byName.set(name, recipe);

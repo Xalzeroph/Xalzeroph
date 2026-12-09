@@ -163,7 +163,7 @@ export async function buildProfile(root) {
         jobs.push({
           name: 'living-traces-life-' + l + '-' + theme + '.svg',
           signature: signatures.traces,
-          input: hash(JSON.stringify([l, theme, life])),
+          input: hash(['colony-life', l, theme, life]),
           render: () => colonyLifeArt(l, theme, life),
         });
   const { reused, rendered } = await assets.execute(jobs, signature);
