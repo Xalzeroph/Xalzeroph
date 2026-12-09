@@ -226,18 +226,23 @@ export function surfaceMarkup(entry, variants) {
   );
 }
 
-// Read the authored frame contract and registered body envelope once per
-// responsive surface. No section-specific coordinates or duplicated layouts.
-export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, partialFrame = false) {
+// The physical scene contract consists only of the authored boundary
+// and interest coordinates. Neither text nor paint participates.
+function habitatContract(svg) {
   const role = svg.match(/data-frame-role="([^"]+)"/)?.[1];
-  // Rounded rectangular scenes supply their own contour rather than
-  // inheriting the bevel geometry of the other panel families.
   const rect = svg.match(/<rect\b[^>]*data-frame-role="[^"]+"[^>]*>/)?.[0];
-  const numeric = (key) => Number(rect?.match(new RegExp('\\b' + key + '="([\\d.]+)"'))?.[1] || 0);
+  const numeric = key => Number(rect?.match(new RegExp('\\b' + key + '="([\\d.]+)"'))?.[1] || 0);
   const stroke = numeric('stroke-width') / 2;
-  const { inset, cut } = rect
+  const contour = rect
     ? { inset: numeric('x') + stroke, cut: Math.max(0, numeric('rx') - stroke) }
-    : frameContour(w, h, role, true);
+    : null;
+  return { role, contour, marks: [...svg.matchAll(/\bdata-naiwa-interest-x="([\d.]+)"/g)]
+    .map(match => Number(match[1])) };
+}
+
+function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFrame) {
+  const { role, marks } = contract;
+  const { inset, cut } = contract.contour ?? frameContour(w, h, role, true);
   const floor = ledge ?? h - inset,
     scale = size / unit;
   const halfWidth = envelope.halfWidth * scale,
@@ -250,8 +255,8 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, partialF
   // of graphical primitives or repeated observations that describe it.
   const interests = new Map(), pitch = 2*halfWidth;
   if (pitch > 0 && hi-lo >= pitch) {
-    for (const match of svg.matchAll(/\bdata-naiwa-interest-x="([\d.]+)"/g)) {
-      const x = Math.max(lo+halfWidth,Math.min(hi-halfWidth,Number(match[1])));
+    for (const mark of marks) {
+      const x = Math.max(lo+halfWidth,Math.min(hi-halfWidth,mark));
       const key = Math.floor((x-lo-halfWidth)/pitch);
       const item = interests.get(key) ?? {sum:0,count:0};
       item.sum += x; item.count++;
@@ -274,6 +279,29 @@ export function habitatGeometry(svg, w, h, size, envelope, unit, ledge, partialF
     framed: Boolean(role) && !partialFrame,
     interests: [...interests.values()].map(v=>v.sum/v.count).sort((a,b)=>a-b),
   };
+}
+
+// Intern geometry across all display projections within a build. Source
+// identity avoids reopening an already observed contract; physical identity
+// also shares distinct SVGs that describe the same habitat.
+export function createHabitatProjector(envelope, unit) {
+  const contracts = new Map(), geometries = new Map();
+  let reused = 0;
+  const project = (source, svg, w, h, size, ledge, partialFrame = false) => {
+    let contract = contracts.get(source);
+    if (!contract) {
+      contract = habitatContract(svg);
+      contracts.set(source, contract);
+    }
+    const key = JSON.stringify([contract, w, h, size, ledge, partialFrame]);
+    let geometry = geometries.get(key);
+    if (!geometry) {
+      geometry = habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFrame);
+      geometries.set(key, geometry);
+    } else reused++;
+    return geometry;
+  };
+  return { project, stats: () => ({ contracts: contracts.size, geometries: geometries.size, reused }) };
 }
 
 function floorRange(s, side, random, identity) {
@@ -383,12 +411,12 @@ export function documentDistances(markup, entries, turnTime) {
   }
   // Geometry observes structural positions, never localized byte offsets.
   const positions = new Map(entries.map(entry => [
-    entry, [counts.get(entry.at), counts.get(entry.end)],
+    entry.order, [counts.get(entry.at), counts.get(entry.end)],
   ]));
   return {
     positions,
     distance(previous, next) {
-      const a = positions.get(previous), b = positions.get(next);
+      const a = positions.get(previous.order), b = positions.get(next.order);
       const gap = Math.max(0, Math.max(a[0], b[0]) - Math.min(a[1], b[1]));
       return turnTime * (1 + Math.sqrt(gap));
     },

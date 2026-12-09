@@ -4,7 +4,7 @@ import { createTextureCache } from './appearance/texture-cache.mjs';
 import { collectDeliveryRequests } from './appearance/projection.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { planColony } from './planning/colony.mjs';
+import { planColony, prepareColonyBehavior } from './planning/colony.mjs';
 import { hash } from '../core/hash.ts';
 import { mapConcurrent } from '../core/concurrency.ts';
 import { summarizeTraces } from '../domain/visitor/summary.mjs';
@@ -30,7 +30,7 @@ import {
   documentDistances,
   projectSurface,
   projectedName,
-  habitatGeometry,
+  createHabitatProjector,
   inheritedLayoutSlots,
   surfaceMarkup,
 } from './world/habitat.mjs';
@@ -89,6 +89,7 @@ export async function compileNaiwaWorld(
   } = await createTextureCache(root, manifest, assets, catalog, rolePalettes, pixelNeeds);
   const programs = new Map();
   const colonyCache = new Map();
+  const habitats = createHabitatProjector(envelope, manifest.unit);
   let plannedWorlds = 0, reusedWorlds = 0;
   const deliveryGroups = new Map();
   const byName = new Map(jobs.map((j) => [j.name, j])),
@@ -114,15 +115,8 @@ export async function compileNaiwaWorld(
   const priorWorld = previousWorld.worlds[0];
   const sharedMemory = priorMemory(priorWorld?.memory, model.activity);
   const priorResourceHistory = priorWorld?.resourceHistory;
-  const revision = hash(
-    JSON.stringify([model.activity, motionHash, pages[0][1].markup]),
-  );
-  const sharedStock = resourceStock(
-    priorWorld?.resourceStock,
-    model.activity.asOf,
-    model.activity.visitor.giftSources,
-    revision,
-  );
+  const sharedBehavior = prepareColonyBehavior(model, manifest, sharedMemory);
+  let revision, sharedStock;
   let authority = null;
   dynamics.activity = model.activity;
   dynamics.activityScale = model.activityScale;
@@ -196,7 +190,9 @@ export async function compileNaiwaWorld(
               activity: activities.get(entry),
               input: v ? byName.get(v.name).input : hash(svg),
               sourceRecipe: sourceRecipe?.geometrySvg ? sourceRecipe : null,
-              geometry: habitatGeometry(svg, w, h, size, envelope, manifest.unit, ledge, entry.partialFrame),
+              geometry: habitats.project(sourceRecipe
+                ? hash([sourceRecipe.signature, sourceRecipe.input, entry.transport])
+                : null, svg, w, h, size, ledge, entry.partialFrame),
             };
         });
         inheritedLayoutSlots(
@@ -215,35 +211,45 @@ export async function compileNaiwaWorld(
         });
         const canonical = authority === null,
           reference = file === pages[0][0] && viewport === VIEWPORTS[0];
-        const stock = reference ? sharedStock : authority.resourceStock.next;
-        placeResources(
-          surfaces,
-          model.activity.visitor.inventory,
-          priorResourceHistory,
-          model.activity.asOf,
-          model.activity.visitor.giftSources,
-          stock,
-        );
         // A logical habitat is an ordered semantic/physical domain, not a
         // filename, locale, viewport label or HTML character offset. Geometry
         // may differ across projections; only identical domains share a plan.
         const topology = surfaces.map(s => [
-          s.entry.order, positions.get(s.entry), s.entry.depth, s.entry.closedDepth,
+          s.entry.order, positions.get(s.entry.order), s.entry.depth, s.entry.closedDepth,
           s.entry.primary, s.entry.transport, s.territory, s.scope, s.role,
           s.activity,
         ]);
         const seed = hash([identity, model.activity.asOf, topology]);
+        const physical = surfaces.map(s => [
+          s.w, s.h, s.size, s.ledge, s.home, s.geometry,
+        ]);
+        // A translation or paint-only update cannot advance resource stock.
+        // The canonical world observes only its semantic and physical state.
+        if (canonical) {
+          revision = hash([model.activity, motionHash, topology, physical]);
+          sharedStock = resourceStock(priorWorld?.resourceStock, model.activity.asOf,
+            model.activity.visitor.giftSources, revision);
+        }
+        const stock = reference ? sharedStock : authority.resourceStock.next;
+        placeResources(surfaces, model.activity.visitor.inventory, priorResourceHistory,
+          model.activity.asOf, model.activity.visitor.giftSources, stock);
         const planKey = hash([
           seed,
           reference ? null : [authority.members.length, authority.explorers, authority.memory.next.visits],
-          surfaces.map(s => [
-            s.w, s.h, s.size, s.ledge, s.home, s.geometry, s.resources,
-          ]),
+          physical, surfaces.map(s => s.resources),
         ]);
         let colony = colonyCache.get(planKey);
         if (!colony) {
+          // The behavior engine receives a compact physical/semantic domain,
+          // never a rendered document, locale, theme or publication address.
+          const domain = surfaces.map(({ entry, w, h, size, home, role, scope, territory, activity, geometry, resources }) => ({
+            name: String(entry.order),
+            entry: { order: entry.order, primary: entry.primary, depth: entry.depth,
+              closedDepth: entry.closedDepth, transport: entry.transport },
+            w, h, size, home, role, scope, territory, activity, geometry, resources,
+          }));
           colony = planColony({
-            surfaces,
+            surfaces: domain,
             seed,
             reference,
             authority,
@@ -254,6 +260,7 @@ export async function compileNaiwaWorld(
             motion,
             dynamics,
             gapDuration,
+            shared: sharedBehavior,
           });
           colonyCache.set(planKey, colony);
           plannedWorlds++;
@@ -297,7 +304,7 @@ export async function compileNaiwaWorld(
             ? {
                 stock: authority.resourceStock,
                 events: authority.actions.map((v) => ({
-                  ...v, surface: rename(v.surface),
+                  ...v, surface: rename(authority.logicalNames.get(v.surface)),
                 })),
               }
             : resourceLifecycle(
@@ -331,6 +338,7 @@ export async function compileNaiwaWorld(
             resourceHistory,
             resourceStock: { ...lifecycle.stock, revision },
             actions: lifecycle.events,
+            logicalNames: new Map(surfaces.map(surface => [surface.name, String(surface.entry.order)])),
             planKey,
             attire,
           };
@@ -619,7 +627,9 @@ export async function compileNaiwaWorld(
     parts.push(markup.slice(cursor));
     newPages.push([file, parts.join('')]);
   }
-  console.log(JSON.stringify({ colonyProjection: { plannedWorlds, reusedWorlds } }));
+  console.log(JSON.stringify({ colonyProjection: {
+    plannedWorlds, reusedWorlds, ...habitats.stats(), ...sharedBehavior.stats(),
+  } }));
   // Stable physical pages are independent of the playback program.
   for (const job of jobs)
     if (job.textureDemand)

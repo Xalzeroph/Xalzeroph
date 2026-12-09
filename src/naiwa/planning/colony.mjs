@@ -6,6 +6,56 @@ import { derivePopulation } from '../population/demography.ts';
 import { randomStream, shuffle, weightedChoice } from './random.ts';
 import { scheduleColony } from './scheduler.mjs';
 import { planMotionTimeline } from './trajectory.mjs';
+import { hash } from '../../core/hash.ts';
+
+// Memory, native motion repertoire, and physical cost operators have one
+// authority for the entire publication, not one per display variant.
+export function prepareColonyBehavior(model, manifest, memory) {
+  model.dispositions = learnedDispositions(memory.baseline.traits);
+  model.priorTraits = memory.baseline.traits;
+  model.priorActions = memory.baseline.actions;
+  model.repertoire = createRepertoire(manifest.clips, model.stats);
+  model.colonyActions = new Map();
+  for (const counts of Object.values(model.priorActions))
+    for (const [clip, n] of Object.entries(counts))
+      model.colonyActions.set(clip, (model.colonyActions.get(clip) || 0) + n);
+  model.colonyNativeHistory = model.repertoire.exposure(model.colonyActions);
+  const disposition = (id) => model.dispositions.get(id) ?? model.dispositions.get(null);
+  const habitatVisits = new Map();
+  for (const visits of Object.values(memory.baseline.visits))
+    for (const [key, count] of Object.entries(visits))
+      habitatVisits.set(key, (habitatVisits.get(key) ?? 0) + count);
+  const costs = new Map(), meetings = new WeakMap();
+  const routeCost = (s) => {
+    const key = hash([s.w, s.h, s.size, s.geometry, s.resources]);
+    if (costs.has(key)) return costs.get(key);
+    const nodes = directedRoute(s, true, () => 0.5).nodes;
+    const value = nodes.reduce(
+      (sum, n) =>
+        sum +
+        (n.kind === 'move'
+          ? Math.hypot(n.to.x - n.from.x, n.to.y - n.from.y) / (s.size * model.bodySpeed)
+          : n.kind === 'perch'
+            ? manifest.clips.crawl_up.duration +
+              manifest.clips.crawl_down.duration +
+              model.restTime
+            : model.turnTime),
+      0,
+    );
+    costs.set(key, value);
+    return value;
+  };
+  const meetingSitesFor = surface => {
+    if (!meetings.has(surface.geometry))
+      meetings.set(surface.geometry, gatheringSites(surface, model.socialReach * surface.size));
+    return meetings.get(surface.geometry);
+  };
+  const clipActivity = new Map([...model.stats].map(([name, v]) => [
+    name, Math.min(1, v.activity / model.activityScale),
+  ]));
+  return { disposition, habitatVisits, routeCost, meetingSitesFor, clipActivity,
+    stats: () => ({ routeCosts: costs.size }) };
+}
 
 export function planColony({
   surfaces,
@@ -19,7 +69,9 @@ export function planColony({
   motion,
   dynamics,
   gapDuration,
+  shared,
 }) {
+  const { disposition, habitatVisits, routeCost, meetingSitesFor, clipActivity } = shared;
   const random = randomStream(seed),
     localDemography = derivePopulation(surfaces, random),
     homes = surfaces.filter((s) => s.home);
@@ -34,7 +86,7 @@ export function planColony({
     target = demography.count;
   const meetingSites = new Map(
     surfaces
-      .map((s) => [s.name, gatheringSites(s, model.socialReach * s.size)])
+      .map((s) => [s.name, meetingSitesFor(s)])
       .filter(([, sites]) => sites),
   );
   const hubCandidates = surfaces.filter((s) => meetingSites.has(s.name));
@@ -43,45 +95,16 @@ export function planColony({
   // Balance work in global randomized order, not in fixed geographical
   // partitions. Each route can cross any portal. One coverage assignment
   // plus a sampled shared visit gives O(V+N) route incidences.
-  const cost = (s) => {
-    const nodes = directedRoute(s, true, () => 0.5).nodes;
-    return nodes.reduce(
-      (sum, n) =>
-        sum +
-        (n.kind === 'move'
-          ? Math.hypot(n.to.x - n.from.x, n.to.y - n.from.y) / (s.size * model.bodySpeed)
-          : n.kind === 'perch'
-            ? manifest.clips.crawl_up.duration +
-              manifest.clips.crawl_down.duration +
-              model.restTime
-            : model.turnTime),
-      0,
-    );
-  };
-  const work = new Map(surfaces.map((s) => [s, cost(s)]));
+  const work = new Map(surfaces.map(s => [s, routeCost(s)]));
   const loads = Array(count).fill(0),
     sets = Array.from({ length: count }, () => new Set());
   // Guarantee primary-panel coverage. Optional habitats enter a weighted
   // without-replacement race against the source-derived exploration time,
   // not a hard count quota. All remain eligible for shared/local visits.
-  model.dispositions = learnedDispositions(memory.baseline.traits);
-  model.priorTraits = memory.baseline.traits;
-  model.priorActions = memory.baseline.actions;
-  model.repertoire = createRepertoire(manifest.clips, model.stats);
-  model.colonyActions = new Map();
-  for (const counts of Object.values(model.priorActions))
-    for (const [clip, n] of Object.entries(counts))
-      model.colonyActions.set(clip, (model.colonyActions.get(clip) || 0) + n);
-  model.colonyNativeHistory = model.repertoire.exposure(model.colonyActions);
-  const disposition = (id) => model.dispositions.get(id) ?? model.dispositions.get(null);
   const explorerDomain = surfaces.filter((surface) => !surface.home);
   const primary = explorerDomain.filter((surface) => surface.entry.primary);
   const primarySet = new Set(primary);
   const optional = explorerDomain.filter((surface) => !surface.entry.primary);
-  const habitatVisits = new Map();
-  for (const visits of Object.values(memory.baseline.visits))
-    for (const [key, count] of Object.entries(visits))
-      habitatVisits.set(key, (habitatVisits.get(key) ?? 0) + count);
   const accumulated = (surface) => {
     const keys = habitatKeys(surface);
     return keys.reduce((sum, key) => sum + (habitatVisits.get(key) ?? 0), 0) / keys.length;
@@ -425,12 +448,7 @@ export function planColony({
       dispositions: model.dispositions,
       repertoire: model.repertoire,
       motion,
-      clipActivity: new Map(
-        [...model.stats].map(([name, v]) => [
-          name,
-          Math.min(1, v.activity / model.activityScale),
-        ]),
-      ),
+      clipActivity,
       surfaceSocial: new Map(surfaces.map((s) => [s.name, s.activity.sharedRank])),
       surfaceActivity: new Map(surfaces.map((s) => [s.name, s.activity.rank])),
       surfaceSignals: new Map(surfaces.map((s) => [s.name, s.activity])),
