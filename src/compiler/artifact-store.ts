@@ -194,10 +194,15 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
     return pending;
   };
   const execute = async (jobs: readonly ArtifactRecipe[], signature: string) => {
-    const [previous, existing, byKey] = await Promise.all([prior, existingFiles, retained]),
+    const [previous, existing] = await Promise.all([prior, existingFiles]),
       next = new Map<string, string>(),
       reused = new Set<string>();
     let reusedAliases = 0;
+    const desired = new Map(jobs.map(job => [job.name, jobKey(job, signature)]));
+    const stable = new Map<string, string>();
+    for (const [name, key] of Object.entries(previous))
+      if (existing.has(name) && (!desired.has(name) || desired.get(name) === key) &&
+          !stable.has(key)) stable.set(key, name);
     // Plan cache misses once before any render starts. Shared producers
     // only receive demands from artifacts that will actually be regenerated.
     const groups = new Map<string, ArtifactRecipe[]>();
@@ -210,15 +215,15 @@ export function createAssetStore(root: string, rasterBoxes: RasterBoxes) {
         generated.add(name);
         reused.add('assets/atelier/' + name);
       } else {
-        const target = byKey.has(key) ? aliases : groups;
+        const target = stable.has(key) ? aliases : groups;
         const group = target.get(key);
         if (group) group.push(job);
         else target.set(key, [job]);
       }
     }
-    // Copy retained aliases before any producer overwrites an old address.
+    // Reuse only stable source addresses; alias copies cannot overwrite one another.
     await mapConcurrent([...aliases], async ([key, jobs]) => {
-      const source = byKey.get(key)!;
+      const source = stable.get(key)!;
       const content = await readText('assets/atelier/' + source);
       await Promise.all(jobs.map(async job => {
         await save(job.name, content);

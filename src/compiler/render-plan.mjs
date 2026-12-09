@@ -48,15 +48,13 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   function surface(signature, stem, data, render, domain = null, external = null, resident = null) {
     const key = hash(data),
       repositories = references(data);
-    const producer = typeof stem === 'function'
-      ? LOCALES.map(locale => stem(locale))
-      : stem;
+    const producer = stem;
     for (const theme of THEMES) {
       for (const viewport of VIEWPORTS)
         for (const locale of LOCALES) {
           const mobile = viewport === 'mobile';
           const name = variantName(
-            typeof stem === 'function' ? stem(locale) : stem + '-' + locale, viewport, theme,
+            stem.includes('{locale}') ? stem.replace('{locale}', locale) : stem + '-' + locale, viewport, theme,
           );
           const quoteDepth = depths.get(name) ?? 0;
           const input = hash(['surface', producer, key, locale, theme, mobile, domain, external?.[theme], quoteDepth]);
@@ -83,14 +81,14 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   );
   for (const [i, section] of PROFILE_SECTIONS.entries())
     surface(signatures.brand,
-      (l) => 'chapter-' + l + '-' + section.id,
+      'chapter-{locale}-' + section.id,
       [section, i, sources.icons],
       (l, t, m) => identity.chapterArt(l, t, m, section, i),
     );
   surface(signatures.brand, 'identity-meaning', null, identity.identityMeaning);
   for (const [i, node] of topologyNodes.entries())
     surface(signatures.panels,
-      (l) => 'source-topology-' + l + '-' + (i + 1),
+      'source-topology-{locale}-' + (i + 1),
       [node.id, node.references],
       (l, t, m, depth) => panels.sourceReferencePanel(l, t, m, node, depth),
       'systems',
@@ -164,7 +162,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   for (const id of detailIds)
     for (const [i, rows] of detailPages(id).entries())
       surface(signatures.panels,
-        (l) => detailStem(id, l, i),
+        detailStem(id, '{locale}', i),
         [rows, id === 'knowledge' ? maxTopic : null],
         (l, t, m, depth) => panels.detailArt(id, rows, l, t, m, depth),
         id === 'knowledge' ? 'knowledge' : 'systems',
