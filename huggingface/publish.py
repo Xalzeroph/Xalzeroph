@@ -190,6 +190,20 @@ def render(source, view, lang):
     return "\n".join([hero, nav, *chapters, footer])
 
 
+def materialize_assets(paths):
+    """Fetch exactly the referenced assets in a partial checkout."""
+    sparse = subprocess.run(
+        ["git", "config", "--bool", "core.sparseCheckout"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if paths and sparse.stdout.strip() == "true":
+        subprocess.run(
+            ["git", "sparse-checkout", "add", "--stdin"],
+            cwd=ROOT, input="".join(f"/{path}\n" for path in sorted(paths)),
+            text=True, check=True,
+        )
+
+
 def same_file(item, file):
     size = file.stat().st_size
     if item is None or item.size != size:
@@ -226,6 +240,7 @@ def main():
             payload[name] = out / name
         # The checked-out source files already own the canonical bytes.
         # Stage only newly generated HTML and JSON, never duplicate assets.
+        materialize_assets(parser.paths)
         payload.update((path, ROOT / path) for path in sorted(parser.paths))
         (out / "hub.json").write_text(
             json.dumps(resources, ensure_ascii=False, sort_keys=True), encoding="utf-8"

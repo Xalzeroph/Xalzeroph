@@ -205,7 +205,10 @@ jobs:
           uv run --locked python -m profile_atelier.build compose "${args[@]}"
 
       - name: Validate generated profile before publication
+        id: validation
         if: steps.materialization.outputs.build == 'true'
+        env:
+          PROFILE_PREVIEW: ${{ github.event_name == 'pull_request' }}
         run: pnpm run profile:validate
 
       - name: Upload generated profile preview
@@ -220,7 +223,7 @@ jobs:
             .profile-state.json
             .profile-platform-state.json
             data/profile/
-            assets/
+            ${{ steps.validation.outputs.previewPaths }}
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 1
@@ -248,15 +251,22 @@ jobs:
           DELIVERY_DIGEST: ${{ hashFiles('.cache/naiwa-delivery/index.json') }}
           FRAMES_DIGEST: ${{ hashFiles('.cache/naiwa-frames/index.json') }}
           COMPOSE_OUTCOME: ${{ steps.compose.outcome }}
+          DELIVERY_RESTORED: ${{ steps.naiwa-delivery.outputs.cache-matched-key }}
+          FRAMES_RESTORED: ${{ steps.naiwa-frames.outputs.cache-matched-key }}
         run: |
           echo "analysis=$ANALYSIS_KEY" >> "$GITHUB_OUTPUT"
           for family in delivery frames; do
-            if [ "$family" = delivery ]; then digest="$DELIVERY_DIGEST"; else digest="$FRAMES_DIGEST"; fi
-            [ -n "$digest" ] || continue
-            if [ "$COMPOSE_OUTCOME" = failure ]; then
-              digest="partial-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            if [ "$family" = delivery ]; then
+              digest="$DELIVERY_DIGEST"; restored="$DELIVERY_RESTORED"
+            else
+              digest="$FRAMES_DIGEST"; restored="$FRAMES_RESTORED"
             fi
-            echo "$family=naiwa-$family-$RUNNER_OS-$digest" >> "$GITHUB_OUTPUT"
+            [ -n "$digest" ] || continue
+            key="naiwa-$family-$RUNNER_OS-$digest"
+            if [ "$COMPOSE_OUTCOME" = failure ] && [ "$restored" != "$key" ]; then
+              key="naiwa-$family-$RUNNER_OS-partial-$digest"
+            fi
+            echo "$family=$key" >> "$GITHUB_OUTPUT"
           done
 
       - name: Save native Naiwa analysis

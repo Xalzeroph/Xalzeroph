@@ -24,7 +24,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          persist-credentials: false
+          fetch-depth: 1
+          # Lazy checkout fetches only publisher inputs, not the complete visual archive.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /huggingface/
+            /data/profile/brand.json
+            /data/profile/hub-presentation.json
+            /pyproject.toml
+            /uv.lock
+            /.python-version
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
         with:
           version: "0.10.0"
@@ -32,10 +41,10 @@ jobs:
           cache-python: true
           cache-dependency-glob: uv.lock
       - name: Synchronize locked publishing dependencies
-        run: uv sync --locked --no-default-groups --group publish
+        run: uv sync --locked --no-default-groups --group publish --no-install-project
       - name: Publish generated profile
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           PROFILE_USERNAME: ${{ github.repository_owner }}
           HF_SPACE_NAME: ${{ vars.HF_SPACE_NAME || 'profile' }}
-        run: uv run --locked --no-default-groups --group publish python huggingface/publish.py
+        run: uv run --no-sync python huggingface/publish.py
