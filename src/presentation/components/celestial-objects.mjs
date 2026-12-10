@@ -32,7 +32,7 @@ const blackHole = Object.freeze({
 // meteor sampler. The black-hole location remains aligned with the baked lens.
 export function celestialLayout(w, cy, mobile) {
   const diameter = w * (mobile ? .67 : .39),
-    width = w * (mobile ? .245 : .205);
+    width = diameter * (mobile ? .285 : .405);
   return {
     mobile,
     galaxy: { x: w / 2, y: cy + (mobile ? -4 : 13), diameter, inclination: mobile ? .72 : .69 },
@@ -52,7 +52,7 @@ export function celestialObjects({ mobile, galaxy: disk, hole }) {
   return '<g data-hero-celestial="gaia-milky-way-and-relativistic-black-hole">' +
     '<desc>Galaxy: ESA/Gaia/DPAC, Stefan Payne-Wardenaar, 2025; adapted under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Black hole: NASA Goddard SVS/Jeremy Schnittman, visualization 13326. Artistic multi-scale composition.</desc>' +
     '<g data-hero-black-hole="nasa-svs-13326" transform="translate(' +
-    fmt(hole.x) + ' ' + fmt(hole.y) + ') rotate(-7)">' +
+    fmt(hole.x) + ' ' + fmt(hole.y) + ') rotate(-4)" opacity=".94">' +
     holeImage('still') + holeImage('motion') + '</g>' +
     '<g data-hero-galaxy="gaia-2025-barred-spiral" transform="translate(' +
     fmt(disk.x) + ' ' + fmt(disk.y) + ') rotate(-12) scale(1 ' + disk.inclination + ')">' +

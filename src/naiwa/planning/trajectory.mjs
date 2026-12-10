@@ -128,10 +128,11 @@ export function planMotionTimeline(
     const key = (p) => [p.x, p.y, p.angle].join('|');
     for (const n of nodes) {
       if (n.kind !== 'corner' || n.from.angle === n.to.angle) continue;
-      const path = cornerPath(n.from, n.to, clips.crawl, s.geometry.scale);
+      const to = { ...n.to, angle: n.to.angle + 360 * Math.round((n.from.angle - n.to.angle) / 360) };
+      const path = cornerPath(n.from, to, clips.crawl, s.geometry.scale);
       turns.set(n, path);
-      endpoints.set(key(n.from), path[0]);
-      endpoints.set(key(n.to), path.at(-1));
+      endpoints.set(key(n.from), { ...path[0], angle: n.from.angle });
+      endpoints.set(key(n.to), { ...path.at(-1), angle: n.to.angle });
     }
     const registered = (p) => {
       const q = endpoints.get(key(p));
@@ -181,50 +182,18 @@ export function planMotionTimeline(
       }
     }
   };
-  const localPatrol = () => {
-    const s = plan[0],
-      { spawn, lo, hi } = s.region,
-      start = clock;
-    // The playback seam shares a native frontal idle pose. Intermediate
-    // exploration has no attraction to its initial coordinate.
-    const idle = { ...spawn, face: 1 };
+  const anchoredWalk = (cover = false) => {
+    const s = plan[0], idle = { ...residentHome.home, face: 1 };
     play(s, 'idle_belly', idle);
-    let current = idle,
-      departed = false;
-    const walk = (point) => {
-      const face = Math.sign(point.x - current.x);
-      if (!face) return;
-      const from = { ...current, face },
-        to = { ...point, face };
-      if (!departed) {
-        add(s, 'crawl_down', current, from, clips.crawl_down.duration);
-        departed = true;
-      } else visit(s, [{ kind: 'perch', from: current, to: from }]);
-      travel(s, from, to);
-      current = to;
-    };
-    if (hi - lo > 1e-7) {
-      // Cut the playback period at the first naturally sampled passage
-      // through its seam after the coverage horizon. No intermediate
-      // destination is selected for the purpose of returning home.
-      for (;;) {
-        const site = chooseResourcePerch(s, lo, hi, random, identity);
-        const target = pose(site.perch, spawn.y, 0, current.face);
-        const seam =
-          departed &&
-          clock - start >= minDuration &&
-          ((current.x - idle.x) * (target.x - idle.x) <= 0 || idle.x === lo || idle.x === hi);
-        walk(seam ? idle : target);
-        if (seam) break;
-      }
-      if (departed) add(s, 'crawl_up', current, idle, clips.crawl_up.duration);
+    const route = directedRoute(s, random() < .5, random, meetings.get(s.name), identity, idle, cover);
+    if (route.nodes.length) {
+      add(s, 'crawl_down', idle, route.start, clips.crawl_down.duration);
+      visit(s, route.nodes);
+      add(s, 'crawl_up', route.end, idle, clips.crawl_up.duration);
     }
-    if (!departed)
-      for (const v of agent.choose(s, Infinity, model.graph.social.get('idle_belly'), idle))
-        play(s, typeof v === 'string' ? v : v.clip, idle, typeof v === 'object' && v.reverse);
     settle(s, idle);
   };
-  if (residentHome) localPatrol();
+  if (residentHome) anchoredWalk(true);
   else {
     for (const { s, nodes, gap, portal } of circuit(
       walkPlan,
@@ -258,7 +227,7 @@ export function planMotionTimeline(
           previousPerches = perches,
           homeCount = home.segments.length,
           state = agent.checkpoint();
-        localPatrol();
+        anchoredWalk();
         if (clock > total + 1e-7 || clock <= before) {
           clock = before;
           perches = previousPerches;

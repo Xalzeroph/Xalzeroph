@@ -268,7 +268,7 @@ export async function renderActorOverlay(
   wardrobe,
   persistTexture,
 ) {
-  const contact = heroSurfaceContact(svg, duration, s.geometry.floor, s.h),
+  const contact = heroSurfaceContact(svg, duration, s.geometry.floor, s.h, s.geometry.ceiling),
     sharedPose = actors.length === 1 && !s.geometry.framed;
   if (contact) svg = contact.synchronize(svg);
   const key = JSON.stringify([

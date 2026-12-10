@@ -238,11 +238,13 @@ function habitatContract(svg) {
     : null;
   const tideFloor = svg.includes('data-hero-contact="true"')
     ? Number(svg.match(/data-naiwa-home-y="([^"]+)"/)[1]) : null;
-  return { role, contour, tideFloor, marks: [...svg.matchAll(/\bdata-naiwa-interest-x="([\d.]+)"/g)]
+  const tideCeiling = tideFloor === null ? null :
+    Number(svg.match(/data-hero-ceiling-y="([^"]+)"/)[1]);
+  return { role, contour, tideFloor, tideCeiling, marks: [...svg.matchAll(/\bdata-naiwa-interest-x="([\d.]+)"/g)]
     .map(match => Number(match[1])) };
 }
 
-function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFrame) {
+function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFrame, crawlSpan) {
   const { role, marks } = contract;
   const { inset, cut } = contract.contour ?? frameContour(w, h, role, true);
   const floor = contract.tideFloor ?? ledge ?? h - inset,
@@ -266,18 +268,20 @@ function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFra
     }
   }
   return {
+    size,
     scale,
     inset,
     cut,
     floor,
     halfWidth,
     height,
+    crawlSpan: crawlSpan * scale,
     bottom,
     radius,
     lo,
     hi,
     ledge,
-    ceiling: inset,
+    ceiling: contract.tideCeiling ?? inset,
     framed: Boolean(role) && !partialFrame,
     tide: contract.tideFloor !== null,
     interests: [...interests.values()].map(v=>v.sum/v.count).sort((a,b)=>a-b),
@@ -287,7 +291,7 @@ function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFra
 // Intern geometry across all display projections within a build. Source
 // identity avoids reopening an already observed contract; physical identity
 // also shares distinct SVGs that describe the same habitat.
-export function createHabitatProjector(envelope, unit) {
+export function createHabitatProjector(envelope, unit, crawlSpan) {
   const contracts = new Map(), geometries = new Map();
   let reused = 0;
   const project = (source, svg, w, h, size, ledge, partialFrame = false) => {
@@ -296,10 +300,17 @@ export function createHabitatProjector(envelope, unit) {
       contract = habitatContract(svg);
       contracts.set(source, contract);
     }
+    if (contract.role && !partialFrame) {
+      const { inset, cut } = contract.contour ?? frameContour(w, h, contract.role, true);
+      const span = Math.min(w, h) - 2 * (inset + cut);
+      // Full-sized native footage must fit even through a corner. Scale the
+      // habitat, not the individual actor, only where the native gait fits.
+      if (span >= crawlSpan) size = Math.min(size, unit * span / crawlSpan);
+    }
     const key = JSON.stringify([contract, w, h, size, ledge, partialFrame]);
     let geometry = geometries.get(key);
     if (!geometry) {
-      geometry = habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFrame);
+      geometry = habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFrame, crawlSpan);
       geometries.set(key, geometry);
     } else reused++;
     return geometry;
@@ -426,55 +437,73 @@ export function documentDistances(markup, entries, turnTime) {
   };
 }
 
-// A single edge-walking operator: the physical contour supplies its
-// side, ledge, and exit. Projected labels have an upper ledge; authored
-// frames expose their lower edge. Both use native turns and rest actions.
-export function directedRoute(surface, descending, random, meeting, identity) {
+// The ordered physical boundary is one path (open ledge) or one cycle
+// (closed frame). Portals and home anchors are endpoint constraints on
+// the same walk; all travel and behavior nodes use the same vocabulary.
+export function directedRoute(surface, descending, random, meeting, identity, anchor = null, cover = false) {
   if (meeting) descending = meeting.side === 'right';
   const { w, h, geometry: g } = surface;
   const side = descending ? 'right' : 'left',
-    x = descending ? w - g.inset : g.inset;
-  const wallAngle = descending ? -90 : 90,
-    wallFace = -1,
-    floorFace = descending ? -1 : 1;
-  const edge = g.radius,
-    top = -edge,
-    bottom = h + edge;
-  const start = pose(x, descending ? top : bottom, wallAngle, wallFace);
-  let current = start;
-  const nodes = [];
-  const step = (kind, to) => {
-    nodes.push({ kind, from: current, to });
+    x = descending ? w - g.inset : g.inset,
+    angle = descending ? -90 : 90,
+    portalStart = pose(x, descending ? -g.radius : h + g.radius, angle, -1),
+    portalEnd = pose(x, descending ? h + g.radius : -g.radius, angle, -1),
+    floor = meeting ?? (g.floor >= g.height ? floorRange(surface, side, random, identity) : null),
+    closed = (g.framed || g.tide) && g.hi - g.lo >= g.crawlSpan &&
+      g.floor - g.ceiling >= g.crawlSpan;
+  if (!floor && !anchor) return {
+    start: portalStart, end: portalEnd,
+    nodes: [{ kind: 'move', from: portalStart, to: portalEnd }],
+  };
+  // Insert upright interaction sites on the lower rail; their coordinates
+  // are shared with the existing resource and social planners.
+  const lower = [...new Set([g.lo, g.hi, ...(floor ? [floor.perch] : []),
+    ...(anchor ? [anchor.x] : [])])].sort((a, b) => a - b);
+  const rail = [
+    pose(g.inset, g.ceiling + g.cut, 90, 1),
+    pose(g.inset, g.floor - g.cut, 90, 1),
+    ...lower.map(x => pose(x, g.floor, 0, 1)),
+    pose(w - g.inset, g.floor - g.cut, -90, 1),
+    pose(w - g.inset, g.ceiling + g.cut, -90, 1),
+    ...(closed ? [pose(g.hi, g.ceiling, 180, 1), pose(g.lo, g.ceiling, 180, 1)] : []),
+  ];
+  const rightLower = lower.length + 2, rightUpper = rightLower + 1,
+    entry = anchor ? 2 + lower.indexOf(anchor.x) : descending ? rightUpper : 1,
+    exit = anchor ? entry : descending ? rightLower : 0,
+    target = floor ? 2 + lower.indexOf(floor.perch) : entry,
+    start = anchor ? { ...anchor, face: 1 } : portalStart,
+    nodes = [];
+  let current = start, index = entry;
+  const step = (kind, to, gaze) => {
+    if (current.x === to.x && current.y === to.y && current.angle === to.angle &&
+        current.face === to.face && kind !== 'perch') return;
+    nodes.push({ kind, from: current, to, ...(gaze === undefined ? {} : { gaze }) });
     current = to;
   };
-  // A top rail is an actual authored structural edge. Traverse a local
-  // arc while inverted, with the native crawl pose (never stand upside down).
-  if (g.framed && descending && g.hi - g.lo > 2 * g.halfWidth && h >= g.height) {
-    const a = descending ? -180 : 180,
-      fx = descending ? g.hi : g.lo;
-    const target = g.lo + g.halfWidth + (g.hi - g.lo - 2 * g.halfWidth) * random();
-    step('move', pose(x, g.ceiling + g.cut, wallAngle, wallFace));
-    step('corner', pose(fx, g.ceiling, a, descending ? 1 : -1));
-    step('move', pose(target, g.ceiling, a, descending ? 1 : -1));
-    step('corner', reversePose(current));
-    step('move', pose(fx, g.ceiling, a, descending ? -1 : 1));
-    step('corner', pose(x, g.ceiling + g.cut, wallAngle, wallFace));
-  }
-  const floor =
-    meeting ?? (g.floor >= g.height ? floorRange(surface, side, random, identity) : null);
-  if (floor) {
-    const fx = descending ? g.hi : g.lo,
-      wy = g.floor - g.cut;
-    step('move', pose(x, wy, wallAngle, wallFace));
-    step('corner', pose(fx, g.floor, 0, wallFace));
-    if (current.face !== floorFace) step('corner', pose(fx, g.floor, 0, floorFace));
-    step('move', pose(floor.perch, g.floor, 0, floorFace));
-    step('perch', reversePose(current));
-    if (floor.gaze !== undefined) nodes.at(-1).gaze = floor.gaze;
-    step('move', pose(fx, g.floor, 0, -floorFace));
-    if (current.face !== wallFace) step('corner', pose(fx, g.floor, 0, wallFace));
-    step('corner', pose(x, wy, wallAngle, wallFace));
-  }
-  step('move', pose(x, descending ? bottom : top, wallAngle, wallFace));
-  return { nodes, start, end: current };
+  const direction = (from, to) => closed ? (random() < .5 ? -1 : 1) :
+    Math.sign(to - from) || 1;
+  const first = direction(entry, target),
+    last = closed && (cover || random() < .5) ? first : direction(target, exit);
+  const startFace = anchor ? first : portalStart.face;
+  if (anchor) current = { ...start, face: startFace };
+  else step('move', { ...rail[entry], face: portalStart.face });
+  const walk = (to, dir, full = false) => {
+    if (!closed) dir = Math.sign(to - index) || dir;
+    if (current.face !== dir) step('corner', { ...current, face: dir });
+    let count = (dir > 0 ? to - index : index - to);
+    if (closed) count = (count + rail.length) % rail.length || (full ? rail.length : 0);
+    for (let i = 0; i < count; i++) {
+      index = (index + dir + rail.length) % rail.length;
+      const point = { ...rail[index], face: dir };
+      step(current.angle === point.angle ? 'move' : 'corner', point);
+    }
+  };
+  walk(target, first, Boolean(closed && cover && entry === target));
+  if (floor) step('perch', { ...current, face: last }, floor.gaze);
+  walk(exit, last);
+  if (!anchor) {
+    if (current.face !== portalEnd.face) step('corner', { ...current, face: portalEnd.face });
+    step('move', portalEnd);
+  } else if (current.y !== anchor.y) step('move', { ...anchor, face: current.face });
+  return { nodes, start: anchor ? { ...start, face: startFace } : start, end: current };
 }

@@ -422,15 +422,9 @@ function projectColonyMotion({
     };
   });
   const residents = homes.map((home) => {
-    const stream = randomStream(seed + '|resident|' + home.role),
-      { geometry: g, home: spawn } = home;
-    const localRegion = {
-      spawn,
-      lo: Math.min(spawn.x, g.lo + g.halfWidth),
-      hi: Math.max(spawn.x, g.hi - g.halfWidth),
-    };
+    const stream = randomStream(seed + '|resident|' + home.role);
     return planMotionTimeline(
-      [{ ...home, region: localRegion }],
+      [home],
       gapDuration,
       manifest.clips,
       stream,

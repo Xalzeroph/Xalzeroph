@@ -134,11 +134,17 @@ export function motionTracks(segments: readonly MotionSegment[], duration: numbe
   const angles: Keyframe<number>[] = [];
   const visibility: Keyframe<string>[] = [];
   let previous: MotionSegment | undefined;
+  let rotation: number | undefined;
+  const unwrap = (value: number) => {
+    const next = rotation === undefined ? value : value + 360 * Math.round((rotation - value) / 360);
+    rotation = next;
+    return next;
+  };
   for (const segment of segments) {
     const start = segment.at;
     const end = start + segment.duration;
     positions.push([start, position(segment.from)], [end, position(segment.to)]);
-    angles.push([start, angle(segment.from)], [end, angle(segment.to)]);
+    angles.push([start, unwrap(angle(segment.from))], [end, unwrap(angle(segment.to))]);
     if (!previous || start - previous.at - previous.duration > 1e-5) {
       visibility.push([start, 'inline']);
       if (previous) visibility.push([previous.at + previous.duration, 'none']);

@@ -100,7 +100,7 @@ function heroContour(w, h, edge, bottom, layer, color) {
   const { path, steps } = heroWave(w, h, edge, bottom, layer),
     states = Array.from({ length: steps }, (_, i) => path(i * 2 * Math.PI / steps));
   states.push(states[0]);
-  return '<path' + (bottom && layer === 0 ? ' data-hero-contact="true"' : '') +
+  return '<path' + (layer === 0 ? (bottom ? ' data-hero-contact="true"' : ' data-hero-ceiling-contact="true"') : '') +
     ' d="' + path(null) + '" fill="' + color +
     '"><animate data-hero-wave="true" attributeName="d" values="' + states.join(';') +
     '" calcMode="linear" dur="' + HERO_TIDE.period + 's" repeatCount="indefinite"/></path>';
@@ -274,7 +274,7 @@ export function createBrandRenderer(model, rails) {
       '#91A8C1',w*.86,{anchor:'middle',spacing:3});
     b += '</g></g>' + heroHorizon(w, h, theme);
     const foot = heroFoot(w, h);
-    b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '"/>';
+    b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '" data-hero-ceiling-y="' + fmt(heroDepth(17, false)) + '"/>';
     return svg(w, h, [I.login, I.bio].filter(Boolean).join(' · '), b);
   }
   function footer(l, theme, mobile) {

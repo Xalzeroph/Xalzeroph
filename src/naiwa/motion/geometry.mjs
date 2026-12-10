@@ -163,3 +163,23 @@ export function sweptBox(bounds, from, to) {
   }
   return box;
 }
+
+// Rotating calipers on the convex native contact hull: maximum width over
+// all orientations, in O(h) time and O(1) extra space.
+export function convexDiameter(hull) {
+  const n = hull.length;
+  if (n < 2) return 0;
+  const dist2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  if (n === 2) return Math.sqrt(dist2(hull[0], hull[1]));
+  let j = 1, diameter = 0;
+  for (let i = 0; i < n; i++) {
+    const a = hull[i], b = hull[(i + 1) % n];
+    const area = p => Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]));
+    while (area(hull[(j + 1) % n]) > area(hull[j])) j = (j + 1) % n;
+    diameter = Math.max(diameter, dist2(a, hull[j]), dist2(b, hull[j]));
+    const k = (j + 1) % n;
+    if (area(hull[k]) === area(hull[j]))
+      diameter = Math.max(diameter, dist2(a, hull[k]), dist2(b, hull[k]));
+  }
+  return Math.sqrt(diameter);
+}

@@ -1,5 +1,6 @@
 import { VIEWPORTS, THEMES } from '../presentation/layout/variants.mjs';
 import { prepareMotionLibrary } from './motion/prepare.mjs';
+import { convexDiameter } from './motion/geometry.mjs';
 import { createTextureCache } from './appearance/texture-cache.mjs';
 import { collectDeliveryRequests } from './appearance/projection.mjs';
 import fs from 'node:fs/promises';
@@ -141,7 +142,11 @@ export async function compileNaiwaWorld(
     return request;
   };
   const colonyCache = new Map();
-  const habitats = createHabitatProjector(envelope, manifest.unit);
+  // The maximum projected width of a convex crawl footprint is its
+  // diameter. Standing gestures do not constrain inverted traversal.
+  const habitats = createHabitatProjector(
+    envelope, manifest.unit, convexDiameter(manifest.clips.crawl.contactHull),
+  );
   let plannedWorlds = 0, reusedWorlds = 0;
   const deliveryGroups = new Map();
   const byName = new Map(jobs.map((j) => [j.name, j])),
@@ -217,10 +222,13 @@ export async function compileNaiwaWorld(
               ledge,
               home: chapterHome,
             } = projectSurface(entry, original, viewport, layoutEnvelope, manifest.unit, theme);
+            const geometry = habitats.project(sourceRecipe
+              ? hash([sourceRecipe.signature, sourceRecipe.input, entry.transport])
+              : null, svg, w, h, size, ledge, entry.partialFrame);
             const name =
               entry.transport === 'full'
                 ? v.name
-                : projectedName(entry, file, viewport, theme, [w, h, size, ledge]);
+                : projectedName(entry, file, viewport, theme, [w, h, geometry.size, ledge]);
             const anchor = svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
             const home =
               chapterHome ?? (anchor ? pose(Number(anchor[1]), Number(anchor[2]), 0, 1) : null);
@@ -233,7 +241,7 @@ export async function compileNaiwaWorld(
               svg,
               w,
               h,
-              size,
+              size: geometry.size,
               ledge,
               home,
               role,
@@ -242,9 +250,7 @@ export async function compileNaiwaWorld(
               activity: activities.get(entry),
               input: v ? byName.get(v.name).input : hash(svg),
               sourceRecipe: sourceRecipe?.geometrySvg ? sourceRecipe : null,
-              geometry: habitats.project(sourceRecipe
-                ? hash([sourceRecipe.signature, sourceRecipe.input, entry.transport])
-                : null, svg, w, h, size, ledge, entry.partialFrame),
+              geometry,
             };
         });
         inheritedLayoutSlots(

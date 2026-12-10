@@ -1,7 +1,8 @@
 /** Map the shared habitat rail and its side approaches to the native tide. */
-export function heroSurfaceContact(svg, duration, floor, height) {
+export function heroSurfaceContact(svg, duration, floor, height, ceiling) {
   const contour = svg.match(/<path data-hero-contact="true" d="([^"]+)"[^>]*><animate data-hero-wave="true"[^>]* values="([^"]+)"[^>]* dur="([^"]+)s"/);
   if (!contour) return null;
+  const upper = svg.match(/<path data-hero-ceiling-contact="true" d="([^"]+)"[^>]*><animate data-hero-wave="true"[^>]* values="([^"]+)"[^>]* dur="([^"]+)s"/);
   const parse = path => {
     const split = path.indexOf('S'),
       numbers = value => value.match(/-?\d+(?:\.\d+)?/g).map(Number),
@@ -19,9 +20,12 @@ export function heroSurfaceContact(svg, duration, floor, height) {
   };
   const states = contour[2].split(';').map(parse),
     base = parse(contour[1]),
+    upperStates = upper[2].split(';').map(parse),
+    upperBase = parse(upper[1]),
     total = Math.round(duration * 1e6) / 1e6,
     period = total / Math.max(1, Math.round(total / Number(contour[3]))),
-    step = period / (states.length - 1);
+    step = period / (states.length - 1),
+    upperStep = period / (upperStates.length - 1);
   const cubic = (a, b, c, d, t) => {
     const u = 1 - t;
     return u * u * (u * a + 3 * t * b) + t * t * (3 * u * c + t * d);
@@ -30,10 +34,10 @@ export function heroSurfaceContact(svg, duration, floor, height) {
     const u = 1 - t;
     return 3 * (u * u * (b - a) + 2 * u * t * (c - b) + t * t * (d - c));
   };
-  const geometry = x => {
-    const found = base.findIndex(curve => x <= curve[6]),
-      i = found < 0 ? base.length - 1 : found,
-      [a, , b, , c, , d] = base[i];
+  const geometry = (x, rail) => {
+    const found = rail.findIndex(curve => x <= curve[6]),
+      i = found < 0 ? rail.length - 1 : found,
+      [a, , b, , c, , d] = rail[i];
     let t = Math.max(0, Math.min(1, (x - a) / (d - a)));
     for (let j = 0; j < 5; j++) {
       t = Math.max(0, Math.min(1, t - (cubic(a, b, c, d, t) - x) / derivative(a, b, c, d, t)));
@@ -44,28 +48,32 @@ export function heroSurfaceContact(svg, duration, floor, height) {
     const [, a, , b, , c, , d] = curve;
     return [cubic(a, b, c, d, t), derivative(a, b, c, d, t) / dx];
   };
-  const sample = (p, time, still = false, local = geometry(p.x)) => {
-    const [i, t, dx] = local;
-    let y, slope;
-    if (still) [y, slope] = evaluate(base[i], t, dx);
-    else {
-      const q = ((time % period + period) % period) / step,
-        index = Math.min(states.length - 2, Math.floor(q)),
-        f = q - index,
-        [a, da] = evaluate(states[index][i], t, dx),
-        [b, db] = evaluate(states[index + 1][i], t, dx);
-      y = a + f * (b - a);
-      slope = da + f * (db - da);
-    }
-    // Piecewise-affine vertical deformation: the logical floor maps to
-    // the moving contour, while both canvas boundaries and offscreen
-    // portals stay fixed. Wall crawls stay vertical; corner turns blend
-    // continuously into the ground tangent.
-    const weight = Math.max(0, Math.min(1, p.y <= floor
-      ? p.y / floor : (height - p.y) / (height - floor)));
-    const ground = Math.max(0, 1 - Math.abs(p.angle) / 90);
-    return { ...p, y: p.y + weight * (y - floor),
-      angle: p.angle + weight * ground * Math.atan(slope) * 180 / Math.PI };
+  const locations = x => [geometry(x, base), geometry(x, upperBase)];
+  const sample = (p, time, still = false, local = locations(p.x)) => {
+    const q = ((time % period + period) % period) / step,
+      phase = q / (states.length - 1);
+    const railAt = (rail, frames, [i, t, dx]) => {
+      if (still) return evaluate(rail[i], t, dx);
+      const index = phase * (frames.length - 1),
+        k = Math.min(frames.length - 2, Math.floor(index)),
+        f = index - k,
+        [a, da] = evaluate(frames[k][i], t, dx),
+        [b, db] = evaluate(frames[k + 1][i], t, dx);
+      return [a + f * (b - a), da + f * (db - da)];
+    };
+    const [lowerY, lowerSlope] = railAt(base, states, local[0]),
+      [upperY, upperSlope] = railAt(upperBase, upperStates, local[1]);
+    // Map the complete interior between both moving rails; outside the
+    // authored bounds blend to the unchanged SVG/portal boundary.
+    const u = Math.max(0, Math.min(1, (p.y - ceiling) / (floor - ceiling))),
+      outer = p.y < ceiling ? Math.max(0, p.y / ceiling)
+        : p.y > floor ? Math.max(0, (height - p.y) / (height - floor)) : 1,
+      y = p.y + outer * ((1 - u) * (upperY - ceiling) + u * (lowerY - floor)),
+      radians = p.angle * Math.PI / 180,
+      x = Math.cos(radians), dy = Math.sin(radians),
+      slope = outer * ((1 - u) * upperSlope + u * lowerSlope),
+      tilt = Math.atan2(slope * x * x, 1 + slope * x * dy);
+    return { ...p, y, angle: p.angle + tilt * 180 / Math.PI };
   };
   const project = (segments, phase) => {
     const shift = Math.round(phase * 1e6) / 1e6;
@@ -78,7 +86,7 @@ export function heroSurfaceContact(svg, duration, floor, height) {
         result.push(segment);
         continue;
       }
-      const local = from.x === to.x ? geometry(from.x) : undefined;
+      const local = from.x === to.x ? locations(from.x) : undefined;
       const poseAt = time => {
         const f = (time - at) / span;
         return sample({ ...from, x: from.x + (to.x - from.x) * f,
@@ -101,17 +109,20 @@ export function heroSurfaceContact(svg, duration, floor, height) {
         } else emit(a, p, b, q);
       };
       let a = at, p = poseAt(a);
-      // Split at wave keyframes and at the three spatial deformation
+      // Split at both rails' wave keyframes and the spatial deformation
       // boundaries. Merge the two ordered streams without a dense grid.
       const dy = to.y - from.y;
-      const boundaries = dy === 0 ? [] : [0, floor, height]
+      const boundaries = dy === 0 ? [] : [0, ceiling, floor, height]
         .map(y => at + span * (y - from.y) / dy)
         .filter(t => t > at + 1e-8 && t < end - 1e-8).sort((a, b) => a - b);
-      let j = 0, k = Math.floor((at - shift) / step) + 1;
+      let j = 0, k = Math.floor((at - shift) / step) + 1,
+        l = Math.floor((at - shift) / upperStep) + 1;
       while (a < end - 1e-8) {
-        const wave = shift + k * step, boundary = boundaries[j] ?? Infinity;
-        const b = Math.min(end, wave, boundary);
+        const wave = shift + k * step, upperWave = shift + l * upperStep,
+          boundary = boundaries[j] ?? Infinity;
+        const b = Math.min(end, wave, upperWave, boundary);
         if (wave <= b + 1e-8) k++;
+        if (upperWave <= b + 1e-8) l++;
         if (boundary <= b + 1e-8) j++;
         if (b <= a + 1e-8) continue;
         const q = poseAt(b);
@@ -123,7 +134,7 @@ export function heroSurfaceContact(svg, duration, floor, height) {
     return result;
   };
   return {
-    signature: [floor, height, ...contour.slice(1)].join(';'),
+    signature: [ceiling, floor, height, ...contour.slice(1), ...upper.slice(1)].join(';'),
     sample,
     project,
     synchronize: source => source.replace(/<animate data-hero-wave="true"[^>]*\/>/g,
