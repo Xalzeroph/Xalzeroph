@@ -81,7 +81,6 @@ function heroWave(w, h, edge, bottom, layer) {
     drift = layer * spread * phaseDrift,
     curvatureFactor = (1 + drift) ** 2 + drift,
     offset = -gap * layer;
-  let curvature = 0;
   const control = ([x, y], knot) => {
     const dx = x - knot,
       q = (knot - anchor) / .16,
@@ -91,16 +90,33 @@ function heroWave(w, h, edge, bottom, layer) {
       b = dx * envelope * tau;
     // For every ordinate, the temporal second derivative is bounded by
     // the sum of its two harmonic amplitudes times their curvature.
-    curvature = Math.max(curvature, amplitude * (
+    const curvature = amplitude * (
       Math.hypot(a, b) * curvatureFactor + 4 * ripple * Math.hypot(a, 2 * b)
-    ));
-    return { x: fmt(w * x), y: y + offset, knot, a, b };
+    );
+    return { x: fmt(w * x), y: y + offset, knot, a, b, curvature };
   };
   const first = control(edge[0][0], edge[0][0][0]),
     segments = edge.map(([a, b, c, d]) =>
       [control(b, a[0]), control(c, d[0]), control(d, d[0])]),
     knots = [...new Set([first, ...segments.flat()].map(p => p.knot))],
     outside = fmt(bottom ? h + amplitude + 2 * gap : -amplitude - 2 * gap);
+  // Bound the acceleration of the painted cubic, not its invisible handles.
+  // The maximum of a scalar cubic occurs at an endpoint or a derivative root.
+  const bound = ([a, b, c, d]) => {
+    const A = -a + 3 * b - 3 * c + d,
+      B = 3 * (a - 2 * b + c),
+      C = 3 * (b - a),
+      disc = B * B - 3 * A * C,
+      roots = Math.abs(A) < 1e-12
+        ? (Math.abs(B) < 1e-12 ? [] : [-C / (2 * B)])
+        : (disc < 0 ? [] : [(-B - Math.sqrt(disc)) / (3 * A), (-B + Math.sqrt(disc)) / (3 * A)]);
+    return Math.max(a, d, ...roots.filter(t => t > 0 && t < 1).map(t => ((A * t + B) * t + C) * t + a));
+  };
+  let curvature = 0, start = first;
+  for (const segment of segments) {
+    curvature = Math.max(curvature, bound([start, ...segment].map(p => p.curvature)));
+    start = segment[2];
+  }
   const path = phase => {
     const shift = phase === null ? 0 :
       direction * phase + (bottom ? Math.PI : 0) +
@@ -118,7 +134,11 @@ function heroWave(w, h, edge, bottom, layer) {
         level = y + amplitude * (a * u + b * v);
       return x + ' ' + fmt(bottom ? h - level : level);
     };
-    return 'M' + point(first) + segments.map(s => 'C' + s.map(point).join(' ')).join('') +
+    // Every join is C1 before serialization. SVG reflects the preceding
+    // handle exactly, avoiding redundant coordinates and rounding seams.
+    const [head, ...tail] = segments;
+    return 'M' + point(first) + 'C' + head.map(point).join(' ') +
+      'S' + tail.map(s => s.slice(1).map(point).join(' ')).join(' ') +
       'V' + outside + 'H0Z';
   };
   // Linear interpolation error <= max |d²y/dphase²| * step² / 8.

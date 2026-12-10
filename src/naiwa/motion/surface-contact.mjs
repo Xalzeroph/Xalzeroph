@@ -3,9 +3,18 @@ export function heroSurfaceContact(svg, duration) {
   const contour = svg.match(/<path data-hero-contact="true" d="([^"]+)"[^>]*><animate data-hero-wave="true"[^>]* values="([^"]+)"[^>]* dur="([^"]+)s"/);
   if (!contour) return null;
   const parse = path => {
-    const points = path.slice(0, path.indexOf('V')).match(/-?\d+(?:\.\d+)?/g).map(Number);
-    const curves = [];
-    for (let i = 0; i + 7 < points.length; i += 6) curves.push(points.slice(i, i + 8));
+    const split = path.indexOf('S'),
+      numbers = value => value.match(/-?\d+(?:\.\d+)?/g).map(Number),
+      first = numbers(path.slice(0, split)),
+      tail = numbers(path.slice(split, path.indexOf('V'))),
+      curves = [first];
+    let last = first;
+    for (let i = 0; i < tail.length; i += 4) {
+      const [, , , , cx, cy, x, y] = last;
+      // SVG S reflects the preceding cubic's final control point.
+      last = [x, y, 2 * x - cx, 2 * y - cy, ...tail.slice(i, i + 4)];
+      curves.push(last);
+    }
     return curves;
   };
   const states = contour[2].split(';').map(parse),
