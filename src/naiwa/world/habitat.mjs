@@ -434,7 +434,7 @@ export function documentDistances(markup, entries, turnTime) {
 // The ordered physical boundary is one path (open ledge) or one cycle
 // (closed frame). Portals and home anchors are endpoint constraints on
 // the same walk; all travel and behavior nodes use the same vocabulary.
-export function directedRoute(surface, descending, random, meeting, identity, anchor = null) {
+export function directedRoute(surface, descending, random, meeting, identity, anchor = null, cover = false) {
   if (meeting) descending = meeting.side === 'right';
   const { w, h, geometry: g } = surface;
   const side = descending ? 'right' : 'left',
@@ -491,22 +491,23 @@ export function directedRoute(surface, descending, random, meeting, identity, an
     const a = mass(forward), b = mass(backward);
     return random() * (a + b) < a ? 1 : -1;
   };
-  const first = direction(entry, target), last = direction(target, exit);
+  const first = closed && !anchor ? -1 : cover && closed && entry === target ? (random() < .5 ? -1 : 1) : direction(entry, target),
+    last = closed && (!anchor || cover) ? first : direction(target, exit);
   const startFace = anchor ? first : portalStart.face;
   if (anchor) current = { ...start, face: startFace };
   else step('move', { ...rail[entry], face: portalStart.face });
-  const walk = (to, dir) => {
+  const walk = (to, dir, full = false) => {
     if (!closed) dir = Math.sign(to - index) || dir;
     if (current.face !== dir) step('corner', { ...current, face: dir });
     let count = (dir > 0 ? to - index : index - to);
-    if (closed) count = (count + rail.length) % rail.length;
+    if (closed) count = (count + rail.length) % rail.length || (full ? rail.length : 0);
     for (let i = 0; i < count; i++) {
       index = (index + dir + rail.length) % rail.length;
       const point = { ...rail[index], face: dir };
       step(current.angle === point.angle ? 'move' : 'corner', point);
     }
   };
-  walk(target, first);
+  walk(target, first, Boolean(closed && cover && entry === target));
   if (floor) step('perch', { ...current, face: last }, floor.gaze);
   walk(exit, last);
   if (!anchor) {

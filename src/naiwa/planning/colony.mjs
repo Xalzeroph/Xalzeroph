@@ -49,7 +49,8 @@ export function prepareColonyBehavior(model, manifest, memory) {
             ? manifest.clips.crawl_up.duration +
               manifest.clips.crawl_down.duration +
               model.restTime
-            : model.turnTime),
+            : Math.max(model.turnTime,
+                Math.abs(((n.to.angle - n.from.angle + 540) % 360) - 180) * model.gaitPeriod / 90)),
       0,
     );
     costs.set(key, value);

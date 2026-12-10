@@ -57,79 +57,35 @@ function solveCorner(from, to, clip, scale) {
     dot(normals[1], [(start[0] + end[0]) / 2, (start[1] + end[1]) / 2]),
     dot(normals[2], end),
   ];
-  const planes = (angle) => {
-    const c = Math.cos(angle * rad), s = Math.sin(angle * rad);
-    return normals.map(([x, y], i) => {
-      const u = x * c + y * s, v = -x * s + y * c;
-      let support = -Infinity;
-      for (const [a, b] of clip.contactHull) support = Math.max(support, a * u + b * v);
-      return [x, y, limits[i] - support * scale];
-    });
+  // The corner anchor is the intersection of the two moving body-support
+  // rails, transferring contact to the bevel continuously when necessary.
+  const support = (n, angle) => {
+    const c = Math.cos(angle * rad), s = Math.sin(angle * rad),
+      u = n[0] * c + n[1] * s, v = -n[0] * s + n[1] * c;
+    let value = -Infinity;
+    for (const [x, y] of clip.contactHull) value = Math.max(value, x * u + y * v);
+    return value * scale;
   };
-  // At a rail transition, maintain contact with that rail and slide tangentially.
-  const onRail = (point, ps, i) => {
-    const [x, y, bound] = ps[i], d = bound - x * point[0] - y * point[1];
-    const q = [point[0] + d * x, point[1] + d * y], t = [-y, x];
-    let lo = -Infinity, hi = Infinity;
-    for (let j = 0; j < ps.length; j++) {
-      if (j === i) continue;
-      const [a, b, h] = ps[j], v = a * t[0] + b * t[1];
-      if (Math.abs(v) <= 1e-12) continue;
-      const k = (h - a * q[0] - b * q[1]) / v;
-      if (v > 0) hi = Math.min(hi, k);
-      else lo = Math.max(lo, k);
-    }
-    const k = Math.max(lo, Math.min(hi, 0));
-    return [q[0] + k * t[0], q[1] + k * t[1]];
+  const [n0, nm, n1] = normals,
+    determinant = n0[0] * n1[1] - n0[1] * n1[0];
+  const project = (angle, u) => {
+    const a = limits[0] - support(n0, angle),
+      b = limits[2] - support(n1, angle),
+      p = [(a * n1[1] - b * n0[1]) / determinant,
+        (b * n0[0] - a * n1[0]) / determinant];
+    const excess = Math.max(0, dot(nm, p) - limits[1] + support(nm, angle));
+    const v = u * u * (3 - 2 * u),
+      direction = [(1 - v) * n1[0] + v * n0[0], (1 - v) * n1[1] + v * n0[1]],
+      shift = excess / dot(nm, direction);
+    return [p[0] - shift * direction[0], p[1] - shift * direction[1]];
   };
-  const a = onRail(start, planes(from.angle), 0);
-  const b = onRail(end, planes(to.angle), 2);
-  const project = (point, ps, angle) => {
-    let best, distance = Infinity;
-    const consider = (q) => {
-      if (ps.some(([x, y, h]) => x * q[0] + y * q[1] > h + 1e-8)) return;
-      const d = (q[0] - point[0]) ** 2 + (q[1] - point[1]) ** 2;
-      if (d < distance) { best = q; distance = d; }
-    };
-    consider(point);
-    for (let i = 0; i < ps.length; i++) {
-      const [x, y, h] = ps[i], d = h - x * point[0] - y * point[1];
-      consider([point[0] + d * x, point[1] + d * y]);
-      for (let j = i + 1; j < ps.length; j++) {
-        const [u, v, k] = ps[j], determinant = x * v - y * u;
-        if (Math.abs(determinant) > 1e-12)
-          consider([(h * v - y * k) / determinant, (x * k - h * u) / determinant]);
-      }
-    }
-    // Move toward the local support normal until at least one rail is touched.
-    const down = normal(angle);
-    let reach = Infinity;
-    for (const [x, y, h] of ps) {
-      const speed = x * down[0] + y * down[1];
-      if (speed > 1e-12) reach = Math.min(reach, (h - x * best[0] - y * best[1]) / speed);
-    }
-    reach = Math.max(0, reach);
-    return [best[0] + reach * down[0], best[1] + reach * down[1]];
-  };
-  // The tangent intersection is the control point of a quadratic
-  // approach: straight rails enter and leave with the matching tangent.
-  // Project that continuous reference into the same contact constraints.
-  const [nx, ny] = normals[0], [mx, my] = normals[2],
-    det = nx * my - ny * mx,
-    A = dot(normals[0], a), B = dot(normals[2], b);
-  const control = Math.abs(det) > 1e-12
-    ? [(A * my - ny * B) / det, (nx * B - A * mx) / det]
-    : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const radius = Math.max(...clip.contactHull.map(([x, y]) => Math.hypot(x, y)));
   // The interpolation error of a rotating point is bounded by half a source texel.
   const step = Math.sqrt(4 / (clip.rasterScale * radius)) / rad;
   const count = Math.max(1, Math.ceil(Math.abs(to.angle - from.angle) / step));
   return Array.from({ length: count + 1 }, (_, i) => {
     const u = i / count, angle = from.angle + (to.angle - from.angle) * u;
-    const [x, y] = i === 0 ? a : i === count ? b : project(
-      [0, 1].map(k => (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * control[k] + u * u * b[k]),
-      planes(angle), angle,
-    );
+    const [x, y] = project(angle, u);
     return { x, y, angle, face: i === count ? to.face : from.face };
   });
 }
