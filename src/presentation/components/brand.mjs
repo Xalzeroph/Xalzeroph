@@ -73,14 +73,15 @@ function heroEdge(w, h, bottom) {
 // One periodic tide, with bounded differential phase between neighboring layers.
 // Temporal sampling follows the actual curvature of the Bezier control tracks.
 const HERO_TIDE = Object.freeze({
-  gap: 5,
+  gap: 8,
+  upperInset: 6,
   period: 9,
   ripple: .09,
   phaseDrift: .5,
   temporalError: .075,
 });
 function heroWave(w, h, edge, bottom, layer) {
-  const { gap, ripple, phaseDrift, temporalError } = HERO_TIDE,
+  const { gap, upperInset, ripple, phaseDrift, temporalError } = HERO_TIDE,
     anchor = heroFoot(w, h).x / w,
     amplitude = Math.min(w / 100, h / 55),
     tau = 2 * Math.PI,
@@ -88,7 +89,7 @@ function heroWave(w, h, edge, bottom, layer) {
     spread = Math.min(.24, gap / (4 * amplitude)),
     drift = layer * spread * phaseDrift,
     curvatureFactor = (1 + drift) ** 2 + drift,
-    offset = -gap * layer;
+    offset = (bottom ? 0 : upperInset) - gap * layer;
   const control = ([x, y], knot) => {
     const dx = x - knot,
       q = (knot - anchor) / .16,
@@ -428,7 +429,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       nameSize = mobile ? 100 : 128,
       nameY = mobile ? 160 : 145,
       nameWidth = mobile ? 568 : 786;
-    b += text(w / 2, mobile ? 62 : 46, 'RESEARCH & ENGINEERING', ty.small, '#AFC2D8', {
+    b += text(w / 2, (mobile ? 62 : 46) + HERO_TIDE.upperInset, 'RESEARCH & ENGINEERING', ty.small, '#AFC2D8', {
       anchor: 'middle',
       weight: 500,
       spacing: 3.8,
