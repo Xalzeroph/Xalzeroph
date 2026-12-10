@@ -1,5 +1,6 @@
 import { octicon } from '../icons/render.mjs';
 import { observedSky } from './observed-sky.mjs';
+import { blackHoleOptics } from './black-hole-optics.mjs';
 import { PROFILE_TYPOGRAPHY, artworkBox } from '../visual-policy.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
@@ -165,6 +166,7 @@ function heroMeteors(templates, w, h) {
         /x2="-?[\d.]+" y2="-?[\d.]+"/,
         'x2="' + fmt(-tail) + '" y2="' + fmt(-tail * slope) + '"',
       )
+      .replace('stroke="#8ed8ff"', 'stroke="url(#atelierMeteor)"')
       .replace('opacity=".82"', 'opacity="' + fmt(.50 + .20 * sample(0.414213562)) + '"')
       .replace(
         'values="0;0;.94;.64;0;0" keyTimes="0;.06;.10;.20;.30;1"',
@@ -229,10 +231,10 @@ function blackHoleOrbit(hole) {
     '" height="' +
     fmt(h / 2) +
     '"/></clipPath></defs>';
-  const band = Array.from({ length: 5 }, (_, i) => {
-    const rx = radius * (1.17 + i * 0.16),
-      ry = radius * (0.32 + i * 0.055),
-      period = 32 + i * 6;
+  const band = Array.from({ length: 3 }, (_, i) => {
+    const rx = radius * (1.17 + i * 0.32),
+      ry = radius * (0.32 + i * 0.11),
+      period = 32 + i * 12;
     const path =
       'M ' +
       fmt(cx + rx) +
@@ -264,7 +266,7 @@ function blackHoleOrbit(hole) {
       ')" pathLength="100" fill="none" stroke="' +
       (i % 2 ? '#C0DBEF' : '#80B3DF') +
       '" stroke-width="' +
-      fmt(1.7 + i * 0.32) +
+      fmt(1.4 + i * 0.45) +
       '" stroke-linecap="round" stroke-dasharray="12 8 3 7 18 12 5 10 7 18"><animate attributeName="stroke-dashoffset" from="' +
       i * 19 +
       '" to="' +
@@ -280,89 +282,20 @@ function blackHoleOrbit(hole) {
     '" clip-path="url(#bh-flow-' +
     (front ? 'near' : 'far') +
     ')"><use href="#bh-flow-band" stroke-opacity="' +
-    (front ? 0.74 : 0.46) +
+    (front ? 0.72 : 0.40) +
     '"/></g>';
-  return hole
-    .replace(
-      /(<g\b[^>]*data-shadow=)/,
-      defs + '<defs><g id="bh-flow-band">' + band + '</g></defs>' + group(false) + '$1',
-    )
-    .replace(/<\/g>$/, group(true) + '</g>');
+  // Compose the prefiltered static optics between the two live disc
+  // halves. The opaque shadow still occludes the rear orbital filaments.
+  return hole.slice(0, hole.indexOf('>') + 1) + defs +
+    '<defs><g id="bh-flow-band">' + band + '</g></defs>' +
+    group(false) + blackHoleOptics() + group(true) + '</g>';
 }
 export function createBrandRenderer(model, astronomy, rails, assets) {
   const { I } = model;
   const { identityRail, languageRail, navRail } = rails;
   const old = topLevel(astronomy);
-  const cosmicDefs = old.find((x) => x.startsWith('<defs')) || '<defs/>';
-  // The NASA map replaces the previous illustrative diffuse and galaxy
-  // layers. The original vector stars remain as the artistic parallax field.
-  const starfield = old.find(x => /^<g\b[^>]*data-animated-starfield=/.test(x)) || '';
   const meteors = old.filter((x) => /^<g\b[^>]*data-meteor=/.test(x));
   const hole = blackHoleOrbit(old.find((x) => /^<g\b[^>]*data-black-hole-core=/.test(x)) || '');
-  // Keep the original three parallax layers and their native stars. Extend
-  // each layer using its own observed size, color and brightness samples.
-  // Extra stars are static within their moving layer, not extra SMIL clocks.
-  const starDensity = 1.45;
-  function expandStarfield(group, skyExpansion) {
-    let sequenceOffset = 0, depth = 0;
-    return group.replace(/(<g data-star-layer="[^"]+">)([\s\S]*?)(<\/g>)/g,
-      (_, open, layer, close) => {
-        const stars = [...layer.matchAll(/<circle\b[^>]*>[\s\S]*?<\/circle>/g)];
-        const staticStars = stars.filter(([star]) => !star.includes('<animate'));
-        const count = Math.max(0, Math.round(stars.length * skyExpansion * starDensity) - stars.length);
-        const expanded = layer.replace(/(<circle\b[^>]*\bcy=")([\d.]+)"/g,
-          (_, prefix, y) => prefix + fmt(Number(y) * skyExpansion) + '"');
-        // Low-discrepancy positions avoid regular rows and duplicated star
-        // patterns. A shared sequence offset separates the layer populations.
-        const frac = x => x - Math.floor(x);
-        const extra = Array.from({ length: count }, (_, i) => {
-          const k = i + 1 + sequenceOffset,
-            sample = staticStars[Math.floor(frac(k * .618033989) * staticStars.length)][0],
-            x = fmt(1200 * frac(k * .754877666)),
-            y = fmt(500 * skyExpansion * frac(k * .569840296));
-          return sample.replace(/\bcx="[^"]+"/, 'cx="' + x + '"')
-            .replace(/\bcy="[^"]+"/, 'cy="' + y + '"')
-            .replace(/><\/circle>$/, '/>');
-        }).join('');
-        sequenceOffset += count;
-        // Near stars provide a readable focal layer; distant stars remain
-        // restrained. Grade the same opacity channel for static and live stars.
-        const gain = 1.12 + .18 * depth++,
-          grade = value => fmt(Math.min(1, Number(value) * gain));
-        return open + (extra + expanded)
-          .replace(/\bopacity="([\d.]+)"/g, (_, value) => 'opacity="' + grade(value) + '"')
-          .replace(/(attributeName="opacity" values=")([^"]+)"/g,
-            (_, prefix, values) => prefix + values.split(';').map(grade).join(';') + '"') + close;
-      });
-  }
-  // Preserve the integrated brightness of stars smaller than one logical
-  // screen pixel. Their individual twinkle is not resolved at reading size;
-  // larger stars and the existing parallax layers retain live motion.
-  function visibleStarMotion(field, w, h, mobile) {
-    const reading = PROFILE_TYPOGRAPHY.renderedWidth[mobile ? 'mobile' : 'desktop'];
-    const projection = (Math.max(w / 1200, h / 500) * reading) / w;
-    return field.replace(
-      /(<circle\b[^>]*\bdata-animated-star="1"[^>]*>)(<animate\b[^>]*attributeName="opacity"[^>]*\/>)(<\/circle>)/g,
-      (all, tag, animation, end) => {
-        const r = Number(tag.match(/\br="([\d.]+)"/)?.[1]);
-        if (!(2 * r * projection < 1)) return all;
-        const values = animation
-          .match(/\bvalues="([^"]+)"/)?.[1]
-          ?.split(';')
-          .map(Number);
-        if (!values?.length) return all;
-        const times =
-          animation
-            .match(/\bkeyTimes="([^"]+)"/)?.[1]
-            ?.split(';')
-            .map(Number) ?? values.map((_, i) => i / (values.length - 1));
-        const opacity = values
-          .slice(1)
-          .reduce((sum, v, i) => sum + ((v + values[i]) * (times[i + 1] - times[i])) / 2, 0);
-        return tag.replace(/\bopacity="[^"]+"/, 'opacity="' + opacity.toFixed(3) + '"') + end;
-      },
-    );
-  }
   async function hero(mobile, theme) {
     const w = mobile ? 680 : 1200,
       baseHeight = mobile ? 620 : 522,
@@ -370,29 +303,16 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
         .flat().map(([, y]) => heroDepth(y, bottom) - y))),
       top = extension(false),
       h = baseHeight + top + extension(true) + HERO_TIDE.skyExtension,
-      cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2,
-      skyScale = Math.max(w / 1200, baseHeight / 500),
-      skyHeight = h / skyScale,
-      skyExpansion = skyHeight / 500;
-    // Extend the original isotropic projection and redistribute artistic
-    // star centers without changing their radii.
-    const field = expandStarfield(starfield, skyExpansion);
+      cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2;
     const mask =
-      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><radialGradient id="atelierAmbient"><stop stop-color="#83B4E3" stop-opacity=".16"/><stop offset=".58" stop-color="#7199BD" stop-opacity=".05"/><stop offset="1" stop-color="#7199BD" stop-opacity="0"/></radialGradient></defs>';
+      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><radialGradient id="atelierAmbient"><stop stop-color="#071322" stop-opacity=".19"/><stop offset=".55" stop-color="#83B4E3" stop-opacity=".10"/><stop offset="1" stop-color="#7199BD" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
     let b =
-      cosmicDefs +
       mask +
       '<g><rect width="' +
       w +
       '" height="' +
       h +
-      '" fill="url(#atelierSky)"/>' + observedSky(w, h) + '<svg x="0" y="0" width="' +
-      w +
-      '" height="' +
-      h +
-      '" viewBox="0 0 1200 ' + fmt(skyHeight) + '" preserveAspectRatio="xMidYMid slice" opacity=".92">' +
-      visibleStarMotion(field, w, baseHeight, mobile) +
-      '</svg>' +
+      '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile) +
       heroMeteors(meteors, w, h);
     // Restore the old, mature lensed disk, now behind the natural embedding.
     const sc = mobile ? 0.46 : 0.58,
