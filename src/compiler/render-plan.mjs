@@ -77,7 +77,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
   }
   surface(signatures.brand,
     'hero',
-    [I.login, I.name, I.bio, sources.header],
+    [I.login, I.name, I.bio],
     (_locale, t, m) => identity.hero(m, t),
     null,
     null,

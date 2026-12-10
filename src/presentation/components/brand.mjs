@@ -24,29 +24,6 @@ import {
   surfaceFrame,
 } from '../svg/primitives.mjs';
 import { picture, centered, inlineFields, semanticItem } from '../readme/markup.mjs';
-// Reuse the existing mature animated astronomical field. Select only astronomical objects
-// and their definitions; the earlier identity layout is no longer a second presentation.
-function topLevel(source) {
-  const inner = source.slice(source.indexOf('>') + 1, source.lastIndexOf('</svg>'));
-  const tokens = /<(?:!--[\s\S]*?--|\/?[\w:][^>]*?)>/g;
-  let level = 0,
-    start = 0;
-  const children = [];
-  for (const m of inner.matchAll(tokens)) {
-    const tag = m[0];
-    if (tag.startsWith('<!--')) continue;
-    if (tag.startsWith('</')) {
-      level--;
-      if (level === 0) children.push(inner.slice(start, m.index + tag.length));
-    } else if (tag.endsWith('/>')) {
-      if (level === 0) children.push(tag);
-    } else {
-      if (level === 0) start = m.index;
-      level++;
-    }
-  }
-  return children;
-}
 // Keep the authored silhouette, palette and layout. Only a small traveling
 // deformation is superposed on the original two cubic Bezier contours.
 const HERO_TIDE = Object.freeze({
@@ -138,70 +115,74 @@ function heroHorizon(w, h, theme) {
         heroContour(w, h, edge, bottom, layer, color)).join('');
     }).join('') + '</g>';
 }
-function heroMeteors(templates, w, h) {
-  const fraction = (x) => x - Math.floor(x),
-    scale = w / 1200,
-    count = templates.length;
-  const tracks = Array.from({ length: count }, (_, i) => {
-    const sample = (k) => fraction((i + 0.5) * k);
-    const dx = w * (0.09 + 0.10 * sample(0.754877666)),
-      slope = 0.16 + 0.46 * sample(0.569840296),
-      dy = dx * slope;
-    const x = w * (0.025 + 0.72 * sample(0.618033989)),
-      y = h * 0.42 + (h * 0.46 - dy) * sample(0.414213562);
-    const period = 9 + 6 * sample(0.732050808),
-      phase = (period * (i + 0.5)) / count;
-    const time = fmt(period) + 's',
-      begin = '-' + fmt(phase) + 's',
-      original = templates[i % templates.length];
-    const tail = Number(original.match(/x2="-([\d.]+)"/)[1]) * scale *
-      (0.65 + .5 * sample(0.819172513));
-    return original
-      .replace(
-        /transform="translate\([^"]+\)" data-meteor="\d+"/,
-        'transform="translate(' + fmt(x) + ' ' + fmt(y) + ')" data-meteor="' + i + '"',
-      )
-      .replace(
-        /x2="-?[\d.]+" y2="-?[\d.]+"/,
-        'x2="' + fmt(-tail) + '" y2="' + fmt(-tail * slope) + '"',
-      )
-      .replace('stroke="#8ed8ff"', 'stroke="url(#atelierMeteor)"')
-      .replace('opacity=".82"', 'opacity="' + fmt(.50 + .20 * sample(0.414213562)) + '"')
-      .replace(
-        'values="0;0;.94;.64;0;0" keyTimes="0;.06;.10;.20;.30;1"',
-        'values="0;0;.82;.36;0;0" keyTimes="0;.04;.095;.25;.34;1"',
-      )
-      .replace(
-        /values="0 0;0 0;[\d.]+ [\d.]+;[\d.]+ [\d.]+" keyTimes="0;.08;.28;1"/,
-        'values="0 0;0 0;' +
-          fmt(dx) +
-          ' ' +
-          fmt(dy) +
-          ';' +
-          fmt(dx) +
-          ' ' +
-          fmt(dy) +
-          '" keyTimes="0;.04;.34;1"',
-      )
-      .replace(/dur="[\d.]+s"/g, 'dur="' + time + '"')
-      .replace(/begin="-?[\d.]+s"/g, 'begin="' + begin + '"');
-  });
-  return (
-    '<g data-hero-meteor-shower="viewport-adapted" data-meteor-count="' +
-    count +
+// A deterministic marked point process: isolated faint and bright events
+// plus clustered arrivals sharing a radiant, velocity and event clock.
+const meteorPopulation = Object.freeze([
+  { kind: 'faint', count: 7, members: 1, interval: [8, 14], lifetime: [1.9, 3.1], length: [.022, .052], opacity: [.20, .43], width: [.70, 1.05] },
+  { kind: 'bright', count: 3, members: 1, interval: [12, 19], lifetime: [1.5, 2.5], length: [.055, .095], opacity: [.58, .91], width: [1.20, 1.85] },
+  { kind: 'shower', count: 2, members: 4, interval: [24, 24], lifetime: [2.2, 3.5], length: [.026, .068], opacity: [.23, .66], width: [.65, 1.15] },
+]);
+function heroMeteors(w, h) {
+  const fraction = x => x - Math.floor(x),
+    mix = ([a, b], t) => a + (b - a) * t,
+    scale = Math.sqrt(w * h / (1200 * 617)),
+    tracks = [];
+  let index = 0;
+  for (const population of meteorPopulation) {
+    for (let event = 0; event < population.count; event++, index++) {
+      const k = index + .5,
+        sample = (axis) => fraction(k * axis),
+        period = mix(population.interval, sample(.732050808)),
+        lifetime = mix(population.lifetime, sample(.618033989)),
+        angle = mix([12, 37], sample(.569840296)) * (event % 3 === 2 ? -1 : 1),
+        distance = w * mix([.10, .23], sample(.754877666)),
+        start = (population.kind === 'shower' ? (event + .5) / population.count : fraction(k * .414213562)) * period,
+        x = w * mix([.06, .74], sample(.819172513)),
+        y = h * mix([.36, .78], sample(.645751311)),
+        active = lifetime / period,
+        peak = fmt(active * .18), decay = fmt(active * .70), end = fmt(active),
+        duration = fmt(period) + 's', begin = '-' + fmt(start) + 's';
+      const members = Array.from({ length: population.members }, (_, j) => {
+        const p = k + (j + 1) * .381966011,
+          s = axis => fraction(p * axis),
+          // Shared radiant, independently sampled streak length, width and
+          // intensity. Longitudinal offsets give a natural arrival cluster.
+          tail = w * mix(population.length, s(.754877666)),
+          opacity = mix(population.opacity, s(.618033989)),
+          width = scale * mix(population.width, s(.569840296)),
+          ox = j === 0 ? 0 : distance * (s(.414213562) - .5) * .48,
+          oy = j === 0 ? 0 : scale * (s(.732050808) - .5) * 64;
+        // A direct tapered path avoids an instance tree and additional
+        // transforms for each streak. All members share their event clock.
+        const x = fmt(ox - tail), neck = fmt(ox - tail * .045),
+          head = fmt(ox), mid = fmt(oy), a = fmt(oy - width / 2),
+          b = fmt(oy + width / 2);
+        return '<path opacity="' + fmt(opacity) + '" d="M' + x + ' ' + mid +
+          'L' + neck + ' ' + a + 'Q' + head + ' ' + a + ' ' + head + ' ' + mid +
+          'Q' + head + ' ' + b + ' ' + neck + ' ' + b + 'Z"/>';
+      }).join('');
+      tracks.push('<g data-meteor-kind="' + population.kind + '" data-meteor-members="' +
+        population.members + '" transform="translate(' + fmt(x) + ' ' + fmt(y) +
+        ') rotate(' + fmt(angle) + ')"><g opacity="0" fill="url(#atelierMeteor)">' +
+        '<animate data-hero-meteor-motion="true" attributeName="opacity" values="0;1;.65;0;0" keyTimes="0;' +
+        peak + ';' + decay + ';' + end + ';1" dur="' + duration + '" begin="' + begin +
+        '" repeatCount="indefinite"/><animateTransform data-hero-meteor-motion="true" attributeName="transform" type="translate" values="0 0;' +
+        fmt(distance) + ' 0;' + fmt(distance) + ' 0" keyTimes="0;' + end +
+        ';1" dur="' + duration + '" begin="' + begin + '" repeatCount="indefinite"/>' +
+        members + '</g></g>');
+    }
+  }
+  return '<g data-hero-meteor-shower="marked-cluster-process" data-meteor-count="' +
+    meteorPopulation.reduce((n, p) => n + p.count * p.members, 0) +
     '">' +
-    tracks.join('') +
-    '</g>'
-  );
+    tracks.join('') + '</g>';
 }
 // The astronomical cover intentionally retains its original cool spectrum.
 // Other domains use their own accents on neutral surfaces.
 
-export function createBrandRenderer(model, astronomy, rails) {
+export function createBrandRenderer(model, rails) {
   const { I } = model;
   const { identityRail, languageRail, navRail } = rails;
-  const old = topLevel(astronomy);
-  const meteors = old.filter((x) => /^<g\b[^>]*data-meteor=/.test(x));
   function hero(mobile, theme) {
     const w = mobile ? 680 : 1200,
       baseHeight = mobile ? 620 : 522,
@@ -211,7 +192,7 @@ export function createBrandRenderer(model, astronomy, rails) {
       h = baseHeight + top + extension(true) + HERO_TIDE.skyExtension,
       cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2;
     const mask =
-      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
+      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
     let b =
       mask +
       '<g><rect width="' +
@@ -219,7 +200,7 @@ export function createBrandRenderer(model, astronomy, rails) {
       '" height="' +
       h +
       '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile) +
-      heroMeteors(meteors, w, h);
+      heroMeteors(w, h);
     b += celestialObjects(w, cy, mobile);
     b +=
       '<g transform="translate(0 ' + top + ')"><ellipse cx="' +

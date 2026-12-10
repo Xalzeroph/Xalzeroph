@@ -49,11 +49,10 @@ export async function buildProfile(root) {
     console.log(JSON.stringify({ stage: name, seconds: (now - last) / 1000 }));
     last = now;
   };
-  const [snapshot, history, astronomy, signature, naiwaSignature, images, planSignature, producerDigests, runtime, traces, preparedWorld] =
+  const [snapshot, history, signature, naiwaSignature, images, planSignature, producerDigests, runtime, traces, preparedWorld] =
     await Promise.all([
       assets.readJson('profile-data.json'),
       assets.readText('data/profile/history.jsonl'),
-      assets.readText('assets/profile-header-dark.svg'),
       rendererSignature(new URL(import.meta.url), new Set([simulationModule.href]), modules),
       rendererSignature(simulationModule, undefined, modules),
       Promise.all(
@@ -91,7 +90,7 @@ export async function buildProfile(root) {
   );
   model.livingTraces = summarizeTraces(traces, snapshot.platform.temporal.date);
   const rails = createIdentityRails(model.I),
-    identity = createBrandRenderer(model, astronomy, rails),
+    identity = createBrandRenderer(model, rails),
     panels = createPanelRenderer(model, assets),
     native = createNativeRenderer(model);
   const contributionRoute = contributionScene(
@@ -105,7 +104,6 @@ export async function buildProfile(root) {
     file, compileReadme(locale, brands[locale], model, native, identity),
   ]);
   const sources = {
-    header: hash(astronomy),
     icons: hash(JSON.stringify(octiconPaths)),
     ...Object.fromEntries(images),
   };
