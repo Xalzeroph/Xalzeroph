@@ -127,10 +127,10 @@ function heroMeteors(w, h, scene) {
     mix = ([a, b], t) => a + (b - a) * t,
     scale = Math.sqrt(w * h / (1200 * 617)),
     tracks = [];
-  const { galaxy, hole, mobile } = scene,
+  const { galaxy, mobile } = scene,
     top = h * (mobile ? .40 : .39),
     bottom = h * .84;
-  // Score a complete path by its closest approach to each focal region.
+  // Score a complete path by its closest approach to the shared nuclear region.
   // Elliptical distance is evaluated in normalized coordinates.
   const clearance = (x, y, dx, dy, focus, rx, ry) => {
     const a = (x - focus.x) / rx, b = (y - focus.y) / ry,
@@ -164,10 +164,8 @@ function heroMeteors(w, h, scene) {
       for (let j = 0; j < candidates; j++) {
         const px = mix([left, right], fraction(sample(.819172513) + j * .618033989)),
           py = mix([upper, lower], fraction(sample(.645751311) + j * .414213562)),
-          score = Math.min(
-            clearance(px, py, dx, dy, galaxy, galaxy.diameter * .37, galaxy.diameter * galaxy.inclination * .37),
-            clearance(px, py, dx, dy, hole, hole.width * .56, hole.height * .65)
-          );
+          score = clearance(px, py, dx, dy, galaxy,
+            galaxy.diameter * .37, galaxy.diameter * galaxy.inclination * .37);
         if (score > best) { best = score; x = px; y = py; }
       }
       const gain = population.kind === 'faint' ? 1 : .72 + .28 * Math.min(1, best);
