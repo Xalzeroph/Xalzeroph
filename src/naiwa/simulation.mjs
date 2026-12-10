@@ -228,7 +228,7 @@ export async function compileNaiwaWorld(
             const name =
               entry.transport === 'full'
                 ? v.name
-                : projectedName(entry, file, viewport, theme, [w, h, geometry.size, ledge]);
+                : projectedName(entry, file, viewport, theme, [w, h, size, ledge]);
             const anchor = svg.match(/data-naiwa-home-x="([^"]+)" data-naiwa-home-y="([^"]+)"/);
             const home =
               chapterHome ?? (anchor ? pose(Number(anchor[1]), Number(anchor[2]), 0, 1) : null);
@@ -241,7 +241,7 @@ export async function compileNaiwaWorld(
               svg,
               w,
               h,
-              size: geometry.size,
+              size,
               ledge,
               home,
               role,

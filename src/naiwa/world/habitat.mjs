@@ -268,7 +268,6 @@ function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFra
     }
   }
   return {
-    size,
     scale,
     inset,
     cut,
@@ -300,13 +299,8 @@ export function createHabitatProjector(envelope, unit, crawlSpan) {
       contract = habitatContract(svg);
       contracts.set(source, contract);
     }
-    if (contract.role && !partialFrame) {
-      const { inset, cut } = contract.contour ?? frameContour(w, h, contract.role, true);
-      const span = Math.min(w, h) - 2 * (inset + cut);
-      // Full-sized native footage must fit even through a corner. Scale the
-      // habitat, not the individual actor, only where the native gait fits.
-      if (span >= crawlSpan) size = Math.min(size, unit * span / crawlSpan);
-    }
+    // The authored reading-size policy is the only actor size authority.
+    // Habitat dimensions affect reachability, never physical body scale.
     const key = JSON.stringify([contract, w, h, size, ledge, partialFrame]);
     let geometry = geometries.get(key);
     if (!geometry) {
