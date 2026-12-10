@@ -138,6 +138,10 @@ function qualifyScene(svg, prefix, textureIds) {
     if (!names.has(id)) names.set(id, prefix + id);
   const lookup = (id) => names.get(id) ?? id;
   return svg
+    // SMIL numbers do not require the redundant integer zero before a decimal.
+    // Keep the exact time lattice; no animation sampling or timing is changed.
+    .replace(/\bkeyTimes="([^"]+)"/g, (_, value) =>
+      'keyTimes="' + value.replace(/(^|;)0\./g, '$1.') + '"')
     .replace(/(\bid=")([^"]+)"/g, (_, a, id) => a + lookup(id) + '"')
     .replace(/((?:\bxlink:)?\bhref="#)([^"]+)"/g, (_, a, id) => a + lookup(id) + '"')
     .replace(/<animate\b[^>]*\battributeName="href"[^>]*>/g, (tag) =>
@@ -199,7 +203,7 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload, reduced 
       if (liveTextures && !liveTextures.has(id)) return '';
       assets.generated.add(file);
       const key = [file, width, height].join('|'),
-        sharedId = shared.get(key)?.id ?? 'texture-' + shared.size.toString(36);
+        sharedId = shared.get(key)?.id ?? 'nt-' + shared.size.toString(36);
       textureIds.set(id, sharedId);
       own.add(key);
       if (!shared.has(key)) shared.set(key, { id: sharedId, file, width, height });
