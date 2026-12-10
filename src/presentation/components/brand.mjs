@@ -53,7 +53,7 @@ const HERO_TIDE = Object.freeze({
   period: 8,
   amplitude: 3,
   layerPhase: .32,
-  temporalError: .075,
+  temporalError: .02,
 });
 const heroFoot = (w, h) => ({ x: w * .49, y: h - 27 });
 function heroEdge(w, h, bottom) {
@@ -75,22 +75,33 @@ function heroWave(w, h, edge, bottom, layer) {
     tau = 2 * Math.PI,
     direction = bottom ? 1 : -1,
     offset = -gap * layer;
-  // The phase propagates across the original contour. Its value and
-  // spatial derivative deform the handles together, preserving C1 joins.
-  const control = ([x, y], knot) => ({
-    x: fmt(w * x), y: y + offset, knot, tangent: (x - knot) * tau,
-  });
+  // The outermost authored band controls the shared deformation envelope.
+  // Near a shallow edge, d/sqrt(d²+scale²) reduces motion continuously;
+  // elsewhere the original traveling field retains nearly its full strength.
+  // Differentiate that same envelope along the authored Bezier handles.
+  const reserve = 2 * gap,
+    depths = new Map(edge.flatMap(s => [s[0], s[3]]).map(([x, y]) => [x, y - reserve]));
+  const control = ([x, y], knot) => {
+    const d = depths.get(knot), norm = Math.hypot(d, reserve),
+      envelope = d / norm,
+      derivative = reserve * reserve / (norm * norm * norm);
+    return {
+      x: fmt(w * x), y: y + offset, knot,
+      a: envelope + (y - d - reserve) * derivative,
+      b: (x - knot) * tau * envelope,
+    };
+  };
   const first = control(edge[0][0], edge[0][0][0]),
     segments = edge.map(([a, b, c, d]) =>
       [control(b, a[0]), control(c, d[0]), control(d, d[0])]),
     outside = bottom ? h : 0;
-  const curvature = amplitude * Math.max(1,
-    ...segments.flat().map(p => Math.hypot(1, p.tangent)));
+  const curvature = amplitude * Math.max(Math.hypot(first.a, first.b),
+    ...segments.flat().map(p => Math.hypot(p.a, p.b)));
   const steps = Math.ceil(tau * Math.sqrt(curvature / (8 * temporalError)));
   const path = phase => {
-    const point = ({ x, y, knot, tangent }) => {
-      const a = tau * knot + direction * phase + layer * layerPhase;
-      const d = phase === null ? 0 : amplitude * (Math.sin(a) + tangent * Math.cos(a));
+    const point = ({ x, y, knot, a, b }) => {
+      const phaseAt = tau * knot + direction * phase + layer * layerPhase;
+      const d = phase === null ? 0 : amplitude * (a * Math.sin(phaseAt) + b * Math.cos(phaseAt));
       return x + ' ' + fmt(bottom ? h - y - d : y + d);
     };
     const [head, ...tail] = segments;
