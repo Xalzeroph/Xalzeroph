@@ -4,6 +4,7 @@ import { NAIWA_LIGHTING } from '../../presentation/visual-policy.mjs';
 import { hash } from '../../core/hash.ts';
 import { compileAnimationTrack, motionTracks, roundSeconds } from '../motion/timeline.ts';
 import { footageFrames, sampleMotionFootage } from '../motion/sampling.mjs';
+import { heroSurfaceContact } from '../motion/surface-contact.mjs';
 
 // The frame rectangle is a native SVG viewport. Its one-to-one viewBox
 // preserves atlas coordinates and avoids a separately resolved clip resource.
@@ -151,13 +152,13 @@ export const actorClips = (actors) => [
 
 // The animation program depends on the physical scale and actual segments,
 // not on the artwork or appearance. Compile it once for equivalent views.
-function compileActorProgram(size, actors, duration, manifest, motion, wardrobe) {
+function compileActorProgram(size, actors, duration, manifest, motion, wardrobe, contact) {
   const scale = size / manifest.unit;
   const shadows = [], textures = new Map();
   const body = actors
     .map((a) => {
       const { runs, actions } = sampleMotionFootage(a.segments, manifest, motion),
-        m = motionTracks(a.segments, duration),
+        m = motionTracks(contact && a.anchored ? contact.project(a.segments, a.phase) : a.segments, duration),
         used = new Map(),
         samples = [], visible = [], shade = [];
       const role = a.role ?? a.attire ?? 'native';
@@ -221,13 +222,14 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe)
   if (anchored) {
     const idleFrame = manifest.clips.idle_belly.sequence[0];
     const c = wardrobe[anchored.role ?? anchored.attire ?? 'native']?.idle_belly?.get(idleFrame) ?? manifest.clips.idle_belly,
-      p = anchored.segments[0].from,
+      p = contact ? contact.sample(anchored.segments[0].from, 0, true) : anchored.segments[0].from,
       cell = frameCell(
         c,
         idleFrame,
         manifest.frames[manifest.clips.idle_belly.file],
       );
-    const transform = 'translate(' + fmt(p.x) + ' ' + fmt(p.y) + ') scale(' + scale + ')';
+    const transform = 'translate(' + fmt(p.x) + ' ' + fmt(p.y) + ')' +
+      (contact ? ' rotate(' + fmt(p.angle) + ')' : '') + ' scale(' + scale + ')';
     textures.set(c.file, c);
     const idle = manifest.clips.idle_belly;
     const shadow = shadowEllipse(manifest.frames[idle.file][idle.sequence[0]], idle.rasterScale);
@@ -260,9 +262,12 @@ export async function renderActorOverlay(
   wardrobe,
   persistTexture,
 ) {
+  const contact = heroSurfaceContact(svg, duration);
+  if (contact) svg = contact.synchronize(svg);
   const key = JSON.stringify([
     s.size,
     duration,
+    contact ? hash(contact.signature) : null,
     actors,
     Object.entries(wardrobe).map(([role, clips]) => [
       role,
@@ -272,7 +277,7 @@ export async function renderActorOverlay(
     ]),
   ]);
   if (!programs.has(key))
-    programs.set(key, compileActorProgram(s.size, actors, duration, manifest, motion, wardrobe));
+    programs.set(key, compileActorProgram(s.size, actors, duration, manifest, motion, wardrobe, contact));
   const { body, shadows, still, stillShadow, textures } = programs.get(key);
   const images = await Promise.all(
     [...textures].map(

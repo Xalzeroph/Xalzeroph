@@ -96,7 +96,8 @@ function heroContour(w, h, edge, bottom, layer, color) {
     states = Array.from({ length: steps }, (_, i) =>
       heroWave(w, h, edge, bottom, layer, i * 2 * Math.PI / steps));
   states.push(states[0]);
-  return '<path d="' + heroWave(w, h, edge, bottom, layer, null) + '" fill="' + color +
+  return '<path' + (bottom && layer === 0 ? ' data-hero-contact="true"' : '') +
+    ' d="' + heroWave(w, h, edge, bottom, layer, null) + '" fill="' + color +
     '"><animate data-hero-wave="true" attributeName="d" values="' + states.join(';') +
     '" calcMode="linear" dur="12s" repeatCount="indefinite"/></path>';
 }
