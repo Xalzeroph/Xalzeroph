@@ -1,5 +1,5 @@
 {
-  "encoder": "d8a27028319c123e432d60b27e7db66d67ad4df2810c3fb85f3713efb594c215",
+  "encoder": "9760f049cebda87877c7c63988fc62b07ac68ac680fb844a452b4d7d63709643",
   "files": {
     "composition-dark.png|desktop": {
       "source": "08479b2e3e059aaf957add225c6d888cd1f8804e360d035b928108e9f849ca6e",
@@ -43,50 +43,6 @@
       "deliverySize": [
         659,
         448
-      ]
-    },
-    "hero-art-dark.png|desktop": {
-      "source": "e66a77992f8f70a9212ab53dfe4891484795d2ac02d021c067c76fabb25bf896",
-      "file": "artwork-raster-50b577b42f5b160fb4bedfbbfb13ab87418a8261e3165b5da4cf04384bd432de.webp",
-      "mime": "image/webp",
-      "sourcePixels": 921600,
-      "deliveryPixels": 277290,
-      "deliverySize": [
-        790,
-        351
-      ]
-    },
-    "hero-art-dark.png|mobile": {
-      "source": "e66a77992f8f70a9212ab53dfe4891484795d2ac02d021c067c76fabb25bf896",
-      "file": "artwork-raster-7b7065e151350b3417473bf30ea8a67e34b10b0f0c74c029725963b764703f30.webp",
-      "mime": "image/webp",
-      "sourcePixels": 921600,
-      "deliveryPixels": 154580,
-      "deliverySize": [
-        590,
-        262
-      ]
-    },
-    "hero-art-light.png|desktop": {
-      "source": "a6636c92682f471b1e9e06a70b87c80598dd0f033d7ba1b019f71605c7fa3a1c",
-      "file": "artwork-raster-50b577b42f5b160fb4bedfbbfb13ab87418a8261e3165b5da4cf04384bd432de.webp",
-      "mime": "image/webp",
-      "sourcePixels": 921600,
-      "deliveryPixels": 277290,
-      "deliverySize": [
-        790,
-        351
-      ]
-    },
-    "hero-art-light.png|mobile": {
-      "source": "a6636c92682f471b1e9e06a70b87c80598dd0f033d7ba1b019f71605c7fa3a1c",
-      "file": "artwork-raster-7b7065e151350b3417473bf30ea8a67e34b10b0f0c74c029725963b764703f30.webp",
-      "mime": "image/webp",
-      "sourcePixels": 921600,
-      "deliveryPixels": 154580,
-      "deliverySize": [
-        590,
-        262
       ]
     }
   }
