@@ -434,7 +434,7 @@ export function documentDistances(markup, entries, turnTime) {
 // The ordered physical boundary is one path (open ledge) or one cycle
 // (closed frame). Portals and home anchors are endpoint constraints on
 // the same walk; all travel and behavior nodes use the same vocabulary.
-export function directedRoute(surface, descending, random, meeting, identity, anchor = null, cover = false) {
+export function directedRoute(surface, descending, random, meeting, identity, anchor = null) {
   if (meeting) descending = meeting.side === 'right';
   const { w, h, geometry: g } = surface;
   const side = descending ? 'right' : 'left',
@@ -474,25 +474,39 @@ export function directedRoute(surface, descending, random, meeting, identity, an
     nodes.push({ kind, from: current, to, ...(gaze === undefined ? {} : { gaze }) });
     current = to;
   };
-  const direction = (from, to) => closed ? (random() < .5 ? -1 : 1) :
-    Math.sign(to - from) || 1;
-  const first = direction(entry, target),
-    last = closed && (cover || random() < .5) ? first : direction(target, exit);
+  // Both endpoint constraints sample the same physical walk. Long
+  // detours compete with local exploration according to distance in
+  // body lengths, rather than a fair coin between short and long arcs.
+  const lengths = [0];
+  for (let i = 0; i < rail.length; i++) {
+    const a = rail[i], b = rail[(i + 1) % rail.length];
+    lengths.push(lengths[i] + Math.hypot(b.x - a.x, b.y - a.y));
+  }
+  const perimeter = lengths.at(-1);
+  const direction = (from, to) => {
+    if (!closed || from === to) return Math.sign(to - from) || 1;
+    const forward = (lengths[to] - lengths[from] + perimeter) % perimeter;
+    const backward = perimeter - forward;
+    const mass = distance => 1 / (1 + distance / surface.size);
+    const a = mass(forward), b = mass(backward);
+    return random() * (a + b) < a ? 1 : -1;
+  };
+  const first = direction(entry, target), last = direction(target, exit);
   const startFace = anchor ? first : portalStart.face;
   if (anchor) current = { ...start, face: startFace };
   else step('move', { ...rail[entry], face: portalStart.face });
-  const walk = (to, dir, full = false) => {
+  const walk = (to, dir) => {
     if (!closed) dir = Math.sign(to - index) || dir;
     if (current.face !== dir) step('corner', { ...current, face: dir });
     let count = (dir > 0 ? to - index : index - to);
-    if (closed) count = (count + rail.length) % rail.length || (full ? rail.length : 0);
+    if (closed) count = (count + rail.length) % rail.length;
     for (let i = 0; i < count; i++) {
       index = (index + dir + rail.length) % rail.length;
       const point = { ...rail[index], face: dir };
       step(current.angle === point.angle ? 'move' : 'corner', point);
     }
   };
-  walk(target, first, Boolean(closed && cover && entry === target));
+  walk(target, first);
   if (floor) step('perch', { ...current, face: last }, floor.gaze);
   walk(exit, last);
   if (!anchor) {

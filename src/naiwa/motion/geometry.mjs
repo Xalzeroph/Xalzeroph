@@ -111,6 +111,15 @@ function solveCorner(from, to, clip, scale) {
     reach = Math.max(0, reach);
     return [best[0] + reach * down[0], best[1] + reach * down[1]];
   };
+  // The tangent intersection is the control point of a quadratic
+  // approach: straight rails enter and leave with the matching tangent.
+  // Project that continuous reference into the same contact constraints.
+  const [nx, ny] = normals[0], [mx, my] = normals[2],
+    det = nx * my - ny * mx,
+    A = dot(normals[0], a), B = dot(normals[2], b);
+  const control = Math.abs(det) > 1e-12
+    ? [(A * my - ny * B) / det, (nx * B - A * mx) / det]
+    : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const radius = Math.max(...clip.contactHull.map(([x, y]) => Math.hypot(x, y)));
   // The interpolation error of a rotating point is bounded by half a source texel.
   const step = Math.sqrt(4 / (clip.rasterScale * radius)) / rad;
@@ -118,7 +127,8 @@ function solveCorner(from, to, clip, scale) {
   return Array.from({ length: count + 1 }, (_, i) => {
     const u = i / count, angle = from.angle + (to.angle - from.angle) * u;
     const [x, y] = i === 0 ? a : i === count ? b : project(
-      [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u], planes(angle), angle,
+      [0, 1].map(k => (1 - u) ** 2 * a[k] + 2 * u * (1 - u) * control[k] + u * u * b[k]),
+      planes(angle), angle,
     );
     return { x, y, angle, face: i === count ? to.face : from.face };
   });

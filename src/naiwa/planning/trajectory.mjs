@@ -152,14 +152,21 @@ export function planMotionTimeline(
         } else {
           const path = turns.get(raw);
           if (path) {
+            // Advance on the actual contact path with an eased arc-length
+            // clock. A quarter-turn takes at least one native gait cycle;
+            // the angular rate and translation remain coupled.
+            const length = [0];
             for (let i = 1; i < path.length; i++) {
               const a = path[i - 1], b = path[i];
-              const duration = Math.hypot(
+              length.push(length.at(-1) + Math.hypot(
                 Math.hypot(b.x - a.x, b.y - a.y) / (s.size * speed),
                 Math.abs(b.angle - a.angle) * model.turnTime / 90,
-              );
-              add(s, 'crawl', a, b, duration, true);
+              ));
             }
+            const arc = length.at(-1), total = Math.max(model.gaitPeriod, arc * Math.PI / 2);
+            const time = d => total * Math.acos(Math.max(-1, Math.min(1, 1 - 2 * d / arc))) / Math.PI;
+            for (let i = 1; i < path.length; i++)
+              add(s, 'crawl', path[i - 1], path[i], time(length[i]) - time(length[i - 1]), true);
           } else add(s, 'crawl', n.from, n.to, model.turnTime, true);
         }
       } else {
@@ -182,10 +189,10 @@ export function planMotionTimeline(
       }
     }
   };
-  const anchoredWalk = (cover = false) => {
+  const anchoredWalk = () => {
     const s = plan[0], idle = { ...residentHome.home, face: 1 };
     play(s, 'idle_belly', idle);
-    const route = directedRoute(s, random() < .5, random, meetings.get(s.name), identity, idle, cover);
+    const route = directedRoute(s, random() < .5, random, meetings.get(s.name), identity, idle);
     if (route.nodes.length) {
       add(s, 'crawl_down', idle, route.start, clips.crawl_down.duration);
       visit(s, route.nodes);
@@ -193,7 +200,7 @@ export function planMotionTimeline(
     }
     settle(s, idle);
   };
-  if (residentHome) anchoredWalk(true);
+  if (residentHome) anchoredWalk();
   else {
     for (const { s, nodes, gap, portal } of circuit(
       walkPlan,
