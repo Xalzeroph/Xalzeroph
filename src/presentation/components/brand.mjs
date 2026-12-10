@@ -1,4 +1,5 @@
 import { octicon } from '../icons/render.mjs';
+import { observedSky } from './observed-sky.mjs';
 import { PROFILE_TYPOGRAPHY, artworkBox } from '../visual-policy.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
@@ -140,20 +141,21 @@ function heroHorizon(w, h, theme) {
 function heroMeteors(templates, w, h) {
   const fraction = (x) => x - Math.floor(x),
     scale = w / 1200,
-    count = templates.length * (w / h > 1.5 ? 4 : 3);
+    count = templates.length;
   const tracks = Array.from({ length: count }, (_, i) => {
     const sample = (k) => fraction((i + 0.5) * k);
-    const dx = w * (0.13 + 0.1 * sample(0.754877666)),
-      slope = 0.27 + 0.16 * sample(0.569840296),
+    const dx = w * (0.09 + 0.10 * sample(0.754877666)),
+      slope = 0.16 + 0.46 * sample(0.569840296),
       dy = dx * slope;
     const x = w * (0.025 + 0.72 * sample(0.618033989)),
-      y = h * 0.065 + (h * 0.81 - dy) * sample(0.414213562);
-    const period = 8.4 + 3.6 * sample(0.732050808),
+      y = h * 0.42 + (h * 0.46 - dy) * sample(0.414213562);
+    const period = 9 + 6 * sample(0.732050808),
       phase = (period * (i + 0.5)) / count;
     const time = fmt(period) + 's',
       begin = '-' + fmt(phase) + 's',
       original = templates[i % templates.length];
-    const tail = Number(original.match(/x2="-([\d.]+)"/)[1]) * scale;
+    const tail = Number(original.match(/x2="-([\d.]+)"/)[1]) * scale *
+      (0.65 + .5 * sample(0.819172513));
     return original
       .replace(
         /transform="translate\([^"]+\)" data-meteor="\d+"/,
@@ -163,10 +165,10 @@ function heroMeteors(templates, w, h) {
         /x2="-?[\d.]+" y2="-?[\d.]+"/,
         'x2="' + fmt(-tail) + '" y2="' + fmt(-tail * slope) + '"',
       )
-      .replace('opacity=".82"', 'opacity=".72"')
+      .replace('opacity=".82"', 'opacity="' + fmt(.50 + .20 * sample(0.414213562)) + '"')
       .replace(
         'values="0;0;.94;.64;0;0" keyTimes="0;.06;.10;.20;.30;1"',
-        'values="0;0;.82;.62;0;0" keyTimes="0;.035;.12;.72;.90;1"',
+        'values="0;0;.82;.36;0;0" keyTimes="0;.04;.095;.25;.34;1"',
       )
       .replace(
         /values="0 0;0 0;[\d.]+ [\d.]+;[\d.]+ [\d.]+" keyTimes="0;.08;.28;1"/,
@@ -178,7 +180,7 @@ function heroMeteors(templates, w, h) {
           fmt(dx) +
           ' ' +
           fmt(dy) +
-          '" keyTimes="0;.035;.90;1"',
+          '" keyTimes="0;.04;.34;1"',
       )
       .replace(/dur="[\d.]+s"/g, 'dur="' + time + '"')
       .replace(/begin="-?[\d.]+s"/g, 'begin="' + begin + '"');
@@ -292,8 +294,9 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   const { identityRail, languageRail, navRail } = rails;
   const old = topLevel(astronomy);
   const cosmicDefs = old.find((x) => x.startsWith('<defs')) || '<defs/>';
-  const cosmic = old.filter((x) =>
-    /^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x));
+  // The NASA map replaces the previous illustrative diffuse and galaxy
+  // layers. The original vector stars remain as the artistic parallax field.
+  const starfield = old.find(x => /^<g\b[^>]*data-animated-starfield=/.test(x)) || '';
   const meteors = old.filter((x) => /^<g\b[^>]*data-meteor=/.test(x));
   const hole = blackHoleOrbit(old.find((x) => /^<g\b[^>]*data-black-hole-core=/.test(x)) || '');
   // Keep the original three parallax layers and their native stars. Extend
@@ -301,7 +304,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   // Extra stars are static within their moving layer, not extra SMIL clocks.
   const starDensity = 1.45;
   function expandStarfield(group, skyExpansion) {
-    let sequenceOffset = 0;
+    let sequenceOffset = 0, depth = 0;
     return group.replace(/(<g data-star-layer="[^"]+">)([\s\S]*?)(<\/g>)/g,
       (_, open, layer, close) => {
         const stars = [...layer.matchAll(/<circle\b[^>]*>[\s\S]*?<\/circle>/g)];
@@ -322,7 +325,14 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
             .replace(/><\/circle>$/, '/>');
         }).join('');
         sequenceOffset += count;
-        return open + extra + expanded + close;
+        // Near stars provide a readable focal layer; distant stars remain
+        // restrained. Grade the same opacity channel for static and live stars.
+        const gain = 1.12 + .18 * depth++,
+          grade = value => fmt(Math.min(1, Number(value) * gain));
+        return open + (extra + expanded)
+          .replace(/\bopacity="([\d.]+)"/g, (_, value) => 'opacity="' + grade(value) + '"')
+          .replace(/(attributeName="opacity" values=")([^"]+)"/g,
+            (_, prefix, values) => prefix + values.split(';').map(grade).join(';') + '"') + close;
       });
   }
   // Preserve the integrated brightness of stars smaller than one logical
@@ -364,13 +374,11 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       skyScale = Math.max(w / 1200, baseHeight / 500),
       skyHeight = h / skyScale,
       skyExpansion = skyHeight / 500;
-    // Extend the original isotropic projection. Redistribute star centers
-    // without changing radii; translate the other astronomical layers.
-    const field = cosmic.map(group => group.startsWith('<g data-animated-starfield=')
-      ? expandStarfield(group, skyExpansion)
-      : '<g transform="translate(0 ' + fmt((skyHeight - 500) / 2) + ')">' + group + '</g>').join('');
+    // Extend the original isotropic projection and redistribute artistic
+    // star centers without changing their radii.
+    const field = expandStarfield(starfield, skyExpansion);
     const mask =
-      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
+      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><radialGradient id="atelierAmbient"><stop stop-color="#83B4E3" stop-opacity=".16"/><stop offset=".58" stop-color="#7199BD" stop-opacity=".05"/><stop offset="1" stop-color="#7199BD" stop-opacity="0"/></radialGradient></defs>';
     let b =
       cosmicDefs +
       mask +
@@ -378,7 +386,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       w +
       '" height="' +
       h +
-      '" fill="url(#atelierSky)"/><svg x="0" y="0" width="' +
+      '" fill="url(#atelierSky)"/>' + observedSky(w, h) + '<svg x="0" y="0" width="' +
       w +
       '" height="' +
       h +
@@ -390,7 +398,12 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     const sc = mobile ? 0.46 : 0.58,
       hx = w * 0.18 - 840 * sc,
       hy = cy - 250 * sc;
-    b +=
+    // A broad, low-energy halo integrates the authored objects into the
+    // real diffuse field without filters or per-frame raster operations.
+    const ambient = (x, y, rx, ry) => '<ellipse data-hero-ambient="true" cx="' +
+      fmt(x) + '" cy="' + fmt(y) + '" rx="' + fmt(rx) + '" ry="' + fmt(ry) +
+      '" fill="url(#atelierAmbient)"/>';
+    b += ambient(w * .18, cy, w * .16, w * .09) +
       '<g transform="translate(' +
       fmt(hx) +
       ' ' +
@@ -402,7 +415,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       '</g>';
     const art = await assets.png('hero-art', theme, mobile ? 'mobile' : 'desktop'),
       [artWidth, artHeight] = artworkBox('hero-art', w, mobile);
-    b +=
+    b += ambient(w / 2, cy + (mobile ? 8 : 30), artWidth * .62, artHeight * .68) +
       '<image data-hero-art="single-spiral-manifold" x="' +
       fmt((w - artWidth) / 2) +
       '" y="' +
@@ -437,7 +450,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     });
     b +=
       '<path d="M' +
-      fmt(w * 0.19) +
+      fmt(w * 0.24) +
       ' ' +
       fmt(nameY + 20) +
       ' Q' +
@@ -445,10 +458,10 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       ' ' +
       fmt(nameY + 50) +
       ' ' +
-      fmt(w * 0.82) +
+      fmt(w * 0.76) +
       ' ' +
       fmt(nameY + 9) +
-      '" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".62"/>';
+      '" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".48"/>';
     const bio = I.bio || 'Finding structure. Building systems.';
     b += fitText(w / 2, nameY + (mobile ? 72 : 59), bio,
       ty.body, '#E2EAF3', w * .88, { anchor: 'middle', family: serif });

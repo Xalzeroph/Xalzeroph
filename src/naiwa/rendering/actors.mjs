@@ -87,12 +87,14 @@ function shadowMarkup(samples, duration) {
     rx + ' ' + ry + ')">' + scaling + '</circle></g>';
 }
 
-const shadowGradient = (theme) =>
-  '<radialGradient id="naiwa-penumbra" cx=".5" cy=".72" r=".5" fx=".5" fy=".72">' +
-  '<stop offset="0" stop-color="#000" stop-opacity="' + NAIWA_LIGHTING[theme] + '"/>' +
-  '<stop offset=".42" stop-color="#000" stop-opacity="' +
+const shadowGradient = (theme, contact) => {
+  const color = contact ? '#071326' : '#000';
+  return '<radialGradient id="naiwa-penumbra" cx=".5" cy=".72" r=".5" fx=".5" fy=".72">' +
+  '<stop offset="0" stop-color="' + color + '" stop-opacity="' + NAIWA_LIGHTING[theme] + '"/>' +
+  '<stop offset=".42" stop-color="' + color + '" stop-opacity="' +
   fmt(NAIWA_LIGHTING[theme] * 0.58) +
-  '"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>';
+  '"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></radialGradient>';
+};
 
 
 const framePosition = (c) => frameNumber(c[4]) + ' ' + frameNumber(c[5]);
@@ -307,7 +309,7 @@ export async function renderActorOverlay(
   const shadowLayer = (content) => shadowClip
     ? '<g clip-path="url(#naiwa-shadow-rail)">' + content + '</g>'
     : content;
-  const defs = '<defs>' + shadowGradient(theme) + shadowClip + images.join('') + '</defs>';
+  const defs = '<defs>' + shadowGradient(theme, contact) + shadowClip + images.join('') + '</defs>';
   return svg.replace(
     /<\/svg>\s*$/,
     defs +
