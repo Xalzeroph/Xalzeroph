@@ -236,14 +236,16 @@ function habitatContract(svg) {
   const contour = rect
     ? { inset: numeric('x') + stroke, cut: Math.max(0, numeric('rx') - stroke) }
     : null;
-  return { role, contour, marks: [...svg.matchAll(/\bdata-naiwa-interest-x="([\d.]+)"/g)]
+  const tideFloor = svg.includes('data-hero-contact="true"')
+    ? Number(svg.match(/data-naiwa-home-y="([^"]+)"/)[1]) : null;
+  return { role, contour, tideFloor, marks: [...svg.matchAll(/\bdata-naiwa-interest-x="([\d.]+)"/g)]
     .map(match => Number(match[1])) };
 }
 
 function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFrame) {
   const { role, marks } = contract;
   const { inset, cut } = contract.contour ?? frameContour(w, h, role, true);
-  const floor = ledge ?? h - inset,
+  const floor = contract.tideFloor ?? ledge ?? h - inset,
     scale = size / unit;
   const halfWidth = envelope.halfWidth * scale,
     height = envelope.height * scale,
@@ -277,6 +279,7 @@ function habitatGeometry(contract, w, h, size, envelope, unit, ledge, partialFra
     ledge,
     ceiling: inset,
     framed: Boolean(role) && !partialFrame,
+    tide: contract.tideFloor !== null,
     interests: [...interests.values()].map(v=>v.sum/v.count).sort((a,b)=>a-b),
   };
 }

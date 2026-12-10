@@ -313,7 +313,7 @@ export function planMotionTimeline(
       const portal = portals.at(-1),
         from = index.get(portal.from),
         to = index.get(portal.to);
-      const pool = domain.filter((s) => s.name !== portal.from && s.name !== portal.to && !s.home);
+      const pool = domain.filter((s) => s.name !== portal.from && s.name !== portal.to);
       if (!pool.length) break;
       const feasible = [];
       for (const s of pool) {

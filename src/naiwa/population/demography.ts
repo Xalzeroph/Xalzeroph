@@ -11,9 +11,12 @@ interface Habitat {
 
 /** Grand-canonical occupation odds with stochastic population rounding. */
 export function derivePopulation(surfaces: readonly Habitat[], random: RandomSource) {
-  const eligible = surfaces.filter((surface) => surface.entry.primary && !surface.home);
+  const primary = surfaces.filter((surface) => surface.entry.primary);
+  // A resident already contributes to population density. This is not a
+  // route restriction: every primary habitat remains open to explorers.
+  const vacant = primary.filter((surface) => !surface.home);
   const residents = surfaces.filter((surface) => surface.home).length;
-  const probabilities = eligible.map((surface) => {
+  const probabilities = vacant.map((surface) => {
     const length = Math.max(surface.w, surface.h);
     const accessible = length / (length + 2 * surface.geometry.radius);
     const odds = accessible * Math.exp(surface.activity.rank - 0.5);
@@ -21,8 +24,8 @@ export function derivePopulation(surfaces: readonly Habitat[], random: RandomSou
   });
   const expected = probabilities.reduce((sum, p) => sum + p, 0);
   const explorers = Math.min(
-    eligible.length,
-    Math.max(eligible.length ? 1 : 0, Math.floor(expected) + (random() < expected % 1 ? 1 : 0)),
+    primary.length,
+    Math.max(primary.length ? 1 : 0, Math.floor(expected) + (random() < expected % 1 ? 1 : 0)),
   );
   return {
     count: residents + explorers,

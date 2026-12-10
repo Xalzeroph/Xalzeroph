@@ -73,7 +73,9 @@ export function reservations(route, phase, total, policy) {
       if (b - a < EPS) return;
       const start = mod(a - phase, total),
         dt = b - a;
-      const raw = policy.envelopes.get(Boolean(route.role)).get(v.clip),
+      // A tide deforms the common rail for residents and visitors alike.
+      // Reuse the existing padded contact envelope for every tide actor.
+      const raw = policy.envelopes.get(Boolean(route.role) || s.geometry.tide === true).get(v.clip),
         scale = s.size / policy.unit,
         face = visualFacing(v);
       const envelope = orientationEnvelope(raw, face, p.angle, q.angle);

@@ -1,5 +1,5 @@
-/** Project resident contact onto the authored, native SVG contour and its clock. */
-export function heroSurfaceContact(svg, duration) {
+/** Map the shared habitat rail and its side approaches to the native tide. */
+export function heroSurfaceContact(svg, duration, floor, height) {
   const contour = svg.match(/<path data-hero-contact="true" d="([^"]+)"[^>]*><animate data-hero-wave="true"[^>]* values="([^"]+)"[^>]* dur="([^"]+)s"/);
   if (!contour) return null;
   const parse = path => {
@@ -57,18 +57,33 @@ export function heroSurfaceContact(svg, duration) {
       y = a + f * (b - a);
       slope = da + f * (db - da);
     }
-    return { ...p, y, angle: Math.atan(slope) * 180 / Math.PI };
+    // Piecewise-affine vertical deformation: the logical floor maps to
+    // the moving contour, while both canvas boundaries and offscreen
+    // portals stay fixed. Wall crawls stay vertical; corner turns blend
+    // continuously into the ground tangent.
+    const weight = Math.max(0, Math.min(1, p.y <= floor
+      ? p.y / floor : (height - p.y) / (height - floor)));
+    const ground = Math.max(0, 1 - Math.abs(p.angle) / 90);
+    return { ...p, y: p.y + weight * (y - floor),
+      angle: p.angle + weight * ground * Math.atan(slope) * 180 / Math.PI };
   };
   const project = (segments, phase) => {
     const shift = Math.round(phase * 1e6) / 1e6;
     const result = [];
     for (const segment of segments) {
       const { from, to, at, duration: span } = segment;
-      const end = at + span,
-        local = from.x === to.x ? geometry(from.x) : undefined;
+      const end = at + span;
+      // Entirely offscreen segments do not depend on the tide.
+      if ((from.y <= 0 && to.y <= 0) || (from.y >= height && to.y >= height)) {
+        result.push(segment);
+        continue;
+      }
+      const local = from.x === to.x ? geometry(from.x) : undefined;
       const poseAt = time => {
         const f = (time - at) / span;
-        return sample({ ...from, x: from.x + (to.x - from.x) * f }, time - shift, false, local);
+        return sample({ ...from, x: from.x + (to.x - from.x) * f,
+          y: from.y + (to.y - from.y) * f,
+          angle: from.angle + (to.angle - from.angle) * f }, time - shift, false, local);
       };
       const emit = (a, p, b, q) => result.push({ ...segment, at: a, duration: b - a,
         from: { ...p, face: from.face }, to: { ...q, face: b === end ? to.face : from.face } });
@@ -86,23 +101,29 @@ export function heroSurfaceContact(svg, duration) {
         } else emit(a, p, b, q);
       };
       let a = at, p = poseAt(a);
-      // The contour itself is linear between its native keyframes. Split
-      // only at those knots, then adapt to spatial curvature and rotation.
-      for (let k = Math.floor((at - shift) / step) + 1; ; k++) {
-        const b = shift + k * step;
-        if (b >= end - 1e-8) break;
+      // Split at wave keyframes and at the three spatial deformation
+      // boundaries. Merge the two ordered streams without a dense grid.
+      const dy = to.y - from.y;
+      const boundaries = dy === 0 ? [] : [0, floor, height]
+        .map(y => at + span * (y - from.y) / dy)
+        .filter(t => t > at + 1e-8 && t < end - 1e-8).sort((a, b) => a - b);
+      let j = 0, k = Math.floor((at - shift) / step) + 1;
+      while (a < end - 1e-8) {
+        const wave = shift + k * step, boundary = boundaries[j] ?? Infinity;
+        const b = Math.min(end, wave, boundary);
+        if (wave <= b + 1e-8) k++;
+        if (boundary <= b + 1e-8) j++;
         if (b <= a + 1e-8) continue;
         const q = poseAt(b);
         refine(a, p, b, q);
         a = b;
         p = q;
       }
-      refine(a, p, end, poseAt(end));
     }
     return result;
   };
   return {
-    signature: contour.slice(1).join(';'),
+    signature: [floor, height, ...contour.slice(1)].join(';'),
     sample,
     project,
     synchronize: source => source.replace(/<animate data-hero-wave="true"[^>]*\/>/g,

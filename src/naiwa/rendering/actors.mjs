@@ -158,7 +158,7 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe,
   const body = actors
     .map((a) => {
       const { runs, actions } = sampleMotionFootage(a.segments, manifest, motion),
-        m = motionTracks(contact && a.anchored ? contact.project(a.segments, a.phase) : a.segments, duration),
+        m = motionTracks(contact ? contact.project(a.segments, a.phase) : a.segments, duration),
         used = new Map(),
         samples = [], visible = [], shade = [];
       const role = a.role ?? a.attire ?? 'native';
@@ -266,7 +266,7 @@ export async function renderActorOverlay(
   wardrobe,
   persistTexture,
 ) {
-  const contact = heroSurfaceContact(svg, duration),
+  const contact = heroSurfaceContact(svg, duration, s.geometry.floor, s.h),
     sharedPose = actors.length === 1 && !s.geometry.framed;
   if (contact) svg = contact.synchronize(svg);
   const key = JSON.stringify([

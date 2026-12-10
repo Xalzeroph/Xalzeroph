@@ -84,7 +84,9 @@ function planColonyIntent({
   // Guarantee primary-panel coverage. Optional habitats enter a weighted
   // without-replacement race against the source-derived exploration time,
   // not a hard count quota. All remain eligible for shared/local visits.
-  const explorerDomain = surfaces.filter((surface) => !surface.home);
+  // A home grants residency, never exclusive access. Coverage and visits
+  // use the entire physically admitted habitat set.
+  const explorerDomain = surfaces;
   const primary = explorerDomain.filter((surface) => surface.entry.primary);
   const optional = explorerDomain.filter((surface) => !surface.entry.primary);
   const accumulated = (surface) => {
@@ -160,11 +162,9 @@ function planColonyIntent({
       walk = [];
     let previous = start,
       elapsed = 0;
-    // Home is excluded from the exploration pool until terminal return.
     while (domain.length) {
       const options = domain.filter((s) => s !== previous);
       if (!options.length) break;
-      // Home is a terminal boundary, not an attractive waypoint.
       const next = weightedChoice(
         options,
         (s) =>
@@ -333,7 +333,7 @@ function projectColonyMotion({
   surfaces, homes, meetingSites, intent, seed, model, manifest, gapDuration,
 }) {
   const surfaceByName = new Map(surfaces.map(s => [s.name, s]));
-  const explorerDomain = surfaces.filter(s => !s.home);
+  const explorerDomain = surfaces;
   const primarySet = new Set(explorerDomain.filter(s => s.entry.primary));
   const hub = new Map(intent.hub);
   const walks = intent.walks.map(({ id, actor, primary, walk }) => ({
@@ -387,7 +387,7 @@ function projectColonyMotion({
         (a, b) => (load.get(a.name) || 0) - (load.get(b.name) || 0),
       );
       const others = surfaces
-        .filter((s) => !s.home && !primarySet.has(s))
+        .filter((s) => !primarySet.has(s))
         .sort((a, b) => (load.get(a.name) || 0) - (load.get(b.name) || 0));
       for (let n = local.length; n > 0; n--) {
         const route = planMotionTimeline(
