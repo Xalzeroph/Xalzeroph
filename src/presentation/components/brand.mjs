@@ -296,6 +296,35 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     /^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x));
   const meteors = old.filter((x) => /^<g\b[^>]*data-meteor=/.test(x));
   const hole = blackHoleOrbit(old.find((x) => /^<g\b[^>]*data-black-hole-core=/.test(x)) || '');
+  // Keep the original three parallax layers and their native stars. Extend
+  // each layer using its own observed size, color and brightness samples.
+  // Extra stars are static within their moving layer, not extra SMIL clocks.
+  const starDensity = 1.45;
+  function expandStarfield(group, skyExpansion) {
+    let sequenceOffset = 0;
+    return group.replace(/(<g data-star-layer="[^"]+">)([\s\S]*?)(<\/g>)/g,
+      (_, open, layer, close) => {
+        const stars = [...layer.matchAll(/<circle\b[^>]*>[\s\S]*?<\/circle>/g)];
+        const staticStars = stars.filter(([star]) => !star.includes('<animate'));
+        const count = Math.max(0, Math.round(stars.length * skyExpansion * starDensity) - stars.length);
+        const expanded = layer.replace(/(<circle\b[^>]*\bcy=")([\d.]+)"/g,
+          (_, prefix, y) => prefix + fmt(Number(y) * skyExpansion) + '"');
+        // Low-discrepancy positions avoid regular rows and duplicated star
+        // patterns. A shared sequence offset separates the layer populations.
+        const frac = x => x - Math.floor(x);
+        const extra = Array.from({ length: count }, (_, i) => {
+          const k = i + 1 + sequenceOffset,
+            sample = staticStars[Math.floor(frac(k * .618033989) * staticStars.length)][0],
+            x = fmt(1200 * frac(k * .754877666)),
+            y = fmt(500 * skyExpansion * frac(k * .569840296));
+          return sample.replace(/\bcx="[^"]+"/, 'cx="' + x + '"')
+            .replace(/\bcy="[^"]+"/, 'cy="' + y + '"')
+            .replace(/><\/circle>$/, '/>');
+        }).join('');
+        sequenceOffset += count;
+        return open + extra + expanded + close;
+      });
+  }
   // Preserve the integrated brightness of stars smaller than one logical
   // screen pixel. Their individual twinkle is not resolved at reading size;
   // larger stars and the existing parallax layers retain live motion.
@@ -338,8 +367,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
     // Extend the original isotropic projection. Redistribute star centers
     // without changing radii; translate the other astronomical layers.
     const field = cosmic.map(group => group.startsWith('<g data-animated-starfield=')
-      ? group.replace(/(<circle\b[^>]*\bcy=")([\d.]+)"/g,
-          (_, prefix, y) => prefix + fmt(Number(y) * skyExpansion) + '"')
+      ? expandStarfield(group, skyExpansion)
       : '<g transform="translate(0 ' + fmt((skyHeight - 500) / 2) + ')">' + group + '</g>').join('');
     const mask =
       '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
@@ -400,11 +428,6 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       nameSize = mobile ? 100 : 128,
       nameY = mobile ? 160 : 145,
       nameWidth = mobile ? 568 : 786;
-    b += text(w / 2, mobile ? 62 : 46, 'RESEARCH & ENGINEERING', ty.small, '#AFC2D8', {
-      anchor: 'middle',
-      weight: 500,
-      spacing: 3.8,
-    });
     b += text(w / 2, nameY, I.login, nameSize, 'url(#atelierTitle)', {
       anchor: 'middle',
       family: script,
