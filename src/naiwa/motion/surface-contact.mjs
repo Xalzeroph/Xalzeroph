@@ -1,6 +1,6 @@
 /** Project resident contact onto the authored, native SVG contour and its clock. */
 export function heroSurfaceContact(svg, duration) {
-  const contour = svg.match(/<path data-hero-contact="true" d="([^"]+)"[^>]*><animate data-hero-wave="true"[^>]* values="([^"]+)"/);
+  const contour = svg.match(/<path data-hero-contact="true" d="([^"]+)"[^>]*><animate data-hero-wave="true"[^>]* values="([^"]+)"[^>]* dur="([^"]+)s"/);
   if (!contour) return null;
   const parse = path => {
     const points = path.slice(0, path.indexOf('V')).match(/-?\d+(?:\.\d+)?/g).map(Number);
@@ -11,7 +11,7 @@ export function heroSurfaceContact(svg, duration) {
   const states = contour[2].split(';').map(parse),
     base = parse(contour[1]),
     total = Math.round(duration * 1e6) / 1e6,
-    period = total / Math.max(1, Math.round(total / 12)),
+    period = total / Math.max(1, Math.round(total / Number(contour[3]))),
     step = period / (states.length - 1),
     anchor = Number(svg.match(/data-naiwa-home-x="([^"]+)"/)[1]);
   const cubic = (a, b, c, d, t) => {
@@ -92,7 +92,7 @@ export function heroSurfaceContact(svg, duration) {
     return result;
   };
   return {
-    signature: contour[0],
+    signature: contour[1] + ";" + contour[2],
     sample,
     project,
     synchronize: source => source.replace(/<animate data-hero-wave="true"[^>]*\/>/g,
