@@ -23,7 +23,8 @@ export function heroSurfaceContact(svg, duration) {
     return 3 * (u * u * (b - a) + 2 * u * t * (c - b) + t * t * (d - c));
   };
   const geometry = x => {
-    const i = Math.max(0, base.findIndex(curve => x <= curve[6])),
+    const found = base.findIndex(curve => x <= curve[6]),
+      i = found < 0 ? base.length - 1 : found,
       [a, , b, , c, , d] = base[i];
     let t = Math.max(0, Math.min(1, (x - a) / (d - a)));
     for (let j = 0; j < 5; j++) {
@@ -35,8 +36,8 @@ export function heroSurfaceContact(svg, duration) {
     const [, a, , b, , c, , d] = curve;
     return [cubic(a, b, c, d, t), derivative(a, b, c, d, t) / dx];
   };
-  const sample = (p, time, still = false) => {
-    const [i, t, dx] = geometry(p.x);
+  const sample = (p, time, still = false, local = geometry(p.x)) => {
+    const [i, t, dx] = local;
     let y, slope;
     if (still) [y, slope] = evaluate(base[i], t, dx);
     else {
@@ -55,18 +56,23 @@ export function heroSurfaceContact(svg, duration) {
     const result = [];
     for (const segment of segments) {
       const { from, to, at, duration: span } = segment;
-      const end = at + span;
+      const end = at + span,
+        local = from.x === to.x ? geometry(from.x) : undefined;
       const poseAt = time => {
         const f = (time - at) / span;
-        return sample({ ...from, x: from.x + (to.x - from.x) * f }, time - shift);
+        return sample({ ...from, x: from.x + (to.x - from.x) * f }, time - shift, false, local);
       };
       const emit = (a, p, b, q) => result.push({ ...segment, at: a, duration: b - a,
         from: { ...p, face: from.face }, to: { ...q, face: b === end ? to.face : from.face } });
       const refine = (a, p, b, q) => {
         const m = (a + b) / 2, v = poseAt(m);
-        // Track the native linear SMIL interpolator to subpixel precision.
-        if (Math.abs(v.y - (p.y + q.y) / 2) > .06 ||
-            Math.abs(v.angle - (p.angle + q.angle) / 2) > .08) {
+        // Inspect both quarter points as well as the midpoint: an
+        // inflection can hide interpolation error at the midpoint alone.
+        const deviates = (pose, f) =>
+          Math.abs(pose.y - (p.y + (q.y - p.y) * f)) > .06 ||
+          Math.abs(pose.angle - (p.angle + (q.angle - p.angle) * f)) > .08;
+        if (deviates(v, .5) || deviates(poseAt((a + m) / 2), .25) ||
+            deviates(poseAt((m + b) / 2), .75)) {
           refine(a, p, m, v);
           refine(m, v, b, q);
         } else emit(a, p, b, q);
@@ -92,7 +98,7 @@ export function heroSurfaceContact(svg, duration) {
     return result;
   };
   return {
-    signature: contour[1] + ";" + contour[2],
+    signature: contour.slice(1).join(';'),
     sample,
     project,
     synchronize: source => source.replace(/<animate data-hero-wave="true"[^>]*\/>/g,

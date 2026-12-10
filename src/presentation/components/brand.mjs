@@ -62,44 +62,78 @@ function heroEdge(w, h, bottom) {
     return [[a, ab, p, m], [m, q, cd, d]];
   });
 }
-function heroWave(w, h, edge, bottom, layer, phase) {
-  const anchor = heroFoot(w, h).x / w,
+// One periodic tide, with bounded differential phase between neighboring layers.
+// Temporal sampling follows the actual curvature of the Bezier control tracks.
+const HERO_TIDE = Object.freeze({
+  gap: 5,
+  period: 9,
+  ripple: .09,
+  phaseDrift: .5,
+  temporalError: .075,
+});
+function heroWave(w, h, edge, bottom, layer) {
+  const { gap, ripple, phaseDrift, temporalError } = HERO_TIDE,
+    anchor = heroFoot(w, h).x / w,
     amplitude = Math.min(w / 100, h / 55),
     tau = 2 * Math.PI,
-    offset = -5 * layer;
-  const field = x => {
-    if (phase === null) return [0, 0];
-    const carrier = tau * x + (bottom ? phase + Math.PI : -phase) + layer * .14,
-      ripple = 2 * tau * x + (bottom ? -phase : phase) * 2 + layer * .7,
-      value = amplitude * (Math.sin(carrier) + .07 * Math.sin(ripple)),
-      slope = amplitude * tau * (Math.cos(carrier) + .14 * Math.cos(ripple));
-    if (!bottom) return [value, slope];
-    // The lower edge has a stationary tangent at the resident's foothold.
-    const q = (x - anchor) / .16,
-      decay = Math.exp(-q * q),
-      envelope = 1 - decay;
-    return [value * envelope, slope * envelope + value * 2 * q * decay / .16];
+    direction = bottom ? 1 : -1,
+    spread = Math.min(.24, gap / (4 * amplitude)),
+    drift = layer * spread * phaseDrift,
+    curvatureFactor = (1 + drift) ** 2 + drift,
+    offset = -gap * layer;
+  let curvature = 0;
+  const control = ([x, y], knot) => {
+    const dx = x - knot,
+      q = (knot - anchor) / .16,
+      decay = bottom ? Math.exp(-q * q) : 0,
+      envelope = 1 - decay,
+      a = envelope + dx * 2 * q * decay / .16,
+      b = dx * envelope * tau;
+    // For every ordinate, the temporal second derivative is bounded by
+    // the sum of its two harmonic amplitudes times their curvature.
+    curvature = Math.max(curvature, amplitude * (
+      Math.hypot(a, b) * curvatureFactor + 4 * ripple * Math.hypot(a, 2 * b)
+    ));
+    return { x: fmt(w * x), y: y + offset, knot, a, b };
   };
-  const point = ([x, y], displacement) =>
-    fmt(w * x) + ' ' + fmt(bottom ? h - y - offset - displacement : y + offset + displacement);
-  const outside = bottom ? h + amplitude + 10 : -amplitude - 10;
-  const segments = edge.map(([a, b, c, d]) => {
-    const [u, du] = field(a[0]), [v, dv] = field(d[0]);
-    return [point(a, u), point(b, u + du * (b[0] - a[0])),
-      point(c, v + dv * (c[0] - d[0])), point(d, v)];
-  });
-  return 'M' + segments[0][0] + segments.map(([, b, c, d]) => 'C' + b + ' ' + c + ' ' + d).join('') +
-    'V' + fmt(outside) + 'H0Z';
+  const first = control(edge[0][0], edge[0][0][0]),
+    segments = edge.map(([a, b, c, d]) =>
+      [control(b, a[0]), control(c, d[0]), control(d, d[0])]),
+    knots = [...new Set([first, ...segments.flat()].map(p => p.knot))],
+    outside = fmt(bottom ? h + amplitude + 2 * gap : -amplitude - 2 * gap);
+  const path = phase => {
+    const shift = phase === null ? 0 :
+      direction * phase + (bottom ? Math.PI : 0) +
+      layer * spread * (1 + phaseDrift * Math.sin(phase + (bottom ? Math.PI : 0)));
+    const harmonics = phase === null ? null : new Map(knots.map(knot => {
+      const carrier = tau * knot + shift,
+        secondary = 2 * tau * knot - 2 * direction * phase + layer * .7;
+      return [knot, [
+        Math.sin(carrier) + ripple * Math.sin(secondary),
+        Math.cos(carrier) + 2 * ripple * Math.cos(secondary),
+      ]];
+    }));
+    const point = ({ x, y, knot, a, b }) => {
+      const [u, v] = harmonics?.get(knot) ?? [0, 0],
+        level = y + amplitude * (a * u + b * v);
+      return x + ' ' + fmt(bottom ? h - level : level);
+    };
+    return 'M' + point(first) + segments.map(s => 'C' + s.map(point).join(' ')).join('') +
+      'V' + outside + 'H0Z';
+  };
+  // Linear interpolation error <= max |d²y/dphase²| * step² / 8.
+  // Each layer receives only the keyframes its actual geometry requires.
+  const steps = Math.max(5, Math.ceil(tau * Math.sqrt(curvature / (8 * temporalError))));
+  return { path, steps };
 }
 function heroContour(w, h, edge, bottom, layer, color) {
-  const steps = 16,
-    states = Array.from({ length: steps }, (_, i) =>
-      heroWave(w, h, edge, bottom, layer, i * 2 * Math.PI / steps));
+  const { path, steps } = heroWave(w, h, edge, bottom, layer),
+    states = Array.from({ length: steps }, (_, i) => path(i * 2 * Math.PI / steps));
   states.push(states[0]);
   return '<path' + (bottom && layer === 0 ? ' data-hero-contact="true"' : '') +
-    ' d="' + heroWave(w, h, edge, bottom, layer, null) + '" fill="' + color +
+    ' d="' + path(null) + '" fill="' + color +
     '"><animate data-hero-wave="true" attributeName="d" values="' + states.join(';') +
-    '" calcMode="linear" dur="12s" repeatCount="indefinite"/></path>';
+    '" calcMode="linear" dur="' + HERO_TIDE.period + 's" repeatCount="indefinite"/></path>';
 }
 function heroHorizon(w, h, theme) {
   const palette =
