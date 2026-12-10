@@ -152,7 +152,7 @@ export const actorClips = (actors) => [
 
 // The animation program depends on the physical scale and actual segments,
 // not on the artwork or appearance. Compile it once for equivalent views.
-function compileActorProgram(size, actors, duration, manifest, motion, wardrobe, contact) {
+function compileActorProgram(size, actors, duration, manifest, motion, wardrobe, contact, sharedPose) {
   const scale = size / manifest.unit;
   const shadows = [], textures = new Map();
   const body = actors
@@ -212,7 +212,11 @@ function compileActorProgram(size, actors, duration, manifest, motion, wardrobe,
         (a.role ? ' data-naiwa-role="' + a.role + '"' : '') +
         (a.attire ? ' data-naiwa-attire="' + a.attire + '"' : '') +
         (a.anchored ? ' data-naiwa-anchored="true"' : '');
-      shadows.push(wrap('', shadowMarkup(shade, duration)));
+      const shadow = shadowMarkup(shade, duration);
+      // On a single unframed surface the existing painter order is exactly
+      // shadow then sprite. Both share the same rigid contact transform.
+      if (sharedPose) return wrap(attrs, shadow + track);
+      shadows.push(wrap('', shadow));
       return wrap(attrs, track);
     })
     .join('');
@@ -262,11 +266,13 @@ export async function renderActorOverlay(
   wardrobe,
   persistTexture,
 ) {
-  const contact = heroSurfaceContact(svg, duration);
+  const contact = heroSurfaceContact(svg, duration),
+    sharedPose = actors.length === 1 && !s.geometry.framed;
   if (contact) svg = contact.synchronize(svg);
   const key = JSON.stringify([
     s.size,
     duration,
+    sharedPose,
     contact ? hash(contact.signature) : null,
     actors,
     Object.entries(wardrobe).map(([role, clips]) => [
@@ -277,7 +283,7 @@ export async function renderActorOverlay(
     ]),
   ]);
   if (!programs.has(key))
-    programs.set(key, compileActorProgram(s.size, actors, duration, manifest, motion, wardrobe, contact));
+    programs.set(key, compileActorProgram(s.size, actors, duration, manifest, motion, wardrobe, contact, sharedPose));
   const { body, shadows, still, stillShadow, textures } = programs.get(key);
   const images = await Promise.all(
     [...textures].map(

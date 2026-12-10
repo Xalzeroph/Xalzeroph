@@ -54,13 +54,21 @@ function heroEdge(w, h, bottom) {
       ? [[0, 35], [.16, 9], [2 * x - .66, 0], [x, h - foot.y], [.66, 54], [.83, 7], [1, 35]]
       : [[0, 18], [.15, -4], [.3, 34], [x, 17], [2 * x - .3, 0], [.83, 4], [1, 19]];
   const midpoint = (a, b) => a.map((value, i) => (value + b[i]) / 2);
-  // Split the authored cubics without changing their static silhouettes.
-  return [0, 3].flatMap(i => {
+  // Split the authored cubics for local wave deformation.
+  const edge = [0, 3].flatMap(i => {
     const [a, b, c, d] = points.slice(i, i + 4),
       ab = midpoint(a, b), bc = midpoint(b, c), cd = midpoint(c, d),
       p = midpoint(ab, bc), q = midpoint(bc, cd), m = midpoint(p, q);
     return [[a, ab, p, m], [m, q, cd, d]];
   });
+  if (bottom) {
+    // Keep the resident upright at home. Only the two adjoining handles
+    // change; the foot position and the rest of the contour are unchanged.
+    const left = edge[1], right = edge[2], level = left[3][1];
+    left[2][1] = level;
+    right[1][1] = level;
+  }
+  return edge;
 }
 // One periodic tide, with bounded differential phase between neighboring layers.
 // Temporal sampling follows the actual curvature of the Bezier control tracks.
