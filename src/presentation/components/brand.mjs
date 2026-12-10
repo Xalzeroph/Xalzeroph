@@ -50,12 +50,17 @@ function topLevel(source) {
 // deformation is superposed on the original two cubic Bezier contours.
 const HERO_TIDE = Object.freeze({
   gap: 5,
+  heightScale: 1.3,
+  edgeInset: Object.freeze({ upper: 9, lower: 5 }),
+  skyExtension: 60,
   period: 8,
   amplitude: 3,
   layerPhase: .32,
   temporalError: .02,
 });
-const heroFoot = (w, h) => ({ x: w * .49, y: h - 27 });
+const heroDepth = (y, bottom) =>
+  y * HERO_TIDE.heightScale + HERO_TIDE.edgeInset[bottom ? 'lower' : 'upper'];
+const heroFoot = (w, h) => ({ x: w * .49, y: h - heroDepth(27, true) });
 function heroEdge(w, h, bottom) {
   const anchor = heroFoot(w, h).x / w;
   const points = bottom
@@ -71,7 +76,9 @@ function heroEdge(w, h, bottom) {
   });
 }
 function heroWave(w, h, edge, bottom, layer) {
-  const { gap, amplitude, layerPhase, temporalError } = HERO_TIDE,
+  const { heightScale, layerPhase, temporalError } = HERO_TIDE,
+    gap = HERO_TIDE.gap * heightScale,
+    amplitude = HERO_TIDE.amplitude * heightScale,
     tau = 2 * Math.PI,
     direction = bottom ? 1 : -1,
     offset = -gap * layer;
@@ -80,14 +87,14 @@ function heroWave(w, h, edge, bottom, layer) {
   // elsewhere the original traveling field retains nearly its full strength.
   // Differentiate that same envelope along the authored Bezier handles.
   const reserve = 2 * gap,
-    depths = new Map(edge.flatMap(s => [s[0], s[3]]).map(([x, y]) => [x, y - reserve]));
+    depths = new Map(edge.flatMap(s => [s[0], s[3]]).map(([x, y]) => [x, heroDepth(y, bottom) - reserve]));
   const control = ([x, y], knot) => {
     const d = depths.get(knot), norm = Math.hypot(d, reserve),
       envelope = d / norm,
       derivative = reserve * reserve / (norm * norm * norm);
     return {
-      x: fmt(w * x), y: y + offset, knot,
-      a: envelope + (y - d - reserve) * derivative,
+      x: fmt(w * x), y: heroDepth(y, bottom) + offset, knot,
+      a: envelope + (heroDepth(y, bottom) - d - reserve) * derivative,
       b: (x - knot) * tau * envelope,
     };
   };
@@ -285,13 +292,8 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   const { identityRail, languageRail, navRail } = rails;
   const old = topLevel(astronomy);
   const cosmicDefs = old.find((x) => x.startsWith('<defs')) || '<defs/>';
-  const cosmic = old
-    .filter((x) =>
-      /^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(
-        x,
-      ),
-    )
-    .join('');
+  const cosmic = old.filter((x) =>
+    /^<g\b[^>]*data-(?:volumetric-nebula|nebula-support-field|animated-starfield|cosmic-dust|nebula-layer|deep-field-motion|prominent-field-motion)=/.test(x));
   const meteors = old.filter((x) => /^<g\b[^>]*data-meteor=/.test(x));
   const hole = blackHoleOrbit(old.find((x) => /^<g\b[^>]*data-black-hole-core=/.test(x)) || '');
   // Preserve the integrated brightness of stars smaller than one logical
@@ -324,8 +326,21 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   }
   async function hero(mobile, theme) {
     const w = mobile ? 680 : 1200,
-      h = mobile ? 620 : 522,
-      cy = mobile ? 448 : 330;
+      baseHeight = mobile ? 620 : 522,
+      extension = bottom => Math.ceil(Math.max(...heroEdge(w, baseHeight, bottom)
+        .flat().map(([, y]) => heroDepth(y, bottom) - y))),
+      top = extension(false),
+      h = baseHeight + top + extension(true) + HERO_TIDE.skyExtension,
+      cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2,
+      skyScale = Math.max(w / 1200, baseHeight / 500),
+      skyHeight = h / skyScale,
+      skyExpansion = skyHeight / 500;
+    // Extend the original isotropic projection. Redistribute star centers
+    // without changing radii; translate the other astronomical layers.
+    const field = cosmic.map(group => group.startsWith('<g data-animated-starfield=')
+      ? group.replace(/(<circle\b[^>]*\bcy=")([\d.]+)"/g,
+          (_, prefix, y) => prefix + fmt(Number(y) * skyExpansion) + '"')
+      : '<g transform="translate(0 ' + fmt((skyHeight - 500) / 2) + ')">' + group + '</g>').join('');
     const mask =
       '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
     let b =
@@ -339,8 +354,8 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       w +
       '" height="' +
       h +
-      '" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" opacity=".92">' +
-      visibleStarMotion(cosmic, w, h, mobile) +
+      '" viewBox="0 0 1200 ' + fmt(skyHeight) + '" preserveAspectRatio="xMidYMid slice" opacity=".92">' +
+      visibleStarMotion(field, w, baseHeight, mobile) +
       '</svg>' +
       heroMeteors(meteors, w, h);
     // Restore the old, mature lensed disk, now behind the natural embedding.
@@ -372,7 +387,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       art +
       '"/>';
     b +=
-      '<ellipse cx="' +
+      '<g transform="translate(0 ' + top + ')"><ellipse cx="' +
       w / 2 +
       '" cy="' +
       (mobile ? 158 : 118) +
@@ -416,7 +431,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       ty.body, '#E2EAF3', w * .88, { anchor: 'middle', family: serif });
     b += fitText(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,
       '#91A8C1',w*.86,{anchor:'middle',spacing:3});
-    b += '</g>' + heroHorizon(w, h, theme);
+    b += '</g></g>' + heroHorizon(w, h, theme);
     const foot = heroFoot(w, h);
     b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '"/>';
     return svg(w, h, [I.login, I.bio].filter(Boolean).join(' · '), b);
