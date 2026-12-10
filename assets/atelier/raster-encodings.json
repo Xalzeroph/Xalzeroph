@@ -2,8 +2,8 @@
   "encoder": "d8a27028319c123e432d60b27e7db66d67ad4df2810c3fb85f3713efb594c215",
   "files": {
     "composition-dark.png|desktop": {
-      "source": "2849ca828e83c010c27c409d0678d99f31656a0bb6429fe2ee7c62a645f11715",
-      "file": "artwork-raster-1086cb97afabf5661f408b85ae7193d4b2a603dc4722c1806bf9bc155d8d9ff5.webp",
+      "source": "08479b2e3e059aaf957add225c6d888cd1f8804e360d035b928108e9f849ca6e",
+      "file": "artwork-raster-087b5934fb443a119632bffacdb69dd841c967fa2894a329598d1aacb5c8c9fa.webp",
       "mime": "image/webp",
       "sourcePixels": 680000,
       "deliveryPixels": 680000,
@@ -13,8 +13,8 @@
       ]
     },
     "composition-dark.png|mobile": {
-      "source": "2849ca828e83c010c27c409d0678d99f31656a0bb6429fe2ee7c62a645f11715",
-      "file": "artwork-raster-1520f96c341c14d05d2733a77f736bd82ed3fbd51ba48363f03447a1f25cde91.webp",
+      "source": "08479b2e3e059aaf957add225c6d888cd1f8804e360d035b928108e9f849ca6e",
+      "file": "artwork-raster-c77362281f2b70bc4390a4b58da7745fdddd1ab9026e5f4389b33bcede5aeef2.webp",
       "mime": "image/webp",
       "sourcePixels": 680000,
       "deliveryPixels": 295232,
@@ -24,8 +24,8 @@
       ]
     },
     "composition-light.png|desktop": {
-      "source": "d4a8cb3e0ab386ae1f694b13f5f901e4dbd1530155ca50d07ec8e26acb2185c6",
-      "file": "artwork-raster-07a85d0cc01a6d08648bc4b874ba64c6284ee8da5ddede8f9e54dcec51019791.webp",
+      "source": "5b95317fee103fdb4f21c8595dce46894a3b15c5f2fa04f9078aa948c3c6f94a",
+      "file": "artwork-raster-1f0f55f41a28932a3f3f8f300949d062702ebafa277a206a467010576c11da98.webp",
       "mime": "image/webp",
       "sourcePixels": 680000,
       "deliveryPixels": 680000,
@@ -35,8 +35,8 @@
       ]
     },
     "composition-light.png|mobile": {
-      "source": "d4a8cb3e0ab386ae1f694b13f5f901e4dbd1530155ca50d07ec8e26acb2185c6",
-      "file": "artwork-raster-f75e1dcd0393275d99a4ff1727249792a6b5cb82af3719c3d680d3d87adab69d.webp",
+      "source": "5b95317fee103fdb4f21c8595dce46894a3b15c5f2fa04f9078aa948c3c6f94a",
+      "file": "artwork-raster-5095bdfa080fb0537f13bb52373ab4b947925701118b0ed0a3e172f1175d67d1.webp",
       "mime": "image/webp",
       "sourcePixels": 680000,
       "deliveryPixels": 295232,

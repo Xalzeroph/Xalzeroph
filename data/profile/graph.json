@@ -1036,8 +1036,8 @@
       "pushedAt": "2026-12-09T14:34:39Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.99692,
-        "orbitRadius": 0.475361,
+        "luminosity": 0.991746,
+        "orbitRadius": 0.475839,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -3165,8 +3165,8 @@
       "pushedAt": "2026-12-09T14:15:34Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.99681,
-        "orbitRadius": 0.42823,
+        "luminosity": 0.991636,
+        "orbitRadius": 0.428636,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
@@ -3246,8 +3246,8 @@
       "pushedAt": "2026-12-09T12:58:51Z",
       "physics": {
         "mass": 1.693147,
-        "luminosity": 0.996368,
-        "orbitRadius": 0.552775,
+        "luminosity": 0.991196,
+        "orbitRadius": 0.553354,
         "orbitPhase": 0.53409,
         "spectralClass": "Java",
         "halo": 0.171573
@@ -4385,8 +4385,8 @@
       "pushedAt": "2026-12-08T18:03:47Z",
       "physics": {
         "mass": 2.609438,
-        "luminosity": 0.989844,
-        "orbitRadius": 0.490207,
+        "luminosity": 0.984707,
+        "orbitRadius": 0.490704,
         "orbitPhase": 0.30184,
         "spectralClass": "JavaScript",
         "halo": 0.333333
@@ -4597,8 +4597,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.957819,
-        "orbitRadius": 0.538629,
+        "luminosity": 0.952847,
+        "orbitRadius": 0.539177,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -5232,160 +5232,11 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.940646,
-        "orbitRadius": 0.513869,
+        "luminosity": 0.935764,
+        "orbitRadius": 0.51438,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
-      }
-    },
-    {
-      "id": "vehicle-window-restoration",
-      "label": "vehicle-window-restoration",
-      "language": "Python",
-      "topics": [
-        "computer-vision",
-        "deep-learning",
-        "image-enhancement",
-        "image-restoration",
-        "low-light-enhancement",
-        "physics-based-modeling",
-        "pytorch",
-        "reflection-removal",
-        "video-restoration"
-      ],
-      "technologies": [
-        "NumPy",
-        "PyTorch",
-        "Python"
-      ],
-      "dependencies": [
-        "loguru",
-        "numpy",
-        "pillow",
-        "pyyaml",
-        "timm",
-        "torch",
-        "torchvision"
-      ],
-      "sourceTree": {
-        "sha": "fec659444d92ab57c8ebd7125117877fbbae2f5c",
-        "files": 16,
-        "bytes": 153310,
-        "groups": [
-          {
-            "path": "src",
-            "files": 8,
-            "bytes": 26150
-          },
-          {
-            "path": ".",
-            "files": 6,
-            "bytes": 69730
-          },
-          {
-            "path": "models",
-            "files": 2,
-            "bytes": 57430
-          }
-        ]
-      },
-      "references": {
-        "tree": "fec659444d92ab57c8ebd7125117877fbbae2f5c",
-        "languages": {
-          "Python": {
-            "files": 13,
-            "references": 93,
-            "resolved": 8
-          }
-        },
-        "edges": [
-          {
-            "source": "src/benchmark.py",
-            "target": "models/ojm_net_v10.py",
-            "language": "Python"
-          },
-          {
-            "source": "src/training/real_dataset.py",
-            "target": "src/training/augmentation.py",
-            "language": "Python"
-          },
-          {
-            "source": "train_v11.py",
-            "target": "data_v4.py",
-            "language": "Python"
-          },
-          {
-            "source": "train_v11.py",
-            "target": "models/ojm_net_v10.py",
-            "language": "Python"
-          },
-          {
-            "source": "train_v11.py",
-            "target": "src/training/real_dataset.py",
-            "language": "Python"
-          },
-          {
-            "source": "train_v11.py",
-            "target": "src/training/strong_augment.py",
-            "language": "Python"
-          }
-        ],
-        "partitions": [
-          {
-            "source": ".",
-            "target": "models",
-            "language": "Python",
-            "count": 1
-          },
-          {
-            "source": ".",
-            "target": "src",
-            "language": "Python",
-            "count": 2
-          },
-          {
-            "source": "src",
-            "target": "models",
-            "language": "Python",
-            "count": 1
-          }
-        ]
-      },
-      "manifests": [
-        {
-          "path": "requirements.txt",
-          "sha": "99217256f2b1d206bbaee66dc466e2fd64bb7b5c",
-          "size": 123,
-          "ecosystem": "pypi",
-          "package": "",
-          "parsed": true
-        }
-      ],
-      "stars": 1,
-      "forks": 0,
-      "subscribers": 0,
-      "openIssues": 0,
-      "workflowHealth": {
-        "sample": 0,
-        "completed": 0,
-        "successes": 0,
-        "failures": 0,
-        "successRate": null,
-        "latestStatus": "",
-        "latestConclusion": "",
-        "latestAt": "",
-        "latestUrl": ""
-      },
-      "createdAt": "2026-09-10T08:43:28Z",
-      "pushedAt": "2026-11-26T09:13:25Z",
-      "physics": {
-        "mass": 2.098612,
-        "luminosity": 0.892904,
-        "orbitRadius": 0.54591,
-        "orbitPhase": 0.24143,
-        "spectralClass": "Python",
-        "halo": 0.171573
       }
     },
     {
@@ -58187,8 +58038,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.620704,
-        "orbitRadius": 0.580019,
+        "luminosity": 0.617482,
+        "orbitRadius": 0.580464,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -58315,8 +58166,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.188001,
-        "orbitRadius": 0.654759,
+        "luminosity": 0.187025,
+        "orbitRadius": 0.654983,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -58333,30 +58184,6 @@
         "technology": 0.5,
         "dependency": 0,
         "lexical": 0.0645,
-        "language": 1
-      }
-    },
-    {
-      "source": "Structologics",
-      "target": "vehicle-window-restoration",
-      "weight": 0.267933,
-      "signals": {
-        "topic": 0,
-        "technology": 0.6667,
-        "dependency": 0.0833,
-        "lexical": 0.08,
-        "language": 1
-      }
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "math_modeling-agent",
-      "weight": 0.259855,
-      "signals": {
-        "topic": 0,
-        "technology": 0.6667,
-        "dependency": 0.0526,
-        "lexical": 0.069,
         "language": 1
       }
     },
@@ -58381,18 +58208,6 @@
         "technology": 0.3333,
         "dependency": 0,
         "lexical": 0.1538,
-        "language": 1
-      }
-    },
-    {
-      "source": "MCFig",
-      "target": "vehicle-window-restoration",
-      "weight": 0.173333,
-      "signals": {
-        "topic": 0,
-        "technology": 0.3333,
-        "dependency": 0,
-        "lexical": 0.1111,
         "language": 1
       }
     },
@@ -58429,30 +58244,6 @@
         "technology": 0.1667,
         "dependency": 0,
         "lexical": 0.0345,
-        "language": 1
-      }
-    },
-    {
-      "source": "MilkyFrogs",
-      "target": "vehicle-window-restoration",
-      "weight": 0.134343,
-      "signals": {
-        "topic": 0,
-        "technology": 0.3333,
-        "dependency": 0.2222,
-        "lexical": 0.0455,
-        "language": 0
-      }
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "Noetrium",
-      "weight": 0.129286,
-      "signals": {
-        "topic": 0,
-        "technology": 0.1429,
-        "dependency": 0,
-        "lexical": 0.125,
         "language": 1
       }
     },
@@ -58826,51 +58617,6 @@
       "score": 9.584963
     },
     {
-      "source": "vehicle-window-restoration",
-      "target": "computer-vision",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "deep-learning",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "image-enhancement",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "image-restoration",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "low-light-enhancement",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "physics-based-modeling",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pytorch",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "reflection-removal",
-      "score": 9.584963
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "video-restoration",
-      "score": 9.584963
-    },
-    {
       "source": "Noetrium",
       "target": "agent-evaluation",
       "score": 9.584963
@@ -59211,66 +58957,6 @@
       "score": 1.25
     },
     {
-      "source": "vehicle-window-restoration",
-      "target": "aware",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "enhancement",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "light",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "physics",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "reflection",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "removal",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "restoration",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "through",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "vehicle",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "window",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "windows",
-      "score": 1.25
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "windshields",
-      "score": 1.25
-    },
-    {
       "source": "Noetrium",
       "target": "environments",
       "score": 1.25
@@ -59541,41 +59227,6 @@
       "source": "Structologics",
       "target": "pypi:torch",
       "manifest": "pyproject.toml"
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pypi:loguru",
-      "manifest": "requirements.txt"
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pypi:numpy",
-      "manifest": "requirements.txt"
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pypi:pillow",
-      "manifest": "requirements.txt"
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pypi:pyyaml",
-      "manifest": "requirements.txt"
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pypi:timm",
-      "manifest": "requirements.txt"
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pypi:torch",
-      "manifest": "requirements.txt"
-    },
-    {
-      "source": "vehicle-window-restoration",
-      "target": "pypi:torchvision",
-      "manifest": "requirements.txt"
     },
     {
       "source": "Noetrium",

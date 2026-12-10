@@ -1,7 +1,7 @@
 {
   "version": 6,
-  "hubHash": "2ba36c14e797dc647f9073f93432963bb8ead1c14730d5d1041268697d04453a",
-  "sourceHash": "36269535f31be4a0fc9cfa466f371bb74beef5da130aadf1cee90f5823dddb7e",
+  "hubHash": "373a1e20ddce48b850e4ffd1fe586c91e5d2282c429b3a25802fa9941a577460",
+  "sourceHash": "f9978bf87d095a816b96522a5af0f45281f30ce94f8b036ba8e3743a38eec2c0",
   "snapshot": {
     "workReception": {
       "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -16,16 +16,16 @@
         "kind": "dataset",
         "title": "vehicle-window-restoration-dataset",
         "metrics": {
-          "downloads": 40,
+          "downloads": 45,
           "likes": 1
         }
       }
     },
-    "date": "2026-12-09",
+    "date": "2026-12-10",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 7,
-    "following": 11,
-    "publicRepos": 17,
+    "following": 14,
+    "publicRepos": 16,
     "repositories": [
       {
         "name": "AnchorBell",
@@ -88,16 +88,6 @@
         "createdAt": "2026-12-02T14:03:09Z"
       },
       {
-        "name": "vehicle-window-restoration",
-        "stars": 1,
-        "forks": 0,
-        "subscribers": 0,
-        "openIssues": 0,
-        "pushedAt": "2026-11-26T09:13:25Z",
-        "updatedAt": "2026-12-04T04:00:20Z",
-        "createdAt": "2026-09-10T08:43:28Z"
-      },
-      {
         "name": "Noetrium",
         "stars": 1,
         "forks": 0,
@@ -119,12 +109,12 @@
       }
     ],
     "totals": {
-      "repos": 9,
-      "stars": 14,
+      "repos": 8,
+      "stars": 13,
       "forks": 7,
-      "active30": 7,
-      "contributions365": 1903,
-      "activeDays365": 51,
+      "active30": 6,
+      "contributions365": 1921,
+      "activeDays365": 52,
       "releases": 6,
       "externalPullRequests": 5
     },
@@ -160,20 +150,20 @@
       "TypeScript"
     ],
     "languageShares": {
-      "Python": 82.705283,
-      "Rust": 6.950941,
-      "TypeScript": 4.754779,
-      "JavaScript": 4.239686,
-      "TeX": 0.468986,
-      "Shell": 0.335509,
-      "Java": 0.307273,
-      "Dockerfile": 0.064803,
-      "PowerShell": 0.058476,
-      "CSS": 0.035647,
-      "HTML": 0.030931,
-      "C#": 0.028549,
-      "C": 0.014565,
-      "Batchfile": 0.004572
+      "Python": 82.605835,
+      "Rust": 6.99091,
+      "TypeScript": 4.78212,
+      "JavaScript": 4.264065,
+      "TeX": 0.471682,
+      "Shell": 0.337438,
+      "Java": 0.30904,
+      "Dockerfile": 0.065176,
+      "PowerShell": 0.058812,
+      "CSS": 0.035852,
+      "HTML": 0.031109,
+      "C#": 0.028713,
+      "C": 0.014649,
+      "Batchfile": 0.004598
     },
     "topics": [
       "agent",
@@ -192,7 +182,6 @@
       "artificial-life",
       "automated-theorem-proving",
       "autonomous",
-      "aware",
       "backtesting",
       "benchmarking",
       "binance",
@@ -208,7 +197,6 @@
       "colony",
       "combining",
       "computer-graphics",
-      "computer-vision",
       "constructions",
       "control",
       "control-plane",
@@ -216,9 +204,7 @@
       "controls",
       "conversational",
       "data-visualization",
-      "deep-learning",
       "emergent",
-      "enhancement",
       "environments",
       "equity",
       "evaluation",
@@ -239,19 +225,15 @@
       "github-actions",
       "github-profile",
       "graphics",
-      "image-enhancement",
-      "image-restoration",
       "infrastructure",
       "isolated",
       "latex",
       "lean",
       "lean4",
-      "light",
       "living",
       "livingvillages",
       "llm-agents",
       "local",
-      "low-light-enhancement",
       "maker",
       "market",
       "market-data",
@@ -280,20 +262,14 @@
       "order-management",
       "paper",
       "perpetual",
-      "physics",
-      "physics-based-modeling",
       "plane",
       "profile",
       "profile-readme",
       "programmatic",
       "publication",
-      "pytorch",
       "quantitative-trading",
       "ready",
       "recovery",
-      "reflection",
-      "reflection-removal",
-      "removal",
       "rendering",
       "replay",
       "reproducibility",
@@ -302,7 +278,6 @@
       "research-infrastructure",
       "research-platform",
       "research-tools",
-      "restoration",
       "reusable",
       "review",
       "risk",
@@ -320,19 +295,13 @@
       "structure",
       "svg-animation",
       "testnet",
-      "through",
       "trading-engine",
       "typography",
       "vector",
       "vector-graphics",
-      "vehicle",
       "verification",
       "verified",
-      "video-restoration",
       "virtual-pet",
-      "window",
-      "windows",
-      "windshields",
       "workflow",
       "workflow-automation",
       "worktrees",
@@ -391,15 +360,6 @@
       "scientific-figures": 9.584963,
       "scientific-visualization": 9.584963,
       "vector-graphics": 9.584963,
-      "computer-vision": 9.584963,
-      "deep-learning": 9.584963,
-      "image-enhancement": 9.584963,
-      "image-restoration": 9.584963,
-      "low-light-enhancement": 9.584963,
-      "physics-based-modeling": 9.584963,
-      "pytorch": 9.584963,
-      "reflection-removal": 9.584963,
-      "video-restoration": 9.584963,
       "agent-evaluation": 9.584963,
       "agent-research": 9.584963,
       "agentic-ai": 9.584963,
@@ -468,18 +428,6 @@
       "scientific": 1.25,
       "typography": 1.25,
       "vector": 1.25,
-      "aware": 1.25,
-      "enhancement": 1.25,
-      "light": 1.25,
-      "physics": 1.25,
-      "reflection": 1.25,
-      "removal": 1.25,
-      "restoration": 1.25,
-      "through": 1.25,
-      "vehicle": 1.25,
-      "window": 1.25,
-      "windows": 1.25,
-      "windshields": 1.25,
       "environments": 1.25,
       "evaluation": 1.25,
       "evidence": 1.25,
@@ -539,10 +487,10 @@
         "avatarUrl": "https://avatars.githubusercontent.com/u/203086430?v=4",
         "profileUrl": "https://github.com/Xalzeroph",
         "followers": 7,
-        "following": 11,
-        "publicRepos": 17,
+        "following": 14,
+        "publicRepos": 16,
         "createdAt": "2025-03-13T09:21:31Z",
-        "updatedAt": "2026-12-09T11:35:36Z",
+        "updatedAt": "2026-12-10T07:16:19Z",
         "social": [
           {
             "provider": "generic",
@@ -716,7 +664,7 @@
     },
     "portfolio": {
       "repositories": {
-        "checked": 17,
+        "checked": 16,
         "forked": [
           {
             "name": "DeepInfer",
@@ -846,7 +794,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-09T17:30:03Z",
+            "pushedAt": "2026-12-09T23:42:27Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -863,7 +811,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-19T17:17:16Z",
-            "pushedAt": "2026-12-09T11:49:11Z",
+            "pushedAt": "2026-12-10T05:55:57Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -1102,41 +1050,6 @@
           },
           {
             "languageBytes": {
-              "Python": 151439
-            },
-            "name": "vehicle-window-restoration",
-            "fullName": "Xalzeroph/vehicle-window-restoration",
-            "url": "https://github.com/Xalzeroph/vehicle-window-restoration",
-            "description": "Research code for physics-aware reflection removal and low-light enhancement through vehicle windows and windshields.",
-            "topics": [
-              "computer-vision",
-              "deep-learning",
-              "image-enhancement",
-              "image-restoration",
-              "low-light-enhancement",
-              "physics-based-modeling",
-              "pytorch",
-              "reflection-removal",
-              "video-restoration"
-            ],
-            "language": "Python",
-            "stars": 1,
-            "forks": 0,
-            "subscribers": 0,
-            "openIssues": 0,
-            "sizeKiB": 307372,
-            "defaultBranch": "main",
-            "hasIssues": true,
-            "hasDiscussions": false,
-            "isTemplate": false,
-            "createdAt": "2026-09-10T08:43:28Z",
-            "pushedAt": "2026-11-26T09:13:25Z",
-            "updatedAt": "2026-12-04T04:00:20Z",
-            "homepage": "https://huggingface.co/datasets/Xalzeroph/vehicle-window-restoration-dataset",
-            "license": ""
-          },
-          {
-            "languageBytes": {
               "Python": 20891631,
               "JavaScript": 627318,
               "Shell": 88869,
@@ -1230,7 +1143,7 @@
           "MilkyFrogs",
           "MCFig",
           "Structologics",
-          "vehicle-window-restoration"
+          "Noetrium"
         ],
         "recent": [
           "AnchorBell",
@@ -1239,14 +1152,13 @@
           "MilkyFrogs",
           "Structologics",
           "MCFig",
-          "vehicle-window-restoration",
           "Noetrium"
         ],
         "totals": {
-          "repos": 9,
-          "stars": 14,
+          "repos": 8,
+          "stars": 13,
           "forks": 7,
-          "active30": 7
+          "active30": 6
         }
       },
       "releases": [
@@ -1304,73 +1216,73 @@
       "languages": [
         {
           "name": "Python",
-          "bytes": 21906819,
-          "percent": 82.705283
+          "bytes": 21755380,
+          "percent": 82.605835
         },
         {
           "name": "Rust",
           "bytes": 1841152,
-          "percent": 6.950941
+          "percent": 6.99091
         },
         {
           "name": "TypeScript",
           "bytes": 1259437,
-          "percent": 4.754779
+          "percent": 4.78212
         },
         {
           "name": "JavaScript",
           "bytes": 1123000,
-          "percent": 4.239686
+          "percent": 4.264065
         },
         {
           "name": "TeX",
           "bytes": 124224,
-          "percent": 0.468986
+          "percent": 0.471682
         },
         {
           "name": "Shell",
           "bytes": 88869,
-          "percent": 0.335509
+          "percent": 0.337438
         },
         {
           "name": "Java",
           "bytes": 81390,
-          "percent": 0.307273
+          "percent": 0.30904
         },
         {
           "name": "Dockerfile",
           "bytes": 17165,
-          "percent": 0.064803
+          "percent": 0.065176
         },
         {
           "name": "PowerShell",
           "bytes": 15489,
-          "percent": 0.058476
+          "percent": 0.058812
         },
         {
           "name": "CSS",
           "bytes": 9442,
-          "percent": 0.035647
+          "percent": 0.035852
         },
         {
           "name": "HTML",
           "bytes": 8193,
-          "percent": 0.030931
+          "percent": 0.031109
         },
         {
           "name": "C#",
           "bytes": 7562,
-          "percent": 0.028549
+          "percent": 0.028713
         },
         {
           "name": "C",
           "bytes": 3858,
-          "percent": 0.014565
+          "percent": 0.014649
         },
         {
           "name": "Batchfile",
           "bytes": 1211,
-          "percent": 0.004572
+          "percent": 0.004598
         }
       ],
       "researchSignals": [
@@ -2286,150 +2198,6 @@
           "repositoryScores": [
             {
               "repository": "MCFig",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "computer-vision",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "deep-learning",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "image-enhancement",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "image-restoration",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "low-light-enhancement",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "physics-based-modeling",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "pytorch",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "reflection-removal",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "video-restoration",
-          "score": 9.584963,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
               "score": 9.584963
             }
           ]
@@ -3523,198 +3291,6 @@
           ]
         },
         {
-          "slug": "aware",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "enhancement",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "light",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "physics",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "reflection",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "removal",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "restoration",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "through",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "vehicle",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "window",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "windows",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "windshields",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 1,
-          "latest": 1795684405000,
-          "repositories": [
-            "vehicle-window-restoration"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "vehicle-window-restoration",
-              "score": 1.25
-            }
-          ]
-        },
-        {
           "slug": "environments",
           "score": 1.25,
           "repositoryCount": 1,
@@ -4194,8 +3770,8 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50655,
-              "forks": 8817,
+              "stars": 50674,
+              "forks": 8818,
               "topics": [
                 "agent-framework",
                 "ai-agent",
@@ -4219,15 +3795,15 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-12-09T15:06:31Z",
+              "pushedAt": "2026-12-10T13:59:47Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59472,
-              "impactScore": 623.267664
+              "adoptionSignal": 59492,
+              "impactScore": 623.106518
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -4236,8 +3812,8 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 95239,
-              "forks": 12786,
+              "stars": 95286,
+              "forks": 12792,
               "topics": [
                 "agent",
                 "artificial-intelligence",
@@ -4250,15 +3826,15 @@
                 "openai"
               ],
               "archived": false,
-              "pushedAt": "2026-12-09T22:35:50Z",
+              "pushedAt": "2026-12-10T14:20:49Z",
               "mergedPullRequests": 1,
               "firstMergedAt": "2026-10-20T15:19:54Z",
               "lastMergedAt": "2026-10-20T15:19:54Z",
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 108025,
-              "impactScore": 543.891061
+              "adoptionSignal": 108078,
+              "impactScore": 543.756377
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -4267,8 +3843,8 @@
               "url": "https://github.com/isaac-sim/IsaacLab",
               "description": "Unified framework for robot learning with multi-physics/renderer support",
               "language": "Python",
-              "stars": 8825,
-              "forks": 4055,
+              "stars": 8831,
+              "forks": 4056,
               "topics": [
                 "isaac-sim",
                 "omniverse-kit-extension",
@@ -4276,15 +3852,15 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-09T23:02:04Z",
+              "pushedAt": "2026-12-10T12:40:06Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
               "lastPullRequestNumber": 7893,
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-              "adoptionSignal": 12880,
-              "impactScore": 461.788778
+              "adoptionSignal": 12887,
+              "impactScore": 461.694224
             }
           ]
         },
@@ -4294,7 +3870,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7853,
+            "stars": 7856,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -4305,7 +3881,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8825,
+            "stars": 8831,
             "commits": 3,
             "pullRequests": 5,
             "reviews": 0,
@@ -4316,7 +3892,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50655,
+            "stars": 50674,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -4327,7 +3903,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29357,
+            "stars": 29379,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -4338,7 +3914,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19432,
+            "stars": 19439,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -4349,7 +3925,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 95239,
+            "stars": 95286,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -4360,7 +3936,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26749,
+            "stars": 26751,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -4371,7 +3947,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24955,
+            "stars": 24981,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -4379,6 +3955,19 @@
           }
         ],
         "recentPullRequests": [
+          {
+            "occurredAt": "2026-12-09T23:33:22Z",
+            "createdAt": "2026-09-19T10:49:02Z",
+            "url": "https://github.com/huggingface/lerobot/pull/4684",
+            "title": "fix(dataset): reject unsupported non-default resume writers",
+            "number": 4684,
+            "state": "OPEN",
+            "mergedAt": "",
+            "closedAt": "",
+            "repository": "huggingface/lerobot",
+            "repositoryUrl": "https://github.com/huggingface/lerobot",
+            "owner": "huggingface"
+          },
           {
             "occurredAt": "2026-12-04T21:08:59Z",
             "createdAt": "2026-09-19T11:17:08Z",
@@ -4742,38 +4331,21 @@
             "repository": "huggingface/lerobot",
             "repositoryUrl": "https://github.com/huggingface/lerobot",
             "owner": "huggingface"
-          },
-          {
-            "occurredAt": "2026-09-19T10:49:13Z",
-            "createdAt": "2026-09-19T10:49:02Z",
-            "url": "https://github.com/huggingface/lerobot/pull/4684",
-            "title": "fix(dataset): reject unsupported non-default resume writers",
-            "number": 4684,
-            "state": "OPEN",
-            "mergedAt": "",
-            "closedAt": "",
-            "repository": "huggingface/lerobot",
-            "repositoryUrl": "https://github.com/huggingface/lerobot",
-            "owner": "huggingface"
           }
         ]
       }
     },
     "activity": {
       "current": {
-        "from": "2025-12-10T00:00:00.000Z",
-        "to": "2026-12-09T23:59:59.000Z",
+        "from": "2025-12-11T00:00:00.000Z",
+        "to": "2026-12-10T23:59:59.000Z",
         "summary": {
-          "total": 1903,
-          "activeDays": 51,
+          "total": 1921,
+          "activeDays": 52,
           "maxDay": 340,
           "longestStreak": 15
         },
         "days": [
-          [
-            "2025-12-10",
-            0
-          ],
           [
             "2025-12-11",
             0
@@ -6228,13 +5800,17 @@
           ],
           [
             "2026-12-09",
-            195
+            196
+          ],
+          [
+            "2026-12-10",
+            17
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-10T00:00:00.000Z",
-        "to": "2025-12-09T23:59:59.999Z",
+        "from": "2024-12-11T00:00:00.000Z",
+        "to": "2025-12-10T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -6242,10 +5818,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-10",
-            0
-          ],
           [
             "2024-12-11",
             0
@@ -7701,6 +7273,10 @@
           [
             "2025-12-09",
             0
+          ],
+          [
+            "2025-12-10",
+            0
           ]
         ]
       },
@@ -7777,6 +7353,10 @@
           {
             "date": "2026-12-09",
             "total": 14
+          },
+          {
+            "date": "2026-12-10",
+            "total": 13
           }
         ]
       },
@@ -7820,13 +7400,6 @@
           "name": "MCFig",
           "stars": 1,
           "forks": 1,
-          "subscribers": 0,
-          "openIssues": 0
-        },
-        {
-          "name": "vehicle-window-restoration",
-          "stars": 1,
-          "forks": 0,
           "subscribers": 0,
           "openIssues": 0
         },
@@ -7877,11 +7450,6 @@
           "name": "MCFig",
           "createdAt": "2026-12-02T14:03:09Z",
           "pushedAt": "2026-12-02T15:14:16Z"
-        },
-        {
-          "name": "vehicle-window-restoration",
-          "createdAt": "2026-09-10T08:43:28Z",
-          "pushedAt": "2026-11-26T09:13:25Z"
         },
         {
           "name": "Noetrium",
@@ -7951,45 +7519,45 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.7520886250244692,
-            "entropy": 0.9830630689448044,
-            "targetCoverage": 0.9372900910311688
+            "coverage": 0.8263637567849329,
+            "entropy": 0.980573744954374,
+            "targetCoverage": 0.9368917991926999
           },
           "languages": {
             "count": 1,
-            "coverage": 0.8270528281857644,
-            "entropy": 0.26591582946728154,
-            "targetCoverage": 0.8225465327147651
+            "coverage": 0.8260583500263438,
+            "entropy": 0.2670298465545583,
+            "targetCoverage": 0.8227247754487294
           },
           "researchSignals": {
             "count": 10,
-            "coverage": 0.3934202756516034,
-            "entropy": 0.8509516655638276,
-            "targetCoverage": 0.9161522664902124
+            "coverage": 0.42659270006581507,
+            "entropy": 0.8434036366724803,
+            "targetCoverage": 0.9149445818675969
           },
           "recentRepositories": {
-            "count": 8,
-            "coverage": 0.986500876219353,
-            "entropy": 0.9588307462469493,
-            "targetCoverage": 0.933412919399512
+            "count": 7,
+            "coverage": 0.9847115166213583,
+            "entropy": 0.9508280544556256,
+            "targetCoverage": 0.9321324887129001
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932601049532,
-            "targetCoverage": 0.9389216167925121
+            "entropy": 0.9932624754373568,
+            "targetCoverage": 0.9389219960699771
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9919549353972379,
-            "targetCoverage": 0.9387127896635581
+            "entropy": 0.9919571412991484,
+            "targetCoverage": 0.9387131426078638
           },
           "collaborationPullRequests": {
-            "count": 4,
-            "coverage": 0.89970226580136,
-            "entropy": 0.7367866061561863,
-            "targetCoverage": 0.8978858569849898
+            "count": 5,
+            "coverage": 0.9211071169977091,
+            "entropy": 0.7506324829629194,
+            "targetCoverage": 0.9001011972740671
           },
           "releases": {
             "count": 6,
@@ -8019,7 +7587,7 @@
           "MilkyFrogs",
           "MCFig",
           "Structologics",
-          "vehicle-window-restoration"
+          "Noetrium"
         ],
         "languages": [
           "Python"
@@ -8043,7 +7611,6 @@
           "MilkyFrogs",
           "Structologics",
           "MCFig",
-          "vehicle-window-restoration",
           "Noetrium"
         ],
         "portfolioRepositories": [
@@ -8052,9 +7619,8 @@
           "MilkyFrogs",
           "MCFig",
           "Structologics",
-          "vehicle-window-restoration",
-          "LivingVillages",
-          "Noetrium"
+          "Noetrium",
+          "LivingVillages"
         ],
         "contributorProjects": [
           "HKUDS/nanobot",
@@ -8078,6 +7644,10 @@
           [
             "HKUDS/nanobot",
             5867
+          ],
+          [
+            "huggingface/lerobot",
+            4684
           ],
           [
             "browser-use/browser-harness",
@@ -8118,7 +7688,7 @@
           "math_modeling-agent",
           "Charterion",
           "AnchorBell",
-          "vehicle-window-restoration",
+          "Noetrium",
           "MCFig",
           "Structologics",
           "MilkyFrogs",
@@ -8127,5 +7697,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-09T23:27:34.861Z"
+  "generatedAt": "2026-12-10T14:26:51.700Z"
 }
