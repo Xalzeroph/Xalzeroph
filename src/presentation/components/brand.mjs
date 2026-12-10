@@ -31,7 +31,7 @@ const HERO_TIDE = Object.freeze({
   heightScale: 1.3,
   edgeInset: Object.freeze({ upper: 9, lower: 5 }),
   skyExtension: 60,
-  period: 8,
+  period: 4,
   amplitude: 3,
   layerPhase: .32,
   temporalError: .02,
@@ -118,9 +118,9 @@ function heroHorizon(w, h, theme) {
 // A deterministic marked point process: isolated faint and bright events
 // plus clustered arrivals sharing a radiant, velocity and event clock.
 const meteorPopulation = Object.freeze([
-  { kind: 'faint', count: 7, members: 1, interval: [8, 14], lifetime: [1.9, 3.1], length: [.022, .052], opacity: [.20, .43], width: [.70, 1.05] },
-  { kind: 'bright', count: 3, members: 1, interval: [12, 19], lifetime: [1.5, 2.5], length: [.055, .095], opacity: [.58, .91], width: [1.20, 1.85] },
-  { kind: 'shower', count: 2, members: 4, interval: [24, 24], lifetime: [2.2, 3.5], length: [.026, .068], opacity: [.23, .66], width: [.65, 1.15] },
+  { kind: 'faint', count: 7, members: 1, interval: [6, 10.5], lifetime: [1.4, 2.3], length: [.022, .052], opacity: [.20, .43], width: [.70, 1.05] },
+  { kind: 'bright', count: 3, members: 1, interval: [9, 14.25], lifetime: [1.1, 1.85], length: [.055, .095], opacity: [.58, .91], width: [1.20, 1.85] },
+  { kind: 'shower', count: 2, members: 4, interval: [18, 18], lifetime: [1.65, 2.6], length: [.026, .068], opacity: [.23, .66], width: [.65, 1.15] },
 ]);
 function heroMeteors(w, h, scene) {
   const fraction = x => x - Math.floor(x),

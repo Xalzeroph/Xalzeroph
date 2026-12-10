@@ -194,8 +194,11 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload, reduced 
       textureIds = new Map();
     const own = new Set();
     const sceneSource = reduced
-      ? reducedActorSource(svg).replace(/<animate(?:Transform)? data-hero-(?:wave|galaxy-motion|meteor-motion|star-motion)="true"[^>]*\/>/g, '')
-      : svg;
+      ? reducedActorSource(svg)
+          .replace(/<animate(?:Transform)? data-hero-(?:wave|galaxy-motion|meteor-motion|star-motion)="true"[^>]*\/>/g, '')
+          .replace(/<image data-hero-black-hole-motion="true"[^>]*\/>/g, '')
+          .replace(/(<image data-hero-black-hole-still="true") opacity="0"/g, '$1')
+      : svg.replace(/<image data-hero-black-hole-still="true"[^>]*\/>/g, '');
     const liveTextures = reduced
       ? new Set([...sceneSource.matchAll(/#(naiwa-atlas-[\w.-]+)/g)].map(m => m[1]))
       : null;

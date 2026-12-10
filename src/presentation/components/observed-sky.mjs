@@ -58,8 +58,10 @@ export function observedSky(w, h, mobile, scene) {
     sky.texture + '"/><defs><radialGradient id="observed-star-halo"><stop stop-color="#E6F3FF"/>' +
     '<stop offset=".24" stop-color="#C4DDF4" stop-opacity=".6"/>' +
     '<stop offset="1" stop-color="#98B9D9" stop-opacity="0"/></radialGradient></defs>' +
-    '<g data-observed-star-twinkle="shared-phases">' + groups.map((stars, i) =>
-      '<g opacity=".38"><animate data-hero-star-motion="true" attributeName="opacity" values=".18;.8;.18" dur="' +
-      (8 + i * 2) + 's" begin="-' + fmt((i + .5) * (8 + i * 2) / groups.length) +
-      's" repeatCount="indefinite"/>' + stars.join('') + '</g>').join('') + '</g>';
+    '<g data-observed-star-twinkle="shared-phases">' + groups.map((stars, i) => {
+      const period = 5 + i * 1.25;
+      return '<g opacity=".38"><animate data-hero-star-motion="true" attributeName="opacity" values=".18;.8;.18" dur="' +
+        period + 's" begin="-' + fmt((i + .5) * period / groups.length) +
+        's" repeatCount="indefinite"/>' + stars.join('') + '</g>';
+    }).join('') + '</g>';
 }
