@@ -21,8 +21,7 @@ export function heroSurfaceContact(svg, duration) {
     base = parse(contour[1]),
     total = Math.round(duration * 1e6) / 1e6,
     period = total / Math.max(1, Math.round(total / Number(contour[3]))),
-    step = period / (states.length - 1),
-    anchor = Number(svg.match(/data-naiwa-home-x="([^"]+)"/)[1]);
+    step = period / (states.length - 1);
   const cubic = (a, b, c, d, t) => {
     const u = 1 - t;
     return u * u * (u * a + 3 * t * b) + t * t * (3 * u * c + t * d);
@@ -87,10 +86,6 @@ export function heroSurfaceContact(svg, duration) {
         } else emit(a, p, b, q);
       };
       let a = at, p = poseAt(a);
-      if (from.x === to.x && from.x === anchor) {
-        emit(a, p, end, poseAt(end));
-        continue;
-      }
       // The contour itself is linear between its native keyframes. Split
       // only at those knots, then adapt to spatial curvature and rotation.
       for (let k = Math.floor((at - shift) / step) + 1; ; k++) {

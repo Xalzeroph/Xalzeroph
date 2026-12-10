@@ -46,56 +46,61 @@ function topLevel(source) {
   }
   return children;
 }
-const heroFoot = (w, h) => ({ x: w * 0.49, y: h - 27 });
-function heroEdge(w, h, bottom) {
-  const foot = heroFoot(w, h),
-    x = foot.x / w,
-    points = bottom
-      ? [[0, 35], [.16, 9], [2 * x - .66, 0], [x, h - foot.y], [.66, 54], [.83, 7], [1, 35]]
-      : [[0, 18], [.15, -4], [.3, 34], [x, 17], [2 * x - .3, 0], [.83, 4], [1, 19]];
-  const midpoint = (a, b) => a.map((value, i) => (value + b[i]) / 2);
-  // Split the authored cubics for local wave deformation.
-  const edge = [0, 3].flatMap(i => {
-    const [a, b, c, d] = points.slice(i, i + 4),
-      ab = midpoint(a, b), bc = midpoint(b, c), cd = midpoint(c, d),
-      p = midpoint(ab, bc), q = midpoint(bc, cd), m = midpoint(p, q);
-    return [[a, ab, p, m], [m, q, cd, d]];
-  });
-  if (bottom) {
-    // Keep the resident upright at home. Only the two adjoining handles
-    // change; the foot position and the rest of the contour are unchanged.
-    const left = edge[1], right = edge[2], level = left[3][1];
-    left[2][1] = level;
-    right[1][1] = level;
-  }
-  return edge;
-}
-// One periodic tide, with bounded differential phase between neighboring layers.
-// Temporal sampling follows the actual curvature of the Bezier control tracks.
+// The astronomical canvas keeps its original dimensions. The two edge
+// extensions carry the extra material, not a rescaled starfield.
 const HERO_TIDE = Object.freeze({
-  gap: 8,
+  padding: 38,
   upperInset: 6,
-  period: 9,
-  ripple: .09,
-  phaseDrift: .5,
+  gap: 12,
+  period: 11,
+  ripple: .14,
+  phaseDrift: .35,
   temporalError: .075,
 });
+const heroAnchor = .49;
+const heroDepth = (x, bottom, layer = 0) => {
+  const tau = 2 * Math.PI, q = tau * x,
+    phase = q + (bottom ? .8 : -.3),
+    relief = layer * 1.4 * Math.sin(phase),
+    slope = layer * 1.4 * tau * Math.cos(phase);
+  if (bottom) {
+    const a = tau * (x - heroAnchor);
+    return [65 + 4 * (Math.cos(a) - 1) + 1.5 * (Math.sin(2 * a) - 2 * Math.sin(a)) + relief,
+      tau * (-4 * Math.sin(a) + 3 * (Math.cos(2 * a) - Math.cos(a))) + slope];
+  }
+  return [56 + 4 * Math.sin(q + .6) + 2 * Math.sin(2 * q - .5) + relief,
+    tau * (4 * Math.cos(q + .6) + 4 * Math.cos(2 * q - .5)) + slope];
+};
+const heroFoot = (w, h) => ({ x: w * heroAnchor, y: h - heroDepth(heroAnchor, true)[0] });
+function heroEdge(w, h, bottom, layer) {
+  // Hermite geometry on asymmetric knots; adjacent cubics share the same
+  // reflected handle, including the resident's exact rest coordinate.
+  const knots = [0, heroAnchor / 3, 2 * heroAnchor / 3, heroAnchor,
+    heroAnchor + (1 - heroAnchor) / 3, heroAnchor + 2 * (1 - heroAnchor) / 3, 1];
+  const nodes = knots.map((x, i) => {
+    const [y, slope] = heroDepth(x, bottom, layer),
+      handle = Math.min(x - (knots[i - 1] ?? -Infinity), (knots[i + 1] ?? Infinity) - x) / 3;
+    return { point: [x, y], left: [x - handle, y - slope * handle],
+      right: [x + handle, y + slope * handle] };
+  });
+  return nodes.slice(1).map((b, i) => [nodes[i].point, nodes[i].right, b.left, b.point]);
+}
 function heroWave(w, h, edge, bottom, layer) {
-  const { gap, upperInset, ripple, phaseDrift, temporalError } = HERO_TIDE,
-    anchor = heroFoot(w, h).x / w,
-    amplitude = Math.min(w / 100, h / 55),
+  const { gap, ripple, phaseDrift, temporalError } = HERO_TIDE,
+    anchor = heroAnchor,
+    amplitude = Math.min(w / 60, 14) * (bottom ? 1 : .9) * (1 - .12 * layer),
     tau = 2 * Math.PI,
     direction = bottom ? 1 : -1,
-    spread = Math.min(.24, gap / (4 * amplitude)),
+    spread = .28,
     drift = layer * spread * phaseDrift,
     curvatureFactor = (1 + drift) ** 2 + drift,
-    offset = (bottom ? 0 : upperInset) - gap * layer;
+    offset = -gap * layer;
   const control = ([x, y], knot) => {
     const dx = x - knot,
-      q = (knot - anchor) / .16,
-      decay = bottom ? Math.exp(-q * q) : 0,
+      q = (knot - anchor) / .19,
+      decay = bottom ? .55 * Math.exp(-q * q) : 0,
       envelope = 1 - decay,
-      a = envelope + dx * 2 * q * decay / .16,
+      a = envelope + dx * 2 * q * decay / .19,
       b = dx * envelope * tau;
     // For every ordinate, the temporal second derivative is bounded by
     // the sum of its two harmonic amplitudes times their curvature.
@@ -165,13 +170,26 @@ function heroContour(w, h, edge, bottom, layer, color) {
     '" calcMode="linear" dur="' + HERO_TIDE.period + 's" repeatCount="indefinite"/></path>';
 }
 function heroHorizon(w, h, theme) {
-  const palette =
-    theme === 'dark' ? ['#182332', '#293e56', '#3b5978'] : ['#e5ebf2', '#b9c9db', '#829fbd'];
-  // Independent narrow edge strips keep path animation off the sky and artwork.
+  // Each band has its own quiet, depth-oriented paint. All animation is
+  // still carried by the same six paths; no filters or raster textures.
+  const palette = theme === 'dark'
+    ? [['#314960', '#476782'], ['#24384d', '#354e68'], ['#172739', '#253b50']]
+    : [['#91abc3', '#7898b5'], ['#bbcddd', '#a1b8cd'], ['#e5edf4', '#d3e0eb']];
   return '<g data-hero-horizon="traveling-edge-strips">' +
     [false, true].map(bottom => {
-      const edge = heroEdge(w, h, bottom);
-      return palette.slice().reverse().map((color, layer) => heroContour(w, h, edge, bottom, layer, color)).join('');
+      const side = bottom ? 'lower' : 'upper',
+        coordinate = depth => fmt(bottom ? h - depth : depth),
+        gradients = palette.map(([body, rim], layer) => {
+          const center = heroDepth(heroAnchor, bottom, layer)[0] - HERO_TIDE.gap * layer;
+          return '<linearGradient id="hero-tide-' + side + '-' + layer +
+            '" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' +
+            coordinate(center - HERO_TIDE.gap * 1.5) + '" y2="' +
+            coordinate(center + HERO_TIDE.gap * 1.5) +
+            '"><stop stop-color="' + body + '"/><stop offset="1" stop-color="' + rim + '"/></linearGradient>';
+        }).join('');
+      return '<defs>' + gradients + '</defs>' + palette.map((_, layer) =>
+        heroContour(w, h, heroEdge(w, h, bottom, layer), bottom, layer,
+          'url(#hero-tide-' + side + '-' + layer + ')')).join('');
     }).join('') + '</g>';
 }
 function heroMeteors(templates, w, h) {
@@ -369,13 +387,14 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
   async function hero(mobile, theme) {
     const w = mobile ? 680 : 1200,
       h = mobile ? 620 : 522,
+      canvasHeight = h + 2 * HERO_TIDE.padding,
       cy = mobile ? 448 : 330;
     const mask =
       '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient></defs>';
     let b =
       cosmicDefs +
       mask +
-      '<g><rect width="' +
+      '<g transform="translate(0 ' + HERO_TIDE.padding + ')"><g><rect width="' +
       w +
       '" height="' +
       h +
@@ -460,10 +479,10 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       ty.body, '#E2EAF3', w * .88, { anchor: 'middle', family: serif });
     b += fitText(w/2,nameY+(mobile?109:89),String(I.name||'').toUpperCase(),ty.small,
       '#91A8C1',w*.86,{anchor:'middle',spacing:3});
-    b += '</g>' + heroHorizon(w, h, theme);
-    const foot = heroFoot(w, h);
+    b += '</g></g>' + heroHorizon(w, canvasHeight, theme);
+    const foot = heroFoot(w, canvasHeight);
     b += '<g data-naiwa-home-x="' + fmt(foot.x) + '" data-naiwa-home-y="' + fmt(foot.y) + '"/>';
-    return svg(w, h, [I.login, I.bio].filter(Boolean).join(' · '), b);
+    return svg(w, canvasHeight, [I.login, I.bio].filter(Boolean).join(' · '), b);
   }
   function footer(l, theme, mobile) {
     const w = mobile ? 680 : 1200,
