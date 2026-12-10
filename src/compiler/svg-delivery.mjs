@@ -194,7 +194,7 @@ async function composeAnimated(rows, intrinsic, assets, texturePayload, reduced 
       textureIds = new Map();
     const own = new Set();
     const sceneSource = reduced
-      ? reducedActorSource(svg).replace(/<animate data-hero-wave="true"[^>]*\/>/g, '')
+      ? reducedActorSource(svg).replace(/<animate(?:Transform)? data-hero-(?:wave|galaxy-motion)="true"[^>]*\/>/g, '')
       : svg;
     const liveTextures = reduced
       ? new Set([...sceneSource.matchAll(/#(naiwa-atlas-[\w.-]+)/g)].map(m => m[1]))

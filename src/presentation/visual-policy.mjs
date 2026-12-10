@@ -138,7 +138,6 @@ export function resourceTitleCapacity(viewport, quoteDepth) {
 // Authored raster placement is independent of its physical delivery lattice.
 // Reuse the same boxes for the scene and the encoder's screen-space demand.
 const artworkGeometry = Object.freeze({
-  'hero-art': (width, mobile) => [width * (mobile ? .94 : .75), mobile ? 248 : 242],
   composition: (width, mobile, inner) => {
     const w = Math.min(inner, width * (mobile ? .92 : .8));
     return [w, w * .68];

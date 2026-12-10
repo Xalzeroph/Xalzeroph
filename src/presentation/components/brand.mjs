@@ -1,7 +1,6 @@
 import { octicon } from '../icons/render.mjs';
 import { observedSky } from './observed-sky.mjs';
-import { blackHoleOptics } from './black-hole-optics.mjs';
-import { PROFILE_TYPOGRAPHY, artworkBox } from '../visual-policy.mjs';
+import { celestialObjects } from './celestial-objects.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
   esc,
@@ -198,105 +197,12 @@ function heroMeteors(templates, w, h) {
 // The astronomical cover intentionally retains its original cool spectrum.
 // Other domains use their own accents on neutral surfaces.
 
-// The accretion plane retains its inclination. The visible matter orbits
-// horizontally around the stationary shadow, with correct foreground ordering.
-function blackHoleOrbit(hole) {
-  if (!hole) return hole;
-  const get = (key, fallback) =>
-    Number(hole.match(new RegExp(key + '="([^"]+)"'))?.[1] ?? fallback);
-  const cx = get('data-black-hole-center-x', 840),
-    cy = get('data-black-hole-center-y', 250),
-    radius = get('data-shadow-diameter', 160) / 2;
-  // A lensed stationary shadow and inclined accretion plane. Bright extended
-  // filaments travel through the plane itself, not a rotating black disk.
-  const x0 = cx - radius * 2.1,
-    y0 = cy - radius * 0.8,
-    w = radius * 4.2,
-    h = radius * 1.6;
-  const defs =
-    '<defs><clipPath id="bh-flow-far"><rect x="' +
-    fmt(x0) +
-    '" y="' +
-    fmt(y0) +
-    '" width="' +
-    fmt(w) +
-    '" height="' +
-    fmt(h / 2) +
-    '"/></clipPath><clipPath id="bh-flow-near"><rect x="' +
-    fmt(x0) +
-    '" y="' +
-    fmt(cy) +
-    '" width="' +
-    fmt(w) +
-    '" height="' +
-    fmt(h / 2) +
-    '"/></clipPath></defs>';
-  const band = Array.from({ length: 3 }, (_, i) => {
-    const rx = radius * (1.17 + i * 0.32),
-      ry = radius * (0.32 + i * 0.11),
-      period = 32 + i * 12;
-    const path =
-      'M ' +
-      fmt(cx + rx) +
-      ' ' +
-      fmt(cy) +
-      ' A ' +
-      fmt(rx) +
-      ' ' +
-      fmt(ry) +
-      ' 0 1 1 ' +
-      fmt(cx - rx) +
-      ' ' +
-      fmt(cy) +
-      ' A ' +
-      fmt(rx) +
-      ' ' +
-      fmt(ry) +
-      ' 0 1 1 ' +
-      fmt(cx + rx) +
-      ' ' +
-      fmt(cy);
-    return (
-      '<path d="' +
-      path +
-      '" transform="rotate(-3 ' +
-      cx +
-      ' ' +
-      cy +
-      ')" pathLength="100" fill="none" stroke="' +
-      (i % 2 ? '#C0DBEF' : '#80B3DF') +
-      '" stroke-width="' +
-      fmt(1.4 + i * 0.45) +
-      '" stroke-linecap="round" stroke-dasharray="12 8 3 7 18 12 5 10 7 18"><animate attributeName="stroke-dashoffset" from="' +
-      i * 19 +
-      '" to="' +
-      (i * 19 - 100) +
-      '" dur="' +
-      period +
-      's" repeatCount="indefinite"/></path>'
-    );
-  }).join('');
-  const group = (front) =>
-    '<g data-accretion-rotation="' +
-    (front ? 'near' : 'far') +
-    '" clip-path="url(#bh-flow-' +
-    (front ? 'near' : 'far') +
-    ')"><use href="#bh-flow-band" stroke-opacity="' +
-    (front ? 0.72 : 0.40) +
-    '"/></g>';
-  // Compose the prefiltered static optics between the two live disc
-  // halves. The opaque shadow still occludes the rear orbital filaments.
-  return hole.slice(0, hole.indexOf('>') + 1) + defs +
-    '<defs><g id="bh-flow-band">' + band + '</g></defs>' +
-    group(false) + blackHoleOptics() + group(true) + '</g>';
-}
-export function createBrandRenderer(model, astronomy, rails, assets) {
+export function createBrandRenderer(model, astronomy, rails) {
   const { I } = model;
   const { identityRail, languageRail, navRail } = rails;
   const old = topLevel(astronomy);
   const meteors = old.filter((x) => /^<g\b[^>]*data-meteor=/.test(x));
-  const hole = blackHoleOrbit(old.find((x) => /^<g\b[^>]*data-black-hole-core=/.test(x)) || '');
-  async function hero(mobile, theme) {
+  function hero(mobile, theme) {
     const w = mobile ? 680 : 1200,
       baseHeight = mobile ? 620 : 522,
       extension = bottom => Math.ceil(Math.max(...heroEdge(w, baseHeight, bottom)
@@ -305,7 +211,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       h = baseHeight + top + extension(true) + HERO_TIDE.skyExtension,
       cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2;
     const mask =
-      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><radialGradient id="atelierStar"><stop stop-color="white"/><stop offset=".26" stop-color="#C1DEF5"/><stop offset="1" stop-color="#7194B6" stop-opacity="0"/></radialGradient><linearGradient id="atelierFlow"><stop stop-color="#91B8DE"/><stop offset=".48" stop-color="#DFE9F7"/><stop offset="1" stop-color="#8EC5D9"/></linearGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><radialGradient id="atelierAmbient"><stop stop-color="#071322" stop-opacity=".19"/><stop offset=".55" stop-color="#83B4E3" stop-opacity=".10"/><stop offset="1" stop-color="#7199BD" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
+      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
     let b =
       mask +
       '<g><rect width="' +
@@ -314,39 +220,7 @@ export function createBrandRenderer(model, astronomy, rails, assets) {
       h +
       '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile) +
       heroMeteors(meteors, w, h);
-    // Restore the old, mature lensed disk, now behind the natural embedding.
-    const sc = mobile ? 0.46 : 0.58,
-      hx = w * 0.18 - 840 * sc,
-      hy = cy - 250 * sc;
-    // A broad, low-energy halo integrates the authored objects into the
-    // real diffuse field without filters or per-frame raster operations.
-    const ambient = (x, y, rx, ry) => '<ellipse data-hero-ambient="true" cx="' +
-      fmt(x) + '" cy="' + fmt(y) + '" rx="' + fmt(rx) + '" ry="' + fmt(ry) +
-      '" fill="url(#atelierAmbient)"/>';
-    b += ambient(w * .18, cy, w * .16, w * .09) +
-      '<g transform="translate(' +
-      fmt(hx) +
-      ' ' +
-      fmt(hy) +
-      ') scale(' +
-      sc +
-      ')" opacity=".83">' +
-      hole +
-      '</g>';
-    const art = await assets.png('hero-art', theme, mobile ? 'mobile' : 'desktop'),
-      [artWidth, artHeight] = artworkBox('hero-art', w, mobile);
-    b += ambient(w / 2, cy + (mobile ? 8 : 30), artWidth * .62, artHeight * .68) +
-      '<image data-hero-art="single-spiral-manifold" x="' +
-      fmt((w - artWidth) / 2) +
-      '" y="' +
-      fmt(cy - artHeight / 2 + (mobile ? 8 : 30)) +
-      '" width="' +
-      fmt(artWidth) +
-      '" height="' +
-      artHeight +
-      '" preserveAspectRatio="xMidYMid meet" href="' +
-      art +
-      '"/>';
+    b += celestialObjects(w, cy, mobile);
     b +=
       '<g transform="translate(0 ' + top + ')"><ellipse cx="' +
       w / 2 +

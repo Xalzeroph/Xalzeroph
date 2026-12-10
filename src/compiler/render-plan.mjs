@@ -80,7 +80,7 @@ export function createRenderPlan({ model, identity, panels, native, rails, sourc
     [I.login, I.name, I.bio, sources.header],
     (_locale, t, m) => identity.hero(m, t),
     null,
-    sources['hero-art'],
+    null,
     null,
     false,
   );

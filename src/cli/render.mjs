@@ -57,7 +57,7 @@ export async function buildProfile(root) {
       rendererSignature(new URL(import.meta.url), new Set([simulationModule.href]), modules),
       rendererSignature(simulationModule, undefined, modules),
       Promise.all(
-        ['composition', 'hero-art'].map(async (kind) => [
+        ['composition'].map(async (kind) => [
           kind,
           Object.fromEntries(
             await Promise.all(
@@ -91,7 +91,7 @@ export async function buildProfile(root) {
   );
   model.livingTraces = summarizeTraces(traces, snapshot.platform.temporal.date);
   const rails = createIdentityRails(model.I),
-    identity = createBrandRenderer(model, astronomy, rails, assets),
+    identity = createBrandRenderer(model, astronomy, rails),
     panels = createPanelRenderer(model, assets),
     native = createNativeRenderer(model);
   const contributionRoute = contributionScene(
