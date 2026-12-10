@@ -34,16 +34,24 @@ const projections = Object.freeze({
 // Real stars are already present in the sky texture. Sparse native halos
 // modulate only the light around selected measured positions. Six shared
 // phases replace hundreds of synthetic circles and independent clocks.
-export function observedSky(w, h, mobile) {
+export function observedSky(w, h, mobile, scene) {
   const sky = projections[mobile ? 'mobile' : 'desktop'];
   const groups = Array.from({ length: 6 }, () => []),
     [lensX, lensY, lensRadius] = sky.lens;
   for (const [i, [x, y, radius, intensity]] of sky.stars.entries()) {
     // The underlying stars in this area have already been remapped offline.
     if (Math.hypot(x - lensX, y - lensY) < 3 * lensRadius) continue;
-    groups[i % groups.length].push('<circle cx="' + fmt(x * w / sky.width) +
-      '" cy="' + fmt(y * h / sky.height) + '" r="' + radius +
-      '" opacity="' + intensity + '" fill="url(#observed-star-halo)"/>');
+    const px = x * w / sky.width, py = y * h / sky.height,
+      disk = scene.galaxy,
+      distance = Math.hypot((px - disk.x) / (disk.diameter / 2),
+        (py - disk.y) / (disk.diameter * disk.inclination / 2)),
+      // Starlight near the bright disk is restrained. The sampled stars
+      // retain the original positions; phases modulate their halos only.
+      weight = .62 + .38 * Math.min(1, distance),
+      variation = .72 + .28 * ((i * .618033989) % 1);
+    groups[i % groups.length].push('<circle cx="' + fmt(px) +
+      '" cy="' + fmt(py) + '" r="' + fmt(radius * variation) +
+      '" opacity="' + fmt(intensity * weight) + '" fill="url(#observed-star-halo)"/>');
   }
   return '<image data-hero-observed-sky="nasa-svs-4851-gnomonic" width="' + w +
     '" height="' + h + '" preserveAspectRatio="none" opacity=".9" href="' +

@@ -1,6 +1,6 @@
 import { octicon } from '../icons/render.mjs';
 import { observedSky } from './observed-sky.mjs';
-import { celestialObjects } from './celestial-objects.mjs';
+import { celestialLayout, celestialObjects } from './celestial-objects.mjs';
 import { labelUnits } from '../typography/measure.ts';
 import {
   esc,
@@ -122,11 +122,22 @@ const meteorPopulation = Object.freeze([
   { kind: 'bright', count: 3, members: 1, interval: [12, 19], lifetime: [1.5, 2.5], length: [.055, .095], opacity: [.58, .91], width: [1.20, 1.85] },
   { kind: 'shower', count: 2, members: 4, interval: [24, 24], lifetime: [2.2, 3.5], length: [.026, .068], opacity: [.23, .66], width: [.65, 1.15] },
 ]);
-function heroMeteors(w, h) {
+function heroMeteors(w, h, scene) {
   const fraction = x => x - Math.floor(x),
     mix = ([a, b], t) => a + (b - a) * t,
     scale = Math.sqrt(w * h / (1200 * 617)),
     tracks = [];
+  const { galaxy, hole, mobile } = scene,
+    top = h * (mobile ? .40 : .39),
+    bottom = h * .84;
+  // Score a complete path by its closest approach to each focal region.
+  // Elliptical distance is evaluated in normalized coordinates.
+  const clearance = (x, y, dx, dy, focus, rx, ry) => {
+    const a = (x - focus.x) / rx, b = (y - focus.y) / ry,
+      u = dx / rx, v = dy / ry,
+      t = Math.max(0, Math.min(1, -(a * u + b * v) / (u * u + v * v)));
+    return Math.hypot(a + t * u, b + t * v);
+  };
   let index = 0;
   for (const population of meteorPopulation) {
     for (let event = 0; event < population.count; event++, index++) {
@@ -134,21 +145,39 @@ function heroMeteors(w, h) {
         sample = (axis) => fraction(k * axis),
         period = mix(population.interval, sample(.732050808)),
         lifetime = mix(population.lifetime, sample(.618033989)),
-        angle = mix([12, 37], sample(.569840296)) * (event % 3 === 2 ? -1 : 1),
-        distance = w * mix([.10, .23], sample(.754877666)),
+        angle = mix([12, 37], sample(.569840296)) * (event % 3 === 2 ? -1 : 1) + (index % 4 === 3 ? 180 : 0),
+        distance = w * mix([.10, .20], sample(.754877666)),
+        radians = angle * Math.PI / 180, dx = distance * Math.cos(radians),
+        dy = distance * Math.sin(radians),
         start = (population.kind === 'shower' ? (event + .5) / population.count : fraction(k * .414213562)) * period,
-        x = w * mix([.06, .74], sample(.819172513)),
-        y = h * mix([.36, .78], sample(.645751311)),
         active = lifetime / period,
         peak = fmt(active * .18), decay = fmt(active * .70), end = fmt(active),
         duration = fmt(period) + 's', begin = '-' + fmt(start) + 's';
+      // Select among four low-discrepancy samples. Bright streaks and
+      // showers favor negative space; faint events remain distributed
+      // across the field. Reserve room for both the tail and the cluster.
+      const margin = w * (population.length[1] + (population.members > 1 ? .045 : .01)),
+        left = margin + Math.max(0, -dx), right = w - margin - Math.max(0, dx),
+        upper = top + Math.max(0, -dy), lower = bottom - Math.max(0, dy);
+      let x, y, best = -Infinity;
+      const candidates = population.kind === 'faint' ? 1 : 4;
+      for (let j = 0; j < candidates; j++) {
+        const px = mix([left, right], fraction(sample(.819172513) + j * .618033989)),
+          py = mix([upper, lower], fraction(sample(.645751311) + j * .414213562)),
+          score = Math.min(
+            clearance(px, py, dx, dy, galaxy, galaxy.diameter * .37, galaxy.diameter * galaxy.inclination * .37),
+            clearance(px, py, dx, dy, hole, hole.width * .56, hole.height * .65)
+          );
+        if (score > best) { best = score; x = px; y = py; }
+      }
+      const gain = population.kind === 'faint' ? 1 : .72 + .28 * Math.min(1, best);
       const members = Array.from({ length: population.members }, (_, j) => {
         const p = k + (j + 1) * .381966011,
           s = axis => fraction(p * axis),
           // Shared radiant, independently sampled streak length, width and
           // intensity. Longitudinal offsets give a natural arrival cluster.
           tail = w * mix(population.length, s(.754877666)),
-          opacity = mix(population.opacity, s(.618033989)),
+          opacity = gain * mix(population.opacity, s(.618033989)),
           width = scale * mix(population.width, s(.569840296)),
           ox = j === 0 ? 0 : distance * (s(.414213562) - .5) * .48,
           oy = j === 0 ? 0 : scale * (s(.732050808) - .5) * 64;
@@ -190,18 +219,19 @@ export function createBrandRenderer(model, rails) {
         .flat().map(([, y]) => heroDepth(y, bottom) - y))),
       top = extension(false),
       h = baseHeight + top + extension(true) + HERO_TIDE.skyExtension,
-      cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2;
+      cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2,
+      scene = celestialLayout(w, cy, mobile);
     const mask =
-      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".9"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
+      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".76"/><stop offset=".48" stop-color="#070C14" stop-opacity=".45"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
     let b =
       mask +
       '<g><rect width="' +
       w +
       '" height="' +
       h +
-      '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile) +
-      heroMeteors(w, h);
-    b += celestialObjects(w, cy, mobile);
+      '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile, scene) +
+      heroMeteors(w, h, scene);
+    b += celestialObjects(scene);
     b +=
       '<g transform="translate(0 ' + top + ')"><ellipse cx="' +
       w / 2 +
@@ -210,7 +240,7 @@ export function createBrandRenderer(model, rails) {
       '" rx="' +
       w * 0.48 +
       '" ry="' +
-      (mobile ? 180 : 128) +
+      (mobile ? 164 : 122) +
       '" fill="url(#atelierTypeVeil)"/>';
     const ty = typography(mobile),
       nameSize = mobile ? 100 : 128,
@@ -236,7 +266,7 @@ export function createBrandRenderer(model, rails) {
       fmt(w * 0.76) +
       ' ' +
       fmt(nameY + 9) +
-      '" fill="none" stroke="#A9C7E3" stroke-width="1.2" opacity=".48"/>';
+      '" fill="none" stroke="#A9C7E3" stroke-width="1.05" opacity=".39"/>';
     const bio = I.bio || 'Finding structure. Building systems.';
     b += fitText(w / 2, nameY + (mobile ? 72 : 59), bio,
       ty.body, '#E2EAF3', w * .88, { anchor: 'middle', family: serif });
