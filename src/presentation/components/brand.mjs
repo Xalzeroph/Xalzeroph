@@ -47,81 +47,68 @@ function topLevel(source) {
   return children;
 }
 const heroFoot = (w, h) => ({ x: w * 0.49, y: h - 27 });
-function heroWave(w, h, offset = 0) {
-  const foot = heroFoot(w, h);
-  return (
-    'M0 ' +
-    fmt(18 + offset) +
-    ' C' +
-    fmt(w * 0.15) +
-    ' ' +
-    fmt(-4 + offset) +
-    ' ' +
-    fmt(w * 0.3) +
-    ' ' +
-    fmt(34 + offset) +
-    ' ' +
-    fmt(w * 0.49) +
-    ' ' +
-    fmt(17 + offset) +
-    ' S' +
-    fmt(w * 0.83) +
-    ' ' +
-    fmt(4 + offset) +
-    ' ' +
-    w +
-    ' ' +
-    fmt(19 + offset) +
-    ' L' +
-    w +
-    ' ' +
-    fmt(h - 35 - offset) +
-    ' C' +
-    fmt(w * 0.83) +
-    ' ' +
-    fmt(h - 7 - offset) +
-    ' ' +
-    fmt(w * 0.66) +
-    ' ' +
-    fmt(h - 54 - offset) +
-    ' ' +
-    fmt(foot.x) +
-    ' ' +
-    fmt(foot.y - offset) +
-    ' S' +
-    fmt(w * 0.16) +
-    ' ' +
-    fmt(h - 9 - offset) +
-    ' 0 ' +
-    fmt(h - 35 - offset) +
-    ' Z'
-  );
+function heroEdge(w, h, bottom) {
+  const foot = heroFoot(w, h),
+    x = foot.x / w,
+    points = bottom
+      ? [[0, 35], [.16, 9], [2 * x - .66, 0], [x, h - foot.y], [.66, 54], [.83, 7], [1, 35]]
+      : [[0, 18], [.15, -4], [.3, 34], [x, 17], [2 * x - .3, 0], [.83, 4], [1, 19]];
+  const midpoint = (a, b) => a.map((value, i) => (value + b[i]) / 2);
+  // Split the authored cubics without changing their static silhouettes.
+  return [0, 3].flatMap(i => {
+    const [a, b, c, d] = points.slice(i, i + 4),
+      ab = midpoint(a, b), bc = midpoint(b, c), cd = midpoint(c, d),
+      p = midpoint(ab, bc), q = midpoint(bc, cd), m = midpoint(p, q);
+    return [[a, ab, p, m], [m, q, cd, d]];
+  });
 }
-function heroContour(w, h, offset, attrs = '') {
-  const exterior = 'M0 0H' + w + 'V' + h + 'H0Z ';
-  const states = [0, 2.5, -2.5, 0].map((v) => exterior + heroWave(w, h, offset + v));
-  return (
-    '<path d="' +
-    states[0] +
-    '"' +
-    attrs +
-    '><animate attributeName="d" values="' +
-    states.join(';') +
-    '" keyTimes="0;.33;.66;1" calcMode="spline" keySplines=".2 0 .2 1;.2 0 .2 1;.2 0 .2 1" dur="29s" repeatCount="indefinite"/></path>'
-  );
+function heroWave(w, h, edge, bottom, layer, phase) {
+  const anchor = heroFoot(w, h).x / w,
+    amplitude = Math.min(w / 100, h / 55),
+    tau = 2 * Math.PI,
+    offset = -5 * layer;
+  const field = x => {
+    if (phase === null) return [0, 0];
+    const carrier = tau * x + (bottom ? phase + Math.PI : -phase) + layer * .14,
+      ripple = 2 * tau * x + (bottom ? -phase : phase) * 2 + layer * .7,
+      value = amplitude * (Math.sin(carrier) + .07 * Math.sin(ripple)),
+      slope = amplitude * tau * (Math.cos(carrier) + .14 * Math.cos(ripple));
+    if (!bottom) return [value, slope];
+    // The lower edge has a stationary tangent at the resident's foothold.
+    const q = (x - anchor) / .16,
+      decay = Math.exp(-q * q),
+      envelope = 1 - decay;
+    return [value * envelope, slope * envelope + value * 2 * q * decay / .16];
+  };
+  const point = ([x, y], displacement) =>
+    fmt(w * x) + ' ' + fmt(bottom ? h - y - offset - displacement : y + offset + displacement);
+  const outside = bottom ? h + amplitude + 10 : -amplitude - 10;
+  const segments = edge.map(([a, b, c, d]) => {
+    const [u, du] = field(a[0]), [v, dv] = field(d[0]);
+    return [point(a, u), point(b, u + du * (b[0] - a[0])),
+      point(c, v + dv * (c[0] - d[0])), point(d, v)];
+  });
+  return 'M' + segments[0][0] + segments.map(([, b, c, d]) => 'C' + b + ' ' + c + ' ' + d).join('') +
+    'V' + fmt(outside) + 'H0Z';
+}
+function heroContour(w, h, edge, bottom, layer, color) {
+  const steps = 16,
+    states = Array.from({ length: steps }, (_, i) =>
+      heroWave(w, h, edge, bottom, layer, i * 2 * Math.PI / steps));
+  states.push(states[0]);
+  return '<path d="' + heroWave(w, h, edge, bottom, layer, null) + '" fill="' + color +
+    '"><animate data-hero-wave="true" attributeName="d" values="' + states.join(';') +
+    '" calcMode="linear" dur="12s" repeatCount="indefinite"/></path>';
 }
 function heroHorizon(w, h, theme) {
   const palette =
     theme === 'dark' ? ['#182332', '#293e56', '#3b5978'] : ['#e5ebf2', '#b9c9db', '#829fbd'];
-  // Draw the complementary contours over the opaque sky, from inner to outer.
-  // The moving boundary no longer clips and invalidates the expensive scene.
-  return (
-    '<g data-hero-horizon="paired-complementary-contours" fill-rule="evenodd">' +
-    heroContour(w, h, 0, ' fill="' + palette[2] + '"') +
-    heroContour(w, h, -5, ' fill="' + palette[1] + '"') +
-    heroContour(w, h, -10, ' fill="' + palette[0] + '"') +
-    '</g>'
-  );
+  // Independent narrow edge strips keep path animation off the sky and artwork.
+  return '<g data-hero-horizon="traveling-edge-strips">' +
+    [false, true].map(bottom => {
+      const edge = heroEdge(w, h, bottom);
+      return palette.slice().reverse().map((color, layer) => heroContour(w, h, edge, bottom, layer, color)).join('');
+    }).join('') + '</g>';
 }
 function heroMeteors(templates, w, h) {
   const fraction = (x) => x - Math.floor(x),
