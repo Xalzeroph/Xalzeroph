@@ -80,12 +80,12 @@ export function prepareSkyOptics(w, h, scene, texture) {
 // One common center and projected major axis for the whole nuclear system.
 // The resolved accretion disk is an artistic magnification, not to scale.
 export function celestialLayout(w, cy, mobile) {
-  const diameter = w * (mobile ? .67 : .39);
+  const diameter = w * (mobile ? .73 : .46);
   const disk = {
     x: w / 2, y: cy + (mobile ? -4 : 13), diameter,
     inclination: mobile ? .72 : .69, angle: -12,
   };
-  const width = diameter * .285;
+  const width = diameter * .24;
   return {
     mobile,
     galaxy: disk,
@@ -99,7 +99,8 @@ export function celestialLayout(w, cy, mobile) {
 export async function celestialObjects({ mobile, galaxy: disk, hole }) {
   const { diameter } = disk, radius = diameter / 2,
     { width, height } = hole,
-    projected = await prepareOpticalTextures(width / diameter);
+    projected = await prepareOpticalTextures(width / diameter),
+    shadowRadius = width * projected.shadow * .96;
   const holeImage = (kind) => '<image data-hero-black-hole-' + kind + '="true"' +
     (kind === 'still' ? ' opacity="0"' : '') + ' x="' + fmt(-width * opticalOrigin[0]) +
     '" y="' + fmt(-height * opticalOrigin[1]) + '" width="' + fmt(width) + '" height="' +
@@ -107,7 +108,7 @@ export async function celestialObjects({ mobile, galaxy: disk, hole }) {
   // Project the rotating galactic plane first, then the resolved nuclear
   // accretion disk. Both share the optical origin but not their time scale.
   return '<g data-hero-celestial="gaia-milky-way-and-relativistic-black-hole">' +
-    '<desc>Galaxy: ESA/Gaia/DPAC, Stefan Payne-Wardenaar, 2025; adapted under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Black hole: NASA Goddard SVS/Jeremy Schnittman, visualization 13326. Compact co-rotating nuclear lens approximation calibrated from the NASA shadow and time-averaged emission spectrum, with linear-light remapping and adaptive cyclic temporal continuity. Artistic multi-scale composition.</desc>' +
+    '<desc>Galaxy: ESA/Gaia/DPAC, Stefan Payne-Wardenaar, 2025; adapted under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Black hole: NASA Goddard SVS/Jeremy Schnittman, visualization 13326. Compact co-rotating nuclear lens approximation calibrated from the NASA shadow and time-averaged emission spectrum, with linear-light remapping and adaptive cyclic temporal continuity. Foreground disk emission over the measured shadow is artistically occulted; source spiral-arm and plasma-motion contrast is enhanced. Artistic multi-scale composition.</desc>' +
     '<g transform="translate(' + fmt(disk.x) + ' ' + fmt(disk.y) + ') rotate(' +
     disk.angle + ')"><g data-hero-galaxy="gaia-2025-barred-spiral" transform="scale(1 ' +
     disk.inclination + ')"><g><animateTransform data-hero-galaxy-motion="true" attributeName="transform" type="rotate" from="0" to="360" dur="54s" repeatCount="indefinite"/>' +
@@ -115,5 +116,10 @@ export async function celestialObjects({ mobile, galaxy: disk, hole }) {
     '" width="' + fmt(diameter) + '" height="' + fmt(diameter) +
     '" href="' + projected.galaxy[mobile ? 'mobile' : 'desktop'] + '"/></g></g>' +
     '<g data-hero-black-hole="nasa-svs-13326">' +
-    holeImage('still') + holeImage('motion') + '</g></g></g>';
+    holeImage('still') + holeImage('motion') +
+    // Artistic foreground occultation: hide only the equatorial emission
+    // crossing the measured shadow, leaving the upper/lower lensed arcs.
+    '<defs><radialGradient id="nuclear-shadow"><stop offset=".92" stop-color="#020305"/>' +
+    '<stop offset="1" stop-color="#020305" stop-opacity="0"/></radialGradient></defs>' +
+    '<circle r="' + fmt(shadowRadius) + '" fill="url(#nuclear-shadow)"/>' + '</g></g></g>';
 }

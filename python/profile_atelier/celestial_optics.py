@@ -64,8 +64,31 @@ def lens_factor(radius, shadow, outer):
     return 1 - support * einstein**2 / safe**2
 
 
+def clarify_spiral_arms(image):
+    """Recover the source dust lanes and arm contrast without drawing new arms."""
+    rgba = np.asarray(image.convert("RGBA"), dtype=np.float32) / 255
+    alpha = rgba[..., 3]
+    rgb = srgb_to_linear(rgba[..., :3])
+    luminance = rgb @ LUMINANCE
+    height, width = luminance.shape
+    scale = min(height, width)
+    # Normalized convolution avoids a dark halo at the transparent boundary.
+    sigma = scale * 0.025
+    local = cv2.GaussianBlur(luminance * alpha, (0, 0), sigma)
+    coverage = cv2.GaussianBlur(alpha, (0, 0), sigma)
+    local /= np.maximum(coverage, 1e-6)
+    y, x = np.ogrid[:height, :width]
+    radius = np.hypot(x + 0.5 - width / 2, y + 0.5 - height / 2) / scale
+    arms = smoothstep((radius - 0.09) / 0.12) * (1 - smoothstep((radius - 0.40) / 0.12))
+    detail = np.log((luminance + 0.025) / (local + 0.025))
+    gain = np.exp(0.65 * arms * detail)
+    gain = np.minimum(gain, 1 / np.maximum(rgb.max(axis=-1), 1e-6))
+    enhanced = linear_to_srgb(rgb * gain[..., None])
+    return Image.fromarray(np.rint(np.concatenate((enhanced, alpha[..., None]), axis=-1) * 255).astype(np.uint8))
+
+
 def project_nucleus(image, hole_fraction, optics):
-    rgba = np.array(image.convert("RGBA"), copy=True)
+    rgba = np.array(clarify_spiral_arms(image), copy=True)
     height, width = rgba.shape[:2]
     diameter = min(width, height)
     cx, cy = (width - 1) / 2, (height - 1) / 2
@@ -213,6 +236,28 @@ def encode_animation(frames, durations, budget):
     return None
 
 
+def clarify_disk_motion(frames, durations):
+    """Amplify existing moving plasma texture, not the global disk silhouette."""
+    alpha = frames[..., 3:4]
+    radiance = frames[..., :3] / np.maximum(alpha, 1e-6)
+    luminance = radiance @ LUMINANCE
+    timing = np.asarray(durations, dtype=np.float32)
+    timing /= timing.sum()
+    mean = np.einsum("t,thw->hw", timing, luminance)
+    # Work in log luminance to keep faint arcs and highlights balanced.
+    residual = np.log((luminance + 0.035) / (mean[None, ...] + 0.035))
+    # Suppress transparent edges and the dark silhouette; emphasize only
+    # resolved emission and the source's actual time-varying filaments.
+    emission = smoothstep((mean - 0.035) / 0.20)[None, ...]
+    coverage = smoothstep((alpha[..., 0] - 0.30) / 0.50)
+    gain = np.exp(0.60 * residual * emission * coverage)
+    # Limit chromatic clipping and leave the native alpha geometry untouched.
+    gain = np.minimum(gain, 1 / np.maximum(radiance.max(axis=-1), 1e-6))
+    result = frames.copy()
+    result[..., :3] *= gain[..., None]
+    return result
+
+
 def prepare_disk(disk):
     source = disk["motion"]
     frames, durations = read_animation(source)
@@ -258,6 +303,21 @@ def prepare_disk(disk):
                     "delivered_peak_step": float(delivered_energy.max()),
                     "delivered_bytes": len(decode(candidate)), "overlap": overlap,
                 })
+    base_frames, base_timing = (frames, durations) if source == disk["motion"] else read_animation(source)
+    enhanced = clarify_disk_motion(base_frames, base_timing)
+    candidate = encode_animation(enhanced, base_timing, int(original_bytes * 1.20))
+    if candidate is not None:
+        delivered, delivered_timing = read_animation(candidate)
+        motion_energy = transition_energy(delivered, np.roll(delivered, -1, axis=0))
+        metrics.update({
+            "motion_detail_enhanced": True,
+            "delivered_bytes": len(decode(candidate)),
+            "delivered_seam": float(motion_energy[-1]),
+            "delivered_median_step": float(np.median(motion_energy)),
+        })
+        source = candidate
+    else:
+        metrics["motion_detail_enhanced"] = False
     print(json.dumps({"celestial_disk": metrics}, separators=(",", ":")), file=sys.stderr)
     return {"still": disk["still"], "motion": source}, spectrum
 
