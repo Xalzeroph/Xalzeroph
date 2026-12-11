@@ -118,9 +118,9 @@ function heroHorizon(w, h, theme) {
 // A deterministic marked point process: isolated faint and bright events
 // plus clustered arrivals sharing a radiant, velocity and event clock.
 const meteorPopulation = Object.freeze([
-  { kind: 'faint', count: 7, members: 1, interval: [6, 10.5], lifetime: [1.4, 2.3], length: [.022, .052], opacity: [.20, .43], width: [.70, 1.05] },
-  { kind: 'bright', count: 3, members: 1, interval: [9, 14.25], lifetime: [1.1, 1.85], length: [.055, .095], opacity: [.58, .91], width: [1.20, 1.85] },
-  { kind: 'shower', count: 2, members: 4, interval: [18, 18], lifetime: [1.65, 2.6], length: [.026, .068], opacity: [.23, .66], width: [.65, 1.15] },
+  { kind: 'faint', count: 14, members: 1, interval: [4.5, 8], lifetime: [1.7, 2.6], length: [.022, .052], opacity: [.27, .50], width: [.70, 1.05] },
+  { kind: 'bright', count: 5, members: 1, interval: [7, 11], lifetime: [1.4, 2.1], length: [.055, .095], opacity: [.58, .91], width: [1.20, 1.85] },
+  { kind: 'shower', count: 3, members: 4, interval: [12, 12], lifetime: [2.1, 3.1], length: [.026, .068], opacity: [.23, .66], width: [.65, 1.15] },
 ]);
 function heroMeteors(w, h, scene) {
   const fraction = x => x - Math.floor(x),
