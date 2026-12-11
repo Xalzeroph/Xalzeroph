@@ -118,96 +118,80 @@ function heroHorizon(w, h, theme) {
 // A deterministic marked point process: isolated faint and bright events
 // plus clustered arrivals sharing a radiant, velocity and event clock.
 const meteorPopulation = Object.freeze([
-  { kind: 'faint', count: 14, members: 1, interval: [7, 11], lifetime: [3.6, 5.2], length: [.045, .095], opacity: [.27, .50], width: [.70, 1.05] },
-  { kind: 'bright', count: 5, members: 1, interval: [9, 15], lifetime: [4.0, 6.0], length: [.12, .22], opacity: [.58, .91], width: [1.20, 1.85] },
-  { kind: 'shower', count: 3, members: 4, interval: [15, 15], lifetime: [4.1, 5.3], length: [.075, .17], opacity: [.23, .66], width: [.65, 1.15] },
+  {kind: 'faint', count: 14, members: 1, speed: [0.18, 0.27], idle: [1.6, 4], length: [0.055, 0.125], opacity: [0.19, 0.42], width: [0.9, 1.55]},
+  {kind: 'bright', count: 5, members: 1, speed: [0.15, 0.22], idle: [3.4, 6.2], length: [0.17, 0.28], opacity: [0.65, 0.94], width: [1.6, 2.65]},
+  {kind: 'shower', count: 3, members: 4, speed: [0.17, 0.24], idle: [2.8, 4.5], length: [0.095, 0.21], opacity: [0.32, 0.7], width: [1.05, 1.85], cycle: 15},
 ]);
-function heroMeteors(w, h, scene) {
+function heroMeteors(w, h) {
   const fraction = x => x - Math.floor(x),
     mix = ([a, b], t) => a + (b - a) * t,
-    scale = Math.sqrt(w * h / (1200 * 617)),
+    diagonal = Math.hypot(w, h),
+    scale = diagonal / Math.hypot(1200, 617),
     tracks = [];
-  const { galaxy, mobile } = scene,
-    top = h * .045,
-    bottom = h * .95;
-  // Score a complete path by its closest approach to the shared nuclear region.
-  // Elliptical distance is evaluated in normalized coordinates.
-  const clearance = (x, y, dx, dy, focus, rx, ry) => {
-    const a = (x - focus.x) / rx, b = (y - focus.y) / ry,
-      u = dx / rx, v = dy / ry,
-      t = Math.max(0, Math.min(1, -(a * u + b * v) / (u * u + v * v)));
-    return Math.hypot(a + t * u, b + t * v);
-  };
   let index = 0;
   for (const population of meteorPopulation) {
     for (let event = 0; event < population.count; event++, index++) {
       const k = index + .5,
-        sample = (axis) => fraction(k * axis),
-        period = mix(population.interval, sample(.732050808)),
-        lifetime = mix(population.lifetime, sample(.618033989)),
-        inclination = population.kind === 'shower'
-          ? mix(mobile ? [45, 55] : [29, 39], sample(.569840296))
-          : mix(mobile ? [26, 65] : [15, 44], sample(.569840296)),
-        angle = population.kind !== 'shower' && index % 4 === 3 ? 180 - inclination : inclination,
-        radians = angle * Math.PI / 180,
-        ux = Math.cos(radians), uy = Math.sin(radians),
-        ax = Math.abs(ux), ay = Math.abs(uy),
-        spread = population.members > 1 ? .08 : 0,
-        cross = (population.members > 1 ? 32 : 0) * scale + scale * population.width[1] / 2,
-        tailMax = w * population.length[1],
-        inset = 2 * scale,
-        // Fit the swept tail and the entire cluster into the sky, then
-        // sample long traversals relative to the available directional span.
-        span = Math.min((w - 2 * inset - 2 * cross * ay) / ax,
-          (bottom - top - 2 * inset - 2 * cross * ax) / ay),
-        distance = (span - tailMax) / (1 + 2 * spread) * mix(
-          population.kind === 'faint' ? [.38, .78] : [.62, .94], sample(.754877666)),
-        dx = distance * ux, dy = distance * uy,
-        start = (population.kind === 'shower' ? (event + .5) / population.count : fraction(k * .414213562)) * period,
+        sample = axis => fraction(k * axis),
+        // A common stream enters from the upper/left boundary. Sample
+        // normalized slope, not screen angle, to preserve the composition.
+        slope = h / w * mix([.55, .75], sample(.569840296)),
+        angle = Math.atan(slope),
+        ux = Math.cos(angle), uy = Math.sin(angle),
+        lane = (event + sample(.819172513)) / population.count,
+        intercept = mix([-.85 * slope * w, .88 * h], lane),
+        entry = Math.max(0, -intercept / slope),
+        exit = Math.min(w, (h - intercept) / slope),
+        chord = (exit - entry) / ux,
+        grouped = population.members > 1,
+        longitudinal = grouped ? .045 * w : 0,
+        transverse = grouped ? .045 * Math.min(w, h) : 0,
+        tailMax = population.length[1] * w,
+        // Advance from outside the upstream boundary until the last
+        // trailing member leaves the opposite edge, without a visible reset.
+        pad = longitudinal + (transverse + population.width[1] * scale) / Math.min(ux, uy) + 2 * scale,
+        x = entry - ux * pad,
+        y = intercept + slope * entry - uy * pad,
+        distance = chord + 2 * pad + tailMax,
+        speed = diagonal * mix(population.speed, sample(.754877666)),
+        lifetime = distance / speed,
+        period = Math.max(population.cycle || 0, lifetime + mix(population.idle, sample(.732050808))),
         active = lifetime / period,
-        peak = fmt(active * .12), decay = fmt(active * .82), end = fmt(active),
-        duration = fmt(period) + 's', begin = '-' + fmt(start) + 's';
-      // Project the swept local bounding box to the sky axes. Unlike
-      // a fixed horizontal band, this distributes paths across the full sky.
-      const back = tailMax + spread * distance, front = (1 + spread) * distance,
-        left = inset + Math.max(back * ux, -front * ux) + cross * ay,
-        right = w - inset - Math.max(front * ux, -back * ux) - cross * ay,
-        upper = top + inset + Math.max(back * uy, -front * uy) + cross * ax,
-        lower = bottom - inset - Math.max(front * uy, -back * uy) - cross * ax;
-      let x, y, best = -Infinity;
-      const candidates = population.kind === 'bright' ? 4 : 1;
-      for (let j = 0; j < candidates; j++) {
-        const px = mix([left, right], fraction(sample(.819172513) + j * .618033989)),
-          py = mix([upper, lower], fraction(sample(.645751311) + j * .414213562)),
-          score = clearance(px, py, dx, dy, galaxy,
-            galaxy.diameter * .37, galaxy.diameter * galaxy.inclination * .37);
-        if (score > best) { best = score; x = px; y = py; }
-      }
-      const gain = population.kind === 'faint' ? 1 : .72 + .28 * Math.min(1, best);
+        // Stratified phases keep the stream populated on first paint;
+        // a common shower cycle produces distinct waves rather than flashes.
+        phase = (grouped ? (event + .5) / population.count : fraction(k * .414213562)) * period,
+        // Fade outside the viewport, never in the middle of a traversal.
+        rise = fmt(Math.min(.08, pad / distance * .8) * active),
+        fall = fmt((1 - Math.min(.08, pad / distance * .8)) * active),
+        end = fmt(active),
+        duration = fmt(period) + 's', begin = '-' + fmt(phase) + 's';
       const members = Array.from({ length: population.members }, (_, j) => {
         const p = k + (j + 1) * .381966011,
           s = axis => fraction(p * axis),
-          // Shared radiant, independently sampled streak length, width and
-          // intensity. Longitudinal offsets give a natural arrival cluster.
           tail = w * mix(population.length, s(.754877666)),
-          opacity = gain * mix(population.opacity, s(.618033989)),
+          opacity = mix(population.opacity, s(.618033989)),
           width = scale * mix(population.width, s(.569840296)),
-          ox = j === 0 ? 0 : distance * (s(.414213562) * 2 - 1) * spread,
-          oy = j === 0 ? 0 : scale * (s(.732050808) - .5) * 64;
-        // A direct tapered path avoids an instance tree and additional
-        // transforms for each streak. All members share their event clock.
-        const x = fmt(ox - tail), neck = fmt(ox - tail * .045),
-          head = fmt(ox), mid = fmt(oy), a = fmt(oy - width / 2),
-          b = fmt(oy + width / 2);
-        return '<path opacity="' + fmt(opacity) + '" d="M' + x + ' ' + mid +
-          'L' + neck + ' ' + a + 'Q' + head + ' ' + a + ' ' + head + ' ' + mid +
-          'Q' + head + ' ' + b + ' ' + neck + ' ' + b + 'Z"/>';
+          ox = j === 0 ? 0 : longitudinal * (2 * s(.414213562) - 1),
+          oy = j === 0 ? 0 : transverse * (2 * s(.732050808) - 1),
+          tip = fmt(ox), mid = fmt(oy),
+          rear = fmt(ox - tail), neck = fmt(ox - tail * .045),
+          taper = fmt(ox - tail * .48),
+          a = fmt(oy - width / 2), b = fmt(oy + width / 2);
+        // A smoothly tapered vector streak: no blur filters, raster trails
+        // or individual per-frame particle updates.
+        return '<path opacity="' + fmt(opacity) + '" d="M' + rear + ' ' + mid +
+          'Q' + taper + ' ' + fmt(oy - width * .12) + ' ' + neck + ' ' + a +
+          'Q' + tip + ' ' + a + ' ' + tip + ' ' + mid +
+          'Q' + tip + ' ' + b + ' ' + neck + ' ' + b +
+          'Q' + taper + ' ' + fmt(oy + width * .12) + ' ' + rear + ' ' + mid + 'Z"/>' +
+          (population.kind === 'bright' ? '<circle cx="' + tip + '" cy="' + mid +
+            '" r="' + fmt(width * .39) + '" fill="#F4FAFF" opacity="' + fmt(opacity) + '"/>' : '');
       }).join('');
       tracks.push('<g data-meteor-kind="' + population.kind + '" data-meteor-members="' +
         population.members + '" transform="translate(' + fmt(x) + ' ' + fmt(y) +
-        ') rotate(' + fmt(angle) + ')"><g opacity="0" fill="url(#atelierMeteor)">' +
-        '<animate data-hero-meteor-motion="true" attributeName="opacity" values="0;1;.78;0;0" keyTimes="0;' +
-        peak + ';' + decay + ';' + end + ';1" dur="' + duration + '" begin="' + begin +
+        ') rotate(' + fmt(angle * 180 / Math.PI) + ')"><g opacity="0" fill="url(#atelierMeteor)">' +
+        '<animate data-hero-meteor-motion="true" attributeName="opacity" values="0;1;1;0;0" keyTimes="0;' +
+        rise + ';' + fall + ';' + end + ';1" dur="' + duration + '" begin="' + begin +
         '" repeatCount="indefinite"/><animateTransform data-hero-meteor-motion="true" attributeName="transform" type="translate" values="0 0;' +
         fmt(distance) + ' 0;' + fmt(distance) + ' 0" keyTimes="0;' + end +
         ';1" dur="' + duration + '" begin="' + begin + '" repeatCount="indefinite"/>' +
@@ -216,8 +200,7 @@ function heroMeteors(w, h, scene) {
   }
   return '<g data-hero-meteor-shower="marked-cluster-process" data-meteor-count="' +
     meteorPopulation.reduce((n, p) => n + p.count * p.members, 0) +
-    '">' +
-    tracks.join('') + '</g>';
+    '">' + tracks.join('') + '</g>';
 }
 // The astronomical cover intentionally retains its original cool spectrum.
 // Other domains use their own accents on neutral surfaces.
@@ -235,7 +218,7 @@ export function createBrandRenderer(model, rails) {
       cy = (mobile ? 448 : 330) + top + HERO_TIDE.skyExtension / 2,
       scene = celestialLayout(w, cy, mobile);
     const mask =
-      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".76"/><stop offset=".48" stop-color="#070C14" stop-opacity=".45"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".55" stop-color="#9CC9ED" stop-opacity=".32"/><stop offset="1" stop-color="#F3F7FF"/></linearGradient></defs>';
+      '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".76"/><stop offset=".48" stop-color="#070C14" stop-opacity=".45"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".22" stop-color="#8ED8FF" stop-opacity=".05"/><stop offset=".62" stop-color="#A7D0F0" stop-opacity=".34"/><stop offset=".87" stop-color="#DCEEFF" stop-opacity=".80"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient></defs>';
     let b =
       mask +
       '<g><rect width="' +
@@ -243,7 +226,7 @@ export function createBrandRenderer(model, rails) {
       '" height="' +
       h +
       '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile, scene) +
-      heroMeteors(w, h, scene);
+      heroMeteors(w, h);
     b += celestialObjects(scene);
     b +=
       '<g transform="translate(0 ' + top + ')"><ellipse cx="' +
