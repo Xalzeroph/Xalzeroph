@@ -37,6 +37,8 @@ const blackHole = Object.freeze({
 // Precompute the nuclear optical field only when a hero cache miss requires
 // rendering. All locale/theme variants share this single native preparation.
 const opticalCompiler = new URL('../../../python/profile_atelier/celestial_optics.py', import.meta.url);
+// Measured optical origin of the NASA crop, shared by calibration and placement.
+const opticalOrigin = Object.freeze([.5, 60 / 116]);
 let opticalTextures;
 function prepareOpticalTextures(holeFraction) {
   return opticalTextures ??= new Promise((resolve, reject) => {
@@ -48,7 +50,7 @@ function prepareOpticalTextures(holeFraction) {
         try { resolve(JSON.parse(stdout)); } catch (error) { reject(error); }
       }
     });
-    child.stdin.end(JSON.stringify({ galaxy, holeFraction }));
+    child.stdin.end(JSON.stringify({ galaxy, holeFraction, disk: blackHole.still, origin: opticalOrigin }));
   });
 }
 
@@ -76,13 +78,13 @@ export async function celestialObjects({ mobile, galaxy: disk, hole }) {
     { width, height } = hole,
     projected = await prepareOpticalTextures(width / diameter);
   const holeImage = (kind) => '<image data-hero-black-hole-' + kind + '="true"' +
-    (kind === 'still' ? ' opacity="0"' : '') + ' x="' + fmt(-width / 2) +
-    '" y="' + fmt(-height * 60 / 116) + '" width="' + fmt(width) + '" height="' +
+    (kind === 'still' ? ' opacity="0"' : '') + ' x="' + fmt(-width * opticalOrigin[0]) +
+    '" y="' + fmt(-height * opticalOrigin[1]) + '" width="' + fmt(width) + '" height="' +
     fmt(height) + '" preserveAspectRatio="none" href="' + blackHole[kind] + '"/>';
   // Project the rotating galactic plane first, then the resolved nuclear
   // accretion disk. Both share the optical origin but not their time scale.
   return '<g data-hero-celestial="gaia-milky-way-and-relativistic-black-hole">' +
-    '<desc>Galaxy: ESA/Gaia/DPAC, Stefan Payne-Wardenaar, 2025; adapted under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Black hole: NASA Goddard SVS/Jeremy Schnittman, visualization 13326. Compact co-rotating nuclear lens approximation with linear-light remapping. Artistic multi-scale composition.</desc>' +
+    '<desc>Galaxy: ESA/Gaia/DPAC, Stefan Payne-Wardenaar, 2025; adapted under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Black hole: NASA Goddard SVS/Jeremy Schnittman, visualization 13326. Compact co-rotating nuclear lens approximation calibrated from the NASA shadow and emission spectrum, with linear-light remapping. Artistic multi-scale composition.</desc>' +
     '<g transform="translate(' + fmt(disk.x) + ' ' + fmt(disk.y) + ') rotate(' +
     disk.angle + ')"><g data-hero-galaxy="gaia-2025-barred-spiral" transform="scale(1 ' +
     disk.inclination + ')"><g><animateTransform data-hero-galaxy-motion="true" attributeName="transform" type="rotate" from="0" to="360" dur="54s" repeatCount="indefinite"/>' +
