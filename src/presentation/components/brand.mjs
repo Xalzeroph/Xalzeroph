@@ -208,7 +208,7 @@ function heroMeteors(w, h) {
 export function createBrandRenderer(model, rails) {
   const { I } = model;
   const { identityRail, languageRail, navRail } = rails;
-  function hero(mobile, theme) {
+  async function hero(mobile, theme) {
     const w = mobile ? 680 : 1200,
       baseHeight = mobile ? 620 : 522,
       extension = bottom => Math.ceil(Math.max(...heroEdge(w, baseHeight, bottom)
@@ -227,7 +227,7 @@ export function createBrandRenderer(model, rails) {
       h +
       '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile, scene) +
       heroMeteors(w, h);
-    b += celestialObjects(scene);
+    b += await celestialObjects(scene);
     b +=
       '<g transform="translate(0 ' + top + ')"><ellipse cx="' +
       w / 2 +
