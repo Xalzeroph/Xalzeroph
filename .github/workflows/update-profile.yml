@@ -78,11 +78,22 @@ jobs:
           workflow=${GITHUB_WORKFLOW_REF#*/.github/workflows/}
           workflow=${workflow%@*}
           hour=$(date -u +%Y-%m-%dT%H:00:00Z)
-          # An unchanged snapshot is still a successful observation. Fail open on API errors.
-          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // empty') || last=
-          if [[ -n "$last" && ( "$last" == "$hour" || "$last" > "$hour" ) ]]; then
+          # A successful no-op is not a successful collection. Inspect the
+          # actual acquisition step of completed runs, including queued arrivals.
+          # The API is consulted before checkout; unavailable evidence admits work.
+          rows=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=schedule&status=success&per_page=100" --jq '.workflow_runs[] | [.id, .updated_at] | @tsv') || rows=
+          last=
+          while IFS=$'\t' read -r id updated; do
+            [[ -n "$id" && ( "$updated" == "$hour" || "$updated" > "$hour" ) ]] || continue
+            observed=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs?per_page=100" --jq '[.jobs[] | select(.name == "update") | .steps[] | select(.name == "Prepare independent acquisition, native assets and source checks" and .conclusion == "success") | .completed_at] | max // empty') || continue
+            if [[ -n "$observed" && ( "$observed" == "$hour" || "$observed" > "$hour" ) ]]; then
+              last=$observed
+              break
+            fi
+          done <<< "$rows"
+          if [[ -n "$last" ]]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Hourly refresh already completed: $last"
+            echo "Hourly acquisition already completed: $last"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
