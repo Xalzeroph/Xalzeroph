@@ -100,7 +100,8 @@ export async function celestialObjects({ mobile, galaxy: disk, hole }) {
   const { diameter } = disk, radius = diameter / 2,
     { width, height } = hole,
     projected = await prepareOpticalTextures(width / diameter),
-    shadowRadius = width * projected.shadow * .96;
+    outline = projected.outline,
+    edge = 1 + outline.feather;
   const holeImage = (kind) => '<image data-hero-black-hole-' + kind + '="true"' +
     (kind === 'still' ? ' opacity="0"' : '') + ' x="' + fmt(-width * opticalOrigin[0]) +
     '" y="' + fmt(-height * opticalOrigin[1]) + '" width="' + fmt(width) + '" height="' +
@@ -117,9 +118,11 @@ export async function celestialObjects({ mobile, galaxy: disk, hole }) {
     '" href="' + projected.galaxy[mobile ? 'mobile' : 'desktop'] + '"/></g></g>' +
     '<g data-hero-black-hole="nasa-svs-13326">' +
     holeImage('still') + holeImage('motion') +
-    // Artistic foreground occultation: hide only the equatorial emission
-    // crossing the measured shadow, leaving the upper/lower lensed arcs.
-    '<defs><radialGradient id="nuclear-shadow"><stop offset=".92" stop-color="#020305"/>' +
-    '<stop offset="1" stop-color="#020305" stop-opacity="0"/></radialGradient></defs>' +
-    '<circle r="' + fmt(shadowRadius) + '" fill="url(#nuclear-shadow)"/>' + '</g></g></g>';
+    // The fitted dark contour remains opaque up to the edge. Only the
+    // outermost source-texel transition feathers into the native lensed arcs.
+    '<defs><radialGradient id="nuclear-shadow"><stop offset="' + (1 / edge).toFixed(5) +
+    '" stop-color="#020305"/><stop offset="1" stop-color="#020305" stop-opacity="0"/></radialGradient></defs>' +
+    '<ellipse cx="' + fmt(width * outline.x) + '" cy="' + fmt(height * outline.y) +
+    '" rx="' + fmt(width * outline.rx * edge) + '" ry="' + fmt(height * outline.ry * edge) +
+    '" fill="url(#nuclear-shadow)"/>' + '</g></g></g>';
 }

@@ -30,6 +30,46 @@ def decode(uri):
     return base64.b64decode(uri.split(",", 1)[1])
 
 
+def shadow_outline(alpha, luminance, brightness, origin, shadow):
+    """Fit the unobscured dark silhouette above and below the foreground disk."""
+    height, width = alpha.shape
+    cx, cy = origin[0] * width, origin[1] * height
+    column = int(cx)
+    dark = (alpha > 0.7) & (luminance < 0.20 * brightness)
+    # Measure only the contiguous dark span containing the optical axis.
+    # Rows crossed by the luminous foreground disk disappear from the fit.
+    left_columns = np.arange(column + 1)
+    right_columns = np.arange(column, width)
+    left = np.max(np.where(~dark[:, :column + 1], left_columns, -1), axis=1) + 1
+    right = np.min(np.where(~dark[:, column:], right_columns, width), axis=1)
+    y = np.arange(height) + 0.5 - cy
+    half = (right - left) / 2
+    rows = dark[:, column] & (np.abs(y) < shadow * width) & (half > 0)
+    rx = ry = shadow * width
+    dx = dy = 0.0
+    if np.count_nonzero(rows) >= 3:
+        # For an axis-aligned ellipse, squared chord half-width is quadratic
+        # in row position; extrapolate the hidden equatorial silhouette.
+        scale = shadow * width
+        v = y[rows] / scale
+        a, b, c = np.linalg.lstsq(
+            np.column_stack((np.ones_like(v), v, v * v)),
+            (half[rows] / scale) ** 2, rcond=None,
+        )[0]
+        if c < 0 and a - b * b / (4 * c) > 0:
+            radius = np.sqrt(a - b * b / (4 * c))
+            rx = float(radius * scale)
+            ry = float(radius * scale / np.sqrt(-c))
+            dx = float(np.median((left[rows] + right[rows]) / 2 - cx))
+            dy = float(-b / (2 * c) * scale)
+    # Half a source texel of coverage closes the lateral subpixel seam.
+    # Feather exclusively outside that contour, never inside the shadow.
+    rx += 0.5
+    feather = 1 / min(rx, ry)
+    return {"x": dx / width, "y": dy / height,
+            "rx": rx / width, "ry": ry / height, "feather": feather}
+
+
 def optical_profile(uri, origin):
     """Measure the shadow and spectrum in the delivered relativistic image."""
     with Image.open(io.BytesIO(decode(uri))) as image:
@@ -54,7 +94,8 @@ def optical_profile(uri, origin):
     # A uniform circular shadow has E[x²] = R²/4. The horizontal second
     # moment is insensitive to the bright equatorial band crossing it.
     shadow = 2 * np.sqrt(np.sum(weight * dx**2) / np.sum(weight))
-    return float(shadow), spectrum
+    outline = shadow_outline(alpha, luminance, brightness, origin, shadow)
+    return float(shadow), spectrum, outline
 
 
 def lens_factor(radius, shadow, outer):
@@ -328,7 +369,8 @@ def main():
         json.dump(project_sky(request), sys.stdout, separators=(",", ":"))
         return
     disk, spectrum = prepare_disk(request["disk"])
-    shadow, _ = optical_profile(disk["still"], request["origin"])
+    shadow, _, outline = optical_profile(disk["still"], request["origin"])
+    print(json.dumps({"celestial_shadow": outline}, separators=(",", ":")), file=sys.stderr)
     optics = (shadow, spectrum)
     json.dump(
         {
@@ -338,6 +380,7 @@ def main():
             },
             "blackHole": disk,
             "shadow": shadow,
+            "outline": outline,
         },
         sys.stdout,
         separators=(",", ":"),
