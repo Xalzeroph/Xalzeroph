@@ -1,7 +1,7 @@
 {
   "version": 6,
   "hubHash": "373a1e20ddce48b850e4ffd1fe586c91e5d2282c429b3a25802fa9941a577460",
-  "sourceHash": "1e52071dd277d24b680a31f5a5aadf5db4b15c42f0b58e7022799f64c3582a6e",
+  "sourceHash": "112448aad8195ec0e8f54478a64e0b4fb7f2e99f0d7a84e9e91a88283b3d25ca",
   "snapshot": {
     "workReception": {
       "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -21,11 +21,11 @@
         }
       }
     },
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 8,
-    "following": 14,
-    "publicRepos": 16,
+    "following": 15,
+    "publicRepos": 17,
     "repositories": [
       {
         "name": "AnchorBell",
@@ -49,12 +49,12 @@
       },
       {
         "name": "LivingVillages",
-        "stars": 0,
+        "stars": 1,
         "forks": 1,
         "subscribers": 0,
         "openIssues": 0,
         "pushedAt": "2026-12-09T12:58:51Z",
-        "updatedAt": "2026-12-08T18:08:57Z",
+        "updatedAt": "2026-12-11T05:30:56Z",
         "createdAt": "2026-12-08T18:08:13Z"
       },
       {
@@ -110,11 +110,11 @@
     ],
     "totals": {
       "repos": 8,
-      "stars": 13,
+      "stars": 14,
       "forks": 7,
       "active30": 6,
-      "contributions365": 1940,
-      "activeDays365": 52,
+      "contributions365": 1986,
+      "activeDays365": 53,
       "releases": 6,
       "externalPullRequests": 5
     },
@@ -311,15 +311,15 @@
     "researchSignals": {
       "ai-agents": 39.562242,
       "agent": 5,
-      "minecraft": 21.084963,
+      "minecraft": 21.669925,
       "llm-agents": 20.392317,
       "multi-agent": 20.392317,
       "reproducibility": 19.906891,
+      "artificial-life": 19.169925,
       "ai-research": 19.169925,
       "mathematics": 19.169925,
       "research-tools": 19.169925,
       "scientific-computing": 19.169925,
-      "artificial-life": 18.584963,
       "first": 2.5,
       "recovery": 2.5,
       "mathematical": 2.5,
@@ -345,6 +345,9 @@
       "risk-management": 10.321928,
       "testnet": 10.321928,
       "trading-engine": 10.321928,
+      "agent-based-modeling": 9.584963,
+      "minecraft-mod": 9.584963,
+      "simulation": 9.584963,
       "github-actions": 9.584963,
       "github-profile": 9.584963,
       "profile-readme": 9.584963,
@@ -378,9 +381,6 @@
       "latex": 9.584963,
       "mathematical-modeling": 9.584963,
       "optimization": 9.584963,
-      "agent-based-modeling": 9,
-      "minecraft-mod": 9,
-      "simulation": 9,
       "agents": 1.25,
       "charterion": 1.25,
       "control": 1.25,
@@ -401,6 +401,11 @@
       "perpetual": 1.25,
       "replay": 1.25,
       "risk": 1.25,
+      "autonomous": 1.25,
+      "civilizations": 1.25,
+      "emergent": 1.25,
+      "livingvillages": 1.25,
+      "settlements": 1.25,
       "colony": 1.25,
       "frogs": 1.25,
       "living": 1.25,
@@ -444,12 +449,7 @@
       "solvers": 1.25,
       "verification": 1.25,
       "workflow": 1.25,
-      "writing": 1.25,
-      "autonomous": 1.25,
-      "civilizations": 1.25,
-      "emergent": 1.25,
-      "livingvillages": 1.25,
-      "settlements": 1.25
+      "writing": 1.25
     },
     "mergedPullRequestDates": {
       "OpenHands/OpenHands#17544": "2026-10-20",
@@ -487,8 +487,8 @@
         "avatarUrl": "https://avatars.githubusercontent.com/u/203086430?v=4",
         "profileUrl": "https://github.com/Xalzeroph",
         "followers": 8,
-        "following": 14,
-        "publicRepos": 16,
+        "following": 15,
+        "publicRepos": 17,
         "createdAt": "2025-03-13T09:21:31Z",
         "updatedAt": "2026-12-10T07:16:19Z",
         "social": [
@@ -664,7 +664,7 @@
     },
     "portfolio": {
       "repositories": {
-        "checked": 16,
+        "checked": 17,
         "forked": [
           {
             "name": "DeepInfer",
@@ -676,7 +676,7 @@
             "homepage": "",
             "createdAt": "2026-12-07T14:25:06Z",
             "pushedAt": "2026-12-02T03:30:57Z",
-            "stars": 0,
+            "stars": 1,
             "forks": 0,
             "archived": false,
             "defaultBranch": "main",
@@ -704,6 +704,26 @@
             "upstream": {
               "name": "isaac-sim/IsaacLab",
               "url": "https://github.com/isaac-sim/IsaacLab"
+            }
+          },
+          {
+            "name": "LangBot",
+            "fullName": "Xalzeroph/LangBot",
+            "url": "https://github.com/Xalzeroph/LangBot",
+            "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+            "language": "",
+            "license": "Apache-2.0",
+            "homepage": "https://space.langbot.app/cloud",
+            "createdAt": "2026-12-11T04:33:49Z",
+            "pushedAt": "2026-12-11T03:58:21Z",
+            "stars": 0,
+            "forks": 0,
+            "archived": false,
+            "defaultBranch": "master",
+            "repositoryClass": "forked",
+            "upstream": {
+              "name": "langbot-app/LangBot",
+              "url": "https://github.com/langbot-app/LangBot"
             }
           },
           {
@@ -777,7 +797,7 @@
             "license": "MIT",
             "homepage": "",
             "createdAt": "2026-12-06T18:19:28Z",
-            "pushedAt": "2026-12-09T19:21:37Z",
+            "pushedAt": "2026-12-10T21:16:40Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -794,7 +814,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-10T18:02:11Z",
+            "pushedAt": "2026-12-11T07:02:48Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -811,7 +831,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-19T17:17:16Z",
-            "pushedAt": "2026-12-10T05:55:57Z",
+            "pushedAt": "2026-12-10T23:29:23Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -926,7 +946,7 @@
               "simulation"
             ],
             "language": "Java",
-            "stars": 0,
+            "stars": 1,
             "forks": 1,
             "subscribers": 0,
             "openIssues": 0,
@@ -937,7 +957,7 @@
             "isTemplate": false,
             "createdAt": "2026-12-08T18:08:13Z",
             "pushedAt": "2026-12-09T12:58:51Z",
-            "updatedAt": "2026-12-08T18:08:57Z",
+            "updatedAt": "2026-12-11T05:30:56Z",
             "homepage": "",
             "license": ""
           },
@@ -1142,8 +1162,8 @@
           "AnchorBell",
           "MilkyFrogs",
           "MCFig",
-          "Structologics",
-          "Noetrium"
+          "LivingVillages",
+          "Structologics"
         ],
         "recent": [
           "AnchorBell",
@@ -1156,7 +1176,7 @@
         ],
         "totals": {
           "repos": 8,
-          "stars": 13,
+          "stars": 14,
           "forks": 7,
           "active30": 6
         }
@@ -1350,9 +1370,9 @@
         },
         {
           "slug": "minecraft",
-          "score": 21.084963,
+          "score": 21.669925,
           "repositoryCount": 2,
-          "stars": 2,
+          "stars": 4,
           "latest": 1796821131000,
           "repositories": [
             "LivingVillages",
@@ -1361,7 +1381,7 @@
           "repositoryScores": [
             {
               "repository": "LivingVillages",
-              "score": 10.25
+              "score": 10.834963
             },
             {
               "repository": "MCFig",
@@ -1428,6 +1448,27 @@
             },
             {
               "repository": "Noetrium",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "artificial-life",
+          "score": 19.169925,
+          "repositoryCount": 2,
+          "stars": 2,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages",
+            "MilkyFrogs"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9.584963
+            },
+            {
+              "repository": "MilkyFrogs",
               "score": 9.584963
             }
           ]
@@ -1512,27 +1553,6 @@
             },
             {
               "repository": "Noetrium",
-              "score": 9.584963
-            }
-          ]
-        },
-        {
-          "slug": "artificial-life",
-          "score": 18.584963,
-          "repositoryCount": 2,
-          "stars": 1,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages",
-            "MilkyFrogs"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 9
-            },
-            {
-              "repository": "MilkyFrogs",
               "score": 9.584963
             }
           ]
@@ -1959,6 +1979,54 @@
             {
               "repository": "AnchorBell",
               "score": 10.321928
+            }
+          ]
+        },
+        {
+          "slug": "agent-based-modeling",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "minecraft-mod",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9.584963
+            }
+          ]
+        },
+        {
+          "slug": "simulation",
+          "score": 9.584963,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 9.584963
             }
           ]
         },
@@ -2491,54 +2559,6 @@
           ]
         },
         {
-          "slug": "agent-based-modeling",
-          "score": 9,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 9
-            }
-          ]
-        },
-        {
-          "slug": "minecraft-mod",
-          "score": 9,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 9
-            }
-          ]
-        },
-        {
-          "slug": "simulation",
-          "score": 9,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 9
-            }
-          ]
-        },
-        {
           "slug": "agents",
           "score": 1.25,
           "repositoryCount": 1,
@@ -2854,6 +2874,86 @@
           "repositoryScores": [
             {
               "repository": "AnchorBell",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "autonomous",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "civilizations",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "emergent",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "livingvillages",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
+              "score": 1.25
+            }
+          ]
+        },
+        {
+          "slug": "settlements",
+          "score": 1.25,
+          "repositoryCount": 1,
+          "stars": 1,
+          "latest": 1796821131000,
+          "repositories": [
+            "LivingVillages"
+          ],
+          "repositoryScores": [
+            {
+              "repository": "LivingVillages",
               "score": 1.25
             }
           ]
@@ -3561,86 +3661,6 @@
               "score": 1.25
             }
           ]
-        },
-        {
-          "slug": "autonomous",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "civilizations",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "emergent",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "livingvillages",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 1.25
-            }
-          ]
-        },
-        {
-          "slug": "settlements",
-          "score": 1.25,
-          "repositoryCount": 1,
-          "stars": 0,
-          "latest": 1796821131000,
-          "repositories": [
-            "LivingVillages"
-          ],
-          "repositoryScores": [
-            {
-              "repository": "LivingVillages",
-              "score": 1.25
-            }
-          ]
         }
       ],
       "publications": [
@@ -3770,8 +3790,8 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50678,
-              "forks": 8819,
+              "stars": 50688,
+              "forks": 8820,
               "topics": [
                 "agent-framework",
                 "ai-agent",
@@ -3795,15 +3815,15 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-12-10T16:40:27Z",
+              "pushedAt": "2026-12-11T07:37:17Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59497,
-              "impactScore": 623.068063
+              "adoptionSignal": 59508,
+              "impactScore": 622.908712
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3812,8 +3832,8 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 95298,
-              "forks": 12795,
+              "stars": 95328,
+              "forks": 12799,
               "topics": [
                 "agent",
                 "artificial-intelligence",
@@ -3826,15 +3846,15 @@
                 "openai"
               ],
               "archived": false,
-              "pushedAt": "2026-12-10T16:56:01Z",
+              "pushedAt": "2026-12-11T04:31:39Z",
               "mergedPullRequests": 1,
               "firstMergedAt": "2026-10-20T15:19:54Z",
               "lastMergedAt": "2026-10-20T15:19:54Z",
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 108093,
-              "impactScore": 543.725884
+              "adoptionSignal": 108127,
+              "impactScore": 543.591866
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3843,8 +3863,8 @@
               "url": "https://github.com/isaac-sim/IsaacLab",
               "description": "Unified framework for robot learning with multi-physics/renderer support",
               "language": "Python",
-              "stars": 8831,
-              "forks": 4056,
+              "stars": 8833,
+              "forks": 4057,
               "topics": [
                 "isaac-sim",
                 "omniverse-kit-extension",
@@ -3852,15 +3872,15 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-10T16:18:42Z",
+              "pushedAt": "2026-12-11T07:22:24Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
               "lastPullRequestNumber": 7893,
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-              "adoptionSignal": 12887,
-              "impactScore": 461.658691
+              "adoptionSignal": 12890,
+              "impactScore": 461.547867
             }
           ]
         },
@@ -3870,7 +3890,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7856,
+            "stars": 7855,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -3881,7 +3901,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8831,
+            "stars": 8833,
             "commits": 3,
             "pullRequests": 5,
             "reviews": 0,
@@ -3892,7 +3912,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50678,
+            "stars": 50688,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -3903,7 +3923,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29381,
+            "stars": 29390,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -3914,7 +3934,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19440,
+            "stars": 19447,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3925,7 +3945,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 95298,
+            "stars": 95328,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3936,7 +3956,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26752,
+            "stars": 26754,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3947,7 +3967,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 24986,
+            "stars": 25005,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -4337,19 +4357,15 @@
     },
     "activity": {
       "current": {
-        "from": "2025-12-11T00:00:00.000Z",
-        "to": "2026-12-10T23:59:59.000Z",
+        "from": "2025-12-12T00:00:00.000Z",
+        "to": "2026-12-11T23:59:59.000Z",
         "summary": {
-          "total": 1940,
-          "activeDays": 52,
+          "total": 1986,
+          "activeDays": 53,
           "maxDay": 340,
           "longestStreak": 15
         },
         "days": [
-          [
-            "2025-12-11",
-            0
-          ],
           [
             "2025-12-12",
             0
@@ -5804,13 +5820,17 @@
           ],
           [
             "2026-12-10",
-            36
+            47
+          ],
+          [
+            "2026-12-11",
+            35
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-11T00:00:00.000Z",
-        "to": "2025-12-10T23:59:59.999Z",
+        "from": "2024-12-12T00:00:00.000Z",
+        "to": "2025-12-11T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -5818,10 +5838,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-11",
-            0
-          ],
           [
             "2024-12-12",
             0
@@ -7277,6 +7293,10 @@
           [
             "2025-12-10",
             0
+          ],
+          [
+            "2025-12-11",
+            0
           ]
         ]
       },
@@ -7357,6 +7377,10 @@
           {
             "date": "2026-12-10",
             "total": 13
+          },
+          {
+            "date": "2026-12-11",
+            "total": 14
           }
         ]
       },
@@ -7377,7 +7401,7 @@
         },
         {
           "name": "LivingVillages",
-          "stars": 0,
+          "stars": 1,
           "forks": 1,
           "subscribers": 0,
           "openIssues": 0
@@ -7519,9 +7543,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8263666484220153,
-            "entropy": 0.9805698439942728,
-            "targetCoverage": 0.9368911750390837
+            "coverage": 0.8192853105245638,
+            "entropy": 0.9842866564360423,
+            "targetCoverage": 0.9374858650297668
           },
           "languages": {
             "count": 1,
@@ -7531,33 +7555,33 @@
           },
           "researchSignals": {
             "count": 10,
-            "coverage": 0.42659270006581507,
-            "entropy": 0.8434036366724803,
-            "targetCoverage": 0.9149445818675969
+            "coverage": 0.42708483767669053,
+            "entropy": 0.8433027441440166,
+            "targetCoverage": 0.9149284390630427
           },
           "recentRepositories": {
             "count": 7,
             "coverage": 0.9847115166213581,
-            "entropy": 0.9508280544556257,
+            "entropy": 0.9508280544556256,
             "targetCoverage": 0.9321324887129001
           },
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932618189255398,
-            "targetCoverage": 0.9389218910280864
+            "entropy": 0.9932625211530886,
+            "targetCoverage": 0.9389220033844942
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9919567123580874,
-            "targetCoverage": 0.938713073977294
+            "entropy": 0.9919574926728524,
+            "targetCoverage": 0.9387131988276565
           },
           "collaborationPullRequests": {
             "count": 5,
-            "coverage": 0.9211064991500699,
-            "entropy": 0.7506337728625476,
-            "targetCoverage": 0.9001014036580076
+            "coverage": 0.9211041786909547,
+            "entropy": 0.7506384495105876,
+            "targetCoverage": 0.9001021519216941
           },
           "releases": {
             "count": 6,
@@ -7586,8 +7610,8 @@
           "AnchorBell",
           "MilkyFrogs",
           "MCFig",
-          "Structologics",
-          "Noetrium"
+          "LivingVillages",
+          "Structologics"
         ],
         "languages": [
           "Python"
@@ -7599,10 +7623,10 @@
           "multi-agent",
           "reproducibility",
           "ai-research",
+          "artificial-life",
           "mathematics",
           "research-tools",
-          "scientific-computing",
-          "artificial-life"
+          "scientific-computing"
         ],
         "recentRepositories": [
           "AnchorBell",
@@ -7618,9 +7642,9 @@
           "AnchorBell",
           "MilkyFrogs",
           "MCFig",
+          "LivingVillages",
           "Structologics",
-          "Noetrium",
-          "LivingVillages"
+          "Noetrium"
         ],
         "contributorProjects": [
           "HKUDS/nanobot",
@@ -7697,5 +7721,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-10T18:03:33.101Z"
+  "generatedAt": "2026-12-11T07:38:21.305Z"
 }

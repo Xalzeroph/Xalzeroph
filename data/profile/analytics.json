@@ -26,7 +26,7 @@
         ]
       },
       "repositories": {
-        "total": 16,
+        "total": 17,
         "source": 8,
         "active30": 6,
         "classes": [
@@ -36,7 +36,7 @@
           },
           {
             "name": "forked",
-            "count": 5
+            "count": 6
           },
           {
             "name": "infrastructure",
@@ -46,7 +46,7 @@
         "licenses": [
           {
             "name": "Apache-2.0",
-            "count": 8
+            "count": 9
           },
           {
             "name": "MIT",
@@ -288,21 +288,21 @@
       },
       "activity": {
         "current": {
-          "from": "2025-12-11",
-          "to": "2026-12-10",
-          "total": 1940,
+          "from": "2025-12-12",
+          "to": "2026-12-11",
+          "total": 1986,
           "observed": 365,
-          "activeDays": 52,
-          "activeDayRatio": 0.14246575342465753,
-          "contributionsPerDay": 5.315068493150685,
-          "activeDayMedian": 12.5,
+          "activeDays": 53,
+          "activeDayRatio": 0.14520547945205478,
+          "contributionsPerDay": 5.441095890410959,
+          "activeDayMedian": 13,
           "maxDay": 340,
-          "burstiness": 0.8406094898929769,
+          "burstiness": 0.8378329811207014,
           "months": [
             {
               "date": "2025-12",
               "total": 0,
-              "observed": 21,
+              "observed": 20,
               "active": 0
             },
             {
@@ -373,9 +373,9 @@
             },
             {
               "date": "2026-12",
-              "total": 676,
-              "observed": 10,
-              "active": 9
+              "total": 722,
+              "observed": 11,
+              "active": 10
             }
           ],
           "weekdays": [
@@ -399,15 +399,15 @@
             },
             {
               "index": 3,
-              "total": 115,
-              "observed": 53,
-              "mean": 2.169811320754717
+              "total": 126,
+              "observed": 52,
+              "mean": 2.423076923076923
             },
             {
               "index": 4,
-              "total": 80,
-              "observed": 52,
-              "mean": 1.5384615384615385
+              "total": 115,
+              "observed": 53,
+              "mean": 2.169811320754717
             },
             {
               "index": 5,
@@ -424,8 +424,8 @@
           ]
         },
         "previous": {
-          "from": "2024-12-11",
-          "to": "2025-12-10",
+          "from": "2024-12-12",
+          "to": "2025-12-11",
           "total": 1,
           "observed": 365,
           "activeDays": 1,
@@ -438,7 +438,7 @@
             {
               "date": "2024-12",
               "total": 0,
-              "observed": 21,
+              "observed": 20,
               "active": 0
             },
             {
@@ -510,7 +510,7 @@
             {
               "date": "2025-12",
               "total": 0,
-              "observed": 10,
+              "observed": 11,
               "active": 0
             }
           ],
@@ -530,14 +530,14 @@
             {
               "index": 2,
               "total": 0,
-              "observed": 53,
+              "observed": 52,
               "mean": 0
             },
             {
               "index": 3,
               "total": 1,
-              "observed": 52,
-              "mean": 0.019230769230769232
+              "observed": 53,
+              "mean": 0.018867924528301886
             },
             {
               "index": 4,
@@ -562,8 +562,8 @@
       }
     },
     "collaboration": {
-      "from": "2025-12-11",
-      "to": "2026-12-10",
+      "from": "2025-12-12",
+      "to": "2026-12-11",
       "repositories": 8,
       "organizations": [
         {
@@ -807,6 +807,10 @@
             {
               "date": "2026-12-10",
               "citations": 0
+            },
+            {
+              "date": "2026-12-11",
+              "citations": 0
             }
           ]
         },
@@ -828,6 +832,11 @@
               "date": "2026-12-10",
               "downloads": 45,
               "likes": 1
+            },
+            {
+              "date": "2026-12-11",
+              "downloads": 45,
+              "likes": 1
             }
           ]
         }
@@ -844,7 +853,7 @@
       "repositories": {
         "count": 8,
         "stars": {
-          "value": 13,
+          "value": 14,
           "observed": 8,
           "total": 8
         },
@@ -936,6 +945,12 @@
             "stars": 13,
             "forks": 7,
             "subscribers": 0
+          },
+          {
+            "date": "2026-12-11",
+            "stars": 14,
+            "forks": 7,
+            "subscribers": 0
           }
         ]
       },
@@ -957,7 +972,7 @@
       ],
       "community": {
         "followers": 8,
-        "following": 14,
+        "following": 15,
         "achievements": 5,
         "history": [
           {
@@ -1024,32 +1039,37 @@
             "date": "2026-12-10",
             "followers": 8,
             "following": 14
+          },
+          {
+            "date": "2026-12-11",
+            "followers": 8,
+            "following": 15
           }
         ]
       }
     }
   },
   "growth": {
-    "starsPerDay": -1,
-    "followersPerDay": 1,
+    "starsPerDay": 1,
+    "followersPerDay": 0,
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 5.315068493150685,
-    "activeDayRatio": 0.14246575342465753,
-    "burstiness": 0.8406094898929769,
+    "contributionDensity": 5.441095890410959,
+    "activeDayRatio": 0.14520547945205478,
+    "burstiness": 0.8378329811207014,
     "activeRepositoryRatio": 0.75,
-    "medianRepositoryInactivityDays": 3.973
+    "medianRepositoryInactivityDays": 4.539
   },
   "diversity": {
     "languageEntropy": 0.26703,
-    "researchTopicEntropy": 0.9105,
+    "researchTopicEntropy": 0.910323,
     "technologyEntropy": 0.924417
   },
   "portfolio": {
-    "starGini": 0.432692,
-    "topRepositoryStarShare": 0.384615,
-    "weightedAgeDays": 63.906,
+    "starGini": 0.339286,
+    "topRepositoryStarShare": 0.357143,
+    "weightedAgeDays": 62.935,
     "repositories": 8,
     "nextStarMilestone": 25,
     "epochs": [
@@ -1060,10 +1080,10 @@
     ]
   },
   "adoption": {
-    "stars": 13,
+    "stars": 14,
     "subscribers": 0,
     "openIssues": 0,
-    "starsPerRepositoryYear": 1.625
+    "starsPerRepositoryYear": 1.75
   },
   "shipping": {
     "releasesPerMonth": 0.5,
@@ -1162,35 +1182,35 @@
   "repositoryMomentum": [
     {
       "repository": "Charterion",
-      "score": 0.78165
+      "score": 0.779088
     },
     {
       "repository": "AnchorBell",
-      "score": 0.743673
+      "score": 0.74111
     },
     {
       "repository": "MilkyFrogs",
-      "score": 0.738579
-    },
-    {
-      "repository": "Structologics",
-      "score": 0.665913
-    },
-    {
-      "repository": "MCFig",
-      "score": 0.648078
+      "score": 0.736034
     },
     {
       "repository": "LivingVillages",
-      "score": 0.63
+      "score": 0.675967
+    },
+    {
+      "repository": "Structologics",
+      "score": 0.663451
+    },
+    {
+      "repository": "MCFig",
+      "score": 0.64566
     },
     {
       "repository": "Noetrium",
-      "score": 0.513674
+      "score": 0.512079
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.253669
+      "score": 0.253186
     }
   ]
 }

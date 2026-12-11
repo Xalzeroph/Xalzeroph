@@ -1708,6 +1708,17 @@
       "dateKind": "observed",
       "observedAt": "2026-12-09",
       "topic": "your"
+    },
+    {
+      "id": "1b4f7893518be4ce30fc",
+      "type": "StarMilestone",
+      "key": "LivingVillages:1",
+      "occurredAt": "2026-12-11",
+      "dateKind": "observed",
+      "observedAt": "2026-12-11",
+      "repository": "LivingVillages",
+      "milestone": 1,
+      "stars": 1
     }
   ]
 }

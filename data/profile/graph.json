@@ -1036,8 +1036,8 @@
       "pushedAt": "2026-12-09T14:34:39Z",
       "physics": {
         "mass": 2.94591,
-        "luminosity": 0.990503,
-        "orbitRadius": 0.475954,
+        "luminosity": 0.985843,
+        "orbitRadius": 0.476387,
         "orbitPhase": 0.39077,
         "spectralClass": "Rust",
         "halo": 0.333333
@@ -3165,8 +3165,8 @@
       "pushedAt": "2026-12-09T14:15:34Z",
       "physics": {
         "mass": 3.639057,
-        "luminosity": 0.990394,
-        "orbitRadius": 0.428734,
+        "luminosity": 0.985735,
+        "orbitRadius": 0.429102,
         "orbitPhase": 0.60238,
         "spectralClass": "TypeScript",
         "halo": 0.5
@@ -3227,7 +3227,7 @@
         "partitions": []
       },
       "manifests": [],
-      "stars": 0,
+      "stars": 1,
       "forks": 1,
       "subscribers": 0,
       "openIssues": 0,
@@ -3245,12 +3245,12 @@
       "createdAt": "2026-12-08T18:08:13Z",
       "pushedAt": "2026-12-09T12:58:51Z",
       "physics": {
-        "mass": 1.693147,
-        "luminosity": 0.989954,
-        "orbitRadius": 0.553494,
+        "mass": 2.386294,
+        "luminosity": 0.985297,
+        "orbitRadius": 0.509266,
         "orbitPhase": 0.53409,
         "spectralClass": "Java",
-        "halo": 0.171573
+        "halo": 0.267949
       }
     },
     {
@@ -4385,8 +4385,8 @@
       "pushedAt": "2026-12-08T18:03:47Z",
       "physics": {
         "mass": 2.609438,
-        "luminosity": 0.983473,
-        "orbitRadius": 0.490824,
+        "luminosity": 0.978846,
+        "orbitRadius": 0.491273,
         "orbitPhase": 0.30184,
         "spectralClass": "JavaScript",
         "halo": 0.333333
@@ -4597,8 +4597,8 @@
       "pushedAt": "2026-12-04T19:20:31Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.951653,
-        "orbitRadius": 0.539309,
+        "luminosity": 0.947176,
+        "orbitRadius": 0.539804,
         "orbitPhase": 0.29166,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -5232,8 +5232,8 @@
       "pushedAt": "2026-12-02T15:14:16Z",
       "physics": {
         "mass": 2.386294,
-        "luminosity": 0.934591,
-        "orbitRadius": 0.514503,
+        "luminosity": 0.930194,
+        "orbitRadius": 0.514965,
         "orbitPhase": 0.10905,
         "spectralClass": "Python",
         "halo": 0.267949
@@ -58038,8 +58038,8 @@
       "pushedAt": "2026-10-13T17:59:08Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.616708,
-        "orbitRadius": 0.580571,
+        "luminosity": 0.613807,
+        "orbitRadius": 0.580973,
         "orbitPhase": 0.46828,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -58166,8 +58166,8 @@
       "pushedAt": "2026-05-23T10:05:48Z",
       "physics": {
         "mass": 2.098612,
-        "luminosity": 0.186791,
-        "orbitRadius": 0.655037,
+        "luminosity": 0.185912,
+        "orbitRadius": 0.655239,
         "orbitPhase": 0.84223,
         "spectralClass": "Python",
         "halo": 0.171573
@@ -58304,7 +58304,7 @@
     {
       "source": "LivingVillages",
       "target": "minecraft",
-      "score": 10.25
+      "score": 10.834963
     },
     {
       "source": "MCFig",
@@ -58342,6 +58342,16 @@
       "score": 9.584963
     },
     {
+      "source": "LivingVillages",
+      "target": "artificial-life",
+      "score": 9.584963
+    },
+    {
+      "source": "MilkyFrogs",
+      "target": "artificial-life",
+      "score": 9.584963
+    },
+    {
       "source": "Noetrium",
       "target": "ai-research",
       "score": 9.584963
@@ -58379,16 +58389,6 @@
     {
       "source": "Noetrium",
       "target": "scientific-computing",
-      "score": 9.584963
-    },
-    {
-      "source": "LivingVillages",
-      "target": "artificial-life",
-      "score": 9
-    },
-    {
-      "source": "MilkyFrogs",
-      "target": "artificial-life",
       "score": 9.584963
     },
     {
@@ -58540,6 +58540,21 @@
       "source": "AnchorBell",
       "target": "trading-engine",
       "score": 10.321928
+    },
+    {
+      "source": "LivingVillages",
+      "target": "agent-based-modeling",
+      "score": 9.584963
+    },
+    {
+      "source": "LivingVillages",
+      "target": "minecraft-mod",
+      "score": 9.584963
+    },
+    {
+      "source": "LivingVillages",
+      "target": "simulation",
+      "score": 9.584963
     },
     {
       "source": "MilkyFrogs",
@@ -58707,21 +58722,6 @@
       "score": 9.584963
     },
     {
-      "source": "LivingVillages",
-      "target": "agent-based-modeling",
-      "score": 9
-    },
-    {
-      "source": "LivingVillages",
-      "target": "minecraft-mod",
-      "score": 9
-    },
-    {
-      "source": "LivingVillages",
-      "target": "simulation",
-      "score": 9
-    },
-    {
       "source": "Charterion",
       "target": "agents",
       "score": 1.25
@@ -58819,6 +58819,31 @@
     {
       "source": "AnchorBell",
       "target": "risk",
+      "score": 1.25
+    },
+    {
+      "source": "LivingVillages",
+      "target": "autonomous",
+      "score": 1.25
+    },
+    {
+      "source": "LivingVillages",
+      "target": "civilizations",
+      "score": 1.25
+    },
+    {
+      "source": "LivingVillages",
+      "target": "emergent",
+      "score": 1.25
+    },
+    {
+      "source": "LivingVillages",
+      "target": "livingvillages",
+      "score": 1.25
+    },
+    {
+      "source": "LivingVillages",
+      "target": "settlements",
       "score": 1.25
     },
     {
@@ -59039,31 +59064,6 @@
     {
       "source": "math_modeling-agent",
       "target": "writing",
-      "score": 1.25
-    },
-    {
-      "source": "LivingVillages",
-      "target": "autonomous",
-      "score": 1.25
-    },
-    {
-      "source": "LivingVillages",
-      "target": "civilizations",
-      "score": 1.25
-    },
-    {
-      "source": "LivingVillages",
-      "target": "emergent",
-      "score": 1.25
-    },
-    {
-      "source": "LivingVillages",
-      "target": "livingvillages",
-      "score": 1.25
-    },
-    {
-      "source": "LivingVillages",
-      "target": "settlements",
       "score": 1.25
     }
   ],

@@ -499,17 +499,17 @@
         }
       },
       "last": {
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "followers": 8,
-        "following": 14,
-        "publicRepos": 16,
+        "following": 15,
+        "publicRepos": 17,
         "subscribers": 0,
         "repos": 8,
-        "stars": 13,
+        "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 1940,
-        "activeDays365": 52,
+        "contributions365": 1986,
+        "activeDays365": 53,
         "releases": 6,
         "externalPullRequests": 5,
         "achievementCount": 5,
@@ -529,7 +529,7 @@
             "openIssues": 0
           },
           "LivingVillages": {
-            "stars": 0,
+            "stars": 1,
             "forks": 1,
             "subscribers": 0,
             "openIssues": 0
@@ -584,15 +584,15 @@
         "researchSignals": {
           "ai-agents": 39.562242,
           "agent": 5,
-          "minecraft": 21.084963,
+          "minecraft": 21.669925,
           "llm-agents": 20.392317,
           "multi-agent": 20.392317,
           "reproducibility": 19.906891,
+          "artificial-life": 19.169925,
           "ai-research": 19.169925,
           "mathematics": 19.169925,
           "research-tools": 19.169925,
           "scientific-computing": 19.169925,
-          "artificial-life": 18.584963,
           "first": 2.5,
           "recovery": 2.5,
           "mathematical": 2.5,
@@ -618,6 +618,9 @@
           "risk-management": 10.321928,
           "testnet": 10.321928,
           "trading-engine": 10.321928,
+          "agent-based-modeling": 9.584963,
+          "minecraft-mod": 9.584963,
+          "simulation": 9.584963,
           "github-actions": 9.584963,
           "github-profile": 9.584963,
           "profile-readme": 9.584963,
@@ -651,9 +654,6 @@
           "latex": 9.584963,
           "mathematical-modeling": 9.584963,
           "optimization": 9.584963,
-          "agent-based-modeling": 9,
-          "minecraft-mod": 9,
-          "simulation": 9,
           "agents": 1.25,
           "charterion": 1.25,
           "control": 1.25,
@@ -674,6 +674,11 @@
           "perpetual": 1.25,
           "replay": 1.25,
           "risk": 1.25,
+          "autonomous": 1.25,
+          "civilizations": 1.25,
+          "emergent": 1.25,
+          "livingvillages": 1.25,
+          "settlements": 1.25,
           "colony": 1.25,
           "frogs": 1.25,
           "living": 1.25,
@@ -717,12 +722,7 @@
           "solvers": 1.25,
           "verification": 1.25,
           "workflow": 1.25,
-          "writing": 1.25,
-          "autonomous": 1.25,
-          "civilizations": 1.25,
-          "emergent": 1.25,
-          "livingvillages": 1.25,
-          "settlements": 1.25
+          "writing": 1.25
         },
         "workReception": {
           "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -743,7 +743,7 @@
           }
         }
       },
-      "starDelta": 1,
+      "starDelta": 2,
       "followerDelta": 4,
       "peakStars": 14,
       "peakContributions365": 2479
@@ -912,17 +912,17 @@
         }
       },
       "last": {
-        "date": "2026-12-10",
+        "date": "2026-12-11",
         "followers": 8,
-        "following": 14,
-        "publicRepos": 16,
+        "following": 15,
+        "publicRepos": 17,
         "subscribers": 0,
         "repos": 8,
-        "stars": 13,
+        "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 1940,
-        "activeDays365": 52,
+        "contributions365": 1986,
+        "activeDays365": 53,
         "releases": 6,
         "externalPullRequests": 5,
         "achievementCount": 5,
@@ -942,7 +942,7 @@
             "openIssues": 0
           },
           "LivingVillages": {
-            "stars": 0,
+            "stars": 1,
             "forks": 1,
             "subscribers": 0,
             "openIssues": 0
@@ -997,15 +997,15 @@
         "researchSignals": {
           "ai-agents": 39.562242,
           "agent": 5,
-          "minecraft": 21.084963,
+          "minecraft": 21.669925,
           "llm-agents": 20.392317,
           "multi-agent": 20.392317,
           "reproducibility": 19.906891,
+          "artificial-life": 19.169925,
           "ai-research": 19.169925,
           "mathematics": 19.169925,
           "research-tools": 19.169925,
           "scientific-computing": 19.169925,
-          "artificial-life": 18.584963,
           "first": 2.5,
           "recovery": 2.5,
           "mathematical": 2.5,
@@ -1031,6 +1031,9 @@
           "risk-management": 10.321928,
           "testnet": 10.321928,
           "trading-engine": 10.321928,
+          "agent-based-modeling": 9.584963,
+          "minecraft-mod": 9.584963,
+          "simulation": 9.584963,
           "github-actions": 9.584963,
           "github-profile": 9.584963,
           "profile-readme": 9.584963,
@@ -1064,9 +1067,6 @@
           "latex": 9.584963,
           "mathematical-modeling": 9.584963,
           "optimization": 9.584963,
-          "agent-based-modeling": 9,
-          "minecraft-mod": 9,
-          "simulation": 9,
           "agents": 1.25,
           "charterion": 1.25,
           "control": 1.25,
@@ -1087,6 +1087,11 @@
           "perpetual": 1.25,
           "replay": 1.25,
           "risk": 1.25,
+          "autonomous": 1.25,
+          "civilizations": 1.25,
+          "emergent": 1.25,
+          "livingvillages": 1.25,
+          "settlements": 1.25,
           "colony": 1.25,
           "frogs": 1.25,
           "living": 1.25,
@@ -1130,12 +1135,7 @@
           "solvers": 1.25,
           "verification": 1.25,
           "workflow": 1.25,
-          "writing": 1.25,
-          "autonomous": 1.25,
-          "civilizations": 1.25,
-          "emergent": 1.25,
-          "livingvillages": 1.25,
-          "settlements": 1.25
+          "writing": 1.25
         },
         "workReception": {
           "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -1156,7 +1156,7 @@
           }
         }
       },
-      "starDelta": 2,
+      "starDelta": 3,
       "followerDelta": 1,
       "peakStars": 14,
       "peakContributions365": 8579
