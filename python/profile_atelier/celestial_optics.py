@@ -94,8 +94,11 @@ def project_nucleus(image, hole_fraction, optics):
     amount = (0.64 * (1 - smoothstep((radius - shadow) / (outer - shadow))))[..., None]
     # Bound the chromatic interpolation by the RGB gamut, rather than
     # clipping warm highlights after the fact and changing their luminance.
-    gamut = np.min((1 - rgb) / np.maximum(delta, 1e-6), axis=-1, keepdims=True)
-    rgb += np.minimum(amount, gamut) * delta
+    gamut = np.min(
+        np.where(delta > 0, (1 - rgb) / np.maximum(delta, 1e-6), np.inf),
+        axis=-1, keepdims=True,
+    )
+    rgb += np.clip(amount, 0, np.maximum(gamut, 0)) * delta
     result = np.concatenate((linear_to_srgb(rgb), a), axis=-1)
     mask = radius < outer
     patch[mask] = np.rint(np.clip(result[mask], 0, 1) * 255).astype(np.uint8)
@@ -127,13 +130,103 @@ def encode_projected(uri, hole_fraction, optics):
     return "data:image/webp;base64," + base64.b64encode(best).decode("ascii")
 
 
+def read_animation(uri):
+    with Image.open(io.BytesIO(decode(uri))) as image:
+        frames, durations = [], []
+        for index in range(image.n_frames):
+            image.seek(index)
+            frame = np.asarray(image.convert("RGBA"), dtype=np.float32) / 255
+            alpha = frame[..., 3:4]
+            frames.append(np.concatenate((srgb_to_linear(frame[..., :3]) * alpha, alpha), axis=-1))
+            durations.append(image.info.get("duration", 0))
+    return np.stack(frames), durations
+
+
+def transition_energy(first, second):
+    return np.sqrt(np.mean((first - second) ** 2, axis=(-3, -2, -1)))
+
+
+def encode_animation(frames, durations, budget):
+    alpha = np.clip(frames[..., 3:4], 0, 1)
+    rgb = linear_to_srgb(frames[..., :3] / np.maximum(alpha, 1e-6))
+    pixels = np.rint(np.concatenate((rgb, alpha), axis=-1) * 255).astype(np.uint8)
+    images = [Image.fromarray(frame) for frame in pixels]
+    # An unchanged source remains the authority if a replacement cannot fit
+    # the existing delivery budget without sacrificing reasonable quality.
+    for quality in (88, 80, 72):
+        output = io.BytesIO()
+        images[0].save(
+            output, "WEBP", save_all=True, append_images=images[1:],
+            duration=durations, loop=0, quality=quality, method=4,
+            background=(0, 0, 0, 0),
+        )
+        encoded = output.getvalue()
+        if len(encoded) <= budget:
+            return "data:image/webp;base64," + base64.b64encode(encoded).decode("ascii")
+    return None
+
+
+def prepare_disk(disk):
+    source = disk["motion"]
+    frames, durations = read_animation(source)
+    energy = transition_energy(frames[:-1], frames[1:])
+    typical = float(np.median(energy))
+    upper = float(np.quantile(energy, 0.90))
+    seam = float(transition_energy(frames[-1], frames[0]))
+    original_bytes = len(decode(source))
+    # Measure the time-averaged actual emission spectrum, preserving the
+    # original fixed-view shadow calibration independently.
+    alpha = frames[..., 3:4]
+    radiance = frames[..., :3] / np.maximum(alpha, 1e-6)
+    luminance = radiance @ LUMINANCE
+    exposure = np.asarray(durations, dtype=np.float32)
+    exposure /= exposure.sum()
+    emission = alpha[..., 0] * luminance**2 * exposure[:, None, None]
+    spectrum = np.einsum("thw,thwc->c", emission, radiance, optimize=True)
+    spectrum /= spectrum @ LUMINANCE
+    metrics = {
+        "frames": len(frames), "duration_ms": sum(durations),
+        "median_step": typical, "p90_step": upper, "source_seam": seam,
+        "delivered_seam": seam, "source_bytes": original_bytes,
+        "delivered_bytes": original_bytes, "overlap": 0,
+    }
+    if len(frames) >= 8 and seam > 1.25 * max(upper, 1e-6):
+        # Crossfade the end into the beginning over the number of native
+        # frames implied by the observed seam energy. All non-overlapping
+        # frames retain their ordering and original cadence.
+        overlap = min(len(frames) // 4, max(3, int(np.ceil(seam / max(typical, 1e-6))) + 1))
+        weight = smoothstep(np.linspace(0, 1, overlap, dtype=np.float32))[:, None, None, None]
+        blended = frames[-overlap:] * (1 - weight) + frames[:overlap] * weight
+        cycle = np.concatenate((frames[overlap:-overlap], blended), axis=0)
+        timing = durations[overlap:]
+        candidate = encode_animation(cycle, timing, original_bytes)
+        if candidate is not None:
+            delivered, delivered_timing = read_animation(candidate)
+            delivered_energy = transition_energy(delivered, np.roll(delivered, -1, axis=0))
+            if float(delivered_energy.max()) < max(seam, float(energy.max())):
+                source = candidate
+                metrics.update({
+                    "frames": len(delivered), "duration_ms": sum(delivered_timing),
+                    "delivered_seam": float(delivered_energy[-1]),
+                    "delivered_peak_step": float(delivered_energy.max()),
+                    "delivered_bytes": len(decode(candidate)), "overlap": overlap,
+                })
+    print(json.dumps({"celestial_disk": metrics}, separators=(",", ":")), file=sys.stderr)
+    return {"still": disk["still"], "motion": source}, spectrum
+
+
 def main():
     request = json.load(sys.stdin)
-    optics = optical_profile(request["disk"], request["origin"])
+    disk, spectrum = prepare_disk(request["disk"])
+    shadow, _ = optical_profile(disk["still"], request["origin"])
+    optics = (shadow, spectrum)
     json.dump(
         {
-            key: encode_projected(uri, request["holeFraction"], optics)
-            for key, uri in request["galaxy"].items()
+            "galaxy": {
+                key: encode_projected(uri, request["holeFraction"], optics)
+                for key, uri in request["galaxy"].items()
+            },
+            "blackHole": disk,
         },
         sys.stdout,
         separators=(",", ":"),

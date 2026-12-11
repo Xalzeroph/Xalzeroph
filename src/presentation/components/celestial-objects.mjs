@@ -44,13 +44,14 @@ function prepareOpticalTextures(holeFraction) {
   return opticalTextures ??= new Promise((resolve, reject) => {
     const child = execFile('python', [fileURLToPath(opticalCompiler)], {
       encoding: 'utf8', maxBuffer: 1024 * 1024,
-    }, (error, stdout) => {
+    }, (error, stdout, stderr) => {
+      if (stderr) process.stderr.write(stderr);
       if (error) reject(error);
       else {
         try { resolve(JSON.parse(stdout)); } catch (error) { reject(error); }
       }
     });
-    child.stdin.end(JSON.stringify({ galaxy, holeFraction, disk: blackHole.still, origin: opticalOrigin }));
+    child.stdin.end(JSON.stringify({ galaxy, holeFraction, disk: blackHole, origin: opticalOrigin }));
   });
 }
 
@@ -80,17 +81,17 @@ export async function celestialObjects({ mobile, galaxy: disk, hole }) {
   const holeImage = (kind) => '<image data-hero-black-hole-' + kind + '="true"' +
     (kind === 'still' ? ' opacity="0"' : '') + ' x="' + fmt(-width * opticalOrigin[0]) +
     '" y="' + fmt(-height * opticalOrigin[1]) + '" width="' + fmt(width) + '" height="' +
-    fmt(height) + '" preserveAspectRatio="none" href="' + blackHole[kind] + '"/>';
+    fmt(height) + '" preserveAspectRatio="none" href="' + projected.blackHole[kind] + '"/>';
   // Project the rotating galactic plane first, then the resolved nuclear
   // accretion disk. Both share the optical origin but not their time scale.
   return '<g data-hero-celestial="gaia-milky-way-and-relativistic-black-hole">' +
-    '<desc>Galaxy: ESA/Gaia/DPAC, Stefan Payne-Wardenaar, 2025; adapted under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Black hole: NASA Goddard SVS/Jeremy Schnittman, visualization 13326. Compact co-rotating nuclear lens approximation calibrated from the NASA shadow and emission spectrum, with linear-light remapping. Artistic multi-scale composition.</desc>' +
+    '<desc>Galaxy: ESA/Gaia/DPAC, Stefan Payne-Wardenaar, 2025; adapted under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Black hole: NASA Goddard SVS/Jeremy Schnittman, visualization 13326. Compact co-rotating nuclear lens approximation calibrated from the NASA shadow and time-averaged emission spectrum, with linear-light remapping and adaptive cyclic temporal continuity. Artistic multi-scale composition.</desc>' +
     '<g transform="translate(' + fmt(disk.x) + ' ' + fmt(disk.y) + ') rotate(' +
     disk.angle + ')"><g data-hero-galaxy="gaia-2025-barred-spiral" transform="scale(1 ' +
     disk.inclination + ')"><g><animateTransform data-hero-galaxy-motion="true" attributeName="transform" type="rotate" from="0" to="360" dur="54s" repeatCount="indefinite"/>' +
     '<image x="' + fmt(-radius) + '" y="' + fmt(-radius) +
     '" width="' + fmt(diameter) + '" height="' + fmt(diameter) +
-    '" href="' + projected[mobile ? 'mobile' : 'desktop'] + '"/></g></g>' +
+    '" href="' + projected.galaxy[mobile ? 'mobile' : 'desktop'] + '"/></g></g>' +
     '<g data-hero-black-hole="nasa-svs-13326">' +
     holeImage('still') + holeImage('motion') + '</g></g></g>';
 }
