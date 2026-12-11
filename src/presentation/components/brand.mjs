@@ -119,7 +119,7 @@ function heroHorizon(w, h, theme) {
 // plus clustered arrivals sharing a radiant, velocity and event clock.
 const meteorPopulation = Object.freeze([
   {kind: 'faint', count: 14, members: 1, speed: [0.18, 0.27], idle: [1.6, 4], length: [0.055, 0.125], opacity: [0.19, 0.42], width: [0.9, 1.55]},
-  {kind: 'bright', count: 5, members: 1, speed: [0.15, 0.22], idle: [3.4, 6.2], length: [0.17, 0.28], opacity: [0.65, 0.94], width: [1.6, 2.65]},
+  {kind: 'bright', count: 5, members: 1, speed: [0.15, 0.22], idle: [3.4, 6.2], length: [0.17, 0.28], opacity: [0.65, 0.94], width: [1.6, 2.65], trainFraction: .4},
   {kind: 'shower', count: 3, members: 4, speed: [0.17, 0.24], idle: [2.8, 4.5], length: [0.095, 0.21], opacity: [0.32, 0.7], width: [1.05, 1.85], cycle: 15},
 ]);
 function heroMeteors(w, h) {
@@ -174,7 +174,10 @@ function heroMeteors(w, h) {
       const members = Array.from({ length: population.members }, (_, j) => {
         const p = k + (j + 1) * .381966011,
           s = axis => fraction(p * axis),
-          tail = w * mix(population.length, s(.754877666)),
+          // Spatial extent is the projected distance travelled during emission decay.
+          // Faster members retain longer visible wakes within the population envelope.
+          velocityRatio = speed / (diagonal * population.speed[1]),
+          tail = w * mix(population.length, s(.754877666)) * (.80 + .20 * velocityRatio),
           opacity = mix(population.opacity, s(.618033989)),
           width = scale * mix(population.width, s(.569840296)),
           ox = j === 0 ? 0 : longitudinal * (2 * s(.414213562) - 1),
@@ -183,12 +186,22 @@ function heroMeteors(w, h) {
           bright = population.kind === 'bright',
           // Narrow hot core and a diffuse colder envelope share one taper.
           // No filters, texture allocations or extra animation clocks.
-          streak = (breadth, extent) => {
+          streak = (breadth, extent, diffuse = false) => {
             const rear = fmt(ox - tail * extent),
               shoulder = fmt(ox - tail * extent * .38),
               neck = fmt(ox - tail * .035),
               head = fmt(ox + breadth * .28),
               a = fmt(oy - breadth / 2), b = fmt(oy + breadth / 2);
+            // The diffuse wake expands behind the hot head as its radiance decays.
+            if (diffuse) {
+              const wide = fmt(ox - tail * .24), narrow = fmt(breadth * .18);
+              return 'M' + rear + ' ' + mid +
+                'C' + shoulder + ' ' + fmt(oy - breadth * .38) + ' ' +
+                wide + ' ' + a + ' ' + tip + ' ' + fmt(oy - Number(narrow)) +
+                'Q' + head + ' ' + mid + ' ' + tip + ' ' + fmt(oy + Number(narrow)) +
+                'C' + wide + ' ' + b + ' ' + shoulder + ' ' +
+                fmt(oy + breadth * .38) + ' ' + rear + ' ' + mid + 'Z';
+            }
             return 'M' + rear + ' ' + mid +
               'C' + shoulder + ' ' + fmt(oy - breadth * .09) + ' ' +
               neck + ' ' + a + ' ' + tip + ' ' + a +
@@ -199,16 +212,37 @@ function heroMeteors(w, h) {
           };
         return '<path fill="url(#atelierMeteorWake)" opacity="' +
           fmt(opacity * (bright ? .42 : .24)) + '" d="' +
-          streak(width * (bright ? 4.0 : 2.8), 1) + '"/>' +
+          streak(width * (bright ? 4.0 : 2.8), 1, true) + '"/>' +
           '<path opacity="' + fmt(opacity) + '" d="' +
           streak(width * .68, .94) + '"/>' +
           (bright ? '<ellipse cx="' + tip + '" cy="' + mid +
             '" rx="' + fmt(width * 2.3) + '" ry="' + fmt(width * 1.65) +
             '" fill="url(#atelierMeteorHead)" opacity="' + fmt(opacity * .8) + '"/>' : '');
       }).join('');
+      // Rare bright meteors deposit a stationary luminous train. Draw it as the
+      // head passes, then let it decay in place rather than moving with the head.
+      const hasTrain = population.trainFraction && event < Math.ceil(population.count * population.trainFraction);
+      let train = '';
+      if (hasTrain) {
+        const from = pad + chord * (.24 + .10 * sample(.618033989)),
+          to = Math.min(pad + chord * .78, from + tailMax * 1.1),
+          depositStart = time(from / distance * active),
+          depositEnd = time(to / distance * active),
+          fadeEnd = time(Math.min(.995, depositEnd + 1.6 * tailMax / speed / period)),
+          glow = fmt(.19 + .09 * sample(.414213562)),
+          stroke = fmt(scale * mix([1.0, 1.7], sample(.569840296)));
+        train = '<path data-meteor-train="true" d="M' + fmt(from) + ' 0H' + fmt(to) +
+          '" fill="none" stroke="#B4D6F3" stroke-width="' + stroke +
+          '" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0">' +
+          '<animate data-hero-meteor-motion="true" attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;' +
+          depositStart + ';' + depositEnd + ';1" dur="' + duration + '" begin="' + begin +
+          '" repeatCount="indefinite"/><animate data-hero-meteor-motion="true" attributeName="opacity" values="0;0;' +
+          glow + ';0;0" keyTimes="0;' + depositStart + ';' + depositEnd + ';' + fadeEnd +
+          ';1" dur="' + duration + '" begin="' + begin + '" repeatCount="indefinite"/></path>';
+      }
       tracks.push('<g data-meteor-kind="' + population.kind + '" data-meteor-members="' +
         population.members + '" transform="translate(' + fmt(x) + ' ' + fmt(y) +
-        ') rotate(' + fmt(angle * 180 / Math.PI) + ')"><g opacity="0" fill="url(#atelierMeteor)">' +
+        ') rotate(' + fmt(angle * 180 / Math.PI) + ')">' + train + '<g opacity="0" fill="url(#atelierMeteor)">' +
         '<animate data-hero-meteor-motion="true" attributeName="opacity" values="0;' + baseLight + ';' + peakLight + ';' + baseLight + ';' + baseLight + ';0;0" keyTimes="0;' +
         rise + ';' + flare + ';' + settle + ';' + fall + ';' + end + ';1" dur="' + duration + '" begin="' + begin +
         '" repeatCount="indefinite"/><animateTransform data-hero-meteor-motion="true" attributeName="transform" type="translate" values="0 0;' +
