@@ -118,9 +118,9 @@ function heroHorizon(w, h, theme) {
 // A deterministic marked point process: isolated faint and bright events
 // plus clustered arrivals sharing a radiant, velocity and event clock.
 const meteorPopulation = Object.freeze([
-  { kind: 'faint', count: 14, members: 1, interval: [4.5, 8], lifetime: [1.7, 2.6], length: [.022, .052], opacity: [.27, .50], width: [.70, 1.05] },
-  { kind: 'bright', count: 5, members: 1, interval: [7, 11], lifetime: [1.4, 2.1], length: [.055, .095], opacity: [.58, .91], width: [1.20, 1.85] },
-  { kind: 'shower', count: 3, members: 4, interval: [12, 12], lifetime: [2.1, 3.1], length: [.026, .068], opacity: [.23, .66], width: [.65, 1.15] },
+  { kind: 'faint', count: 14, members: 1, interval: [7, 11], lifetime: [3.6, 5.2], length: [.045, .095], opacity: [.27, .50], width: [.70, 1.05] },
+  { kind: 'bright', count: 5, members: 1, interval: [9, 15], lifetime: [4.0, 6.0], length: [.12, .22], opacity: [.58, .91], width: [1.20, 1.85] },
+  { kind: 'shower', count: 3, members: 4, interval: [15, 15], lifetime: [4.1, 5.3], length: [.075, .17], opacity: [.23, .66], width: [.65, 1.15] },
 ]);
 function heroMeteors(w, h, scene) {
   const fraction = x => x - Math.floor(x),
@@ -128,8 +128,8 @@ function heroMeteors(w, h, scene) {
     scale = Math.sqrt(w * h / (1200 * 617)),
     tracks = [];
   const { galaxy, mobile } = scene,
-    top = h * (mobile ? .40 : .39),
-    bottom = h * .84;
+    top = h * .045,
+    bottom = h * .95;
   // Score a complete path by its closest approach to the shared nuclear region.
   // Elliptical distance is evaluated in normalized coordinates.
   const clearance = (x, y, dx, dy, focus, rx, ry) => {
@@ -145,22 +145,37 @@ function heroMeteors(w, h, scene) {
         sample = (axis) => fraction(k * axis),
         period = mix(population.interval, sample(.732050808)),
         lifetime = mix(population.lifetime, sample(.618033989)),
-        angle = mix([12, 37], sample(.569840296)) * (event % 3 === 2 ? -1 : 1) + (index % 4 === 3 ? 180 : 0),
-        distance = w * mix([.10, .20], sample(.754877666)),
-        radians = angle * Math.PI / 180, dx = distance * Math.cos(radians),
-        dy = distance * Math.sin(radians),
+        inclination = population.kind === 'shower'
+          ? mix(mobile ? [45, 55] : [29, 39], sample(.569840296))
+          : mix(mobile ? [26, 65] : [15, 44], sample(.569840296)),
+        angle = population.kind !== 'shower' && index % 4 === 3 ? 180 - inclination : inclination,
+        radians = angle * Math.PI / 180,
+        ux = Math.cos(radians), uy = Math.sin(radians),
+        ax = Math.abs(ux), ay = Math.abs(uy),
+        spread = population.members > 1 ? .08 : 0,
+        cross = (population.members > 1 ? 32 : 0) * scale + scale * population.width[1] / 2,
+        tailMax = w * population.length[1],
+        inset = 2 * scale,
+        // Fit the swept tail and the entire cluster into the sky, then
+        // sample long traversals relative to the available directional span.
+        span = Math.min((w - 2 * inset - 2 * cross * ay) / ax,
+          (bottom - top - 2 * inset - 2 * cross * ax) / ay),
+        distance = (span - tailMax) / (1 + 2 * spread) * mix(
+          population.kind === 'faint' ? [.38, .78] : [.62, .94], sample(.754877666)),
+        dx = distance * ux, dy = distance * uy,
         start = (population.kind === 'shower' ? (event + .5) / population.count : fraction(k * .414213562)) * period,
         active = lifetime / period,
-        peak = fmt(active * .18), decay = fmt(active * .70), end = fmt(active),
+        peak = fmt(active * .12), decay = fmt(active * .82), end = fmt(active),
         duration = fmt(period) + 's', begin = '-' + fmt(start) + 's';
-      // Select among four low-discrepancy samples. Bright streaks and
-      // showers favor negative space; faint events remain distributed
-      // across the field. Reserve room for both the tail and the cluster.
-      const margin = w * (population.length[1] + (population.members > 1 ? .045 : .01)),
-        left = margin + Math.max(0, -dx), right = w - margin - Math.max(0, dx),
-        upper = top + Math.max(0, -dy), lower = bottom - Math.max(0, dy);
+      // Project the swept local bounding box to the sky axes. Unlike
+      // a fixed horizontal band, this distributes paths across the full sky.
+      const back = tailMax + spread * distance, front = (1 + spread) * distance,
+        left = inset + Math.max(back * ux, -front * ux) + cross * ay,
+        right = w - inset - Math.max(front * ux, -back * ux) - cross * ay,
+        upper = top + inset + Math.max(back * uy, -front * uy) + cross * ax,
+        lower = bottom - inset - Math.max(front * uy, -back * uy) - cross * ax;
       let x, y, best = -Infinity;
-      const candidates = population.kind === 'faint' ? 1 : 4;
+      const candidates = population.kind === 'bright' ? 4 : 1;
       for (let j = 0; j < candidates; j++) {
         const px = mix([left, right], fraction(sample(.819172513) + j * .618033989)),
           py = mix([upper, lower], fraction(sample(.645751311) + j * .414213562)),
@@ -177,7 +192,7 @@ function heroMeteors(w, h, scene) {
           tail = w * mix(population.length, s(.754877666)),
           opacity = gain * mix(population.opacity, s(.618033989)),
           width = scale * mix(population.width, s(.569840296)),
-          ox = j === 0 ? 0 : distance * (s(.414213562) - .5) * .48,
+          ox = j === 0 ? 0 : distance * (s(.414213562) * 2 - 1) * spread,
           oy = j === 0 ? 0 : scale * (s(.732050808) - .5) * 64;
         // A direct tapered path avoids an instance tree and additional
         // transforms for each streak. All members share their event clock.
@@ -191,7 +206,7 @@ function heroMeteors(w, h, scene) {
       tracks.push('<g data-meteor-kind="' + population.kind + '" data-meteor-members="' +
         population.members + '" transform="translate(' + fmt(x) + ' ' + fmt(y) +
         ') rotate(' + fmt(angle) + ')"><g opacity="0" fill="url(#atelierMeteor)">' +
-        '<animate data-hero-meteor-motion="true" attributeName="opacity" values="0;1;.65;0;0" keyTimes="0;' +
+        '<animate data-hero-meteor-motion="true" attributeName="opacity" values="0;1;.78;0;0" keyTimes="0;' +
         peak + ';' + decay + ';' + end + ';1" dur="' + duration + '" begin="' + begin +
         '" repeatCount="indefinite"/><animateTransform data-hero-meteor-motion="true" attributeName="transform" type="translate" values="0 0;' +
         fmt(distance) + ' 0;' + fmt(distance) + ' 0" keyTimes="0;' + end +
