@@ -12,14 +12,15 @@
 // The desktop texture is 900x463 (WebP Q55), the mobile texture 544x572
 // (Q70). These delivery projections were chosen at actual reading sizes
 // against the 1200x617 and 680x715 full-view reference images.
-// Restore the unwarped observed projections: the black hole is now in
-// the galaxy nucleus, and its native simulation supplies the lensed arcs.
+// These unwarped projections are the input to the shared nuclear lens.
+// The final viewport-specific sky is remapped at build time.
 // The diffuse component of the left-hand stellar dust band is gently
 // regraded toward blue-violet with a broad feathered spatial envelope.
 // No extra nebula bitmap, artificial star positions, or runtime filters.
 // Compressed, display-matched projections are immutable derived assets;
 // the original HDR image is never downloaded by a visitor or the build.
 import { fmt } from '../svg/primitives.mjs';
+import { prepareSkyOptics } from './celestial-objects.mjs';
 const projections = Object.freeze({
   desktop: {
     width: 1200, height: 617,
@@ -35,8 +36,9 @@ const projections = Object.freeze({
 // Real stars are already present in the sky texture. Sparse native halos
 // modulate only the light around selected measured positions. Six shared
 // phases replace hundreds of synthetic circles and independent clocks.
-export function observedSky(w, h, mobile, scene) {
+export async function observedSky(w, h, mobile, scene) {
   const sky = projections[mobile ? 'mobile' : 'desktop'];
+  const optical = await prepareSkyOptics(w, h, scene, sky.texture);
   const groups = Array.from({ length: 6 }, () => []);
   for (const [i, [x, y, radius, intensity]] of sky.stars.entries()) {
     const px = x * w / sky.width, py = y * h / sky.height,
@@ -47,13 +49,14 @@ export function observedSky(w, h, mobile, scene) {
       // retain the original positions; phases modulate their halos only.
       weight = .62 + .38 * Math.min(1, distance),
       variation = .72 + .28 * ((i * .618033989) % 1);
+    if (weight <= 0) continue;
     groups[i % groups.length].push('<circle cx="' + fmt(px) +
       '" cy="' + fmt(py) + '" r="' + fmt(radius * variation) +
       '" opacity="' + fmt(intensity * weight) + '" fill="url(#observed-star-halo)"/>');
   }
   return '<image data-hero-observed-sky="nasa-svs-4851-gnomonic" width="' + w +
     '" height="' + h + '" preserveAspectRatio="none" opacity=".9" href="' +
-    sky.texture + '"/><defs><radialGradient id="observed-star-halo"><stop stop-color="#E6F3FF"/>' +
+    optical.texture + '"/><defs><radialGradient id="observed-star-halo"><stop stop-color="#E6F3FF"/>' +
     '<stop offset=".24" stop-color="#C4DDF4" stop-opacity=".6"/>' +
     '<stop offset="1" stop-color="#98B9D9" stop-opacity="0"/></radialGradient></defs>' +
     '<g data-observed-star-twinkle="shared-phases">' + groups.map((stars, i) => {

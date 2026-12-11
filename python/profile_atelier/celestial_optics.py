@@ -57,6 +57,13 @@ def optical_profile(uri, origin):
     return float(shadow), spectrum
 
 
+def lens_factor(radius, shadow, outer):
+    einstein = shadow * 1.40
+    support = 1 - smoothstep((radius - 2 * einstein) / (outer - 2 * einstein))
+    safe = np.maximum(radius, shadow * 0.65)
+    return 1 - support * einstein**2 / safe**2
+
+
 def project_nucleus(image, hole_fraction, optics):
     rgba = np.array(image.convert("RGBA"), copy=True)
     height, width = rgba.shape[:2]
@@ -77,9 +84,7 @@ def project_nucleus(image, hole_fraction, optics):
     dx = (x - cx) / diameter
     dy = (y - cy) / diameter
     radius = np.hypot(dx, dy)
-    support = 1 - smoothstep((radius - 2 * einstein) / (outer - 2 * einstein))
-    safe = np.maximum(radius, shadow * 0.65)
-    factor = 1 - support * einstein**2 / safe**2
+    factor = lens_factor(radius, shadow, outer)
     map_x = np.asarray(cx - x0 + diameter * dx * factor, dtype=np.float32)
     map_y = np.asarray(cy - y0 + diameter * dy * factor, dtype=np.float32)
     alpha = source[..., 3:4]
@@ -105,10 +110,7 @@ def project_nucleus(image, hole_fraction, optics):
     return Image.fromarray(rgba)
 
 
-def encode_projected(uri, hole_fraction, optics):
-    original = decode(uri)
-    with Image.open(io.BytesIO(original)) as image:
-        projected = project_nucleus(image, hole_fraction, optics)
+def encode_with_budget(projected, original):
 
     def encode(quality):
         output = io.BytesIO()
@@ -128,6 +130,51 @@ def encode_projected(uri, hole_fraction, optics):
         else:
             high = quality - 1
     return "data:image/webp;base64," + base64.b64encode(best).decode("ascii")
+
+
+def encode_projected(uri, hole_fraction, optics):
+    original = decode(uri)
+    with Image.open(io.BytesIO(original)) as image:
+        projected = project_nucleus(image, hole_fraction, optics)
+    return encode_with_budget(projected, original)
+
+
+def project_sky(request):
+    """Remap the observed sky in screen coordinates, before foreground compositing."""
+    original = decode(request["texture"])
+    with Image.open(io.BytesIO(original)) as image:
+        rgb = np.array(image.convert("RGB"), copy=True)
+    height, width = rgb.shape[:2]
+    view_width, view_height = request["viewport"]
+    center_x, center_y = request["center"]
+    hole_width = request["holeWidth"]
+    shadow = request["shadow"] * hole_width
+    outer = max(hole_width * 0.62, 4 * shadow * 1.40)
+    sx, sy = view_width / width, view_height / height
+    cx, cy = center_x / sx - 0.5, center_y / sy - 0.5
+    x0 = max(0, int(np.floor(cx - outer / sx)) - 1)
+    x1 = min(width, int(np.ceil(cx + outer / sx)) + 2)
+    y0 = max(0, int(np.floor(cy - outer / sy)) - 1)
+    y1 = min(height, int(np.ceil(cy + outer / sy)) + 2)
+    patch = rgb[y0:y1, x0:x1]
+    y, x = np.ogrid[y0:y1, x0:x1]
+    dx, dy = (x - cx) * sx, (y - cy) * sy
+    radius = np.hypot(dx, dy)
+    factor = lens_factor(radius, shadow, outer)
+    map_x = np.asarray(cx - x0 + dx * factor / sx, dtype=np.float32)
+    map_y = np.asarray(cy - y0 + dy * factor / sy, dtype=np.float32)
+    field = srgb_to_linear(patch.astype(np.float32) / 255)
+    lensed = cv2.remap(field, map_x, map_y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    mask = radius < outer
+    patch[mask] = np.rint(linear_to_srgb(lensed[mask]) * 255).astype(np.uint8)
+    texture = encode_with_budget(Image.fromarray(rgb), original)
+    print(json.dumps({"celestial_sky": {
+        "viewport": request["viewport"], "support_px": outer,
+        "affected_pixels": int(mask.sum()), "source_bytes": len(original),
+        "delivered_bytes": len(decode(texture)),
+        "peak_displacement_px": float(np.max(np.abs(1 - factor) * radius)),
+    }}, separators=(",", ":")), file=sys.stderr)
+    return {"texture": texture, "support": outer}
 
 
 def read_animation(uri):
@@ -217,6 +264,9 @@ def prepare_disk(disk):
 
 def main():
     request = json.load(sys.stdin)
+    if "texture" in request:
+        json.dump(project_sky(request), sys.stdout, separators=(",", ":"))
+        return
     disk, spectrum = prepare_disk(request["disk"])
     shadow, _ = optical_profile(disk["still"], request["origin"])
     optics = (shadow, spectrum)
@@ -227,6 +277,7 @@ def main():
                 for key, uri in request["galaxy"].items()
             },
             "blackHole": disk,
+            "shadow": shadow,
         },
         sys.stdout,
         separators=(",", ":"),

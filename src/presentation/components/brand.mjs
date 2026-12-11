@@ -219,15 +219,16 @@ export function createBrandRenderer(model, rails) {
       scene = celestialLayout(w, cy, mobile);
     const mask =
       '<defs><radialGradient id="atelierSky"><stop stop-color="#192E47"/><stop offset=".66" stop-color="#0C1421"/><stop offset="1" stop-color="#05080E"/></radialGradient><linearGradient id="atelierTitle"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#DCEAF8"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="atelierTypeVeil"><stop stop-color="#070C14" stop-opacity=".76"/><stop offset=".48" stop-color="#070C14" stop-opacity=".45"/><stop offset="1" stop-color="#070C14" stop-opacity="0"/></radialGradient><linearGradient id="atelierMeteor" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8ED8FF" stop-opacity="0"/><stop offset=".22" stop-color="#8ED8FF" stop-opacity=".05"/><stop offset=".62" stop-color="#A7D0F0" stop-opacity=".34"/><stop offset=".87" stop-color="#DCEEFF" stop-opacity=".80"/><stop offset="1" stop-color="#F4FAFF"/></linearGradient></defs>';
+    const [sky, celestial] = await Promise.all([observedSky(w, h, mobile, scene), celestialObjects(scene)]);
     let b =
       mask +
       '<g><rect width="' +
       w +
       '" height="' +
       h +
-      '" fill="url(#atelierSky)"/>' + observedSky(w, h, mobile, scene) +
+      '" fill="url(#atelierSky)"/>' + sky +
       heroMeteors(w, h);
-    b += await celestialObjects(scene);
+    b += celestial;
     b +=
       '<g transform="translate(0 ' + top + ')"><ellipse cx="' +
       w / 2 +

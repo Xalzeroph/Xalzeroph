@@ -40,8 +40,10 @@ const opticalCompiler = new URL('../../../python/profile_atelier/celestial_optic
 // Measured optical origin of the NASA crop, shared by calibration and placement.
 const opticalOrigin = Object.freeze([.5, 60 / 116]);
 let opticalTextures;
-function prepareOpticalTextures(holeFraction) {
-  return opticalTextures ??= new Promise((resolve, reject) => {
+const skyTextures = new Map();
+
+function compileOpticalField(request) {
+  return new Promise((resolve, reject) => {
     const child = execFile('python', [fileURLToPath(opticalCompiler)], {
       encoding: 'utf8', maxBuffer: 1024 * 1024,
     }, (error, stdout, stderr) => {
@@ -51,8 +53,28 @@ function prepareOpticalTextures(holeFraction) {
         try { resolve(JSON.parse(stdout)); } catch (error) { reject(error); }
       }
     });
-    child.stdin.end(JSON.stringify({ galaxy, holeFraction, disk: blackHole, origin: opticalOrigin }));
+    child.stdin.end(JSON.stringify(request));
   });
+}
+
+function prepareOpticalTextures(holeFraction) {
+  return opticalTextures ??= compileOpticalField({
+    galaxy, holeFraction, disk: blackHole, origin: opticalOrigin,
+  });
+}
+
+// Share the measured nuclear scale across foreground and background.
+// Each actual viewport requires at most one baked sky, regardless of locale.
+export function prepareSkyOptics(w, h, scene, texture) {
+  const { hole, galaxy: disk } = scene;
+  const key = JSON.stringify([w, h, hole.x, hole.y, hole.width, disk.diameter]);
+  if (!skyTextures.has(key)) {
+    skyTextures.set(key, prepareOpticalTextures(hole.width / disk.diameter).then(({ shadow }) =>
+      compileOpticalField({
+        texture, viewport: [w, h], center: [hole.x, hole.y], holeWidth: hole.width, shadow,
+      })));
+  }
+  return skyTextures.get(key);
 }
 
 // One common center and projected major axis for the whole nuclear system.
