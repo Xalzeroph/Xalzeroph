@@ -11,7 +11,9 @@ on:
         options: [none, warm-replay, cold-warm]
         default: none
   schedule:
+    # Two off-peak opportunities; successful hourly observations coalesce.
     - cron: "17 * * * *"
+    - cron: "47 * * * *"
   push:
     branches: [main]
     paths:
@@ -54,6 +56,7 @@ permissions:
 concurrency:
   group: ${{ github.event_name == 'pull_request' && format('profile-preview-{0}', github.event.pull_request.number) || 'profile-writer' }}
   cancel-in-progress: false
+  queue: max
 
 jobs:
   update:
@@ -64,30 +67,53 @@ jobs:
     timeout-minutes: 180
     outputs:
       published: ${{ steps.publish.outputs.published }}
+      refresh_skipped: ${{ steps.refresh.outputs.skip }}
     steps:
+      - name: Admit hourly refresh
+        id: refresh
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          workflow=${GITHUB_WORKFLOW_REF#*/.github/workflows/}
+          workflow=${workflow%@*}
+          hour=$(date -u +%Y-%m-%dT%H:00:00Z)
+          # An unchanged snapshot is still a successful observation. Fail open on API errors.
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?event=schedule&status=success&per_page=1" --jq '.workflow_runs[0].run_started_at // empty') || last=
+          if [[ -n "$last" && ( "$last" == "$hour" || "$last" > "$hour" ) ]]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Hourly refresh already completed: $last"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.refresh.outputs.skip != 'true'
         with:
           ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
           fetch-depth: 1
           persist-credentials: ${{ github.event_name != 'pull_request' }}
 
       - uses: pnpm/action-setup@v4
+        if: steps.refresh.outputs.skip != 'true'
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: steps.refresh.outputs.skip != 'true'
         with:
           node-version: "22"
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
       - name: Install locked JavaScript dependencies
+        if: steps.refresh.outputs.skip != 'true'
         run: pnpm install --frozen-lockfile
 
       - name: Reconcile Living Traces visitor state
         id: traces
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.refresh.outputs.skip != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm run profile:sync-traces
 
       - name: Plan incremental profile update
+        if: steps.refresh.outputs.skip != 'true'
         id: plan
         run: pnpm run profile:plan
 
@@ -122,6 +148,7 @@ jobs:
           uv run --no-sync python -m profile_atelier.build prepare "${args[@]}"
 
       - name: Admit changed materialization
+        if: steps.refresh.outputs.skip != 'true'
         id: materialization
         env:
           SOURCE_CHANGED: ${{ steps.plan.outputs.renderChanged }}
@@ -300,6 +327,6 @@ jobs:
 
   publish:
     needs: update
-    if: needs.update.result == 'success' && (needs.update.outputs.published == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    if: needs.update.result == 'success' && needs.update.outputs.refresh_skipped != 'true' && (needs.update.outputs.published == 'true' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     uses: ./.github/workflows/publish-huggingface.yml
     secrets: inherit
