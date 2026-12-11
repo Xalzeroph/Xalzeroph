@@ -219,8 +219,9 @@ function heroMeteors(w, h) {
             '" rx="' + fmt(width * 2.3) + '" ry="' + fmt(width * 1.65) +
             '" fill="url(#atelierMeteorHead)" opacity="' + fmt(opacity * .8) + '"/>' : '');
       }).join('');
-      // Rare bright meteors deposit a stationary luminous train. Draw it as the
-      // head passes, then let it decay in place rather than moving with the head.
+      // Rare bright meteors deposit a luminous train. The moving head and
+      // deposited emission are separate: the latter spreads and drifts after
+      // passage, as an artistic time-compressed atmospheric wake.
       const hasTrain = population.trainFraction && event < Math.ceil(population.count * population.trainFraction);
       let train = '';
       if (hasTrain) {
@@ -230,15 +231,31 @@ function heroMeteors(w, h) {
           depositEnd = time(to / distance * active),
           fadeEnd = time(Math.min(.995, depositEnd + 1.6 * tailMax / speed / period)),
           glow = fmt(.19 + .09 * sample(.414213562)),
-          stroke = fmt(scale * mix([1.0, 1.7], sample(.569840296)));
-        train = '<path data-meteor-train="true" d="M' + fmt(from) + ' 0H' + fmt(to) +
-          '" fill="none" stroke="#B4D6F3" stroke-width="' + stroke +
+          stroke = scale * mix([1.0, 1.7], sample(.569840296)),
+          // Diffusion and differential crosswind grow with the train age.
+          drift = stroke * mix([2.8, 4.8], sample(.236067978)) *
+            (sample(.366025404) < .5 ? -1 : 1),
+          length = to - from,
+          shape = t => 'M' + fmt(from) + ' ' + fmt(drift * t * .20) +
+            'C' + fmt(from + length / 3) + ' ' + fmt(drift * t) +
+            ' ' + fmt(to - length / 3) + ' ' + fmt(-drift * t * .55) +
+            ' ' + fmt(to) + ' ' + fmt(drift * t * .35),
+          straight = shape(0), advected = shape(1),
+          motion = ' dur="' + duration + '" begin="' + begin + '" repeatCount="indefinite"/>';
+        train = '<path data-meteor-train="true" d="' + straight +
+          '" fill="none" stroke="#B4D6F3" stroke-width="' + fmt(stroke) +
           '" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" opacity="0">' +
           '<animate data-hero-meteor-motion="true" attributeName="stroke-dashoffset" values="1;1;0;0" keyTimes="0;' +
-          depositStart + ';' + depositEnd + ';1" dur="' + duration + '" begin="' + begin +
-          '" repeatCount="indefinite"/><animate data-hero-meteor-motion="true" attributeName="opacity" values="0;0;' +
+          depositStart + ';' + depositEnd + ';1"' + motion +
+          '<animate data-hero-meteor-motion="true" attributeName="opacity" values="0;0;' +
           glow + ';0;0" keyTimes="0;' + depositStart + ';' + depositEnd + ';' + fadeEnd +
-          ';1" dur="' + duration + '" begin="' + begin + '" repeatCount="indefinite"/></path>';
+          ';1"' + motion +
+          '<animate data-hero-meteor-motion="true" attributeName="d" values="' +
+          straight + ';' + straight + ';' + advected + ';' + advected + '" keyTimes="0;' +
+          depositEnd + ';' + fadeEnd + ';1"' + motion +
+          '<animate data-hero-meteor-motion="true" attributeName="stroke-width" values="' +
+          fmt(stroke) + ';' + fmt(stroke) + ';' + fmt(stroke * 2.2) + ';' + fmt(stroke * 2.2) +
+          '" keyTimes="0;' + depositEnd + ';' + fadeEnd + ';1"' + motion + '</path>';
       }
       tracks.push('<g data-meteor-kind="' + population.kind + '" data-meteor-members="' +
         population.members + '" transform="translate(' + fmt(x) + ' ' + fmt(y) +
