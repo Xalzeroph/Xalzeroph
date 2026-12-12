@@ -1,7 +1,7 @@
 {
   "version": 6,
-  "hubHash": "373a1e20ddce48b850e4ffd1fe586c91e5d2282c429b3a25802fa9941a577460",
-  "sourceHash": "112448aad8195ec0e8f54478a64e0b4fb7f2e99f0d7a84e9e91a88283b3d25ca",
+  "hubHash": "b3c53c7028b0e32ff0183ab13d0e0589d4af4da00ac1450bba0e9b8ad209a9f7",
+  "sourceHash": "e483e24783b0a4d23b4fd138d396f88c6ae69acd3178f46746f1688deacd6c7c",
   "snapshot": {
     "workReception": {
       "publication:10.18653/2026.findings-emnlp.625:crossref": {
@@ -16,15 +16,15 @@
         "kind": "dataset",
         "title": "vehicle-window-restoration-dataset",
         "metrics": {
-          "downloads": 45,
+          "downloads": 50,
           "likes": 1
         }
       }
     },
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "accountCreatedAt": "2025-03-13T09:21:31Z",
     "followers": 8,
-    "following": 15,
+    "following": 16,
     "publicRepos": 17,
     "repositories": [
       {
@@ -113,7 +113,7 @@
       "stars": 14,
       "forks": 7,
       "active30": 6,
-      "contributions365": 1986,
+      "contributions365": 2000,
       "activeDays365": 53,
       "releases": 6,
       "externalPullRequests": 5
@@ -482,15 +482,15 @@
         "bio": "Finding structure. Building systems.",
         "blog": "https://xalzeroph.github.io/",
         "location": "Chengdu,Sichuan,China",
-        "company": "University of Electronic Science and Technology of China",
+        "company": "UESTC",
         "hireable": true,
         "avatarUrl": "https://avatars.githubusercontent.com/u/203086430?v=4",
         "profileUrl": "https://github.com/Xalzeroph",
         "followers": 8,
-        "following": 15,
+        "following": 16,
         "publicRepos": 17,
         "createdAt": "2025-03-13T09:21:31Z",
-        "updatedAt": "2026-12-10T07:16:19Z",
+        "updatedAt": "2026-12-11T11:50:35Z",
         "social": [
           {
             "provider": "generic",
@@ -565,26 +565,26 @@
             "license": "GPL-3.0"
           },
           {
-            "nameWithOwner": "Xalzeroph/Structologics",
-            "name": "Structologics",
-            "url": "https://github.com/Xalzeroph/Structologics",
-            "description": "Structure-native mathematical research with neural search, reusable constructions and Lean-verified formal feedback.",
+            "nameWithOwner": "Xalzeroph/LivingVillages",
+            "name": "LivingVillages",
+            "url": "https://github.com/Xalzeroph/LivingVillages",
+            "description": "Autonomous settlements and emergent civilizations for Minecraft.",
             "isFork": false,
             "archived": false,
             "stars": 1,
-            "forks": 0,
-            "language": "Python",
+            "forks": 1,
+            "language": "Java",
             "license": ""
           },
           {
-            "nameWithOwner": "Xalzeroph/Xalzeroph",
-            "name": "Xalzeroph",
-            "url": "https://github.com/Xalzeroph/Xalzeroph",
-            "description": "About me, my research, and the things I build.",
+            "nameWithOwner": "Xalzeroph/MilkyFrogs",
+            "name": "MilkyFrogs",
+            "url": "https://github.com/Xalzeroph/MilkyFrogs",
+            "description": "A living colony of Milky Frogs for your GitHub profile.",
             "isFork": false,
             "archived": false,
             "stars": 1,
-            "forks": 0,
+            "forks": 2,
             "language": "JavaScript",
             "license": "Apache-2.0"
           }
@@ -797,7 +797,7 @@
             "license": "MIT",
             "homepage": "",
             "createdAt": "2026-12-06T18:19:28Z",
-            "pushedAt": "2026-12-10T21:16:40Z",
+            "pushedAt": "2026-12-11T22:34:58Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -814,7 +814,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-12-05T19:46:04Z",
-            "pushedAt": "2026-12-11T07:02:48Z",
+            "pushedAt": "2026-12-11T11:47:05Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -831,7 +831,7 @@
             "license": "Apache-2.0",
             "homepage": "https://xalzeroph.github.io/",
             "createdAt": "2026-09-19T17:17:16Z",
-            "pushedAt": "2026-12-10T23:29:23Z",
+            "pushedAt": "2026-12-11T12:18:33Z",
             "stars": 1,
             "forks": 0,
             "archived": false,
@@ -3790,8 +3790,8 @@
               "url": "https://github.com/HKUDS/nanobot",
               "description": "Your lightweight open-source personal agent.",
               "language": "Python",
-              "stars": 50688,
-              "forks": 8820,
+              "stars": 50705,
+              "forks": 8823,
               "topics": [
                 "agent-framework",
                 "ai-agent",
@@ -3815,15 +3815,15 @@
                 "workflow-automation"
               ],
               "archived": false,
-              "pushedAt": "2026-12-11T07:37:17Z",
+              "pushedAt": "2026-12-11T19:01:58Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-22T16:04:20Z",
               "lastMergedAt": "2026-09-22T16:29:52Z",
               "lastPullRequestNumber": 5867,
               "lastPullRequestUrl": "https://github.com/HKUDS/nanobot/pull/5867",
               "lastPullRequestTitle": "fix(files): decode BOM-marked text correctly",
-              "adoptionSignal": 59508,
-              "impactScore": 622.908712
+              "adoptionSignal": 59528,
+              "impactScore": 622.709739
             },
             {
               "repository": "OpenHands/OpenHands",
@@ -3832,8 +3832,8 @@
               "url": "https://github.com/OpenHands/OpenHands",
               "description": "🙌 OpenHands: AI-Driven Development",
               "language": "TypeScript",
-              "stars": 95328,
-              "forks": 12799,
+              "stars": 95378,
+              "forks": 12811,
               "topics": [
                 "agent",
                 "artificial-intelligence",
@@ -3846,15 +3846,15 @@
                 "openai"
               ],
               "archived": false,
-              "pushedAt": "2026-12-11T04:31:39Z",
+              "pushedAt": "2026-12-12T00:04:24Z",
               "mergedPullRequests": 1,
               "firstMergedAt": "2026-10-20T15:19:54Z",
               "lastMergedAt": "2026-10-20T15:19:54Z",
               "lastPullRequestNumber": 17544,
               "lastPullRequestUrl": "https://github.com/OpenHands/OpenHands/pull/17544",
               "lastPullRequestTitle": "ci(docker): verify agent server version in image",
-              "adoptionSignal": 108127,
-              "impactScore": 543.591866
+              "adoptionSignal": 108189,
+              "impactScore": 543.430637
             },
             {
               "repository": "isaac-sim/IsaacLab",
@@ -3863,7 +3863,7 @@
               "url": "https://github.com/isaac-sim/IsaacLab",
               "description": "Unified framework for robot learning with multi-physics/renderer support",
               "language": "Python",
-              "stars": 8833,
+              "stars": 8836,
               "forks": 4057,
               "topics": [
                 "isaac-sim",
@@ -3872,15 +3872,15 @@
                 "robotics"
               ],
               "archived": false,
-              "pushedAt": "2026-12-11T07:22:24Z",
+              "pushedAt": "2026-12-12T01:28:58Z",
               "mergedPullRequests": 2,
               "firstMergedAt": "2026-09-21T07:06:59Z",
               "lastMergedAt": "2026-09-22T07:44:12Z",
               "lastPullRequestNumber": 7893,
               "lastPullRequestUrl": "https://github.com/isaac-sim/IsaacLab/pull/7893",
               "lastPullRequestTitle": "Fix DelayBuffer state mutation on invalid lag",
-              "adoptionSignal": 12890,
-              "impactScore": 461.547867
+              "adoptionSignal": 12893,
+              "impactScore": 461.39501
             }
           ]
         },
@@ -3890,7 +3890,7 @@
             "url": "https://github.com/PrismarineJS/mineflayer",
             "language": "JavaScript",
             "languageColor": "#f1e05a",
-            "stars": 7855,
+            "stars": 7859,
             "commits": 0,
             "pullRequests": 10,
             "reviews": 0,
@@ -3901,7 +3901,7 @@
             "url": "https://github.com/isaac-sim/IsaacLab",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 8833,
+            "stars": 8836,
             "commits": 3,
             "pullRequests": 5,
             "reviews": 0,
@@ -3912,7 +3912,7 @@
             "url": "https://github.com/HKUDS/nanobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 50688,
+            "stars": 50705,
             "commits": 6,
             "pullRequests": 2,
             "reviews": 0,
@@ -3923,7 +3923,7 @@
             "url": "https://github.com/huggingface/lerobot",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 29390,
+            "stars": 29398,
             "commits": 0,
             "pullRequests": 4,
             "reviews": 0,
@@ -3934,7 +3934,7 @@
             "url": "https://github.com/browser-use/browser-harness",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 19447,
+            "stars": 19454,
             "commits": 0,
             "pullRequests": 3,
             "reviews": 0,
@@ -3945,7 +3945,7 @@
             "url": "https://github.com/OpenHands/OpenHands",
             "language": "TypeScript",
             "languageColor": "#3178c6",
-            "stars": 95328,
+            "stars": 95378,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3956,7 +3956,7 @@
             "url": "https://github.com/zai-org/Open-AutoGLM",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 26754,
+            "stars": 26751,
             "commits": 0,
             "pullRequests": 2,
             "reviews": 0,
@@ -3967,7 +3967,7 @@
             "url": "https://github.com/browser-use/jev-ultrafast",
             "language": "Python",
             "languageColor": "#3572A5",
-            "stars": 25005,
+            "stars": 25006,
             "commits": 0,
             "pullRequests": 1,
             "reviews": 0,
@@ -4357,19 +4357,15 @@
     },
     "activity": {
       "current": {
-        "from": "2025-12-12T00:00:00.000Z",
-        "to": "2026-12-11T23:59:59.000Z",
+        "from": "2025-12-13T00:00:00.000Z",
+        "to": "2026-12-12T23:59:59.000Z",
         "summary": {
-          "total": 1986,
+          "total": 2000,
           "activeDays": 53,
           "maxDay": 340,
           "longestStreak": 15
         },
         "days": [
-          [
-            "2025-12-12",
-            0
-          ],
           [
             "2025-12-13",
             0
@@ -5824,13 +5820,17 @@
           ],
           [
             "2026-12-11",
-            35
+            49
+          ],
+          [
+            "2026-12-12",
+            0
           ]
         ]
       },
       "previous": {
-        "from": "2024-12-12T00:00:00.000Z",
-        "to": "2025-12-11T23:59:59.999Z",
+        "from": "2024-12-13T00:00:00.000Z",
+        "to": "2025-12-12T23:59:59.999Z",
         "summary": {
           "total": 1,
           "activeDays": 1,
@@ -5838,10 +5838,6 @@
           "longestStreak": 1
         },
         "days": [
-          [
-            "2024-12-12",
-            0
-          ],
           [
             "2024-12-13",
             0
@@ -7297,6 +7293,10 @@
           [
             "2025-12-11",
             0
+          ],
+          [
+            "2025-12-12",
+            0
           ]
         ]
       },
@@ -7543,9 +7543,9 @@
         "diagnostics": {
           "systems": {
             "count": 6,
-            "coverage": 0.8192853105245638,
-            "entropy": 0.9842866564360423,
-            "targetCoverage": 0.9374858650297668
+            "coverage": 0.8192493420780951,
+            "entropy": 0.9842785720861948,
+            "targetCoverage": 0.9374845715337912
           },
           "languages": {
             "count": 1,
@@ -7568,20 +7568,20 @@
           "contributorProjects": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9932625211530886,
-            "targetCoverage": 0.9389220033844942
+            "entropy": 0.9932620468542274,
+            "targetCoverage": 0.9389219274966765
           },
           "collaborationRepositories": {
             "count": 3,
             "coverage": 1,
-            "entropy": 0.9919574926728524,
-            "targetCoverage": 0.9387131988276565
+            "entropy": 0.9919575769249892,
+            "targetCoverage": 0.9387132123079983
           },
           "collaborationPullRequests": {
             "count": 5,
-            "coverage": 0.9211041786909547,
-            "entropy": 0.7506384495105876,
-            "targetCoverage": 0.9001021519216941
+            "coverage": 0.9211012051982472,
+            "entropy": 0.7506445013545705,
+            "targetCoverage": 0.9001031202167313
           },
           "releases": {
             "count": 6,
@@ -7721,5 +7721,5 @@
       }
     }
   },
-  "generatedAt": "2026-12-11T07:38:21.305Z"
+  "generatedAt": "2026-12-12T01:30:51.899Z"
 }
