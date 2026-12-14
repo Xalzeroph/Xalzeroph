@@ -288,21 +288,21 @@
       },
       "activity": {
         "current": {
-          "from": "2025-12-14",
-          "to": "2026-12-13",
-          "total": 2009,
+          "from": "2025-12-15",
+          "to": "2026-12-14",
+          "total": 2011,
           "observed": 365,
-          "activeDays": 55,
-          "activeDayRatio": 0.1506849315068493,
-          "contributionsPerDay": 5.504109589041096,
-          "activeDayMedian": 12,
+          "activeDays": 56,
+          "activeDayRatio": 0.15342465753424658,
+          "contributionsPerDay": 5.50958904109589,
+          "activeDayMedian": 11.5,
           "maxDay": 340,
-          "burstiness": 0.8364910262283785,
+          "burstiness": 0.83635204324965,
           "months": [
             {
               "date": "2025-12",
               "total": 0,
-              "observed": 18,
+              "observed": 17,
               "active": 0
             },
             {
@@ -373,17 +373,17 @@
             },
             {
               "date": "2026-12",
-              "total": 745,
-              "observed": 13,
-              "active": 12
+              "total": 747,
+              "observed": 14,
+              "active": 13
             }
           ],
           "weekdays": [
             {
               "index": 0,
-              "total": 415,
-              "observed": 52,
-              "mean": 7.980769230769231
+              "total": 416,
+              "observed": 53,
+              "mean": 7.849056603773585
             },
             {
               "index": 1,
@@ -417,15 +417,15 @@
             },
             {
               "index": 6,
-              "total": 457,
-              "observed": 53,
-              "mean": 8.622641509433961
+              "total": 458,
+              "observed": 52,
+              "mean": 8.807692307692308
             }
           ]
         },
         "previous": {
-          "from": "2024-12-14",
-          "to": "2025-12-13",
+          "from": "2024-12-15",
+          "to": "2025-12-14",
           "total": 1,
           "observed": 365,
           "activeDays": 1,
@@ -438,7 +438,7 @@
             {
               "date": "2024-12",
               "total": 0,
-              "observed": 18,
+              "observed": 17,
               "active": 0
             },
             {
@@ -510,7 +510,7 @@
             {
               "date": "2025-12",
               "total": 0,
-              "observed": 13,
+              "observed": 14,
               "active": 0
             }
           ],
@@ -548,13 +548,13 @@
             {
               "index": 5,
               "total": 0,
-              "observed": 53,
+              "observed": 52,
               "mean": 0
             },
             {
               "index": 6,
               "total": 0,
-              "observed": 52,
+              "observed": 53,
               "mean": 0
             }
           ]
@@ -562,8 +562,8 @@
       }
     },
     "collaboration": {
-      "from": "2025-12-14",
-      "to": "2026-12-13",
+      "from": "2025-12-15",
+      "to": "2026-12-14",
       "repositories": 8,
       "organizations": [
         {
@@ -819,6 +819,10 @@
             {
               "date": "2026-12-13",
               "citations": 0
+            },
+            {
+              "date": "2026-12-14",
+              "citations": 0
             }
           ]
         },
@@ -853,6 +857,11 @@
             },
             {
               "date": "2026-12-13",
+              "downloads": 59,
+              "likes": 1
+            },
+            {
+              "date": "2026-12-14",
               "downloads": 59,
               "likes": 1
             }
@@ -981,6 +990,12 @@
             "stars": 14,
             "forks": 7,
             "subscribers": 0
+          },
+          {
+            "date": "2026-12-14",
+            "stars": 14,
+            "forks": 7,
+            "subscribers": 0
           }
         ]
       },
@@ -1084,6 +1099,11 @@
             "date": "2026-12-13",
             "followers": 8,
             "following": 16
+          },
+          {
+            "date": "2026-12-14",
+            "followers": 8,
+            "following": 16
           }
         ]
       }
@@ -1095,11 +1115,11 @@
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 5.504109589041096,
-    "activeDayRatio": 0.1506849315068493,
-    "burstiness": 0.8364910262283785,
+    "contributionDensity": 5.50958904109589,
+    "activeDayRatio": 0.15342465753424658,
+    "burstiness": 0.83635204324965,
     "activeRepositoryRatio": 0.75,
-    "medianRepositoryInactivityDays": 7.189
+    "medianRepositoryInactivityDays": 7.668
   },
   "diversity": {
     "languageEntropy": 0.26703,
@@ -1109,7 +1129,7 @@
   "portfolio": {
     "starGini": 0.339286,
     "topRepositoryStarShare": 0.357143,
-    "weightedAgeDays": 65.585,
+    "weightedAgeDays": 66.064,
     "repositories": 8,
     "nextStarMilestone": 25,
     "epochs": [
@@ -1222,35 +1242,35 @@
   "repositoryMomentum": [
     {
       "repository": "Charterion",
-      "score": 0.767248
+      "score": 0.765133
     },
     {
       "repository": "AnchorBell",
-      "score": 0.729269
+      "score": 0.727155
     },
     {
       "repository": "MilkyFrogs",
-      "score": 0.724277
+      "score": 0.722178
     },
     {
       "repository": "LivingVillages",
-      "score": 0.664132
+      "score": 0.662019
     },
     {
       "repository": "Structologics",
-      "score": 0.652075
+      "score": 0.650043
     },
     {
       "repository": "MCFig",
-      "score": 0.634488
+      "score": 0.632492
     },
     {
       "repository": "Noetrium",
-      "score": 0.504706
+      "score": 0.50339
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.250953
+      "score": 0.250554
     }
   ]
 }
