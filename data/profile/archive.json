@@ -499,8 +499,8 @@
         }
       },
       "last": {
-        "date": "2026-12-14",
-        "followers": 8,
+        "date": "2026-12-15",
+        "followers": 7,
         "following": 16,
         "publicRepos": 17,
         "subscribers": 0,
@@ -508,7 +508,7 @@
         "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 2012,
+        "contributions365": 2014,
         "activeDays365": 56,
         "releases": 6,
         "externalPullRequests": 5,
@@ -737,14 +737,14 @@
             "kind": "dataset",
             "title": "vehicle-window-restoration-dataset",
             "metrics": {
-              "downloads": 59,
+              "downloads": 75,
               "likes": 1
             }
           }
         }
       },
       "starDelta": 2,
-      "followerDelta": 4,
+      "followerDelta": 3,
       "peakStars": 14,
       "peakContributions365": 2479
     }
@@ -912,8 +912,8 @@
         }
       },
       "last": {
-        "date": "2026-12-14",
-        "followers": 8,
+        "date": "2026-12-15",
+        "followers": 7,
         "following": 16,
         "publicRepos": 17,
         "subscribers": 0,
@@ -921,7 +921,7 @@
         "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 2012,
+        "contributions365": 2014,
         "activeDays365": 56,
         "releases": 6,
         "externalPullRequests": 5,
@@ -1150,14 +1150,14 @@
             "kind": "dataset",
             "title": "vehicle-window-restoration-dataset",
             "metrics": {
-              "downloads": 59,
+              "downloads": 75,
               "likes": 1
             }
           }
         }
       },
       "starDelta": 3,
-      "followerDelta": 1,
+      "followerDelta": 0,
       "peakStars": 14,
       "peakContributions365": 8579
     }
