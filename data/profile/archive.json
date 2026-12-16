@@ -499,8 +499,8 @@
         }
       },
       "last": {
-        "date": "2026-12-15",
-        "followers": 7,
+        "date": "2026-12-16",
+        "followers": 8,
         "following": 16,
         "publicRepos": 17,
         "subscribers": 0,
@@ -508,8 +508,8 @@
         "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 2014,
-        "activeDays365": 56,
+        "contributions365": 2016,
+        "activeDays365": 57,
         "releases": 6,
         "externalPullRequests": 5,
         "achievementCount": 5,
@@ -737,14 +737,14 @@
             "kind": "dataset",
             "title": "vehicle-window-restoration-dataset",
             "metrics": {
-              "downloads": 75,
+              "downloads": 78,
               "likes": 1
             }
           }
         }
       },
       "starDelta": 2,
-      "followerDelta": 3,
+      "followerDelta": 4,
       "peakStars": 14,
       "peakContributions365": 2479
     }
@@ -912,8 +912,8 @@
         }
       },
       "last": {
-        "date": "2026-12-15",
-        "followers": 7,
+        "date": "2026-12-16",
+        "followers": 8,
         "following": 16,
         "publicRepos": 17,
         "subscribers": 0,
@@ -921,8 +921,8 @@
         "stars": 14,
         "forks": 7,
         "active30": 6,
-        "contributions365": 2014,
-        "activeDays365": 56,
+        "contributions365": 2016,
+        "activeDays365": 57,
         "releases": 6,
         "externalPullRequests": 5,
         "achievementCount": 5,
@@ -1150,14 +1150,14 @@
             "kind": "dataset",
             "title": "vehicle-window-restoration-dataset",
             "metrics": {
-              "downloads": 75,
+              "downloads": 78,
               "likes": 1
             }
           }
         }
       },
       "starDelta": 3,
-      "followerDelta": 0,
+      "followerDelta": 1,
       "peakStars": 14,
       "peakContributions365": 8579
     }

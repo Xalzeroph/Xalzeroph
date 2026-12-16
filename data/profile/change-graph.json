@@ -2,13 +2,13 @@
   "contract": "profile-change-graph-v1",
   "domains": {
     "identity": {
-      "hash": "c579f83e9d33331c673c1a73e20aee54b4a2ce77c1503eba25ee8503d3d76b00",
-      "previousHash": "b19a732f4eb06dbd089e941c04beb960e39f39496e527769271a12fcfa7d2486",
+      "hash": "fb527baeb9ec5f7090ec26f509f2bf4e23b0603ea519a7c803cc5d8fd1495cd5",
+      "previousHash": "c579f83e9d33331c673c1a73e20aee54b4a2ce77c1503eba25ee8503d3d76b00",
       "changed": true
     },
     "portfolio": {
-      "hash": "1d9d81407d28c8907499c7d6b64c011f61fe161c7ab8ac19db731ee0c569c38a",
-      "previousHash": "52c98494e8fcfbeaec73e26028188424d2dead70f6a147c4e6bef0f3d1388c80",
+      "hash": "7a350cb897729f66f7b886672cfc09ac0aa5e48145377ef321508a73ed11c54c",
+      "previousHash": "1d9d81407d28c8907499c7d6b64c011f61fe161c7ab8ac19db731ee0c569c38a",
       "changed": true
     },
     "research": {
@@ -17,13 +17,13 @@
       "changed": false
     },
     "openSource": {
-      "hash": "fdb1a6524696ff793bb1e3632b4b3b6869972380445705d996501661f50cba4e",
-      "previousHash": "2066b235b24e0cf4e71baba7bb964ad99ba3327a05177e00a66429e58bc0820d",
+      "hash": "d68f4b4b9dbb31ef9d9e98c15fb9cb811174149a056bc92c540130c35bf40090",
+      "previousHash": "fdb1a6524696ff793bb1e3632b4b3b6869972380445705d996501661f50cba4e",
       "changed": true
     },
     "activity": {
-      "hash": "414cb1840c3f66f99068fa58d2a8eb43e2d936cd32bfa0d5a228fcbf60a5c61a",
-      "previousHash": "6c41a5a748c8d9c41aa8d92a8b00afd41611e2e9283f0c8d5ad77a6dcf0946f2",
+      "hash": "d55418930ebf16870af970338488e6286ec638472d1183436255b80db99997a1",
+      "previousHash": "414cb1840c3f66f99068fa58d2a8eb43e2d936cd32bfa0d5a228fcbf60a5c61a",
       "changed": true
     },
     "adoption": {
@@ -37,8 +37,8 @@
       "changed": false
     },
     "navigation": {
-      "hash": "fc94e2636ade97914aa1c088f1f26a92b46cbeaa073299a4505e3268676a52ff",
-      "previousHash": "bcfe4c57bace4cdde8436b598445b29504db4b28725511b02d3af7efd0032e17",
+      "hash": "df2bd25a6e0c64222c7e2b21d818d445105d511db98aa3ec455b4c964dec42bc",
+      "previousHash": "fc94e2636ade97914aa1c088f1f26a92b46cbeaa073299a4505e3268676a52ff",
       "changed": true
     }
   },
