@@ -246,22 +246,22 @@
               ]
             },
             {
+              "name": "LivingVillages",
+              "total": 204353,
+              "bytes": [
+                [
+                  "Java",
+                  204353
+                ]
+              ]
+            },
+            {
               "name": "Structologics",
               "total": 190209,
               "bytes": [
                 [
                   "Python",
                   190209
-                ]
-              ]
-            },
-            {
-              "name": "LivingVillages",
-              "total": 182020,
-              "bytes": [
-                [
-                  "Java",
-                  182020
                 ]
               ]
             }
@@ -290,14 +290,14 @@
         "current": {
           "from": "2025-12-18",
           "to": "2026-12-17",
-          "total": 2167,
+          "total": 2168,
           "observed": 365,
           "activeDays": 59,
           "activeDayRatio": 0.16164383561643836,
-          "contributionsPerDay": 5.936986301369863,
+          "contributionsPerDay": 5.93972602739726,
           "activeDayMedian": 11,
           "maxDay": 340,
-          "burstiness": 0.8304601744516782,
+          "burstiness": 0.8304588435950185,
           "months": [
             {
               "date": "2025-12",
@@ -373,7 +373,7 @@
             },
             {
               "date": "2026-12",
-              "total": 903,
+              "total": 904,
               "observed": 17,
               "active": 16
             }
@@ -399,9 +399,9 @@
             },
             {
               "index": 3,
-              "total": 271,
+              "total": 272,
               "observed": 53,
-              "mean": 5.113207547169812
+              "mean": 5.132075471698113
             },
             {
               "index": 4,
@@ -1175,21 +1175,21 @@
     "forksPerDay": 0
   },
   "activity": {
-    "contributionDensity": 5.936986301369863,
+    "contributionDensity": 5.93972602739726,
     "activeDayRatio": 0.16164383561643836,
-    "burstiness": 0.8304601744516782,
+    "burstiness": 0.8304588435950185,
     "activeRepositoryRatio": 0.75,
-    "medianRepositoryInactivityDays": 10.631
+    "medianRepositoryInactivityDays": 10.664
   },
   "diversity": {
-    "languageEntropy": 0.273921,
+    "languageEntropy": 0.275257,
     "researchTopicEntropy": 0.910323,
     "technologyEntropy": 0.928138
   },
   "portfolio": {
     "starGini": 0.339286,
     "topRepositoryStarShare": 0.357143,
-    "weightedAgeDays": 69.027,
+    "weightedAgeDays": 69.06,
     "repositories": 8,
     "nextStarMilestone": 25,
     "epochs": [
@@ -1310,35 +1310,35 @@
   "repositoryMomentum": [
     {
       "repository": "Charterion",
-      "score": 0.752251
+      "score": 0.752109
     },
     {
       "repository": "LivingVillages",
-      "score": 0.717177
+      "score": 0.717025
     },
     {
       "repository": "AnchorBell",
-      "score": 0.714271
+      "score": 0.714129
     },
     {
       "repository": "MilkyFrogs",
-      "score": 0.709386
+      "score": 0.709244
     },
     {
       "repository": "Structologics",
-      "score": 0.637665
+      "score": 0.637528
     },
     {
       "repository": "MCFig",
-      "score": 0.620336
+      "score": 0.620202
     },
     {
       "repository": "Noetrium",
-      "score": 0.495368
+      "score": 0.495279
     },
     {
       "repository": "math_modeling-agent",
-      "score": 0.248124
+      "score": 0.248098
     }
   ]
 }
